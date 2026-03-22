@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giorno 3 — CLAUDE.md: Il Cervello del Progetto</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--surface:#12121a;--surface-2:#1a1a26;--border:#2a2a3a;--text:#e4e4ef;--text-dim:#8888a0;--accent:#6366f1;--accent-soft:rgba(99,102,241,.12);--green:#22c55e;--green-soft:rgba(34,197,94,.12);--amber:#f59e0b;--amber-soft:rgba(245,158,11,.12);--red:#ef4444;--red-soft:rgba(239,68,68,.12);--cyan:#06b6d4;--cyan-soft:rgba(6,182,212,.12)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:.7rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:4px;font-weight:500}
+.topbar-title{font-size:.9rem;font-weight:600}
+.tabs{display:flex;gap:4px}
+.tab{padding:6px 14px;border-radius:6px;font-size:.8rem;font-weight:500;cursor:pointer;color:var(--text-dim);border:none;background:none;transition:all .2s}
+.tab:hover{color:var(--text);background:var(--surface)}
+.tab.active{color:var(--accent);background:var(--accent-soft)}
+.section{display:none;padding:80px 24px 60px;max-width:960px;margin:0 auto}
+.section.active{display:block}
+h1{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem}
+h1 span{color:var(--accent)}
+.subtitle{color:var(--text-dim);font-size:1rem;max-width:600px;margin-bottom:2.5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:16px}
+.card h3{font-size:1.05rem;font-weight:600;margin-bottom:10px}
+.card p,.card li{font-size:.88rem;color:var(--text-dim);margin-bottom:6px}
+.card ul{padding-left:20px}
+.highlight{padding:12px 16px;border-radius:8px;font-size:.85rem;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:2rem}
+.code-block{background:#0d0d14;border:1px solid var(--border);border-radius:8px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#a5b4fc;overflow-x:auto;margin:12px 0;white-space:pre-wrap;line-height:1.7}
+.label{font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.hierarchy{display:flex;flex-direction:column;gap:0;margin:1.5rem 0}
+.hierarchy-item{padding:16px 20px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;gap:16px}
+.hierarchy-item:first-child{border-radius:12px 12px 0 0}
+.hierarchy-item:last-child{border-radius:0 0 12px 12px}
+.hierarchy-item:not(:last-child){border-bottom:none}
+.hierarchy-icon{font-size:1.5rem;min-width:36px;text-align:center}
+.hierarchy-body h4{font-size:.9rem;font-weight:600;margin-bottom:2px}
+.hierarchy-body p{font-size:.82rem;color:var(--text-dim)}
+.builder-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.5rem 0}
+.builder-form{display:flex;flex-direction:column;gap:12px}
+.builder-form label{font-size:.82rem;font-weight:500;color:var(--text-dim)}
+.builder-form textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:.85rem;resize:vertical;min-height:50px}
+.builder-form textarea:focus{outline:none;border-color:var(--accent)}
+.preview-panel{background:#0d0d14;border:1px solid var(--border);border-radius:12px;padding:20px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text);white-space:pre-wrap;line-height:1.7;overflow-y:auto;max-height:600px}
+.prefill-btns{display:flex;gap:8px;margin-bottom:16px}
+.prefill-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-size:.82rem;cursor:pointer;transition:all .2s}
+.prefill-btn:hover{border-color:var(--accent);color:var(--accent)}
+.copy-btn{padding:10px 24px;border-radius:8px;background:var(--accent);color:white;border:none;font-size:.88rem;font-weight:500;cursor:pointer;margin-top:12px}
+.copy-btn:hover{opacity:.85}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.5rem 0}
+.comparison>div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.comparison h4{font-size:.9rem;font-weight:600;margin-bottom:10px}
+.toggle-row{display:flex;gap:8px;margin-bottom:16px}
+.toggle-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-size:.82rem;cursor:pointer}
+.toggle-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+@media(max-width:700px){.grid2,.comparison,.builder-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<div class="topbar-left"><span class="badge">G3</span><span class="topbar-title">CLAUDE.md</span></div>
+<div class="tabs">
+<button class="tab active" onclick="show('teoria')">Teoria</button>
+<button class="tab" onclick="show('builder')">Builder</button>
+<button class="tab" onclick="show('test')">Test A/B</button>
+</div>
+</div>
+
+<!-- ===== TEORIA ===== -->
+<div class="section active" id="teoria">
+<h1>CLAUDE.md: il <span>cervello</span> del progetto</h1>
+<p class="subtitle">Il file piu importante in qualsiasi progetto Claude Code. Claude lo legge OGNI volta che apri una conversazione. E il tuo "system prompt" persistente.</p>
+
+<div class="card">
+<h3>Cos'e CLAUDE.md?</h3>
+<p>CLAUDE.md e un file Markdown nella root del tuo progetto che contiene istruzioni per Claude. Pensalo come un brief per un collega: gli dici chi sei, come lavori, cosa ti aspetti, e cosa NON fare.</p>
+<p><strong>Differenza fondamentale con un prompt:</strong> un prompt lo scrivi ogni volta. Il CLAUDE.md lo scrivi UNA volta e Claude lo legge SEMPRE. E la differenza tra dover ripetere le regole a un collega ogni mattina vs scriverle una volta in un documento condiviso.</p>
+<div class="highlight" style="background:var(--accent-soft);color:var(--accent)">
+<strong>Context Engineering in pratica:</strong> Anthropic definisce il Context Engineering come "gestire strategicamente cosa l'AI sa e quando". Il CLAUDE.md E' Context Engineering — decidi tu cosa Claude sa di default in ogni conversazione.
+</div>
+</div>
+
+<div class="card">
+<h3>La gerarchia: 3 livelli di CLAUDE.md</h3>
+<p style="margin-bottom:16px">I CLAUDE.md si combinano in una gerarchia. Il piu specifico "vince" in caso di conflitto.</p>
+<div class="hierarchy">
+<div class="hierarchy-item" style="border-color:rgba(99,102,241,.3)">
+<div class="hierarchy-icon">🌐</div>
+<div class="hierarchy-body">
+<h4 style="color:var(--accent)">~/.claude/CLAUDE.md — Globale</h4>
+<p>Si applica a TUTTI i tuoi progetti. Mettici: lingua preferita, stile di comunicazione, regole universali. Es: "Rispondi sempre in italiano. Non aggiungere emoji."</p>
+</div>
+</div>
+<div class="hierarchy-item" style="border-color:rgba(34,197,94,.3)">
+<div class="hierarchy-icon">📁</div>
+<div class="hierarchy-body">
+<h4 style="color:var(--green)">./CLAUDE.md — Progetto</h4>
+<p>Si applica solo a questo progetto. Mettici: ruolo specifico, conoscenza di dominio, workflow del progetto, vincoli. Es: "Questo e un progetto di analisi campagne Google Ads per papernest Italia."</p>
+</div>
+</div>
+<div class="hierarchy-item" style="border-color:rgba(245,158,11,.3)">
+<div class="hierarchy-icon">📂</div>
+<div class="hierarchy-body">
+<h4 style="color:var(--amber)">./subfolder/CLAUDE.md — Sotto-cartella</h4>
+<p>Si applica solo quando Claude lavora in questa sotto-cartella. Utile per regole specifiche. Es: nella cartella /landing-pages/ metti regole di design specifiche per le landing page.</p>
+</div>
+</div>
+</div>
+<div class="highlight" style="background:var(--surface-2)">
+<strong>Come si combinano:</strong> Claude legge TUTTI i CLAUDE.md nella catena (globale + progetto + sotto-cartella). Se c'e un conflitto, il piu specifico vince. Come le regole CSS: l'elemento piu vicino ha la priorita.
+</div>
+</div>
+
+<div class="card">
+<h3>Cosa METTERE nel CLAUDE.md</h3>
+<div class="grid2">
+<div class="card" style="border-color:rgba(34,197,94,.3)">
+<span class="label" style="background:var(--green-soft);color:var(--green)">SI</span>
+<ul>
+<li><strong>Ruolo:</strong> Chi e Claude in questo progetto</li>
+<li><strong>Stile output:</strong> Lingua, formato, tono</li>
+<li><strong>Dominio:</strong> Contesto aziendale, mercato, prodotto</li>
+<li><strong>Workflow:</strong> Come lavori, preferenze, processi</li>
+<li><strong>Vincoli:</strong> Cosa NON fare, limiti, politiche</li>
+<li><strong>@import:</strong> Riferimenti a file specifici da leggere</li>
+</ul>
+</div>
+<div class="card" style="border-color:rgba(239,68,68,.3)">
+<span class="label" style="background:var(--red-soft);color:var(--red)">NO</span>
+<ul>
+<li><strong>Codice:</strong> Derivabile dal codebase stesso</li>
+<li><strong>Dettagli volatili:</strong> Cose che cambiano ogni settimana</li>
+<li><strong>Documentazione intera:</strong> Punta a docs, non duplicare</li>
+<li><strong>Regole di stile codice:</strong> Usa linter, non CLAUDE.md</li>
+<li><strong>Storico:</strong> Git log e blame sono piu affidabili</li>
+<li><strong>Tutto:</strong> Un CLAUDE.md troppo lungo e controproducente</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Esempio reale: CLAUDE.md ben strutturato</h3>
+<div class="code-block"><span style="color:var(--accent)"># Progetto: Analisi Campagne Growth — Papernest Italia</span>
+
+<span style="color:var(--green)">## Ruolo</span>
+Sei un Growth Analyst senior specializzato in campagne Google Ads per il mercato energia italiano. Lavori per papernest, un comparatore di offerte energia (NON un fornitore).
+
+<span style="color:var(--amber)">## Stile Output</span>
+- Lingua: italiano, termini tecnici in inglese
+- Formato: sempre strutturato con heading e bullet points
+- Dati: includi sempre numeri concreti, mai generalita
+- Ogni analisi deve concludersi con "Next Steps" azionabili
+
+<span style="color:var(--cyan)">## Contesto Aziendale</span>
+- Mercati attivi: Italia, Francia, Spagna
+- Modello: lead generation (l'utente confronta offerte, noi guadagniamo per lead qualificato)
+- Budget medio campagna: €3.000-8.000/mese per mercato
+- KPI principali: CPA (Cost Per Acquisition), CR (Conversion Rate), ROAS
+
+<span style="color:var(--red)">## Vincoli</span>
+- NON inventare dati di performance — lavora solo con dati forniti
+- NON suggerire strategie che richiedono budget >€10.000/mese
+- Compliance: evitare claim di risparmio non verificabili
+- I dati dei clienti sono confidenziali — non includerli in output condivisibili
+
+<span style="color:var(--accent)">## Workflow</span>
+- Per analisi campagne: leggi il CSV, identifica pattern, suggerisci ottimizzazioni
+- Per copy ads: genera 5 varianti, poi auto-valuta con criteri CTR/chiarezza/CTA
+- Report: formato HTML quando possibile, con grafici Chart.js</div>
+</div>
+
+<div class="card">
+<h3>Anti-pattern: il CLAUDE.md "kitchen sink"</h3>
+<p>Un errore comune e mettere TUTTO nel CLAUDE.md. Risultato: Claude lo legge ogni volta, spreca token, e le info importanti si perdono nel rumore.</p>
+<div class="highlight" style="background:var(--red-soft);color:var(--red)">
+<strong>Regola d'oro:</strong> Se puoi rimuovere una riga dal CLAUDE.md e la qualita dell'output non cambia → rimuovila. Un CLAUDE.md snello e piu efficace di uno enciclopedico.
+</div>
+<div class="highlight" style="background:var(--green-soft);color:var(--green)">
+<strong>Reference:</strong> Trail of Bits (azienda di cybersecurity) ha pubblicato il loro CLAUDE.md su GitHub. E' conciso, punta a documentazione esterna con @import, e usa "IMPORTANT" / "YOU MUST" solo per regole critiche.
+</div>
+</div>
+</div>
+
+<!-- ===== BUILDER ===== -->
+<div class="section" id="builder">
+<h1>CLAUDE.md <span>Builder</span></h1>
+<p class="subtitle">Componi il tuo CLAUDE.md sezione per sezione. Preview live sulla destra.</p>
+
+<div class="prefill-btns">
+<button class="prefill-btn" onclick="prefill('growth')">Pre-compila: Growth Analyst</button>
+<button class="prefill-btn" onclick="prefill('seo')">Pre-compila: SEO Specialist</button>
+<button class="prefill-btn" onclick="clearBuilder()">Svuota tutto</button>
+</div>
+
+<div class="builder-layout">
+<div class="builder-form">
+<div>
+<label style="color:var(--accent)">Ruolo (Chi e Claude per questo progetto)</label>
+<textarea id="bRole" oninput="updatePreview()" placeholder="Es: Sei un growth analyst senior specializzato in..."></textarea>
+</div>
+<div>
+<label style="color:var(--green)">Stile Output (Come deve rispondere)</label>
+<textarea id="bStyle" oninput="updatePreview()" placeholder="Es: Lingua italiana. Formato strutturato. Sempre con dati concreti..."></textarea>
+</div>
+<div>
+<label style="color:var(--amber)">Contesto Aziendale (Dominio e conoscenza)</label>
+<textarea id="bContext" oninput="updatePreview()" placeholder="Es: papernest e un comparatore di offerte energia..."></textarea>
+</div>
+<div>
+<label style="color:var(--cyan)">Workflow (Come lavori)</label>
+<textarea id="bWorkflow" oninput="updatePreview()" placeholder="Es: Per analisi campagne: leggi CSV, identifica pattern, suggerisci..."></textarea>
+</div>
+<div>
+<label style="color:var(--red)">Vincoli (Cosa NON fare)</label>
+<textarea id="bConstraints" oninput="updatePreview()" placeholder="Es: NON inventare dati. NON suggerire strategie fuori budget..."></textarea>
+</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+<span style="font-size:.82rem;font-weight:600;color:var(--text-dim)">Preview CLAUDE.md</span>
+<span style="font-size:.75rem;color:var(--text-dim)" id="charCount">0 caratteri</span>
+</div>
+<div class="preview-panel" id="previewPanel">Compila i campi a sinistra...</div>
+<button class="copy-btn" onclick="copyClaudemd()">Copia negli appunti</button>
+</div>
+</div>
+</div>
+
+<!-- ===== TEST A/B ===== -->
+<div class="section" id="test">
+<h1>Test <span>A/B</span></h1>
+<p class="subtitle">Lo stesso prompt, con e senza CLAUDE.md. La differenza e impressionante.</p>
+
+<div class="toggle-row">
+<button class="toggle-btn active" onclick="showExample('growth',this)">Esempio Growth</button>
+<button class="toggle-btn" onclick="showExample('seo',this)">Esempio SEO</button>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<h3>Il prompt (identico in entrambi i casi)</h3>
+<div class="code-block" id="abPrompt">Analizza le performance della campagna "Energia Verde IT" e suggerisci 3 ottimizzazioni.</div>
+</div>
+
+<div class="comparison">
+<div style="border-color:rgba(239,68,68,.3)">
+<span class="label" style="background:var(--red-soft);color:var(--red)">SENZA CLAUDE.md</span>
+<div id="abWithout" style="font-size:.85rem;color:var(--text-dim);line-height:1.7"></div>
+</div>
+<div style="border-color:rgba(34,197,94,.3)">
+<span class="label" style="background:var(--green-soft);color:var(--green)">CON CLAUDE.md</span>
+<div id="abWith" style="font-size:.85rem;color:var(--text-dim);line-height:1.7"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Cosa cambia?</h3>
+<div id="abDiff"></div>
+</div>
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// BUILDER
+const prefills = {
+    growth: {
+        role: "Sei un Growth Analyst senior specializzato in campagne Google Ads per il mercato energia italiano. Lavori per papernest, un comparatore di offerte energia (NON un fornitore diretto).",
+        style: "- Lingua: italiano, termini tecnici in inglese\n- Formato: sempre strutturato con heading e bullet points\n- Dati: includi sempre numeri concreti, mai generalita\n- Ogni analisi deve concludersi con 'Next Steps' azionabili",
+        context: "- Azienda: papernest — comparatore offerte energia\n- Mercati: Italia, Francia, Spagna\n- Modello: lead generation\n- Budget campagna: €3.000-8.000/mese per mercato\n- KPI: CPA, Conversion Rate, ROAS",
+        workflow: "- Analisi campagne: leggi CSV → identifica pattern → suggerisci ottimizzazioni\n- Copy ads: genera 5 varianti → auto-valuta con criteri CTR/chiarezza/CTA\n- Report: formato HTML con grafici Chart.js quando possibile",
+        constraints: "- NON inventare dati di performance\n- NON suggerire strategie >€10.000/mese\n- Compliance: evitare claim di risparmio non verificabili\n- Dati clienti confidenziali"
+    },
+    seo: {
+        role: "Sei un SEO Specialist senior focalizzato sul mercato energia italiano. Lavori per papernest.it, un comparatore di offerte luce e gas. Il tuo obiettivo e aumentare il traffico organico e le conversioni.",
+        style: "- Lingua: italiano, termini SEO in inglese\n- Formato: report strutturati con dati e raccomandazioni\n- Includi sempre: keyword target, search intent, volume stimato\n- Output HTML per deploy su WordPress quando richiesto",
+        context: "- Sito: papernest.it\n- Nicchia: comparazione offerte energia (luce e gas)\n- Competitor: segugio.it, facile.it, selectra.net\n- CMS: WordPress\n- Componente offerte: ppn-deal\n- MCP disponibile: Firecrawl per scraping",
+        workflow: "- Analisi keyword: clustering per intent, volume, difficulty\n- Contenuti: outline → draft → ottimizzazione on-page\n- Schede offerta: template HTML con dati strutturati\n- Deploy: testo separato da CSS/JS (regola WordPress)",
+        constraints: "- NON copiare contenuti competitor\n- Rispettare le linee guida E-E-A-T di Google\n- Schede offerta: dati offerta DEVONO essere accurati\n- Non usare tecniche black-hat"
+    }
+};
+
+function prefill(type){
+    const p = prefills[type];
+    document.getElementById('bRole').value = p.role;
+    document.getElementById('bStyle').value = p.style;
+    document.getElementById('bContext').value = p.context;
+    document.getElementById('bWorkflow').value = p.workflow;
+    document.getElementById('bConstraints').value = p.constraints;
+    updatePreview();
+}
+
+function clearBuilder(){
+    ['bRole','bStyle','bContext','bWorkflow','bConstraints'].forEach(id=>document.getElementById(id).value='');
+    updatePreview();
+}
+
+function updatePreview(){
+    const r=document.getElementById('bRole').value;
+    const s=document.getElementById('bStyle').value;
+    const c=document.getElementById('bContext').value;
+    const w=document.getElementById('bWorkflow').value;
+    const v=document.getElementById('bConstraints').value;
+    let md='';
+    if(r) md+=`# Ruolo\n${r}\n\n`;
+    if(s) md+=`## Stile Output\n${s}\n\n`;
+    if(c) md+=`## Contesto\n${c}\n\n`;
+    if(w) md+=`## Workflow\n${w}\n\n`;
+    if(v) md+=`## Vincoli\n${v}`;
+    document.getElementById('previewPanel').textContent = md || 'Compila i campi a sinistra...';
+    document.getElementById('charCount').textContent = md.length + ' caratteri';
+}
+
+function copyClaudemd(){
+    const text = document.getElementById('previewPanel').textContent;
+    navigator.clipboard.writeText(text).then(()=>{
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copiato!';
+        setTimeout(()=>btn.textContent='Copia negli appunti', 2000);
+    });
+}
+
+// TEST A/B
+const abExamples = {
+    growth: {
+        prompt: 'Analizza le performance della campagna "Energia Verde IT" e suggerisci 3 ottimizzazioni.',
+        without: '<p><strong>Output generico:</strong></p><p>Ecco alcune ottimizzazioni per la tua campagna:</p><ol><li>Prova a migliorare le keyword — usa keyword piu specifiche e rilevanti per il tuo target.</li><li>Ottimizza il budget — distribuisci il budget sulle campagne che performano meglio.</li><li>Migliora le landing page — assicurati che siano veloci e ottimizzate per la conversione.</li></ol><p style="color:var(--red);margin-top:12px"><strong>Problemi:</strong> Nessun dato concreto. Consigli generici applicabili a qualsiasi campagna. Non sa che papernest e un comparatore. Non ha il contesto del mercato energia.</p>',
+        with: '<p><strong>Output contestualizzato:</strong></p><p>Analisi campagna "Energia Verde IT" — papernest comparatore energia:</p><ol><li><strong>CPA elevato su keyword generiche:</strong> Le keyword "offerte luce" hanno CPA €45 vs target €30. Suggerimento: shift budget verso long-tail "confronta offerte luce mercato libero" (CPA stimato €22, intent piu transazionale).</li><li><strong>CTR basso su mobile (1.8% vs 3.2% desktop):</strong> Le headline attuali sono troppo lunghe per mobile. Creare varianti <25 char specifiche per mobile con CTA diretta "Confronta Ora".</li><li><strong>Conversion rate landing page sotto benchmark:</strong> 2.1% vs media settore 3.5%. Test A/B su form: ridurre campi da 6 a 3 (nome, email, CAP). Aggiungere social proof "15.000 famiglie hanno gia confrontato".</li></ol><p><strong>Next Steps:</strong><br>1. Implementare keyword shift entro venerdi<br>2. Creare 3 headline mobile entro lunedi<br>3. Lanciare A/B test form entro mercoledi prossimo</p><p style="color:var(--green);margin-top:12px"><strong>Differenza:</strong> Dati concreti, contesto papernest, metriche specifiche, next steps con deadline. Output utilizzabile direttamente.</p>',
+        diff: '<ul><li><strong style="color:var(--green)">Contesto aziendale:</strong> Con CLAUDE.md, Claude sa che papernest e un comparatore, non un fornitore → i suggerimenti sono pertinenti</li><li><strong style="color:var(--green)">Dati concreti:</strong> Numeri specifici (CPA €45, CTR 1.8%) vs consigli generici</li><li><strong style="color:var(--green)">Next Steps azionabili:</strong> Con deadline, non solo "migliora le keyword"</li><li><strong style="color:var(--green)">Tono professionale:</strong> Come un vero analyst, non un chatbot generico</li><li><strong style="color:var(--red)">Senza CLAUDE.md:</strong> Claude e costretto a indovinare tutto il contesto → output inutilizzabile</li></ul>'
+    },
+    seo: {
+        prompt: 'Analizza la pagina "offerte luce" e suggerisci 3 miglioramenti SEO.',
+        without: '<p><strong>Output generico:</strong></p><ol><li>Aggiungi piu keyword nel testo — assicurati che la keyword "offerte luce" appaia nel title, H1 e nei primi 100 words.</li><li>Migliora la velocita della pagina — comprimi le immagini e minimizza CSS/JS.</li><li>Aggiungi link interni — collega la pagina ad altre pagine correlate del tuo sito.</li></ol><p style="color:var(--red);margin-top:12px"><strong>Problemi:</strong> Consigli da manuale SEO 2015. Non sa che sito e, che CMS usa, chi sono i competitor, cosa rankano.</p>',
+        with: '<p><strong>Output contestualizzato:</strong></p><p>Analisi SEO pagina papernest.it/offerte-luce:</p><ol><li><strong>Content gap vs segugio.it:</strong> La pagina di segugio ha una tabella comparativa interattiva con filtri per prezzo/fornitore/tipo. La nostra ha solo testo. Suggerimento: aggiungere componente ppn-deal con filtri, migliorando engagement e tempo sulla pagina (+40% stimato).</li><li><strong>Structured data mancanti:</strong> I competitor usano FAQ Schema e Product Schema per le offerte. Implementare entrambi — potenziale CTR uplift del 15-20% grazie ai rich snippets in SERP.</li><li><strong>Internal linking debole:</strong> La pagina ha solo 2 link interni vs 8-12 dei competitor. Aggiungere link a: /offerte-gas, /cambio-fornitore, /mercato-libero, /bolletta-luce. Anchor text con keyword target.</li></ol><p><strong>Next Steps:</strong><br>1. Implementare ppn-deal filtrato (deploy WP: testo in un blocco, CSS/JS in altro)<br>2. Aggiungere schema markup (effort basso, impatto alto)<br>3. Mappatura internal link e implementazione</p><p style="color:var(--green);margin-top:12px"><strong>Differenza:</strong> Competitor specifici (segugio.it), componente interno (ppn-deal), regole deploy WordPress, dati strutturati concreti.</p>',
+        diff: '<ul><li><strong style="color:var(--green)">Competitor reali:</strong> Con CLAUDE.md, Claude sa che il competitor e segugio.it → confronto specifico</li><li><strong style="color:var(--green)">Stack tecnico:</strong> Conosce WordPress, ppn-deal, regole di deploy → suggerimenti implementabili</li><li><strong style="color:var(--green)">Conoscenza dominio:</strong> Sa cos\'e il mercato libero dell\'energia, i componenti del sito, la strategia</li><li><strong style="color:var(--green)">Output actionable:</strong> Non "aggiungi keyword" ma "implementa schema markup FAQ+Product"</li><li><strong style="color:var(--red)">Senza CLAUDE.md:</strong> Consigli da checklist generica, zero valore aggiunto</li></ul>'
+    }
+};
+
+function showExample(type, btn){
+    document.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const ex = abExamples[type];
+    document.getElementById('abPrompt').textContent = ex.prompt;
+    document.getElementById('abWithout').innerHTML = ex.without;
+    document.getElementById('abWith').innerHTML = ex.with;
+    document.getElementById('abDiff').innerHTML = ex.diff;
+}
+showExample('growth', document.querySelector('.toggle-btn'));
+</script>
+</body>
+</html>

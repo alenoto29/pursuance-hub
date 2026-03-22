@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preview High Energy Funnel</title>
+    <link rel="stylesheet" href="assets/high-funnel.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #edf4fc;
+        padding: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hef-shell" aria-label="Comparatore offerte luce">
+      <div class="hef-main">
+        <header class="hef-hero">
+          <p class="hef-badge">Comparatore luce demo</p>
+          <h1>Confronta la tua prossima offerta in 3 step</h1>
+          <p class="hef-subtitle">Compila i passaggi e ottieni 3 offerte fittizie stimate sui tuoi consumi.</p>
+        </header>
+
+        <nav class="hef-stepper" aria-label="Progressione modulo">
+          <button type="button" class="hef-step active" data-step-target="1">1. Bolletta</button>
+          <button type="button" class="hef-step" data-step-target="2" disabled>2. Consumi</button>
+          <button type="button" class="hef-step" data-step-target="3" disabled>3. Offerte</button>
+        </nav>
+
+        <section class="hef-card active" data-step="1">
+          <h2>Dati bolletta</h2>
+          <form id="hef-form-1" novalidate>
+            <div class="hef-grid hef-grid-2">
+              <label>
+                Nome e cognome
+                <input type="text" name="fullName" required placeholder="Es. Mario Rossi" />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" required placeholder="nome@email.it" />
+              </label>
+              <label>
+                Spesa media mensile (EUR)
+                <input type="number" name="monthlyBill" min="20" max="500" step="1" required placeholder="Es. 95" />
+              </label>
+              <label>
+                Potenza contatore
+                <select name="meterPower" required>
+                  <option value="">Seleziona</option>
+                  <option value="3">3 kW</option>
+                  <option value="4.5">4.5 kW</option>
+                  <option value="6">6 kW</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="hef-city-box">
+              <p class="hef-field-label">Seleziona citta</p>
+              <div class="hef-city-grid" id="hef-city-grid">
+                <button type="button" class="hef-city" data-city="Milano">Milano</button>
+                <button type="button" class="hef-city" data-city="Roma">Roma</button>
+                <button type="button" class="hef-city" data-city="Napoli">Napoli</button>
+                <button type="button" class="hef-city" data-city="Torino">Torino</button>
+                <button type="button" class="hef-city" data-city="Bologna">Bologna</button>
+                <button type="button" class="hef-city" data-city="Bari">Bari</button>
+              </div>
+              <input type="hidden" name="city" id="hef-city-input" required />
+            </div>
+
+            <p class="hef-error" id="hef-error-1"></p>
+            <button type="submit" class="hef-btn hef-btn-primary">Avanti</button>
+          </form>
+        </section>
+
+        <section class="hef-card" data-step="2">
+          <h2>Stima consumi</h2>
+          <form id="hef-form-2" novalidate>
+            <div class="hef-grid hef-grid-2">
+              <fieldset>
+                <legend>Numero componenti famiglia</legend>
+                <label><input type="radio" name="people" value="1" required /> 1 persona</label>
+                <label><input type="radio" name="people" value="2" /> 2 persone</label>
+                <label><input type="radio" name="people" value="3" /> 3 persone</label>
+                <label><input type="radio" name="people" value="4" /> 4+ persone</label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Uso prevalente in casa</legend>
+                <label><input type="radio" name="usage" value="base" required /> Solo essenziale</label>
+                <label><input type="radio" name="usage" value="smart" /> Media tecnologia</label>
+                <label><input type="radio" name="usage" value="full" /> Uso intenso</label>
+              </fieldset>
+            </div>
+
+            <fieldset>
+              <legend>Dispositivi presenti</legend>
+              <div class="hef-grid hef-grid-3">
+                <label><input type="checkbox" name="devices" value="clima" /> Condizionatore</label>
+                <label><input type="checkbox" name="devices" value="asciugatrice" /> Asciugatrice</label>
+                <label><input type="checkbox" name="devices" value="induzione" /> Piano a induzione</label>
+                <label><input type="checkbox" name="devices" value="pompa" /> Pompa di calore</label>
+                <label><input type="checkbox" name="devices" value="pc" /> PC fisso</label>
+                <label><input type="checkbox" name="devices" value="ev" /> Auto elettrica</label>
+              </div>
+            </fieldset>
+
+            <div class="hef-estimate" id="hef-estimate">Completa le scelte e clicca Avanti.</div>
+            <p class="hef-error" id="hef-error-2"></p>
+
+            <div class="hef-actions">
+              <button type="button" class="hef-btn hef-btn-secondary" id="hef-back-1">Indietro</button>
+              <button type="submit" class="hef-btn hef-btn-primary">Avanti</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="hef-card" data-step="3">
+          <h2>Le tue 3 offerte luce fittizie</h2>
+          <p class="hef-subtitle" id="hef-summary"></p>
+          <div class="hef-offers" id="hef-offers"></div>
+          <div class="hef-actions">
+            <button type="button" class="hef-btn hef-btn-secondary" id="hef-back-2">Indietro</button>
+            <button type="button" class="hef-btn hef-btn-primary" id="hef-restart">Ricomincia</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="hef-chat" aria-label="Chatbot assistente energia">
+        <div class="hef-chat-header">
+          <h3>Assistente Energia</h3>
+          <span class="hef-status">online</span>
+        </div>
+        <div class="hef-chat-messages" id="hef-chat-messages" role="log" aria-live="polite"></div>
+        <form id="hef-chat-form" class="hef-chat-input">
+          <input type="text" id="hef-chat-input" placeholder="Scrivi una domanda" required />
+          <button type="submit">Invia</button>
+        </form>
+      </aside>
+    </section>
+
+    <script>
+      window.HighEnergyFunnelConfig = {
+        chatEndpoint: "",
+        restNonce: "",
+        chatEnabled: false,
+      };
+    </script>
+    <script src="assets/high-funnel.js"></script>
+  </body>
+</html>

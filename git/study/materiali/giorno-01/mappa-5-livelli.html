@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giorno 1 — I 5 Livelli dell'AI Coding</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0f; --surface: #12121a; --surface-2: #1a1a26; --border: #2a2a3a;
+            --text: #e4e4ef; --text-dim: #8888a0;
+            --accent: #6366f1; --accent-soft: rgba(99,102,241,0.12);
+            --green: #22c55e; --green-soft: rgba(34,197,94,0.12);
+            --amber: #f59e0b; --amber-soft: rgba(245,158,11,0.12);
+            --red: #ef4444; --red-soft: rgba(239,68,68,0.12);
+            --cyan: #06b6d4; --cyan-soft: rgba(6,182,212,0.12);
+            --purple: #a855f7; --purple-soft: rgba(168,85,247,0.12);
+        }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+
+        /* NAV */
+        .topbar { position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(10,10,15,0.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:12px 24px; display:flex; align-items:center; justify-content:space-between; }
+        .topbar-left { display:flex; align-items:center; gap:12px; }
+        .topbar-badge { font-family:'JetBrains Mono',monospace; font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:3px 10px; border-radius:4px; font-weight:500; }
+        .topbar-title { font-size:0.9rem; font-weight:600; }
+        .topbar-tabs { display:flex; gap:4px; }
+        .topbar-tab { padding:6px 14px; border-radius:6px; font-size:0.8rem; font-weight:500; cursor:pointer; transition:all 0.2s; color:var(--text-dim); border:none; background:none; }
+        .topbar-tab:hover { color:var(--text); background:var(--surface); }
+        .topbar-tab.active { color:var(--accent); background:var(--accent-soft); }
+
+        /* SECTIONS */
+        .section { display:none; padding:80px 24px 60px; max-width:960px; margin:0 auto; }
+        .section.active { display:block; }
+
+        /* HEADER */
+        .section-header { margin-bottom:3rem; }
+        .section-header h1 { font-size:2.2rem; font-weight:800; letter-spacing:-0.03em; margin-bottom:0.5rem; }
+        .section-header h1 span { color:var(--accent); }
+        .section-header p { color:var(--text-dim); font-size:1rem; max-width:600px; }
+
+        /* CONCEPT CARDS */
+        .concepts-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:16px; margin-bottom:3rem; }
+        .concept-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; transition:border-color 0.2s; }
+        .concept-card:hover { border-color:var(--accent); }
+        .concept-card h3 { font-size:1rem; font-weight:600; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+        .concept-card h3 .icon { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; }
+        .concept-card p { font-size:0.85rem; color:var(--text-dim); }
+        .concept-card .analogy { margin-top:12px; padding:10px 12px; background:var(--accent-soft); border-radius:8px; font-size:0.82rem; color:var(--accent); }
+        .concept-card .analogy strong { font-weight:600; }
+
+        /* LEVEL MAP */
+        .level-map { display:flex; flex-direction:column; gap:0; margin-bottom:3rem; }
+        .level-card { display:grid; grid-template-columns:60px 1fr 200px; gap:0; border:1px solid var(--border); background:var(--surface); padding:24px; cursor:pointer; transition:all 0.3s; position:relative; }
+        .level-card:first-child { border-radius:12px 12px 0 0; }
+        .level-card:last-child { border-radius:0 0 12px 12px; }
+        .level-card:not(:last-child) { border-bottom:none; }
+        .level-card:hover { background:var(--surface-2); }
+        .level-card.expanded { background:var(--surface-2); }
+        .level-card.highlighted { border-color:var(--accent); z-index:1; box-shadow:0 0 0 1px var(--accent); }
+
+        .level-num { font-family:'JetBrains Mono',monospace; font-size:2rem; font-weight:700; display:flex; align-items:center; }
+        .level-main { padding:0 20px; }
+        .level-name { font-size:1.1rem; font-weight:700; margin-bottom:4px; }
+        .level-role { font-size:0.85rem; color:var(--text-dim); }
+        .level-meta { display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:4px; }
+        .level-tag { font-size:0.7rem; padding:3px 10px; border-radius:4px; font-weight:500; }
+
+        .level-details { display:none; grid-column:1/-1; margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
+        .level-card.expanded .level-details { display:block; }
+        .level-details p { font-size:0.88rem; color:var(--text-dim); margin-bottom:8px; }
+        .level-details .key-point { padding:10px 14px; border-radius:8px; font-size:0.85rem; margin-top:8px; }
+
+        .trap-banner { background:var(--red-soft); border:1px solid rgba(239,68,68,0.3); border-radius:12px; padding:20px 24px; margin:2rem 0; }
+        .trap-banner h3 { color:var(--red); font-size:1rem; margin-bottom:8px; }
+        .trap-banner p { font-size:0.88rem; color:var(--text-dim); }
+        .trap-banner .stat { font-family:'JetBrains Mono',monospace; color:var(--red); font-weight:700; font-size:1.1rem; }
+
+        .success-banner { background:var(--green-soft); border:1px solid rgba(34,197,94,0.3); border-radius:12px; padding:20px 24px; margin:2rem 0; }
+        .success-banner h3 { color:var(--green); font-size:1rem; margin-bottom:8px; }
+        .success-banner p { font-size:0.88rem; color:var(--text-dim); }
+
+        /* QUIZ */
+        .quiz-container { max-width:700px; margin:0 auto; }
+        .quiz-progress { display:flex; gap:4px; margin-bottom:2rem; }
+        .quiz-dot { flex:1; height:4px; border-radius:2px; background:var(--surface-2); transition:background 0.3s; }
+        .quiz-dot.done { background:var(--accent); }
+        .quiz-dot.current { background:var(--amber); }
+
+        .quiz-question { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:28px; margin-bottom:16px; }
+        .quiz-question h3 { font-size:1.05rem; font-weight:600; margin-bottom:6px; }
+        .quiz-question .q-num { font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--text-dim); margin-bottom:8px; }
+        .quiz-question p { font-size:0.9rem; color:var(--text-dim); margin-bottom:16px; }
+
+        .quiz-options { display:flex; flex-direction:column; gap:8px; }
+        .quiz-option { padding:14px 16px; border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:0.88rem; transition:all 0.2s; display:flex; align-items:center; gap:12px; }
+        .quiz-option:hover { border-color:var(--accent); background:var(--accent-soft); }
+        .quiz-option.selected { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+        .quiz-option .opt-level { font-family:'JetBrains Mono',monospace; font-size:0.75rem; width:24px; height:24px; border-radius:6px; display:flex; align-items:center; justify-content:center; background:var(--surface-2); flex-shrink:0; }
+
+        .quiz-nav { display:flex; justify-content:space-between; margin-top:20px; }
+        .quiz-btn { padding:10px 24px; border-radius:8px; font-size:0.88rem; font-weight:500; cursor:pointer; border:none; transition:all 0.2s; }
+        .quiz-btn-back { background:var(--surface-2); color:var(--text-dim); }
+        .quiz-btn-next { background:var(--accent); color:white; }
+        .quiz-btn:hover { opacity:0.85; }
+        .quiz-btn:disabled { opacity:0.3; cursor:not-allowed; }
+
+        /* RESULTS */
+        .result-card { text-align:center; padding:40px; background:var(--surface); border:1px solid var(--border); border-radius:16px; }
+        .result-level { font-family:'JetBrains Mono',monospace; font-size:5rem; font-weight:800; line-height:1; }
+        .result-name { font-size:1.4rem; font-weight:700; margin:8px 0 4px; }
+        .result-desc { color:var(--text-dim); font-size:0.95rem; max-width:500px; margin:0 auto 24px; }
+        .result-breakdown { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-top:24px; text-align:center; }
+        .result-breakdown .rb-item { padding:12px; background:var(--surface-2); border-radius:8px; }
+        .result-breakdown .rb-value { font-family:'JetBrains Mono',monospace; font-size:1.3rem; font-weight:700; }
+        .result-breakdown .rb-label { font-size:0.72rem; color:var(--text-dim); margin-top:2px; }
+
+        .restart-btn { margin-top:24px; padding:12px 28px; background:var(--accent); color:white; border:none; border-radius:8px; font-size:0.9rem; font-weight:500; cursor:pointer; }
+
+        @media(max-width:700px) {
+            .level-card { grid-template-columns:40px 1fr; }
+            .level-meta { display:none; }
+            .concepts-grid { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="topbar-left">
+        <span class="topbar-badge">G1</span>
+        <span class="topbar-title">Il Quadro Generale</span>
+    </div>
+    <div class="topbar-tabs">
+        <button class="topbar-tab active" onclick="showSection('concepts')">Concetti</button>
+        <button class="topbar-tab" onclick="showSection('levels')">5 Livelli</button>
+        <button class="topbar-tab" onclick="showSection('quiz')">Quiz</button>
+    </div>
+</div>
+
+<!-- SECTION 1: CONCETTI BASE -->
+<div class="section active" id="concepts">
+    <div class="section-header">
+        <h1>I concetti <span>fondamentali</span></h1>
+        <p>Prima di tutto, le basi. Tre concetti che servono per capire tutto il resto.</p>
+    </div>
+
+    <div class="concepts-grid">
+        <div class="concept-card">
+            <h3><span class="icon" style="background:var(--accent-soft);color:var(--accent);">L</span> LLM</h3>
+            <p><strong>Large Language Model</strong> — Un modello di AI addestrato su miliardi di testi. Non "pensa": predice la parola successiva piu probabile, ma lo fa cosi bene che sembra ragionare.</p>
+            <div class="analogy"><strong>Analogia:</strong> Il completamento automatico del telefono, ma dopo aver letto tutta Internet.</div>
+        </div>
+
+        <div class="concept-card">
+            <h3><span class="icon" style="background:var(--green-soft);color:var(--green);">T</span> Token</h3>
+            <p><strong>Unita base</strong> — I modelli non leggono parole, leggono token (~0.75 parole). Ogni richiesta costa token. Piu token = piu costo e piu lentezza. Claude ha un limite di ~200K token per conversazione.</p>
+            <div class="analogy"><strong>Analogia:</strong> Se il testo fosse Lego, i token sarebbero i mattoncini. Alcuni pezzi (parole lunghe) richiedono piu mattoncini.</div>
+        </div>
+
+        <div class="concept-card">
+            <h3><span class="icon" style="background:var(--cyan-soft);color:var(--cyan);">C</span> Context Window</h3>
+            <p><strong>Memoria di lavoro</strong> — Tutto cio che l'AI "sa" in un dato momento: le tue istruzioni, la conversazione, i file letti. Quando si riempie, l'AI inizia a dimenticare le cose piu vecchie.</p>
+            <div class="analogy"><strong>Analogia:</strong> Una scrivania. Piu fogli ci metti, piu e difficile trovare quello che serve. 200K token = una scrivania molto grande, ma non infinita.</div>
+        </div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:2rem;">
+        <h3 style="font-size:1rem;margin-bottom:12px;">Perche questi 3 concetti sono importanti?</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;">
+            <div style="padding:12px;background:var(--surface-2);border-radius:8px;">
+                <div style="font-weight:600;font-size:0.88rem;margin-bottom:4px;">Se sai cos'e un LLM...</div>
+                <div style="font-size:0.82rem;color:var(--text-dim);">Capisci cosa puo e NON puo fare. Non e magico, non "capisce" davvero. Ma e potentissimo se sai guidarlo.</div>
+            </div>
+            <div style="padding:12px;background:var(--surface-2);border-radius:8px;">
+                <div style="font-weight:600;font-size:0.88rem;margin-bottom:4px;">Se sai cosa sono i token...</div>
+                <div style="font-size:0.82rem;color:var(--text-dim);">Capisci perche le risposte costano, perche a volte l'AI "dimentica", e perche un prompt conciso batte uno prolisso.</div>
+            </div>
+            <div style="padding:12px;background:var(--surface-2);border-radius:8px;">
+                <div style="font-weight:600;font-size:0.88rem;margin-bottom:4px;">Se sai cos'e il contesto...</div>
+                <div style="font-size:0.82rem;color:var(--text-dim);">Capisci perche CLAUDE.md e il file piu importante, perche /compact esiste, e perche il Context Engineering e la skill #1.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 2: 5 LIVELLI -->
+<div class="section" id="levels">
+    <div class="section-header">
+        <h1>I 5 livelli dell'<span>AI Coding</span></h1>
+        <p>Framework di Dan Shapiro (CEO Glowforge), reso popolare da Nate B Jones. Clicca su ogni livello per i dettagli.</p>
+    </div>
+
+    <div class="level-map">
+        <div class="level-card" onclick="toggleLevel(this)" style="--lc:var(--text-dim);">
+            <div class="level-num" style="color:var(--text-dim);">0</div>
+            <div class="level-main">
+                <div class="level-name">Spicy Autocomplete</div>
+                <div class="level-role">Scrivi tutto tu. L'AI completa qualche riga.</div>
+            </div>
+            <div class="level-meta">
+                <span class="level-tag" style="background:var(--surface-2);color:var(--text-dim);">Tab completion</span>
+            </div>
+            <div class="level-details">
+                <p>L'AI e un assistente minimo: suggerisce nomi di variabili, completa una riga. Tu scrivi il 100% del codice significativo. GitHub Copilot in modalita base.</p>
+                <div class="key-point" style="background:var(--surface);"><strong>Bottleneck:</strong> La velocita umana di digitazione e ragionamento.</div>
+            </div>
+        </div>
+
+        <div class="level-card" onclick="toggleLevel(this)">
+            <div class="level-num" style="color:var(--cyan);">1</div>
+            <div class="level-main">
+                <div class="level-name">The Coding Intern</div>
+                <div class="level-role">Deleghi task singoli e specifici.</div>
+            </div>
+            <div class="level-meta">
+                <span class="level-tag" style="background:var(--cyan-soft);color:var(--cyan);">Task singoli</span>
+            </div>
+            <div class="level-details">
+                <p>"Scrivi un test per questa funzione." "Genera il boilerplate." L'AI fa task isolati, ben definiti. Tu prendi tutte le decisioni architetturali.</p>
+                <div class="key-point" style="background:var(--cyan-soft);color:var(--cyan);"><strong>Bottleneck:</strong> Scope limitato — solo task piccoli e indipendenti.</div>
+            </div>
+        </div>
+
+        <div class="level-card highlighted" onclick="toggleLevel(this)">
+            <div class="level-num" style="color:var(--amber);">2</div>
+            <div class="level-main">
+                <div class="level-name">The Junior Developer</div>
+                <div class="level-role">Pair-programming. Dici COSA, non COME.</div>
+            </div>
+            <div class="level-meta">
+                <span class="level-tag" style="background:var(--red-soft);color:var(--red);">90% si fermano qui</span>
+            </div>
+            <div class="level-details">
+                <p>Sei in flow con l'AI. Cambi multi-file, navighi il codebase, scrivi specifiche. Senti di essere produttivo. Ma ecco il problema...</p>
+                <div class="key-point" style="background:var(--red-soft);color:var(--red);"><strong>LA TRAPPOLA:</strong> Il 90% crede di essere al massimo. Lo studio METR ha dimostrato che l'AI rallenta il lavoro del 19%, ma gli utenti PENSANO di essere il 20% piu veloci.</div>
+            </div>
+        </div>
+
+        <div class="level-card" onclick="toggleLevel(this)">
+            <div class="level-num" style="color:var(--green);">3</div>
+            <div class="level-main">
+                <div class="level-name">Developer as Manager</div>
+                <div class="level-role">Tu = manager. AI = developer. Vivi di diff e review.</div>
+            </div>
+            <div class="level-meta">
+                <span class="level-tag" style="background:var(--green-soft);color:var(--green);">Human-in-the-Loop</span>
+            </div>
+            <div class="level-details">
+                <p>Il cambio di identita: non sei piu un "coder", sei un manager. L'AI genera, tu revisioni. Passi le giornate a leggere diff, esaminare PR, verificare feature.</p>
+                <div class="key-point" style="background:var(--green-soft);color:var(--green);"><strong>Bottleneck:</strong> Richiede un cambio psicologico profondo. Molti trovano frustrante "non scrivere piu codice".</div>
+            </div>
+        </div>
+
+        <div class="level-card" onclick="toggleLevel(this)">
+            <div class="level-num" style="color:var(--accent);">4</div>
+            <div class="level-main">
+                <div class="level-name">Developer as Product Manager</div>
+                <div class="level-role">Scrivi spec. Pianifichi. Lasci andare. Valuti.</div>
+            </div>
+            <div class="level-meta">
+                <span class="level-tag" style="background:var(--accent-soft);color:var(--accent);">Obiettivo del corso</span>
+            </div>
+            <div class="level-details">
+                <p>Scrivi una spec in Markdown. Discuti il piano con l'AI. Crei skill riutilizzabili. Poi lasci l'AI lavorare per ore. Torni e valuti l'output.</p>
+                <p><strong>Caso reale:</strong> StrongDM — 3 persone hanno generato 16.000+ righe Rust, 9.500 Go, 6.700 TypeScript da 3 file Markdown di specifiche.</p>
+                <div class="key-point" style="background:var(--accent-soft);color:var(--accent);"><strong>Bottleneck:</strong> La qualita delle spec. Chi scrive spec chiare moltiplica l'output. Chi scrive spec vaghe moltiplica i problemi.</div>
+            </div>
+        </div>
+
+        <div class="level-card" onclick="toggleLevel(this)">
+            <div class="level-num" style="color:var(--purple);">5</div>
+            <div class="level-main">
+                <div class="level-name">The Dark Factory</div>
+                <div class="level-role">Spec in &rarr; Software out. Zero review umana.</div>
+            </div>
+            <div class="level-meta">
+                <span class="level-tag" style="background:var(--purple-soft);color:var(--purple);">Futuro</span>
+            </div>
+            <div class="level-details">
+                <p>"Un posto dove gli umani non sono ne necessari ne benvenuti" (Shapiro, citando la fabbrica robot Fanuc). L'AI genera i propri test, valida il proprio codice, deploya autonomamente.</p>
+                <div class="key-point" style="background:var(--purple-soft);color:var(--purple);"><strong>Stato attuale:</strong> Solo un team di &lt;5 persone con 20+ anni di esperienza ci e arrivato. Non e l'obiettivo di questo corso.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="trap-banner">
+        <h3>La Trappola del Livello 2</h3>
+        <p>Lo studio METR (2025, trial randomizzato con 16 sviluppatori esperti) ha rivelato un paradosso:</p>
+        <p style="margin-top:8px;">L'AI ha <span class="stat">rallentato il lavoro del 19%</span>, ma i partecipanti stimavano di essere il <span class="stat">20% piu veloci</span>.</p>
+        <p style="margin-top:8px;">Questo e l'effetto <strong>J-Curve</strong>: le tecnologie trasformative richiedono ristrutturazione dei processi prima di dare benefici. Sovrapporre l'AI al workflow esistente non basta.</p>
+    </div>
+
+    <div class="success-banner">
+        <h3>Perche il Livello 4 funziona</h3>
+        <p>Il bottleneck si sposta dall'implementazione alla specifica. Non devi scrivere codice piu veloce — devi scrivere specifiche piu chiare.</p>
+        <p style="margin-top:8px;">McKinsey: gap di <strong>15 punti percentuali</strong> tra chi adotta l'AI in superficie (14% guadagno) e chi ristruttura il workflow (25%+).</p>
+    </div>
+</div>
+
+<!-- SECTION 3: QUIZ -->
+<div class="section" id="quiz">
+    <div class="section-header">
+        <h1>A che livello <span>sei oggi?</span></h1>
+        <p>10 domande pratiche. Rispondi onestamente — il livello percepito e quello reale sono spesso diversi.</p>
+    </div>
+
+    <div class="quiz-container">
+        <div class="quiz-progress" id="quizProgress"></div>
+        <div id="quizContent"></div>
+    </div>
+</div>
+
+<script>
+// --- SECTION SWITCHING ---
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.topbar-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// --- LEVEL TOGGLE ---
+function toggleLevel(el) {
+    el.classList.toggle('expanded');
+}
+
+// --- QUIZ ---
+const questions = [
+    {
+        q: "Quando usi Claude Code per un task, come lo guidi tipicamente?",
+        opts: [
+            { text: "Gli dico esattamente cosa scrivere, riga per riga", level: 1 },
+            { text: "Gli descrivo il task e lo lascio fare, ma intervengo spesso per correggere", level: 2 },
+            { text: "Gli do un obiettivo alto livello, lui pianifica, io valuto il risultato", level: 3 },
+            { text: "Scrivo una spec dettagliata con criteri di successo, poi non intervengo finche non ha finito", level: 4 }
+        ]
+    },
+    {
+        q: "Quanto spesso riscrivi o modifichi manualmente l'output di Claude?",
+        opts: [
+            { text: "Quasi sempre — correggo molto", level: 1 },
+            { text: "Spesso — faccio aggiustamenti significativi", level: 2 },
+            { text: "A volte — solo quando qualcosa non va", level: 3 },
+            { text: "Raramente — se l'output non va, miglioro la spec e rilancio", level: 4 }
+        ]
+    },
+    {
+        q: "Sai cos'e un CLAUDE.md e lo usi attivamente?",
+        opts: [
+            { text: "Non so cosa sia", level: 0 },
+            { text: "So cos'e ma non ne ho uno", level: 1 },
+            { text: "Ne ho uno base con alcune istruzioni", level: 2 },
+            { text: "Ho CLAUDE.md strutturati per ogni progetto, li ottimizzo regolarmente", level: 4 }
+        ]
+    },
+    {
+        q: "Hai mai creato una Skill o Custom Command in Claude Code?",
+        opts: [
+            { text: "Non so cosa siano", level: 0 },
+            { text: "So cosa sono ma non ne ho create", level: 1 },
+            { text: "Ne ho creata qualcuna di base", level: 3 },
+            { text: "Ho un portfolio di skill riutilizzabili che uso quotidianamente", level: 4 }
+        ]
+    },
+    {
+        q: "Come gestisci un progetto complesso con Claude Code?",
+        opts: [
+            { text: "Un messaggio alla volta, passo dopo passo", level: 1 },
+            { text: "Conversazione lunga dove guido ogni fase", level: 2 },
+            { text: "Uso /plan per far pianificare a Claude, poi approvo", level: 3 },
+            { text: "Scrivo spec + creo skill + lancio agenti, poi valuto il deliverable finale", level: 4 }
+        ]
+    },
+    {
+        q: "Sai cos'e MCP (Model Context Protocol)?",
+        opts: [
+            { text: "Mai sentito", level: 0 },
+            { text: "Ne ho sentito parlare ma non so come funziona", level: 1 },
+            { text: "So cos'e e ho provato qualche MCP server", level: 3 },
+            { text: "Ho MCP server configurati e li uso regolarmente nei miei workflow", level: 4 }
+        ]
+    },
+    {
+        q: "Quando Claude produce un output che non ti soddisfa, cosa fai?",
+        opts: [
+            { text: "Lo riscrivo manualmente", level: 1 },
+            { text: "Gli chiedo di correggerlo dandogli indicazioni specifiche", level: 2 },
+            { text: "Gli chiedo di auto-valutarsi e migliorare (reflection)", level: 3 },
+            { text: "Analizzo perche la spec non era chiara e la miglioro per il prossimo ciclo", level: 4 }
+        ]
+    },
+    {
+        q: "Hai mai usato subagenti o Agent Teams in Claude Code?",
+        opts: [
+            { text: "Non so cosa siano", level: 0 },
+            { text: "Ne ho sentito parlare", level: 1 },
+            { text: "Ho provato a lanciare qualche agente", level: 3 },
+            { text: "Uso regolarmente subagenti in parallelo per task complessi", level: 4 }
+        ]
+    },
+    {
+        q: "Come definiresti il tuo ruolo quando lavori con l'AI?",
+        opts: [
+            { text: "Sono io che scrivo, l'AI assiste", level: 1 },
+            { text: "Siamo colleghi — lavoriamo insieme passo passo", level: 2 },
+            { text: "Sono il manager — l'AI esegue, io supervisiono", level: 3 },
+            { text: "Sono il PM — definisco cosa costruire, l'AI costruisce, io valuto il prodotto", level: 4 }
+        ]
+    },
+    {
+        q: "Se dovessi far usare Claude Code a un nuovo collega domani, saresti in grado di preparare un ambiente completo (CLAUDE.md + skill + MCP)?",
+        opts: [
+            { text: "Non saprei da dove iniziare", level: 0 },
+            { text: "Potrei dargli qualche consiglio base", level: 1 },
+            { text: "Potrei preparare un CLAUDE.md e mostrargli i comandi", level: 2 },
+            { text: "Si — ho gia un setup replicabile con CLAUDE.md, skill e MCP configurati", level: 4 }
+        ]
+    }
+];
+
+let currentQ = 0;
+let answers = [];
+
+function renderQuiz() {
+    // Progress dots
+    let progressHTML = '';
+    for (let i = 0; i < questions.length; i++) {
+        let cls = '';
+        if (i < currentQ) cls = 'done';
+        else if (i === currentQ) cls = 'current';
+        progressHTML += `<div class="quiz-dot ${cls}"></div>`;
+    }
+    document.getElementById('quizProgress').innerHTML = progressHTML;
+
+    if (currentQ >= questions.length) {
+        showResults();
+        return;
+    }
+
+    const q = questions[currentQ];
+    let optsHTML = q.opts.map((opt, i) => {
+        const selected = answers[currentQ] === i ? 'selected' : '';
+        return `<div class="quiz-option ${selected}" onclick="selectOption(${i})">
+            <span class="opt-level">L${opt.level}</span>
+            ${opt.text}
+        </div>`;
+    }).join('');
+
+    document.getElementById('quizContent').innerHTML = `
+        <div class="quiz-question">
+            <div class="q-num">Domanda ${currentQ + 1} di ${questions.length}</div>
+            <h3>${q.q}</h3>
+            <div class="quiz-options">${optsHTML}</div>
+        </div>
+        <div class="quiz-nav">
+            <button class="quiz-btn quiz-btn-back" onclick="prevQ()" ${currentQ === 0 ? 'disabled' : ''}>Indietro</button>
+            <button class="quiz-btn quiz-btn-next" onclick="nextQ()" ${answers[currentQ] === undefined ? 'disabled' : ''}>
+                ${currentQ === questions.length - 1 ? 'Vedi risultato' : 'Avanti'}
+            </button>
+        </div>
+    `;
+}
+
+function selectOption(i) {
+    answers[currentQ] = i;
+    renderQuiz();
+}
+
+function nextQ() {
+    if (answers[currentQ] !== undefined) { currentQ++; renderQuiz(); }
+}
+
+function prevQ() {
+    if (currentQ > 0) { currentQ--; renderQuiz(); }
+}
+
+function showResults() {
+    const levels = answers.map((a, i) => questions[i].opts[a].level);
+    const avg = levels.reduce((s, l) => s + l, 0) / levels.length;
+    const rounded = Math.round(avg * 10) / 10;
+    const mainLevel = Math.round(avg);
+
+    const levelNames = ['Spicy Autocomplete', 'Coding Intern', 'Junior Developer', 'Developer as Manager', 'Developer as PM', 'Dark Factory'];
+    const levelColors = ['var(--text-dim)', 'var(--cyan)', 'var(--amber)', 'var(--green)', 'var(--accent)', 'var(--purple)'];
+
+    const countByLevel = [0, 0, 0, 0, 0];
+    levels.forEach(l => { if (l <= 4) countByLevel[l]++; });
+
+    let progressHTML = '';
+    for (let i = 0; i < questions.length; i++) {
+        progressHTML += `<div class="quiz-dot done"></div>`;
+    }
+    document.getElementById('quizProgress').innerHTML = progressHTML;
+
+    document.getElementById('quizContent').innerHTML = `
+        <div class="result-card">
+            <div class="result-level" style="color:${levelColors[mainLevel]}">${rounded}</div>
+            <div class="result-name">${levelNames[mainLevel]}</div>
+            <div class="result-desc">
+                ${mainLevel <= 2
+                    ? 'Sei nella zona dove il 90% si ferma. Questo corso ti portera al Level 4 in 2 settimane.'
+                    : mainLevel === 3
+                    ? 'Sei gia in transizione. Hai il mindset giusto, ti manca la sistematizzazione del Level 4.'
+                    : 'Sei gia a un livello avanzato. Questo corso ti aiutera a consolidare e sistematizzare.'}
+            </div>
+            <div class="result-breakdown">
+                <div class="rb-item"><div class="rb-value" style="color:var(--text-dim)">${countByLevel[0]+countByLevel[1]}</div><div class="rb-label">Risposte L0-L1</div></div>
+                <div class="rb-item"><div class="rb-value" style="color:var(--amber)">${countByLevel[2]}</div><div class="rb-label">Risposte L2</div></div>
+                <div class="rb-item"><div class="rb-value" style="color:var(--green)">${countByLevel[3]}</div><div class="rb-label">Risposte L3</div></div>
+                <div class="rb-item"><div class="rb-value" style="color:var(--accent)">${countByLevel[4]}</div><div class="rb-label">Risposte L4</div></div>
+            </div>
+            <button class="restart-btn" onclick="restartQuiz()">Rifai il quiz</button>
+        </div>
+    `;
+}
+
+function restartQuiz() {
+    currentQ = 0;
+    answers = [];
+    renderQuiz();
+}
+
+// Init quiz on section load
+renderQuiz();
+</script>
+
+</body>
+</html>

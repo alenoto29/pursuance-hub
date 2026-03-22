@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10 — Progetto Finale: Full Level 4 Scorecard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a2e;--border:#2a2a3e;--accent:#6366f1;--accent2:#818cf8;--accent-glow:rgba(99,102,241,.15);--text:#e2e8f0;--text2:#94a3b8;--green:#22c55e;--yellow:#eab308;--red:#ef4444;--orange:#f97316}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.top-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+.top-bar .day{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);background:var(--accent-glow);padding:4px 10px;border-radius:6px;border:1px solid var(--accent)}
+.top-bar h1{font-size:18px;font-weight:700}
+.top-bar .badge{margin-left:auto;font-size:12px;color:var(--text2);font-family:'JetBrains Mono',monospace}
+nav{display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;gap:4px}
+nav button{background:none;border:none;color:var(--text2);padding:14px 20px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;transition:.2s}
+nav button:hover{color:var(--text)}
+nav button.active{color:var(--accent);border-bottom-color:var(--accent)}
+.container{max-width:900px;margin:0 auto;padding:32px 24px}
+.tab{display:none}
+.tab.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}
+.card h2{font-size:20px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.card h3{font-size:16px;font-weight:600;margin:16px 0 10px;color:var(--accent2)}
+.card p,.card li{font-size:14px;line-height:1.7;color:var(--text2)}
+.card ul{padding-left:20px}
+.card li{margin-bottom:6px}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surface2);padding:2px 6px;border-radius:4px;color:var(--accent2)}
+.phase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.phase-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.phase-card .num{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--accent)}
+.phase-card .label{font-size:13px;font-weight:600;margin:6px 0 4px}
+.phase-card .time{font-size:12px;color:var(--text2);font-family:'JetBrains Mono',monospace}
+.timeline{display:flex;align-items:center;margin:20px 0;position:relative}
+.timeline::before{content:'';position:absolute;top:50%;left:0;right:0;height:3px;background:var(--border);z-index:0}
+.tl-item{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl-label{font-size:11px;margin-top:8px;color:var(--text2);text-align:center;font-weight:500}
+.tl-time{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-top:2px}
+/* Scorecard */
+.person-section{margin-bottom:28px}
+.person-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.avatar{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
+.avatar.m{background:linear-gradient(135deg,#6366f1,#818cf8)}
+.avatar.a{background:linear-gradient(135deg,#22c55e,#4ade80)}
+.person-header .name{font-size:16px;font-weight:700}
+.person-header .role{font-size:12px;color:var(--text2)}
+.check-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;margin-bottom:6px;background:var(--surface2);border:1px solid transparent;transition:.2s}
+.check-row:hover{border-color:var(--border)}
+.check-row input[type=checkbox]{appearance:none;width:20px;height:20px;border:2px solid var(--border);border-radius:5px;cursor:pointer;flex-shrink:0;position:relative;transition:.2s}
+.check-row input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.check-row input[type=checkbox]:checked::after{content:'\2713';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:13px;font-weight:700}
+.check-row label{font-size:13px;cursor:pointer;flex:1;color:var(--text2);transition:.2s}
+.check-row input:checked+label{color:var(--text)}
+.result-bar{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.score-display{text-align:center;margin-bottom:16px}
+.score-num{font-family:'JetBrains Mono',monospace;font-size:56px;font-weight:800}
+.score-max{font-size:18px;color:var(--text2);font-family:'JetBrains Mono',monospace}
+.level-badge{display:inline-block;padding:6px 16px;border-radius:20px;font-weight:700;font-size:14px;margin-top:8px}
+.progress-track{height:10px;background:var(--surface2);border-radius:5px;overflow:hidden;margin:16px 0}
+.progress-fill{height:100%;border-radius:5px;transition:width .5s,background .5s}
+.bands{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);font-family:'JetBrains Mono',monospace}
+.btn{background:var(--accent);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+/* Roadmap */
+.roadmap-row{display:grid;grid-template-columns:80px 1fr;gap:16px;margin-bottom:16px;position:relative}
+.roadmap-row::before{content:'';position:absolute;left:39px;top:32px;bottom:-16px;width:2px;background:var(--border)}
+.roadmap-row:last-child::before{display:none}
+.rm-time{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--accent);padding-top:4px;text-align:center}
+.rm-content{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px}
+.rm-content h4{font-size:14px;font-weight:600;margin-bottom:6px}
+.rm-content p{font-size:13px;color:var(--text2);line-height:1.6}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tip-box{background:var(--accent-glow);border:1px solid rgba(99,102,241,.3);border-radius:10px;padding:16px;margin-top:12px}
+.tip-box h4{font-size:13px;color:var(--accent2);margin-bottom:6px}
+.tip-box p,.tip-box li{font-size:13px;color:var(--text2);line-height:1.6}
+@media(max-width:700px){.phase-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.top-bar h1{font-size:15px}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="day">DAY 10</span>
+  <h1>Progetto Finale: Full Level 4 &mdash; Scorecard</h1>
+  <span class="badge">Papernest BCN</span>
+</div>
+
+<nav id="nav">
+  <button class="active" onclick="showTab('progetto')">Progetto</button>
+  <button onclick="showTab('scorecard')">Scorecard</button>
+  <button onclick="showTab('dopo')">Dopo il Corso</button>
+</nav>
+
+<!-- TAB 1: PROGETTO -->
+<div class="container">
+<div class="tab active" id="tab-progetto">
+
+<div class="card">
+  <h2>Cosa significa Level 4</h2>
+  <p>Il Level 4 e il livello operativo target del corso. Non significa "saper usare Claude" &mdash; significa <strong>saper orchestrare Claude come un team member autonomo</strong>. Il workflow e:</p>
+  <div style="margin:16px 0;padding:14px;background:var(--surface2);border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:13px;text-align:center;color:var(--accent2)">
+    SPEC chiara &rarr; Esecuzione autonoma &rarr; Valutazione critica &rarr; Iterazione
+  </div>
+  <p>A Level 4, <strong>non tocchi l'output durante la generazione</strong>. Dai una spec, lasci fare, poi valuti. Se non va, scrivi feedback strutturato e rilanci. Non "aggiusti a mano" &mdash; migliori il processo.</p>
+</div>
+
+<div class="card">
+  <h2>Le 4 Fasi della Sessione (30 min)</h2>
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="num">01</div>
+      <div class="label">SPEC</div>
+      <div class="time">5 min</div>
+    </div>
+    <div class="phase-card">
+      <div class="num">02</div>
+      <div class="label">EXECUTION</div>
+      <div class="time">10 min</div>
+    </div>
+    <div class="phase-card">
+      <div class="num">03</div>
+      <div class="label">CROSS-EVAL</div>
+      <div class="time">10 min</div>
+    </div>
+    <div class="phase-card">
+      <div class="num">04</div>
+      <div class="label">DEBRIEF</div>
+      <div class="time">5 min</div>
+    </div>
+  </div>
+
+  <h3>Fase 1 &mdash; SPEC (5 min)</h3>
+  <p>Ognuno scrive una spec completa per un task reale. La spec deve contenere: contesto, obiettivo, vincoli, output atteso, criteri di accettazione. Nessuna interazione con Claude durante la scrittura.</p>
+
+  <h3>Fase 2 &mdash; EXECUTION (10 min)</h3>
+  <p>Lanciate la spec su Claude Code. <strong>Non toccate nulla</strong> durante l'esecuzione. Se Claude chiede chiarimenti, rispondete solo se la spec era ambigua (e segnatevelo come errore di spec).</p>
+
+  <h3>Fase 3 &mdash; CROSS-EVALUATION (10 min)</h3>
+  <p>Scambiatevi gli output. Matteo valuta il lavoro di Alessandro e viceversa. Usate la rubrica di valutazione del file esercizio. Siate onesti e specifici.</p>
+
+  <h3>Fase 4 &mdash; DEBRIEF (5 min)</h3>
+  <p>Discutete: cosa ha funzionato, cosa no, cosa cambiereste nella spec. Documentate le lesson learned.</p>
+</div>
+
+<div class="card">
+  <h2>Timeline Visuale</h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-label">Inizio</div><div class="tl-time">0:00</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-label">Spec pronta</div><div class="tl-time">0:05</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-label">Output generato</div><div class="tl-time">0:15</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-label">Eval completa</div><div class="tl-time">0:25</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-label">Fine</div><div class="tl-time">0:30</div></div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="tip-box">
+    <h4>Tips per una Spec efficace</h4>
+    <ul>
+      <li>Inizia dal risultato finale, non dal processo</li>
+      <li>Includi sempre criteri di accettazione misurabili</li>
+      <li>Specifica vincoli tecnici (stack, file path, stile)</li>
+      <li>Aggiungi esempi concreti se possibile</li>
+      <li>Scrivi come se delegassi a un junior bravo</li>
+    </ul>
+  </div>
+  <div class="tip-box">
+    <h4>Tips per una Evaluation efficace</h4>
+    <ul>
+      <li>Valuta output vs spec, non vs aspettative personali</li>
+      <li>Separa errori di spec da errori di esecuzione</li>
+      <li>Sii specifico: "riga 42 manca X" non "non va bene"</li>
+      <li>Suggerisci il fix come feedback strutturato</li>
+      <li>Chiediti: "potrei rilanciar con questo feedback?"</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<!-- TAB 2: SCORECARD -->
+<div class="tab" id="tab-scorecard">
+
+<div class="card">
+  <h2>Scorecard di Fine Corso</h2>
+  <p>Spuntate ogni competenza che sentite di aver acquisito. Siate onesti: il valore sta nella precisione della valutazione, non nel punteggio alto.</p>
+</div>
+
+<div class="card person-section">
+  <div class="person-header">
+    <div class="avatar m">M</div>
+    <div><div class="name">Matteo</div><div class="role">Growth / Ads</div></div>
+  </div>
+
+  <div class="check-row"><input type="checkbox" id="m1" onchange="calc()"><label for="m1">Sa spiegare: LLM, token, API, RAG, MCP, agent, context window, CLAUDE.md, skill</label></div>
+  <div class="check-row"><input type="checkbox" id="m2" onchange="calc()"><label for="m2">Sa scrivere una spec completa in &lt;5 minuti</label></div>
+  <div class="check-row"><input type="checkbox" id="m3" onchange="calc()"><label for="m3">Non tocca l'output durante la generazione</label></div>
+  <div class="check-row"><input type="checkbox" id="m4" onchange="calc()"><label for="m4">Sa valutare criticamente con criteri predefiniti</label></div>
+  <div class="check-row"><input type="checkbox" id="m5" onchange="calc()"><label for="m5">Sa iterare con feedback strutturato</label></div>
+  <div class="check-row"><input type="checkbox" id="m6" onchange="calc()"><label for="m6">Sa creare e usare skill riutilizzabili</label></div>
+  <div class="check-row"><input type="checkbox" id="m7" onchange="calc()"><label for="m7">Ha completato 1+ progetto reale Level 4</label></div>
+  <div class="check-row"><input type="checkbox" id="m8" onchange="calc()"><label for="m8">Capisce PERCHE il Level 2 e una trappola</label></div>
+</div>
+
+<div class="card person-section">
+  <div class="person-header">
+    <div class="avatar a">A</div>
+    <div><div class="name">Alessandro</div><div class="role">SEO</div></div>
+  </div>
+
+  <div class="check-row"><input type="checkbox" id="a1" onchange="calc()"><label for="a1">CLAUDE.md ottimizzato e snello</label></div>
+  <div class="check-row"><input type="checkbox" id="a2" onchange="calc()"><label for="a2">Portfolio skill coerente</label></div>
+  <div class="check-row"><input type="checkbox" id="a3" onchange="calc()"><label for="a3">Sa orchestrare multi-agent con subagenti</label></div>
+  <div class="check-row"><input type="checkbox" id="a4" onchange="calc()"><label for="a4">Spec che girano in autonomia</label></div>
+  <div class="check-row"><input type="checkbox" id="a5" onchange="calc()"><label for="a5">Esplorato 1+ pattern avanzato</label></div>
+  <div class="check-row"><input type="checkbox" id="a6" onchange="calc()"><label for="a6">Sa configurare ambiente per nuovo membro</label></div>
+</div>
+
+<div class="result-bar" id="result-bar">
+  <div class="score-display">
+    <div class="score-num" id="score-num">0</div>
+    <div class="score-max">/ 80</div>
+    <div class="level-badge" id="level-badge" style="background:var(--red);color:#fff">Level 2</div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill" style="width:0%;background:var(--red)"></div>
+  </div>
+  <div class="bands">
+    <span>0-40 L2</span><span>41-55 L3</span><span>56-70 L4</span><span>71-80 L4+</span>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="btn" onclick="exportScorecard()">Esporta Scorecard</button>
+  <button class="btn" style="background:var(--surface2);border:1px solid var(--border)" onclick="resetAll()">Reset</button>
+</div>
+
+</div>
+
+<!-- TAB 3: DOPO IL CORSO -->
+<div class="tab" id="tab-dopo">
+
+<div class="card">
+  <h2>Dopo il Corso: La Roadmap</h2>
+  <p>Il corso finisce, ma il percorso no. Ecco cosa fare nei prossimi 12 mesi per consolidare e superare il Level 4.</p>
+</div>
+
+<div class="card">
+  <h2>Timeline Post-Corso</h2>
+
+  <div class="roadmap-row">
+    <div class="rm-time">Mese 1-3</div>
+    <div class="rm-content">
+      <h4>Consolidamento</h4>
+      <p><strong>Matteo:</strong> Applica il workflow spec &rarr; execution &rarr; eval a ogni campagna Ads. Costruisci 3-5 skill per task ricorrenti (report, copy, audience analysis). Obiettivo: zero intervento manuale sull'output.</p>
+      <p style="margin-top:8px"><strong>Alessandro:</strong> Mantieni CLAUDE.md aggiornato. Crea una skill library per SEO (audit, content brief, internal linking). Documenta ogni pattern che funziona. Prova a onboardare un collega.</p>
+    </div>
+  </div>
+
+  <div class="roadmap-row">
+    <div class="rm-time">Mese 3-6</div>
+    <div class="rm-content">
+      <h4>Espansione</h4>
+      <p><strong>Matteo:</strong> Integra MCP server nel workflow Ads. Automatizza reporting settimanale end-to-end. Esplora multi-agent per campagne cross-channel.</p>
+      <p style="margin-top:8px"><strong>Alessandro:</strong> Costruisci pipeline SEO completamente autonome. Esplora custom MCP server per data source interne. Diventa reference point nel team per AI-assisted workflows.</p>
+    </div>
+  </div>
+
+  <div class="roadmap-row">
+    <div class="rm-time">Mese 6-12</div>
+    <div class="rm-content">
+      <h4>Mastery</h4>
+      <p><strong>Matteo:</strong> Il tuo workflow standard E il Level 4. Ogni task passa per spec &rarr; AI &rarr; eval. Inizi a formare altri. Esplori agent autonomi per monitoring e alerting.</p>
+      <p style="margin-top:8px"><strong>Alessandro:</strong> Hai un ecosistema di skill e agent che lavora per te. I nuovi colleghi ricevono il tuo ambiente pre-configurato. Contribuisci a migliorare i processi del team con AI-first thinking.</p>
+    </div>
+  </div>
+
+  <div class="roadmap-row">
+    <div class="rm-time" style="color:var(--yellow)">12+</div>
+    <div class="rm-content" style="border-color:rgba(234,179,8,.3)">
+      <h4 style="color:var(--yellow)">Level 5: Cosa Sembra</h4>
+      <p>Il Level 5 non e un singolo skill &mdash; e un mindset. A Level 5 tu:</p>
+      <ul style="margin-top:8px">
+        <li>Progetti sistemi dove l'AI e un componente architetturale, non un tool</li>
+        <li>Crei workflow che si auto-migliorano tramite feedback loops</li>
+        <li>Pensi in termini di "quali decisioni restano umane" vs "cosa puo essere delegato"</li>
+        <li>Insegni ad altri e migliori il sistema collettivo del team</li>
+        <li>Il tuo valore non e "usare bene l'AI" ma "progettare processi AI-native"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h3 style="margin-top:0">Matteo &mdash; Next Steps</h3>
+    <ul>
+      <li>Rivedi le skill create durante il corso</li>
+      <li>Identifica i 3 task Ads piu ripetitivi</li>
+      <li>Crea una spec template per ognuno</li>
+      <li>Condividi il workflow con il team Growth</li>
+      <li>Obiettivo W+2: primo report 100% AI-generated</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Alessandro &mdash; Next Steps</h3>
+    <ul>
+      <li>Audit completo del CLAUDE.md</li>
+      <li>Skill library: 5+ skill documentate</li>
+      <li>Pipeline SEO audit automatizzata</li>
+      <li>Guida onboarding per nuovi membri</li>
+      <li>Obiettivo W+2: workflow multi-agent funzionante</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tip-box" style="margin-top:8px">
+  <h4>La regola d'oro post-corso</h4>
+  <p>Ogni volta che stai per fare qualcosa a mano, fermati e chiediti: <strong>"Potrei scrivere una spec per questo?"</strong>. Se si, fallo. Ogni volta che cedi alla tentazione di editare l'output a mano, stai tornando al Level 2. Il tuo lavoro e migliorare le spec, non gli output.</p>
+</div>
+
+</div>
+
+</div><!-- /container -->
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const labels={progetto:0,scorecard:1,dopo:2};
+  document.querySelectorAll('nav button')[labels[id]].classList.add('active');
+}
+
+function calc(){
+  const mChecks=document.querySelectorAll('[id^="m"]');
+  const aChecks=document.querySelectorAll('[id^="a"]');
+  let mScore=0,aScore=0;
+  // Matteo: 8 items, each worth ~5.7 points (total ~45.7 from 80 proportional)
+  // Weight: Matteo 8 items, Alessandro 6 items = 14 total
+  // Each checkbox = 80/14 ≈ 5.71 points
+  const pointsPer=80/14;
+  mChecks.forEach(c=>{if(c.checked)mScore++});
+  aChecks.forEach(c=>{if(c.checked)aScore++});
+  const total=Math.round((mScore+aScore)*pointsPer);
+  const capped=Math.min(total,80);
+
+  document.getElementById('score-num').textContent=capped;
+  const pct=(capped/80)*100;
+  const fill=document.getElementById('progress-fill');
+  fill.style.width=pct+'%';
+
+  let color,label;
+  if(capped<=40){color='var(--red)';label='Level 2';}
+  else if(capped<=55){color='var(--orange)';label='Level 3';}
+  else if(capped<=70){color='var(--accent)';label='Level 4';}
+  else{color='var(--green)';label='Level 4+';}
+
+  fill.style.background=color;
+  const badge=document.getElementById('level-badge');
+  badge.textContent=label;
+  badge.style.background=color;
+}
+
+function resetAll(){
+  document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);
+  calc();
+}
+
+function exportScorecard(){
+  const lines=['SCORECARD FINALE — Claude Code Study Course','Day 10 — Papernest Barcelona','','== MATTEO (Growth/Ads) =='];
+  document.querySelectorAll('[id^="m"]').forEach(c=>{
+    lines.push((c.checked?'[x] ':'[ ] ')+c.nextElementSibling.textContent);
+  });
+  lines.push('','== ALESSANDRO (SEO) ==');
+  document.querySelectorAll('[id^="a"]').forEach(c=>{
+    lines.push((c.checked?'[x] ':'[ ] ')+c.nextElementSibling.textContent);
+  });
+  lines.push('','SCORE: '+document.getElementById('score-num').textContent+'/80');
+  lines.push('LEVEL: '+document.getElementById('level-badge').textContent);
+  lines.push('','Data: '+new Date().toLocaleDateString('it-IT'));
+
+  const blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='scorecard-day10-'+new Date().toISOString().slice(0,10)+'.txt';
+  a.click();
+}
+</script>
+</body>
+</html>

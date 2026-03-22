@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giorno 4 — Prompt Chaining: Pensare in Pipeline</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--surface:#12121a;--s2:#1a1a26;--border:#2a2a3a;--text:#e4e4ef;--dim:#8888a0;--accent:#6366f1;--asoft:rgba(99,102,241,.12);--green:#22c55e;--gsoft:rgba(34,197,94,.12);--amber:#f59e0b;--amsoft:rgba(245,158,11,.12);--red:#ef4444;--rsoft:rgba(239,68,68,.12);--cyan:#06b6d4;--csoft:rgba(6,182,212,.12)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:.7rem;background:var(--asoft);color:var(--accent);padding:3px 10px;border-radius:4px;font-weight:500}
+.ttl{font-size:.9rem;font-weight:600}
+.tabs{display:flex;gap:4px}
+.tab{padding:6px 14px;border-radius:6px;font-size:.8rem;font-weight:500;cursor:pointer;color:var(--dim);border:none;background:none;transition:all .2s}
+.tab:hover{color:var(--text);background:var(--surface)}
+.tab.active{color:var(--accent);background:var(--asoft)}
+.sec{display:none;padding:80px 24px 60px;max-width:960px;margin:0 auto}
+.sec.active{display:block}
+h1{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem}
+h1 span{color:var(--accent)}
+.sub{color:var(--dim);font-size:1rem;max-width:600px;margin-bottom:2.5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:16px}
+.card h3{font-size:1.05rem;font-weight:600;margin-bottom:10px}
+.card p,.card li{font-size:.88rem;color:var(--dim);margin-bottom:6px}
+.card ul{padding-left:20px}
+.hl{padding:12px 16px;border-radius:8px;font-size:.85rem;margin-top:12px}
+.code{background:#0d0d14;border:1px solid var(--border);border-radius:8px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#a5b4fc;overflow-x:auto;margin:12px 0;white-space:pre-wrap;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.5rem 0}
+.label{font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.pipeline{display:flex;flex-direction:column;gap:0;margin:1.5rem 0}
+.step{display:grid;grid-template-columns:50px 1fr;gap:0;background:var(--surface);border:1px solid var(--border);padding:20px;position:relative}
+.step:first-child{border-radius:12px 12px 0 0}
+.step:last-child{border-radius:0 0 12px 12px}
+.step:not(:last-child){border-bottom:none}
+.step-num{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;display:flex;align-items:flex-start;padding-top:2px}
+.step-body h4{font-size:.95rem;font-weight:600;margin-bottom:4px}
+.step-body p{font-size:.85rem;color:var(--dim)}
+.step-io{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.step-io span{font-size:.72rem;padding:3px 8px;border-radius:4px}
+.arrow-down{text-align:center;font-size:1.2rem;color:var(--dim);padding:4px 0;background:var(--surface);border-left:1px solid var(--border);border-right:1px solid var(--border);margin-left:0}
+.toggle-row{display:flex;gap:8px;margin-bottom:16px}
+.toggle-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--dim);font-size:.82rem;cursor:pointer}
+.toggle-btn.active{border-color:var(--accent);color:var(--accent);background:var(--asoft)}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<div class="topbar-left"><span class="badge">G4</span><span class="ttl">Prompt Chaining</span></div>
+<div class="tabs">
+<button class="tab active" onclick="show('teoria')">Teoria</button>
+<button class="tab" onclick="show('pipeline')">Pipeline</button>
+<button class="tab" onclick="show('confronto')">Confronto</button>
+</div>
+</div>
+
+<!-- TEORIA -->
+<div class="sec active" id="teoria">
+<h1>Prompt Chaining: <span>pensare in pipeline</span></h1>
+<p class="sub">Suddividere un compito complesso in step sequenziali dove l'output di ogni step diventa l'input del successivo. Il pattern piu semplice ma potente.</p>
+
+<div class="card">
+<h3>Cos'e il Prompt Chaining</h3>
+<p>Invece di chiedere tutto in un unico prompt enorme, spezzi il task in 3-5 step piu piccoli. Ogni step ha un obiettivo preciso e produce un output che alimenta lo step successivo.</p>
+<p><strong>Analogia:</strong> Cucinare una torta. Non dici "fai una torta" e basta. Dici: 1) prepara l'impasto, 2) versa nello stampo, 3) inforna a 180° per 30 min, 4) prepara la glassa, 5) decora. Ogni step e verificabile e indipendente.</p>
+</div>
+
+<div class="card">
+<h3>Perche funziona meglio di un prompt singolo</h3>
+<p>Ci sono 5 ragioni tecniche concrete:</p>
+<ul>
+<li><strong>1. Attention degradation:</strong> Piu un prompt e lungo, piu l'LLM "perde focus" sulle parti iniziali. Con step separati, ogni prompt e corto e focalizzato → qualita massima per ogni step.</li>
+<li><strong>2. Obiettivo specifico:</strong> "Identifica i 3 pattern principali" e molto piu chiaro di "analizza i dati, trova pattern, suggerisci ottimizzazioni, scrivi copy e genera report". Un compito alla volta = output migliore.</li>
+<li><strong>3. Gate check tra step:</strong> Puoi verificare l'output di ogni step prima di procedere. Se lo step 2 produce risultati sbagliati, lo rifai senza dover rifare tutto da capo.</li>
+<li><strong>4. Debug chirurgico:</strong> Se il risultato finale e sbagliato, sai esattamente QUALE step ha fallito. Con un prompt singolo, il problema potrebbe essere ovunque.</li>
+<li><strong>5. Temperature diverse:</strong> Puoi usare temperatura bassa per l'analisi dati (step 1) e piu alta per il copy creativo (step 3). Un prompt singolo usa la stessa temperatura per tutto.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Quando usare il Chaining (e quando NO)</h3>
+<div class="grid2">
+<div class="card" style="border-color:rgba(34,197,94,.3)">
+<span class="label" style="background:var(--gsoft);color:var(--green)">USA CHAINING quando</span>
+<ul>
+<li>Il task ha 3+ fasi logiche distinte</li>
+<li>Ogni fase produce un output verificabile</li>
+<li>Servono "competenze" diverse (analisi vs creativita)</li>
+<li>Vuoi controllare la qualita step by step</li>
+<li>Il task e complesso e multi-dimensionale</li>
+</ul>
+</div>
+<div class="card" style="border-color:rgba(239,68,68,.3)">
+<span class="label" style="background:var(--rsoft);color:var(--red)">NON USARE quando</span>
+<ul>
+<li>Il task e semplice e lineare</li>
+<li>Non ci sono fasi distinte</li>
+<li>L'overhead di dividere supera il beneficio</li>
+<li>Vuoi solo una risposta veloce</li>
+<li>Il task e una singola domanda/azione</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Il concetto di "Gate Check"</h3>
+<p>Un gate check e una validazione tra uno step e il successivo. Prima di procedere allo step 3, verifichi che l'output dello step 2 sia valido.</p>
+<p><strong>Esempio:</strong> Nello step 1 chiedi di estrarre keyword da un CSV. Prima di passare allo step 2 (clustering), controlli: "Le keyword sono davvero 50? Sono tutte in italiano? Hanno il volume di ricerca?" Se no, ripeti lo step 1.</p>
+<div class="hl" style="background:var(--asoft);color:var(--accent)">
+<strong>In Claude Code:</strong> Il gate check avviene naturalmente — leggi l'output di ogni messaggio e decidi se proseguire o correggere. Al Level 4, scrivi i gate check nella spec stessa: "Dopo lo step 1, verifica che ci siano almeno 30 keyword. Se meno, ripeti con criteri piu ampi."
+</div>
+</div>
+
+<div class="card">
+<h3>Riferimento: Anthropic "Building Effective Agents"</h3>
+<p>Anthropic definisce il Prompt Chaining come il primo dei 5 pattern composabili. Lo descrive come il pattern piu semplice ma fondamentale — tutti gli altri pattern (Routing, Parallelization, Orchestration) si costruiscono sopra al chaining.</p>
+<div class="hl" style="background:var(--s2)">
+<strong>Citazione:</strong> "Prompt Chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one. You can add programmatic checks on any intermediate steps to ensure that the process is still on track."
+</div>
+</div>
+</div>
+
+<!-- PIPELINE VISUALIZER -->
+<div class="sec" id="pipeline">
+<h1>Pipeline <span>Builder</span></h1>
+<p class="sub">Visualizzazione delle pipeline per SEO e Growth. Ogni step e connesso al successivo.</p>
+
+<div class="toggle-row">
+<button class="toggle-btn active" onclick="showPipeline('growth',this)">Pipeline Growth</button>
+<button class="toggle-btn" onclick="showPipeline('seo',this)">Pipeline SEO</button>
+<button class="toggle-btn" onclick="showPipeline('cross',this)">Pipeline Cross</button>
+</div>
+
+<div id="pipelineContent"></div>
+</div>
+
+<!-- CONFRONTO -->
+<div class="sec" id="confronto">
+<h1>Pipeline vs <span>Prompt Singolo</span></h1>
+<p class="sub">Lo stesso task eseguito in due modi. La differenza di qualita parla da sola.</p>
+
+<div class="toggle-row">
+<button class="toggle-btn active" onclick="showComparison('growth',this)">Growth</button>
+<button class="toggle-btn" onclick="showComparison('seo',this)">SEO</button>
+</div>
+
+<div id="comparisonContent"></div>
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const pipelines={
+    growth:{
+        title:"Growth: Analisi Campagna → Ottimizzazioni → Copy",
+        steps:[
+            {n:"1",title:"Lettura e Comprensione Dati",prompt:"Leggi il file campagne.csv e riassumi: quante campagne ci sono, budget totale, range di CPA, campagna migliore e peggiore per CPA.",input:"campagne.csv",output:"Riassunto strutturato dei dati",color:"var(--cyan)"},
+            {n:"2",title:"Identificazione Pattern",prompt:"Basandoti sul riassunto precedente, identifica i 3 pattern principali: cosa accomuna le campagne con CPA basso? E quelle con CPA alto? Ci sono correlazioni budget-performance?",input:"Riassunto dello step 1",output:"3 pattern con evidenze",color:"var(--green)"},
+            {n:"3",title:"Proposte di Ottimizzazione",prompt:"Per ciascuno dei 3 pattern identificati, proponi un'ottimizzazione concreta con: azione specifica, impatto atteso (% miglioramento CPA), effort di implementazione (basso/medio/alto), timeline.",input:"3 pattern dello step 2",output:"3 ottimizzazioni con metriche",color:"var(--amber)"},
+            {n:"4",title:"Generazione Copy",prompt:"Per l'ottimizzazione con il miglior rapporto impatto/effort, genera 3 varianti di headline Google Ads (max 30 char) e 2 description (max 90 char). Per ogni variante, indica il CTR atteso.",input:"Ottimizzazione scelta dallo step 3",output:"Copy ads pronto all'uso",color:"var(--accent)"}
+        ]
+    },
+    seo:{
+        title:"SEO: Keyword → Cluster → Outline → Draft",
+        steps:[
+            {n:"1",title:"Estrazione e Pulizia Keyword",prompt:"Leggi il file keywords.csv. Filtra solo keyword con volume >100/mese e in lingua italiana. Rimuovi duplicati. Mostra il totale e le top 20 per volume.",input:"keywords.csv",output:"Lista keyword filtrata",color:"var(--cyan)"},
+            {n:"2",title:"Clustering per Search Intent",prompt:"Raggruppa le keyword filtrate in cluster per intento di ricerca: informazionale, commerciale, transazionale. Per ogni cluster, indica la keyword principale (highest volume) e il numero di keyword.",input:"Lista keyword dallo step 1",output:"3-5 cluster con keyword principale",color:"var(--green)"},
+            {n:"3",title:"Outline Articolo",prompt:"Per il cluster commerciale con il volume piu alto, crea un outline articolo SEO: H1, 4-5 H2, 2-3 H3 per ogni H2. Per ogni sezione indica: keyword target, search intent soddisfatto, word count stimato.",input:"Cluster scelto dallo step 2",output:"Outline strutturato con keyword",color:"var(--amber)"},
+            {n:"4",title:"Draft Prima Sezione",prompt:"Scrivi il contenuto della prima sezione (H2) dell'outline. 300-400 parole. Keyword density 1-2%. Tono informativo ma autorevole. Includi un dato statistico e un esempio concreto.",input:"Outline dallo step 3",output:"Draft sezione pronta per review",color:"var(--accent)"}
+        ]
+    },
+    cross:{
+        title:"Cross: Competitive Analysis Completa",
+        steps:[
+            {n:"1",title:"Raccolta Dati Competitor",prompt:"Cerca online le landing page dei 3 competitor principali per 'offerte luce'. Per ciascuno estrai: title tag, H1, numero di offerte mostrate, CTA principale, ha tabella comparativa?",input:"Query di ricerca",output:"Scheda competitor x3",color:"var(--cyan)"},
+            {n:"2",title:"Gap Analysis",prompt:"Confronta i 3 competitor con la nostra pagina papernest.it/offerte-luce. Per ogni competitor identifica: cosa fanno meglio di noi, cosa facciamo meglio noi, opportunita mancate da entrambi.",input:"Schede competitor + nostra pagina",output:"Matrice gap analysis",color:"var(--green)"},
+            {n:"3",title:"Action Plan",prompt:"Basandoti sulla gap analysis, crea un piano d'azione con 5 miglioramenti prioritizzati: per ciascuno indica impatto (1-5), effort (1-5), e deadline suggerita. Ordina per rapporto impatto/effort.",input:"Gap analysis dallo step 2",output:"Piano d'azione prioritizzato",color:"var(--amber)"}
+        ]
+    }
+};
+
+function showPipeline(type,btn){
+    document.querySelectorAll('#pipeline .toggle-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const p=pipelines[type];
+    let html=`<div class="card"><h3>${p.title}</h3></div><div class="pipeline">`;
+    p.steps.forEach((s,i)=>{
+        html+=`<div class="step">
+            <div class="step-num" style="color:${s.color}">${s.n}</div>
+            <div class="step-body">
+                <h4>${s.title}</h4>
+                <p><strong>Prompt:</strong> "${s.prompt}"</p>
+                <div class="step-io">
+                    <span style="background:var(--s2);color:var(--dim)">Input: ${s.input}</span>
+                    <span style="background:var(--s2);color:${s.color}">Output: ${s.output}</span>
+                </div>
+            </div>
+        </div>`;
+        if(i<p.steps.length-1) html+=`<div class="arrow-down">&darr; output diventa input &darr;</div>`;
+    });
+    html+=`</div>
+    <div class="hl" style="background:var(--asoft);color:var(--accent);border-radius:12px;padding:20px;margin-top:16px">
+        <strong>Totale: ${p.steps.length} step</strong> — Ogni step e verificabile. Se lo step 2 non e soddisfacente, lo rifai senza perdere il lavoro degli altri step.
+    </div>`;
+    document.getElementById('pipelineContent').innerHTML=html;
+}
+showPipeline('growth',document.querySelector('#pipeline .toggle-btn'));
+
+const comparisons={
+    growth:{
+        single:{
+            prompt:"Analizza il file campagne.csv, trova i pattern, suggerisci ottimizzazioni e scrivi il copy per gli ads ottimizzati.",
+            output:"<p><strong>Output tipico:</strong></p><p>Ho analizzato le campagne. Ecco alcuni suggerimenti:</p><ol><li>Le campagne con budget piu alto tendono ad avere CPA migliore. Suggerisco di aumentare il budget.</li><li>Il targeting potrebbe essere migliorato. Provate audience piu specifiche.</li><li>Ecco alcune headline: 'Risparmia sulla bolletta', 'Offerte luce convenienti', 'Confronta e risparmia'</li></ol><p style='color:var(--red);margin-top:8px'><strong>Problemi:</strong> Analisi superficiale, nessun dato concreto, copy generico, nessun collegamento tra pattern e copy.</p>"
+        },
+        pipeline:{
+            output:"<p><strong>Output pipeline (4 step):</strong></p><p><strong>Step 1:</strong> 12 campagne, budget totale €47.000, CPA range €18-€67. Migliore: 'Long-tail Energy IT' (CPA €18). Peggiore: 'Brand Generic' (CPA €67).</p><p><strong>Step 2:</strong> Pattern 1: keyword long-tail hanno CPA 60% inferiore. Pattern 2: mobile ha CTR 40% piu basso. Pattern 3: campagne con >€5K budget hanno CPA instabile.</p><p><strong>Step 3:</strong> Ottimizzazione #1: shift 30% budget da generic a long-tail (impatto: -25% CPA, effort: basso, 2 giorni). #2: headline mobile-specific <25 char (impatto: +35% CTR mobile, effort: medio, 5 giorni).</p><p><strong>Step 4:</strong> Per long-tail shift — Headline: 'Confronta Offerte Luce' (23 char, CTR stimato 4.2%), 'Bolletta Troppo Alta?' (22 char, CTR 3.8%), 'Risparmia fino a €200' (21 char, CTR 4.5%).</p><p style='color:var(--green);margin-top:8px'><strong>Risultato:</strong> Ogni step costruisce sul precedente. Dati concreti. Copy derivato dai pattern reali, non generico.</p>"
+        }
+    },
+    seo:{
+        single:{
+            prompt:"Analizza le keyword del file, raggruppale, crea un outline per un articolo e scrivi la prima sezione.",
+            output:"<p><strong>Output tipico:</strong></p><p>Ecco un articolo sulle offerte luce:</p><p>H1: Offerte Luce 2026<br>H2: Come scegliere<br>H2: I migliori fornitori<br>H2: Consigli per risparmiare</p><p>Prima sezione: 'Scegliere la giusta offerta luce puo sembrare complicato, ma con alcuni semplici consigli potrai trovare la tariffa perfetta per le tue esigenze...'</p><p style='color:var(--red);margin-top:8px'><strong>Problemi:</strong> Nessun clustering reale, outline generico da template, contenuto filler senza dati, keyword density non controllata.</p>"
+        },
+        pipeline:{
+            output:"<p><strong>Output pipeline (4 step):</strong></p><p><strong>Step 1:</strong> 147 keyword filtrate su 312 totali. Top 5: 'offerte luce' (12K), 'cambio fornitore luce' (6.5K), 'miglior offerta luce 2026' (4.2K), 'confronto tariffe luce' (3.8K), 'mercato libero energia' (3.1K).</p><p><strong>Step 2:</strong> 4 cluster — Informazionale (38 kw, 'come funziona mercato libero'), Commerciale (52 kw, 'migliori offerte luce 2026'), Transazionale (31 kw, 'attivare offerta luce online'), Navigazionale (26 kw, brand queries).</p><p><strong>Step 3:</strong> Cluster commerciale scelto. H1: 'Migliori Offerte Luce 2026: Confronto Tariffe e Prezzi'. H2.1: 'Come Confrontare le Offerte' (keyword: confronto tariffe luce, 400w). H2.2: 'Top 5 Offerte Luce Mercato Libero' (keyword: migliori offerte luce, 600w)...</p><p><strong>Step 4:</strong> Sezione 1 scritta con keyword density 1.4%, dato ARERA sui prezzi medi, esempio calcolo risparmio per famiglia tipo.</p><p style='color:var(--green);margin-top:8px'><strong>Risultato:</strong> Keyword reali, clustering per intent, outline data-driven, contenuto con fonti. Utilizzabile subito.</p>"
+        }
+    }
+};
+
+function showComparison(type,btn){
+    document.querySelectorAll('#confronto .toggle-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const c=comparisons[type];
+    document.getElementById('comparisonContent').innerHTML=`
+    <div class="grid2">
+        <div class="card" style="border-color:rgba(239,68,68,.3)">
+            <span class="label" style="background:var(--rsoft);color:var(--red)">PROMPT SINGOLO</span>
+            <div class="code" style="font-size:.75rem;margin-bottom:12px">${c.single.prompt}</div>
+            ${c.single.output}
+        </div>
+        <div class="card" style="border-color:rgba(34,197,94,.3)">
+            <span class="label" style="background:var(--gsoft);color:var(--green)">PIPELINE 4 STEP</span>
+            <p style="font-size:.82rem;color:var(--dim);margin-bottom:12px">Stessi dati, stesso obiettivo — ma suddiviso in 4 prompt sequenziali con gate check tra ogni step.</p>
+            ${c.pipeline.output}
+        </div>
+    </div>
+    <div class="card">
+        <h3>Perche la pipeline vince</h3>
+        <ul>
+            <li><strong>Dati concreti vs generalita:</strong> La pipeline produce numeri, la singola produce filler</li>
+            <li><strong>Tracciabilita:</strong> Sai esattamente da dove viene ogni conclusione</li>
+            <li><strong>Qualita cumulativa:</strong> Ogni step costruisce sul precedente con focus totale</li>
+            <li><strong>Correggibilita:</strong> Se lo step 2 e sbagliato, rifai solo quello — non tutto</li>
+        </ul>
+        <div class="hl" style="background:var(--gsoft);color:var(--green)">
+            <strong>In Claude Code:</strong> La pipeline avviene naturalmente — ogni messaggio e uno step. Leggi l'output, valuti, e invii lo step successivo. Dal Level 4, scrivi la pipeline intera nella spec e lasci che Claude la esegua autonomamente.
+        </div>
+    </div>`;
+}
+showComparison('growth',document.querySelector('#confronto .toggle-btn'));
+</script>
+</body>
+</html>

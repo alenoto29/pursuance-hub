@@ -1,0 +1,105 @@
+---
+name: seo-scheda-offerta
+description: Analisi SEO completa per schede offerta energia (luce/gas) su papernest.it. Produce 6 deliverable: keyword research XLSX (4 sheet), content brief con architettura H-tag, copy suggestions, JSON-LD schema.org pronto per implementazione, report tecnico operativo con forecast 30/60/90 giorni, e skill aggiornata. Usa quando l'utente chiede "analisi SEO offerta", "scheda offerta energia", "keyword research luce gas", "entity SEO energia", "structured data offerta", "content brief papernest", o fornisce un provider + nome offerta + GSC/Ahrefs export.
+---
+
+# SEO Scheda Offerta
+
+Esegui un'analisi SEO completa per una scheda offerta energia su papernest.it, producendo tutti i deliverable necessari per posizionarsi organicamente su Google Search, rich snippets e AI Overviews.
+
+## Runtime Rules
+
+- Eseguire le fasi in sequenza rigorosa (0 → 6), senza saltare step.
+- Fermarsi e chiedere input mancanti prima di procedere alla Fase 3.
+- Non inventare prezzi, statistiche o dati tariffari — usare solo ARERA CSV o file GSC/Ahrefs forniti dall'utente.
+- Tono output: Papernest — informativo, chiaro, orientato all'utente.
+- Tutti i testi in italiano; commenti codice in inglese.
+- File intermedi in `.tmp/`; file finali in `output/`.
+- Eseguire la Reflection Gate (Tool 09) obbligatoriamente prima della consegna.
+
+## Input Obbligatori
+
+Richiedere e validare prima di iniziare la Fase 3:
+
+1. **Nome provider** e **nome commerciale offerta** (es. "Plenitude Fixa Time Luce").
+2. **URL competitor di riferimento** (es. segugio.it scheda offerta).
+3. **`input/gsc_export.csv`** — Google Search Console, colonne: `Query, Clicks, Impressions, CTR, Position`.
+4. **`input/ahrefs_keywords.csv`** — Ahrefs Keyword Explorer export, colonne: `Keyword, Volume, KD, CPC, Position`.
+5. **`input/ahrefs_content_gap.csv`** — Ahrefs Content Gap vs almeno 1 competitor, colonne: `Keyword, Volume, KD, + posizioni competitor`.
+6. Conferma che l'offerta sia presente nel Portale ARERA (per dati prezzi ufficiali).
+
+Se i file `input/` mancano: stampare errore specifico e fermarsi.
+
+## Workflow Decisionale
+
+- Solo audit tecnico → eseguire Fase 0, 1, 4 (solo Tool 08), 5. Stop.
+- Solo content brief → eseguire Fase 0, 1, 2, 3, 4 (solo Tool 07). Stop.
+- Tutti i 6 deliverable → eseguire tutte le fasi in sequenza.
+- Mai passare alla scrittura copy (Tool 07) senza keyword master (Tool 03 completato).
+
+## Esecuzione
+
+Seguire il workflow completo in `workflows/seo-scheda-offerta.md`.
+Tool scripts in `tools/`. Output finali in `output/`.
+
+```bash
+# Fase 0-1 (no input utente richiesto)
+python3 tools/01_arera_extractor.py
+python3 tools/02_competitor_scraper.py
+
+# Fornire file input/ prima di procedere
+
+# Fase 2-4
+python3 tools/03_keyword_merger.py
+python3 tools/04_content_analyzer.py
+python3 tools/05_jsonld_generator.py
+python3 tools/06_xlsx_builder.py
+python3 tools/07_content_brief_generator.py
+python3 tools/08_operational_report.py
+
+# Reflection Gate
+python3 tools/09_reflection_gate.py
+```
+
+## Deliverable Obbligatori (6)
+
+Produrre sempre, in quest'ordine:
+
+1. `output/keyword_research_YYYYMMDD.xlsx` — 4 sheet: Clusters, Volumes, Intent, Priority
+2. `output/content_brief_YYYYMMDD.md` — 10 sezioni, architettura H-tag, keyword placement
+3. `output/copy_suggestions_YYYYMMDD.md` — 3 varianti title, 3 meta desc, H1 intro, FAQ draft
+4. `output/jsonld_schema_YYYYMMDD.json` — Product, Offer, Organization, FAQPage, BreadcrumbList
+5. `output/operational_report_YYYYMMDD.xlsx` — Technical_SEO + Forecast_30_60_90
+6. `skills/seo-scheda-offerta/SKILL.md` — aggiornato con nuovi pattern appresi
+
+## QA Gates Non Negoziabili
+
+- **Reflection Gate score ≥ 90/100** (Tool 09) prima di qualsiasi delivery.
+- **Dati prezzi**: solo da ARERA CSV o da file forniti dall'utente. Zero invenzioni.
+- **Entity coverage**: tutti gli 8 required entities nel content brief.
+- **JSON-LD**: validare su `https://validator.schema.org` prima della consegna.
+- **Forecast**: dichiarare sempre "Stime da GSC baseline + curve CTR medie settore, senza API esterne."
+
+## Dipendenze Python
+
+```bash
+pip3 install beautifulsoup4 requests
+# Già installati: xlsxwriter 3.2.9, lxml 6.0.2, httpx 0.28.1
+```
+
+## 3 Test Prompt (per validare la skill)
+
+1. "Analizza la scheda offerta Plenitude Fixa Time su papernest.it e fornisci il keyword research XLSX con 4 sheet."
+2. "Genera il JSON-LD schema.org completo per la scheda offerta Fixa Time: Product, FAQPage e BreadcrumbList con dati ARERA."
+3. "Crea il content brief con architettura H-tag e keyword placement map per la pagina Fixa Time di Plenitude su papernest.it."
+
+## Riferimento Completo
+
+Protocollo dettagliato in `skills/seo-scheda-offerta/references/seo-scheda-offerta-v1.0.md`
+
+## Note Operative
+
+- Testata su: Python 3.14.2, macOS Darwin 24.6.0
+- File intermedi in `.tmp/` — non committare in git
+- ARERA CSV: `/Users/alenoto29/Desktop/offerte_luce_mercato_libero_pulito_20260203.csv`
+- Competitor di riferimento default: `https://tariffe.segugio.it/adsl-energia-gas/plenitude/luce/fixa-time-web-luce/scheda-11664.aspx`
