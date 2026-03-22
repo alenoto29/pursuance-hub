@@ -20,7 +20,7 @@ Accessibile da 2 laptop via GitHub — fare sempre `git pull` a inizio sessione.
   context/       → contesti iniziali, versioni CLAUDE.md per progetti specifici
 
 /personal/
-  skills/        → skill riutilizzabili cross-progetto
+  skills/        → skill riutilizzabili cross-progetto (include skill-builder: meta-skill per creare altre skill)
   agents/        → agenti in sviluppo e test
   context/       → obiettivi personali, note
 
@@ -48,6 +48,19 @@ Accessibile da 2 laptop via GitHub — fare sempre `git pull` a inizio sessione.
 - Accuratezza alta, output affidabili
 - Reflection loop quando l'output è critico: genera → critica → migliora
 - Segnalare esplicitamente quando qualcosa non è verificabile
+
+### Prompt Optimizer (globale)
+- OGNI prompt complesso di Alessandro passa prima per `personal/skills/prompt-optimizer/SKILL.md`
+- L'optimizer analizza, fa domande se servono, poi produce il prompt ottimizzato per il destinatario
+- Se il prompt è già chiaro e completo, lo passa subito senza domande
+
+### Skill (approccio spec-driven)
+- Le skill sono SPEC: l'agente le legge e sa esattamente cosa fare
+- Per creare una nuova skill: leggere prima `personal/skills/skill-builder/SKILL.md` e seguire il processo
+- Per migliorare una skill con contenuti esterni (video, articoli): usare la modalità IMPROVE dello skill-builder — analizza, riporta, chiede conferma, poi applica
+- Ogni skill DEVE avere: Intent (obiettivo misurabile + trade-off), Test Prompt (behavioral, non processuali), Validazione nel workflow
+- Ogni skill vive nella cartella del progetto che serve (es. `work/scheda-offerta/skills/`)
+- Skill riutilizzabili cross-progetto vanno in `personal/skills/`
 
 ### Agenti
 - Pattern di sviluppo: build → inspect → validate output
