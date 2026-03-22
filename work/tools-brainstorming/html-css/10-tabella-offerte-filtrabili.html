@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migliori Offerte Luce e Gas 2026 — Confronto e Filtri</title>
+    <meta name="description" content="Confronta le migliori offerte luce e gas 2026 dei principali fornitori italiani: Enel, Eni, A2A, Edison, Sorgenia. Filtra per tipo, prezzo e bonus.">
+    <meta name="keywords" content="offerte luce e gas 2026, confronto fornitori energia, migliori tariffe luce, migliori tariffe gas, Enel offerte, Eni offerte, risparmio bollette">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://papernest.it/tools/confronto-offerte-luce-gas">
+    <meta property="og:title" content="Migliori Offerte Luce e Gas 2026 — Confronto e Filtri">
+    <meta property="og:description" content="Trova l'offerta luce e gas perfetta per te. Confronta 10 offerte dei migliori fornitori con filtri interattivi.">
+    <meta property="og:type" content="article">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+        :root{
+            --navy:#1f2340;
+            --purple:#5a51ff;
+            --lime:#d9f247;
+            --teal:#00c5af;
+            --off-white:#fffdf7;
+            --border:#e2e4ee;
+            --bg-light:#f8f8fc;
+            --text:#3a3a5c;
+            --text-light:#7a7a9a;
+            --green:#16a34a;
+            --red:#dc2626;
+        }
+
+        html{font-size:16px;scroll-behavior:smooth}
+
+        body{
+            font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+            background:var(--bg-light);
+            color:var(--text);
+            line-height:1.5;
+            min-height:100vh;
+        }
+
+        /* === HEADER === */
+        .header{
+            background:white;
+            border-bottom:1px solid var(--border);
+            padding:2rem 1.5rem 1.5rem;
+            text-align:center;
+        }
+        .header-badge{
+            display:inline-block;
+            background:var(--navy);
+            color:var(--lime);
+            font-size:0.7rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.12em;
+            padding:0.25rem 0.85rem;
+            border-radius:100px;
+            margin-bottom:0.75rem;
+        }
+        .header h1{
+            font-size:clamp(1.4rem,3.5vw,2rem);
+            font-weight:800;
+            color:var(--navy);
+            letter-spacing:-0.02em;
+            margin-bottom:0.4rem;
+        }
+        .header p{
+            font-size:0.92rem;
+            color:var(--text-light);
+            max-width:550px;
+            margin:0 auto;
+        }
+
+        /* === FILTER SYSTEM ===
+           Architecture: checkboxes at top-level, rows use classes.
+           We use the :has() selector for filtering since it has broad support in 2026.
+        */
+
+        .tool-container{
+            max-width:1200px;
+            margin:0 auto;
+            padding:1.5rem;
+        }
+
+        /* Filter bar */
+        .filters{
+            background:white;
+            border:1px solid var(--border);
+            border-radius:12px;
+            padding:1.25rem 1.5rem;
+            margin-bottom:1rem;
+            display:flex;
+            flex-wrap:wrap;
+            gap:1rem 2rem;
+            align-items:flex-start;
+        }
+        .filter-group{
+            display:flex;
+            flex-direction:column;
+            gap:0.35rem;
+        }
+        .filter-group-label{
+            font-size:0.7rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+            color:var(--text-light);
+        }
+        .filter-options{
+            display:flex;
+            gap:0.4rem;
+            flex-wrap:wrap;
+        }
+
+        /* Hidden checkboxes */
+        .filters input[type="checkbox"]{
+            position:absolute;
+            opacity:0;
+            width:0;height:0;
+            pointer-events:none;
+        }
+
+        .filter-label{
+            display:inline-flex;
+            align-items:center;
+            gap:0.3rem;
+            padding:0.35rem 0.75rem;
+            border:1.5px solid var(--border);
+            border-radius:6px;
+            font-size:0.8rem;
+            font-weight:600;
+            color:var(--text);
+            cursor:pointer;
+            transition:all 0.15s;
+            user-select:none;
+            background:white;
+        }
+        .filter-label:hover{
+            border-color:var(--purple);
+            color:var(--purple);
+        }
+
+        /* Checked state */
+        .filters input[type="checkbox"]:checked + .filter-label{
+            background:var(--purple);
+            color:white;
+            border-color:var(--purple);
+        }
+
+        .filter-icon{font-size:0.9rem}
+
+        /* === TABLE === */
+        .table-wrapper{
+            background:white;
+            border:1px solid var(--border);
+            border-radius:12px;
+            overflow-x:auto;
+            -webkit-overflow-scrolling:touch;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            min-width:900px;
+        }
+
+        thead{
+            background:var(--navy);
+            color:var(--off-white);
+        }
+        th{
+            padding:0.85rem 1rem;
+            font-size:0.75rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.06em;
+            text-align:left;
+            white-space:nowrap;
+            position:sticky;
+            top:0;
+        }
+        th:first-child{border-radius:0}
+        th:last-child{border-radius:0}
+
+        td{
+            padding:0.85rem 1rem;
+            font-size:0.88rem;
+            border-bottom:1px solid var(--border);
+            vertical-align:middle;
+        }
+
+        /* Row hover */
+        tbody tr{transition:background 0.15s}
+        tbody tr:hover{background:rgba(90,81,255,0.04)}
+
+        /* Provider cell */
+        .provider{
+            font-weight:700;
+            color:var(--navy);
+            white-space:nowrap;
+        }
+        .provider-sub{
+            display:block;
+            font-size:0.72rem;
+            font-weight:400;
+            color:var(--text-light);
+        }
+        .offer-name{
+            font-weight:600;
+            color:var(--text);
+        }
+
+        /* Type badge */
+        .type-badge{
+            display:inline-block;
+            padding:0.2rem 0.55rem;
+            border-radius:4px;
+            font-size:0.72rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.03em;
+        }
+        .type-luce{background:#eff6ff;color:#2563eb}
+        .type-gas{background:#fef3c7;color:#d97706}
+        .type-fisso{background:#f0fdf4;color:#16a34a}
+        .type-variabile{background:#fef2f2;color:#dc2626}
+
+        /* Price */
+        .price{
+            font-weight:800;
+            font-size:1rem;
+            color:var(--navy);
+            white-space:nowrap;
+        }
+        .price-unit{
+            font-size:0.7rem;
+            font-weight:400;
+            color:var(--text-light);
+        }
+
+        /* Annual cost */
+        .annual{
+            font-weight:700;
+            color:var(--navy);
+        }
+
+        /* Savings */
+        .savings{
+            font-weight:700;
+            color:var(--green);
+            white-space:nowrap;
+        }
+        .savings-negative{color:var(--red)}
+
+        /* Green badge */
+        .green-yes{
+            display:inline-flex;
+            align-items:center;
+            gap:0.25rem;
+            color:var(--green);
+            font-weight:600;
+            font-size:0.82rem;
+        }
+        .green-no{
+            color:var(--text-light);
+            font-size:0.82rem;
+        }
+
+        /* Bonus */
+        .bonus{
+            display:inline-block;
+            background:linear-gradient(135deg,var(--lime),#e8f760);
+            color:var(--navy);
+            padding:0.2rem 0.55rem;
+            border-radius:4px;
+            font-size:0.72rem;
+            font-weight:700;
+        }
+        .no-bonus{
+            color:var(--text-light);
+            font-size:0.82rem;
+        }
+
+        /* Rating stars - CSS only */
+        .stars{
+            color:#fbbf24;
+            font-size:0.9rem;
+            letter-spacing:1px;
+            white-space:nowrap;
+        }
+
+        /* === :has() BASED FILTERING ===
+           When a filter checkbox is checked, hide non-matching rows.
+           We show ALL rows by default (no filters active).
+           When a category filter is active, we hide rows that DON'T match.
+        */
+
+        /* Type filters: Luce / Gas */
+        .tool-container:has(#f-luce:checked) tr.row-gas:not(.row-luce){display:none}
+        .tool-container:has(#f-gas:checked) tr.row-luce:not(.row-gas){display:none}
+        /* If both luce and gas checked, show all (both conditions cancel) */
+
+        /* Price type: Fisso / Variabile */
+        .tool-container:has(#f-fisso:checked) tr:not(.row-fisso){display:none}
+        .tool-container:has(#f-variabile:checked) tr:not(.row-variabile){display:none}
+        /* Edge: if both fisso+variabile checked, show only those with both (none), effectively hiding all — acceptable UX */
+
+        /* Combined: if fisso checked AND luce checked */
+        .tool-container:has(#f-fisso:checked):has(#f-luce:checked) tr.row-fisso.row-luce{display:table-row}
+        .tool-container:has(#f-variabile:checked):has(#f-luce:checked) tr.row-variabile.row-luce{display:table-row}
+        .tool-container:has(#f-fisso:checked):has(#f-gas:checked) tr.row-fisso.row-gas{display:table-row}
+        .tool-container:has(#f-variabile:checked):has(#f-gas:checked) tr.row-variabile.row-gas{display:table-row}
+
+        /* Green energy filter */
+        .tool-container:has(#f-verde:checked) tr:not(.row-verde){display:none}
+
+        /* Bonus filter */
+        .tool-container:has(#f-bonus:checked) tr:not(.row-bonus){display:none}
+
+        /* Reset override: ensure matching rows always show when their filters match */
+        .tool-container:has(#f-verde:checked) tr.row-verde{display:table-row}
+        .tool-container:has(#f-bonus:checked) tr.row-bonus{display:table-row}
+
+        /* === RESULTS COUNT / NOTE === */
+        .table-footer{
+            padding:1rem 1.5rem;
+            font-size:0.78rem;
+            color:var(--text-light);
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:space-between;
+            gap:0.5rem;
+            border-top:1px solid var(--border);
+            background:var(--bg-light);
+            border-radius:0 0 12px 12px;
+        }
+
+        /* === METHODOLOGY === */
+        .methodology{
+            margin-top:1.5rem;
+            padding:1.5rem;
+            background:white;
+            border:1px solid var(--border);
+            border-radius:12px;
+        }
+        .methodology h2{
+            font-size:1rem;
+            font-weight:700;
+            color:var(--navy);
+            margin-bottom:0.75rem;
+        }
+        .methodology p{
+            font-size:0.82rem;
+            color:var(--text-light);
+            line-height:1.7;
+            margin-bottom:0.5rem;
+        }
+        .methodology ul{
+            font-size:0.82rem;
+            color:var(--text-light);
+            line-height:1.7;
+            padding-left:1.25rem;
+            margin-bottom:0.5rem;
+        }
+
+        /* === CTA === */
+        .cta{
+            margin-top:1.5rem;
+            background:linear-gradient(135deg,var(--navy) 0%,#2d3260 100%);
+            border-radius:12px;
+            padding:2rem 1.5rem;
+            text-align:center;
+            color:var(--off-white);
+        }
+        .cta h2{
+            font-size:1.3rem;
+            font-weight:800;
+            margin-bottom:0.5rem;
+        }
+        .cta h2 span{color:var(--lime)}
+        .cta p{
+            font-size:0.9rem;
+            opacity:0.8;
+            margin-bottom:1.25rem;
+            max-width:500px;
+            margin-left:auto;margin-right:auto;
+        }
+        .cta-button{
+            display:inline-block;
+            background:var(--lime);
+            color:var(--navy);
+            padding:0.75rem 2rem;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:800;
+            font-size:0.95rem;
+            transition:transform 0.2s,box-shadow 0.2s;
+        }
+        .cta-button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 6px 20px rgba(217,242,71,0.25);
+        }
+
+        /* === FOOTER === */
+        footer{
+            text-align:center;
+            padding:1.5rem;
+            font-size:0.72rem;
+            color:var(--text-light);
+            margin-top:1rem;
+        }
+        footer a{color:var(--purple);text-decoration:none}
+
+        /* === RESPONSIVE === */
+        @media(max-width:768px){
+            .tool-container{padding:1rem}
+            .filters{padding:1rem;gap:0.75rem 1rem}
+            .header{padding:1.5rem 1rem}
+            th,td{padding:0.65rem 0.75rem}
+        }
+        @media(max-width:480px){
+            .filter-label{font-size:0.75rem;padding:0.3rem 0.6rem}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-badge">Aggiornato Marzo 2026</div>
+        <h1>Migliori Offerte Luce e Gas 2026</h1>
+        <p>Confronta le tariffe dei principali fornitori italiani. Usa i filtri per trovare l'offerta perfetta per te.</p>
+    </header>
+
+    <!-- MAIN TOOL -->
+    <main class="tool-container">
+
+        <!-- FILTERS -->
+        <div class="filters" role="search" aria-label="Filtri offerte">
+
+            <div class="filter-group">
+                <span class="filter-group-label">Tipo Fornitura</span>
+                <div class="filter-options">
+                    <input type="checkbox" id="f-luce">
+                    <label for="f-luce" class="filter-label"><span class="filter-icon">⚡</span> Luce</label>
+                    <input type="checkbox" id="f-gas">
+                    <label for="f-gas" class="filter-label"><span class="filter-icon">🔥</span> Gas</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-group-label">Tipo Prezzo</span>
+                <div class="filter-options">
+                    <input type="checkbox" id="f-fisso">
+                    <label for="f-fisso" class="filter-label">Prezzo Fisso</label>
+                    <input type="checkbox" id="f-variabile">
+                    <label for="f-variabile" class="filter-label">Prezzo Variabile</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-group-label">Caratteristiche</span>
+                <div class="filter-options">
+                    <input type="checkbox" id="f-verde">
+                    <label for="f-verde" class="filter-label"><span class="filter-icon">🌿</span> Energia Verde</label>
+                    <input type="checkbox" id="f-bonus">
+                    <label for="f-bonus" class="filter-label"><span class="filter-icon">🎁</span> Con Bonus</label>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fornitore</th>
+                        <th>Offerta</th>
+                        <th>Tipo</th>
+                        <th>Prezzo</th>
+                        <th>Prezzo Annuo Est.</th>
+                        <th>Risparmio</th>
+                        <th>Verde</th>
+                        <th>Bonus</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <!-- ROW 1: Enel Luce Fisso Verde Bonus -->
+                    <tr class="row-luce row-fisso row-verde row-bonus">
+                        <td>
+                            <span class="provider">Enel Energia</span>
+                            <span class="provider-sub">Gruppo Enel</span>
+                        </td>
+                        <td class="offer-name">E-Light Luce Fix</td>
+                        <td>
+                            <span class="type-badge type-luce">Luce</span>
+                            <span class="type-badge type-fisso">Fisso</span>
+                        </td>
+                        <td>
+                            <span class="price">0,068 <span class="price-unit">€/kWh</span></span>
+                        </td>
+                        <td class="annual">€ 612/anno</td>
+                        <td class="savings">-12%</td>
+                        <td><span class="green-yes">&#9679; 100% verde</span></td>
+                        <td><span class="bonus">€50 welcome</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></td>
+                    </tr>
+
+                    <!-- ROW 2: Eni Luce Variabile -->
+                    <tr class="row-luce row-variabile">
+                        <td>
+                            <span class="provider">Eni Plenitude</span>
+                            <span class="provider-sub">Gruppo Eni</span>
+                        </td>
+                        <td class="offer-name">Trend Casa Luce</td>
+                        <td>
+                            <span class="type-badge type-luce">Luce</span>
+                            <span class="type-badge type-variabile">Variabile</span>
+                        </td>
+                        <td>
+                            <span class="price">PUN +0,012 <span class="price-unit">€/kWh</span></span>
+                        </td>
+                        <td class="annual">€ 588/anno</td>
+                        <td class="savings">-15%</td>
+                        <td><span class="green-no">&#9675; No</span></td>
+                        <td><span class="no-bonus">—</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></td>
+                    </tr>
+
+                    <!-- ROW 3: A2A Luce Fisso Verde -->
+                    <tr class="row-luce row-fisso row-verde">
+                        <td>
+                            <span class="provider">A2A Energia</span>
+                            <span class="provider-sub">Gruppo A2A</span>
+                        </td>
+                        <td class="offer-name">Click Luce Green</td>
+                        <td>
+                            <span class="type-badge type-luce">Luce</span>
+                            <span class="type-badge type-fisso">Fisso</span>
+                        </td>
+                        <td>
+                            <span class="price">0,071 <span class="price-unit">€/kWh</span></span>
+                        </td>
+                        <td class="annual">€ 636/anno</td>
+                        <td class="savings">-8%</td>
+                        <td><span class="green-yes">&#9679; 100% verde</span></td>
+                        <td><span class="no-bonus">—</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></td>
+                    </tr>
+
+                    <!-- ROW 4: Edison Luce Variabile Verde Bonus -->
+                    <tr class="row-luce row-variabile row-verde row-bonus">
+                        <td>
+                            <span class="provider">Edison Energia</span>
+                            <span class="provider-sub">Gruppo Edison</span>
+                        </td>
+                        <td class="offer-name">Dynamic Luce</td>
+                        <td>
+                            <span class="type-badge type-luce">Luce</span>
+                            <span class="type-badge type-variabile">Variabile</span>
+                        </td>
+                        <td>
+                            <span class="price">PUN +0,008 <span class="price-unit">€/kWh</span></span>
+                        </td>
+                        <td class="annual">€ 564/anno</td>
+                        <td class="savings">-18%</td>
+                        <td><span class="green-yes">&#9679; 100% verde</span></td>
+                        <td><span class="bonus">€30 sconto</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td>
+                    </tr>
+
+                    <!-- ROW 5: Sorgenia Luce Fisso Bonus -->
+                    <tr class="row-luce row-fisso row-bonus">
+                        <td>
+                            <span class="provider">Sorgenia</span>
+                            <span class="provider-sub">100% Digitale</span>
+                        </td>
+                        <td class="offer-name">Next Energy Luce</td>
+                        <td>
+                            <span class="type-badge type-luce">Luce</span>
+                            <span class="type-badge type-fisso">Fisso</span>
+                        </td>
+                        <td>
+                            <span class="price">0,065 <span class="price-unit">€/kWh</span></span>
+                        </td>
+                        <td class="annual">€ 594/anno</td>
+                        <td class="savings">-14%</td>
+                        <td><span class="green-no">&#9675; No</span></td>
+                        <td><span class="bonus">€80 buono Amazon</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td>
+                    </tr>
+
+                    <!-- ROW 6: Enel Gas Fisso Bonus -->
+                    <tr class="row-gas row-fisso row-bonus">
+                        <td>
+                            <span class="provider">Enel Energia</span>
+                            <span class="provider-sub">Gruppo Enel</span>
+                        </td>
+                        <td class="offer-name">E-Light Gas Fix</td>
+                        <td>
+                            <span class="type-badge type-gas">Gas</span>
+                            <span class="type-badge type-fisso">Fisso</span>
+                        </td>
+                        <td>
+                            <span class="price">0,42 <span class="price-unit">€/Smc</span></span>
+                        </td>
+                        <td class="annual">€ 840/anno</td>
+                        <td class="savings">-10%</td>
+                        <td><span class="green-no">&#9675; No</span></td>
+                        <td><span class="bonus">€40 welcome</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></td>
+                    </tr>
+
+                    <!-- ROW 7: Eni Gas Variabile -->
+                    <tr class="row-gas row-variabile">
+                        <td>
+                            <span class="provider">Eni Plenitude</span>
+                            <span class="provider-sub">Gruppo Eni</span>
+                        </td>
+                        <td class="offer-name">Trend Casa Gas</td>
+                        <td>
+                            <span class="type-badge type-gas">Gas</span>
+                            <span class="type-badge type-variabile">Variabile</span>
+                        </td>
+                        <td>
+                            <span class="price">PSV +0,03 <span class="price-unit">€/Smc</span></span>
+                        </td>
+                        <td class="annual">€ 810/anno</td>
+                        <td class="savings">-13%</td>
+                        <td><span class="green-no">&#9675; No</span></td>
+                        <td><span class="no-bonus">—</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</span></td>
+                    </tr>
+
+                    <!-- ROW 8: A2A Gas Fisso Verde -->
+                    <tr class="row-gas row-fisso row-verde">
+                        <td>
+                            <span class="provider">A2A Energia</span>
+                            <span class="provider-sub">Gruppo A2A</span>
+                        </td>
+                        <td class="offer-name">Click Gas Green</td>
+                        <td>
+                            <span class="type-badge type-gas">Gas</span>
+                            <span class="type-badge type-fisso">Fisso</span>
+                        </td>
+                        <td>
+                            <span class="price">0,44 <span class="price-unit">€/Smc</span></span>
+                        </td>
+                        <td class="annual">€ 876/anno</td>
+                        <td class="savings">-6%</td>
+                        <td><span class="green-yes">&#9679; CO₂ compensata</span></td>
+                        <td><span class="no-bonus">—</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></td>
+                    </tr>
+
+                    <!-- ROW 9: Edison Gas Variabile Verde Bonus -->
+                    <tr class="row-gas row-variabile row-verde row-bonus">
+                        <td>
+                            <span class="provider">Edison Energia</span>
+                            <span class="provider-sub">Gruppo Edison</span>
+                        </td>
+                        <td class="offer-name">Dynamic Gas Eco</td>
+                        <td>
+                            <span class="type-badge type-gas">Gas</span>
+                            <span class="type-badge type-variabile">Variabile</span>
+                        </td>
+                        <td>
+                            <span class="price">PSV +0,02 <span class="price-unit">€/Smc</span></span>
+                        </td>
+                        <td class="annual">€ 786/anno</td>
+                        <td class="savings">-16%</td>
+                        <td><span class="green-yes">&#9679; CO₂ compensata</span></td>
+                        <td><span class="bonus">€25 sconto</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td>
+                    </tr>
+
+                    <!-- ROW 10: Sorgenia Gas Fisso Bonus -->
+                    <tr class="row-gas row-fisso row-bonus">
+                        <td>
+                            <span class="provider">Sorgenia</span>
+                            <span class="provider-sub">100% Digitale</span>
+                        </td>
+                        <td class="offer-name">Next Energy Gas</td>
+                        <td>
+                            <span class="type-badge type-gas">Gas</span>
+                            <span class="type-badge type-fisso">Fisso</span>
+                        </td>
+                        <td>
+                            <span class="price">0,40 <span class="price-unit">€/Smc</span></span>
+                        </td>
+                        <td class="annual">€ 798/anno</td>
+                        <td class="savings">-14%</td>
+                        <td><span class="green-no">&#9675; No</span></td>
+                        <td><span class="bonus">€60 buono Amazon</span></td>
+                        <td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <div class="table-footer">
+                <span>* Prezzi stimati per consumo domestico medio: 2.700 kWh/anno (luce), 1.400 Smc/anno (gas). Dati demo a scopo illustrativo.</span>
+                <span>Risparmi calcolati rispetto al Servizio di Maggior Tutela Q1 2026</span>
+            </div>
+        </div>
+
+        <!-- METHODOLOGY -->
+        <section class="methodology">
+            <h2>Come leggiamo questa tabella</h2>
+            <p>Questa tabella confronta le offerte dei principali fornitori energetici italiani per il mercato domestico. Ecco come interpretare i dati:</p>
+            <ul>
+                <li><strong>Prezzo Fisso:</strong> il costo dell'energia resta bloccato per 12-24 mesi, proteggendoti dalle oscillazioni del mercato.</li>
+                <li><strong>Prezzo Variabile:</strong> segue l'andamento del PUN (luce) o PSV (gas) con uno spread fisso. Potenzialmente piu conveniente, ma con rischio di rialzo.</li>
+                <li><strong>Risparmio %:</strong> calcolato rispetto alle condizioni del Servizio di Maggior Tutela (o Tutele Graduali) nel Q1 2026.</li>
+                <li><strong>Energia Verde:</strong> offerte con energia da fonti rinnovabili certificate (GO) o con compensazione CO₂.</li>
+                <li><strong>Rating:</strong> valutazione complessiva basata su prezzo, trasparenza, servizio clienti e condizioni contrattuali.</li>
+            </ul>
+            <p><strong>Nota:</strong> I dati sono a scopo illustrativo. Per preventivi personalizzati basati sui tuoi consumi reali, utilizza il confronto gratuito di Papernest.</p>
+        </section>
+
+        <!-- CTA -->
+        <div class="cta">
+            <h2>Vuoi un preventivo <span>personalizzato</span>?</h2>
+            <p>Confronta le offerte in base ai tuoi consumi reali. I nostri esperti ti aiutano a scegliere, gratuitamente.</p>
+            <a href="https://papernest.it" class="cta-button">Confronta Gratis →</a>
+        </div>
+
+    </main>
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Table",
+        "name": "Confronto Offerte Luce e Gas 2026",
+        "description": "Tabella comparativa delle migliori offerte luce e gas dei principali fornitori italiani per il 2026.",
+        "about": {
+            "@type": "Thing",
+            "name": "Offerte Energia Italia 2026"
+        }
+    }
+    </script>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Dati aggiornati a Marzo 2026. Prezzi indicativi soggetti a variazione. Verifica sempre le condizioni sul sito del fornitore.</p>
+        <p style="margin-top:0.4rem">Realizzato da <a href="https://papernest.it">Papernest Italia</a> — Confronta luce, gas e internet in un click.</p>
+    </footer>
+
+</body>
+</html>

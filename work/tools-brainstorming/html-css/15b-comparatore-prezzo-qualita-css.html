@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confronto Fornitori Energia — Prezzo vs Qualità</title>
+    <meta name="description" content="Scatter plot interattivo: confronta fornitori energia per prezzo e qualità. Trova il miglior rapporto qualità-prezzo per luce e gas.">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #f4f5f7;
+            color: #1f2340;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+
+        /* --- Header --- */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: #1f2340;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .header p {
+            color: #64687a;
+            font-size: 1rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* --- Toggle Luce/Gas --- */
+        .toggle-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+        .toggle-input { display: none; }
+        .toggle-track {
+            display: flex;
+            background: #e8e9ef;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+        }
+        .toggle-label {
+            padding: 8px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #64687a;
+            transition: all 0.25s;
+            user-select: none;
+        }
+        #toggle-luce:checked ~ .chart-wrap .toggle-track .toggle-label[for="toggle-luce"],
+        #toggle-gas:checked ~ .chart-wrap .toggle-track .toggle-label[for="toggle-gas"] {
+            background: #5a51ff;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(90, 81, 255, 0.3);
+        }
+
+        /* --- Chart Card --- */
+        .chart-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(31, 35, 64, 0.08), 0 8px 24px rgba(31, 35, 64, 0.04);
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        /* --- Scatter Plot Area --- */
+        .plot-area {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-left: 2px solid #d0d2dc;
+            border-bottom: 2px solid #d0d2dc;
+            margin: 20px 0 0 40px;
+            background:
+                repeating-linear-gradient(90deg, transparent, transparent calc(25% - 1px), #f0f1f4 calc(25% - 1px), #f0f1f4 25%),
+                repeating-linear-gradient(0deg, transparent, transparent calc(25% - 1px), #f0f1f4 calc(25% - 1px), #f0f1f4 25%);
+        }
+
+        /* Quadrant labels */
+        .quadrant {
+            position: absolute;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #b0b3c2;
+            pointer-events: none;
+        }
+        .q-tl { top: 12px; left: 12px; color: #e0a030; }
+        .q-tr { top: 12px; right: 12px; color: #00c5af; }
+        .q-bl { bottom: 12px; left: 12px; color: #d45; }
+        .q-br { bottom: 12px; right: 12px; color: #8a8db0; }
+
+        /* Midlines */
+        .plot-area::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            border-top: 1px dashed #c8cad4;
+        }
+        .plot-area::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            border-left: 1px dashed #c8cad4;
+        }
+
+        /* Axis labels */
+        .axis-x, .axis-y {
+            position: absolute;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64687a;
+        }
+        .axis-x {
+            bottom: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .axis-y {
+            top: 50%;
+            left: -38px;
+            transform: translateY(-50%) rotate(-90deg);
+            white-space: nowrap;
+        }
+
+        /* Tick labels X */
+        .tick-x {
+            position: absolute;
+            bottom: -20px;
+            font-size: 0.65rem;
+            color: #8a8db0;
+            transform: translateX(-50%);
+        }
+        /* Tick labels Y */
+        .tick-y {
+            position: absolute;
+            left: -34px;
+            font-size: 0.65rem;
+            color: #8a8db0;
+            transform: translateY(50%);
+        }
+
+        /* --- Data Points --- */
+        .point-input { display: none; }
+
+        .point {
+            position: absolute;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 2;
+        }
+        .point:hover {
+            transform: translate(-50%, 50%) scale(1.25);
+            z-index: 10;
+        }
+
+        /* Tooltip on hover */
+        .point-tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2340;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 20;
+        }
+        .point-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #1f2340;
+        }
+        .point:hover .point-tooltip {
+            opacity: 1;
+        }
+
+        /* Point sizes by review count */
+        .point-sm { width: 32px; height: 32px; }
+        .point-md { width: 40px; height: 40px; }
+        .point-lg { width: 50px; height: 50px; }
+
+        /* Point colors per provider */
+        .point-enel { background: rgba(90, 81, 255, 0.8); border: 2px solid #5a51ff; }
+        .point-eni { background: rgba(255, 200, 50, 0.8); border: 2px solid #e0a030; }
+        .point-a2a { background: rgba(0, 197, 175, 0.8); border: 2px solid #00c5af; }
+        .point-edison { background: rgba(220, 70, 90, 0.8); border: 2px solid #dc465a; }
+        .point-sorgenia { background: rgba(217, 242, 71, 0.85); border: 2px solid #b0c830; }
+        .point-illumia { background: rgba(160, 140, 220, 0.8); border: 2px solid #8a7acc; }
+
+        /* Point initials */
+        .point span.initial {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 800;
+            font-size: 0.7rem;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .point-eni span.initial,
+        .point-sorgenia span.initial { color: #1f2340; text-shadow: none; }
+
+        /* --- LUCE positions ---
+           X axis: prezzo 0.075 → 0.095 (range 0.020)
+           Y axis: rating 3.5 → 4.5 (range 1.0)
+
+           Enel:     0.082, 4.1 → x: (0.082-0.075)/0.020 = 35%,  y: (4.1-3.5)/1.0 = 60%
+           Eni:      0.079, 3.9 → x: (0.079-0.075)/0.020 = 20%,  y: (3.9-3.5)/1.0 = 40%
+           A2A:      0.085, 4.0 → x: (0.085-0.075)/0.020 = 50%,  y: (4.0-3.5)/1.0 = 50%
+           Edison:   0.088, 3.8 → x: (0.088-0.075)/0.020 = 65%,  y: (3.8-3.5)/1.0 = 30%
+           Sorgenia: 0.081, 4.3 → x: (0.081-0.075)/0.020 = 30%,  y: (4.3-3.5)/1.0 = 80%
+           Illumia:  0.084, 4.0 → x: (0.084-0.075)/0.020 = 45%,  y: (4.0-3.5)/1.0 = 50%
+        */
+
+        /* Luce dataset */
+        .luce-set { display: block; }
+        .gas-set { display: none; }
+
+        #toggle-gas:checked ~ .chart-wrap .luce-set { display: none; }
+        #toggle-gas:checked ~ .chart-wrap .gas-set { display: block; }
+        #toggle-gas:checked ~ .chart-wrap .luce-ticks { display: none; }
+        #toggle-gas:checked ~ .chart-wrap .gas-ticks { display: block; }
+        .gas-ticks { display: none; }
+
+        /* Luce positions */
+        .l-enel    { left: 35%; bottom: 60%; }
+        .l-eni     { left: 20%; bottom: 40%; }
+        .l-a2a     { left: 50%; bottom: 50%; }
+        .l-edison  { left: 65%; bottom: 30%; }
+        .l-sorgenia{ left: 30%; bottom: 80%; }
+        .l-illumia { left: 45%; bottom: 50%; }
+
+        /* --- GAS positions ---
+           X axis: prezzo 0.85 → 1.00 (range 0.15)
+           Y axis: rating 3.5 → 4.5 (range 1.0)
+
+           Enel:     0.95, 4.1 → x: (0.95-0.85)/0.15 = 67%,  y: 60%
+           Eni:      0.89, 3.9 → x: (0.89-0.85)/0.15 = 27%,  y: 40%
+           A2A:      0.92, 4.0 → x: (0.92-0.85)/0.15 = 47%,  y: 50%
+           Edison:   0.97, 3.8 → x: (0.97-0.85)/0.15 = 80%,  y: 30%
+           Sorgenia: 0.88, 4.3 → x: (0.88-0.85)/0.15 = 20%,  y: 80%
+           Illumia:  0.91, 4.0 → x: (0.91-0.85)/0.15 = 40%,  y: 50%
+        */
+        .g-enel    { left: 67%; bottom: 60%; }
+        .g-eni     { left: 27%; bottom: 40%; }
+        .g-a2a     { left: 47%; bottom: 50%; }
+        .g-edison  { left: 80%; bottom: 30%; }
+        .g-sorgenia{ left: 20%; bottom: 80%; }
+        .g-illumia { left: 40%; bottom: 50%; }
+
+        /* --- Detail cards (on radio :checked) --- */
+        .detail-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+        .detail-card {
+            display: none;
+            background: #f8f9fb;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-top: 20px;
+            border-left: 4px solid #5a51ff;
+        }
+
+        /* Show detail when radio checked */
+        #d-enel:checked ~ .chart-wrap .detail-cards .dc-enel,
+        #d-eni:checked ~ .chart-wrap .detail-cards .dc-eni,
+        #d-a2a:checked ~ .chart-wrap .detail-cards .dc-a2a,
+        #d-edison:checked ~ .chart-wrap .detail-cards .dc-edison,
+        #d-sorgenia:checked ~ .chart-wrap .detail-cards .dc-sorgenia,
+        #d-illumia:checked ~ .chart-wrap .detail-cards .dc-illumia {
+            display: block;
+        }
+
+        .dc-eni { border-left-color: #e0a030; }
+        .dc-a2a { border-left-color: #00c5af; }
+        .dc-edison { border-left-color: #dc465a; }
+        .dc-sorgenia { border-left-color: #b0c830; }
+        .dc-illumia { border-left-color: #8a7acc; }
+
+        .detail-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .detail-stat {
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .detail-stat .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8a8db0;
+            margin-bottom: 4px;
+        }
+        .detail-stat .value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f2340;
+        }
+        .detail-stat .value.green { color: #00c5af; }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #5a51ff;
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        .cta-btn:hover { background: #4840d9; }
+
+        /* --- Legend --- */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e8e9ef;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #64687a;
+        }
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .legend-dot.c-enel { background: #5a51ff; }
+        .legend-dot.c-eni { background: #e0a030; }
+        .legend-dot.c-a2a { background: #00c5af; }
+        .legend-dot.c-edison { background: #dc465a; }
+        .legend-dot.c-sorgenia { background: #b0c830; }
+        .legend-dot.c-illumia { background: #8a7acc; }
+
+        .size-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #8a8db0;
+            margin-top: 8px;
+        }
+
+        /* --- How to read --- */
+        .how-to {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(31, 35, 64, 0.08);
+            padding: 24px 28px;
+        }
+        .how-to h2 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .how-to ul {
+            padding-left: 20px;
+        }
+        .how-to li {
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #4a4e66;
+        }
+        .how-to li strong {
+            color: #1f2340;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 640px) {
+            .plot-area {
+                margin-left: 30px;
+                aspect-ratio: 1 / 1;
+            }
+            .axis-y { left: -30px; font-size: 0.65rem; }
+            .tick-y { left: -28px; }
+            .point-sm { width: 26px; height: 26px; }
+            .point-md { width: 32px; height: 32px; }
+            .point-lg { width: 40px; height: 40px; }
+            .point span.initial { font-size: 0.6rem; }
+            .quadrant { font-size: 0.55rem; }
+            .detail-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Radio inputs for detail cards (outside chart for sibling selectors) -->
+<input type="radio" name="detail" id="d-enel" class="point-input">
+<input type="radio" name="detail" id="d-eni" class="point-input">
+<input type="radio" name="detail" id="d-a2a" class="point-input">
+<input type="radio" name="detail" id="d-edison" class="point-input">
+<input type="radio" name="detail" id="d-sorgenia" class="point-input">
+<input type="radio" name="detail" id="d-illumia" class="point-input">
+
+<!-- Toggle inputs -->
+<input type="radio" name="toggle" id="toggle-luce" class="toggle-input" checked>
+<input type="radio" name="toggle" id="toggle-gas" class="toggle-input">
+
+<div class="chart-wrap">
+<div class="container">
+
+    <header class="header">
+        <h1>Prezzo vs Qualità — Chi Conviene Davvero?</h1>
+        <p>Confronta i principali fornitori energia italiani. Più in alto = più apprezzato dagli utenti. Più a sinistra = più economico. Clicca su un fornitore per i dettagli.</p>
+    </header>
+
+    <!-- Toggle -->
+    <div class="toggle-wrap">
+        <div class="toggle-track">
+            <label for="toggle-luce" class="toggle-label">Luce</label>
+            <label for="toggle-gas" class="toggle-label">Gas</label>
+        </div>
+    </div>
+
+    <div class="chart-card">
+
+        <div class="plot-area">
+            <!-- Axis labels -->
+            <span class="axis-x luce-ticks">Prezzo (€/kWh)</span>
+            <span class="axis-x gas-ticks">Prezzo (€/Smc)</span>
+            <span class="axis-y">Rating Utenti</span>
+
+            <!-- Tick marks X — Luce -->
+            <span class="tick-x luce-ticks" style="left: 0%">0,075</span>
+            <span class="tick-x luce-ticks" style="left: 25%">0,080</span>
+            <span class="tick-x luce-ticks" style="left: 50%">0,085</span>
+            <span class="tick-x luce-ticks" style="left: 75%">0,090</span>
+            <span class="tick-x luce-ticks" style="left: 100%">0,095</span>
+
+            <!-- Tick marks X — Gas -->
+            <span class="tick-x gas-ticks" style="left: 0%">0,85</span>
+            <span class="tick-x gas-ticks" style="left: 25%">0,89</span>
+            <span class="tick-x gas-ticks" style="left: 50%">0,93</span>
+            <span class="tick-x gas-ticks" style="left: 75%">0,96</span>
+            <span class="tick-x gas-ticks" style="left: 100%">1,00</span>
+
+            <!-- Tick marks Y -->
+            <span class="tick-y" style="bottom: 0%">3,5</span>
+            <span class="tick-y" style="bottom: 25%">3,75</span>
+            <span class="tick-y" style="bottom: 50%">4,0</span>
+            <span class="tick-y" style="bottom: 75%">4,25</span>
+            <span class="tick-y" style="bottom: 100%">4,5</span>
+
+            <!-- Quadrant labels -->
+            <span class="quadrant q-tl">Costoso ma amato</span>
+            <span class="quadrant q-tr">Il migliore</span>
+            <span class="quadrant q-bl">Da evitare</span>
+            <span class="quadrant q-br">Economico ma rischioso</span>
+
+            <!-- ===== LUCE DATA POINTS ===== -->
+            <div class="luce-set">
+                <label for="d-enel" class="point point-lg point-enel l-enel">
+                    <span class="initial">EN</span>
+                    <div class="point-tooltip">Enel — 0,082 €/kWh — ★ 4.1 — 12.450 recensioni</div>
+                </label>
+                <label for="d-eni" class="point point-md point-eni l-eni">
+                    <span class="initial">Ei</span>
+                    <div class="point-tooltip">Eni — 0,079 €/kWh — ★ 3.9 — 8.720 recensioni</div>
+                </label>
+                <label for="d-a2a" class="point point-md point-a2a l-a2a">
+                    <span class="initial">A2</span>
+                    <div class="point-tooltip">A2A — 0,085 €/kWh — ★ 4.0 — 5.340 recensioni</div>
+                </label>
+                <label for="d-edison" class="point point-md point-edison l-edison">
+                    <span class="initial">Ed</span>
+                    <div class="point-tooltip">Edison — 0,088 €/kWh — ★ 3.8 — 6.890 recensioni</div>
+                </label>
+                <label for="d-sorgenia" class="point point-sm point-sorgenia l-sorgenia">
+                    <span class="initial">So</span>
+                    <div class="point-tooltip">Sorgenia — 0,081 €/kWh — ★ 4.3 — 4.210 recensioni</div>
+                </label>
+                <label for="d-illumia" class="point point-sm point-illumia l-illumia">
+                    <span class="initial">Il</span>
+                    <div class="point-tooltip">Illumia — 0,084 €/kWh — ★ 4.0 — 2.180 recensioni</div>
+                </label>
+            </div>
+
+            <!-- ===== GAS DATA POINTS ===== -->
+            <div class="gas-set">
+                <label for="d-enel" class="point point-lg point-enel g-enel">
+                    <span class="initial">EN</span>
+                    <div class="point-tooltip">Enel — 0,95 €/Smc — ★ 4.1 — 12.450 recensioni</div>
+                </label>
+                <label for="d-eni" class="point point-md point-eni g-eni">
+                    <span class="initial">Ei</span>
+                    <div class="point-tooltip">Eni — 0,89 €/Smc — ★ 3.9 — 8.720 recensioni</div>
+                </label>
+                <label for="d-a2a" class="point point-md point-a2a g-a2a">
+                    <span class="initial">A2</span>
+                    <div class="point-tooltip">A2A — 0,92 €/Smc — ★ 4.0 — 5.340 recensioni</div>
+                </label>
+                <label for="d-edison" class="point point-md point-edison g-edison">
+                    <span class="initial">Ed</span>
+                    <div class="point-tooltip">Edison — 0,97 €/Smc — ★ 3.8 — 6.890 recensioni</div>
+                </label>
+                <label for="d-sorgenia" class="point point-sm point-sorgenia g-sorgenia">
+                    <span class="initial">So</span>
+                    <div class="point-tooltip">Sorgenia — 0,88 €/Smc — ★ 4.3 — 4.210 recensioni</div>
+                </label>
+                <label for="d-illumia" class="point point-sm point-illumia g-illumia">
+                    <span class="initial">Il</span>
+                    <div class="point-tooltip">Illumia — 0,91 €/Smc — ★ 4.0 — 2.180 recensioni</div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item"><span class="legend-dot c-enel"></span> Enel Energia</div>
+            <div class="legend-item"><span class="legend-dot c-eni"></span> Eni Plenitude</div>
+            <div class="legend-item"><span class="legend-dot c-a2a"></span> A2A Energia</div>
+            <div class="legend-item"><span class="legend-dot c-edison"></span> Edison</div>
+            <div class="legend-item"><span class="legend-dot c-sorgenia"></span> Sorgenia</div>
+            <div class="legend-item"><span class="legend-dot c-illumia"></span> Illumia</div>
+        </div>
+        <p class="size-note">La dimensione del cerchio indica il numero di recensioni</p>
+
+        <!-- Detail cards -->
+        <div class="detail-cards">
+            <!-- Enel -->
+            <div class="detail-card dc-enel">
+                <h3>Enel Energia — E-Light Luce</h3>
+                <div class="detail-grid">
+                    <div class="detail-stat">
+                        <div class="label">Prezzo</div>
+                        <div class="value">0,082 €/kWh</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Rating</div>
+                        <div class="value">★ 4.1 / 5</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Recensioni</div>
+                        <div class="value">12.450</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Costo annuo</div>
+                        <div class="value">~545 €</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Risparmio</div>
+                        <div class="value green">-95 €/anno</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Tipo</div>
+                        <div class="value">Fisso 12 mesi</div>
+                    </div>
+                </div>
+                <a class="cta-btn" href="#">Scopri l'offerta Enel →</a>
+            </div>
+            <!-- Eni -->
+            <div class="detail-card dc-eni">
+                <h3>Eni Plenitude — Trend Casa Luce</h3>
+                <div class="detail-grid">
+                    <div class="detail-stat">
+                        <div class="label">Prezzo</div>
+                        <div class="value">0,079 €/kWh</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Rating</div>
+                        <div class="value">★ 3.9 / 5</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Recensioni</div>
+                        <div class="value">8.720</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Costo annuo</div>
+                        <div class="value">~525 €</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Risparmio</div>
+                        <div class="value green">-115 €/anno</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Tipo</div>
+                        <div class="value">Variabile 24 mesi</div>
+                    </div>
+                </div>
+                <a class="cta-btn" href="#">Scopri l'offerta Eni →</a>
+            </div>
+            <!-- A2A -->
+            <div class="detail-card dc-a2a">
+                <h3>A2A Energia — Click Luce</h3>
+                <div class="detail-grid">
+                    <div class="detail-stat">
+                        <div class="label">Prezzo</div>
+                        <div class="value">0,085 €/kWh</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Rating</div>
+                        <div class="value">★ 4.0 / 5</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Recensioni</div>
+                        <div class="value">5.340</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Costo annuo</div>
+                        <div class="value">~565 €</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Risparmio</div>
+                        <div class="value green">-75 €/anno</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Tipo</div>
+                        <div class="value">Fisso 12 mesi</div>
+                    </div>
+                </div>
+                <a class="cta-btn" href="#">Scopri l'offerta A2A →</a>
+            </div>
+            <!-- Edison -->
+            <div class="detail-card dc-edison">
+                <h3>Edison — World Luce</h3>
+                <div class="detail-grid">
+                    <div class="detail-stat">
+                        <div class="label">Prezzo</div>
+                        <div class="value">0,088 €/kWh</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Rating</div>
+                        <div class="value">★ 3.8 / 5</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Recensioni</div>
+                        <div class="value">6.890</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Costo annuo</div>
+                        <div class="value">~585 €</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Risparmio</div>
+                        <div class="value green">-55 €/anno</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Tipo</div>
+                        <div class="value">Fisso 24 mesi</div>
+                    </div>
+                </div>
+                <a class="cta-btn" href="#">Scopri l'offerta Edison →</a>
+            </div>
+            <!-- Sorgenia -->
+            <div class="detail-card dc-sorgenia">
+                <h3>Sorgenia — Next Energy Luce</h3>
+                <div class="detail-grid">
+                    <div class="detail-stat">
+                        <div class="label">Prezzo</div>
+                        <div class="value">0,081 €/kWh</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Rating</div>
+                        <div class="value">★ 4.3 / 5</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Recensioni</div>
+                        <div class="value">4.210</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Costo annuo</div>
+                        <div class="value">~535 €</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Risparmio</div>
+                        <div class="value green">-105 €/anno</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Tipo</div>
+                        <div class="value">Variabile 12 mesi</div>
+                    </div>
+                </div>
+                <a class="cta-btn" href="#">Scopri l'offerta Sorgenia →</a>
+            </div>
+            <!-- Illumia -->
+            <div class="detail-card dc-illumia">
+                <h3>Illumia — Luce Flex</h3>
+                <div class="detail-grid">
+                    <div class="detail-stat">
+                        <div class="label">Prezzo</div>
+                        <div class="value">0,084 €/kWh</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Rating</div>
+                        <div class="value">★ 4.0 / 5</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Recensioni</div>
+                        <div class="value">2.180</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Costo annuo</div>
+                        <div class="value">~555 €</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Risparmio</div>
+                        <div class="value green">-85 €/anno</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="label">Tipo</div>
+                        <div class="value">Variabile 12 mesi</div>
+                    </div>
+                </div>
+                <a class="cta-btn" href="#">Scopri l'offerta Illumia →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to read -->
+    <div class="how-to">
+        <h2>Come leggere il grafico</h2>
+        <ul>
+            <li><strong>Posizione orizzontale</strong> → prezzo per unità (kWh o Smc). Più a sinistra = più economico.</li>
+            <li><strong>Posizione verticale</strong> → rating medio degli utenti. Più in alto = più apprezzato.</li>
+            <li><strong>Dimensione del cerchio</strong> → numero di recensioni. Più grande = più recensioni verificate.</li>
+            <li><strong>Quadrante in alto a sinistra</strong> → il posto migliore: prezzo basso e rating alto.</li>
+            <li><strong>Clicca</strong> su un fornitore per vedere offerta, costo annuo stimato e risparmio.</li>
+        </ul>
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>

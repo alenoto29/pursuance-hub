@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esempio — Tool con Costanti Google Sheets</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #f4f5f7;
+            color: #1f2340;
+            padding: 32px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { font-size: 1.5rem; margin-bottom: 8px; }
+        .subtitle { color: #64687a; margin-bottom: 32px; }
+
+        .status {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .status-demo { background: #fff3e0; color: #e65100; }
+        .status-live { background: #e8f5e9; color: #2e7d32; display: none; }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 16px;
+        }
+        .card h2 { font-size: 1.1rem; margin-bottom: 4px; }
+        .card .offer-name { color: #8a8db0; font-size: 0.85rem; margin-bottom: 12px; }
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f1f4;
+        }
+        .data-row:last-child { border-bottom: none; }
+        .data-label { color: #64687a; }
+        .data-value { font-weight: 700; }
+        .data-value.green { color: #00c5af; }
+
+        .code-block {
+            background: #1f2340;
+            color: #d9f247;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            overflow-x: auto;
+            margin: 24px 0;
+        }
+        .code-block .comment { color: #8a8db0; }
+        .code-block .costante { color: #00c5af; }
+        .code-block .tag { color: #5a51ff; }
+
+        .instructions {
+            background: #eef0ff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+        .instructions h3 { font-size: 0.95rem; margin-bottom: 8px; }
+        .instructions ol { padding-left: 20px; }
+        .instructions li { margin-bottom: 6px; font-size: 0.85rem; color: #4a4e66; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Esempio: Tool con Costanti Live</h1>
+    <p class="subtitle">Questo file mostra come le $costanti$ vengono sostituite automaticamente dai dati del Google Sheet.</p>
+
+    <!-- Status banner — cambia quando i dati si caricano -->
+    <div class="status status-demo" id="status-demo">
+        Modalità DEMO — I dati qui sotto sono placeholder. Collega il Google Sheet per dati live.
+    </div>
+    <div class="status status-live" id="status-live">
+        Dati LIVE dal Google Sheet caricati correttamente.
+    </div>
+
+    <!-- ============================================ -->
+    <!--   ESEMPIO CARD CON COSTANTI                   -->
+    <!--   I valori tra $...$ verranno sostituiti       -->
+    <!--   dal loader. Se il foglio non è collegato,    -->
+    <!--   restano i placeholder visibili.              -->
+    <!-- ============================================ -->
+
+    <div class="card">
+        <h2>$ita_nrj_enel_nome$</h2>
+        <div class="offer-name">$ita_nrj_enel_01_nome$</div>
+        <div class="data-row">
+            <span class="data-label">Prezzo</span>
+            <span class="data-value">$ita_nrj_enel_01_prezzo_display$</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Tipo tariffa</span>
+            <span class="data-value">$ita_nrj_enel_01_tipo$</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Costo annuo stimato</span>
+            <span class="data-value">$ita_nrj_enel_01_costo_annuo$ €</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Risparmio</span>
+            <span class="data-value green">-$ita_nrj_enel_01_risparmio$ €/anno</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Rating</span>
+            <span class="data-value">$ita_nrj_enel_rating$ / 5</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>$ita_nrj_sorgenia_nome$</h2>
+        <div class="offer-name">$ita_nrj_sorgenia_01_nome$</div>
+        <div class="data-row">
+            <span class="data-label">Prezzo</span>
+            <span class="data-value">$ita_nrj_sorgenia_01_prezzo_display$</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Tipo tariffa</span>
+            <span class="data-value">$ita_nrj_sorgenia_01_tipo$</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Costo annuo stimato</span>
+            <span class="data-value">$ita_nrj_sorgenia_01_costo_annuo$ €</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Risparmio</span>
+            <span class="data-value green">-$ita_nrj_sorgenia_01_risparmio$ €/anno</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Rating</span>
+            <span class="data-value">$ita_nrj_sorgenia_rating$ / 5</span>
+        </div>
+    </div>
+
+    <!-- Istruzioni -->
+    <div class="instructions">
+        <h3>Come attivare i dati live</h3>
+        <ol>
+            <li>Crea il Google Sheet con le costanti (vedi <code>costanti-template.md</code>)</li>
+            <li>Pubblica con Apps Script (vedi <code>apps-script.js</code>)</li>
+            <li>Copia l'URL e incollalo nella variabile <code>SHEET_URL</code> qui sotto</li>
+            <li>Ricarica la pagina — i <code>$placeholder$</code> vengono sostituiti con i dati reali</li>
+        </ol>
+    </div>
+
+    <!-- Come appare il codice nel tool -->
+    <div class="code-block">
+        <span class="comment">&lt;!-- PRIMA: valore hardcoded --&gt;</span><br>
+        <span class="tag">&lt;span&gt;</span>0,082 €/kWh<span class="tag">&lt;/span&gt;</span><br><br>
+        <span class="comment">&lt;!-- DOPO: costante collegata al foglio --&gt;</span><br>
+        <span class="tag">&lt;span&gt;</span><span class="costante">$ita_nrj_enel_01_prezzo_display$</span><span class="tag">&lt;/span&gt;</span><br><br>
+        <span class="comment">&lt;!-- Il loader sostituisce automaticamente --&gt;</span><br>
+        <span class="comment">&lt;!-- Se il foglio non è collegato, resta il $placeholder$ --&gt;</span>
+    </div>
+
+</div>
+
+<!-- ============================================ -->
+<!--  CONNETTORE GOOGLE SHEETS                    -->
+<!--  Questo blocco va aggiunto a OGNI tool       -->
+<!--  prima di </body>                            -->
+<!-- ============================================ -->
+<script>
+    // ⚠️ SOSTITUISCI con il tuo URL reale dopo il deploy di Apps Script
+    // Lascia commentato per modalità demo
+    // const SHEET_URL = 'https://script.google.com/macros/s/IL_TUO_ID_QUI/exec';
+</script>
+<script>
+    // === SHEET LOADER (inline version) ===
+    (function () {
+        'use strict';
+        var url = (typeof SHEET_URL !== 'undefined') ? SHEET_URL : null;
+
+        if (!url) {
+            console.log('[SheetLoader] SHEET_URL non definito — modalità demo.');
+            return;
+        }
+
+        fetch(url)
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(function (data) {
+                var pattern = /\$([a-zA-Z0-9_]+)\$/g;
+
+                // Sostituisci nei nodi di testo
+                var walker = document.createTreeWalker(
+                    document.body, NodeFilter.SHOW_TEXT, null, false
+                );
+                var node;
+                while ((node = walker.nextNode())) {
+                    if (pattern.test(node.nodeValue)) {
+                        node.nodeValue = node.nodeValue.replace(pattern, function (m, key) {
+                            return data.hasOwnProperty(key) ? data[key] : m;
+                        });
+                    }
+                    pattern.lastIndex = 0;
+                }
+
+                // Sostituisci negli attributi
+                var attrs = ['value', 'placeholder', 'title', 'alt', 'content'];
+                document.body.querySelectorAll('*').forEach(function (el) {
+                    attrs.forEach(function (attr) {
+                        var v = el.getAttribute(attr);
+                        if (v && pattern.test(v)) {
+                            el.setAttribute(attr, v.replace(pattern, function (m, key) {
+                                return data.hasOwnProperty(key) ? data[key] : m;
+                            }));
+                        }
+                        pattern.lastIndex = 0;
+                    });
+                });
+
+                // Aggiorna status
+                document.getElementById('status-demo').style.display = 'none';
+                document.getElementById('status-live').style.display = 'block';
+
+                console.log('[SheetLoader] Costanti caricate:', Object.keys(data).length);
+            })
+            .catch(function (err) {
+                console.warn('[SheetLoader] Errore:', err);
+            });
+    })();
+</script>
+</body>
+</html>

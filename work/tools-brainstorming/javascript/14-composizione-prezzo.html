@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composizione Bolletta — Da Cosa è Composto il Prezzo dell'Energia</title>
+<meta name="description" content="Scopri come è composta la tua bolletta di luce e gas. Analisi interattiva delle voci di spesa: materia energia, trasporto, oneri di sistema, IVA e accise.">
+<meta name="keywords" content="composizione bolletta, prezzo energia, bolletta luce, bolletta gas, voci bolletta, spesa materia energia, oneri di sistema">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#fffdf7;color:#1f2340;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+header{text-align:center;margin-bottom:40px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:#1f2340;margin-bottom:8px;letter-spacing:-0.02em}
+.subtitle{font-size:clamp(0.95rem,2vw,1.15rem);color:#6b6e80;max-width:560px;margin:0 auto}
+.toggle-wrap{display:flex;justify-content:center;margin-bottom:36px}
+.toggle{display:flex;background:#f0eff5;border-radius:12px;padding:4px;gap:4px}
+.toggle button{border:none;background:transparent;padding:12px 32px;font-size:1rem;font-weight:600;border-radius:10px;cursor:pointer;color:#6b6e80;transition:all .3s ease}
+.toggle button.active{background:#5a51ff;color:#fff;box-shadow:0 2px 12px rgba(90,81,255,.3)}
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:768px){.main-grid{grid-template-columns:1fr;gap:24px}}
+.chart-section{position:relative;display:flex;flex-direction:column;align-items:center}
+.chart-container{position:relative;width:100%;max-width:380px;aspect-ratio:1}
+.chart-container svg{width:100%;height:100%}
+.chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.chart-center .total-label{font-size:.85rem;color:#6b6e80;text-transform:uppercase;letter-spacing:.06em}
+.chart-center .total-value{font-size:2rem;font-weight:800;color:#1f2340}
+.chart-center .total-sub{font-size:.8rem;color:#9a9cb0}
+.tooltip{position:absolute;background:#1f2340;color:#fff;padding:10px 16px;border-radius:10px;font-size:.85rem;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:10;box-shadow:0 4px 20px rgba(31,35,64,.25)}
+.tooltip::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #1f2340}
+.legend{display:flex;flex-direction:column;gap:8px;margin-top:24px;width:100%;max-width:380px}
+.legend-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;cursor:pointer;transition:all .2s ease;border:2px solid transparent}
+.legend-item:hover,.legend-item.active{background:#f5f4fa;border-color:#e8e7f0}
+.legend-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.legend-label{flex:1;font-size:.9rem;font-weight:600}
+.legend-pct{font-size:.9rem;font-weight:700;color:#5a51ff}
+.legend-eur{font-size:.8rem;color:#9a9cb0;margin-left:4px}
+.info-panel{background:#fff;border-radius:16px;border:1px solid #e8e7f0;padding:28px;box-shadow:0 2px 16px rgba(31,35,64,.06)}
+.info-panel h2{font-size:1.25rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.info-panel h2 .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.info-pct{font-size:2.2rem;font-weight:800;color:#5a51ff;margin-bottom:4px}
+.info-eur{font-size:1rem;color:#6b6e80;margin-bottom:16px}
+.info-desc{font-size:.92rem;color:#4a4d60;line-height:1.7;margin-bottom:20px}
+.tip-box{background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border-radius:12px;padding:16px 20px;border-left:4px solid #00c5af}
+.tip-box h3{font-size:.85rem;font-weight:700;color:#00c5af;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.tip-box p{font-size:.88rem;color:#374151;line-height:1.6}
+.info-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;text-align:center;color:#9a9cb0}
+.info-placeholder svg{width:64px;height:64px;margin-bottom:16px;opacity:.4}
+.info-placeholder p{font-size:1rem}
+.bill-input-row{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:32px;flex-wrap:wrap}
+.bill-input-row label{font-size:.9rem;font-weight:600;color:#6b6e80}
+.bill-input{width:100px;padding:8px 12px;border:2px solid #e8e7f0;border-radius:8px;font-size:1rem;font-weight:700;color:#1f2340;text-align:center;outline:none;transition:border-color .2s}
+.bill-input:focus{border-color:#5a51ff}
+.bill-input-row span{font-size:.9rem;color:#6b6e80}
+footer{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid #e8e7f0;color:#9a9cb0;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Composizione della Bolletta</h1>
+<p class="subtitle">Scopri come è composto il prezzo che paghi ogni mese per luce e gas</p>
+</header>
+
+<div class="toggle-wrap">
+<div class="toggle">
+<button class="active" data-type="luce" onclick="switchType('luce')">Luce</button>
+<button data-type="gas" onclick="switchType('gas')">Gas</button>
+</div>
+</div>
+
+<div class="bill-input-row">
+<label for="billAmount">Bolletta mensile di esempio:</label>
+<span>€</span>
+<input type="number" id="billAmount" class="bill-input" value="80" min="10" max="500" step="5" onchange="updateBill()" oninput="updateBill()">
+<span>/mese</span>
+</div>
+
+<div class="main-grid">
+<div class="chart-section">
+<div class="chart-container">
+<svg id="donutChart" viewBox="0 0 400 400"></svg>
+<div class="chart-center">
+<div class="total-label">Totale</div>
+<div class="total-value" id="centerTotal">€80</div>
+<div class="total-sub">/mese</div>
+</div>
+<div class="tooltip" id="tooltip"></div>
+</div>
+<div class="legend" id="legend"></div>
+</div>
+<div class="info-panel" id="infoPanel">
+<div class="info-placeholder">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+<p>Clicca su una voce del grafico<br>per vedere i dettagli</p>
+</div>
+</div>
+</div>
+
+<footer>
+<p>Dati indicativi basati su medie ARERA 2024. Le percentuali possono variare in base al fornitore e al tipo di contratto.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+const DATA = {
+  luce: [
+    { label: 'Spesa materia energia', pct: 44, color: '#5a51ff',
+      desc: 'È la voce principale e comprende il costo dell\'energia elettrica consumata, il prezzo di commercializzazione e il dispacciamento. Questa è l\'unica componente che varia tra i fornitori.',
+      tip: 'Confronta le offerte sul mercato libero. Il prezzo €/kWh è la leva principale per risparmiare. Scegli tariffe a prezzo fisso se vuoi stabilità.' },
+    { label: 'Trasporto e gestione contatore', pct: 20, color: '#00c5af',
+      desc: 'Copre i costi di distribuzione dell\'energia sulla rete e la gestione del contatore. È stabilita da ARERA e uguale per tutti i fornitori.',
+      tip: 'Questa voce non si può ridurre cambiando fornitore, ma puoi ottimizzare la potenza impegnata del contatore se è sovradimensionata (es. 4.5kW quando ne bastano 3kW).' },
+    { label: 'Oneri di sistema', pct: 19, color: '#d9f247',
+      desc: 'Finanziano incentivi alle rinnovabili, smantellamento nucleare, bonus sociale e altre politiche energetiche. Sono fissati da ARERA.',
+      tip: 'Non è possibile ridurre questa voce direttamente. Verifica se hai diritto al Bonus Sociale: può coprire una parte significativa degli oneri per famiglie a basso reddito.' },
+    { label: 'IVA', pct: 10, color: '#ff7a5c',
+      desc: 'Imposta sul Valore Aggiunto applicata sull\'intero importo della bolletta. Per uso domestico è al 10%, per le aziende al 22%.',
+      tip: 'L\'IVA è proporzionale al totale: riducendo le altre voci, riduci anche l\'IVA. Per le aziende, verificare la detraibilità.' },
+    { label: 'Accise', pct: 7, color: '#f59e0b',
+      desc: 'Imposte erariali sull\'energia elettrica. L\'importo dipende dal consumo. Sono ridotte per le prime abitazioni sotto certi consumi.',
+      tip: 'Se la tua residenza è dove hai il contatore, verifica di avere la tariffa residenziale applicata: le accise sono inferiori e c\'è un\'esenzione per i primi 150 kWh/mese.' }
+  ],
+  gas: [
+    { label: 'Spesa materia prima gas', pct: 38, color: '#5a51ff',
+      desc: 'Comprende il costo del gas naturale acquistato dal fornitore, la commercializzazione e i costi di stoccaggio. È la componente variabile tra fornitori.',
+      tip: 'Confronta il prezzo €/Smc tra le offerte. Le tariffe indicizzate seguono il mercato, quelle fisse danno prevedibilità. In periodi di prezzi bassi, blocca il prezzo.' },
+    { label: 'Trasporto e gestione contatore', pct: 19, color: '#00c5af',
+      desc: 'Costi per il trasporto del gas sulla rete di distribuzione locale e la lettura/manutenzione del contatore. Regolata da ARERA.',
+      tip: 'Effettua l\'autolettura regolarmente per evitare conguagli. Non puoi ridurre questa voce cambiando fornitore, ma eviti sorprese.' },
+    { label: 'Oneri di sistema', pct: 4, color: '#d9f247',
+      desc: 'Componenti tariffarie a copertura di costi per il risparmio energetico e lo sviluppo di fonti rinnovabili nel settore gas.',
+      tip: 'Voce minima nel gas. Controlla comunque di avere diritto al Bonus Gas se il tuo ISEE è sotto la soglia.' },
+    { label: 'IVA', pct: 17, color: '#ff7a5c',
+      desc: 'Per il gas, l\'IVA è al 10% sui primi 480 Smc/anno e al 22% sull\'eccedenza. Questo spiega la percentuale più alta rispetto alla luce.',
+      tip: 'Riduci i consumi di gas (isolamento termico, caldaia efficiente) per restare sotto la soglia dei 480 Smc/anno con IVA agevolata al 10%.' },
+    { label: 'Accise', pct: 22, color: '#f59e0b',
+      desc: 'Le accise sul gas sono significative e variano per scaglioni di consumo e zona climatica. Sono molto più pesanti rispetto alla luce.',
+      tip: 'Le accise crescono con il consumo. Investire in efficienza energetica (caldaia a condensazione, termostato smart) riduce i consumi e quindi le accise pagate.' }
+  ]
+};
+
+let currentType = 'luce';
+let billAmount = 80;
+let selectedIndex = -1;
+let animationProgress = 0;
+let animationFrame = null;
+let hoveredIndex = -1;
+
+const svg = document.getElementById('donutChart');
+const tooltipEl = document.getElementById('tooltip');
+const legendEl = document.getElementById('legend');
+const infoPanel = document.getElementById('infoPanel');
+
+const CX = 200, CY = 200, R = 140, STROKE = 50;
+
+function polarToXY(cx, cy, r, angleDeg) {
+  const rad = (angleDeg - 90) * Math.PI / 180;
+  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+}
+
+function describeArc(cx, cy, r, startAngle, endAngle) {
+  const start = polarToXY(cx, cy, r, endAngle);
+  const end = polarToXY(cx, cy, r, startAngle);
+  const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+  return `M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y}`;
+}
+
+function buildChart(progress) {
+  const data = DATA[currentType];
+  svg.innerHTML = '';
+  const ns = 'http://www.w3.org/2000/svg';
+  let startAngle = 0;
+
+  data.forEach((item, i) => {
+    const sweep = item.pct / 100 * 360 * progress;
+    if (sweep < 0.1) return;
+    const endAngle = startAngle + sweep;
+    const gap = 2;
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', describeArc(CX, CY, R, startAngle + gap/2, endAngle - gap/2));
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', item.color);
+    path.setAttribute('stroke-width', hoveredIndex === i || selectedIndex === i ? STROKE + 10 : STROKE);
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('data-index', i);
+    path.style.cursor = 'pointer';
+    path.style.transition = 'stroke-width 0.2s ease';
+    path.addEventListener('mouseenter', function(e) { onSegmentHover(e, i); });
+    path.addEventListener('mousemove', function(e) { onSegmentMove(e); });
+    path.addEventListener('mouseleave', function() { onSegmentLeave(i); });
+    path.addEventListener('click', function() { onSegmentClick(i); });
+    svg.appendChild(path);
+    startAngle = endAngle;
+  });
+}
+
+function buildLegend() {
+  const data = DATA[currentType];
+  legendEl.innerHTML = '';
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'legend-item' + (selectedIndex === i ? ' active' : '');
+    const eur = (billAmount * item.pct / 100).toFixed(2);
+    div.innerHTML = `<span class="legend-dot" style="background:${item.color}"></span>
+      <span class="legend-label">${item.label}</span>
+      <span class="legend-pct">${item.pct}%</span>
+      <span class="legend-eur">€${eur}</span>`;
+    div.addEventListener('click', () => onSegmentClick(i));
+    div.addEventListener('mouseenter', () => { hoveredIndex = i; buildChart(animationProgress); });
+    div.addEventListener('mouseleave', () => { hoveredIndex = -1; buildChart(animationProgress); });
+    legendEl.appendChild(div);
+  });
+}
+
+function showInfo(i) {
+  const data = DATA[currentType][i];
+  const eur = (billAmount * data.pct / 100).toFixed(2);
+  infoPanel.innerHTML = `
+    <h2><span class="dot" style="background:${data.color}"></span>${data.label}</h2>
+    <div class="info-pct">${data.pct}%</div>
+    <div class="info-eur">€${eur} su €${billAmount}/mese</div>
+    <p class="info-desc">${data.desc}</p>
+    <div class="tip-box">
+      <h3>Come ridurre questa voce?</h3>
+      <p>${data.tip}</p>
+    </div>`;
+}
+
+function onSegmentHover(e, i) {
+  hoveredIndex = i;
+  const data = DATA[currentType][i];
+  const eur = (billAmount * data.pct / 100).toFixed(2);
+  tooltipEl.textContent = `${data.label}: €${eur} (${data.pct}%)`;
+  tooltipEl.style.opacity = '1';
+  buildChart(animationProgress);
+}
+
+function onSegmentMove(e) {
+  const rect = svg.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  tooltipEl.style.left = x + 'px';
+  tooltipEl.style.top = (y - 50) + 'px';
+}
+
+function onSegmentLeave() {
+  hoveredIndex = -1;
+  tooltipEl.style.opacity = '0';
+  buildChart(animationProgress);
+}
+
+function onSegmentClick(i) {
+  selectedIndex = selectedIndex === i ? -1 : i;
+  if (selectedIndex >= 0) {
+    showInfo(selectedIndex);
+  } else {
+    infoPanel.innerHTML = `<div class="info-placeholder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+      <p>Clicca su una voce del grafico<br>per vedere i dettagli</p></div>`;
+  }
+  buildChart(animationProgress);
+  buildLegend();
+}
+
+function animateIn() {
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  animationProgress = 0;
+  const start = performance.now();
+  const duration = 900;
+  function tick(now) {
+    const elapsed = now - start;
+    animationProgress = Math.min(1, elapsed / duration);
+    animationProgress = 1 - Math.pow(1 - animationProgress, 3);
+    buildChart(animationProgress);
+    if (animationProgress < 1) animationFrame = requestAnimationFrame(tick);
+  }
+  animationFrame = requestAnimationFrame(tick);
+}
+
+window.switchType = function(type) {
+  currentType = type;
+  selectedIndex = -1;
+  document.querySelectorAll('.toggle button').forEach(b => {
+    b.classList.toggle('active', b.dataset.type === type);
+  });
+  infoPanel.innerHTML = `<div class="info-placeholder">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+    <p>Clicca su una voce del grafico<br>per vedere i dettagli</p></div>`;
+  buildLegend();
+  animateIn();
+};
+
+window.updateBill = function() {
+  const val = parseFloat(document.getElementById('billAmount').value);
+  if (!isNaN(val) && val > 0) {
+    billAmount = val;
+    document.getElementById('centerTotal').textContent = '€' + billAmount;
+    buildLegend();
+    if (selectedIndex >= 0) showInfo(selectedIndex);
+  }
+};
+
+buildLegend();
+animateIn();
+})();
+</script>
+</body>
+</html>

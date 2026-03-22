@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recensioni Fornitori Energia — Opinioni Reali Verificate</title>
+    <meta name="description" content="Confronta le recensioni verificate dei principali fornitori luce e gas in Italia: Enel, Eni, A2A, Edison, Sorgenia e Illumia. Opinioni reali degli utenti.">
+    <meta name="keywords" content="recensioni fornitori energia, opinioni Enel Energia, recensioni Eni Plenitude, A2A opinioni, Edison recensioni, Sorgenia recensioni, Illumia opinioni">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://papernest.it/tools/recensioni-fornitori-energia">
+    <meta property="og:title" content="Recensioni Fornitori Energia — Opinioni Reali Verificate">
+    <meta property="og:description" content="Scopri cosa dicono gli utenti sui principali fornitori di luce e gas. Recensioni aggregate e verificate.">
+    <meta property="og:type" content="article">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+        :root{
+            --navy:#1f2340;
+            --purple:#5a51ff;
+            --lime:#d9f247;
+            --teal:#00c5af;
+            --off-white:#fffdf7;
+            --warm-bg:#faf8f3;
+            --card-bg:#ffffff;
+            --gray-50:#f9f8f6;
+            --gray-100:#f0eeea;
+            --gray-200:#e2e0db;
+            --gray-300:#c8c5be;
+            --gray-400:#9e9b93;
+            --gray-600:#6b6960;
+            --gray-800:#3d3b35;
+            --orange:#ff8c42;
+            --red-soft:#ff6b6b;
+            --green-soft:#51cf66;
+            --star:#ffb830;
+            --reddit-orange:#ff5722;
+            --yt-red:#ff0000;
+            --radius:20px;
+            --radius-md:14px;
+            --radius-sm:8px;
+            --shadow:0 2px 16px rgba(31,35,64,.06);
+            --shadow-md:0 4px 24px rgba(31,35,64,.09);
+            --shadow-lg:0 8px 48px rgba(31,35,64,.12);
+        }
+
+        body{
+            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+            background:var(--warm-bg);
+            color:var(--navy);
+            line-height:1.6;
+        }
+
+        /* ── Hero ── */
+        .hero{
+            background:var(--card-bg);
+            border-bottom:1px solid var(--gray-100);
+            padding:2.5rem 1.5rem 1.5rem;
+            text-align:center;
+        }
+        .hero .eyebrow{
+            display:inline-flex;
+            align-items:center;
+            gap:.4em;
+            font-size:.75rem;
+            font-weight:700;
+            color:var(--purple);
+            text-transform:uppercase;
+            letter-spacing:.08em;
+            margin-bottom:.75rem;
+        }
+        .hero .eyebrow::before{
+            content:"";
+            width:8px;height:8px;
+            background:var(--teal);
+            border-radius:50%;
+            display:inline-block;
+        }
+        .hero h1{
+            font-size:clamp(1.5rem,3.5vw,2.2rem);
+            font-weight:800;
+            letter-spacing:-.02em;
+            margin-bottom:.5rem;
+        }
+        .hero p{
+            font-size:clamp(.9rem,2vw,1.05rem);
+            color:var(--gray-600);
+            max-width:560px;
+            margin:0 auto .75rem;
+        }
+        .hero .stats-row{
+            display:flex;
+            justify-content:center;
+            gap:2rem;
+            flex-wrap:wrap;
+            margin-top:1rem;
+            padding-top:1rem;
+            border-top:1px solid var(--gray-100);
+        }
+        .hero .stat{text-align:center}
+        .hero .stat-num{font-size:1.3rem;font-weight:800;color:var(--navy)}
+        .hero .stat-label{font-size:.72rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+
+        /* ── Filter tabs ── */
+        .filter-section{
+            max-width:960px;
+            margin:1.5rem auto 0;
+            padding:0 1.5rem;
+        }
+        .filter-bar{
+            display:flex;
+            gap:.5rem;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        /* Hidden radios */
+        .filter-radio{position:absolute;opacity:0;pointer-events:none}
+
+        .filter-label{
+            display:inline-block;
+            padding:.55em 1.3em;
+            border-radius:99px;
+            font-size:.85rem;
+            font-weight:700;
+            cursor:pointer;
+            border:2px solid var(--gray-200);
+            color:var(--gray-600);
+            background:var(--card-bg);
+            transition:all .25s;
+            user-select:none;
+        }
+        .filter-label:hover{
+            border-color:var(--purple);
+            color:var(--purple);
+        }
+
+        /* Active filter */
+        #filter-tutti:checked ~ .filter-bar .fl-tutti,
+        #filter-luce:checked ~ .filter-bar .fl-luce,
+        #filter-gas:checked ~ .filter-bar .fl-gas{
+            background:var(--purple);
+            color:#fff;
+            border-color:var(--purple);
+        }
+
+        /* ── Cards grid ── */
+        .cards{
+            max-width:960px;
+            margin:1.5rem auto 0;
+            padding:0 1.5rem 3rem;
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));
+            gap:1.25rem;
+        }
+
+        /* Filter visibility */
+        .card{transition:opacity .3s,transform .3s}
+
+        /* When "Luce" is selected, hide gas-only cards */
+        #filter-luce:checked ~ .cards .card[data-type="gas"]{
+            display:none;
+        }
+        /* When "Gas" is selected, hide luce-only cards */
+        #filter-gas:checked ~ .cards .card[data-type="luce"]{
+            display:none;
+        }
+        /* "Tutti" shows all — default */
+
+        /* ── Card design ── */
+        .card{
+            background:var(--card-bg);
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            overflow:hidden;
+            transition:box-shadow .3s,transform .3s;
+        }
+        .card:hover{
+            box-shadow:var(--shadow-lg);
+            transform:translateY(-3px);
+        }
+
+        /* Card header — colored stripe */
+        .card-head{
+            padding:1.25rem 1.25rem .75rem;
+            display:flex;
+            align-items:center;
+            gap:1rem;
+        }
+
+        /* Logo placeholder */
+        .logo-box{
+            width:52px;height:52px;
+            border-radius:var(--radius-md);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:900;
+            font-size:.7rem;
+            color:#fff;
+            letter-spacing:.03em;
+            text-transform:uppercase;
+            flex-shrink:0;
+            box-shadow:0 2px 8px rgba(0,0,0,.1);
+        }
+        .logo-enel{background:linear-gradient(135deg,#004b93,#0073cf)}
+        .logo-eni{background:linear-gradient(135deg,#ffd100,#ffaa00);color:var(--navy)}
+        .logo-a2a{background:linear-gradient(135deg,#e3001b,#b8000f)}
+        .logo-edison{background:linear-gradient(135deg,#e30613,#ff4444)}
+        .logo-sorgenia{background:linear-gradient(135deg,#00a651,#00cc66)}
+        .logo-illumia{background:linear-gradient(135deg,#f7941d,#ff6600)}
+
+        .card-info h2{
+            font-size:1.1rem;
+            font-weight:800;
+            margin-bottom:.15rem;
+        }
+        .card-info .card-sub{
+            font-size:.78rem;
+            color:var(--gray-400);
+            font-weight:500;
+        }
+        .card-info .card-type{
+            display:inline-block;
+            font-size:.65rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:.06em;
+            padding:.15em .55em;
+            border-radius:4px;
+            margin-left:.4em;
+        }
+        .type-luce{background:rgba(90,81,255,.1);color:var(--purple)}
+        .type-gas{background:rgba(0,197,175,.1);color:var(--teal)}
+        .type-dual{background:rgba(217,242,71,.3);color:var(--navy)}
+
+        /* Rating row */
+        .rating-row{
+            padding:.5rem 1.25rem;
+            display:flex;
+            align-items:center;
+            gap:.75rem;
+            flex-wrap:wrap;
+        }
+
+        /* CSS-only stars */
+        .stars{
+            display:inline-flex;
+            gap:2px;
+            position:relative;
+        }
+        .stars-bg,.stars-fg{display:flex;gap:2px}
+        .stars-bg{color:var(--gray-200)}
+        .stars-fg{
+            position:absolute;
+            top:0;left:0;
+            overflow:hidden;
+            white-space:nowrap;
+            color:var(--star);
+        }
+        .star-icon{font-size:1.1rem;line-height:1}
+        .rating-num{font-size:1.15rem;font-weight:800;color:var(--navy)}
+        .review-count{
+            font-size:.78rem;
+            color:var(--gray-400);
+            font-weight:500;
+        }
+
+        /* Platform badges */
+        .platforms{
+            padding:0 1.25rem .5rem;
+            display:flex;
+            gap:.4rem;
+            flex-wrap:wrap;
+        }
+        .platform-badge{
+            font-size:.65rem;
+            font-weight:700;
+            padding:.2em .6em;
+            border-radius:4px;
+            display:inline-flex;
+            align-items:center;
+            gap:.3em;
+        }
+        .pb-trustpilot{background:#00b67a;color:#fff}
+        .pb-google{background:#4285f4;color:#fff}
+        .pb-reddit{background:var(--reddit-orange);color:#fff}
+        .pb-youtube{background:var(--yt-red);color:#fff}
+
+        /* Pro/Con section */
+        .pro-con{
+            padding:.75rem 1.25rem;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:.75rem;
+            border-top:1px solid var(--gray-100);
+        }
+        .pro-list,.con-list{list-style:none}
+        .pro-label,.con-label{
+            font-size:.7rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:.06em;
+            margin-bottom:.35rem;
+        }
+        .pro-label{color:var(--green-soft)}
+        .con-label{color:var(--red-soft)}
+        .pro-list li,.con-list li{
+            font-size:.8rem;
+            color:var(--gray-600);
+            padding:.15em 0;
+            padding-left:1.1em;
+            position:relative;
+            line-height:1.4;
+        }
+        .pro-list li::before{
+            content:"+";
+            position:absolute;
+            left:0;
+            font-weight:800;
+            color:var(--green-soft);
+        }
+        .con-list li::before{
+            content:"\2212";
+            position:absolute;
+            left:0;
+            font-weight:800;
+            color:var(--red-soft);
+        }
+
+        /* Quote section — social style */
+        .quote-section{
+            border-top:1px solid var(--gray-100);
+            padding:1rem 1.25rem;
+        }
+        .quote-label{
+            font-size:.7rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:.06em;
+            color:var(--gray-400);
+            margin-bottom:.5rem;
+        }
+
+        /* YouTube-style quote */
+        .quote-yt{
+            display:flex;
+            gap:.75rem;
+            align-items:flex-start;
+            padding:.6rem 0;
+        }
+        .quote-yt .avatar{
+            width:32px;height:32px;
+            border-radius:50%;
+            flex-shrink:0;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:800;
+            font-size:.7rem;
+            color:#fff;
+        }
+        .quote-yt .quote-body{flex:1}
+        .quote-yt .quote-name{
+            font-size:.75rem;
+            font-weight:700;
+            color:var(--gray-800);
+        }
+        .quote-yt .quote-date{
+            font-size:.68rem;
+            color:var(--gray-400);
+            margin-left:.4em;
+            font-weight:400;
+        }
+        .quote-yt .quote-text{
+            font-size:.82rem;
+            color:var(--gray-600);
+            margin-top:.2rem;
+            line-height:1.5;
+            font-style:italic;
+        }
+        .quote-yt .quote-likes{
+            font-size:.7rem;
+            color:var(--gray-400);
+            margin-top:.25rem;
+            display:flex;
+            align-items:center;
+            gap:.3em;
+        }
+
+        /* Reddit-style quote */
+        .quote-reddit{
+            display:flex;
+            gap:.6rem;
+            padding:.6rem 0;
+        }
+        .quote-reddit .vote-col{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:.1rem;
+            min-width:28px;
+        }
+        .vote-arrow{
+            width:0;height:0;
+            border-left:6px solid transparent;
+            border-right:6px solid transparent;
+        }
+        .vote-up{border-bottom:8px solid var(--gray-300)}
+        .vote-down{border-top:8px solid var(--gray-300)}
+        .vote-score{font-size:.75rem;font-weight:800;color:var(--reddit-orange)}
+        .quote-reddit .quote-body{flex:1}
+        .quote-reddit .quote-meta{
+            font-size:.68rem;
+            color:var(--gray-400);
+        }
+        .quote-reddit .quote-meta strong{
+            color:var(--gray-600);
+        }
+        .quote-reddit .quote-text{
+            font-size:.82rem;
+            color:var(--gray-600);
+            margin-top:.2rem;
+            line-height:1.5;
+        }
+
+        /* ── Footer ── */
+        .footer{
+            text-align:center;
+            padding:1.5rem;
+            font-size:.78rem;
+            color:var(--gray-400);
+            border-top:1px solid var(--gray-100);
+            background:var(--card-bg);
+        }
+        .footer a{color:var(--purple);text-decoration:none;font-weight:600}
+        .footer .disc{max-width:600px;margin:.5rem auto 0;line-height:1.5}
+
+        /* ── Responsive ── */
+        @media(max-width:520px){
+            .pro-con{grid-template-columns:1fr;gap:.5rem}
+            .hero .stats-row{gap:1rem}
+            .cards{padding:0 1rem 2rem}
+            .card-head,.rating-row,.platforms,.pro-con,.quote-section{padding-left:1rem;padding-right:1rem}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero" role="banner">
+    <div class="eyebrow">Aggiornato Marzo 2025</div>
+    <h1>Recensioni Fornitori Energia</h1>
+    <p>Opinioni reali verificate su luce e gas dai principali portali: Trustpilot, Google, Reddit e YouTube.</p>
+    <div class="stats-row">
+        <div class="stat">
+            <div class="stat-num">6</div>
+            <div class="stat-label">Fornitori analizzati</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">12.400+</div>
+            <div class="stat-label">Recensioni aggregate</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Fonti verificate</div>
+        </div>
+    </div>
+</header>
+
+<!-- Filter section — radios BEFORE cards for CSS sibling selectors -->
+<section class="filter-section" aria-label="Filtra per tipo di fornitura">
+    <input type="radio" name="filter" id="filter-tutti" class="filter-radio" checked>
+    <input type="radio" name="filter" id="filter-luce" class="filter-radio">
+    <input type="radio" name="filter" id="filter-gas" class="filter-radio">
+
+    <div class="filter-bar">
+        <label for="filter-tutti" class="filter-label fl-tutti">Tutti</label>
+        <label for="filter-luce" class="filter-label fl-luce">Luce</label>
+        <label for="filter-gas" class="filter-label fl-gas">Gas</label>
+    </div>
+
+<!-- Cards grid -->
+<main class="cards">
+
+    <!-- ═══ ENEL ENERGIA ═══ -->
+    <article class="card" data-type="dual">
+        <div class="card-head">
+            <div class="logo-box logo-enel">Enel</div>
+            <div class="card-info">
+                <h2>Enel Energia</h2>
+                <span class="card-sub">Gruppo Enel &middot; Leader mercato libero</span>
+                <span class="card-type type-dual">Luce + Gas</span>
+            </div>
+        </div>
+        <div class="rating-row">
+            <span class="rating-num">3.2</span>
+            <span class="stars" aria-label="3.2 su 5 stelle">
+                <span class="stars-bg">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+                <span class="stars-fg" style="width:64%">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+            </span>
+            <span class="review-count">3.840 recensioni</span>
+        </div>
+        <div class="platforms">
+            <span class="platform-badge pb-trustpilot">Trustpilot 2.8</span>
+            <span class="platform-badge pb-google">Google 3.5</span>
+            <span class="platform-badge pb-reddit">Reddit</span>
+        </div>
+        <div class="pro-con">
+            <div>
+                <div class="pro-label">Pro</div>
+                <ul class="pro-list">
+                    <li>Copertura capillare in tutta Italia</li>
+                    <li>App ben fatta e autolettura facile</li>
+                    <li>Tariffe fisse competitive</li>
+                </ul>
+            </div>
+            <div>
+                <div class="con-label">Contro</div>
+                <ul class="con-list">
+                    <li>Servizio clienti lento nei picchi</li>
+                    <li>Conguagli a sorpresa segnalati</li>
+                    <li>Tempi di attivazione lunghi</li>
+                </ul>
+            </div>
+        </div>
+        <div class="quote-section">
+            <div class="quote-label">Dalla community</div>
+            <div class="quote-yt">
+                <div class="avatar" style="background:#4285f4">MR</div>
+                <div class="quote-body">
+                    <span class="quote-name">Marco R.</span>
+                    <span class="quote-date">2 mesi fa</span>
+                    <p class="quote-text">"L'app funziona bene e le tariffe fisse sono tra le migliori. Unico neo: quando ho avuto un problema ci ho messo 40 minuti per parlare con un operatore."</p>
+                    <div class="quote-likes">&#9757; 47 utili</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ═══ ENI PLENITUDE ═══ -->
+    <article class="card" data-type="dual">
+        <div class="card-head">
+            <div class="logo-box logo-eni">Eni</div>
+            <div class="card-info">
+                <h2>Eni Plenitude</h2>
+                <span class="card-sub">Ex Eni Gas e Luce &middot; Top 3 per clienti</span>
+                <span class="card-type type-dual">Luce + Gas</span>
+            </div>
+        </div>
+        <div class="rating-row">
+            <span class="rating-num">3.0</span>
+            <span class="stars" aria-label="3.0 su 5 stelle">
+                <span class="stars-bg">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+                <span class="stars-fg" style="width:60%">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+            </span>
+            <span class="review-count">2.950 recensioni</span>
+        </div>
+        <div class="platforms">
+            <span class="platform-badge pb-trustpilot">Trustpilot 2.5</span>
+            <span class="platform-badge pb-google">Google 3.3</span>
+            <span class="platform-badge pb-youtube">YouTube</span>
+        </div>
+        <div class="pro-con">
+            <div>
+                <div class="pro-label">Pro</div>
+                <ul class="pro-list">
+                    <li>Offerte bundle con fibra e assicurazione</li>
+                    <li>Programma fedelt&agrave; con sconti</li>
+                    <li>Rete di punti vendita ampia</li>
+                </ul>
+            </div>
+            <div>
+                <div class="con-label">Contro</div>
+                <ul class="con-list">
+                    <li>Bollette poco chiare</li>
+                    <li>Costi nascosti segnalati</li>
+                    <li>Assistenza telefonica criticata</li>
+                </ul>
+            </div>
+        </div>
+        <div class="quote-section">
+            <div class="quote-label">Dalla community</div>
+            <div class="quote-reddit">
+                <div class="vote-col">
+                    <div class="vote-arrow vote-up"></div>
+                    <span class="vote-score">23</span>
+                    <div class="vote-arrow vote-down"></div>
+                </div>
+                <div class="quote-body">
+                    <div class="quote-meta"><strong>u/energia_italia</strong> &middot; r/italy &middot; 3 mesi fa</div>
+                    <p class="quote-text">"Il programma punti &egrave; carino ma le bollette sono un geroglifico. Ho dovuto chiamare 3 volte per capire un addebito."</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ═══ A2A ENERGIA ═══ -->
+    <article class="card" data-type="luce">
+        <div class="card-head">
+            <div class="logo-box logo-a2a">A2A</div>
+            <div class="card-info">
+                <h2>A2A Energia</h2>
+                <span class="card-sub">Forte nel Nord Italia &middot; Utility multi-servizio</span>
+                <span class="card-type type-luce">Luce</span>
+            </div>
+        </div>
+        <div class="rating-row">
+            <span class="rating-num">3.5</span>
+            <span class="stars" aria-label="3.5 su 5 stelle">
+                <span class="stars-bg">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+                <span class="stars-fg" style="width:70%">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+            </span>
+            <span class="review-count">1.620 recensioni</span>
+        </div>
+        <div class="platforms">
+            <span class="platform-badge pb-trustpilot">Trustpilot 3.2</span>
+            <span class="platform-badge pb-google">Google 3.7</span>
+        </div>
+        <div class="pro-con">
+            <div>
+                <div class="pro-label">Pro</div>
+                <ul class="pro-list">
+                    <li>100% energia verde certificata</li>
+                    <li>Bolletta chiara e trasparente</li>
+                    <li>Attivazione rapida</li>
+                </ul>
+            </div>
+            <div>
+                <div class="con-label">Contro</div>
+                <ul class="con-list">
+                    <li>Disponibile solo al Nord</li>
+                    <li>Poche offerte promozionali</li>
+                    <li>App migliorabile</li>
+                </ul>
+            </div>
+        </div>
+        <div class="quote-section">
+            <div class="quote-label">Dalla community</div>
+            <div class="quote-yt">
+                <div class="avatar" style="background:var(--teal)">LB</div>
+                <div class="quote-body">
+                    <span class="quote-name">Laura B.</span>
+                    <span class="quote-date">1 mese fa</span>
+                    <p class="quote-text">"Finalmente una bolletta che si capisce! Sono passata da Enel e la differenza nella chiarezza &egrave; enorme. Prezzo onesto."</p>
+                    <div class="quote-likes">&#9757; 31 utili</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ═══ EDISON ENERGIA ═══ -->
+    <article class="card" data-type="gas">
+        <div class="card-head">
+            <div class="logo-box logo-edison">Edison</div>
+            <div class="card-info">
+                <h2>Edison Energia</h2>
+                <span class="card-sub">Storico operatore italiano &middot; Gruppo EDF</span>
+                <span class="card-type type-gas">Gas</span>
+            </div>
+        </div>
+        <div class="rating-row">
+            <span class="rating-num">3.8</span>
+            <span class="stars" aria-label="3.8 su 5 stelle">
+                <span class="stars-bg">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+                <span class="stars-fg" style="width:76%">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+            </span>
+            <span class="review-count">1.890 recensioni</span>
+        </div>
+        <div class="platforms">
+            <span class="platform-badge pb-trustpilot">Trustpilot 3.6</span>
+            <span class="platform-badge pb-google">Google 4.0</span>
+            <span class="platform-badge pb-reddit">Reddit</span>
+        </div>
+        <div class="pro-con">
+            <div>
+                <div class="pro-label">Pro</div>
+                <ul class="pro-list">
+                    <li>Prezzo bloccato fino a 24 mesi</li>
+                    <li>Assistenza clienti reattiva</li>
+                    <li>Zero costi nascosti</li>
+                </ul>
+            </div>
+            <div>
+                <div class="con-label">Contro</div>
+                <ul class="con-list">
+                    <li>Meno promozioni rispetto ai big</li>
+                    <li>Area clienti web datata</li>
+                    <li>Tempi switch pi&ugrave; lunghi</li>
+                </ul>
+            </div>
+        </div>
+        <div class="quote-section">
+            <div class="quote-label">Dalla community</div>
+            <div class="quote-reddit">
+                <div class="vote-col">
+                    <div class="vote-arrow vote-up"></div>
+                    <span class="vote-score">38</span>
+                    <div class="vote-arrow vote-down"></div>
+                </div>
+                <div class="quote-body">
+                    <div class="quote-meta"><strong>u/bollette_pazze</strong> &middot; r/ItaliaPersonalFinance &middot; 5 mesi fa</div>
+                    <p class="quote-text">"Edison &egrave; la mia scelta da 2 anni. Prezzo bloccato, bolletta chiara, nessuna sorpresa. Non il pi&ugrave; economico in assoluto, ma il rapporto qualit&agrave;/prezzo &egrave; ottimo."</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ═══ SORGENIA ═══ -->
+    <article class="card" data-type="luce">
+        <div class="card-head">
+            <div class="logo-box logo-sorgenia">SRG</div>
+            <div class="card-info">
+                <h2>Sorgenia</h2>
+                <span class="card-sub">100% digitale &middot; Solo online</span>
+                <span class="card-type type-luce">Luce</span>
+            </div>
+        </div>
+        <div class="rating-row">
+            <span class="rating-num">4.1</span>
+            <span class="stars" aria-label="4.1 su 5 stelle">
+                <span class="stars-bg">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+                <span class="stars-fg" style="width:82%">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+            </span>
+            <span class="review-count">1.340 recensioni</span>
+        </div>
+        <div class="platforms">
+            <span class="platform-badge pb-trustpilot">Trustpilot 4.0</span>
+            <span class="platform-badge pb-google">Google 4.2</span>
+            <span class="platform-badge pb-youtube">YouTube</span>
+        </div>
+        <div class="pro-con">
+            <div>
+                <div class="pro-label">Pro</div>
+                <ul class="pro-list">
+                    <li>Prezzi tra i pi&ugrave; bassi del mercato</li>
+                    <li>Gestione 100% da app</li>
+                    <li>Attivazione in 5 minuti</li>
+                </ul>
+            </div>
+            <div>
+                <div class="con-label">Contro</div>
+                <ul class="con-list">
+                    <li>Nessun punto vendita fisico</li>
+                    <li>Assistenza solo chat e email</li>
+                    <li>Non adatto a chi &egrave; poco digitale</li>
+                </ul>
+            </div>
+        </div>
+        <div class="quote-section">
+            <div class="quote-label">Dalla community</div>
+            <div class="quote-yt">
+                <div class="avatar" style="background:var(--purple)">GF</div>
+                <div class="quote-body">
+                    <span class="quote-name">Giuseppe F.</span>
+                    <span class="quote-date">3 settimane fa</span>
+                    <p class="quote-text">"Sorgenia &egrave; il Netflix dell'energia: fai tutto dal telefono, zero burocrazia. Sono passato dalla maggior tutela e risparmio circa 15% al mese."</p>
+                    <div class="quote-likes">&#9757; 62 utili</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ═══ ILLUMIA ═══ -->
+    <article class="card" data-type="gas">
+        <div class="card-head">
+            <div class="logo-box logo-illumia">ILL</div>
+            <div class="card-info">
+                <h2>Illumia</h2>
+                <span class="card-sub">Bologna &middot; Crescita rapida nel mercato libero</span>
+                <span class="card-type type-gas">Gas</span>
+            </div>
+        </div>
+        <div class="rating-row">
+            <span class="rating-num">3.9</span>
+            <span class="stars" aria-label="3.9 su 5 stelle">
+                <span class="stars-bg">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+                <span class="stars-fg" style="width:78%">
+                    <span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span><span class="star-icon">&#9733;</span>
+                </span>
+            </span>
+            <span class="review-count">760 recensioni</span>
+        </div>
+        <div class="platforms">
+            <span class="platform-badge pb-trustpilot">Trustpilot 3.8</span>
+            <span class="platform-badge pb-google">Google 4.0</span>
+        </div>
+        <div class="pro-con">
+            <div>
+                <div class="pro-label">Pro</div>
+                <ul class="pro-list">
+                    <li>Offerte gas molto competitive</li>
+                    <li>Assistenza clienti personale</li>
+                    <li>Nessun vincolo contrattuale</li>
+                </ul>
+            </div>
+            <div>
+                <div class="con-label">Contro</div>
+                <ul class="con-list">
+                    <li>Brand poco conosciuto</li>
+                    <li>Meno recensioni online</li>
+                    <li>App meno matura dei big</li>
+                </ul>
+            </div>
+        </div>
+        <div class="quote-section">
+            <div class="quote-label">Dalla community</div>
+            <div class="quote-reddit">
+                <div class="vote-col">
+                    <div class="vote-arrow vote-up"></div>
+                    <span class="vote-score">15</span>
+                    <div class="vote-arrow vote-down"></div>
+                </div>
+                <div class="quote-body">
+                    <div class="quote-meta"><strong>u/gas_check</strong> &middot; r/ItaliaPersonalFinance &middot; 2 mesi fa</div>
+                    <p class="quote-text">"Piccolo fornitore ma serio. Il gas mi costa meno che con Eni e quando ho chiamato mi ha risposto una persona vera in 2 minuti. Raro."</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+</main>
+</section>
+
+<footer class="footer">
+    <p>Dati aggregati da Trustpilot, Google Reviews, Reddit e YouTube &middot; <a href="https://papernest.it">Papernest Italia</a></p>
+    <p class="disc">Le recensioni sono raccolte da fonti pubbliche e aggregate a scopo informativo. I rating possono variare nel tempo. Ultimo aggiornamento: Marzo 2025.</p>
+</footer>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Recensioni Fornitori Energia Italia 2025",
+    "description": "Classifica e recensioni aggregate dei principali fornitori di luce e gas in Italia.",
+    "numberOfItems": 6,
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+                "@type": "Organization",
+                "name": "Enel Energia",
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "3.2",
+                    "reviewCount": "3840",
+                    "bestRating": "5"
+                }
+            }
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+                "@type": "Organization",
+                "name": "Eni Plenitude",
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "3.0",
+                    "reviewCount": "2950",
+                    "bestRating": "5"
+                }
+            }
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+                "@type": "Organization",
+                "name": "A2A Energia",
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "3.5",
+                    "reviewCount": "1620",
+                    "bestRating": "5"
+                }
+            }
+        },
+        {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+                "@type": "Organization",
+                "name": "Edison Energia",
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "3.8",
+                    "reviewCount": "1890",
+                    "bestRating": "5"
+                }
+            }
+        },
+        {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+                "@type": "Organization",
+                "name": "Sorgenia",
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.1",
+                    "reviewCount": "1340",
+                    "bestRating": "5"
+                }
+            }
+        },
+        {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+                "@type": "Organization",
+                "name": "Illumia",
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "3.9",
+                    "reviewCount": "760",
+                    "bestRating": "5"
+                }
+            }
+        }
+    ]
+}
+</script>
+
+</body>
+</html>

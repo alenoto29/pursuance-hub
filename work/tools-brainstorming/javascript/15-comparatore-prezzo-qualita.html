@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confronto Fornitori Energia — Prezzo vs Qualità</title>
+<meta name="description" content="Confronta i fornitori di luce e gas in Italia. Scatter plot interattivo: prezzo vs qualità del servizio secondo le recensioni degli utenti.">
+<meta name="keywords" content="confronto fornitori energia, miglior fornitore luce, miglior fornitore gas, prezzo energia, recensioni fornitori, Enel, Eni, A2A, Edison, Sorgenia">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9fc;color:#1f2340;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+header{text-align:center;margin-bottom:32px}
+h1{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;color:#1f2340;letter-spacing:-0.02em;margin-bottom:6px}
+.subtitle{font-size:clamp(0.9rem,2vw,1.05rem);color:#6b6e80;max-width:520px;margin:0 auto}
+.controls{display:flex;justify-content:center;align-items:center;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.toggle{display:flex;background:#e8e9f0;border-radius:10px;padding:3px;gap:3px}
+.toggle button{border:none;background:transparent;padding:10px 28px;font-size:.9rem;font-weight:600;border-radius:8px;cursor:pointer;color:#6b6e80;transition:all .25s}
+.toggle button.active{background:#1f2340;color:#fff;box-shadow:0 2px 8px rgba(31,35,64,.2)}
+.size-legend{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#9a9cb0}
+.size-legend span{display:inline-block;border-radius:50%;background:#d0d1da;vertical-align:middle}
+.chart-wrap{background:#fff;border:1px solid #e2e3ea;border-radius:16px;padding:24px 24px 16px;box-shadow:0 1px 8px rgba(31,35,64,.04);position:relative;overflow:hidden}
+.chart-area{position:relative;width:100%;aspect-ratio:16/10;min-height:340px}
+.chart-area svg{position:absolute;inset:0;width:100%;height:100%}
+.quadrant-label{position:absolute;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#c8c9d4;pointer-events:none;user-select:none}
+.q-tl{top:12px;left:12px;color:#d4a06a}
+.q-tr{top:12px;right:12px;color:#00c5af}
+.q-bl{bottom:12px;left:12px;color:#e06060}
+.q-br{bottom:12px;right:12px;color:#9a9cb0}
+.tooltip{position:fixed;background:#1f2340;color:#fff;padding:12px 18px;border-radius:12px;font-size:.82rem;pointer-events:none;opacity:0;transition:opacity .15s;z-index:100;box-shadow:0 8px 30px rgba(31,35,64,.3);max-width:260px;line-height:1.5}
+.tooltip .tt-name{font-weight:700;font-size:.95rem;margin-bottom:4px}
+.tooltip .tt-row{display:flex;justify-content:space-between;gap:16px}
+.tooltip .tt-label{color:#9a9cb0}
+.detail-card{background:#fff;border:2px solid #5a51ff;border-radius:16px;padding:28px;margin-top:20px;display:none;animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.detail-card.show{display:block}
+.detail-header{display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.detail-avatar{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;color:#fff}
+.detail-name{font-size:1.3rem;font-weight:800}
+.detail-rating{display:flex;align-items:center;gap:6px}
+.detail-rating .stars{color:#f59e0b;font-size:1.1rem}
+.detail-rating .rating-num{font-weight:700;font-size:1.1rem}
+.detail-rating .reviews{font-size:.82rem;color:#9a9cb0}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:20px}
+.detail-stat{background:#f8f9fc;border-radius:10px;padding:14px 16px}
+.detail-stat .stat-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#9a9cb0;font-weight:600}
+.detail-stat .stat-value{font-size:1.4rem;font-weight:800;color:#1f2340}
+.detail-cta{display:inline-block;background:#5a51ff;color:#fff;padding:12px 32px;border-radius:10px;font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.detail-cta:hover{background:#4840d9}
+.detail-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#9a9cb0;padding:4px 8px}
+.detail-close:hover{color:#1f2340}
+.axis-label{font-size:.72rem;fill:#9a9cb0;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+footer{text-align:center;margin-top:40px;color:#9a9cb0;font-size:.78rem}
+@media(max-width:600px){.chart-area{aspect-ratio:1/1;min-height:300px}.quadrant-label{font-size:.6rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Prezzo vs Qualit&agrave; dei Fornitori</h1>
+<p class="subtitle">Scatter plot interattivo: scopri chi offre il miglior rapporto tra prezzo e soddisfazione degli utenti</p>
+</header>
+
+<div class="controls">
+<div class="toggle">
+<button class="active" data-type="luce" onclick="switchType('luce')">Luce</button>
+<button data-type="gas" onclick="switchType('gas')">Gas</button>
+</div>
+<div class="size-legend">
+<span style="width:10px;height:10px"></span> Poche recensioni
+<span style="width:20px;height:20px"></span> Molte recensioni
+</div>
+</div>
+
+<div class="chart-wrap">
+<div class="chart-area" id="chartArea">
+<div class="quadrant-label q-tl">Costoso ma amato</div>
+<div class="quadrant-label q-tr">Il migliore &#9733;</div>
+<div class="quadrant-label q-bl">Da evitare</div>
+<div class="quadrant-label q-br">Economico ma rischioso</div>
+<svg id="scatterSvg" preserveAspectRatio="none"></svg>
+</div>
+</div>
+
+<div class="detail-card" id="detailCard" style="position:relative">
+<button class="detail-close" onclick="closeDetail()">&times;</button>
+<div id="detailContent"></div>
+</div>
+
+<footer>
+<p>Dati demo a scopo illustrativo. Prezzi medi mercato libero 2024. Rating basati su recensioni aggregate.</p>
+</footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+(function(){
+
+const PROVIDERS = {
+  luce: [
+    { name:'Enel Energia', price:0.082, rating:4.1, reviews:12450, color:'#5a51ff', offer:'Luce Flex' },
+    { name:'Eni Plenitude', price:0.079, rating:3.9, reviews:8720, color:'#00c5af', offer:'Trend Casa Luce' },
+    { name:'A2A Energia', price:0.085, rating:4.0, reviews:5340, color:'#f59e0b', offer:'Click Luce' },
+    { name:'Edison', price:0.088, rating:3.8, reviews:6890, color:'#ff7a5c', offer:'World Luce' },
+    { name:'Sorgenia', price:0.081, rating:4.3, reviews:4210, color:'#d9f247', offer:'Next Energy Luce' },
+    { name:'Illumia', price:0.084, rating:4.0, reviews:2180, color:'#e879f9', offer:'Luce Wow' }
+  ],
+  gas: [
+    { name:'Enel Energia', price:0.95, rating:4.1, reviews:12450, color:'#5a51ff', offer:'Gas Flex' },
+    { name:'Eni Plenitude', price:0.89, rating:3.9, reviews:8720, color:'#00c5af', offer:'Trend Casa Gas' },
+    { name:'A2A Energia', price:0.92, rating:4.0, reviews:5340, color:'#f59e0b', offer:'Click Gas' },
+    { name:'Edison', price:0.97, rating:3.8, reviews:6890, color:'#ff7a5c', offer:'World Gas' },
+    { name:'Sorgenia', price:0.88, rating:4.3, reviews:4210, color:'#d9f247', offer:'Next Energy Gas' },
+    { name:'Illumia', price:0.91, rating:4.0, reviews:2180, color:'#e879f9', offer:'Gas Wow' }
+  ]
+};
+
+const UNIT = { luce: '€/kWh', gas: '€/Smc' };
+
+let currentType = 'luce';
+let selectedIdx = -1;
+let animPhase = 0;
+
+const svg = document.getElementById('scatterSvg');
+const tooltipEl = document.getElementById('tooltip');
+const detailCard = document.getElementById('detailCard');
+const detailContent = document.getElementById('detailContent');
+const ns = 'http://www.w3.org/2000/svg';
+
+const PAD = { top:40, right:30, bottom:50, left:55 };
+
+function getChartSize() {
+  const area = document.getElementById('chartArea');
+  return { w: area.clientWidth, h: area.clientHeight };
+}
+
+function getScales(data, w, h) {
+  const prices = data.map(d => d.price);
+  const pMin = Math.min(...prices), pMax = Math.max(...prices);
+  const pPad = (pMax - pMin) * 0.25 || 0.01;
+  const rMin = 3.5, rMax = 4.5;
+
+  return {
+    xMin: pMin - pPad, xMax: pMax + pPad,
+    yMin: rMin, yMax: rMax,
+    toX: v => PAD.left + (v - (pMin - pPad)) / ((pMax + pPad) - (pMin - pPad)) * (w - PAD.left - PAD.right),
+    toY: v => PAD.top + (rMax - v) / (rMax - rMin) * (h - PAD.top - PAD.bottom),
+    midX: (pMin + pMax) / 2,
+    midY: (rMin + rMax) / 2,
+    w, h
+  };
+}
+
+function radiusFromReviews(r) {
+  return 8 + Math.sqrt(r / 300) * 2.5;
+}
+
+function buildGrid(s) {
+  let html = '';
+  const data = PROVIDERS[currentType];
+  const prices = data.map(d=>d.price);
+  const pMin = Math.min(...prices), pMax = Math.max(...prices);
+
+  // horizontal grid lines (rating)
+  for (let r = 3.5; r <= 4.5; r += 0.25) {
+    const y = s.toY(r);
+    html += `<line x1="${PAD.left}" y1="${y}" x2="${s.w - PAD.right}" y2="${y}" stroke="#ecedf2" stroke-width="1"/>`;
+    html += `<text x="${PAD.left - 8}" y="${y + 4}" text-anchor="end" class="axis-label" font-size="11">${r.toFixed(1)}</text>`;
+  }
+
+  // vertical grid lines (price)
+  const step = currentType === 'luce' ? 0.002 : 0.02;
+  const start = currentType === 'luce' ? Math.floor(s.xMin/step)*step : Math.floor(s.xMin/step)*step;
+  for (let p = start; p <= s.xMax; p += step) {
+    const x = s.toX(p);
+    if (x < PAD.left || x > s.w - PAD.right) continue;
+    html += `<line x1="${x}" y1="${PAD.top}" x2="${x}" y2="${s.h - PAD.bottom}" stroke="#ecedf2" stroke-width="1"/>`;
+    const label = currentType === 'luce' ? p.toFixed(3) : p.toFixed(2);
+    html += `<text x="${x}" y="${s.h - PAD.bottom + 20}" text-anchor="middle" class="axis-label" font-size="11">${label}</text>`;
+  }
+
+  // midlines for quadrants
+  const mx = s.toX(s.midX), my = s.toY(s.midY);
+  html += `<line x1="${mx}" y1="${PAD.top}" x2="${mx}" y2="${s.h-PAD.bottom}" stroke="#d0d1da" stroke-width="1" stroke-dasharray="6,4"/>`;
+  html += `<line x1="${PAD.left}" y1="${my}" x2="${s.w-PAD.right}" y2="${my}" stroke="#d0d1da" stroke-width="1" stroke-dasharray="6,4"/>`;
+
+  // axis labels
+  html += `<text x="${s.w/2}" y="${s.h - 4}" text-anchor="middle" class="axis-label" font-size="12">Prezzo (${UNIT[currentType]})</text>`;
+  html += `<text x="14" y="${s.h/2}" text-anchor="middle" transform="rotate(-90,14,${s.h/2})" class="axis-label" font-size="12">Rating utenti</text>`;
+
+  // border
+  html += `<rect x="${PAD.left}" y="${PAD.top}" width="${s.w-PAD.left-PAD.right}" height="${s.h-PAD.top-PAD.bottom}" fill="none" stroke="#e2e3ea" stroke-width="1" rx="2"/>`;
+
+  return html;
+}
+
+function render(progress) {
+  const { w, h } = getChartSize();
+  const data = PROVIDERS[currentType];
+  const s = getScales(data, w, h);
+
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+  let html = buildGrid(s);
+
+  data.forEach((d, i) => {
+    const cx = s.toX(d.price);
+    const cy = s.toY(d.rating);
+    const r = radiusFromReviews(d.reviews);
+
+    // Animate from center
+    const startX = s.w / 2, startY = s.h / 2;
+    const curX = startX + (cx - startX) * progress;
+    const curY = startY + (cy - startY) * progress;
+    const curR = r * progress;
+    const opacity = Math.min(1, progress * 1.5);
+
+    html += `<circle cx="${curX}" cy="${curY}" r="${curR}" fill="${d.color}" fill-opacity="0.85" stroke="#fff" stroke-width="2.5"
+      style="cursor:pointer;filter:drop-shadow(0 2px 6px rgba(0,0,0,.12));transition:r 0.15s"
+      data-index="${i}"
+      onmouseenter="handleHover(event,${i})" onmousemove="handleMove(event)" onmouseleave="handleLeave()" onclick="handleClick(${i})" opacity="${opacity}"/>`;
+
+    // Name label
+    if (progress > 0.7) {
+      const labelOpacity = (progress - 0.7) / 0.3;
+      html += `<text x="${curX}" y="${curY - curR - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2340" opacity="${labelOpacity}">${d.name.split(' ')[0]}</text>`;
+    }
+  });
+
+  svg.innerHTML = html;
+}
+
+function animateIn() {
+  animPhase = 0;
+  const start = performance.now();
+  const dur = 1000;
+  function tick(now) {
+    animPhase = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - animPhase, 3);
+    render(eased);
+    if (animPhase < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+window.handleHover = function(e, i) {
+  const d = PROVIDERS[currentType][i];
+  tooltipEl.innerHTML = `<div class="tt-name">${d.name}</div>
+    <div class="tt-row"><span class="tt-label">Offerta</span><span>${d.offer}</span></div>
+    <div class="tt-row"><span class="tt-label">Prezzo</span><span>${currentType==='luce'?d.price.toFixed(3):d.price.toFixed(2)} ${UNIT[currentType]}</span></div>
+    <div class="tt-row"><span class="tt-label">Rating</span><span>${d.rating.toFixed(1)} / 5</span></div>
+    <div class="tt-row"><span class="tt-label">Recensioni</span><span>${d.reviews.toLocaleString('it-IT')}</span></div>`;
+  tooltipEl.style.opacity = '1';
+  positionTooltip(e);
+  // enlarge circle
+  const circles = svg.querySelectorAll('circle');
+  if (circles[i]) circles[i].setAttribute('r', parseFloat(circles[i].getAttribute('r')) + 4);
+};
+
+function positionTooltip(e) {
+  const tw = 240;
+  let x = e.clientX + 16;
+  let y = e.clientY - 20;
+  if (x + tw > window.innerWidth) x = e.clientX - tw - 16;
+  if (y < 10) y = 10;
+  tooltipEl.style.left = x + 'px';
+  tooltipEl.style.top = y + 'px';
+}
+
+window.handleMove = function(e) { positionTooltip(e); };
+
+window.handleLeave = function() {
+  tooltipEl.style.opacity = '0';
+  render(animPhase < 1 ? animPhase : 1);
+};
+
+window.handleClick = function(i) {
+  selectedIdx = i;
+  const d = PROVIDERS[currentType][i];
+  const stars = '★'.repeat(Math.floor(d.rating)) + (d.rating % 1 >= 0.5 ? '½' : '');
+  detailContent.innerHTML = `
+    <div class="detail-header">
+      <div class="detail-avatar" style="background:${d.color}">${d.name[0]}</div>
+      <div>
+        <div class="detail-name">${d.name}</div>
+        <div style="color:#6b6e80;font-size:.88rem">Offerta: ${d.offer}</div>
+      </div>
+      <div class="detail-rating" style="margin-left:auto">
+        <span class="stars">${stars}</span>
+        <span class="rating-num">${d.rating.toFixed(1)}</span>
+        <span class="reviews">(${d.reviews.toLocaleString('it-IT')} recensioni)</span>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-stat">
+        <div class="stat-label">Prezzo</div>
+        <div class="stat-value">${currentType==='luce'?d.price.toFixed(3):d.price.toFixed(2)} <span style="font-size:.7em;color:#6b6e80">${UNIT[currentType]}</span></div>
+      </div>
+      <div class="detail-stat">
+        <div class="stat-label">Rating</div>
+        <div class="stat-value">${d.rating.toFixed(1)} <span style="font-size:.7em;color:#6b6e80">/ 5</span></div>
+      </div>
+      <div class="detail-stat">
+        <div class="stat-label">Recensioni</div>
+        <div class="stat-value">${d.reviews.toLocaleString('it-IT')}</div>
+      </div>
+      <div class="detail-stat">
+        <div class="stat-label">Costo stimato annuo</div>
+        <div class="stat-value">€${currentType==='luce'?(d.price*2700).toFixed(0):(d.price*1400).toFixed(0)}</div>
+      </div>
+    </div>
+    <button class="detail-cta" onclick="alert('Demo: reindirizzamento a Papernest per confronto offerte')">Confronta su Papernest</button>`;
+  detailCard.classList.add('show');
+  detailCard.scrollIntoView({ behavior:'smooth', block:'nearest' });
+};
+
+window.closeDetail = function() {
+  detailCard.classList.remove('show');
+  selectedIdx = -1;
+};
+
+window.switchType = function(type) {
+  currentType = type;
+  selectedIdx = -1;
+  detailCard.classList.remove('show');
+  document.querySelectorAll('.toggle button').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+  animateIn();
+};
+
+// Handle resize
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => render(1), 100);
+});
+
+animateIn();
+
+})();
+</script>
+</body>
+</html>

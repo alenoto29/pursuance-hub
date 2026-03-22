@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanto Risparmi Cambiando Fornitore — Calcolatore Risparmio</title>
+<meta name="description" content="Calcola quanto risparmi cambiando fornitore di luce e gas. Inserisci la tua bolletta attuale e scopri le migliori offerte con il risparmio annuale stimato.">
+<link rel="canonical" href="https://papernest.it/tools/calcolatore-risparmio">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1f2340;--purple:#5a51ff;--lime:#d9f247;--teal:#00c5af;--offwhite:#fffdf7;--green:#22c55e;--green-light:#dcfce7;--green-dark:#15803d}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(180deg,#f0fdf4 0%,#fff 40%,#f8fafc 100%);color:#1e293b;min-height:100vh;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:24px 16px}
+
+/* Header */
+header{text-align:center;margin-bottom:32px}
+.badge{display:inline-block;background:var(--green-light);color:var(--green-dark);font-size:0.78rem;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:800;color:var(--navy);margin-bottom:8px}
+h1 span{color:var(--green)}
+header p{color:#64748b;font-size:0.95rem;max-width:520px;margin:0 auto}
+
+/* Input section */
+.input-section{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.06);padding:28px;margin-bottom:32px;border:1px solid #e2e8f0}
+.input-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:end}
+.field label{display:block;font-weight:600;font-size:0.85rem;color:#475569;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:1rem;color:#1e293b;background:#f8fafc;transition:border .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--purple);background:#fff}
+.euro-wrap{position:relative}
+.euro-wrap::before{content:'€';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:#94a3b8;font-size:1.1rem}
+.euro-wrap input{padding-left:36px}
+.calc-btn{display:block;width:100%;margin-top:20px;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--green),#16a34a);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 16px rgba(34,197,94,.3)}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(34,197,94,.4)}
+
+/* Results */
+.results{display:none}
+.results.show{display:block}
+.results-header{text-align:center;margin-bottom:24px}
+.results-header h2{font-size:1.3rem;color:var(--navy);font-weight:700;margin-bottom:4px}
+.results-header p{color:#64748b;font-size:0.9rem}
+
+/* Offer cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.offer-card{background:#fff;border-radius:14px;border:2px solid #e2e8f0;padding:22px;position:relative;transition:transform .25s,box-shadow .25s}
+.offer-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.offer-card.best{border-color:var(--green);box-shadow:0 4px 24px rgba(34,197,94,.15)}
+.best-ribbon{position:absolute;top:-1px;right:16px;background:var(--green);color:#fff;font-size:0.7rem;font-weight:700;padding:4px 10px 6px;border-radius:0 0 8px 8px;text-transform:uppercase;letter-spacing:.3px}
+.card-provider{font-size:0.8rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.card-offer{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:14px}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:5px}
+.tag-fisso{background:#eef0ff;color:#5a51ff}
+.tag-variabile{background:#fff3e0;color:#e65100}
+.tag-verde{background:#e8f5e9;color:#2e7d32}
+.tag-bonus{background:#fce4ec;color:#c62828}
+.card-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #f1f5f9}
+.card-row .label{font-size:0.85rem;color:#64748b}
+.card-row .value{font-size:0.95rem;font-weight:700;color:#1e293b}
+.savings-row{display:flex;justify-content:space-between;align-items:center;background:var(--green-light);margin:14px -22px -22px;padding:14px 22px;border-radius:0 0 12px 12px}
+.savings-row .label{font-size:0.85rem;font-weight:600;color:var(--green-dark)}
+.savings-counter{font-size:1.4rem;font-weight:800;color:var(--green-dark);font-variant-numeric:tabular-nums}
+.cta-btn{display:block;width:100%;margin-top:14px;padding:11px;border:none;border-radius:8px;background:var(--purple);color:#fff;font-size:0.9rem;font-weight:700;cursor:pointer;transition:background .2s}
+.cta-btn:hover{background:#4a42e6}
+.offer-card.best .cta-btn{background:var(--green)}
+.offer-card.best .cta-btn:hover{background:#16a34a}
+
+/* Urgency */
+.urgency{text-align:center;margin-top:24px;padding:14px;background:linear-gradient(135deg,#fef3c7,#fff7ed);border:1px solid #fde68a;border-radius:10px;font-size:0.88rem;color:#92400e}
+.urgency strong{color:#b45309}
+
+/* Disclaimer */
+.disclaimer{text-align:center;padding:14px;margin-top:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:0.78rem;color:#94a3b8}
+footer{text-align:center;padding:24px 0 12px;color:#94a3b8;font-size:0.8rem}
+footer a{color:var(--purple);text-decoration:none}
+
+/* Responsive */
+@media(max-width:640px){
+    .input-grid{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <div class="badge">Gratuito e senza impegno</div>
+    <h1>Quanto <span>risparmi</span> cambiando fornitore?</h1>
+    <p>Inserisci la tua bolletta attuale e scopri in pochi secondi quanto potresti risparmiare all'anno</p>
+</header>
+
+<div class="input-section">
+    <div class="input-grid">
+        <div class="field">
+            <label for="bill">Bolletta mensile attuale</label>
+            <div class="euro-wrap">
+                <input type="number" id="bill" placeholder="120" min="30" max="500" value="120">
+            </div>
+        </div>
+        <div class="field">
+            <label for="mercato">Tipo fornitura</label>
+            <select id="mercato">
+                <option value="Luce">Luce</option>
+                <option value="Gas">Gas</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="provider">Fornitore attuale</label>
+            <select id="provider">
+                <option value="">Seleziona...</option>
+            </select>
+        </div>
+    </div>
+    <button class="calc-btn" id="calc-btn">Calcola il mio risparmio</button>
+</div>
+
+<div class="results" id="results">
+    <div class="results-header">
+        <h2>Le migliori offerte per te</h2>
+        <p id="results-subtitle"></p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="urgency">
+        <strong>Prezzi aggiornati a Marzo 2026</strong> — Le tariffe possono variare. Ti consigliamo di attivarle prima che cambino le condizioni di mercato.
+    </div>
+</div>
+
+<div class="disclaimer">
+    <strong>Nota:</strong> I risparmi indicati sono stime basate su dati medi di mercato a scopo illustrativo.
+    I risultati reali possono variare in base ai consumi effettivi, imposte e oneri di sistema.
+</div>
+
+<footer>
+    <p>Strumento gratuito offerto da <a href="https://papernest.it" target="_blank" rel="noopener">Papernest</a> — Confronta e attiva le migliori offerte luce e gas</p>
+</footer>
+
+</div>
+
+<script>
+/**
+ * =============================================
+ *  DATI OFFERTE — L'UNICA COSA CHE CAMBIA
+ * =============================================
+ *  Adesso: array hardcoded.
+ *  Dopo:   fetch('URL_GOOGLE_SHEET').then(r => r.json()).then(data => { OFFERTE = data; populateProviders(); });
+ *
+ *  prezzo_kwh_media = prezzo medio mercato tutelato (per calcolare il risparmio)
+ */
+var PREZZO_MEDIA = { Luce: 0.097, Gas: 1.08 };
+var CONSUMO_ANNUO_MEDIO = { Luce: 2700, Gas: 1034 };
+
+var OFFERTE = [
+    { fornitore: "Enel Energia",  offerta: "E-Light Luce",     prezzo: 0.082, tipo: "Prezzo fisso",     mercato: "Luce", verde: "Sì", bonus: "30€ sconto",      rating: 4.1 },
+    { fornitore: "Eni Plenitude", offerta: "Trend Casa Luce",  prezzo: 0.079, tipo: "Prezzo variabile", mercato: "Luce", verde: "Sì", bonus: "",                rating: 3.9 },
+    { fornitore: "A2A Energia",   offerta: "Click Luce",       prezzo: 0.085, tipo: "Prezzo fisso",     mercato: "Luce", verde: "No", bonus: "50€ buono Amazon", rating: 4.0 },
+    { fornitore: "Edison",        offerta: "World Luce",       prezzo: 0.088, tipo: "Prezzo fisso",     mercato: "Luce", verde: "Sì", bonus: "25€ sconto",      rating: 3.8 },
+    { fornitore: "Sorgenia",     offerta: "Next Energy Luce",  prezzo: 0.081, tipo: "Prezzo variabile", mercato: "Luce", verde: "Sì", bonus: "80€ buono regalo", rating: 4.3 },
+    { fornitore: "Illumia",       offerta: "Luce Flex",        prezzo: 0.084, tipo: "Prezzo variabile", mercato: "Luce", verde: "No", bonus: "",                rating: 4.0 },
+    { fornitore: "Enel Energia",  offerta: "E-Light Gas",      prezzo: 0.95,  tipo: "Prezzo fisso",     mercato: "Gas",  verde: "No", bonus: "30€ sconto",      rating: 4.1 },
+    { fornitore: "Eni Plenitude", offerta: "Trend Casa Gas",   prezzo: 0.89,  tipo: "Prezzo variabile", mercato: "Gas",  verde: "Sì", bonus: "",                rating: 3.9 },
+    { fornitore: "A2A Energia",   offerta: "Click Gas",        prezzo: 0.92,  tipo: "Prezzo fisso",     mercato: "Gas",  verde: "No", bonus: "50€ buono Amazon", rating: 4.0 },
+    { fornitore: "Edison",        offerta: "World Gas",        prezzo: 0.97,  tipo: "Prezzo fisso",     mercato: "Gas",  verde: "Sì", bonus: "25€ sconto",      rating: 3.8 },
+    { fornitore: "Sorgenia",     offerta: "Next Energy Gas",   prezzo: 0.88,  tipo: "Prezzo variabile", mercato: "Gas",  verde: "Sì", bonus: "80€ buono regalo", rating: 4.3 },
+    { fornitore: "Illumia",       offerta: "Gas Flex",         prezzo: 0.91,  tipo: "Prezzo variabile", mercato: "Gas",  verde: "No", bonus: "",                rating: 4.0 }
+];
+/* ============================================= */
+
+
+// --- Popola dropdown fornitori (dal dato) ---
+function populateProviders() {
+    var sel = document.getElementById('provider');
+    var mercato = document.getElementById('mercato').value;
+    var nomi = [];
+
+    OFFERTE.forEach(function(o) {
+        if (o.mercato === mercato && nomi.indexOf(o.fornitore) === -1) {
+            nomi.push(o.fornitore);
+        }
+    });
+
+    sel.innerHTML = '<option value="">Seleziona...</option>';
+    nomi.forEach(function(n) {
+        sel.innerHTML += '<option value="' + n + '">' + n + '</option>';
+    });
+}
+
+// --- Calcola risparmio e mostra card ---
+function calculate() {
+    var bill = parseFloat(document.getElementById('bill').value);
+    if (!bill || bill < 10) { alert('Inserisci un importo valido'); return; }
+
+    var mercato = document.getElementById('mercato').value;
+    var currentProvider = document.getElementById('provider').value;
+    var annualSpend = bill * 12;
+
+    // Filtra: solo offerte del mercato scelto, escluso fornitore attuale
+    var disponibili = OFFERTE.filter(function(o) {
+        return o.mercato === mercato && o.fornitore !== currentProvider;
+    });
+
+    // Calcola costo annuo e risparmio per ogni offerta
+    var consumo = CONSUMO_ANNUO_MEDIO[mercato];
+    var risultati = disponibili.map(function(o) {
+        var costoAnnuo = Math.round(o.prezzo * consumo);
+        // Scala il costo in proporzione alla bolletta dell'utente vs media
+        var costoMedio = Math.round(PREZZO_MEDIA[mercato] * consumo);
+        var rapporto = annualSpend / costoMedio;
+        var costoPersonale = Math.round(costoAnnuo * rapporto);
+        var risparmio = annualSpend - costoPersonale;
+
+        return {
+            fornitore: o.fornitore,
+            offerta: o.offerta,
+            prezzo: o.prezzo,
+            tipo: o.tipo,
+            verde: o.verde,
+            bonus: o.bonus,
+            rating: o.rating,
+            costoAnnuo: costoPersonale,
+            costoMensile: Math.round(costoPersonale / 12),
+            risparmio: risparmio > 0 ? risparmio : 0,
+            percentuale: annualSpend > 0 ? Math.round((risparmio / annualSpend) * 100) : 0
+        };
+    });
+
+    // Ordina per risparmio (il migliore prima)
+    risultati.sort(function(a, b) { return b.risparmio - a.risparmio; });
+
+    // Mostra solo le top (max quelle disponibili)
+    risultati = risultati.slice(0, 5);
+
+    // Aggiorna subtitle
+    document.getElementById('results-subtitle').textContent =
+        'Basato su una bolletta di €' + bill + '/mese (€' + annualSpend.toLocaleString('it-IT') + '/anno)';
+
+    // Genera card
+    var container = document.getElementById('cards');
+    container.innerHTML = '';
+
+    risultati.forEach(function(r, i) {
+        var isBest = (i === 0);
+        var card = document.createElement('div');
+        card.className = 'offer-card' + (isBest ? ' best' : '');
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+
+        var tags = '';
+        tags += r.tipo === 'Prezzo fisso'
+            ? '<span class="tag tag-fisso">Prezzo fisso</span>'
+            : '<span class="tag tag-variabile">Variabile</span>';
+        if (r.verde === 'Sì') tags += '<span class="tag tag-verde">Verde</span>';
+        if (r.bonus) tags += '<span class="tag tag-bonus">' + r.bonus + '</span>';
+
+        card.innerHTML =
+            (isBest ? '<div class="best-ribbon">Miglior offerta</div>' : '') +
+            '<div class="card-provider">' + r.fornitore + '</div>' +
+            '<div class="card-offer">' + r.offerta + '</div>' +
+            '<div class="card-tags">' + tags + '</div>' +
+            '<div class="card-row"><span class="label">Costo mensile stimato</span><span class="value">€' + r.costoMensile + '/mese</span></div>' +
+            '<div class="card-row"><span class="label">Costo annuale stimato</span><span class="value">€' + r.costoAnnuo.toLocaleString('it-IT') + '/anno</span></div>' +
+            '<div class="card-row"><span class="label">Sconto rispetto ad ora</span><span class="value" style="color:var(--green-dark)">-' + r.percentuale + '%</span></div>' +
+            '<div class="savings-row"><span class="label">Risparmio annuale</span><span class="savings-counter" data-target="' + r.risparmio + '">€ 0</span></div>' +
+            '<button class="cta-btn">Attiva questa offerta</button>';
+
+        container.appendChild(card);
+
+        // Animazione entrata + counter
+        setTimeout(function() {
+            card.style.transition = 'opacity .5s, transform .5s';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+            var counter = card.querySelector('.savings-counter');
+            animateCounter(counter, r.risparmio, 1200);
+        }, 150 + i * 120);
+    });
+
+    var res = document.getElementById('results');
+    res.classList.add('show');
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// --- Counter animato ---
+function animateCounter(el, target, duration) {
+    var startTime = null;
+    function step(ts) {
+        if (!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = '€ ' + Math.round(eased * target).toLocaleString('it-IT');
+        if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+// --- Init ---
+populateProviders();
+document.getElementById('mercato').addEventListener('change', populateProviders);
+document.getElementById('calc-btn').addEventListener('click', calculate);
+</script>
+</body>
+</html>

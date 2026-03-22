@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanto Risparmi Cambiando Fornitore — Calcolatore Risparmio</title>
+<meta name="description" content="Calcola quanto risparmi cambiando fornitore di luce e gas. Inserisci la tua bolletta attuale e scopri le migliori offerte con il risparmio annuale stimato.">
+<meta name="keywords" content="risparmio cambio fornitore, calcolo risparmio bolletta, confronto offerte energia, cambio gestore luce gas">
+<link rel="canonical" href="https://papernest.it/tools/calcolatore-risparmio">
+<meta property="og:title" content="Quanto Risparmi Cambiando Fornitore — Calcolatore Risparmio">
+<meta property="og:description" content="Scopri quanto puoi risparmiare cambiando fornitore di energia. Calcolo istantaneo e gratuito.">
+<meta property="og:type" content="website">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1f2340;--purple:#5a51ff;--lime:#d9f247;--teal:#00c5af;--offwhite:#fffdf7;--green:#22c55e;--green-light:#dcfce7;--green-dark:#15803d;--orange:#f59e0b;--red:#ef4444}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(180deg,#f0fdf4 0%,#fff 40%,#f8fafc 100%);color:#1e293b;min-height:100vh;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:24px 16px}
+header{text-align:center;margin-bottom:32px}
+.badge{display:inline-block;background:var(--green-light);color:var(--green-dark);font-size:0.78rem;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:800;color:var(--navy);margin-bottom:8px}
+header p{color:#64748b;font-size:0.95rem;max-width:520px;margin:0 auto}
+.input-section{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.06);padding:28px;margin-bottom:32px;border:1px solid #e2e8f0}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
+@media(max-width:550px){.input-grid{grid-template-columns:1fr}}
+.field label{display:block;font-weight:600;font-size:0.85rem;color:#475569;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:1rem;color:#1e293b;background:#f8fafc;transition:border .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--purple);background:#fff}
+.euro-wrap{position:relative}
+.euro-wrap::before{content:'€';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:#94a3b8;font-size:1.1rem}
+.euro-wrap input{padding-left:36px}
+.calc-btn{display:block;width:100%;margin-top:20px;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--green),#16a34a);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 16px rgba(34,197,94,.3)}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(34,197,94,.4)}
+.calc-btn:active{transform:translateY(0)}
+.results{display:none}
+.results.show{display:block}
+.results-header{text-align:center;margin-bottom:24px}
+.results-header h2{font-size:1.3rem;color:var(--navy);font-weight:700;margin-bottom:4px}
+.results-header p{color:#64748b;font-size:0.9rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.offer-card{background:#fff;border-radius:14px;border:2px solid #e2e8f0;padding:22px;position:relative;transition:transform .25s,box-shadow .25s}
+.offer-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.offer-card.best{border-color:var(--green);box-shadow:0 4px 24px rgba(34,197,94,.15)}
+.best-ribbon{position:absolute;top:-1px;right:16px;background:var(--green);color:#fff;font-size:0.7rem;font-weight:700;padding:4px 10px 6px;border-radius:0 0 8px 8px;text-transform:uppercase;letter-spacing:.3px}
+.card-provider{font-size:0.8rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.card-offer{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:14px}
+.card-price{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #f1f5f9}
+.card-price .label{font-size:0.85rem;color:#64748b}
+.card-price .value{font-size:0.95rem;font-weight:700;color:#1e293b}
+.savings-row{display:flex;justify-content:space-between;align-items:center;background:var(--green-light);margin:14px -22px -22px;padding:14px 22px;border-radius:0 0 12px 12px}
+.savings-row .label{font-size:0.85rem;font-weight:600;color:var(--green-dark)}
+.savings-counter{font-size:1.4rem;font-weight:800;color:var(--green-dark);font-variant-numeric:tabular-nums}
+.cta-btn{display:block;width:100%;margin-top:14px;padding:11px;border:none;border-radius:8px;background:var(--purple);color:#fff;font-size:0.9rem;font-weight:700;cursor:pointer;transition:background .2s}
+.cta-btn:hover{background:#4a42e6}
+.offer-card.best .cta-btn{background:var(--green)}
+.offer-card.best .cta-btn:hover{background:#16a34a}
+.urgency{text-align:center;margin-top:24px;padding:14px;background:linear-gradient(135deg,#fef3c7,#fff7ed);border:1px solid #fde68a;border-radius:10px;font-size:0.88rem;color:#92400e}
+.urgency strong{color:#b45309}
+footer{text-align:center;padding:24px 0 12px;color:#94a3b8;font-size:0.8rem}
+footer a{color:var(--purple);text-decoration:none}
+.disclaimer{text-align:center;padding:14px;margin-top:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:0.78rem;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="badge">Gratuito e senza impegno</div>
+<h1>Quanto risparmi cambiando fornitore?</h1>
+<p>Inserisci la tua bolletta attuale e scopri in pochi secondi quanto potresti risparmiare all'anno</p>
+</header>
+
+<div class="input-section">
+<div class="input-grid">
+<div class="field">
+<label for="bill">Bolletta mensile attuale</label>
+<div class="euro-wrap">
+<input type="number" id="bill" placeholder="120" min="30" max="500" value="120">
+</div>
+</div>
+<div class="field">
+<label for="provider">Fornitore attuale</label>
+<select id="provider">
+<option value="enel">Enel Energia</option>
+<option value="eni">Eni Plenitude</option>
+<option value="a2a">A2A Energia</option>
+<option value="edison">Edison Energia</option>
+<option value="sorgenia">Sorgenia</option>
+<option value="other">Altro fornitore</option>
+</select>
+</div>
+</div>
+<button class="calc-btn" onclick="calculate()">Calcola il mio risparmio</button>
+</div>
+
+<div class="results" id="results">
+<div class="results-header">
+<h2>Le migliori offerte per te</h2>
+<p id="results-subtitle"></p>
+</div>
+<div class="cards" id="cards"></div>
+<div class="urgency">
+<strong>Prezzi aggiornati a Marzo 2026</strong> — Le tariffe possono variare. Ti consigliamo di attivarle prima che cambino le condizioni di mercato.
+</div>
+</div>
+
+<div class="disclaimer">
+<strong>Nota:</strong> I risparmi indicati sono stime basate su dati medi di mercato a scopo illustrativo.
+I risultati reali possono variare in base ai consumi effettivi, imposte e oneri di sistema.
+</div>
+
+<footer>
+<p>Strumento gratuito offerto da <a href="https://papernest.it" target="_blank" rel="noopener">Papernest</a> — Confronta e attiva le migliori offerte luce e gas</p>
+</footer>
+</div>
+
+<script>
+var offers=[
+  {provider:'Enel Energia',name:'Enel Flex',discount:0.05,id:'enel'},
+  {provider:'Eni Plenitude',name:'Eni Smart',discount:0.12,id:'eni'},
+  {provider:'A2A Energia',name:'A2A Click',discount:0.08,id:'a2a'},
+  {provider:'Edison Energia',name:'Edison Web',discount:0.15,id:'edison'},
+  {provider:'Sorgenia',name:'Sorgenia Next',discount:0.18,id:'sorgenia'},
+  {provider:'Wekiwi',name:'Wekiwi Base',discount:0.10,id:'wekiwi'},
+  {provider:'Illumia',name:'Illumia Luce',discount:0.14,id:'illumia'}
+];
+
+function animateCounter(el,target,duration){
+  var start=0;var startTime=null;
+  function step(ts){
+    if(!startTime)startTime=ts;
+    var progress=Math.min((ts-startTime)/duration,1);
+    var eased=1-Math.pow(1-progress,3);
+    var current=Math.round(eased*target);
+    el.textContent='€ '+current.toLocaleString('it-IT');
+    if(progress<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function calculate(){
+  var bill=parseFloat(document.getElementById('bill').value);
+  if(!bill||bill<10){alert('Inserisci un importo valido');return}
+  var currentProvider=document.getElementById('provider').value;
+  var annual=bill*12;
+
+  var available=offers.filter(function(o){return o.id!==currentProvider});
+  var results=available.map(function(o){
+    var newAnnual=Math.round(annual*(1-o.discount));
+    var saving=annual-newAnnual;
+    return{provider:o.provider,name:o.name,monthly:Math.round(newAnnual/12),annual:newAnnual,saving:saving,discount:o.discount};
+  });
+  results.sort(function(a,b){return a.annual-b.annual});
+  results=results.slice(0,4);
+
+  var container=document.getElementById('cards');
+  container.innerHTML='';
+  document.getElementById('results-subtitle').textContent=
+    'Basato su una bolletta di €'+bill+'/mese (€'+annual.toLocaleString('it-IT')+'/anno)';
+
+  results.forEach(function(r,i){
+    var isBest=i===0;
+    var card=document.createElement('div');
+    card.className='offer-card'+(isBest?' best':'');
+    card.style.opacity='0';card.style.transform='translateY(20px)';
+    card.innerHTML=
+      (isBest?'<div class="best-ribbon">Miglior offerta</div>':'')+
+      '<div class="card-provider">'+r.provider+'</div>'+
+      '<div class="card-offer">'+r.name+'</div>'+
+      '<div class="card-price"><span class="label">Costo mensile stimato</span><span class="value">€'+r.monthly+'/mese</span></div>'+
+      '<div class="card-price"><span class="label">Costo annuale stimato</span><span class="value">€'+r.annual.toLocaleString('it-IT')+'/anno</span></div>'+
+      '<div class="card-price"><span class="label">Sconto rispetto ad ora</span><span class="value" style="color:var(--green-dark)">-'+Math.round(r.discount*100)+'%</span></div>'+
+      '<div class="savings-row"><span class="label">Risparmio annuale</span><span class="savings-counter" data-target="'+r.saving+'">€ 0</span></div>'+
+      '<button class="cta-btn" onclick="void(0)">Attiva questa offerta</button>';
+    container.appendChild(card);
+
+    setTimeout(function(){
+      card.style.transition='opacity .5s, transform .5s';
+      card.style.opacity='1';card.style.transform='translateY(0)';
+      var counter=card.querySelector('.savings-counter');
+      animateCounter(counter,r.saving,1200);
+    },150+i*120);
+  });
+
+  var res=document.getElementById('results');
+  res.classList.add('show');
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
