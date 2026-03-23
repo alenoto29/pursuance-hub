@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezione 02 — Flow Control</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            color: #6C75F4;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            border-bottom: 2px solid #6C75F4;
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #49C5AE;
+        }
+
+        .lesson-meta {
+            background: #16213e;
+            border-left: 4px solid #6C75F4;
+            padding: 1rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .lesson-meta span {
+            display: inline-block;
+            margin-right: 2rem;
+        }
+
+        .lesson-meta strong {
+            color: #6C75F4;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        code {
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            background: #16213e;
+            color: #49C5AE;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #0f0f23;
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            padding: 1.2rem;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: #e0e0e0;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .comment {
+            color: #6a6a8a;
+        }
+
+        .keyword {
+            color: #6C75F4;
+        }
+
+        .string {
+            color: #f4a261;
+        }
+
+        .builtin {
+            color: #49C5AE;
+        }
+
+        .number {
+            color: #e07a5f;
+        }
+
+        .section {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2a2a4a;
+        }
+
+        .exercise {
+            background: #16213e;
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .exercise-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag-base {
+            background: #2d6a4f;
+            color: #b7e4c7;
+        }
+
+        .tag-intermedio {
+            background: #5a4e1e;
+            color: #f4d35e;
+        }
+
+        .tag-avanzato {
+            background: #6b2737;
+            color: #f4a3b5;
+        }
+
+        .io-example {
+            background: #0f0f23;
+            border: 1px solid #2a2a4a;
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            margin: 0.8rem 0;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+        }
+
+        .io-label {
+            color: #6C75F4;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.3rem;
+        }
+
+        details {
+            margin-top: 0.8rem;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #49C5AE;
+            font-weight: 600;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        summary:hover {
+            text-decoration: underline;
+        }
+
+        details[open] summary {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            padding: 1.2rem;
+            background: #16213e;
+            border: 1px dashed #6C75F4;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .footer code {
+            font-size: 0.95rem;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.3rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0 1.5rem;
+        }
+
+        th, td {
+            border: 1px solid #2a2a4a;
+            padding: 0.5rem 0.8rem;
+            text-align: center;
+        }
+
+        th {
+            background: #16213e;
+            color: #6C75F4;
+            font-weight: 700;
+        }
+
+        td code {
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Lezione 02 — Flow Control</h1>
+
+    <div class="lesson-meta">
+        <span><strong>Lezione:</strong> 2 / 6</span>
+        <span><strong>Data:</strong> 25 marzo 2026</span>
+        <span><strong>Argomento:</strong> Flow Control</span>
+        <span><strong>Tempo stimato:</strong> 45 min</span>
+    </div>
+
+    <p>In questa lezione imparerai a far prendere <strong>decisioni</strong> ai tuoi programmi e a <strong>ripetere</strong> blocchi di codice. Questi sono i fondamenti del <em>flow control</em> (controllo di flusso): senza di essi, i programmi possono solo eseguire istruzioni una dopo l'altra, dall'alto verso il basso.</p>
+
+    <!-- ===== TEORIA ===== -->
+    <div class="section">
+        <h2>1. Teoria</h2>
+
+        <!-- Booleani -->
+        <h3>Valori booleani: True e False</h3>
+        <p>Python ha un tipo di dato chiamato <code>bool</code> che ha solo due valori possibili: <code>True</code> (vero) e <code>False</code> (falso). Nota: la prima lettera e' maiuscola.</p>
+        <pre><code><span class="keyword">print</span>(<span class="builtin">True</span>)     <span class="comment"># True</span>
+<span class="keyword">print</span>(<span class="builtin">False</span>)    <span class="comment"># False</span>
+<span class="keyword">print</span>(<span class="builtin">type</span>(<span class="builtin">True</span>))  <span class="comment"># &lt;class 'bool'&gt;</span></code></pre>
+
+        <!-- Operatori di confronto -->
+        <h3>Operatori di confronto</h3>
+        <p>Gli operatori di confronto confrontano due valori e restituiscono un booleano.</p>
+        <table>
+            <tr><th>Operatore</th><th>Significato</th><th>Esempio</th><th>Risultato</th></tr>
+            <tr><td><code>==</code></td><td>Uguale a</td><td><code>5 == 5</code></td><td><code>True</code></td></tr>
+            <tr><td><code>!=</code></td><td>Diverso da</td><td><code>5 != 3</code></td><td><code>True</code></td></tr>
+            <tr><td><code>&lt;</code></td><td>Minore di</td><td><code>3 &lt; 5</code></td><td><code>True</code></td></tr>
+            <tr><td><code>&gt;</code></td><td>Maggiore di</td><td><code>5 &gt; 3</code></td><td><code>True</code></td></tr>
+            <tr><td><code>&lt;=</code></td><td>Minore o uguale</td><td><code>5 &lt;= 5</code></td><td><code>True</code></td></tr>
+            <tr><td><code>&gt;=</code></td><td>Maggiore o uguale</td><td><code>3 &gt;= 5</code></td><td><code>False</code></td></tr>
+        </table>
+        <p><strong>Attenzione:</strong> <code>=</code> e' l'operatore di assegnazione (dare un valore a una variabile), mentre <code>==</code> e' l'operatore di confronto (verificare se due valori sono uguali). E' un errore molto comune confonderli!</p>
+
+        <!-- Operatori booleani -->
+        <h3>Operatori booleani: and, or, not</h3>
+        <p>Gli operatori booleani combinano o invertono valori booleani.</p>
+        <ul>
+            <li><code>and</code> — restituisce <code>True</code> solo se <strong>entrambi</strong> i valori sono <code>True</code></li>
+            <li><code>or</code> — restituisce <code>True</code> se <strong>almeno uno</strong> dei valori e' <code>True</code></li>
+            <li><code>not</code> — inverte il valore: <code>not True</code> diventa <code>False</code> e viceversa</li>
+        </ul>
+        <pre><code><span class="keyword">print</span>(<span class="builtin">True</span> <span class="keyword">and</span> <span class="builtin">True</span>)    <span class="comment"># True</span>
+<span class="keyword">print</span>(<span class="builtin">True</span> <span class="keyword">and</span> <span class="builtin">False</span>)   <span class="comment"># False</span>
+<span class="keyword">print</span>(<span class="builtin">True</span> <span class="keyword">or</span> <span class="builtin">False</span>)    <span class="comment"># True</span>
+<span class="keyword">print</span>(<span class="keyword">not</span> <span class="builtin">True</span>)          <span class="comment"># False</span>
+
+eta = <span class="number">20</span>
+<span class="keyword">print</span>(eta &gt;= <span class="number">18</span> <span class="keyword">and</span> eta &lt;= <span class="number">65</span>)  <span class="comment"># True — tra 18 e 65</span></code></pre>
+
+        <!-- if -->
+        <h3>Il costrutto if</h3>
+        <p>L'istruzione <code>if</code> esegue un blocco di codice <strong>solo se</strong> la condizione e' vera. Il blocco di codice e' indentato (spostato a destra) con 4 spazi.</p>
+        <pre><code>nome = <span class="string">"Alessandro"</span>
+
+<span class="keyword">if</span> nome == <span class="string">"Alessandro"</span>:
+    <span class="keyword">print</span>(<span class="string">"Ciao, Alessandro!"</span>)</code></pre>
+        <p>Se la condizione e' <code>False</code>, il blocco indentato viene semplicemente saltato.</p>
+
+        <!-- if/else -->
+        <h3>Il costrutto if/else</h3>
+        <p>Con <code>else</code> puoi specificare cosa fare quando la condizione e' falsa.</p>
+        <pre><code>eta = <span class="number">16</span>
+
+<span class="keyword">if</span> eta &gt;= <span class="number">18</span>:
+    <span class="keyword">print</span>(<span class="string">"Sei maggiorenne."</span>)
+<span class="keyword">else</span>:
+    <span class="keyword">print</span>(<span class="string">"Sei minorenne."</span>)</code></pre>
+
+        <!-- if/elif/else -->
+        <h3>Il costrutto if/elif/else</h3>
+        <p><code>elif</code> (abbreviazione di "else if") ti permette di controllare piu' condizioni in sequenza. Python controlla ogni condizione dall'alto verso il basso e esegue <strong>solo il primo blocco</strong> la cui condizione e' vera.</p>
+        <pre><code>voto = <span class="number">75</span>
+
+<span class="keyword">if</span> voto &gt;= <span class="number">90</span>:
+    <span class="keyword">print</span>(<span class="string">"Eccellente!"</span>)
+<span class="keyword">elif</span> voto &gt;= <span class="number">70</span>:
+    <span class="keyword">print</span>(<span class="string">"Buono!"</span>)
+<span class="keyword">elif</span> voto &gt;= <span class="number">60</span>:
+    <span class="keyword">print</span>(<span class="string">"Sufficiente."</span>)
+<span class="keyword">else</span>:
+    <span class="keyword">print</span>(<span class="string">"Insufficiente."</span>)</code></pre>
+
+        <!-- while -->
+        <h3>Il ciclo while</h3>
+        <p>Il ciclo <code>while</code> ripete un blocco di codice <strong>finche'</strong> la condizione e' vera. Attenzione a non creare cicli infiniti!</p>
+        <pre><code>contatore = <span class="number">1</span>
+
+<span class="keyword">while</span> contatore &lt;= <span class="number">5</span>:
+    <span class="keyword">print</span>(contatore)
+    contatore = contatore + <span class="number">1</span>
+
+<span class="comment"># Output: 1, 2, 3, 4, 5</span></code></pre>
+
+        <!-- break e continue -->
+        <h3>Il ciclo while con break e continue</h3>
+        <p>Due istruzioni speciali ti permettono di controllare il comportamento dei cicli:</p>
+        <ul>
+            <li><code>break</code> — esce immediatamente dal ciclo</li>
+            <li><code>continue</code> — salta il resto del blocco e torna all'inizio del ciclo</li>
+        </ul>
+        <pre><code><span class="comment"># Esempio con break: esci quando l'utente scrive "esci"</span>
+<span class="keyword">while</span> <span class="builtin">True</span>:
+    risposta = <span class="builtin">input</span>(<span class="string">"Scrivi qualcosa (o 'esci'): "</span>)
+    <span class="keyword">if</span> risposta == <span class="string">"esci"</span>:
+        <span class="keyword">break</span>
+    <span class="keyword">print</span>(<span class="string">"Hai scritto:"</span>, risposta)
+
+<span class="keyword">print</span>(<span class="string">"Programma terminato."</span>)</code></pre>
+        <pre><code><span class="comment"># Esempio con continue: salta i numeri pari</span>
+numero = <span class="number">0</span>
+
+<span class="keyword">while</span> numero &lt; <span class="number">10</span>:
+    numero = numero + <span class="number">1</span>
+    <span class="keyword">if</span> numero % <span class="number">2</span> == <span class="number">0</span>:
+        <span class="keyword">continue</span>
+    <span class="keyword">print</span>(numero)
+
+<span class="comment"># Output: 1, 3, 5, 7, 9</span></code></pre>
+
+        <!-- for con range() -->
+        <h3>Il ciclo for con range()</h3>
+        <p>Il ciclo <code>for</code> e' perfetto quando sai in anticipo quante volte vuoi ripetere qualcosa. La funzione <code>range()</code> genera una sequenza di numeri.</p>
+        <pre><code><span class="comment"># range(5) genera: 0, 1, 2, 3, 4</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">5</span>):
+    <span class="keyword">print</span>(i)
+
+<span class="comment"># range(1, 6) genera: 1, 2, 3, 4, 5</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">1</span>, <span class="number">6</span>):
+    <span class="keyword">print</span>(i)
+
+<span class="comment"># range(0, 10, 2) genera: 0, 2, 4, 6, 8  (il terzo numero e' il "passo")</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>):
+    <span class="keyword">print</span>(i)</code></pre>
+
+        <!-- Differenza while vs for -->
+        <h3>Differenza tra while e for</h3>
+        <p>Quando usare quale?</p>
+        <ul>
+            <li><strong><code>for</code></strong> — quando sai <strong>quante volte</strong> vuoi ripetere (es. "fai questo 10 volte", "per ogni numero da 1 a 100")</li>
+            <li><strong><code>while</code></strong> — quando <strong>non sai</strong> quante volte dovrai ripetere (es. "continua finche' l'utente non dice basta", "ripeti finche' il risultato e' corretto")</li>
+        </ul>
+    </div>
+
+    <!-- ===== CODICE ===== -->
+    <div class="section">
+        <h2>2. Codice</h2>
+        <p>Ecco un programma completo che usa tutti i concetti di questa lezione. Prova a leggerlo riga per riga e capire cosa fa prima di eseguirlo.</p>
+        <pre><code><span class="comment"># Programma: Indovina il numero</span>
+<span class="comment"># Usa: variabili, input, if/elif/else, while, break</span>
+
+numero_segreto = <span class="number">7</span>
+tentativi = <span class="number">0</span>
+max_tentativi = <span class="number">3</span>
+
+<span class="keyword">print</span>(<span class="string">"Indovina il numero segreto (da 1 a 10)!"</span>)
+<span class="keyword">print</span>(<span class="string">"Hai"</span>, max_tentativi, <span class="string">"tentativi."</span>)
+
+<span class="keyword">while</span> tentativi &lt; max_tentativi:
+    risposta = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="string">"Il tuo tentativo: "</span>))
+    tentativi = tentativi + <span class="number">1</span>
+
+    <span class="keyword">if</span> risposta == numero_segreto:
+        <span class="keyword">print</span>(<span class="string">"Bravo! Hai indovinato in"</span>, tentativi, <span class="string">"tentativi!"</span>)
+        <span class="keyword">break</span>
+    <span class="keyword">elif</span> risposta &lt; numero_segreto:
+        <span class="keyword">print</span>(<span class="string">"Troppo basso!"</span>)
+    <span class="keyword">else</span>:
+        <span class="keyword">print</span>(<span class="string">"Troppo alto!"</span>)
+
+    <span class="keyword">if</span> tentativi == max_tentativi:
+        <span class="keyword">print</span>(<span class="string">"Hai finito i tentativi! Il numero era"</span>, numero_segreto)
+
+<span class="comment"># Bonus: conta da 1 a 10 con for</span>
+<span class="keyword">print</span>(<span class="string">"\nConteggio con for:"</span>)
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">1</span>, <span class="number">11</span>):
+    <span class="keyword">if</span> i % <span class="number">2</span> == <span class="number">0</span>:
+        <span class="keyword">print</span>(i, <span class="string">"- pari"</span>)
+    <span class="keyword">else</span>:
+        <span class="keyword">print</span>(i, <span class="string">"- dispari"</span>)</code></pre>
+    </div>
+
+    <!-- ===== ESERCIZI ===== -->
+    <div class="section">
+        <h2>3. Esercizi</h2>
+        <p>Prova a risolvere questi esercizi da solo. Se ti blocchi, apri il suggerimento.</p>
+
+        <!-- Esercizio 1 -->
+        <div class="exercise">
+            <span class="exercise-tag tag-base">Base</span>
+            <h3>Esercizio 1 — Positivo, negativo o zero</h3>
+            <p>Scrivi un programma che chiede all'utente di inserire un numero e poi stampa se il numero e' <strong>positivo</strong>, <strong>negativo</strong> o <strong>zero</strong>.</p>
+
+            <div class="io-label">Esempio di input/output:</div>
+            <div class="io-example">Inserisci un numero: <span style="color:#49C5AE">7</span>
+Il numero e' positivo.
+
+Inserisci un numero: <span style="color:#49C5AE">-3</span>
+Il numero e' negativo.
+
+Inserisci un numero: <span style="color:#49C5AE">0</span>
+Il numero e' zero.</div>
+
+            <details>
+                <summary>Suggerimento</summary>
+                <p>Usa <code>int(input(...))</code> per leggere un numero. Poi usa <code>if</code>, <code>elif</code> e <code>else</code> per controllare se il numero e' maggiore di 0, minore di 0 o uguale a 0.</p>
+            </details>
+        </div>
+
+        <!-- Esercizio 2 -->
+        <div class="exercise">
+            <span class="exercise-tag tag-base">Base</span>
+            <h3>Esercizio 2 — Fasce di eta'</h3>
+            <p>Scrivi un programma che chiede l'eta' dell'utente e stampa:</p>
+            <ul>
+                <li><strong>"Minorenne"</strong> se l'eta' e' inferiore a 18</li>
+                <li><strong>"Maggiorenne"</strong> se l'eta' e' tra 18 e 64 (inclusi)</li>
+                <li><strong>"Over 65"</strong> se l'eta' e' 65 o superiore</li>
+            </ul>
+
+            <div class="io-label">Esempio di input/output:</div>
+            <div class="io-example">Quanti anni hai? <span style="color:#49C5AE">16</span>
+Sei minorenne.
+
+Quanti anni hai? <span style="color:#49C5AE">30</span>
+Sei maggiorenne.
+
+Quanti anni hai? <span style="color:#49C5AE">70</span>
+Sei over 65.</div>
+
+            <details>
+                <summary>Suggerimento</summary>
+                <p>Usa <code>if</code> per controllare <code>eta &lt; 18</code>, poi <code>elif</code> per <code>eta &lt; 65</code>, e infine <code>else</code> per il caso rimanente. Ricorda che <code>elif</code> viene controllato solo se le condizioni precedenti erano false.</p>
+            </details>
+        </div>
+
+        <!-- Esercizio 3 -->
+        <div class="exercise">
+            <span class="exercise-tag tag-intermedio">Intermedio</span>
+            <h3>Esercizio 3 — Divisibili per 3</h3>
+            <p>Scrivi un programma che stampa tutti i numeri da 1 a 100 che sono <strong>divisibili per 3</strong>.</p>
+
+            <div class="io-label">Esempio di output (prime righe):</div>
+            <div class="io-example">3
+6
+9
+12
+15
+...</div>
+
+            <details>
+                <summary>Suggerimento</summary>
+                <p>Usa un ciclo <code>for</code> con <code>range(1, 101)</code>. Per ogni numero, controlla se e' divisibile per 3 usando l'operatore modulo: <code>numero % 3 == 0</code>. L'operatore <code>%</code> restituisce il resto della divisione: se il resto e' 0, il numero e' divisibile.</p>
+            </details>
+        </div>
+
+        <!-- Esercizio 4 -->
+        <div class="exercise">
+            <span class="exercise-tag tag-intermedio">Intermedio</span>
+            <h3>Esercizio 4 — Pari o dispari (con loop)</h3>
+            <p>Scrivi un programma che chiede ripetutamente un numero all'utente e dice se e' <strong>pari</strong> o <strong>dispari</strong>. Il programma continua a chiedere finche' l'utente non scrive <code>"esci"</code>.</p>
+
+            <div class="io-label">Esempio di input/output:</div>
+            <div class="io-example">Inserisci un numero (o 'esci'): <span style="color:#49C5AE">7</span>
+7 e' dispari.
+
+Inserisci un numero (o 'esci'): <span style="color:#49C5AE">12</span>
+12 e' pari.
+
+Inserisci un numero (o 'esci'): <span style="color:#49C5AE">esci</span>
+Arrivederci!</div>
+
+            <details>
+                <summary>Suggerimento</summary>
+                <p>Usa un ciclo <code>while True:</code> per ripetere all'infinito. Leggi l'input come stringa con <code>input()</code>. Per prima cosa controlla se l'utente ha scritto <code>"esci"</code>: in quel caso usa <code>break</code> per uscire dal ciclo. Altrimenti, converti la stringa in numero con <code>int()</code> e usa <code>% 2</code> per controllare se e' pari o dispari.</p>
+            </details>
+        </div>
+
+        <!-- Esercizio 5 -->
+        <div class="exercise">
+            <span class="exercise-tag tag-avanzato">Avanzato</span>
+            <h3>Esercizio 5 — FizzBuzz</h3>
+            <p>Stampa i numeri da 1 a 100, ma con queste regole:</p>
+            <ul>
+                <li>Se il numero e' divisibile per <strong>3</strong>, stampa <code>"Fizz"</code> al posto del numero</li>
+                <li>Se il numero e' divisibile per <strong>5</strong>, stampa <code>"Buzz"</code> al posto del numero</li>
+                <li>Se il numero e' divisibile per <strong>entrambi</strong> (3 e 5), stampa <code>"FizzBuzz"</code></li>
+                <li>Altrimenti, stampa il numero normalmente</li>
+            </ul>
+
+            <div class="io-label">Esempio di output (prime righe):</div>
+            <div class="io-example">1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz</div>
+
+            <details>
+                <summary>Suggerimento</summary>
+                <p>Usa un ciclo <code>for</code> con <code>range(1, 101)</code>. L'ordine dei controlli e' fondamentale: controlla <strong>prima</strong> se il numero e' divisibile per entrambi (3 e 5), poi per 3, poi per 5, e infine il caso "else". Perche'? Perche' se controlli prima "divisibile per 3", il caso FizzBuzz (divisibile per entrambi) non verra' mai raggiunto! Usa <code>and</code> per combinare le due condizioni.</p>
+            </details>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        Salva i tuoi esercizi in: <code>study/python/exercises/02-esercizi.py</code>
+    </div>
+
+</body>
+</html>

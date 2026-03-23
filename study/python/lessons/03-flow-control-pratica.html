@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezione 03 — Flow Control: Pratica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            padding: 2rem;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            color: #6C75F4;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            border-bottom: 2px solid #6C75F4;
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #49C5AE;
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, #16213e, #0f3460);
+            border: 1px solid #6C75F4;
+            border-radius: 10px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .lesson-header p {
+            margin: 0.2rem 0;
+            font-size: 0.95rem;
+        }
+
+        .lesson-header .lesson-number {
+            font-size: 0.85rem;
+            color: #49C5AE;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .lesson-header h1 {
+            border: none;
+            margin-top: 0.3rem;
+            padding-bottom: 0;
+        }
+
+        .meta {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        pre {
+            background-color: #0f0f23;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1.2rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+
+        pre code {
+            color: #49C5AE;
+            display: block;
+        }
+
+        p code, li code {
+            background-color: #0f0f23;
+            color: #49C5AE;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.88rem;
+        }
+
+        .section {
+            background: #16213e;
+            border-radius: 10px;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .exercise {
+            background: #16213e;
+            border-left: 4px solid #6C75F4;
+            border-radius: 0 10px 10px 0;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .exercise .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-base {
+            background-color: #2d6a4f;
+            color: #b7e4c7;
+        }
+
+        .badge-intermedio {
+            background-color: #5a4e00;
+            color: #ffd60a;
+        }
+
+        .badge-avanzato {
+            background-color: #6a2c2c;
+            color: #ffb3b3;
+        }
+
+        .example-io {
+            background-color: #0f0f23;
+            border: 1px dashed #444;
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            margin: 0.8rem 0;
+            font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        .example-io .label {
+            color: #6C75F4;
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        details {
+            background-color: #0f0f23;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 0.8rem 1.2rem;
+            margin: 0.8rem 0;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #6C75F4;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        summary:hover {
+            color: #49C5AE;
+        }
+
+        details[open] summary {
+            margin-bottom: 0.8rem;
+        }
+
+        ul, ol {
+            margin: 0.8rem 0 1rem 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .footer strong {
+            color: #49C5AE;
+        }
+
+        .note {
+            background: #1e2a4a;
+            border-left: 3px solid #ffd60a;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0 6px 6px 0;
+            margin: 1rem 0;
+            font-size: 0.92rem;
+        }
+
+        .note strong {
+            color: #ffd60a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 0.5rem 0.8rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0f0f23;
+            color: #6C75F4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="lesson-header">
+        <p class="lesson-number">Lezione 03 / 06</p>
+        <h1>Flow Control: Pratica</h1>
+        <p class="meta">26 marzo 2026 &mdash; Capitolo 2 (continuazione) + esercizi pratici</p>
+        <p class="meta">Tempo stimato: ~45 minuti</p>
+    </div>
+
+    <!-- ============================== -->
+    <!-- SEZIONE 1: TEORIA              -->
+    <!-- ============================== -->
+
+    <h2>1. Teoria</h2>
+
+    <!-- Ripasso: combinare if + while + for -->
+    <div class="section">
+        <h3>Ripasso: combinare if + while + for</h3>
+        <p>
+            Nella lezione precedente abbiamo visto <code>if</code>, <code>while</code> e <code>for</code> separatamente.
+            La vera potenza arriva quando li combiniamo insieme. Puoi mettere un <code>if</code> dentro un <code>for</code>,
+            un <code>for</code> dentro un <code>while</code>, e cosi via: qualsiasi combinazione funziona.
+        </p>
+<pre><code># Stampa solo i numeri pari da 1 a 20
+for numero in range(1, 21):
+    if numero % 2 == 0:
+        print(numero)</code></pre>
+<pre><code># Chiedi numeri finche' l'utente non scrive 0, e conta i positivi
+contatore = 0
+while True:
+    n = int(input("Inserisci un numero (0 per uscire): "))
+    if n == 0:
+        break
+    if n > 0:
+        contatore += 1
+print(f"Hai inserito {contatore} numeri positivi.")</code></pre>
+    </div>
+
+    <!-- Loop annidati -->
+    <div class="section">
+        <h3>Loop annidati (nested loops)</h3>
+        <p>
+            Un loop annidato e' un loop dentro un altro loop. Il loop interno viene eseguito
+            <strong>completamente</strong> per ogni singola iterazione del loop esterno.
+        </p>
+<pre><code># Tabellina del 1, 2 e 3
+for i in range(1, 4):         # loop esterno: 1, 2, 3
+    print(f"--- Tabellina del {i} ---")
+    for j in range(1, 11):    # loop interno: 1, 2, ..., 10
+        print(f"{i} x {j} = {i * j}")
+    print()                   # riga vuota tra le tabelline</code></pre>
+        <p>
+            Con <code>i = 1</code>, il loop interno gira 10 volte.
+            Poi <code>i = 2</code>, il loop interno gira altre 10 volte. E cosi via.
+            In totale: 3 &times; 10 = 30 iterazioni.
+        </p>
+    </div>
+
+    <!-- Il modulo random -->
+    <div class="section">
+        <h3>Il modulo <code>random</code></h3>
+        <p>
+            Python ha una libreria standard enorme. Per usare funzionalita' extra, usiamo <code>import</code>.
+            Il modulo <code>random</code> ci permette di generare numeri casuali.
+        </p>
+<pre><code>import random
+
+# Numero intero casuale tra 1 e 10 (inclusi)
+numero = random.randint(1, 10)
+print(numero)
+
+# Scegli un elemento casuale da una lista
+colori = ["rosso", "verde", "blu", "giallo"]
+scelto = random.choice(colori)
+print(scelto)</code></pre>
+
+        <div class="note">
+            <strong>Nota:</strong> <code>import random</code> va scritto <strong>una sola volta</strong>,
+            all'inizio del file. Poi puoi usare <code>random.randint()</code> e <code>random.choice()</code>
+            quante volte vuoi nel programma.
+        </div>
+
+        <p>Altre funzioni utili:</p>
+        <table>
+            <tr>
+                <th>Funzione</th>
+                <th>Cosa fa</th>
+                <th>Esempio</th>
+            </tr>
+            <tr>
+                <td><code>random.randint(a, b)</code></td>
+                <td>Intero casuale tra a e b (inclusi)</td>
+                <td><code>random.randint(1, 6)</code> &rarr; dado</td>
+            </tr>
+            <tr>
+                <td><code>random.choice(seq)</code></td>
+                <td>Elemento casuale da una sequenza</td>
+                <td><code>random.choice("abc")</code> &rarr; "a", "b" o "c"</td>
+            </tr>
+            <tr>
+                <td><code>random.random()</code></td>
+                <td>Float casuale tra 0.0 e 1.0</td>
+                <td><code>random.random()</code> &rarr; 0.7324...</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Truthy e Falsy -->
+    <div class="section">
+        <h3>Truthy e Falsy values</h3>
+        <p>
+            In Python, ogni valore puo' essere usato come condizione in un <code>if</code> o <code>while</code>.
+            Alcuni valori sono considerati <strong>"falsy"</strong> (equivalenti a <code>False</code>),
+            tutti gli altri sono <strong>"truthy"</strong> (equivalenti a <code>True</code>).
+        </p>
+
+        <table>
+            <tr>
+                <th>Falsy (= False)</th>
+                <th>Truthy (= True)</th>
+            </tr>
+            <tr>
+                <td><code>False</code></td>
+                <td><code>True</code></td>
+            </tr>
+            <tr>
+                <td><code>0</code>, <code>0.0</code></td>
+                <td>Qualsiasi numero diverso da zero</td>
+            </tr>
+            <tr>
+                <td><code>""</code> (stringa vuota)</td>
+                <td>Qualsiasi stringa non vuota</td>
+            </tr>
+            <tr>
+                <td><code>None</code></td>
+                <td>Quasi tutto il resto</td>
+            </tr>
+            <tr>
+                <td><code>[]</code> (lista vuota)</td>
+                <td>Lista con almeno un elemento</td>
+            </tr>
+        </table>
+
+<pre><code>nome = input("Come ti chiami? ")
+if nome:                        # truthy se non e' vuoto
+    print(f"Ciao, {nome}!")
+else:
+    print("Non hai inserito il nome!")</code></pre>
+    </div>
+
+    <!-- Pattern comuni -->
+    <div class="section">
+        <h3>Pattern comuni</h3>
+
+        <p><strong>Contatore</strong> &mdash; conta quante volte succede qualcosa:</p>
+<pre><code>contatore = 0
+for i in range(100):
+    if random.randint(1, 6) == 6:
+        contatore += 1
+print(f"Il 6 e' uscito {contatore} volte su 100 lanci.")</code></pre>
+
+        <p><strong>Accumulatore</strong> &mdash; accumula un risultato (somma, stringa, ecc.):</p>
+<pre><code>somma = 0
+for i in range(1, 11):
+    somma += i
+print(f"La somma da 1 a 10 e': {somma}")  # 55</code></pre>
+
+        <p><strong>Flag</strong> &mdash; una variabile booleana che traccia uno stato:</p>
+<pre><code>trovato = False
+numeri = [4, 7, 12, 3, 9, 15]
+for n in numeri:
+    if n > 10:
+        trovato = True
+        break
+
+if trovato:
+    print("C'e' almeno un numero maggiore di 10.")
+else:
+    print("Nessun numero maggiore di 10.")</code></pre>
+    </div>
+
+    <!-- ============================== -->
+    <!-- SEZIONE 2: CODICE              -->
+    <!-- ============================== -->
+
+    <h2>2. Codice</h2>
+
+    <div class="section">
+        <h3>Esempio completo: Quiz con punteggio</h3>
+        <p>
+            Questo programma combina tutto quello che abbiamo visto: loop, condizioni, contatore,
+            modulo random e input dell'utente.
+        </p>
+<pre><code>import random
+
+# Lista di operazioni possibili
+punteggio = 0
+domande_totali = 5
+
+print("=== Quiz di Matematica ===")
+print(f"Rispondi a {domande_totali} domande!\n")
+
+for i in range(1, domande_totali + 1):
+    a = random.randint(1, 20)
+    b = random.randint(1, 20)
+    operazione = random.choice(["+", "-"])
+
+    if operazione == "+":
+        risposta_corretta = a + b
+    else:
+        risposta_corretta = a - b
+
+    risposta = int(input(f"Domanda {i}: {a} {operazione} {b} = "))
+
+    if risposta == risposta_corretta:
+        print("Corretto!")
+        punteggio += 1
+    else:
+        print(f"Sbagliato! La risposta era {risposta_corretta}")
+
+print(f"\nRisultato: {punteggio}/{domande_totali}")
+
+if punteggio == domande_totali:
+    print("Perfetto!")
+elif punteggio >= 3:
+    print("Bene! Continua cosi!")
+else:
+    print("Devi esercitarti di piu'!")</code></pre>
+    </div>
+
+    <!-- ============================== -->
+    <!-- SEZIONE 3: ESERCIZI            -->
+    <!-- ============================== -->
+
+    <h2>3. Esercizi</h2>
+
+    <!-- Esercizio 1 -->
+    <div class="exercise">
+        <span class="badge badge-base">Base</span>
+        <h3>Esercizio 1 &mdash; Numero random</h3>
+        <p>
+            Scrivi un programma che genera un numero random da 1 a 10 e lo stampa.
+            Il programma deve anche dire se il numero e' pari o dispari.
+        </p>
+        <div class="example-io">
+            <span class="label">Output atteso (esempio):</span>
+Numero generato: 7<br>
+Il numero e' dispari.
+        </div>
+        <details>
+            <summary>Suggerimento</summary>
+            <p>Usa <code>import random</code> all'inizio del file, poi <code>random.randint(1, 10)</code>
+            per generare il numero. Per controllare se e' pari, usa <code>numero % 2 == 0</code>.</p>
+<pre><code>import random
+numero = random.randint(1, 10)
+# Usa if/else per controllare pari/dispari</code></pre>
+        </details>
+    </div>
+
+    <!-- Esercizio 2 -->
+    <div class="exercise">
+        <span class="badge badge-intermedio">Intermedio</span>
+        <h3>Esercizio 2 &mdash; Indovina il numero</h3>
+        <p>
+            Gioco "Indovina il numero": il computer sceglie un numero da 1 a 100,
+            e tu devi indovinarlo. Ad ogni tentativo il programma ti dice se il tuo
+            numero e' "troppo alto" o "troppo basso". Quando indovini, mostra quanti
+            tentativi hai usato.
+        </p>
+        <div class="example-io">
+            <span class="label">Output atteso (esempio):</span>
+Ho scelto un numero da 1 a 100. Prova a indovinarlo!<br>
+Il tuo tentativo: 50<br>
+Troppo alto!<br>
+Il tuo tentativo: 25<br>
+Troppo basso!<br>
+Il tuo tentativo: 37<br>
+Troppo alto!<br>
+Il tuo tentativo: 31<br>
+Hai indovinato in 4 tentativi!
+        </div>
+        <details>
+            <summary>Suggerimento</summary>
+            <p>Usa un <code>while True</code> loop. Dentro il loop, chiedi il tentativo con
+            <code>input()</code>, confronta con il numero segreto, e usa <code>break</code> quando
+            l'utente indovina. Usa un contatore per tenere traccia dei tentativi.</p>
+<pre><code>import random
+segreto = random.randint(1, 100)
+tentativi = 0
+while True:
+    tentativo = int(input("Il tuo tentativo: "))
+    tentativi += 1
+    # Confronta con segreto usando if/elif/else
+    # Se hai indovinato: print + break</code></pre>
+        </details>
+    </div>
+
+    <!-- Esercizio 3 -->
+    <div class="exercise">
+        <span class="badge badge-intermedio">Intermedio</span>
+        <h3>Esercizio 3 &mdash; Tabellina personalizzata</h3>
+        <p>
+            Scrivi un programma che chiede all'utente un numero e poi genera la sua
+            tabellina da 1 a 10.
+        </p>
+        <div class="example-io">
+            <span class="label">Output atteso (esempio, se l'utente sceglie 7):</span>
+Di quale numero vuoi la tabellina? 7<br>
+7 x 1 = 7<br>
+7 x 2 = 14<br>
+7 x 3 = 21<br>
+7 x 4 = 28<br>
+7 x 5 = 35<br>
+7 x 6 = 42<br>
+7 x 7 = 49<br>
+7 x 8 = 56<br>
+7 x 9 = 63<br>
+7 x 10 = 70
+        </div>
+        <details>
+            <summary>Suggerimento</summary>
+            <p>Chiedi il numero con <code>input()</code> e convertilo in <code>int</code>.
+            Poi usa un <code>for</code> con <code>range(1, 11)</code> per stampare ogni riga.</p>
+<pre><code>numero = int(input("Di quale numero vuoi la tabellina? "))
+for i in range(1, 11):
+    # Stampa usando f-string: f"{numero} x {i} = {numero * i}"</code></pre>
+        </details>
+    </div>
+
+    <!-- Esercizio 4 -->
+    <div class="exercise">
+        <span class="badge badge-avanzato">Avanzato</span>
+        <h3>Esercizio 4 &mdash; Simulazione lancio dadi</h3>
+        <p>
+            Scrivi un programma che simula il lancio di 2 dadi 1000 volte.
+            Per ogni lancio, calcola la somma dei due dadi. Alla fine,
+            stampa quante volte e' uscita ogni somma possibile (da 2 a 12).
+        </p>
+        <div class="example-io">
+            <span class="label">Output atteso (esempio, i numeri variano):</span>
+Simulazione: 1000 lanci di 2 dadi<br>
+Somma  2: 28 volte<br>
+Somma  3: 54 volte<br>
+Somma  4: 87 volte<br>
+Somma  5: 112 volte<br>
+Somma  6: 138 volte<br>
+Somma  7: 163 volte<br>
+Somma  8: 141 volte<br>
+Somma  9: 108 volte<br>
+Somma 10: 82 volte<br>
+Somma 11: 57 volte<br>
+Somma 12: 30 volte
+        </div>
+        <details>
+            <summary>Suggerimento</summary>
+            <p>Crea una lista di 13 zeri (indici da 0 a 12) per i contatori.
+            Per ogni lancio, genera due numeri random da 1 a 6, calcola la somma,
+            e incrementa il contatore corrispondente.</p>
+<pre><code>import random
+contatori = [0] * 13  # indici 0-12, useremo solo 2-12
+
+for _ in range(1000):
+    dado1 = random.randint(1, 6)
+    dado2 = random.randint(1, 6)
+    somma = dado1 + dado2
+    contatori[somma] += 1
+
+for s in range(2, 13):
+    # Stampa ogni somma e il suo contatore</code></pre>
+        </details>
+    </div>
+
+    <!-- Esercizio 5 -->
+    <div class="exercise">
+        <span class="badge badge-avanzato">Avanzato</span>
+        <h3>Esercizio 5 &mdash; Generatore di password</h3>
+        <p>
+            Scrivi un generatore di password. Il programma chiede la lunghezza desiderata
+            e genera una password random composta da lettere maiuscole, lettere minuscole
+            e numeri.
+        </p>
+        <div class="example-io">
+            <span class="label">Output atteso (esempio):</span>
+Lunghezza della password: 12<br>
+La tua password: aR7kM2pX9bNq
+        </div>
+        <details>
+            <summary>Suggerimento</summary>
+            <p>Crea una stringa con tutti i caratteri possibili (lettere + numeri).
+            Poi usa un loop per scegliere caratteri random e costruisci la password
+            con il pattern accumulatore.</p>
+<pre><code>import random
+
+caratteri = "abcdefghijklmnopqrstuvwxyz"
+caratteri += "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+caratteri += "0123456789"
+
+lunghezza = int(input("Lunghezza della password: "))
+password = ""  # accumulatore
+
+for _ in range(lunghezza):
+    password += random.choice(caratteri)
+
+print(f"La tua password: {password}")</code></pre>
+        </details>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>Salva i tuoi esercizi in: <strong>study/python/exercises/03-esercizi.py</strong></p>
+    </div>
+
+</body>
+</html>

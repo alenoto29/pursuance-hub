@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezione 06 — Liste | Python Foundations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 2px solid #6C75F4;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .lesson-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-meta span {
+            background: #16213e;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+        }
+
+        h1 {
+            color: #6C75F4;
+            font-size: 2rem;
+            margin-top: 0.75rem;
+        }
+
+        h2 {
+            color: #6C75F4;
+            font-size: 1.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #2a2a4a;
+        }
+
+        h3 {
+            color: #49C5AE;
+            font-size: 1.15rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            background: #16213e;
+            color: #49C5AE;
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.92em;
+        }
+
+        pre {
+            background: #0f0f23;
+            border: 1px solid #2a2a4a;
+            border-left: 3px solid #6C75F4;
+            border-radius: 6px;
+            padding: 1.2rem 1.4rem;
+            margin: 1rem 0 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background: none;
+            color: #e0e0e0;
+            padding: 0;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .comment {
+            color: #6a6a8a;
+        }
+
+        .keyword {
+            color: #6C75F4;
+        }
+
+        .string {
+            color: #49C5AE;
+        }
+
+        .builtin {
+            color: #f0a500;
+        }
+
+        .number {
+            color: #e07070;
+        }
+
+        ul, ol {
+            margin: 0.5rem 0 1rem 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        .exercise {
+            background: #16213e;
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-base {
+            background: #2d6a4f;
+            color: #b7e4c7;
+        }
+
+        .badge-intermedio {
+            background: #5a4e1e;
+            color: #f0d060;
+        }
+
+        .badge-avanzato {
+            background: #6b2030;
+            color: #f08090;
+        }
+
+        .exercise h4 {
+            color: #e0e0e0;
+            font-size: 1.05rem;
+        }
+
+        .output-example {
+            background: #0f0f23;
+            border: 1px dashed #2a2a4a;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 0.75rem 0;
+            font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: #b0b0b0;
+            white-space: pre-wrap;
+        }
+
+        .output-label {
+            font-size: 0.8rem;
+            color: #6a6a8a;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+
+        details {
+            margin-top: 0.75rem;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #6C75F4;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.4rem 0;
+            user-select: none;
+        }
+
+        summary:hover {
+            color: #49C5AE;
+        }
+
+        details[open] summary {
+            margin-bottom: 0.5rem;
+        }
+
+        .note {
+            background: #1e1e3a;
+            border-left: 3px solid #f0a500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0 6px 6px 0;
+            margin: 1rem 0;
+            font-size: 0.92rem;
+        }
+
+        .note strong {
+            color: #f0a500;
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #6C75F4;
+            text-align: center;
+            color: #6a6a8a;
+            font-size: 0.9rem;
+        }
+
+        footer code {
+            font-size: 0.88rem;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #6C75F4, transparent);
+            border: none;
+            margin: 2.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        th {
+            background: #16213e;
+            color: #6C75F4;
+            text-align: left;
+            padding: 0.6rem 1rem;
+            border-bottom: 2px solid #2a2a4a;
+        }
+
+        td {
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #2a2a4a;
+        }
+
+        td code {
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="lesson-meta">
+        <span>Lezione 06 / 06</span>
+        <span>29 marzo 2026</span>
+        <span>Tempo stimato: 45 min</span>
+    </div>
+    <h1>Liste</h1>
+    <p style="color:#999; margin-top:0.5rem;">Automate the Boring Stuff with Python &mdash; Capitolo 4</p>
+</header>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TEORIA                                      -->
+<!-- ═══════════════════════════════════════════ -->
+
+<h2>1. Teoria</h2>
+
+<h3>Cos'è una lista e perché usarla</h3>
+
+<p>Una <strong>lista</strong> è una struttura dati che contiene una sequenza ordinata di valori. In Python si crea con le parentesi quadre <code>[]</code>. Le liste sono fondamentali perché ti permettono di gestire collezioni di dati &mdash; keyword SEO, URL, titoli di pagina &mdash; senza creare una variabile diversa per ognuno.</p>
+
+<pre><code><span class="comment"># Una variabile per ogni keyword? No grazie.</span>
+kw1 = <span class="string">"seo audit"</span>
+kw2 = <span class="string">"link building"</span>
+kw3 = <span class="string">"keyword research"</span>
+
+<span class="comment"># Meglio una lista!</span>
+keywords = [<span class="string">"seo audit"</span>, <span class="string">"link building"</span>, <span class="string">"keyword research"</span>]</code></pre>
+
+<p>Una lista può contenere qualsiasi tipo di dato &mdash; stringhe, numeri, booleani, e anche altre liste. Può anche mescolare tipi diversi (ma di solito è meglio non farlo).</p>
+
+<pre><code>mista = [<span class="string">"ciao"</span>, <span class="number">42</span>, <span class="keyword">True</span>, <span class="number">3.14</span>]</code></pre>
+
+<h3>Creare liste e accedere agli elementi</h3>
+
+<p>Ogni elemento ha un <strong>indice</strong> (posizione). In Python gli indici partono da <code>0</code>, non da <code>1</code>.</p>
+
+<pre><code>frutti = [<span class="string">"mela"</span>, <span class="string">"banana"</span>, <span class="string">"arancia"</span>, <span class="string">"kiwi"</span>]
+
+<span class="builtin">print</span>(frutti[<span class="number">0</span>])    <span class="comment"># mela      (primo elemento)</span>
+<span class="builtin">print</span>(frutti[<span class="number">2</span>])    <span class="comment"># arancia   (terzo elemento)</span>
+<span class="builtin">print</span>(frutti[<span class="number">-1</span>])   <span class="comment"># kiwi      (ultimo elemento)</span>
+<span class="builtin">print</span>(frutti[<span class="number">-2</span>])   <span class="comment"># arancia   (penultimo)</span></code></pre>
+
+<p>Gli <strong>indici negativi</strong> contano dalla fine: <code>-1</code> è l'ultimo, <code>-2</code> il penultimo, ecc.</p>
+
+<h3>Slicing: lista[start:end:step]</h3>
+
+<p>Lo <strong>slicing</strong> ti permette di estrarre una porzione di lista. La sintassi è <code>lista[inizio:fine:passo]</code>. L'elemento a <code>fine</code> <strong>non è incluso</strong>.</p>
+
+<pre><code>numeri = [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>]
+
+<span class="builtin">print</span>(numeri[<span class="number">2</span>:<span class="number">5</span>])      <span class="comment"># [2, 3, 4]</span>
+<span class="builtin">print</span>(numeri[:<span class="number">4</span>])       <span class="comment"># [0, 1, 2, 3]       (dall'inizio)</span>
+<span class="builtin">print</span>(numeri[<span class="number">6</span>:])       <span class="comment"># [6, 7, 8, 9]       (fino alla fine)</span>
+<span class="builtin">print</span>(numeri[::<span class="number">2</span>])      <span class="comment"># [0, 2, 4, 6, 8]    (ogni 2 elementi)</span>
+<span class="builtin">print</span>(numeri[::<span class="number">-1</span>])     <span class="comment"># [9, 8, 7, ..., 0]  (lista al contrario)</span></code></pre>
+
+<h3>Metodi principali delle liste</h3>
+
+<table>
+    <thead>
+        <tr><th>Metodo</th><th>Cosa fa</th><th>Esempio</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>append(x)</code></td><td>Aggiunge <code>x</code> alla fine</td><td><code>lista.append("nuovo")</code></td></tr>
+        <tr><td><code>insert(i, x)</code></td><td>Inserisce <code>x</code> alla posizione <code>i</code></td><td><code>lista.insert(0, "primo")</code></td></tr>
+        <tr><td><code>remove(x)</code></td><td>Rimuove la prima occorrenza di <code>x</code></td><td><code>lista.remove("banana")</code></td></tr>
+        <tr><td><code>pop(i)</code></td><td>Rimuove e ritorna l'elemento a indice <code>i</code></td><td><code>lista.pop(2)</code></td></tr>
+        <tr><td><code>sort()</code></td><td>Ordina la lista (in-place)</td><td><code>lista.sort()</code></td></tr>
+        <tr><td><code>reverse()</code></td><td>Inverte l'ordine (in-place)</td><td><code>lista.reverse()</code></td></tr>
+        <tr><td><code>index(x)</code></td><td>Ritorna l'indice di <code>x</code></td><td><code>lista.index("mela")</code></td></tr>
+        <tr><td><code>len(lista)</code></td><td>Ritorna il numero di elementi</td><td><code>len(lista)</code></td></tr>
+    </tbody>
+</table>
+
+<pre><code>kw = [<span class="string">"seo"</span>, <span class="string">"sem"</span>, <span class="string">"content"</span>]
+
+kw.append(<span class="string">"link building"</span>)
+<span class="builtin">print</span>(kw)  <span class="comment"># ['seo', 'sem', 'content', 'link building']</span>
+
+kw.insert(<span class="number">1</span>, <span class="string">"local seo"</span>)
+<span class="builtin">print</span>(kw)  <span class="comment"># ['seo', 'local seo', 'sem', 'content', 'link building']</span>
+
+kw.remove(<span class="string">"sem"</span>)
+<span class="builtin">print</span>(kw)  <span class="comment"># ['seo', 'local seo', 'content', 'link building']</span>
+
+ultimo = kw.pop()
+<span class="builtin">print</span>(ultimo)  <span class="comment"># link building</span>
+<span class="builtin">print</span>(kw)      <span class="comment"># ['seo', 'local seo', 'content']</span>
+
+kw.sort()
+<span class="builtin">print</span>(kw)  <span class="comment"># ['content', 'local seo', 'seo']</span>
+
+<span class="builtin">print</span>(<span class="builtin">len</span>(kw))  <span class="comment"># 3</span></code></pre>
+
+<h3>Liste di liste (liste annidate)</h3>
+
+<p>Una lista può contenere altre liste. Questo è utile per rappresentare dati strutturati, come una tabella keyword + volume.</p>
+
+<pre><code>dati_seo = [
+    [<span class="string">"seo audit"</span>, <span class="number">2400</span>],
+    [<span class="string">"link building"</span>, <span class="number">6600</span>],
+    [<span class="string">"keyword research"</span>, <span class="number">12100</span>]
+]
+
+<span class="comment"># Accedere: prima l'indice della lista esterna, poi quello della interna</span>
+<span class="builtin">print</span>(dati_seo[<span class="number">0</span>])        <span class="comment"># ['seo audit', 2400]</span>
+<span class="builtin">print</span>(dati_seo[<span class="number">0</span>][<span class="number">0</span>])     <span class="comment"># seo audit</span>
+<span class="builtin">print</span>(dati_seo[<span class="number">1</span>][<span class="number">1</span>])     <span class="comment"># 6600</span></code></pre>
+
+<h3>Iterare su liste con for</h3>
+
+<p>Il ciclo <code>for</code> è il modo più naturale per scorrere una lista.</p>
+
+<pre><code>keywords = [<span class="string">"seo"</span>, <span class="string">"sem"</span>, <span class="string">"content marketing"</span>]
+
+<span class="comment"># Modo semplice</span>
+<span class="keyword">for</span> kw <span class="keyword">in</span> keywords:
+    <span class="builtin">print</span>(kw)
+
+<span class="comment"># Con indice: usa enumerate()</span>
+<span class="keyword">for</span> i, kw <span class="keyword">in</span> <span class="builtin">enumerate</span>(keywords):
+    <span class="builtin">print</span>(<span class="keyword">f</span><span class="string">"{i}: {kw}"</span>)
+
+<span class="comment"># Output:</span>
+<span class="comment"># 0: seo</span>
+<span class="comment"># 1: sem</span>
+<span class="comment"># 2: content marketing</span></code></pre>
+
+<h3>List comprehension (introduzione base)</h3>
+
+<p>Le <strong>list comprehension</strong> sono un modo compatto per creare nuove liste a partire da altre. La sintassi è:</p>
+
+<pre><code>nuova_lista = [<span class="keyword">espressione</span> <span class="keyword">for</span> elemento <span class="keyword">in</span> lista_originale <span class="keyword">if</span> condizione]</code></pre>
+
+<pre><code>numeri = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>, <span class="number">10</span>]
+
+<span class="comment"># Solo i numeri pari</span>
+pari = [n <span class="keyword">for</span> n <span class="keyword">in</span> numeri <span class="keyword">if</span> n % <span class="number">2</span> == <span class="number">0</span>]
+<span class="builtin">print</span>(pari)  <span class="comment"># [2, 4, 6, 8, 10]</span>
+
+<span class="comment"># Keyword in maiuscolo</span>
+keywords = [<span class="string">"seo"</span>, <span class="string">"sem"</span>, <span class="string">"ppc"</span>]
+upper_kw = [kw.upper() <span class="keyword">for</span> kw <span class="keyword">in</span> keywords]
+<span class="builtin">print</span>(upper_kw)  <span class="comment"># ['SEO', 'SEM', 'PPC']</span></code></pre>
+
+<h3>in e not in per verificare appartenenza</h3>
+
+<p>Gli operatori <code>in</code> e <code>not in</code> controllano se un elemento è presente nella lista. Ritornano <code>True</code> o <code>False</code>.</p>
+
+<pre><code>keywords = [<span class="string">"seo"</span>, <span class="string">"sem"</span>, <span class="string">"content"</span>]
+
+<span class="builtin">print</span>(<span class="string">"seo"</span> <span class="keyword">in</span> keywords)       <span class="comment"># True</span>
+<span class="builtin">print</span>(<span class="string">"ppc"</span> <span class="keyword">in</span> keywords)       <span class="comment"># False</span>
+<span class="builtin">print</span>(<span class="string">"ppc"</span> <span class="keyword">not in</span> keywords)   <span class="comment"># True</span>
+
+<span class="keyword">if</span> <span class="string">"seo"</span> <span class="keyword">in</span> keywords:
+    <span class="builtin">print</span>(<span class="string">"Keyword trovata!"</span>)</code></pre>
+
+<h3>Copiare liste: copy() vs assegnazione</h3>
+
+<p>Attenzione! Assegnare una lista a una nuova variabile <strong>non crea una copia</strong>. Entrambe le variabili puntano alla stessa lista in memoria.</p>
+
+<pre><code><span class="comment"># ERRORE COMUNE: assegnazione (stessa lista!)</span>
+lista_a = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+lista_b = lista_a        <span class="comment"># NON è una copia!</span>
+lista_b.append(<span class="number">4</span>)
+<span class="builtin">print</span>(lista_a)  <span class="comment"># [1, 2, 3, 4]  &lt;-- modificata anche lei!</span>
+
+<span class="comment"># CORRETTO: usare copy()</span>
+lista_a = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+lista_b = lista_a.copy()  <span class="comment"># copia indipendente</span>
+lista_b.append(<span class="number">4</span>)
+<span class="builtin">print</span>(lista_a)  <span class="comment"># [1, 2, 3]     &lt;-- intatta!</span>
+<span class="builtin">print</span>(lista_b)  <span class="comment"># [1, 2, 3, 4]</span></code></pre>
+
+<h3>Mutabile vs Immutabile (intro)</h3>
+
+<p>In Python i tipi si dividono in <strong>mutabili</strong> (modificabili dopo la creazione) e <strong>immutabili</strong> (non modificabili).</p>
+
+<ul>
+    <li><strong>Mutabili:</strong> liste, dizionari, set</li>
+    <li><strong>Immutabili:</strong> stringhe, numeri, tuple, booleani</li>
+</ul>
+
+<pre><code><span class="comment"># Le liste sono mutabili: puoi cambiare un elemento</span>
+frutti = [<span class="string">"mela"</span>, <span class="string">"banana"</span>, <span class="string">"arancia"</span>]
+frutti[<span class="number">1</span>] = <span class="string">"fragola"</span>
+<span class="builtin">print</span>(frutti)  <span class="comment"># ['mela', 'fragola', 'arancia']</span>
+
+<span class="comment"># Le stringhe sono immutabili: NON puoi fare questo</span>
+nome = <span class="string">"Python"</span>
+<span class="comment"># nome[0] = "p"  # TypeError!</span></code></pre>
+
+<div class="note">
+    <strong>Nota:</strong> Questo concetto è importante quando passi liste alle funzioni. Se una funzione modifica la lista che le dai, la modifica si riflette anche fuori dalla funzione!
+</div>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CODICE                                      -->
+<!-- ═══════════════════════════════════════════ -->
+
+<h2>2. Codice &mdash; Esempio completo</h2>
+
+<p>Un mini-programma che gestisce un elenco di keyword SEO, mettendo insieme tutti i concetti visti:</p>
+
+<pre><code><span class="comment"># --- Gestore Keyword SEO ---</span>
+
+<span class="comment"># Creiamo una lista di keyword con volumi di ricerca (liste annidate)</span>
+keywords = [
+    (<span class="string">"seo audit"</span>, <span class="number">2400</span>),
+    (<span class="string">"link building"</span>, <span class="number">6600</span>),
+    (<span class="string">"keyword research"</span>, <span class="number">12100</span>),
+    (<span class="string">"on page seo"</span>, <span class="number">4400</span>),
+    (<span class="string">"technical seo"</span>, <span class="number">3200</span>),
+]
+
+<span class="comment"># Stampa tutte le keyword con enumerate</span>
+<span class="builtin">print</span>(<span class="string">"=== Lista Keyword ==="</span>)
+<span class="keyword">for</span> i, (kw, vol) <span class="keyword">in</span> <span class="builtin">enumerate</span>(keywords, start=<span class="number">1</span>):
+    <span class="builtin">print</span>(<span class="keyword">f</span><span class="string">"{i}. {kw:&lt;25} Volume: {vol:,}"</span>)
+
+<span class="comment"># Filtrare: solo keyword con volume > 4000 (list comprehension)</span>
+high_volume = [kw <span class="keyword">for</span> kw, vol <span class="keyword">in</span> keywords <span class="keyword">if</span> vol > <span class="number">4000</span>]
+<span class="builtin">print</span>(<span class="keyword">f</span><span class="string">"\nKeyword con volume &gt; 4000: {high_volume}"</span>)
+
+<span class="comment"># Ordinare per volume decrescente</span>
+keywords_ordinate = <span class="builtin">sorted</span>(keywords, key=<span class="keyword">lambda</span> x: x[<span class="number">1</span>], reverse=<span class="keyword">True</span>)
+<span class="builtin">print</span>(<span class="string">"\n=== Top Keyword per Volume ==="</span>)
+<span class="keyword">for</span> kw, vol <span class="keyword">in</span> keywords_ordinate:
+    <span class="builtin">print</span>(<span class="keyword">f</span><span class="string">"  {kw:&lt;25} {vol:,}"</span>)
+
+<span class="comment"># Verificare appartenenza</span>
+cerca = <span class="string">"link building"</span>
+<span class="keyword">if</span> cerca <span class="keyword">in</span> [kw <span class="keyword">for</span> kw, _ <span class="keyword">in</span> keywords]:
+    <span class="builtin">print</span>(<span class="keyword">f</span><span class="string">"\n'{cerca}' è nella lista!"</span>)
+
+<span class="comment"># Copia sicura e modifica</span>
+backup = keywords.copy()
+keywords.append((<span class="string">"local seo"</span>, <span class="number">5500</span>))
+<span class="builtin">print</span>(<span class="keyword">f</span><span class="string">"\nOriginale: {<span class="builtin">len</span>(keywords)} keyword"</span>)
+<span class="builtin">print</span>(<span class="keyword">f</span><span class="string">"Backup:    {<span class="builtin">len</span>(backup)} keyword"</span>)</code></pre>
+
+<div class="output-label">Output atteso:</div>
+<div class="output-example">=== Lista Keyword ===
+1. seo audit                  Volume: 2,400
+2. link building              Volume: 6,600
+3. keyword research           Volume: 12,100
+4. on page seo                Volume: 4,400
+5. technical seo              Volume: 3,200
+
+Keyword con volume > 4000: ['link building', 'keyword research', 'on page seo']
+
+=== Top Keyword per Volume ===
+  keyword research           12,100
+  link building              6,600
+  on page seo                4,400
+  technical seo              3,200
+  seo audit                  2,400
+
+'link building' è nella lista!
+
+Originale: 6 keyword
+Backup:    5 keyword</div>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ESERCIZI                                    -->
+<!-- ═══════════════════════════════════════════ -->
+
+<h2>3. Esercizi</h2>
+
+<!-- Esercizio 1 -->
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="badge badge-base">Base</span>
+        <h4>Esercizio 1 &mdash; Stampa keyword numerate</h4>
+    </div>
+    <p>Crea una lista con 5 keyword SEO a tua scelta. Stampale una per una con un ciclo <code>for</code>, mostrando il numero di posizione (partendo da 1).</p>
+
+    <div class="output-label">Output atteso:</div>
+    <div class="output-example">1. seo audit
+2. link building
+3. keyword research
+4. on page seo
+5. technical seo</div>
+
+    <details>
+        <summary>Suggerimento</summary>
+        <p>Usa <code>enumerate(lista, start=1)</code> per ottenere sia l'indice che l'elemento. In alternativa, puoi usare <code>range(len(lista))</code> e accedere con <code>lista[i]</code>.</p>
+        <pre><code><span class="keyword">for</span> i, kw <span class="keyword">in</span> <span class="builtin">enumerate</span>(keywords, start=<span class="number">1</span>):
+    <span class="builtin">print</span>(<span class="keyword">f</span><span class="string">"{i}. {kw}"</span>)</code></pre>
+    </details>
+</div>
+
+<!-- Esercizio 2 -->
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="badge badge-base">Base</span>
+        <h4>Esercizio 2 &mdash; Lista della spesa interattiva</h4>
+    </div>
+    <p>Scrivi un programma "lista della spesa" interattivo. L'utente può:</p>
+    <ul>
+        <li>Digitare <code>aggiungi [elemento]</code> per aggiungere un elemento</li>
+        <li>Digitare <code>rimuovi [elemento]</code> per rimuovere un elemento</li>
+        <li>Digitare <code>mostra</code> per visualizzare la lista corrente</li>
+        <li>Digitare <code>esci</code> per terminare il programma</li>
+    </ul>
+
+    <div class="output-label">Esempio di interazione:</div>
+    <div class="output-example">&gt; aggiungi pane
+Aggiunto: pane
+&gt; aggiungi latte
+Aggiunto: latte
+&gt; mostra
+Lista della spesa:
+  1. pane
+  2. latte
+&gt; rimuovi pane
+Rimosso: pane
+&gt; mostra
+Lista della spesa:
+  1. latte
+&gt; esci
+Ciao!</div>
+
+    <details>
+        <summary>Suggerimento</summary>
+        <p>Usa un ciclo <code>while True</code> con <code>input()</code>. Per capire il comando, usa <code>startswith()</code> o <code>split()</code> per separare il comando dall'argomento. Ricorda di gestire il caso in cui l'utente prova a rimuovere un elemento che non esiste (usa <code>in</code> per controllare).</p>
+        <pre><code><span class="keyword">while</span> <span class="keyword">True</span>:
+    comando = <span class="builtin">input</span>(<span class="string">"&gt; "</span>)
+    <span class="keyword">if</span> comando == <span class="string">"esci"</span>:
+        <span class="keyword">break</span>
+    <span class="keyword">elif</span> comando.startswith(<span class="string">"aggiungi "</span>):
+        elemento = comando[<span class="number">9</span>:]  <span class="comment"># dopo "aggiungi "</span>
+        <span class="comment"># ...</span></code></pre>
+    </details>
+</div>
+
+<!-- Esercizio 3 -->
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="badge badge-intermedio">Intermedio</span>
+        <h4>Esercizio 3 &mdash; Filtra numeri pari</h4>
+    </div>
+    <p>Scrivi una funzione <code>solo_pari(numeri)</code> che prende una lista di numeri e ritorna una <strong>nuova lista</strong> contenente solo i numeri pari. Usa una <strong>list comprehension</strong>.</p>
+
+    <div class="output-label">Esempio di utilizzo:</div>
+    <div class="output-example">&gt;&gt;&gt; solo_pari([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+[2, 4, 6, 8, 10]
+
+&gt;&gt;&gt; solo_pari([15, 22, 33, 44, 51])
+[22, 44]
+
+&gt;&gt;&gt; solo_pari([1, 3, 5])
+[]</div>
+
+    <details>
+        <summary>Suggerimento</summary>
+        <p>Un numero è pari se <code>n % 2 == 0</code>. La list comprehension con filtro ha questa forma: <code>[espressione for elemento in lista if condizione]</code>.</p>
+        <pre><code><span class="keyword">def</span> <span class="builtin">solo_pari</span>(numeri):
+    <span class="keyword">return</span> [n <span class="keyword">for</span> n <span class="keyword">in</span> numeri <span class="keyword">if</span> n % <span class="number">2</span> == <span class="number">0</span>]</code></pre>
+    </details>
+</div>
+
+<!-- Esercizio 4 -->
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="badge badge-intermedio">Intermedio</span>
+        <h4>Esercizio 4 &mdash; Ordina keyword per volume</h4>
+    </div>
+    <p>Scrivi una funzione <code>ordina_keywords(keywords)</code> che prende una lista di tuple <code>(keyword, volume)</code> e ritorna la lista ordinata per volume in ordine <strong>decrescente</strong>.</p>
+
+    <div class="output-label">Esempio di utilizzo:</div>
+    <div class="output-example">&gt;&gt;&gt; dati = [("seo", 5400), ("sem", 2900), ("ppc", 8100), ("content", 3600)]
+&gt;&gt;&gt; ordina_keywords(dati)
+[('ppc', 8100), ('seo', 5400), ('content', 3600), ('sem', 2900)]</div>
+
+    <details>
+        <summary>Suggerimento</summary>
+        <p>Usa la funzione <code>sorted()</code> con il parametro <code>key</code> per specificare su quale valore ordinare. Usa <code>reverse=True</code> per l'ordine decrescente. La <code>key</code> deve essere una funzione che, data una tupla, ritorna il volume (il secondo elemento, indice <code>1</code>).</p>
+        <pre><code><span class="keyword">def</span> <span class="builtin">ordina_keywords</span>(keywords):
+    <span class="keyword">return</span> <span class="builtin">sorted</span>(keywords, key=<span class="keyword">lambda</span> x: x[<span class="number">1</span>], reverse=<span class="keyword">True</span>)</code></pre>
+    </details>
+</div>
+
+<!-- Esercizio 5 -->
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="badge badge-avanzato">Avanzato</span>
+        <h4>Esercizio 5 &mdash; Simulatore di ranking SEO</h4>
+    </div>
+    <p>Scrivi un programma che simula un ranking SEO:</p>
+    <ol>
+        <li>Crea una lista di 10 URL (es. <code>"sito-1.com"</code>, <code>"sito-2.com"</code>, ecc.)</li>
+        <li>Ad ogni "turno" (5 turni totali), una URL scelta <strong>a caso</strong> sale o scende di una posizione nel ranking</li>
+        <li>Dopo tutti i turni, mostra il ranking finale</li>
+        <li>Mostra chi ha guadagnato e chi ha perso più posizioni rispetto al ranking iniziale</li>
+    </ol>
+
+    <div class="output-label">Esempio di output:</div>
+    <div class="output-example">=== Ranking iniziale ===
+ 1. sito-1.com
+ 2. sito-2.com
+ 3. sito-3.com
+ ...
+
+--- Turno 1 ---
+sito-4.com sale dalla posizione 4 alla posizione 3
+
+--- Turno 2 ---
+sito-7.com scende dalla posizione 7 alla posizione 8
+
+... (altri turni) ...
+
+=== Ranking finale ===
+ 1. sito-1.com
+ 2. sito-3.com
+ 3. sito-4.com
+ ...
+
+=== Variazioni ===
+sito-4.com: +2 posizioni (guadagnate)
+sito-7.com: -1 posizioni (perse)
+...</div>
+
+    <details>
+        <summary>Suggerimento</summary>
+        <p>Usa <code>import random</code> e <code>random.randint()</code> per scegliere un indice casuale e una direzione (su/giù). Per spostare una URL, rimuovila con <code>pop()</code> e reinseriscila con <code>insert()</code> nella nuova posizione. Salva il ranking iniziale (con <code>.copy()</code>!) per calcolare le variazioni alla fine.</p>
+        <pre><code><span class="keyword">import</span> random
+
+ranking = [<span class="keyword">f</span><span class="string">"sito-{i}.com"</span> <span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">1</span>, <span class="number">11</span>)]
+ranking_iniziale = ranking.copy()
+
+<span class="keyword">for</span> turno <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">1</span>, <span class="number">6</span>):
+    idx = random.randint(<span class="number">0</span>, <span class="builtin">len</span>(ranking) - <span class="number">1</span>)
+    direzione = random.choice([<span class="number">-1</span>, <span class="number">1</span>])  <span class="comment"># -1 = sale, +1 = scende</span>
+    nuovo_idx = <span class="builtin">max</span>(<span class="number">0</span>, <span class="builtin">min</span>(idx + direzione, <span class="builtin">len</span>(ranking) - <span class="number">1</span>))
+    <span class="comment"># pop e insert per spostare...</span></code></pre>
+    </details>
+</div>
+
+<hr class="section-divider">
+
+<footer>
+    <p>Salva i tuoi esercizi in: <code>study/python/exercises/06-esercizi.py</code></p>
+</footer>
+
+</body>
+</html>
