@@ -1,0 +1,706 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">Luce placet</p>
+<p class="p2"><br></p>
+<p class="p1">Codice intro:</p>
+<p class="p1"><b>&lt;div class="ppn-intro-wrapper" style="font-family: 'Inter', sans-serif; color: #4a4a4a; width: 100%; overflow: visible;"&gt;</b></p>
+<p class="p1"><b>&lt;style&gt;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>/* =========================================</b></p>
+<p class="p1"><b><span class="Apple-converted-space">       </span>1. CSS MOBILE</b></p>
+<p class="p1"><b><span class="Apple-converted-space">       </span>========================================= */</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>@media (max-width: 768px) {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-container {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: flex !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>flex-direction: row !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>flex-wrap: nowrap !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>justify-content: space-between !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>align-items: flex-start !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>gap: 4px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-bottom: 25px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding: 0 2px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 100% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>box-sizing: border-box !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>flex: 0 0 49% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 49% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>max-width: 49% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>min-width: 0px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin: 0 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding: 0 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>position: relative;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: flex !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>flex-direction: column !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>align-items: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col h3 {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-size: 13px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-bottom: 15px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>white-space: nowrap !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>line-height: 1.2 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>text-align: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 100% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-gold {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-top: 0px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 100% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: flex !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>flex-direction: column !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>align-items: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>position: relative !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-medal-wrap span { display: none !important; }</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-medal-wrap {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-bottom: -35px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>z-index: 20 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>position: relative;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 100% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: flex !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>justify-content: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>height: auto !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-hexagon { width: 80px !important; height: 70px !important; }</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-hexagon-inner img { width: 45px !important; height: 25px !important; object-fit: contain !important; }</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-gold &gt; div:last-child {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 100% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-left: 0 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>left: auto !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>transform: none !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding: 40px 2px 15px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>min-height: 180px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>position: relative;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>z-index: 10 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>border-radius: 8px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>background-color: #fffbf2 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>box-sizing: border-box !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-offer-name {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-size: 9px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>min-height: 35px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>line-height: 1.2 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding: 0 1px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: flex !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>align-items: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>justify-content: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>text-align: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-bottom: 0 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-price-val {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-size: 20px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-weight: 800 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>line-height: 1.2 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-top: 5px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-bottom: 0px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col a.ppn-cta-btn {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>background-color: #5a52ff !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>color: #ffffff !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>text-decoration: none !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-weight: 700 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>border-radius: 6px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px rgba(90, 82, 255, 0.25) !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-size: 10px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding: 8px 12px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-top: 10px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: inline-block !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: auto !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>max-width: 95% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>white-space: nowrap !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>letter-spacing: 0.5px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>line-height: 1 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>border: none !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>.ppn-disclaimer-wrapper {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>text-align: left !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding-left: 5px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-size: 10px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>/* =========================================</b></p>
+<p class="p1"><b><span class="Apple-converted-space">       </span>2. CSS DESKTOP</b></p>
+<p class="p1"><b><span class="Apple-converted-space">       </span>========================================= */</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>@media (min-width: 769px) {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-container {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: flex !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>justify-content: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>gap: 60px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-bottom: 40px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>min-width: 280px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>max-width: 320px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>position: relative;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: flex !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>flex-direction: column !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>align-items: center !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-medal-wrap,</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-hexagon {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 140px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>height: 125px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-medal-wrap {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-bottom: -40px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>z-index: 20 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-hexagon-inner img {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 75px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>height: 45px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-medal-wrap span {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 16px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>height: 70px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: block !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-gold &gt; div:last-child {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding: 55px 20px 25px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>min-height: 220px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>width: 100% !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>border-radius: 12px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>box-shadow: 0 5px 20px rgba(0,0,0,0.08) !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>background-color: #fffbf2 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col h3 { font-size: 20px !important; margin-bottom: 10px !important; }</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-offer-name { font-size: 13px !important; font-weight: bold; margin-bottom: 10px !important; }</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col .ppn-price-val { font-size: 32px !important; font-weight: 800 !important; margin-top: 10px !important; }</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col a.ppn-cta-btn {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>background-color: #5a52ff !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>color: #ffffff !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-size: 10px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-weight: 700 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding: 10px 20px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>border-radius: 8px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>text-decoration: none !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>text-transform: uppercase !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>letter-spacing: 0.5px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>box-shadow: 0 4px 10px rgba(90, 82, 255, 0.3) !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>display: inline-block !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-top: 15px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>transition: transform 0.2s ease, box-shadow 0.2s ease !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>border: none !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>white-space: nowrap !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>div.ppn-compare-col a.ppn-cta-btn:hover {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>transform: translateY(-2px) !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>box-shadow: 0 6px 15px rgba(90, 82, 255, 0.4) !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>.ppn-disclaimer-wrapper {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>text-align: right !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>padding-right: 10px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>font-size: 11px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>max-width: 380px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>margin-left: auto !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>/* =========================================</b></p>
+<p class="p1"><b><span class="Apple-converted-space">       </span>3. STILI GLOBALI BOTTONE (FALLBACK)</b></p>
+<p class="p1"><b><span class="Apple-converted-space">       </span>========================================= */</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>a.ppn-cta-btn {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>background-color: #5a52ff !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>color: #ffffff !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>padding: 8px 15px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>border-radius: 6px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>text-decoration: none !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>font-weight: bold !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>font-size: 10px !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>text-transform: uppercase !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>display: inline-block !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>box-shadow: 0 4px 6px rgba(90, 82, 255, 0.3) !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>border: none !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>line-height: 1.2 !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>white-space: nowrap !important;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>}</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>/* =========================================</b></p>
+<p class="p1"><b><span class="Apple-converted-space">       </span>4. STILI DISCLAIMER</b></p>
+<p class="p1"><b><span class="Apple-converted-space">       </span>========================================= */</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>.ppn-disclaimer-wrapper {</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>position: relative;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>display: block;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>font-style: italic;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>color: #666;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>line-height: 1.4;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>margin: 10px 0;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>border-left: 1px solid #e0e0e0;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>border-right: 1px solid #e0e0e0;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>padding-left: 8px;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>padding-right: 8px;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>padding-top: 5px;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>padding-bottom: 5px;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>}</b></p>
+<p class="p1"><b>&lt;/style&gt;</b></p>
+<p class="p1"><b>&lt;ppn-intro&gt;Abbiamo analizzato il mercato per individuare le &lt;strong&gt;offerte luce mercato libero più economiche&lt;/strong&gt; di &lt;strong&gt;$italy_mese_anno$&lt;/strong&gt;: ecco il confronto aggiornato tra le migliori tariffe a &lt;strong&gt;prezzo fisso&lt;/strong&gt; e &lt;strong&gt;variabile&lt;/strong&gt; per aiutarti a scegliere la soluzione ideale per risparmiare in bolletta.&lt;/ppn-intro&gt;</b></p>
+<p class="p1"><b>&lt;div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 10px 0;"&gt;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>&lt;div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px;"&gt;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>&lt;span style="height: 8px; width: 8px; background-color: #5a52ff; border-radius: 50%; display: inline-block; margin-right: 8px;"&gt;&lt;/span&gt;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>&lt;span style="font-size: 11px; font-weight: 600; color: #5a52ff;"&gt;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">            </span>Aggiornato con dati GME e ARERA a: $IT_today_date$</b></p>
+<p class="p1"><b><span class="Apple-converted-space">        </span>&lt;/span&gt;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b></p>
+<p class="p1"><b><span class="Apple-converted-space">    </span>&lt;div class="ppn-disclaimer-wrapper" style="margin: 0;"&gt;Papernest è un intermediario indipendente remunerato dai partner.</b></p>
+<p class="p1"><b>Il servizio telefonico è riservato alle sole offerte partner.&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;div style="max-width: 100%; overflow-x: hidden; padding-bottom: 20px; padding-top: 10px;"&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-compare-container" style="display: flex; flex-wrap: nowrap; justify-content: center; gap: 20px; margin-bottom: 20px;"&gt;</b></p>
+<p class="p1"><b>&lt;!-- COLONNA PREZZO FISSO --&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-compare-col" style="display: flex; flex-direction: column; align-items: center;"&gt;</b></p>
+<p class="p1"><b>&lt;h3 style="color: #1e1e1e; font-size: 18px; font-weight: bold; margin: 0; text-align: center; line-height: 1.2;"&gt;Prezzo Fisso&lt;/h3&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-col ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative; width: 100%; z-index: 10; margin-top: 90px; overflow: visible;"&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"&gt;</b></p>
+<p class="p1"><b>&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"&gt;&lt;/span&gt;</b></p>
+<p class="p1"><b>&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A2B300 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"&gt;&lt;/span&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #FFD700;"&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</b></p>
+<p class="p1"><b>&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/05/gelsia-energia.png" style="width: 70px; height: 40px; object-fit: contain;" /&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;!-- BOX BIANCO CON CTA DENTRO --&gt;</b></p>
+<p class="p1"><b>&lt;div style="width: 100%; background-color: #fffbf2; border-radius: 12px; padding: 45px 10px 20px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #FFD700;"&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-offer-name" style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;Gelsia Placet Fissa Luce Domestici&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;div&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-price-val" style="font-size: 26px; font-weight: 800; color: #1e1e1e;"&gt;39,80 €&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;div style="font-size: 10px; color: #888; margin-bottom: 15px;"&gt;stima mensile&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;!-- CTA DENTRO IL BOX --&gt;</b></p>
+<p class="p1"><b>&lt;div style="display: flex; justify-content: center; padding-bottom: 5px;"&gt;</b></p>
+<p class="p1"><b>&lt;a href="#prezzo-fisso" class="ppn-cta-btn" style="background-color: #5a52ff; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(90, 82, 255, 0.3); display: inline-block; white-space: nowrap;"&gt;Scopri la Classifica&lt;/a&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;!-- COLONNA PREZZO VARIABILE --&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-compare-col" style="display: flex; flex-direction: column; align-items: center;"&gt;</b></p>
+<p class="p1"><b>&lt;h3 style="color: #1e1e1e; font-size: 18px; font-weight: bold; margin: 0; text-align: center; line-height: 1.2;"&gt;Prezzo Variabile&lt;/h3&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-col ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative; width: 100%; z-index: 10; margin-top: 90px; overflow: visible;"&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"&gt;</b></p>
+<p class="p1"><b>&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"&gt;&lt;/span&gt;</b></p>
+<p class="p1"><b>&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A2B300 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"&gt;&lt;/span&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #FFD700;"&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</b></p>
+<p class="p1"><b>&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/elit-logo.png" style="width: 70px; height: 40px; object-fit: contain;" /&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;!-- BOX BIANCO CON CTA DENTRO --&gt;</b></p>
+<p class="p1"><b>&lt;div style="width: 100%; background-color: #fffbf2; border-radius: 12px; padding: 45px 10px 20px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #FFD700;"&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-offer-name" style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;ELIT PLACET VARIABILE ENERGIA CASA&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;div&gt;</b></p>
+<p class="p1"><b>&lt;div class="ppn-price-val" style="font-size: 26px; font-weight: 800; color: #1e1e1e;"&gt;43,08 €&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;div style="font-size: 10px; color: #888; margin-bottom: 15px;"&gt;stima mensile&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;!-- CTA DENTRO IL BOX --&gt;</b></p>
+<p class="p1"><b>&lt;div style="display: flex; justify-content: center; padding-bottom: 5px;"&gt;</b></p>
+<p class="p1"><b>&lt;a href="#prezzo-variabile" class="ppn-cta-btn" style="background-color: #5a52ff; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(90, 82, 255, 0.3); display: inline-block; white-space: nowrap;"&gt;Scopri la Classifica&lt;/a&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p1"><b>&lt;/div&gt;</b></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">Codice testo:&lt;div class="ppn-full-page-article" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter', sans-serif; color: #4a4a4a; overflow: visible;"&gt;</p>
+<p class="p1">&lt;div style="font-family: 'Inter', sans-serif; color: #4a4a4a; margin-bottom: 40px;"&gt;</p>
+<p class="p1">&lt;ppn-intro&gt; &lt;/ppn-intro&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;h2 id="prezzo-fisso" style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 20px;"&gt;Offerte Luce PLACET Più Economiche a Prezzo Fisso&lt;/h2&gt;</p>
+<p class="p1">&lt;div class="ppn-podium-container" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 20px 5px 30px; padding-top: 70px; width: 100%; position: relative; overflow: visible;"&gt;</p>
+<p class="p1">&lt;!-- GOLD (1° GELSIA) --&gt;</p>
+<p class="p1">&lt;div class="ppn-col ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 10; margin-top: 0px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A2B300 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #FFD700;"&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/05/gelsia-energia.png" style="width: 70px; height: 40px; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #FFD700;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;Gelsia Placet Fissa Luce Domestici&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;</p>
+<p class="p1">&lt;div style="font-size: 26px; font-weight: 800; color: #1e1e1e;"&gt;39,80 €&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; color: #888; margin-bottom: 15px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- SILVER (2° GAN ENERGIA) --&gt;</p>
+<p class="p1">&lt;div class="ppn-col ppn-silver" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 5; margin-top: 45px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A2B300 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #C0C0C0;"&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/02/gan-1.png" style="width: 70px; height: 40px; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #C0C0C0;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;GAN Energia PLACET Fissa&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;</p>
+<p class="p1">&lt;div style="font-size: 26px; font-weight: 800; color: #1e1e1e;"&gt;43,10 €&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; color: #888; margin-bottom: 15px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- BRONZE (3° SORGENIA) --&gt;</p>
+<p class="p1">&lt;div class="ppn-col ppn-bronze" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 5; margin-top: 90px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #CD7F32;"&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" style="width: 70px; height: 40px; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 25px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #CD7F32;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;Sorgenia Placet Fissa Luce&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;</p>
+<p class="p1">&lt;div style="font-size: 26px; font-weight: 800; color: #1e1e1e;"&gt;44,30 €&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; color: #888; margin-bottom: 15px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- ACCORDION --&gt;</p>
+<p class="p1">&lt;details style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; margin: 30px auto; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); font-family: 'Inter', sans-serif; max-width: 1000px;"&gt;</p>
+<p class="p1">&lt;summary style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; outline: none; background-color: #fcfcfc;"&gt;</p>
+<p class="p1">&lt;span style="font-weight: bold; color: #1e1e1e; font-size: 15px; display: flex; align-items: center;"&gt;</p>
+<p class="p1">&lt;span style="background-color: #eef0ff; color: #5861e0; border-radius: 50%; width: 24px; height: 24px; display: flex; justify-content: center; align-items: center; margin-right: 12px; font-size: 12px;"&gt; &lt;/span&gt;</p>
+<p class="p1">Metodologia di calcolo delle stime ($italy_mese_anno$)</p>
+<p class="p1">&lt;/span&gt;</p>
+<p class="p1">&lt;span style="color: #5861e0; font-size: 20px; font-weight: 300;"&gt;+&lt;/span&gt;</p>
+<p class="p1">&lt;/summary&gt;</p>
+<p class="p1">&lt;div style="padding: 20px; border-top: 1px solid #e0e0e0; color: #555; font-size: 13px; line-height: 1.6;"&gt;</p>
+<p class="p1">&lt;p style="margin-bottom: 15px;"&gt;Le classifiche sono elaborate sulla base dei dati ufficiali ARERA aggiornati a &lt;strong&gt;$italy_mese_anno$&lt;/strong&gt;. Dettaglio parametri utilizzati:&lt;/p&gt;</p>
+<p class="p1">&lt;ul style="margin-bottom: 15px; padding-left: 20px; color: #4a4a4a;"&gt;</p>
+<p class="p1">&lt;li style="margin-bottom: 10px;"&gt;&lt;strong&gt;Offerte a Prezzo Fisso:&lt;/strong&gt; Stima calcolata sulla media dei valori per fascia oraria (F1, F2, F3) applicata al consumo profilo tipo, sommata alla quota fissa di commercializzazione (PCV).&lt;/li&gt;</p>
+<p class="p1">&lt;li&gt;&lt;strong&gt;Offerte a Prezzo Variabile:&lt;/strong&gt; Calcolo basato sul valore &lt;strong&gt;Alpha&lt;/strong&gt; (spread) applicato al consumo profilo tipo, sommato al PUN (Prezzo Unico Nazionale) corrente e alla quota fissa (Pfix) indicata nelle schede di confrontabilità.&lt;/li&gt;</p>
+<p class="p1">&lt;/ul&gt;</p>
+<p class="p1">&lt;table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f9f9f9; border-radius: 4px;"&gt;</p>
+<p class="p1">&lt;tbody&gt;</p>
+<p class="p1">&lt;tr style="border-bottom: 1px solid #eee;"&gt;</p>
+<p class="p1">&lt;td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;"&gt;Profilo Consumo Tipo&lt;/td&gt;</p>
+<p class="p1">&lt;td style="padding: 8px 10px;"&gt;200 kWh/mese (Domestico Residente)&lt;/td&gt;</p>
+<p class="p1">&lt;/tr&gt;</p>
+<p class="p1">&lt;tr&gt;</p>
+<p class="p1">&lt;td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;"&gt;Aggiornamento Dati&lt;/td&gt;</p>
+<p class="p1">&lt;td style="padding: 8px 10px;"&gt;Settimanale (Ultimo: &lt;span&gt;$italy_mese_anno$&lt;/span&gt;)&lt;/td&gt;</p>
+<p class="p1">&lt;/tr&gt;</p>
+<p class="p1">&lt;/tbody&gt;</p>
+<p class="p1">&lt;/table&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/details&gt;</p>
+<p class="p1">&lt;div style="margin-top: 40px;"&gt;</p>
+<p class="p1">&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"&gt;&lt;span&gt; &lt;/span&gt; Sorgenia Placet Fissa Luce Domestico&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="margin-bottom: 30px; font-size: 15px; line-height: 1.6;"&gt;La proposta &lt;strong&gt;Sorgenia Placet Fissa&lt;/strong&gt; rimane una solida alternativa per chi cerca un operatore digitale e affidabile. Oltre al &lt;strong&gt;prezzo bloccato&lt;/strong&gt;, offre strumenti avanzati per il monitoraggio dei consumi e una gestione della fornitura completamente online.&lt;/p&gt;</p>
+<p class="p1">&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"&gt;&lt;span&gt; &lt;/span&gt; GAN Energia PLACET Fissa Luce&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="margin-bottom: 30px; font-size: 15px; line-height: 1.6;"&gt;&lt;strong&gt;GAN Energia&lt;/strong&gt; propone una soluzione a prezzo fisso che coniuga &lt;strong&gt;convenienza e trasparenza&lt;/strong&gt;. Questa tariffa è ideale per chi desidera pianificare le spese domestiche senza sorprese, garantendo un costo della materia prima invariato per l'intera durata contrattuale.&lt;/p&gt;</p>
+<p class="p1">&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"&gt;&lt;span&gt; &lt;/span&gt; Gelsia Placet Fissa Luce Domestici&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="margin-bottom: 40px; font-size: 15px; line-height: 1.6;"&gt;L'offerta &lt;strong&gt;Gelsia Placet Fissa&lt;/strong&gt; si posiziona al primo posto grazie a un &lt;strong&gt;prezzo bloccato estremamente competitivo&lt;/strong&gt;. Questa tariffa offre la tranquillità di una bolletta stabile per 12 mesi, proteggendo il cliente dai rialzi improvvisi del mercato energetico.&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="max-width: 1000px; margin: 60px auto; padding: 30px; background-color: #f9f9ff; border: 1px solid #e0e0e0; border-left: 5px solid #5a52ff; border-radius: 8px; font-family: 'Inter', sans-serif;"&gt;</p>
+<p class="p1">&lt;h3 style="margin: 0 0 15px 0; font-size: 18px; color: #1e1e1e; line-height: 1.4; font-weight: bold;"&gt;Offerte valide fino a fine $italy_mese_anno$ ⏰&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="margin: 0 0 20px 0; font-size: 14px; color: #555; line-height: 1.6;"&gt;Le condizioni economiche indicate nelle schede PLACET sono garantite esclusivamente per le sottoscrizioni completate entro la fine di &lt;strong&gt;$italy_mese_anno$&lt;/strong&gt;.&lt;/p&gt;</p>
+<p class="p1">&lt;div style="margin-top: 10px;"&gt;</p>
+<p class="p1">&lt;ppn-cta is-wcb="true" app-is-wcb="true" call-href="#wcb-popin" app-href="#wcb-popin" call-text="Attiva l'offerta online" app-text="Attiva l'offerta online"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;h2 id="prezzo-variabile" style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 40px; margin-top: 40px; text-align: left;"&gt;Offerte Luce PLACET Più Convenienti a Prezzo Variabile&lt;/h2&gt;</p>
+<p class="p1">&lt;div class="ppn-podium-container" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 20px 5px 30px; padding-top: 70px; width: 100%; position: relative; overflow: visible;"&gt;</p>
+<p class="p1">&lt;!-- GOLD (1° ELIT) --&gt;</p>
+<p class="p1">&lt;div class="ppn-col ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 10; margin-top: 0px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A2B300 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #FFD700;"&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/elit-logo.png" style="width: 70px; height: 40px; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #FFD700;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;ELIT PLACET VARIABILE ENERGIA&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;</p>
+<p class="p1">&lt;div style="font-size: 26px; font-weight: 800; color: #1e1e1e;"&gt;43,08 €&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; color: #888; margin-bottom: 15px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- SILVER (2° GELSIA) --&gt;</p>
+<p class="p1">&lt;div class="ppn-col ppn-silver" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 5; margin-top: 45px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A2B300 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #C0C0C0;"&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/05/gelsia-energia.png" style="width: 70px; height: 40px; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #C0C0C0;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;Gelsia Placet Variabile Luce&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;</p>
+<p class="p1">&lt;div style="font-size: 26px; font-weight: 800; color: #1e1e1e;"&gt;43,50 €&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; color: #888; margin-bottom: 15px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- BRONZE (3° SORGENIA) --&gt;</p>
+<p class="p1">&lt;div class="ppn-col ppn-bronze" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 5; margin-top: 90px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #CD7F32;"&gt;</p>
+<p class="p1">&lt;div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" style="width: 70px; height: 40px; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #CD7F32;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;Sorgenia Placet Variabile Luce&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;</p>
+<p class="p1">&lt;div style="font-size: 26px; font-weight: 800; color: #1e1e1e;"&gt;44,30 €&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 10px; color: #888; margin-bottom: 15px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- DETAILS ACCORDION --&gt;</p>
+<p class="p1">&lt;details style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; margin: 30px auto; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); font-family: 'Inter', sans-serif; max-width: 1000px;"&gt;</p>
+<p class="p1">&lt;summary style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; outline: none; background-color: #fcfcfc;"&gt;</p>
+<p class="p1">&lt;span style="font-weight: bold; color: #1e1e1e; font-size: 15px; display: flex; align-items: center;"&gt;</p>
+<p class="p1">&lt;span style="background-color: #eef0ff; color: #5861e0; border-radius: 50%; width: 24px; height: 24px; display: flex; justify-content: center; align-items: center; margin-right: 12px; font-size: 12px;"&gt; &lt;/span&gt;</p>
+<p class="p1">Metodologia di calcolo delle stime ($italy_mese_anno$)</p>
+<p class="p1">&lt;/span&gt;</p>
+<p class="p1">&lt;span style="color: #5861e0; font-size: 20px; font-weight: 300;"&gt;+&lt;/span&gt;</p>
+<p class="p1">&lt;/summary&gt;</p>
+<p class="p1">&lt;div style="padding: 20px; border-top: 1px solid #e0e0e0; color: #555; font-size: 13px; line-height: 1.6;"&gt;</p>
+<p class="p1">&lt;p style="margin-bottom: 15px;"&gt;Le classifiche sono elaborate sulla base dei dati ufficiali ARERA aggiornati a &lt;strong&gt;$italy_mese_anno$&lt;/strong&gt;. Dettaglio parametri utilizzati:&lt;/p&gt;</p>
+<p class="p1">&lt;ul style="margin-bottom: 15px; padding-left: 20px; color: #4a4a4a;"&gt;</p>
+<p class="p1">&lt;li style="margin-bottom: 10px;"&gt;&lt;strong&gt;Offerte a Prezzo Fisso:&lt;/strong&gt; Stima calcolata sulla media dei valori per fascia oraria (F1, F2, F3) applicata al consumo profilo tipo, sommata alla quota fissa di commercializzazione (PCV).&lt;/li&gt;</p>
+<p class="p1">&lt;li&gt;&lt;strong&gt;Offerte a Prezzo Variabile:&lt;/strong&gt; Calcolo basato sul valore &lt;strong&gt;Alpha&lt;/strong&gt; (spread) applicato al consumo profilo tipo, sommato al PUN (Prezzo Unico Nazionale) corrente e alla quota fissa (Pfix) indicata nelle schede di confrontabilità.&lt;/li&gt;</p>
+<p class="p1">&lt;/ul&gt;</p>
+<p class="p1">&lt;table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f9f9f9; border-radius: 4px;"&gt;</p>
+<p class="p1">&lt;tbody&gt;</p>
+<p class="p1">&lt;tr style="border-bottom: 1px solid #eee;"&gt;</p>
+<p class="p1">&lt;td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;"&gt;Profilo Consumo Tipo&lt;/td&gt;</p>
+<p class="p1">&lt;td style="padding: 8px 10px;"&gt;200 kWh/mese (Domestico Residente)&lt;/td&gt;</p>
+<p class="p1">&lt;/tr&gt;</p>
+<p class="p1">&lt;tr&gt;</p>
+<p class="p1">&lt;td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;"&gt;Aggiornamento Dati&lt;/td&gt;</p>
+<p class="p1">&lt;td style="padding: 8px 10px;"&gt;Settimanale (Ultimo: &lt;span&gt;$italy_mese_anno$&lt;/span&gt;)&lt;/td&gt;</p>
+<p class="p1">&lt;/tr&gt;</p>
+<p class="p1">&lt;/tbody&gt;</p>
+<p class="p1">&lt;/table&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/details&gt;</p>
+<p class="p1">&lt;div style="margin-top: 40px;"&gt;</p>
+<p class="p1">&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"&gt;&lt;span&gt; &lt;/span&gt; Sorgenia Placet Variabile Luce Domestico&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="margin-bottom: 30px; font-size: 15px; line-height: 1.6;"&gt;&lt;strong&gt;Sorgenia&lt;/strong&gt; conferma la sua presenza tra le migliori con una &lt;strong&gt;tariffa variabile trasparente&lt;/strong&gt;. La formula prevede l'applicazione del prezzo di borsa unita alla comodità dei &lt;strong&gt;servizi digitali&lt;/strong&gt; dell'operatore, garantendo flessibilità e controllo totale della spesa energetica ogni mese.&lt;/p&gt;</p>
+<p class="p1">&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"&gt;&lt;span&gt; &lt;/span&gt; Gelsia Placet Variabile Luce Domestici&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="margin-bottom: 30px; font-size: 15px; line-height: 1.6;"&gt;Con la sua offerta variabile, &lt;strong&gt;Gelsia&lt;/strong&gt; bilancia perfettamente &lt;strong&gt;flessibilità e affidabilità&lt;/strong&gt;. Il prezzo indicizzato assicura che la bolletta sia sempre allineata alle reali condizioni di mercato, rendendo questa offerta ideale per chi vuole cogliere al volo le &lt;strong&gt;opportunità di risparmio&lt;/strong&gt; stagionali offerte dalla borsa elettrica.&lt;/p&gt;</p>
+<p class="p1">&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"&gt;&lt;span&gt; &lt;/span&gt; ELIT PLACET VARIABILE ENERGIA CASA&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="margin-bottom: 40px; font-size: 15px; line-height: 1.6;"&gt;&lt;strong&gt;Elit Energia&lt;/strong&gt; conquista il podio delle offerte variabili con uno &lt;strong&gt;spread ridotto al minimo e massima convenienza&lt;/strong&gt;. Questa tariffa segue fedelmente l'andamento del PUN, permettendo ai consumatori attenti di &lt;strong&gt;risparmiare sensibilmente&lt;/strong&gt; nei periodi in cui il costo dell'energia all'ingrosso diminuisce.&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-final-section" style="max-width: 1000px; margin: 80px auto 40px auto; font-family: 'Inter', sans-serif;"&gt;</p>
+<p class="p1">&lt;h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 40px; text-align: left;"&gt;Sintesi del confronto: Fisso vs Variabile&lt;/h2&gt;</p>
+<p class="p1">&lt;p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 30px;"&gt;La scelta tra prezzo fisso e variabile dipende dalla propensione al rischio e dalle aspettative sull'andamento del mercato. Con il &lt;strong&gt;prezzo fisso&lt;/strong&gt;, il &lt;a href="https://www.papernest.it/luce-gas/mercato-energetico/costo-kwh/"&gt;costo del kWh&lt;/a&gt; resta invariato per la durata del contratto (solitamente 12 mesi). Con il &lt;strong&gt;prezzo variabile&lt;/strong&gt;, il costo cambia ogni mese seguendo l'indice &lt;a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/" style="color: #5a51ff; text-decoration: underline;"&gt;PUN&lt;/a&gt;.&lt;/p&gt;</p>
+<p class="p1">&lt;div style="display: inline-block; background: #5861e0; color: #ffffff; padding: 5px 18px; border-radius: 50px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(88, 97, 224, 0.2);"&gt;RIEPILOGO COMPARATIVO&lt;/div&gt;</p>
+<p class="p1">&lt;div style="margin-bottom: 40px; overflow: hidden; border: 1px solid #eef0ff; border-radius: 12px;"&gt;</p>
+<p class="p1">&lt;table style="width: 100%; border-collapse: collapse; background: #ffffff;"&gt;</p>
+<p class="p1">&lt;tbody&gt;</p>
+<p class="p1">&lt;tr style="background: #fcfcfc; border-bottom: 1px solid #eef0ff;"&gt;</p>
+<p class="p1">&lt;td style="padding: 20px; font-weight: bold; color: #1e1e1e; width: 30%;"&gt; ️ Prezzo Fisso&lt;/td&gt;</p>
+<p class="p1">&lt;td style="padding: 20px; color: #4a4a4a;"&gt;&lt;strong&gt;Garanzia di costo della materia prima bloccato per 12 mesi.&lt;/strong&gt; Elimina il rischio di aumenti improvvisi del mercato (come le offerte fisse in classifica).&lt;/td&gt;</p>
+<p class="p1">&lt;/tr&gt;</p>
+<p class="p1">&lt;tr style="background: #ffffff; border-bottom: 1px solid #eef0ff;"&gt;</p>
+<p class="p1">&lt;td style="padding: 20px; font-weight: bold; color: #1e1e1e; width: 30%;"&gt;<span class="Apple-converted-space">  </span>Prezzo Variabile&lt;/td&gt;</p>
+<p class="p1">&lt;td style="padding: 20px; color: #4a4a4a;"&gt;&lt;strong&gt;Costo indicizzato al mercato all'ingrosso (PUN).&lt;/strong&gt; Permette di beneficiare immediatamente di eventuali cali del prezzo dell'energia (come le offerte variabili in classifica).&lt;/td&gt;</p>
+<p class="p1">&lt;/tr&gt;</p>
+<p class="p1">&lt;/tbody&gt;</p>
+<p class="p1">&lt;/table&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-expert-choice-section" style="max-width: 1000px; margin: 60px auto 40px auto; font-family: 'Inter', sans-serif;"&gt;</p>
+<p class="p1">&lt;h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 30px; text-align: left;"&gt;Non solo risparmio: le Offerte Luce adatte a te secondo i nostri esperti&lt;/h2&gt;</p>
+<p class="p1">Per aiutarti a scegliere la &lt;b data-path-to-node="1" data-index-in-node="28"&gt;migliore offerta luce&lt;/b&gt; per la tua casa, il team di Papernest ha analizzato le principali proposte attive a &lt;b data-path-to-node="1" data-index-in-node="134"&gt;$italy_mese_anno$&lt;/b&gt;. L'analisi prende in considerazione &lt;b data-path-to-node="1" data-index-in-node="183"&gt;prezzo dell'energia (€/kWh)&lt;/b&gt;, contributo fisso mensile, durata dell'offerta, e le opinioni verificate di clienti reali. Il risultato è una &lt;b data-path-to-node="1" data-index-in-node="321"&gt;classifica delle 3 migliori offerte luce&lt;/b&gt; del mese per &lt;b data-path-to-node="1" data-index-in-node="424"&gt;qualità, trasparenza e convenienza&lt;/b&gt;.<span class="Apple-converted-space"> </span></p>
+<p class="p1">&lt;h3 id="prima-scelta" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px;"&gt;<span class="Apple-converted-space">  </span>1° Posto: Iren Prima Scelta&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"&gt;&lt;strong&gt;Prima Scelta &lt;a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/"&gt;Iren&lt;/a&gt;&lt;/strong&gt; conquista la vetta della classifica grazie alla sicurezza di un &lt;strong&gt;prezzo fisso bloccato fino al 2026&lt;/strong&gt; e a una proposta ricca di vantaggi. È pensata per chi cerca &lt;strong&gt;tranquillità in bolletta&lt;/strong&gt;, senza sorprese, ma con premi e servizi aggiuntivi che premiano la fedeltà del cliente.&lt;/p&gt;</p>
+<p class="p1">&lt;!-- IREN DESKTOP CARD --&gt;</p>
+<p class="p1">&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1">&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1">&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/03/iren-offerte.png" alt="Iren Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 16px;"&gt;⭐ &lt;b&gt;4,3 / 5&lt;/b&gt; (189 voti)&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 20px; font-weight: bold;"&gt;Prima Scelta Iren Luce&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo luce:&lt;/b&gt; $IT_iren_NRJ_12_F0_Prezzo$</p>
+<p class="p1">&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 10 €/mese&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo fisso bloccato fino al 30/09/2026&lt;/b&gt;</p>
+<p class="p1">&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Programma fedeltà "Be Iren", premi, sconti in bolletta e buoni spesa&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 30px; font-weight: bold; color: #5a51ff;"&gt;€ 26,73&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Luce&lt;/div&gt;</p>
+<p class="p1">&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1">&lt;ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"&gt; &lt;/ppn-cta&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Attiva con Papernest&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- IREN MOBILE CARD --&gt;</p>
+<p class="p1">&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1">&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1">&lt;div style="width: 45%;"&gt;</p>
+<p class="p1">&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/03/iren-offerte.png" alt="Iren Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 15px;"&gt;⭐ &lt;b&gt;4,3 / 5&lt;/b&gt; (189 voti)&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px; white-space: nowrap;"&gt;Prima Scelta Iren Luce&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 28px; font-weight: bold; color: #5a51ff;"&gt;€ 26,73&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #666;"&gt;Solo Luce&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo luce:&lt;/b&gt; $IT_iren_NRJ_12_F0_Prezzo$</p>
+<p class="p1">&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 10 €/mese&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo fisso bloccato fino al 30/09/2026&lt;/b&gt;</p>
+<p class="p1">&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Programma fedeltà "Be Iren", premi, sconti in bolletta e buoni spesa&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1">&lt;ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"&gt; &lt;/ppn-cta&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Attiva con Papernest&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"&gt;&lt;em&gt;Per le stime si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, che corrisponde a 270 kW per l'energia elettrica.&lt;/em&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;h3 id="next-energy" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px; margin-top: 60px;"&gt;<span class="Apple-converted-space">  </span>2° Posto: Sorgenia Next Energy Sunlight&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"&gt;&lt;strong&gt;Sorgenia Next Energy Sunlight&lt;/strong&gt; si aggiudica il secondo posto per la sua &lt;strong&gt;formula flessibile e trasparente&lt;/strong&gt;. Indicizzata al &lt;a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/"&gt;PUN attuale&lt;/a&gt;, questa offerta è ideale per chi vuole &lt;strong&gt;seguire l'andamento del mercato&lt;/strong&gt;, con un contributo contenuto e &lt;strong&gt;energia 100% rinnovabile&lt;/strong&gt;.&lt;/p&gt;</p>
+<p class="p1">&lt;!-- SORGENIA DESKTOP CARD --&gt;</p>
+<p class="p1">&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1">&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1">&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" alt="Sorgenia Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 16px;"&gt;⭐ &lt;b&gt;4,5 / 5&lt;/b&gt; (150 voti)&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 20px; font-weight: bold;"&gt;Next Energy Sunlight&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo luce:&lt;/b&gt; $IT_sorgenia_NRJ_01_F0_Prezzo$ (1° anno), PUN + 0,04 €/kWh (dal 2° anno)</p>
+<p class="p1">&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 10 €/mese&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Indice garanzia d'origine (GO)&lt;/b&gt;</p>
+<p class="p1">&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Energia da fonti rinnovabili, trasparenza totale nel prezzo&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 30px; font-weight: bold; color: #5a51ff;"&gt;€ 26,96&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Luce&lt;/div&gt;</p>
+<p class="p1">&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1">&lt;ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Servizio papernest - fornitore non partner&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- SORGENIA MOBILE CARD --&gt;</p>
+<p class="p1">&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1">&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1">&lt;div style="width: 45%;"&gt;</p>
+<p class="p1">&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" alt="Sorgenia Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 15px;"&gt;⭐ &lt;b&gt;4,5 / 5&lt;/b&gt; (150 voti)&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px; white-space: nowrap;"&gt;Next Energy Sunlight&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 28px; font-weight: bold; color: #5a51ff;"&gt;€ 26,96&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #666;"&gt;Solo Luce&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo luce:&lt;/b&gt; $IT_sorgenia_NRJ_01_F0_Prezzo$ (1° anno), PUN + 0,04 €/kWh (dal 2° anno)</p>
+<p class="p1">&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 10 €/mese&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Indice garanzia d'origine (GO)&lt;/b&gt;</p>
+<p class="p1">&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Energia da fonti rinnovabili, trasparenza totale nel prezzo&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1">&lt;ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Servizio papernest - fornitore non partner&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"&gt;&lt;em&gt;Per le stime si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, che corrisponde a 270 kW per l'energia elettrica.&lt;/em&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;h3 id="eon-luce" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px; margin-top: 60px;"&gt;<span class="Apple-converted-space">  </span>3° Posto: E.ON Luce Insieme&lt;/h3&gt;</p>
+<p class="p1">&lt;p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"&gt;&lt;strong&gt;E.ON Luce Insieme&lt;/strong&gt; conquista il terzo posto grazie al suo &lt;strong&gt;prezzo competitivo&lt;/strong&gt; e alla possibilità di gestire tutto online in modo semplice e trasparente. L'offerta è ideale per chi cerca una soluzione digitale con &lt;strong&gt;fattura web, domiciliazione e nessun costo nascosto&lt;/strong&gt;.&lt;/p&gt;</p>
+<p class="p1">&lt;!-- E.ON DESKTOP CARD --&gt;</p>
+<p class="p1">&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1">&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1">&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/eon-immagine.jpg" alt="E.ON Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 16px;"&gt;⭐ &lt;b&gt;4,4 / 5&lt;/b&gt; (256 voti)&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 20px; font-weight: bold;"&gt;$IT_eon_NRJ_06_F0_Text$&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo luce:&lt;/b&gt; $IT_eon_NRJ_06_F0_Prezzo$ (F1 | F2 | F3)</p>
+<p class="p1">&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 11 €/mese (132 €/anno)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzi bloccati per 12 mesi&lt;/b&gt;</p>
+<p class="p1">&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Gestione online, bolletta digitale e assistenza dedicata E.ON&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 30px; font-weight: bold; color: #5a51ff;"&gt;€ 23,76&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Luce&lt;/div&gt;</p>
+<p class="p1">&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1">&lt;ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Servizio papernest - fornitore non partner&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- E.ON MOBILE CARD --&gt;</p>
+<p class="p1">&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1">&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1">&lt;div style="width: 45%;"&gt;</p>
+<p class="p1">&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/eon-immagine.jpg" alt="E.ON Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 15px;"&gt;⭐ &lt;b&gt;4,4 / 5&lt;/b&gt; (256 voti)&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px; white-space: nowrap;"&gt;$IT_eon_NRJ_06_F0_Text$&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1">&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 28px; font-weight: bold; color: #5a51ff;"&gt;€ 23,76&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #666;"&gt;Solo Luce&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo luce:&lt;/b&gt; $IT_eon_NRJ_06_F0_Prezzo$ (F1 | F2 | F3)</p>
+<p class="p1">&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 11 €/mese (132 €/anno)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;Prezzi bloccati per 12 mesi&lt;/b&gt;</p>
+<p class="p1">&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Gestione online, bolletta digitale e assistenza dedicata E.ON&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1">&lt;ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1">&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Servizio papernest - fornitore non partner&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"&gt;&lt;em&gt;Per le stime si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, che corrisponde a 270 kW per l'energia elettrica.&lt;/em&gt;&lt;/span&gt;</p>
+<p class="p1">&lt;p style="font-size: 16px; margin-top: 40px; text-align: center;"&gt;Vuoi vedere tutte le altre opzioni disponibili sul mercato?</p>
+<p class="p1">Visita la nostra pagina dedicata al &lt;a href="https://www.papernest.it/luce-gas/compara/offerte-luce/" style="color: #5a51ff; font-weight: bold; text-decoration: underline;"&gt;confronto completo delle offerte luce&lt;/a&gt;.&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- CTA OPEN/CLOSED: sostituisci solo questi 2 blocchi --&gt;</p>
+<p class="p1">&lt;ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva l'offerta luce adatta a te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call"&gt;$IT_CTA_Testo$&lt;/ppn-cta-block-double&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Attiva la tariffa luce e gas più conveniente per te in soli 5 minuti, chiama Papernest!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app"&gt;$IT_CTA_Testo$&lt;/ppn-cta-block-double&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- FORM WCB: aggiungilo subito sotto le CTA SOLO se non esiste già nella pagina --&gt;</p>
+</body>
+</html>

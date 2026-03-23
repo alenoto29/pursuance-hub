@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report SEO — 20 Pagine papernest.it</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#6C75F4;--teal:#00c5af;--navy:#1f2340;--red:#e74c3c;--orange:#f39c12;--green:#27ae60;--bg:#0f1117;--card:#1a1d2e;--card-alt:#222640;--border:#2d3154;--text:#e8eaed;--text-soft:#9ea3b5;--text-muted:#6b7185}
+body{font-family:'Inter','SF Pro Display',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:0}
+.dashboard{max-width:1280px;margin:0 auto;padding:32px 24px}
+
+/* Header */
+.header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.header-left h1{font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.02em;margin-bottom:4px}
+.header-left .subtitle{font-size:14px;color:var(--text-soft)}
+.header-left .url{font-size:12px;color:var(--purple);word-break:break-all;margin-top:6px;font-family:'JetBrains Mono',monospace}
+.header-right{text-align:right}
+.header-right .date{font-size:13px;color:var(--text-soft);margin-bottom:8px}
+.score-big{display:inline-flex;align-items:baseline;gap:4px}
+.score-big .num{font-size:56px;font-weight:900;color:var(--orange);letter-spacing:-0.03em;line-height:1}
+.score-big .den{font-size:22px;color:var(--text-muted);font-weight:600}
+.score-big .label{font-size:13px;color:var(--text-soft);display:block;margin-top:4px}
+
+/* Executive Summary */
+.exec-summary{background:linear-gradient(135deg,#1e2138 0%,#1a1d2e 100%);border:1px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:32px;font-size:14px;line-height:1.75;color:var(--text-soft)}
+.exec-summary strong{color:var(--text)}
+
+/* Score Board */
+.scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:40px}
+.score-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;transition:border-color .2s}
+.score-card:hover{border-color:var(--purple)}
+.score-card .area{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);margin-bottom:10px;line-height:1.3}
+.score-card .score{font-size:28px;font-weight:800;letter-spacing:-0.02em;line-height:1}
+.score-card .rating{font-size:11px;margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.score-card .priority{font-size:10px;margin-top:6px;padding:3px 8px;border-radius:99px;display:inline-block;font-weight:700}
+.s-green{color:var(--green)}.s-orange{color:var(--orange)}.s-red{color:var(--red)}.s-teal{color:var(--teal)}
+.r-green{color:var(--green)}.r-orange{color:var(--orange)}.r-red{color:var(--red)}
+.p-alta{background:rgba(231,76,60,.15);color:var(--red)}
+.p-media{background:rgba(243,156,18,.15);color:var(--orange)}
+.p-bassa{background:rgba(39,174,96,.15);color:var(--green)}
+
+/* Section */
+.section{margin-bottom:40px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section-num{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0}
+.sn-1{background:var(--purple)}.sn-2{background:#e67e22}.sn-3{background:var(--green)}.sn-4{background:#3498db}.sn-5{background:var(--teal)}.sn-6{background:#9b59b6}.sn-7{background:#e74c3c}.sn-8{background:#1abc9c}.sn-9{background:var(--purple)}.sn-10{background:var(--red)}.sn-11{background:var(--text-muted)}.sn-12{background:#2ecc71}.sn-13{background:#e67e22}.sn-14{background:#e74c3c}.sn-15{background:var(--green)}.sn-16{background:var(--teal)}.sn-17{background:#9b59b6}.sn-18{background:var(--red)}.sn-19{background:var(--purple)}.sn-20{background:#3498db}
+.section-title{font-size:20px;font-weight:700;color:#fff}
+.section-score{margin-left:auto;font-size:22px;font-weight:800}
+
+/* Tables */
+.data-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.data-table thead th{background:var(--card-alt);color:var(--text-soft);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
+.data-table tbody td{padding:10px 16px;border-bottom:1px solid rgba(45,49,84,.5);color:var(--text);vertical-align:top}
+.data-table tbody tr:last-child td{border-bottom:none}
+.data-table tbody tr:hover{background:rgba(108,117,244,.06)}
+.status{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.st-ok{background:rgba(39,174,96,.12);color:var(--green)}
+.st-warn{background:rgba(243,156,18,.12);color:var(--orange)}
+.st-err{background:rgba(231,76,60,.12);color:var(--red)}
+.st-miss{background:rgba(107,113,133,.15);color:var(--text-muted)}
+.st-partial{background:rgba(155,89,182,.12);color:#b07ce8}
+
+/* Pro/Contro */
+.pro-con{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:768px){.pro-con{grid-template-columns:1fr}}
+.pro-box,.con-box{border-radius:12px;padding:20px;border:1px solid var(--border)}
+.pro-box{background:rgba(39,174,96,.06);border-color:rgba(39,174,96,.2)}
+.con-box{background:rgba(231,76,60,.06);border-color:rgba(231,76,60,.2)}
+.pro-box h4,.con-box h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px}
+.pro-box h4{color:var(--green)}.con-box h4{color:var(--red)}
+.pro-box ul,.con-box ul{list-style:none;padding:0}
+.pro-box li,.con-box li{font-size:13px;line-height:1.6;padding:6px 0 6px 20px;position:relative;color:var(--text-soft)}
+.pro-box li::before{content:'+';position:absolute;left:0;color:var(--green);font-weight:800;font-size:15px}
+.con-box li::before{content:'-';position:absolute;left:2px;color:var(--red);font-weight:800;font-size:15px}
+.pro-box li strong,.con-box li strong{color:var(--text)}
+
+/* Actions */
+.action-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin:8px 0;display:flex;gap:14px;align-items:flex-start}
+.action-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.a-urgent{background:var(--red)}.a-high{background:var(--orange)}.a-medium{background:var(--text-muted)}
+.action-text{font-size:13px;color:var(--text-soft);line-height:1.6}
+.action-text strong{color:var(--text)}
+.priority-label{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;padding:4px 10px;border-radius:6px;margin-bottom:16px}
+.pl-urgent{background:rgba(231,76,60,.15);color:var(--red)}
+.pl-high{background:rgba(243,156,18,.15);color:var(--orange)}
+.pl-medium{background:rgba(107,113,133,.2);color:var(--text-soft)}
+
+/* Heading structure */
+.heading-tree{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-soft);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;line-height:1.8}
+.heading-tree .h1-tag{color:var(--purple);font-weight:700}
+.heading-tree .h2-tag{color:var(--teal);font-weight:600;padding-left:16px}
+.heading-tree .h3-tag{color:var(--text-muted);padding-left:32px}
+
+/* Competitor table highlight */
+.highlight-row{background:rgba(108,117,244,.1) !important}
+.highlight-row td{color:var(--purple) !important;font-weight:700}
+
+/* Top 10 */
+.top10-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:768px){.top10-grid{grid-template-columns:1fr}}
+.top10-card{border-radius:12px;padding:20px;border:1px solid var(--border)}
+.top10-pro{background:rgba(39,174,96,.04);border-color:rgba(39,174,96,.15)}
+.top10-con{background:rgba(231,76,60,.04);border-color:rgba(231,76,60,.15)}
+.top10-card h3{font-size:14px;font-weight:800;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.05em}
+.top10-pro h3{color:var(--green)}.top10-con h3{color:var(--red)}
+.top10-card ol{padding-left:20px}
+.top10-card li{font-size:13px;line-height:1.6;padding:5px 0;color:var(--text-soft)}
+.top10-card li strong{color:var(--text)}
+
+/* Methodology */
+.method-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin:16px 0}
+.method-box h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px}
+.method-box p,.method-box li{font-size:13px;color:var(--text-soft);line-height:1.7}
+.method-box ul{margin:8px 0 16px 20px}
+
+/* Calc note */
+.calc-note{font-size:12px;color:var(--text-muted);font-style:italic;margin-top:8px;padding:10px 16px;background:var(--card);border-radius:8px;border:1px solid var(--border);font-family:'JetBrains Mono',monospace}
+
+/* Scoreboard Table */
+.scoreboard-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;margin:16px 0 32px;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.scoreboard-table thead th{background:var(--card-alt);color:var(--text-soft);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);position:sticky;top:0}
+.scoreboard-table tbody td{padding:10px 16px;border-bottom:1px solid rgba(45,49,84,.5);color:var(--text);vertical-align:middle}
+.scoreboard-table tbody tr:last-child td{border-bottom:none}
+.scoreboard-table tbody tr:hover{background:rgba(108,117,244,.06)}
+.scoreboard-table .url-col{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--purple);max-width:320px;word-break:break-all}
+.score-badge{display:inline-block;padding:4px 10px;border-radius:8px;font-weight:800;font-size:14px;min-width:44px;text-align:center}
+.sb-green{background:rgba(39,174,96,.15);color:var(--green)}
+.sb-orange{background:rgba(243,156,18,.15);color:var(--orange)}
+.sb-red{background:rgba(231,76,60,.15);color:var(--red)}
+.sb-teal{background:rgba(0,197,175,.15);color:var(--teal)}
+.cannibal-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(155,89,182,.15);color:#b07ce8;margin-left:6px}
+.critical-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(231,76,60,.15);color:var(--red);margin-left:6px}
+
+/* Trasversali */
+.issue-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:12px 0}
+.issue-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px}
+.issue-card p{font-size:13px;color:var(--text-soft);line-height:1.6}
+.issue-card .issue-stat{font-size:24px;font-weight:900;margin-bottom:4px}
+
+/* Responsive */
+@media(max-width:640px){
+  .dashboard{padding:16px 12px}
+  .header-left h1{font-size:20px}
+  .score-big .num{font-size:40px}
+  .scoreboard{grid-template-columns:repeat(2,1fr)}
+  .section-title{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="dashboard">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>Report SEO &mdash; 20 Pagine papernest.it</h1>
+    <div class="subtitle">Analisi SEO completa &mdash; Cluster /compara/ e pagine strategiche</div>
+    <div class="url">https://www.papernest.it</div>
+  </div>
+  <div class="header-right">
+    <div class="date">19 marzo 2026</div>
+    <div class="score-big">
+      <span class="num">5.8</span><span class="den">/10</span>
+    </div>
+    <div class="score-big label" style="font-size:12px;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:0.06em">Score Medio</div>
+  </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="exec-summary">
+  Analisi SEO condotta su <strong>20 URL strategiche</strong> del dominio papernest.it, concentrate nel cluster <code style="background:var(--card-alt);padding:2px 6px;border-radius:4px;font-size:12px">/compara/</code> e pagine verticali. Lo score medio &egrave; <strong>5.8/10</strong>, con <strong>5 pagine top performer</strong> (score &ge;8) e <strong>4 pagine critiche</strong> (score &le;4). Emergono problemi sistemici: <strong style="color:var(--red)">7/20 pagine con cannibalizzazione interna</strong>, <strong style="color:var(--red)">2 pagine non indicizzate</strong>, <strong style="color:var(--red)">3 title non aggiornati</strong> (mostrano Febbraio invece di Marzo 2026), <strong style="color:var(--red)">1 typo critico</strong> nel title di una pagina #1 SERP. Nessuna delle 20 pagine mostra rich snippets in SERP, suggerendo assenza o malfunzionamento degli schema markup. Le azioni urgenti riguardano la risoluzione della cannibalizzazione, l'aggiornamento dei title e la verifica delle pagine non indicizzate.
+</div>
+
+<!-- SCOREBOARD KPI -->
+<div class="scoreboard">
+  <div class="score-card">
+    <div class="area">Pagine #1 SERP</div>
+    <div class="score s-green">8</div>
+    <div class="rating r-green">40%</div>
+    <div class="priority p-bassa">FORTE</div>
+  </div>
+  <div class="score-card">
+    <div class="area">Cannibalizzazione</div>
+    <div class="score s-red">7</div>
+    <div class="rating r-red">35%</div>
+    <div class="priority p-alta">CRITICO</div>
+  </div>
+  <div class="score-card">
+    <div class="area">Non Indicizzate</div>
+    <div class="score s-red">2</div>
+    <div class="rating r-red">10%</div>
+    <div class="priority p-alta">CRITICO</div>
+  </div>
+  <div class="score-card">
+    <div class="area">Title Obsoleti</div>
+    <div class="score s-orange">3</div>
+    <div class="rating r-orange">15%</div>
+    <div class="priority p-alta">URGENTE</div>
+  </div>
+  <div class="score-card">
+    <div class="area">Title &gt;60 char</div>
+    <div class="score s-orange">8</div>
+    <div class="rating r-orange">40%</div>
+    <div class="priority p-media">MEDIA</div>
+  </div>
+  <div class="score-card">
+    <div class="area">Schema Markup</div>
+    <div class="score s-red">0</div>
+    <div class="rating r-red">Rich Snippets</div>
+    <div class="priority p-alta">CRITICO</div>
+  </div>
+  <div class="score-card">
+    <div class="area">Score Medio</div>
+    <div class="score s-orange">5.8</div>
+    <div class="rating r-orange">Sufficiente</div>
+    <div class="priority p-media">MEDIA</div>
+  </div>
+</div>
+
+<!-- SCOREBOARD TABLE -->
+<h2 style="font-size:20px;font-weight:700;color:#fff;margin-bottom:16px">Panoramica 20 URL</h2>
+
+<table class="scoreboard-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>URL</th>
+      <th>Score</th>
+      <th>Indicizzata</th>
+      <th>SERP</th>
+      <th>Problema critico</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td class="url-col">/compara/offerte-luce/</td>
+      <td><span class="score-badge sb-orange">6</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1 long-tail</td>
+      <td>Fuori top 10 short-tail, JS rendering</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td class="url-col">/compara/offerte-luce-gas/</td>
+      <td><span class="score-badge sb-orange">5</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#3 long-tail</td>
+      <td>Cannibalizzazione <span class="cannibal-tag">CANNIBAL</span></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td class="url-col">/compara/offerte-gas/</td>
+      <td><span class="score-badge sb-red">4</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>Fuori top 10</td>
+      <td>Cannibalizzazione, title 89+ char <span class="cannibal-tag">CANNIBAL</span></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td class="url-col">/compara/offerte-green/</td>
+      <td><span class="score-badge sb-teal">7</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1</td>
+      <td>Title senza data</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td class="url-col">/compara/offerte-luce/biorarie/</td>
+      <td><span class="score-badge sb-orange">5</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>~#8 long-tail</td>
+      <td>Cannibalizzazione <span class="cannibal-tag">CANNIBAL</span></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td class="url-col">/compara/offerte-luce-gas/seconda-casa/</td>
+      <td><span class="score-badge sb-orange">5</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>~#10</td>
+      <td>Posizione bassa, scarsa profondit&agrave;</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td class="url-col">/compara/offerte-luce-gas/giovani/</td>
+      <td><span class="score-badge sb-green">8</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1</td>
+      <td>Title lungo (73 char)</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td class="url-col">/compara/offerte-luce/monorarie/</td>
+      <td><span class="score-badge sb-orange">5</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>~#7</td>
+      <td>Cannibalizzazione <span class="cannibal-tag">CANNIBAL</span></td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td class="url-col">/mercato-energetico/mercato-libero/</td>
+      <td><span class="score-badge sb-red">4</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>Fuori top 10</td>
+      <td>Cannibalizzazione, title 95 char <span class="cannibal-tag">CANNIBAL</span></td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td class="url-col">/business/</td>
+      <td><span class="score-badge sb-teal">7</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>~#3</td>
+      <td>Title senza brand suffix</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td class="url-col">/condominio/</td>
+      <td><span class="score-badge sb-orange">6</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>~#2</td>
+      <td>Title lungo (72 char), nessuna data</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td class="url-col">/compara/offerte-luce-piu-convenienti-mercato-libero/</td>
+      <td><span class="score-badge sb-green">8</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1</td>
+      <td>Brand assente dal title</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td class="url-col">/compara/offerte-luce-placet-economiche/</td>
+      <td><span class="score-badge sb-orange">6</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1</td>
+      <td>Title mostra Febbraio 2026 <span class="critical-tag">OBSOLETO</span></td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td class="url-col">/compara/offerte-gas-placet-convenienti/</td>
+      <td><span class="score-badge sb-red">2</span></td>
+      <td><span class="status st-err">NO</span></td>
+      <td>Non presente</td>
+      <td>NON INDICIZZATA <span class="critical-tag">CRITICO</span></td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td class="url-col">/compara/offerte-gas-mercato-libero-convenienti/</td>
+      <td><span class="score-badge sb-green">8</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1</td>
+      <td>Cannibalizzazione potenziale</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td class="url-col">/compara/offerte-luce-6kw/</td>
+      <td><span class="score-badge sb-green">8</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1</td>
+      <td>Typo "kWG" nel title <span class="critical-tag">TYPO</span></td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td class="url-col">/compara/offerte-dual-convenienti/</td>
+      <td><span class="score-badge sb-orange">5</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>~#8</td>
+      <td>Title Febbraio 2026, cannibalizzazione <span class="critical-tag">OBSOLETO</span> <span class="cannibal-tag">CANNIBAL</span></td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td class="url-col">/compara/offerte-piu-convenienti-lavoratori/</td>
+      <td><span class="score-badge sb-red">2</span></td>
+      <td><span class="status st-err">NO</span></td>
+      <td>Non presente</td>
+      <td>NON INDICIZZATA <span class="critical-tag">CRITICO</span></td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td class="url-col">/compara/classifica-recensioni-fornitori/</td>
+      <td><span class="score-badge sb-green">9</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1 multiple kw</td>
+      <td>Title lungo (82 char)</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td class="url-col">/compara/migliori-servizi-clienti-fornitori/</td>
+      <td><span class="score-badge sb-orange">6</span></td>
+      <td><span class="status st-ok">SI</span></td>
+      <td>#1-#3</td>
+      <td>Title Febbraio senza anno <span class="critical-tag">OBSOLETO</span> <span class="cannibal-tag">CANNIBAL</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ═══════════════ 1. OFFERTE LUCE ═══════════════ -->
+<div class="section" style="margin-top:40px">
+  <div class="section-header">
+    <div class="section-num sn-1">1</div>
+    <div class="section-title">/compara/offerte-luce/</div>
+    <div class="section-score s-orange">6/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Le offerte luce del 2026: le migliori tariffe per l'energia di Marzo - Papernest.it"</td><td><span class="status st-warn">LUNGO</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1 long-tail "offerte luce migliori 2026", fuori top 10 short-tail</td><td><span class="status st-warn">PARZIALE</span></td></tr>
+      <tr><td>Competitor principali</td><td>Enel.it, Facile.it, Segugio.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>#1 su long-tail con anno</li>
+        <li>Title con mese/anno aggiornato</li>
+        <li>Aggiornata mensilmente</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>Contenuto JS-rendered</strong> &mdash; rischio rendering</li>
+        <li>Fuori top 10 short-tail</li>
+        <li>Struttura heading non verificabile</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-high">Azioni</div>
+  <div class="action-card"><div class="action-num a-high">1</div><div class="action-text"><strong>Verificare rendering SSR</strong> &mdash; assicurarsi che il contenuto sia accessibile ai crawler senza esecuzione JS</div></div>
+  <div class="action-card"><div class="action-num a-medium">2</div><div class="action-text"><strong>Aggiungere FAQ schema</strong> &mdash; implementare FAQPage structured data per rich snippets</div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Costruire internal linking</strong> &mdash; collegare verso e da pagine correlate nel cluster /compara/</div></div>
+</div>
+
+<!-- ═══════════════ 2. OFFERTE LUCE GAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-2">2</div>
+    <div class="section-title">/compara/offerte-luce-gas/</div>
+    <div class="section-score s-orange">5/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Offerte Luce e Gas: confronta le migliori tariffe dual di Marzo 2026 - Papernest.it"</td><td><span class="status st-warn">LUNGO</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#3 long-tail, fuori top 10 short-tail</td><td><span class="status st-warn">PARZIALE</span></td></tr>
+      <tr><td>Competitor principali</td><td>ilportaleofferte.it (ARERA), Facile.it, Segugio.it</td><td>&mdash;</td></tr>
+      <tr><td>Cannibalizzazione</td><td>SI &mdash; con /offerte-luce-gas/ duplicata</td><td><span class="status st-err">CRITICO</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Title con mese/anno aggiornato</li>
+        <li>Indicizzata correttamente</li>
+        <li>Posizionamento dual fuel</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Fuori top 10 short-tail</li>
+        <li><strong>Cannibalizzazione</strong> con /offerte-luce-gas/ duplicata</li>
+        <li>Rendering JS</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">1</div><div class="action-text"><strong>Risolvere cannibalizzazione</strong> &mdash; consolidare o differenziare le due pagine dual fuel</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Aggiungere structured data</strong> &mdash; implementare schema markup per rich snippets</div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Rafforzare backlink</strong> &mdash; costruire link interni ed esterni verso la pagina</div></div>
+</div>
+
+<!-- ═══════════════ 3. OFFERTE GAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-3">3</div>
+    <div class="section-title">/compara/offerte-gas/</div>
+    <div class="section-score s-red">4/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Le migliori offerte gas: un confronto delle tariffe pi&ugrave; convenienti del momento - Papernest.it"</td><td><span class="status st-err">TROPPO LUNGO (89+ char)</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>Fuori top 10 (la sorella /offerte-gas-mercato-libero-convenienti/ si posiziona ~#3)</td><td><span class="status st-err">FUORI TOP 10</span></td></tr>
+      <tr><td>Competitor principali</td><td>Enel.it, Facile.it, Segugio.it</td><td>&mdash;</td></tr>
+      <tr><td>Cannibalizzazione</td><td>SI &mdash; con /offerte-gas-mercato-libero-convenienti/</td><td><span class="status st-err">CRITICO</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Meta description specifica con nomi offerte</li>
+        <li>Indicizzata</li>
+        <li>Contenuto aggiornato</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>Title troppo lungo</strong> (89+ char)</li>
+        <li><strong>Cannibalizzazione</strong> con /offerte-gas-mercato-libero-convenienti/</li>
+        <li>Fuori top 10</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">1</div><div class="action-text"><strong>Accorciare title</strong> &mdash; ridurre a max 60 caratteri mantenendo keyword primaria</div></div>
+  <div class="action-card"><div class="action-num a-urgent">2</div><div class="action-text"><strong>Consolidare pagine gas</strong> &mdash; valutare redirect 301 o differenziazione netta dalla sorella</div></div>
+  <div class="action-card"><div class="action-num a-high">3</div><div class="action-text"><strong>Aggiungere tabelle comparative</strong> &mdash; arricchire contenuto con confronti prezzi</div></div>
+</div>
+
+<!-- ═══════════════ 4. OFFERTE GREEN ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-4">4</div>
+    <div class="section-title">/compara/offerte-green/</div>
+    <div class="section-score s-teal">7/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Offerte Green Luce: energia da fonti rinnovabili"</td><td><span class="status st-ok">OK (conciso)</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1 per "offerte green luce"</td><td><span class="status st-ok">#1</span></td></tr>
+      <tr><td>Competitor principali</td><td>Facile.it, luce-gas.it, comparasemplice.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>#1 SERP</strong></li>
+        <li>Title conciso</li>
+        <li>Nicchia meno competitiva</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Title senza mese/anno</li>
+        <li>Manca brand nel title</li>
+        <li>Keyword volume limitato</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-medium">Azioni</div>
+  <div class="action-card"><div class="action-num a-medium">1</div><div class="action-text"><strong>Aggiungere data nel title</strong> &mdash; inserire mese/anno per freshness signal</div></div>
+  <div class="action-card"><div class="action-num a-medium">2</div><div class="action-text"><strong>Espandere contenuto</strong> &mdash; ampliare sezioni informative</div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Aggiungere FAQPage schema</strong> &mdash; implementare structured data</div></div>
+</div>
+
+<!-- ═══════════════ 5. BIORARIE ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-5">5</div>
+    <div class="section-title">/compara/offerte-luce/biorarie/</div>
+    <div class="section-score s-orange">5/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Tariffe Luce Biorarie: convengono davvero? Scopri come funzionano - Papernest.it"</td><td><span class="status st-warn">69 char</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>~#8 long-tail, fuori top 10 short-tail</td><td><span class="status st-warn">PARZIALE</span></td></tr>
+      <tr><td>Competitor principali</td><td>comparasemplice.it, luce-gas.it, edisonenergia.it</td><td>&mdash;</td></tr>
+      <tr><td>Cannibalizzazione</td><td>SI &mdash; con /tariffe-luce/biorarie/</td><td><span class="status st-err">CRITICO</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Title con domanda (CTR)</li>
+        <li>Tool comparativo</li>
+        <li>Struttura URL gerarchica</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>Cannibalizzazione</strong> con /tariffe-luce/biorarie/</li>
+        <li>Fuori top 10 short-tail</li>
+        <li>Title lungo (69 char)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">1</div><div class="action-text"><strong>Risolvere cannibalizzazione</strong> &mdash; consolidare con /tariffe-luce/biorarie/ tramite redirect 301</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Aggiungere contenuto fasce F1/F23</strong> &mdash; approfondire con dati specifici sulle fasce orarie</div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Implementare FAQ schema</strong></div></div>
+</div>
+
+<!-- ═══════════════ 6. SECONDA CASA ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-6">6</div>
+    <div class="section-title">/compara/offerte-luce-gas/seconda-casa/</div>
+    <div class="section-score s-orange">5/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Offerte Luce e Gas seconda casa: le migliori tariffe - Papernest.it"</td><td><span class="status st-warn">68 char</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>~#10</td><td><span class="status st-warn">BASSA</span></td></tr>
+      <tr><td>Competitor principali</td><td>Facile.it, IrenLuceGas.it, Luce-gas.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Indicizzata in prima pagina</li>
+        <li>Title con keyword</li>
+        <li>Contenuto con consigli pratici</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Posizione bassa (#10)</li>
+        <li>Scarsa profondit&agrave; rispetto a competitor</li>
+        <li>Title con brand in coda</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-high">Azioni</div>
+  <div class="action-card"><div class="action-num a-high">1</div><div class="action-text"><strong>Ampliare contenuto</strong> &mdash; aggiungere tabelle aggiornate con tariffe specifiche seconda casa</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Aggiungere schema FAQPage</strong></div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Rafforzare internal linking</strong></div></div>
+</div>
+
+<!-- ═══════════════ 7. GIOVANI ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-7">7</div>
+    <div class="section-title">/compara/offerte-luce-gas/giovani/</div>
+    <div class="section-score s-green">8/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Offerte Luce e Gas Giovani: quali sono le migliori e gli sconti disponibili? - Papernest.it"</td><td><span class="status st-warn">73 char</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1</td><td><span class="status st-ok">#1</span></td></tr>
+      <tr><td>Competitor principali</td><td>Energia-luce.it, ProntoBolletta.it, Tariffe-energia.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>#1 SERP</strong></li>
+        <li>Title con domanda</li>
+        <li>Contenuto verticale su Carta Giovani</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Title lungo (73 char)</li>
+        <li>Keyword volume basso</li>
+        <li>Mancanza dati schema</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-medium">Azioni</div>
+  <div class="action-card"><div class="action-num a-medium">1</div><div class="action-text"><strong>Accorciare title</strong> &mdash; ridurre a max 60 char</div></div>
+  <div class="action-card"><div class="action-num a-medium">2</div><div class="action-text"><strong>Aggiungere FAQ schema</strong></div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Creare contenuto "prima casa giovani under 36"</strong> &mdash; espandere con keyword correlate</div></div>
+</div>
+
+<!-- ═══════════════ 8. MONORARIE ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-8">8</div>
+    <div class="section-title">/compara/offerte-luce/monorarie/</div>
+    <div class="section-score s-orange">5/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Tariffe Monorarie Luce: di cosa si tratta e quando conviene? - Papernest.it"</td><td><span class="status st-warn">LUNGO</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>~#7</td><td><span class="status st-warn">MEDIA</span></td></tr>
+      <tr><td>Competitor principali</td><td>Tariffe.ilsole24ore.com, IrenLuceGas.it, Energia-luce.it</td><td>&mdash;</td></tr>
+      <tr><td>Cannibalizzazione</td><td>SI &mdash; con /tariffe-luce/monorarie/ (stesso title)</td><td><span class="status st-err">CRITICO</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Title con domanda per CTR</li>
+        <li>Contenuto informativo</li>
+        <li>Indicizzata in prima pagina</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>Cannibalizzazione</strong> con /tariffe-luce/monorarie/ (stesso title)</li>
+        <li>Posizione media (#7)</li>
+        <li>Nessun freshness signal</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">1</div><div class="action-text"><strong>Risolvere cannibalizzazione</strong> &mdash; redirect 301 da una delle due pagine</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Aggiungere data nel title</strong> &mdash; inserire mese/anno</div></div>
+  <div class="action-card"><div class="action-num a-high">3</div><div class="action-text"><strong>Integrare tabella prezzi</strong> &mdash; aggiungere confronto tariffe monorarie</div></div>
+</div>
+
+<!-- ═══════════════ 9. MERCATO LIBERO ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-9">9</div>
+    <div class="section-title">/mercato-energetico/mercato-libero/</div>
+    <div class="section-score s-red">4/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Mercato libero energia: cos'&egrave;, quali sono le migliori offerte e i migliori fornitori - Papernest.it"</td><td><span class="status st-err">TROPPO LUNGO (95 char)</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>Fuori top 10</td><td><span class="status st-err">FUORI TOP 10</span></td></tr>
+      <tr><td>Competitor principali</td><td>Facile.it, Enel.it, Switcho.it</td><td>&mdash;</td></tr>
+      <tr><td>Cannibalizzazione</td><td>SI &mdash; con /luce-gas/mercato-libero/</td><td><span class="status st-err">CRITICO</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Title ricco di keyword</li>
+        <li>Pagina pillar</li>
+        <li>Buona struttura URL</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Fuori top 10</li>
+        <li><strong>Cannibalizzazione</strong> con /luce-gas/mercato-libero/</li>
+        <li><strong>Title troppo lungo</strong> (95 char)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">1</div><div class="action-text"><strong>Consolidare pagine</strong> &mdash; redirect 301 per eliminare cannibalizzazione</div></div>
+  <div class="action-card"><div class="action-num a-urgent">2</div><div class="action-text"><strong>Riscrivere title</strong> &mdash; max 60 char</div></div>
+  <div class="action-card"><div class="action-num a-high">3</div><div class="action-text"><strong>Ristrutturare come pillar page</strong> &mdash; con cluster di sotto-pagine collegate</div></div>
+</div>
+
+<!-- ═══════════════ 10. BUSINESS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-10">10</div>
+    <div class="section-title">/business/</div>
+    <div class="section-score s-teal">7/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Offerte Business Luce e Gas: scopri le tariffe per imprese"</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>~#3</td><td><span class="status st-ok">TOP 3</span></td></tr>
+      <tr><td>Competitor principali</td><td>Facile.it, Eni Plenitude, Enel.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>Top 3 SERP</strong></li>
+        <li>Hub page con sotto-pagine per fornitore</li>
+        <li>Title conciso</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Title senza brand suffix</li>
+        <li>Keyword "partita IVA" assente</li>
+        <li>Lieve cannibalizzazione con /tariffe-luce/business/</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-high">Azioni</div>
+  <div class="action-card"><div class="action-num a-high">1</div><div class="action-text"><strong>Ottimizzare title</strong> &mdash; aggiungere "Aziende e P.IVA 2026"</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Aggiungere tabella comparativa</strong> &mdash; confronto fornitori business</div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Risolvere cannibalizzazione</strong> con /tariffe-luce/business/</div></div>
+</div>
+
+<!-- ═══════════════ 11. CONDOMINIO ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-11">11</div>
+    <div class="section-title">/condominio/</div>
+    <div class="section-score s-orange">6/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Le migliori offerte luce e gas per condomini: confronta e risparmia - Papernest.it"</td><td><span class="status st-warn">72 char</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>~#2</td><td><span class="status st-ok">TOP 3</span></td></tr>
+      <tr><td>Competitor principali</td><td>Facile.it, Luce-gas.it, Prontobolletta.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>Top 3 SERP</strong></li>
+        <li>Title descrittivo</li>
+        <li>Nicchia poco competitiva</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Title lungo (72 char)</li>
+        <li>Nessun mese/anno nel title</li>
+        <li>Contenuto non verificabile</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-high">Azioni</div>
+  <div class="action-card"><div class="action-num a-high">1</div><div class="action-text"><strong>Aggiungere data nel title</strong> &mdash; mese/anno per freshness</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Verificare rendering SSR</strong></div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Aggiungere schema markup</strong></div></div>
+</div>
+
+<!-- ═══════════════ 12. OFFERTE LUCE PIU CONVENIENTI ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-12">12</div>
+    <div class="section-title">/compara/offerte-luce-piu-convenienti-mercato-libero/</div>
+    <div class="section-score s-green">8/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Le offerte luce pi&ugrave; convenienti del mercato libero: classifica marzo 2026"</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1</td><td><span class="status st-ok">#1</span></td></tr>
+      <tr><td>Competitor principali</td><td>Tariffe.ilsole24ore.com, Luce-gas.it, Economyup.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>#1 SERP</strong> keyword alto volume</li>
+        <li>Title con data aggiornata</li>
+        <li>Slug ottimizzato</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Competizione forte</li>
+        <li>Contenuto non verificabile</li>
+        <li>Brand assente dal title</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-medium">Azioni</div>
+  <div class="action-card"><div class="action-num a-medium">1</div><div class="action-text"><strong>Aggiungere schema FAQPage e Table markup</strong></div></div>
+  <div class="action-card"><div class="action-num a-medium">2</div><div class="action-text"><strong>Monitorare ranking mensilmente</strong></div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Aggiungere internal linking</strong> &mdash; collegare da/verso pagine correlate</div></div>
+</div>
+
+<!-- ═══════════════ 13. PLACET LUCE ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-13">13</div>
+    <div class="section-title">/compara/offerte-luce-placet-economiche/</div>
+    <div class="section-score s-orange">6/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Le 3 Offerte Pi&ugrave; Economiche Luce Placet e Mercato Libero di Febbraio 2026 - Papernest.it"</td><td><span class="status st-err">NON AGGIORNATO (Febbraio)</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1</td><td><span class="status st-ok">#1</span></td></tr>
+      <tr><td>Competitor principali</td><td>Poste Energia, Dolomiti Energia, Engie</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>#1 SERP</strong></li>
+        <li>Keyword PLACET nicchia bassa competizione</li>
+        <li>Riferimento ARERA</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>CRITICO: title mostra "Febbraio 2026"</strong> (non aggiornato)</li>
+        <li>Numero "3" limita percezione completezza</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">!</div><div class="action-text"><strong>URGENTE: aggiornare a Marzo 2026</strong> &mdash; il title mostra il mese precedente</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Ampliare classifica oltre 3 offerte</strong></div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Approfondire sezione PLACET</strong></div></div>
+</div>
+
+<!-- ═══════════════ 14. PLACET GAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-14">14</div>
+    <div class="section-title">/compara/offerte-gas-placet-convenienti/</div>
+    <div class="section-score s-red">2/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>Non disponibile (non indicizzata)</td><td><span class="status st-err">N/A</span></td></tr>
+      <tr><td>Indicizzata</td><td>NO</td><td><span class="status st-err">NON INDICIZZATA</span></td></tr>
+      <tr><td>SERP</td><td>Non presente</td><td><span class="status st-err">ASSENTE</span></td></tr>
+      <tr><td>Competitor principali</td><td>Saveriobufi.it, Dolomiti Energia, Luce-gas.it</td><td>&mdash;</td></tr>
+      <tr><td>Cannibalizzazione</td><td>Potenziale con /offerte-gas-mercato-libero-convenienti/</td><td><span class="status st-err">CRITICO</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Keyword bassa competizione</li>
+        <li>Slug ottimizzato</li>
+        <li>Autorit&agrave; nel cluster gas</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>CRITICO: NON INDICIZZATA</strong></li>
+        <li>Possibile 404/noindex/canonical errato</li>
+        <li>Cannibalizzazione con /offerte-gas-mercato-libero-convenienti/</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">!</div><div class="action-text"><strong>URGENTE: verificare stato tecnico in GSC</strong> &mdash; controllare 404, noindex, canonical</div></div>
+  <div class="action-card"><div class="action-num a-urgent">2</div><div class="action-text"><strong>Valutare consolidamento</strong> &mdash; redirect 301 verso /offerte-gas-mercato-libero-convenienti/</div></div>
+</div>
+
+<!-- ═══════════════ 15. OFFERTE GAS MERCATO LIBERO ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-15">15</div>
+    <div class="section-title">/compara/offerte-gas-mercato-libero-convenienti/</div>
+    <div class="section-score s-green">8/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Offerte Gas Mercato Libero: la classifica delle pi&ugrave; Economiche di Marzo 2026"</td><td><span class="status st-ok">AGGIORNATO</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1</td><td><span class="status st-ok">#1</span></td></tr>
+      <tr><td>Competitor principali</td><td>Luce-gas.it, Tariffe.ilsole24ore.com, Facile.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>#1 SERP</strong> keyword competitiva</li>
+        <li>Title aggiornato Marzo 2026</li>
+        <li>Menzione brand nello snippet</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Competizione estrema</li>
+        <li>Cannibalizzazione potenziale con /offerte-gas-placet-convenienti/</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-high">Azioni</div>
+  <div class="action-card"><div class="action-num a-high">1</div><div class="action-text"><strong>Aggiungere schema FAQPage/ItemList</strong></div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Integrare sezione PLACET</strong> &mdash; assorbire contenuto da URL #14</div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Rafforzare internal linking</strong></div></div>
+</div>
+
+<!-- ═══════════════ 16. OFFERTE LUCE 6KW ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-16">16</div>
+    <div class="section-title">/compara/offerte-luce-6kw/</div>
+    <div class="section-score s-green">8/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Migliori tariffe luce 6 <strong style="color:var(--red)">kWG</strong> per contatore potenziato a Marzo 2026 - Papernest.it"</td><td><span class="status st-err">TYPO "kWG"</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1</td><td><span class="status st-ok">#1</span></td></tr>
+      <tr><td>Competitor principali</td><td>Facile.it, SOStariffe.it, Segugio.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>#1 SERP</strong></li>
+        <li>Title aggiornato</li>
+        <li>Keyword di nicchia</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>TYPO "kWG"</strong> nel title (deve essere "kW")</li>
+        <li>Title lungo (74 char)</li>
+        <li>Rendering JS</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">!</div><div class="action-text"><strong>URGENTE: correggere typo "kWG" &rarr; "kW"</strong> &mdash; errore visibile nel title di una pagina #1 SERP</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Accorciare title</strong> &mdash; ridurre a max 60 char</div></div>
+  <div class="action-card"><div class="action-num a-high">3</div><div class="action-text"><strong>Verificare rendering</strong></div></div>
+</div>
+
+<!-- ═══════════════ 17. DUAL CONVENIENTI ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-17">17</div>
+    <div class="section-title">/compara/offerte-dual-convenienti/</div>
+    <div class="section-score s-orange">5/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"Le offerte dual pi&ugrave; convenienti di Febbraio 2026 - Papernest.it"</td><td><span class="status st-err">NON AGGIORNATO (Febbraio)</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>~#8</td><td><span class="status st-warn">DEBOLE</span></td></tr>
+      <tr><td>Competitor principali</td><td>Tariffe.ilsole24ore.com, Facile.it, Segugio.it</td><td>&mdash;</td></tr>
+      <tr><td>Cannibalizzazione</td><td>SI &mdash; con /offerte-luce-gas/</td><td><span class="status st-err">CRITICO</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Indicizzata</li>
+        <li>Intent specifico dual fuel</li>
+        <li>Menzione offerte specifiche</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>Title NON AGGIORNATO</strong> (Febbraio 2026)</li>
+        <li><strong>Cannibalizzazione</strong> con /offerte-luce-gas/</li>
+        <li>Posizione debole (#8)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">!</div><div class="action-text"><strong>URGENTE: aggiornare a Marzo 2026</strong></div></div>
+  <div class="action-card"><div class="action-num a-urgent">2</div><div class="action-text"><strong>Risolvere cannibalizzazione</strong> con /offerte-luce-gas/</div></div>
+  <div class="action-card"><div class="action-num a-high">3</div><div class="action-text"><strong>Implementare aggiornamento automatico</strong> &mdash; title con mese/anno dinamico</div></div>
+</div>
+
+<!-- ═══════════════ 18. LAVORATORI ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-18">18</div>
+    <div class="section-title">/compara/offerte-piu-convenienti-lavoratori/</div>
+    <div class="section-score s-red">2/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>Non disponibile (non indicizzata)</td><td><span class="status st-err">N/A</span></td></tr>
+      <tr><td>Indicizzata</td><td>NO</td><td><span class="status st-err">NON INDICIZZATA</span></td></tr>
+      <tr><td>SERP</td><td>Non presente</td><td><span class="status st-err">ASSENTE</span></td></tr>
+      <tr><td>Competitor principali</td><td>Segugio.it, SOStariffe.it, Abbassalebollette.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li>Concept differenziante (segmentazione per profilo)</li>
+        <li>Long-tail smartworking</li>
+        <li>Hub /compara/</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>CRITICO: NON INDICIZZATA</strong></li>
+        <li>Keyword debole</li>
+        <li>Slug poco chiaro</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">!</div><div class="action-text"><strong>Verificare stato tecnico</strong> &mdash; controllare 404, noindex, canonical in GSC</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Ripensare keyword</strong> &mdash; valutare "offerte luce smartworking" come target</div></div>
+  <div class="action-card"><div class="action-num a-high">3</div><div class="action-text"><strong>Considerare consolidamento</strong> in /offerte-luce/</div></div>
+</div>
+
+<!-- ═══════════════ 19. CLASSIFICA RECENSIONI ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-19">19</div>
+    <div class="section-title">/compara/classifica-recensioni-fornitori/</div>
+    <div class="section-score s-green">9/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"I migliori fornitori luce secondo gli utenti: la classifica delle recensioni a Marzo 2026"</td><td><span class="status st-warn">82 char</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1 per multiple keyword</td><td><span class="status st-ok">#1 MULTI-KW</span></td></tr>
+      <tr><td>Competitor principali</td><td>Idealista.it, Facile.it, Mercato-libero.it</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>#1 SERP</strong> per keyword alto volume</li>
+        <li>Title aggiornato Marzo 2026</li>
+        <li>Keyword alto valore commerciale</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li>Title lungo (82 char)</li>
+        <li>Schema Review/AggregateRating probabilmente assente</li>
+        <li>Dipendenza freshness</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-high">Azioni</div>
+  <div class="action-card"><div class="action-num a-high">1</div><div class="action-text"><strong>Implementare schema Review/AggregateRating</strong> &mdash; abilitare rich snippets con stelle in SERP</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Accorciare title</strong> &mdash; ridurre a max 60 char</div></div>
+  <div class="action-card"><div class="action-num a-medium">3</div><div class="action-text"><strong>Aggiungere FAQ schema</strong></div></div>
+</div>
+
+<!-- ═══════════════ 20. MIGLIORI SERVIZI CLIENTI ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num sn-20">20</div>
+    <div class="section-title">/compara/migliori-servizi-clienti-fornitori/</div>
+    <div class="section-score s-orange">6/10</div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Parametro</th><th>Valore</th><th>Stato</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td>"I fornitori luce con il miglior servizio clienti, la classifica di Febbraio - Papernest.it"</td><td><span class="status st-err">NON AGGIORNATO (Febbraio senza anno)</span></td></tr>
+      <tr><td>Indicizzata</td><td>SI</td><td><span class="status st-ok">OK</span></td></tr>
+      <tr><td>SERP</td><td>#1-#3</td><td><span class="status st-ok">TOP 3</span></td></tr>
+      <tr><td>Competitor principali</td><td>Mercato-libero.it, Idealista.it, Facile.it</td><td>&mdash;</td></tr>
+      <tr><td>Cannibalizzazione</td><td>Potenziale con /classifica-recensioni-fornitori/</td><td><span class="status st-warn">ATTENZIONE</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pro-con">
+    <div class="pro-box">
+      <h4>Pro</h4>
+      <ul>
+        <li><strong>#1-#3 SERP</strong></li>
+        <li>Angolo differenziante (servizio clienti)</li>
+        <li>Autorevole su nicchia</li>
+      </ul>
+    </div>
+    <div class="con-box">
+      <h4>Contro</h4>
+      <ul>
+        <li><strong>Title NON AGGIORNATO</strong> (Febbraio senza anno)</li>
+        <li>Cannibalizzazione con /classifica-recensioni-fornitori/</li>
+        <li>Brand suffix occupa spazio</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="priority-label pl-urgent">Azioni</div>
+  <div class="action-card"><div class="action-num a-urgent">!</div><div class="action-text"><strong>Aggiornare title a Marzo 2026</strong> &mdash; attualmente mostra "Febbraio" senza anno</div></div>
+  <div class="action-card"><div class="action-num a-high">2</div><div class="action-text"><strong>Differenziare da /classifica-recensioni-fornitori/</strong> &mdash; rendere l'angolo "servizio clienti" pi&ugrave; netto</div></div>
+  <div class="action-card"><div class="action-num a-high">3</div><div class="action-text"><strong>Implementare aggiornamento automatico</strong> &mdash; title con mese/anno dinamico</div></div>
+</div>
+
+<!-- ═══════════════ PROBLEMI TRASVERSALI ═══════════════ -->
+<div class="section" style="margin-top:60px">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red)">!</div>
+    <div class="section-title">Problemi Trasversali</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0">
+    <div class="issue-card" style="border-left:4px solid var(--red)">
+      <div class="issue-stat s-red">7/20</div>
+      <h4>Cannibalizzazione Interna</h4>
+      <p>7 pagine su 20 hanno URL duplicate sullo stesso dominio che competono per le stesse keyword, disperdendo autorit&agrave; e confondendo Google.</p>
+    </div>
+    <div class="issue-card" style="border-left:4px solid var(--orange)">
+      <div class="issue-stat s-orange">3/20</div>
+      <h4>Title Non Aggiornati</h4>
+      <p>3 pagine mostrano "Febbraio 2026" invece di Marzo: offerte-dual, offerte-luce-placet, migliori-servizi-clienti. Segnale negativo di freshness.</p>
+    </div>
+    <div class="issue-card" style="border-left:4px solid var(--red)">
+      <div class="issue-stat s-red">2/20</div>
+      <h4>Pagine Non Indicizzate</h4>
+      <p>offerte-gas-placet-convenienti e offerte-piu-convenienti-lavoratori non sono indicizzate su Google. Possibili cause: 404, noindex, canonical errato.</p>
+    </div>
+    <div class="issue-card" style="border-left:4px solid var(--red)">
+      <div class="issue-stat s-red">1</div>
+      <h4>Typo nel Title</h4>
+      <p>"kWG" invece di "kW" sulla pagina offerte-luce-6kw che &egrave; #1 in SERP. Errore visibile a tutti gli utenti Google.</p>
+    </div>
+    <div class="issue-card" style="border-left:4px solid var(--orange)">
+      <div class="issue-stat s-orange">8/20</div>
+      <h4>Title Troppo Lunghi</h4>
+      <p>8 pagine su 20 superano i 60 caratteri raccomandati. I title vengono troncati in SERP, riducendo CTR.</p>
+    </div>
+    <div class="issue-card" style="border-left:4px solid var(--red)">
+      <div class="issue-stat s-red">0/20</div>
+      <h4>Schema Markup Assente</h4>
+      <p>Nessuna delle 20 pagine mostra rich snippets in SERP. Schema probabilmente assente o non funzionante su tutte le pagine analizzate.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ACTION PLAN PRIORITIZZATO ═══════════════ -->
+<div class="section" style="margin-top:40px">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--purple)">P</div>
+    <div class="section-title">Action Plan Prioritizzato</div>
+  </div>
+
+  <div class="priority-label pl-urgent">Priorit&agrave; Urgente &mdash; Fare subito</div>
+
+  <div class="action-card"><div class="action-num a-urgent">1</div><div class="action-text"><strong>Correggere typo "kWG" &rarr; "kW"</strong> nel title di /compara/offerte-luce-6kw/ &mdash; pagina #1 SERP con errore visibile. Impatto immediato su CTR e credibilit&agrave;.</div></div>
+
+  <div class="action-card"><div class="action-num a-urgent">2</div><div class="action-text"><strong>Aggiornare 3 title a Marzo 2026</strong> &mdash; /offerte-dual-convenienti/, /offerte-luce-placet-economiche/, /migliori-servizi-clienti-fornitori/ mostrano ancora Febbraio. Segnale freshness negativo.</div></div>
+
+  <div class="action-card"><div class="action-num a-urgent">3</div><div class="action-text"><strong>Verificare le 2 pagine non indicizzate in GSC</strong> &mdash; /offerte-gas-placet-convenienti/ e /offerte-piu-convenienti-lavoratori/. Controllare stato 404, direttive noindex, canonical errati.</div></div>
+
+  <div class="action-card"><div class="action-num a-urgent">4</div><div class="action-text"><strong>Risolvere cannibalizzazione su 7 URL</strong> &mdash; definire una strategia di consolidamento (redirect 301) o differenziazione netta per ogni coppia di pagine in conflitto.</div></div>
+
+  <div style="margin-top:24px"></div>
+  <div class="priority-label pl-high">Priorit&agrave; Alta &mdash; Entro 2 settimane</div>
+
+  <div class="action-card"><div class="action-num a-high">5</div><div class="action-text"><strong>Accorciare gli 8 title &gt;60 char</strong> &mdash; riscrivere mantenendo keyword primaria e mese/anno dove possibile.</div></div>
+
+  <div class="action-card"><div class="action-num a-high">6</div><div class="action-text"><strong>Implementare schema markup su tutte le 20 pagine</strong> &mdash; FAQPage, ItemList, Review/AggregateRating dove appropriato. Nessuna pagina ha attualmente rich snippets.</div></div>
+
+  <div class="action-card"><div class="action-num a-high">7</div><div class="action-text"><strong>Consolidare pagine gas</strong> &mdash; /offerte-gas/ (score 4) dovrebbe cedere traffico a /offerte-gas-mercato-libero-convenienti/ (score 8, #1 SERP) tramite redirect 301.</div></div>
+
+  <div class="action-card"><div class="action-num a-high">8</div><div class="action-text"><strong>Ristrutturare /mercato-energetico/mercato-libero/</strong> come pillar page &mdash; riscrivere title (da 95 a max 60 char), consolidare con /luce-gas/mercato-libero/.</div></div>
+
+  <div style="margin-top:24px"></div>
+  <div class="priority-label pl-medium">Priorit&agrave; Media &mdash; Entro 1 mese</div>
+
+  <div class="action-card"><div class="action-num a-medium">9</div><div class="action-text"><strong>Costruire internal linking tra le 20 pagine</strong> &mdash; ogni pagina del cluster /compara/ dovrebbe linkare almeno 3-5 pagine sorelle.</div></div>
+
+  <div class="action-card"><div class="action-num a-medium">10</div><div class="action-text"><strong>Verificare rendering SSR</strong> &mdash; assicurarsi che tutte le pagine JS-rendered siano accessibili ai crawler senza esecuzione JavaScript.</div></div>
+
+  <div class="action-card"><div class="action-num a-medium">11</div><div class="action-text"><strong>Implementare aggiornamento automatico dei title</strong> &mdash; sistema per aggiornare mese/anno automaticamente e prevenire title obsoleti.</div></div>
+
+  <div class="action-card"><div class="action-num a-medium">12</div><div class="action-text"><strong>Monitorare ranking mensilmente</strong> &mdash; tracciare le 8 pagine #1 SERP e intervenire tempestivamente se perdono posizioni.</div></div>
+</div>
+
+<!-- ═══════════════ RIEPILOGO SCORE ═══════════════ -->
+<div class="section" style="margin-top:40px">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--teal)">R</div>
+    <div class="section-title">Riepilogo Score</div>
+  </div>
+
+  <div class="top10-grid">
+    <div class="top10-card top10-pro">
+      <h3>Best Performers</h3>
+      <ol>
+        <li><strong>9/10</strong> &mdash; /compara/classifica-recensioni-fornitori/ (#1 multi-kw)</li>
+        <li><strong>8/10</strong> &mdash; /compara/offerte-luce-6kw/ (#1, typo da correggere)</li>
+        <li><strong>8/10</strong> &mdash; /compara/offerte-luce-gas/giovani/ (#1)</li>
+        <li><strong>8/10</strong> &mdash; /compara/offerte-luce-piu-convenienti-mercato-libero/ (#1)</li>
+        <li><strong>8/10</strong> &mdash; /compara/offerte-gas-mercato-libero-convenienti/ (#1)</li>
+      </ol>
+    </div>
+    <div class="top10-card top10-con">
+      <h3>Worst Performers</h3>
+      <ol>
+        <li><strong>2/10</strong> &mdash; /compara/offerte-gas-placet-convenienti/ (non indicizzata)</li>
+        <li><strong>2/10</strong> &mdash; /compara/offerte-piu-convenienti-lavoratori/ (non indicizzata)</li>
+        <li><strong>4/10</strong> &mdash; /compara/offerte-gas/ (cannibalizzazione, fuori top 10)</li>
+        <li><strong>4/10</strong> &mdash; /mercato-energetico/mercato-libero/ (cannibalizzazione, fuori top 10)</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="calc-note" style="margin-top:32px;margin-bottom:32px">
+  Score medio: (6+5+4+7+5+5+8+5+4+7+6+8+6+2+8+8+5+2+9+6) / 20 = <strong>116 / 20 = 5.8/10</strong><br>
+  Report generato il 19 marzo 2026 &mdash; Analisi SEO su 20 URL strategiche papernest.it
+</div>
+
+</div>
+</body>
+</html>

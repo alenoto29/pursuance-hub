@@ -1,0 +1,287 @@
+<!-- STILI TABELLA FILTRABILE GAS -->
+<style>
+.ppn-gas-tool *,.ppn-gas-tool *::before,.ppn-gas-tool *::after{box-sizing:border-box}
+
+.ppn-gas-tool{max-width:960px;margin:20px auto;font-family:inherit}
+
+/* FILTRI */
+.ppn-gas-filters{
+  background:#f5f5ff;
+  border:1px solid #e2e4ee;
+  border-radius:8px;
+  padding:14px 18px;
+  margin-bottom:12px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.ppn-gas-filters-label{
+  font-size:13px;
+  font-weight:700;
+  color:#1e1e1e;
+  margin-right:8px;
+}
+.ppn-gas-filters input[type="checkbox"]{
+  position:absolute;opacity:0;width:0;height:0;pointer-events:none;
+}
+.ppn-gas-filter-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 16px;
+  border:1.5px solid #d0d0e0;
+  border-radius:6px;
+  font-size:13px;font-weight:600;
+  color:#4a4a4a;
+  cursor:pointer;
+  transition:all 0.15s;
+  user-select:none;
+  background:#fff;
+}
+.ppn-gas-filter-btn:hover{border-color:#6c75f4;color:#6c75f4}
+.ppn-gas-filters input[type="checkbox"]:checked + .ppn-gas-filter-btn{
+  background:#5a51ff;color:#fff;border-color:#5a51ff;
+}
+
+/* TABELLA */
+.ppn-gas-table-wrap{
+  background:#fff;
+  border:1px solid #e2e4ee;
+  border-radius:8px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.ppn-gas-table{
+  width:100%;border-collapse:collapse;min-width:700px;
+}
+.ppn-gas-table thead{background:#1f2340}
+.ppn-gas-table th{
+  padding:12px 14px;
+  font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.06em;
+  color:#fff;text-align:left;white-space:nowrap;
+}
+.ppn-gas-table td{
+  padding:12px 14px;
+  font-size:14px;
+  border-bottom:1px solid #eef0ff;
+  vertical-align:middle;
+}
+.ppn-gas-table tbody tr{transition:background 0.12s}
+.ppn-gas-table tbody tr:hover{background:rgba(90,81,255,0.04)}
+
+.ppn-provider{font-weight:700;color:#1e1e1e;white-space:nowrap}
+.ppn-offer-name{font-weight:600;color:#4a4a4a}
+.ppn-badge{
+  display:inline-block;padding:3px 10px;border-radius:4px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;
+}
+.ppn-badge-fisso{background:#eef7ee;color:#16a34a}
+.ppn-badge-variabile{background:#fff4e6;color:#d97706}
+.ppn-price{font-weight:800;font-size:15px;color:#1e1e1e;white-space:nowrap}
+.ppn-price-unit{font-size:11px;font-weight:400;color:#888}
+.ppn-stima{font-weight:700;color:#5a51ff;font-size:15px;white-space:nowrap}
+
+/* FOOTER TABELLA */
+.ppn-gas-table-footer{
+  padding:10px 14px;
+  font-size:11px;color:#888;
+  border-top:1px solid #eef0ff;
+  background:#fafaff;
+  border-radius:0 0 8px 8px;
+}
+
+/* FILTRO CSS :has() */
+.ppn-gas-tool:has(#ppn-f-fisso:checked) .ppn-gas-table tbody tr:not(.ppn-row-fisso){display:none}
+.ppn-gas-tool:has(#ppn-f-variabile:checked) .ppn-gas-table tbody tr:not(.ppn-row-variabile){display:none}
+/* Se entrambi attivi: mostra solo chi ha entrambe le classi (nessuno) = reset visivo */
+.ppn-gas-tool:has(#ppn-f-fisso:checked):has(#ppn-f-variabile:checked) .ppn-gas-table tbody tr{display:table-row}
+
+/* COUNTER */
+.ppn-gas-count{
+  display:inline-block;
+  background:#5a51ff;color:#fff;
+  font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:10px;
+  margin-left:6px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .ppn-gas-filters{padding:10px 12px}
+  .ppn-gas-filter-btn{font-size:12px;padding:6px 12px}
+  .ppn-gas-table th,.ppn-gas-table td{padding:10px 10px;font-size:13px}
+  .ppn-price{font-size:13px}
+  .ppn-stima{font-size:13px}
+}
+</style>
+
+<!-- TABELLA FILTRABILE 15 OFFERTE GAS -->
+<div class="ppn-gas-tool">
+
+  <!-- FILTRI -->
+  <div class="ppn-gas-filters">
+    <span class="ppn-gas-filters-label">Filtra per tipo:</span>
+    <input type="checkbox" id="ppn-f-fisso">
+    <label for="ppn-f-fisso" class="ppn-gas-filter-btn">Prezzo Fisso</label>
+    <input type="checkbox" id="ppn-f-variabile">
+    <label for="ppn-f-variabile" class="ppn-gas-filter-btn">Prezzo Variabile</label>
+  </div>
+
+  <!-- TABELLA -->
+  <div class="ppn-gas-table-wrap">
+    <table class="ppn-gas-table">
+      <thead>
+        <tr>
+          <th>Fornitore</th>
+          <th>Offerta</th>
+          <th>Tipo Prezzo</th>
+          <th>Prezzo Gas</th>
+          <th>Stima Mensile</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- 1. Acea - Variabile -->
+        <tr class="ppn-row-variabile">
+          <td class="ppn-provider">Acea</td>
+          <td class="ppn-offer-name">$IT_acea_GAS_01_Text$</td>
+          <td><span class="ppn-badge ppn-badge-variabile">Variabile</span></td>
+          <td class="ppn-price">$IT_acea_GAS_01_Prezzo$</td>
+          <td class="ppn-stima">€ 33,44</td>
+        </tr>
+
+        <!-- 2. Pulsee - Variabile -->
+        <tr class="ppn-row-variabile">
+          <td class="ppn-provider">Pulsee</td>
+          <td class="ppn-offer-name">$IT_pulsee_GAS_02_Text$</td>
+          <td><span class="ppn-badge ppn-badge-variabile">Variabile</span></td>
+          <td class="ppn-price">$IT_pulsee_GAS_02_Prezzo$</td>
+          <td class="ppn-stima">€ 34,00</td>
+        </tr>
+
+        <!-- 3. Eni Plenitude - Fisso -->
+        <tr class="ppn-row-fisso">
+          <td class="ppn-provider">Eni Plenitude</td>
+          <td class="ppn-offer-name">$IT_eni_GAS_02_Text$</td>
+          <td><span class="ppn-badge ppn-badge-fisso">Fisso</span></td>
+          <td class="ppn-price">$IT_eni_GAS_02_Prezzo$</td>
+          <td class="ppn-stima">€ 35,65</td>
+        </tr>
+
+        <!-- 4. Illumia - Variabile -->
+        <tr class="ppn-row-variabile">
+          <td class="ppn-provider">Illumia</td>
+          <td class="ppn-offer-name">$IT_illumia_GAS_01_Text$</td>
+          <td><span class="ppn-badge ppn-badge-variabile">Variabile</span></td>
+          <td class="ppn-price">$IT_illumia_GAS_01_Prezzo$</td>
+          <td class="ppn-stima">€ 36,24</td>
+        </tr>
+
+        <!-- 5. E-On - Fisso -->
+        <tr class="ppn-row-fisso">
+          <td class="ppn-provider">E.ON</td>
+          <td class="ppn-offer-name">$IT_eon_GAS_07_Text$</td>
+          <td><span class="ppn-badge ppn-badge-fisso">Fisso</span></td>
+          <td class="ppn-price">$IT_eon_GAS_07_Prezzo$</td>
+          <td class="ppn-stima">€ 36,40</td>
+        </tr>
+
+        <!-- 6. Engie - Variabile -->
+        <tr class="ppn-row-variabile">
+          <td class="ppn-provider">Engie</td>
+          <td class="ppn-offer-name">$IT_engie_GAS_01_Text$</td>
+          <td><span class="ppn-badge ppn-badge-variabile">Variabile</span></td>
+          <td class="ppn-price">$IT_engie_GAS_01_Prezzo$</td>
+          <td class="ppn-stima">€ 37,04</td>
+        </tr>
+
+        <!-- 7. Argos - Variabile -->
+        <tr class="ppn-row-variabile">
+          <td class="ppn-provider">Argos</td>
+          <td class="ppn-offer-name">$IT_argos_GAS_01_Text$</td>
+          <td><span class="ppn-badge ppn-badge-variabile">Variabile</span></td>
+          <td class="ppn-price">$IT_argos_GAS_01_Prezzo$</td>
+          <td class="ppn-stima">€ 37,76</td>
+        </tr>
+
+        <!-- 8. NeN - Fisso -->
+        <tr class="ppn-row-fisso">
+          <td class="ppn-provider">NeN</td>
+          <td class="ppn-offer-name">$IT_nen_GAS_05_Text$</td>
+          <td><span class="ppn-badge ppn-badge-fisso">Fisso</span></td>
+          <td class="ppn-price">$IT_nen_GAS_05_Prezzo$</td>
+          <td class="ppn-stima">€ 38,40</td>
+        </tr>
+
+        <!-- 9. Octopus - Fisso -->
+        <tr class="ppn-row-fisso">
+          <td class="ppn-provider">Octopus Energy</td>
+          <td class="ppn-offer-name">$IT_octopus_GAS_02_Text$</td>
+          <td><span class="ppn-badge ppn-badge-fisso">Fisso</span></td>
+          <td class="ppn-price">$IT_octopus_GAS_02_Prezzo$</td>
+          <td class="ppn-stima">€ 38,64</td>
+        </tr>
+
+        <!-- 10. Edison - Fisso -->
+        <tr class="ppn-row-fisso">
+          <td class="ppn-provider">Edison</td>
+          <td class="ppn-offer-name">$IT_edison_GAS_08_Text$</td>
+          <td><span class="ppn-badge ppn-badge-fisso">Fisso</span></td>
+          <td class="ppn-price">$IT_edison_GAS_08_Prezzo$</td>
+          <td class="ppn-stima">€ 39,04</td>
+        </tr>
+
+        <!-- 11. A2A - Fisso -->
+        <tr class="ppn-row-fisso">
+          <td class="ppn-provider">A2A Energia</td>
+          <td class="ppn-offer-name">$IT_a2a_GAS_07_Text$</td>
+          <td><span class="ppn-badge ppn-badge-fisso">Fisso</span></td>
+          <td class="ppn-price">$IT_a2a_GAS_07_Prezzo$</td>
+          <td class="ppn-stima">€ 39,20</td>
+        </tr>
+
+        <!-- 12. Acinque - Variabile -->
+        <tr class="ppn-row-variabile">
+          <td class="ppn-provider">Acinque</td>
+          <td class="ppn-offer-name">$IT_acel_GAS_01_Text$</td>
+          <td><span class="ppn-badge ppn-badge-variabile">Variabile</span></td>
+          <td class="ppn-price">$IT_acel_GAS_01_Prezzo$</td>
+          <td class="ppn-stima">€ 39,28</td>
+        </tr>
+
+        <!-- 13. Sorgenia - Variabile -->
+        <tr class="ppn-row-variabile">
+          <td class="ppn-provider">Sorgenia</td>
+          <td class="ppn-offer-name">$IT_sorgenia_GAS_01_Text$</td>
+          <td><span class="ppn-badge ppn-badge-variabile">Variabile</span></td>
+          <td class="ppn-price">$IT_sorgenia_GAS_01_Prezzo$</td>
+          <td class="ppn-stima">€ 39,44</td>
+        </tr>
+
+        <!-- 14. Wekiwi - Variabile -->
+        <tr class="ppn-row-variabile">
+          <td class="ppn-provider">Wekiwi</td>
+          <td class="ppn-offer-name">$IT_wekiwi_GAS_02_Text$</td>
+          <td><span class="ppn-badge ppn-badge-variabile">Variabile</span></td>
+          <td class="ppn-price">$IT_wekiwi_GAS_02_Prezzo$</td>
+          <td class="ppn-stima">€ 39,44</td>
+        </tr>
+
+        <!-- 15. Hera - Fisso -->
+        <tr class="ppn-row-fisso">
+          <td class="ppn-provider">Hera</td>
+          <td class="ppn-offer-name">$IT_hera_GAS_01_Text$</td>
+          <td><span class="ppn-badge ppn-badge-fisso">Fisso</span></td>
+          <td class="ppn-price">$IT_hera_GAS_01_Prezzo$</td>
+          <td class="ppn-stima">€ 40,24</td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div class="ppn-gas-table-footer">
+      Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc. Dati aggiornati a $italy_mese_anno$.
+    </div>
+  </div>
+
+</div>

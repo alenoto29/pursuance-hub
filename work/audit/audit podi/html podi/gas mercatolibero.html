@@ -1,0 +1,685 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">GAS MERCATO LIBERO</p>
+<p class="p2"><br></p>
+<p class="p1">CODICE INTRO:</p>
+<p class="p1">&lt;div class="ppn-custom-section-wrapper" style="font-family: 'Inter', sans-serif; width: 100%; margin: 20px 0 40px 0; overflow: visible;"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>1. STILI DISCLAIMER</p>
+<p class="p1"><span class="Apple-converted-space">       </span>========================================= */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-disclaimer-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-style: italic;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #666;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>line-height: 1.4;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin: 10px 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-left: 1px solid #e0e0e0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-right: 1px solid #e0e0e0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding-left: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding-right: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding-top: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding-bottom: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ppn-disclaimer-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: left !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-left: 5px !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 10px !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (min-width: 769px) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ppn-disclaimer-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: right !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-right: 10px !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 11px !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 380px !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-left: auto !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>2. STILI INTRO TEXT</p>
+<p class="p1"><span class="Apple-converted-space">       </span>========================================= */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-intro-text {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #4a4a4a;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>line-height: 1.7;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-bottom: 35px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>3. STILI PODIUM CONTAINER</p>
+<p class="p1"><span class="Apple-converted-space">       </span>========================================= */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-podium-container {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: flex !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>flex-direction: row !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>align-items: flex-end !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>justify-content: center !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gap: 15px !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100% !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max-width: 1000px !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin: 0 auto !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 40px 10px !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-sizing: border-box !important;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-col {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: flex !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>flex-direction: column !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>align-items: center !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>flex: 1 !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max-width: 300px !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: relative !important;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* LOGICA DESKTOP: Oro sinistra (alto), Argento centro, Bronzo destra */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-gold { order: 1 !important; transform: translateY(-30px); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-silver { order: 2 !important; transform: translateY(-15px); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-bronze { order: 3 !important; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>4. STILI MEDAGLIA</p>
+<p class="p1"><span class="Apple-converted-space">       </span>========================================= */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-medal-wrap {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 110px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 100px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-bottom: -30px !important;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-hexagon {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-hex-inner {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 88%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 88%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-hex-inner img {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 65%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>object-fit: contain;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>5. STILI CARD</p>
+<p class="p1"><span class="Apple-converted-space">       </span>========================================= */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-card {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #fffbf2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: 1px solid #F2EBDD;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 45px 15px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-shadow: 0 10px 25px rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>min-height: 160px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>z-index: 5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-offer-name {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #666;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>min-height: 35px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-price {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 26px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #1e1e1e;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ppn-v2-label {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #999;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-top: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>6. CSS MOBILE</p>
+<p class="p1"><span class="Apple-converted-space">       </span>========================================= */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ppn-v2-podium-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-wrap: wrap !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 15px !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ppn-v2-gold {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1 1 100% !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 300px !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>order: 1 !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 25px !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ppn-v2-silver {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1 1 46% !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>order: 2 !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ppn-v2-bronze {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1 1 46% !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>order: 3 !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;p class="ppn-v2-intro-text"&gt;Abbiamo analizzato approfonditamente le dinamiche del &lt;strong&gt;Mercato Libero&lt;/strong&gt; per identificare le soluzioni energetiche più vantaggiose attualmente disponibili. In questa sezione trovi la nostra selezione aggiornata delle &lt;strong&gt;migliori offerte gas&lt;/strong&gt; di &lt;strong&gt;$italy_mese_anno$&lt;/strong&gt;, valutate attentamente per offrire il massimo risparmio in bolletta unito a condizioni contrattuali trasparenti e affidabili per la tua fornitura domestica.&lt;/p&gt;</p>
+<p class="p1">&lt;div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 10px 0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style="height: 8px; width: 8px; background-color: #5a52ff; border-radius: 50%; display: inline-block; margin-right: 8px;"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style="font-size: 11px; font-weight: 600; color: #5a52ff;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Aggiornato con dati GME e ARERA a: $IT_today_date$</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="ppn-disclaimer-wrapper" style="margin: 0;"&gt;Papernest è un intermediario indipendente remunerato dai partner. Il servizio telefonico è riservato alle sole offerte partner.&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-podium-container"&gt;</p>
+<p class="p1">&lt;!-- 1° POSTO - DOLOMITI ENERGIA (ORO) --&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-col ppn-v2-gold" style="display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #FFD700; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="width: 75%; height: auto; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #FFD700; min-height: 160px; position: relative; z-index: 5;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;Mitica Gas 12 Web&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;"&gt;34,64 €&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- 2° POSTO - ENGIE (ARGENTO) --&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-col ppn-v2-silver" style="display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #C0C0C0; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo.png" alt="Engie" style="width: 65%; height: auto; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #C0C0C0; min-height: 160px; position: relative; z-index: 5;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;Energia VedoChiaro&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;"&gt;37,28 €&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;!-- 3° POSTO - PULSEE (BRONZO) --&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-col ppn-v2-bronze" style="display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #CD7F32; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"&gt;</p>
+<p class="p1">&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/pulsee-luce-e-gas-logo.png" alt="Pulsee" style="width: 65%; height: auto; object-fit: contain;" /&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #CD7F32; min-height: 160px; position: relative; z-index: 5;"&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;"&gt;Gas Relax&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;"&gt;37,80 €&lt;/div&gt;</p>
+<p class="p1">&lt;div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;"&gt;stima mensile&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">CODICE TESTO:</p>
+<p class="p1">&lt;div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter', sans-serif; color: #4a4a4a; overflow: visible;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* STILI MOBILE */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.desktop-card { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.mobile-card { display: flex !important; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.ppn-comparison-table td {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>width: 100% !important;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.ppn-comparison-table tr {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>border: 1px solid #eef0ff;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* STILI DESKTOP */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (min-width: 769px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.desktop-card { display: flex !important; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.mobile-card { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 20px; margin-top: 40px;"&gt;Analisi nel dettaglio: le 3 migliori offerte gas di $italy_mese_anno$&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 40px;"&gt;Dopo aver osservato la panoramica generale nella classifica introduttiva, analizziamo ora nel dettaglio le caratteristiche specifiche delle &lt;strong&gt;tre tariffe gas&lt;/strong&gt; che occupano il podio di questo mese, valutando attentamente costi, vantaggi e servizi inclusi.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"&gt;<span class="Apple-converted-space">  </span>3° Posto: Pulsee - Gas Relax&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="margin-bottom: 20px; font-size: 15px; line-height: 1.6;"&gt;Al terzo posto troviamo la proposta di &lt;strong&gt;Pulsee&lt;/strong&gt;. Un'offerta &lt;strong&gt;digitale e trasparente&lt;/strong&gt; con prezzo fisso della componente gas, quota vendita definita e gestione 100% online: ideale per chi vuole certezza di spesa senza complessità.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PULSEE DESKTOP CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #CD7F32; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/pulsee-luce-e-gas-logo.png" alt="Pulsee" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 20px; font-weight: bold;"&gt;Gas Relax&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;b&gt;Prezzo Fisso (componente gas)&lt;/b&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 6px;"&gt;Componente gas a &lt;strong&gt;0,32 €/smc&lt;/strong&gt; fisso con quota vendita annua di 144€: una soluzione stabile per &lt;strong&gt;prevedere con precisione&lt;/strong&gt; la spesa mensile, indipendentemente dalle oscillazioni del mercato.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 12px; background-color: #fffbf2; color: #b35f00; padding: 12px; border-radius: 6px; border: 1px solid #CD7F32; line-height: 1.4;"&gt;✅ &lt;b&gt;Ideale per:&lt;/b&gt; Chi cerca un fornitore digitale con prezzi certi e gestione semplice senza sorprese in bolletta.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 30px; font-weight: bold; color: #cd7f32;"&gt;€ 37,80&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ppn-cta call-text="Verifica Offerta" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Servizio papernest - fornitore non partner&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PULSEE MOBILE CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #CD7F32; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 45%;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/pulsee-luce-e-gas-logo.png" alt="Pulsee" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px;"&gt;Gas Relax&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 28px; font-weight: bold; color: #cd7f32;"&gt;€ 37,80&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #666;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;b&gt;Prezzo Fisso (componente gas)&lt;/b&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 6px;"&gt;Componente gas 0,32 €/smc fisso, quota vendita 144€/anno: spesa prevedibile ogni mese senza sorprese di mercato.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ppn-cta call-text="Verifica Offerta" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Servizio papernest - fornitore non partner&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; margin-top: 40px; display: flex; align-items: center;"&gt;<span class="Apple-converted-space">  </span>2° Posto: Engie - Energia VedoChiaro&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="margin-bottom: 20px; font-size: 15px; line-height: 1.6;"&gt;Medaglia d'argento per &lt;strong&gt;Engie&lt;/strong&gt;. Questa tariffa si distingue per una &lt;strong&gt;struttura di costi molto competitiva&lt;/strong&gt;, riducendo le spese fisse rispetto alla media e garantendo un servizio digitale efficiente.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ENGIE DESKTOP CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #C0C0C0; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo.png" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 20px; font-weight: bold;"&gt;Energia VedoChiaro&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;b&gt;Struttura Costi Ottimizzata&lt;/b&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 6px;"&gt;Contributo al consumo &lt;strong&gt;0,03 €/Smc&lt;/strong&gt; e commercializzazione 84€/anno: per chi vuole &lt;strong&gt;tagliare le spese extra&lt;/strong&gt; in bolletta mantenendo il prezzo della materia prima indicizzato al mercato.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 12px; background-color: #f2f2f2; color: #555; padding: 12px; border-radius: 6px; border: 1px solid #C0C0C0; line-height: 1.4;"&gt;✅ &lt;b&gt;Ideale per:&lt;/b&gt; Utenti digitali attenti al risparmio che vogliono ridurre i costi fissi annuali.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 30px; font-weight: bold; color: #7f7f7f;"&gt;€ 37,28&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ppn-cta call-text="Attiva Ora" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Attiva con papernest&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ENGIE MOBILE CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #C0C0C0; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 45%;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo.png" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px;"&gt;Energia VedoChiaro&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 28px; font-weight: bold; color: #7f7f7f;"&gt;€ 37,28&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #666;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;b&gt;Costi fissi ridotti&lt;/b&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 6px;"&gt;Contributo al consumo 0,03 €/Smc e commercializzazione 84€/anno: indicizzata al mercato con spese accessorie ridotte.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ppn-cta call-text="Attiva Ora" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Attiva con papernest&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; margin-top: 40px; display: flex; align-items: center;"&gt;<span class="Apple-converted-space">  </span>1° Posto: Dolomiti Energia - Mitica Gas 12 Web&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="margin-bottom: 20px; font-size: 15px; line-height: 1.6;"&gt;In cima al podio c'è &lt;strong&gt;Dolomiti Energia&lt;/strong&gt; con l'offerta &lt;strong&gt;Mitica Gas 12 Web&lt;/strong&gt;. Attualmente la soluzione più conveniente rilevata, grazie a un &lt;strong&gt;corrispettivo gas fisso per 12 mesi&lt;/strong&gt; e alla commercializzazione tra le più basse del mercato, gestibile interamente online.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- DOLOMITI ENERGIA DESKTOP CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #FFD700; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 20px; font-weight: bold;"&gt;Mitica Gas 12 Web&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;b&gt;Massimo Risparmio - Prezzo Fisso 12 Mesi&lt;/b&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 6px;"&gt;Corrispettivo gas &lt;strong&gt;0,358 €/Smc bloccato per 12 mesi&lt;/strong&gt; e commercializzazione a soli 72€/anno: la &lt;strong&gt;scelta vincente del mese&lt;/strong&gt; per abbattere la bolletta gas con certezza di spesa.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 12px; background-color: #fffbf2; color: #b39700; padding: 12px; border-radius: 6px; border: 1px solid #FFD700; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Tariffa Web con prezzo fisso annuale e costi di commercializzazione tra i più bassi del mercato.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 30px; font-weight: bold; color: #e6ac00;"&gt;€ 34,64&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ppn-cta call-text="Attiva Ora" cta-color="primary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Servizio papernest - fornitore non partner&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- DOLOMITI ENERGIA MOBILE CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #FFD700; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 45%;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px;"&gt;Mitica Gas 12 Web&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 28px; font-weight: bold; color: #e6ac00;"&gt;€ 34,64&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #666;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;b&gt;Miglior Prezzo - Fisso 12 Mesi&lt;/b&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 6px;"&gt;Corrispettivo 0,358 €/Smc fisso 12 mesi, commercializzazione 72€/anno: la tariffa più conveniente del momento.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ppn-cta call-text="Attiva Ora" cta-color="primary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Servizio papernest - fornitore non partner&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;details style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; margin: 30px auto; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); font-family: 'Inter', sans-serif; max-width: 1000px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;summary style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; outline: none; background-color: #fcfcfc;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span style="font-weight: bold; color: #1e1e1e; font-size: 15px; display: flex; align-items: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span style="background-color: #eef0ff; color: #5861e0; border-radius: 50%; width: 24px; height: 24px; display: flex; justify-content: center; align-items: center; margin-right: 12px; font-size: 12px;"&gt; &lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Metodologia di calcolo delle stime ($italy_mese_anno$)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span style="color: #5861e0; font-size: 20px; font-weight: 300;"&gt;+&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="padding: 20px; border-top: 1px solid #e0e0e0; color: #555; font-size: 13px; line-height: 1.6;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="margin-bottom: 15px;"&gt;Le nostre classifiche sono elaborate sulla base dei &lt;strong&gt;dati ufficiali ARERA&lt;/strong&gt; aggiornati a &lt;strong&gt;$italy_mese_anno$&lt;/strong&gt;. Ecco il dettaglio dei parametri utilizzati per le stime:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ul style="margin-bottom: 15px; padding-left: 20px; color: #4a4a4a;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li style="margin-bottom: 10px;"&gt;&lt;strong&gt;Offerte a Prezzo Fisso:&lt;/strong&gt; La stima è calcolata sommando il prezzo della materia prima gas (fisso) moltiplicato per il consumo tipo (80 Smc), aggiungendo la quota fissa di commercializzazione (PCV) mensile.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li&gt;&lt;strong&gt;Offerte a Prezzo Variabile:&lt;/strong&gt; Il calcolo si basa sul valore &lt;strong&gt;Alpha (spread)&lt;/strong&gt; sommato al PSV (Prezzo Punto di Scambio Virtuale) corrente, moltiplicato per il consumo tipo (80 Smc), più la quota fissa (Pfix) indicata nelle schede di confrontabilità.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f9f9f9; border-radius: 4px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tr style="border-bottom: 1px solid #eee;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;"&gt;Profilo Consumo Tipo&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td style="padding: 8px 10px;"&gt;80 Smc/mese (Domestico Residente)&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;"&gt;Aggiornamento Dati&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td style="padding: 8px 10px;"&gt;Settimanale (Ultimo: &lt;span&gt;$italy_mese_anno$&lt;/span&gt;)&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="max-width: 100%; overflow-x: auto; margin-top: 40px; margin-bottom: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display: flex; flex-wrap: wrap; justify-content: center; overflow-x: auto;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="/luce-gas/compara/offerte-placet/offerte-placet-luce-piu-economiche/"&gt;&lt;button style="min-height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px; cursor: pointer;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'"&gt;<span class="Apple-converted-space">  </span>Offerte convenienti luce placet&lt;/button&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="/luce-gas/compara/offerte-placet/offerte-placet-gas-piu-economiche/"&gt;&lt;button style="min-height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px; cursor: pointer;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'"&gt;<span class="Apple-converted-space">  </span>Offerte convenienti gas placet&lt;/button&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="/luce-gas/compara/offerte-mercato-libero/offerte-mercato-libero-luce-piu-economiche/"&gt;&lt;button style="min-height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px; cursor: pointer;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'"&gt;<span class="Apple-converted-space">  </span>Offerte convenienti luce&lt;/button&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$IT_NRJ_CTA_fullwidth_general_nrj0$</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="ppn-final-section" style="max-width: 1000px; margin: 80px auto 40px auto; font-family: 'Inter', sans-serif;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 40px; text-align: left;"&gt;Meglio Mercato Libero o PLACET? Ecco cosa cambia&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 30px;"&gt;Quando scegli una nuova tariffa gas, la distinzione fondamentale è tra le offerte del &lt;strong&gt;Mercato Libero&lt;/strong&gt; (come quelle analizzate sopra) e le offerte &lt;strong&gt;PLACET&lt;/strong&gt;. Le prime offrono &lt;strong&gt;massima concorrenza&lt;/strong&gt; e prezzi spesso più aggressivi, mentre le seconde garantiscono condizioni standardizzate ma prezzi decisi autonomamente dal fornitore.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display: inline-block; background: #5861e0; color: #ffffff; padding: 5px 18px; border-radius: 50px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(88, 97, 224, 0.2);"&gt;CONFRONTO DIRETTO&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-bottom: 40px; overflow: hidden; border: 1px solid #eef0ff; border-radius: 12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;table class="ppn-comparison-table" style="width: 100%; border-collapse: collapse; background: #ffffff;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tr style="background: #fcfcfc; border-bottom: 1px solid #eef0ff;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td style="padding: 20px; font-weight: bold; color: #1e1e1e; width: 30%;"&gt;<span class="Apple-converted-space">  </span>Mercato Libero&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td style="padding: 20px; color: #4a4a4a;"&gt;Offerte a prezzo libero caratterizzate da forte concorrenza. Spesso includono &lt;strong&gt;sconti digitali&lt;/strong&gt;, prezzi bloccati vantaggiosi o spread molto bassi, oltre a servizi aggiuntivi (app, manutenzione, loyalty).&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tr style="background: #ffffff; border-bottom: 1px solid #eef0ff;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td style="padding: 20px; font-weight: bold; color: #1e1e1e; width: 30%;"&gt;<span class="Apple-converted-space">  </span>Offerte PLACET&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td style="padding: 20px; color: #4a4a4a;"&gt;Prezzo Libero a Condizioni Equiparate di Tutela. Le condizioni contrattuali sono &lt;strong&gt;standard&lt;/strong&gt; (decise da ARERA), ma il prezzo è deciso dal venditore. Generalmente sono meno convenienti delle migliori offerte del mercato libero.&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="ppn-expert-choice-section" style="max-width: 1000px; margin: 60px auto 40px auto; font-family: 'Inter', sans-serif;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 30px; text-align: left;"&gt;Non solo risparmio: le Offerte Gas adatte a te secondo i nostri esperti&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 40px;"&gt;Oltre alle tariffe PLACET appena analizzate, esistono opzioni del mercato libero che offrono &lt;strong&gt;vantaggi esclusivi&lt;/strong&gt; e servizi premium. Il risultato è la nostra selezione delle &lt;strong&gt;3 migliori offerte gas&lt;/strong&gt; "Scelta degli Esperti" del momento: &lt;strong&gt;&lt;a href="#acea-sprint"&gt;Acea Sprint Web&lt;/a&gt;&lt;/strong&gt;, &lt;strong&gt;&lt;a href="#fixa-time"&gt;Eni Plenitude Fixa Time&lt;/a&gt;&lt;/strong&gt; e &lt;strong&gt;&lt;a href="#vedo-chiaro"&gt;Engie VedoChiaro&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 id="acea-sprint" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px;"&gt;<span class="Apple-converted-space">  </span>1° Posto: Acea Sprint Web&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"&gt;&lt;strong&gt;Acea Sprint Web&lt;/strong&gt; si posiziona in cima alla classifica di &lt;strong&gt;$italy_mese_anno$&lt;/strong&gt; secondo gli esperti Papernest. Un'offerta essenziale e conveniente, con &lt;strong&gt;prezzo variabile indicizzato&lt;/strong&gt; e contributo fisso contenuto, perfetta per chi vuole ottimizzare la spesa.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ACEA DESKTOP CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-acea-energia_rebrand_ot.jpg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 16px;"&gt;⭐ &lt;b&gt;4,3 / 5&lt;/b&gt; (189 voti)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 20px; font-weight: bold;"&gt;$IT_acea_GAS_01_Text$&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;b&gt;&lt;a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/"&gt;Prezzo gas&lt;/a&gt;:&lt;/b&gt; $IT_acea_GAS_01_Prezzo$</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 8,00 €/mese (96 €/anno)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo variabile indicizzato&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Bolletta web inclusa, domiciliazione e "Acea con Te" attivabili gratuitamente&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 30px; font-weight: bold; color: #5a51ff;"&gt;€ 33,44&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Servizio papernest - fornitore non partner&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ACEA MOBILE CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="width: 45%;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-acea-energia_rebrand_ot.jpg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 15px;"&gt;⭐ &lt;b&gt;4,3 / 5&lt;/b&gt; (189 voti)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px;"&gt;$IT_acea_GAS_01_Text$&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 28px; font-weight: bold; color: #5a51ff;"&gt;€ 33,44&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 11px; color: #666;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;b&gt;Prezzo gas:&lt;/b&gt; $IT_acea_GAS_01_Prezzo$</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 8,00 €/mese (96 €/anno)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo variabile indicizzato&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Bolletta web inclusa, domiciliazione e "Acea con Te" attivabili gratuitamente&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Servizio papernest - fornitore non partner&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"&gt;&lt;em&gt;Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.&lt;/em&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 id="fixa-time" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px; margin-top: 60px;"&gt;<span class="Apple-converted-space">  </span>2° Posto: Eni Plenitude Fixa Time&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"&gt;&lt;strong&gt;L'offerta di Eni Plenitude&lt;/strong&gt; conquista il secondo gradino del podio grazie alla certezza del &lt;strong&gt;prezzo bloccato per 12 mesi&lt;/strong&gt;. Una scelta sicura per chi cerca la tranquillità e lo sconto sulla domiciliazione.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ENI PLENITUDE DESKTOP CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 16px;"&gt;⭐ &lt;b&gt;4,6 / 5&lt;/b&gt; (412 voti)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 20px; font-weight: bold;"&gt;$IT_eni_GAS_02_Text$&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;b&gt;Prezzo gas:&lt;/b&gt; $IT_eni_GAS_02_Prezzo$</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 12,00 €/mese (144 €/anno)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo fisso 12 mesi&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Sconto domiciliazione 5%, fino a 40€ online, prezzo fisso gas per 12 mesi&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 30px; font-weight: bold; color: #5a51ff;"&gt;€ 35,65&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Servizio papernest - fornitore non partner&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ENI PLENITUDE MOBILE CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="width: 45%;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 15px;"&gt;⭐ &lt;b&gt;4,6 / 5&lt;/b&gt; (412 voti)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px;"&gt;$IT_eni_GAS_02_Text$&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 28px; font-weight: bold; color: #5a51ff;"&gt;€ 35,65&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 11px; color: #666;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;b&gt;Prezzo gas:&lt;/b&gt; $IT_eni_GAS_02_Prezzo$</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 12,00 €/mese (144 €/anno)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo fisso 12 mesi&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Sconto domiciliazione 5%, fino a 40€ online, prezzo fisso gas per 12 mesi&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"&gt;&lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Servizio papernest - fornitore non partner&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"&gt;&lt;em&gt;Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.&lt;/em&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 id="vedo-chiaro" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px; margin-top: 60px;"&gt;<span class="Apple-converted-space">  </span>3° Posto: Engie VedoChiaro&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"&gt;&lt;strong&gt;Engie VedoChiaro&lt;/strong&gt; chiude il podio con una proposta a &lt;strong&gt;prezzo variabile molto competitivo&lt;/strong&gt;. Una soluzione agile, che permette di accedere alle condizioni del mercato all'ingrosso con la serietà di Engie.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ENGIE DESKTOP CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="height: 50px; display: flex; align-items: center;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 16px;"&gt;⭐ &lt;b&gt;4,5 / 5&lt;/b&gt; (328 voti)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 20px; font-weight: bold;"&gt;$IT_engie_GAS_01_Text$&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;b&gt;Prezzo gas:&lt;/b&gt; $IT_engie_GAS_01_Prezzo$</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 8,00 €/mese + 0,00795 €/Smc&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo variabile mensile&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Prezzo all'ingrosso, nessun deposito cauzionale&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 13px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 30px; font-weight: bold; color: #5a51ff;"&gt;€ 37,04&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 12px; color: #333; margin-top: 4px;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"&gt; &lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;&lt;strong&gt;Attiva con papernest&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ENGIE MOBILE CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="width: 45%;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="height: 50px; margin-bottom: 10px;"&gt;&lt;img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 15px;"&gt;⭐ &lt;b&gt;4,5 / 5&lt;/b&gt; (328 voti)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 18px; font-weight: bold; margin-top: 4px;"&gt;$IT_engie_GAS_01_Text$&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="width: 55%; text-align: right;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 12px; color: #555;"&gt;Stima mensile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 28px; font-weight: bold; color: #5a51ff;"&gt;€ 37,04&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size: 11px; color: #666;"&gt;Solo Gas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;b&gt;Prezzo gas:&lt;/b&gt; $IT_engie_GAS_01_Prezzo$</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Contributo fisso:&lt;/b&gt; 8,00 €/mese + 0,00795 €/Smc&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 6px;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Prezzo variabile mensile&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"&gt;<span class="Apple-converted-space">  </span>&lt;b&gt;Vantaggi:&lt;/b&gt; Prezzo all'ingrosso, nessun deposito cauzionale&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"&gt; &lt;/ppn-cta&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"&gt;Attiva con papernest&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"&gt;&lt;em&gt;Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.&lt;/em&gt;&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 16px; margin-top: 40px; text-align: center;"&gt;Vuoi vedere tutte le altre opzioni disponibili sul mercato? Visita la nostra pagina dedicata al &lt;a href="https://www.papernest.it/luce-gas/compara/offerte-gas/" style="color: #5a51ff; font-weight: bold; text-decoration: underline;"&gt;confronto completo delle offerte gas&lt;/a&gt;.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CTA OPEN/CLOSED: sostituisci solo questi 2 blocchi --&gt;</p>
+<p class="p1">&lt;ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva l'offerta luce adatta a te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call"&gt;$IT_CTA_Testo$&lt;/ppn-cta-block-double&gt;</p>
+<p class="p1">&lt;ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Attiva la tariffa luce e gas più conveniente per te in soli 5 minuti, chiama Papernest!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app"&gt;$IT_CTA_Testo$&lt;/ppn-cta-block-double&gt;</p>
+<p class="p1">&lt;!-- FORM WCB: aggiungilo subito sotto le CTA SOLO se non esiste già nella pagina --&gt;</p>
+<p class="p1">&lt;ppn-form-wcb-popin id="wcb-popin" title-main="Un esperto di papernest ti richiamerà gratuitamente" subtitle="Attivare una fornitura energetica, cambiare fornitore o confrontare i prezzi non è mai stato così facile. Inserisci il tuo numero, al resto pensiamo noi!" text-info="Questo sito è protetto da reCAPTCHA e dalla Google Privacy and Usage Policy" text-button-submit="Fatti Richiamare" title-request-success="Salvato!" text-request-success="La tua richiamata è stata programmata, stai vicino al tuo telefono: verrai richiamato al più presto" title-request-error="Errore del server" text-request-error="La richiesta non è potuta essere stata salvata" text-link-back-to-popin="Ritorna al formulario" text-recap-need-type="La tua richiesta: " text-recap-first-name="Nome: " text-recap-last-name="Cognome: " text-recap-date="Data e ora della chiamata: " text-recap-phone="N° di telefono: "&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ppn-input-radio text-side="La tua richiesta..." text-error="Scegli un'opzione" radio-inputs='[{"label":"Mi Trasferisco","inputId":"input-needType-Moving"},{"label":"Cambio offerte","inputId":"input-needType-Mi trasferiscor"}]'&gt;&lt;/ppn-input-radio&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ppn-input-name text-side="Il tuo nome e cognome" text-error="Scrivi un nome corretto" placeholder-first-name="Nome" display-input-first-name="" placeholder-last-name="Cognome"&gt;&lt;/ppn-input-name&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ppn-input-scheduler placeholder-no-selection="Scegli un'ora e una data" text-side="Quando vuoi essere richiamato ?" text-today="Oggi" text-tomorrow="Domani" text-now="Ora" text-error="Scegli un'ora e una data" title-date-slots="Scegli una data" title-hour-slots="Scegli un'ora" character-day-hour-separate="alle" character-hour-unit="h" days-ahead="5" slots-spacing="1" timeslots='{"0":{"start":0,"end":23.59,"mode":"app"},"1":{"start":8.3,"end":20,"mode":"call"},"2":{"start":8.3,"end":20,"mode":"call"},"3":{"start":8.3,"end":20,"mode":"call"},"4":{"start":8.3,"end":20,"mode":"call"},"5":{"start":8.3,"end":20,"mode":"call"},"6":{"start":9,"end":17.3,"mode":"call"}}'&gt;&lt;/ppn-input-scheduler&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ppn-input-phone text-side="Il tuo numero di telefono" text-error="Formato incorretto"&gt;&lt;/ppn-input-phone&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;Inviando i dati si accetta l'&lt;a href="https://www.papernest.it/confidenzialita/" target="_blank" rel="noopener"&gt;informativa sulla privacy&lt;/a&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;/ppn-form-wcb-popin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h3&gt;Articoli che potrebbero interessarti&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="news-container" style="display: flex; gap: 20px; justify-content: space-between; align-items: stretch;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="news-item-1" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; background-color: #fff;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="padding: 16px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #6054fc;"&gt;Le Migliori Offerte Luce&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="font-size: 14px; color: #555; margin-bottom: 12px;"&gt;Confronta le tariffe più convenienti del momento e trova la soluzione ideale per risparmiare sulla bolletta elettrica.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="https://www.papernest.it/luce-gas/compara/offerte-luce/" style="color: #6054fc; font-size: 17px; text-decoration: none; margin: 0;"&gt;&lt;strong&gt;Scopri le offerte&lt;/strong&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="news-item-2" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; justify-content: space-between; background-color: #fff;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="padding: 16px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #6054fc;"&gt;Le Migliori Offerte Gas&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="font-size: 14px; color: #555; margin-bottom: 12px;"&gt;Scopri le proposte più vantaggiose per il gas metano e inizia subito a tagliare i costi del riscaldamento di casa.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="https://www.papernest.it/luce-gas/compara/offerte-gas/" style="color: #6054fc; font-size: 14px; text-decoration: none;"&gt;&lt;strong&gt;Scopri le offerte&lt;/strong&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="news-item-3" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; justify-content: space-between; background-color: #fff;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="padding: 16px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #6054fc;"&gt;Guida al Mercato Libero&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="font-size: 14px; color: #555; margin-bottom: 12px;"&gt;Tutto quello che devi sapere sul mercato libero dell'energia: come funziona, i vantaggi e come scegliere il fornitore giusto.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/" style="color: #6054fc; font-size: 14px; text-decoration: none;"&gt;&lt;strong&gt;Leggi la guida&lt;/strong&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#news-container { display: flex; gap: 20px; justify-content: space-between; margin-bottom: 30px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#news-container &gt; div { width: 30%; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h4 { color: #6054FC; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>#news-container { flex-direction: column !important; gap: 20px !important; padding: 0 5px !important; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>#news-container &gt; div { width: 100% !important; max-width: 100% !important; margin: 0 auto !important; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>#news-container h4 { font-size: 18px !important; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>#news-container p { font-size: 14px !important; line-height: 1.5 !important; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+</body>
+</html>

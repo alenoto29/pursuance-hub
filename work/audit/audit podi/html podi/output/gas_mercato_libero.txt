@@ -1,0 +1,669 @@
+GAS MERCATO LIBERO
+
+CODICE INTRO:
+<div class="ppn-custom-section-wrapper" style="font-family: 'Inter', sans-serif; width: 100%; margin: 20px 0 40px 0; overflow: visible;">
+<style>
+ /* =========================================
+ 1. STILI DISCLAIMER
+ ========================================= */
+ .ppn-disclaimer-wrapper {
+ position: relative;
+ display: block;
+ font-style: italic;
+ color: #666;
+ line-height: 1.4;
+ margin: 10px 0;
+ border-left: 1px solid #e0e0e0;
+ border-right: 1px solid #e0e0e0;
+ padding-left: 8px;
+ padding-right: 8px;
+ padding-top: 5px;
+ padding-bottom: 5px;
+ }
+ @media (max-width: 768px) {
+ .ppn-disclaimer-wrapper {
+ text-align: left !important;
+ padding-left: 5px !important;
+ font-size: 10px !important;
+ }
+ }
+ @media (min-width: 769px) {
+ .ppn-disclaimer-wrapper {
+ text-align: right !important;
+ padding-right: 10px !important;
+ font-size: 11px !important;
+ max-width: 380px !important;
+ margin-left: auto !important;
+ }
+ }
+ /* =========================================
+ 2. STILI INTRO TEXT
+ ========================================= */
+ .ppn-v2-intro-text {
+ color: #4a4a4a;
+ line-height: 1.7;
+ font-size: 16px;
+ margin-bottom: 35px;
+ text-align: left;
+ width: 100%;
+ }
+ /* =========================================
+ 3. STILI PODIUM CONTAINER
+ ========================================= */
+ .ppn-v2-podium-container {
+ display: flex !important;
+ flex-direction: row !important;
+ align-items: flex-end !important;
+ justify-content: center !important;
+ gap: 15px !important;
+ width: 100% !important;
+ max-width: 1000px !important;
+ margin: 0 auto !important;
+ padding: 40px 10px !important;
+ box-sizing: border-box !important;
+ }
+ .ppn-v2-col {
+ display: flex !important;
+ flex-direction: column !important;
+ align-items: center !important;
+ flex: 1 !important;
+ max-width: 300px !important;
+ position: relative !important;
+ }
+ /* LOGICA DESKTOP: Oro sinistra (alto), Argento centro, Bronzo destra */
+ .ppn-v2-gold { order: 1 !important; transform: translateY(-30px); }
+ .ppn-v2-silver { order: 2 !important; transform: translateY(-15px); }
+ .ppn-v2-bronze { order: 3 !important; transform: translateY(0); }
+ /* =========================================
+ 4. STILI MEDAGLIA
+ ========================================= */
+ .ppn-v2-medal-wrap {
+ position: relative;
+ width: 110px;
+ height: 100px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ z-index: 10;
+ margin-bottom: -30px !important;
+ }
+ .ppn-v2-hexagon {
+ width: 100%;
+ height: 100%;
+ clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ }
+ .ppn-v2-hex-inner {
+ width: 88%;
+ height: 88%;
+ background: #fff;
+ clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ }
+ .ppn-v2-hex-inner img {
+ width: 90%;
+ height: auto;
+ object-fit: contain;
+ }
+ /* =========================================
+ 5. STILI CARD
+ ========================================= */
+ .ppn-v2-card {
+ width: 100%;
+ background: #fffbf2;
+ border: 1px solid #F2EBDD;
+ border-radius: 12px;
+ padding: 45px 15px 20px;
+ text-align: center;
+ box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+ min-height: 160px;
+ position: relative;
+ z-index: 5;
+ }
+ .ppn-v2-offer-name {
+ font-size: 11px;
+ font-weight: 700;
+ color: #666;
+ text-transform: uppercase;
+ margin-bottom: 10px;
+ min-height: 35px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+ .ppn-v2-price {
+ font-size: 26px;
+ font-weight: 800;
+ color: #1e1e1e;
+ line-height: 1;
+ }
+ .ppn-v2-label {
+ font-size: 10px;
+ color: #999;
+ margin-top: 5px;
+ }
+ /* =========================================
+ 6. CSS MOBILE
+ ========================================= */
+ @media (max-width: 768px) {
+ .ppn-v2-podium-container {
+ flex-wrap: wrap !important;
+ gap: 15px !important;
+ }
+ .ppn-v2-gold {
+ flex: 1 1 100% !important;
+ max-width: 300px !important;
+ order: 1 !important;
+ margin-bottom: 25px !important;
+ transform: translateY(0);
+ }
+ .ppn-v2-silver {
+ flex: 1 1 46% !important;
+ order: 2 !important;
+ transform: translateY(0);
+ }
+ .ppn-v2-bronze {
+ flex: 1 1 46% !important;
+ order: 3 !important;
+ transform: translateY(0);
+ }
+ }
+</style>
+<p class="ppn-v2-intro-text">Abbiamo analizzato approfonditamente le dinamiche del <strong>Mercato Libero</strong> per identificare le soluzioni energetiche più vantaggiose attualmente disponibili. In questa sezione trovi la nostra selezione aggiornata delle <strong>migliori offerte gas</strong> di <strong>$italy_mese_anno$</strong>, valutate attentamente per offrire il massimo risparmio in bolletta unito a condizioni contrattuali trasparenti e affidabili per la tua fornitura domestica.</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 10px 0;">
+ <div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px;">
+ <span style="height: 8px; width: 8px; background-color: #5a52ff; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+ <span style="font-size: 11px; font-weight: 600; color: #5a52ff;">
+ Aggiornato con dati GME e ARERA a: $IT_today_date$
+ </span>
+ </div>
+ <div class="ppn-disclaimer-wrapper" style="margin: 0;">Papernest è un intermediario indipendente remunerato dai partner. Il servizio telefonico è riservato alle sole offerte partner.</div>
+</div>
+<div class="ppn-v2-podium-container">
+<!-- 1° POSTO - DOLOMITI ENERGIA (ORO) -->
+<div class="ppn-v2-col ppn-v2-gold" style="display: flex; flex-direction: column; align-items: center;">
+<div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;">
+<div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #FFD700; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/04/bianco.png" alt="Enel Energia" style="width: 95%; height: auto; object-fit: contain; opacity: 0;" />
+</div>
+</div>
+</div>
+<div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #FFD700; min-height: 160px; position: relative; z-index: 5;">
+<div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;">ENEL FIX STAR GAS</div>
+<div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;">41,60 €</div>
+<div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;">stima mensile</div>
+</div>
+</div>
+<!-- 2° POSTO - ENGIE (ARGENTO) -->
+<div class="ppn-v2-col ppn-v2-silver" style="display: flex; flex-direction: column; align-items: center;">
+<div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;">
+<div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #C0C0C0; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Estra Energie" style="width: 90%; height: auto; object-fit: contain;" />
+</div>
+</div>
+</div>
+<div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #C0C0C0; min-height: 160px; position: relative; z-index: 5;">
+<div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;">ESTRA FACILE FIX GAS</div>
+<div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;">43,20 €</div>
+<div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;">stima mensile</div>
+</div>
+</div>
+<!-- 3° POSTO - PULSEE (BRONZO) -->
+<div class="ppn-v2-col ppn-v2-bronze" style="display: flex; flex-direction: column; align-items: center;">
+<div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;">
+<div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #CD7F32; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo.png" alt="Engie" style="width: 90%; height: auto; object-fit: contain;" />
+</div>
+</div>
+</div>
+<div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #CD7F32; min-height: 160px; position: relative; z-index: 5;">
+<div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;">Energia PuntoFisso - 12 mesi</div>
+<div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;">43,80 €</div>
+<div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;">stima mensile</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+CODICE TESTO:
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter', sans-serif; color: #4a4a4a; overflow: visible;">
+ <style>
+ /* STILI MOBILE */
+ @media (max-width: 768px) {
+ .desktop-card { display: none !important; }
+ .mobile-card { display: flex !important; }
+ .ppn-comparison-table td {
+ display: block;
+ width: 100% !important;
+ box-sizing: border-box;
+ }
+ .ppn-comparison-table tr {
+ display: block;
+ margin-bottom: 15px;
+ border: 1px solid #eef0ff;
+ border-radius: 8px;
+ }
+ }
+ /* STILI DESKTOP */
+ @media (min-width: 769px) {
+ .desktop-card { display: flex !important; }
+ .mobile-card { display: none !important; }
+ }
+ </style>
+ <h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 20px; margin-top: 40px;">Analisi nel dettaglio: le 3 migliori offerte gas di $italy_mese_anno$</h2>
+ <p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 40px;">Dopo aver osservato la panoramica generale nella classifica introduttiva, analizziamo ora nel dettaglio le caratteristiche specifiche delle <strong>tre tariffe gas</strong> che occupano il podio di questo mese, valutando attentamente costi, vantaggi e servizi inclusi.</p>
+
+ <h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"> 3° Posto: Engie - Energia PuntoFisso 12 mesi</h3>
+ <p style="margin-bottom: 20px; font-size: 15px; line-height: 1.6;">Al terzo posto troviamo la proposta di <strong>Engie</strong>. Un'offerta a <strong>digitale e trasparente</strong> con prezzo fisso della componente gas, quota vendita definita e gestione 100% online: ideale per chi vuole certezza di spesa senza complessità.</p>
+
+ <!-- ENGIE DESKTOP CARD -->
+ <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #CD7F32; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;">
+ <div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+ <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo.png" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 20px; font-weight: bold;">Energia PuntoFisso - 12 mesi</div>
+ </div>
+ <div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;">
+ <b>Prezzo Fisso (componente gas)</b>
+ <div style="margin-top: 6px;">Corrispettivo gas <strong>0,4475 €/Smc bloccato per 12 mesi</strong> con commercializzazione a 96€/anno: una soluzione stabile per <strong>prevedere con precisione</strong> la spesa mensile, indipendentemente dalle oscillazioni del mercato.</div>
+ <div style="margin-top: 12px; background-color: #fffbf2; color: #b35f00; padding: 12px; border-radius: 6px; border: 1px solid #CD7F32; line-height: 1.4;">✅ <b>Ideale per:</b> Chi cerca un fornitore digitale con prezzi certi e gestione semplice senza sorprese in bolletta.</div>
+ </div>
+ <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+ <div style="font-size: 13px; color: #555;">Stima mensile</div>
+ <div style="font-size: 30px; font-weight: bold; color: #cd7f32;">€ 43,80</div>
+ <div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+ <div style="margin-top: 15px;">
+ <ppn-cta call-text="Verifica Offerta" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Servizio papernest - fornitore non partner</strong></div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ENGIE MOBILE CARD -->
+ <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #CD7F32; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+ <div style="width: 45%;">
+ <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo.png" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">Energia PuntoFisso - 12 mesi</div>
+ </div>
+ <div style="width: 55%; text-align: right;">
+ <div style="font-size: 12px; color: #555;">Stima mensile</div>
+ <div style="font-size: 28px; font-weight: bold; color: #cd7f32;">€ 43,80</div>
+ <div style="font-size: 11px; color: #666;">Solo Gas</div>
+ </div>
+ </div>
+ <div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;">
+ <b>Prezzo Fisso (componente gas)</b>
+ <div style="margin-top: 6px;">Corrispettivo 0,4475 €/Smc fisso 12 mesi, commercializzazione 96€/anno: affidabilità di un grande gruppo internazionale.</div>
+ </div>
+ <div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
+ <ppn-cta call-text="Verifica Offerta" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Servizio papernest - fornitore non partner</div>
+ </div>
+ </div>
+
+ <h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; margin-top: 40px; display: flex; align-items: center;"> 2° Posto: Estra Energie - ESTRA FACILE FIX GAS</h3>
+ <p style="margin-bottom: 20px; font-size: 15px; line-height: 1.6;">Medaglia d'argento per <strong>Estra Energie</strong>. Questa tariffa si distingue per una <strong>struttura di costi molto competitiva</strong>, riducendo le spese fisse rispetto alla media e garantendo un servizio digitale efficiente.</p>
+
+ <!-- ESTRA DESKTOP CARD -->
+ <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #C0C0C0; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;">
+ <div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+ <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Estra Energie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 20px; font-weight: bold;">ESTRA FACILE FIX GAS</div>
+ </div>
+ <div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;">
+ <b>Struttura Costi Ottimizzata</b>
+ <div style="margin-top: 6px;">Contributo al consumo <strong>0,03 €/Smc</strong> e commercializzazione 84€/anno: per chi vuole <strong>tagliare le spese extra</strong> in bolletta mantenendo il prezzo della materia prima indicizzato al mercato.</div>
+ <div style="margin-top: 12px; background-color: #f2f2f2; color: #555; padding: 12px; border-radius: 6px; border: 1px solid #C0C0C0; line-height: 1.4;">✅ <b>Ideale per:</b> Utenti digitali attenti al risparmio che vogliono ridurre i costi fissi annuali.</div>
+ </div>
+ <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+ <div style="font-size: 13px; color: #555;">Stima mensile</div>
+ <div style="font-size: 30px; font-weight: bold; color: #7f7f7f;">€ 43,20</div>
+ <div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+ <div style="margin-top: 15px;">
+ <ppn-cta call-text="Attiva Ora" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con papernest</strong></div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ESTRA MOBILE CARD -->
+ <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #C0C0C0; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+ <div style="width: 45%;">
+ <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Estra Energie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">ESTRA FACILE FIX GAS</div>
+ </div>
+ <div style="width: 55%; text-align: right;">
+ <div style="font-size: 12px; color: #555;">Stima mensile</div>
+ <div style="font-size: 28px; font-weight: bold; color: #7f7f7f;">€ 43,20</div>
+ <div style="font-size: 11px; color: #666;">Solo Gas</div>
+ </div>
+ </div>
+ <div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;">
+ <b>Costi fissi ridotti</b>
+ <div style="margin-top: 6px;">Contributo al consumo 0,03 €/Smc e commercializzazione 84€/anno: indicizzata al mercato con spese accessorie ridotte.</div>
+ </div>
+ <div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
+ <ppn-cta call-text="Attiva Ora" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Attiva con papernest</div>
+ </div>
+ </div>
+
+ <h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; margin-top: 40px; display: flex; align-items: center;"> 1° Posto: Enel Energia - ENEL FIX STAR GAS</h3>
+ <p style="margin-bottom: 20px; font-size: 15px; line-height: 1.6;">In cima al podio c'è <strong>Enel Energia</strong> con l'offerta <strong>ENEL FIX STAR GAS - 12 mesi</strong>. Attualmente la soluzione più conveniente rilevata, grazie a un <strong>corrispettivo gas fisso per 12 mesi</strong> e alla commercializzazione tra le più basse del mercato, gestibile interamente online.</p>
+
+ <!-- ENEL DESKTOP CARD -->
+ <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #FFD700; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;">
+ <div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+ <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/04/bianco.png" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain; opacity: 0;" /></div>
+ <div style="font-size: 20px; font-weight: bold;">ENEL FIX STAR GAS</div>
+ </div>
+ <div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;">
+ <b>Massimo Risparmio - Prezzo Fisso 12 Mesi</b>
+ <div style="margin-top: 6px;">Componente gas a <strong>0,37 €/Smc fisso</strong> con commercializzazione a 144€/anno: la <strong>scelta più conveniente del mese</strong> per abbattere la bolletta gas con il prezzo più basso.</div>
+ <div style="margin-top: 12px; background-color: #fffbf2; color: #b39700; padding: 12px; border-radius: 6px; border: 1px solid #FFD700; line-height: 1.4;"> <b>Vantaggi:</b> Tariffa Web con prezzo fisso annuale e costi di commercializzazione tra i più bassi del mercato.</div>
+ </div>
+ <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+ <div style="font-size: 13px; color: #555;">Stima mensile</div>
+ <div style="font-size: 30px; font-weight: bold; color: #e6ac00;">€ 41,60</div>
+ <div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+ <div style="margin-top: 15px;">
+ <ppn-cta call-text="Attiva Ora" cta-color="primary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Servizio papernest - fornitore non partner</strong></div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ENEL MOBILE CARD -->
+ <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #FFD700; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+ <div style="width: 45%;">
+ <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/04/bianco.png" alt="Enel Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; opacity: 0;" /></div>
+ <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">ENEL FIX STAR GAS</div>
+ </div>
+ <div style="width: 55%; text-align: right;">
+ <div style="font-size: 12px; color: #555;">Stima mensile</div>
+ <div style="font-size: 28px; font-weight: bold; color: #e6ac00;">€ 41,60</div>
+ <div style="font-size: 11px; color: #666;">Solo Gas</div>
+ </div>
+ </div>
+ <div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;">
+ <b>Miglior Prezzo - Fisso 12 Mesi</b>
+ <div style="margin-top: 6px;">Componente gas 0,37 €/Smc fisso, commercializzazione 144€/anno: la tariffa più conveniente del momento.</div>
+ </div>
+ <div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
+ <ppn-cta call-text="Attiva Ora" cta-color="primary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Servizio papernest - fornitore non partner</div>
+ </div>
+ </div>
+
+ <details style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; margin: 30px auto; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); font-family: 'Inter', sans-serif; max-width: 1000px;">
+ <summary style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; outline: none; background-color: #fcfcfc;">
+ <span style="font-weight: bold; color: #1e1e1e; font-size: 15px; display: flex; align-items: center;">
+ <span style="background-color: #eef0ff; color: #5861e0; border-radius: 50%; width: 24px; height: 24px; display: flex; justify-content: center; align-items: center; margin-right: 12px; font-size: 12px;"> </span>
+ Metodologia di calcolo delle stime ($italy_mese_anno$)
+ </span>
+ <span style="color: #5861e0; font-size: 20px; font-weight: 300;">+</span>
+ </summary>
+ <div style="padding: 20px; border-top: 1px solid #e0e0e0; color: #555; font-size: 13px; line-height: 1.6;">
+ <p style="margin-bottom: 15px;">Le nostre classifiche sono elaborate sulla base dei <strong>dati ufficiali ARERA</strong> aggiornati a <strong>$italy_mese_anno$</strong>. Ecco il dettaglio dei parametri utilizzati per le stime:</p>
+ <ul style="margin-bottom: 15px; padding-left: 20px; color: #4a4a4a;">
+ <li style="margin-bottom: 10px;"><strong>Offerte a Prezzo Fisso:</strong> La stima è calcolata sommando il prezzo della materia prima gas (fisso) moltiplicato per il consumo tipo (80 Smc), aggiungendo la quota fissa di commercializzazione (PCV) mensile.</li>
+ <li><strong>Offerte a Prezzo Variabile:</strong> Il calcolo si basa sul valore <strong>Alpha (spread)</strong> sommato al PSV (Prezzo Punto di Scambio Virtuale) corrente, moltiplicato per il consumo tipo (80 Smc), più la quota fissa (Pfix) indicata nelle schede di confrontabilità.</li>
+ </ul>
+ <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f9f9f9; border-radius: 4px;">
+ <tbody>
+ <tr style="border-bottom: 1px solid #eee;">
+ <td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;">Profilo Consumo Tipo</td>
+ <td style="padding: 8px 10px;">80 Smc/mese (Domestico Residente)</td>
+ </tr>
+ <tr>
+ <td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;">Aggiornamento Dati</td>
+ <td style="padding: 8px 10px;">Settimanale (Ultimo: <span>$italy_mese_anno$</span>)</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </details>
+ <div style="max-width: 100%; overflow-x: auto; margin-top: 40px; margin-bottom: 20px;">
+ <div style="display: flex; flex-wrap: wrap; justify-content: center; overflow-x: auto;">
+ <a href="/luce-gas/compara/offerte-placet/offerte-placet-luce-piu-economiche/"><button style="min-height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px; cursor: pointer;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'"> Offerte convenienti luce placet</button></a>
+ <a href="/luce-gas/compara/offerte-placet/offerte-placet-gas-piu-economiche/"><button style="min-height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px; cursor: pointer;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'"> Offerte convenienti gas placet</button></a>
+ <a href="/luce-gas/compara/offerte-mercato-libero/offerte-mercato-libero-luce-piu-economiche/"><button style="min-height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px; cursor: pointer;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'"> Offerte convenienti luce</button></a>
+ </div>
+ </div>
+ $IT_NRJ_CTA_fullwidth_general_nrj0$
+ <div class="ppn-final-section" style="max-width: 1000px; margin: 80px auto 40px auto; font-family: 'Inter', sans-serif;">
+ <h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 40px; text-align: left;">Meglio Mercato Libero o PLACET? Ecco cosa cambia</h2>
+ <p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 30px;">Quando scegli una nuova tariffa gas, la distinzione fondamentale è tra le offerte del <strong>Mercato Libero</strong> (come quelle analizzate sopra) e le offerte <strong>PLACET</strong>. Le prime offrono <strong>massima concorrenza</strong> e prezzi spesso più aggressivi, mentre le seconde garantiscono condizioni standardizzate ma prezzi decisi autonomamente dal fornitore.</p>
+ <div style="display: inline-block; background: #5861e0; color: #ffffff; padding: 5px 18px; border-radius: 50px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(88, 97, 224, 0.2);">CONFRONTO DIRETTO</div>
+ <div style="margin-bottom: 40px; overflow: hidden; border: 1px solid #eef0ff; border-radius: 12px;">
+ <table class="ppn-comparison-table" style="width: 100%; border-collapse: collapse; background: #ffffff;">
+ <tbody>
+ <tr style="background: #fcfcfc; border-bottom: 1px solid #eef0ff;">
+ <td style="padding: 20px; font-weight: bold; color: #1e1e1e; width: 30%;"> Mercato Libero</td>
+ <td style="padding: 20px; color: #4a4a4a;">Offerte a prezzo libero caratterizzate da forte concorrenza. Spesso includono <strong>sconti digitali</strong>, prezzi bloccati vantaggiosi o spread molto bassi, oltre a servizi aggiuntivi (app, manutenzione, loyalty).</td>
+ </tr>
+ <tr style="background: #ffffff; border-bottom: 1px solid #eef0ff;">
+ <td style="padding: 20px; font-weight: bold; color: #1e1e1e; width: 30%;"> Offerte PLACET</td>
+ <td style="padding: 20px; color: #4a4a4a;">Prezzo Libero a Condizioni Equiparate di Tutela. Le condizioni contrattuali sono <strong>standard</strong> (decise da ARERA), ma il prezzo è deciso dal venditore. Generalmente sono meno convenienti delle migliori offerte del mercato libero.</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="ppn-expert-choice-section" style="max-width: 1000px; margin: 60px auto 40px auto; font-family: 'Inter', sans-serif;">
+ <h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 30px; text-align: left;">Non solo risparmio: le Offerte Gas adatte a te secondo i nostri esperti</h2>
+ <p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 40px;">Oltre alle tariffe PLACET appena analizzate, esistono opzioni del mercato libero che offrono <strong>vantaggi esclusivi</strong> e servizi premium. Il risultato è la nostra selezione delle <strong>3 migliori offerte gas</strong> "Scelta degli Esperti" del momento: <strong><a href="#acea-sprint">Acea Sprint Web</a></strong>, <strong><a href="#fixa-time">Eni Plenitude Fixa Time</a></strong> e <strong><a href="#vedo-chiaro">Engie VedoChiaro</a></strong>.</p>
+ <h3 id="acea-sprint" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px;"> 1° Posto: Acea Sprint Web</h3>
+ <p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"><strong>Acea Sprint Web</strong> si posiziona in cima alla classifica di <strong>$italy_mese_anno$</strong> secondo gli esperti Papernest. Un'offerta essenziale e conveniente, con <strong>prezzo variabile indicizzato</strong> e contributo fisso contenuto, perfetta per chi vuole ottimizzare la spesa.</p>
+ <!-- ACEA DESKTOP CARD -->
+ <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;">
+ <div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+ <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-acea-energia_rebrand_ot.jpg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 16px;">⭐ <b>4,3 / 5</b> (189 voti)</div>
+ <div style="font-size: 20px; font-weight: bold;">$IT_acea_GAS_01_Text$</div>
+ </div>
+ <div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;">
+ <b><a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/">Prezzo gas</a>:</b> $IT_acea_GAS_01_Prezzo$
+ <div style="margin-top: 6px;"> <b>Contributo fisso:</b> 8,00 €/mese (96 €/anno)</div>
+ <div style="margin-top: 6px;"> <b>Prezzo variabile indicizzato</b></div>
+ <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"> <b>Vantaggi:</b> Bolletta web inclusa, domiciliazione e "Acea con Te" attivabili gratuitamente</div>
+ </div>
+ <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+ <div style="font-size: 13px; color: #555;">Stima mensile</div>
+ <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">€ 33,44</div>
+ <div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+ <div style="margin-top: 15px;">
+ <ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Servizio papernest - fornitore non partner</strong></div>
+ </div>
+ </div>
+ </div>
+ <!-- ACEA MOBILE CARD -->
+ <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+ <div style="width: 45%;">
+ <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-acea-energia_rebrand_ot.jpg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 15px;">⭐ <b>4,3 / 5</b> (189 voti)</div>
+ <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">$IT_acea_GAS_01_Text$</div>
+ </div>
+ <div style="width: 55%; text-align: right;">
+ <div style="font-size: 12px; color: #555;">Stima mensile</div>
+ <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">€ 33,44</div>
+ <div style="font-size: 11px; color: #666;">Solo Gas</div>
+ </div>
+ </div>
+ <div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;">
+ <b>Prezzo gas:</b> $IT_acea_GAS_01_Prezzo$
+ <div style="margin-top: 6px;"> <b>Contributo fisso:</b> 8,00 €/mese (96 €/anno)</div>
+ <div style="margin-top: 6px;"> <b>Prezzo variabile indicizzato</b></div>
+ <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"> <b>Vantaggi:</b> Bolletta web inclusa, domiciliazione e "Acea con Te" attivabili gratuitamente</div>
+ </div>
+ <div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
+ <ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Servizio papernest - fornitore non partner</div>
+ </div>
+ </div>
+ <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.</em></span>
+ <h3 id="fixa-time" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px; margin-top: 60px;"> 2° Posto: Eni Plenitude Fixa Time</h3>
+ <p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"><strong>L'offerta di Eni Plenitude</strong> conquista il secondo gradino del podio grazie alla certezza del <strong>prezzo bloccato per 12 mesi</strong>. Una scelta sicura per chi cerca la tranquillità e lo sconto sulla domiciliazione.</p>
+ <!-- ENI PLENITUDE DESKTOP CARD -->
+ <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;">
+ <div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+ <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 16px;">⭐ <b>4,6 / 5</b> (412 voti)</div>
+ <div style="font-size: 20px; font-weight: bold;">$IT_eni_GAS_02_Text$</div>
+ </div>
+ <div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;">
+ <b>Prezzo gas:</b> $IT_eni_GAS_02_Prezzo$
+ <div style="margin-top: 6px;"> <b>Contributo fisso:</b> 12,00 €/mese (144 €/anno)</div>
+ <div style="margin-top: 6px;"> <b>Prezzo fisso 12 mesi</b></div>
+ <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"> <b>Vantaggi:</b> Sconto domiciliazione 5%, fino a 40€ online, prezzo fisso gas per 12 mesi</div>
+ </div>
+ <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+ <div style="font-size: 13px; color: #555;">Stima mensile</div>
+ <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">€ 35,65</div>
+ <div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+ <div style="margin-top: 15px;">
+ <ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Servizio papernest - fornitore non partner</strong></div>
+ </div>
+ </div>
+ </div>
+ <!-- ENI PLENITUDE MOBILE CARD -->
+ <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+ <div style="width: 45%;">
+ <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 15px;">⭐ <b>4,6 / 5</b> (412 voti)</div>
+ <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">$IT_eni_GAS_02_Text$</div>
+ </div>
+ <div style="width: 55%; text-align: right;">
+ <div style="font-size: 12px; color: #555;">Stima mensile</div>
+ <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">€ 35,65</div>
+ <div style="font-size: 11px; color: #666;">Solo Gas</div>
+ </div>
+ </div>
+ <div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;">
+ <b>Prezzo gas:</b> $IT_eni_GAS_02_Prezzo$
+ <div style="margin-top: 6px;"> <b>Contributo fisso:</b> 12,00 €/mese (144 €/anno)</div>
+ <div style="margin-top: 6px;"> <b>Prezzo fisso 12 mesi</b></div>
+ <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"> <b>Vantaggi:</b> Sconto domiciliazione 5%, fino a 40€ online, prezzo fisso gas per 12 mesi</div>
+ </div>
+ <div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
+ <ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Servizio papernest - fornitore non partner</div>
+ </div>
+ </div>
+ <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.</em></span>
+ <h3 id="vedo-chiaro" style="color: #1e1e1e; font-size: 22px; font-weight: bold; margin-bottom: 20px; margin-top: 60px;"> 3° Posto: Engie VedoChiaro</h3>
+ <p style="font-size: 15px; margin-bottom: 20px; line-height: 1.6;"><strong>Engie VedoChiaro</strong> chiude il podio con una proposta a <strong>prezzo variabile molto competitivo</strong>. Una soluzione agile, che permette di accedere alle condizioni del mercato all'ingrosso con la serietà di Engie.</p>
+ <!-- ENGIE DESKTOP CARD -->
+ <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 960px; margin: 20px auto; font-family: Arial, sans-serif; gap: 20px; line-height: 1.3;">
+ <div style="width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+ <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 16px;">⭐ <b>4,5 / 5</b> (328 voti)</div>
+ <div style="font-size: 20px; font-weight: bold;">$IT_engie_GAS_01_Text$</div>
+ </div>
+ <div style="width: 42%; font-size: 14px; line-height: 1.4; margin-top: 5px; margin-bottom: 5px;">
+ <b>Prezzo gas:</b> $IT_engie_GAS_01_Prezzo$
+ <div style="margin-top: 6px;"> <b>Contributo fisso:</b> 8,00 €/mese + 0,00795 €/Smc</div>
+ <div style="margin-top: 6px;"> <b>Prezzo variabile mensile</b></div>
+ <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"> <b>Vantaggi:</b> Prezzo all'ingrosso, nessun deposito cauzionale</div>
+ </div>
+ <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+ <div style="font-size: 13px; color: #555;">Stima mensile</div>
+ <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">€ 37,04</div>
+ <div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+ <div style="margin-top: 15px;">
+ <ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"> </ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con papernest</strong></div>
+ </div>
+ </div>
+ </div>
+ <!-- ENGIE MOBILE CARD -->
+ <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 20px 16px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.3; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+ <div style="width: 45%;">
+ <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+ <div style="font-size: 15px;">⭐ <b>4,5 / 5</b> (328 voti)</div>
+ <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">$IT_engie_GAS_01_Text$</div>
+ </div>
+ <div style="width: 55%; text-align: right;">
+ <div style="font-size: 12px; color: #555;">Stima mensile</div>
+ <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">€ 37,04</div>
+ <div style="font-size: 11px; color: #666;">Solo Gas</div>
+ </div>
+ </div>
+ <div style="font-size: 13px; margin-bottom: 15px; line-height: 1.4;">
+ <b>Prezzo gas:</b> $IT_engie_GAS_01_Prezzo$
+ <div style="margin-top: 6px;"> <b>Contributo fisso:</b> 8,00 €/mese + 0,00795 €/Smc</div>
+ <div style="margin-top: 6px;"> <b>Prezzo variabile mensile</b></div>
+ <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"> <b>Vantaggi:</b> Prezzo all'ingrosso, nessun deposito cauzionale</div>
+ </div>
+ <div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
+ <ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"> </ppn-cta>
+ <div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Attiva con papernest</div>
+ </div>
+ </div>
+ <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.</em></span>
+ 
+ <p style="font-size: 16px; margin-top: 40px; text-align: center;">Vuoi vedere tutte le altre opzioni disponibili sul mercato? Visita la nostra pagina dedicata al <a href="https://www.papernest.it/luce-gas/compara/offerte-gas/" style="color: #5a51ff; font-weight: bold; text-decoration: underline;">confronto completo delle offerte gas</a>.</p>
+ </div>
+ <!-- CTA OPEN/CLOSED: sostituisci solo questi 2 blocchi -->
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva l'offerta luce adatta a te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Attiva la tariffa luce e gas più conveniente per te in soli 5 minuti, chiama Papernest!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+<!-- FORM WCB: aggiungilo subito sotto le CTA SOLO se non esiste già nella pagina -->
+<ppn-form-wcb-popin id="wcb-popin" title-main="Un esperto di papernest ti richiamerà gratuitamente" subtitle="Attivare una fornitura energetica, cambiare fornitore o confrontare i prezzi non è mai stato così facile. Inserisci il tuo numero, al resto pensiamo noi!" text-info="Questo sito è protetto da reCAPTCHA e dalla Google Privacy and Usage Policy" text-button-submit="Fatti Richiamare" title-request-success="Salvato!" text-request-success="La tua richiamata è stata programmata, stai vicino al tuo telefono: verrai richiamato al più presto" title-request-error="Errore del server" text-request-error="La richiesta non è potuta essere stata salvata" text-link-back-to-popin="Ritorna al formulario" text-recap-need-type="La tua richiesta: " text-recap-first-name="Nome: " text-recap-last-name="Cognome: " text-recap-date="Data e ora della chiamata: " text-recap-phone="N° di telefono: ">
+ <ppn-input-radio text-side="La tua richiesta..." text-error="Scegli un'opzione" radio-inputs='[{"label":"Mi Trasferisco","inputId":"input-needType-Moving"},{"label":"Cambio offerte","inputId":"input-needType-Mi trasferiscor"}]'></ppn-input-radio>
+ <ppn-input-name text-side="Il tuo nome e cognome" text-error="Scrivi un nome corretto" placeholder-first-name="Nome" display-input-first-name="" placeholder-last-name="Cognome"></ppn-input-name>
+ <ppn-input-scheduler placeholder-no-selection="Scegli un'ora e una data" text-side="Quando vuoi essere richiamato ?" text-today="Oggi" text-tomorrow="Domani" text-now="Ora" text-error="Scegli un'ora e una data" title-date-slots="Scegli una data" title-hour-slots="Scegli un'ora" character-day-hour-separate="alle" character-hour-unit="h" days-ahead="5" slots-spacing="1" timeslots='{"0":{"start":0,"end":23.59,"mode":"app"},"1":{"start":8.3,"end":20,"mode":"call"},"2":{"start":8.3,"end":20,"mode":"call"},"3":{"start":8.3,"end":20,"mode":"call"},"4":{"start":8.3,"end":20,"mode":"call"},"5":{"start":8.3,"end":20,"mode":"call"},"6":{"start":9,"end":17.3,"mode":"call"}}'></ppn-input-scheduler>
+ <ppn-input-phone text-side="Il tuo numero di telefono" text-error="Formato incorretto"></ppn-input-phone>
+ <p>Inviando i dati si accetta l'<a href="https://www.papernest.it/confidenzialita/" target="_blank" rel="noopener">informativa sulla privacy</a></p>
+</ppn-form-wcb-popin>
+ <h3>Articoli che potrebbero interessarti</h3>
+ <div id="news-container" style="display: flex; gap: 20px; justify-content: space-between; align-items: stretch;">
+ <div id="news-item-1" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; background-color: #fff;">
+ <div style="padding: 16px;">
+ <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #6054fc;">Le Migliori Offerte Luce</h4>
+ <p style="font-size: 14px; color: #555; margin-bottom: 12px;">Confronta le tariffe più convenienti del momento e trova la soluzione ideale per risparmiare sulla bolletta elettrica.</p>
+ <a href="https://www.papernest.it/luce-gas/compara/offerte-luce/" style="color: #6054fc; font-size: 17px; text-decoration: none; margin: 0;"><strong>Scopri le offerte</strong></a>
+ </div>
+ </div>
+ <div id="news-item-2" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; justify-content: space-between; background-color: #fff;">
+ <div style="padding: 16px;">
+ <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #6054fc;">Le Migliori Offerte Gas</h4>
+ <p style="font-size: 14px; color: #555; margin-bottom: 12px;">Scopri le proposte più vantaggiose per il gas metano e inizia subito a tagliare i costi del riscaldamento di casa.</p>
+ <a href="https://www.papernest.it/luce-gas/compara/offerte-gas/" style="color: #6054fc; font-size: 14px; text-decoration: none;"><strong>Scopri le offerte</strong></a>
+ </div>
+ </div>
+ <div id="news-item-3" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; justify-content: space-between; background-color: #fff;">
+ <div style="padding: 16px;">
+ <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #6054fc;">Guida al Mercato Libero</h4>
+ <p style="font-size: 14px; color: #555; margin-bottom: 12px;">Tutto quello che devi sapere sul mercato libero dell'energia: come funziona, i vantaggi e come scegliere il fornitore giusto.</p>
+ <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/" style="color: #6054fc; font-size: 14px; text-decoration: none;"><strong>Leggi la guida</strong></a>
+ </div>
+ </div>
+ </div>
+ <style>
+ #news-container { display: flex; gap: 20px; justify-content: space-between; margin-bottom: 30px; }
+ #news-container > div { width: 30%; }
+ h4 { color: #6054FC; }
+ @media (max-width: 768px) {
+ #news-container { flex-direction: column !important; gap: 20px !important; padding: 0 5px !important; }
+ #news-container > div { width: 100% !important; max-width: 100% !important; margin: 0 auto !important; }
+ #news-container h4 { font-size: 18px !important; }
+ #news-container p { font-size: 14px !important; line-height: 1.5 !important; }
+ }
+ </style>
+</div>

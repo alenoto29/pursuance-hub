@@ -1,0 +1,760 @@
+Gas placet
+
+Codice intro:
+<div class="ppn-intro-wrapper" style="font-family: 'Inter', sans-serif; color: #4a4a4a; width: 100%; overflow: visible;">
+<style>
+ /* =========================================
+ 1. CSS MOBILE
+ ========================================= */
+ @media (max-width: 768px) {
+ div.ppn-compare-container {
+ display: flex !important;
+ flex-direction: row !important;
+ flex-wrap: nowrap !important;
+ justify-content: space-between !important;
+ align-items: flex-start !important;
+ gap: 4px !important;
+ margin-bottom: 25px !important;
+ padding: 0 2px !important;
+ width: 100% !important;
+ box-sizing: border-box !important;
+ }
+ div.ppn-compare-col {
+ flex: 0 0 49% !important;
+ width: 49% !important;
+ max-width: 49% !important;
+ min-width: 0px !important;
+ margin: 0 !important;
+ padding: 0 !important;
+ position: relative;
+ display: flex !important;
+ flex-direction: column !important;
+ align-items: center !important;
+ }
+ div.ppn-compare-col h3 {
+ font-size: 13px !important;
+ margin-bottom: 15px !important;
+ white-space: nowrap !important;
+ line-height: 1.2 !important;
+ text-align: center !important;
+ width: 100% !important;
+ }
+ div.ppn-compare-col .ppn-gold {
+ margin-top: 0px !important;
+ width: 100% !important;
+ display: flex !important;
+ flex-direction: column !important;
+ align-items: center !important;
+ position: relative !important;
+ }
+ div.ppn-compare-col .ppn-medal-wrap span { display: none !important; }
+ div.ppn-compare-col .ppn-medal-wrap {
+ margin-bottom: -35px !important;
+ z-index: 20 !important;
+ position: relative;
+ width: 100% !important;
+ display: flex !important;
+ justify-content: center !important;
+ height: auto !important;
+ }
+ div.ppn-compare-col .ppn-hexagon { width: 80px !important; height: 70px !important; }
+ div.ppn-compare-col .ppn-hexagon-inner img { width: 55px !important; height: 32px !important; object-fit: contain !important; }
+ div.ppn-compare-col .ppn-gold > div:last-child {
+ width: 100% !important;
+ margin-left: 0 !important;
+ left: auto !important;
+ transform: none !important;
+ padding: 40px 2px 15px !important;
+ min-height: 180px !important;
+ position: relative;
+ z-index: 10 !important;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+ border-radius: 8px !important;
+ background-color: #fffbf2 !important;
+ box-sizing: border-box !important;
+ overflow: visible !important;
+ }
+ div.ppn-compare-col .ppn-offer-name {
+ font-size: 9px !important;
+ min-height: 35px !important;
+ line-height: 1.2 !important;
+ padding: 0 1px !important;
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ text-align: center !important;
+ margin-bottom: 0 !important;
+ }
+ div.ppn-compare-col .ppn-price-val {
+ font-size: 20px !important;
+ font-weight: 800 !important;
+ line-height: 1.2 !important;
+ margin-top: 5px !important;
+ margin-bottom: 0px !important;
+ }
+ div.ppn-compare-col a.ppn-cta-btn {
+ background-color: #5a52ff !important;
+ color: #ffffff !important;
+ text-decoration: none !important;
+ font-weight: 700 !important;
+ border-radius: 6px !important;
+ box-shadow: 0 4px 6px rgba(90, 82, 255, 0.25) !important;
+ font-size: 10px !important;
+ padding: 8px 12px !important;
+ margin-top: 10px !important;
+ display: inline-block !important;
+ width: auto !important;
+ max-width: 95% !important;
+ white-space: nowrap !important;
+ letter-spacing: 0.5px !important;
+ line-height: 1 !important;
+ border: none !important;
+ visibility: visible !important;
+ opacity: 1 !important;
+ position: relative !important;
+ z-index: 30 !important;
+ }
+ .ppn-disclaimer-wrapper {
+ text-align: left !important;
+ padding-left: 5px !important;
+ font-size: 10px !important;
+ }
+ }
+
+ /* =========================================
+ 2. CSS DESKTOP
+ ========================================= */
+ @media (min-width: 769px) {
+ div.ppn-compare-container {
+ display: flex !important;
+ justify-content: center !important;
+ gap: 60px !important;
+ margin-bottom: 40px !important;
+ }
+ div.ppn-compare-col {
+ min-width: 280px !important;
+ max-width: 320px !important;
+ position: relative;
+ display: flex !important;
+ flex-direction: column !important;
+ align-items: center !important;
+ }
+ div.ppn-compare-col .ppn-gold {
+ display: flex !important;
+ flex-direction: column !important;
+ align-items: center !important;
+ width: 100% !important;
+ }
+ div.ppn-compare-col .ppn-medal-wrap,
+ div.ppn-compare-col .ppn-hexagon {
+ width: 140px !important;
+ height: 125px !important;
+ }
+ div.ppn-compare-col .ppn-medal-wrap {
+ margin-bottom: -40px !important;
+ z-index: 20 !important;
+ margin-left: auto !important;
+ margin-right: auto !important;
+ }
+ div.ppn-compare-col .ppn-medal-wrap span {
+ display: none !important;
+ }
+ div.ppn-compare-col .ppn-hexagon-inner img {
+ width: 95px !important;
+ height: 55px !important;
+ }
+ div.ppn-compare-col .ppn-gold > div:last-child {
+ padding: 55px 20px 25px !important;
+ min-height: 220px !important;
+ width: 100% !important;
+ border-radius: 12px !important;
+ box-shadow: 0 5px 20px rgba(0,0,0,0.08) !important;
+ background-color: #fffbf2 !important;
+ display: flex !important;
+ flex-direction: column !important;
+ align-items: center !important;
+ overflow: visible !important;
+ }
+ div.ppn-compare-col h3 { font-size: 20px !important; margin-bottom: 10px !important; }
+ div.ppn-compare-col .ppn-offer-name {
+ font-size: 13px !important;
+ font-weight: bold;
+ margin-bottom: 10px !important;
+ text-align: center !important;
+ }
+ div.ppn-compare-col .ppn-price-val {
+ font-size: 32px !important;
+ font-weight: 800 !important;
+ margin-top: 10px !important;
+ text-align: center !important;
+ width: 100% !important;
+ }
+ div.ppn-compare-col .ppn-price-val + div {
+ text-align: center !important;
+ width: 100% !important;
+ }
+ div.ppn-compare-col a.ppn-cta-btn {
+ background-color: #5a52ff !important;
+ color: #ffffff !important;
+ font-size: 11px !important;
+ font-weight: 700 !important;
+ padding: 10px 20px !important;
+ border-radius: 8px !important;
+ text-decoration: none !important;
+ text-transform: uppercase !important;
+ letter-spacing: 0.5px !important;
+ box-shadow: 0 4px 10px rgba(90, 82, 255, 0.3) !important;
+ display: inline-block !important;
+ margin-top: 15px !important;
+ transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+ border: none !important;
+ white-space: nowrap !important;
+ visibility: visible !important;
+ opacity: 1 !important;
+ position: relative !important;
+ z-index: 30 !important;
+ }
+ div.ppn-compare-col a.ppn-cta-btn:hover {
+ transform: translateY(-2px) !important;
+ box-shadow: 0 6px 15px rgba(90, 82, 255, 0.4) !important;
+ }
+ .ppn-disclaimer-wrapper {
+ text-align: right !important;
+ padding-right: 10px !important;
+ font-size: 11px !important;
+ max-width: 380px !important;
+ margin-left: auto !important;
+ }
+ }
+
+ /* =========================================
+ 3. STILI GLOBALI BOTTONE (FALLBACK)
+ ========================================= */
+ a.ppn-cta-btn {
+ background-color: #5a52ff !important;
+ color: #ffffff !important;
+ padding: 8px 15px !important;
+ border-radius: 6px !important;
+ text-decoration: none !important;
+ font-weight: bold !important;
+ font-size: 10px !important;
+ text-transform: uppercase !important;
+ display: inline-block !important;
+ box-shadow: 0 4px 6px rgba(90, 82, 255, 0.3) !important;
+ border: none !important;
+ line-height: 1.2 !important;
+ white-space: nowrap !important;
+ visibility: visible !important;
+ opacity: 1 !important;
+ position: relative !important;
+ z-index: 30 !important;
+ }
+
+ /* =========================================
+ 4. STILI DISCLAIMER
+ ========================================= */
+ .ppn-disclaimer-wrapper {
+ position: relative;
+ display: block;
+ font-style: italic;
+ color: #666;
+ line-height: 1.4;
+ margin: 10px 0;
+ border-left: 1px solid #e0e0e0;
+ border-right: 1px solid #e0e0e0;
+ padding-left: 8px;
+ padding-right: 8px;
+ padding-top: 5px;
+ padding-bottom: 5px;
+ }
+</style>
+
+<p style="margin-bottom: 15px; line-height: 1.6;">Abbiamo analizzato il mercato per individuare le <strong>offerte gas placet più economiche</strong> di <strong>$italy_mese_anno$</strong>: ecco il confronto aggiornato tra le migliori tariffe a <strong>prezzo fisso</strong> e <strong>variabile</strong> per aiutarti a scegliere la soluzione ideale per risparmiare in bolletta.</p>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 10px 0;">
+ <div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px;">
+ <span style="height: 8px; width: 8px; background-color: #5a52ff; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+ <span style="font-size: 11px; font-weight: 600; color: #5a52ff;">
+ Aggiornato con dati GME e ARERA a: $IT_today_date$
+ </span>
+ </div>
+ <div class="ppn-disclaimer-wrapper" style="margin: 0;">Papernest è un intermediario indipendente remunerato dai partner. Il servizio telefonico è riservato alle sole offerte partner.</div>
+</div>
+
+<div style="max-width: 100%; overflow-x: hidden; padding-bottom: 20px; padding-top: 10px;">
+<div class="ppn-compare-container" style="display: flex; flex-wrap: nowrap; justify-content: center; gap: 20px; margin-bottom: 20px;">
+ <!-- COLONNA PREZZO FISSO -->
+ <div class="ppn-compare-col" style="display: flex; flex-direction: column; align-items: center;">
+ <h3 style="color: #1e1e1e; font-size: 18px; font-weight: bold; margin: 0; text-align: center; line-height: 1.2;">Prezzo Fisso</h3>
+ <div class="ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative; width: 100%; z-index: 10; margin-top: 20px; overflow: visible;">
+ <div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 20; margin-bottom: -35px; overflow: visible;">
+ <div class="ppn-hexagon" style="width: 130px; height: 115px; background: #FFD700; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5;">
+ <div class="ppn-hexagon-inner" style="width: 94%; height: 94%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+ <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/dati-strutturati-gan-energia.png" alt="GAN Energia" style="width: 90%; height: auto; object-fit: contain;" />
+ </div>
+ </div>
+ </div>
+ <div style="width: 100%; background-color: #fffbf2; border-radius: 12px; padding: 45px 10px 20px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #FFD700; position: relative; z-index: 10;">
+ <div class="ppn-offer-name" style="font-size: 12px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;">Placet Fissa Gas Domestico</div>
+ <div>
+ <div class="ppn-price-val" style="font-size: 26px; font-weight: 800; color: #1e1e1e;">57,00 €</div>
+ <div style="font-size: 10px; color: #888; margin-bottom: 15px;">stima mensile</div>
+ <div style="display: flex; justify-content: center; padding-bottom: 5px;">
+ <a href="#prezzo-fisso" class="ppn-cta-btn" style="background-color: #5a52ff; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(90, 82, 255, 0.3); display: inline-block; white-space: nowrap;">Scopri la Classifica</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- COLONNA PREZZO VARIABILE -->
+ <div class="ppn-compare-col" style="display: flex; flex-direction: column; align-items: center;">
+ <h3 style="color: #1e1e1e; font-size: 18px; font-weight: bold; margin: 0; text-align: center; line-height: 1.2;">Prezzo Variabile</h3>
+ <div class="ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative; width: 100%; z-index: 10; margin-top: 20px; overflow: visible;">
+ <div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 20; margin-bottom: -35px; overflow: visible;">
+ <div class="ppn-hexagon" style="width: 130px; height: 115px; background: #FFD700; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5;">
+ <div class="ppn-hexagon-inner" style="width: 94%; height: 94%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+ <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/logo_italpower.png" alt="Italpower" style="width: 90%; height: auto; object-fit: contain;" />
+ </div>
+ </div>
+ </div>
+ <div style="width: 100%; background-color: #fffbf2; border-radius: 12px; padding: 45px 10px 20px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #FFD700; position: relative; z-index: 10;">
+ <div class="ppn-offer-name" style="font-size: 12px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;">PLACET PER LA TUA CASA</div>
+ <div>
+ <div class="ppn-price-val" style="font-size: 26px; font-weight: 800; color: #1e1e1e;">43,14 €</div>
+ <div style="font-size: 10px; color: #888; margin-bottom: 15px;">stima mensile</div>
+ <div style="display: flex; justify-content: center; padding-bottom: 5px;">
+ <a href="#prezzo-variabile" class="ppn-cta-btn" style="background-color: #5a52ff; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(90, 82, 255, 0.3); display: inline-block; white-space: nowrap;">Scopri la Classifica</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+</div>
+</div>
+</div>
+
+Codice testo:
+<div class="ppn-full-page-article" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter', sans-serif; color: #4a4a4a; overflow: visible;"><style>
+ .ppn-full-page-article, .ppn-full-page-article * { box-sizing: border-box; }</p>
+<p> .ppn-full-page-article a.ppn-cta-btn,<br /> .ppn-full-page-article .ppn-cta-btn {<br /> display: inline-block !important;<br /> visibility: visible !important;<br /> opacity: 1 !important;<br /> position: relative !important;<br /> z-index: 40 !important;<br /> background: #5a52ff !important;<br /> color: #fff !important;<br /> text-decoration: none !important;<br /> border: 0 !important;<br /> border-radius: 8px !important;<br /> padding: 10px 18px !important;<br /> font-weight: 700 !important;<br /> font-size: 10px !important;<br /> text-transform: uppercase !important;<br /> letter-spacing: .5px !important;<br /> white-space: nowrap !important;<br /> box-shadow: 0 4px 10px rgba(90,82,255,.3) !important;<br /> }</p>
+<p> .ppn-full-page-article .ppn-podium-container,<br /> .ppn-full-page-article .ppn-col,<br /> .ppn-full-page-article .ppn-col > div:last-child {<br /> overflow: visible !important;<br /> }</p>
+<p> @media (max-width: 768px) {<br /> .ppn-full-page-article .ppn-podium-container {<br /> display: flex !important;<br /> flex-wrap: wrap !important;<br /> justify-content: center !important;<br /> align-items: flex-start !important;<br /> gap: 10px !important;<br /> padding-top: 12px !important;<br /> padding-bottom: 24px !important;<br /> }</p>
+<p> .ppn-full-page-article .ppn-podium-container .ppn-col.ppn-gold {<br /> order: 1 !important;<br /> flex: 0 0 92% !important;<br /> max-width: 280px !important;<br /> min-width: unset !important;<br /> margin: 0 0 14px 0 !important;<br /> z-index: 10 !important;<br /> }</p>
+<p> .ppn-full-page-article .ppn-podium-container .ppn-col.ppn-silver {<br /> order: 2 !important;<br /> flex: 0 0 calc(50% - 5px) !important;<br /> max-width: calc(50% - 5px) !important;<br /> min-width: unset !important;<br /> margin-top: 0 !important;<br /> }</p>
+<p> .ppn-full-page-article .ppn-podium-container .ppn-col.ppn-bronze {<br /> order: 3 !important;<br /> flex: 0 0 calc(50% - 5px) !important;<br /> max-width: calc(50% - 5px) !important;<br /> min-width: unset !important;<br /> margin-top: 0 !important;<br /> }</p>
+<p> .ppn-full-page-article .ppn-podium-container .ppn-medal-wrap span { display: none !important; }<br /> .ppn-full-page-article .ppn-podium-container .ppn-medal-wrap,<br /> .ppn-full-page-article .ppn-podium-container .ppn-hexagon {<br /> width: 90px !important;<br /> height: 80px !important;<br /> }</p>
+<p> .ppn-full-page-article .ppn-podium-container .ppn-medal-wrap { margin-bottom: -34px !important; }<br /> .ppn-full-page-article .ppn-podium-container .ppn-hexagon-inner img { width: 52px !important; height: 30px !important; object-fit: contain !important; }<br /> .ppn-full-page-article .ppn-podium-container .ppn-col > div:last-child { padding: 36px 8px 14px !important; min-height: 136px !important; }</p>
+<p> .ppn-full-page-article .desktop-card { display: none !important; }<br /> .ppn-full-page-article .mobile-card { display: flex !important; max-width: 100% !important; }</p>
+<p> .ppn-full-page-article h2 { font-size: 24px !important; line-height: 1.25 !important; }<br /> .ppn-full-page-article h3 { font-size: 20px !important; line-height: 1.3 !important; }</p>
+<p> .ppn-quick-links { gap: 10px; }<br /> .ppn-quick-link {<br /> width: 100%;<br /> font-size: 14px;<br /> line-height: 1.35;<br /> }<br /> }</p>
+<p> @media (min-width: 769px) {<br /> .ppn-full-page-article .desktop-card { display: flex !important; }<br /> .ppn-full-page-article .mobile-card { display: none !important; }<br /> }</p>
+<p> .ppn-full-page-article details > summary {<br /> list-style: none;<br /> display: flex !important;<br /> justify-content: space-between !important;<br /> align-items: center !important;<br /> gap: 12px !important;<br /> }<br /> .ppn-full-page-article details > summary::-webkit-details-marker { display: none; }</p>
+<p> .ppn-acc-title {<br /> display: inline-flex !important;<br /> align-items: center !important;<br /> gap: 12px !important;<br /> font-weight: 700 !important;<br /> color: #1e1e1e !important;<br /> font-size: 15px !important;<br /> line-height: 1.35 !important;<br /> }</p>
+<p> .ppn-acc-emoji {<br /> width: 24px;<br /> height: 24px;<br /> border-radius: 50%;<br /> display: inline-flex;<br /> justify-content: center;<br /> align-items: center;<br /> background: #eef0ff;<br /> color: #5861e0;<br /> font-size: 12px;<br /> flex: 0 0 24px;<br /> }</p>
+<p> .ppn-acc-plus {<br /> color: #5861e0;<br /> font-size: 20px;<br /> font-weight: 300;<br /> line-height: 1;<br /> flex: 0 0 auto;<br /> }</p>
+<p> .ppn-quick-links {<br /> display: flex;<br /> flex-wrap: wrap;<br /> justify-content: center;<br /> gap: 12px;<br /> width: 100%;<br /> margin: 0;<br /> padding: 0;<br /> }</p>
+<p> .ppn-quick-link {<br /> display: inline-flex;<br /> align-items: center;<br /> justify-content: center;<br /> min-height: 42px;<br /> padding: 8px 12px;<br /> border: 1px solid #6c75f4;<br /> border-radius: 8px;<br /> background: #fff;<br /> color: #6c75f4;<br /> text-decoration: none;<br /> font-size: 15px;<br /> text-align: center;<br /> transition: background-color .2s ease;<br /> }<br /> .ppn-quick-link:hover { background: #DFF7FF; }</p>
+<p> #news-container {<br /> display: flex;<br /> gap: 20px;<br /> justify-content: space-between;<br /> margin-bottom: 30px;<br /> }</p>
+<p> #news-container > div { width: 30%; }<br /> h4 { color: #6054FC; }</p>
+<p> @media (max-width: 768px) {<br /> #news-container {<br /> display: flex !important;<br /> flex-direction: column !important;<br /> gap: 14px !important;<br /> padding: 0 4px !important;<br /> }<br /> #news-container > div {<br /> width: 100% !important;<br /> max-width: 100% !important;<br /> box-sizing: border-box !important;<br /> margin: 0 auto !important;<br /> }<br /> #news-container h4 {<br /> font-size: 17px !important;<br /> line-height: 1.3 !important;<br /> }<br /> #news-container p {<br /> font-size: 14px !important;<br /> line-height: 1.5 !important;<br /> }<br /> }<br /></style>
+<h2 id="prezzo-fisso" style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 20px;">Offerte Gas PLACET Più Economiche a Prezzo Fisso</h2>
+<div class="ppn-podium-container" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 20px 5px 30px; padding-top: 70px; width: 100%; position: relative; overflow: visible;">
+<div class="ppn-col ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 10; margin-top: 0px; overflow: visible;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"><span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A2B300 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"></span>
+<div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #FFD700;">
+<div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/dati-strutturati-gan-energia.png" style="width: 90%; height: auto; object-fit: contain;" /></div>
+</div>
+</div>
+<div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #FFD700;">
+<div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;">Placet Fissa Gas Domestico</div>
+<div>
+<div style="font-size: 26px; font-weight: 800; color: #1e1e1e;">57,00 €</div>
+<div style="font-size: 10px; color: #888; margin-bottom: 15px;">stima mensile</div>
+</div>
+</div>
+</div>
+<div class="ppn-col ppn-silver" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 5; margin-top: 45px; overflow: visible;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"><span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"></span>
+<div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #C0C0C0;">
+<div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/05/gelsia-energia.png" style="width: 90%; height: auto; object-fit: contain;" /></div>
+</div>
+</div>
+<div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #C0C0C0;">
+<div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;">Gelsia Placet Fissa Gas Condomini</div>
+<div>
+<div style="font-size: 26px; font-weight: 800; color: #1e1e1e;">57,61 €</div>
+<div style="font-size: 10px; color: #888; margin-bottom: 15px;">stima mensile</div>
+</div>
+</div>
+</div>
+<div class="ppn-col ppn-bronze" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 5; margin-top: 90px; overflow: visible;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"><span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"></span>
+<div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #CD7F32;">
+<div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-acea-energia_rebrand_ot.jpg" style="width: 90%; height: auto; object-fit: contain;" /></div>
+</div>
+</div>
+<div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 25px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #CD7F32;">
+<div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;">Acea Energia PLACET Fissa Gas Casa</div>
+<div>
+<div style="font-size: 26px; font-weight: 800; color: #1e1e1e;">59,20 €</div>
+<div style="font-size: 10px; color: #888; margin-bottom: 15px;">stima mensile</div>
+</div>
+</div>
+</div>
+</div>
+&nbsp;
+
+<details style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; margin: 30px auto; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); font-family: 'Inter', sans-serif; max-width: 1000px;"><summary style="padding: 20px; cursor: pointer; background-color: #fcfcfc;"><span class="ppn-acc-title">
+<span class="ppn-acc-emoji">🔍</span>
+<span>Metodologia di calcolo delle stime ($italy_mese_anno$)</span>
+</span>
+<span class="ppn-acc-plus">+</span></summary>
+<div style="padding: 20px; border-top: 1px solid #e0e0e0; color: #555; font-size: 13px; line-height: 1.6;">
+<p style="margin-bottom: 15px;">Le classifiche sono elaborate sulla base dei dati ufficiali ARERA aggiornati al <strong>$italy_mese_anno$</strong>. Dettaglio parametri utilizzati:</p>
+
+<ul style="margin-bottom: 15px; padding-left: 20px; color: #4a4a4a;">
+  <li style="margin-bottom: 10px;"><strong>Offerte a Prezzo Fisso:</strong> Stima calcolata sommando il prezzo della materia prima gas fisso moltiplicato per il consumo tipo (80 Smc), più la quota fissa di commercializzazione (PCV) mensile.</li>
+  <li><strong>Offerte a Prezzo Variabile:</strong> Calcolo basato sul valore <strong>Alpha</strong> (spread) sommato al PSV (Prezzo Punto di Scambio Virtuale) corrente, moltiplicato per il consumo tipo (80 Smc), più la quota fissa (Pfix) indicata nelle schede.</li>
+</ul>
+<table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f9f9f9; border-radius: 4px;">
+<tbody>
+<tr style="border-bottom: 1px solid #eee;">
+<td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;">Profilo Consumo Tipo</td>
+<td style="padding: 8px 10px;">80 Smc/mese (Domestico Residente)</td>
+</tr>
+<tr>
+<td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;">Aggiornamento Dati</td>
+<td style="padding: 8px 10px;">Settimanale (Ultimo: <span>$italy_mese_anno$</span>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<div style="margin-top: 40px;">
+<h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"><span>🥉</span> Acea Energia</h3>
+<p style="margin-bottom: 30px; font-size: 15px; line-height: 1.6;">Soluzione a prezzo bloccato offerta da uno dei principali operatori nazionali. Garantisce stabilità nel costo della materia prima gas per 12 mesi, proteggendo il cliente da eventuali rialzi improvvisi del mercato.</p>
+
+<h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"><span>🥈</span> Gelsia</h3>
+<p style="margin-bottom: 30px; font-size: 15px; line-height: 1.6;">Offerta PLACET dedicata che combina un prezzo fisso competitivo per la componente gas con una struttura di costi chiara e trasparente, ideale per chi cerca sicurezza nella pianificazione delle spese domestiche.</p>
+
+<h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"><span>🥇</span> GAN Energia</h3>
+<p style="margin-bottom: 40px; font-size: 15px; line-height: 1.6;">L'offerta a prezzo fisso più conveniente nella comparazione attuale per il profilo di consumo gas standard. Blocca il prezzo del Smc garantendo un risparmio stimato significativo rispetto alla media di mercato.</p>
+
+</div>
+<div style="max-width: 100%; margin-top: 40px; margin-bottom: 20px;">
+<div class="ppn-quick-links"><a class="ppn-quick-link" href="/luce-gas/compara/offerte-placet/offerte-placet-luce-piu-economiche/">💡 Offerte convenienti luce placet</a>
+<a class="ppn-quick-link" href="/luce-gas/compara/offerte-placet/offerte-placet-gas-piu-economiche/">🔥 Offerte convenienti gas placet</a>
+<a class="ppn-quick-link" href="/luce-gas/compara/offerte-mercato-libero/offerte-mercato-libero-gas-piu-economiche/">🔥 Offerte convenienti gas</a></div>
+</div>
+<div style="max-width: 1000px; margin: 20px auto 60px auto; padding: 30px; background-color: #f9f9ff; border: 1px solid #e0e0e0; border-left: 5px solid #5a52ff; border-radius: 8px; font-family: 'Inter', sans-serif;">
+<h3 style="margin: 0 0 15px 0; font-size: 18px; color: #1e1e1e; line-height: 1.4; font-weight: bold;">Offerte valide fino al 31 $italy_mese_anno$⏰</h3>
+<p style="margin: 0 0 20px 0; font-size: 14px; color: #555; line-height: 1.6;">Le condizioni economiche indicate nelle schede PLACET sono garantite esclusivamente per le sottoscrizioni completate entro la fine del mese corrente.</p>
+
+<div style="margin-top: 10px;"><ppn-cta call-text="Attiva l'offerta online"></ppn-cta></div>
+<div style="margin-top: 15px; font-size: 11px; color: #a0a0a0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;"></div>
+</div>
+<h2 id="prezzo-variabile" style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 40px; margin-top: 40px; text-align: left;">Offerte Gas PLACET Più Convenienti a Prezzo Variabile</h2>
+<div class="ppn-podium-container" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 20px 5px 30px; padding-top: 70px; width: 100%; position: relative; overflow: visible;">
+<div class="ppn-col ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 10; margin-top: 0px; overflow: visible;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"><span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A2B300 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"></span>
+<div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #FFD700;">
+<div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/logo_italpower.png" style="width: 90%; height: auto; object-fit: contain;" /></div>
+</div>
+</div>
+<div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #FFD700;">
+<div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;">PLACET PER LA TUA CASA</div>
+<div>
+<div style="font-size: 26px; font-weight: 800; color: #1e1e1e;">43,14 €</div>
+<div style="font-size: 10px; color: #888; margin-bottom: 15px;">stima mensile</div>
+</div>
+</div>
+</div>
+<div class="ppn-col ppn-silver" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 5; margin-top: 45px; overflow: visible;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"><span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"></span>
+<div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #C0C0C0;">
+<div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/ecogreen-1.png" style="width: 90%; height: auto; object-fit: contain;" /></div>
+</div>
+</div>
+<div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 15px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #C0C0C0;">
+<div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;">Placet Condominio</div>
+<div>
+<div style="font-size: 26px; font-weight: 800; color: #1e1e1e;">44,14 €</div>
+<div style="font-size: 10px; color: #888; margin-bottom: 15px;">stima mensile</div>
+</div>
+</div>
+</div>
+<div class="ppn-col ppn-bronze" style="display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 175px; max-width: 250px; z-index: 5; margin-top: 90px; overflow: visible;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; z-index: 5; margin-bottom: -35px; overflow: visible;"><span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A2B300 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(-28deg);"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 14px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #A3C1DA 0 33.33%, #8A2BE2 33.33% 66.66%, #A3C1DA 66.66% 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.10); z-index: 2; pointer-events: none; transform-origin: 50% 100%; transform: translateX(-50%) translateY(-100%) rotate(28deg);"></span>
+<div class="ppn-hexagon" style="width: 130px; height: 115px; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 5; background: #CD7F32;">
+<div class="ppn-hexagon-inner" style="width: 86%; height: 86%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/logo-5g.png" style="width: 90%; height: auto; object-fit: contain;" /></div>
+</div>
+</div>
+<div style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 0 0; padding: 45px 10px 25px; text-align: center; border: 1px solid #F2EBDD; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #CD7F32;">
+<div style="font-size: 10px; font-weight: bold; color: #555; text-transform: uppercase; min-height: 35px; display: flex; align-items: center; justify-content: center;">Placet Per La Tua Casa</div>
+<div>
+<div style="font-size: 26px; font-weight: 800; color: #1e1e1e;">44,81 €</div>
+<div style="font-size: 10px; color: #888; margin-bottom: 15px;">stima mensile</div>
+</div>
+</div>
+</div>
+</div>
+<details style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; margin: 30px auto; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); font-family: 'Inter', sans-serif; max-width: 1000px;"><summary style="padding: 20px; cursor: pointer; background-color: #fcfcfc;"><span class="ppn-acc-title">
+<span class="ppn-acc-emoji">🔍</span>
+<span>Metodologia di calcolo delle stime ($italy_mese_anno$)</span>
+</span>
+<span class="ppn-acc-plus">+</span></summary>
+<div style="padding: 20px; border-top: 1px solid #e0e0e0; color: #555; font-size: 13px; line-height: 1.6;">
+<p style="margin-bottom: 15px;">Le classifiche sono elaborate sulla base dei dati ufficiali ARERA aggiornati al <strong>$italy_mese_anno$</strong>. Dettaglio parametri utilizzati:</p>
+
+<ul style="margin-bottom: 15px; padding-left: 20px; color: #4a4a4a;">
+  <li style="margin-bottom: 10px;"><strong>Offerte a Prezzo Fisso:</strong> Stima calcolata sommando il prezzo della materia prima gas fisso moltiplicato per il consumo tipo (80 Smc), più la quota fissa di commercializzazione (PCV) mensile.</li>
+  <li><strong>Offerte a Prezzo Variabile:</strong> Calcolo basato sul valore <strong>Alpha</strong> (spread) sommato al PSV (Prezzo Punto di Scambio Virtuale) corrente, moltiplicato per il consumo tipo (80 Smc), più la quota fissa (Pfix) indicata nelle schede.</li>
+</ul>
+<table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f9f9f9; border-radius: 4px;">
+<tbody>
+<tr style="border-bottom: 1px solid #eee;">
+<td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;">Profilo Consumo Tipo</td>
+<td style="padding: 8px 10px;">80 Smc/mese (Domestico Residente)</td>
+</tr>
+<tr>
+<td style="padding: 8px 10px; font-weight: bold; color: #1e1e1e;">Aggiornamento Dati</td>
+<td style="padding: 8px 10px;">Settimanale (Ultimo: <span>$italy_mese_anno$</span>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<div style="margin-top: 40px;">
+<h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"><span>🥉</span> 5g srl</h3>
+<p style="margin-bottom: 30px; font-size: 15px; line-height: 1.6;">Soluzione PLACET indicizzata che segue l'andamento del mercato del gas. Ideale per chi vuole cogliere le opportunità di risparmio nei periodi in cui il PSV è in calo.</p>
+
+<h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"><span>🥈</span> Ecogreen</h3>
+<p style="margin-bottom: 30px; font-size: 15px; line-height: 1.6;">Offerta variabile con condizioni trasparenti dedicata anche ai condomini. Applica lo spread definito contrattualmente al PSV corrente, con una struttura di costi fissi competitiva.</p>
+
+<h3 style="color: #1e1e1e; font-size: 20px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;"><span>🥇</span> Italpower</h3>
+<p style="margin-bottom: 40px; font-size: 15px; line-height: 1.6;">L'offerta variabile più economica del mese per il gas. Combina uno spread vantaggioso con l'indicizzazione al PSV, risultando la scelta ottimale per risparmiare sulla bolletta gas.</p>
+
+</div>
+<div class="ppn-final-section" style="max-width: 1000px; margin: 80px auto 40px auto; font-family: 'Inter', sans-serif;">
+<h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 40px; text-align: left;">Sintesi del confronto: Fisso vs Variabile</h2>
+<p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 30px;">La scelta tra prezzo fisso e variabile dipende dalla propensione al rischio e dalle aspettative sull'andamento del mercato. Con il <strong>prezzo fisso</strong>, il <a href="https://www.papernest.it/luce-gas/mercato-energetico/costo-smc/">costo del Smc</a> resta invariato per la durata del contratto (solitamente 12 mesi). Con il <strong>prezzo variabile</strong>, il costo cambia ogni mese seguendo l'indice <a href="https://www.papernest.it/luce-gas/mercato-energetico/psv/" style="color: #5a51ff; text-decoration: underline;">PSV</a>.</p>
+
+<div style="display: inline-block; background: #5861e0; color: #ffffff; padding: 5px 18px; border-radius: 50px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(88, 97, 224, 0.2);">RIEPILOGO COMPARATIVO</div>
+<div style="margin-bottom: 40px; overflow: hidden; border: 1px solid #eef0ff; border-radius: 12px;">
+<table style="width: 100%; border-collapse: collapse; background: #ffffff;">
+<tbody>
+<tr style="background: #fcfcfc; border-bottom: 1px solid #eef0ff;">
+<td style="padding: 20px; font-weight: bold; color: #1e1e1e; width: 30%;">🛡️ Prezzo Fisso</td>
+<td style="padding: 20px; color: #4a4a4a;">Garanzia di costo della materia prima gas bloccato per 12 mesi. Elimina il rischio di aumenti improvvisi del mercato (come le offerte fisse in classifica).</td>
+</tr>
+<tr style="background: #ffffff; border-bottom: 1px solid #eef0ff;">
+<td style="padding: 20px; font-weight: bold; color: #1e1e1e; width: 30%;">📉 Prezzo Variabile</td>
+<td style="padding: 20px; color: #4a4a4a;">Costo indicizzato al mercato all'ingrosso (PSV). Permette di beneficiare immediatamente di eventuali cali del prezzo del gas (come le offerte variabili in classifica).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="ppn-expert-choice-section" style="max-width: 1000px; margin: 60px auto 40px auto; font-family: 'Inter', sans-serif;">
+<h2 style="color: #1e1e1e; font-size: 26px; font-weight: bold; margin-bottom: 30px; text-align: left;">Non solo risparmio: le Offerte Gas Placet adatte a te secondo i nostri esperti</h2>
+<p style="font-size: 16px; line-height: 1.7; color: #4a4a4a; margin-bottom: 40px;">Oltre alle tariffe PLACET appena analizzate, esistono opzioni del mercato libero che offrono vantaggi esclusivi. Il risultato è una selezione delle <strong>3 migliori offerte gas</strong> del momento: <strong><a href="#acea-sprint">Acea Sprint Web</a></strong>, <strong><a href="#fixa-time">Eni Plenitude Fixa Time</a></strong> e <strong><a href="#vedo-chiaro">Engie VedoChiaro</a></strong>.</p>
+
+<h3 id="acea-sprint">🥇 1° Posto: Acea Sprint Web</h3>
+<strong>Acea Sprint Web</strong> si posiziona in cima alla classifica di luglio secondo gli <strong>esperti Papernest</strong>. Un'offerta essenziale e conveniente, con <strong>prezzo variabile indicizzato</strong> e <strong>contributo fisso contenuto</strong>:
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+<div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+<div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-acea-energia_rebrand_ot.jpg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+<div style="font-size: 16px;">⭐ <b>4,3 / 5</b> (189 voti)</div>
+<div style="font-size: 20px; font-weight: bold;">$IT_acea_GAS_01_Text$</div>
+</div>
+<div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;">
+
+🔥 <b><a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/">Prezzo gas</a>:</b> $IT_acea_GAS_01_Prezzo$
+<p style="margin-top: 4px;">💸 <b>Contributo fisso:</b> 8,00 €/mese (96 €/anno)</p>
+📊 <b>Prezzo variabile indicizzato</b>
+<div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">🎁 <b>Vantaggi:</b> Bolletta web inclusa, domiciliazione e "Acea con Te" attivabili gratuitamente</div>
+</div>
+<div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+<div style="font-size: 13px; color: #555;">Stima mensile</div>
+<div style="font-size: 30px; font-weight: bold; color: #5a51ff;">€ 33,44</div>
+<div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+<div style="margin-top: 10px;">
+
+<ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+<div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Servizio papernest - fornitore non partner</div>
+</div>
+</div>
+</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
+<div style="width: 43%;">
+<div style="height: 50px; margin-bottom: 15px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-acea-energia_rebrand_ot.jpg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+<div style="font-size: 15px;">⭐ <b>4,3 / 5</b> (189 voti)</div>
+<div style="font-size: 20px; font-weight: bold; margin-top: 4px; white-space: nowrap;">$IT_acea_GAS_01_Text$</div>
+</div>
+<div style="width: 57%; text-align: right;">
+<div style="font-size: 12px; color: #555;">Stima mensile</div>
+<div style="font-size: 28px; font-weight: bold; color: #5a51ff;">€ 33,44</div>
+<div style="font-size: 11px; color: #666;">Solo Gas</div>
+</div>
+</div>
+<div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;">
+
+🔥 <b>Prezzo gas:</b> $IT_acea_GAS_01_Prezzo$
+<p style="margin-top: 4px;">💸 <b>Contributo fisso:</b> 8,00 €/mese (96 €/anno)</p>
+📊 <b>Prezzo variabile indicizzato</b>
+<div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">🎁 <b>Vantaggi:</b> Bolletta web inclusa, domiciliazione e "Acea con Te" attivabili gratuitamente</div>
+</div>
+<div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
+
+<ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+<div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Servizio papernest - fornitore non partner</div>
+</div>
+</div>
+<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;">
+<em>Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.</em>
+</span>
+<h3 id="fixa-time">🥈 2° Posto: Eni Plenitude Fixa Time</h3>
+<strong>L'offerta di Eni Plenitude</strong> conquista il secondo gradino del podio secondo la <strong>nostra analisi</strong> grazie alla certezza del <strong>prezzo bloccato per 12 mesi</strong>. È ideale per chi vuole proteggersi da oscillazioni future del mercato gas, senza rinunciare a <strong>vantaggi extra</strong>:
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+<div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+<div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+<div style="font-size: 16px;">⭐ <b>4,6 / 5</b> (412 voti)</div>
+<div style="font-size: 20px; font-weight: bold;">$IT_eni_GAS_02_Text$</div>
+</div>
+<div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;">
+
+🔥 <b>Prezzo gas:</b> $IT_eni_GAS_02_Prezzo$
+<p style="margin-top: 4px;">💸 <b>Contributo fisso:</b> 12,00 €/mese (144 €/anno)</p>
+📊 <b>Prezzo fisso 12 mesi</b>
+<div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">🎁 <b>Vantaggi:</b> Sconto domiciliazione 5%, fino a 40€ online, prezzo fisso gas per 12 mesi</div>
+</div>
+<div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+<div style="font-size: 13px; color: #555;">Stima mensile</div>
+<div style="font-size: 30px; font-weight: bold; color: #5a51ff;">€ 35,65</div>
+<div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+<div style="margin-top: 10px;">
+
+<ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+<div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Servizio papernest - fornitore non partner</div>
+</div>
+</div>
+</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
+<div style="width: 43%;">
+<div style="height: 50px; margin-bottom: 15px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+<div style="font-size: 15px;">⭐ <b>4,6 / 5</b> (412 voti)</div>
+<div style="font-size: 20px; font-weight: bold; margin-top: 4px; white-space: nowrap;">$IT_eni_GAS_02_Text$ Solo Gas</div>
+</div>
+<div style="width: 57%; text-align: right;">
+<div style="font-size: 12px; color: #555;">Stima mensile</div>
+<div style="font-size: 28px; font-weight: bold; color: #5a51ff;">€ 35,65</div>
+<div style="font-size: 11px; color: #666;">Solo Gas</div>
+</div>
+</div>
+<div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;">
+
+🔥 <b>Prezzo gas:</b> $IT_eni_GAS_02_Prezzo$
+<p style="margin-top: 4px;">💸 <b>Contributo fisso:</b> 12,00 €/mese (144 €/anno)</p>
+📊 <b>Prezzo fisso 12 mesi</b>
+<div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">🎁 <b>Vantaggi:</b> Sconto domiciliazione 5%, fino a 40€ online, prezzo fisso gas per 12 mesi</div>
+</div>
+<div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
+
+<ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta>
+<div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Servizio papernest - fornitore non partner</div>
+</div>
+</div>
+<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;">
+<em>Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.</em>
+</span>
+<h3 id="vedo-chiaro">🥉 3° Posto: Engie VedoChiaro</h3>
+<strong>Engie VedoChiaro</strong> chiude il podio con una proposta a <strong>prezzo all'ingrosso</strong>, ideale per chi vuole beneficiare dell'andamento favorevole del mercato. L'assenza di <strong><a href="https://www.papernest.it/luce-gas/bolletta/deposito-cauzionale/">deposito cauzionale</a></strong> e i <strong>costi trasparenti</strong> rendono l'offerta competitiva e accessibile:
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+<div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+<div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+<div style="font-size: 16px;">⭐ <b>4,5 / 5</b> (328 voti)</div>
+<div style="font-size: 20px; font-weight: bold;">$IT_engie_GAS_01_Text$</div>
+</div>
+<div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;">
+
+🔥 <b>Prezzo gas:</b> $IT_engie_GAS_01_Prezzo$
+<p style="margin-top: 4px;">💸 <b>Contributo fisso:</b> 8,00 €/mese + 0,00795 €/Smc</p>
+📊 <b>Prezzo variabile mensile</b>
+<div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">🎁 <b>Vantaggi:</b> Prezzo all'ingrosso, nessun deposito cauzionale</div>
+</div>
+<div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+<div style="font-size: 13px; color: #555;">Stima mensile</div>
+<div style="font-size: 30px; font-weight: bold; color: #5a51ff;">€ 37,04</div>
+<div style="font-size: 12px; color: #333; margin-top: 4px;">Solo Gas</div>
+<div style="margin-top: 10px;">
+
+<ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta>
+<div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Attiva con Papernest</div>
+</div>
+</div>
+</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
+<div style="width: 43%;">
+<div style="height: 50px; margin-bottom: 15px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+<div style="font-size: 15px;">⭐ <b>4,5 / 5</b> (328 voti)</div>
+<div style="font-size: 20px; font-weight: bold; margin-top: 4px; white-space: nowrap;">$IT_engie_GAS_01_Text$ Solo Gas</div>
+</div>
+<div style="width: 57%; text-align: right;">
+<div style="font-size: 12px; color: #555;">Stima mensile</div>
+<div style="font-size: 28px; font-weight: bold; color: #5a51ff;">€ 37,04</div>
+<div style="font-size: 11px; color: #666;">Solo Gas</div>
+</div>
+</div>
+<div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;">
+
+🔥 <b>Prezzo gas:</b> $IT_engie_GAS_01_Prezzo$
+<p style="margin-top: 4px;">💸 <b>Contributo fisso:</b> 8,00 €/mese + 0,00795 €/Smc</p>
+📊 <b>Prezzo variabile mensile</b>
+<div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">🎁 <b>Vantaggi:</b> Prezzo all'ingrosso, nessun deposito cauzionale</div>
+</div>
+<div style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+
+<ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta>
+<div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;">Attiva con Papernest</div>
+</div>
+</div>
+<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;">
+<em>Per le stime si è considerato solo il costo dell'energia e, per il gas, si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, ovvero 80 Smc.</em>
+</span>
+<p style="font-size: 16px; margin-top: 40px; text-align: center;">Vuoi vedere tutte le altre opzioni disponibili sul mercato? Visita la nostra pagina dedicata al <a href="https://www.papernest.it/luce-gas/compara/offerte-gas/" style="color: #5a51ff; font-weight: bold; text-decoration: underline;">confronto completo delle offerte gas</a>.</p>
+
+</div>
+</div>
+<!-- CTA OPEN/CLOSED: sostituisci solo questi 2 blocchi -->
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva l'offerta luce adatta a te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Attiva la tariffa luce e gas più conveniente per te in soli 5 minuti, chiama Papernest!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<!-- FORM WCB: aggiungilo subito sotto le CTA SOLO se non esiste già nella pagina -->
+<ppn-form-wcb-popin id="wcb-popin" title-main="Un esperto di papernest ti richiamerà gratuitamente" subtitle="Attivare una fornitura energetica, cambiare fornitore o confrontare i prezzi non è mai stato così facile. Inserisci il tuo numero, al resto pensiamo noi!" text-info="Questo sito è protetto da reCAPTCHA e dalla Google Privacy and Usage Policy" text-button-submit="Fatti Richiamare" title-request-success="Salvato!" text-request-success="La tua richiamata è stata programmata, stai vicino al tuo telefono: verrai richiamato al più presto" title-request-error="Errore del server" text-request-error="La richiesta non è potuta essere stata salvata" text-link-back-to-popin="Ritorna al formulario" text-recap-need-type="La tua richiesta: " text-recap-first-name="Nome: " text-recap-last-name="Cognome: " text-recap-date="Data e ora della chiamata: " text-recap-phone="N° di telefono: "> <ppn-input-radio text-side="La tua richiesta..." text-error="Scegli un'opzione" radio-inputs="[{&quot;label&quot;:&quot;Mi Trasferisco&quot;,&quot;inputId&quot;:&quot;input-needType-Moving&quot;},{&quot;label&quot;:&quot;Cambio offerte&quot;,&quot;inputId&quot;:&quot;input-needType-Mi trasferiscor&quot;}]"></ppn-input-radio> <ppn-input-name text-side="Il tuo nome e cognome" text-error="Scrivi un nome corretto" placeholder-first-name="Nome" display-input-first-name="" placeholder-last-name="Cognome"></ppn-input-name> <ppn-input-scheduler placeholder-no-selection="Scegli un'ora e una data" text-side="Quando vuoi essere richiamato ?" text-today="Oggi" text-tomorrow="Domani" text-now="Ora" text-error="Scegli un'ora e una data" title-date-slots="Scegli una data" title-hour-slots="Scegli un'ora" character-day-hour-separate="alle" character-hour-unit="h" days-ahead="5" slots-spacing="1" timeslots="{&quot;0&quot;:{&quot;start&quot;:0,&quot;end&quot;:23.59,&quot;mode&quot;:&quot;app&quot;},&quot;1&quot;:{&quot;start&quot;:8.3,&quot;end&quot;:20,&quot;mode&quot;:&quot;call&quot;},&quot;2&quot;:{&quot;start&quot;:8.3,&quot;end&quot;:20,&quot;mode&quot;:&quot;call&quot;},&quot;3&quot;:{&quot;start&quot;:8.3,&quot;end&quot;:20,&quot;mode&quot;:&quot;call&quot;},&quot;4&quot;:{&quot;start&quot;:8.3,&quot;end&quot;:20,&quot;mode&quot;:&quot;call&quot;},&quot;5&quot;:{&quot;start&quot;:8.3,&quot;end&quot;:20,&quot;mode&quot;:&quot;call&quot;},&quot;6&quot;:{&quot;start&quot;:9,&quot;end&quot;:17.3,&quot;mode&quot;:&quot;call&quot;}}"></ppn-input-scheduler> <ppn-input-phone text-side="Il tuo numero di telefono" text-error="Formato incorretto"></ppn-input-phone></ppn-form-wcb-popin>
+
+Inviando i dati si accetta l'<a href="https://www.papernest.it/confidenzialita/" target="_blank" rel="noopener">informativa sulla privacy</a>
+
+&nbsp;
+<h3>Articoli che potrebbero interessarti</h3>
+<div id="news-container" style="display: flex; gap: 20px; justify-content: space-between; align-items: stretch;">
+<div id="news-item-1" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; background-color: #fff;">
+<div style="padding: 16px;">
+<h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #6054fc;">Le Migliori Offerte Luce</h4>
+<p style="font-size: 14px; color: #555; margin-bottom: 12px;">Confronta le tariffe più convenienti del momento e trova la soluzione ideale per risparmiare sulla bolletta elettrica.</p>
+<a href="https://www.papernest.it/luce-gas/compara/offerte-luce/" style="color: #6054fc; font-size: 17px; text-decoration: none; margin: 0;"><strong>Scopri le offerte</strong></a>
+
+</div>
+</div>
+<div id="news-item-2" 30="" border:="" 1px="" solid="" ccc="" p=""></div>
+</div>
