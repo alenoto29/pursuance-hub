@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ontologia dei Problemi - Guida allo Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.4em;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #111;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 1.7em;
+            color: #111;
+            margin-top: 60px;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #111;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #222;
+            margin-top: 35px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .toc {
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            padding: 30px 40px;
+            margin: 30px 0 50px 0;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+
+        .toc ol {
+            padding-left: 20px;
+        }
+
+        .toc li {
+            margin-bottom: 6px;
+        }
+
+        .toc a {
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px dotted #999;
+        }
+
+        .toc a:hover {
+            color: #000;
+            border-bottom-color: #000;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .book-card {
+            background: #f9f9f9;
+            border-left: 4px solid #333;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .book-card h4 {
+            margin-top: 0;
+            font-size: 1.15em;
+        }
+
+        .book-card .author {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .example-box {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .example-box h4 {
+            margin-top: 0;
+            color: #111;
+        }
+
+        .highlight-box {
+            background: #f0f0f0;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-left: 3px solid #666;
+        }
+
+        .schema {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        a {
+            color: #1a1a1a;
+            text-decoration: underline;
+        }
+
+        .sources {
+            background: #f8f8f8;
+            padding: 20px 25px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .sources a {
+            color: #444;
+        }
+
+        .footer {
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .isomorphism-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid #ccc;
+            margin: 20px 0;
+        }
+
+        .iso-cell {
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .iso-cell h4 {
+            margin-top: 0;
+        }
+
+        .iso-header {
+            background: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        @media print {
+            body { padding: 20px; }
+            .container { max-width: 100%; }
+            h2 { page-break-before: always; }
+            .book-card, .example-box { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1>Ontologia dei Problemi</h1>
+        <p class="subtitle">Capire la natura profonda dei problemi per diventare maestri nel risolverli</p>
+
+        <!-- INDICE -->
+        <div class="toc">
+            <h3>Indice</h3>
+            <ol>
+                <li><a href="#parte1">Che cos'è un problema? L'ontologia profonda</a></li>
+                <li><a href="#parte2">Tassonomia: i tipi di problemi che esistono</a></li>
+                <li><a href="#parte3">Le 6 proprietà universali di ogni problema</a></li>
+                <li><a href="#parte4">Le 3 logiche del ragionamento: deduzione, induzione, abduzione</a></li>
+                <li><a href="#parte5">I grandi framework di problem solving</a></li>
+                <li><a href="#parte6">I libri fondamentali (con riassunti)</a></li>
+                <li><a href="#parte7">Problemi isomorfi: stessa struttura, domini diversi</a></li>
+                <li><a href="#parte8">I bias cognitivi che sabotano il problem solving</a></li>
+                <li><a href="#parte9">Problem solving nell'era AI</a></li>
+                <li><a href="#parte10">Percorso di studio consigliato</a></li>
+            </ol>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 1 -->
+        <!-- ================================================================ -->
+        <h2 id="parte1">1. Che cos'è un problema? L'ontologia profonda</h2>
+
+        <p>Prima di imparare a risolvere problemi, bisogna capire <strong>cosa sono</strong>. Non a livello superficiale ("una cosa che non funziona"), ma nella loro natura più fondamentale. Tre pensatori hanno dato risposte radicalmente diverse e complementari a questa domanda.</p>
+
+        <h3>1.1 Gilles Deleuze: i problemi sono entità reali</h3>
+        <p>Il filosofo francese Gilles Deleuze (1925-1995) ha compiuto una rivoluzione nel modo di pensare i problemi. Nella tradizione filosofica classica, un problema è semplicemente una domanda che attende una risposta: una volta trovata la soluzione, il problema scompare. Deleuze rovescia completamente questo schema.</p>
+
+        <p>Per Deleuze, i problemi non sono "mancanze" di soluzioni. Sono <strong>entità ontologiche reali</strong> che esistono indipendentemente dalle soluzioni e le precedono. Un problema è un campo di forze, un insieme di "singolarità" che genera le soluzioni come sue espressioni parziali. La soluzione non esaurisce mai il problema: il problema <strong>persiste</strong> anche dopo essere stato risolto, e può generare nuove soluzioni in contesti diversi.</p>
+
+        <div class="highlight-box">
+            <strong>Idea chiave:</strong> "La vera libertà consiste nel potere di decidere, di costituire i problemi stessi." Il vero atto creativo non è trovare la risposta, ma <em>porre la domanda giusta</em>. Chi controlla la formulazione del problema controlla lo spazio delle soluzioni possibili.
+        </div>
+
+        <p><strong>Implicazione pratica:</strong> quando affronti un problema, resisti all'impulso di cercare subito la soluzione. Chiediti prima: "Sto risolvendo il problema giusto? Come cambierebbe tutto se lo formulassi diversamente?" Una soluzione brillante al problema sbagliato è inutile.</p>
+
+        <h3>1.2 Karl Popper: tutta la vita è problem solving</h3>
+        <p>Il filosofo ed epistemologo Karl Popper (1902-1994) ha costruito un'intera teoria della conoscenza attorno al concetto di problema. Per Popper, ogni forma di vita - dal batterio allo scienziato - opera secondo lo stesso schema fondamentale:</p>
+
+        <div class="schema">
+            P1 &rarr; TS &rarr; EE &rarr; P2
+        </div>
+
+        <p>Dove: <strong>P1</strong> = Problema iniziale, <strong>TS</strong> = Tentative Solution (soluzione tentativa), <strong>EE</strong> = Error Elimination (eliminazione dell'errore tramite critica e test), <strong>P2</strong> = Nuovo problema (che emerge dalla soluzione del primo).</p>
+
+        <p>Questo schema è universale. Un organismo unicellulare "risolve" il problema della sopravvivenza attraverso mutazioni casuali (TS) e selezione naturale (EE). Uno scienziato formula ipotesi (TS) e le sottopone a esperimenti per falsificarle (EE). Un ingegnere costruisce prototipi (TS) e li testa in condizioni reali (EE). Il meccanismo è identico.</p>
+
+        <p>Due conseguenze fondamentali:</p>
+        <ol>
+            <li><strong>La conoscenza non parte dall'osservazione ma dal problema.</strong> Non osserviamo il mondo "in generale" per poi formulare teorie. Partiamo sempre da un problema specifico che orienta la nostra attenzione.</li>
+            <li><strong>Ogni soluzione genera nuovi problemi.</strong> P2 è sempre diverso (e spesso più profondo) di P1. La conoscenza non converge verso una verità finale: si espande in un ciclo infinito di problemi sempre più raffinati.</li>
+        </ol>
+
+        <h3>1.3 Herbert Simon: problemi e razionalità limitata</h3>
+        <p>Herbert Simon (1916-2001), premio Nobel per l'economia, ha studiato come gli esseri umani risolvono effettivamente i problemi, non come dovrebbero risolverli in teoria. La sua scoperta fondamentale è la <strong>bounded rationality</strong> (razionalità limitata): la nostra capacità di elaborare informazioni, modellare il mondo e risolvere problemi è intrinsecamente limitata.</p>
+
+        <p>Per Simon, un problema non è mai solo "là fuori" nel mondo. Un problema è sempre l'interazione tra:</p>
+        <ul>
+            <li><strong>L'ambiente esterno</strong> (la situazione oggettiva)</li>
+            <li><strong>L'architettura cognitiva</strong> del risolutore (i suoi limiti di memoria, attenzione, calcolo)</li>
+        </ul>
+
+        <p>Di conseguenza, gli esseri umani non cercano la soluzione <strong>ottimale</strong> (optimizing) ma la prima soluzione <strong>soddisfacente</strong> (satisficing - termine coniato da Simon). Non massimizziamo: ci fermiamo quando troviamo qualcosa di "abbastanza buono".</p>
+
+        <div class="highlight-box">
+            <strong>Implicazione per l'era AI:</strong> Le AI non hanno le stesse limitazioni cognitive umane (memoria limitata, bias attentivi, fatica). Ma hanno altre limitazioni (allucinazioni, mancanza di contesto, incapacità di verificare empiricamente). Il problem solver ideale combina la potenza computazionale dell'AI con il giudizio umano su cosa conta davvero.
+        </div>
+
+        <div class="sources">
+            <strong>Fonti:</strong><br>
+            <a href="https://epochemagazine.org/34/deleuze-on-problems-singularities-and-events/">Deleuze on Problems, Singularities, and Events - Epoch&eacute; Magazine</a><br>
+            <a href="https://plato.stanford.edu/entries/deleuze/">Stanford Encyclopedia of Philosophy: Gilles Deleuze</a><br>
+            <a href="https://cwkoopman.wordpress.com/2007/11/05/deleuze-on-problematization/">Deleuze on Problematization</a><br>
+            <a href="https://www.routledge.com/All-Life-is-Problem-Solving/Popper/p/book/9780415249928">Popper - All Life is Problem Solving (Routledge)</a><br>
+            <a href="https://plato.stanford.edu/entries/bounded-rationality/">Stanford Encyclopedia: Bounded Rationality</a><br>
+            <a href="https://en.wikipedia.org/wiki/Herbert_A._Simon">Herbert A. Simon - Wikipedia</a>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 2 -->
+        <!-- ================================================================ -->
+        <h2 id="parte2">2. Tassonomia: i tipi di problemi che esistono</h2>
+
+        <p>Non tutti i problemi sono uguali. Capire <em>che tipo</em> di problema stai affrontando cambia radicalmente l'approccio da usare. Ecco la classificazione fondamentale, da Rittel &amp; Webber (1973) e Russell Ackoff.</p>
+
+        <h3>2.1 Problemi "tame" (domabili)</h3>
+        <p>Problemi ben definiti, con criteri chiari di soluzione. Sai quando hai finito. Esempi: un'equazione matematica, un bug con un error log chiaro, una ricetta da seguire. La maggior parte dei problemi tecnici isolati rientra qui.</p>
+
+        <h3>2.2 Problemi "wicked" (perversi)</h3>
+        <p>Nel 1973, Horst Rittel e Melvin Webber pubblicarono il paper seminale "Dilemmas in a General Theory of Planning" che introdusse il concetto di <strong>wicked problem</strong>. Le 10 caratteristiche fondamentali:</p>
+        <ol>
+            <li><strong>Non hanno una formulazione definitiva.</strong> La definizione del problema dipende dalla soluzione che hai in mente.</li>
+            <li><strong>Non hanno una "regola di stop".</strong> Non sai mai quando hai finito.</li>
+            <li><strong>Le soluzioni non sono vere o false, ma buone o cattive.</strong> Ci sono solo gradi di adeguatezza.</li>
+            <li><strong>Non c'è un test immediato o definitivo.</strong> Le conseguenze si dispiegano nel tempo.</li>
+            <li><strong>Ogni tentativo conta.</strong> Non puoi "provare e riprovare" senza conseguenze reali.</li>
+            <li><strong>Non esiste un set enumerabile di soluzioni possibili.</strong></li>
+            <li><strong>Ogni problema wicked è essenzialmente unico.</strong></li>
+            <li><strong>Ogni problema wicked può essere sintomo di un altro problema.</strong></li>
+            <li><strong>Le cause possono essere spiegate in molti modi.</strong> La scelta della spiegazione determina la soluzione.</li>
+            <li><strong>Chi risolve non ha diritto di sbagliare.</strong> Le conseguenze ricadono su persone reali.</li>
+        </ol>
+
+        <p>Esempi di wicked problems: il cambiamento climatico, la povertà, il design di una città, la strategia aziendale.</p>
+
+        <h3>2.3 "Messes" (i grovigli) - Russell Ackoff</h3>
+        <p>Russell Ackoff (1919-2009), pioniere del systems thinking, ha introdotto il concetto di <strong>"mess"</strong>: un sistema di problemi interconnessi dove le connessioni tra i problemi sono importanti tanto quanto i problemi stessi. Non puoi estrarre un singolo problema dal groviglio e risolverlo isolatamente senza peggiorare l'intera situazione.</p>
+
+        <p>Ackoff propone quattro modi di affrontare un problema:</p>
+        <ul>
+            <li><strong>Absolution:</strong> ignorare il problema sperando che si risolva da solo</li>
+            <li><strong>Resolution:</strong> trovare una soluzione "abbastanza buona" (satisficing di Simon)</li>
+            <li><strong>Solution:</strong> trovare la soluzione ottimale</li>
+            <li><strong>Dissolution:</strong> eliminare il problema ridisegnando il sistema che lo genera</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>Insight fondamentale:</strong> La dissolution è l'approccio più potente e quello meno usato. Invece di chiederti "come risolvo questo problema?", chiediti "come posso riprogettare il sistema in modo che questo problema non esista più?". Esempio: invece di ottimizzare il traffico con semafori intelligenti (solution), progettare una città dove la gente non ha bisogno dell'auto (dissolution).
+        </div>
+
+        <h3>2.4 Schema riassuntivo dei tipi di problemi</h3>
+        <table>
+            <tr>
+                <th>Tipo</th>
+                <th>Definizione chiara?</th>
+                <th>Soluzione unica?</th>
+                <th>Verificabile?</th>
+                <th>Esempio</th>
+            </tr>
+            <tr>
+                <td><strong>Tame</strong></td>
+                <td>Si</td>
+                <td>Si (o poche)</td>
+                <td>Si</td>
+                <td>Equazione, bug software</td>
+            </tr>
+            <tr>
+                <td><strong>Wicked</strong></td>
+                <td>No</td>
+                <td>No</td>
+                <td>Parzialmente</td>
+                <td>Cambiamento climatico</td>
+            </tr>
+            <tr>
+                <td><strong>Mess</strong></td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Crisi aziendale sistemica</td>
+            </tr>
+        </table>
+
+        <div class="sources">
+            <strong>Fonti:</strong><br>
+            <a href="https://en.wikipedia.org/wiki/Wicked_problem">Wicked Problem - Wikipedia</a><br>
+            <a href="https://www.stonybrook.edu/commcms/wicked-problem/about/What-is-a-wicked-problem">Stony Brook University: What's a Wicked Problem?</a><br>
+            <a href="https://systemsthinkingalliance.org/wicked-problems/">Understanding Wicked Problems: 10 Key Properties</a><br>
+            <a href="https://systemsthinkingalliance.org/russell-ackoff/">Russell Ackoff: A Visionary in Systems Thinking</a><br>
+            <a href="https://www.perspectiv.co.uk/insights/problem-types-in-organisations">Problem Types in Organisations - Perspectiv</a>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 3 -->
+        <!-- ================================================================ -->
+        <h2 id="parte3">3. Le 6 proprietà universali di ogni problema</h2>
+
+        <p>Dall'analisi trasversale di tutti i pensatori studiati, emergono proprietà che accomunano <strong>ogni</strong> problema, dalla riparazione di un rubinetto alla crisi climatica.</p>
+
+        <h3>3.1 Gap (divario)</h3>
+        <p>Un problema esiste sempre e solo come <strong>distanza tra uno stato attuale e uno stato desiderato</strong>. Se non c'è divario, non c'è problema. Questo sembra ovvio, ma ha un'implicazione profonda: per definire un problema devi definire con precisione sia dove sei che dove vuoi arrivare. Molti "problemi irrisolvibili" sono in realtà problemi con uno stato desiderato mal definito.</p>
+
+        <h3>3.2 Vincoli (constraints)</h3>
+        <p>Ogni problema ha condizioni che limitano le soluzioni ammissibili: tempo, denaro, leggi fisiche, regole sociali, risorse disponibili. <strong>I vincoli non sono ostacoli alla soluzione: sono parte della definizione del problema.</strong> Cambia i vincoli e cambi il problema. Un problema senza vincoli non è un problema: è un desiderio.</p>
+
+        <h3>3.3 Struttura (decomponibilità)</h3>
+        <p>Ogni problema ha componenti interni che possono essere separati in sub-problemi. Questa è la proprietà che rende possibile il problem solving sistematico. Tuttavia, come insegna Ackoff, la scomposizione non è neutrale: scomporre un "mess" nei suoi componenti può distruggere l'informazione contenuta nelle relazioni tra le parti.</p>
+
+        <h3>3.4 Persistenza</h3>
+        <p>Come insegna Deleuze, un problema non "scompare" con la soluzione. Si trasforma. Risolvere il problema della fame con l'agricoltura ha generato il problema delle malattie stanziali. Risolvere il problema della comunicazione con internet ha generato il problema della disinformazione. Ogni P2 nasce dalla soluzione di P1.</p>
+
+        <h3>3.5 Dipendenza dal frame (frame-dependence)</h3>
+        <p>Come formuli il problema determina quali soluzioni puoi vedere. Questa è forse la proprietà più importante per chi vuole eccellere nel problem solving. Un esempio classico: "come facciamo a vendere più gelato in inverno?" è un frame. "Come facciamo a generare fatturato dal nostro impianto di produzione nei mesi freddi?" è un frame diverso che apre soluzioni completamente diverse (surgelati, dessert caldi, produzione conto terzi).</p>
+
+        <h3>3.6 Incertezza</h3>
+        <p>Ogni problema implica informazione incompleta. Se avessi tutte le informazioni, non avresti un problema: avresti una procedura da eseguire. L'incertezza è costitutiva del problema, non un difetto. Gestire l'incertezza - non eliminarla - è il cuore del problem solving.</p>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 4 -->
+        <!-- ================================================================ -->
+        <h2 id="parte4">4. Le 3 logiche del ragionamento: deduzione, induzione, abduzione</h2>
+
+        <p>Charles Sanders Peirce (1839-1914), logico e filosofo americano, ha identificato tre forme fondamentali di ragionamento. Capirle è essenziale per il problem solving perché ogni fase richiede una logica diversa.</p>
+
+        <h3>4.1 Deduzione: dal generale al particolare</h3>
+        <p><strong>Se A, allora B. A è vero. Quindi B è vero.</strong></p>
+        <p>La deduzione è il ragionamento "sicuro": se le premesse sono vere, la conclusione è necessariamente vera. Ma non genera conoscenza nuova - esplicita solo ciò che è già contenuto nelle premesse. Nel problem solving, la deduzione serve nella fase di <em>esecuzione</em>: una volta scelta la strategia, deduci i passaggi logici.</p>
+
+        <h3>4.2 Induzione: dal particolare al generale</h3>
+        <p><strong>Ho osservato B molte volte. Quindi probabilmente "Se A, allora B" è vero.</strong></p>
+        <p>L'induzione generalizza dall'esperienza. È il ragionamento della scienza empirica e dell'apprendimento dai dati. Nel problem solving, l'induzione serve nella fase di <em>verifica</em>: testi la soluzione più volte e generalizzi i risultati.</p>
+
+        <h3>4.3 Abduzione: l'inferenza alla migliore spiegazione</h3>
+        <p><strong>Osservo B (un fatto sorprendente). Se A fosse vero, B sarebbe spiegato. Quindi forse A è vero.</strong></p>
+        <p>L'abduzione è il ragionamento della <strong>scoperta</strong>. È l'unica operazione logica che introduce idee genuinamente nuove. Quando un medico vede dei sintomi e ipotizza una diagnosi, sta facendo abduzione. Quando Sherlock Holmes osserva indizi e formula una teoria, sta facendo abduzione.</p>
+
+        <div class="highlight-box">
+            <strong>Perché l'abduzione è cruciale per il problem solving:</strong> La deduzione ti dice cosa segue da ciò che sai. L'induzione ti dice cosa tende ad accadere. Ma è l'abduzione che ti dice <em>perché</em> qualcosa sta accadendo e <em>cosa potrebbe funzionare</em>. È il motore della fase diagnostica: capire la causa radice di un problema.
+        </div>
+
+        <h3>4.4 Il ciclo completo nel problem solving</h3>
+        <table>
+            <tr>
+                <th>Fase</th>
+                <th>Logica</th>
+                <th>Domanda</th>
+            </tr>
+            <tr>
+                <td>Diagnosi</td>
+                <td>Abduzione</td>
+                <td>"Cosa potrebbe spiegare ciò che osservo?"</td>
+            </tr>
+            <tr>
+                <td>Pianificazione</td>
+                <td>Deduzione</td>
+                <td>"Se questa è la causa, quali passaggi seguono logicamente?"</td>
+            </tr>
+            <tr>
+                <td>Verifica</td>
+                <td>Induzione</td>
+                <td>"I risultati confermano ripetutamente la mia ipotesi?"</td>
+            </tr>
+        </table>
+
+        <div class="sources">
+            <strong>Fonti:</strong><br>
+            <a href="https://plato.stanford.edu/entries/abduction/peirce.html">Stanford Encyclopedia: Peirce on Abduction</a><br>
+            <a href="https://iep.utm.edu/peir-log/">Internet Encyclopedia of Philosophy: Peirce's Logic</a><br>
+            <a href="https://en.wikipedia.org/wiki/Abductive_reasoning">Abductive Reasoning - Wikipedia</a>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 5 -->
+        <!-- ================================================================ -->
+        <h2 id="parte5">5. I grandi framework di problem solving</h2>
+
+        <h3>5.1 Polya: le 4 fasi universali</h3>
+        <p>George Polya (1887-1985) ha creato il framework di problem solving più influente della storia. Le sue quattro fasi sono valide per qualsiasi problema:</p>
+        <ol>
+            <li><strong>Capire il problema.</strong> Qual è l'incognita? Quali sono i dati? Quali i vincoli? Puoi ridisegnare il problema? Puoi esprimerlo in un altro modo?</li>
+            <li><strong>Ideare un piano.</strong> Conosci un problema simile? Puoi risolvere un problema correlato più semplice? Puoi scomporre il problema? Puoi lavorare a ritroso dal risultato desiderato?</li>
+            <li><strong>Eseguire il piano.</strong> Verifica ogni passaggio. Puoi dimostrare che ogni passaggio è corretto?</li>
+            <li><strong>Verificare e riflettere.</strong> Il risultato è ragionevole? Puoi arrivarci per un'altra strada? Puoi usare questo metodo per altri problemi?</li>
+        </ol>
+
+        <h3>5.2 Le euristiche chiave di Polya</h3>
+        <ul>
+            <li><strong>Analogia:</strong> trova un problema simile che sai già risolvere e adatta la soluzione</li>
+            <li><strong>Scomposizione:</strong> spezza il problema in parti più piccole e gestibili</li>
+            <li><strong>Generalizzazione:</strong> risolvi prima un caso più generale, poi specializza</li>
+            <li><strong>Specializzazione:</strong> risolvi prima un caso specifico più semplice, poi generalizza</li>
+            <li><strong>Working backwards:</strong> parti dal risultato desiderato e risali verso lo stato attuale</li>
+            <li><strong>Elementi ausiliari:</strong> aggiungi elementi nuovi al problema (diagrammi, variabili, notazioni) per renderlo più trattabile</li>
+        </ul>
+
+        <h3>5.3 Lo schema di Popper: congetture e confutazioni</h3>
+        <p>Popper ha trasformato il metodo scientifico in un framework di problem solving universale. Il processo è:</p>
+        <ol>
+            <li>Parti da un problema (P1)</li>
+            <li>Formula una congettura audace - una soluzione tentativa (TS)</li>
+            <li>Cerca attivamente di <strong>falsificare</strong> la tua soluzione (EE) - non di confermarla</li>
+            <li>Se sopravvive alla critica, adottala provvisoriamente. Se no, formula una nuova congettura</li>
+            <li>In entrambi i casi, emergerà un nuovo problema più raffinato (P2)</li>
+        </ol>
+
+        <div class="highlight-box">
+            <strong>Differenza fondamentale con il senso comune:</strong> La maggior parte delle persone cerca conferme alle proprie soluzioni. Popper insegna a cercare <em>confutazioni</em>. Se non riesci a falsificare la tua soluzione dopo averci provato seriamente, allora hai buone ragioni per fidarti di essa.
+        </div>
+
+        <h3>5.4 TRIZ: i 40 principi dell'invenzione</h3>
+        <p>Genrich Altshuller (1926-1998), ingegnere sovietico, ha analizzato oltre 200.000 brevetti e scoperto che i problemi inventivi si risolvono usando un numero finito di principi ricorrenti. Il suo sistema TRIZ (Teoria Risolutiva dei Problemi Inventivi) si basa su due idee:</p>
+        <ol>
+            <li>Ogni problema tecnico ha una <strong>contraddizione</strong> al suo centro: migliorare un parametro ne peggiora un altro</li>
+            <li>Le stesse soluzioni vengono reinventate in campi diversi. I 40 principi catturano questi pattern universali</li>
+        </ol>
+
+        <p>Alcuni dei 40 principi più potenti:</p>
+        <table>
+            <tr><th>Principio</th><th>Idea</th><th>Esempio</th></tr>
+            <tr><td><strong>Segmentazione</strong></td><td>Dividi un oggetto in parti indipendenti</td><td>Mobili componibili IKEA</td></tr>
+            <tr><td><strong>Estrazione</strong></td><td>Separa la parte "disturbante" dal tutto</td><td>Noise-cancelling headphones</td></tr>
+            <tr><td><strong>Inversione</strong></td><td>Inverti l'azione o il processo</td><td>Delivery vs. ritiro in negozio</td></tr>
+            <tr><td><strong>Dinamicità</strong></td><td>Rendi adattabile ciò che è rigido</td><td>Sedia ergonomica regolabile</td></tr>
+            <tr><td><strong>Trasforma il danno in vantaggio</strong></td><td>Usa l'effetto negativo a tuo favore</td><td>Vaccini (uso del patogeno per immunizzare)</td></tr>
+            <tr><td><strong>Feedback</strong></td><td>Introduci un ciclo di retroazione</td><td>Termostato</td></tr>
+            <tr><td><strong>Mediatore</strong></td><td>Usa un oggetto intermediario</td><td>Escrow nei pagamenti online</td></tr>
+        </table>
+
+        <h3>5.5 I 5 Whys (Toyota)</h3>
+        <p>Sviluppata da Taiichi Ohno per il Toyota Production System, questa tecnica scava fino alla causa radice chiedendo "perché?" cinque volte consecutive. Esempio:</p>
+        <ul>
+            <li>Il sito è lento. Perché? &rarr; Il database risponde lentamente</li>
+            <li>Perché? &rarr; Una query non è indicizzata</li>
+            <li>Perché? &rarr; Lo schema è stato modificato senza aggiornare gli indici</li>
+            <li>Perché? &rarr; Non c'è un processo di review delle migrazioni</li>
+            <li>Perché? &rarr; Il team non ha una checklist per i deploy del database</li>
+        </ul>
+        <p>La causa radice non è la query lenta. È l'assenza di un processo. Risolvere a livello 1 (aggiungere un indice) è una soluzione; risolvere a livello 5 (creare una checklist) è una dissolution.</p>
+
+        <h3>5.6 First Principles Thinking</h3>
+        <p>Attribuito ad Aristotele e popolarizzato da Elon Musk. L'idea: scomponi un problema nei suoi elementi fondamentali irriducibili (i "primi principi"), poi ricostruisci una soluzione da zero senza farti condizionare dalle soluzioni esistenti.</p>
+
+        <p>Esempio classico: "Le batterie costano 600$/kWh" &rarr; scomponi: "Quali sono le materie prime? Quanto costano sul mercato delle commodity? Quanto costerebbe assemblarle in modo diverso?" La risposta di Musk: si poteva arrivare a 80$/kWh, e Tesla lo ha dimostrato.</p>
+
+        <h3>5.7 McKinsey Problem Solving (MECE + Issue Tree)</h3>
+        <p>Il framework di McKinsey si basa su:</p>
+        <ul>
+            <li><strong>MECE:</strong> Mutually Exclusive, Collectively Exhaustive. Scomponi il problema in parti che non si sovrappongono e che coprono tutto lo spazio possibile.</li>
+            <li><strong>Issue Tree:</strong> un albero di scomposizione dove ogni ramo è una sub-domanda, fino a raggiungere domande rispondibili con dati.</li>
+            <li><strong>Hypothesis-driven approach:</strong> formula un'ipotesi iniziale, poi raccogli dati per confermarla o falsificarla.</li>
+        </ul>
+
+        <div class="sources">
+            <strong>Fonti:</strong><br>
+            <a href="https://en.wikipedia.org/wiki/How_to_Solve_It">How to Solve It - Wikipedia</a><br>
+            <a href="https://math.hawaii.edu/home/pdf/putnam/PolyaHowToSolveIt.pdf">How to Solve It - PDF integrale</a><br>
+            <a href="https://www.triz40.com/aff_Principles_TRIZ.php">TRIZ 40 Principles - Interactive Matrix</a><br>
+            <a href="https://en.wikipedia.org/wiki/TRIZ">TRIZ - Wikipedia</a><br>
+            <a href="https://medium.com/@IliyanaStareva/8-step-framework-to-problem-solving-from-mckinsey-506823257b48">McKinsey 8-Step Framework</a><br>
+            <a href="https://medium.com/@sharanharsoor/structured-problem-solving-using-frameworks-8841c654e9aa">Structured Problem Solving Frameworks</a>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 6 -->
+        <!-- ================================================================ -->
+        <h2 id="parte6">6. I libri fondamentali (con riassunti)</h2>
+
+        <div class="book-card">
+            <h4>How to Solve It - George Polya (1945)</h4>
+            <p class="author">Princeton University Press</p>
+            <p><strong>Di cosa parla:</strong> Il libro che ha fondato il campo dell'euristica moderna. Polya, matematico ungherese, distilla decenni di esperienza nell'insegnamento della risoluzione di problemi in un metodo universale strutturato in 4 fasi (capire, pianificare, eseguire, verificare) e un "dizionario" di 67 tecniche euristiche.</p>
+            <p><strong>Le idee più importanti:</strong></p>
+            <ul>
+                <li>Il problem solving è un'abilità che si può insegnare e imparare, non un talento innato</li>
+                <li>La fase più importante è capire il problema, non risolverlo. La maggior parte degli errori nasce qui</li>
+                <li>L'analogia è lo strumento euristico più potente: trova un problema simile che sai risolvere</li>
+                <li>"Working backwards" (lavorare a ritroso dal risultato) è spesso più efficace che procedere in avanti</li>
+                <li>Dopo aver risolto, fermati e rifletti: cosa hai imparato? Come puoi usarlo in futuro?</li>
+            </ul>
+            <p><strong>Per chi è:</strong> Chiunque. È scritto in modo semplice e i principi sono universali, ben oltre la matematica.</p>
+            <p><a href="https://math.hawaii.edu/home/pdf/putnam/PolyaHowToSolveIt.pdf">PDF gratuito</a></p>
+        </div>
+
+        <div class="book-card">
+            <h4>All Life is Problem Solving - Karl Popper (1999)</h4>
+            <p class="author">Routledge</p>
+            <p><strong>Di cosa parla:</strong> Una raccolta di saggi e conferenze degli ultimi 25 anni di vita di Popper, organizzata in due parti: teoria della scienza e storia/politica. Il filo conduttore è che tutta la vita - biologica, scientifica, sociale - è un processo di trial-and-error per risolvere problemi.</p>
+            <p><strong>Le idee più importanti:</strong></p>
+            <ul>
+                <li>Lo schema P1 &rarr; TS &rarr; EE &rarr; P2 è universale: vale per un'ameba come per Einstein</li>
+                <li>La differenza tra scienza e pseudoscienza è la <strong>falsificabilità</strong>: una buona soluzione è quella che può essere smentita</li>
+                <li>Cerca di confutare le tue ipotesi, non di confermarle (opposto del confirmation bias)</li>
+                <li>La conoscenza progredisce attraverso errori corretti, non verità accumulate</li>
+                <li>L'evoluzione della conoscenza umana è un'estensione dell'evoluzione biologica: stesso meccanismo, diverso substrato</li>
+            </ul>
+            <p><strong>Per chi è:</strong> Chi vuole capire il rapporto tra conoscenza, errore e progresso.</p>
+            <p><a href="https://www.routledge.com/All-Life-is-Problem-Solving/Popper/p/book/9780415249928">Routledge</a></p>
+        </div>
+
+        <div class="book-card">
+            <h4>Conjectures and Refutations - Karl Popper (1963)</h4>
+            <p class="author">Routledge</p>
+            <p><strong>Di cosa parla:</strong> L'opera in cui Popper espone nella forma più completa la sua filosofia della scienza come processo di congetture audaci e tentativi rigorosi di confutazione.</p>
+            <p><strong>Le idee più importanti:</strong></p>
+            <ul>
+                <li>Le teorie scientifiche non sono "il risultato dell'osservazione" ma invenzioni - congetture lanciate audacemente per essere messe alla prova</li>
+                <li>La crescita della conoscenza avviene attraverso anticipazioni ingiustificate, tentativi, ipotesi, controllate dalla critica</li>
+                <li>La confutazione di una teoria è un passo avanti: ci porta più vicini alla verità</li>
+                <li>Il vero nemico del progresso non è l'errore, ma il dogma - l'attaccamento a soluzioni non falsificabili</li>
+            </ul>
+            <p><strong>Per chi è:</strong> Chi vuole capire a fondo il metodo scientifico come metodo di vita.</p>
+        </div>
+
+        <div class="book-card">
+            <h4>Difference and Repetition - Gilles Deleuze (1968)</h4>
+            <p class="author">Columbia University Press (trad. inglese 1994)</p>
+            <p><strong>Di cosa parla:</strong> L'opera filosofica principale di Deleuze, in cui demolisce la tradizione metafisica occidentale basata sull'identità e propone un'ontologia fondata sulla differenza. I capitoli 3 e 4 contengono la sua teoria dei problemi.</p>
+            <p><strong>Le idee più importanti:</strong></p>
+            <ul>
+                <li>La differenza è più fondamentale dell'identità: le cose non sono "uguali con differenze", ma differenze che talvolta producono somiglianze</li>
+                <li>I problemi sono strutture reali (Idee o "molteplicità") che generano le soluzioni come loro attualizzazioni parziali</li>
+                <li>Un problema non è mai esaurito dalle sue soluzioni: persiste e può generare soluzioni radicalmente diverse in contesti diversi</li>
+                <li>La tradizione filosofica ha sempre subordinato i problemi alle soluzioni (il "pregiudizio della soluzione"). Deleuze inverte: la qualità di un pensiero si misura dalla qualità dei problemi che pone, non delle risposte che dà</li>
+                <li>L'apprendimento non è acquisire risposte ma sviluppare la sensibilità per porre problemi</li>
+            </ul>
+            <p><strong>Per chi è:</strong> Lettori con formazione filosofica. È un testo complesso ma le idee sui problemi sono trasformative.</p>
+            <p><a href="https://en.wikipedia.org/wiki/Difference_and_Repetition">Wikipedia: Difference and Repetition</a></p>
+        </div>
+
+        <div class="book-card">
+            <h4>And Suddenly the Inventor Appeared - Genrich Altshuller (1994)</h4>
+            <p class="author">Technical Innovation Center</p>
+            <p><strong>Di cosa parla:</strong> L'introduzione più accessibile al sistema TRIZ, scritta dallo stesso Altshuller. Presenta i principi fondamentali dell'invenzione attraverso storie e problemi reali.</p>
+            <p><strong>Le idee più importanti:</strong></p>
+            <ul>
+                <li>Ogni problema inventivo contiene una <strong>contraddizione tecnica</strong>: migliorare un parametro ne peggiora un altro</li>
+                <li>Le stesse soluzioni vengono reinventate indipendentemente in campi diversi - esistono pattern universali dell'invenzione</li>
+                <li>I 40 principi inventivi catturano questi pattern e possono essere applicati a qualsiasi dominio</li>
+                <li>L'invenzione non è genialità casuale ma un processo sistematico che si può apprendere</li>
+                <li>L'evoluzione dei sistemi tecnici segue leggi prevedibili (come l'evoluzione biologica)</li>
+            </ul>
+            <p><strong>Per chi è:</strong> Ingegneri, designer, imprenditori, e chiunque voglia innovare in modo sistematico.</p>
+            <p><a href="https://www.triz40.com/aff_Principles_TRIZ.php">TRIZ 40 Principles - Strumento interattivo online</a></p>
+        </div>
+
+        <div class="book-card">
+            <h4>Thinking, Fast and Slow - Daniel Kahneman (2011)</h4>
+            <p class="author">Farrar, Straus and Giroux</p>
+            <p><strong>Di cosa parla:</strong> Il compendio di decenni di ricerca di Kahneman (premio Nobel) sulla psicologia del giudizio e del processo decisionale, organizzato attorno alla distinzione tra due sistemi di pensiero.</p>
+            <p><strong>Le idee più importanti:</strong></p>
+            <ul>
+                <li><strong>Sistema 1</strong> (veloce, intuitivo, automatico) e <strong>Sistema 2</strong> (lento, deliberato, razionale) operano in parallelo. Il Sistema 1 domina e spesso inganna</li>
+                <li><strong>WYSIATI</strong> (What You See Is All There Is): il Sistema 1 costruisce storie coerenti con le informazioni disponibili, ignorando ciò che non sa</li>
+                <li><strong>Anchoring:</strong> numeri irrilevanti influenzano le nostre stime (se ti chiedo "la popolazione della Turchia è più o meno di 100 milioni?" ottengo risposte diverse da "più o meno di 20 milioni?")</li>
+                <li><strong>Planning fallacy:</strong> sovrastimiamo sistematicamente i benefici e sottostimiamo costi e tempi</li>
+                <li><strong>Overconfidence:</strong> siamo molto più sicuri delle nostre risposte di quanto dovremmo essere</li>
+                <li><strong>Substitution:</strong> quando una domanda è difficile, il Sistema 1 la sostituisce silenziosamente con una domanda più facile (e spesso sbagliata)</li>
+            </ul>
+            <p><strong>Per chi è:</strong> Tutti. È il libro più importante del XXI secolo su come il cervello umano prende decisioni (e sbaglia).</p>
+            <p><a href="https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow">Wikipedia: Thinking, Fast and Slow</a></p>
+        </div>
+
+        <div class="book-card">
+            <h4>The Sciences of the Artificial - Herbert Simon (1969)</h4>
+            <p class="author">MIT Press</p>
+            <p><strong>Di cosa parla:</strong> Simon esplora come funzionano i sistemi artificiali (artefatti umani, organizzazioni, software, interfacce) e come gli esseri umani li progettano e interagiscono con essi.</p>
+            <p><strong>Le idee più importanti:</strong></p>
+            <ul>
+                <li>Il design è la trasformazione di situazioni esistenti in situazioni preferite - è problem solving applicato</li>
+                <li>I sistemi complessi hanno una <strong>struttura gerarchica quasi-decomponibile</strong>: si possono scomporre in moduli relativamente indipendenti</li>
+                <li>La razionalità umana è "limitata" (bounded): non possiamo considerare tutte le opzioni, quindi usiamo euristiche</li>
+                <li>"Satisficing" (soddisfare + sufficiire): cerchiamo la prima soluzione accettabile, non quella ottimale</li>
+                <li>L'ambiente in cui opera il decision-maker influenza le scelte tanto quanto le sue capacità cognitive</li>
+            </ul>
+            <p><strong>Per chi è:</strong> Chi vuole capire il problem solving come processo cognitivo reale, non ideale.</p>
+            <p><a href="https://en.wikipedia.org/wiki/Herbert_A._Simon">Wikipedia: Herbert A. Simon</a></p>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 7 -->
+        <!-- ================================================================ -->
+        <h2 id="parte7">7. Problemi isomorfi: stessa struttura, domini diversi</h2>
+
+        <p>Una delle scoperte più potenti nel problem solving è che <strong>problemi che sembrano completamente diversi possono avere la stessa struttura profonda</strong>. In matematica questo si chiama <strong>isomorfismo</strong>: due strutture sono isomorfe quando hanno la stessa forma, anche se i loro elementi sono diversi. Se risolvi il problema in un dominio, puoi trasferire la soluzione nell'altro.</p>
+
+        <p>Ecco esempi concreti di problemi isomorfi tra domini apparentemente non correlati:</p>
+
+        <div class="example-box">
+            <h4>Esempio 1: Epidemia virale e disinformazione online</h4>
+            <p><strong>Dominio A - Epidemiologia:</strong> Un virus si diffonde nella popolazione. Ogni persona infetta ne contagia altre (R0). Servono quarantena, vaccinazione, tracciamento dei contatti.</p>
+            <p><strong>Dominio B - Social media:</strong> Una fake news si diffonde in una rete sociale. Ogni persona che la condivide la mostra ad altri (tasso di condivisione). Servono fact-checking, "immunizzazione" informativa, tracciamento delle fonti.</p>
+            <p><strong>Struttura comune:</strong> diffusione esponenziale in una rete, con nodi (persone), connessioni (contatti/follower), tasso di trasmissione (R0/share rate), e strategie di contenimento (isolamento dei nodi, immunizzazione preventiva, riduzione delle connessioni). I modelli matematici SIR (Susceptible-Infected-Recovered) dell'epidemiologia funzionano identicamente per entrambi.</p>
+        </div>
+
+        <div class="example-box">
+            <h4>Esempio 2: Traffico stradale e flusso di pacchetti internet</h4>
+            <p><strong>Dominio A - Urbanistica:</strong> Troppe auto su poche strade creano ingorghi. Servono semafori, rotonde, corsie preferenziali, distribuzione del traffico.</p>
+            <p><strong>Dominio B - Networking:</strong> Troppi pacchetti dati su pochi nodi creano congestione. Servono router, protocolli di instradamento, load balancing, quality of service.</p>
+            <p><strong>Struttura comune:</strong> un problema di flusso in una rete con capacità limitata. La teoria dei grafi e la programmazione lineare risolvono entrambi. Il paradosso di Braess (aggiungere una strada può peggiorare il traffico) è identico in entrambi i domini.</p>
+        </div>
+
+        <div class="example-box">
+            <h4>Esempio 3: La dieta e il budget aziendale</h4>
+            <p><strong>Dominio A - Nutrizione:</strong> Vuoi massimizzare la salute mangiando una varietà di cibi, rispettando limiti calorici, budget economico, e requisiti nutrizionali minimi.</p>
+            <p><strong>Dominio B - Business:</strong> Vuoi massimizzare il profitto allocando risorse (tempo, denaro, personale) tra diversi progetti, rispettando vincoli di capacità e requisiti minimi per ogni area.</p>
+            <p><strong>Struttura comune:</strong> entrambi sono problemi di <strong>ottimizzazione vincolata</strong> (linear programming). Massimizzare una funzione obiettivo rispettando un set di vincoli. Il metodo del simplesso li risolve identicamente.</p>
+        </div>
+
+        <div class="example-box">
+            <h4>Esempio 4: L'evoluzione biologica e il machine learning</h4>
+            <p><strong>Dominio A - Biologia:</strong> Una specie si adatta all'ambiente attraverso variazione casuale (mutazioni), selezione (sopravvivenza del più adatto), e ereditarietà (trasmissione dei geni).</p>
+            <p><strong>Dominio B - AI:</strong> Un algoritmo genetico "evolve" soluzioni attraverso variazione casuale (mutazione dei parametri), selezione (le soluzioni con fitness migliore vengono mantenute), e ereditarietà (crossover tra soluzioni).</p>
+            <p><strong>Struttura comune:</strong> lo schema di Popper P1 &rarr; TS &rarr; EE &rarr; P2 applicato su larga scala. Generare varianti, eliminare quelle inadatte, iterare. È lo stesso meccanismo a prescindere dal substrato (DNA o codice).</p>
+        </div>
+
+        <div class="example-box">
+            <h4>Esempio 5: Gestire un team demotivato e curare un ecosistema degradato</h4>
+            <p><strong>Dominio A - Management:</strong> Un team ha perso motivazione. La produttività cala, i migliori se ne vanno, i restanti si sfiduciano ulteriormente (circolo vizioso). Non basta "motivare le persone": serve ristabilire condizioni sistemiche (fiducia, autonomia, scopo).</p>
+            <p><strong>Dominio B - Ecologia:</strong> Un ecosistema si è degradato. La biodiversità cala, le specie chiave scompaiono, il suolo si impoverisce ulteriormente (circolo vizioso). Non basta "reintrodurre animali": serve ristabilire condizioni sistemiche (suolo, microbioma, corridoi ecologici).</p>
+            <p><strong>Struttura comune:</strong> entrambi sono sistemi con <strong>feedback loops negativi auto-rinforzanti</strong>. La soluzione non è intervenire sui sintomi (motivazione/biodiversità) ma sulle condizioni di base che permettono al sistema di rigenerarsi. È il concetto di "dissolution" di Ackoff applicato a sistemi viventi.</p>
+        </div>
+
+        <div class="example-box">
+            <h4>Esempio 6: Imparare uno strumento musicale e debuggare codice complesso</h4>
+            <p><strong>Dominio A - Musica:</strong> Un pianista deve eseguire un passaggio difficile. Non funziona suonarlo più volte sperando che "esca". Deve: isolare le battute problematiche, rallentare, capire quale movimento delle dita è sbagliato, correggerlo lentamente, reintegrare nel contesto.</p>
+            <p><strong>Dominio B - Software:</strong> Un programma ha un bug in un flusso complesso. Non funziona eseguirlo più volte sperando che "funzioni". Devi: isolare la sezione di codice problematica, usare un debugger step-by-step, capire quale stato è sbagliato, correggerlo, reintegrare nel flusso completo.</p>
+            <p><strong>Struttura comune:</strong> isolamento &rarr; rallentamento &rarr; diagnosi puntuale &rarr; correzione &rarr; reintegrazione nel contesto. È la stessa euristica di <strong>scomposizione + specializzazione</strong> di Polya.</p>
+        </div>
+
+        <div class="highlight-box">
+            <strong>Perché questo è potente:</strong> Se riconosci la struttura isomorfa di un problema, puoi importare soluzioni da campi completamente diversi. I più grandi innovatori sono quelli che vedono pattern trasversali: chi ha visto che il "sistema immunitario" delle reti sociali funziona come quello biologico ha inventato il fact-checking algoritmico. Chi ha visto che l'evoluzione naturale è un algoritmo di ottimizzazione ha inventato gli algoritmi genetici.
+        </div>
+
+        <div class="sources">
+            <strong>Fonti:</strong><br>
+            <a href="https://en.wikipedia.org/wiki/Isomorphism">Isomorphism - Wikipedia</a><br>
+            <a href="https://nightingaledvs.com/how-to-solve-it-and-by-it-i-mean-anything/">How to Solve It - And by It, I Mean Anything</a>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 8 -->
+        <!-- ================================================================ -->
+        <h2 id="parte8">8. I bias cognitivi che sabotano il problem solving</h2>
+
+        <p>Conoscere i framework non basta se il tuo cervello li sabota sistematicamente. Daniel Kahneman ha documentato i meccanismi precisi con cui il Sistema 1 (pensiero veloce e intuitivo) corrompe il problem solving. Ecco i più rilevanti:</p>
+
+        <table>
+            <tr>
+                <th>Bias</th>
+                <th>Cos'è</th>
+                <th>Come sabota il problem solving</th>
+                <th>Contromisura</th>
+            </tr>
+            <tr>
+                <td><strong>Confirmation bias</strong></td>
+                <td>Cerchi informazioni che confermano ciò che già credi</td>
+                <td>Ti innamori della prima soluzione e ignori le alternative</td>
+                <td>Metodo Popper: cerca attivamente di <em>falsificare</em> la tua ipotesi</td>
+            </tr>
+            <tr>
+                <td><strong>Anchoring</strong></td>
+                <td>Il primo numero o dato che incontri influenza tutte le stime successive</td>
+                <td>La prima stima del tempo/costo diventa un'àncora anche se è sbagliata</td>
+                <td>Genera stime indipendenti prima di confrontarle. Usa dati storici.</td>
+            </tr>
+            <tr>
+                <td><strong>Availability heuristic</strong></td>
+                <td>Giudichi la probabilità in base a quanto facilmente ti viene in mente un esempio</td>
+                <td>Sopravvaluti rischi memorabili (attacco terroristico) e sottovaluti rischi comuni (incidente stradale)</td>
+                <td>Cerca dati statistici reali prima di giudicare probabilità</td>
+            </tr>
+            <tr>
+                <td><strong>WYSIATI</strong></td>
+                <td>"What You See Is All There Is" - costruisci una storia con le info che hai, ignorando quelle mancanti</td>
+                <td>Credi di aver capito il problema quando in realtà hai solo una parte delle informazioni</td>
+                <td>Chiediti sempre: "Cosa <em>non</em> so? Quali dati mi mancano?"</td>
+            </tr>
+            <tr>
+                <td><strong>Planning fallacy</strong></td>
+                <td>Sottostimi sistematicamente tempi e costi</td>
+                <td>Ogni progetto sfora tempi e budget</td>
+                <td>Usa la "reference class forecasting": guarda quanto ci è voluto per progetti simili in passato</td>
+            </tr>
+            <tr>
+                <td><strong>Substitution</strong></td>
+                <td>Quando una domanda è difficile, il cervello la sostituisce con una più facile senza che tu te ne accorga</td>
+                <td>"Questo progetto avrà successo?" diventa "Mi piace questo progetto?" - senza che tu noti lo scambio</td>
+                <td>Scrivi la domanda esatta a cui devi rispondere e verificala dopo aver risposto</td>
+            </tr>
+            <tr>
+                <td><strong>Sunk cost fallacy</strong></td>
+                <td>Continui a investire in qualcosa perché hai già investito molto, anche se non funziona</td>
+                <td>Non abbandoni una soluzione fallimentare perché "abbiamo già speso 6 mesi"</td>
+                <td>Decidi guardando solo il futuro: "Se partissi da zero oggi, investirei ancora in questo?"</td>
+            </tr>
+            <tr>
+                <td><strong>Framing effect</strong></td>
+                <td>La stessa informazione presentata diversamente porta a decisioni diverse</td>
+                <td>"Il progetto ha il 90% di probabilità di successo" vs. "Il 10% dei progetti come questo fallisce" - stessa info, reazioni diverse</td>
+                <td>Riformula il problema in modi diversi e verifica se la tua risposta cambia</td>
+            </tr>
+        </table>
+
+        <div class="highlight-box">
+            <strong>Il meta-principio:</strong> La consapevolezza dei bias non ti rende immune da essi (Kahneman stesso ha ammesso di esserne vittima). Ma ti permette di costruire <strong>processi</strong> che li neutralizzano: checklist, devil's advocate, pre-mortem analysis, e soprattutto il metodo di Popper di cercare attivamente la confutazione.
+        </div>
+
+        <div class="sources">
+            <strong>Fonti:</strong><br>
+            <a href="https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow">Thinking, Fast and Slow - Wikipedia</a><br>
+            <a href="https://suebehaviouraldesign.com/kahneman-fast-slow-thinking/">Kahneman Fast and Slow Thinking Explained</a><br>
+            <a href="https://readingraphics.com/book-summary-thinking-fast-and-slow/">Book Summary: Thinking, Fast and Slow</a>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 9 -->
+        <!-- ================================================================ -->
+        <h2 id="parte9">9. Problem solving nell'era AI</h2>
+
+        <p>L'intelligenza artificiale cambia radicalmente il gioco. Per la prima volta nella storia, un essere umano può delegare la fase di <em>esecuzione</em> della soluzione a una macchina potentissima. Ma questo non rende il problem solving meno importante - lo rende <strong>più</strong> importante, perché sposta il valore sulla fase che le AI non possono fare da sole: definire il problema giusto.</p>
+
+        <h3>9.1 La nuova divisione del lavoro</h3>
+        <table>
+            <tr>
+                <th>Fase</th>
+                <th>Chi è migliore</th>
+                <th>Perché</th>
+            </tr>
+            <tr>
+                <td>Identificare il problema (framing)</td>
+                <td><strong>Umano</strong></td>
+                <td>Richiede contesto, valori, giudizio, conoscenza del mondo reale</td>
+            </tr>
+            <tr>
+                <td>Scomporre il problema (decomposition)</td>
+                <td><strong>Umano + AI</strong></td>
+                <td>L'umano definisce i confini, l'AI può suggerire scomposizioni</td>
+            </tr>
+            <tr>
+                <td>Generare soluzioni candidate</td>
+                <td><strong>AI</strong></td>
+                <td>Può esplorare lo spazio delle soluzioni molto più velocemente</td>
+            </tr>
+            <tr>
+                <td>Eseguire la soluzione</td>
+                <td><strong>AI</strong></td>
+                <td>Scrittura codice, analisi dati, generazione contenuti, automazione</td>
+            </tr>
+            <tr>
+                <td>Valutare la soluzione</td>
+                <td><strong>Umano</strong></td>
+                <td>L'AI non sa se la soluzione risponde davvero al bisogno originale</td>
+            </tr>
+            <tr>
+                <td>Iterare e riformulare</td>
+                <td><strong>Umano</strong></td>
+                <td>Richiede comprensione profonda di cosa non ha funzionato e perché</td>
+            </tr>
+        </table>
+
+        <h3>9.2 Le 4 competenze chiave per lavorare con le AI</h3>
+
+        <h4>1. Problem Decomposition (Scomposizione)</h4>
+        <p>Spezzare un problema grande in sub-task con input e output chiari. La granularità giusta per l'AI è un sub-task che richiederebbe a un umano circa 2 ore, con confini input/output ben definiti. Troppo grande = l'AI perde il filo. Troppo piccolo = overhead di coordinamento.</p>
+
+        <h4>2. Specification (Specificazione)</h4>
+        <p>Definire con precisione: lo stato attuale, lo stato desiderato, i vincoli, i criteri di successo, e i casi limite. Più sei preciso nella specifica, migliore è l'output dell'AI. Questo è esattamente il "capire il problema" di Polya, ma applicato alla comunicazione uomo-macchina.</p>
+
+        <h4>3. Evaluation (Valutazione)</h4>
+        <p>Giudicare criticamente l'output dell'AI. L'AI può generare soluzioni plausibili ma sbagliate (allucinazioni). Servono le competenze di dominio per distinguere una soluzione corretta da una che "sembra corretta". È il momento dell'EE (Error Elimination) di Popper.</p>
+
+        <h4>4. Iteration (Iterazione)</h4>
+        <p>Quando l'output non è soddisfacente, la competenza chiave è capire <em>perché</em> e riformulare il problema in modo diverso. Non è "riprovare con parole diverse" - è abduzione (Peirce): osservare il risultato inatteso, formulare un'ipotesi su cosa è andato storto, e ristrutturare la richiesta di conseguenza.</p>
+
+        <h3>9.3 Le 6 famiglie di tecniche di prompting</h3>
+        <p>La ricerca ha catalogato 58 tecniche di prompt engineering, organizzate in 6 famiglie (dal "Prompt Report"):</p>
+        <ol>
+            <li><strong>Zero-shot:</strong> chiedi direttamente senza esempi</li>
+            <li><strong>Few-shot:</strong> fornisci esempi di input/output desiderato</li>
+            <li><strong>Thought generation (Chain-of-thought):</strong> chiedi all'AI di ragionare passo per passo</li>
+            <li><strong>Ensembling:</strong> genera multiple risposte e seleziona o combina le migliori</li>
+            <li><strong>Self-criticism:</strong> chiedi all'AI di criticare e migliorare la propria risposta</li>
+            <li><strong>Decomposition:</strong> spezza il task in sotto-task eseguiti sequenzialmente</li>
+        </ol>
+
+        <div class="highlight-box">
+            <strong>Il collegamento con l'ontologia:</strong> Nota come le 6 famiglie mappano perfettamente sui framework classici. Chain-of-thought = "capire il problema" di Polya. Self-criticism = "Error Elimination" di Popper. Decomposition = scomposizione di McKinsey/Polya. Few-shot = analogia di Polya. I principi non cambiano: cambiano gli strumenti.
+        </div>
+
+        <h3>9.4 Il futuro: dall'agentic AI al problem framing come professione</h3>
+        <p>Con i modelli AI che operano ora come "lavoratori" che eseguono compiti per ore o giorni contro una specifica senza fare check-in intermedi, la competenza fondamentale diventa scrivere specifiche impeccabili. LinkedIn riporta un aumento del 250% nelle offerte legate al prompt engineering. Ma il vero valore non è nella tecnica del prompt - è nella capacità di:</p>
+        <ul>
+            <li>Identificare il problema reale vs. quello apparente</li>
+            <li>Scomporlo in modo che sia eseguibile da un agente autonomo</li>
+            <li>Definire criteri di verifica che l'agente possa applicare autonomamente</li>
+            <li>Progettare il "meta-processo" di come l'AI deve affrontare il problema</li>
+        </ul>
+
+        <div class="sources">
+            <strong>Fonti:</strong><br>
+            <a href="https://www.lennysnewsletter.com/p/ai-prompt-engineering-in-2025-sander-schulhoff">AI Prompt Engineering in 2025 - Lenny's Newsletter</a><br>
+            <a href="https://fferoz.medium.com/your-prompting-skills-just-expired-here-are-the-four-that-actually-matter-in-2026-6763794eb0a4">The 4 AI Prompting Skills That Matter in 2026</a><br>
+            <a href="https://www.ibm.com/think/prompt-engineering">IBM Guide to Prompt Engineering 2026</a><br>
+            <a href="https://www.lakera.ai/blog/prompt-engineering-guide">Lakera: Ultimate Guide to Prompt Engineering</a><br>
+            <a href="https://www.refontelearning.com/blog/prompt-engineering-the-next-big-thing-in-ai-for-2026">Refonte Learning: Prompt Engineering 2025-2026</a>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PARTE 10 -->
+        <!-- ================================================================ -->
+        <h2 id="parte10">10. Percorso di studio consigliato</h2>
+
+        <h3>Fase 1: Le fondamenta operative (settimane 1-3)</h3>
+        <ol>
+            <li><strong>George Polya - How to Solve It</strong> (<a href="https://math.hawaii.edu/home/pdf/putnam/PolyaHowToSolveIt.pdf">PDF gratuito</a>) - Il metodo base. Leggilo con carta e penna, prova le euristiche su problemi reali.</li>
+            <li>Pratica i <strong>5 Whys</strong> su 3 problemi reali della tua vita/lavoro. Scrivi le catene causali.</li>
+        </ol>
+
+        <h3>Fase 2: Il mindset epistemologico (settimane 4-6)</h3>
+        <ol>
+            <li><strong>Karl Popper - All Life is Problem Solving</strong> (<a href="https://www.routledge.com/All-Life-is-Problem-Solving/Popper/p/book/9780415249928">Routledge</a>) - Interiorizza lo schema P1 &rarr; TS &rarr; EE &rarr; P2</li>
+            <li><strong>Karl Popper - Conjectures and Refutations</strong> - Almeno l'introduzione e i primi 3 capitoli</li>
+            <li>Esercizio: per ogni decisione importante della settimana, cerca attivamente 3 motivi per cui la tua scelta potrebbe essere sbagliata</li>
+        </ol>
+
+        <h3>Fase 3: I pattern dell'invenzione (settimane 7-9)</h3>
+        <ol>
+            <li><strong>Genrich Altshuller - And Suddenly the Inventor Appeared</strong> - I 40 principi</li>
+            <li>Pratica con la <a href="https://www.triz40.com/aff_Principles_TRIZ.php">matrice interattiva TRIZ</a></li>
+            <li>Esercizio: prendi 3 problemi dal tuo lavoro e cerca di identificare la "contraddizione tecnica" al centro di ognuno</li>
+        </ol>
+
+        <h3>Fase 4: I bias e le trappole (settimane 10-12)</h3>
+        <ol>
+            <li><strong>Daniel Kahneman - Thinking, Fast and Slow</strong> - Concentrati sulle parti II e III</li>
+            <li>Esercizio: tieni un diario delle decisioni. Annota la decisione, il tuo livello di confidenza, e il risultato. Dopo un mese, confronta confidenza e risultati: dove eri troppo sicuro?</li>
+        </ol>
+
+        <h3>Fase 5: La visione ontologica profonda (settimane 13-16)</h3>
+        <ol>
+            <li><strong>Herbert Simon - The Sciences of the Artificial</strong> - Capitoli 1, 4, 5</li>
+            <li><strong>Gilles Deleuze - Difference and Repetition</strong> - Capitoli 3 e 4 (consiglio: leggi prima la <a href="https://en.wikipedia.org/wiki/Difference_and_Repetition">guida su Wikipedia</a> e il <a href="https://henrysomershall.net/wp-content/uploads/2017/05/deleuzes-difference-and-repetition-ch-1-sample.pdf">reader's guide di Somers-Hall</a>)</li>
+        </ol>
+
+        <h3>Fase 6: Applicazione nell'era AI (continua)</h3>
+        <ol>
+            <li>Studia le <a href="https://www.lakera.ai/blog/prompt-engineering-guide">tecniche avanzate di prompting</a></li>
+            <li>Pratica la scomposizione di problemi complessi in task per AI ogni giorno</li>
+            <li>Costruisci un "repertorio di pattern": ogni volta che risolvi un problema, annota la struttura e cercala in altri domini (isomorfismi)</li>
+        </ol>
+
+        <h3>Letture aggiuntive</h3>
+        <ul>
+            <li><strong>Nassim Taleb - The Black Swan</strong> - Sulla gestione dell'incertezza radicale</li>
+            <li><strong>Donella Meadows - Thinking in Systems</strong> - L'introduzione definitiva al systems thinking</li>
+            <li><strong>Richard Feynman - Surely You're Joking, Mr. Feynman!</strong> - Il problem solving come stile di vita</li>
+            <li><strong>Douglas Hofstadter - Gödel, Escher, Bach</strong> - Isomorfismi tra logica, arte e musica</li>
+        </ul>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>Documento compilato il 23 marzo 2026</p>
+            <p>Fonti verificate da ricerca web. Tutti i link sono attivi al momento della compilazione.</p>
+        </div>
+
+    </div>
+</body>
+</html>
