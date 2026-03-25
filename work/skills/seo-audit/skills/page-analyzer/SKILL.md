@@ -14,6 +14,11 @@ Prende una URL, la scrapa via MCP, estrae struttura completa (H-tag, entita, sch
 - Successo: gap-finder ha tutti i dati per cross-reference senza rileggere la pagina
 - Fallimento: gap-finder deve richiedere ri-analisi per dati mancanti
 
+## Gotchas
+- **Firecrawl restituisce HTML parziale**: pagine con lazy loading o infinite scroll hanno contenuto tagliato. Verificare che il word count sia realistico (>200 parole per una landing page).
+- **CWV API senza risultati**: PageSpeed Insights puo restituire dati vuoti per pagine nuove o con poco traffico. Segnalare "CWV non disponibile" invece di inventare metriche.
+- **H1 nel template, non nel contenuto**: alcuni CMS mettono l'H1 nel template (brand name). Distinguere tra H1 semantico della pagina e H1 del layout.
+
 ## Runtime Rules
 1. Firecrawl MCP per scraping. Se fallisce (403, timeout): WebFetch come fallback. Se anche quello fallisce: scrivere page_profile con status SCRAPE_FAILED, STOP.
 2. CWV: WebFetch su PageSpeed Insights API (`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url={URL}&strategy=mobile`). Estrarre LCP, INP, CLS. Free, no key.

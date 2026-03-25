@@ -4,6 +4,12 @@
 
 Dato un URL di una pagina web, generare un articolo off-page SEO di massimo 500 parole confezionato in un DOCX pronto per l'outreach Papernest. L'articolo è giornalistico, basato sui fatti della fonte, con link interni papernest.it integrati naturalmente.
 
+## Gotchas
+- **Link pool stale**: i link in `link_pool.md` possono diventare 404. Se un link sembra obsoleto o il dominio non risponde, segnalare e usare un altro link dal pool.
+- **Fonte con paywall/cookie wall**: il fetch fallisce silenziosamente e l'agente inventa contenuto. Se il fetch restituisce meno di 200 parole utili, STOP — non procedere.
+- **Conteggio parole sballato**: il wrapper outreach (intro Teresa + footer) NON conta nelle 500 parole. Solo il corpo tra INIZIO e FINE.
+- **Anchor text ripetitivi**: "scopri di più", "leggi qui" non sono anchor descrittivi. Ogni anchor deve contenere keyword rilevanti al topic della pagina linkata.
+
 ## Runtime Rules
 
 1. **Mai superare 500 parole** nel corpo articolo (da INIZIO DEL TESTO a FINE DEL TESTO, titolo escluso)

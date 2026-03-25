@@ -14,6 +14,11 @@ Incrocia tutti i dati raccolti dalle altre sub-skill e produce IL deliverable fi
 - Successo: Alessandro o un content agent usa il report direttamente senza chiedere chiarimenti
 - Fallimento: raccomandazioni vaghe tipo "migliora il contenuto" senza dettaglio
 
+## Gotchas
+- **False gap**: un topic presente in 2 competitor ma non nella own page potrebbe non essere rilevante (competitor diversi, intent diverso). Verificare che il gap sia effettivamente una mancanza, non una scelta.
+- **Raccomandazioni circolari**: "aggiungi piu contenuto" non e una raccomandazione — e una tautologia. Ogni azione deve specificare COSA aggiungere, DOVE, e PERCHE migliorerebbe il ranking.
+- **Dati insufficienti confusi con gap reali**: se manca un page_profile perche il scraping e fallito, non confondere i dati mancanti con gap SEO.
+
 ## Runtime Rules
 1. Leggere TUTTI i file `.tmp/` disponibili prima di iniziare. Non partire se manca almeno 1 serp_profile O almeno 1 page_profile.
 2. Confronto sempre: own_page vs competitors. Se no "own page" esplicita: benchmark = mediana competitor.

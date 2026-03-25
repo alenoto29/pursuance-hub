@@ -15,6 +15,11 @@ Aggrega i dati sentiment e produce tre deliverable azionabili: pain point summar
 - **Successo:** il team creativo legge i brief e produce ads in <1 ora senza domande aggiuntive
 - **Fallimento:** gli insight sono generici ("il sentiment è prevalentemente negativo"), i verbatim non sono rappresentativi, i brief richiedono rielaborazione
 
+## Gotchas
+- **Verbatim cherry-picking**: selezionare solo i commenti piu estremi distorce il quadro. I verbatim devono essere rappresentativi del cluster, non gli outlier.
+- **Brief troppo astratti**: "fai leva sulla frustrazione" non e un brief creativo. Servono: headline proposta, angolo specifico, emotion target, CTA suggerita.
+- **Lingua mista nel report**: report in italiano, verbatim in francese, headline ads in francese. Non mischiarli — sezioni separate e chiare.
+
 ## Runtime Rules
 
 1. `analyzed_comments.csv` è l'unica fonte dati — mai inventare o interpolare

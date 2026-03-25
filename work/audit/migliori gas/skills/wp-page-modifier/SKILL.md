@@ -14,6 +14,12 @@ Esegue modifiche strutturali alla pagina offerte-gas di WP Papernest, producendo
 - Successo: Alessandro incolla l'output su WP, la pagina renderizza correttamente su desktop e mobile senza interventi manuali
 - Fallimento: l'HTML incollato rompe il layout, i placeholder `$IT_*$` non funzionano, o serve editing manuale post-incolla
 
+## Gotchas
+- **Placeholder rotti**: `$IT_*$` e `$italy_*$` sono variabili WP dinamiche. Anche un singolo spazio aggiunto li rompe. Copiarli character-by-character.
+- **Card desktop/mobile disallineate**: modificare solo la versione desktop e dimenticare la mobile e l'errore piu frequente. Ogni modifica = 2 blocchi.
+- **Gas ≠ Luce**: quando copi pattern dalla pagina luce, cambiare TUTTE le unita (kWh→Smc, PUN→PSV, 270 kWh→80 Smc). Uno dimenticato rompe la credibilita.
+- **Componenti ppn-* non standard**: `ppn-deal`, `ppn-cta`, `ppn-callout` hanno sintassi specifica WP. Non inventare attributi — usare solo quelli presenti nel codice esistente.
+
 ## Runtime Rules
 1. **Leggere SEMPRE il codice gas attuale prima di modificare** — mai lavorare a memoria, il codice potrebbe essere cambiato
 2. **Preservare tutti i placeholder** `$IT_*$`, `$italy_*$` — sono variabili dinamiche WP, toccarli = pagina rotta

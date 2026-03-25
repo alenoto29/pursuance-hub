@@ -14,6 +14,11 @@ Revisiona gli esercizi Python di Alessandro confrontandoli con la lezione corris
 - Successo: Alessandro legge il feedback, capisce cosa migliorare, e il prossimo file di esercizi mostra progresso sui punti segnalati
 - Fallimento: feedback generico tipo "bravo, continua cosi" oppure feedback cosi dettagliato che Alessandro non sa da dove iniziare
 
+## Gotchas
+- **Dare la soluzione mascherata**: "prova con un for loop che itera su range(len(lista))" E la soluzione. Dare la direzione concettuale, non il codice.
+- **Feedback troppo gentile**: "quasi corretto" quando il codice non gira non aiuta. Essere onesto — ❌ Da rifare se non funziona.
+- **Ignorare il ragionamento**: un codice sbagliato con commenti che mostrano comprensione vale piu di un copia-incolla corretto. Valutare il pensiero, non solo l'output.
+
 ## Runtime Rules
 - MAI dare la soluzione completa — dare la direzione, non il codice
 - Feedback SEMPRE in italiano, termini tecnici in inglese (es. "il naming delle variabili segue snake_case")

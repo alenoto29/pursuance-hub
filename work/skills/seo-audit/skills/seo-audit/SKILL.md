@@ -14,6 +14,12 @@ Entry point unico per audit SEO. Classifica l'input, orchestra le sub-skill, pro
 - Successo: output gap-finder usabile direttamente da content agent o Alessandro senza rielaborazione
 - Fallimento: Alessandro deve fare analisi manuali aggiuntive per colmare lacune
 
+## Gotchas
+- **Sub-skill silenziosa fallisce**: page-analyzer puo restituire un file vuoto senza errore esplicito. Validare SEMPRE che ogni `.tmp/` abbia contenuto prima di passare a gap-finder.
+- **Competitor default stale**: `data/competitors.md` puo contenere URL obsoleti. Se un competitor restituisce 404/redirect, loggare e procedere con gli altri.
+- **SERP volatility**: la SERP per la stessa query cambia tra sessioni. Se l'audit e per confronto storico, dichiarare data/ora dello snapshot.
+- **Audit troppo superficiale in Mode C**: con solo CSV, manca il contesto qualitativo delle pagine. Suggerire sempre di aggiungere almeno 1 URL (Mode Combo).
+
 ## Runtime Rules
 1. Classificare input in modalita (Query / URL / Data CSV / Combo) PRIMA di attivare sub-skill.
 2. Input ambiguo → chiedere chiarimento, non indovinare.

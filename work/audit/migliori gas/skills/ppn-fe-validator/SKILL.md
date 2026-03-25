@@ -14,6 +14,11 @@ Valida che l'HTML prodotto da wp-page-modifier sia tecnicamente corretto e compa
 - Successo: ogni errore segnalato è un bug reale che avrebbe rotto la pagina; nessun falso positivo
 - Fallimento: l'HTML passa la validazione ma rompe su WP, o la validazione blocca HTML che funzionerebbe perfettamente
 
+## Gotchas
+- **Best practices ≠ WP reality**: inline styles, tag non semantici, pattern non convenzionali sono NORMALI in WP Papernest. Non segnalarli come errori.
+- **CSS :has() supportato**: browser target sono moderni, `:has()` funziona. Non flaggare come incompatibilita.
+- **Tag custom ppn-* non sono errori HTML**: `ppn-deal`, `ppn-cta` sono web components validi nell'ambiente WP. I validatori HTML standard li flaggano — ignorare.
+
 ## Runtime Rules
 1. **Validare contro l'ambiente reale, non contro standard ideali** — WP Papernest usa inline styles ovunque, tag custom `ppn-*`, e pattern non convenzionali. Se funziona su WP, è valido
 2. **Errori bloccanti vs warning** — un tag non chiuso è bloccante (rompe la pagina). Un colore leggermente diverso dal design system è warning (non rompe, ma è incoerente)

@@ -15,6 +15,11 @@ Trasforma i JSON grezzi dallo scraping in un CSV pulito e strutturato, filtrando
 - **Successo:** il CSV contiene solo commenti in francese, significativi, senza duplicati, pronti per l'analisi
 - **Fallimento:** spam che passa i filtri, commenti validi scartati in massa, campi vuoti nel CSV
 
+## Gotchas
+- **Commenti code-switching**: molti utenti francesi mischiano francese e arabo/inglese. Il filtro lingua puo scartare commenti validi con qualche parola straniera. Tenere se >60% del testo e francese.
+- **Duplicati non identici**: utenti che riscrivono lo stesso commento con piccole variazioni. Usare similarita >90% come soglia, non solo match esatto.
+- **Emoji come contenuto**: un commento "😤😤😤 franchement" ha contenuto emotivo valido. Scartare SOLO commenti che sono unicamente emoji senza testo.
+
 ## Runtime Rules
 
 1. Leggere solo da `raw_data/` — mai modificare i file raw

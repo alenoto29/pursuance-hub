@@ -14,6 +14,11 @@ Prende export CSV (GSC e/o Ahrefs), li analizza e li mergia se entrambi disponib
 - Successo: le top 5 opportunita sono implementabili direttamente (query specifica + azione)
 - Fallimento: opportunita generiche tipo "migliora il contenuto" senza indicazioni precise
 
+## Gotchas
+- **GSC date range non dichiarato**: l'export GSC non include il range di date — chiedere sempre all'utente o inferire dal filename. Senza, i dati sono inutili per confronti.
+- **Cannibalizzazione falsi positivi**: due pagine che rankano per la stessa query non e sempre cannibalizzazione — possono targetizzare intent diversi. Verificare le pagine prima di flaggare.
+- **CPC come proxy di valore**: CPC alto non sempre = keyword di valore per contenuto organico. Serve per prioritizzare, non per decidere.
+
 ## Runtime Rules
 1. Supporta 3 fonti CSV (almeno 1 obbligatoria):
    - `data/gsc/Queries.csv` — colonne: Query, Clicks, Impressions, CTR, Position

@@ -31,8 +31,36 @@ Questo repo opera con un approccio **spec-driven**: le skill sono specifiche ese
 
 Ogni SKILL.md segue questa anatomia (ordine intenzionale):
 ```
-Intent → Runtime Rules (max 8) → Test Prompt (behavioral) → Input → Workflow → Output → QA Gates
+Intent → Gotchas → Runtime Rules (max 8) → Test Prompt (behavioral) → Input → Workflow → Output → QA Gates
 ```
+
+### Skill = cartella, non solo file
+
+Una skill è una **cartella** che può contenere script, asset, dati, riferimenti — non solo un SKILL.md. Usare il file system come progressive disclosure: dire a Claude quali file ci sono nella skill, e li leggerà quando servono.
+
+Pattern consigliati per sotto-file:
+- `references/` — doc API, snippet di codice, specifiche tecniche
+- `examples/` — output di esempio, template
+- `assets/` — file template (DOCX, HTML), immagini
+- `data/` — config, log, dati persistenti tra esecuzioni
+- `scripts/` — helper Python/Bash riusabili dalla skill
+
+### Sezione Gotchas (obbligatoria)
+
+Ogni skill DEVE avere una sezione `## Gotchas` tra Intent e Runtime Rules. Contiene i fallimenti ricorrenti e i comportamenti inattesi che l'agente deve evitare. Questa è la sezione a più alto segnale di tutta la skill — va costruita e aggiornata con evidenze da usi reali.
+
+### Tassonomia skill
+
+Le skill del repo rientrano in queste categorie:
+- **Code Scaffolding**: `skill-builder`, `frontend-scheda-offerta`
+- **Data Fetching & Analysis**: `seo-audit` (orchestratore), `data-analyzer`, `scraper`
+- **Business Process**: `off-page-skill`, `prompt-optimizer`
+- **Code Quality & Review**: `seo-scheda-offerta` (con Reflection Gate)
+- **Runbook**: `problem-solver`
+
+Categorie ancora da coprire:
+- **Product Verification**: skill che verifica output HTML (validità, componenti WP, SEO on-page)
+- **Library & API Reference**: skill per Ahrefs API, GSC API, Apify patterns
 
 Dove vivono le skill:
 - Skill di progetto → nella cartella del progetto (es. `work/scheda-offerta/skills/`)
@@ -44,7 +72,11 @@ Dove vivono le skill:
 1. Prompt lungo/ambiguo → **prompt-optimizer** prima di tutto
 2. "Crea una skill" / "nuova skill per X" → **skill-builder**
 3. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
-4. Progetti con CLAUDE.md proprio (es. `sentiment_insta/`, `spec_offerte_ready/`, `personal/29/`) → leggere il loro CLAUDE.md per regole locali
+4. Progetti con CLAUDE.md proprio → **leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root.
+   - `work/sentiment_insta/CLAUDE.md`
+   - `work/spec_offerte_ready/CLAUDE.md`
+   - `work/off-page/CLAUDE.md`
+   - `personal/29/CLAUDE.md`
 
 ## Prompt Optimizer (globale)
 
@@ -90,8 +122,17 @@ PHP 8+, Vanilla JS. Funnel 3 step + chatbot OpenAI con fallback keyword. Ha SPEC
 ### work/off-page/ — Articoli off-page SEO
 Articoli notizia per outreach Whale/Papernest. Skill dedicata, spec, output DOCX.
 
+### work/audit/ — Audit SEO pagine Papernest
+2 sotto-progetti: `audit podi` e `migliori gas`. Il progetto `migliori gas` ha 3 skill dedicate (`wp-page-modifier`, `ppn-ux-reviewer`, `ppn-fe-validator`) e genera output con istruzioni manuali per WP.
+
+### work/landing-risparmio/ — Landing page risparmio
+Brainstorming e prototipazione landing page.
+
 ### work/tools-brainstorming/ — 15 tool SEO interattivi
 HTML/CSS/JS. 10 tool base + 5 calcolatori avanzati + integrazione Google Sheets.
+
+### personal/29/ — Workspace contenuti SEO papernest.it
+HTML/CSS puro per WordPress. Brand colors: Purple `#5A51FF`/`#6C75F4`, Green `#49C5AE`. Ha CLAUDE.md proprio con convenzioni WP specifiche (inline flexbox > grid, output separato intro/testo).
 
 ### study/python/ — Piano formativo
 6 settimane (Python → API → SQL → Git). Regola: 45 min/giorno, NO Claude per scrivere codice. Piano in `PIANO.md`.
@@ -108,6 +149,12 @@ HTML/CSS/JS. 10 tool base + 5 calcolatori avanzati + integrazione Google Sheets.
 - Naming: `YYYY-MM-DD_nome-descrittivo.md`
 - Ogni file vault ha header con: data, tipo, contesto, perché funziona
 - Suggerire proattivamente quando un output merita di essere salvato
+
+## Dipendenze cross-progetto
+
+- `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni degli articoli
+- `work/spec_offerte_ready/` produce il Differentiation Report che alimenta la generazione HTML delle schede offerta
+- `personal/skills/prompt-optimizer/` va attivato prima di qualsiasi altra skill quando il prompt è ambiguo
 
 ## Cosa NON mettere qui
 

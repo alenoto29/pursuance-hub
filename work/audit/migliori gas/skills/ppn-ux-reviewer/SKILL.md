@@ -14,6 +14,11 @@ Analizza le modifiche HTML applicate alla pagina offerte-gas e segnala problemi 
 - Successo: ogni warning segnalato è un problema reale che Alessandro conferma; nessun falso positivo che fa perdere tempo
 - Fallimento: la pagina va live con un problema UX evidente che il reviewer non ha segnalato, o il reviewer blocca con warning irrilevanti
 
+## Gotchas
+- **Falsi positivi su pagine lunghe**: pagine di comparazione sono VOLUTAMENTE lunghe. Non segnalare "troppo contenuto" — il pattern e corretto per questo tipo di pagina.
+- **CTA below the fold su mobile**: il 65%+ del traffico e mobile. Se una CTA principale non e visibile entro 2 scroll su mobile, e un problema reale.
+- **Warning estetici che bloccano**: un colore leggermente diverso NON e un problema UX. Bloccare solo per impatto su conversione/comprensione/usabilita.
+
 ## Runtime Rules
 1. **Analizzare sempre nel contesto della pagina intera** — un elemento isolato può sembrare ok ma rompere il flusso se c'è troppo dello stesso tipo prima/dopo
 2. **Mobile-first** — ogni check parte dalla versione mobile (max-width 340px), poi desktop. Il 65%+ del traffico Papernest è mobile

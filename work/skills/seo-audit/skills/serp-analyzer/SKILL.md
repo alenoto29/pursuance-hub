@@ -14,6 +14,11 @@ Prende una query, scrapa la SERP via MCP, produce un profilo strutturato con int
 - Successo: gap-finder identifica pattern vincenti senza rileggere la SERP
 - Fallimento: dati mancanti o intent mal classificato → raccomandazioni fuorvianti
 
+## Gotchas
+- **SERP localizzata**: i risultati cambiano per localita e lingua. Dichiarare sempre da dove arriva lo snapshot (country/language del tool usato).
+- **AI Overview non scrapabile**: il contenuto AIO e spesso bloccato o renderizzato via JS. Se il fetch fallisce, documentare e non inventare.
+- **PAA dinamiche**: le PAA cambiano ad ogni refresh. Catturare le prime visibili e dichiarare che non sono esaustive.
+
 ## Runtime Rules
 1. Usare Firecrawl MCP per scrapare la SERP. Fallback: WebSearch.
 2. Classificare intent in ESATTAMENTE 1 delle 4 categorie: Informational, Commercial, Transactional, Navigational. Se misto: primario + secondario.

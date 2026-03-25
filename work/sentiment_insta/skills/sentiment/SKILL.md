@@ -15,6 +15,11 @@ Classifica ogni commento con sentiment, tema, pain point, intensità emotiva e f
 - **Successo:** i pain point estratti sono coerenti con una lettura manuale dei commenti, i verbatim selezionati sono effettivamente rappresentativi
 - **Fallimento:** classificazioni incoerenti, pain point generici, verbatim irrilevanti selezionati
 
+## Gotchas
+- **Ironia/sarcasmo francese**: "super service 👏" puo essere sarcasmo. Se il contesto del post e negativo e il commento sembra troppo positivo, flaggare come AMBIGUOUS.
+- **Batch troppo grandi**: processare 500+ commenti in un singolo prompt degrada la qualita. Max 50 commenti per batch.
+- **Pain point troppo generici**: "mauvais service" non e un pain point — e un sentiment. Il pain point deve essere specifico: "delai de remboursement trop long", "impossible de joindre le service client".
+
 ## Runtime Rules
 
 1. L'analisi viene eseguita direttamente da Claude Code in conversazione (no API key necessaria)

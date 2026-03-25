@@ -7,6 +7,12 @@ description: Analisi SEO completa per schede offerta energia (luce/gas) su paper
 
 Esegui un'analisi SEO completa per una scheda offerta energia su papernest.it, producendo tutti i deliverable necessari per posizionarsi organicamente su Google Search, rich snippets e AI Overviews.
 
+## Gotchas
+- **403 sul competitor scraper**: segugio.it e altri competitor bloccano bot. Fallback: chiedere ad Alessandro l'HTML salvato manualmente. Non inventare dati competitor.
+- **ARERA CSV con formato cambiato**: ARERA aggiorna il formato periodicamente. Se le colonne non matchano, STOP e segnalare — non cercare di parsare con assunzioni.
+- **Reflection Gate ignorata**: la tentazione e consegnare senza passare per Tool 09. La gate e obbligatoria — score < 90 = non consegnare.
+- **Keyword cannibalization**: se la keyword principale e gia targetizzata da un'altra pagina papernest.it, segnalare il rischio PRIMA di produrre il content brief.
+
 ## Runtime Rules
 
 - Eseguire le fasi in sequenza rigorosa (0 → 6), senza saltare step.

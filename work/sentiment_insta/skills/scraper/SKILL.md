@@ -15,6 +15,12 @@ Raccoglie commenti da post Instagram specifici usando `apify/instagram-comment-s
 - **Successo:** ogni post in `posts.json` ha il suo JSON in `raw_data/`, con >= 90% dei commenti disponibili effettivamente raccolti
 - **Fallimento:** file JSON mancanti senza log che spieghi il perché, o dati incompleti senza notifica
 
+## Gotchas
+- **Free tier Apify esaurito a meta scraping**: non c'e warning preventivo. Il job fallisce silenziosamente. Controllare i crediti residui PRIMA di lanciare batch grandi.
+- **Post con commenti disabilitati**: Apify restituisce lista vuota, non errore. Il file JSON avra `comments: []` — distinguerlo da un vero fallimento nel log.
+- **Shortcode ambigui**: URL con `/reel/` vs `/p/` hanno shortcode nello stesso formato ma sono contenuti diversi. Accettare entrambi ma loggare il tipo.
+- **Rate limit silenzioso**: Apify puo rallentare senza restituire 429. Se i risultati per post scendono improvvisamente sotto il 50% della media, probabilmente e throttling.
+
 ## Runtime Rules
 
 1. Leggere SEMPRE da `posts.json` — mai hardcodare URL

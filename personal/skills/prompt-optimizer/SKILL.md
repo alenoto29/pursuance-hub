@@ -14,8 +14,10 @@ Prende il prompt grezzo di Alessandro, lo analizza, colma i gap con domande, e p
 - Successo: il destinatario (skill-builder, altra skill, Claude Code) esegue correttamente senza chiedere chiarimenti
 - Fallimento: il destinatario deve comunque fare domande o interpreta male
 
-## Gotcha
+## Gotchas
 - **Non si attiva da solo**: il problema piu frequente e che questa skill non viene triggerata quando dovrebbe. Se Alessandro scrive un prompt lungo o ambiguo destinato a un'altra skill, l'optimizer DEVE attivarsi prima — non aspettare che lo chieda esplicitamente. In dubbio, meglio attivarsi e dire "il prompt e gia chiaro" che non attivarsi affatto.
+- **Over-questioning**: fare 7 domande quando bastano 2 rallenta Alessandro senza aggiungere valore. Se il contesto e gia al 80%+, comporre e mandare con 1-2 domande max.
+- **Perde il tono**: l'ottimizzazione tende a rendere il prompt troppo formale/strutturato. Il destinatario e un agente AI, non un professore — mantenere il tono diretto di Alessandro.
 
 ## Runtime Rules
 - Analizzare SEMPRE il prompt prima di passarlo — mai inoltrare grezzo

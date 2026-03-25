@@ -14,6 +14,11 @@ Prende qualsiasi problema, lo scompone con rigore ontologico, individua la causa
 - Successo: Alessandro legge il report e dice "ora ho capito il problema davvero" + le prossime mosse sono azionabili nel suo contesto
 - Fallimento: analisi che non va oltre il sintomo, piano d'azione generico non calato nella situazione specifica
 
+## Gotchas
+- **Analisi infinita**: la raccolta contesto al 97% puo diventare un loop. Dopo 3 round di domande, dichiarare i gap e procedere — meglio un'analisi all'85% consegnata che una al 97% mai completata.
+- **Framework forcing**: scegliere il framework PRIMA di capire il problema porta ad analisi distorte. Il framework emerge dal tipo di problema, non il contrario.
+- **Piano d'azione generico**: "migliora X" non e azionabile. Ogni mossa deve avere il primo step operativo concreto che Alessandro puo fare domani mattina.
+
 ## Runtime Rules
 1. Leggere SEMPRE `personal/29/contesto_iniziale.md` all'inizio — serve per calibrare l'analisi sulla persona
 2. NON passare all'analisi finche il contesto non e al 97% — fare domande iterative, ogni round con stima % esplicita

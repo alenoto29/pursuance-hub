@@ -16,6 +16,13 @@ Crea e migliora skill files (spec) per Claude Code. Solo per Alessandro — cont
 - Input tipici: transcript YouTube, thread Reddit/X, export Ahrefs/GSC, Excel, articoli
 - Le skill sono SPEC: l'agente le legge e sa esattamente cosa fare, senza interpretazioni
 
+## Gotchas
+- **Skill troppo lunghe**: oltre 150 righe l'agente perde focus. Splittare in SKILL.md + file companion in `references/`. Usare progressive disclosure: dire a Claude cosa c'è nella cartella, lui leggerà quando serve.
+- **Description generica**: la description nel frontmatter non è un riassunto — è il trigger per il modello. Se non elenca le keyword/frasi che attivano la skill, non verrà mai triggerata.
+- **Gotchas mancanti**: ogni skill DEVE avere una sezione Gotchas. Se la skill è nuova (v0.1), creare la sezione vuota con placeholder "Da popolare dopo 3-5 usi reali".
+- **Railroading**: istruzioni troppo rigide impediscono all'agente di adattarsi. Dare informazioni + flessibilità, non script passo-passo per ogni micro-decisione.
+- **Skill che duplicano conoscenza di Claude**: non spiegare cose che Claude sa già. Concentrarsi su ciò che spinge l'agente fuori dai suoi pattern default.
+
 ## Modalita
 
 ### 1. CREATE — Nuova skill da zero
@@ -116,7 +123,7 @@ L'ordine delle sezioni e intenzionale: prima l'intent (perche), poi i test (come
 ```markdown
 ---
 name: nome-skill
-description: "Cosa fa, quando attivarla, keyword trigger. Max 300 char."
+description: "Cosa fa, quando attivarla, keyword trigger. Max 300 char. Questa NON è un riassunto — è il trigger per il modello."
 ---
 
 # Nome Skill
@@ -129,6 +136,11 @@ Frase singola: cosa fa questa skill.
 - Sacrifica: [cosa accetta di perdere — es. "completezza esaustiva"]
 - Successo: [come sai che ha funzionato — es. "il content writer usa l'output senza rielaborarlo"]
 - Fallimento: [come sai che non ha funzionato — es. "output richiede >30 min di rielaborazione"]
+
+## Gotchas
+- Sezione a più alto segnale della skill. Fallimenti ricorrenti e comportamenti inattesi.
+- Se skill nuova (v0.1): "Da popolare dopo 3-5 usi reali."
+- Aggiornare SOLO con evidenze da usi reali, non con ipotesi.
 
 ## Runtime Rules
 - Regole NON negoziabili (max 8)

@@ -16,6 +16,12 @@ file di handoff SEO preparato dall'agente precedente.
 > Questa dipendenza è non negoziabile e vale per ogni fase del processo (draft, revisione, output finale).
 > Comando: `/frontend-design` oppure tool call esplicita sulla skill `frontend-design`.
 
+## Gotchas
+- **Prezzi inventati**: l'errore piu grave. Se un prezzo non e nella Sezione 3 del handoff, non esiste. Claude tende a "completare" tabelle con dati plausibili — mai.
+- **backdrop-filter su Safari**: serve sempre il prefix `-webkit-backdrop-filter`. Senza, il glass effect scompare su tutti i dispositivi Apple.
+- **JSON-LD modificato**: il JSON-LD della Sezione 9 va copiato VERBATIM. Qualsiasi modifica (anche formattazione) puo rompere i rich snippets.
+- **Font loading lento**: Google Fonts via CDN puo rallentare il paint. Usare `font-display: swap` su ogni `@font-face`.
+
 ## Runtime Rules
 
 - Leggere `landing page/FRONTEND_DESIGN_HANDOFF.md` per intero prima di scrivere una riga di HTML.
