@@ -1,6 +1,6 @@
 ---
 name: prompt-optimizer
-description: "Pre-processing di qualsiasi prompt di Alessandro. Analizza, identifica gap, fa domande mirate, poi produce un prompt ottimizzato per il destinatario. Attivare SEMPRE prima di passare un prompt a una skill o a un task complesso."
+description: "Ottimizza prompt vaghi o complessi prima di passarli a una skill o a Claude Code. Attiva quando Alessandro scrive un prompt lungo, ambiguo, con piu obiettivi, o dice 'ottimizza questo prompt', 'passa questo a X', 'fammi una skill per Y' (prima di skill-builder). Attiva anche quando il prompt menziona transcript, contenuti esterni, o task multi-step. NON attivare per richieste brevi e chiare come 'committa', 'leggi file X', 'correggi il bug'."
 ---
 
 # Prompt Optimizer
@@ -13,6 +13,9 @@ Prende il prompt grezzo di Alessandro, lo analizza, colma i gap con domande, e p
 - Sacrifica: velocita del primo scambio (le domande aggiungono un passaggio, ma risparmiano 5 iterazioni dopo)
 - Successo: il destinatario (skill-builder, altra skill, Claude Code) esegue correttamente senza chiedere chiarimenti
 - Fallimento: il destinatario deve comunque fare domande o interpreta male
+
+## Gotcha
+- **Non si attiva da solo**: il problema piu frequente e che questa skill non viene triggerata quando dovrebbe. Se Alessandro scrive un prompt lungo o ambiguo destinato a un'altra skill, l'optimizer DEVE attivarsi prima — non aspettare che lo chieda esplicitamente. In dubbio, meglio attivarsi e dire "il prompt e gia chiaro" che non attivarsi affatto.
 
 ## Runtime Rules
 - Analizzare SEMPRE il prompt prima di passarlo — mai inoltrare grezzo
