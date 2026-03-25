@@ -16,9 +16,9 @@ Accessibile da 2 laptop via GitHub — fare sempre `git pull` a inizio sessione.
 ### Struttura top-level
 ```
 work/           → progetti lavorativi (Papernest, SEO, tool)
-personal/       → skill riutilizzabili, contesto personale, extra
+personal/       → skill riutilizzabili (skills/), contesto, risorse (extra/)
 study/          → formazione (Python, esercizi, materiali)
-vault/          → output salvati (prompts, workflows, outputs)
+vault/          → output salvati (prompts/, workflows/, outputs/) — scaffolded, popolato on-demand
 ```
 
 ## Architettura: spec-driven
@@ -67,6 +67,11 @@ Dove vivono le skill:
 - Skill riutilizzabili → in `personal/skills/`
 - Skill condivise livello work → in `work/skills/` (es. `seo-audit/` con 5 sub-skill)
 - Per creare/migliorare una skill → `personal/skills/skill-builder/SKILL.md`
+
+### Skill riutilizzabili (`personal/skills/`)
+- `prompt-optimizer/` — preprocessa prompt ambigui prima di qualsiasi altra skill
+- `skill-builder/` — crea o migliora skill seguendo l'anatomia standard
+- `problem-solver/` — runbook per debug e problem solving strutturato
 
 ### Routing delle skill
 1. Prompt lungo/ambiguo → **prompt-optimizer** prima di tutto
@@ -125,11 +130,11 @@ Articoli notizia per outreach Whale/Papernest. Skill dedicata, spec, output DOCX
 ### work/audit/ — Audit SEO pagine Papernest
 2 sotto-progetti: `audit podi` e `migliori gas`. Il progetto `migliori gas` ha 3 skill dedicate (`wp-page-modifier`, `ppn-ux-reviewer`, `ppn-fe-validator`) e genera output con istruzioni manuali per WP.
 
-### work/landing-risparmio/ — Landing page risparmio
-Brainstorming e prototipazione landing page.
+### work/landing-risparmio/ — Landing page verticale ad alta conversione
+Landing page che combina 4 tool interattivi (profilo energetico, composizione bolletta, calcolatore risparmio, confronto fornitori) con sezioni editoriali. Obiettivo: portare l'utente da "sto pagando troppo?" a chiamata con team sales. Stato: brainstorming completato (`BRAINSTORMING.md`), implementazione non ancora iniziata.
 
 ### work/tools-brainstorming/ — 15 tool SEO interattivi
-HTML/CSS/JS. 10 tool base + 5 calcolatori avanzati + integrazione Google Sheets.
+HTML/CSS/JS puro, zero dipendenze esterne. 10 tool CSS-only (`html-css/`) + 5 calcolatori JS (`javascript/`). Integrazione Google Sheets via `google-sheets-setup/` (Apps Script + sheet-loader.js + sistema costanti `$ita_nrj_*$`). Palette condivisa: navy #1f2340, purple #5a51ff, lime #d9f247, teal #00c5af. Ogni tool e un file HTML standalone con meta SEO + JSON-LD.
 
 ### personal/29/ — Workspace contenuti SEO papernest.it
 HTML/CSS puro per WordPress. Brand colors: Purple `#5A51FF`/`#6C75F4`, Green `#49C5AE`. Ha CLAUDE.md proprio con convenzioni WP specifiche (inline flexbox > grid, output separato intro/testo).
@@ -147,13 +152,15 @@ HTML/CSS puro per WordPress. Brand colors: Purple `#5A51FF`/`#6C75F4`, Green `#4
 
 ### Vault
 - Naming: `YYYY-MM-DD_nome-descrittivo.md`
-- Ogni file vault ha header con: data, tipo, contesto, perché funziona
+- Ogni file vault ha header con: data, tipo, contesto, perche funziona
 - Suggerire proattivamente quando un output merita di essere salvato
+- Attualmente scaffolded (sottocartelle con `.gitkeep`), si popola on-demand
 
 ## Dipendenze cross-progetto
 
 - `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni degli articoli
 - `work/spec_offerte_ready/` produce il Differentiation Report che alimenta la generazione HTML delle schede offerta
+- `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02) adattati e compattati
 - `personal/skills/prompt-optimizer/` va attivato prima di qualsiasi altra skill quando il prompt è ambiguo
 
 ## Cosa NON mettere qui
