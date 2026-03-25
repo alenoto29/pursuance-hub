@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mom Test — Riassunto Curato</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #0d0d0d;
+            color: #e0e0e0;
+            line-height: 1.75;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #f5a623;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #888;
+            margin-bottom: 2.5rem;
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #f5a623;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #333;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            color: #d4a04a;
+            margin-top: 1.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        .highlight-box {
+            background: #1a1a2e;
+            border-left: 4px solid #f5a623;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0.5rem;
+            color: #ddd;
+        }
+
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .rule {
+            background: #1a2e1a;
+            border-left: 4px solid #4caf50;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            color: #a5d6a7;
+        }
+
+        .warning {
+            background: #2e1a1a;
+            border-left: 4px solid #ef5350;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+            color: #ef9a9a;
+        }
+
+        .application-box {
+            background: #1a1a3e;
+            border: 1px solid #5c6bc0;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .application-box h4 {
+            color: #7986cb;
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .application-box p, .application-box li {
+            color: #b0bec5;
+        }
+
+        ul, ol {
+            margin: 0.8rem 0 1.2rem 1.5rem;
+            color: #ccc;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .good {
+            color: #81c784;
+        }
+
+        .bad {
+            color: #ef5350;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .q-card {
+            background: #161625;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #2a2a4a;
+        }
+
+        .q-card.good-q {
+            border-color: #2e7d32;
+        }
+
+        .q-card.bad-q {
+            border-color: #c62828;
+        }
+
+        .q-card .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .q-card .label.good { color: #66bb6a; }
+        .q-card .label.bad { color: #ef5350; }
+
+        .q-card blockquote {
+            font-style: italic;
+            color: #bbb;
+            font-size: 0.95rem;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .checklist li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: #f5a623;
+            font-weight: bold;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #333;
+            margin: 2.5rem 0;
+        }
+
+        .toc {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .toc h3 {
+            color: #f5a623;
+            margin-top: 0;
+        }
+
+        .toc ol {
+            color: #999;
+        }
+
+        .toc a {
+            color: #b0bec5;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            color: #f5a623;
+        }
+
+        @media (max-width: 600px) {
+            .question-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1>The Mom Test</h1>
+        <p class="subtitle">di Rob Fitzpatrick — Come parlare con i clienti e capire se la tua idea funziona, quando tutti ti mentono.</p>
+
+        <div class="toc">
+            <h3>Indice</h3>
+            <ol>
+                <li><a href="#intento">L'intento dell'autore</a></li>
+                <li><a href="#3regole">Le 3 regole del Mom Test</a></li>
+                <li><a href="#domande">Domande buone vs cattive</a></li>
+                <li><a href="#bad-data">Evitare i dati cattivi</a></li>
+                <li><a href="#domande-importanti">Fare le domande che contano</a></li>
+                <li><a href="#casual">Tenerla casual</a></li>
+                <li><a href="#commitment">Commitment e avanzamento</a></li>
+                <li><a href="#trovare">Trovare conversazioni</a></li>
+                <li><a href="#segmento">Scegliere il segmento giusto</a></li>
+                <li><a href="#processo">Il processo completo</a></li>
+                <li><a href="#applicazione">Come lo applico al mio contesto</a></li>
+            </ol>
+        </div>
+
+        <!-- INTENTO -->
+        <h2 id="intento">1. L'intento dell'autore</h2>
+        <p>Rob Fitzpatrick ha costruito startup, fallito in modo spettacolare, e imparato una lezione fondamentale: <strong>parlare con i clienti non basta</strong>. Il problema e' <em>come</em> gli parliamo. La maggior parte delle conversazioni con potenziali clienti e' inutile — o peggio, ti da' falsi positivi che ti convincono di avere ragione quando non e' cosi'.</p>
+
+        <div class="highlight-box">
+            <p><strong>La tesi centrale:</strong> Le persone ti mentiranno. Non per cattiveria, ma per gentilezza, per non ferirti, perche' vogliono supportarti. L'unico modo per ottenere la verita' e' fare le domande giuste — domande a cui nemmeno tua mamma puo' mentire.</p>
+        </div>
+
+        <p>Il libro non e' teoria. E' un manuale pratico per chi deve capire se un'idea ha gambe prima di investirci tempo, soldi e reputazione. Fitzpatrick scrive da techie introverso, non da venditore nato — il che lo rende applicabile a chiunque non sia un sales naturale.</p>
+
+        <!-- 3 REGOLE -->
+        <h2 id="3regole">2. Le 3 regole del Mom Test</h2>
+
+        <div class="highlight-box">
+            <p><strong>Regola 1:</strong> Parla della <em>loro</em> vita, non della tua idea.</p>
+            <p><strong>Regola 2:</strong> Chiedi cose specifiche del passato, non opinioni generiche o ipotesi sul futuro.</p>
+            <p><strong>Regola 3:</strong> Parla meno, ascolta di piu'.</p>
+        </div>
+
+        <p>L'esempio chiave: un figlio chiede alla mamma se comprerebbe un'app di ricette per iPad. La mamma dice "si' certo, suona fantastico!" — ma non comprera' mai. Perche'? Perche' la domanda era sbagliata.</p>
+
+        <p>Lo stesso figlio, facendo le domande giuste ("cosa hai fatto per ultimo sull'iPad?", "quando hai comprato l'ultimo libro di ricette?"), scopre che: le persone anziane non hanno bisogno di altre ricette generiche, il mercato dei regali potrebbe essere forte, e i cuochi giovani sono un segmento migliore. Tutto questo senza mai menzionare la sua idea.</p>
+
+        <div class="rule">Il punto chiave: quando fai le domande giuste, le persone non possono mentirti perche' non sanno nemmeno che hai un'idea.</div>
+
+        <!-- DOMANDE -->
+        <h2 id="domande">3. Domande buone vs cattive</h2>
+
+        <div class="question-grid">
+            <div class="q-card bad-q">
+                <p class="label bad">CATTIVA</p>
+                <blockquote>"Pensi che sia una buona idea?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Solo il mercato puo' dirtelo. Le opinioni sono inutili.</p>
+            </div>
+            <div class="q-card bad-q">
+                <p class="label bad">CATTIVA</p>
+                <blockquote>"Compreresti un prodotto che fa X?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">La risposta e' quasi sempre "si'", il che la rende inutile.</p>
+            </div>
+            <div class="q-card bad-q">
+                <p class="label bad">CATTIVA</p>
+                <blockquote>"Quanto pagheresti per X?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">I numeri la fanno sembrare rigorosa, ma e' ugualmente inaffidabile.</p>
+            </div>
+            <div class="q-card bad-q">
+                <p class="label bad">CATTIVA</p>
+                <blockquote>"Pagheresti X per un prodotto che fa Y?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Combinare un prezzo con un ipotetico non migliora nulla.</p>
+            </div>
+            <div class="q-card good-q">
+                <p class="label good">BUONA</p>
+                <blockquote>"Perche' ti dai la pena di farlo?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Ti porta dal problema percepito a quello reale. Ti da' il "perche'".</p>
+            </div>
+            <div class="q-card good-q">
+                <p class="label good">BUONA</p>
+                <blockquote>"Quali sono le implicazioni di questo?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Distingue tra problemi per cui pagherebbero e fastidi tollerabili.</p>
+            </div>
+            <div class="q-card good-q">
+                <p class="label good">BUONA</p>
+                <blockquote>"Raccontami l'ultima volta che e' successo."</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">"Show, not tell". Azioni concrete > opinioni astratte.</p>
+            </div>
+            <div class="q-card good-q">
+                <p class="label good">BUONA</p>
+                <blockquote>"Cos'altro hai provato?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Se non hanno cercato soluzioni, non compreranno la tua.</p>
+            </div>
+            <div class="q-card good-q">
+                <p class="label good">BUONA</p>
+                <blockquote>"Come lo gestisci adesso?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Ti da' info sul workflow + un'ancora di prezzo.</p>
+            </div>
+            <div class="q-card good-q">
+                <p class="label good">BUONA</p>
+                <blockquote>"Da dove vengono i soldi?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Nel B2B e' fondamentale: chi ha il budget? Chi puo' bloccare il deal?</p>
+            </div>
+            <div class="q-card good-q">
+                <p class="label good">BUONA</p>
+                <blockquote>"Con chi altro dovrei parlare?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Chiudi sempre cosi'. I lead si moltiplicano via intro.</p>
+            </div>
+            <div class="q-card good-q">
+                <p class="label good">BUONA</p>
+                <blockquote>"C'e' qualcos'altro che avrei dovuto chiedere?"</blockquote>
+                <p style="font-size:0.85rem; color:#999; margin-top:0.5rem;">Dai loro la chance di correggere la tua linea di domande.</p>
+            </div>
+        </div>
+
+        <div class="rule">Nessuna delle domande buone chiede cosa dovresti costruire. Tu possiedi il problema, loro possiedono la soluzione.</div>
+
+        <!-- BAD DATA -->
+        <h2 id="bad-data">4. Evitare i dati cattivi</h2>
+
+        <p>Ci sono 3 tipi di dati cattivi che inquinano le tue conversazioni:</p>
+
+        <h3>a) Complimenti</h3>
+        <p>I complimenti sono <strong>l'oro degli stupidi</strong> nella customer research: luccicano, distraggono, e non valgono nulla. "Mi piace un sacco!" non e' un dato — e' una cortesia.</p>
+        <p><strong>Come gestirli:</strong> Devia il complimento e torna ai fatti. "Grazie! Ma come gestite questa cosa al momento?" Non fare mai l'errore di tornare in ufficio dicendo "Il meeting e' andato benissimo, gli e' piaciuto!"</p>
+
+        <h3>b) Fluff (genericita', ipotesi, futuro)</h3>
+        <p>Il fluff arriva in 3 forme:</p>
+        <ul>
+            <li><span class="bad">Affermazioni generiche:</span> "Di solito...", "Sempre...", "Mai..."</li>
+            <li><span class="bad">Promesse future:</span> "Lo comprerei sicuramente", "Lo farei"</li>
+            <li><span class="bad">Ipotesi vaghe:</span> "Potrei...", "Forse..."</li>
+        </ul>
+        <p>La frase piu' pericolosa al mondo: <strong>"Lo comprerei sicuramente."</strong> Suona concreta. Non lo e'. La prima startup di Fitzpatrick ha perso 10 milioni di dollari per averci creduto.</p>
+        <p><strong>Come gestirlo:</strong> Ancora il fluff al passato. "Quand'e' l'ultima volta che e' successo?" "Raccontami come l'hai risolto."</p>
+
+        <h3>c) Idee e feature request</h3>
+        <p>Quando qualcuno ti dice "Dovreste aggiungere il sync con Excel!", non metterlo nella todo list. Scava nella motivazione: "Cosa ti permetterebbe di fare?" "Come gestisci senza?"</p>
+        <p>Fitzpatrick racconta di aver costruito un'intera dashboard analytics per MTV perche' avevano chiesto "analytics". In realta' volevano solo un PDF carino da mandare ai loro clienti ogni venerdi'. Mesi di lavoro buttati perche' non ha chiesto "perche'?".</p>
+
+        <div class="rule">Le idee e le feature request vanno capite, non obbedite.</div>
+
+        <h3>d) Smetti di cercare approvazione</h3>
+        <p>Ci sono due trappole:</p>
+        <ul>
+            <li><strong>Fishing for compliments:</strong> "Ho quest'idea, cosa ne pensi?" — stai cercando il via libera, non la verita'.</li>
+            <li><strong>The Pathos Problem:</strong> Quando esponi il tuo ego ("ho lasciato il lavoro per questo..."), le persone ti proteggeranno mentendoti.</li>
+        </ul>
+
+        <div class="warning"><strong>Se hai menzionato la tua idea, le persone cercheranno di proteggere i tuoi sentimenti.</strong> Tieni idea ed ego fuori dalla conversazione fino a quando non sei pronto a chiedere commitment.</div>
+
+        <!-- DOMANDE IMPORTANTI -->
+        <h2 id="domande-importanti">5. Fare le domande che contano</h2>
+
+        <p>Non basta fare domande non-biased. Devono essere <strong>importanti</strong> — cioe' domande la cui risposta potrebbe cambiare completamente (o distruggere) la tua idea di business.</p>
+
+        <h3>Preparati le 3 domande chiave</h3>
+        <p>Prima di ogni conversazione, definisci le 3 cose piu' importanti che vuoi imparare. Cambieranno nel tempo, ma averle ti evita di sprecare tempo su trivialita'.</p>
+
+        <h3>Ama le brutte notizie</h3>
+        <p>Se parli con potenziali clienti e scoprono che non gliene importa, e' un <strong>risultato fantastico</strong>. Hai appena risparmiato mesi di lavoro inutile. La verita' e' l'obiettivo, non avere ragione.</p>
+
+        <div class="rule">Un "meh" e' piu' affidabile di un "Wow!". Non puoi costruire un business su una risposta tiepida.</div>
+
+        <h3>Non zoomare troppo presto</h3>
+        <p>Se chiedi "qual e' il tuo problema piu' grande con l'andare in palestra?" a qualcuno che non ci va, riceverai una risposta fuorviante. Prima verifica che il problema <em>esista</em> ed e' in cima alle priorita'. Poi zooma.</p>
+
+        <h3>Rischio prodotto vs rischio mercato</h3>
+        <p>Non tutti i rischi si validano con le conversazioni:</p>
+        <ul>
+            <li><strong>Rischio di mercato:</strong> Lo vogliono? Pagheranno? Ce ne sono abbastanza? -> Le conversazioni funzionano.</li>
+            <li><strong>Rischio di prodotto:</strong> Riesco a costruirlo? Crescera'? Continueranno a usarlo? -> Devi costruire e testare.</li>
+        </ul>
+
+        <!-- CASUAL -->
+        <h2 id="casual">6. Tenerla casual</h2>
+
+        <p>Le conversazioni migliori non sono meeting formali. Sono chiacchierate informali di 5-15 minuti dove l'altra persona non sa nemmeno che stai facendo ricerca.</p>
+
+        <div class="highlight-box">
+            <p><strong>L'anti-pattern del meeting:</strong> Non trasformare ogni opportunita' di conversazione in un appuntamento sul calendario. Se incontri il tuo cliente ideale a un evento, fagli subito la tua domanda piu' importante invece di chiedere un caffe'.</p>
+        </div>
+
+        <p><strong>Durata delle conversazioni:</strong></p>
+        <ul>
+            <li>Capire se un problema esiste e conta: <strong>5 minuti</strong></li>
+            <li>Capire come raggiungono un obiettivo attualmente: <strong>10-15 minuti</strong></li>
+            <li>Imparare i dettagli di un'industria: <strong>1 ora+</strong></li>
+        </ul>
+
+        <div class="rule">Se sembra che ti stiano facendo un favore parlandoti, probabilmente e' troppo formale.</div>
+
+        <!-- COMMITMENT -->
+        <h2 id="commitment">7. Commitment e avanzamento</h2>
+
+        <p>Dopo aver imparato i fatti, arriva il momento di mostrare il prodotto e chiedere impegno concreto. Senza commitment, hai solo "zombie lead" — persone che continuano a vederti e dire cose carine ma non comprano mai.</p>
+
+        <h3>Le valute della conversazione</h3>
+        <p>Un complimento non costa nulla, quindi non vale nulla. Le valute reali sono:</p>
+        <ul>
+            <li><strong>Tempo:</strong> prossimo meeting con obiettivi chiari, feedback su wireframe, trial non banale</li>
+            <li><strong>Reputazione:</strong> intro ai colleghi, al decisore, testimonial pubblica</li>
+            <li><strong>Soldi:</strong> lettera di intenti, pre-ordine, deposito</li>
+        </ul>
+
+        <h3>Meeting buoni vs cattivi</h3>
+        <ul>
+            <li><span class="bad">"Mi piace un sacco!"</span> — Complimento puro, zero dati.</li>
+            <li><span class="bad">"Fammelo sapere quando lanciate."</span> — Complimento + tattica di stallo.</li>
+            <li><span class="bad">"Lo comprerei sicuramente."</span> — Promessa futura pericolosissima.</li>
+            <li><span class="good">"Quali sono i prossimi passi?"</span> — Vogliono avanzare.</li>
+            <li><span class="good">"Quando possiamo iniziare il trial?"</span> — Impegno di tempo reale.</li>
+            <li><span class="good">"Posso comprare il prototipo?"</span> — Il migliore in assoluto.</li>
+            <li><span class="good">"Quando torni a parlare col resto del team?"</span> — Ti stanno aprendo le porte.</li>
+        </ul>
+
+        <div class="rule">Non e' un vero lead finche' non gli hai dato una chance concreta di rifiutarti.</div>
+
+        <!-- TROVARE CONVERSAZIONI -->
+        <h2 id="trovare">8. Trovare conversazioni</h2>
+
+        <h3>Andare da loro</h3>
+        <ul>
+            <li><strong>Cold call/messaggi:</strong> Il tasso di rifiuto e' irrilevante. Ti servono solo 2-3 che dicono si' per far partire la catena di intro.</li>
+            <li><strong>Serendipita':</strong> Se senti qualcuno parlare del tuo tema a una festa, vai dritto da loro. La gente ama parlare dei propri problemi.</li>
+            <li><strong>Scusa legittima:</strong> "Mi interessa molto come funziona il vostro processo per X" funziona sempre.</li>
+            <li><strong>Immergersi:</strong> Vai dove sono i tuoi clienti — eventi, community, conferenze.</li>
+        </ul>
+
+        <h3>Portarli da te</h3>
+        <ul>
+            <li><strong>Organizza meetup:</strong> Il trucco piu' sottovalutato. Organizza un "HR Happy Hour" e sarai automaticamente credibile.</li>
+            <li><strong>Insegna:</strong> Workshop, talk, video. Raffini il messaggio e incontri clienti che ti prendono sul serio.</li>
+            <li><strong>Blog di settore:</strong> Anche senza audience, il blog ti rende credibile quando mandi email fredde.</li>
+        </ul>
+
+        <h3>Intro calde</h3>
+        <ul>
+            <li>Chiedi sempre "con chi altro dovrei parlare?" a fine conversazione.</li>
+            <li>Usa advisor di settore — un intro a settimana cambia tutto.</li>
+            <li>Riscuoti i favori: quelli che hanno detto "fammi sapere come posso aiutare"? Adesso e' il momento.</li>
+        </ul>
+
+        <h3>Come chiedere il meeting (framework VFWPA)</h3>
+        <ol>
+            <li><strong>Vision:</strong> Mezzo frase su come stai migliorando il mondo</li>
+            <li><strong>Framing:</strong> A che punto sei, cosa cerchi (NON vendere)</li>
+            <li><strong>Weakness:</strong> Mostra dove hai bisogno di aiuto</li>
+            <li><strong>Pedestal:</strong> Mostra perche' proprio LORO possono aiutarti</li>
+            <li><strong>Ask:</strong> Chiedi</li>
+        </ol>
+
+        <!-- SEGMENTO -->
+        <h2 id="segmento">9. Scegliere il segmento giusto</h2>
+
+        <p>Le startup non muoiono di fame — annegano. Troppe opzioni, troppi lead, troppe idee. La segmentazione e' la tua arma.</p>
+
+        <div class="warning"><strong>Se parli con tutti, ricevi segnali confusi.</strong> Se 20 conversazioni ti danno 20 problemi diversi e 20 feature diverse, il tuo segmento e' troppo ampio.</div>
+
+        <h3>Customer Slicing</h3>
+        <p>Prendi un segmento ampio e affettalo fino a quando non sai esattamente chi cercare e dove trovarlo:</p>
+        <ol>
+            <li>Dentro questo gruppo, chi lo vorrebbe di piu'?</li>
+            <li>Tutti in questo gruppo lo userebbero, o solo alcuni?</li>
+            <li>Perche' lo vogliono? (problema/obiettivo)</li>
+            <li>Tutti hanno quella motivazione o solo alcuni?</li>
+            <li>Quali altre motivazioni ci sono?</li>
+            <li>Quali altri tipi di persone hanno queste motivazioni?</li>
+        </ol>
+        <p>Poi: dove trovo queste persone? Cosa stanno gia' facendo per risolvere il problema?</p>
+        <p>Scegli il segmento che e': <strong>profittevole</strong>, <strong>raggiungibile</strong>, <strong>gratificante per te</strong>.</p>
+
+        <div class="rule">Un buon segmento e' una coppia chi-dove. Se non sai dove trovare i tuoi clienti, continua ad affettare.</div>
+
+        <!-- PROCESSO -->
+        <h2 id="processo">10. Il processo completo</h2>
+
+        <h3>Prima delle conversazioni</h3>
+        <ul class="checklist">
+            <li>Scegli un segmento specifico e trovabile</li>
+            <li>Col team, definisci le 3 domande chiave</li>
+            <li>Decidi i prossimi passi e commitment ideali</li>
+            <li>Fai desk research su quello che puoi scoprire da solo</li>
+            <li>Scrivi le tue ipotesi su cosa interessa a queste persone</li>
+        </ul>
+
+        <h3>Durante la conversazione</h3>
+        <ul class="checklist">
+            <li>Inquadra la conversazione (VFWPA)</li>
+            <li>Tienila casual</li>
+            <li>Fai domande che passano il Mom Test</li>
+            <li>Devia complimenti, ancora il fluff, scava sotto i segnali</li>
+            <li>Prendi buoni appunti (citazioni esatte!)</li>
+            <li>Spingi per commitment e prossimi passi</li>
+        </ul>
+
+        <h3>Dopo le conversazioni</h3>
+        <ul class="checklist">
+            <li>Rivedi appunti e citazioni chiave col team</li>
+            <li>Aggiorna le tue convinzioni e il piano</li>
+            <li>Definisci le prossime 3 domande chiave</li>
+        </ul>
+
+        <h3>Segnali che stai andando a vuoto</h3>
+        <ul>
+            <li>Parli piu' tu di loro</li>
+            <li>Ti fanno complimenti</li>
+            <li>Hai raccontato la tua idea e non sai cosa succede dopo</li>
+            <li>Non hai appunti</li>
+            <li>Una risposta inaspettata non ha cambiato nulla nel tuo piano</li>
+            <li>Nessuna delle domande ti faceva paura</li>
+        </ul>
+
+        <hr class="divider">
+
+        <!-- APPLICAZIONE PERSONALE -->
+        <h2 id="applicazione">Come lo applico al mio contesto</h2>
+        <p style="color:#888; font-style:italic;">Alessandro, 24, intern SEO & Digital Marketing @ Papernest (Barcellona, mercato italiano).</p>
+
+        <div class="application-box">
+            <h4>1. Conversazioni con stakeholder interni</h4>
+            <p>Il Mom Test non serve solo con i clienti esterni. Quando proponi un'idea al tuo team o manager:</p>
+            <ul>
+                <li>Non chiedere "ti sembra una buona idea?" — chiedi come gestiscono il problema adesso</li>
+                <li>Non pitchare la tua soluzione SEO — chiedi "qual e' il problema piu' grande con [contenuti/conversioni/traffico] in questo momento?"</li>
+                <li>Chiedi specifici: "L'ultimo articolo che ha performato male, cosa e' successo esattamente?"</li>
+            </ul>
+        </div>
+
+        <div class="application-box">
+            <h4>2. Validare idee per tool/workflow interni</h4>
+            <p>Se vuoi proporre un nuovo tool o workflow (es. un sistema per le schede offerta, un workflow di automazione):</p>
+            <ul>
+                <li>Parla con chi lo userebbe: "Come gestisci [questo processo] adesso?" "Quanto tempo ci metti?"</li>
+                <li>Cerca commitment reale: "Se lo costruisco, lo useresti dalla prossima settimana?" (non "ti piacerebbe?")</li>
+                <li>Chiedi cos'hanno gia' provato — se non hanno mai cercato una soluzione, non e' un vero problema per loro</li>
+            </ul>
+        </div>
+
+        <div class="application-box">
+            <h4>3. Per i tuoi progetti personali (agenti, skill)</h4>
+            <p>Quando sviluppi skill o agenti per il tuo hub personale:</p>
+            <ul>
+                <li>Prima di costruire: definisci le 3 domande chiave ("Chi lo userebbe?", "Che problema risolve concretamente?", "Come lo risolvono ora?")</li>
+                <li>Testa con utenti reali: non chiedere "ti piace?", chiedi di usarlo e osserva cosa succede</li>
+                <li>Cerca il segnale forte: se qualcuno dice "QUESTO e' esattamente quello che mi serviva", hai trovato un earlyvangelist</li>
+            </ul>
+        </div>
+
+        <div class="application-box">
+            <h4>4. Content & SEO (capire il search intent)</h4>
+            <p>Il Mom Test si applica direttamente alla comprensione dell'intento di ricerca:</p>
+            <ul>
+                <li>Non fidarti di cosa le persone <em>dicono</em> di voler cercare — guarda cosa <em>cercano effettivamente</em> (GSC, Ahrefs)</li>
+                <li>Quando fai user research per i contenuti: chiedi "l'ultima volta che hai cercato [topic], cosa hai fatto?" non "cercheresti X?"</li>
+                <li>Il comportamento passato (pagine visitate, tempo sulla pagina, bounce rate) e' piu' affidabile di qualsiasi survey</li>
+            </ul>
+        </div>
+
+        <div class="application-box">
+            <h4>5. Customer slicing per il mercato italiano Papernest</h4>
+            <p>Puoi usare il customer slicing per qualsiasi progetto di segmentazione:</p>
+            <ul>
+                <li>Non "utenti italiani" — chi dentro gli utenti italiani ha piu' urgenza? Traslochi? Cambio fornitore? Prima casa?</li>
+                <li>Dove li trovi? Forum, Reddit Italia, gruppi Facebook di trasloco, community expat?</li>
+                <li>Cosa fanno gia' per risolvere il problema? Chiamano direttamente? Usano comparatori?</li>
+            </ul>
+        </div>
+
+        <div class="application-box">
+            <h4>6. Framework per le email di outreach (VFWPA)</h4>
+            <p>Ogni volta che devi scrivere un'email per chiedere qualcosa a qualcuno:</p>
+            <ul>
+                <li><strong>Vision:</strong> "Sto lavorando su [obiettivo]"</li>
+                <li><strong>Framing:</strong> "Siamo in fase iniziale, non sto vendendo nulla"</li>
+                <li><strong>Weakness:</strong> "Ho difficolta' a capire [aspetto specifico]"</li>
+                <li><strong>Pedestal:</strong> "Tu hai esperienza diretta in questo e potresti aiutarmi tantissimo"</li>
+                <li><strong>Ask:</strong> "Hai 15 minuti nelle prossime settimane?"</li>
+            </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="highlight-box" style="background: #1e1e1e; border-left-color: #666;">
+            <p style="color: #999; font-size: 0.9rem;"><strong>Riassunto di:</strong> The Mom Test — Rob Fitzpatrick (2013)</p>
+            <p style="color: #999; font-size: 0.9rem;">Curato per il contesto di Alessandro — 22 marzo 2026</p>
+        </div>
+
+    </div>
+</body>
+</html>
