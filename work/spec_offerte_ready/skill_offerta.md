@@ -281,7 +281,7 @@ Solo dopo conferma, generare i due file HTML seguendo le regole sotto.
 
 **Override da Differentiation Report (se presente):**
 Quando un Differentiation Report e stato fornito come input, la Fase 3 DEVE:
-- Usare i testi H2 esatti dalla sezione 3 del report (H2 Directives)
+- Usare i testi H2 esatti dalla sezione 3 del report (H2 Directives) — verificare che nessun H2 sia identico o quasi-identico a quelli delle pagine già generate (consultare `data/page_registry.md`). Se un H2 del report coincide con uno esistente, variare il wording mantenendo keyword e ottimizzazione SEO.
 - Usare i testi H3 esatti dalla sezione 4 del report (H3 Directives)
 - Usare le FAQ dalla sezione 5 del report (FAQ Directives)
 - Preferire i link interni dalla sezione 6 del report (Internal Links)
@@ -293,7 +293,7 @@ Quando un Differentiation Report e stato fornito come input, la Fase 3 DEVE:
 Checklist automatica (dettagli nella sezione dedicata).
 
 **Check aggiuntivi se Differentiation Report presente:**
-- [ ] Tutti gli H2 corrispondono alle direttive del report (sezione 3)
+- [ ] Tutti gli H2 corrispondono alle direttive del report (sezione 3) E sono diversi da quelli di tutte le pagine già generate
 - [ ] Tutte le FAQ corrispondono alle direttive del report (sezione 5)
 - [ ] I link interni rispettano le priorita del report (sezione 6)
 - [ ] Il content angle e applicato coerentemente nelle sezioni editoriali

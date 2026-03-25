@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confronto Offerte Gas 2026 — Papernest</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        /* ─── FAKE NAV ─── */
+        .nav-bar {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #5A51FF;
+            letter-spacing: -0.5px;
+        }
+        .nav-logo span { color: #49C5AE; }
+        .nav-links { display: flex; gap: 28px; }
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .nav-cta {
+            background: #5A51FF;
+            color: #fff !important;
+            padding: 8px 18px;
+            border-radius: 8px;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            background: linear-gradient(135deg, #5A51FF 0%, #6C75F4 100%);
+            color: #fff;
+            padding: 48px 40px 40px;
+        }
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .breadcrumb {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 16px;
+        }
+        .breadcrumb a { color: #fff; text-decoration: none; }
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 16px;
+            opacity: 0.85;
+            max-width: 600px;
+        }
+        .hero-meta {
+            margin-top: 14px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        /* ─── MAIN CONTENT ─── */
+        .content-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ─── INTRO TEXT ─── */
+        .intro-section {
+            padding: 32px 0 24px;
+        }
+        .intro-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a2e;
+        }
+        .intro-section p {
+            font-size: 15px;
+            color: #555;
+            max-width: 680px;
+        }
+
+        /* ─── WIDGET SECTION ─── */
+        .widget-section {
+            padding: 0 0 32px;
+        }
+
+        /* ─── THE WIDGET (compact) ─── */
+        .widget {
+            background: #fff;
+            border: 2px solid #e8e7f0;
+            border-radius: 14px;
+            overflow: hidden;
+            max-width: 100%;
+        }
+        .widget-header {
+            background: linear-gradient(135deg, #5A51FF 0%, #6C75F4 100%);
+            padding: 18px 24px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .widget-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .widget-header .badge {
+            background: rgba(255,255,255,0.2);
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .widget-body {
+            padding: 22px 24px 24px;
+        }
+
+        /* Progress */
+        .progress-bar {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 18px;
+        }
+        .progress-dot {
+            height: 3px;
+            flex: 1;
+            border-radius: 2px;
+            background: #e8e7f0;
+            transition: background 0.3s;
+        }
+        .progress-dot.active { background: #5A51FF; }
+        .progress-dot.completed { background: #49C5AE; }
+
+        /* Steps */
+        .step { display: none; animation: fadeIn 0.25s ease; }
+        .step.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-question {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 14px;
+        }
+
+        /* Options grid */
+        .options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .option-card {
+            flex: 1;
+            min-width: 100px;
+            border: 2px solid #e8e7f0;
+            border-radius: 10px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            background: #fff;
+        }
+        .option-card:hover { border-color: #5A51FF; background: #fafaff; }
+        .option-card.selected { border-color: #5A51FF; background: #f0eeff; box-shadow: 0 0 0 1px #5A51FF; }
+        .option-card .icon { font-size: 26px; margin-bottom: 4px; }
+        .option-card .label { font-size: 13px; font-weight: 600; color: #1a1a2e; }
+        .option-card .sublabel { font-size: 11px; color: #999; margin-top: 2px; }
+
+        /* Row option (step 4) */
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid #e8e7f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.15s;
+            background: #fff;
+            margin-bottom: 8px;
+        }
+        .option-row:last-child { margin-bottom: 0; }
+        .option-row:hover { border-color: #5A51FF; background: #fafaff; }
+        .option-row.selected { border-color: #5A51FF; background: #f0eeff; box-shadow: 0 0 0 1px #5A51FF; }
+        .option-row .icon { font-size: 22px; flex-shrink: 0; }
+        .option-row .label { font-size: 13px; font-weight: 600; color: #1a1a2e; }
+        .option-row .sublabel { font-size: 11px; color: #999; }
+
+        /* Checkboxes */
+        .checkbox-options { display: flex; flex-direction: column; gap: 8px; }
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 2px solid #e8e7f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .checkbox-option:hover { border-color: #5A51FF; background: #fafaff; }
+        .checkbox-option.checked { border-color: #5A51FF; background: #f0eeff; }
+        .checkbox-option .check-box {
+            width: 20px; height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+        .checkbox-option.checked .check-box { background: #5A51FF; border-color: #5A51FF; }
+        .checkbox-option.checked .check-box::after { content: '✓'; color: #fff; font-size: 12px; font-weight: 700; }
+        .checkbox-option .check-label { font-size: 14px; font-weight: 500; color: #1a1a2e; }
+
+        /* Nav */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+        }
+        .btn-back {
+            background: none; border: none; color: #999;
+            font-size: 13px; cursor: pointer; padding: 6px 0;
+        }
+        .btn-back:hover { color: #5A51FF; }
+        .btn-next {
+            background: #5A51FF; color: #fff; border: none;
+            border-radius: 8px; padding: 10px 22px;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            opacity: 0.35; pointer-events: none; transition: all 0.2s;
+        }
+        .btn-next.enabled { opacity: 1; pointer-events: auto; }
+        .btn-next.enabled:hover { background: #4840e0; }
+
+        /* Intro inside widget */
+        .widget-intro {
+            text-align: center;
+            padding: 8px 0;
+        }
+        .widget-intro .big-icon { font-size: 36px; margin-bottom: 10px; }
+        .widget-intro p { font-size: 14px; color: #666; }
+        .btn-start {
+            display: block; width: 100%;
+            background: #5A51FF; color: #fff; border: none;
+            border-radius: 8px; padding: 12px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            margin-top: 16px; transition: all 0.2s;
+        }
+        .btn-start:hover { background: #4840e0; }
+
+        /* Results */
+        .results-summary {
+            background: #f8f7ff;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .results-summary .tag {
+            background: #e8e7f0;
+            color: #5A51FF;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+        .result-card {
+            border: 2px solid #e8e7f0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+        .result-card:first-of-type {
+            border-color: #49C5AE;
+            background: linear-gradient(135deg, #f5fcfa 0%, #fff 100%);
+        }
+        .result-rank {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .result-rank .medal { font-size: 20px; }
+        .result-rank .name { font-size: 14px; font-weight: 700; color: #1a1a2e; }
+        .result-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+        .result-detail .value { font-size: 16px; font-weight: 700; color: #5A51FF; }
+        .result-detail .desc { font-size: 10px; color: #999; }
+        .result-saving {
+            background: #eafaf5;
+            color: #2a9d7e;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .result-cta {
+            display: block; width: 100%; text-align: center;
+            background: #5A51FF; color: #fff; text-decoration: none;
+            padding: 9px; border-radius: 7px;
+            font-size: 13px; font-weight: 600; border: none; cursor: pointer;
+        }
+        .result-cta.secondary {
+            background: #fff; color: #5A51FF; border: 2px solid #e8e7f0;
+        }
+        .source-note {
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 12px;
+        }
+        .bottom-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .bottom-actions button {
+            flex: 1; padding: 10px; border-radius: 8px;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+        .btn-restart { background: #f5f5fa; border: none; color: #666; }
+        .btn-expert { background: #49C5AE; border: none; color: #fff; }
+
+        /* ─── FAKE CONTENT BELOW WIDGET ─── */
+        .content-section {
+            padding: 28px 0;
+            border-top: 1px solid #f0f0f0;
+        }
+        .content-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .content-section p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 12px;
+            max-width: 680px;
+        }
+
+        /* Fake offer table */
+        .offer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+        .offer-table th {
+            background: #f8f7ff;
+            text-align: left;
+            padding: 10px 14px;
+            font-weight: 600;
+            color: #5A51FF;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .offer-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #444;
+        }
+        .offer-table tr:hover td { background: #fafaff; }
+        .table-cta {
+            color: #5A51FF;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid #f0f0f0;
+            padding: 14px 0;
+        }
+        .faq-item h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .faq-item p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Footer */
+        .fake-footer {
+            background: #1a1a2e;
+            color: #888;
+            text-align: center;
+            padding: 28px;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-bar">
+    <div class="nav-logo">paper<span>nest</span></div>
+    <div class="nav-links">
+        <a href="#">Energia</a>
+        <a href="#">Internet</a>
+        <a href="#">Assicurazioni</a>
+        <a href="#">Trasloco</a>
+        <a href="#" class="nav-cta">Confronta offerte</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-inner">
+        <div class="breadcrumb"><a href="#">Home</a> › <a href="#">Energia</a> › Confronto offerte gas</div>
+        <h1>Confronto offerte gas marzo 2026</h1>
+        <p>Le migliori tariffe gas del mercato libero a confronto. Trova l'offerta più conveniente per la tua casa.</p>
+        <div class="hero-meta">Aggiornato al 19 marzo 2026 · Fonte: Portale Offerte ARERA</div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content-wrap">
+
+    <!-- INTRO -->
+    <div class="intro-section">
+        <h2>Come scegliere l'offerta gas giusta</h2>
+        <p>Con oltre 700 offerte gas attive sul mercato libero, trovare quella giusta può sembrare impossibile. Il costo dipende da dove abiti, quante persone siete e per cosa usate il gas. Usa il nostro strumento per trovare le offerte più adatte in 30 secondi, oppure scorri la tabella completa.</p>
+    </div>
+
+    <!-- ═══ WIDGET EMBEDDED ═══ -->
+    <div class="widget-section">
+        <div class="widget">
+            <div class="widget-header">
+                <h3>⚡ Trova l'offerta giusta per te</h3>
+                <span class="badge">30 sec</span>
+            </div>
+            <div class="widget-body">
+
+                <!-- INTRO -->
+                <div class="step active" id="step-intro">
+                    <div class="widget-intro">
+                        <div class="big-icon">🔍</div>
+                        <p>Rispondi a 4 domande e ti mostriamo solo le offerte adatte alla tua situazione.</p>
+                    </div>
+                    <button class="btn-start" onclick="startQuiz()">Inizia →</button>
+                </div>
+
+                <!-- STEP 1 -->
+                <div class="step" id="step-1">
+                    <div class="progress-bar">
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-question">Dove abiti?</div>
+                    <div class="options">
+                        <div class="option-card" onclick="selectOption(this, 1, 'Appartamento')">
+                            <div class="icon">🏢</div>
+                            <div class="label">Appartamento</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 1, 'Casa')">
+                            <div class="icon">🏠</div>
+                            <div class="label">Casa</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 1, 'Villa')" data-value="villa">
+                            <div class="icon">🏡</div>
+                            <div class="label">Villa</div>
+                        </div>
+                    </div>
+                    <div class="nav">
+                        <button class="btn-back" onclick="goBack(0)">← Indietro</button>
+                        <button class="btn-next" id="next-1" onclick="goNext(2)">Avanti →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="step" id="step-2">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-question">Quante persone vivono in casa?</div>
+                    <div class="options">
+                        <div class="option-card" onclick="selectOption(this, 2, '1 persona')">
+                            <div class="icon">👤</div>
+                            <div class="label">1</div>
+                            <div class="sublabel">Single</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 2, '2-3 persone')">
+                            <div class="icon">👥</div>
+                            <div class="label">2–3</div>
+                            <div class="sublabel">Coppia / piccola</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 2, '4+ persone')">
+                            <div class="icon">👨‍👩‍👧‍👦</div>
+                            <div class="label">4+</div>
+                            <div class="sublabel">Famiglia grande</div>
+                        </div>
+                    </div>
+                    <div class="nav">
+                        <button class="btn-back" onclick="goBack(1)">← Indietro</button>
+                        <button class="btn-next" id="next-2" onclick="goNext(3)">Avanti →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="step" id="step-3">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="step-question">Per cosa usi il gas?</div>
+                    <div class="checkbox-options">
+                        <div class="checkbox-option" onclick="toggleCheck(this)">
+                            <div class="check-box"></div>
+                            <span class="check-label">🍳 Cottura</span>
+                        </div>
+                        <div class="checkbox-option" onclick="toggleCheck(this)">
+                            <div class="check-box"></div>
+                            <span class="check-label">🚿 Acqua calda</span>
+                        </div>
+                        <div class="checkbox-option" onclick="toggleCheck(this)">
+                            <div class="check-box"></div>
+                            <span class="check-label">🔥 Riscaldamento</span>
+                        </div>
+                    </div>
+                    <div class="nav">
+                        <button class="btn-back" onclick="goBack(2)">← Indietro</button>
+                        <button class="btn-next" id="next-3" onclick="goNext(4)">Avanti →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="step" id="step-4">
+                    <div class="progress-bar">
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot completed"></div>
+                        <div class="progress-dot active"></div>
+                    </div>
+                    <div class="step-question">Cosa preferisci?</div>
+                    <div class="option-row" onclick="selectRow(this, 4, 'Prezzo fisso')" data-value="fisso">
+                        <div class="icon">🔒</div>
+                        <div>
+                            <div class="label">Prezzo fisso</div>
+                            <div class="sublabel">Sai sempre quanto paghi. Zero sorprese.</div>
+                        </div>
+                    </div>
+                    <div class="option-row" onclick="selectRow(this, 4, 'Prezzo variabile')" data-value="variabile">
+                        <div class="icon">📉</div>
+                        <div>
+                            <div class="label">Prezzo variabile</div>
+                            <div class="sublabel">Risparmi se il mercato scende. Rischi se sale.</div>
+                        </div>
+                    </div>
+                    <div class="option-row" onclick="selectRow(this, 4, 'Non so')" data-value="nonsaprei">
+                        <div class="icon">🤷</div>
+                        <div>
+                            <div class="label">Non so, consigliami tu</div>
+                            <div class="sublabel">Ti mostriamo un mix delle migliori.</div>
+                        </div>
+                    </div>
+                    <div class="nav">
+                        <button class="btn-back" onclick="goBack(3)">← Indietro</button>
+                        <button class="btn-next" id="next-4" onclick="showResults()">Vedi risultati →</button>
+                    </div>
+                </div>
+
+                <!-- RESULTS -->
+                <div class="step" id="step-results">
+                    <div class="step-question">Le 3 offerte migliori per te</div>
+                    <div class="results-summary" id="results-summary"></div>
+                    <div id="results-container"></div>
+                    <div class="source-note">📊 Dati Portale Offerte ARERA · Marzo 2026</div>
+                    <div class="bottom-actions">
+                        <button class="btn-restart" onclick="restart()">🔄 Ricomincia</button>
+                        <button class="btn-expert">📞 Parla con un esperto</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- ═══ END WIDGET ═══ -->
+
+    <!-- OFFER TABLE -->
+    <div class="content-section">
+        <h2>Tutte le offerte gas marzo 2026</h2>
+        <p>Tabella completa delle offerte gas mercato libero, ordinate per costo annuo stimato su un consumo di 1.400 m³/anno (famiglia tipo).</p>
+        <table class="offer-table">
+            <thead>
+                <tr>
+                    <th>Offerta</th>
+                    <th>Fornitore</th>
+                    <th>Tipo</th>
+                    <th>Costo/mese</th>
+                    <th>Risparmio/anno</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Fix Gas</strong></td>
+                    <td>Eni Plenitude</td>
+                    <td>Fisso 24 mesi</td>
+                    <td>€61/mese</td>
+                    <td style="color:#2a9d7e;font-weight:600;">-€94</td>
+                    <td><a class="table-cta" href="#">Dettagli →</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Web Gas</strong></td>
+                    <td>Edison</td>
+                    <td>Fisso 12 mesi</td>
+                    <td>€63/mese</td>
+                    <td style="color:#2a9d7e;font-weight:600;">-€70</td>
+                    <td><a class="table-cta" href="#">Dettagli →</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Flex E-Light Gas</strong></td>
+                    <td>Enel</td>
+                    <td>Variabile PSV</td>
+                    <td>€59/mese</td>
+                    <td style="color:#2a9d7e;font-weight:600;">-€120*</td>
+                    <td><a class="table-cta" href="#">Dettagli →</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Click Gas</strong></td>
+                    <td>A2A</td>
+                    <td>Fisso 12 mesi</td>
+                    <td>€65/mese</td>
+                    <td style="color:#2a9d7e;font-weight:600;">-€58</td>
+                    <td><a class="table-cta" href="#">Dettagli →</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Next Energy Gas</strong></td>
+                    <td>Sorgenia</td>
+                    <td>Variabile PSV</td>
+                    <td>€58/mese</td>
+                    <td style="color:#2a9d7e;font-weight:600;">-€105*</td>
+                    <td><a class="table-cta" href="#">Dettagli →</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="font-size:12px;color:#aaa;margin-top:8px;">* Risparmio stimato su base variabile — soggetto a oscillazioni PSV.</p>
+    </div>
+
+    <!-- FAQ -->
+    <div class="content-section">
+        <h2>Domande frequenti</h2>
+        <div class="faq-item">
+            <h3>Conviene il prezzo fisso o variabile?</h3>
+            <p>Dipende dalla tua propensione al rischio. Il fisso ti protegge da rialzi, il variabile ti fa risparmiare nei periodi di calo. Per chi non vuole sorprese, il fisso è la scelta più sicura.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Come si calcola il costo stimato?</h3>
+            <p>Usiamo i dati del Portale Offerte ARERA e un consumo medio annuo basato sul profilo (single, coppia, famiglia). Il costo include materia prima, trasporto, oneri di sistema e imposte.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Posso cambiare fornitore senza costi?</h3>
+            <p>Sì, dal 2007 il cambio fornitore è gratuito e senza interruzione del servizio. Il passaggio avviene in circa 2-4 settimane.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="fake-footer">
+    papernest © 2026 · Questo è un mockup dimostrativo
+</div>
+
+<script>
+    const answers = {};
+
+    function startQuiz() {
+        document.getElementById('step-intro').classList.remove('active');
+        document.getElementById('step-1').classList.add('active');
+    }
+
+    function selectOption(card, step, label) {
+        card.closest('.options').querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        answers[step] = label;
+        document.getElementById('next-' + step).classList.add('enabled');
+    }
+
+    function selectRow(row, step, label) {
+        row.parentElement.querySelectorAll('.option-row').forEach(r => r.classList.remove('selected'));
+        row.classList.add('selected');
+        answers[step] = label;
+        document.getElementById('next-' + step).classList.add('enabled');
+    }
+
+    function toggleCheck(el) {
+        el.classList.toggle('checked');
+        const checked = document.querySelectorAll('#step-3 .checkbox-option.checked');
+        if (checked.length > 0) {
+            document.getElementById('next-3').classList.add('enabled');
+            const uses = [];
+            checked.forEach(c => uses.push(c.querySelector('.check-label').textContent.trim()));
+            answers[3] = uses.join(' · ');
+        } else {
+            document.getElementById('next-3').classList.remove('enabled');
+            delete answers[3];
+        }
+    }
+
+    function goNext(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step-' + step).classList.add('active');
+    }
+
+    function goBack(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById(step === 0 ? 'step-intro' : 'step-' + step).classList.add('active');
+    }
+
+    const offers = {
+        fisso: [
+            { name: 'Eni Plenitude Fix Gas', medal: '🥇', price: 61, lock: 'Fisso 24 mesi', saving: 94 },
+            { name: 'Edison Web Gas', medal: '🥈', price: 63, lock: 'Fisso 12 mesi', saving: 70 },
+            { name: 'A2A Click Gas', medal: '🥉', price: 65, lock: 'Fisso 12 mesi', saving: 58 }
+        ],
+        variabile: [
+            { name: 'Enel Flex E-Light Gas', medal: '🥇', price: 56, lock: 'Variabile PSV', saving: 120, risk: true },
+            { name: 'Sorgenia Next Energy Gas', medal: '🥈', price: 58, lock: 'Variabile PSV', saving: 105, risk: true },
+            { name: 'Eni Plenitude Trend Gas', medal: '🥉', price: 60, lock: 'Variabile PSV', saving: 88, risk: true }
+        ],
+        nonsaprei: [
+            { name: 'Eni Plenitude Fix Gas', medal: '🥇', price: 61, lock: 'Fisso 24 mesi · Consigliato', saving: 94 },
+            { name: 'Enel Flex E-Light Gas', medal: '🥈', price: 56, lock: 'Variabile · Potenziale alto', saving: 120, risk: true },
+            { name: 'Edison Web Gas', medal: '🥉', price: 63, lock: 'Fisso 12 mesi', saving: 70 }
+        ]
+    };
+
+    function getMult() {
+        if (answers[2] === '1 persona') return 0.7;
+        if (answers[2] === '4+ persone') return 1.4;
+        return 1;
+    }
+
+    function getConsumption() {
+        const uses = answers[3] || '';
+        let base = 0;
+        if (uses.includes('Cottura')) base += 200;
+        if (uses.includes('Acqua')) base += 350;
+        if (uses.includes('Riscaldamento')) base += 800;
+        return Math.round(base * getMult());
+    }
+
+    function showResults() {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step-results').classList.add('active');
+
+        const consumption = getConsumption();
+        document.getElementById('results-summary').innerHTML =
+            `<span class="tag">${answers[1]}</span>
+             <span class="tag">${answers[2]}</span>
+             <span class="tag">${answers[3]}</span>
+             <span class="tag">${answers[4]}</span>
+             <span class="tag">~${consumption} m³/anno</span>`;
+
+        const selected = document.querySelector('#step-4 .option-row.selected');
+        const type = selected?.dataset.value || 'nonsaprei';
+        const list = offers[type] || offers.nonsaprei;
+        const m = getMult();
+        const container = document.getElementById('results-container');
+        container.innerHTML = '';
+
+        list.forEach((o, i) => {
+            const p = Math.round(o.price * m);
+            const s = Math.round(o.saving * m);
+            const risk = o.risk ? ' <span style="color:#e67e22;font-size:11px;">⚠️ Variabile</span>' : '';
+            container.innerHTML += `
+                <div class="result-card">
+                    <div class="result-rank">
+                        <span class="medal">${o.medal}</span>
+                        <span class="name">${o.name}</span>
+                    </div>
+                    <div class="result-details">
+                        <div class="result-detail">
+                            <span class="value">€${p}/mese</span>
+                            <span class="desc">Costo stimato</span>
+                        </div>
+                        <div class="result-detail">
+                            <span class="value" style="font-size:13px;color:#555;">${o.lock}</span>
+                            <span class="desc">Tipo contratto</span>
+                        </div>
+                    </div>
+                    <div class="result-saving">↓ Risparmi ~€${s}/anno vs tutela${risk}</div>
+                    <button class="result-cta ${i > 0 ? 'secondary' : ''}">${i === 0 ? "Vai all'offerta →" : 'Scopri offerta'}</button>
+                </div>`;
+        });
+    }
+
+    function restart() {
+        Object.keys(answers).forEach(k => delete answers[k]);
+        document.querySelectorAll('.option-card, .option-row').forEach(c => c.classList.remove('selected'));
+        document.querySelectorAll('.checkbox-option').forEach(c => c.classList.remove('checked'));
+        document.querySelectorAll('.btn-next').forEach(b => b.classList.remove('enabled'));
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step-intro').classList.add('active');
+    }
+</script>
+
+</body>
+</html>

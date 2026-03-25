@@ -1,197 +1,199 @@
 ---
 name: reporter
-description: "Genera report HTML e dashboard comparativa da dati sentiment Instagram. Attivare dopo la fase sentiment, quando esistono i file *_sentiment.csv in data/processed/. Due sub-fasi: aggregazione metriche (05_aggregate.py) e generazione report (06_report_generator.py)."
+description: "Genera pain points summary, verbatim selection e creative briefs dai dati sentiment analizzati. Input: analyzed_comments.csv. Output: 3 file in insights/. Attivare dopo l'analisi sentiment o quando l'utente dice 'genera report', 'brief creativo', 'dammi gli insight', 'verbatim'."
 ---
 
-# Reporter
+# Insight Reporter — Creative Briefs per Ads Mutuelle
 
-Aggrega i dati sentiment di tutti i profili e genera report HTML per-influencer, dashboard comparativa e executive summary in Markdown.
+Aggrega i dati sentiment e produce tre deliverable azionabili: pain point summary, selezione verbatim, e creative briefs per il team ads.
 
 ## Intent
 
-- **Obiettivo:** produrre report visivamente chiari e azionabili entro 5 minuti dall'esecuzione — chi legge deve capire immediatamente sentiment, topic e pain point senza tornare ai dati grezzi
-- **Ottimizza per:** chiarezza visiva e actionability — ogni chart e ogni bullet point deve rispondere a una domanda concreta
-- **Sacrifica:** completezza esaustiva — meglio 5 insight forti che 20 osservazioni generiche
-- **Successo:** Alessandro legge il report e identifica almeno 3 insight azionabili senza rielaborazione
-- **Fallimento:** i report richiedono analisi manuale aggiuntiva per estrarre conclusioni, oppure i chart non renderizzano correttamente
+- **Obiettivo:** produrre 3 file in `insights/` che un team creativo possa usare direttamente per creare ads Meta, senza bisogno di tornare ai dati grezzi
+- **Ottimizza per:** azionabilità — ogni insight deve suggerire un'azione creativa concreta
+- **Sacrifica:** completezza accademica — meglio 5 insight forti che 15 osservazioni generiche
+- **Successo:** il team creativo legge i brief e produce ads in <1 ora senza domande aggiuntive
+- **Fallimento:** gli insight sono generici ("il sentiment è prevalentemente negativo"), i verbatim non sono rappresentativi, i brief richiedono rielaborazione
 
 ## Runtime Rules
 
-1. I file `*_sentiment.csv` in `data/processed/` sono l'unica fonte dati — mai inventare o interpolare dati mancanti
-2. HTML self-contained: tutto inline (CSS, SVG), zero dipendenze JS esterne, zero CDN
-3. Dark theme obbligatorio: background `#1a1a2e`, accent primario `#6C75F4`, accent secondario `#49C5AE`, testo `#e0e0e0`
-4. Ogni chart deve avere fallback testuale (accessibilita) — se il CSS non renderizza, i numeri devono essere leggibili
-5. Se un profilo ha meno di 10 commenti analizzati, segnalare come "campione insufficiente" e NON includere nelle comparazioni cross-influencer
-6. I commenti mostrati nei report devono essere anonimizzati (nessun username, solo testo)
-7. Le insight generate da Claude devono essere specifiche e basate sui dati — vietate frasi generiche tipo "il sentiment e generalmente positivo"
-8. Eseguire prima Sub-fase A (aggregazione), poi Sub-fase B (report) — mai generare report senza dati aggregati validati
+1. `analyzed_comments.csv` è l'unica fonte dati — mai inventare o interpolare
+2. Report e briefs in **italiano** — verbatim restano in **francese**
+3. Ogni affermazione deve avere un dato a supporto (volume, %, intensità)
+4. I commenti nei report sono **anonimizzati** — nessun username
+5. Le headline proposte nei brief sono in **francese** (lingua target ads)
+6. Se un tema ha < 5 commenti, non includerlo nei top pain point
+7. Ordinare sempre per frequenza × intensità media (non solo frequenza)
+8. Max 5 brief creativi — forzare la prioritizzazione
 
 ## Test Prompt
 
 ### Test 1 — Output completo
-"Genera i report per tutti i profili disponibili."
-**Verifica:** esistono N file HTML individuali + 1 dashboard + 1 executive summary. Ogni HTML si apre correttamente nel browser con dark theme. Ogni chart mostra dati coerenti con i CSV sorgente.
+"Genera tutti i report e brief."
+Verifica: esistono `pain_points_summary.md`, `verbatim_selection.csv`, `creative_briefs.md` in `insights/`. Ogni file è completo e coerente con i dati.
 
-### Test 2 — Profilo con pochi dati (edge case)
-"Un profilo ha solo 5 commenti analizzati. Genera comunque i report."
-**Verifica:** il profilo viene incluso nel report individuale con warning "campione insufficiente", viene escluso dai ranking cross-influencer, la dashboard lo mostra in grigio.
+### Test 2 — Rigenera singolo brief
+"Aggiorna il brief per REMBOURSEMENT."
+Verifica: solo la sezione REMBOURSEMENT in `creative_briefs.md` viene aggiornata, il resto resta invariato.
 
-### Test 3 — Coerenza dati
-"Confronta i numeri nel report HTML con i CSV sorgente per un profilo a caso."
-**Verifica:** le percentuali sentiment, i topic count e i commenti citati corrispondono esattamente ai dati nel CSV.
+### Test 3 — Pochi dati
+"Genera report con solo 50 commenti analizzati."
+Verifica: report generato con warning "campione ridotto", top pain point adattati al volume disponibile.
 
 ## Input
 
-- **File sentiment:** `data/processed/{handle}_sentiment.csv` — uno per profilo
-  - Colonne attese: `post_id`, `comment_text`, `sentiment` (positivo/negativo/neutro/misto), `confidence`, `topics` (comma-separated), `emotions` (comma-separated), `date` (opzionale)
-  - Se mancano file: errore con lista dei file attesi vs trovati, stop
-  - Se mancano colonne obbligatorie: errore specifico per colonna, stop
+- **File:** `processed_data/analyzed_comments.csv`
+- **Colonne richieste:** `comment_id`, `text_original`, `text_clean`, `post_url`, `source_account`, `sentiment`, `tema`, `sottotema`, `pain_point`, `intensita_emotiva`, `verbatim_notevole`, `usabile_in_ads`
+- Se il file non esiste: errore "Eseguire prima l'analisi sentiment."
+- Se colonne mancanti: errore specifico per colonna
 
 ## Workflow
 
-### Sub-fase A — Aggregazione (`tools/05_aggregate.py`)
+### Step 1 — Caricamento e calcolo metriche
 
-**Step 1: Caricamento e validazione**
-- Caricare tutti i `*_sentiment.csv` da `data/processed/`
-- Validare struttura colonne per ogni file
-- Se un file e corrotto o vuoto → log warning, escludere quel profilo, continuare con gli altri
-- Se TUTTI i file sono invalidi → errore e stop
+1. Caricare `analyzed_comments.csv`
+2. Calcolare metriche aggregate:
+   - Distribuzione sentiment globale (% e conteggi)
+   - Distribuzione per tema (% e conteggi)
+   - Intensità media per tema
+   - Score composito per tema: `frequenza_normalizzata * 0.6 + intensita_media_normalizzata * 0.4`
+   - Distribuzione per account
+3. Identificare top 10 pain point per score composito (solo temi con >= 5 commenti)
+4. Estrarre verbatim con `verbatim_notevole: true`
+5. Estrarre commenti con `usabile_in_ads: true`
 
-**Step 2: Metriche per-influencer**
-Per ogni profilo calcolare:
-- Distribuzione sentiment: % positivo, negativo, neutro, misto (con conteggi assoluti)
-- Confidence score medio e mediano
-- Top 5 topic per frequenza (con conteggio)
-- Top 5 emozioni per frequenza (con conteggio)
-- Post piu coinvolgenti: top 3 per volume commenti + sentiment medio
-- Commenti notevoli: il commento positivo e negativo con confidence piu alta
-- Trend temporale del sentiment (solo se colonna `date` presente e con dati sufficienti per almeno 3 data point)
+### Step 2 — Pain Points Summary (`insights/pain_points_summary.md`)
 
-**Step 3: Comparazione cross-influencer**
-- Ranking per % sentiment positivo
-- Topic overlap: matrice di intersezione topic tra profili
-- Community health score: metrica composita = `(% positivo * 0.5) + (confidence media * 0.3) + (diversity topic * 0.2)` — normalizzata 0-100
-- Mappa topic → sentiment: per ogni topic presente in almeno 2 profili, calcolare il sentiment medio
+Struttura:
 
-**Step 4: Topic deep dive**
-Per ogni topic (presente in almeno 5 commenti totali):
-- Breakdown sentiment: distribuzione % per quel topic
-- Commenti rappresentativi: 2-3 commenti che esemplificano il sentiment dominante
-- Volume: numero totale commenti che menzionano il topic
-- Pain point extraction: topic con >40% sentiment negativo
-- Opportunity areas: topic con alto volume E >60% sentiment positivo
+```markdown
+# Pain Points — Mutuelle France | Sentiment Analysis
 
-**Step 5: Salvataggio**
-- Salvare tutti i dati aggregati come `output/aggregated_data.json`
-- Struttura JSON chiara e navigabile, con sezioni: `per_influencer`, `comparison`, `topic_deep_dive`, `metadata`
-- `metadata` include: data generazione, numero profili, numero commenti totali, versione script
+## Executive Summary
+[Max 5 righe: il quadro generale. Quanti commenti, quanti negativi, i 3 pain point dominanti, il trend più significativo]
 
-**Validazione Sub-fase A:**
-- [ ] Tutti i profili validi hanno metriche complete
-- [ ] Le percentuali sentiment sommano a 100% (con tolleranza ±0.1% per arrotondamento)
-- [ ] Il JSON e valido e parsabile
-- [ ] Nessun campo null/NaN nei risultati
+## Metodologia
+- Commenti analizzati: N
+- Post Instagram analizzati: N
+- Account monitorati: [lista]
+- Distribuzione sentiment: positivo X%, negativo Y%, neutro Z%, misto W%
+
+## Top 10 Pain Point
+
+### 1. [TEMA] — [Titolo descrittivo]
+- **Volume:** X commenti (Y% del totale negativo/misto)
+- **Intensità media:** Z/5
+- **Score:** W
+- **Sottotemi ricorrenti:** [lista]
+- **Verbatim rappresentativi:**
+  > "[citazione in francese]"
+  > "[citazione in francese]"
+- **Insight:** [cosa significa questo per il business]
+
+[... ripetere per top 10]
+
+## Trend per Account
+[Tabella: account | tema dominante | sentiment prevalente | commenti analizzati]
+
+## Segnali Deboli
+[Temi emergenti con volume basso ma intensità alta — potenziali trend futuri]
+```
+
+### Step 3 — Verbatim Selection (`insights/verbatim_selection.csv`)
+
+1. Filtrare commenti con `verbatim_notevole: true`
+2. Se > 100: prendere i top 100 per intensità
+3. Se < 50: abbassare la soglia e includere anche commenti con intensità >= 3
+
+Schema CSV:
+
+| Colonna | Descrizione |
+|---------|-------------|
+| `text_original` | Testo originale in francese |
+| `tema` | Tema codificato |
+| `sottotema` | Descrizione specifica |
+| `sentiment` | Classificazione sentiment |
+| `intensita_emotiva` | 1-5 |
+| `pain_point` | Descrizione in italiano |
+| `post_url` | URL del post originale |
+| `platform` | Instagram |
+| `source_account` | Account del post |
+| `usabile_in_ads` | true/false |
+
+Ordinati per `intensita_emotiva` decrescente, poi per `tema`.
+
+### Step 4 — Creative Briefs (`insights/creative_briefs.md`)
+
+Per i top 5 pain point (per score composito), generare un brief creativo:
+
+```markdown
+# Creative Briefs — Ads Meta Mutuelle
+
+> Generato da sentiment analysis su N commenti da X post Meta.
+> Ogni brief è basato su dati reali dei consumatori francesi.
 
 ---
 
-### Sub-fase B — Generazione Report (`tools/06_report_generator.py`)
+## Pain Point 1: [TEMA — titolo]
 
-**Step 6: Report HTML per-influencer**
-Per ogni profilo, generare `output/reports/{handle}_report.html`:
-- **Profile summary card:** nome, numero post analizzati, numero commenti, periodo analisi
-- **Sentiment pie chart:** CSS-only (tecnica `conic-gradient`), con label percentuali e legenda colori
-  - Positivo: `#49C5AE`, Negativo: `#e74c3c`, Neutro: `#95a5a6`, Misto: `#f39c12`
-- **Topic bar chart:** barre orizzontali CSS, ordinate per frequenza, con conteggio
-- **Top comments showcase:** 3-5 commenti notevoli in card stilizzate, con badge sentiment e confidence
-- **Key insights:** 3-5 bullet point azionabili generati da Claude basandosi sui dati aggregati
-  - Formato: "[Osservazione specifica] → [Implicazione pratica]"
-- **Trend chart:** linea temporale sentiment (se dati disponibili), CSS-only con punti e linee
+**Volume:** X commenti (Y% del totale negativo)
+**Intensità media:** Z/5
+**Piattaforma:** Instagram
 
-**Step 7: Dashboard comparativa HTML**
-Generare `output/dashboards/comparative_dashboard.html`:
-- **Side-by-side cards:** ogni influencer con mini-summary (sentiment %, health score, top topic)
-- **Ranking table:** ordinata per community health score, con barre colorate
-- **Topic heatmap:** matrice influencer x topic, colorata per sentiment (verde→rosso)
-  - Implementazione: tabella HTML con `background-color` calcolato da sentiment score
-- **Market sentiment summary:** paragrafo generato che sintetizza lo stato del sentiment nella community real estate italiana
+**Insight chiave:** [Cosa vogliono davvero gli utenti — la frustrazione sotto la frustrazione]
 
-**Step 8: Executive summary Markdown**
-Generare `output/reports/executive_summary.md`:
-```
-# Instagram Sentiment Analysis — Real Estate Italia
+**Angolo creativo suggerito:** [Come fare leva su questo pain point in modo empatico, non aggressivo]
 
-## TL;DR
-[3 righe max — il takeaway principale]
+**Esempio copy headline (FR):**
+1. "[Headline 1]"
+2. "[Headline 2]"
+3. "[Headline 3]"
 
-## Profili Analizzati
-[Tabella: nome | post | commenti | health score]
+**Verbatim di riferimento:**
+> "[Citazione 1 in francese]"
+> "[Citazione 2 in francese]"
+> "[Citazione 3 in francese]"
 
-## Key Findings
-[5-7 bullet point con dati a supporto]
+**Formato ad consigliato:** [es. Video testimonial, Carosello prima/dopo, Statico con verbatim, Story interattiva]
 
-## Pain Point Identificati
-[Lista con topic, volume, esempio commento rappresentativo]
-
-## Opportunita
-[Aree con sentiment positivo + alto engagement]
-
-## Raccomandazioni
-[3-5 azioni concrete basate sui dati]
+**Targeting suggerito:** [es. 25-45 anni, urbani, ricerca attiva mutuelle]
 
 ---
-Generato il: [data]
-Dati: [N commenti su N profili]
+
+[... ripetere per top 5]
 ```
 
-**Step 9: Validazione finale**
-- Aprire ogni HTML generato e verificare:
-  - [ ] Dark theme applicato correttamente
-  - [ ] Tutti i chart renderizzano (nessun elemento vuoto o rotto)
-  - [ ] I numeri corrispondono al JSON aggregato
-  - [ ] Nessun username esposto nei commenti
-  - [ ] Il file e self-contained (nessuna risorsa esterna)
-- Verificare executive summary:
-  - [ ] Nessuna frase generica — ogni punto ha un dato a supporto
-  - [ ] TL;DR e effettivamente 3 righe
+### Step 5 — Validazione finale
+
+- [ ] `pain_points_summary.md`: ogni pain point ha dati a supporto, no frasi generiche
+- [ ] `verbatim_selection.csv`: 50-100 righe, tutti i campi compilati, encoding UTF-8
+- [ ] `creative_briefs.md`: 5 brief completi, headline in francese, insight specifici
+- [ ] Nessun username esposto in nessun file
+- [ ] Coerenza numeri tra i 3 file (stessi conteggi, stesse %)
 
 ## Output
 
-| File | Descrizione |
-|------|-------------|
-| `output/aggregated_data.json` | Dati aggregati completi — fonte per tutti i report |
-| `output/reports/{handle}_report.html` | Report individuale per profilo (1 per influencer) |
-| `output/dashboards/comparative_dashboard.html` | Dashboard comparativa tutti i profili |
-| `output/reports/executive_summary.md` | Sintesi esecutiva con finding e raccomandazioni |
-
-## Styling Reference
-
-```css
-/* Palette */
---bg-primary: #1a1a2e;
---bg-card: #16213e;
---accent-primary: #6C75F4;
---accent-secondary: #49C5AE;
---text-primary: #e0e0e0;
---text-secondary: #a0a0a0;
---negative: #e74c3c;
---neutral: #95a5a6;
---mixed: #f39c12;
-
-/* Typography */
-font-family: 'Segoe UI', system-ui, sans-serif;
-```
+| File | Formato | Descrizione |
+|------|---------|-------------|
+| `insights/pain_points_summary.md` | Markdown | Executive summary + top 10 pain point con dati |
+| `insights/verbatim_selection.csv` | CSV UTF-8 | 50-100 verbatim selezionati, ordinati per intensità |
+| `insights/creative_briefs.md` | Markdown | 5 brief creativi per ads Meta con headline FR |
 
 ## Failure Modes
 
 | Scenario | Comportamento |
 |----------|--------------|
-| Nessun file `*_sentiment.csv` trovato | Errore: "Nessun file sentiment trovato in data/processed/. Eseguire prima la fase sentiment." — stop |
-| File CSV con colonne mancanti | Errore specifico: "File {handle}: colonna '{nome}' mancante" — escludere file, continuare se altri validi |
-| Tutti i profili con <10 commenti | Warning: "Campioni insufficienti per tutti i profili" — generare report individuali con warning, skip dashboard comparativa |
-| Colonna `date` assente | Skip trend temporale, log info, continuare normalmente |
-| Errore nella generazione HTML | Salvare report parziale + log errore, continuare con i report successivi |
-| JSON aggregato non valido | Stop Sub-fase B — non generare report da dati corrotti |
+| `analyzed_comments.csv` non trovato | Errore: "Eseguire prima l'analisi sentiment" — stop |
+| < 50 commenti analizzati | Warning "campione ridotto", generare comunque con nota |
+| Nessun commento negativo/misto | Warning: "Nessun pain point identificato", generare report con soli dati positivi/neutri |
+| Colonne mancanti | Errore specifico, stop |
+| Tema con < 5 commenti | Escluso dai top pain point, menzionato in "Segnali Deboli" |
+| `insights/` non esiste | Creare automaticamente |
 
----
+## QA Gates
 
-*v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si e rotto, cosa era ambiguo. Aggiornare solo con evidenze.*
+- Ogni pain point ha: volume, intensità, almeno 1 verbatim
+- Le % sommano a ~100% (tolleranza ±1% arrotondamento)
+- I verbatim nel CSV corrispondono a commenti reali in `analyzed_comments.csv`
+- Le headline nei brief sono in francese grammaticalmente corretto
+- Nessun username in nessun output

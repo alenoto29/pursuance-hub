@@ -251,8 +251,9 @@ Lista esplicita di:
 #### 4.3 — H2 Directives
 
 Per ciascuna delle 9 sezioni, scegliere il testo H2 esatto usando il **sistema di rotazione** (vedi sezione dedicata sotto). Regole:
+- **MAI riusare un H2 identico o quasi-identico a una pagina già generata** — anche se il pattern (lettera) è diverso, il wording finale deve essere percepibilmente unico. Obiettivo: evitare l'effetto copia-incolla tra pagine dello stesso cluster.
 - MAI lo stesso pattern gia usato da piu di 2 pagine per la stessa sezione
-- Se una keyword target ha alto volume e si inserisce naturalmente nell'H2, preferire quella variante
+- Se una keyword target ha alto volume e si inserisce naturalmente nell'H2, preferire quella variante — l'unicità del wording NON deve sacrificare l'ottimizzazione SEO/keyword
 - Il testo H2 deve essere naturale e grammaticalmente corretto in italiano
 
 #### 4.4 — H3 Directives

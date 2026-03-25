@@ -21,6 +21,8 @@ Questo repo segue il **WAT framework** (Workflows, Agents, Tools) definito nel C
 - **Tools**: Script Python deterministici per l'esecuzione effettiva
 - Principio chiave: AI probabilistica → ragionamento; codice deterministico → esecuzione
 
+Alcuni sotto-progetti hanno il proprio `CLAUDE.md` (es. `work/spec_offerte_ready/CLAUDE.md`, `study/CLAUDE-hub.md`). Leggili quando lavori in quei contesti.
+
 ## Struttura
 
 ```
@@ -29,9 +31,10 @@ Questo repo segue il **WAT framework** (Workflows, Agents, Tools) definito nel C
   scheda-offerta/               → Pipeline SEO completa (10 tool Python 00-09, workflow WAT a 7 fasi)
   high-energy-funnel/           → Plugin WordPress comparatore energia (PHP 8+, Vanilla JS)
   tools-brainstorming/          → 15 tool SEO interattivi (HTML/CSS/JS)
-  seo-audit/                    → Skill SEO audit (data-analyzer, gap-finder, page-analyzer, serp-analyzer)
+  off-page/                     → Articoli off-page SEO per outreach Whale (skill, spec, output DOCX)
   audit/                        → Audit output (es. "audit podi", "migliori gas")
-  skills/, workflows/, context/ → Risorse condivise livello work
+  skills/                       → Skill condivise livello work (include seo-audit/ con 5 sub-skill)
+  workflows/, context/          → Risorse condivise livello work
 
 /personal/
   skills/                       → Skill riutilizzabili cross-progetto
@@ -46,7 +49,8 @@ Questo repo segue il **WAT framework** (Workflows, Agents, Tools) definito nel C
 
 /study/                         → Piano formativo 6 settimane (Python → API → SQL → Git)
   python/PIANO.md               → Piano con regola: 45 min/giorno, NO Claude per scrivere codice
-  materiali/giorno-01→10/       → Esercizi corso Claude Code
+  materiali/giorno-01→10/       → Esercizi corso Claude Code (4-5 file per giorno)
+  CLAUDE-hub.md                 → Istruzioni specifiche per le sessioni studio
 ```
 
 ## Sistema Skill (spec-driven)
@@ -120,7 +124,15 @@ python3 tools/09_reflection_gate.py
 
 **File input richiesti** (in `scheda-offerta/input/`): `gsc_export.csv`, `ahrefs_keywords.csv`, `ahrefs_content_gap.csv`. Il tool `00_demo_data_generator.py` genera dati demo per test senza dati reali.
 
-**Nota `.tmp/`**: file intermedi rigenerabili — non committare in git.
+**Nota `.tmp/`**: file intermedi rigenerabili + script utility standalone (podi updaters, page fetchers) — gitignored, non committare.
+
+## .gitignore
+
+`.DS_Store`, `*.zip`, `.tmp/`, `.env`, `__pycache__/`, `*.pyc` sono tutti esclusi dal tracking.
+
+## File root
+
+- `ontologia_dei_problemi.html` — Mappa interattiva dei problemi utente (asset UI/UX)
 
 ## Cosa NON mettere qui
 

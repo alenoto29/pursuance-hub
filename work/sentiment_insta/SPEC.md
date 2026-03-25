@@ -1,225 +1,288 @@
-# Instagram Sentiment Analysis — Real Estate Italia
+# Health Insurance Sentiment Analysis — Mutuelle France
 
 ## Obiettivo
 
-Analizzare i commenti Instagram di 4-5 influencer italiani del settore immobiliare per comprendere cosa pensa la community riguardo al mercato real estate: sentiment generale, temi ricorrenti, punti di frustrazione e preoccupazioni.
+Analizzare i commenti di post Instagram nel settore dell'assicurazione sanitaria complementare francese (mutuelle) per estrarre pain point reali dei consumatori, producendo insight azionabili per la creazione di campagne ads Meta efficaci.
 
 **Criteri di successo misurabili:**
 
-- Classificazione del sentiment (positivo / neutro / negativo) con accuratezza >= 98% su un campione di validazione manuale di ~100 commenti
-- Estrazione dei topic principali per ciascun profilo e in aggregato
-- Identificazione dei pain point ricorrenti nei commenti
-- Report finale leggibile e azionabile
-
-**Cosa significa 98% di accuratezza in pratica:**
-
-Su un campione di 100 commenti etichettati manualmente, il modello deve concordare con l'etichetta umana in almeno 98 casi. I casi ambigui (sarcasmo, ironia, commenti misti) vengono esclusi dal calcolo o trattati come "neutro". Il confidence score di ogni classificazione viene salvato per permettere review manuale dei casi a bassa confidenza (< 0.85).
+- Classificazione sentiment con accuratezza >= 95% su campione di validazione manuale (~50 commenti)
+- Estrazione di almeno 5 pain point distinti con volume sufficiente (>= 10 commenti ciascuno)
+- Produzione di creative briefs direttamente utilizzabili dal team creativo
+- Selezione di 50-100 verbatim rappresentativi e citabili
 
 ---
 
 ## Scope
 
-- **Profili:** 4-5 account Instagram pubblici, settore immobiliare italiano
-- **Frequenza:** one-time run (scraping singolo, non ricorrente)
-- **Volume:** ultimi ~50 post per profilo + tutti i commenti associati
-- **Lingua:** italiano (commenti prevalentemente in italiano, con possibile presenza di inglese)
-- **Flessibilita:** la pipeline e progettata per supportare angoli di analisi diversi — sentiment della community, estrazione topic, pain point, efficacia dei contenuti — l'obiettivo esatto verra raffinato in corso d'opera
+- **Post:** Link specifici forniti dall'utente, già selezionati per rilevanza (molto commentati, tematicamente pertinenti)
+- **Piattaforma:** Instagram (commenti da post specifici via Apify)
+- **Volume stimato:** 10-50 post, fino a 500 commenti per post
+- **Lingua:** francese e inglese (scarta tutto il resto)
+- **Frequenza:** on-demand — l'utente fornisce link quando li trova, la pipeline processa
+- **Modalità test:** prima run al 50% dei volumi per validare la pipeline, poi run completa
 
 ---
 
 ## Architettura Pipeline
 
-### Fase 1 — Scraping
+### Fase 1 — Scraping commenti (Apify)
 
-**Strumento primario:** [Instaloader](https://instaloader.github.io/) (gratuito, open source)
+**Strumento:** Apify API — actor `apify/instagram-comment-scraper`
 
-- Download post (caption, data, like, numero commenti)
-- Download commenti per ciascun post
-- Salvataggio in formato JSON strutturato
+Questo actor è specializzato nell'estrazione di commenti da post Instagram specifici. Accetta direttamente URL di post/reel e restituisce tutti i commenti con risposte nested, username, timestamp e likes.
 
-**Fallback:** [Apify Instagram Scraper](https://apify.com/apify/instagram-scraper) in caso di problemi con Instaloader (rate limiting, cambi API). Apify ha un free tier sufficiente per questo volume.
+**Costo:** ~$2.30 per 1.000 commenti. Free tier: $5/mese di crediti (~2.100 commenti gratis).
 
-### Fase 2 — Preprocessing
+**Input:** `posts.json` — lista di URL Instagram con metadati (account, topic hint)
 
-- Pulizia testo: rimozione emoji decorative (mantenendo quelle con valore semantico), menzioni, hashtag non informativi
-- Normalizzazione: lowercase, rimozione spazi multipli, gestione caratteri speciali
-- Language detection: filtrare commenti non in italiano (usando `langdetect` o simile)
-- Deduplicazione: rimozione commenti duplicati o spam
-- Filtraggio: esclusione commenti troppo corti (< 3 parole) o che sono solo tag di altri utenti
+**Logica:**
+- Legge `posts.json`, itera su ogni URL
+- Controlla se il post è già stato scrappato (file esistente in `raw_data/`)
+- Lancia `apify/instagram-comment-scraper` con l'URL del post
+- Salva il risultato in `raw_data/{postid}_{YYYYMMDD}.json`
+- Max 500 commenti per post
+- Se un post fallisce: logga errore, continua con il successivo
 
-### Fase 3 — Sentiment Analysis
+**Fallback:** Se Apify fallisce su un post specifico (rate limit, post rimosso), il post viene marcato come `failed` nel registro e l'utente viene notificato.
 
-**Strumento primario:** Claude API (Anthropic)
+### Fase 2 — Cleaning
 
-- Claude gestisce l'italiano in modo eccellente, molto meglio dei modelli sentiment tradizionali
-- Output strutturato tramite prompt engineering con schema JSON definito
-- Classificazione a 3 livelli: positivo / neutro / negativo
-- Confidence score per ogni classificazione (0.0 - 1.0)
-- Estrazione topic per ogni commento (lista di keyword/temi)
-- Batch processing: invio commenti in gruppi per ottimizzare i costi API
+**Input:** tutti i JSON in `raw_data/`
+**Output:** `processed_data/cleaned_comments.csv`
+
+Pipeline di pulizia:
+
+| Step | Operazione | Dettaglio |
+|------|-----------|-----------|
+| 1 | Language detection | `langdetect` — tieni solo `fr`,`en` |
+| 2 | Filtro lunghezza | Scarta commenti < 5 parole |
+| 3 | Filtro emoji-only | Scarta commenti composti solo da emoji |
+| 4 | Filtro spam | Link esterni, pattern ripetuti, promo ("suivez-moi", "lien dans ma bio", "DM pour info") |
+| 5 | Deduplicazione | Testo identico (case-insensitive, post-pulizia) |
+| 6 | Enrichment | Aggiungi: `post_url`, `source_account`, `scraped_date` |
+
+**Schema output CSV:**
+
+| Colonna | Tipo | Descrizione |
+|---------|------|-------------|
+| `comment_id` | string | ID univoco generato |
+| `post_url` | string | URL del post Instagram |
+| `source_account` | string | Handle del profilo Instagram |
+| `text_original` | string | Testo originale del commento |
+| `text_clean` | string | Testo dopo pulizia |
+| `word_count` | int | Numero parole del testo pulito |
+| `scraped_date` | date | Data dello scraping |
+
+### Fase 3 — Sentiment Analysis & Classificazione (Claude Code)
+
+**Esecuzione:** direttamente in conversazione Claude Code (nessuna API key necessaria)
+
+**Metodo:** Claude Code legge il CSV pulito e classifica i commenti in batch
+
+**Per ogni commento, il modello produce:**
+
+| Campo | Tipo | Valori |
+|-------|------|--------|
+| `sentiment` | string | `positivo` / `negativo` / `neutro` / `misto` |
+| `tema` | string | Uno dei 10 temi codificati (vedi sotto) |
+| `sottotema` | string | Descrizione libera più specifica |
+| `pain_point` | string/null | Descrizione sintetica del problema (null se positivo/neutro senza lamentela) |
+| `intensita_emotiva` | int | 1-5 (1=lieve, 5=rabbia forte) |
+| `verbatim_notevole` | bool | true se rappresentativo e citabile |
+| `usabile_in_ads` | bool | true se può ispirare direttamente un copy ads |
+
+**Tassonomia temi:**
+
+| Codice | Descrizione | Keyword/pattern tipici |
+|--------|-------------|----------------------|
+| `PRIX` | Costo premio, affordability, aumenti | cher, augmentation, prix, cotisation, trop cher |
+| `REMBOURSEMENT` | Rimborsi lenti/rifiutati/parziali | remboursement, refusé, délai, reste à charge |
+| `SERVICE_CLIENT` | Contatto, tempi, operatori | service client, attente, téléphone, réponse |
+| `COUVERTURE` | Lacune copertura, esclusioni | couverture, non pris en charge, exclusion, plafond |
+| `ADMINISTRATIVE` | Complessità pratiche, documenti | papiers, dossier, formulaire, compliqué |
+| `DIGITAL` | App, portale, UX digitale | application, site, espace client, bug |
+| `MEDECIN` | Accesso medici, rete, specialisti | médecin, spécialiste, conventionné, réseau |
+| `RESILIATION` | Disdetta, rinnovo, vincoli | résiliation, résilier, engagement, renouvellement |
+| `TRANSPARENCE` | Info poco chiare, condizioni nascoste | conditions, petites lignes, caché, surprise |
+| `AUTRE` | Tutto ciò che non rientra sopra | — |
 
 **Prompt strategy:**
+- System prompt con contesto sul mercato mutuelle francese
+- Istruzioni esplicite per ogni campo con criteri di classificazione
+- Few-shot examples che coprono tutti i sentiment e i temi principali
+- Output JSON strutturato
 
-- System prompt con contesto sul dominio (real estate italiano)
-- Few-shot examples per calibrare il modello
-- Output in JSON strutturato per parsing automatico
+**Gestione casi particolari:**
+- Commenti sarcastici: sentiment = opposto del letterale, intensità basata sul tono reale
+- Commenti misti (lode + lamentela): sentiment = `misto`, pain_point = la parte negativa
+- Commenti molto brevi ("nul", "scandaleux"): classificabili, intensità 3-4
+- Commenti con esperienza personale dettagliata: `verbatim_notevole: true` quasi sempre
 
-### Fase 4 — Aggregazione
+### Fase 4 — Report & Creative Briefs
 
-- Aggregazione per profilo: distribuzione sentiment, topic frequency, engagement medio
-- Aggregazione cross-profile: confronto tra influencer, temi comuni, divergenze
-- Topic clustering: raggruppamento dei topic estratti in macro-categorie (es. "mutui", "prezzi", "zone", "investimenti")
-- Trend analysis: correlazione tra tipo di contenuto e sentiment dei commenti
-- Pain point extraction: isolamento dei commenti negativi e clustering dei temi di frustrazione
+**Input:** `processed_data/analyzed_comments.csv`
+**Output:** 3 file in `insights/`
 
-### Fase 5 — Report
+#### 4a. `pain_points_summary.md`
 
-- **HTML dashboard:** pagina statica interattiva con grafici (Chart.js o simile)
-  - Distribuzione sentiment per profilo (pie/bar chart)
-  - Topic map (word cloud o bar chart)
-  - Timeline sentiment (se i dati lo permettono)
-  - Tabella commenti notevoli
-- **Markdown summary:** report testuale sintetico con finding principali, adatto a condivisione rapida
+- Executive summary (max 5 righe)
+- Top 10 pain point per frequenza × intensità media
+- Per ognuno: volume, intensità media, 2-3 verbatim
+- Trend notevoli per account
+- Scritto in italiano, verbatim in francese
+
+#### 4b. `verbatim_selection.csv`
+
+- 50-100 verbatim con `verbatim_notevole: true`
+- Colonne: testo originale (FR), tema, sentiment, intensità, post_url, usabile_in_ads
+- Ordinati per intensità decrescente
+
+#### 4c. `creative_briefs.md`
+
+- Un brief per ognuno dei top 5 pain point
+- Ogni brief contiene: volume, intensità, insight chiave, angolo creativo, 2-3 headline proposte, verbatim di riferimento, formato ad consigliato
+- Scritto in italiano, headline in francese
 
 ---
 
 ## Struttura Dati
 
-### `influencers.json`
+### `posts.json` — Input
 
 ```json
-[
-  {
-    "handle": "nome_profilo",
-    "name": "Nome Cognome",
-    "followers": 150000,
-    "niche": "investimenti immobiliari",
-    "profile_url": "https://instagram.com/nome_profilo",
-    "is_public": true
-  }
-]
+{
+  "posts": [
+    {
+      "url": "https://www.instagram.com/p/ABC123/",
+      "source_account": "macsf_officiel",
+      "topic_hint": "post su rimborsi - molto commentato",
+      "added_date": "2025-01-15"
+    }
+  ]
+}
 ```
 
-### Raw post data — `data/raw/{handle}/posts.json`
+### Raw data — `raw_data/{postid}_{YYYYMMDD}.json`
 
 ```json
-[
-  {
-    "post_id": "ABC123",
-    "shortcode": "CxYz...",
-    "caption": "Testo del post...",
-    "likes": 1200,
-    "comments_count": 85,
-    "date": "2025-12-15T10:30:00",
-    "media_type": "image",
-    "comments": [
-      {
-        "comment_id": "cm_001",
-        "username": "utente1",
-        "text": "Testo del commento...",
-        "date": "2025-12-15T11:00:00",
-        "likes": 3
-      }
-    ]
-  }
-]
+{
+  "post_url": "https://www.instagram.com/p/ABC123/",
+  "source_account": "macsf_officiel",
+  "scraped_at": "2026-03-24T14:30:00Z",
+  "comments_count": 156,
+  "comments": [
+    {
+      "id": "comment_001",
+      "text": "Franchement leur remboursement c'est une blague...",
+      "username": "user123",
+      "timestamp": "2025-01-10T09:30:00Z",
+      "likes": 12
+    }
+  ]
+}
 ```
 
-### Processed comment — `data/processed/{handle}/comments.json`
+### Cleaned — `processed_data/cleaned_comments.csv`
+
+Vedi schema in Fase 2.
+
+### Analyzed — `processed_data/analyzed_comments.csv`
+
+Schema = cleaned + campi sentiment/tema/sottotema/pain_point/intensita_emotiva/verbatim_notevole/usabile_in_ads
+
+### Registry — `processed_data/registry.json`
 
 ```json
-[
-  {
-    "comment_id": "cm_001",
-    "post_id": "ABC123",
-    "username": "utente1",
-    "text_original": "Testo originale del commento",
-    "text_clean": "testo pulito del commento",
-    "language": "it",
-    "sentiment": "negativo",
-    "confidence": 0.94,
-    "topics": ["mutui", "tassi di interesse"],
-    "is_pain_point": true,
-    "pain_point_category": "accessibilita economica"
-  }
-]
+{
+  "processed_files": [
+    {
+      "filename": "ABC123_20260324.json",
+      "post_url": "https://www.instagram.com/p/ABC123/",
+      "comments_scraped": 156,
+      "comments_after_cleaning": 98,
+      "comments_analyzed": 98,
+      "processed_date": "2026-03-24"
+    }
+  ]
+}
 ```
-
-### Aggregated results — `data/aggregated/`
-
-```
-aggregated/
-  per_profile/{handle}_summary.json    # statistiche per profilo
-  cross_profile_summary.json           # confronto tra profili
-  topic_map.json                       # mappa topic globale
-  pain_points.json                     # pain point aggregati
-```
-
----
-
-## Output Atteso
-
-### Report per influencer
-
-- Distribuzione sentiment (% positivo, neutro, negativo)
-- Top 10 topic piu discussi nei commenti
-- Commenti notevoli: i piu rappresentativi per categoria di sentiment
-- Correlazione engagement-sentiment: i post con piu commenti negativi/positivi hanno piu o meno like?
-
-### Report comparativo
-
-- Confronto sentiment tra tutti i profili analizzati
-- Topic comuni vs topic specifici per profilo
-- Quale influencer genera piu discussione critica? Quale piu consenso?
-
-### Topic map
-
-- Mappa dei temi piu discussi dalla community real estate italiana
-- Raggruppamento in macro-categorie: mutui/finanziamenti, prezzi/mercato, zone/citta, investimenti, affitti, burocrazia
-- Frequenza e distribuzione per profilo
-
-### Pain point extraction
-
-- Lista dei principali punti di frustrazione/preoccupazione espressi dalla community
-- Classificazione per gravita percepita (basata su frequenza e intensita del sentiment)
-- Esempi concreti di commenti per ogni pain point
 
 ---
 
 ## Dipendenze
 
-| Dipendenza | Versione | Scopo | Costo |
-|---|---|---|---|
-| Python | >= 3.10 | Runtime | Gratuito |
-| instaloader | latest | Scraping Instagram | Gratuito |
-| anthropic | latest | SDK per Claude API | Gratuito (SDK) |
-| langdetect | latest | Rilevamento lingua | Gratuito |
-| jinja2 | latest | Template HTML report | Gratuito |
-| **Claude API** | claude-3-5-sonnet | Sentiment analysis | ~$0.50-2.00 totali* |
+| Dipendenza | Scopo | Costo |
+|---|---|---|
+| Python >= 3.10 | Runtime | Gratuito |
+| `apify-client` | SDK per Apify API | Gratuito (SDK) |
+| — | — | L'analisi sentiment gira in Claude Code, nessun SDK necessario |
+| `langdetect` | Rilevamento lingua | Gratuito |
+| `pandas` | Manipolazione dati | Gratuito |
+| `python-dotenv` | Gestione .env | Gratuito |
+| **Apify** (`apify/instagram-comment-scraper`) | Scraping commenti Instagram | ~$2.30/1K commenti, free tier $5/mese |
+| **Claude Code Max** | Sentiment analysis (in conversazione) | Incluso nel piano |
 
-*Stima costi Claude API: ~250 post x ~20 commenti medi = ~5000 commenti. Con batching efficiente, circa 50-100 chiamate API. Costo stimato < $2.00 totali con Sonnet.
+---
 
-**Non servono altri servizi esterni.** Per 4-5 profili il volume e sufficientemente basso da non richiedere database, hosting o infrastruttura aggiuntiva.
+## Stima Costi API (per run completa)
+
+### Ipotesi: 30 post × 200 commenti medi = 6.000 commenti
+
+**Dopo cleaning (~70% retention):** ~4.200 commenti da analizzare
+
+**Claude Code Max:**
+- L'analisi sentiment viene eseguita direttamente in conversazione da Claude Code
+- Nessun costo API aggiuntivo — incluso nel piano Max
+
+**Apify (`apify/instagram-comment-scraper`):**
+- ~$2.30 per 1.000 commenti
+- 6.000 commenti scrappati = ~$13.80
+- Free tier: $5/mese = ~2.100 commenti gratis (sufficiente per test run)
+
+**Costo totale stimato per run completa: ~$13.80 (solo Apify)**
+**Costo test (50% volumi, ~3.000 commenti): ~$6.90 oppure gratis col free tier se < 2.100**
 
 ---
 
 ## Rischi e Mitigazioni
 
-| Rischio | Probabilita | Impatto | Mitigazione |
+| Rischio | Probabilità | Impatto | Mitigazione |
 |---|---|---|---|
-| Rate limiting Instagram | Bassa | Medio | Volume molto basso (~250 post). Usare delay tra richieste. Fallback su Apify |
-| Accuratezza italiano | Bassa | Alto | Claude gestisce l'italiano molto bene. Validazione manuale su campione di 100 commenti. 98% realistico |
-| Profili privati | Bassa | Alto | Verificare che tutti i profili siano pubblici prima di iniziare lo scraping |
-| Cambio API Instagram | Bassa | Medio | Instaloader viene aggiornato frequentemente. Apify come alternativa |
-| Costi API imprevisti | Molto bassa | Basso | Volume piccolo, costi stimati < $2. Impostare budget cap sull'account Anthropic |
-| Commenti in dialetto/slang | Media | Basso | Claude gestisce bene le variazioni linguistiche. I casi ambigui vengono flaggati con bassa confidenza |
+| Post rimosso/privato | Media | Basso | Logga e salta, notifica utente |
+| Rate limit Apify | Bassa | Medio | Sleep tra richieste, free tier per test |
+| Commenti in altre lingue | Media | Basso | `langdetect` filtra automaticamente. Accettabile se < 5% passa |
+| Sarcasmo/ironia francese | Media | Medio | Prompt con istruzioni esplicite per sarcasmo. Confidence bassa → review manuale |
+| Distribuzione sentiment sbilanciata | Bassa | Medio | Sanity check dopo primi 5 batch. Se > 80% stesso sentiment → rivedere prompt |
+| Commenti in argot/verlan | Bassa | Basso | Claude gestisce bene il francese colloquiale |
 
 ---
 
-## Decisioni Aperte
+## Test Run (50% volumi)
 
-- [ ] Obiettivo esatto dell'analisi (da definire con Alessandro)
-- [ ] Lista definitiva dei profili da analizzare
-- [ ] Budget massimo accettabile per le chiamate Claude API
-- [ ] Livello di dettaglio desiderato nel report finale
-- [ ] Formato preferito per la consegna (HTML, PDF, markdown, combinazione)
+### Obiettivo
+
+Validare che la pipeline produce output coerenti e utili prima della run completa.
+
+### Setup test
+
+- Seleziona il 50% dei post da `posts.json` (distribuzione bilanciata per account)
+- Esegui tutto il workflow: scraping → cleaning → analysis → report
+- Il 50% è sufficiente per validare: i top pain point e la distribuzione sentiment non cambiano significativamente
+
+### Checklist post-test
+
+- [ ] I file raw si generano correttamente per ogni post
+- [ ] Il tasso di retention dopo cleaning è 60-80%
+- [ ] La distribuzione sentiment è plausibile (non > 80% su un solo valore)
+- [ ] I temi assegnati sono coerenti con i testi
+- [ ] I verbatim selezionati sono effettivamente rappresentativi
+- [ ] I creative briefs sono azionabili (un copywriter li capisce senza contesto aggiuntivo)
+- [ ] I costi API sono in linea con le stime
+
+### Cosa aggiustare dopo il test
+
+- Prompt: se il sentiment è sbilanciato o i temi sono imprecisi
+- Tassonomia temi: se servono temi aggiuntivi o split di temi troppo ampi
+- Filtri cleaning: se passa troppo spam o si perdono commenti validi
+- Soglia verbatim: se ne seleziona troppi o troppo pochi

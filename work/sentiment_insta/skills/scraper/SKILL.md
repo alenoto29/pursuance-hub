@@ -1,179 +1,162 @@
 ---
-name: ig-scraper
-description: "Scraping profili Instagram di influencer immobiliari italiani con Instaloader. Raccoglie ultimi ~50 post + fino a 100 top comment per post da profili pubblici. Output JSON in data/raw/. Attivare quando Alessandro chiede 'scrapa Instagram', 'raccogli dati IG', 'avvia scraping influencer'."
+name: scraper
+description: "Scraping commenti da post Instagram via Apify (apify/instagram-comment-scraper). Input: posts.json con URL specifici. Output: JSON per post in raw_data/. Attivare quando l'utente fornisce link a post Instagram o dice 'scrapa', 'raccogli commenti', 'aggiungi questi link'."
 ---
 
-# IG Scraper
+# Instagram Comment Scraper
 
-Raccoglie post e commenti da profili Instagram pubblici di influencer immobiliari italiani usando Instaloader, producendo file JSON strutturati pronti per la fase di sentiment analysis.
+Raccoglie commenti da post Instagram specifici usando `apify/instagram-comment-scraper`, producendo file JSON strutturati pronti per la fase di cleaning.
 
 ## Intent
-- Obiettivo: raccogliere dati completi (post + commenti) da 4-5 profili pubblici IG in un'unica esecuzione, con zero intervento manuale dopo l'avvio
-- Ottimizza per: completezza dei dati raccolti > velocita di esecuzione
-- Sacrifica: velocita — il rate limiting rallenta il processo, ma protegge da ban IP
-- Successo: ogni profilo ha il suo JSON in `data/raw/`, con >= 90% dei post e commenti disponibili effettivamente raccolti
-- Fallimento: file JSON mancanti, dati incompleti senza log che spieghino il perche, o ban IP di Instagram
+
+- **Obiettivo:** scrapare tutti i commenti (max 500 per post) da URL specifici forniti dall'utente, salvandoli come JSON strutturati in `raw_data/`
+- **Ottimizza per:** completezza dei commenti raccolti > velocità
+- **Sacrifica:** velocità — meglio rispettare i rate limit che perdere dati
+- **Successo:** ogni post in `posts.json` ha il suo JSON in `raw_data/`, con >= 90% dei commenti disponibili effettivamente raccolti
+- **Fallimento:** file JSON mancanti senza log che spieghi il perché, o dati incompleti senza notifica
 
 ## Runtime Rules
-- Solo profili pubblici — se un profilo e privato, loggare e saltare. MAI tentare login o autenticazione
-- Pausa obbligatoria tra profili: 30-60 secondi (random)
-- Pausa obbligatoria tra post (per scraping commenti): 2-5 secondi (random)
-- MAI hardcodare gli handle nel codice — leggere sempre da `influencers.json`
-- Ogni errore viene loggato ma non interrompe l'esecuzione — si salta e si continua
-- Output solo in `data/raw/` — mai sovrascrivere file esistenti senza suffisso timestamp
-- Instaloader come unica dipendenza per lo scraping — niente API non ufficiali o tool a pagamento
+
+1. Leggere SEMPRE da `posts.json` — mai hardcodare URL
+2. Controllare `raw_data/` prima di scrapare: se il file esiste già, saltare (no duplicati)
+3. Ogni errore viene loggato ma non interrompe l'esecuzione — si salta e si continua
+4. Output solo in `raw_data/` — naming: `{postid}_{YYYYMMDD}.json`
+5. Max 500 commenti per post — se ce ne sono di più, tronca
+6. API keys caricate da `.env` via `python-dotenv` — mai hardcoded
+7. Sleep tra richieste Apify per rispettare rate limit
+8. Log di sessione in `logs/session_{YYYYMMDD}.log`
 
 ## Test Prompt
 
 ### Test 1 — Esecuzione standard
-Input: `influencers.json` con 2 handle di profili pubblici noti.
-Comportamento atteso: produce 2 file JSON in `data/raw/`, ciascuno con ~50 post e commenti. Il log finale riporta post raccolti, commenti raccolti, errori, tempo totale.
+Input: `posts.json` con 3 URL Instagram.
+Comportamento atteso: produce 3 file JSON in `raw_data/`. Il log finale riporta commenti raccolti per post, errori, tempo totale.
 
-### Test 2 — Profilo privato nel mix
-Input: `influencers.json` con 3 handle, di cui 1 privato.
-Comportamento atteso: il profilo privato viene skippato con log esplicito "Profilo @handle e privato, saltato". Gli altri 2 vengono scrappati normalmente.
+### Test 2 — Post già scrappato
+Input: `posts.json` con 2 URL, di cui 1 già presente in `raw_data/`.
+Comportamento atteso: scrapa solo il post mancante. Log: "Post {url} già scrappato — saltato".
 
-### Test 3 — Post senza commenti
-Input: profilo con post che hanno 0 commenti.
-Comportamento atteso: il campo `comments` nel JSON e un array vuoto `[]`, non un errore. Il conteggio nel log riflette 0 commenti per quel post.
+### Test 3 — Post non raggiungibile
+Input: `posts.json` con 1 URL valido e 1 URL di post rimosso/privato.
+Comportamento atteso: il post non raggiungibile viene loggato come errore, l'altro viene scrappato normalmente.
 
 ## Input
 
-### File richiesto: `influencers.json`
-Posizione: root del progetto (`personal/projects/ig-sentiment/influencers.json`)
+### File richiesto: `posts.json`
 
 ```json
 {
-  "influencers": [
+  "posts": [
     {
-      "handle": "nome_handle",
-      "category": "real_estate",
-      "note": "descrizione opzionale"
+      "url": "https://www.instagram.com/p/ABC123/",
+      "source_account": "macsf_officiel",
+      "topic_hint": "post su rimborsi",
+      "added_date": "2025-01-15"
     }
   ]
 }
 ```
 
-Se il file non esiste o e malformato: stampare errore specifico e fermarsi.
-Se un handle nel file e vuoto o nullo: saltarlo e loggare warning.
+Se il file non esiste o è malformato: errore specifico e stop.
+Se un URL è vuoto o nullo: saltare e loggare warning.
+L'URL deve essere un link Instagram valido (`instagram.com/p/` o `instagram.com/reel/`).
 
 ## Workflow
 
 ### Step 1 — Setup e validazione
-1. Verificare che Instaloader sia installato (`pip install instaloader`)
-2. Leggere e validare `influencers.json`
-3. Creare la directory `data/raw/` se non esiste
-4. Inizializzare il log con timestamp di avvio
 
-### Step 2 — Per ogni profilo
-1. Caricare il profilo con `instaloader.Profile.from_username()`
-2. Verificare che `profile.is_private == False`
-   - Se privato → loggare "Profilo @{handle} e privato — saltato" → passare al prossimo
-3. Raccogliere gli ultimi ~50 post iterando su `profile.get_posts()`
-4. Per ogni post, estrarre:
-   - `shortcode`, `caption`, `likes`, `comments_count`, `date` (ISO 8601), `media_type` (image/video/carousel), `url`
-5. Per ogni post con `comments_count > 0`: raccogliere fino a 100 top comment
-   - Per ogni commento: `text`, `likes`, `date` (ISO 8601), `username`
-   - Pausa 2-5 sec (random) tra un post e l'altro per lo scraping commenti
-6. Salvare il JSON del profilo in `data/raw/{handle}.json`
-7. Pausa 30-60 sec (random) prima del prossimo profilo
+1. Caricare API keys da `.env` (`APIFY_TOKEN`)
+2. Leggere e validare `posts.json`
+3. Creare `raw_data/` e `logs/` se non esistono
+4. Caricare la lista dei file già presenti in `raw_data/` per evitare duplicati
+5. Inizializzare il log con timestamp di avvio
+
+### Step 2 — Per ogni post
+
+1. Estrarre `postid` (shortcode) dall'URL Instagram
+2. Costruire il nome file atteso: `{postid}_{YYYYMMDD}.json`
+3. Se il file esiste già in `raw_data/` → log "già scrappato" → prossimo post
+4. Lanciare `apify/instagram-comment-scraper` con parametri:
+   - URL del post
+   - Max risultati: 500
+   - Solo commenti (no metadata pesanti)
+5. Attendere il completamento dell'actor
+6. Salvare il risultato in `raw_data/{postid}_{YYYYMMDD}.json`
+8. Sleep 2-5 secondi prima del prossimo post
 
 ### Step 3 — Log finale
-Stampare un riepilogo strutturato:
 
 ```
 === SCRAPING COMPLETATO ===
 Tempo totale: X min Y sec
-Profili processati: N/M
-  - @handle1: 48 post, 2340 commenti
-  - @handle2: 50 post, 4102 commenti
-  - @handle3: PRIVATO — saltato
+Post processati: N/M
+  - ABC123: 234 commenti
+  - DEF456: 89 commenti
+  - GHI789: GIÀ SCRAPPATO — saltato
+  - JKL012: ERRORE — post non raggiungibile
 Errori: K (dettagli nel log)
-Output: data/raw/
+Output: raw_data/
 ```
 
 ### Step 4 — Validazione output
+
 Per ogni file JSON generato:
-1. Verificare che il file sia un JSON valido (parsabile)
-2. Contare i post: se < 10 e il profilo ne ha di piu, loggare warning
-3. Verificare che ogni post abbia tutti i campi richiesti (no `null` su `shortcode`, `date`)
-4. Contare il totale commenti vs `comments_count` dichiarato — segnalare discrepanze > 20%
+1. Verificare che sia un JSON valido
+2. Verificare che contenga il campo `comments` con almeno 1 elemento
+3. Verificare che ogni commento abbia `text` e `id`
+4. Se un file ha 0 commenti: loggare warning
 
 ## Output
 
-### File: `data/raw/{handle}.json`
-
-Un file per ogni profilo scrappato con successo.
+### File: `raw_data/{postid}_{YYYYMMDD}.json`
 
 ```json
 {
-  "handle": "nome_handle",
-  "scraped_at": "2026-03-23T14:30:00Z",
-  "profile": {
-    "followers": 125000,
-    "following": 890,
-    "posts_count": 340,
-    "bio": "testo bio"
-  },
-  "posts_count": 50,
-  "posts": [
+  "post_url": "https://www.instagram.com/p/ABC123/",
+  "source_account": "macsf_officiel",
+  "scraped_at": "2026-03-24T14:30:00Z",
+  "comments_count": 234,
+  "comments": [
     {
-      "shortcode": "ABC123xyz",
-      "caption": "testo del post...",
-      "likes": 1234,
-      "comments_count": 56,
-      "date": "2026-03-15T10:30:00Z",
-      "media_type": "image",
-      "url": "https://www.instagram.com/p/ABC123xyz/",
-      "comments": [
-        {
-          "text": "testo commento",
-          "likes": 12,
-          "date": "2026-03-15T11:00:00Z",
-          "username": "utente123"
-        }
-      ]
+      "id": "comment_001",
+      "text": "Franchement leur remboursement c'est une blague...",
+      "username": "user123",
+      "timestamp": "2025-01-10T09:30:00Z",
+      "likes": 12
     }
   ]
 }
 ```
 
-## Rate Limiting
-- Tra profili: `time.sleep(random.uniform(30, 60))`
-- Tra post (scraping commenti): `time.sleep(random.uniform(2, 5))`
-- Se Instaloader solleva `ConnectionException` o `TooManyRequestsException`: pausa di 120 sec, poi retry 1 volta. Se fallisce ancora, loggare e saltare
-
 ## Error Handling
+
 | Errore | Azione |
 |--------|--------|
-| Profilo non trovato (404) | Loggare warning, saltare al prossimo profilo |
-| Profilo privato | Loggare "privato", saltare |
-| Timeout su singolo post | Loggare, saltare il post, continuare |
-| `TooManyRequestsException` | Pausa 120 sec → retry 1x → se fallisce, loggare e saltare |
-| `ConnectionException` generica | Pausa 120 sec → retry 1x → se fallisce, loggare e saltare |
-| JSON write fallisce | Errore critico — stampare e fermarsi |
-| `influencers.json` non trovato | Errore critico — stampare e fermarsi |
+| `posts.json` non trovato | Errore critico — stop |
+| `APIFY_TOKEN` mancante in `.env` | Errore critico — stop |
+| Post non raggiungibile (rimosso/privato) | Log warning, saltare, continuare |
+| Timeout Apify | Retry 1x dopo 30 sec, poi saltare |
+| Rate limit Apify | Pausa 60 sec, retry 1x |
+| JSON write fallisce | Errore critico — stop |
+| URL malformato in `posts.json` | Log warning, saltare |
 
 ## Failure Modes
-1. **Ban IP temporaneo** — Instagram blocca richieste eccessive. Mitigazione: rate limiting aggressivo, nessun login, sessione anonima. Se succede: interrompere, aspettare 1-2 ore, riprovare con pause piu lunghe
-2. **Cambio struttura Instaloader** — La libreria puo rompersi con aggiornamenti Instagram. Mitigazione: pinnare la versione in requirements.txt, testare prima su 1 profilo
-3. **Profilo diventa privato durante lo scraping** — Mitigazione: gestito nel check Step 2.2, i dati parziali gia raccolti vengono comunque salvati
-4. **Post con migliaia di commenti** — Il cap a 100 commenti per post evita tempi infiniti. Instaloader restituisce i commenti in ordine cronologico, non per like — il "top" e approssimato
-5. **Caption vuote o emoji-only** — Non e un errore: salvare il campo cosi com'e. La fase di sentiment analysis gestira questi casi
+
+1. **Free tier Apify esaurito** — Notificare l'utente con messaggio chiaro. Suggerire di aspettare il reset mensile o passare a piano a pagamento
+2. **Post con migliaia di commenti** — Il cap a 500 limita il volume. I commenti più recenti hanno priorità
+3. **Cambio API Apify** — Pinnare la versione dell'actor in `requirements.txt`
+4. **Post Instagram con commenti disabilitati** — Apify restituisce lista vuota, non errore. Il file JSON avrà `comments: []`
 
 ## Dipendenze
 
 ```bash
-pip install instaloader
+pip install apify-client python-dotenv
 ```
 
 ## QA Gates
-- Ogni file `data/raw/{handle}.json` e un JSON valido e parsabile
-- Ogni post ha tutti i campi obbligatori (`shortcode`, `caption`, `likes`, `comments_count`, `date`, `media_type`)
-- Il log finale riporta numeri coerenti (post scrappati = post nel JSON)
-- Nessun file JSON vuoto o con 0 post (a meno che il profilo non abbia effettivamente 0 post)
-- Discrepanza commenti raccolti vs `comments_count` dichiarato < 20% (loggare se superiore)
 
----
-
-*v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si e rotto, cosa era ambiguo. Aggiornare solo con evidenze.*
+- Ogni file `raw_data/*.json` è un JSON valido e parsabile
+- Ogni commento ha almeno `id` e `text`
+- Il log finale riporta numeri coerenti
+- Nessun file con 0 commenti senza warning nel log
+- Nessun post duplicato in `raw_data/`
