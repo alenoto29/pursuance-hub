@@ -1,0 +1,27 @@
+{
+  "_note": "Pattern email comuni per aziende italiane. Usati per generare candidati email quando il pattern aziendale non è noto. Ordinati per frequenza.",
+  "_usage": "Dato nome='Mario', cognome='Rossi', dominio='azienda.it' → genera tutti i pattern e marca come 'unverified'",
+  "patterns": [
+    {"template": "{nome}.{cognome}@{dominio}", "frequency": "molto_comune", "example": "mario.rossi@azienda.it"},
+    {"template": "{n}.{cognome}@{dominio}", "frequency": "comune", "example": "m.rossi@azienda.it"},
+    {"template": "{nome}{cognome}@{dominio}", "frequency": "comune", "example": "mariorossi@azienda.it"},
+    {"template": "{cognome}.{nome}@{dominio}", "frequency": "media", "example": "rossi.mario@azienda.it"},
+    {"template": "{nome}@{dominio}", "frequency": "media", "example": "mario@azienda.it"},
+    {"template": "{cognome}@{dominio}", "frequency": "rara", "example": "rossi@azienda.it"},
+    {"template": "{nome}_{cognome}@{dominio}", "frequency": "rara", "example": "mario_rossi@azienda.it"}
+  ],
+  "personal_domains_blacklist": [
+    "gmail.com", "googlemail.com",
+    "hotmail.com", "hotmail.it", "outlook.com", "outlook.it", "live.com", "live.it",
+    "yahoo.com", "yahoo.it",
+    "libero.it", "virgilio.it", "alice.it", "tin.it",
+    "icloud.com", "me.com",
+    "protonmail.com", "proton.me",
+    "tiscali.it", "fastweb.it", "aruba.it",
+    "pec.it", "legalmail.it", "cert.it", "postecert.it", "sicurezzapostale.it"
+  ],
+  "pec_domains_warning": [
+    "_note: Le PEC sono posta elettronica certificata (valore legale). NON usare per cold outreach. Se trovata, loggarla come 'pec_only' e cercare email standard.",
+    "pec.it", "legalmail.it", "cert.it", "postecert.it", "cgn.legalmail.it", "pec.aruba.it"
+  ]
+}

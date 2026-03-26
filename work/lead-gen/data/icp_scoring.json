@@ -1,0 +1,79 @@
+{
+  "_note": "Regole deterministiche per BANT scoring. Need ora è split: 20% deterministico (matrice affinità) + 10% Claude (solo fallback). Risultato: 90% deterministico.",
+  "_usage": "Orch 1 calibra i pesi e le soglie in base al prodotto + compila industry_product_affinity.json. Orch 3 applica le regole.",
+  "_deterministic_ratio": "Budget 25% + Authority 30% + Need-deterministic 20% + Timeline 15% = 90% rule-based. Need-claude 10% = AI (solo fallback).",
+  "bant_weights": {
+    "budget": 0.25,
+    "authority": 0.30,
+    "need_deterministic": 0.20,
+    "need_claude": 0.10,
+    "timeline": 0.15,
+    "_note": "need_deterministic + need_claude = 0.30 totale (invariato). Se la matrice copre l'azienda, need_deterministic assorbe tutto il peso (0.30) e need_claude = 0. Se fallback → split 0.20 + 0.10."
+  },
+  "score_formula": "final_score = (B*0.25 + A*0.30 + N*0.30 + T*0.15) * 2 → scala 0-10",
+  "score_formula_detail": {
+    "if_affinity_match": "N = affinity_score (da industry_product_affinity.json), peso 0.30 — 100% deterministico",
+    "if_no_match": "N = (affinity_fallback_base * 0.20 + claude_score * 0.10) / 0.30 — normalizzato a peso 0.30"
+  },
+  "score_formula_example": "B=4*0.25 + A=3*0.30 + N=4*0.30 + T=3*0.15 = 1.0+0.9+1.2+0.45 = 3.55 → *2 = 7.1",
+  "qualification_threshold": 6,
+  "max_score": 10,
+  "budget_rules": {
+    "_method": "lookup_by_company_revenue",
+    "ranges": [
+      {"min_revenue_eur": 0, "max_revenue_eur": 500000, "score": 1, "label": "micro"},
+      {"min_revenue_eur": 500000, "max_revenue_eur": 2000000, "score": 2, "label": "piccola"},
+      {"min_revenue_eur": 2000000, "max_revenue_eur": 10000000, "score": 3, "label": "media_piccola"},
+      {"min_revenue_eur": 10000000, "max_revenue_eur": 50000000, "score": 4, "label": "media"},
+      {"min_revenue_eur": 50000000, "max_revenue_eur": null, "score": 5, "label": "grande"}
+    ],
+    "fallback_by_employees": [
+      {"min_employees": 1, "max_employees": 10, "score": 1},
+      {"min_employees": 10, "max_employees": 50, "score": 2},
+      {"min_employees": 50, "max_employees": 250, "score": 3},
+      {"min_employees": 250, "max_employees": 1000, "score": 4},
+      {"min_employees": 1000, "max_employees": null, "score": 5}
+    ],
+    "unknown": 2
+  },
+  "authority_rules": {
+    "_method": "regex_on_job_title",
+    "title_patterns": [
+      {"pattern": "CEO|CTO|CFO|COO|CMO|CDO|CIO|Amministratore Delegato|Direttore Generale", "score": 5, "seniority": "C-level"},
+      {"pattern": "Vice President|VP |Vicepresidente", "score": 4, "seniority": "VP"},
+      {"pattern": "Director|Direttore|Head of|Responsabile", "score": 3, "seniority": "Director"},
+      {"pattern": "Manager|Coordinatore|Team Lead", "score": 2, "seniority": "Manager"},
+      {"pattern": "Specialist|Analista|Consultant|Senior", "score": 1, "seniority": "Individual Contributor"}
+    ],
+    "unknown": 1
+  },
+  "need_rules": {
+    "_method": "hybrid_deterministic_first",
+    "_note": "Step 1: lookup in data/industry_product_affinity.json. Se match → score deterministico (peso 0.30). Se no match → fallback Claude (peso ridotto 0.10) + base deterministico (peso 0.20).",
+    "affinity_source": "data/industry_product_affinity.json",
+    "deterministic_lookup": {
+      "step": "Cerca regola in industry_product_affinity.json dove ATECO + dimensione matchano",
+      "if_found": "Usa affinity_score + signal_bonuses (cap 5). Peso: 0.30 (tutto deterministico).",
+      "if_not_found": "Fallback: base = 2 (neutro) con peso 0.20 + Claude reasoning con peso 0.10"
+    },
+    "claude_fallback": {
+      "prompt_template": "Dato il prodotto '{product_name}' ({value_proposition}) e l'azienda '{company_name}' (settore: {sector}, dimensione: {size}), valuta su scala 1-5 quanto questa azienda ha bisogno di questo prodotto. Rispondi SOLO con il numero e una frase di motivazione.",
+      "output_format": "score (1-5) + reason (1 frase)",
+      "weight": 0.10,
+      "_note": "Usato SOLO quando nessuna regola in affinity matcha. Per run ben configurate, il fallback dovrebbe attivarsi su <15% delle aziende."
+    }
+  },
+  "timeline_rules": {
+    "_method": "signal_based_additive",
+    "base_score": 2,
+    "signals": [
+      {"signal": "job_change_recent_6m", "bonus": 1, "description": "Decision maker in ruolo da meno di 6 mesi"},
+      {"signal": "company_hiring", "bonus": 1, "description": "Azienda sta assumendo in area rilevante"},
+      {"signal": "company_funding", "bonus": 1, "description": "Funding round recente"},
+      {"signal": "contract_renewal", "bonus": 1, "description": "Probabile rinnovo contratti in corso"},
+      {"signal": "company_growth", "bonus": 1, "description": "Crescita fatturato/dipendenti >15% YoY"}
+    ],
+    "max_score": 5
+  },
+  "_calibration_note": "Orch 1 DEVE compilare industry_product_affinity.json con regole specifiche per il prodotto. Più regole = più copertura deterministica = meno fallback a Claude. Target: coprire almeno 85% delle aziende trovate con regole deterministiche."
+}

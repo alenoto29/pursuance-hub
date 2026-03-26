@@ -1,0 +1,32 @@
+{
+  "_note": "Template search queries con struttura fissa. Claude riempie le variabili {} ma NON cambia la struttura. Garantisce riproducibilità tra run.",
+  "_usage": "Orch 1 compila le variabili e salva le queries finali in .tmp/queries_used.json",
+  "web_search": [
+    "aziende {sector} {region} Italia",
+    "imprese {sector} {city} elenco",
+    "fornitori {product_category} Italia B2B",
+    "associazione categoria {sector} Italia iscritti",
+    "directory aziende {ateco_description} {region}",
+    "top aziende {sector} Italia classifica {year}",
+    "PMI {sector} {region} fatturato"
+  ],
+  "google_maps": [
+    "{sector} {city}",
+    "{product_category} {region}",
+    "aziende {ateco_description} {city}"
+  ],
+  "linkedin_company": [
+    "industry:{linkedin_industry} AND location:Italy AND size:{size_range}",
+    "{sector} companies Italy {size_range} employees"
+  ],
+  "variables_required": [
+    "sector",
+    "region",
+    "city",
+    "product_category",
+    "ateco_description",
+    "linkedin_industry",
+    "size_range",
+    "year"
+  ]
+}

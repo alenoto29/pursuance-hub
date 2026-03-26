@@ -26,7 +26,12 @@ Genera e modifica il file HTML unico (codice_testo) per la landing page check-up
 - **Click su label non sempre affidabile su WP**: usare DOPPIO trigger per azioni critiche: `click` su label + `change` sul radio associato. La funzione `runCalc()` e registrata su entrambi.
 - **Canvas 3D pie**: il grafico torta usa `<canvas id="tk-pie3d">`. Modificare i parametri `P_CX, P_CY, P_RX, P_RY, P_DEPTH` e l'array `PIE_SEGS` nel JS. Non toccare la donut SVG (rimossa). Il radio gate CSS (`tk-dn-X`) e ancora usato per le definizioni nel panel `.ip`.
 - **Barre animate con data-w**: `updateBars()` inserisce HTML con `width:0` e `data-w="XX%"`, poi un doppio `requestAnimationFrame` setta la larghezza reale triggerando la CSS transition. Non inserire `width` direttamente nel template HTML statico.
-- **updateBars() trigger multiplo**: chiamata da `runCalc()` post-quiz, da `input` su `ck-spesa`, da `change` su `ck-forn`. Non rimuovere i listener live.
+- **updateBars() solo post-quiz**: chiamata SOLO da `runCalc()` dopo click "Vedi i risultati". NON aggiungere listener live su spesa/fornitore — le barre si caricano solo al submit del quiz.
+- **Barre animazione lenta**: transition width impostata a 1.8s (non 0.7s) per effetto visivo graduale.
+- **Accordion fornitori — layout 50/50**: `.acc-body` con `.rv` (50%) e `.acc-offers` (50%). Ogni provider ha 2 card offerta compatte (`.ofc`) stacked verticalmente. Le summary NON hanno icone `.alo` — solo nome fornitore (17px bold) + rating + chevron.
+- **Mappa Italia reale**: SVG da simplemaps.com con 20 regioni raggruppate in 5 `<g class="rg" data-area="...">`. viewBox 1000x1000, max-width mappa 476px. Highlight via JS `highlightRegion()` che aggiunge `.rg-hl` al gruppo corrispondente.
+- **Pie chart 3D enhanced**: `drawPie3dFull(activeIdx)` — funzione unificata per render base e highlight. Gap 3px tra fette, depth 44px, gradiente sulle pareti, gloss sulla superficie, drop shadow sotto. Click su fetta = esplosione 10px.
+- **Gate linguistico**: prima di pubblicare, lanciare `italian-proofreader` skill per revisione accenti/grammatica/sintassi su tutti i testi visibili.
 
 ## Runtime Rules
 1. Leggere `SPEC.md` PRIMA di qualsiasi modifica — contiene vincoli, palette, struttura, flusso dati
@@ -103,11 +108,16 @@ Checklist:
 - [ ] Card offerta con link corretto
 - [ ] Nessuna classe generica senza prefisso
 - [ ] JS: `updateBars()` e `highlightRegion()` chiamate dopo quiz completion
-- [ ] Canvas pie: click su fetta chiama `drawPie3dHighlight(idx)` e checked il radio `tk-dn-X`
-- [ ] Radio `tk-dn-X` change chiama `drawPie3dHighlight(idx)` per sincronizzare canvas
-- [ ] Barre: stato iniziale width:0, animate via double-rAF su `data-w`
+- [ ] Canvas pie: click su fetta chiama `drawPie3dFull(idx)` e checked il radio `tk-dn-X`
+- [ ] Radio `tk-dn-X` change chiama `drawPie3dFull(idx)` per sincronizzare canvas
+- [ ] Barre: stato iniziale width:0, animate via double-rAF su `data-w`, transition 1.8s
+- [ ] Barre: trigger SOLO da `runCalc()`, nessun listener live su spesa/fornitore
 - [ ] Trigger risultati quiz: DOPPIO listener (click su label + change su ck-gr)
+- [ ] Accordion: 2 card `.ofc` per provider, layout 50/50 con `.rv`
+- [ ] Accordion summary: solo nome (17px) + rating + chevron, NO icone `.alo`
+- [ ] Mappa: SVG reale simplemaps, 20 regioni, 5 gruppi `<g class="rg">`, max-width 476px
+- [ ] Gate linguistico: `italian-proofreader` eseguito prima di publish
 
 ---
 
-v0.3 — Canvas 3D pie, mappa SVG realistica, barre animate da zero, doppio trigger quiz, CSS animation fallback per offerte.
+v0.4 — Accordion 2-card layout, mappa Italia reale (simplemaps), pie 3D enhanced con gap/gloss, barre solo post-quiz con animazione lenta, summary senza icone, gate linguistico italiano.

@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Generation Dashboard — Papernest</title>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+        :root{
+            --navy:#1f2340;
+            --purple:#5a51ff;
+            --purple-light:#6C75F4;
+            --lime:#d9f247;
+            --teal:#00c5af;
+            --off-white:#fffdf7;
+            --border:#e2e4ee;
+            --bg-light:#f8f8fc;
+            --text:#3a3a5c;
+            --text-light:#7a7a9a;
+            --green:#16a34a;
+            --red:#dc2626;
+            --orange:#d97706;
+        }
+
+        html{font-size:16px;scroll-behavior:smooth}
+
+        body{
+            font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+            background:var(--bg-light);
+            color:var(--text);
+            line-height:1.5;
+            min-height:100vh;
+        }
+
+        /* ═══ PAGE NAVIGATION (radio gate) ═══ */
+        input[name="page"]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+        .page{display:none}
+        #pg-welcome:checked ~ .dash .page-welcome,
+        #pg-active:checked ~ .dash .page-active,
+        #pg-history:checked ~ .dash .page-history{display:block}
+
+        /* ═══ TOP BAR ═══ */
+        .topbar{
+            background:var(--navy);
+            padding:0.75rem 1.5rem;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+        .topbar-brand{
+            display:flex;
+            align-items:center;
+            gap:0.75rem;
+        }
+        .topbar-logo{
+            width:32px;height:32px;
+            background:linear-gradient(135deg,var(--purple),var(--purple-light));
+            border-radius:8px;
+            display:flex;align-items:center;justify-content:center;
+            font-weight:800;font-size:0.65rem;color:white;
+        }
+        .topbar-title{
+            color:var(--off-white);
+            font-size:0.95rem;
+            font-weight:700;
+            letter-spacing:-0.01em;
+        }
+        .topbar-title span{color:var(--lime);font-weight:800}
+        .topbar-nav{display:flex;gap:0.25rem}
+        .topbar-nav label{
+            padding:0.4rem 1rem;
+            border-radius:6px;
+            font-size:0.78rem;
+            font-weight:600;
+            color:rgba(255,255,255,0.6);
+            cursor:pointer;
+            transition:all 0.15s;
+        }
+        .topbar-nav label:hover{color:white;background:rgba(255,255,255,0.08)}
+        #pg-welcome:checked ~ .dash .topbar .nav-welcome,
+        #pg-active:checked ~ .dash .topbar .nav-active,
+        #pg-history:checked ~ .dash .topbar .nav-history{
+            color:white;
+            background:var(--purple);
+        }
+        .topbar-meta{
+            font-size:0.7rem;
+            color:rgba(255,255,255,0.4);
+        }
+
+        /* ═══ WELCOME PAGE ═══ */
+        .welcome-hero{
+            background:linear-gradient(135deg,#1f2340 0%,#2d325a 50%,#3a3578 100%);
+            padding:3rem 1.5rem 2.5rem;
+            text-align:center;
+            position:relative;
+            overflow:hidden;
+        }
+        .welcome-hero::before{
+            content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+            background:radial-gradient(ellipse 600px 300px at 20% 50%,rgba(90,81,255,0.25),transparent),
+                        radial-gradient(ellipse 400px 250px at 80% 30%,rgba(217,242,71,0.1),transparent);
+        }
+        .welcome-hero *{position:relative;z-index:1}
+        .welcome-badge{
+            display:inline-block;
+            background:rgba(217,242,71,0.15);
+            color:var(--lime);
+            font-size:0.7rem;font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.12em;
+            padding:0.3rem 1rem;
+            border-radius:100px;
+            margin-bottom:1rem;
+        }
+        .welcome-hero h1{
+            font-size:clamp(1.6rem,4vw,2.6rem);
+            font-weight:800;
+            color:white;
+            letter-spacing:-0.02em;
+            margin-bottom:0.5rem;
+        }
+        .welcome-hero h1 span{
+            background:linear-gradient(135deg,var(--lime),#e5f96f);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .welcome-hero p{
+            font-size:0.95rem;
+            color:rgba(255,255,255,0.65);
+            max-width:500px;
+            margin:0 auto;
+        }
+
+        /* KPI cards */
+        .kpi-strip{
+            max-width:1000px;
+            margin:-1.5rem auto 0;
+            padding:0 1.5rem;
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:1rem;
+            position:relative;
+            z-index:2;
+        }
+        .kpi{
+            background:white;
+            border:1px solid var(--border);
+            border-radius:12px;
+            padding:1.25rem 1rem;
+            text-align:center;
+            box-shadow:0 4px 24px rgba(31,35,64,0.08);
+        }
+        .kpi-value{
+            font-size:1.8rem;
+            font-weight:800;
+            color:var(--navy);
+            line-height:1;
+            margin-bottom:0.25rem;
+        }
+        .kpi-value.purple{color:var(--purple)}
+        .kpi-value.teal{color:var(--teal)}
+        .kpi-value.green{color:var(--green)}
+        .kpi-value.orange{color:var(--orange)}
+        .kpi-label{
+            font-size:0.7rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.06em;
+            color:var(--text-light);
+        }
+
+        /* Funnel */
+        .funnel-section{
+            max-width:1000px;
+            margin:2rem auto;
+            padding:0 1.5rem;
+        }
+        .funnel-section h2{
+            font-size:1.1rem;
+            font-weight:800;
+            color:var(--navy);
+            margin-bottom:1rem;
+        }
+        .funnel{
+            background:white;
+            border:1px solid var(--border);
+            border-radius:12px;
+            padding:1.5rem;
+            display:flex;
+            flex-direction:column;
+            gap:0.75rem;
+        }
+        .funnel-row{
+            display:flex;
+            align-items:center;
+            gap:1rem;
+        }
+        .funnel-label{
+            width:120px;
+            font-size:0.78rem;
+            font-weight:700;
+            color:var(--text);
+            text-align:right;
+            flex-shrink:0;
+        }
+        .funnel-bar-bg{
+            flex:1;
+            height:36px;
+            background:var(--bg-light);
+            border-radius:8px;
+            overflow:hidden;
+            position:relative;
+        }
+        .funnel-bar{
+            height:100%;
+            border-radius:8px;
+            display:flex;
+            align-items:center;
+            padding-left:0.75rem;
+            font-size:0.78rem;
+            font-weight:700;
+            color:white;
+            transition:width 0.8s cubic-bezier(0.4,0,0.2,1);
+        }
+        .funnel-bar.f1{background:linear-gradient(135deg,var(--purple),var(--purple-light));width:100%}
+        .funnel-bar.f2{background:linear-gradient(135deg,#5a51ff,#7b6fff);width:72%}
+        .funnel-bar.f3{background:linear-gradient(135deg,var(--teal),#2dd4bf);width:38%}
+        .funnel-bar.f4{background:linear-gradient(135deg,var(--green),#22c55e);width:18%}
+
+        /* Welcome cards (big buttons) */
+        .welcome-cards{
+            max-width:1000px;
+            margin:2rem auto;
+            padding:0 1.5rem;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:1.25rem;
+        }
+        .welcome-card{
+            background:white;
+            border:2px solid var(--border);
+            border-radius:16px;
+            padding:2rem 1.5rem;
+            text-align:center;
+            cursor:pointer;
+            transition:all 0.25s ease;
+            position:relative;
+            overflow:hidden;
+        }
+        .welcome-card:hover{
+            border-color:var(--purple);
+            transform:translateY(-4px);
+            box-shadow:0 12px 40px rgba(90,81,255,0.15);
+        }
+        .welcome-card::before{
+            content:'';
+            position:absolute;
+            top:0;left:0;right:0;
+            height:4px;
+        }
+        .welcome-card.card-active::before{background:linear-gradient(90deg,var(--purple),var(--teal))}
+        .welcome-card.card-history::before{background:linear-gradient(90deg,var(--navy),var(--purple))}
+        .card-icon{
+            width:56px;height:56px;
+            border-radius:14px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.5rem;
+            margin:0 auto 1rem;
+        }
+        .card-active .card-icon{background:linear-gradient(135deg,#ebe9ff,#f0eeff);color:var(--purple)}
+        .card-history .card-icon{background:linear-gradient(135deg,#e8e8f0,#f0f0f8);color:var(--navy)}
+        .welcome-card h3{
+            font-size:1.15rem;
+            font-weight:800;
+            color:var(--navy);
+            margin-bottom:0.35rem;
+        }
+        .welcome-card p{
+            font-size:0.85rem;
+            color:var(--text-light);
+            margin-bottom:1rem;
+        }
+        .card-count{
+            font-size:2rem;
+            font-weight:800;
+            line-height:1;
+        }
+        .card-active .card-count{color:var(--purple)}
+        .card-history .card-count{color:var(--navy)}
+        .card-count-label{
+            font-size:0.72rem;
+            font-weight:600;
+            color:var(--text-light);
+            text-transform:uppercase;
+            letter-spacing:0.05em;
+        }
+
+        /* ═══ SHARED: FILTER BAR ═══ */
+        .container{
+            max-width:1280px;
+            margin:0 auto;
+            padding:1.5rem;
+        }
+        .page-header{
+            margin-bottom:1.25rem;
+        }
+        .page-header h2{
+            font-size:1.3rem;
+            font-weight:800;
+            color:var(--navy);
+            letter-spacing:-0.01em;
+        }
+        .page-header p{
+            font-size:0.85rem;
+            color:var(--text-light);
+        }
+
+        .filters{
+            background:white;
+            border:1px solid var(--border);
+            border-radius:12px;
+            padding:1.25rem 1.5rem;
+            margin-bottom:1rem;
+            display:flex;
+            flex-wrap:wrap;
+            gap:1rem 2rem;
+            align-items:flex-start;
+        }
+        .filter-group{
+            display:flex;
+            flex-direction:column;
+            gap:0.35rem;
+        }
+        .filter-group-label{
+            font-size:0.7rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+            color:var(--text-light);
+        }
+        .filter-options{
+            display:flex;
+            gap:0.4rem;
+            flex-wrap:wrap;
+        }
+        .filter-select{
+            padding:0.4rem 0.75rem;
+            border:1.5px solid var(--border);
+            border-radius:6px;
+            font-size:0.8rem;
+            font-weight:600;
+            color:var(--text);
+            background:white;
+            cursor:pointer;
+            outline:none;
+            font-family:inherit;
+        }
+        .filter-select:focus{border-color:var(--purple)}
+
+        .filter-pill{
+            display:inline-flex;
+            align-items:center;
+            gap:0.3rem;
+            padding:0.35rem 0.75rem;
+            border:1.5px solid var(--border);
+            border-radius:6px;
+            font-size:0.8rem;
+            font-weight:600;
+            color:var(--text);
+            cursor:pointer;
+            transition:all 0.15s;
+            user-select:none;
+            background:white;
+        }
+        .filter-pill:hover{
+            border-color:var(--purple);
+            color:var(--purple);
+        }
+        .filter-pill.active{
+            background:var(--purple);
+            color:white;
+            border-color:var(--purple);
+        }
+
+        .filter-input{
+            padding:0.4rem 0.75rem;
+            border:1.5px solid var(--border);
+            border-radius:6px;
+            font-size:0.8rem;
+            font-weight:600;
+            color:var(--text);
+            background:white;
+            outline:none;
+            font-family:inherit;
+            width:130px;
+        }
+        .filter-input:focus{border-color:var(--purple)}
+
+        .filter-reset{
+            padding:0.4rem 0.75rem;
+            border:1.5px solid var(--red);
+            border-radius:6px;
+            font-size:0.75rem;
+            font-weight:700;
+            color:var(--red);
+            background:white;
+            cursor:pointer;
+            transition:all 0.15s;
+            align-self:flex-end;
+            margin-left:auto;
+        }
+        .filter-reset:hover{background:var(--red);color:white}
+
+        /* ═══ TABLE ═══ */
+        .table-wrapper{
+            background:white;
+            border:1px solid var(--border);
+            border-radius:12px;
+            overflow-x:auto;
+            -webkit-overflow-scrolling:touch;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            min-width:1100px;
+        }
+        thead{
+            background:var(--navy);
+            color:var(--off-white);
+        }
+        th{
+            padding:0.85rem 0.75rem;
+            font-size:0.7rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.06em;
+            text-align:left;
+            white-space:nowrap;
+            position:sticky;
+            top:0;
+        }
+        td{
+            padding:0.75rem;
+            font-size:0.82rem;
+            border-bottom:1px solid var(--border);
+            vertical-align:middle;
+        }
+        tbody tr{transition:background 0.15s}
+        tbody tr:hover{background:rgba(90,81,255,0.04)}
+
+        .cell-name{
+            font-weight:700;
+            color:var(--navy);
+            white-space:nowrap;
+        }
+        .cell-company{
+            font-weight:600;
+            color:var(--text);
+        }
+        .cell-sub{
+            display:block;
+            font-size:0.7rem;
+            font-weight:400;
+            color:var(--text-light);
+        }
+
+        /* Score badge */
+        .score{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            width:36px;height:36px;
+            border-radius:8px;
+            font-weight:800;
+            font-size:0.85rem;
+        }
+        .score-high{background:#f0fdf4;color:var(--green)}
+        .score-mid{background:#fef3c7;color:var(--orange)}
+        .score-low{background:#fef2f2;color:var(--red)}
+
+        /* Qualified badge */
+        .badge{
+            display:inline-block;
+            padding:0.2rem 0.6rem;
+            border-radius:4px;
+            font-size:0.72rem;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.03em;
+        }
+        .badge-yes{background:#f0fdf4;color:var(--green)}
+        .badge-no{background:#fef2f2;color:var(--red)}
+
+        /* Status dropdown */
+        .status-select{
+            padding:0.35rem 0.5rem;
+            border:1.5px solid var(--border);
+            border-radius:6px;
+            font-size:0.78rem;
+            font-weight:600;
+            cursor:pointer;
+            outline:none;
+            font-family:inherit;
+            background:white;
+            color:var(--text);
+            min-width:140px;
+        }
+        .status-select.s-attesa{border-color:var(--orange);color:var(--orange);background:#fffbeb}
+        .status-select.s-convertito{border-color:var(--green);color:var(--green);background:#f0fdf4}
+        .status-select.s-non-interessato{border-color:var(--red);color:var(--red);background:#fef2f2}
+        .status-select.s-non-contattato{border-color:var(--purple);color:var(--purple);background:#f5f3ff}
+
+        /* Sales message expandable */
+        .msg-preview{
+            max-width:220px;
+            font-size:0.78rem;
+            color:var(--text);
+            line-height:1.4;
+        }
+        .msg-toggle{
+            display:inline-block;
+            font-size:0.7rem;
+            font-weight:700;
+            color:var(--purple);
+            cursor:pointer;
+            margin-top:0.2rem;
+        }
+        .msg-toggle:hover{text-decoration:underline}
+        .msg-full{display:none;margin-top:0.5rem;font-size:0.78rem;line-height:1.5;color:var(--text)}
+
+        /* Contact icons */
+        .contact-link{
+            display:inline-flex;
+            align-items:center;
+            gap:0.3rem;
+            font-size:0.78rem;
+            color:var(--purple);
+            text-decoration:none;
+            font-weight:600;
+        }
+        .contact-link:hover{text-decoration:underline}
+
+        /* Table footer */
+        .table-footer{
+            padding:0.85rem 1.25rem;
+            font-size:0.75rem;
+            color:var(--text-light);
+            border-top:1px solid var(--border);
+            background:var(--bg-light);
+            border-radius:0 0 12px 12px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        /* ═══ MOBILE BOTTOM NAV ═══ */
+        .mobile-nav{
+            display:none;
+            position:fixed;
+            bottom:0;left:0;right:0;
+            background:var(--navy);
+            border-top:1px solid rgba(255,255,255,0.1);
+            padding:0.5rem 0.25rem;
+            z-index:100;
+            justify-content:space-around;
+        }
+        .mobile-nav label{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:0.15rem;
+            font-size:0.65rem;
+            font-weight:600;
+            color:rgba(255,255,255,0.5);
+            cursor:pointer;
+            padding:0.25rem 0.75rem;
+            border-radius:6px;
+            transition:all 0.15s;
+        }
+        .mobile-nav label span.mn-icon{font-size:1.1rem}
+        #pg-welcome:checked ~ .dash .mobile-nav .mn-welcome,
+        #pg-active:checked ~ .dash .mobile-nav .mn-active,
+        #pg-history:checked ~ .dash .mobile-nav .mn-history{
+            color:white;
+            background:var(--purple);
+        }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media(max-width:768px){
+            .kpi-strip{grid-template-columns:repeat(2,1fr)}
+            .welcome-cards{grid-template-columns:1fr}
+            .topbar-nav{display:none}
+            .topbar-meta{display:none}
+            .mobile-nav{display:flex}
+            body{padding-bottom:4rem}
+            .filters{gap:0.75rem 1.25rem;padding:1rem}
+        }
+        @media(max-width:480px){
+            .kpi-strip{grid-template-columns:1fr 1fr;gap:0.75rem}
+            .kpi{padding:1rem 0.75rem}
+            .kpi-value{font-size:1.4rem}
+        }
+
+        /* ═══ PREVIEW BANNER ═══ */
+        .preview-banner{
+            background:linear-gradient(135deg,var(--lime),#e5f96f);
+            color:var(--navy);
+            text-align:center;
+            padding:0.5rem;
+            font-size:0.75rem;
+            font-weight:700;
+            letter-spacing:0.03em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="preview-banner">PREVIEW — Dati fittizi per anteprima</div>
+
+<!-- Radio gates for page navigation -->
+<input type="radio" name="page" id="pg-welcome" checked>
+<input type="radio" name="page" id="pg-active">
+<input type="radio" name="page" id="pg-history">
+
+<div class="dash">
+
+<!-- ═══ TOP BAR ═══ -->
+<div class="topbar">
+    <div class="topbar-brand">
+        <div class="topbar-logo">PN</div>
+        <div class="topbar-title"><span>Lead</span>Gen Dashboard</div>
+    </div>
+    <div class="topbar-nav">
+        <label for="pg-welcome" class="nav-welcome">Home</label>
+        <label for="pg-active" class="nav-active">Lead Attivi</label>
+        <label for="pg-history" class="nav-history">Storico</label>
+    </div>
+    <div class="topbar-meta">Ultimo aggiornamento: 26 Mar 2026</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 1: WELCOME                           -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page page-welcome">
+
+    <div class="welcome-hero">
+        <div class="welcome-badge">B2B Lead Generation</div>
+        <h1>Papernest <span>LeadGen</span></h1>
+        <p>Pipeline automatizzata di lead generation B2B. Trova, qualifica e contatta i decision maker giusti.</p>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="kpi-strip">
+        <div class="kpi">
+            <div class="kpi-value purple">142</div>
+            <div class="kpi-label">Lead Attivi</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-value teal">89</div>
+            <div class="kpi-label">Qualificati</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-value green">23%</div>
+            <div class="kpi-label">Tasso Conversione</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-value orange">47</div>
+            <div class="kpi-label">Da Contattare</div>
+        </div>
+    </div>
+
+    <!-- Funnel -->
+    <div class="funnel-section">
+        <h2>Funnel di Conversione</h2>
+        <div class="funnel">
+            <div class="funnel-row">
+                <div class="funnel-label">Trovati</div>
+                <div class="funnel-bar-bg"><div class="funnel-bar f1">142 lead</div></div>
+            </div>
+            <div class="funnel-row">
+                <div class="funnel-label">Contattati</div>
+                <div class="funnel-bar-bg"><div class="funnel-bar f2">102 lead</div></div>
+            </div>
+            <div class="funnel-row">
+                <div class="funnel-label">In Attesa</div>
+                <div class="funnel-bar-bg"><div class="funnel-bar f3">54 lead</div></div>
+            </div>
+            <div class="funnel-row">
+                <div class="funnel-label">Convertiti</div>
+                <div class="funnel-bar-bg"><div class="funnel-bar f4">26 lead</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Big navigation cards -->
+    <div class="welcome-cards">
+        <label for="pg-active" class="welcome-card card-active">
+            <div class="card-icon">&#128200;</div>
+            <h3>Lead Attivi</h3>
+            <p>Lead qualificati pronti per essere contattati dal team sales</p>
+            <div class="card-count">142</div>
+            <div class="card-count-label">lead in pipeline</div>
+        </label>
+        <label for="pg-history" class="welcome-card card-history">
+            <div class="card-icon">&#128203;</div>
+            <h3>Storico</h3>
+            <p>Archivio completo di tutti i lead processati e il loro esito</p>
+            <div class="card-count">89</div>
+            <div class="card-count-label">lead processati</div>
+        </label>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 2: LEAD ATTIVI                       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page page-active">
+    <div class="container">
+        <div class="page-header">
+            <h2>Lead Attivi</h2>
+            <p>Lead qualificati dalla pipeline, pronti per il contatto commerciale</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <div class="filter-group-label">Prodotto</div>
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>Tutti i prodotti</option>
+                        <option>Energy Report B2B</option>
+                        <option>Consulenza Energia</option>
+                        <option>Software Gestionale</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Qualificato</div>
+                <div class="filter-options">
+                    <span class="filter-pill active">Tutti</span>
+                    <span class="filter-pill">Si</span>
+                    <span class="filter-pill">No</span>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Score BANT</div>
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>Tutti</option>
+                        <option>8-10 (Alto)</option>
+                        <option>6-7 (Medio)</option>
+                        <option>0-5 (Basso)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Settore</div>
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>Tutti i settori</option>
+                        <option>C — Manifatturiero</option>
+                        <option>D — Energia</option>
+                        <option>F — Costruzioni</option>
+                        <option>G — Commercio</option>
+                        <option>H — Trasporti</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Regione</div>
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>Tutte</option>
+                        <option>Lombardia</option>
+                        <option>Veneto</option>
+                        <option>Emilia-Romagna</option>
+                        <option>Piemonte</option>
+                        <option>Toscana</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Azienda</div>
+                <div class="filter-options">
+                    <input type="text" class="filter-input" placeholder="Cerca azienda...">
+                </div>
+            </div>
+            <button class="filter-reset">Reset filtri</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Azienda</th>
+                        <th>BANT</th>
+                        <th>ICP</th>
+                        <th>Qualificato</th>
+                        <th>Email</th>
+                        <th>Telefono</th>
+                        <th>Messaggio per Sales</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="cell-name">Marco Bianchi</div>
+                            <span class="cell-sub">Energy Manager</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">Acciaierie Venete SpA</div>
+                            <span class="cell-sub">C — Manifatturiero · Veneto</span>
+                        </td>
+                        <td><span class="score score-high">8.4</span></td>
+                        <td><span class="score score-high">9.1</span></td>
+                        <td>
+                            <span class="badge badge-yes">Si</span>
+                            <span class="cell-sub" style="margin-top:2px">Budget alto, need confermato</span>
+                        </td>
+                        <td><a class="contact-link" href="#">m.bianchi@acciaierie.it</a></td>
+                        <td><a class="contact-link" href="#">+39 045 812 3456</a></td>
+                        <td>
+                            <div class="msg-preview">
+                                <strong>Opener:</strong> "Ho visto che Acciaierie Venete sta espandendo lo stabilimento di Padova..."<br>
+                                <strong>Pain:</strong> Costo energetico in crescita del 18% YoY (fonte: bilancio 2025)
+                                <div class="msg-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';this.textContent=this.textContent==='Leggi tutto'?'Chiudi':'Leggi tutto'">Leggi tutto</div>
+                                <div class="msg-full"><strong>Value prop:</strong> Il nostro report riduce il tempo di analisi da 2 settimane a 2 ore, con benchmark settoriali specifici per la siderurgia.<br><strong>Obiezione:</strong> "Abbiamo già un consulente" → Il report integra, non sostituisce: dà al vostro consulente dati che oggi non ha.<br><strong>CTA:</strong> Ha 15 minuti questa settimana per una call rapida?</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="cell-name">Laura Conti</div>
+                            <span class="cell-sub">CFO</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">Plastik Group Srl</div>
+                            <span class="cell-sub">C — Manifatturiero · Lombardia</span>
+                        </td>
+                        <td><span class="score score-high">7.8</span></td>
+                        <td><span class="score score-high">8.5</span></td>
+                        <td>
+                            <span class="badge badge-yes">Si</span>
+                            <span class="cell-sub" style="margin-top:2px">C-level, settore ad alta affinità</span>
+                        </td>
+                        <td><a class="contact-link" href="#">l.conti@plastikgroup.it</a></td>
+                        <td><a class="contact-link" href="#">+39 02 9876 5432</a></td>
+                        <td>
+                            <div class="msg-preview">
+                                <strong>Opener:</strong> "Ho notato che Plastik Group ha ottenuto la certificazione ISO 50001..."<br>
+                                <strong>Pain:</strong> Compliance energetica complessa per PMI con 3+ stabilimenti (fonte: website)
+                                <div class="msg-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';this.textContent=this.textContent==='Leggi tutto'?'Chiudi':'Leggi tutto'">Leggi tutto</div>
+                                <div class="msg-full"><strong>Value prop:</strong> Dashboard unica che centralizza i consumi di tutti gli stabilimenti con alert automatici sulle anomalie.<br><strong>Obiezione:</strong> "Non abbiamo budget ora" → Il report si ripaga in 3 mesi: i nostri clienti nel plastico risparmiano in media il 12%.<br><strong>CTA:</strong> Posso mandarle un caso studio di un'azienda simile alla vostra?</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="cell-name">Giuseppe Ferraro</div>
+                            <span class="cell-sub">Direttore Operativo</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">Edilstrade Srl</div>
+                            <span class="cell-sub">F — Costruzioni · Emilia-Romagna</span>
+                        </td>
+                        <td><span class="score score-mid">6.2</span></td>
+                        <td><span class="score score-mid">6.8</span></td>
+                        <td>
+                            <span class="badge badge-yes">Si</span>
+                            <span class="cell-sub" style="margin-top:2px">Need da segnali mercato</span>
+                        </td>
+                        <td><a class="contact-link" href="#">g.ferraro@edilstrade.it</a></td>
+                        <td><a class="contact-link" href="#">+39 051 234 5678</a></td>
+                        <td>
+                            <div class="msg-preview">
+                                <strong>Opener:</strong> "Ho visto che Edilstrade ha vinto l'appalto per il nuovo polo logistico di Parma..."<br>
+                                <strong>Pain:</strong> Cantieri energivori senza monitoraggio costi in tempo reale (fonte: industry_report)
+                                <div class="msg-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';this.textContent=this.textContent==='Leggi tutto'?'Chiudi':'Leggi tutto'">Leggi tutto</div>
+                                <div class="msg-full"><strong>Value prop:</strong> Il report identifica i cantieri dove state spendendo di più e vi dice esattamente dove intervenire.<br><strong>Obiezione:</strong> "I cantieri sono tutti diversi" → Proprio per questo serve un benchmark: vi mostriamo come si posiziona ogni cantiere rispetto alla media del settore.<br><strong>CTA:</strong> Le mando un esempio anonimizzato di un report cantiere?</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="cell-name">Alessia Moretti</div>
+                            <span class="cell-sub">Sustainability Manager</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">Cartiere del Garda SpA</div>
+                            <span class="cell-sub">C — Manifatturiero · Lombardia</span>
+                        </td>
+                        <td><span class="score score-high">9.2</span></td>
+                        <td><span class="score score-high">9.5</span></td>
+                        <td>
+                            <span class="badge badge-yes">Si</span>
+                            <span class="cell-sub" style="margin-top:2px">Budget confermato, authority alta</span>
+                        </td>
+                        <td><a class="contact-link" href="#">a.moretti@cartieredelgarda.it</a></td>
+                        <td><a class="contact-link" href="#">+39 030 456 7890</a></td>
+                        <td>
+                            <div class="msg-preview">
+                                <strong>Opener:</strong> "Ho letto il vostro report di sostenibilità 2025 — obiettivo -30% emissioni entro il 2028..."<br>
+                                <strong>Pain:</strong> Gap tra obiettivi ESG dichiarati e strumenti di monitoraggio attuali (fonte: website)
+                                <div class="msg-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';this.textContent=this.textContent==='Leggi tutto'?'Chiudi':'Leggi tutto'">Leggi tutto</div>
+                                <div class="msg-full"><strong>Value prop:</strong> Il nostro report vi dà i numeri esatti per il bilancio di sostenibilità, tracciando mese per mese il progresso verso il target.<br><strong>Obiezione:</strong> "Stiamo già lavorando con un ESG consultant" → Il report alimenta il lavoro del consultant con dati granulari che oggi raccoglie manualmente.<br><strong>CTA:</strong> Ha 15 minuti giovedì? Le mostro come un'altra cartiera usa il report per il bilancio ESG.</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="cell-name">Roberto Sala</div>
+                            <span class="cell-sub">Responsabile Acquisti</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">Logistica Nord Srl</div>
+                            <span class="cell-sub">H — Trasporti · Piemonte</span>
+                        </td>
+                        <td><span class="score score-mid">5.4</span></td>
+                        <td><span class="score score-mid">5.8</span></td>
+                        <td>
+                            <span class="badge badge-no">No</span>
+                            <span class="cell-sub" style="margin-top:2px">Authority bassa, score sotto soglia</span>
+                        </td>
+                        <td><a class="contact-link" href="#">r.sala@logisticanord.it</a></td>
+                        <td><a class="contact-link" href="#">+39 011 987 6543</a></td>
+                        <td>
+                            <div class="msg-preview">
+                                <strong>Opener:</strong> "Ho visto che Logistica Nord sta ampliando la flotta con 12 nuovi mezzi elettrici..."<br>
+                                <strong>Pain:</strong> Costi di ricarica flotta elettrica non ottimizzati (fonte: signal)
+                                <div class="msg-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';this.textContent=this.textContent==='Leggi tutto'?'Chiudi':'Leggi tutto'">Leggi tutto</div>
+                                <div class="msg-full"><strong>Value prop:</strong> Il report analizza le fasce orarie di ricarica e vi indica quando ricaricare per risparmiare fino al 25%.<br><strong>Obiezione:</strong> "Siamo troppo piccoli" → I risparmi sono proporzionali: anche con 12 mezzi, parliamo di 8-15K€/anno.<br><strong>CTA:</strong> Posso mandarle una simulazione basata sul vostro parco mezzi?</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="cell-name">Francesca De Luca</div>
+                            <span class="cell-sub">CEO</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">TechnoFood Italia Srl</div>
+                            <span class="cell-sub">C — Manifatturiero · Toscana</span>
+                        </td>
+                        <td><span class="score score-high">8.8</span></td>
+                        <td><span class="score score-high">8.2</span></td>
+                        <td>
+                            <span class="badge badge-yes">Si</span>
+                            <span class="cell-sub" style="margin-top:2px">CEO, settore alimentare energivoro</span>
+                        </td>
+                        <td><a class="contact-link" href="#">f.deluca@technofood.it</a></td>
+                        <td><a class="contact-link" href="#">+39 055 321 0987</a></td>
+                        <td>
+                            <div class="msg-preview">
+                                <strong>Opener:</strong> "Complimenti per il premio Industria Alimentare 2025 — ho visto che state investendo nella nuova linea surgelati..."<br>
+                                <strong>Pain:</strong> Nuova linea produttiva = +40% consumo energetico stimato (fonte: industry_report)
+                                <div class="msg-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';this.textContent=this.textContent==='Leggi tutto'?'Chiudi':'Leggi tutto'">Leggi tutto</div>
+                                <div class="msg-full"><strong>Value prop:</strong> Prima di attivare la nuova linea, il report vi mostra il contratto energia ottimale e le fasce orarie migliori per la produzione.<br><strong>Obiezione:</strong> "Ci pensa il nostro energy manager" → Perfetto, il report è progettato per dare al vostro energy manager i dati comparativi che oggi deve cercare manualmente.<br><strong>CTA:</strong> Le mando il report di un'azienda alimentare con fatturato simile al vostro?</div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="table-footer">
+                <span>6 lead visualizzati su 142 totali</span>
+                <span>Dati aggiornati al 26 Mar 2026</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 3: STORICO                           -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page page-history">
+    <div class="container">
+        <div class="page-header">
+            <h2>Storico Lead</h2>
+            <p>Archivio di tutti i lead processati con status e risultato</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <div class="filter-group-label">Prodotto</div>
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>Tutti i prodotti</option>
+                        <option>Energy Report B2B</option>
+                        <option>Consulenza Energia</option>
+                        <option>Software Gestionale</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Da</div>
+                <div class="filter-options">
+                    <input type="date" class="filter-input" value="2026-01-01" min="2026-01-01" max="2028-12-31" style="width:150px">
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">A</div>
+                <div class="filter-options">
+                    <input type="date" class="filter-input" value="2026-03-26" min="2026-01-01" max="2028-12-31" style="width:150px">
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Azienda</div>
+                <div class="filter-options">
+                    <input type="text" class="filter-input" placeholder="Cerca azienda...">
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Nome</div>
+                <div class="filter-options">
+                    <input type="text" class="filter-input" placeholder="Cerca nome...">
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Status</div>
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>Tutti</option>
+                        <option>Non contattato</option>
+                        <option>In attesa</option>
+                        <option>Convertito</option>
+                        <option>Non interessato</option>
+                        <option>Altro</option>
+                    </select>
+                </div>
+            </div>
+            <button class="filter-reset">Reset filtri</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Nome</th>
+                        <th>Azienda</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                        <th>Email</th>
+                        <th>Telefono</th>
+                        <th>Prodotto</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="white-space:nowrap;font-weight:600;color:var(--navy)">2026-03-20</td>
+                        <td>
+                            <div class="cell-name">Antonio Russo</div>
+                            <span class="cell-sub">CTO</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">MecTorino SpA</div>
+                            <span class="cell-sub">C — Manifatturiero · Piemonte</span>
+                        </td>
+                        <td><span class="score score-high">8.1</span></td>
+                        <td><select class="status-select s-convertito"><option>Convertito</option><option>In attesa</option><option>Non interessato</option><option>Non contattato</option><option>Altro</option></select></td>
+                        <td><a class="contact-link" href="#">a.russo@mectorino.it</a></td>
+                        <td><a class="contact-link" href="#">+39 011 555 1234</a></td>
+                        <td><span class="badge" style="background:#eff6ff;color:#2563eb">Energy Report</span></td>
+                        <td><span style="font-size:0.78rem;color:var(--text)">Demo fissata per il 28/03. Molto interessato al benchmark settoriale.</span></td>
+                    </tr>
+                    <tr>
+                        <td style="white-space:nowrap;font-weight:600;color:var(--navy)">2026-03-18</td>
+                        <td>
+                            <div class="cell-name">Chiara Galli</div>
+                            <span class="cell-sub">CFO</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">Tessile Biella Srl</div>
+                            <span class="cell-sub">C — Manifatturiero · Piemonte</span>
+                        </td>
+                        <td><span class="score score-high">7.5</span></td>
+                        <td><select class="status-select s-attesa"><option>In attesa</option><option>Convertito</option><option>Non interessato</option><option>Non contattato</option><option>Altro</option></select></td>
+                        <td><a class="contact-link" href="#">c.galli@tessilebiella.it</a></td>
+                        <td><a class="contact-link" href="#">+39 015 432 1098</a></td>
+                        <td><span class="badge" style="background:#eff6ff;color:#2563eb">Energy Report</span></td>
+                        <td><span style="font-size:0.78rem;color:var(--text)">Richiamata a fine mese, prima deve chiudere il budget Q2.</span></td>
+                    </tr>
+                    <tr>
+                        <td style="white-space:nowrap;font-weight:600;color:var(--navy)">2026-03-15</td>
+                        <td>
+                            <div class="cell-name">Paolo Martini</div>
+                            <span class="cell-sub">Direttore Generale</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">Chimica Verde Srl</div>
+                            <span class="cell-sub">C — Manifatturiero · Lombardia</span>
+                        </td>
+                        <td><span class="score score-mid">6.4</span></td>
+                        <td><select class="status-select s-non-interessato"><option>Non interessato</option><option>Convertito</option><option>In attesa</option><option>Non contattato</option><option>Altro</option></select></td>
+                        <td><a class="contact-link" href="#">p.martini@chimicaverde.it</a></td>
+                        <td><a class="contact-link" href="#">+39 02 876 5432</a></td>
+                        <td><span class="badge" style="background:#fef3c7;color:#d97706">Consulenza</span></td>
+                        <td><span style="font-size:0.78rem;color:var(--text)">Ha già un contratto triennale con Edison. Ricontattare a fine 2027.</span></td>
+                    </tr>
+                    <tr>
+                        <td style="white-space:nowrap;font-weight:600;color:var(--navy)">2026-03-12</td>
+                        <td>
+                            <div class="cell-name">Elena Vitali</div>
+                            <span class="cell-sub">Energy Manager</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">Fonderie Emiliane SpA</div>
+                            <span class="cell-sub">C — Manifatturiero · Emilia-Romagna</span>
+                        </td>
+                        <td><span class="score score-high">8.9</span></td>
+                        <td><select class="status-select s-convertito"><option>Convertito</option><option>In attesa</option><option>Non interessato</option><option>Non contattato</option><option>Altro</option></select></td>
+                        <td><a class="contact-link" href="#">e.vitali@fonderieemiliane.it</a></td>
+                        <td><a class="contact-link" href="#">+39 059 234 5678</a></td>
+                        <td><span class="badge" style="background:#eff6ff;color:#2563eb">Energy Report</span></td>
+                        <td><span style="font-size:0.78rem;color:var(--text)">Contratto firmato il 14/03. Primo report consegnato. Upsell possibile su consulenza.</span></td>
+                    </tr>
+                    <tr>
+                        <td style="white-space:nowrap;font-weight:600;color:var(--navy)">2026-03-08</td>
+                        <td>
+                            <div class="cell-name">Davide Colombo</div>
+                            <span class="cell-sub">Resp. Stabilimento</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">CeramicaModena Srl</div>
+                            <span class="cell-sub">C — Manifatturiero · Emilia-Romagna</span>
+                        </td>
+                        <td><span class="score score-mid">6.8</span></td>
+                        <td><select class="status-select s-non-contattato"><option>Non contattato</option><option>Convertito</option><option>In attesa</option><option>Non interessato</option><option>Altro</option></select></td>
+                        <td><a class="contact-link" href="#">d.colombo@ceramicamodena.it</a></td>
+                        <td><a class="contact-link" href="#">+39 059 876 5432</a></td>
+                        <td><span class="badge" style="background:#eff6ff;color:#2563eb">Energy Report</span></td>
+                        <td><span style="font-size:0.78rem;color:var(--text)">Mai raggiunto al telefono. Tentare email diretta.</span></td>
+                    </tr>
+                    <tr>
+                        <td style="white-space:nowrap;font-weight:600;color:var(--navy)">2026-02-28</td>
+                        <td>
+                            <div class="cell-name">Silvia Fontana</div>
+                            <span class="cell-sub">VP Operations</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">AgroItalia SpA</div>
+                            <span class="cell-sub">A — Agricoltura · Veneto</span>
+                        </td>
+                        <td><span class="score score-high">7.6</span></td>
+                        <td><select class="status-select s-attesa"><option>In attesa</option><option>Convertito</option><option>Non interessato</option><option>Non contattato</option><option>Altro</option></select></td>
+                        <td><a class="contact-link" href="#">s.fontana@agroitalia.it</a></td>
+                        <td><a class="contact-link" href="#">+39 049 765 4321</a></td>
+                        <td><span class="badge" style="background:#fef3c7;color:#d97706">Consulenza</span></td>
+                        <td><span style="font-size:0.78rem;color:var(--text)">Interessata ma vuole coinvolgere il board. Follow-up previsto per aprile.</span></td>
+                    </tr>
+                    <tr>
+                        <td style="white-space:nowrap;font-weight:600;color:var(--navy)">2026-02-20</td>
+                        <td>
+                            <div class="cell-name">Luca Pellegrini</div>
+                            <span class="cell-sub">CEO</span>
+                        </td>
+                        <td>
+                            <div class="cell-company">TranspoMilano Srl</div>
+                            <span class="cell-sub">H — Trasporti · Lombardia</span>
+                        </td>
+                        <td><span class="score score-high">8.3</span></td>
+                        <td><select class="status-select s-convertito"><option>Convertito</option><option>In attesa</option><option>Non interessato</option><option>Non contattato</option><option>Altro</option></select></td>
+                        <td><a class="contact-link" href="#">l.pellegrini@transpomilano.it</a></td>
+                        <td><a class="contact-link" href="#">+39 02 345 6789</a></td>
+                        <td><span class="badge" style="background:#f0fdf4;color:#16a34a">Software</span></td>
+                        <td><span style="font-size:0.78rem;color:var(--text)">Firmato! Onboarding in corso. Molto soddisfatto della demo.</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="table-footer">
+                <span>7 lead visualizzati su 89 totali</span>
+                <span>Storico dal 15 Gen 2026</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile bottom nav -->
+<div class="mobile-nav">
+    <label for="pg-welcome" class="mn-welcome"><span class="mn-icon">&#127968;</span>Home</label>
+    <label for="pg-active" class="mn-active"><span class="mn-icon">&#128200;</span>Attivi</label>
+    <label for="pg-history" class="mn-history"><span class="mn-icon">&#128203;</span>Storico</label>
+</div>
+
+</div><!-- /dash -->
+
+</body>
+</html>

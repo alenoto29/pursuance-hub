@@ -78,8 +78,8 @@ URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia
 
 **Dinamico via JS**:
 - **Stato iniziale**: 8 barre a larghezza 0, testo "Inserisci la spesa nel quiz per vedere il confronto"
-- **Live update**: `ck-spesa` (input/change) e `ck-forn` (change) aggiornano le barre in tempo reale con animazione CSS (`transition:width .7s`)
-- **Animazione**: innerHTML inserito con `width:0`, poi `requestAnimationFrame` doppio imposta `data-w` per triggerare la transizione
+- **Trigger**: le barre si caricano SOLO al click "Vedi i risultati" (via `runCalc()` → `updateBars()`). Nessun listener live su spesa/fornitore.
+- **Animazione**: innerHTML inserito con `width:0`, poi `requestAnimationFrame` doppio imposta `data-w` per triggerare la transizione CSS (`transition:width 1.8s` — lenta per effetto visivo)
 - Fornitore attuale evidenziato con tag "Tu"; Illumia, Sorgenia, Edison sempre tra i piu economici
 - Fallback statico: se JS fallisce, barre restano a 0 (nessun dato fuorviante)
 
@@ -89,9 +89,10 @@ Box informativo con border-left purple. Spiega che la differenza tra fornitori p
 
 ### Sezione 4: Accordion fornitori (8 fornitori)
 
-`<details>/<summary>` con **layout orizzontale**:
-- Card recensione (40% larghezza): rating, stelle, piattaforme (**X**, **Reddit**, **YouTube** — NO Trustpilot), pro/con, commento con username realistico
-- Card offerta (60% larghezza): nome offerta, prezzi, vantaggi, link "Scopri di piu"
+`<details>/<summary>` con **layout 50/50**:
+- **Summary** (header accordion): solo nome fornitore (17px bold) + rating stelle + chevron. Nessuna icona `.alo` nella summary.
+- **Card recensione** `.rv` (50% larghezza): icona `.alo` + rating, stelle, piattaforme (**X**, **Reddit**, **YouTube** — NO Trustpilot), pro/con, commento con username realistico
+- **Card offerte** `.acc-offers` (50% larghezza): 2 card compatte `.ofc` stacked verticalmente (una luce + una gas, oppure una fisso + una variabile). Ogni `.ofc` ha: titolo, sottotitolo, dettagli prezzo, badge vantaggi, prezzo stimato, CTA "Scopri →"
 
 **Commenti espandibili**: 1 commento visibile (es. da X), poi una freccia che espande un secondo commento (da Reddit o YouTube) tramite `<details>/<summary>` nativo CSS.
 
@@ -101,34 +102,39 @@ Box informativo. Il cambio fornitore e un diritto gratuito dal 2007.
 
 ### Sezione 6: Mappa Italia — Prezzi per macro-area
 
-**5 macro-aree** (NON regioni singole), SVG realistico (viewBox `0 0 420 560`):
-- Nord-Ovest (#00C5AF) — Piemonte, VdA, Lombardia, Liguria
-- Nord-Est (#33d4c2) — Veneto, FVG, Trentino, Emilia-Romagna
-- Centro (#f5c842) — Toscana, Umbria, Marche, Lazio
-- Sud (#ff9f43) — Abruzzo, Molise, Campania, Puglia, Basilicata, Calabria
-- Isole (#ff6b6b) — Sicilia, Sardegna
+**5 macro-aree** con SVG reale (simplemaps.com, 20 regioni, viewBox `0 0 1000 1000`, max-width 476px):
+- Nord-Ovest (#00C5AF) — IT21 (Piemonte), IT23 (VdA), IT25 (Lombardia), IT42 (Liguria)
+- Nord-Est (#33d4c2) — IT32 (Trentino), IT34 (Veneto), IT36 (FVG), IT45 (Emilia-Romagna)
+- Centro (#f5c842) — IT52 (Toscana), IT55 (Umbria), IT57 (Marche), IT62 (Lazio)
+- Sud (#ff9f43) — IT65 (Abruzzo), IT67 (Molise), IT72 (Campania), IT75 (Puglia), IT77 (Basilicata), IT78 (Calabria)
+- Isole (#ff6b6b) — IT82 (Sicilia), IT88 (Sardegna)
 
-**Highlight**: JS mappa la regione scelta nel quiz alla macro-area e aggiunge classe `.rg-hl`.
+Regioni raggruppate in `<g class="rg" data-area="...">` con stroke bianco (#fff, 0.8px). File sorgente SVG: `it.svg` (simplemaps, free commercial license).
 
-**Tabella laterale**: prezzi medi per macro-area. Container con `overflow-x:auto` per evitare testo tagliato su mobile.
+**Highlight**: JS mappa la regione scelta nel quiz alla macro-area e aggiunge classe `.rg-hl` al `<g>` corrispondente.
+
+**Tabella laterale** (280px): prezzi medi per macro-area. Container con `overflow-x:auto` per evitare testo tagliato su mobile.
 
 ### Sezione 7: Torta 3D — Composizione bolletta
 
-**Canvas 3D pie chart** (no SVG donut). Disegnato con Canvas API, nessuna libreria esterna.
-Configurazione: `cx=200, cy=112, rx=162, ry=64, depth=36` (ellisse prospettica + pareti laterali).
+**Canvas 3D pie chart enhanced** (no SVG donut). Disegnato con Canvas API, nessuna libreria esterna.
+Configurazione: `cx=200, cy=108, rx=155, ry=62, depth=44, gap=3` (ellisse prospettica + pareti con gradiente + gap tra fette).
 
-**5 segmenti** (stessi colori di prima):
-- Materia energia 44% (#5a51ff, dark #3d2ed4)
-- Trasporto 20% (#00c5af, dark #008f7e)
-- Oneri di sistema 19% (#d9f247, dark #a8bc20)
-- IVA 10% (#ff7a5c, dark #cc4a30)
-- Accise 7% (#f59e0b, dark #b87208)
+**5 segmenti** (con colore mid per gradiente pareti):
+- Materia energia 44% (#5a51ff, dark #3d2ed4, mid #4c3fe6)
+- Trasporto 20% (#00c5af, dark #008f7e, mid #00a997)
+- Oneri di sistema 19% (#d9f247, dark #a8bc20, mid #c0d734)
+- IVA 10% (#ff7a5c, dark #cc4a30, mid #e66246)
+- Accise 7% (#f59e0b, dark #b87208, mid #d88a0a)
+
+**Effetti 3D**: drop shadow sotto la torta (`blur 8px, rgba 0.08`), gradiente sulle pareti laterali (mid→dark), gloss highlight sulla superficie superiore, gap 3px tra fette (ognuna offset dal centro), explode 10px sulla fetta attiva.
 
 **Centro canvas**: testo €100/mese.
 
-**Interattivita**:
-- Click su fetta canvas → identifica segmento via angolo → attiva radio gate `tk-dn-X` → segmento si alza e si evidenzia (`drawPie3dHighlight(idx)`)
-- Click su legenda (CSS radio gate con `<label>`) → evento `change` sul radio → `drawPie3dHighlight(idx)`
+**Interattivita** — funzione unificata `drawPie3dFull(activeIdx)`:
+- Click su fetta canvas → identifica segmento via angolo → attiva radio gate `tk-dn-X` → `drawPie3dFull(idx)` (segmento explode + altri dimmed)
+- Click su legenda (CSS radio gate con `<label>`) → evento `change` sul radio → `drawPie3dFull(idx)`
+- Senza argomento: render base con tutte le fette colorate
 - Definizioni: pannello `.ip` con `.dn-def-X` toggleati dal CSS radio gate (fallback statico invariato)
 
 **Fallback**: se Canvas non disponibile, le definizioni nel pannello `.ip` restano accessibili via legenda (radio gate CSS).
@@ -168,6 +174,15 @@ In TUTTE le card offerta (quiz + accordion):
    Scopri di piu &rarr;
 </a>
 ```
+
+## Skills
+
+| Skill | Path | Quando usare |
+|-------|------|-------------|
+| wp-page-builder | `skills/wp-page-builder/SKILL.md` | Qualsiasi modifica a codice_testo.html |
+| italian-proofreader | `skills/italian-proofreader/SKILL.md` | Gate finale prima di pubblicare — revisione accenti, grammatica, sintassi |
+
+**Workflow di pubblicazione**: modifica con wp-page-builder → revisione con italian-proofreader → copia in WP.
 
 ## Markup ppn-cta-block-double (CTA finale)
 
