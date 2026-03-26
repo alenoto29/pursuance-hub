@@ -147,6 +147,27 @@ HTML/CSS puro per WordPress. Brand colors: Purple `#5A51FF`/`#6C75F4`, Green `#4
 ### study/python/ — Piano formativo
 6 settimane (Python → API → SQL → Git). Regola: 45 min/giorno, NO Claude per scrivere codice. Piano in `PIANO.md`.
 
+## Comandi rapidi per progetto
+
+### scheda-offerta (da `work/scheda-offerta/`)
+```bash
+python3 -c "import xlsxwriter, lxml, httpx; print('OK')"   # verifica dipendenze
+python3 tools/00_demo_data_generator.py                     # genera dati demo per test
+python3 tools/00b_prepare_inputs.py                         # poi 01→09 in ordine
+python3 tools/09_reflection_gate.py                         # gate finale: score >= 90
+```
+
+### sentiment_insta (da `work/sentiment_insta/`)
+```bash
+pip install -r requirements.txt                             # apify-client, dotenv, langdetect, pandas
+python3 agents/scraper_agent.py                             # scraping commenti Instagram
+python3 agents/analyzer_agent.py                            # analisi sentiment
+```
+Richiede `.env` con `APIFY_TOKEN`.
+
+### tools-brainstorming
+Nessun build — ogni tool è un file HTML standalone. Aprire direttamente nel browser.
+
 ## Convenzioni
 
 ### Git
