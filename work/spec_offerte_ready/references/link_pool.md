@@ -412,9 +412,9 @@
 - https://www.papernest.it/luce-gas/compara/meglio-enel-a2a/
 - https://www.papernest.it/luce-gas/compara/meglio-enel-hera/
 - https://www.papernest.it/luce-gas/compara/mercato-libero-energia/
-- https://www.papernest.it/luce-gas/compara/migliori-offerte-gas/
-- https://www.papernest.it/luce-gas/compara/migliori-offerte-luce/
-- https://www.papernest.it/luce-gas/compara/migliori-offerte-luce/monorarie/
+- https://www.papernest.it/luce-gas/compara/migliori-offerte-gas/ <!-- ⚠️ slug non verificato — preferire /compara/offerte-gas/ -->
+- https://www.papernest.it/luce-gas/compara/migliori-offerte-luce/ <!-- ⚠️ slug non attivo — usare /compara/offerte-luce/ -->
+- https://www.papernest.it/luce-gas/compara/migliori-offerte-luce/monorarie/ <!-- ⚠️ slug non attivo — usare /compara/offerte-luce/monorarie/ -->
 - https://www.papernest.it/luce-gas/compara/offerte-dual-convenienti/
 - https://www.papernest.it/luce-gas/compara/offerte-gas-mercato-libero-convenienti/
 - https://www.papernest.it/luce-gas/compara/offerte-gas-placet-convenienti/

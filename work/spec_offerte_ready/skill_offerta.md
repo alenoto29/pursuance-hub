@@ -12,6 +12,18 @@ Genera landing page per schede offerta energia (luce/gas/dual fuel) di papernest
 
 ---
 
+## Gotchas
+
+**Slug `/compara/migliori-offerte-luce/` non esiste** — verificato su Enel Flex Control Luce (26/03/2026). Usare sempre `/compara/offerte-luce/`. Stessa regola per monorarie: `/compara/offerte-luce/monorarie/` (NON `/migliori-offerte-luce/monorarie/`). Verificare se `/compara/migliori-offerte-gas/` esiste prima di usarla; alternativa sicura: `/compara/offerte-gas/`.
+
+**Slug offerte Enel: usare registry, non inventare** — Il nome "fix-web-luce-gas" NON è lo slug corretto. Slug validato da `data/page_registry.md`: `/enel/offerte/enel-fix/`, `/enel/offerte/enel-fix-web/`. Prima di linkare una scheda offerta dello stesso fornitore, controllare sempre il registry.
+
+**Pagina gas: no `cambio-fornitore-luce/`** — Non esiste `/compara/cambio-fornitore-gas/`. Per pagine gas, usare `/luce-gas/cambio-fornitore-luce-gas/` che copre entrambe le commodity.
+
+**link_pool.md può contenere slug non più attivi** — Sempre preferire la verifica diretta dell'utente su questi slug `compara/migliori-offerte-*`. Il pool è aggiornato al 2024, alcune URL sono cambiate.
+
+---
+
 ## Agentic Design Patterns applicati
 
 Questa skill implementa 6 dei 21 Agentic Design Pattern (dal libro di Antonio Gulli, riassunto in `Agentic_Design_Patterns_Riassunto_IT 2.pdf` presente nella cartella di lavoro). I pattern sono stati selezionati per massimizzare l'affidabilita dell'output con minimo input umano.

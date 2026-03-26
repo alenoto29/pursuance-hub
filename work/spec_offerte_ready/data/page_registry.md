@@ -331,16 +331,182 @@ Digital-first al prezzo piu basso: 100% online, prezzo kWh piu competitivo della
 
 ---
 
-## 5-12. Da popolare
+## 5. Enel Flex Control Luce — Enel Energia
+
+- **Status**: TEST (generata, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/enel/offerte/enel-flex-control-luce/
+- **Tipo**: solo_luce (indicizzata PUN + cap)
+
+### H2 usati (Pattern L — custom nuovo)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | L | Enel Flex Luce: quanto costa e come funziona nel 2026 |
+| 2 | L | Enel Flex Control Luce: termini contrattuali e diritti del consumatore |
+| 3 | L | Enel Flex Luce: le recensioni di chi l'ha attivata |
+| 4 | L | Alternative Enel Energia: le altre tariffe luce e gas 2026 |
+| 5 | L | Come funziona l'Enel Flex Control Luce: prezzo, fasce e tetto massimo |
+| 6 | L | Offerte luce indicizzate 2026: come si confronta l'Enel Flex Control |
+| 7 | L | Enel Flex Luce: per quali profili di consumo conviene davvero? |
+| 8 | L | Come attivare l'Enel Flex Control Luce: guida passo passo |
+| 9 | L | FAQ Enel Flex Luce: tutto sull'offerta indicizzata di Enel Energia |
+
+### H3 usati
+- Scadenza e rinnovo: cosa succede dopo i 12 mesi dell'Enel Flex Control Luce
+- Il tetto massimo sul PUN: come funziona la protezione a 0,174 €/kWh
+- Recesso gratuito e portabilità: nessuna penale con Enel Flex Control
+- Come funziona il prezzo indicizzato PUN nell'Enel Flex Control Luce
+- Fasce orarie F1, F2, F3: come influenzano la bolletta luce mensile
+- Stima della spesa mensile con Enel Flex Control Luce: formula e calcolo
+
+### FAQ
+1. Come funziona il tetto massimo sul PUN dell'Enel Flex Control Luce?
+2. L'Enel Flex Control Luce conviene di più rispetto all'Enel Fix?
+3. Qual è la differenza tra Enel Flex e Enel Flex Control Luce?
+4. Con l'Enel Flex Control Luce il prezzo dell'energia cambia ogni mese?
+5. Cosa succede se il PUN supera il cap di 0,174 €/kWh con Enel Flex Control?
+6. Come si legge la bolletta dell'Enel Flex Control Luce con le fasce F1/F2/F3?
+7. L'Enel Flex Control Luce si attiva solo per chi cambia fornitore o anche per nuovi allacci?
+
+### Content angle
+Indicizzato protetto luce: PUN + α (0,022 €/kWh) con tetto a 0,174 €/kWh — flessibilità del mercato con rete di sicurezza contro i picchi.
+
+### Competitor in tabella (SEZ.6)
+- Edison Dynamic Luce (PUN + 0,018/0,023 €/kWh, 79,2€/anno, no cap)
+- Octopus Flex Multioraria (PUN + 0,009 €/kWh, 72€/anno, no cap)
+- Enel Fix Luce (0,139 €/kWh fisso 24m, 144€/anno)
+
+### Profile card titles (SEZ.7)
+- Consumatore consapevole
+- Famiglia con pompa di calore o auto elettrica
+- Chi cerca flessibilità senza lock-in
+
+### Step attivazione (SEZ.8)
+1. Recupera il codice POD (luce)
+2. Verifica compatibilità (solo online)
+3. Attiva ESCLUSIVAMENTE online su enel.it o tramite papernest
+4. Conferma e attivazione in 3-5 giorni lavorativi
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/enel/ | Enel Energia S.p.A. |
+| /luce-gas/fornitori-energia-elettrica/enel/offerte/ | tutte le offerte Enel |
+| /luce-gas/fornitori-energia-elettrica/enel/rifiuto-contratto/ | rifiuto del contratto Enel |
+| /luce-gas/fornitori-energia-elettrica/enel/rimborso/ | rimborso Enel |
+| /luce-gas/compara/meglio-enel-hera/ | Enel o Hera: quale conviene? |
+| /luce-gas/compara/migliori-offerte-luce/ | migliori offerte luce 2026 |
+| /luce-gas/compara/confronto-tariffe-luce/ | confronto tariffe luce |
+| /luce-gas/guida/risparmiare-in-bolletta/ | risparmiare in bolletta |
+| /luce-gas/bolletta/guida-bolletta-luce/ | guida alla bolletta luce |
+| /luce-gas/compara/offerte-green/ | offerte energia verde |
+| /luce-gas/compara/mercato-libero-energia/ | mercato libero energia |
+| /luce-gas/compara/cambio-fornitore-luce/ | cambio fornitore luce |
+| /luce-gas/fornitori-energia-elettrica/enel/allaccio/ | allaccio luce Enel |
+| /luce-gas/compara/migliori-offerte-luce/monorarie/ | confronto offerte luce convenienti |
+
+### Bold opening sentences
+- SEZ.2: "L'Enel Flex Control Luce è un'offerta luce a prezzo indicizzato PUN con contributo fisso di 0,022 €/kWh bloccato per 12 mesi e tetto massimo a 0,174 €/kWh."
+- SEZ.3: "Le recensioni dei clienti che hanno attivato l'Enel Flex Control Luce tramite papernest evidenziano flessibilità sul prezzo e la protezione del tetto massimo come punto di forza."
+- SEZ.4: "Oltre all'Enel Flex Control, Enel propone offerte a prezzo fisso per chi preferisce la certezza dei costi."
+- SEZ.5: "L'Enel Flex Control Luce è un'offerta luce a prezzo indicizzato PUN con un contributo fisso (α) di 0,022 €/kWh bloccato per 12 mesi, arricchita da un tetto massimo a 0,174 €/kWh."
+- SEZ.6: "L'Enel Flex Control Luce si distingue dalle principali offerte indicizzate per il tetto massimo sul PUN."
+- SEZ.7: "L'Enel Flex Control Luce è ideale per chi vuole beneficiare dei cali del PUN senza rischiare aumenti illimitati."
+- SEZ.8: "L'attivazione dell'Enel Flex Control Luce richiede circa 5 minuti online e il passaggio avviene senza interruzione della fornitura."
+
+---
+
+## 6. Enel Flex Control Gas — Enel Energia
+
+- **Status**: TEST (generata, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/enel/offerte/enel-flex-control-gas/
+- **Tipo**: solo_gas (indicizzata PSV + cap)
+
+### H2 usati (Pattern G — custom nuovo)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | G | Enel Flex Gas: prezzi, condizioni e come funziona nel 2026 |
+| 2 | G | Enel Flex Control Gas: il contratto gas indicizzato di Enel Energia |
+| 3 | G | Enel Flex Gas: recensioni e opinioni dei clienti sulla tariffa |
+| 4 | G | Le altre offerte gas di Enel Energia disponibili nel 2026 |
+| 5 | G | Come funziona l'Enel Flex Control Gas: PSV, spread e tetto massimo |
+| 6 | G | Offerte gas indicizzate 2026: dove si posiziona l'Enel Flex Control Gas |
+| 7 | G | Enel Flex Gas: per chi conviene l'offerta gas indicizzata di Enel? |
+| 8 | G | Come attivare l'Enel Flex Control Gas: procedura e tempi |
+| 9 | G | Domande e risposte sull'Enel Flex Control Gas di Enel Energia |
+
+### H3 usati
+- Durata del contratto Enel Flex Control Gas e modalità di rinnovo
+- Il tetto massimo PSV: protezione fino a 0,80 €/Smc inclusa nel contratto
+- Come funziona il PSV e perché varia ogni mese
+- Lo spread fisso (α 0,110 €/Smc): quanto pago in più rispetto al PSV puro
+- Come stimare la bolletta gas mensile con l'Enel Flex Control Gas
+
+### FAQ
+1. Come funziona il tetto massimo PSV dell'Enel Flex Control Gas?
+2. L'Enel Flex Control Gas conviene rispetto a un'offerta gas a prezzo fisso?
+3. Il prezzo del gas con Enel Flex Control cambia ogni mese in base al PSV?
+4. Quanto si risparmia con Enel Flex Control Gas quando il PSV scende?
+5. Qual è lo spread fisso sull'Enel Flex Control Gas e come si calcola?
+6. Come si stima la spesa mensile con l'Enel Flex Control Gas?
+7. L'Enel Flex Control Gas si può attivare per telefono o solo online?
+
+### Content angle
+Gas PSV con cap: PSV + α (0,110 €/Smc) con tetto a 0,80 €/Smc — flessibilità del mercato gas con protezione dai picchi stagionali invernali.
+
+### Competitor in tabella (SEZ.6)
+- Edison Dynamic Gas (PSV + 0,060 €/Smc, 79,2€/anno, no cap)
+- Octopus Flex Gas (PSV + 0,060 €/Smc, 84€/anno, no cap)
+- Enel Fix Gas (prezzo fisso, 144€/anno — da verificare)
+
+### Profile card titles (SEZ.7)
+- Famiglia con riscaldamento a gas
+- Chi ha impianto di riscaldamento centralizzato
+- Chi cerca flessibilità senza lock-in gas
+
+### Step attivazione (SEZ.8)
+1. Recupera il codice PDR (gas)
+2. Verifica compatibilità
+3. Attiva online su enel.it o per telefono tramite papernest
+4. Conferma e attivazione in 3-5 giorni lavorativi
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/enel/ | Enel Energia S.p.A. |
+| /luce-gas/fornitori-energia-elettrica/enel/offerte/ | offerte gas e luce Enel |
+| /luce-gas/fornitori-energia-elettrica/enel/allaccio/ | allaccio gas Enel |
+| /luce-gas/fornitori-energia-elettrica/enel/rimborso/ | rimborso e reclami Enel |
+| /luce-gas/compara/meglio-enel-hera/ | Enel o Hera per il gas? |
+| /luce-gas/compara/migliori-offerte-gas/ | migliori offerte gas 2026 |
+| /luce-gas/compara/offerte-gas-mercato-libero-convenienti/ | offerte gas convenienti |
+| /luce-gas/bolletta/guida-bolletta-gas/ | guida alla bolletta gas |
+| /luce-gas/guida/risparmiare-in-bolletta/ | risparmiare sulla bolletta gas |
+| /luce-gas/compara/offerte-gas/ | confronto offerte gas |
+| /luce-gas/compara/mercato-libero-energia/ | mercato libero energia |
+| /luce-gas/compara/cambio-fornitore-luce/ | cambio fornitore gas |
+| /luce-gas/bolletta/guida-bolletta-gas/costo-medio/ | costo medio bolletta gas |
+| /luce-gas/compara/offerte-dual-convenienti/ | confronto offerte luce e gas |
+
+### Bold opening sentences
+- SEZ.2: "L'Enel Flex Control Gas è un'offerta gas a prezzo indicizzato PSV con contributo fisso di 0,110 €/Smc bloccato per 12 mesi e tetto massimo sul PSV a 0,80 €/Smc."
+- SEZ.3: "Le recensioni dei clienti che hanno attivato l'Enel Flex Control Gas tramite papernest evidenziano flessibilità sui costi e la protezione del cap PSV come punto di forza principale."
+- SEZ.4: "Oltre all'Enel Flex Control Gas, Enel propone offerte a prezzo fisso luce e gas per chi preferisce la certezza dei costi energetici."
+- SEZ.5: "L'Enel Flex Control Gas è un'offerta gas a prezzo indicizzato PSV con uno spread fisso (α) di 0,110 €/Smc bloccato per 12 mesi e un tetto massimo a 0,80 €/Smc sulla componente PSV."
+- SEZ.6: "L'Enel Flex Control Gas si distingue dalle principali offerte gas indicizzate per il tetto massimo sul PSV."
+- SEZ.7: "L'Enel Flex Control Gas è ideale per chi consuma gas in quantità medio-alta e vuole beneficiare dei cali del PSV senza esporsi ai picchi invernali."
+- SEZ.8: "L'attivazione dell'Enel Flex Control Gas richiede circa 5 minuti online o per telefono e il passaggio avviene senza interruzione della fornitura gas."
+
+---
+
+## 7-12. Da popolare
 
 Le seguenti pagine verranno aggiunte al registry dopo la generazione:
 
 | # | Offerta | Fornitore | Stato |
 |---|---------|-----------|-------|
-| 5 | Iren Web Self Luce Prezzo Fisso | Iren | Da creare |
-| 6 | Octopus Fissa 12M | Octopus | Da creare |
-| 7 | Sorgenia Next Energy Sunlight | Sorgenia | Da creare |
-| 8 | Acea Sprint Web | Acea | Da creare |
-| 9 | Edison Web Luce | Edison | Da creare |
-| 10 | A2A Click | A2A | Da creare |
-| 11 | Edison Dynamic Luce | Edison | Da creare |
+| 7 | Iren Web Self Luce Prezzo Fisso | Iren | Da creare |
+| 8 | Octopus Fissa 12M | Octopus | Da creare |
+| 9 | Sorgenia Next Energy Sunlight | Sorgenia | Da creare |
+| 10 | Acea Sprint Web | Acea | Da creare |
+| 11 | Edison Web Luce | Edison | Da creare |
+| 12 | A2A Click | A2A | Da creare |

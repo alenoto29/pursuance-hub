@@ -42,6 +42,35 @@ Italiani 35-75 anni, mercato energia. Font grande (15px+ body), touch target 44p
 | Border | #DDE2F7 | Bordi card/box |
 | BG | #F8F9FF | Background callout/box |
 
+## Database Google Sheet
+
+La landing è alimentata da un Google Sheet come unica fonte di verità per prezzi e card fornitori.
+
+**Architettura**:
+```
+XML Arera (luce + gas)
+      ↓
+tools/xml_extractor.py → output_luce.csv / output_gas.csv
+      ↓
+Google Sheet (3 tab: Fornitori, Offerte, Config)
+      ↓
+Apps Script Web App → JSON endpoint (google-sheets-setup/apps_script.gs)
+      ↓
+codice_testo.html (fetch → updateBars() + buildAccordion())
+```
+
+**Tab "Config"**: PUN e PSV correnti (aggiornamento manuale mensile), consumo medio (2.600 kWh/anno luce, 1.400 Smc/anno gas).
+
+**Tab "Fornitori"**: una riga per fornitore con `avg_f0_luce`, `avg_CCV_luce`, `avg_f0_gas`, `avg_CCV_gas`, logo, gradient, flag rec/visible.
+
+**Tab "Offerte"**: una riga per fornitore con `accordion_html` = contenuto completo del `<div class="acc-body">` (fornito da Alessandro).
+
+**Setup**: vedere `google-sheets-setup/sheet_structure.md`.
+
+**Aggiornamento prezzi**: eseguire `tools/xml_extractor.py` quando arriva nuovo XML Arera → aggiornare tab Fornitori.
+
+**Fallback**: se fetch fallisce, `updateBars()` usa logica random e le card accordion restano statiche (hardcoded nel file HTML).
+
 ## Fornitori (ordine fisso, 8 totali)
 
 | # | Fornitore | Slug URL papernest |
@@ -72,29 +101,63 @@ URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia
 
 **Profilo energetico**: consumo stimato kWh/Smc + spesa annua + confronto media italiana.
 
-**Offerte consigliate**: 3 card offerta per set (luce/gas/entrambi), toggleate via CSS radio gate in base alla scelta step 1. Prezzi calcolati via JS: riduzione 11-17% rispetto alla spesa dichiarata. I 3 fornitori raccomandati sono Illumia, Sorgenia, Edison. Ogni card ha link "Scopri di piu" → pagina offerte papernest.
+**Offerte consigliate**: 3 card offerta per set (luce/gas/entrambi), toggleate via CSS radio gate in base alla scelta step 1. Ogni card mostra: logo + nome offerta + **Prezzo luce** (€/kWh, bold) + **Prezzo gas** (€/Smc, bold) + **Prezzo fisso mensile** (CCV media €/mese, bold) + stima mensile combinata (luce+gas) + CTA "Scopri →". Dati calcolati da Sheet (`avg_f0 × consumo + CCV`). I 3 fornitori raccomandati sono quelli con `rec:true`: Edison, Sorgenia, Illumia.
 
-### Sezione 2: Grafico barre — Confronto costo annuale
+### Sezione 2 (integrata nel quiz): Grafico barre — Confronto costo annuale
+
+**Posizione**: il grafico è dentro `.ckq-sr` (risultati quiz), dopo le offerte consigliate. NON è una sezione standalone separata.
+
+**Label**: "📈 Confronto con il mercato" (piccolo titolo, non H2).
 
 **Dinamico via JS**:
 - **Stato iniziale**: 8 barre a larghezza 0, testo "Inserisci la spesa nel quiz per vedere il confronto"
 - **Trigger**: le barre si caricano SOLO al click "Vedi i risultati" (via `runCalc()` → `updateBars()`). Nessun listener live su spesa/fornitore.
 - **Animazione**: innerHTML inserito con `width:0`, poi `requestAnimationFrame` doppio imposta `data-w` per triggerare la transizione CSS (`transition:width 1.8s` — lenta per effetto visivo)
-- Fornitore attuale evidenziato con tag "Tu"; Illumia, Sorgenia, Edison sempre tra i piu economici
+- **Dati reali (Sheet disponibile)**: formula `avg_f0_effettivo × consumo_medio + avg_CCV`
+  - `avg_f0_effettivo` = valore fisso dal Sheet, oppure `spread + PUN/PSV` per offerte variabili
+  - `consumo_medio` = 2.600 kWh/anno (luce) o 1.400 Smc/anno (gas) dalla tab Config
+  - Barra "Tu" = `ck-spesa × 12` (spesa reale dichiarata dall'utente)
+- **Fallback (Sheet non disponibile)**: random ±6-16% sulla spesa utente (comportamento originale)
+- Fornitore attuale evidenziato con tag "Tu"
 - Fallback statico: se JS fallisce, barre restano a 0 (nessun dato fuorviante)
 
 ### Sezione 3: Callout — Perche i prezzi variano
 
 Box informativo con border-left purple. Spiega che la differenza tra fornitori puo superare i 200€/anno.
 
+### Sezione 3 (risultati quiz): Offerte consigliate dinamiche
+
+**Trigger**: appaiono con i risultati quiz (`.ckq-sr`).
+
+**Fonte**: quando `_landingData` è disponibile, `buildQuizOffers()` costruisce card standardizzate per ogni fornitore con `rec: true` dal Sheet e le inietta nelle 3 div:
+- `.ckq-off-luce` (set luce)
+- `.ckq-off-gas` (set gas)
+- `.ckq-off-both` (set entrambi)
+
+**Contenuto card**: logo (da Sheet HTML o initial con brand color) + nome offerta (primo bold nella desktop-card) + **Prezzo luce**: X €/kWh + **Prezzo gas**: X €/Smc + **Prezzo fisso mensile**: CCV €/mese + stima mensile combinata + CTA "Scopri →".
+
+**Calcolo stima**: `(avg_f0_effettivo_luce × consumo_luce + CCV_luce + avg_f0_effettivo_gas × consumo_gas + CCV_gas) / 12`. Per offerte variabili (`var_luce`/`var_gas = true`), `avg_f0_effettivo = PUN/PSV + spread`.
+
+**CTA su ogni card**: link alla pagina `/offerte/` del fornitore su papernest (mappa in `_offerteUrl` nel JS).
+
+**CSS toggle**: `display:flex` applicato SOLO con radio checked (no regola normalize separata — evita duplicazione 3x dei set).
+
+**Fallback**: se `_landingData` non è caricato, le card hardcoded rimangono visibili.
+
+**Fornitori rec:true** (Sheet tab Fornitori, colonna J): Edison, Sorgenia, Illumia.
+
 ### Sezione 4: Accordion fornitori (8 fornitori)
 
 `<details>/<summary>` con **layout 50/50**:
-- **Summary** (header accordion): solo nome fornitore (17px bold) + rating stelle + chevron. Nessuna icona `.alo` nella summary.
-- **Card recensione** `.rv` (50% larghezza): icona `.alo` + rating, stelle, piattaforme (**X**, **Reddit**, **YouTube** — NO Trustpilot), pro/con, commento con username realistico
-- **Card offerte** `.acc-offers` (50% larghezza): 2 card compatte `.ofc` stacked verticalmente (una luce + una gas, oppure una fisso + una variabile). Ogni `.ofc` ha: titolo, sottotitolo, dettagli prezzo, badge vantaggi, prezzo stimato, CTA "Scopri →"
+- **Summary** (header accordion): solo nome fornitore (17px bold) + chevron. Nessuna icona `.alo` nella summary. Rating stelle rimosso.
+- **Card recensione** `.rv` (50% larghezza): icona `.alo` + piattaforme (**X**, **Reddit**, **YouTube** — NO Trustpilot), pro/con, commento con username realistico. Rating e conteggio recensioni nascosti (`.rv-rt{display:none}`)
+- **Card offerte** `.acc-offers` (50% larghezza): max 2 card compatte `.ofc` stacked verticalmente (una luce + una gas, oppure una fisso + una variabile). Ogni `.ofc` ha: titolo, sottotitolo, dettagli prezzo, prezzo stimato, CTA "Scopri →". `buildAccordion` auto-appende CTA su card Sheet senza link papernest
 
 **Commenti espandibili**: 1 commento visibile (es. da X), poi una freccia che espande un secondo commento (da Reddit o YouTube) tramite `<details>/<summary>` nativo CSS.
+
+**Iniezione da Sheet**: il JS chiama `buildAccordion(data)` dopo il fetch. Il contenuto del `<div class="acc-body">` viene sostituito con `data.offerte[nome_fornitore]` (HTML fornito da Alessandro nel tab "Offerte"). Max 2 card per fornitore. Se una card non ha link papernest, il JS auto-appende CTA. Se il fornitore non è nel Sheet, il contenuto statico hardcoded rimane invariato.
+
+**Nesting HTML critico**: `.rv` DEVE essere chiuso con `</div>` PRIMA di `.acc-offers`. I due div sono **siblings** dentro `.acc-body`, non nested. Errore ricorrente (10+ tentativi falliti): `.acc-offers` annidato dentro `.rv` → layout rotto.
 
 ### Sezione 5: Callout — Cambio fornitore gratis
 
@@ -129,7 +192,7 @@ Configurazione: `cx=200, cy=108, rx=155, ry=62, depth=44, gap=3` (ellisse prospe
 
 **Effetti 3D**: drop shadow sotto la torta (`blur 8px, rgba 0.08`), gradiente sulle pareti laterali (mid→dark), gloss highlight sulla superficie superiore, gap 3px tra fette (ognuna offset dal centro), explode 10px sulla fetta attiva.
 
-**Centro canvas**: testo €100/mese.
+**Centro canvas**: vuoto (nessun testo).
 
 **Interattivita** — funzione unificata `drawPie3dFull(activeIdx)`:
 - Click su fetta canvas → identifica segmento via angolo → attiva radio gate `tk-dn-X` → `drawPie3dFull(idx)` (segmento explode + altri dimmed)
@@ -181,8 +244,9 @@ In TUTTE le card offerta (quiz + accordion):
 |-------|------|-------------|
 | wp-page-builder | `skills/wp-page-builder/SKILL.md` | Qualsiasi modifica a codice_testo.html |
 | italian-proofreader | `skills/italian-proofreader/SKILL.md` | Gate finale prima di pubblicare — revisione accenti, grammatica, sintassi |
+| landing-validator | `skills/landing-validator/SKILL.md` | Pre-publish e dopo modifiche sostanziali — audit completo su 8 check |
 
-**Workflow di pubblicazione**: modifica con wp-page-builder → revisione con italian-proofreader → copia in WP.
+**Workflow di pubblicazione**: modifica con wp-page-builder → **landing-validator** → revisione con italian-proofreader → copia in WP.
 
 ## Markup ppn-cta-block-double (CTA finale)
 
@@ -213,7 +277,15 @@ work/landing-risparmio/
   BRAINSTORMING.md            ← contesto iniziale
   codice_intro.html           ← VUOTO (H1 manuale in WP)
   codice_testo.html           ← output unico: quiz + contenuti + JS + CTA
-  italia.gif                  ← asset
+  it.svg                      ← SVG mappa Italia (simplemaps)
+  tools/
+    xml_extractor.py          ← parser XML Arera → CSV per Google Sheet
+    output_luce.csv           ← output generato (gitignore)
+    output_gas.csv            ← output generato (gitignore)
+  google-sheets-setup/
+    apps_script.gs            ← codice Apps Script Web App (deploy su Google)
+    sheet_structure.md        ← guida setup Sheet con struttura colonne
   skills/
     wp-page-builder/SKILL.md  ← skill per generare/modificare il file
+    italian-proofreader/SKILL.md ← gate linguistico pre-publish
 ```

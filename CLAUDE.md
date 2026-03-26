@@ -54,8 +54,8 @@ Ogni skill DEVE avere una sezione `## Gotchas` tra Intent e Runtime Rules. Conti
 Le skill del repo rientrano in queste categorie:
 - **Code Scaffolding**: `skill-builder`, `frontend-scheda-offerta`
 - **Data Fetching & Analysis**: `seo-audit` (orchestratore), `data-analyzer`, `scraper`
-- **Business Process**: `off-page-skill`, `prompt-optimizer`
-- **Code Quality & Review**: `seo-scheda-offerta` (con Reflection Gate)
+- **Business Process**: `off-page-skill`, `prompt-optimizer`, `orchestrator`, `input-composer`, `company-sourcer`, `lead-extractor` (lead-gen), `wp-page-builder`, `italian-proofreader` (landing-risparmio)
+- **Code Quality & Review**: `seo-scheda-offerta` (con Reflection Gate), `ppn-fe-validator`, `ppn-ux-reviewer`, `wp-page-modifier` (audit)
 - **Runbook**: `problem-solver`
 
 Categorie ancora da coprire:
@@ -83,6 +83,7 @@ Dove vivono le skill:
    - `work/off-page/CLAUDE.md`
    - `personal/29/CLAUDE.md`
    - `work/lead-gen/CLAUDE.md`
+   - `work/landing-risparmio/CLAUDE.md`
 
 ## Prompt Optimizer (globale)
 
@@ -132,7 +133,7 @@ Articoli notizia per outreach Whale/Papernest. Skill dedicata, spec, output DOCX
 Sistema automatizzato di lead generation B2B per Papernest. 3 orchestrazioni sequenziali: Input Composer → Company Sourcer → Lead Extractor. 4 skill (orchestrator, input-composer, company-sourcer, lead-extractor) + Apify/Firecrawl MCP. Output Excel CRM-ready per sales team. BANT scoring deterministico (rule-based JSON). GDPR basis documentata. Ha CLAUDE.md, SPEC.md, e `references/gdpr_basis.md` propri. **Dashboard**: `dashboard/` contiene preview HTML (stile Papernest, 3 pagine: welcome + lead attivi + storico) e report architetturale. Stack dashboard: Google Sheets + Apps Script Web App. Stato: pipeline in setup, dashboard in design.
 
 ### work/audit/ — Audit SEO pagine Papernest
-2 sotto-progetti: `audit podi` e `migliori gas`. Il progetto `migliori gas` ha 3 skill dedicate (`wp-page-modifier`, `ppn-ux-reviewer`, `ppn-fe-validator`) e genera output con istruzioni manuali per WP.
+2 sotto-progetti: `audit podi` e `migliori gas`. Il progetto `migliori gas` ha 3 skill dedicate in `work/audit/migliori gas/skills/` (`wp-page-modifier`, `ppn-ux-reviewer`, `ppn-fe-validator`) e genera output con istruzioni manuali per WP. Contiene anche `offerte-gas-revamp.md` come spec aggiuntiva.
 
 ### work/landing-risparmio/ — Landing page verticale ad alta conversione
 Landing page che combina 4 tool interattivi (profilo energetico, composizione bolletta, calcolatore risparmio, confronto fornitori) con sezioni editoriali. Obiettivo: portare l'utente da "sto pagando troppo?" a chiamata con team sales. Ha SPEC.md, file HTML (`codice_intro.html`, `codice_testo.html`), e 2 skill dedicate (`wp-page-builder`, `italian-proofreader`). Stato: in sviluppo.
