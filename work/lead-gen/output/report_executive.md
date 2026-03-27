@@ -1,5 +1,5 @@
-# B2B Lead Generation Engine
-### Sistema automatizzato di lead generation per Papernest Italia
+# Lead Generation Engine
+### Sistema automatizzato di lead generation per Papernest
 
 ---
 
@@ -8,7 +8,7 @@
 > **Progettato e architettato da Alessandro Noto**
 > Digital Marketing & SEO — Papernest, Barcellona
 >
-> *Sistema product-agnostic: funziona con qualsiasi prodotto o servizio B2B.*
+> *Sistema product-agnostic: funziona con qualsiasi prodotto, servizio o contenuto — cambia l'input, non l'infrastruttura.*
 
 <br>
 
@@ -16,70 +16,105 @@
 
 ## Il problema
 
-Il team sales ha bisogno di lead qualificati per vendere prodotti B2B. Oggi il processo è **interamente manuale**: cercare aziende, trovare contatti, valutare se sono in target, scrivere messaggi uno per uno. Tempo stimato per 50 lead: **~40 ore di lavoro manuale**.
+Papernest ha bisogno di contatti qualificati per diverse iniziative: vendita B2B, distribuzione contenuti, partnership editoriali. Oggi il processo e' **interamente manuale**: cercare aziende o publisher, trovare contatti, valutare se sono in target, scrivere messaggi uno per uno. Tempo stimato per 50 contatti: **~40 ore di lavoro manuale**.
+
+**Primo caso d'uso**: trovare publisher che ripubblicano i report Papernest su notizie energia/geopolitica, aumentando volume e velocita' di distribuzione senza perdere qualita'.
 
 ## La soluzione
 
-Un sistema in 3 fasi che automatizza l'intero flusso — dall'input del prodotto all'Excel pronto per il CRM — con supervisione umana a ogni passaggio.
+Un sistema a **2 fasi** che separa la costruzione del database (approfondita, una tantum) dall'attivazione (rapida, reattiva).
 
 ```
-╔══════════════════════════════════════════════════════════════════╗
-║                                                                  ║
-║   PRODOTTO     →    AZIENDE TARGET    →    LEAD QUALIFICATI      ║
-║   (input)           (ricerca auto)         (Excel CRM-ready)     ║
-║                                                                  ║
-║   ┌──────────┐     ┌──────────────┐     ┌───────────────────┐    ║
-║   │ Scheda   │     │ Web search   │     │ Decision maker    │    ║
-║   │ prodotto │ ──► │ Google Maps  │ ──► │ Contatti email    │    ║
-║   │ ICP      │     │ LinkedIn     │     │ Score BANT        │    ║
-║   │ Target   │     │ Registri     │     │ Pain point        │    ║
-║   └──────────┘     │ Directory    │     │ Messaggio custom  │    ║
-║        ↑           └──────────────┘     └───────────────────┘    ║
-║        │                  ↑                       ↑              ║
-║     UMANO              UMANO                   UMANO             ║
-║    approva             approva                approva            ║
-║                                                                  ║
-╚══════════════════════════════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║   FASE A — Costruzione database (asincrona)                          ║
+║                                                                      ║
+║   INPUT        →    ENTITA' TARGET     →    CONTATTI QUALIFICATI     ║
+║   (prodotto/       (ricerca auto)           (database Google Sheet)  ║
+║    contenuto)                                                        ║
+║                                                                      ║
+║   ┌──────────┐     ┌──────────────┐     ┌───────────────────┐       ║
+║   │ Scheda   │     │ Web search   │     │ Decision maker /  │       ║
+║   │ prodotto │ ──► │ Ahrefs       │ ──► │ Editor            │       ║
+║   │ ICP      │     │ LinkedIn     │     │ Contatti email     │       ║
+║   │ Target   │     │ Directory    │     │ Score qualifica    │       ║
+║   └──────────┘     │ Google News  │     │ Messaggio custom   │       ║
+║        ↑           └──────────────┘     └───────────────────┘       ║
+║        │                  ↑                       ↑                  ║
+║     UMANO              UMANO                   UMANO                 ║
+║    approva             approva                approva                ║
+║                                                                      ║
+╠══════════════════════════════════════════════════════════════════════╣
+║                                                                      ║
+║   FASE B — Attivazione rapida (reattiva, target 2h)                  ║
+║                                                                      ║
+║   NOTIZIA  →  Filtra publisher rilevanti  →  Lista distribuzione     ║
+║   (evento      dal database pronto            pronta per outreach    ║
+║    caldo)                                                            ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
 ```
 
 ---
 
 ## Come funziona
 
-### Fase 1 — Capire cosa cercare
-Il sistema riceve la scheda del prodotto, il profilo del cliente ideale e i parametri di ricerca. Valida tutto, e produce un brief strutturato che guida le fasi successive.
+### Fase A — Costruzione database
+
+#### Step 1 — Capire cosa cercare
+Il sistema riceve la scheda del prodotto/contenuto, il profilo del target ideale e i parametri di ricerca. Valida tutto, e produce un brief strutturato che guida gli step successivi.
 
 **Checkpoint:** il brief viene mostrato per approvazione prima di procedere.
 
-### Fase 2 — Trovare le aziende
-Ricerca automatica su 5 canali (web, Google Maps, LinkedIn, registri pubblici, directory di settore). Ogni azienda viene classificata per settore (codici ATECO), dimensione, e pertinenza con un **punteggio oggettivo**.
+#### Step 2 — Trovare le entita' target
+Ricerca automatica multi-canale. Per publisher: Ahrefs (DR/traffico), Google News, directory editoriali, LinkedIn. Per aziende B2B: Google Maps, LinkedIn, registri pubblici, directory di settore.
 
-Deduplicazione automatica a 3 livelli per evitare doppioni.
+Ogni entita' viene classificata per settore, rilevanza e pertinenza con un **punteggio oggettivo**. Deduplicazione automatica a 3 livelli per evitare doppioni.
 
 **Checkpoint:** report con numeri e distribuzione — l'operatore decide se procedere, ampliare, o restringere.
 
-### Fase 3 — Qualificare e preparare i lead
-Per ogni azienda: identifica il decision maker, genera email candidate, assegna un **punteggio BANT** (Budget, Authority, Need, Timeline), e scrive un messaggio personalizzato.
+#### Step 3 — Qualificare e arricchire i contatti
+Per ogni entita': identifica il contatto giusto (decision maker per B2B, editor/giornalista per publisher), genera email candidate, assegna un **punteggio di qualificazione**, e scrive un messaggio personalizzato.
 
 **Checkpoint:** review dei risultati finali prima della consegna.
 
+### Fase B — Attivazione rapida
+
+Quando esce una notizia rilevante:
+1. Si selezionano dal database i publisher piu' pertinenti (per topic, settore, velocita' di pubblicazione)
+2. Si genera la lista di distribuzione con contatti pronti
+3. Il team off-page invia il report in tempo reale
+
+**Il database e' gia' pronto** — la Fase B e' solo un filtro + invio. Target: **2 ore** da notizia a distribuzione.
+
 ---
 
-## Il sistema di scoring: trasparente e replicabile
+## Il sistema di scoring: configurabile e trasparente
 
-Il cuore del sistema è lo **scoring BANT** — un metodo standard di qualificazione lead usato da team sales enterprise.
+Il cuore del sistema e' lo **scoring adattivo** — il modello cambia in base al tipo di target.
+
+### Modello "Publisher Outreach" (primo caso d'uso)
 
 | Criterio | Come viene calcolato | Peso |
 |----------|---------------------|------|
-| **Budget** | Basato su fatturato/dimensione azienda → regole fisse | 25% |
-| **Authority** | Basato su job title del contatto → regole fisse | 30% |
-| **Need** | Correlazione prodotto-azienda → analisi AI | 30% |
-| **Timeline** | Segnali di mercato (hiring, funding, crescita) → regole fisse | 15% |
+| **Reach** | DR Ahrefs + traffico stimato → regole fisse | 30% |
+| **Authority** | Chi decide di pubblicare (editor, direttore) → regole fisse | 25% |
+| **Relevance** | Quanto il topic della testata matcha il contenuto → regole + AI | 30% |
+| **Timeliness** | Velocita' di pubblicazione della testata → segnali osservabili | 15% |
 
-**75% dello scoring è deterministico** (regole codificate, stessi input = stesso output).
-Solo il 25% usa intelligenza artificiale, e solo dove serve: capire *quanto* un'azienda ha bisogno del prodotto.
+### Modello "B2B Sales" (futuro)
 
-Ogni lead riceve un punteggio da 0 a 10. Soglia di qualificazione: **6/10**.
+| Criterio | Come viene calcolato | Peso |
+|----------|---------------------|------|
+| **Budget** | Fatturato/dimensione azienda → regole fisse | 25% |
+| **Authority** | Job title del contatto → regole fisse | 30% |
+| **Need** | Correlazione prodotto-azienda → regole + AI | 30% |
+| **Timeline** | Segnali di mercato (hiring, funding) → regole fisse | 15% |
+
+**~75% dello scoring e' deterministico** (regole codificate, stessi input = stesso output).
+L'AI interviene solo dove il giudizio umano e' necessario: valutare la rilevanza reale di un publisher o il bisogno di un'azienda.
+
+Ogni contatto riceve un punteggio da 0 a 10. Soglia di qualificazione: **6/10**.
 
 ---
 
@@ -123,29 +158,43 @@ Il sistema è progettato con la compliance integrata, non aggiunta dopo.
 
 ---
 
+## Team e effort
+
+| Chi | Effort | Ruolo |
+|-----|--------|-------|
+| **Alessandro** | 20% | Architettura, sistema, configurazione, esecuzione pipeline |
+| **Collega off-page** | 50% | Ricerca publisher, compilazione database, outreach, relazioni |
+
+La collega alimenta il database con ricerca manuale (Ahrefs, Google) su un Google Sheet strutturato. Alessandro gestisce il motore che arricchisce, qualifica e prepara i contatti per la distribuzione.
+
+---
+
 ## Numeri chiave
 
 | Metrica | Valore |
 |---------|--------|
-| Aziende processabili per run | 30-80 (free tier) |
-| Canali di ricerca | 5 (web, Maps, LinkedIn, registri, directory) |
+| Entita' processabili per run | 30-80 (free tier) |
+| Canali di ricerca | 5+ (web, Ahrefs, LinkedIn, Google News, directory) |
 | Costo infrastruttura | **€0** (tutto free tier) |
-| Tempo setup per nuovo prodotto | ~15 min (compilare 3 file input) |
+| Tempo setup per nuovo target | ~15 min (compilare 3 file input) |
+| Tempo attivazione (Fase B) | **~2 ore** da notizia a distribuzione |
 | Supervisione umana | 3 checkpoint obbligatori |
 
 ---
 
 ## Cosa lo rende diverso
 
-1. **Product-agnostic** — Non è fatto per un prodotto specifico. Cambi gli input, cambi il target. Stessa infrastruttura, infinite applicazioni.
+1. **Product-agnostic** — Non e' fatto per un prodotto specifico. Funziona per report editoriali, servizi B2B, contenuti di partnership. Cambi gli input, cambi il target. Stessa infrastruttura.
 
-2. **Deterministico al 95%** — Lo scoring, la deduplicazione, la classificazione sono basati su regole codificate. Non è una black box: stessi input = stessi risultati. L'AI interviene solo dove il giudizio umano è necessario (valutare il bisogno reale di un'azienda).
+2. **2 velocita'** — La costruzione del database e' approfondita e accurata (Fase A). L'attivazione su notizia e' rapida e reattiva (Fase B, target 2h). Le due fasi sono indipendenti.
 
-3. **Human-in-the-loop** — Il sistema non agisce mai da solo. Ogni fase ha un checkpoint di approvazione. L'operatore controlla i numeri, i risultati, e decide come procedere.
+3. **Deterministico al ~75%** — Lo scoring, la deduplicazione, la classificazione sono basati su regole codificate. Non e' una black box: stessi input = stessi risultati. L'AI interviene solo dove serve giudizio qualitativo.
 
-4. **GDPR-by-design** — La compliance non è un afterthought. Le regole sono codificate nel sistema: blacklist domini personali, opt-out obbligatorio, retention automatica, logging di ogni trattamento.
+4. **Human-in-the-loop** — Il sistema non agisce mai da solo. Ogni step ha un checkpoint di approvazione. L'operatore controlla i numeri, i risultati, e decide come procedere.
 
-5. **Scalabile e a costo zero** — Costruito interamente su tool gratuiti. Quando i volumi crescono, si scala upgrading i singoli servizi senza cambiare l'architettura.
+5. **GDPR-by-design** — La compliance e' integrata, non aggiunta dopo. Regole codificate: blacklist domini personali, opt-out obbligatorio, retention automatica, logging di ogni trattamento. Adattata sia per outreach commerciale che per partnership editoriale.
+
+6. **Scalabile e a costo zero** — Costruito su tool gratuiti. Quando i volumi crescono, si scala upgrading i singoli servizi senza cambiare l'architettura.
 
 ---
 
@@ -154,23 +203,27 @@ Il sistema è progettato con la compliance integrata, non aggiunta dopo.
 | Fase | Descrizione | Stato |
 |------|-------------|-------|
 | Architettura e design | Spec, data model, scoring rules, GDPR framework | ✅ Completato |
+| Architettura 2 fasi | Separazione build database / attivazione rapida | ✅ Completato |
+| Scoring configurabile | Modelli adattivi per publisher e B2B | ✅ Completato |
+| Dashboard preview | Preview statica 3 pagine, stile Papernest | ✅ Completato |
+| Brief CMO | Definizione dettagli operativi, KPI, mercati target | ⏳ Lunedi' 31 marzo |
 | Setup orchestrazione | Skill workflow, MCP servers, pipeline | 🔄 In corso |
-| Prima run pilota | Test end-to-end con prodotto reale | ⏳ Prossimo step |
-| Integrazione CRM | Push diretto HubSpot/Salesforce | 📋 Roadmap |
-| Multi-lingua | Francia, Spagna | 📋 Roadmap |
-| Dashboard CMO | Monitoring e metriche per run | 📋 Roadmap |
+| Google Sheet collega | Template strutturato per ricerca publisher | ⏳ Post-brief |
+| Prima run pilota | Test end-to-end: report off-page → publisher | ⏳ Settimana 7-11 aprile |
+| Dashboard live | Google Sheets + Apps Script, dati reali | 📋 Post-primo run |
+| Multi-mercato | Publisher stranieri (da confermare al brief) | 📋 Roadmap |
 
 ---
 
 <br>
 costruito da Alessandro
 
-Architettura del sistema, design del data model, framework di scoring BANT, compliance GDPR, orchestrazione AI. Costruito con Claude Code come infrastruttura di esecuzione, il design — le decisioni su *cosa* costruire, *come* strutturarlo, e *perché* ogni pezzo esiste
+Architettura del sistema, design del data model, framework di scoring adattivo, compliance GDPR, orchestrazione AI. Costruito con Claude Code come infrastruttura di esecuzione, il design — le decisioni su *cosa* costruire, *come* strutturarlo, e *perche'* ogni pezzo esiste
 
-> *"L'AI esegue. L'architettura è umana."*
+> *"L'AI esegue. L'architettura e' umana."*
 
 <br>
 
 ---
 
-*Documento generato il 2026-03-26 — B2B Lead Generation Engine v1.0*
+*Documento aggiornato il 2026-03-27 — Lead Generation Engine v1.1*
