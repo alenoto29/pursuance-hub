@@ -228,6 +228,30 @@
 .tk .rv-more summary::-webkit-details-marker{display:none}
 .tk .rv-more summary::marker{display:none}
 
+/* ═══ Partner filter + offer cards (v1.0) ═══ */
+/* Non-partner accordion: slightly muted border */
+.tk details[data-partner="false"]{opacity:0.92}
+.tk details[data-partner="false"][open]{opacity:1}
+/* Non-partner disclaimer badge */
+.tk .tk-np-badge{display:flex;align-items:center;gap:6px;background:#f8f5f0;border:1px solid #e8e0d4;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:11px;color:#888;line-height:1.4;font-style:italic}
+.tk .tk-np-badge::before{content:'\2139';font-style:normal;font-weight:700;font-size:13px;color:#bbb;flex-shrink:0}
+/* Offer cards — sized to fill accordion space */
+.tk .tk-ofc{background:#fff;border:1.5px solid #DDE2F7;border-radius:10px;padding:16px 18px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:border-color .2s;flex:1}
+.tk .tk-ofc:hover{border-color:#5A51FF}
+.tk .tk-ofc-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;color:#fff}
+.tk .tk-ofc-tag.fisso{background:#5A51FF}
+.tk .tk-ofc-tag.variabile{background:#00C5AF}
+.tk .tk-ofc-det{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.tk .tk-ofc-bot{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tk .tk-ofc-val{font-size:22px;font-weight:800;color:#5A51FF}
+.tk .tk-ofc-per{font-size:12px;color:#888}
+.tk .tk-ofc-cta{display:inline-block;background:#5A51FF;color:#fff;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s;white-space:nowrap}
+.tk .tk-ofc-cta:hover{background:#4840e0}
+/* Legal disclaimer styling */
+.ckq-disc summary::-webkit-details-marker{display:none}
+.ckq-disc summary::marker{display:none}
+.ckq-disc summary p{margin:0;display:inline}
+
 /* ═══ MAP (CSS hover) ═══ */
 .tk .mg{display:grid;grid-template-columns:1fr 280px;gap:0;border:1px solid #DDE2F7;border-radius:10px;overflow:hidden;background:#fff}
 @media(max-width:768px){.tk .mg{grid-template-columns:1fr}}
@@ -355,7 +379,7 @@
 <div class="ckq-flds">
 <div class="ckq-fld"><label for="ck-spesa">Spesa mensile stimata (&euro;)</label><input type="number" id="ck-spesa" placeholder="es. 80" min="10" max="500"></div>
 <div class="ckq-fld"><label for="ck-reg">Regione</label><select id="ck-reg"><option value="">Seleziona...</option><option>Piemonte</option><option>Valle d'Aosta</option><option>Liguria</option><option>Lombardia</option><option>Veneto</option><option>Friuli-Venezia Giulia</option><option>Trentino-Alto Adige</option><option>Emilia-Romagna</option><option>Toscana</option><option>Lazio</option><option>Umbria</option><option>Marche</option><option>Abruzzo</option><option>Campania</option><option>Puglia</option><option>Basilicata</option><option>Calabria</option><option>Molise</option><option>Sicilia</option><option>Sardegna</option></select></div>
-<div class="ckq-fld"><label for="ck-forn">Fornitore attuale</label><select id="ck-forn"><option value="">Seleziona...</option><option value="enel-energia">Enel Energia</option><option value="iren-luce-gas">Iren Luce Gas</option><option value="acea-energia">Acea Energia</option><option value="eni-plenitude">Eni Plenitude</option><option value="a2a-energia">A2A Energia</option><option value="edison-energia">Edison Energia</option><option value="sorgenia">Sorgenia</option><option value="illumia">Illumia</option><option value="">Altro / Non lo so</option></select></div>
+<div class="ckq-fld"><label for="ck-forn">Fornitore attuale</label><select id="ck-forn"><option value="">Seleziona...</option><option value="enel-energia">Enel Energia</option><option value="iren">Iren</option><option value="acea-energia">Acea Energia</option><option value="eni-plenitude">Eni Plenitude</option><option value="a2a-energia">A2A Energia</option><option value="edison-energia">Edison Energia</option><option value="sorgenia">Sorgenia</option><option value="illumia">Illumia</option><option value="engie">Engie</option><option value="magis">Magis (ex AGSM)</option><option value="">Altro / Non lo so</option></select></div>
 </div>
 <div class="ckq-nav"><label for="ck-g4" class="ckq-bk">&larr; Indietro</label><label for="ck-gr" class="ckq-nx" id="ck-calc-btn">Vedi i risultati &rarr;</label></div>
 </div>
@@ -380,22 +404,22 @@
 
 <!-- SET LUCE -->
 <div class="ckq-off-luce">
-<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Wow Luce</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 12 mesi &middot; Illumia</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,1250 &euro;/kWh</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-l1" style="font-size:24px;font-weight:bold;color:#5A51FF">46&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
+<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Wow Luce</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 12 mesi &middot; Illumia</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,1250 &euro;/kWh</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-l1" style="font-size:24px;font-weight:bold;color:#5A51FF">46&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
 <div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Next Energy Luce</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 12 mesi &middot; Sorgenia</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,1290 &euro;/kWh</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-l2" style="font-size:24px;font-weight:bold;color:#5A51FF">48&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
-<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Edison World Luce</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 24 mesi &middot; Edison</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,1320 &euro;/kWh</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-l3" style="font-size:24px;font-weight:bold;color:#5A51FF">50&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison-energia/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
+<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Edison World Luce</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 24 mesi &middot; Edison</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,1320 &euro;/kWh</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-l3" style="font-size:24px;font-weight:bold;color:#5A51FF">50&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
 </div>
 
 <!-- SET GAS -->
 <div class="ckq-off-gas">
-<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Wow Gas</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 12 mesi &middot; Illumia</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,48 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-g1" style="font-size:24px;font-weight:bold;color:#5A51FF">56&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
+<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Wow Gas</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 12 mesi &middot; Illumia</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,48 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-g1" style="font-size:24px;font-weight:bold;color:#5A51FF">56&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
 <div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Next Energy Gas</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 12 mesi &middot; Sorgenia</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,49 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-g2" style="font-size:24px;font-weight:bold;color:#5A51FF">57&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
-<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Edison World Gas</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 24 mesi &middot; Edison</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,50 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-g3" style="font-size:24px;font-weight:bold;color:#5A51FF">58&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison-energia/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
+<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Edison World Gas</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 24 mesi &middot; Edison</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Prezzo:</b> 0,50 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile</div><div id="ck-off-g3" style="font-size:24px;font-weight:bold;color:#5A51FF">58&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
 </div>
 
 <!-- SET ENTRAMBI -->
 <div class="ckq-off-both">
 <div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Next Energy Dual</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 12 mesi &middot; Sorgenia</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Luce:</b> 0,1290 &euro;/kWh</p><p><b>Gas:</b> 0,49 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile L+G</div><div id="ck-off-b1" style="font-size:24px;font-weight:bold;color:#5A51FF">82&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
-<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Edison Dynamic</div><div style="margin-top:5px;font-size:12px;color:#555">Variabile PUN &middot; Edison</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Luce:</b> PUN+0,018 &euro;/kWh</p><p><b>Gas:</b> PSV+0,07 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile L+G</div><div id="ck-off-b2" style="font-size:24px;font-weight:bold;color:#5A51FF">75&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison-energia/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
+<div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Edison Dynamic</div><div style="margin-top:5px;font-size:12px;color:#555">Variabile PUN &middot; Edison</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Luce:</b> PUN+0,018 &euro;/kWh</p><p><b>Gas:</b> PSV+0,07 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile L+G</div><div id="ck-off-b2" style="font-size:24px;font-weight:bold;color:#5A51FF">75&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
 <div class="desktop-card" style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,.1);margin:10px 0;gap:15px;line-height:1.2;font-family:Arial,sans-serif"><div style="width:30%"><div style="font-size:17px;font-weight:bold">Fixa Time Dual</div><div style="margin-top:5px;font-size:12px;color:#555">Fisso 12 mesi &middot; Plenitude</div></div><div style="width:40%;font-size:13px;line-height:1.6"><p><b>Luce:</b> 0,1452 &euro;/kWh</p><p><b>Gas:</b> 0,54 &euro;/Smc</p></div><div style="width:30%;text-align:right"><div style="font-size:11px;color:#555">Stima mensile L+G</div><div id="ck-off-b3" style="font-size:24px;font-weight:bold;color:#5A51FF">95&euro;</div><div style="margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s">Scopri di più &rarr;</a></div></div></div>
 </div>
 
@@ -414,9 +438,21 @@
 <div class="br"><div class="bl">Enel</div><div class="bt"><div class="bf" data-w="0%" style="width:0%;background:linear-gradient(90deg,#5a51ff,#7b73ff)"><span class="am"></span></div></div></div>
 <div class="br"><div class="bl">Acea</div><div class="bt"><div class="bf" data-w="0%" style="width:0%;background:linear-gradient(90deg,#003da5,#0066cc)"><span class="am"></span></div></div></div>
 </div>
-<div class="disc">Stime calcolate su consumo medio ISTAT (2.600 kWh/anno luce &middot; 1.400 Smc/anno gas). Prezzi da Portale Offerte Arera, aggiornati periodicamente. I costi reali dipendono dal contratto specifico.</div>
+<div class="disc">Stime calcolate sul tuo consumo stimato. Prezzi da Portale Offerte Arera, aggiornati periodicamente. I costi reali dipendono dal contratto specifico.</div>
 </div></div>
 </div>
+
+<!-- Legal disclaimer — expandable box -->
+<details class="ckq-disc" style="margin-top:16px;background:#F8F9FF;border:1px solid #DDE2F7;border-radius:8px;overflow:hidden">
+<summary style="padding:12px 16px;cursor:pointer;font-size:13px;font-weight:600;color:#5A51FF;list-style:none;display:flex;align-items:center;gap:6px"><span>&#9432;</span> Come calcoliamo i prezzi?</summary>
+<div style="padding:4px 16px 16px;font-size:12px;color:#666;line-height:1.7">
+<div style="margin:0 0 8px"><strong>Formula:</strong> (prezzo unitario &times; consumo annuo stimato + quota fissa annua) / 12 mesi.</div>
+<div style="margin:0 0 8px"><strong>Per offerte variabili:</strong> il prezzo unitario include il valore corrente del PUN (luce) o PSV (gas) + lo spread del fornitore.</div>
+<div style="margin:0 0 8px"><strong>Cosa non include la stima:</strong> oneri di rete, imposte, accise e IVA &mdash; che rappresentano circa il 56% della bolletta. Il costo reale sar&agrave; pi&ugrave; alto della stima mostrata.</div>
+<div style="margin:0 0 8px"><strong>Fonti dati:</strong> Portale Offerte ARERA (prezzi offerte), ISTAT (consumi medi di riferimento), GME (PUN corrente), Snam/ARERA (PSV corrente).</div>
+<div style="font-style:italic;margin-top:10px;padding-top:8px;border-top:1px solid #DDE2F7">Le offerte mostrate sono esclusivamente di fornitori partner. La classifica si basa sul prezzo stimato per il tuo profilo di consumo.</div>
+</div>
+</details>
 
 </div>
 </div>
@@ -430,73 +466,42 @@
 <h2>Confronta i principali fornitori energia</h2>
 <p>Seleziona un fornitore per vedere recensioni, pro e contro, e le offerte disponibili.</p>
 
-<!-- ENEL -->
-<!-- reviewed 2026-03-26 — 5 commenti reali -->
-<details>
-<summary><div class="nm">Enel Energia</div><span class="chv">&#9660;</span></summary>
-<div class="acc-body">
-<div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#004b93,#0073cf)">E</div><div><h4>Enel Energia</h4><span class="su">Mercato libero</span></div></div>
-<div class="rv-rt"><span class="rn">3.2</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">3.840 recensioni</span></div>
-<div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
-<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Rete capillare con oltre 900 sportelli fisici</li><li>App e area clienti digitale funzionale</li><li>Tariffe concorrenziali per i nuovi clienti</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Call center aggressivo al momento della disdetta</li><li>Bollette poco chiare per i clienti di vecchia data</li></ul></div></div>
-<div class="rv-q">
-<div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"In 24 ore ho ricevuto 111 chiamate perché vogliono sapere perché cambio fornitore."
-<div class="au">&mdash; Valentina</div>
-</div>
-<details class="rv-more">
-<summary>Altra opinione &#9662;</summary>
-<div class="rv-cmt">
-<span class="rv-plt" style="background:#ff4500">r/</span>
-"Una garanzia, sai sempre come contattarli, rispondono subito e hanno anche tariffe molto concorrenziali."
-<div class="au">&mdash; Valeria</div>
-</div>
-</details>
-</div>
-</div>
-<div class="acc-offers">
-<div class="ofc"><div><h4>E-Light Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1452 &euro;/kWh &middot; <b>Gas:</b> 0,52 &euro;/Smc &middot; Quota: 60 &euro;/anno</div></div><div class="ofc-bot"><div><span class="ofc-val">106&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel-energia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
-</div>
-</div>
-</details>
 
-<!-- IREN -->
+<!-- A2A -->
 <!-- reviewed 2026-03-26 — 6 commenti reali -->
-<details>
-<summary><div class="nm">Iren</div><span class="chv">&#9660;</span></summary>
+<details data-partner="false">
+<summary><div class="nm">A2A Energia</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#0072bc,#00a3e0)">I</div><div><h4>Iren Luce Gas</h4><span class="su">Mercato libero</span></div></div>
-<div class="rv-rt"><span class="rn">3.6</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">2.100 recensioni</span></div>
+<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#e3001b,#b8000f)">A</div><div><h4>A2A Energia</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-rt"><span class="rn">3.5</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">2.180 recensioni</span></div>
 <div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
-<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Tariffe trasparenti senza costi nascosti</li><li>App intuitiva per la gestione dei consumi</li><li>Assistenza apprezzata nel Nord-Ovest</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Errori di lettura del contatore segnalati</li><li>Problemi di fatturazione in chiusura contratto</li></ul></div></div>
+<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>App MyA2A intuitiva per monitorare i consumi</li><li>Rete di punti vendita fisici diffusa</li><li>Offerte dual luce+gas competitive</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Contratti modificati senza consenso esplicito del cliente</li><li>Costi di subentro e voltura tra i più alti del mercato</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#ff4500">r/</span>
-"Ho ricevuto una bolletta di 300€ — verificando sul contatore ho visto che mi sono stati addebitati esattamente 90 m³ in più."
-<div class="au">&mdash; Antonietta</div>
+"Sono incompetenti: mi hanno cambiato un contratto in fascia tutelata con uno a mercato libero senza dirmelo."
+<div class="au">&mdash; Antonio</div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#000">&#120143;</span>
-"Apprezzo particolarmente l’approccio umano di IREN: ho potuto verificarlo nei casi di amici in seria difficoltà."
-<div class="au">&mdash; Utente verificato</div>
+"Prima bolletta del gas dopo il subentro: 156 euro, peraltro con il riscaldamento spento."
+<div class="au">&mdash; Fabrizio</div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Iren 10 per Tre</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1390 &euro;/kWh &middot; <b>Gas:</b> 0,51 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">88&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-luce-gas/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="ofc"><div><h4>Click Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1380 &euro;/kWh &middot; <b>Gas:</b> 0,50 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">99&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
 
 <!-- ACEA -->
 <!-- reviewed 2026-03-26 — 5 commenti reali -->
-<details>
+<details data-partner="false">
 <summary><div class="nm">Acea Energia</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
@@ -521,14 +526,109 @@
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Acea Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1420 &euro;/kWh &middot; <b>Gas:</b> 0,53 &euro;/Smc &middot; Quota: 72 &euro;/anno</div></div><div class="ofc-bot"><div><span class="ofc-val">110&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea-energia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="ofc"><div><h4>Acea Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1420 &euro;/kWh &middot; <b>Gas:</b> 0,53 &euro;/Smc &middot; Quota: 72 &euro;/anno</div></div><div class="ofc-bot"><div><span class="ofc-val">110&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+</div>
+</div>
+</details>
+
+<!-- EDISON -->
+<!-- reviewed 2026-03-26 — 5 commenti reali -->
+<details data-partner="false">
+<summary><div class="nm">Edison</div><span class="chv">&#9660;</span></summary>
+<div class="acc-body">
+<div class="rv">
+<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#e30613,#ff4444)">E</div><div><h4>Edison Energia</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-rt"><span class="rn">3.8</span><span class="rs">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rc">6.890 recensioni</span></div>
+<div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
+<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Fornitura stabile e affidabile nel tempo</li><li>Offerte bundle fibra+energia disponibili</li><li>Tariffe fisse con prezzi bloccati</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Assistenza lenta per pratiche amministrative</li><li>Volture e subentri complessi da gestire</li></ul></div></div>
+<div class="rv-q">
+<div class="rv-cmt">
+<span class="rv-plt" style="background:#ff4500">r/</span>
+"Assistenza inutile. Diventa un problema anche fare una semplice voltura."
+<div class="au">&mdash; Stefano</div>
+</div>
+<details class="rv-more">
+<summary>Altra opinione &#9662;</summary>
+<div class="rv-cmt">
+<span class="rv-plt" style="background:#000">&#120143;</span>
+"La fornitura EDISON è ottimale, ma un punto negativo lo si deve esprimere verso i collaboratori del servizio clienti."
+<div class="au">&mdash; Maria Grazia</div>
+</div>
+</details>
+</div>
+</div>
+<div class="acc-offers">
+<div class="ofc"><div><h4>Edison Dynamic</h4><div class="ofc-sub">Variabile PUN &middot; Dual</div><div class="ofc-det"><b>Luce:</b> PUN + 0,018 &euro;/kWh &middot; <b>Gas:</b> PSV + 0,07 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">75&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+</div>
+</div>
+</details>
+
+<!-- ENEL -->
+<!-- reviewed 2026-03-26 — 5 commenti reali -->
+<details data-partner="false">
+<summary><div class="nm">Enel Energia</div><span class="chv">&#9660;</span></summary>
+<div class="acc-body">
+<div class="rv">
+<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#004b93,#0073cf)">E</div><div><h4>Enel Energia</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-rt"><span class="rn">3.2</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">3.840 recensioni</span></div>
+<div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
+<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Rete capillare con oltre 900 sportelli fisici</li><li>App e area clienti digitale funzionale</li><li>Tariffe concorrenziali per i nuovi clienti</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Call center aggressivo al momento della disdetta</li><li>Bollette poco chiare per i clienti di vecchia data</li></ul></div></div>
+<div class="rv-q">
+<div class="rv-cmt">
+<span class="rv-plt" style="background:#000">&#120143;</span>
+"In 24 ore ho ricevuto 111 chiamate perché vogliono sapere perché cambio fornitore."
+<div class="au">&mdash; Valentina</div>
+</div>
+<details class="rv-more">
+<summary>Altra opinione &#9662;</summary>
+<div class="rv-cmt">
+<span class="rv-plt" style="background:#ff4500">r/</span>
+"Una garanzia, sai sempre come contattarli, rispondono subito e hanno anche tariffe molto concorrenziali."
+<div class="au">&mdash; Valeria</div>
+</div>
+</details>
+</div>
+</div>
+<div class="acc-offers">
+<div class="ofc"><div><h4>E-Light Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1452 &euro;/kWh &middot; <b>Gas:</b> 0,52 &euro;/Smc &middot; Quota: 60 &euro;/anno</div></div><div class="ofc-bot"><div><span class="ofc-val">106&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+</div>
+</div>
+</details>
+
+<!-- ENGIE -->
+<details data-partner="true">
+<summary><div class="nm">Engie</div><span class="chv">&#9660;</span></summary>
+<div class="acc-body">
+<div class="rv">
+<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#009de0,#00b4f0)">E</div><div><h4>Engie Italia</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-rt"><span class="rn">3.6</span><span class="rs">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rc">5.120 recensioni</span></div>
+<div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
+<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Offerte green con energia da fonti rinnovabili</li><li>Area clienti digitale moderna e intuitiva</li><li>Premi e sconti fedelt&agrave; per i clienti storici</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Tempi di risposta del servizio clienti migliorabili</li><li>Prezzi non sempre i pi&ugrave; competitivi sul mercato</li></ul></div></div>
+<div class="rv-q">
+<div class="rv-cmt">
+<span class="rv-plt" style="background:#000">&#120143;</span>
+"Sono passato a Engie per l'offerta verde. Area clienti fatta bene, bollette chiare."
+<div class="au">&mdash; Marco R.</div>
+</div>
+<details class="rv-more">
+<summary>Altra opinione &#9662;</summary>
+<div class="rv-cmt">
+<span class="rv-plt" style="background:#ff4500">r/</span>
+"Servizio clienti lento, ma alla fine hanno risolto il problema senza costi aggiuntivi."
+<div class="au">&mdash; Giulia</div>
+</div>
+</details>
+</div>
+</div>
+<div class="acc-offers">
+<div style="text-align:center;padding:16px;color:#999;font-size:13px">Offerte in caricamento...</div>
 </div>
 </div>
 </details>
 
 <!-- ENI PLENITUDE -->
 <!-- reviewed 2026-03-26 — 6 commenti reali -->
-<details>
+<details data-partner="false">
 <summary><div class="nm">Eni Plenitude</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
@@ -558,73 +658,104 @@
 </div>
 </details>
 
-<!-- A2A -->
+<!-- ILLUMIA -->
 <!-- reviewed 2026-03-26 — 6 commenti reali -->
-<details>
-<summary><div class="nm">A2A Energia</div><span class="chv">&#9660;</span></summary>
+<details data-partner="true">
+<summary><div class="nm">Illumia</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#e3001b,#b8000f)">A</div><div><h4>A2A Energia</h4><span class="su">Mercato libero</span></div></div>
-<div class="rv-rt"><span class="rn">3.5</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">2.180 recensioni</span></div>
+<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#f7941d,#ff6600)">I</div><div><h4>Illumia</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-rt"><span class="rn">4.0</span><span class="rs">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rc">1.650 recensioni</span></div>
 <div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
-<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>App MyA2A intuitiva per monitorare i consumi</li><li>Rete di punti vendita fisici diffusa</li><li>Offerte dual luce+gas competitive</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Contratti modificati senza consenso esplicito del cliente</li><li>Costi di subentro e voltura tra i più alti del mercato</li></ul></div></div>
+<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Prezzi competitivi rispetto ai grandi operatori</li><li>Gestione online semplice e app funzionale</li><li>Attivazione rapida del contratto</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Distacchi senza preavviso segnalati da alcuni clienti</li><li>Costi fissi elevati che incidono sulla bolletta</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#ff4500">r/</span>
-"Sono incompetenti: mi hanno cambiato un contratto in fascia tutelata con uno a mercato libero senza dirmelo."
-<div class="au">&mdash; Antonio</div>
+"Centralino scortese e maleducato. Senza alcun preavviso ci hanno tolto la fornitura."
+<div class="au">&mdash; Lorenzo G.</div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#000">&#120143;</span>
-"Prima bolletta del gas dopo il subentro: 156 euro, peraltro con il riscaldamento spento."
-<div class="au">&mdash; Fabrizio</div>
+"Spendo l’80% in più rispetto al contratto vecchio. Non ci torno."
+<div class="au">&mdash; Dario</div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Click Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1380 &euro;/kWh &middot; <b>Gas:</b> 0,50 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">99&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a-energia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="ofc"><div><h4>Wow Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1250 &euro;/kWh &middot; <b>Gas:</b> 0,48 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">90&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
 
-<!-- EDISON -->
-<!-- reviewed 2026-03-26 — 5 commenti reali -->
-<details>
-<summary><div class="nm">Edison</div><span class="chv">&#9660;</span></summary>
+<!-- IREN -->
+<!-- reviewed 2026-03-26 — 6 commenti reali -->
+<details data-partner="true">
+<summary><div class="nm">Iren</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#e30613,#ff4444)">E</div><div><h4>Edison Energia</h4><span class="su">Mercato libero</span></div></div>
-<div class="rv-rt"><span class="rn">3.8</span><span class="rs">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rc">6.890 recensioni</span></div>
+<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#0072bc,#00a3e0)">I</div><div><h4>Iren Luce Gas</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-rt"><span class="rn">3.6</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">2.100 recensioni</span></div>
 <div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
-<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Fornitura stabile e affidabile nel tempo</li><li>Offerte bundle fibra+energia disponibili</li><li>Tariffe fisse con prezzi bloccati</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Assistenza lenta per pratiche amministrative</li><li>Volture e subentri complessi da gestire</li></ul></div></div>
+<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Tariffe trasparenti senza costi nascosti</li><li>App intuitiva per la gestione dei consumi</li><li>Assistenza apprezzata nel Nord-Ovest</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Errori di lettura del contatore segnalati</li><li>Problemi di fatturazione in chiusura contratto</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#ff4500">r/</span>
-"Assistenza inutile. Diventa un problema anche fare una semplice voltura."
-<div class="au">&mdash; Stefano</div>
+"Ho ricevuto una bolletta di 300€ — verificando sul contatore ho visto che mi sono stati addebitati esattamente 90 m³ in più."
+<div class="au">&mdash; Antonietta</div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#000">&#120143;</span>
-"La fornitura EDISON è ottimale, ma un punto negativo lo si deve esprimere verso i collaboratori del servizio clienti."
-<div class="au">&mdash; Maria Grazia</div>
+"Apprezzo particolarmente l’approccio umano di IREN: ho potuto verificarlo nei casi di amici in seria difficoltà."
+<div class="au">&mdash; Utente verificato</div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Edison Dynamic</h4><div class="ofc-sub">Variabile PUN &middot; Dual</div><div class="ofc-det"><b>Luce:</b> PUN + 0,018 &euro;/kWh &middot; <b>Gas:</b> PSV + 0,07 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">75&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison-energia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="ofc"><div><h4>Iren 10 per Tre</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1390 &euro;/kWh &middot; <b>Gas:</b> 0,51 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">88&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+</div>
+</div>
+</details>
+
+<!-- MAGIS (ex AGSM) -->
+<details data-partner="true">
+<summary><div class="nm">Magis</div><span class="chv">&#9660;</span></summary>
+<div class="acc-body">
+<div class="rv">
+<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#e4002b,#ff3b5c)">M</div><div><h4>Magis Energia</h4><span class="su">Mercato libero &middot; ex AGSM</span></div></div>
+<div class="rv-rt"><span class="rn">3.4</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">1.280 recensioni</span></div>
+<div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span></div>
+<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Radicamento forte nel Nord-Est (ex multiutility pubblica)</li><li>Offerte trasparenti con pochi costi nascosti</li><li>Servizio clienti con sportelli fisici in Veneto</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Poco conosciuta fuori dal Triveneto</li><li>App e area digitale meno evolute dei grandi player</li></ul></div></div>
+<div class="rv-q">
+<div class="rv-cmt">
+<span class="rv-plt" style="background:#ff4500">r/</span>
+"Ex AGSM, ci sono da anni. Mai avuto problemi, bollette puntuali e chiare."
+<div class="au">&mdash; Stefano V.</div>
+</div>
+<details class="rv-more">
+<summary>Altra opinione &#9662;</summary>
+<div class="rv-cmt">
+<span class="rv-plt" style="background:#000">&#120143;</span>
+"Prezzi onesti ma l'app &egrave; rimasta indietro rispetto alla concorrenza."
+<div class="au">&mdash; Anna</div>
+</div>
+</details>
+</div>
+</div>
+<div class="acc-offers">
+<div style="text-align:center;padding:16px;color:#999;font-size:13px">Offerte in caricamento...</div>
 </div>
 </div>
 </details>
 
 <!-- SORGENIA -->
 <!-- reviewed 2026-03-26 — 6 commenti reali -->
-<details>
+<details data-partner="false">
 <summary><div class="nm">Sorgenia</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
@@ -650,38 +781,6 @@
 </div>
 <div class="acc-offers">
 <div class="ofc"><div><h4>Next Energy</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1290 &euro;/kWh &middot; <b>Gas:</b> 0,49 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">82&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
-</div>
-</div>
-</details>
-
-<!-- ILLUMIA -->
-<!-- reviewed 2026-03-26 — 6 commenti reali -->
-<details>
-<summary><div class="nm">Illumia</div><span class="chv">&#9660;</span></summary>
-<div class="acc-body">
-<div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#f7941d,#ff6600)">I</div><div><h4>Illumia</h4><span class="su">Mercato libero</span></div></div>
-<div class="rv-rt"><span class="rn">4.0</span><span class="rs">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rc">1.650 recensioni</span></div>
-<div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
-<div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Prezzi competitivi rispetto ai grandi operatori</li><li>Gestione online semplice e app funzionale</li><li>Attivazione rapida del contratto</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Distacchi senza preavviso segnalati da alcuni clienti</li><li>Costi fissi elevati che incidono sulla bolletta</li></ul></div></div>
-<div class="rv-q">
-<div class="rv-cmt">
-<span class="rv-plt" style="background:#ff4500">r/</span>
-"Centralino scortese e maleducato. Senza alcun preavviso ci hanno tolto la fornitura."
-<div class="au">&mdash; Lorenzo G.</div>
-</div>
-<details class="rv-more">
-<summary>Altra opinione &#9662;</summary>
-<div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"Spendo l’80% in più rispetto al contratto vecchio. Non ci torno."
-<div class="au">&mdash; Dario</div>
-</div>
-</details>
-</div>
-</div>
-<div class="acc-offers">
-<div class="ofc"><div><h4>Wow Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1250 &euro;/kWh &middot; <b>Gas:</b> 0,48 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">90&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -813,11 +912,133 @@
 // === SHEET DATA CONFIG ===
 // Sostituisci con l'URL del tuo Apps Script Web App dopo il deploy
 // Vedi: work/landing-risparmio/google-sheets-setup/sheet_structure.md
-var LANDING_DATA_URL = 'https://script.google.com/macros/s/AKfycbxU42o-_rig-TrznIRCUQqeB-4BEPuBcsZPm96iO3_o-PkEAow1_cAX1RmgNG33vGE/exec';
+var LANDING_DATA_URL = 'https://script.google.com/macros/s/AKfycbzhvWt9yMl65Pivn1cCK2IclJfoTKxATjLIznA6nyVsb9EXVxaf2acdgbO_0LGNZs0/exec';
 var _landingData = null;
 var _quizDone = false;
+var _partners = [];          // fornitori con partner=true (populated by normalizeOffers)
+var _partnerOffers = {};     // { "Edison": { luce: [off1, off2], gas: [off1, off2] } }
+var _userKwh = 2600;         // updated by runCalc() with quiz-calculated consumption
+var _userSmc = 1400;         // updated by runCalc() with quiz-calculated consumption
+var _quizOffersRendered = false; // prevent double-render
 
 setTimeout(function(){try{
+
+  // === 0. UTILITY FUNCTIONS (v1.0) ===
+
+  /**
+   * Normalize offerte_db array into lookup by fornitore + tipo.
+   * Also populate _partners from fornitori with partner=true.
+   */
+  function normalizeOffers(data){
+    _partnerOffers={};
+    _partners=[];
+    if(!data)return;
+    // Partners from fornitori tab
+    if(data.fornitori&&data.fornitori.length){
+      for(var i=0;i<data.fornitori.length;i++){
+        var f=data.fornitori[i];
+        if(f.partner||f.rec) _partners.push(f);
+      }
+    }
+    // Structured offers from Offerte_DB tab
+    var db=data.offerte_db;
+    if(!db||!db.length){
+      console.warn('[normalizeOffers] offerte_db vuoto o assente — fallback a formato legacy');
+      return;
+    }
+    for(var i=0;i<db.length;i++){
+      var o=db[i];
+      if(!o.fornitore)continue;
+      if(!_partnerOffers[o.fornitore])_partnerOffers[o.fornitore]={luce:[],gas:[]};
+      var t=(o.tipo||'luce').toLowerCase();
+      if(t==='luce')_partnerOffers[o.fornitore].luce.push(o);
+      else if(t==='gas')_partnerOffers[o.fornitore].gas.push(o);
+    }
+    // Sort each array by ordine for deterministic display
+    for(var k in _partnerOffers){
+      _partnerOffers[k].luce.sort(function(a,b){return(a.ordine||0)-(b.ordine||0);});
+      _partnerOffers[k].gas.sort(function(a,b){return(a.ordine||0)-(b.ordine||0);});
+    }
+  }
+
+  /**
+   * Unified estimate formula — single source of truth.
+   * offer: { prezzo_unitario, pricing_type, tipo, CCV_mensile }
+   * consumoAnnuo: kWh (luce) or Smc (gas)
+   * cfg: { PUN, PSV } from _landingData.config
+   * Returns: { annuale, mensile, pu_eff }
+   */
+  function calcEstimate(offer,consumoAnnuo,cfg){
+    var pu=offer.prezzo_unitario||0;
+    if(offer.pricing_type==='variabile'){
+      pu+=(offer.tipo==='gas')?(cfg.PSV||0):(cfg.PUN||0);
+    }
+    var ann=pu*consumoAnnuo+((offer.CCV_mensile||0)*12);
+    return {annuale:Math.round(ann),mensile:Math.round(ann/12),pu_eff:pu};
+  }
+
+  /**
+   * Find the best (cheapest) offer for a partner for a given tipo.
+   * Returns the offer object, or null.
+   */
+  function bestOffer(fornitore,tipo,cfg){
+    var offers=_partnerOffers[fornitore];
+    if(!offers)return null;
+    var arr=offers[tipo]||[];
+    if(!arr.length)return null;
+    var consumo=(tipo==='gas')?_userSmc:_userKwh;
+    var best=null,bestCost=Infinity;
+    for(var i=0;i<arr.length;i++){
+      var est=calcEstimate(arr[i],consumo,cfg);
+      if(est.mensile<bestCost){bestCost=est.mensile;best=arr[i];}
+    }
+    return best;
+  }
+
+  /**
+   * Render a compact offer card HTML for accordion.
+   * Uses .tk-ofc prefix to avoid WP theme conflicts.
+   */
+  function renderOfferCard(offer,consumoAnnuo,cfg){
+    var est=calcEstimate(offer,consumoAnnuo,cfg);
+    var tagClass=offer.pricing_type==='variabile'?'variabile':'fisso';
+    var tagLabel=offer.pricing_type==='variabile'?'Variabile':'Fisso';
+    var tipoLabel=offer.tipo==='gas'?'Gas':'Luce';
+    var puLabel;
+    if(offer.pricing_type==='variabile'){
+      var base=offer.tipo==='gas'?'PSV':'PUN';
+      puLabel=base+' + '+(offer.prezzo_unitario||0).toFixed(4)+' \u20AC/'+(offer.tipo==='gas'?'Smc':'kWh');
+    }else{
+      puLabel=(est.pu_eff||0).toFixed(4)+' \u20AC/'+(offer.tipo==='gas'?'Smc':'kWh');
+    }
+    return '<div class="tk-ofc" data-tipo="'+offer.tipo+'" data-pricing="'+offer.pricing_type+'">'
+      +'<div style="flex:1;min-width:0">'
+        +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'
+          +'<span class="tk-ofc-tag '+tagClass+'">'+tagLabel+'</span>'
+          +'<span class="tk-ofc-tag" style="background:#1f2340">'+tipoLabel+'</span>'
+          +'<span style="font-size:14px;font-weight:700;color:#1f2340">'+offer.offer_name+'</span>'
+        +'</div>'
+        +'<div class="tk-ofc-det"><b>Prezzo:</b> '+puLabel+' &middot; <b>Quota fissa:</b> '+(offer.CCV_mensile||0).toFixed(0)+' \u20AC/mese</div>'
+        +'<div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima basata sul tuo consumo</div>'
+      +'</div>'
+      +'<div class="tk-ofc-bot">'
+        +'<div><span class="tk-ofc-val">'+est.mensile+'\u20AC</span><span class="tk-ofc-per">/mese</span></div>'
+        +(offer.cta_url?'<a class="tk-ofc-cta" href="'+offer.cta_url+'" target="_blank" rel="noopener">Scopri &rarr;</a>':'')
+      +'</div>'
+    +'</div>';
+  }
+
+  /**
+   * Filter accordion offer cards by energy type (JS-based, not CSS).
+   * Needed because accordion is outside .ckq-wb — CSS sibling selectors won't reach it.
+   */
+  function applyTipoFilter(tipo){
+    var cards=document.querySelectorAll('.acc-offers .tk-ofc[data-tipo]');
+    for(var i=0;i<cards.length;i++){
+      var ct=cards[i].getAttribute('data-tipo');
+      cards[i].style.display=(tipo==='entrambi'||ct===tipo)?'':'none';
+    }
+  }
 
   // === 1. QUIZ CALCULATION ===
   function runCalc(){
@@ -844,14 +1065,31 @@ setTimeout(function(){try{
       var resBody=document.getElementById('ck-res-body');
       if(resBody)resBody.innerHTML=h;
 
-      var rd={1:0.83,2:0.86,3:0.89};
-      for(var s=0;s<3;s++){var pfx=['ck-off-l','ck-off-g','ck-off-b'][s];for(var i=1;i<=3;i++){var el=document.getElementById(pfx+i);if(el)el.textContent=Math.round(sp*rd[i])+'\u20AC'}}
+      // Store consumption for use by buildQuizOffers/updateBars/buildAccordion
+      _userKwh=kwh;
+      _userSmc=smc;
 
       _quizDone = true;
+      _quizOffersRendered = false; // allow re-render with user-specific estimates
       setTimeout(function(){
         var sr=document.querySelector('.ckq-sr');
         if(sr)sr.classList.add('ckq-loaded');
+        // Build quiz offers with user's consumption (not ISTAT averages)
+        if(_landingData){
+          buildQuizOffers(_landingData);
+          buildAccordion(_landingData); // re-build with user consumption
+        }else{
+          // Sheet not loaded yet — retry when it arrives
+          var retryCount=0;
+          var retry=setInterval(function(){
+            if(_landingData||retryCount++>15){
+              clearInterval(retry);
+              if(_landingData){buildQuizOffers(_landingData);buildAccordion(_landingData);}
+            }
+          },200);
+        }
         updateBars();
+        applyTipoFilter(tipo);
         highlightRegion();
       },1000);
     }catch(e){}},150);
@@ -863,7 +1101,7 @@ setTimeout(function(){try{
   var grRadio=document.getElementById('ck-gr');
   if(grRadio)grRadio.addEventListener('change',runCalc);
 
-  // === 2. BAR CHART ===
+  // === 2. BAR CHART (v1.0 — partners only + "Tu") ===
   function updateBars(){
     var fornSel=document.getElementById('ck-forn');
     var spesaEl=document.getElementById('ck-spesa');
@@ -873,50 +1111,44 @@ setTimeout(function(){try{
     var fornVal=fornSel.value;
     var annual=Math.round(spesaVal*12);
 
-    // Determina tipo energia selezionato dall'utente nel quiz
     var tipoEl=document.querySelector('input[name="ck-tipo"]:checked');
     var tipoSel=tipoEl?tipoEl.value:'luce';
-    var isGas=(tipoSel==='gas');
 
-    var fornitori;
+    var fornitori=[];
+    var hasNewFormat=Object.keys(_partnerOffers).length>0;
+    var cfg=(_landingData&&_landingData.config)?_landingData.config:{};
 
-    // === DATI REALI DAL SHEET (quando disponibili) ===
-    if(_landingData&&_landingData.fornitori&&_landingData.fornitori.length){
-      var cfg=_landingData.config||{};
-      var PUN=cfg.PUN||0;
-      var PSV=cfg.PSV||0;
-      var consumo=isGas?(cfg.consumo_gas||1400):(cfg.consumo_luce||2600);
+    if(hasNewFormat&&_partners.length){
+      // === v1.0: use offerte_db for partner costs ===
+      for(var i=0;i<_partners.length;i++){
+        var p=_partners[i];
+        var pName=p.nome;
+        var cost=0;
 
-      fornitori=[];
-      var sheetForn=_landingData.fornitori;
-      for(var i=0;i<sheetForn.length;i++){
-        var sf=sheetForn[i];
-        // Usa avg_f0 per il tipo rilevante
-        var avg_f0=isGas?sf.avg_f0_gas:sf.avg_f0_luce;
-        var avg_ccv=isGas?sf.avg_CCV_gas:sf.avg_CCV_luce;
-        if(avg_f0===null||avg_f0===undefined)continue;
+        if(tipoSel==='entrambi'){
+          var bL=bestOffer(pName,'luce',cfg);
+          var bG=bestOffer(pName,'gas',cfg);
+          if(bL) cost+=calcEstimate(bL,_userKwh,cfg).annuale;
+          if(bG) cost+=calcEstimate(bG,_userSmc,cfg).annuale;
+        }else{
+          var best=bestOffer(pName,tipoSel,cfg);
+          if(best){
+            var consumo=(tipoSel==='gas')?_userSmc:_userKwh;
+            cost=calcEstimate(best,consumo,cfg).annuale;
+          }
+        }
+        if(cost<1)continue;
 
-        // Per offerte variabili: legge flag esplicito dal Sheet (tipo_prezzo_luce/gas)
-        var isVar=isGas?(sf.var_gas===true):(sf.var_luce===true);
-        var f0_eff=avg_f0;
-        if(isVar){f0_eff=isGas?(PSV+avg_f0):(PUN+avg_f0);}
-        var ccv_eff=avg_ccv||0;
-
-        // Formula: avg_f0_effettivo * consumo_medio + avg_CCV
-        var estimated=Math.round(f0_eff*consumo+ccv_eff);
-        if(estimated<1)continue;
-
+        var slug=pName.toLowerCase().replace(/\s+/g,'-');
         fornitori.push({
-          name:sf.nome,
-          slug:sf.nome.toLowerCase().replace(/\s+/g,'-'),
-          grad:sf.gradient||'linear-gradient(90deg,#5a51ff,#7b73ff)',
-          rec:sf.rec||false,
-          cost:estimated,
+          name:pName,
+          slug:slug,
+          grad:p.gradient||'linear-gradient(90deg,#5a51ff,#7b73ff)',
+          cost:cost,
           isUser:false
         });
       }
-
-      // Sovrascivi costo fornitore utente con la sua spesa reale dichiarata
+      // Mark user's current provider
       for(var i=0;i<fornitori.length;i++){
         if(fornVal&&fornitori[i].slug===fornVal){
           fornitori[i].cost=annual;
@@ -924,43 +1156,67 @@ setTimeout(function(){try{
         }
       }
 
-    } else {
-      // === FALLBACK STATICO (Sheet non disponibile) ===
-      fornitori=[
-        {name:'Enel Energia',slug:'enel-energia',grad:'linear-gradient(90deg,#5a51ff,#7b73ff)',rec:false},
-        {name:'Iren',slug:'iren-luce-gas',grad:'linear-gradient(90deg,#0072bc,#00a3e0)',rec:false},
-        {name:'Acea',slug:'acea-energia',grad:'linear-gradient(90deg,#003da5,#0066cc)',rec:false},
-        {name:'Eni Plenitude',slug:'eni-plenitude',grad:'linear-gradient(90deg,#ff6b35,#ff8f65)',rec:false},
-        {name:'A2A',slug:'a2a-energia',grad:'linear-gradient(90deg,#e3001b,#ff4444)',rec:false},
-        {name:'Edison',slug:'edison-energia',grad:'linear-gradient(90deg,#e30613,#ff6b7a)',rec:true},
-        {name:'Sorgenia',slug:'sorgenia',grad:'linear-gradient(90deg,#00a651,#40d970)',rec:true},
-        {name:'Illumia',slug:'illumia',grad:'linear-gradient(90deg,#f7941d,#ffa940)',rec:true}
-      ];
-      // Costi annuali stimati da offerte reali — indipendenti dalla spesa dichiarata dall'utente
-      // {l: luce, g: gas, b: entrambi} — fonte: schede offerta accordion
-      var _fbCosts={
-        'enel-energia':   {l:648,g:624,b:1272},
-        'iren-luce-gas':  {l:624,g:600,b:1056},
-        'acea-energia':   {l:672,g:648,b:1320},
-        'eni-plenitude':  {l:720,g:684,b:1140},
-        'a2a-energia':    {l:612,g:576,b:1188},
-        'edison-energia': {l:600,g:612,b:900},
-        'sorgenia':       {l:576,g:576,b:984},
-        'illumia':        {l:552,g:528,b:1080}
-      };
-      var _tk=isGas?'g':(tipoSel==='entrambi'?'b':'l');
+    }else if(_landingData&&_landingData.fornitori&&_landingData.fornitori.length){
+      // === Legacy: use avg_f0 from Fornitori tab (v0.9 compat) ===
+      var isGas=(tipoSel==='gas');
+      var consumo=isGas?(_userSmc||1400):(_userKwh||2600);
+      var sheetForn=_landingData.fornitori;
+      for(var i=0;i<sheetForn.length;i++){
+        var sf=sheetForn[i];
+        if(!(sf.partner||sf.rec))continue; // partners only
+        var avg_f0=isGas?sf.avg_f0_gas:sf.avg_f0_luce;
+        var avg_ccv=isGas?sf.avg_CCV_gas:sf.avg_CCV_luce;
+        if(avg_f0===null||avg_f0===undefined)continue;
+        var isVar=isGas?(sf.var_gas===true):(sf.var_luce===true);
+        var f0_eff=isVar?(isGas?((cfg.PSV||0)+avg_f0):((cfg.PUN||0)+avg_f0)):avg_f0;
+        var estimated=Math.round(f0_eff*consumo+(avg_ccv||0));
+        if(estimated<1)continue;
+        fornitori.push({name:sf.nome,slug:sf.nome.toLowerCase().replace(/\s+/g,'-'),grad:sf.gradient||'linear-gradient(90deg,#5a51ff,#7b73ff)',cost:estimated,isUser:false});
+      }
       for(var i=0;i<fornitori.length;i++){
-        var f=fornitori[i];
-        if(fornVal&&f.slug===fornVal){f.cost=annual;f.isUser=true;}
-        else{var fc=_fbCosts[f.slug];f.cost=fc?fc[_tk]:Math.round(annual*0.95);}
+        if(fornVal&&fornitori[i].slug===fornVal){fornitori[i].cost=annual;fornitori[i].isUser=true;}
+      }
+
+    }else{
+      // === Fallback statico (Sheet non disponibile) ===
+      // Fallback annuali calcolati da prezzi reali (PUN 0.1144, PSV 0.3768, 2600 kWh, 1400 Smc)
+      var _fbPartnerCosts={
+        'iren':   {l:492,g:918,b:1410},
+        'engie':  {l:382,g:654,b:1036},
+        'magis':  {l:412,g:725,b:1137},
+        'illumia':{l:381,g:682,b:1063}
+      };
+      var _fbPartners=[
+        {name:'Iren',slug:'iren',grad:'linear-gradient(90deg,#0072bc,#00a3e0)'},
+        {name:'Engie',slug:'engie',grad:'linear-gradient(90deg,#009de0,#00b4f0)'},
+        {name:'Magis',slug:'magis',grad:'linear-gradient(90deg,#e4002b,#ff3b5c)'},
+        {name:'Illumia',slug:'illumia',grad:'linear-gradient(90deg,#f7941d,#ffa940)'}
+      ];
+      var _tk=(tipoSel==='gas')?'g':(tipoSel==='entrambi'?'b':'l');
+      for(var i=0;i<_fbPartners.length;i++){
+        var f=_fbPartners[i];
+        var fc=_fbPartnerCosts[f.slug];
+        fornitori.push({name:f.name,slug:f.slug,grad:f.grad,cost:fc?fc[_tk]:Math.round(annual*0.95),isUser:false});
+        if(fornVal&&f.slug===fornVal){fornitori[fornitori.length-1].cost=annual;fornitori[fornitori.length-1].isUser=true;}
       }
     }
-    fornitori.sort(function(a,b){return a.cost-b.cost});
+
+    // Always add "Tu" bar if not already a partner
+    var hasUser=fornitori.some(function(f){return f.isUser;});
+    if(!hasUser&&annual>0){
+      fornitori.push({name:'Tu',slug:'_user',grad:'linear-gradient(90deg,#1f2340,#3a3d6b)',cost:annual,isUser:true});
+    }
+
+    // Sort by cost ascending, tiebreaker: name
+    fornitori.sort(function(a,b){
+      if(a.cost!==b.cost)return a.cost-b.cost;
+      return a.name.localeCompare(b.name);
+    });
+    if(!fornitori.length)return;
     var maxCost=fornitori[fornitori.length-1].cost;
     var minCost=fornitori[0].cost;
     var avgCost=Math.round(fornitori.reduce(function(s,f){return s+f.cost},0)/fornitori.length);
 
-    // Build HTML with width:0 initially for animation
     var html='<div class="bars-hdr"><h3>Confronto Costo Annuale</h3><div class="avg">Media: &euro;'+avgCost+'/anno</div></div>';
     for(var i=0;i<fornitori.length;i++){
       var f=fornitori[i];
@@ -977,185 +1233,315 @@ setTimeout(function(){try{
     var barsEl=document.getElementById('tk-bars');
     if(!barsEl)return;
     barsEl.innerHTML=html;
-    // Animate bars after paint
     requestAnimationFrame(function(){requestAnimationFrame(function(){
       var bfs=barsEl.querySelectorAll('.bf[data-w]');
       for(var j=0;j<bfs.length;j++){bfs[j].style.width=bfs[j].getAttribute('data-w');}
     });});
   }
 
-  // Bars update only on quiz results (not on spesa/fornitore change)
+  // === ACCORDION OFFER INJECTION (v1.0 — template-based from offerte_db) ===
 
-  // === ACCORDION INJECTION FROM SHEET ===
-  function buildAccordion(data){
-    try{
-      if(!data||!data.offerte)return;
-      var allDetails=document.querySelectorAll('details');
-      for(var i=0;i<allDetails.length;i++){
-        var el=allDetails[i];
-        var nmEl=el.querySelector('.nm');
-        if(!nmEl)continue; // skip nested details (rv-more)
-        var nome=nmEl.textContent.trim();
-        if(data.offerte[nome]){
-          var offersEl=el.querySelector('.acc-offers');
-          if(!offersEl)continue;
-          // Sanitize: strip <style>/<script> tags from Sheet HTML before injection
-          var sanitized=data.offerte[nome].replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<script[\s\S]*?<\/script>/gi,'');
-          var tmp2=document.createElement('div');
-          tmp2.innerHTML=sanitized;
-          // Constrain all wide cards to container width
-          var wideCards=tmp2.querySelectorAll('[class*="desktop"],[class*="card"],[class*="pn-"],[style*="max-width"]');
-          for(var k=0;k<wideCards.length;k++){
-            wideCards[k].style.maxWidth='100%';
-            wideCards[k].style.width='100%';
-            wideCards[k].style.boxSizing='border-box';
-            wideCards[k].style.fontSize='inherit';
-          }
-          // Limit to max 1 VISIBLE offer per fornitore (desktop-card counted, mobile-card skipped) + add CTA if missing
-          var accUrl='https://www.papernest.it/luce-gas/fornitori-energia-elettrica/'+nome.toLowerCase().replace(/\s+/g,'-').replace('energia','').replace(/--+/g,'-').replace(/-$/,'')+'/offerte/';
-          var desktopCount=0,mobileCount=0;
-          for(var k=0;k<tmp2.children.length;k++){
-            var child=tmp2.children[k];
-            var cls=child.className||'';
-            var isMobile=cls.indexOf('mobile-card')!==-1||cls.indexOf('mobile_card')!==-1;
-            if(isMobile){
-              mobileCount++;
-              if(mobileCount>1){child.style.display='none';continue;}
-            } else {
-              desktopCount++;
-              if(desktopCount>1){child.style.display='none';continue;}
-            }
-            // Add CTA button if card has no papernest link
-            if(!child.querySelector||child.querySelector('a[href*="papernest"]'))continue;
-            var ctaDiv=document.createElement('div');
-            ctaDiv.style.cssText='text-align:right;padding:6px 10px 4px;';
-            ctaDiv.innerHTML='<a href="'+accUrl+'" target="_blank" rel="noopener" style="display:inline-block;background:#5A51FF;color:#fff;padding:7px 14px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none">Scopri offerta &rarr;</a>';
-            child.appendChild(ctaDiv);
-          }
-          offersEl.innerHTML=tmp2.innerHTML;
-        }
-      }
-    }catch(ex){console.warn('[buildAccordion] Errore',ex);}
-  }
-
-  // === QUIZ OFFERS FROM SHEET ===
-  // Mappa fornitori → URL pagina offerte papernest
+  // URL map for non-partner CTA links
   var _offerteUrl={
     'Enel Energia':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/',
-    'Iren':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/',
     'Acea Energia':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/',
     'Eni Plenitude':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/',
     'A2A Energia':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/',
     'Edison':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/',
-    'Sorgenia':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/',
-    'Illumia':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/'
+    'Sorgenia':'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/'
   };
 
+  /**
+   * Build a card for non-partner suppliers using Fornitori tab avg_f0 data.
+   * Returns HTML string for 1-2 cards (luce + gas if tipo=entrambi).
+   */
+  function renderNonPartnerCard(sf,tipo,cfg){
+    var html='';
+    var url=_offerteUrl[sf.nome]||'#';
+    // Luce card
+    if(tipo!=='gas'&&sf.avg_f0_luce!=null&&sf.avg_f0_luce>0){
+      var isVar=sf.var_luce===true;
+      var pu=isVar?((cfg.PUN||0)+sf.avg_f0_luce):sf.avg_f0_luce;
+      var ann=pu*_userKwh+(sf.avg_CCV_luce||0);
+      var men=Math.round(ann/12);
+      var puLabel=isVar?('PUN + '+sf.avg_f0_luce.toFixed(4)+' \u20AC/kWh'):(pu.toFixed(4)+' \u20AC/kWh');
+      html+='<div class="tk-ofc" data-tipo="luce" data-pricing="'+(isVar?'variabile':'fisso')+'">'
+        +'<div>'
+          +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">'
+            +'<span class="tk-ofc-tag '+(isVar?'variabile':'fisso')+'">'+(isVar?'Variabile':'Fisso')+'</span>'
+            +'<span style="font-size:13px;font-weight:700;color:#1f2340">Offerta Luce</span>'
+          +'</div>'
+          +'<div class="tk-ofc-det"><b>Prezzo:</b> '+puLabel+'</div>'
+        +'</div>'
+        +'<div class="tk-ofc-bot">'
+          +'<div><span class="tk-ofc-val">'+men+'\u20AC</span><span class="tk-ofc-per">/mese</span></div>'
+          +'<a class="tk-ofc-cta" href="'+url+'" target="_blank" rel="noopener">Scopri &rarr;</a>'
+        +'</div>'
+      +'</div>';
+    }
+    // Gas card
+    if(tipo!=='luce'&&sf.avg_f0_gas!=null&&sf.avg_f0_gas>0){
+      var isVarG=sf.var_gas===true;
+      var puG=isVarG?((cfg.PSV||0)+sf.avg_f0_gas):sf.avg_f0_gas;
+      var annG=puG*_userSmc+(sf.avg_CCV_gas||0);
+      var menG=Math.round(annG/12);
+      var puLabelG=isVarG?('PSV + '+sf.avg_f0_gas.toFixed(4)+' \u20AC/Smc'):(puG.toFixed(4)+' \u20AC/Smc');
+      html+='<div class="tk-ofc" data-tipo="gas" data-pricing="'+(isVarG?'variabile':'fisso')+'">'
+        +'<div>'
+          +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">'
+            +'<span class="tk-ofc-tag '+(isVarG?'variabile':'fisso')+'">'+(isVarG?'Variabile':'Fisso')+'</span>'
+            +'<span style="font-size:13px;font-weight:700;color:#1f2340">Offerta Gas</span>'
+          +'</div>'
+          +'<div class="tk-ofc-det"><b>Prezzo:</b> '+puLabelG+'</div>'
+        +'</div>'
+        +'<div class="tk-ofc-bot">'
+          +'<div><span class="tk-ofc-val">'+menG+'\u20AC</span><span class="tk-ofc-per">/mese</span></div>'
+          +'<a class="tk-ofc-cta" href="'+url+'" target="_blank" rel="noopener">Scopri &rarr;</a>'
+        +'</div>'
+      +'</div>';
+    }
+    return html;
+  }
+
+  function buildAccordion(data){
+    try{
+      if(!data)return;
+      var cfg=data.config||{};
+      var hasNewFormat=Object.keys(_partnerOffers).length>0;
+      var tipoEl=document.querySelector('input[name="ck-tipo"]:checked');
+      var tipoSel=tipoEl?tipoEl.value:'entrambi';
+
+      // Build fornitori lookup for non-partner cards
+      var fornLookup={};
+      if(data.fornitori){
+        for(var f=0;f<data.fornitori.length;f++){
+          fornLookup[data.fornitori[f].nome]=data.fornitori[f];
+        }
+      }
+
+      var allDetails=document.querySelectorAll('details[data-partner]');
+      for(var i=0;i<allDetails.length;i++){
+        var el=allDetails[i];
+        var nmEl=el.querySelector('.nm');
+        if(!nmEl)continue;
+        var nome=nmEl.textContent.trim();
+        var offersEl=el.querySelector('.acc-offers');
+        if(!offersEl)continue;
+        var isPartner=el.getAttribute('data-partner')==='true';
+
+        if(isPartner&&hasNewFormat&&_partnerOffers[nome]){
+          // Partner: generate cards from offerte_db
+          var offers=_partnerOffers[nome];
+          var html='';
+          for(var k=0;k<offers.luce.length;k++){
+            html+=renderOfferCard(offers.luce[k],_userKwh,cfg);
+          }
+          for(var k=0;k<offers.gas.length;k++){
+            html+=renderOfferCard(offers.gas[k],_userSmc,cfg);
+          }
+          if(html) offersEl.innerHTML=html;
+
+        }else if(!isPartner&&fornLookup[nome]){
+          // Non-partner: disclaimer badge + cards from Fornitori avg data
+          var sf=fornLookup[nome];
+          var npHtml='<div class="tk-np-badge">Questo fornitore non \u00E8 partner di papernest. Le offerte sono mostrate a solo scopo informativo.</div>';
+          npHtml+=renderNonPartnerCard(sf,tipoSel,cfg);
+          if(npHtml) offersEl.innerHTML=npHtml;
+
+        }else if(data.offerte&&data.offerte[nome]){
+          // Legacy fallback: inject raw HTML from Sheet
+          var sanitized=data.offerte[nome].replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<script[\s\S]*?<\/script>/gi,'');
+          var tmp2=document.createElement('div');
+          tmp2.innerHTML=sanitized;
+          var wideCards=tmp2.querySelectorAll('[class*="desktop"],[class*="card"],[class*="pn-"],[style*="max-width"]');
+          for(var k=0;k<wideCards.length;k++){
+            wideCards[k].style.maxWidth='100%';wideCards[k].style.width='100%';wideCards[k].style.boxSizing='border-box';
+          }
+          offersEl.innerHTML=tmp2.innerHTML;
+        }
+      }
+
+      // Apply tipo filter after building all cards
+      if(tipoEl) applyTipoFilter(tipoEl.value);
+
+    }catch(ex){console.warn('[buildAccordion] Errore',ex);}
+  }
+
+  // === QUIZ OFFERS FROM SHEET (v1.0 — template-based from offerte_db) ===
+
+  var _brandBg={'Iren':'#0072bc','Engie':'#009de0','Magis':'#e4002b','Illumia':'#f7941d','Enel Energia':'#004b93','Acea Energia':'#003da5','Eni Plenitude':'#ffd100','A2A Energia':'#e3001b','Edison':'#e30613','Sorgenia':'#00a651'};
+
+  /**
+   * Build quiz result offer cards from structured offerte_db data.
+   * Shows top 3 partners ranked by cheapest monthly estimate.
+   * Falls back to legacy buildQuizOffersLegacy if offerte_db is empty.
+   */
   function buildQuizOffers(data){
     try{
-      if(!data||!data.fornitori||!data.offerte)return;
-      var recForn=data.fornitori.filter(function(f){return f.rec&&data.offerte[f.nome];});
-      if(!recForn.length)return;
+      if(!data||!data.fornitori)return;
+      var cfg=data.config||{};
+
+      // Check if new format available
+      var hasNewFormat=Object.keys(_partnerOffers).length>0;
+      if(!hasNewFormat){
+        buildQuizOffersLegacy(data);return;
+      }
 
       var BTN='display:inline-block;background:#5A51FF;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s;white-space:nowrap';
-      var _brandBg={'Edison':'#e30613','Sorgenia':'#00a651','Illumia':'#f7941d','Enel Energia':'#004b93','Iren':'#0072bc','Acea Energia':'#003da5','Eni Plenitude':'#ffd100','A2A Energia':'#e3001b'};
 
+      // Build ranked cards for each tipo set
+      var sets={luce:'luce',gas:'gas',both:'entrambi'};
+      var targets={luce:'.ckq-off-luce',gas:'.ckq-off-gas',both:'.ckq-off-both'};
+
+      for(var setKey in sets){
+        var tipo=sets[setKey];
+        var ranked=[];
+
+        for(var pIdx=0;pIdx<_partners.length;pIdx++){
+          var p=_partners[pIdx];
+          var pName=p.nome;
+          if(!_partnerOffers[pName])continue;
+
+          if(tipo==='entrambi'){
+            // Combined: need both luce AND gas offers
+            var bL=bestOffer(pName,'luce',cfg);
+            var bG=bestOffer(pName,'gas',cfg);
+            if(!bL||!bG)continue; // skip partner without both types
+            var estL=calcEstimate(bL,_userKwh,cfg);
+            var estG=calcEstimate(bG,_userSmc,cfg);
+            var combined=estL.mensile+estG.mensile;
+            ranked.push({partner:p,offerL:bL,offerG:bG,estL:estL,estG:estG,monthly:combined});
+          }else{
+            var best=bestOffer(pName,tipo,cfg);
+            if(!best)continue;
+            var consumo=(tipo==='gas')?_userSmc:_userKwh;
+            var est=calcEstimate(best,consumo,cfg);
+            ranked.push({partner:p,offer:best,est:est,monthly:est.mensile});
+          }
+        }
+
+        // Sort by monthly estimate ascending, tiebreaker: partner name
+        ranked.sort(function(a,b){
+          if(a.monthly!==b.monthly)return a.monthly-b.monthly;
+          return a.partner.nome.localeCompare(b.partner.nome);
+        });
+
+        // Take top 3
+        var top=ranked.slice(0,3);
+        var cardsHtml='';
+        for(var t=0;t<top.length;t++){
+          var r=top[t];
+          var p=r.partner;
+          // Logo
+          var bg=_brandBg[p.nome]||'#5A51FF';
+          var logoHtml;
+          if(p.logo_url){
+            logoHtml='<img src="'+p.logo_url+'" style="height:26px;max-width:58px;object-fit:contain;display:block;margin-bottom:4px" alt="'+p.nome+'">';
+          }else{
+            var fc2=(p.nome==='Eni Plenitude')?'#1a1a2e':'#fff';
+            logoHtml='<div style="width:32px;height:32px;background:'+bg+';border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:'+fc2+'">'+p.nome.charAt(0)+'</div>';
+          }
+
+          if(tipo==='entrambi'){
+            // Combined card: show both luce and gas prices
+            var oL=r.offerL,oG=r.offerG;
+            var puL=oL.pricing_type==='variabile'?('PUN + '+(oL.prezzo_unitario||0).toFixed(4)):(r.estL.pu_eff||0).toFixed(4);
+            var puG=oG.pricing_type==='variabile'?('PSV + '+(oG.prezzo_unitario||0).toFixed(4)):(r.estG.pu_eff||0).toFixed(4);
+            cardsHtml+='<div style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:14px 16px;box-shadow:0 0 12px rgba(0,0,0,.08);margin:8px 0;gap:12px;line-height:1.3;width:100%;box-sizing:border-box">'
+              +'<div style="flex-shrink:0;padding-top:2px">'+logoHtml+'</div>'
+              +'<div style="flex:1;min-width:0;overflow:hidden">'
+                +'<div style="font-size:15px;font-weight:700;color:#1f2340;margin-bottom:4px">'+p.nome+'</div>'
+                +'<div style="font-size:12px;color:#333;margin-bottom:1px"><b>Luce</b>: '+puL+' \u20AC/kWh <span style="font-size:10px;color:#888">('+oL.offer_name+')</span></div>'
+                +'<div style="font-size:12px;color:#333"><b>Gas</b>: '+puG+' \u20AC/Smc <span style="font-size:10px;color:#888">('+oG.offer_name+')</span></div>'
+              +'</div>'
+              +'<div style="flex-shrink:0;text-align:right;min-width:78px">'
+                +'<div style="font-size:10px;color:#888;margin-bottom:1px">Stima mensile L+G</div>'
+                +'<div style="font-size:20px;font-weight:800;color:#5A51FF;margin-bottom:6px">'+r.monthly+'\u20AC</div>'
+                +'<a href="'+(oL.cta_url||oG.cta_url||'#')+'" target="_blank" rel="noopener" style="'+BTN+'">Scopri &rarr;</a>'
+              +'</div>'
+            +'</div>';
+          }else{
+            // Single tipo card
+            var o=r.offer,est=r.est;
+            var tagLabel=o.pricing_type==='variabile'?'Variabile':'Fisso';
+            var tagColor=o.pricing_type==='variabile'?'#00C5AF':'#5A51FF';
+            var puLabel;
+            if(o.pricing_type==='variabile'){
+              var base=o.tipo==='gas'?'PSV':'PUN';
+              puLabel=base+' + '+(o.prezzo_unitario||0).toFixed(4)+' \u20AC/'+(o.tipo==='gas'?'Smc':'kWh');
+            }else{
+              puLabel=(est.pu_eff||0).toFixed(4)+' \u20AC/'+(o.tipo==='gas'?'Smc':'kWh');
+            }
+            cardsHtml+='<div style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:14px 16px;box-shadow:0 0 12px rgba(0,0,0,.08);margin:8px 0;gap:12px;line-height:1.3;width:100%;box-sizing:border-box">'
+              +'<div style="flex-shrink:0;padding-top:2px">'+logoHtml+'</div>'
+              +'<div style="flex:1;min-width:0;overflow:hidden">'
+                +'<div style="font-size:15px;font-weight:700;color:#1f2340;margin-bottom:2px">'+o.offer_name+'</div>'
+                +'<div style="margin-bottom:3px"><span style="display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;color:#fff;background:'+tagColor+'">'+tagLabel+'</span> <span style="font-size:11px;color:#888">'+p.nome+'</span></div>'
+                +'<div style="font-size:12px;color:#333"><b>Prezzo</b>: '+puLabel+' &middot; <b>Quota fissa</b>: '+(o.CCV_mensile||0).toFixed(0)+' \u20AC/mese</div>'
+              +'</div>'
+              +'<div style="flex-shrink:0;text-align:right;min-width:78px">'
+                +'<div style="font-size:10px;color:#888;margin-bottom:1px">Stima mensile</div>'
+                +'<div style="font-size:20px;font-weight:800;color:#5A51FF;margin-bottom:6px">'+est.mensile+'\u20AC</div>'
+                +'<a href="'+(o.cta_url||'#')+'" target="_blank" rel="noopener" style="'+BTN+'">Scopri &rarr;</a>'
+              +'</div>'
+            +'</div>';
+          }
+        }
+
+        // Partner disclosure note
+        if(cardsHtml){
+          cardsHtml+='<div style="font-size:11px;color:#888;text-align:center;margin-top:8px;font-style:italic">Tutte le offerte mostrate sono di fornitori partner</div>';
+        }
+
+        var targetEl=document.querySelector(targets[setKey]);
+        if(targetEl&&cardsHtml)targetEl.innerHTML=cardsHtml;
+      }
+      _quizOffersRendered=true;
+    }catch(ex){console.warn('[buildQuizOffers] Errore',ex);}
+  }
+
+  /**
+   * Legacy buildQuizOffers — used when offerte_db is not available.
+   * Uses old Sheet HTML parsing (v0.9 behavior).
+   */
+  function buildQuizOffersLegacy(data){
+    try{
+      if(!data||!data.offerte)return;
+      var recForn=data.fornitori.filter(function(f){return(f.rec||f.partner)&&data.offerte[f.nome];});
+      if(!recForn.length)return;
+      var cfg=data.config||{};
+      var BTN='display:inline-block;background:#5A51FF;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s;white-space:nowrap';
       var cards=[];
       for(var i=0;i<recForn.length;i++){
         var sf=recForn[i];
-        var sanitized=data.offerte[sf.nome].replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<script[\s\S]*?<\/script>/gi,'');
-        var tmp=document.createElement('div');
-        tmp.innerHTML=sanitized;
-
-        var fc=tmp.querySelector('.desktop-card')
-          ||tmp.querySelector('.pn-altre-desktop')
-          ||tmp.querySelector('[class*="card"],[style*="border:2px solid"],[style*="border: 2px solid"]')
-          ||tmp.querySelector('div[style]');
-        if(!fc&&tmp.children.length>0)fc=tmp.children[0];
-        if(!fc)continue;
-
-        // ── Logo: real img o initial con brand color ──
-        var imgEl=fc.querySelector('img[src]');
-        var logoHtml='';
-        if(imgEl&&imgEl.getAttribute('src')&&imgEl.getAttribute('src').length>4){
-          logoHtml='<img src="'+imgEl.getAttribute('src')+'" style="height:26px;max-width:58px;object-fit:contain;display:block;margin-bottom:4px" alt="'+sf.nome+'">';
-        } else {
-          var bg=_brandBg[sf.nome]||'#5A51FF';
-          var fc2=(sf.nome==='Eni Plenitude')?'#1a1a2e':'#fff';
-          logoHtml='<div style="width:32px;height:32px;background:'+bg+';border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:'+fc2+'">'+sf.nome.charAt(0)+'</div>';
-        }
-
-        // ── Offer name: prima bold non simile a rating ──
-        var nameEl=null;
-        var boldEls=fc.querySelectorAll('strong,b,[style*="font-weight:bold"],[style*="font-weight: bold"],[style*="font-weight:700"],[style*="font-weight: 700"]');
-        for(var k=0;k<boldEls.length;k++){
-          var t=boldEls[k].textContent.trim();
-          if(t&&t.length>2&&!t.match(/^\d+[.,\/]/)&&!t.includes('/ 5')&&!t.includes('★')&&t!==sf.nome){
-            nameEl=boldEls[k];break;
-          }
-        }
-        var offerName=nameEl?nameEl.textContent.trim():sf.nome;
-
-        // ── Prezzi luce / gas / fisso mensile ──
-        var cfg=_landingData&&_landingData.config?_landingData.config:{};
-        var priceLuce='',priceGas='',priceFisso='',priceText='';
-        // Luce
-        var f0l=sf.avg_f0_luce||0;
-        if(f0l>0){
-          var effL=sf.var_luce?((cfg.PUN||0)+f0l):f0l;
-          priceLuce=sf.var_luce?('PUN + '+f0l.toFixed(4)+' \u20AC/kWh'):(effL.toFixed(4)+' \u20AC/kWh');
-        }
-        // Gas
-        var f0g=sf.avg_f0_gas||0;
-        if(f0g>0){
-          var effG=sf.var_gas?((cfg.PSV||0)+f0g):f0g;
-          priceGas=sf.var_gas?('PSV + '+f0g.toFixed(4)+' \u20AC/Smc'):(effG.toFixed(4)+' \u20AC/Smc');
-        }
-        // CCV mensile (media luce+gas se entrambi presenti)
-        var ccvL=sf.avg_CCV_luce||0;var ccvG=sf.avg_CCV_gas||0;
-        var ccvTot=0;var ccvN=0;
-        if(ccvL>0){ccvTot+=ccvL;ccvN++;}
-        if(ccvG>0){ccvTot+=ccvG;ccvN++;}
-        if(ccvN>0) priceFisso=Math.round(ccvTot/ccvN)+' \u20AC/mese';
-        // Stima mensile complessiva
         var annEst=0;
-        if(f0l>0){var eL=sf.var_luce?((cfg.PUN||0)+f0l):f0l;annEst+=Math.round(eL*(cfg.consumo_luce||2600)+ccvL);}
-        if(f0g>0){var eG=sf.var_gas?((cfg.PSV||0)+f0g):f0g;annEst+=Math.round(eG*(cfg.consumo_gas||1400)+ccvG);}
+        var f0l=sf.avg_f0_luce||0,f0g=sf.avg_f0_gas||0;
+        var ccvL=sf.avg_CCV_luce||0,ccvG=sf.avg_CCV_gas||0;
+        if(f0l>0){var eL=sf.var_luce?((cfg.PUN||0)+f0l):f0l;annEst+=eL*_userKwh+ccvL;}
+        if(f0g>0){var eG=sf.var_gas?((cfg.PSV||0)+f0g):f0g;annEst+=eG*_userSmc+ccvG;}
         var monthlyEst=Math.round(annEst/12);
-        if(monthlyEst>0)priceText=monthlyEst+'\u20AC';
-
-        // ── CTA URL ──
-        var url=_offerteUrl[sf.nome]||'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/';
-        var ctaEl=fc.querySelector('a[href*="papernest"]');
-        if(ctaEl&&ctaEl.href)url=ctaEl.href;
-
-        // ── Render standardized card: nome + prezzo a sinistra, stima + CTA a destra ──
-        var card='<div style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:14px 16px;box-shadow:0 0 12px rgba(0,0,0,.08);margin:8px 0;gap:12px;line-height:1.3;width:100%;box-sizing:border-box">'
+        var bg=_brandBg[sf.nome]||'#5A51FF';
+        var fc2=(sf.nome==='Eni Plenitude')?'#1a1a2e':'#fff';
+        var logoHtml='<div style="width:32px;height:32px;background:'+bg+';border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:'+fc2+'">'+sf.nome.charAt(0)+'</div>';
+        cards.push({nome:sf.nome,monthly:monthlyEst,html:
+          '<div style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:14px 16px;box-shadow:0 0 12px rgba(0,0,0,.08);margin:8px 0;gap:12px;line-height:1.3;width:100%;box-sizing:border-box">'
           +'<div style="flex-shrink:0;padding-top:2px">'+logoHtml+'</div>'
-          +'<div style="flex:1;min-width:0;overflow:hidden">'
-            +'<div style="font-size:15px;font-weight:700;color:#1f2340;margin-bottom:4px">'+offerName+'</div>'
-            +(priceLuce?'<div style="font-size:12px;color:#333;margin-bottom:1px"><b>Prezzo luce</b>: '+priceLuce+'</div>':'')
-            +(priceGas?'<div style="font-size:12px;color:#333;margin-bottom:1px"><b>Prezzo gas</b>: '+priceGas+'</div>':'')
-            +(priceFisso?'<div style="font-size:12px;color:#333"><b>Prezzo fisso mensile</b>: '+priceFisso+'</div>':'')
-          +'</div>'
-          +'<div style="flex-shrink:0;text-align:right;min-width:78px">'
-            +'<div style="font-size:10px;color:#888;margin-bottom:1px">Stima mensile</div>'
-            +(priceText?'<div style="font-size:20px;font-weight:800;color:#5A51FF;margin-bottom:6px">'+priceText+'</div>':'')
-            +'<a href="'+url+'" target="_blank" rel="noopener" style="'+BTN+'">Scopri &rarr;</a>'
-          +'</div>'
-          +'</div>';
-        cards.push(card);
+          +'<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700;color:#1f2340">'+sf.nome+'</div></div>'
+          +'<div style="flex-shrink:0;text-align:right"><div style="font-size:10px;color:#888">Stima mensile</div>'
+          +'<div style="font-size:20px;font-weight:800;color:#5A51FF">'+monthlyEst+'\u20AC</div></div></div>'
+        });
       }
-      if(!cards.length)return;
-
-      var html=cards.join('');
+      cards.sort(function(a,b){return a.monthly-b.monthly;});
+      var html=cards.slice(0,3).map(function(c){return c.html;}).join('');
+      html+='<div style="font-size:11px;color:#888;text-align:center;margin-top:8px;font-style:italic">Tutte le offerte mostrate sono di fornitori partner</div>';
       var luceEl=document.querySelector('.ckq-off-luce');
       var gasEl=document.querySelector('.ckq-off-gas');
       var bothEl=document.querySelector('.ckq-off-both');
       if(luceEl)luceEl.innerHTML=html;
       if(gasEl)gasEl.innerHTML=html;
       if(bothEl)bothEl.innerHTML=html;
-    }catch(ex){console.warn('[buildQuizOffers] Errore',ex);}
+      _quizOffersRendered=true;
+    }catch(ex){console.warn('[buildQuizOffersLegacy] Errore',ex);}
   }
 
   // === SHEET DATA FETCH ===
@@ -1164,11 +1550,21 @@ setTimeout(function(){try{
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
       .then(function(data){
         _landingData=data;
+        normalizeOffers(data); // MUST be before buildAccordion/buildQuizOffers
         buildAccordion(data);
-        buildQuizOffers(data);
-        if(_quizDone)updateBars(); // re-renderizza se quiz già completato
+        // Only build quiz offers from fetch if quiz hasn't rendered them yet
+        if(!_quizOffersRendered) buildQuizOffers(data);
+        if(_quizDone){updateBars();var _tc=document.querySelector('input[name="ck-tipo"]:checked');applyTipoFilter(_tc?_tc.value:'luce');}
       })
       .catch(function(err){console.warn('[LandingData] Fetch fallito, uso dati statici',err);});
+  }
+
+  // Listen to tipo radio changes to re-filter accordion in real-time
+  var tipoRadios=document.querySelectorAll('input[name="ck-tipo"]');
+  for(var tr=0;tr<tipoRadios.length;tr++){
+    tipoRadios[tr].addEventListener('change',function(){
+      applyTipoFilter(this.value);
+    });
   }
 
   // === 3. MAP HIGHLIGHT ===

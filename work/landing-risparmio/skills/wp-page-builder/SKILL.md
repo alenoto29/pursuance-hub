@@ -32,6 +32,10 @@ Genera e modifica il file HTML unico (codice_testo) per la landing page check-up
 ### Sheet data — buildAccordion
 - **`<style>` iniettati dal Sheet**: se il Sheet HTML contiene `<style>` tags, vengono iniettati nel DOM e sovrascrivono il CSS. Sempre `.replace(/<style[\s\S]*?<\/style>/gi,'')` prima di `innerHTML`. Stesso per `<script>`.
 - **Carte troppo larghe da Sheet**: `pn-altre-desktop` cards hanno `max-width:900px` → overflow. Dopo sanitize, trovare `[class*="desktop"],[class*="pn-"]` e forzare `max-width:100%;width:100%;box-sizing:border-box`.
+- **renderOfferCard() genera .tk-ofc cards**: tutte le classi CSS usano prefisso `.tk-` per evitare conflitti col tema WP. Mai usare classi generiche `.ofc`.
+- **normalizeOffers() deve essere chiamata nel fetch callback PRIMA di buildAccordion/buildQuizOffers**: senza normalizzazione, i dati offerte_db non hanno il formato atteso.
+- **offerte_db fallback**: se offerte_db è vuoto, il JS fa fallback al formato legacy offerte HTML. Testare sempre entrambi i path.
+- **applyTipoFilter() è JS-only**: il CSS radio gate non può filtrare l'accordion perché è fuori `.ckq-wb`. Il filtro tipo usa `addEventListener` su `ck-tipo` radio change.
 
 ### Sheet data — buildQuizOffers
 - **Formato Sheet imprevedibile**: non normalizzare la carta Sheet esistente — estrarre i dati chiave (nome, prezzo, badge, URL, logo) e renderizzare in un formato standardizzato garantito.
@@ -87,6 +91,11 @@ Checklist:
 - [ ] Le classi CSS sono prefissate (no classi generiche)?
 - [ ] Il JS è wrappato in `setTimeout(fn, 300) + try/catch`?
 - [ ] `codice_intro.html` è ancora vuoto?
+- [ ] normalizeOffers() chiamata nel fetch callback prima di buildAccordion
+- [ ] `_quizOffersRendered` flag previene double-render
+- [ ] applyTipoFilter() chiamata in runCalc() E su ck-tipo radio change
+- [ ] Tutte le nuove classi CSS usano prefisso .tk-ofc (non generico .ofc)
+- [ ] `data-partner="true/false"` presente su tutti gli accordion `<details>`
 
 ## Output
 - `codice_testo.html` modificato, pronto per copia-incolla nel campo Flavor
@@ -97,7 +106,7 @@ Checklist:
 - [ ] Zero handler inline
 - [ ] Accordion: layout affiancato (rv sinistra, acc-offers destra) a ≥580px
 - [ ] Quiz result cards: logo + nome offerta senza rating duplicato + prezzo + "Stima mensile" + bottone
-- [ ] Accordion cards: 2 `.ofc` per provider, affiancate alla review card
+- [ ] Accordion cards: 2 `.tk-ofc` per provider, affiancate alla review card
 - [ ] Bar chart: costi da `_fbCosts`, non da moltiplicatori `annual * X`
 - [ ] Canvas pie: centro mostra solo `€` + `/mese`
 - [ ] Tutti i `<style>` Sheet sanitizzati prima di `innerHTML` in buildAccordion
@@ -107,4 +116,4 @@ Checklist:
 
 ---
 
-v0.8 (2026-03-26) — Accordion: flex-wrap:nowrap + min-width:0 → fix wrapping a qualsiasi larghezza. Mobile breakpoint 580px (era 768px). buildQuizOffers: logo provider, filtro rating dal nome offerta, "Stima mensile" sempre visibile, advText filtrato. Documentati tutti i Gotchas accumulati da sessioni reali su WP.
+v1.0 (2026-03-27) — Offerte_DB: nuovo tab Sheet, renderOfferCard() template-based, normalizeOffers() + fallback legacy. applyTipoFilter() JS-only per ck-tipo. Legal disclaimer .ckq-disc. _quizOffersRendered anti-double-render. Tutte le card usano prefisso .tk-ofc. data-partner/data-tipo attributes.

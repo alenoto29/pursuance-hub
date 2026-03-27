@@ -3,6 +3,8 @@
 Pipeline production-ready per generare landing page schede offerta energia su papernest.it.
 Ogni pagina ha due file HTML output: `codice_intro.html` + `codice_testo.html`.
 
+**Design System obbligatorio**: prima di generare HTML, leggere `personal/skills/ppn-design-system/SKILL.md` e consultare `work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md` per colori, font, spacing, componenti.
+
 ---
 
 ## Pipeline obbligatoria

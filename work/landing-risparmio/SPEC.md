@@ -52,11 +52,11 @@ XML Arera (luce + gas)
       ↓
 tools/xml_extractor.py → output_luce.csv / output_gas.csv
       ↓
-Google Sheet (3 tab: Fornitori, Offerte, Config)
+Google Sheet (4 tab: Fornitori, Offerte_DB, Offerte [legacy], Config)
       ↓
 Apps Script Web App → JSON endpoint (google-sheets-setup/apps_script.gs)
       ↓
-codice_testo.html (fetch → updateBars() + buildAccordion())
+codice_testo.html (fetch → buildQuizOffers() + updateBars() + buildAccordion() + applyTipoFilter())
 ```
 
 **Tab "Config"**: PUN e PSV correnti (aggiornamento manuale mensile), consumo medio (2.600 kWh/anno luce, 1.400 Smc/anno gas).
@@ -64,6 +64,25 @@ codice_testo.html (fetch → updateBars() + buildAccordion())
 **Tab "Fornitori"**: una riga per fornitore con `avg_f0_luce`, `avg_CCV_luce`, `avg_f0_gas`, `avg_CCV_gas`, logo, gradient, flag rec/visible.
 
 **Tab "Offerte"**: una riga per fornitore con `accordion_html` = contenuto completo del `<div class="acc-body">` (fornito da Alessandro).
+
+### Tab "Offerte_DB" (v1.0)
+
+Nuova tab strutturata con 1 riga per offerta, 8 colonne:
+
+| Colonna | Tipo | Note |
+|---------|------|------|
+| fornitore | string | Nome fornitore (match con tab Fornitori) |
+| offer_name | string | Nome commerciale offerta |
+| tipo | "luce" / "gas" | |
+| pricing_type | "fisso" / "variabile" | |
+| prezzo_unitario | number | €/kWh (luce) o €/Smc (gas). Per variabile = spread su PUN/PSV |
+| CCV_mensile | number | Costo commercializzazione vendita €/mese |
+| cta_url | string | URL pagina offerta papernest |
+| ordine | number | Ordine visualizzazione (1 = primo) |
+
+**Regola**: ogni fornitore partner ha 4 righe — 2 luce (1 fisso + 1 variabile) + 2 gas (1 fisso + 1 variabile).
+
+**Backward compat**: la vecchia tab "Offerte" (con `accordion_html`) è mantenuta per compatibilità. Le nuove funzioni leggono da Offerte_DB.
 
 **Setup**: vedere `google-sheets-setup/sheet_structure.md`.
 
@@ -73,16 +92,18 @@ codice_testo.html (fetch → updateBars() + buildAccordion())
 
 ## Fornitori (ordine fisso, 8 totali)
 
-| # | Fornitore | Slug URL papernest |
-|---|-----------|-------------------|
-| 1 | Enel Energia | enel-energia |
-| 2 | Iren Luce Gas | iren-luce-gas |
-| 3 | Acea Energia | acea-energia |
-| 4 | Eni Plenitude | eni-plenitude |
-| 5 | A2A Energia | a2a-energia |
-| 6 | Edison Energia | edison-energia |
-| 7 | Sorgenia | sorgenia |
-| 8 | Illumia | illumia |
+| # | Fornitore | Slug URL papernest | Partner? |
+|---|-----------|-------------------|----------|
+| 1 | Enel Energia | enel-energia | NO |
+| 2 | Iren Luce Gas | iren-luce-gas | NO |
+| 3 | Acea Energia | acea-energia | NO |
+| 4 | Eni Plenitude | eni-plenitude | NO |
+| 5 | A2A Energia | a2a-energia | NO |
+| 6 | Edison Energia | edison-energia | YES |
+| 7 | Sorgenia | sorgenia | YES |
+| 8 | Illumia | illumia | YES |
+
+La colonna `rec` nel Sheet è ora aliasata come `partner`. La lista definitiva dei partner verrà confermata da Legal.
 
 URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
 
@@ -101,7 +122,7 @@ URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia
 
 **Profilo energetico**: consumo stimato kWh/Smc + spesa annua + confronto media italiana.
 
-**Offerte consigliate**: 3 card offerta per set (luce/gas/entrambi), toggleate via CSS radio gate in base alla scelta step 1. Ogni card mostra: logo + nome offerta + **Prezzo luce** (€/kWh, bold) + **Prezzo gas** (€/Smc, bold) + **Prezzo fisso mensile** (CCV media €/mese, bold) + stima mensile combinata (luce+gas) + CTA "Scopri →". Dati calcolati da Sheet (`avg_f0 × consumo + CCV`). I 3 fornitori raccomandati sono quelli con `rec:true`: Edison, Sorgenia, Illumia.
+**Offerte consigliate**: top 3 fornitori partner per set (luce/gas/entrambi), rankati per stima mensile più bassa via `calcEstimate()`. Toggleati via CSS radio gate in base alla scelta step 1. Ogni card mostra: logo + nome offerta + prezzo unitario (€/kWh o €/Smc, bold) + prezzo fisso mensile (CCV €/mese, bold) + stima mensile + CTA "Scopri →". Dati da tab Offerte_DB. I fornitori partner attuali: Edison, Sorgenia, Illumia.
 
 ### Sezione 2 (integrata nel quiz): Grafico barre — Confronto costo annuale
 
@@ -110,16 +131,26 @@ URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia
 **Label**: "📈 Confronto con il mercato" (piccolo titolo, non H2).
 
 **Dinamico via JS**:
-- **Stato iniziale**: 8 barre a larghezza 0, testo "Inserisci la spesa nel quiz per vedere il confronto"
+- **Stato iniziale**: barre a larghezza 0, testo "Inserisci la spesa nel quiz per vedere il confronto"
 - **Trigger**: le barre si caricano SOLO al click "Vedi i risultati" (via `runCalc()` → `updateBars()`). Nessun listener live su spesa/fornitore.
 - **Animazione**: innerHTML inserito con `width:0`, poi `requestAnimationFrame` doppio imposta `data-w` per triggerare la transizione CSS (`transition:width 1.8s` — lenta per effetto visivo)
-- **Dati reali (Sheet disponibile)**: formula `avg_f0_effettivo × consumo_medio + avg_CCV`
-  - `avg_f0_effettivo` = valore fisso dal Sheet, oppure `spread + PUN/PSV` per offerte variabili
-  - `consumo_medio` = 2.600 kWh/anno (luce) o 1.400 Smc/anno (gas) dalla tab Config
-  - Barra "Tu" = `ck-spesa × 12` (spesa reale dichiarata dall'utente)
+- **Fornitori mostrati (v1.0)**: solo fornitori partner (attualmente 3, previsti 5-6) + barra "Tu". Costi calcolati via `calcEstimate()` usando la miglior offerta di ciascun partner dalla tab Offerte_DB.
+- **Barra "Tu"**: sempre presente — `ck-spesa × 12` (spesa reale dichiarata dall'utente). Mostrata anche se il fornitore dell'utente non è un partner.
 - **Fallback (Sheet non disponibile)**: random ±6-16% sulla spesa utente (comportamento originale)
-- Fornitore attuale evidenziato con tag "Tu"
+- Fornitore attuale evidenziato con tag "Tu" (se presente tra i partner)
 - Fallback statico: se JS fallisce, barre restano a 0 (nessun dato fuorviante)
+
+### Legal Disclaimer (sotto risultati quiz)
+
+`<details>` espandibile con classe `.ckq-disc`, posizionato sotto i risultati del quiz (offerte + grafico barre).
+
+**Contenuto**:
+- Spiega la formula di stima usata (solo componente energia + CCV)
+- Elenca cosa è escluso: oneri di sistema, trasporto, imposte, IVA (~56% della bolletta reale)
+- Indica le fonti dati (Arera, siti fornitori)
+- Nota che la stima serve per confronto relativo, non come previsione di spesa assoluta
+
+**Classe CSS**: `.ckq-disc` — styling compatto, testo 13px, background `#F8F9FF`.
 
 ### Sezione 3: Callout — Perche i prezzi variano
 
@@ -129,33 +160,38 @@ Box informativo con border-left purple. Spiega che la differenza tra fornitori p
 
 **Trigger**: appaiono con i risultati quiz (`.ckq-sr`).
 
-**Fonte**: quando `_landingData` è disponibile, `buildQuizOffers()` costruisce card standardizzate per ogni fornitore con `rec: true` dal Sheet e le inietta nelle 3 div:
-- `.ckq-off-luce` (set luce)
-- `.ckq-off-gas` (set gas)
-- `.ckq-off-both` (set entrambi)
+**Fonte (v1.0)**: `buildQuizOffers()` legge dati strutturati da `offerte_db` (tab Offerte_DB dello Sheet). Non fa più parsing di HTML dalle card Sheet — genera le card da template JS usando i campi strutturati (fornitore, offer_name, tipo, pricing_type, prezzo_unitario, CCV_mensile, cta_url).
 
-**Contenuto card**: logo (da Sheet HTML o initial con brand color) + nome offerta (primo bold nella desktop-card) + **Prezzo luce**: X €/kWh + **Prezzo gas**: X €/Smc + **Prezzo fisso mensile**: CCV €/mese + stima mensile combinata + CTA "Scopri →".
+**Ranking**: top 3 fornitori partner ordinati per stima mensile più bassa calcolata con `calcEstimate()`. Ogni set tipo (luce/gas/entrambi) ha il proprio ranking indipendente:
+- `.ckq-off-luce` (set luce) — top 3 per offerte luce
+- `.ckq-off-gas` (set gas) — top 3 per offerte gas
+- `.ckq-off-both` (set entrambi) — top 3 per stima combinata luce+gas
 
-**Calcolo stima**: `(avg_f0_effettivo_luce × consumo_luce + CCV_luce + avg_f0_effettivo_gas × consumo_gas + CCV_gas) / 12`. Per offerte variabili (`var_luce`/`var_gas = true`), `avg_f0_effettivo = PUN/PSV + spread`.
+**Contenuto card**: logo (initial con brand color) + nome offerta + prezzo unitario (€/kWh o €/Smc) + prezzo fisso mensile (CCV €/mese) + stima mensile via `calcEstimate()` + CTA "Scopri →".
 
-**CTA su ogni card**: link alla pagina `/offerte/` del fornitore su papernest (mappa in `_offerteUrl` nel JS).
+**Disclosure**: "Tutte le offerte mostrate sono di fornitori partner" — testo visibile sotto le card offerta.
+
+**CTA su ogni card**: `cta_url` dalla tab Offerte_DB.
 
 **CSS toggle**: `display:flex` applicato SOLO con radio checked (no regola normalize separata — evita duplicazione 3x dei set).
 
 **Fallback**: se `_landingData` non è caricato, le card hardcoded rimangono visibili.
 
-**Fornitori rec:true** (Sheet tab Fornitori, colonna J): Edison, Sorgenia, Illumia.
+**Fornitori partner** (Sheet tab Fornitori, colonna `partner`): Edison, Sorgenia, Illumia.
 
-### Sezione 4: Accordion fornitori (8 fornitori)
+### Sezione 4: Accordion fornitori (partner, attualmente 3 — previsti 5-6)
 
-`<details>/<summary>` con **layout 50/50**:
+`<details>/<summary>` con **layout 50/50**. Ogni `<details>` ha attributo `data-partner` che controlla la visibilità.
+
 - **Summary** (header accordion): solo nome fornitore (17px bold) + chevron. Nessuna icona `.alo` nella summary. Rating stelle rimosso.
 - **Card recensione** `.rv` (50% larghezza): icona `.alo` + piattaforme (**X**, **Reddit**, **YouTube** — NO Trustpilot), pro/con, commento con username realistico. Rating e conteggio recensioni nascosti (`.rv-rt{display:none}`)
-- **Card offerte** `.acc-offers` (50% larghezza): max 2 card compatte `.ofc` stacked verticalmente (una luce + una gas, oppure una fisso + una variabile). Ogni `.ofc` ha: titolo, sottotitolo, dettagli prezzo, prezzo stimato, CTA "Scopri →". `buildAccordion` auto-appende CTA su card Sheet senza link papernest
+- **Card offerte** `.acc-offers` (50% larghezza): 2 card compatte `.tk-ofc` stacked verticalmente — 1 fisso + 1 variabile per il tipo energia selezionato. Ogni `.tk-ofc` ha: titolo, sottotitolo, dettagli prezzo, stima mensile via `calcEstimate()`, CTA "Scopri →".
 
 **Commenti espandibili**: 1 commento visibile (es. da X), poi una freccia che espande un secondo commento (da Reddit o YouTube) tramite `<details>/<summary>` nativo CSS.
 
-**Iniezione da Sheet**: il JS chiama `buildAccordion(data)` dopo il fetch. Il contenuto del `<div class="acc-body">` viene sostituito con `data.offerte[nome_fornitore]` (HTML fornito da Alessandro nel tab "Offerte"). Max 2 card per fornitore. Se una card non ha link papernest, il JS auto-appende CTA. Se il fornitore non è nel Sheet, il contenuto statico hardcoded rimane invariato.
+**Generazione da Offerte_DB (v1.0)**: `buildAccordion(data)` genera le card offerta da template JS usando i dati strutturati di `offerte_db` via `renderOfferCard()`. Non inietta più HTML dal tab "Offerte" — le card `.tk-ofc` sono costruite da template con i campi (offer_name, pricing_type, prezzo_unitario, CCV_mensile, cta_url). 2 card per fornitore per tipo energia selezionato.
+
+**Filtro tipo energia via JS**: `applyTipoFilter(tipo)` filtra le card accordion in base al tipo energia scelto nello step 1 del quiz. Questo filtro opera via JS (non CSS) perché l'accordion è fuori dal container `.ckq-wb` e quindi non raggiungibile dal selettore sibling `~` dei radio gate.
 
 **Nesting HTML critico**: `.rv` DEVE essere chiuso con `</div>` PRIMA di `.acc-offers`. I due div sono **siblings** dentro `.acc-body`, non nested. Errore ricorrente (10+ tentativi falliti): `.acc-offers` annidato dentro `.rv` → layout rotto.
 
@@ -206,6 +242,20 @@ Configurazione: `cx=200, cy=108, rx=155, ry=62, depth=44, gap=3` (ellisse prospe
 
 `<ppn-cta-block-double>` (show-call-opened + show-call-closed). Invariato.
 
+## Formula Stima Unificata
+
+Funzione `calcEstimate(offer, consumoAnnuo, cfg)` — unica formula per tutte le stime della pagina.
+
+**Fisso**: `prezzo_unitario × consumoAnnuo + CCV_mensile × 12`
+
+**Variabile**: `(PUN_o_PSV + prezzo_unitario) × consumoAnnuo + CCV_mensile × 12`
+- `PUN_o_PSV` = `cfg.PUN_corrente` (luce) o `cfg.PSV_corrente` (gas) dalla tab Config
+- `prezzo_unitario` per variabile = spread sul PUN/PSV
+
+**Stima mensile**: `annuale / 12`
+
+**Usata in**: offerte quiz (ranking top 3), grafico barre (costo per partner), accordion (stima su ogni card `.tk-ofc`).
+
 ## Flusso Dati Quiz → Sezioni
 
 Tutto in un unico DOM — il JS legge direttamente con `getElementById`.
@@ -213,11 +263,12 @@ Tutto in un unico DOM — il JS legge direttamente con `getElementById`.
 | Dato quiz | ID/name | Usato in | Come |
 |-----------|---------|----------|------|
 | Tipo (luce/gas/entrambi) | name: `ck-tipo` | Offerte post-quiz | CSS radio gate toggle dei 3 set |
-| Spesa mensile | id: `ck-spesa` | Offerte + Grafico barre | JS: prezzo offerte (-11/17%), valore barra utente (×12) |
+| Tipo (luce/gas/entrambi) | name: `ck-tipo` | Accordion cards | JS: `applyTipoFilter(tipo)` filtra card per tipo energia |
+| Spesa mensile | id: `ck-spesa` | Offerte + Grafico barre | JS: `calcEstimate()` per ranking, valore barra utente (×12) |
 | Fornitore attuale | id: `ck-forn` | Grafico barre | JS: evidenzia barra con tag "Tu" |
 | Regione | id: `ck-reg` | Mappa Italia | JS: mappa regione → macro-area → highlight SVG |
 
-**Timing JS**: quiz completion → calcolo risultati (150ms) → delay 1s → reveal risultati + `updateBars()` + `highlightRegion()`.
+**Timing JS**: quiz completion → calcolo risultati (150ms) → delay 1s → reveal risultati + `buildQuizOffers()` + `updateBars()` + `buildAccordion()` + `applyTipoFilter()` + `highlightRegion()`.
 
 **Trigger reveal**: doppio meccanismo anti-failure:
 1. `click` su `#ck-calc-btn` (label) → `runCalc()`
@@ -284,8 +335,10 @@ work/landing-risparmio/
     output_gas.csv            ← output generato (gitignore)
   google-sheets-setup/
     apps_script.gs            ← codice Apps Script Web App (deploy su Google)
-    sheet_structure.md        ← guida setup Sheet con struttura colonne
+    sheet_structure.md        ← guida setup Sheet con struttura colonne (include Offerte_DB)
   skills/
     wp-page-builder/SKILL.md  ← skill per generare/modificare il file
     italian-proofreader/SKILL.md ← gate linguistico pre-publish
 ```
+
+**Google Sheet tabs**: Fornitori, Offerte (legacy), Offerte_DB (v1.0 — dati strutturati per offerte), Config.

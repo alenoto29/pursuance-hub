@@ -1,6 +1,6 @@
 ---
 name: landing-validator
-description: "Audita codice_testo.html per la landing check-up bollette. Trova punti critici che possono rompere il funzionamento su WordPress: binding JS/CSS, integrità Sheet, compatibilità WP, coerenza prezzi. Attivare prima di ogni publish o dopo modifiche sostanziali."
+description: "Audita codice_testo.html per la landing check-up bollette. 9 check: WP compat, JS binding, Sheet integration, CSS radio gate, prezzi, canvas pie, CTA links, Sheet data quality, partner consistency. Attivare prima di ogni publish o dopo modifiche sostanziali."
 ---
 
 # Landing Validator — Check-up Bollette
@@ -31,7 +31,7 @@ Skill di controllo e debug per la landing page. Trova problemi **prima** che div
 1. Leggi `codice_testo.html` per intero prima di fare il report (in chunk da 150 righe)
 2. Per ogni categoria di problemi, assegna severità: 🔴 Critico / 🟡 Medio / 🟢 Basso
 3. Proponi il fix esatto (non generico) per ogni problema critico
-4. Verifica le 8 categorie di check nell'ordine indicato nel Workflow
+4. Verifica le 9 categorie di check nell'ordine indicato nel Workflow
 5. Se trovi un problema critico, segnalalo subito senza aspettare il report finale
 6. Non modificare il file — solo analizzare e riportare
 7. Per verificare l'integrità Sheet, leggi il JSON dall'endpoint se disponibile
@@ -45,7 +45,7 @@ Comportamento atteso: controlla che `id="tk-bars"` sia unico, che il wrapper `.t
 
 ### Test 2 — Pre-publish
 Input: "Sto per pubblicare su WP, esegui il validator"
-Comportamento atteso: report completo su tutti e 8 i check, con lista prioritizzata di fix da fare prima del publish.
+Comportamento atteso: report completo su tutti e 9 i check, con lista prioritizzata di fix da fare prima del publish.
 
 ### Test 3 — Debug Sheet
 Input: "Le offerte nell'accordion non si aggiornano dal Sheet"
@@ -79,6 +79,8 @@ Comportamento atteso: verifica LANDING_DATA_URL, verifica nomi `.nm` vs chiavi S
 - [ ] `buildQuizOffers()` inietta in `.ckq-off-luce`, `.ckq-off-gas`, `.ckq-off-both`
 - [ ] Nomi nei `<div class="nm">` corrispondono ESATTAMENTE alle chiavi Sheet: "Enel Energia", "Iren", "Acea Energia", "Eni Plenitude", "A2A Energia", "Edison", "Sorgenia", "Illumia"
 - [ ] Il fetch ha `.catch` con fallback (non crasha la pagina se Sheet è down)
+- [ ] `offerte_db` array presente nella risposta JSON (se tab Offerte_DB esiste)
+- [ ] `normalizeOffers()` chiamata prima di `buildAccordion()` nel fetch callback
 
 ### Check 4 — CSS Radio Gate
 - [ ] `#tk-bars` appare UNA SOLA VOLTA nel DOM
@@ -89,9 +91,10 @@ Comportamento atteso: verifica LANDING_DATA_URL, verifica nomi `.nm` vs chiavi S
 
 ### Check 5 — Prezzi e Stima
 - [ ] Nessuna stima hardcoded nella landing principale (escluso fallback quiz)
-- [ ] `updateBars()` usa formula `avg_f0 × consumo + CCV` quando `_landingData` disponibile
+- [ ] `updateBars()` usa formula `calcEstimate()`: prezzo_unitario x consumo + CCV_mensile x 12 quando `_landingData` disponibile
 - [ ] Fallback random attivo solo se `_landingData === null`
 - [ ] Formula per variabili usa `sf.var_luce`/`sf.var_gas` flag (non euristica `< 0.05`)
+- [ ] Tutte le stime usano `_userKwh`/`_userSmc` (non default ISTAT dopo completamento quiz)
 
 ### Check 6 — Canvas Pie Chart
 - [ ] `<canvas id="tk-pie3d">` esiste nell'HTML
@@ -112,6 +115,11 @@ Comportamento atteso: verifica LANDING_DATA_URL, verifica nomi `.nm` vs chiavi S
 - [ ] Almeno 3 fornitori hanno `rec: true`
 - [ ] Tab "Offerte" ha almeno qualche `accordion_html` non vuoto
 
+### Check 9 — Partner Consistency
+- [ ] `data-partner` attributes su `<details>` corrispondono al flag partner nel tab Fornitori
+- [ ] I partner in Offerte_DB hanno righe corrispondenti in Fornitori
+- [ ] `applyTipoFilter()` chiamata dopo `buildAccordion()`
+
 ## Output
 
 Report strutturato con:
@@ -123,7 +131,7 @@ Report strutturato con:
 
 ## QA Gates
 
-- [ ] Tutti e 8 i check completati
+- [ ] Tutti e 9 i check completati
 - [ ] Ogni problema critico ha fix specifico proposto
 - [ ] Nessun problema di categoria WP compatibility rimasto aperto
 - [ ] Sheet integration verificata
@@ -131,4 +139,4 @@ Report strutturato con:
 
 ---
 
-v1.0 — Landing check-up bollette. Covers WP compat, JS binding, Sheet integration, CSS radio gate, prezzi, canvas pie, CTA links, Sheet data quality.
+v1.1 — Landing check-up bollette. Covers WP compat, JS binding, Sheet integration, CSS radio gate, prezzi, canvas pie, CTA links, Sheet data quality, partner consistency.

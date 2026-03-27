@@ -49,35 +49,20 @@ Pattern consigliati per sotto-file:
 
 Ogni skill DEVE avere una sezione `## Gotchas` tra Intent e Runtime Rules. Contiene i fallimenti ricorrenti e i comportamenti inattesi che l'agente deve evitare. Questa è la sezione a più alto segnale di tutta la skill — va costruita e aggiornata con evidenze da usi reali.
 
-### Tassonomia skill
+### Dove vivono le skill
 
-Le skill del repo rientrano in queste categorie:
-- **Code Scaffolding**: `skill-builder`, `frontend-scheda-offerta`
-- **Data Fetching & Analysis**: `seo-audit` (orchestratore), `data-analyzer`, `scraper`
-- **Business Process**: `off-page-skill`, `prompt-optimizer`, `orchestrator`, `input-composer`, `company-sourcer`, `lead-extractor` (lead-gen), `wp-page-builder`, `italian-proofreader` (landing-risparmio)
-- **Code Quality & Review**: `seo-scheda-offerta` (con Reflection Gate), `ppn-fe-validator`, `ppn-ux-reviewer`, `wp-page-modifier` (audit)
-- **Runbook**: `problem-solver`
-
-Categorie ancora da coprire:
-- **Product Verification**: skill che verifica output HTML (validità, componenti WP, SEO on-page)
-- **Library & API Reference**: skill per Ahrefs API, GSC API, Apify patterns
-
-Dove vivono le skill:
 - Skill di progetto → nella cartella del progetto (es. `work/scheda-offerta/skills/`)
 - Skill riutilizzabili → in `personal/skills/`
 - Skill condivise livello work → in `work/skills/` (es. `seo-audit/` con 5 sub-skill)
 - Per creare/migliorare una skill → `personal/skills/skill-builder/SKILL.md`
 
-### Skill riutilizzabili (`personal/skills/`)
-- `prompt-optimizer/` — preprocessa prompt ambigui prima di qualsiasi altra skill
-- `skill-builder/` — crea o migliora skill seguendo l'anatomia standard
-- `problem-solver/` — runbook per debug e problem solving strutturato
-
 ### Routing delle skill
-1. Prompt lungo/ambiguo → **prompt-optimizer** prima di tutto
-2. "Crea una skill" / "nuova skill per X" → **skill-builder**
-3. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
-4. Progetti con CLAUDE.md proprio → **leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root.
+1. Prompt lungo/ambiguo → **prompt-optimizer** (`personal/skills/prompt-optimizer/SKILL.md`) prima di tutto
+2. "Crea una skill" / "nuova skill per X" → **skill-builder** (`personal/skills/skill-builder/SKILL.md`)
+3. Problema da scomporre / debugging strutturato → **problem-solver** (`personal/skills/problem-solver/SKILL.md`)
+4. **Qualsiasi output HTML/CSS per papernest.it** → **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — gate obbligatorio, leggere il Design System CAT prima di scrivere codice
+5. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
+6. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
    - `work/sentiment_insta/CLAUDE.md`
    - `work/spec_offerte_ready/CLAUDE.md`
    - `work/off-page/CLAUDE.md`
@@ -85,22 +70,20 @@ Dove vivono le skill:
    - `work/lead-gen/CLAUDE.md`
    - `work/landing-risparmio/CLAUDE.md`
 
-## Prompt Optimizer (globale)
+## Setup & comandi
 
-OGNI prompt complesso di Alessandro passa prima per `personal/skills/prompt-optimizer/SKILL.md`.
-L'optimizer analizza, fa domande se servono, poi produce il prompt ottimizzato. Se il prompt è già chiaro, lo passa subito.
-
-## Progetti attivi
-
-### work/scheda-offerta/ — Pipeline SEO pagine offerta
-**Stack**: Python 3.14+, dipendenze: `xlsxwriter`, `lxml`, `httpx`, `beautifulsoup4`, `requests`
-
-Pipeline sequenziale di 10 tool Python (00-09). Esecuzione obbligatoria in ordine, non saltare step.
+### Python (per tool deterministici)
 ```bash
-# Verifica dipendenze
-python3 -c "import xlsxwriter, lxml, httpx; print('OK')"
+# Python 3.14+ richiesto. Verifica dipendenze globali:
+python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"
 
-# Esecuzione (da work/scheda-offerta/)
+# Dipendenze per sentiment_insta:
+pip3 install -r work/sentiment_insta/requirements.txt
+```
+
+### Pipeline scheda-offerta (esecuzione sequenziale obbligatoria)
+```bash
+# Da work/scheda-offerta/ — NON saltare step
 python3 tools/00b_prepare_inputs.py        # normalizza input raw (opzionale)
 python3 tools/01_arera_extractor.py        # → .tmp/
 python3 tools/02_competitor_scraper.py     # → .tmp/ (403 fallback: HTML manuale)
@@ -112,40 +95,43 @@ python3 tools/07_content_brief_generator.py # → output/
 python3 tools/08_operational_report.py     # → output/
 python3 tools/09_reflection_gate.py        # gate finale: score >= 90/100
 ```
-Input richiesti in `input/`: `gsc_export.csv`, `ahrefs_keywords.csv`, `ahrefs_content_gap.csv`. Tool `00_demo_data_generator.py` genera dati demo per test.
+Input richiesti in `input/`: `gsc_export.csv`, `ahrefs_keywords.csv`, `ahrefs_content_gap.csv`. `00_demo_data_generator.py` genera dati demo per test.
 
-### work/sentiment_insta/ — Sentiment analysis Instagram
-Pipeline 5 fasi per analisi sentiment su influencer immobiliari italiani. Usa Claude API per sentiment (italiano). Ha SPEC.md e CLAUDE.md propri con 4 skill dedicate (scraper, preprocessor, sentiment, reporter).
+## Progetti attivi
 
-### work/high-energy-funnel/ — Plugin WordPress comparatore energia
-PHP 8+, Vanilla JS. Funnel 3 step + chatbot OpenAI con fallback keyword. Ha SPEC.md proprio.
+Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. Leggere quelli prima di operare.
 
-### work/spec_offerte_ready/ — Skill production per generazione offerte
-2 skill L4 (`skill_offerta.md`, `skill_pre_analisi.md`) che implementano 6 Agentic Design Pattern. Ha CLAUDE.md proprio.
+| Progetto | Path | Cosa fa | Ha CLAUDE.md? |
+|---|---|---|---|
+| scheda-offerta | `work/scheda-offerta/` | Pipeline SEO 10-step per pagine offerta energia (Python). Skills: `frontend-scheda-offerta`, `seo-scheda-offerta` | No |
+| spec_offerte_ready | `work/spec_offerte_ready/` | Skill L4 per generazione offerte con Agentic Design Patterns | **Sì** |
+| sentiment_insta | `work/sentiment_insta/` | Sentiment analysis Instagram, Claude API, 4 skill dedicate | **Sì** |
+| landing-risparmio | `work/landing-risparmio/` | Landing page alta conversione con 4 tool interattivi | **Sì** |
+| lead-gen | `work/lead-gen/` | B2B lead generation: Input Composer → Company Sourcer → Lead Extractor | **Sì** |
+| off-page | `work/off-page/` | Articoli notizia per outreach Whale/Papernest, output DOCX | **Sì** |
+| seo-audit | `work/skills/seo-audit/` | 5 sub-skill: orchestratore + page/serp/gap/data analyzer | No |
+| audit | `work/audit/` | Audit SEO pagine Papernest (audit podi + migliori gas). Skills in `migliori gas/`: wp-page-modifier, ppn-ux-reviewer, ppn-fe-validator | No |
+| tools-brainstorming | `work/tools-brainstorming/` | 15 tool SEO interattivi HTML/CSS/JS, Google Sheets integration | No |
+| high-energy-funnel | `work/high-energy-funnel/` | Plugin WP comparatore energia (PHP 8+, Vanilla JS) | No |
+| 29 | `personal/29/` | Workspace contenuti SEO papernest.it, HTML/CSS per WP | **Sì** |
+| study/python | `study/python/` | Piano formativo 6 settimane. NO Claude per scrivere codice | No |
 
-### work/skills/seo-audit/ — Audit SEO con skill dedicate
-5 skill: `seo-audit` (orchestratore), `page-analyzer`, `serp-analyzer`, `gap-finder`, `data-analyzer`. Dati in `data/`.
+### Palette tools-brainstorming (condivisa)
+Navy `#1f2340`, Purple `#5a51ff`, Lime `#d9f247`, Teal `#00c5af`.
 
-### work/off-page/ — Articoli off-page SEO
-Articoli notizia per outreach Whale/Papernest. Skill dedicata, spec, output DOCX.
+### Design System Papernest CAT
+Tutti i progetti che producono HTML/CSS per papernest.it DEVONO rispettare il Design System CAT.
+- **Spec completa**: `work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md` (colori, font, spacing, componenti, shadow — estratto da Figma)
+- **CSS Variables**: `work/landing-risparmio/design-system/design_tokens.css`
+- **Skill gate**: `personal/skills/ppn-design-system/SKILL.md` — da attivare come pre-step per qualsiasi task HTML/CSS
+- **Colori core**: `#5a52ff` (primary), `#212430` (navy), `#02c5ae` (teal), `#00bc7d` (success), `#ff2056` (error)
+- **Font**: Avenir (heading/body), Inter (system), Exo (display)
 
-### work/lead-gen/ — B2B Lead Generation Engine
-Sistema automatizzato di lead generation B2B per Papernest. 3 orchestrazioni sequenziali: Input Composer → Company Sourcer → Lead Extractor. 4 skill (orchestrator, input-composer, company-sourcer, lead-extractor) + Apify/Firecrawl MCP. Output Excel CRM-ready per sales team. BANT scoring deterministico (rule-based JSON). GDPR basis documentata. Ha CLAUDE.md, SPEC.md, e `references/gdpr_basis.md` propri. **Dashboard**: `dashboard/` contiene preview HTML (stile Papernest, 3 pagine: welcome + lead attivi + storico) e report architetturale. Stack dashboard: Google Sheets + Apps Script Web App. Stato: pipeline in setup, dashboard in design.
+## Dipendenze cross-progetto
 
-### work/audit/ — Audit SEO pagine Papernest
-2 sotto-progetti: `audit podi` e `migliori gas`. Il progetto `migliori gas` ha 3 skill dedicate in `work/audit/migliori gas/skills/` (`wp-page-modifier`, `ppn-ux-reviewer`, `ppn-fe-validator`) e genera output con istruzioni manuali per WP. Contiene anche `offerte-gas-revamp.md` come spec aggiuntiva.
-
-### work/landing-risparmio/ — Landing page verticale ad alta conversione
-Landing page che combina 4 tool interattivi (profilo energetico, composizione bolletta, calcolatore risparmio, confronto fornitori) con sezioni editoriali. Obiettivo: portare l'utente da "sto pagando troppo?" a chiamata con team sales. Ha SPEC.md, file HTML (`codice_intro.html`, `codice_testo.html`), e 2 skill dedicate (`wp-page-builder`, `italian-proofreader`). Stato: in sviluppo.
-
-### work/tools-brainstorming/ — 15 tool SEO interattivi
-HTML/CSS/JS puro, zero dipendenze esterne. 10 tool CSS-only (`html-css/`) + 5 calcolatori JS (`javascript/`). Integrazione Google Sheets via `google-sheets-setup/` (Apps Script + sheet-loader.js + sistema costanti `$ita_nrj_*$`). Palette condivisa: navy #1f2340, purple #5a51ff, lime #d9f247, teal #00c5af. Ogni tool e un file HTML standalone con meta SEO + JSON-LD.
-
-### personal/29/ — Workspace contenuti SEO papernest.it
-HTML/CSS puro per WordPress. Brand colors: Purple `#5A51FF`/`#6C75F4`, Green `#49C5AE`. Ha CLAUDE.md proprio con convenzioni WP specifiche (inline flexbox > grid, output separato intro/testo).
-
-### study/python/ — Piano formativo
-6 settimane (Python → API → SQL → Git). Regola: 45 min/giorno, NO Claude per scrivere codice. Piano in `PIANO.md`.
+- `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni
+- `work/spec_offerte_ready/` produce il Differentiation Report che alimenta la generazione HTML delle schede offerta
+- `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02) adattati e compattati
 
 ## Convenzioni
 
@@ -157,22 +143,18 @@ HTML/CSS puro per WordPress. Brand colors: Purple `#5A51FF`/`#6C75F4`, Green `#4
 
 ### Vault
 - Naming: `YYYY-MM-DD_nome-descrittivo.md`
-- Ogni file vault ha header con: data, tipo, contesto, perche funziona
+- Ogni file vault ha header con: data, tipo, contesto, perché funziona
 - Suggerire proattivamente quando un output merita di essere salvato
-- Attualmente scaffolded (sottocartelle con `.gitkeep`), si popola on-demand
-
-## Dipendenze cross-progetto
-
-- `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni degli articoli
-- `work/spec_offerte_ready/` produce il Differentiation Report che alimenta la generazione HTML delle schede offerta
-- `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02) adattati e compattati
-- `personal/skills/prompt-optimizer/` va attivato prima di qualsiasi altra skill quando il prompt è ambiguo
 
 ## Cosa NON mettere qui
 
 - Codice di produzione Papernest (vive nei suoi repo)
 - File con dati sensibili o credenziali
 - Contenuti duplicati tra cartelle senza motivo
+
+## Contesto aggiuntivo
+
+`contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team, stile di lavoro). Utile per calibrare risposte e suggerimenti.
 
 ## Come lavorare con Alessandro
 

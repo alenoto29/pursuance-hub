@@ -16,9 +16,10 @@
  *   - Nuovo XML Arera: ri-esegui xml_extractor.py e aggiorna tab "Fornitori"
  */
 
-var SHEET_FORNITORI = 'Fornitori';
-var SHEET_OFFERTE   = 'Offerte';
-var SHEET_CONFIG    = 'Config';
+var SHEET_FORNITORI  = 'Fornitori';
+var SHEET_OFFERTE    = 'Offerte';
+var SHEET_OFFERTE_DB = 'Offerte_DB';
+var SHEET_CONFIG     = 'Config';
 
 
 // ─── WEB APP ENDPOINT ────────────────────────────────────────────────────────
@@ -40,9 +41,10 @@ function doGet(e) {
 
 function buildPayload(ss) {
   return {
-    config:    getConfig(ss),
-    fornitori: getFornitori(ss),
-    offerte:   getOfferte(ss)
+    config:     getConfig(ss),
+    fornitori:  getFornitori(ss),
+    offerte:    getOfferte(ss),        // v0.9 legacy — HTML accordion content
+    offerte_db: getOfferteDB(ss)       // v1.0 — structured offer database
   };
 }
 
@@ -101,12 +103,55 @@ function getFornitori(ss) {
       logo_url:    String(r[7] || ''),
       gradient:    String(r[8] || 'linear-gradient(90deg,#5a51ff,#7b73ff)'),
       rec:         r[9]  === true || String(r[9]).toUpperCase()  === 'TRUE',
+      partner:     r[9]  === true || String(r[9]).toUpperCase()  === 'TRUE',  // alias: partner = rec (v1.0)
       var_luce:    r[11] === true || String(r[11]).toUpperCase() === 'TRUE',
       var_gas:     r[12] === true || String(r[12]).toUpperCase() === 'TRUE'
     });
   }
   return result;
 }
+
+/**
+ * Tab "Offerte_DB" — structured offer database (v1.0)
+ *   A: fornitore      B: offer_name     C: tipo (luce/gas)
+ *   D: pricing_type   E: prezzo_unitario F: CCV_mensile
+ *   G: cta_url        H: ordine
+ *
+ * Returns array sorted by fornitore + ordine.
+ * If tab doesn't exist, returns empty array (backward compat).
+ */
+function getOfferteDB(ss) {
+  var sheet = ss.getSheetByName(SHEET_OFFERTE_DB);
+  if (!sheet) {
+    console.warn('⚠️ Tab "Offerte_DB" not found — create it with setupOfferteDB() or add manually.');
+    return [];
+  }
+  var rows = sheet.getDataRange().getValues();
+  var result = [];
+  for (var i = 1; i < rows.length; i++) {
+    var r = rows[i];
+    var nome = String(r[0] || '').trim();
+    var offerName = String(r[1] || '').trim();
+    if (!nome || !offerName) continue; // skip empty rows and notes
+    result.push({
+      fornitore:       nome,
+      offer_name:      offerName,
+      tipo:            String(r[2] || 'luce').trim().toLowerCase(),
+      pricing_type:    String(r[3] || 'fisso').trim().toLowerCase(),
+      prezzo_unitario: r[4] !== '' ? parseFloat(r[4]) : 0,
+      CCV_mensile:     r[5] !== '' ? parseFloat(r[5]) : 0,
+      cta_url:         String(r[6] || '').trim(),
+      ordine:          parseInt(r[7]) || 0
+    });
+  }
+  // Sort deterministic: fornitore alphabetical, then ordine ascending
+  result.sort(function(a, b) {
+    if (a.fornitore !== b.fornitore) return a.fornitore.localeCompare(b.fornitore);
+    return (a.ordine || 0) - (b.ordine || 0);
+  });
+  return result;
+}
+
 
 function getOfferte(ss) {
   var sheet = ss.getSheetByName(SHEET_OFFERTE);
@@ -134,7 +179,8 @@ function setupSheet() {
   setupConfig(ss);
   setupFornitori(ss);
   setupOfferte(ss);
-  SpreadsheetApp.getUi().alert('✅ Sheet configurato! Aggiungi l\'HTML delle schede nel tab "Offerte".');
+  setupOfferteDB(ss);
+  Logger.log('✅ Sheet configurato! Popola il tab "Offerte_DB" con le offerte partner.');
 }
 
 
@@ -176,14 +222,16 @@ function setupFornitori(ss) {
   var data = [
     // nome               | piva          | tipo      | f0_l    | CCV_l | f0_g    | CCV_g | logo | gradient                                     | rec   | vis  | vl    | vg
     ['Enel Energia',       '06655971007',  'entrambi',  0.1493,   151,    0.5920,   164,    '',   'linear-gradient(90deg,#5a51ff,#7b73ff)',      false,  true,  false, false],
-    ['Iren',               '01178580997',  'entrambi',  0.1557,   150,    0.6983,   151,    '',   'linear-gradient(90deg,#0072bc,#00a3e0)',      false,  true,  false, false],
+    ['Iren',               '01178580997',  'entrambi',  0.1557,   150,    0.6983,   151,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg',   'linear-gradient(90deg,#0072bc,#00a3e0)',      true,   true,  false, false],
     ['Acea Energia',       '07305361003',  'entrambi',  0.1590,   122,    0.5900,   122,    '',   'linear-gradient(90deg,#003da5,#0066cc)',      false,  true,  false, false],
     ['Eni Plenitude',      '12300020158',  'entrambi',  0.1588,   130,    0.4983,   144,    '',   'linear-gradient(90deg,#ff6b35,#ff8f65)',      false,  true,  false, false],
     ['A2A Energia',        '12883420155',  'entrambi',  0.1495,   141,    0.5200,   141,    '',   'linear-gradient(90deg,#e3001b,#ff4444)',      false,  true,  false, false],
-    ['Edison',             '08526440154',  'entrambi',  0.1597,   147,    0.5983,   160,    '',   'linear-gradient(90deg,#e30613,#ff6b7a)',      true,   true,  false, false],
-    ['Sorgenia',           '12874490159',  'entrambi',  0.1650,   105,    0.6500,   110,    '',   'linear-gradient(90deg,#00a651,#40d970)',      true,   true,  false, false],
-    ['Illumia',            '02356770988',  'entrambi',  0.1321,   143,    0.1593,   142,    '',   'linear-gradient(90deg,#f7941d,#ffa940)',      true,   true,  false, true]
+    ['Edison',             '08526440154',  'entrambi',  0.1597,   147,    0.5983,   160,    '',   'linear-gradient(90deg,#e30613,#ff6b7a)',      false,  true,  false, false],
+    ['Sorgenia',           '12874490159',  'entrambi',  0.1650,   105,    0.6500,   110,    '',   'linear-gradient(90deg,#00a651,#40d970)',      false,  true,  false, false],
+    ['Illumia',            '02356770988',  'entrambi',  0.1321,   143,    0.1593,   142,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png',   'linear-gradient(90deg,#f7941d,#ffa940)',      true,   true,  false, true],
     //                                                                             ↑ gas variabile (spread PSV+0.159) → var_gas=TRUE
+    ['Engie',              '97236260152',  'entrambi',  0.1480,   138,    0.5600,   140,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo-1.png',   'linear-gradient(90deg,#009de0,#00b4f0)',      true,   true,  false, false],
+    ['Magis',              '03516890238',  'entrambi',  0.1420,   130,    0.5300,   132,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png',   'linear-gradient(90deg,#e4002b,#ff3b5c)',      true,   true,  false, false]
   ];
 
   sheet.getRange(1, 1, 1, headers[0].length).setValues(headers);
@@ -209,7 +257,7 @@ function setupOfferte(ss) {
   var fornitori = [
     'Enel Energia', 'Iren', 'Acea Energia',
     'Eni Plenitude', 'A2A Energia', 'Edison',
-    'Sorgenia', 'Illumia'
+    'Sorgenia', 'Illumia', 'Engie', 'Magis'
   ];
 
   var data = fornitori.map(function(n) {
@@ -225,6 +273,55 @@ function setupOfferte(ss) {
   // Nota
   sheet.getRange(data.length + 3, 1).setValue(
     '📝 Inserisci in accordion_html il contenuto completo del <div class="acc-body"> per ogni fornitore.'
+  );
+}
+
+
+function setupOfferteDB(ss) {
+  var sheet = getOrCreateSheet(ss, SHEET_OFFERTE_DB);
+  sheet.clearContents();
+
+  var headers = [['fornitore', 'offer_name', 'tipo', 'pricing_type', 'prezzo_unitario', 'CCV_mensile', 'cta_url', 'ordine']];
+
+  // Real partner offers — source: offerte_completo.csv (2026-03-27)
+  // Partners (da Legal): Iren, Engie, Magis (ex AGSM), Illumia
+  // prezzo_unitario: €/kWh (luce) o €/Smc (gas). Per variabile = spread (JS aggiunge PUN/PSV)
+  // CCV_mensile: quota fissa mensile in €/mese
+  var data = [
+    // Iren — partner
+    ['Iren', 'Iren Web Self Luce Prezzo Fisso', 'luce', 'fisso',     0.1430, 10, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
+    ['Iren', 'Iren 10x3 Luce Variabile',       'luce', 'variabile', 0.0332, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
+    ['Iren', 'Iren Web Self Gas Prezzo Fisso',  'gas',  'fisso',     0.5700, 10, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
+    ['Iren', 'Iren 10x3 Gas Variabile',        'gas',  'variabile', 0.2300, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
+    // Engie — partner
+    ['Engie', 'Energia PuntoFisso 12 Mesi Luce', 'luce', 'fisso',     0.1147,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
+    ['Engie', 'Energia VedoChiaro Luce',         'luce', 'variabile', 0.0080,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
+    ['Engie', 'Energia PuntoFisso 12 Mesi Gas',  'gas',  'fisso',     0.4475,  8, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
+    ['Engie', 'Energia VedoChiaro Gas',           'gas',  'variabile', 0.0300,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
+    // Magis (ex AGSM) — partner
+    ['Magis', 'Mia Luce Fix',  'luce', 'fisso',     0.12150,   8, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agsm-aim-energia/', 1],
+    ['Magis', 'Mia Luce',      'luce', 'variabile', 0.016640, 10, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agsm-aim-energia/', 2],
+    ['Magis', 'Mia Gas Fix',   'gas',  'fisso',     0.6330,    8, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agsm-aim-energia/', 1],
+    ['Magis', 'Mia Gas',       'gas',  'variabile', 0.0550,   10, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agsm-aim-energia/', 2],
+    // Illumia — partner (no gas fisso)
+    ['Illumia', 'Energia Lunga Luce', 'luce', 'fisso',     0.1190, 7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/', 1],
+    ['Illumia', 'Luce Flex',          'luce', 'variabile', 0.0000, 7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/', 2],
+    // Illumia gas fisso: non disponibile — riga omessa
+    ['Illumia', 'Gas Flex',            'gas',  'variabile', 0.0500, 7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/', 1]
+  ];
+
+  sheet.getRange(1, 1, 1, headers[0].length).setValues(headers);
+  sheet.getRange(2, 1, data.length, data[0].length).setValues(data);
+  formatHeader(sheet, 1, headers[0].length);
+
+  var widths = [130, 200, 60, 80, 110, 90, 400, 60];
+  for (var i = 0; i < widths.length; i++) {
+    sheet.setColumnWidth(i + 1, widths[i]);
+  }
+
+  sheet.getRange(data.length + 3, 1).setValue(
+    '📝 Per ogni partner: 2 offerte luce (1 fisso + 1 variabile) + 2 offerte gas (1 fisso + 1 variabile).\n' +
+    '⚠️ Per offerte variabili, prezzo_unitario = spread. Il JS somma PUN/PSV corrente da tab Config.'
   );
 }
 

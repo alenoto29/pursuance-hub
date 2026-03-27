@@ -64,7 +64,33 @@ Il JS somma PUN/PSV corrente automaticamente. Se ha sia fisso che variabile, usa
 
 ---
 
-## Tab "Offerte"
+## Tab "Offerte_DB" (v1.0 — structured offer database)
+
+**Ogni riga = 1 offerta**. Per ogni partner: 2 offerte luce (1 fisso + 1 variabile) + 2 offerte gas (1 fisso + 1 variabile).
+
+| Colonna | Campo | Tipo | Esempio |
+|---------|-------|------|---------|
+| A | fornitore | string | `Edison` (deve corrispondere esattamente al nome in tab "Fornitori") |
+| B | offer_name | string | `Edison World Luce` |
+| C | tipo | `luce` / `gas` | `luce` |
+| D | pricing_type | `fisso` / `variabile` | `fisso` |
+| E | prezzo_unitario | float | `0.1320` (€/kWh per luce, €/Smc per gas). Per variabile = spread (JS aggiunge PUN/PSV) |
+| F | CCV_mensile | float | `12.58` (quota fissa mensile in €/mese) |
+| G | cta_url | string | `https://www.papernest.it/.../offerte/` |
+| H | ordine | int | `1` (ordine display dentro il fornitore, 1 = prima offerta) |
+
+**Come popolare da CSV**: il formato CSV deve avere le stesse 8 colonne nell'ordine esatto. Importa in Google Sheets: File → Import → Upload your file → "Replace current sheet".
+
+**Formula stima (calcolata dal JS)**:
+- Fisso: `prezzo_unitario × consumo_annuo + CCV_mensile × 12`
+- Variabile: `(PUN/PSV + prezzo_unitario) × consumo_annuo + CCV_mensile × 12`
+- Mensile = annuale / 12
+
+---
+
+## Tab "Offerte" (v0.9 legacy — accordion HTML)
+
+> **Nota**: questo tab è mantenuto per backward compatibility. Il JS v1.0 usa Offerte_DB come fonte primaria. Se Offerte_DB è vuoto, il JS cade su questo tab come fallback.
 
 Riga 1 = header, poi una riga per fornitore.
 
@@ -73,24 +99,7 @@ Riga 1 = header, poi una riga per fornitore.
 | A | fornitore_nome | Deve corrispondere esattamente al nome in tab "Fornitori" |
 | B | accordion_html | HTML completo del `<div class="acc-body">` (review + offerte) |
 
-**accordion_html** = tutto il contenuto dentro `<div class="acc-body">`, es.:
-```html
-<div class="rv">
-  <div class="rv-h">
-    <img src="https://logo-url..." style="height:40px">
-    <div><h4>Enel Energia</h4><span class="su">Mercato libero</span></div>
-  </div>
-  ...
-</div>
-<div class="acc-offers">
-  <div class="ofc">
-    <h4>E-Light Luce</h4>
-    ...
-  </div>
-</div>
-```
-
-Questo HTML lo fornisce Alessandro direttamente nel Sheet. Il JS lo inietta via `innerHTML`.
+Questo HTML lo fornisce Alessandro direttamente nel Sheet. Il JS v0.9 lo inietta via `innerHTML`.
 
 ---
 
@@ -100,8 +109,9 @@ Questo HTML lo fornisce Alessandro direttamente nel Sheet. Il JS lo inietta via 
 |------|--------|------|
 | PUN e PSV | Ogni mese (dopo pubblicazione Arera) | Tab Config |
 | Prezzi offerte | Ogni aggiornamento XML (es. trimestrale) | Ri-esegui xml_extractor.py → aggiorna Fornitori |
-| Card accordion | Quando cambiano offerte o recensioni | Tab Offerte |
-| Nuovi fornitori | On demand | Nuova riga in Fornitori + Offerte |
+| Offerte partner | Quando cambiano prezzi o offerte | Tab Offerte_DB (import CSV) |
+| Card accordion legacy | Solo se Offerte_DB non usato | Tab Offerte |
+| Nuovi fornitori | On demand | Nuova riga in Fornitori + righe in Offerte_DB |
 
 ---
 
@@ -113,4 +123,4 @@ Dopo il deploy, testa l'URL in browser o terminale:
 curl "https://script.google.com/macros/s/SCRIPT_ID/exec" | python3 -m json.tool
 ```
 
-Dovresti vedere un JSON con le chiavi `config`, `fornitori`, `offerte`.
+Dovresti vedere un JSON con le chiavi `config`, `fornitori`, `offerte`, `offerte_db`.
