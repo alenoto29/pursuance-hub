@@ -7,13 +7,15 @@ Ogni pagina ha due file HTML output: `codice_intro.html` + `codice_testo.html`.
 
 ---
 
-## Pipeline obbligatoria
+## Pipeline obbligatoria (Pattern: Gate)
 
 ```
-skill_pre_analisi.md → Differentiation Report → [approvazione] → skill_offerta.md → HTML
+skill_pre_analisi.md → Differentiation Report → [approvazione umana] → skill_offerta.md → HTML
 ```
 
 **Non saltare la pre-analisi.** Senza Differentiation Report, heading, FAQ e link interni convergono tra le pagine e si cannibalizzano.
+
+**Output Contract**: il Differentiation Report ha 9 sezioni obbligatorie (vedi `skill_pre_analisi.md § Output Contract`). `skill_offerta.md` le valida PRIMA di partire — se manca una sezione, STOP.
 
 ---
 

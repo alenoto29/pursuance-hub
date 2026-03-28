@@ -173,6 +173,25 @@ Opzionalmente l'utente puo fornire:
 
 ## Pipeline di esecuzione
 
+### Pre-check — Validazione Differentiation Report (se presente)
+
+Se l'utente fornisce un Differentiation Report (output di `skill_pre_analisi.md`), validare che contenga tutte le 9 sezioni del contratto PRIMA di procedere:
+
+1. CANNIBALIZATION CHECK (tabella con Keyword, Match GSC, Rischio)
+2. PATTERN DA EVITARE (H2 per sezione, FAQ già usate, link più usati)
+3. H2 DIRECTIVES (9 H2 esatti, SEZ.1–SEZ.9)
+4. H3 DIRECTIVES (H3 per SEZ.2 e SEZ.5)
+5. FAQ DIRECTIVES (7 FAQ + blacklist)
+6. INTERNAL LINKS (12-15 URL con anchor)
+7. CONTENT ANGLE (nome angolo + descrizione)
+8. COMPETITOR TABLE (3 competitor)
+9. SELF-EVALUATION (5 criteri, OVERALL: APPROVED)
+
+**Se manca anche solo una sezione** → STOP: "Differentiation Report incompleto: manca sezione [N]. Rieseguire skill_pre_analisi.md."
+**Se SELF-EVALUATION non è APPROVED** → STOP: "Report non approvato. Risolvere i criteri falliti prima di procedere."
+
+---
+
 ### Fase 0 — Raccolta dati autonoma
 
 A partire dal solo nome dell'offerta, la skill deve recuperare:

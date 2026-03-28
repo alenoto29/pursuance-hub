@@ -524,6 +524,26 @@ Pagine nel registry: [N]
 
 ---
 
+## Output Contract → skill_offerta.md
+
+Questo è il contratto tra `skill_pre_analisi.md` e `skill_offerta.md`. Il Differentiation Report DEVE contenere queste 9 sezioni con i campi specificati. `skill_offerta.md` valida la presenza di ogni sezione PRIMA di partire.
+
+| # | Sezione | Campi obbligatori | Formato |
+|---|---------|-------------------|---------|
+| 1 | CANNIBALIZATION CHECK | Tabella con colonne: Keyword, Match GSC, Pagina che ranka, Pos, Clicks, Rischio | Markdown table |
+| 2 | PATTERN DA EVITARE | H2 per sezione, FAQ già usate, link più usati | Lista raggruppata |
+| 3 | H2 DIRECTIVES | 9 H2 esatti (SEZ.1–SEZ.9) con pattern letter [A-F] | `SEZ.N [pattern X]: "testo"` |
+| 4 | H3 DIRECTIVES | H3 per SEZ.2 (2-3) e SEZ.5 (2-3) | `H3a/b/c: "testo"` |
+| 5 | FAQ DIRECTIVES | 7 FAQ (4 PAA + 3 niche) + blacklist | Lista numerata + blacklist |
+| 6 | INTERNAL LINKS | 12-15 URL con anchor, sezione target, flag "usato da altre pagine?" | Markdown table |
+| 7 | CONTENT ANGLE | Nome angolo + paragrafo 2-3 frasi + lista angoli già assegnati | Testo strutturato |
+| 8 | COMPETITOR TABLE | 3 competitor con nome offerta + motivazione | Markdown table |
+| 9 | SELF-EVALUATION | 5 criteri con risultato, soglia, status PASS/FAIL + OVERALL | Markdown table + riga OVERALL |
+
+**Regola di validazione**: `skill_offerta.md` conta le 9 sezioni nel report. Se ne manca anche solo una → STOP con errore: "Differentiation Report incompleto: manca sezione [N]. Rieseguire skill_pre_analisi.md."
+
+---
+
 ## Dopo l'approvazione del report
 
 1. **Claude valida** il report: verifica che la self-evaluation sia APPROVED

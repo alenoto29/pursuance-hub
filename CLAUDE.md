@@ -49,6 +49,19 @@ Pattern consigliati per sotto-file:
 
 Ogni skill DEVE avere una sezione `## Gotchas` tra Intent e Runtime Rules. Contiene i fallimenti ricorrenti e i comportamenti inattesi che l'agente deve evitare. Questa è la sezione a più alto segnale di tutta la skill — va costruita e aggiornata con evidenze da usi reali.
 
+**Feedback loop**: quando una skill fallisce o produce output sotto-qualità, aggiornare i Gotchas PRIMA di fixare. Pattern: `fallimento → Gotcha update → fix → commit insieme`.
+
+### Output Contract (skill in pipeline)
+
+Se una skill produce output consumato da un'altra skill, DEVE avere una sezione `## Output Contract` con campi obbligatori, formato, e regola di validazione. La skill ricevente valida il contratto PRIMA di partire. Vedi `personal/skills/skill-builder/SKILL.md § Anatomia` per il template.
+
+### Pattern di orchestrazione L4
+
+3 pattern collaudati per skill che orchestrano altre skill. Dettagli in `personal/skills/skill-builder/SKILL.md § Pattern di orchestrazione L4`:
+- **Pipeline**: sequenziale con checkpoint `.tmp/` (es. lead-gen)
+- **Fan-out**: parallelo → merge (es. seo-audit)
+- **Gate**: sequenziale con approvazione umana (es. spec_offerte_ready)
+
 ### Dove vivono le skill
 
 - Skill di progetto → nella cartella del progetto (es. `work/scheda-offerta/skills/`)
