@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papernest – Animation Concepts</title>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* =============================================
+       PAPERNEST DESIGN TOKENS
+    ============================================= */
+    :root {
+      --pn-blue:       #1A1AFF;
+      --pn-blue-dark:  #0F0FAA;
+      --pn-orange:     #FF6B35;
+      --pn-white:      #FFFFFF;
+      --pn-grey-light: #F5F5F7;
+      --pn-grey:       #6B7280;
+      --pn-dark:       #0D0D1A;
+      --pn-font:       'Inter', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--pn-font);
+      background: var(--pn-white);
+      color: var(--pn-dark);
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--pn-blue);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--pn-orange); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--pn-dark);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--pn-blue); }
+    .nav-cta {
+      background: var(--pn-blue);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--pn-blue-dark); transform: translateY(-1px); }
+
+    /* =============================================
+       SECTION 1 – HERO FULLSCREEN
+       Equivalent: cinematic hero with big text
+    ============================================= */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--pn-dark);
+    }
+
+    /* Animated gradient background (replaces the cinematic video) */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0D0D1A 0%, #1A1AFF22 50%, #FF6B3511 100%);
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(26,26,255,0.25) 0%, transparent 60%);
+      animation: heroGlow 6s ease-in-out infinite alternate;
+    }
+    @keyframes heroGlow {
+      from { opacity: 0.6; transform: scale(1); }
+      to   { opacity: 1;   transform: scale(1.08); }
+    }
+
+    /* Grid overlay – same as Terminal */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pn-orange);
+      margin-bottom: 24px;
+      opacity: 0; /* animated by GSAP */
+    }
+
+    /* BIG STAGGER TEXT – like "Y O S" in the reel but readable */
+    .hero-title {
+      font-size: clamp(56px, 9vw, 120px);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--pn-white);
+      letter-spacing: -3px;
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    .hero-title .word {
+      display: inline-block;
+      overflow: hidden;
+    }
+    .hero-title .char {
+      display: inline-block;
+      transform: translateY(110%);
+      /* each char animated individually by GSAP stagger */
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+      opacity: 0;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+    }
+    .btn-primary {
+      background: var(--pn-blue);
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 0 0 rgba(26,26,255,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(26,26,255,0.4);
+    }
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+    }
+    .scroll-indicator span {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* =============================================
+       SECTION 2 – HOW IT WORKS (scroll reveal)
+       Equivalent: staggered steps reveal on scroll
+    ============================================= */
+    #how {
+      padding: 120px 48px;
+      background: var(--pn-grey-light);
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pn-blue);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      max-width: 600px;
+      margin-bottom: 80px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .step-card {
+      background: var(--pn-white);
+      border-radius: 20px;
+      padding: 40px 32px;
+      border: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: box-shadow 0.3s;
+    }
+    .step-card:hover {
+      box-shadow: 0 20px 60px rgba(26,26,255,0.08);
+    }
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pn-blue), var(--pn-orange));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .step-card:hover::before { transform: scaleX(1); }
+
+    .step-number {
+      font-size: 72px;
+      font-weight: 900;
+      color: rgba(26,26,255,0.07);
+      line-height: 1;
+      margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--pn-blue), #6B6BFF);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    .step-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .step-card p {
+      font-size: 15px;
+      color: var(--pn-grey);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       SECTION 3 – NUMBERS / STATS (counter anim)
+       Equivalent: data points that feel alive
+    ============================================= */
+    #stats {
+      padding: 120px 48px;
+      background: var(--pn-blue);
+      color: var(--pn-white);
+      text-align: center;
+    }
+    #stats .section-label { color: rgba(255,255,255,0.5); }
+    #stats .section-title { color: var(--pn-white); margin: 0 auto 80px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 48px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stat-item { opacity: 0; transform: translateY(40px); }
+    .stat-number {
+      font-size: clamp(56px, 7vw, 96px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -3px;
+      color: var(--pn-white);
+      margin-bottom: 8px;
+    }
+    .stat-number .suffix { color: var(--pn-orange); }
+    .stat-label {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+    }
+
+    /* =============================================
+       SECTION 4 – FEATURES HORIZONTAL SCROLL
+       Equivalent: controlled scroll / cinematic pace
+    ============================================= */
+    #features {
+      padding: 120px 0;
+      background: var(--pn-white);
+      overflow: hidden;
+    }
+    #features .inner { padding: 0 48px; margin-bottom: 64px; }
+
+    .features-track {
+      display: flex;
+      gap: 24px;
+      padding: 0 48px;
+      width: max-content;
+      /* GSAP will animate transform */
+    }
+    .feature-card {
+      width: 340px;
+      height: 420px;
+      border-radius: 24px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      opacity: 0;
+    }
+    .feature-card:nth-child(odd) {
+      background: var(--pn-dark);
+      color: var(--pn-white);
+    }
+    .feature-card:nth-child(even) {
+      background: var(--pn-grey-light);
+      color: var(--pn-dark);
+    }
+    .feature-card .card-tag {
+      position: absolute;
+      top: 32px; left: 32px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--pn-orange);
+    }
+    .feature-card .card-emoji {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      line-height: 1.65;
+      opacity: 0.65;
+    }
+
+    /* =============================================
+       SECTION 5 – TESTIMONIAL (quote on background)
+       Equivalent: full-screen quote overlay
+    ============================================= */
+    #testimonial {
+      padding: 120px 48px;
+      background: var(--pn-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 70%, rgba(255,107,53,0.15) 0%, transparent 60%);
+    }
+    .testimonial-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      text-align: center;
+      opacity: 0;
+    }
+    .quote-mark {
+      font-size: 80px;
+      line-height: 0.5;
+      color: var(--pn-orange);
+      font-family: Georgia, serif;
+      margin-bottom: 32px;
+      display: block;
+    }
+    blockquote {
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 700;
+      color: var(--pn-white);
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      margin-bottom: 40px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pn-blue), var(--pn-orange));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 18px;
+    }
+    .author-info { text-align: left; }
+    .author-name { font-weight: 700; color: var(--pn-white); font-size: 15px; }
+    .author-role { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+    /* =============================================
+       SECTION 6 – CTA FINAL
+    ============================================= */
+    #cta-final {
+      padding: 120px 48px;
+      background: var(--pn-grey-light);
+      text-align: center;
+    }
+    #cta-final .section-title { margin: 0 auto 16px; }
+    #cta-final p {
+      font-size: 18px;
+      color: var(--pn-grey);
+      margin-bottom: 48px;
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .max-w { max-width: 1200px; margin: 0 auto; }
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero, #how, #stats, #features, #testimonial, #cta-final { padding-left: 24px; padding-right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">paper<span>nest</span></div>
+    <ul class="nav-links">
+      <li><a href="#how">Comment ça marche</a></li>
+      <li><a href="#features">Offres</a></li>
+      <li><a href="#testimonial">Avis</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Commencer</a>
+  </nav>
+
+  <!-- ① HERO FULLSCREEN -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Energie · Assurance · Téléphonie</p>
+
+      <!-- Big stagger title – GSAP will split & animate chars -->
+      <h1 class="hero-title" id="heroTitle">
+        <span class="word"><span class="char">C</span><span class="char">h</span><span class="char">a</span><span class="char">n</span><span class="char">g</span><span class="char">e</span><span class="char">z</span></span>
+        <span style="display:inline-block;width:0.3em"></span>
+        <span class="word"><span class="char">t</span><span class="char">o</span><span class="char">u</span><span class="char">t</span><span class="char">,</span></span>
+        <br>
+        <span class="word" style="color:var(--pn-orange)"><span class="char">e</span><span class="char">n</span></span>
+        <span style="display:inline-block;width:0.3em"></span>
+        <span class="word"><span class="char">u</span><span class="char">n</span></span>
+        <span style="display:inline-block;width:0.3em"></span>
+        <span class="word"><span class="char">c</span><span class="char">l</span><span class="char">i</span><span class="char">c</span><span class="char">.</span></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Papernest gère tous vos contrats — énergie, assurance, téléphone —
+        en quelques minutes. Sans tracas.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#" class="btn-primary">Déménager facilement</a>
+        <a href="#how" class="btn-ghost">Voir comment ça marche</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" id="scrollIndicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ② HOW IT WORKS – stagger cards -->
+  <section id="how">
+    <div class="max-w">
+      <p class="section-label">Processus</p>
+      <h2 class="section-title">Simple. Rapide.<br>Vraiment.</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">📋</div>
+          <h3>Votre adresse</h3>
+          <p>Entrez votre nouvelle adresse et on récupère tout ce dont on a besoin automatiquement.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">⚡</div>
+          <h3>Choisissez vos offres</h3>
+          <p>Énergie, assurance, internet — comparez les meilleures offres du marché en un seul endroit.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">✅</div>
+          <h3>On s'occupe de tout</h3>
+          <p>Résiliation, souscription, transfert de ligne — on gère tout à votre place. Vous recevez juste une confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ STATS – counter animation -->
+  <section id="stats">
+    <div class="max-w">
+      <p class="section-label">En chiffres</p>
+      <h2 class="section-title">Des millions de<br>vies simplifiées.</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number"><span class="count" data-target="3">0</span><span class="suffix">M+</span></div>
+          <div class="stat-label">Clients dans 6 pays</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><span class="count" data-target="15">0</span><span class="suffix">min</span></div>
+          <div class="stat-label">Pour tout changer</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><span class="count" data-target="98">0</span><span class="suffix">%</span></div>
+          <div class="stat-label">Clients satisfaits</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ FEATURES HORIZONTAL -->
+  <section id="features">
+    <div class="inner max-w">
+      <p class="section-label">Ce qu'on gère</p>
+      <h2 class="section-title">Tout ce dont vous<br>avez besoin.</h2>
+    </div>
+    <div class="features-track" id="featuresTrack">
+      <div class="feature-card">
+        <span class="card-tag">Énergie</span>
+        <div class="card-emoji">⚡</div>
+        <h3>Électricité & Gaz</h3>
+        <p>Comparez et souscrivez aux meilleurs tarifs. On transfère votre contrat sans coupure.</p>
+      </div>
+      <div class="feature-card">
+        <span class="card-tag">Assurance</span>
+        <div class="card-emoji">🛡️</div>
+        <h3>Assurance habitation</h3>
+        <p>Couvrez votre nouveau logement dès le premier jour. Devis en 2 minutes.</p>
+      </div>
+      <div class="feature-card">
+        <span class="card-tag">Internet</span>
+        <div class="card-emoji">📡</div>
+        <h3>Fibre & Box</h3>
+        <p>Transférez votre ligne ou changez d'opérateur — on gère la résiliation à votre place.</p>
+      </div>
+      <div class="feature-card">
+        <span class="card-tag">Téléphonie</span>
+        <div class="card-emoji">📱</div>
+        <h3>Forfait mobile</h3>
+        <p>Gardez votre numéro et économisez jusqu'à 200€/an en changeant d'offre.</p>
+      </div>
+      <div class="feature-card">
+        <span class="card-tag">Admin</span>
+        <div class="card-emoji">📬</div>
+        <h3>Changement d'adresse</h3>
+        <p>Notifiez tous vos organismes en une seule fois — banques, administrations, abonnements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ TESTIMONIAL -->
+  <section id="testimonial">
+    <div class="testimonial-bg"></div>
+    <div class="testimonial-content">
+      <span class="quote-mark">"</span>
+      <blockquote>
+        En 20 minutes, mon déménagement était réglé. Énergie, internet, assurance — tout. Je n'aurais jamais cru que c'était possible.
+      </blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div class="author-info">
+          <div class="author-name">Marie L.</div>
+          <div class="author-role">Déménagement Paris → Lyon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ FINAL CTA -->
+  <section id="cta-final">
+    <div class="max-w">
+      <p class="section-label">Prêt ?</p>
+      <h2 class="section-title">Votre déménagement<br>commence ici.</h2>
+      <p>Gratuit, sans engagement, en quelques minutes.</p>
+      <a href="#" class="btn-primary" style="display:inline-block">Je commence maintenant →</a>
+    </div>
+  </section>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ─── HERO: stagger characters ───────────────────────────────
+    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+    tl.to('.hero-eyebrow', { opacity: 1, y: 0, duration: 0.8 })
+      .to('.hero-title .char', {
+        y: 0,
+        duration: 0.7,
+        stagger: 0.035,
+        ease: 'power3.out'
+      }, '-=0.4')
+      .to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
+      .to('.hero-cta-group',  { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
+      .to('#scrollIndicator', { opacity: 1, duration: 0.6 }, '-=0.2');
+
+    // ─── STEP CARDS: stagger on scroll ──────────────────────────
+    gsap.to('.step-card', {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      stagger: 0.15,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.steps-grid',
+        start: 'top 75%',
+      }
+    });
+
+    // ─── STATS: counter + fade ───────────────────────────────────
+    gsap.to('.stat-item', {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      stagger: 0.18,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.stats-grid',
+        start: 'top 75%',
+        onEnter: () => {
+          document.querySelectorAll('.count').forEach(el => {
+            const target = +el.dataset.target;
+            gsap.to({ val: 0 }, {
+              val: target,
+              duration: 1.8,
+              ease: 'power2.out',
+              onUpdate: function() {
+                el.textContent = Math.round(this.targets()[0].val);
+              }
+            });
+          });
+        }
+      }
+    });
+
+    // ─── FEATURE CARDS: fade in ───────────────────────────────────
+    gsap.to('.feature-card', {
+      opacity: 1,
+      duration: 0.6,
+      stagger: 0.12,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#featuresTrack',
+        start: 'top 80%',
+      }
+    });
+
+    // ─── TESTIMONIAL: fade + slight scale ────────────────────────
+    gsap.to('.testimonial-content', {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#testimonial',
+        start: 'top 65%',
+      }
+    });
+
+    // ─── NAV: hide/show on scroll ────────────────────────────────
+    ScrollTrigger.create({
+      start: 'top -80',
+      onUpdate: self => {
+        document.querySelector('nav').style.boxShadow =
+          self.progress > 0 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
+      }
+    });
+  </script>
+</body>
+</html>

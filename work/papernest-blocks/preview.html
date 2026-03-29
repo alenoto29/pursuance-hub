@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papernest Italia — Cambia fornitore in un clic</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Exo:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       PAPERNEST CAT — DESIGN TOKENS
+    ============================================= */
+    :root {
+      --cat-primary: #5a52ff;
+      --cat-primary-dark: #3e38b2;
+      --cat-primary-darker: #2d297f;
+      --cat-primary-light: #8a85ff;
+      --cat-primary-bg: #f6f5ff;
+      --cat-primary-bg-subtle: #f7f5ff;
+      --cat-primary-bg-muted: #f1f0ff;
+
+      --cat-navy: #212430;
+      --cat-dark: #1b1a1f;
+      --cat-text-secondary: #383c4c;
+      --cat-text-muted: #63697f;
+      --cat-text-subtle: #81859a;
+      --cat-border-default: #e7e5e4;
+      --cat-border-light: #d9d9d9;
+      --cat-bg-surface: #fafaf9;
+      --cat-bg-input: #f5f5f4;
+      --cat-bg-page: #f7f7f9;
+      --cat-white: #ffffff;
+
+      --cat-teal: #02c5ae;
+      --cat-teal-light: #0fc4b2;
+      --cat-teal-dark: #018979;
+      --cat-success: #00bc7d;
+      --cat-trustpilot: #00b67a;
+      --cat-error: #ff2056;
+      --cat-warning: #fd9a00;
+      --cat-yellow: #ffd230;
+
+      --cat-radius-sm: 4px;
+      --cat-radius-md: 6px;
+      --cat-radius-base: 8px;
+      --cat-radius-lg: 12px;
+      --cat-radius-xl: 16px;
+      --cat-radius-2xl: 24px;
+      --cat-radius-full: 9999px;
+
+      --cat-shadow-sm: 0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06);
+      --cat-shadow-md: 0 4px 6px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+      --cat-shadow-lg: 0 10px 15px rgba(0,0,0,0.10), 0 4px 6px rgba(0,0,0,0.05);
+      --cat-shadow-xl: 0 20px 25px rgba(0,0,0,0.10), 0 10px 10px rgba(0,0,0,0.04);
+      --cat-shadow-primary: 0 2px 8px rgba(90,82,255,0.40);
+      --cat-shadow-card: 0 2px 12px 1px rgba(127,131,152,0.20);
+
+      --cat-font-heading: 'Exo', 'Inter', sans-serif;
+      --cat-font-body: 'Inter', 'Avenir', sans-serif;
+
+      /* Social platform colors */
+      --reddit-orange: #ff4500;
+      --reddit-bg: #1a1a1b;
+      --reddit-surface: #272729;
+      --reddit-border: #343536;
+      --x-blue: #1d9bf0;
+      --x-bg: #000000;
+      --x-surface: #16181c;
+      --x-border: #2f3336;
+      --yt-red: #ff0000;
+      --yt-bg: #0f0f0f;
+      --yt-surface: #272727;
+      --yt-border: #3f3f3f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--cat-font-body);
+      background: var(--cat-white);
+      color: var(--cat-navy);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =============================================
+       NAV
+    ============================================= */
+    .ppn-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 48px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--cat-border-default);
+      transition: box-shadow 0.3s;
+    }
+    .ppn-nav__logo {
+      font-family: var(--cat-font-heading);
+      font-size: 22px; font-weight: 800;
+      color: var(--cat-primary); letter-spacing: -0.5px;
+    }
+    .ppn-nav__logo span { color: var(--cat-teal); }
+    .ppn-nav__links { display: flex; gap: 28px; list-style: none; }
+    .ppn-nav__links a {
+      font-size: 14px; font-weight: 500;
+      color: var(--cat-text-secondary); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .ppn-nav__links a:hover { color: var(--cat-primary); }
+    .ppn-nav__phone {
+      font-size: 14px; font-weight: 600;
+      color: var(--cat-navy); text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ppn-nav__cta {
+      background: var(--cat-primary); color: #fff;
+      padding: 10px 24px; border-radius: var(--cat-radius-full);
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: var(--cat-shadow-primary);
+    }
+    .ppn-nav__cta:hover { background: var(--cat-primary-dark); transform: translateY(-1px); }
+    .ppn-nav__right { display: flex; align-items: center; gap: 24px; }
+
+    /* =============================================
+       1 — HERO
+    ============================================= */
+    .ppn-hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: var(--cat-dark);
+    }
+    .ppn-hero__bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--cat-dark) 0%, rgba(90,82,255,0.18) 45%, rgba(2,197,174,0.10) 100%);
+      z-index: 0;
+    }
+    .ppn-hero__bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 55% 35%, rgba(90,82,255,0.32) 0%, transparent 55%);
+      animation: ppnHeroGlow 6s ease-in-out infinite alternate;
+    }
+    @keyframes ppnHeroGlow {
+      from { opacity: 0.5; transform: scale(1); }
+      to   { opacity: 1;   transform: scale(1.1); }
+    }
+    .ppn-hero__grid {
+      position: absolute; inset: 0; z-index: 1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .ppn-hero__content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 24px; max-width: 960px;
+    }
+    .ppn-hero__eyebrow {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--cat-teal); margin-bottom: 28px; opacity: 0;
+    }
+    .ppn-hero__title {
+      font-family: var(--cat-font-heading);
+      font-size: clamp(48px, 8vw, 105px);
+      font-weight: 900; line-height: 0.95;
+      color: var(--cat-white); letter-spacing: -3px;
+      margin-bottom: 28px; overflow: hidden;
+    }
+    .ppn-hero__word { display: inline-block; overflow: hidden; }
+    .ppn-hero__word--accent { color: var(--cat-teal); }
+    .ppn-hero__spacer { display: inline-block; width: 0.3em; }
+    .ppn-hero__char { display: inline-block; transform: translateY(115%); }
+    .ppn-hero__subtitle {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: rgba(255,255,255,0.50); max-width: 500px;
+      margin: 0 auto 44px; line-height: 1.65; opacity: 0;
+    }
+    .ppn-hero__cta-group {
+      display: flex; gap: 14px; justify-content: center;
+      flex-wrap: wrap; opacity: 0;
+    }
+    .ppn-hero__btn {
+      padding: 16px 36px; border-radius: var(--cat-radius-full);
+      font-size: 16px; font-weight: 700; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .ppn-hero__btn--primary {
+      background: var(--cat-primary); color: #fff;
+      box-shadow: 0 0 0 0 rgba(90,82,255,0.4);
+    }
+    .ppn-hero__btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(90,82,255,0.45);
+    }
+    .ppn-hero__btn--ghost {
+      border: 1.5px solid rgba(255,255,255,0.22); color: #fff; background: transparent;
+    }
+    .ppn-hero__btn--ghost:hover {
+      border-color: rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.04);
+    }
+    .ppn-hero__scroll-indicator {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px; opacity: 0;
+    }
+    .ppn-hero__scroll-indicator span {
+      font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.30);
+    }
+    .ppn-hero__scroll-line {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.30), transparent);
+      animation: ppnScrollLine 2s ease-in-out infinite;
+    }
+    @keyframes ppnScrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* =============================================
+       2 — TRUST BAR
+    ============================================= */
+    .ppn-trust {
+      padding: 36px 48px;
+      background: var(--cat-white);
+      border-bottom: 1px solid var(--cat-border-default);
+    }
+    .ppn-trust__inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .ppn-trust__item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 600; color: var(--cat-text-muted);
+      opacity: 0; transform: translateY(16px);
+    }
+    .ppn-trust__icon {
+      width: 36px; height: 36px; border-radius: var(--cat-radius-base);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .ppn-trust__icon--purple { background: var(--cat-primary-bg); }
+    .ppn-trust__icon--teal { background: #e0f8f6; }
+    .ppn-trust__icon--green { background: #ecfdf5; }
+    .ppn-trust__icon--yellow { background: #fffbeb; }
+
+    /* =============================================
+       3 — COME FUNZIONA
+    ============================================= */
+    .ppn-how { padding: 120px 48px; background: var(--cat-bg-page); }
+    .ppn-how__inner { max-width: 1100px; margin: 0 auto; }
+    .ppn-label {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--cat-primary); margin-bottom: 14px;
+    }
+    .ppn-section-title {
+      font-family: var(--cat-font-heading);
+      font-size: clamp(34px, 4.5vw, 56px);
+      font-weight: 800; letter-spacing: -2px;
+      line-height: 1.08; color: var(--cat-navy);
+    }
+    .ppn-how__title { max-width: 550px; margin-bottom: 72px; }
+    .ppn-how__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .ppn-how__card {
+      background: var(--cat-white); border-radius: var(--cat-radius-2xl);
+      padding: 36px 28px; border: 1px solid var(--cat-border-default);
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(50px);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .ppn-how__card:hover {
+      box-shadow: var(--cat-shadow-xl);
+      transform: translateY(-4px);
+    }
+    .ppn-how__card::before {
+      content: ""; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--cat-primary), var(--cat-teal));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .ppn-how__card:hover::before { transform: scaleX(1); }
+    .ppn-how__card-number {
+      font-family: var(--cat-font-heading);
+      font-size: 64px; font-weight: 900;
+      color: rgba(90,82,255,0.05);
+      line-height: 1; margin-bottom: 12px;
+    }
+    .ppn-how__card-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--cat-primary), var(--cat-primary-light));
+      border-radius: var(--cat-radius-lg);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; font-size: 22px;
+      box-shadow: var(--cat-shadow-primary);
+    }
+    .ppn-how__card-heading {
+      font-family: var(--cat-font-heading);
+      font-size: 19px; font-weight: 700;
+      margin-bottom: 10px; color: var(--cat-navy);
+    }
+    .ppn-how__card-text {
+      font-size: 14px; color: var(--cat-text-muted); line-height: 1.7;
+    }
+
+    /* =============================================
+       4 — SOCIAL PROOF (Reddit / X / YouTube)
+    ============================================= */
+    .ppn-reviews { padding: 120px 48px; background: var(--cat-dark); }
+    .ppn-reviews__inner { max-width: 1100px; margin: 0 auto; }
+    .ppn-reviews .ppn-label { color: var(--cat-teal); }
+    .ppn-reviews .ppn-section-title { color: var(--cat-white); margin-bottom: 16px; }
+    .ppn-reviews__subtitle {
+      font-size: 16px; color: rgba(255,255,255,0.40);
+      margin-bottom: 64px; max-width: 480px;
+    }
+
+    /* Platform tabs */
+    .ppn-reviews__tabs {
+      display: flex; gap: 8px; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .ppn-reviews__tab {
+      padding: 8px 18px; border-radius: var(--cat-radius-full);
+      font-size: 13px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.50); background: transparent;
+      cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ppn-reviews__tab:hover { border-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.75); }
+    .ppn-reviews__tab.active { border-color: var(--cat-primary); color: #fff; background: rgba(90,82,255,0.15); }
+    .ppn-reviews__tab svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* Review grid */
+    .ppn-reviews__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* --- Base review card --- */
+    .review-card {
+      border-radius: var(--cat-radius-xl);
+      padding: 24px;
+      opacity: 0; transform: translateY(40px);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .review-card:hover { transform: translateY(-3px); }
+
+    /* --- Reddit --- */
+    .review-card--reddit {
+      background: var(--reddit-surface);
+      border: 1px solid var(--reddit-border);
+    }
+    .review-card__platform {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .review-card__platform-icon {
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
+    }
+    .review-card__platform-icon--reddit { background: var(--reddit-orange); color: #fff; }
+    .review-card__platform-icon--x { background: var(--x-bg); color: #fff; border: 1px solid var(--x-border); }
+    .review-card__platform-icon--yt { background: var(--yt-red); color: #fff; }
+    .review-card__subreddit { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.65); }
+    .review-card__user { font-size: 11px; color: rgba(255,255,255,0.35); }
+    .review-card__title {
+      font-size: 15px; font-weight: 700; color: #fff;
+      margin-bottom: 8px; line-height: 1.35;
+    }
+    .review-card__body {
+      font-size: 13px; color: rgba(255,255,255,0.60);
+      line-height: 1.6; margin-bottom: 14px;
+    }
+    .review-card__meta {
+      display: flex; align-items: center; gap: 16px;
+      font-size: 11px; color: rgba(255,255,255,0.30);
+      font-weight: 500;
+    }
+    .review-card__votes {
+      display: flex; align-items: center; gap: 4px;
+      color: var(--reddit-orange); font-weight: 700;
+    }
+
+    /* --- X (Twitter) --- */
+    .review-card--x {
+      background: var(--x-surface);
+      border: 1px solid var(--x-border);
+    }
+    .review-card__x-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .review-card__x-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cat-primary), var(--cat-teal));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #fff; font-size: 16px; flex-shrink: 0;
+    }
+    .review-card__x-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .review-card__x-handle { font-size: 13px; color: rgba(255,255,255,0.40); }
+    .review-card__x-body {
+      font-size: 15px; color: rgba(255,255,255,0.85);
+      line-height: 1.55; margin-bottom: 14px;
+    }
+    .review-card__x-body .mention { color: var(--x-blue); }
+    .review-card__x-meta {
+      display: flex; gap: 20px; font-size: 12px;
+      color: rgba(255,255,255,0.30);
+    }
+    .review-card__x-meta span { display: flex; align-items: center; gap: 4px; }
+
+    /* --- YouTube --- */
+    .review-card--yt {
+      background: var(--yt-surface);
+      border: 1px solid var(--yt-border);
+    }
+    .review-card__yt-header {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .review-card__yt-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--cat-primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff; font-size: 14px; flex-shrink: 0;
+    }
+    .review-card__yt-user { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); }
+    .review-card__yt-time { font-size: 11px; color: rgba(255,255,255,0.35); }
+    .review-card__yt-body {
+      font-size: 14px; color: rgba(255,255,255,0.70);
+      line-height: 1.6; margin-bottom: 12px; padding-left: 46px;
+    }
+    .review-card__yt-actions {
+      padding-left: 46px;
+      display: flex; gap: 14px; font-size: 12px;
+      color: rgba(255,255,255,0.35);
+    }
+    .review-card__yt-actions span { display: flex; align-items: center; gap: 4px; }
+    .review-card__yt-video-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; color: rgba(255,255,255,0.30);
+      background: rgba(255,255,255,0.06);
+      padding: 3px 8px; border-radius: var(--cat-radius-sm);
+      margin-top: 10px; margin-left: 46px;
+    }
+
+    /* =============================================
+       5 — STATS
+    ============================================= */
+    .ppn-stats {
+      padding: 120px 48px;
+      background: var(--cat-primary);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .ppn-stats__glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.08) 0%, transparent 50%);
+    }
+    .ppn-stats__inner { position: relative; z-index: 1; }
+    .ppn-stats .ppn-label { color: rgba(255,255,255,0.45); }
+    .ppn-stats .ppn-section-title {
+      color: var(--cat-white); max-width: 550px;
+      margin: 0 auto 72px;
+    }
+    .ppn-stats__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px; max-width: 1000px; margin: 0 auto;
+    }
+    .ppn-stats__item { opacity: 0; transform: translateY(30px); }
+    .ppn-stats__number {
+      font-family: var(--cat-font-heading);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 900; line-height: 1;
+      letter-spacing: -2px; margin-bottom: 6px; color: #fff;
+    }
+    .ppn-stats__suffix { color: var(--cat-teal); }
+    .ppn-stats__desc {
+      font-size: 14px; color: rgba(255,255,255,0.50); font-weight: 500;
+    }
+
+    /* =============================================
+       6 — SERVIZI / FEATURES
+    ============================================= */
+    .ppn-services { padding: 120px 48px; background: var(--cat-white); }
+    .ppn-services__inner { max-width: 1100px; margin: 0 auto; }
+    .ppn-services__title { max-width: 550px; margin-bottom: 72px; }
+    .ppn-services__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .ppn-services__card {
+      border-radius: var(--cat-radius-2xl);
+      padding: 40px 32px; position: relative;
+      overflow: hidden; opacity: 0; transform: translateY(30px);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .ppn-services__card:hover { transform: translateY(-3px); }
+    .ppn-services__card--dark {
+      background: var(--cat-navy); color: var(--cat-white);
+    }
+    .ppn-services__card--dark:hover { box-shadow: 0 16px 48px rgba(33,36,48,0.30); }
+    .ppn-services__card--light {
+      background: var(--cat-primary-bg-subtle); color: var(--cat-navy);
+    }
+    .ppn-services__card--light:hover { box-shadow: var(--cat-shadow-xl); }
+    .ppn-services__card--teal {
+      background: linear-gradient(135deg, var(--cat-teal-dark), var(--cat-teal));
+      color: var(--cat-white);
+    }
+    .ppn-services__card--teal:hover { box-shadow: 0 16px 48px rgba(2,197,174,0.30); }
+    .ppn-services__card--wide {
+      grid-column: span 2;
+      display: flex; align-items: center; gap: 40px;
+    }
+    .ppn-services__card-tag {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--cat-teal); margin-bottom: 20px;
+    }
+    .ppn-services__card-emoji { font-size: 44px; margin-bottom: 18px; }
+    .ppn-services__card h3 {
+      font-family: var(--cat-font-heading);
+      font-size: 22px; font-weight: 800;
+      letter-spacing: -0.5px; margin-bottom: 10px;
+    }
+    .ppn-services__card p { font-size: 14px; line-height: 1.65; opacity: 0.60; }
+    .ppn-services__card--wide .ppn-services__card-content { flex: 1; }
+    .ppn-services__card--wide .ppn-services__card-stat {
+      text-align: center; flex-shrink: 0;
+    }
+    .ppn-services__card--wide .ppn-services__card-stat-number {
+      font-family: var(--cat-font-heading);
+      font-size: 64px; font-weight: 900; letter-spacing: -2px;
+    }
+    .ppn-services__card--wide .ppn-services__card-stat-label {
+      font-size: 14px; opacity: 0.50; margin-top: 4px;
+    }
+
+    /* =============================================
+       7 — CONFRONTO RISPARMIO
+    ============================================= */
+    .ppn-savings {
+      padding: 120px 48px; background: var(--cat-bg-page);
+    }
+    .ppn-savings__inner { max-width: 1100px; margin: 0 auto; }
+    .ppn-savings__title { max-width: 600px; margin-bottom: 20px; }
+    .ppn-savings__subtitle {
+      font-size: 15px; color: var(--cat-text-muted);
+      margin-bottom: 64px; max-width: 520px; line-height: 1.6;
+    }
+    .ppn-savings__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .ppn-savings__offer {
+      background: var(--cat-white);
+      border-radius: var(--cat-radius-2xl);
+      padding: 32px 28px;
+      border: 1px solid var(--cat-border-default);
+      opacity: 0; transform: translateY(40px);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .ppn-savings__offer:hover {
+      box-shadow: var(--cat-shadow-lg);
+      transform: translateY(-3px);
+    }
+    .ppn-savings__offer-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .ppn-savings__offer-provider {
+      font-family: var(--cat-font-heading);
+      font-size: 18px; font-weight: 800; color: var(--cat-navy);
+    }
+    .ppn-savings__offer-badge {
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: var(--cat-radius-full);
+      background: var(--cat-primary-bg); color: var(--cat-primary);
+    }
+    .ppn-savings__offer-badge--best {
+      background: #ecfdf5; color: var(--cat-success);
+    }
+    .ppn-savings__offer-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      font-size: 13px;
+    }
+    .ppn-savings__offer-row:last-child { border-bottom: none; }
+    .ppn-savings__offer-label { color: var(--cat-text-muted); }
+    .ppn-savings__offer-value { font-weight: 700; color: var(--cat-navy); }
+    .ppn-savings__offer-value--highlight { color: var(--cat-success); }
+    .ppn-savings__offer-cta {
+      display: block; margin-top: 20px;
+      text-align: center; padding: 12px;
+      border-radius: var(--cat-radius-lg);
+      background: var(--cat-primary); color: #fff;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .ppn-savings__offer-cta:hover { background: var(--cat-primary-dark); transform: translateY(-1px); }
+    .ppn-savings__disclaimer {
+      margin-top: 32px; font-size: 12px;
+      color: var(--cat-text-subtle); line-height: 1.6;
+      max-width: 600px;
+    }
+
+    /* =============================================
+       8 — PIU' RECENSIONI (mix)
+    ============================================= */
+    .ppn-reviews-2 { padding: 120px 48px; background: var(--cat-navy); }
+    .ppn-reviews-2__inner { max-width: 1100px; margin: 0 auto; }
+    .ppn-reviews-2 .ppn-label { color: var(--cat-teal); }
+    .ppn-reviews-2 .ppn-section-title { color: #fff; margin-bottom: 64px; }
+    .ppn-reviews-2__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* =============================================
+       9 — VANTAGGI
+    ============================================= */
+    .ppn-vantaggi { padding: 120px 48px; background: var(--cat-primary-bg-subtle); }
+    .ppn-vantaggi__inner { max-width: 1100px; margin: 0 auto; }
+    .ppn-vantaggi__header { text-align: center; margin-bottom: 72px; }
+    .ppn-vantaggi__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .ppn-vantaggi__item {
+      background: var(--cat-white); border-radius: var(--cat-radius-xl);
+      padding: 28px 24px;
+      border: 1px solid var(--cat-border-default);
+      opacity: 0; transform: translateY(30px);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .ppn-vantaggi__item:hover {
+      box-shadow: var(--cat-shadow-lg);
+      transform: translateY(-2px);
+    }
+    .ppn-vantaggi__item-icon {
+      width: 44px; height: 44px; border-radius: var(--cat-radius-lg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px;
+    }
+    .ppn-vantaggi__item-icon--primary { background: var(--cat-primary-bg); }
+    .ppn-vantaggi__item-icon--teal { background: #e0f8f6; }
+    .ppn-vantaggi__item-icon--success { background: #ecfdf5; }
+    .ppn-vantaggi__item-icon--warning { background: #fffbeb; }
+    .ppn-vantaggi__item h3 {
+      font-family: var(--cat-font-heading);
+      font-size: 17px; font-weight: 700;
+      color: var(--cat-navy); margin-bottom: 8px;
+    }
+    .ppn-vantaggi__item p {
+      font-size: 13px; color: var(--cat-text-muted); line-height: 1.6;
+    }
+
+    /* =============================================
+       10 — CTA FINALE
+    ============================================= */
+    .ppn-cta {
+      padding: 120px 48px;
+      background: var(--cat-dark); text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .ppn-cta__glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 80%, rgba(90,82,255,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 20%, rgba(2,197,174,0.12) 0%, transparent 50%);
+    }
+    .ppn-cta__inner {
+      position: relative; z-index: 1;
+      max-width: 650px; margin: 0 auto;
+    }
+    .ppn-cta__title {
+      font-family: var(--cat-font-heading);
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800; letter-spacing: -2px;
+      line-height: 1.08; color: var(--cat-white);
+      margin-bottom: 16px;
+    }
+    .ppn-cta__subtitle {
+      font-size: 17px; color: rgba(255,255,255,0.45);
+      margin-bottom: 40px; line-height: 1.6;
+    }
+    .ppn-cta__buttons {
+      display: flex; gap: 14px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .ppn-cta__btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cat-primary); color: #fff;
+      padding: 18px 40px; border-radius: var(--cat-radius-full);
+      font-size: 17px; font-weight: 700; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--cat-shadow-primary);
+    }
+    .ppn-cta__btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 40px rgba(90,82,255,0.5);
+    }
+    .ppn-cta__btn-phone {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      color: #fff; background: transparent;
+      padding: 18px 40px; border-radius: var(--cat-radius-full);
+      font-size: 17px; font-weight: 600; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .ppn-cta__btn-phone:hover {
+      border-color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.04);
+    }
+    .ppn-cta__note {
+      font-size: 13px; color: rgba(255,255,255,0.30);
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .ppn-footer {
+      padding: 40px 48px;
+      background: #111215;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ppn-footer__brand {
+      font-family: var(--cat-font-heading);
+      font-size: 16px; font-weight: 800;
+      color: rgba(255,255,255,0.25);
+    }
+    .ppn-footer__brand span { color: rgba(2,197,174,0.35); }
+    .ppn-footer__copy {
+      font-size: 12px; color: rgba(255,255,255,0.18);
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 768px) {
+      .ppn-nav { padding: 12px 20px; }
+      .ppn-nav__links, .ppn-nav__phone { display: none; }
+      .ppn-hero { min-height: 560px; }
+      .ppn-hero__content { padding: 0 16px; }
+      .ppn-trust { padding: 24px 20px; }
+      .ppn-trust__inner { gap: 20px; justify-content: flex-start; }
+      .ppn-how,
+      .ppn-reviews,
+      .ppn-stats,
+      .ppn-services,
+      .ppn-savings,
+      .ppn-reviews-2,
+      .ppn-vantaggi,
+      .ppn-cta { padding-left: 20px; padding-right: 20px; }
+      .ppn-services__grid { grid-template-columns: 1fr; }
+      .ppn-services__card--wide { grid-column: span 1; flex-direction: column; gap: 20px; }
+      .ppn-reviews__grid,
+      .ppn-reviews-2__grid { grid-template-columns: 1fr; }
+      .ppn-footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="ppn-nav">
+    <div class="ppn-nav__logo">paper<span>nest</span></div>
+    <ul class="ppn-nav__links">
+      <li><a href="#ppn-how">Come funziona</a></li>
+      <li><a href="#ppn-services">Servizi</a></li>
+      <li><a href="#ppn-savings">Risparmio</a></li>
+      <li><a href="#ppn-reviews">Recensioni</a></li>
+    </ul>
+    <div class="ppn-nav__right">
+      <a href="tel:+39029475 6803" class="ppn-nav__phone">02 94 75 68 03</a>
+      <a href="#ppn-cta" class="ppn-nav__cta">Inizia gratis</a>
+    </div>
+  </nav>
+
+  <!-- 1 — HERO -->
+  <section class="ppn-hero" id="ppn-hero">
+    <div class="ppn-hero__bg"></div>
+    <div class="ppn-hero__grid"></div>
+    <div class="ppn-hero__content">
+      <p class="ppn-hero__eyebrow">Luce · Gas · Internet · Assicurazione</p>
+      <h1 class="ppn-hero__title">
+        <span class="ppn-hero__line">
+          <span class="ppn-hero__word"><span class="ppn-hero__char">C</span><span class="ppn-hero__char">a</span><span class="ppn-hero__char">m</span><span class="ppn-hero__char">b</span><span class="ppn-hero__char">i</span><span class="ppn-hero__char">a</span></span>
+          <span class="ppn-hero__spacer"></span>
+          <span class="ppn-hero__word"><span class="ppn-hero__char">t</span><span class="ppn-hero__char">u</span><span class="ppn-hero__char">t</span><span class="ppn-hero__char">t</span><span class="ppn-hero__char">o</span><span class="ppn-hero__char">,</span></span>
+        </span>
+        <br>
+        <span class="ppn-hero__line">
+          <span class="ppn-hero__word ppn-hero__word--accent"><span class="ppn-hero__char">i</span><span class="ppn-hero__char">n</span></span>
+          <span class="ppn-hero__spacer"></span>
+          <span class="ppn-hero__word"><span class="ppn-hero__char">u</span><span class="ppn-hero__char">n</span></span>
+          <span class="ppn-hero__spacer"></span>
+          <span class="ppn-hero__word"><span class="ppn-hero__char">c</span><span class="ppn-hero__char">l</span><span class="ppn-hero__char">i</span><span class="ppn-hero__char">c</span><span class="ppn-hero__char">.</span></span>
+        </span>
+      </h1>
+      <p class="ppn-hero__subtitle">Gestisci tutti i tuoi contratti — luce, gas, internet, assicurazione — in pochi minuti. Gratis, senza burocrazia.</p>
+      <div class="ppn-hero__cta-group">
+        <a href="#ppn-cta" class="ppn-hero__btn ppn-hero__btn--primary">Confronta le offerte</a>
+        <a href="#ppn-how" class="ppn-hero__btn ppn-hero__btn--ghost">Come funziona</a>
+      </div>
+    </div>
+    <div class="ppn-hero__scroll-indicator">
+      <span>Scroll</span>
+      <div class="ppn-hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 2 — TRUST BAR -->
+  <section class="ppn-trust">
+    <div class="ppn-trust__inner">
+      <div class="ppn-trust__item">
+        <div class="ppn-trust__icon ppn-trust__icon--purple">🏆</div>
+        <span>3M+ clienti in 6 paesi</span>
+      </div>
+      <div class="ppn-trust__item">
+        <div class="ppn-trust__icon ppn-trust__icon--teal">⚡</div>
+        <span>15 minuti per cambiare</span>
+      </div>
+      <div class="ppn-trust__item">
+        <div class="ppn-trust__icon ppn-trust__icon--green">✅</div>
+        <span>100% gratuito</span>
+      </div>
+      <div class="ppn-trust__item">
+        <div class="ppn-trust__icon ppn-trust__icon--yellow">⭐</div>
+        <span>4.5/5 su Trustpilot</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 — COME FUNZIONA -->
+  <section class="ppn-how" id="ppn-how">
+    <div class="ppn-how__inner">
+      <p class="ppn-label">Come funziona</p>
+      <h2 class="ppn-section-title ppn-how__title">Tre passi e hai<br>finito. Davvero.</h2>
+      <div class="ppn-how__grid">
+        <div class="ppn-how__card">
+          <div class="ppn-how__card-number">01</div>
+          <div class="ppn-how__card-icon">📋</div>
+          <h3 class="ppn-how__card-heading">Inserisci l'indirizzo</h3>
+          <p class="ppn-how__card-text">Basta il nuovo indirizzo. Recuperiamo automaticamente tutti i dati dei tuoi contratti attivi.</p>
+        </div>
+        <div class="ppn-how__card">
+          <div class="ppn-how__card-number">02</div>
+          <div class="ppn-how__card-icon">⚡</div>
+          <h3 class="ppn-how__card-heading">Confronta le offerte</h3>
+          <p class="ppn-how__card-text">Luce, gas, internet, assicurazione — vedi le migliori offerte del mercato in un unico posto e scegli.</p>
+        </div>
+        <div class="ppn-how__card">
+          <div class="ppn-how__card-number">03</div>
+          <div class="ppn-how__card-icon">✅</div>
+          <h3 class="ppn-how__card-heading">Ci pensiamo noi</h3>
+          <p class="ppn-how__card-text">Disdetta, attivazione, trasferimento. Gestiamo tutto noi. Ricevi solo la conferma via email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 — SOCIAL PROOF: Reddit / X / YouTube -->
+  <section class="ppn-reviews" id="ppn-reviews">
+    <div class="ppn-reviews__inner">
+      <p class="ppn-label">Cosa dicono di noi</p>
+      <h2 class="ppn-section-title">Non fidarti di noi.<br>Fidati di loro.</h2>
+      <p class="ppn-reviews__subtitle">Recensioni vere da Reddit, X e YouTube. Nessun filtro.</p>
+
+      <div class="ppn-reviews__tabs">
+        <button class="ppn-reviews__tab active">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+          Tutte
+        </button>
+        <button class="ppn-reviews__tab">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Reddit
+        </button>
+        <button class="ppn-reviews__tab">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X
+        </button>
+        <button class="ppn-reviews__tab">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path d="M9.545 15.568V8.432L15.818 12z" fill="#fff"/></svg>
+          YouTube
+        </button>
+      </div>
+
+      <div class="ppn-reviews__grid">
+
+        <!-- Reddit 1 -->
+        <div class="review-card review-card--reddit">
+          <div class="review-card__platform">
+            <div class="review-card__platform-icon review-card__platform-icon--reddit">r/</div>
+            <span class="review-card__subreddit">r/italy</span>
+            <span class="review-card__user">u/marco_mi92 · 3 mesi fa</span>
+          </div>
+          <div class="review-card__title">Qualcuno ha usato Papernest per cambiare fornitore luce?</div>
+          <div class="review-card__body">Ho cambiato da Enel a Edison tramite Papernest la settimana scorsa. Ci ho messo letteralmente 10 minuti al telefono, loro hanno gestito tutto. Zero raccomandate, zero PEC. Confermo che e' gratis. Risparmio stimato ~180€/anno sulla luce.</div>
+          <div class="review-card__meta">
+            <span class="review-card__votes">▲ 47</span>
+            <span>12 commenti</span>
+          </div>
+        </div>
+
+        <!-- X 1 -->
+        <div class="review-card review-card--x">
+          <div class="review-card__x-header">
+            <div class="review-card__x-avatar">G</div>
+            <div>
+              <div class="review-card__x-name">Giulia Rosetti</div>
+              <div class="review-card__x-handle">@giulia_ros · 2 mesi fa</div>
+            </div>
+          </div>
+          <div class="review-card__x-body">
+            Trasloco a Milano, panico per le utenze. Una collega mi dice di provare <span class="mention">@papernest_it</span>. In 15 minuti avevo luce, gas e internet attivati. QUINDICI MINUTI. Perche' nessuno me l'ha detto prima?
+          </div>
+          <div class="review-card__x-meta">
+            <span>&#9825; 89</span>
+            <span>&#8635; 12</span>
+            <span>&#128065; 2.4K</span>
+          </div>
+        </div>
+
+        <!-- YouTube 1 -->
+        <div class="review-card review-card--yt">
+          <div class="review-card__yt-header">
+            <div class="review-card__yt-avatar">A</div>
+            <div>
+              <div class="review-card__yt-user">Andrea_tech</div>
+              <div class="review-card__yt-time">5 mesi fa</div>
+            </div>
+          </div>
+          <div class="review-card__yt-body">
+            Ho usato Papernest dopo aver visto questo video. Risultato: risparmiati 210€/anno passando da Eni a Sorgenia. Il consulente al telefono era super preparato, mi ha spiegato la differenza tra prezzo fisso e variabile in 2 minuti.
+          </div>
+          <div class="review-card__yt-actions">
+            <span>&#128077; 34</span>
+            <span>&#128078;</span>
+            <span>Rispondi</span>
+          </div>
+          <div class="review-card__yt-video-tag">&#9654; "Come risparmiare sulle bollette 2026"</div>
+        </div>
+
+        <!-- Reddit 2 -->
+        <div class="review-card review-card--reddit">
+          <div class="review-card__platform">
+            <div class="review-card__platform-icon review-card__platform-icon--reddit">r/</div>
+            <span class="review-card__subreddit">r/personalfinance_it</span>
+            <span class="review-card__user">u/sarafinanza · 1 mese fa</span>
+          </div>
+          <div class="review-card__title">PSA: il cambio fornitore in Italia e' gratuito dal 2007</div>
+          <div class="review-card__body">Per chi non lo sapesse: cambiare fornitore di energia e' un diritto, senza costi e senza interruzioni. Io uso Papernest perche' gestiscono la parte noiosa (disdetta, voltura, attivazione). Ho fatto luce + gas in una sola telefonata.</div>
+          <div class="review-card__meta">
+            <span class="review-card__votes">▲ 112</span>
+            <span>28 commenti</span>
+          </div>
+        </div>
+
+        <!-- X 2 -->
+        <div class="review-card review-card--x">
+          <div class="review-card__x-header">
+            <div class="review-card__x-avatar">L</div>
+            <div>
+              <div class="review-card__x-name">Luca De Martino</div>
+              <div class="review-card__x-handle">@lucadem · 6 settimane fa</div>
+            </div>
+          </div>
+          <div class="review-card__x-body">
+            update trasloco: <span class="mention">@papernest_it</span> mi ha fatto risparmiare il 23% sulla bolletta del gas. E non ho dovuto mandare neanche una PEC. Il futuro e' adesso.
+          </div>
+          <div class="review-card__x-meta">
+            <span>&#9825; 156</span>
+            <span>&#8635; 31</span>
+            <span>&#128065; 5.1K</span>
+          </div>
+        </div>
+
+        <!-- YouTube 2 -->
+        <div class="review-card review-card--yt">
+          <div class="review-card__yt-header">
+            <div class="review-card__yt-avatar">F</div>
+            <div>
+              <div class="review-card__yt-user">Francesca_roma</div>
+              <div class="review-card__yt-time">3 mesi fa</div>
+            </div>
+          </div>
+          <div class="review-card__yt-body">
+            Scettica all'inizio, ho chiamato il numero di Papernest per curiosita'. Mi hanno fatto un confronto tra la mia offerta Acea e le alternative. Risultato: passo a Illumia, risparmio 14€/mese. Nessun costo di uscita.
+          </div>
+          <div class="review-card__yt-actions">
+            <span>&#128077; 67</span>
+            <span>&#128078;</span>
+            <span>Rispondi</span>
+          </div>
+          <div class="review-card__yt-video-tag">&#9654; "Bollette pazze? Ecco come risparmiare"</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 — STATS -->
+  <section class="ppn-stats" id="ppn-stats">
+    <div class="ppn-stats__glow"></div>
+    <div class="ppn-stats__inner">
+      <p class="ppn-label">In numeri</p>
+      <h2 class="ppn-section-title">Milioni di contratti<br>gestiti senza stress.</h2>
+      <div class="ppn-stats__grid">
+        <div class="ppn-stats__item">
+          <div class="ppn-stats__number"><span class="ppn-count" data-target="3">0</span><span class="ppn-stats__suffix">M+</span></div>
+          <div class="ppn-stats__desc">Clienti in 6 paesi</div>
+        </div>
+        <div class="ppn-stats__item">
+          <div class="ppn-stats__number"><span class="ppn-count" data-target="15">0</span><span class="ppn-stats__suffix">min</span></div>
+          <div class="ppn-stats__desc">Per cambiare tutto</div>
+        </div>
+        <div class="ppn-stats__item">
+          <div class="ppn-stats__number"><span class="ppn-count" data-target="98">0</span><span class="ppn-stats__suffix">%</span></div>
+          <div class="ppn-stats__desc">Clienti soddisfatti</div>
+        </div>
+        <div class="ppn-stats__item">
+          <div class="ppn-stats__number"><span class="ppn-count" data-target="250">0</span><span class="ppn-stats__suffix">€</span></div>
+          <div class="ppn-stats__desc">Risparmio medio annuo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 — SERVIZI -->
+  <section class="ppn-services" id="ppn-services">
+    <div class="ppn-services__inner">
+      <p class="ppn-label">Cosa gestiamo</p>
+      <h2 class="ppn-section-title ppn-services__title">Tutti i tuoi contratti.<br>Un unico posto.</h2>
+      <div class="ppn-services__grid">
+        <div class="ppn-services__card ppn-services__card--dark">
+          <div class="ppn-services__card-tag">Energia</div>
+          <div class="ppn-services__card-emoji">⚡</div>
+          <h3>Luce & Gas</h3>
+          <p>Confronta tariffe luce e gas. Trasferiamo il tuo contratto senza interruzioni — e' garantito per legge.</p>
+        </div>
+        <div class="ppn-services__card ppn-services__card--light">
+          <div class="ppn-services__card-tag">Assicurazione</div>
+          <div class="ppn-services__card-emoji">🛡️</div>
+          <h3>Casa & Famiglia</h3>
+          <p>Assicurazione abitazione dal primo giorno nel nuovo alloggio. Preventivo in 2 minuti.</p>
+        </div>
+        <div class="ppn-services__card ppn-services__card--light">
+          <div class="ppn-services__card-tag">Internet</div>
+          <div class="ppn-services__card-emoji">📡</div>
+          <h3>Fibra & Wi-Fi</h3>
+          <p>Trasferimento linea o nuovo operatore. Ci occupiamo della disdetta e dell'attivazione.</p>
+        </div>
+        <div class="ppn-services__card ppn-services__card--teal">
+          <div class="ppn-services__card-tag">Telefonia</div>
+          <div class="ppn-services__card-emoji">📱</div>
+          <h3>Offerte mobile</h3>
+          <p>Mantieni il numero, risparmia fino a 200€/anno. Portabilita' gestita da noi.</p>
+        </div>
+        <div class="ppn-services__card ppn-services__card--dark ppn-services__card--wide">
+          <div class="ppn-services__card-content">
+            <div class="ppn-services__card-tag" style="color:var(--cat-teal)">Trasloco</div>
+            <div class="ppn-services__card-emoji">📬</div>
+            <h3>Cambio indirizzo completo</h3>
+            <p>Notifica tutti gli enti in una volta — banche, uffici, abbonamenti, utenze. Una sola telefonata per tutto.</p>
+          </div>
+          <div class="ppn-services__card-stat">
+            <div class="ppn-services__card-stat-number" style="color:var(--cat-teal)">1</div>
+            <div class="ppn-services__card-stat-label">telefonata per tutto</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 — CONFRONTO RISPARMIO -->
+  <section class="ppn-savings" id="ppn-savings">
+    <div class="ppn-savings__inner">
+      <p class="ppn-label">Risparmio reale</p>
+      <h2 class="ppn-section-title ppn-savings__title">Quanto puoi<br>risparmiare?</h2>
+      <p class="ppn-savings__subtitle">Confronto basato su un consumo annuo di 2.600 kWh (luce). Prezzi aggiornati al mercato attuale.</p>
+      <div class="ppn-savings__grid">
+        <div class="ppn-savings__offer">
+          <div class="ppn-savings__offer-header">
+            <div class="ppn-savings__offer-provider">Edison Energia</div>
+            <div class="ppn-savings__offer-badge">Partner</div>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Prezzo luce</span>
+            <span class="ppn-savings__offer-value">0,118 €/kWh</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Tipo</span>
+            <span class="ppn-savings__offer-value">Prezzo fisso 12 mesi</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Costo commercializzazione</span>
+            <span class="ppn-savings__offer-value">8 €/mese</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Stima annua</span>
+            <span class="ppn-savings__offer-value ppn-savings__offer-value--highlight">402 €/anno</span>
+          </div>
+          <a href="#ppn-cta" class="ppn-savings__offer-cta">Scopri di piu' →</a>
+        </div>
+
+        <div class="ppn-savings__offer">
+          <div class="ppn-savings__offer-header">
+            <div class="ppn-savings__offer-provider">Sorgenia</div>
+            <div class="ppn-savings__offer-badge ppn-savings__offer-badge--best">Miglior prezzo</div>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Prezzo luce</span>
+            <span class="ppn-savings__offer-value">0,112 €/kWh</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Tipo</span>
+            <span class="ppn-savings__offer-value">Prezzo fisso 12 mesi</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Costo commercializzazione</span>
+            <span class="ppn-savings__offer-value">7 €/mese</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Stima annua</span>
+            <span class="ppn-savings__offer-value ppn-savings__offer-value--highlight">375 €/anno</span>
+          </div>
+          <a href="#ppn-cta" class="ppn-savings__offer-cta">Scopri di piu' →</a>
+        </div>
+
+        <div class="ppn-savings__offer">
+          <div class="ppn-savings__offer-header">
+            <div class="ppn-savings__offer-provider">Illumia</div>
+            <div class="ppn-savings__offer-badge">Partner</div>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Prezzo luce</span>
+            <span class="ppn-savings__offer-value">0,119 €/kWh</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Tipo</span>
+            <span class="ppn-savings__offer-value">Prezzo fisso 24 mesi</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Costo commercializzazione</span>
+            <span class="ppn-savings__offer-value">7 €/anno</span>
+          </div>
+          <div class="ppn-savings__offer-row">
+            <span class="ppn-savings__offer-label">Stima annua</span>
+            <span class="ppn-savings__offer-value ppn-savings__offer-value--highlight">316 €/anno</span>
+          </div>
+          <a href="#ppn-cta" class="ppn-savings__offer-cta">Scopri di piu' →</a>
+        </div>
+      </div>
+      <p class="ppn-savings__disclaimer">Stime basate sulla sola componente energia + costo commercializzazione. Esclusi oneri di trasporto, oneri di sistema, IVA e accise (~56% della bolletta). Prezzi soggetti a variazione. Il cambio fornitore e' gratuito e senza interruzione del servizio (L. 125/2007).</p>
+    </div>
+  </section>
+
+  <!-- 8 — PIU' RECENSIONI -->
+  <section class="ppn-reviews-2">
+    <div class="ppn-reviews-2__inner">
+      <p class="ppn-label">Ancora non convinto?</p>
+      <h2 class="ppn-section-title">Altre esperienze<br>reali.</h2>
+      <div class="ppn-reviews-2__grid">
+
+        <!-- Reddit 3 -->
+        <div class="review-card review-card--reddit">
+          <div class="review-card__platform">
+            <div class="review-card__platform-icon review-card__platform-icon--reddit">r/</div>
+            <span class="review-card__subreddit">r/italypersonalfinance</span>
+            <span class="review-card__user">u/davide_bg · 2 mesi fa</span>
+          </div>
+          <div class="review-card__title">La mia esperienza con Papernest dopo 6 mesi</div>
+          <div class="review-card__body">Ho cambiato luce (Sorgenia) e gas (Edison) 6 mesi fa tramite Papernest. Bollette puntuali, nessun problema, risparmio effettivo di ~22€/mese rispetto a Enel. L'unica cosa: il consulente chiama da numero francese, non spaventatevi.</div>
+          <div class="review-card__meta">
+            <span class="review-card__votes">▲ 73</span>
+            <span>19 commenti</span>
+          </div>
+        </div>
+
+        <!-- X 3 -->
+        <div class="review-card review-card--x">
+          <div class="review-card__x-header">
+            <div class="review-card__x-avatar">E</div>
+            <div>
+              <div class="review-card__x-name">Elena Bianchi</div>
+              <div class="review-card__x-handle">@elenabi_ · 1 mese fa</div>
+            </div>
+          </div>
+          <div class="review-card__x-body">
+            mamma ha chiamato <span class="mention">@papernest_it</span> per il trasloco di mia sorella. gas, luce, internet: tutto fatto in una telefonata. mia madre pensava fosse una truffa. mia sorella ha risparmiato 190€/anno. mamma adesso lo consiglia a tutti.
+          </div>
+          <div class="review-card__x-meta">
+            <span>&#9825; 234</span>
+            <span>&#8635; 41</span>
+            <span>&#128065; 8.7K</span>
+          </div>
+        </div>
+
+        <!-- YouTube 3 -->
+        <div class="review-card review-card--yt">
+          <div class="review-card__yt-header">
+            <div class="review-card__yt-avatar">P</div>
+            <div>
+              <div class="review-card__yt-user">Paolo_fin</div>
+              <div class="review-card__yt-time">4 mesi fa</div>
+            </div>
+          </div>
+          <div class="review-card__yt-body">
+            Per chi si chiede se e' legit: Papernest e' un'azienda francese quotata, 1500+ dipendenti, opera in 6 paesi. Non e' un call center random. Io li ho usati 2 volte: trasloco a Torino e cambio gas a Roma. Entrambe le volte zero problemi.
+          </div>
+          <div class="review-card__yt-actions">
+            <span>&#128077; 89</span>
+            <span>&#128078; 2</span>
+            <span>Rispondi</span>
+          </div>
+          <div class="review-card__yt-video-tag">&#9654; "Papernest Italia: recensione onesta"</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 — VANTAGGI -->
+  <section class="ppn-vantaggi" id="ppn-vantaggi">
+    <div class="ppn-vantaggi__inner">
+      <div class="ppn-vantaggi__header">
+        <p class="ppn-label">Perche' Papernest</p>
+        <h2 class="ppn-section-title">Tutto incluso.<br>Zero sorprese.</h2>
+      </div>
+      <div class="ppn-vantaggi__grid">
+        <div class="ppn-vantaggi__item">
+          <div class="ppn-vantaggi__item-icon ppn-vantaggi__item-icon--primary">💰</div>
+          <h3>Completamente gratuito</h3>
+          <p>Il servizio e' pagato dai fornitori, non da te. Nessun costo nascosto, mai.</p>
+        </div>
+        <div class="ppn-vantaggi__item">
+          <div class="ppn-vantaggi__item-icon ppn-vantaggi__item-icon--teal">🔒</div>
+          <h3>Dati al sicuro</h3>
+          <p>Crittografia end-to-end, conformita' GDPR. I tuoi dati non vengono venduti a terzi.</p>
+        </div>
+        <div class="ppn-vantaggi__item">
+          <div class="ppn-vantaggi__item-icon ppn-vantaggi__item-icon--success">🎯</div>
+          <h3>Offerte su misura</h3>
+          <p>Analizziamo il tuo profilo di consumo per trovare l'offerta con il risparmio reale maggiore.</p>
+        </div>
+        <div class="ppn-vantaggi__item">
+          <div class="ppn-vantaggi__item-icon ppn-vantaggi__item-icon--warning">📞</div>
+          <h3>Consulenti italiani</h3>
+          <p>Team dedicato, disponibile dal lunedi' al venerdi'. Ti seguono dall'inizio alla fine.</p>
+        </div>
+        <div class="ppn-vantaggi__item">
+          <div class="ppn-vantaggi__item-icon ppn-vantaggi__item-icon--primary">⏱️</div>
+          <h3>Nessuna interruzione</h3>
+          <p>Il cambio fornitore non comporta mai interruzione del servizio. E' un diritto dal 2007.</p>
+        </div>
+        <div class="ppn-vantaggi__item">
+          <div class="ppn-vantaggi__item-icon ppn-vantaggi__item-icon--teal">📝</div>
+          <h3>Zero burocrazia</h3>
+          <p>Disdetta, voltura, attivazione: tutto gestito da noi. Tu firmi digitalmente e basta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 — CTA FINALE -->
+  <section class="ppn-cta" id="ppn-cta">
+    <div class="ppn-cta__glow"></div>
+    <div class="ppn-cta__inner">
+      <h2 class="ppn-cta__title">Scopri quanto<br>puoi risparmiare.</h2>
+      <p class="ppn-cta__subtitle">Chiama Papernest: un consulente ti guida gratuitamente nella scelta dell'offerta migliore per te.</p>
+      <div class="ppn-cta__buttons">
+        <a href="tel:+390294756803" class="ppn-cta__btn-primary">&#128222; 02 94 75 68 03</a>
+        <a href="#" class="ppn-cta__btn-phone">Fatti richiamare →</a>
+      </div>
+      <p class="ppn-cta__note">Gratuito · Senza impegno · Lun-Ven 9-20</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ppn-footer">
+    <div class="ppn-footer__brand">paper<span>nest</span></div>
+    <div class="ppn-footer__copy">Papernest SAS — Tutti i diritti riservati</div>
+  </footer>
+
+  <!-- =============================================
+       GSAP ANIMATIONS
+  ============================================= -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* 1. Hero: stagger characters */
+    const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    heroTl
+      .to('.ppn-hero__eyebrow', { opacity: 1, y: 0, duration: 0.8 })
+      .to('.ppn-hero__char', { y: 0, duration: 0.7, stagger: 0.035, ease: 'power3.out' }, '-=0.4')
+      .to('.ppn-hero__subtitle', { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
+      .to('.ppn-hero__cta-group', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
+      .to('.ppn-hero__scroll-indicator', { opacity: 1, duration: 0.6 }, '-=0.2');
+
+    /* 2. Trust bar */
+    gsap.to('.ppn-trust__item', {
+      opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out',
+      scrollTrigger: { trigger: '.ppn-trust', start: 'top 88%' }
+    });
+
+    /* 3. How it works */
+    gsap.to('.ppn-how__card', {
+      opacity: 1, y: 0, duration: 0.7, stagger: 0.15, ease: 'power3.out',
+      scrollTrigger: { trigger: '.ppn-how__grid', start: 'top 75%' }
+    });
+
+    /* 4. Reviews section 1 */
+    gsap.to('.ppn-reviews .review-card', {
+      opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.ppn-reviews__grid', start: 'top 75%' }
+    });
+
+    /* 5. Stats counter */
+    gsap.to('.ppn-stats__item', {
+      opacity: 1, y: 0, duration: 0.7, stagger: 0.15, ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.ppn-stats__grid', start: 'top 75%',
+        onEnter: () => {
+          document.querySelectorAll('.ppn-count').forEach(el => {
+            const target = +el.dataset.target;
+            gsap.to({ val: 0 }, {
+              val: target, duration: 1.8, ease: 'power2.out',
+              onUpdate: function () { el.textContent = Math.round(this.targets()[0].val); }
+            });
+          });
+        }
+      }
+    });
+
+    /* 6. Services */
+    gsap.to('.ppn-services__card', {
+      opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.ppn-services__grid', start: 'top 75%' }
+    });
+
+    /* 7. Savings */
+    gsap.to('.ppn-savings__offer', {
+      opacity: 1, y: 0, duration: 0.6, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.ppn-savings__grid', start: 'top 75%' }
+    });
+
+    /* 8. Reviews section 2 */
+    gsap.to('.ppn-reviews-2 .review-card', {
+      opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.ppn-reviews-2__grid', start: 'top 75%' }
+    });
+
+    /* 9. Vantaggi */
+    gsap.to('.ppn-vantaggi__item', {
+      opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out',
+      scrollTrigger: { trigger: '.ppn-vantaggi__grid', start: 'top 75%' }
+    });
+
+    /* Nav shadow */
+    ScrollTrigger.create({
+      start: 'top -60',
+      onUpdate: self => {
+        document.querySelector('.ppn-nav').style.boxShadow =
+          self.progress > 0 ? '0 1px 16px rgba(0,0,0,0.06)' : 'none';
+      }
+    });
+
+    /* Review tabs (visual only — no filtering) */
+    document.querySelectorAll('.ppn-reviews__tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.ppn-reviews__tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

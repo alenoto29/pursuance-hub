@@ -1,0 +1,130 @@
+/* =============================================
+   BLOCK: papernest/how-it-works
+   ============================================= */
+
+$pn-blue:       #1A1AFF;
+$pn-orange:     #FF6B35;
+$pn-white:      #FFFFFF;
+$pn-grey-light: #F5F5F7;
+$pn-grey:       #6B7280;
+
+/* --- Section --- */
+.ppn-how {
+  padding: 120px 48px;
+  background: $pn-grey-light;
+}
+
+.ppn-how__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Label */
+.ppn-how__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: $pn-blue;
+  margin-bottom: 16px;
+}
+
+/* Title */
+.ppn-how__title {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  max-width: 600px;
+  margin-bottom: 80px;
+}
+
+/* Grid */
+.ppn-how__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+/* Card */
+.ppn-how__card {
+  background: $pn-white;
+  border-radius: 20px;
+  padding: 40px 32px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: box-shadow 0.3s;
+
+  &:hover {
+    box-shadow: 0 20px 60px rgba($pn-blue, 0.08);
+  }
+
+  /* Top gradient bar */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, $pn-blue, $pn-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+/* Number watermark */
+.ppn-how__card-number {
+  font-size: 72px;
+  font-weight: 900;
+  color: rgba($pn-blue, 0.07);
+  line-height: 1;
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icon */
+.ppn-how__card-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, $pn-blue, #6B6BFF);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+/* Heading */
+.ppn-how__card-heading {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Text */
+.ppn-how__card-text {
+  font-size: 15px;
+  color: $pn-grey;
+  line-height: 1.7;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .ppn-how {
+    padding: 80px 24px;
+  }
+
+  .ppn-how__title {
+    margin-bottom: 48px;
+  }
+}

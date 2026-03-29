@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "papernest/hero-animated",
+	"version": "1.0.0",
+	"title": "Papernest Hero Animated",
+	"category": "design",
+	"icon": "superhero-alt",
+	"description": "Hero fullscreen con animazione stagger dei caratteri via GSAP.",
+	"supports": {
+		"html": false,
+		"align": [ "full", "wide" ]
+	},
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Energia - Assicurazione - Telefonia"
+		},
+		"titleLine1": {
+			"type": "string",
+			"default": "Cambia tutto,"
+		},
+		"titleLine2": {
+			"type": "string",
+			"default": "in un clic."
+		},
+		"titleLine2Accent": {
+			"type": "string",
+			"default": "in"
+		},
+		"subtitle": {
+			"type": "string",
+			"default": "Papernest gestisce tutti i tuoi contratti — energia, assicurazione, telefono — in pochi minuti. Senza stress."
+		},
+		"ctaPrimaryText": {
+			"type": "string",
+			"default": "Trasloca facilmente"
+		},
+		"ctaPrimaryUrl": {
+			"type": "string",
+			"default": "#"
+		},
+		"ctaSecondaryText": {
+			"type": "string",
+			"default": "Scopri come funziona"
+		},
+		"ctaSecondaryUrl": {
+			"type": "string",
+			"default": "#how"
+		}
+	},
+	"render": "file:./render.php",
+	"viewScript": "ppn-hero-animated-view",
+	"style": "file:./style.scss"
+}

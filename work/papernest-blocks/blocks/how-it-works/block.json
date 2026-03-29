@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "papernest/how-it-works",
+	"version": "1.0.0",
+	"title": "Papernest Come Funziona",
+	"category": "design",
+	"icon": "editor-ol",
+	"description": "Sezione step cards con animazione stagger allo scroll via GSAP + ScrollTrigger.",
+	"supports": {
+		"html": false,
+		"align": [ "full", "wide" ]
+	},
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": "Processo"
+		},
+		"title": {
+			"type": "string",
+			"default": "Semplice. Veloce.\nDavvero."
+		},
+		"steps": {
+			"type": "array",
+			"default": [
+				{
+					"number": "01",
+					"icon": "\ud83d\udccb",
+					"heading": "Il tuo indirizzo",
+					"text": "Inserisci il nuovo indirizzo e recuperiamo automaticamente tutto il necessario."
+				},
+				{
+					"number": "02",
+					"icon": "\u26a1",
+					"heading": "Scegli le offerte",
+					"text": "Energia, assicurazione, internet \u2014 confronta le migliori offerte del mercato in un unico posto."
+				},
+				{
+					"number": "03",
+					"icon": "\u2705",
+					"heading": "Ci pensiamo noi",
+					"text": "Disdetta, attivazione, trasferimento linea \u2014 gestiamo tutto noi. Ricevi solo una conferma."
+				}
+			]
+		}
+	},
+	"render": "file:./render.php",
+	"viewScript": "ppn-how-it-works-view",
+	"style": "file:./style.scss"
+}
