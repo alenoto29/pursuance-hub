@@ -167,8 +167,36 @@ Il CMO vuole aumentare frequenza e volume: notizia fresca → report pronto in 2
 
 ---
 
+---
+
+## 8. Domande per il CMO (da fare nel meeting)
+
+**Obiettivo sezione**: Chiarire i punti strategici che solo il CMO può decidere.
+
+1. **Chi scrive il report? La collega off-page, AI-assistita, o arriva già dal team home page?**
+   _Perché è cruciale_: Cambia tutto il dimensionamento. Se lo scrive la collega → 3-4/mese realistici. Se AI-assistita (bozza umana + espansione AI) → 6-8/mese. Se arriva dal team HP → la collega adatta e distribuisce, potenzialmente illimitato ma dipende da altri.
+
+2. **Qual è il target numerico reale? Quanti report/mese e quante pubblicazioni/mese?**
+   _Perché è cruciale_: "Di più" non è un KPI. Serve un numero per dimensionare il sistema e misurare il successo.
+
+3. **Publisher italiani, stranieri, o entrambi? In che proporzione?**
+   _Perché è cruciale_: Publisher stranieri = lingua diversa, outreach diverso, metriche diverse. È un'estensione, non un dettaglio.
+
+4. **Che KPI vuole vedere nella dashboard? Cosa lo farebbe dire "sta funzionando"?**
+   _Perché è cruciale_: Se il CMO vuole "numero di link acquisiti", la metrica è diversa da "publisher attivi" o "tasso di pubblicazione".
+
+5. **Budget per tool? (Ahrefs già c'è. Ma Lemlist, Hunter.io, Apify a pagamento?)**
+   _Perché è cruciale_: Free tier = limiti concreti sulla scala. Se c'è budget, la pipeline cambia.
+
+6. **Timeline: quando vuole vedere i primi risultati?**
+   _Perché è cruciale_: "Dopo Pasqua" vs "entro fine aprile" vs "ieri" cambia la priorità degli sprint.
+
+---
+
 ## Note per me
 
-- Portare un laptop al meeting per far vedere la `preview.html` della dashboard lead-gen come esempio di cosa posso costruire
+- Portare un laptop al meeting per far vedere la `publisher_preview.html` come demo concreta
+- Mostrare il framing: "automatizziamo la distribuzione, non la produzione — la qualità resta umana"
 - Registrare (o prendere appunti dettagliati) — le risposte diventano i requisiti del sistema
 - Dopo il meeting: aggiornare `REPORT.md` con i requisiti emersi e ri-prioritizzare la roadmap
+- Le domande collega off-page (sezioni 1-7) vanno fatte SEPARATAMENTE, non nel meeting CMO
