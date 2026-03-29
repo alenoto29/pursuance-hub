@@ -16,8 +16,8 @@ Accessibile da 2 laptop via GitHub — fare sempre `git pull` a inizio sessione.
 ### Struttura top-level
 ```
 work/           → progetti lavorativi (Papernest, SEO, tool)
-personal/       → skill riutilizzabili (skills/), agent definitions (agents/), contesto, risorse (extra/)
-study/          → formazione (Python, esercizi, materiali)
+personal/       → skill riutilizzabili (skills/), contesto, risorse (extra/)
+study/          → formazione (Python, esercizi, materiali) — ogni corso ha un PIANO.md come entry point
 vault/          → output salvati (prompts/, workflows/, outputs/) — scaffolded, popolato on-demand
 ```
 
@@ -74,7 +74,7 @@ Se una skill produce output consumato da un'altra skill, DEVE avere una sezione 
 2. "Crea una skill" / "nuova skill per X" → **skill-builder** (`personal/skills/skill-builder/SKILL.md`)
 3. Problema da scomporre / debugging strutturato → **problem-solver** (`personal/skills/problem-solver/SKILL.md`)
 4. **Qualsiasi output HTML/CSS per papernest.it** → **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — gate obbligatorio, leggere il Design System CAT prima di scrivere codice
-5. Messaggio Telegram mattutino / "coffee" / "report" → **morning-coffee** (`personal/skills/morning-coffee/SKILL.md`) — daily briefing con stato progetti, news, piano studi
+5. Messaggio Telegram mattutino / "coffee" / "report" → **morning-coffee** (`personal/skills/morning-coffee/SKILL.md`) — daily briefing con stato progetti, news, piano studi. Sub-skill tematiche: `seo-digest`, `arch-digest`, `ai-neuroscience`, `ai-philosophy`, `ai-breakthroughs`
 6. "Stato progetti" / "cosa ho fatto" / "log" / "review settimanale" / "segretario" → **secretary** (`personal/skills/secretary/SKILL.md`) — traccia progetti, decisioni, blockers, pattern cross-progetto
 7. Qualsiasi task in `study/python/` → **exercise-reviewer** only, MAI scrivere codice per Alessandro
 8. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
@@ -119,10 +119,10 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 
 | Progetto | Path | Cosa fa | Ha CLAUDE.md? |
 |---|---|---|---|
-| scheda-offerta | `work/scheda-offerta/` | Pipeline SEO 10-step per pagine offerta energia (Python). Skills: `frontend-scheda-offerta`, `seo-scheda-offerta` | No |
+| scheda-offerta | `work/scheda-offerta/` | Pipeline SEO 10-step per pagine offerta energia (Python). Skills: `frontend-scheda-offerta`, `seo-scheda-offerta`. Vedi anche `FRONTEND_DESIGN_HANDOFF.md` | No |
 | spec_offerte_ready | `work/spec_offerte_ready/` | Skill L4 per generazione offerte con Agentic Design Patterns | **Sì** |
-| sentiment_insta | `work/sentiment_insta/` | Sentiment analysis Instagram, Claude API, 4 skill dedicate | **Sì** |
-| landing-risparmio | `work/landing-risparmio/` | Landing page alta conversione con 4 tool interattivi | **Sì** |
+| sentiment_insta | `work/sentiment_insta/` | Sentiment analysis Instagram, Claude API. Skills: `scraper`, `reporter` | **Sì** |
+| landing-risparmio | `work/landing-risparmio/` | Landing page alta conversione con 4 tool interattivi. Skills: `landing-validator`, `wp-page-builder`, `italian-proofreader` | **Sì** |
 | lead-gen | `work/lead-gen/` | B2B lead generation: Input Composer → Company Sourcer → Lead Extractor | **Sì** |
 | off-page | `work/off-page/` | Articoli notizia per outreach Whale/Papernest, output DOCX | **Sì** |
 | seo-audit | `work/skills/seo-audit/` | 5 sub-skill: orchestratore + page/serp/gap/data analyzer | No |
@@ -130,8 +130,8 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 | tools-brainstorming | `work/tools-brainstorming/` | 15 tool SEO interattivi HTML/CSS/JS, Google Sheets integration | No |
 | high-energy-funnel | `work/high-energy-funnel/` | Plugin WP comparatore energia (PHP 8+, Vanilla JS) | No |
 | 29 | `personal/29/` | Workspace contenuti SEO papernest.it, HTML/CSS per WP | **Sì** |
-| study/python | `study/python/` | Piano formativo 6 settimane. **NO Claude per scrivere codice** — solo revisione con exercise-reviewer | No |
-| study/architettura | `study/architettura/` | Piano 4 settimane: mastery architettura spec-driven e L4 orchestration | No |
+| study/python | `study/python/` | Piano formativo 6 settimane (`PIANO.md`). **NO Claude per scrivere codice** — solo revisione con exercise-reviewer | No |
+| study/architettura | `study/architettura/` | Piano 4 settimane (`PIANO.md`): mastery architettura spec-driven e L4 orchestration | No |
 
 ### Palette tools-brainstorming (condivisa)
 Navy `#1f2340`, Purple `#5a51ff`, Lime `#d9f247`, Teal `#00c5af`.
