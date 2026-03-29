@@ -38,7 +38,7 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 |---|---|
 | **Editor** | VS Code (con Claude Code integrato) |
 | **Abbonamento** | Claude Max — nessun limite di utilizzo |
-| **Framework di lavoro** | WAT (Workflows / Agents / Tools) |
+| **Framework di lavoro** | Spec-driven (Skill = SPEC eseguibili, Tool = codice deterministico) |
 | **Linguaggi contenuto** | HTML, CSS (inline flexbox > grid per compatibilità WordPress) |
 | **CMS** | WordPress (con componenti custom come `<ppn-deal>`) |
 | **Brand colors** | Purple `#5A51FF` / `#6C75F4`, Green `#49C5AE` |

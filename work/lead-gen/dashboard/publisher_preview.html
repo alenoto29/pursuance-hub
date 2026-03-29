@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publisher Outreach Dashboard — Papernest</title>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+        :root{
+            --cat-primary:#5a52ff;
+            --cat-primary-dark:#3e38b2;
+            --cat-primary-light:#8a85ff;
+            --cat-primary-bg:#f6f5ff;
+            --cat-primary-bg-subtle:#f7f5ff;
+            --cat-primary-bg-muted:#f1f0ff;
+            --cat-navy:#212430;
+            --cat-navy-alt:#212431;
+            --cat-text-secondary:#383c4c;
+            --cat-text-muted:#63697f;
+            --cat-text-subtle:#81859a;
+            --cat-teal:#02c5ae;
+            --cat-teal-dark:#018979;
+            --cat-success:#00bc7d;
+            --cat-error:#ff2056;
+            --cat-warning-orange:#fd9a00;
+            --cat-yellow:#ffd230;
+            --cat-border-default:#e7e5e4;
+            --cat-bg-surface:#fafaf9;
+            --cat-bg-input:#f5f5f4;
+            --cat-bg-page:#f7f7f9;
+            --cat-white:#ffffff;
+            --cat-black:#000000;
+            --cat-bg-success:#ecfdf5;
+            --cat-bg-error:#fff1f2;
+            --cat-bg-warning:#fffbeb;
+            --shadow-card:0 2px 8px rgba(29,31,38,0.10);
+            --shadow-elevated:0 4px 24px rgba(29,31,38,0.12);
+            --shadow-container:0 0 20px rgba(33,36,49,0.15);
+        }
+
+        html{font-size:16px;scroll-behavior:smooth}
+
+        body{
+            font-family:'Avenir','Inter',system-ui,-apple-system,sans-serif;
+            background:var(--cat-bg-page);
+            color:var(--cat-text-secondary);
+            line-height:1.6;
+            min-height:100vh;
+        }
+
+        /* ═══════════════════════════════════════════
+           RADIO GATE — CSS-only page switching
+           ═══════════════════════════════════════════ */
+        input[name="page"]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+        .page{display:none}
+        #pg-welcome:checked ~ .dash .page-welcome,
+        #pg-active:checked ~ .dash .page-active,
+        #pg-history:checked ~ .dash .page-history{display:block}
+
+        /* ═══════════════════════════════════════════
+           TOP BAR
+           ═══════════════════════════════════════════ */
+        .topbar{
+            background:var(--cat-navy);
+            padding:0 32px;
+            height:56px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            position:sticky;
+            top:0;
+            z-index:100;
+            box-shadow:0 2px 12px rgba(0,0,0,0.15);
+        }
+        .topbar-left{
+            display:flex;
+            align-items:center;
+            gap:16px;
+        }
+        .topbar-logo{
+            width:34px;height:34px;
+            background:linear-gradient(135deg,var(--cat-primary),var(--cat-primary-light));
+            border-radius:8px;
+            display:flex;align-items:center;justify-content:center;
+            font-weight:800;font-size:11px;color:white;letter-spacing:0.02em;
+        }
+        .topbar-brand{
+            display:flex;
+            flex-direction:column;
+            gap:0;
+        }
+        .topbar-title{
+            color:var(--cat-white);
+            font-size:15px;
+            font-weight:800;
+            letter-spacing:-0.01em;
+            line-height:1.2;
+        }
+        .topbar-title span{color:var(--cat-primary-light)}
+        .topbar-subtitle{
+            font-size:11px;
+            color:rgba(255,255,255,0.45);
+            font-weight:500;
+            line-height:1;
+        }
+        .topbar-nav{display:flex;gap:4px;margin-left:32px}
+        .topbar-nav label{
+            padding:8px 18px;
+            border-radius:8px;
+            font-size:13px;
+            font-weight:600;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            color:rgba(255,255,255,0.55);
+            cursor:pointer;
+            transition:all 0.2s ease;
+            white-space:nowrap;
+        }
+        .topbar-nav label:hover{color:white;background:rgba(255,255,255,0.08)}
+        #pg-welcome:checked ~ .dash .topbar .nav-welcome,
+        #pg-active:checked ~ .dash .topbar .nav-active,
+        #pg-history:checked ~ .dash .topbar .nav-history{
+            color:white;
+            background:var(--cat-primary);
+        }
+        .topbar-meta{
+            font-size:11px;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            color:rgba(255,255,255,0.35);
+            font-weight:500;
+        }
+
+        /* ═══════════════════════════════════════════
+           LAYOUT — shared
+           ═══════════════════════════════════════════ */
+        .container{
+            max-width:1120px;
+            margin:0 auto;
+            padding:0 32px;
+        }
+        .section-title{
+            font-size:20px;
+            font-weight:800;
+            color:var(--cat-navy);
+            margin-bottom:16px;
+            letter-spacing:-0.02em;
+        }
+        .section-label{
+            display:inline-block;
+            font-size:11px;
+            font-weight:700;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            text-transform:uppercase;
+            letter-spacing:0.1em;
+            color:var(--cat-text-muted);
+            margin-bottom:8px;
+        }
+
+        /* ═══════════════════════════════════════════
+           PAGE 1 — WELCOME
+           ═══════════════════════════════════════════ */
+        .welcome-hero{
+            background:linear-gradient(135deg,var(--cat-navy) 0%,#2d3058 40%,#3a3578 70%,var(--cat-primary) 100%);
+            padding:56px 32px 72px;
+            text-align:center;
+            position:relative;
+            overflow:hidden;
+        }
+        .welcome-hero::before{
+            content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+            background:
+                radial-gradient(ellipse 700px 350px at 15% 60%,rgba(90,82,255,0.3),transparent),
+                radial-gradient(ellipse 500px 250px at 85% 20%,rgba(2,197,174,0.12),transparent),
+                radial-gradient(ellipse 300px 300px at 50% 80%,rgba(90,82,255,0.15),transparent);
+        }
+        .welcome-hero *{position:relative;z-index:1}
+
+        .welcome-badge{
+            display:inline-block;
+            background:rgba(2,197,174,0.15);
+            color:var(--cat-teal);
+            font-size:11px;
+            font-weight:700;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            text-transform:uppercase;
+            letter-spacing:0.14em;
+            padding:6px 20px;
+            border-radius:99px;
+            margin-bottom:16px;
+            border:1px solid rgba(2,197,174,0.2);
+        }
+        .welcome-hero h1{
+            font-size:36px;
+            font-weight:800;
+            color:white;
+            letter-spacing:-0.03em;
+            margin-bottom:8px;
+            line-height:1.15;
+        }
+        .welcome-hero h1 span{
+            background:linear-gradient(135deg,var(--cat-teal),#48e0cc);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .welcome-hero p{
+            font-size:16px;
+            color:rgba(255,255,255,0.6);
+            max-width:520px;
+            margin:0 auto;
+            font-weight:400;
+        }
+
+        /* KPI cards */
+        .kpi-strip{
+            max-width:1120px;
+            margin:-36px auto 0;
+            padding:0 32px;
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:16px;
+            position:relative;
+            z-index:2;
+        }
+        .kpi{
+            background:var(--cat-white);
+            border:1px solid var(--cat-border-default);
+            border-radius:12px;
+            padding:24px 20px;
+            text-align:center;
+            box-shadow:var(--shadow-elevated);
+            transition:transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .kpi:hover{
+            transform:translateY(-2px);
+            box-shadow:var(--shadow-container);
+        }
+        .kpi-icon{
+            width:40px;height:40px;
+            border-radius:10px;
+            display:flex;align-items:center;justify-content:center;
+            margin:0 auto 12px;
+            font-size:18px;
+        }
+        .kpi-icon.purple{background:var(--cat-primary-bg-muted);color:var(--cat-primary)}
+        .kpi-icon.teal{background:rgba(2,197,174,0.1);color:var(--cat-teal)}
+        .kpi-icon.green{background:var(--cat-bg-success);color:var(--cat-success)}
+        .kpi-icon.accent{background:var(--cat-primary-bg);color:var(--cat-primary-dark)}
+        .kpi-value{
+            font-size:30px;
+            font-weight:800;
+            line-height:1;
+            margin-bottom:4px;
+            letter-spacing:-0.02em;
+        }
+        .kpi-value.purple{color:var(--cat-primary)}
+        .kpi-value.teal{color:var(--cat-teal)}
+        .kpi-value.green{color:var(--cat-success)}
+        .kpi-value.accent{color:var(--cat-primary-dark)}
+        .kpi-label{
+            font-size:12px;
+            font-weight:600;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            text-transform:uppercase;
+            letter-spacing:0.06em;
+            color:var(--cat-text-muted);
+        }
+        .kpi-delta{
+            display:inline-block;
+            font-size:11px;
+            font-weight:600;
+            font-family:'Inter',system-ui,sans-serif;
+            margin-top:6px;
+            padding:2px 8px;
+            border-radius:99px;
+        }
+        .kpi-delta.up{background:var(--cat-bg-success);color:var(--cat-success)}
+        .kpi-delta.neutral{background:var(--cat-primary-bg);color:var(--cat-primary)}
+
+        /* Funnel */
+        .funnel-section{
+            max-width:1120px;
+            margin:40px auto 0;
+            padding:0 32px;
+        }
+        .funnel-card{
+            background:var(--cat-white);
+            border:1px solid var(--cat-border-default);
+            border-radius:12px;
+            padding:32px;
+            box-shadow:var(--shadow-card);
+        }
+        .funnel{
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+        }
+        .funnel-row{
+            display:grid;
+            grid-template-columns:140px 1fr 80px;
+            align-items:center;
+            gap:16px;
+        }
+        .funnel-label{
+            font-size:14px;
+            font-weight:600;
+            color:var(--cat-navy);
+        }
+        .funnel-bar-wrap{
+            height:36px;
+            background:var(--cat-bg-input);
+            border-radius:8px;
+            overflow:hidden;
+            position:relative;
+        }
+        .funnel-bar{
+            height:100%;
+            border-radius:8px;
+            transition:width 0.6s ease;
+            position:relative;
+        }
+        .funnel-bar.f1{background:linear-gradient(90deg,var(--cat-primary),var(--cat-primary-light));width:100%}
+        .funnel-bar.f2{background:linear-gradient(90deg,var(--cat-primary),#7a74ff);width:81%}
+        .funnel-bar.f3{background:linear-gradient(90deg,var(--cat-teal),#36d9c3);width:49%}
+        .funnel-bar.f4{background:linear-gradient(90deg,var(--cat-success),#2dd899);width:38%}
+        .funnel-pct{
+            font-size:14px;
+            font-weight:700;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            color:var(--cat-text-secondary);
+            text-align:right;
+        }
+        .funnel-pct span{
+            font-size:11px;
+            font-weight:500;
+            color:var(--cat-text-muted);
+        }
+
+        /* Nav cards */
+        .nav-cards{
+            max-width:1120px;
+            margin:32px auto 48px;
+            padding:0 32px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+        .nav-card{
+            background:var(--cat-white);
+            border:1px solid var(--cat-border-default);
+            border-radius:12px;
+            padding:28px 24px;
+            cursor:pointer;
+            transition:all 0.2s ease;
+            box-shadow:var(--shadow-card);
+            display:flex;
+            align-items:center;
+            gap:20px;
+            text-decoration:none;
+            color:inherit;
+        }
+        .nav-card:hover{
+            border-color:var(--cat-primary);
+            box-shadow:var(--shadow-elevated);
+            transform:translateY(-2px);
+        }
+        .nav-card-icon{
+            width:52px;height:52px;min-width:52px;
+            border-radius:12px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:22px;
+        }
+        .nav-card-icon.purple{background:var(--cat-primary-bg-muted);color:var(--cat-primary)}
+        .nav-card-icon.teal{background:rgba(2,197,174,0.1);color:var(--cat-teal)}
+        .nav-card-body h3{
+            font-size:16px;
+            font-weight:800;
+            color:var(--cat-navy);
+            margin-bottom:4px;
+            letter-spacing:-0.01em;
+        }
+        .nav-card-body p{
+            font-size:13px;
+            color:var(--cat-text-muted);
+            font-weight:400;
+        }
+        .nav-card-arrow{
+            margin-left:auto;
+            font-size:18px;
+            color:var(--cat-text-subtle);
+            transition:transform 0.2s;
+        }
+        .nav-card:hover .nav-card-arrow{
+            transform:translateX(4px);
+            color:var(--cat-primary);
+        }
+
+        /* ═══════════════════════════════════════════
+           PAGE 2 — PUBLISHER ATTIVI
+           ═══════════════════════════════════════════ */
+        .page-header{
+            padding:32px 0 0;
+        }
+        .page-header h2{
+            font-size:24px;
+            font-weight:800;
+            color:var(--cat-navy);
+            letter-spacing:-0.02em;
+        }
+        .page-header p{
+            font-size:14px;
+            color:var(--cat-text-muted);
+            margin-top:4px;
+        }
+
+        /* Filter bar */
+        .filter-bar{
+            background:var(--cat-white);
+            border:1px solid var(--cat-border-default);
+            border-radius:12px;
+            padding:20px 24px;
+            margin:20px 0;
+            display:flex;
+            align-items:flex-end;
+            gap:16px;
+            flex-wrap:wrap;
+            box-shadow:var(--shadow-card);
+        }
+        .filter-group{
+            display:flex;
+            flex-direction:column;
+            gap:4px;
+        }
+        .filter-group label{
+            font-size:11px;
+            font-weight:600;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+            color:var(--cat-text-muted);
+        }
+        .filter-group select,
+        .filter-group input[type="text"]{
+            font-family:'Avenir','Inter',system-ui,sans-serif;
+            font-size:13px;
+            font-weight:500;
+            padding:8px 12px;
+            border:1px solid var(--cat-border-default);
+            border-radius:8px;
+            background:var(--cat-bg-input);
+            color:var(--cat-text-secondary);
+            min-width:130px;
+            outline:none;
+            transition:border-color 0.2s;
+            -webkit-appearance:none;
+            appearance:none;
+        }
+        .filter-group select{
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2363697f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat:no-repeat;
+            background-position:right 10px center;
+            padding-right:30px;
+        }
+        .filter-group select:focus,
+        .filter-group input[type="text"]:focus{
+            border-color:var(--cat-primary);
+            box-shadow:0 0 0 3px var(--cat-primary-bg);
+        }
+        .filter-group input[type="text"]{
+            width:200px;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2381859a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+            background-repeat:no-repeat;
+            background-position:right 10px center;
+            padding-right:32px;
+        }
+
+        .results-count{
+            font-size:13px;
+            font-weight:500;
+            color:var(--cat-text-muted);
+            margin-bottom:8px;
+        }
+        .results-count strong{
+            color:var(--cat-navy);
+            font-weight:700;
+        }
+
+        /* Table */
+        .table-wrap{
+            background:var(--cat-white);
+            border:1px solid var(--cat-border-default);
+            border-radius:12px;
+            box-shadow:var(--shadow-card);
+            overflow:hidden;
+            margin-bottom:48px;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+        thead{
+            background:var(--cat-bg-surface);
+        }
+        thead th{
+            font-size:11px;
+            font-weight:700;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+            color:var(--cat-text-muted);
+            padding:14px 16px;
+            text-align:left;
+            border-bottom:1px solid var(--cat-border-default);
+            white-space:nowrap;
+        }
+        thead th:last-child{text-align:center}
+        tbody td{
+            font-size:13px;
+            padding:14px 16px;
+            border-bottom:1px solid var(--cat-border-default);
+            vertical-align:middle;
+            color:var(--cat-text-secondary);
+        }
+        tbody tr:last-child td{border-bottom:none}
+        tbody tr{transition:background 0.15s}
+        tbody tr:hover{background:var(--cat-primary-bg-subtle)}
+
+        .pub-name{
+            font-weight:700;
+            color:var(--cat-navy);
+            font-size:13px;
+        }
+        .pub-url{
+            font-size:11px;
+            color:var(--cat-text-subtle);
+            font-weight:400;
+        }
+        .contact-name{
+            font-weight:500;
+            color:var(--cat-text-secondary);
+            font-size:13px;
+        }
+        .contact-email{
+            font-size:11px;
+            color:var(--cat-text-subtle);
+        }
+
+        /* DA indicator */
+        .da-cell{
+            display:flex;
+            align-items:center;
+            gap:6px;
+        }
+        .da-dot{
+            width:8px;height:8px;
+            border-radius:50%;
+            flex-shrink:0;
+        }
+        .da-dot.high{background:var(--cat-success)}
+        .da-dot.mid{background:var(--cat-warning-orange)}
+        .da-dot.low{background:var(--cat-error)}
+        .da-num{
+            font-weight:700;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            font-size:13px;
+        }
+        .da-num.high{color:var(--cat-success)}
+        .da-num.mid{color:var(--cat-warning-orange)}
+        .da-num.low{color:var(--cat-error)}
+
+        /* Badges */
+        .badge{
+            display:inline-block;
+            padding:4px 12px;
+            border-radius:99px;
+            font-size:11px;
+            font-weight:600;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            white-space:nowrap;
+            letter-spacing:0.01em;
+        }
+        .badge-verticale{
+            background:var(--cat-primary-bg-muted);
+            color:var(--cat-primary);
+        }
+        .badge-attivo{
+            background:var(--cat-bg-success);
+            color:var(--cat-success);
+        }
+        .badge-da-contattare{
+            background:var(--cat-primary-bg);
+            color:var(--cat-primary);
+        }
+        .badge-non-risponde{
+            background:var(--cat-bg-warning);
+            color:var(--cat-warning-orange);
+        }
+        .badge-non-interessato{
+            background:var(--cat-bg-error);
+            color:var(--cat-error);
+        }
+        .badge-pubblicato{
+            background:var(--cat-bg-success);
+            color:var(--cat-success);
+        }
+        .badge-in-attesa{
+            background:var(--cat-bg-warning);
+            color:var(--cat-warning-orange);
+        }
+        .badge-nessuna-risposta{
+            background:var(--cat-bg-input);
+            color:var(--cat-text-subtle);
+        }
+        .badge-rifiutato{
+            background:var(--cat-bg-error);
+            color:var(--cat-error);
+        }
+
+        .articoli-num{
+            font-weight:700;
+            font-family:'Inter','Avenir',system-ui,sans-serif;
+            font-size:14px;
+            color:var(--cat-navy);
+            text-align:center;
+            display:block;
+        }
+        .articoli-num.zero{
+            color:var(--cat-text-subtle);
+            font-weight:500;
+        }
+
+        /* Action buttons */
+        .actions{
+            display:flex;
+            gap:6px;
+            justify-content:center;
+        }
+        .action-btn{
+            width:32px;height:32px;
+            border-radius:8px;
+            border:1px solid var(--cat-border-default);
+            background:var(--cat-white) no-repeat center;
+            background-size:14px;
+            cursor:pointer;
+            transition:all 0.15s;
+            color:var(--cat-text-muted);
+            font-size:0;
+        }
+        .action-btn:hover{
+            border-color:var(--cat-primary);
+            background-color:var(--cat-primary-bg);
+        }
+        .action-btn.email{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2363697f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/%3E%3Cpolyline points='22,6 12,13 2,6'/%3E%3C/svg%3E")}
+        .action-btn.email:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235a52ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/%3E%3Cpolyline points='22,6 12,13 2,6'/%3E%3C/svg%3E")}
+        .action-btn.view{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2363697f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+        .action-btn.view:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235a52ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+
+        /* ═══════════════════════════════════════════
+           PAGE 3 — STORICO
+           ═══════════════════════════════════════════ */
+        .history-table .article-title{
+            font-weight:600;
+            color:var(--cat-navy);
+            font-size:13px;
+            max-width:260px;
+            line-height:1.3;
+        }
+        .link-icon{
+            color:var(--cat-primary);
+            font-size:14px;
+            cursor:pointer;
+            text-decoration:none;
+            font-weight:700;
+        }
+        .link-icon:hover{color:var(--cat-primary-dark)}
+        .link-none{color:var(--cat-text-subtle);font-size:13px}
+        .note-text{
+            font-size:12px;
+            color:var(--cat-text-muted);
+            max-width:180px;
+            font-style:italic;
+        }
+
+        /* ═══════════════════════════════════════════
+           SVG ICONS (inline)
+           ═══════════════════════════════════════════ */
+        .icon{
+            display:inline-block;
+            width:1em;height:1em;
+            vertical-align:middle;
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE (desktop-first, minimal tablet)
+           ═══════════════════════════════════════════ */
+        @media(max-width:900px){
+            .kpi-strip{grid-template-columns:repeat(2,1fr)}
+            .nav-cards{grid-template-columns:1fr}
+            .filter-bar{flex-direction:column;align-items:stretch}
+            .filter-group select,
+            .filter-group input[type="text"]{width:100%;min-width:unset}
+            .table-wrap{overflow-x:auto}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Radio gate inputs -->
+<input type="radio" name="page" id="pg-welcome" checked>
+<input type="radio" name="page" id="pg-active">
+<input type="radio" name="page" id="pg-history">
+
+<div class="dash">
+
+    <!-- ═══ TOP BAR ═══ -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="topbar-logo">PPN</div>
+            <div class="topbar-brand">
+                <div class="topbar-title">Papernest <span>Publisher Outreach</span></div>
+                <div class="topbar-subtitle">B2B Intelligence Platform</div>
+            </div>
+            <nav class="topbar-nav">
+                <label for="pg-welcome" class="nav-welcome">Home</label>
+                <label for="pg-active" class="nav-active">Publisher Attivi</label>
+                <label for="pg-history" class="nav-history">Storico Outreach</label>
+            </nav>
+        </div>
+        <div class="topbar-meta">Ultimo aggiornamento: 29 marzo 2026</div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 1 — WELCOME
+         ═══════════════════════════════════════════ -->
+    <div class="page page-welcome">
+
+        <section class="welcome-hero">
+            <div class="welcome-badge">Outreach Intelligence</div>
+            <h1>Publisher Outreach <span>Dashboard</span></h1>
+            <p>Monitora il network di publisher e testate italiane per la distribuzione degli articoli off-page Papernest.</p>
+        </section>
+
+        <div class="kpi-strip">
+            <div class="kpi">
+                <div class="kpi-icon purple">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="kpi-value purple">47</div>
+                <div class="kpi-label">Publisher Totali</div>
+                <div class="kpi-delta up">+5 questo mese</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-icon teal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </div>
+                <div class="kpi-value teal">23</div>
+                <div class="kpi-label">Contattati (mese)</div>
+                <div class="kpi-delta up">+8 vs feb</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-icon green">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="kpi-value green">61%</div>
+                <div class="kpi-label">Tasso Risposta</div>
+                <div class="kpi-delta up">+12pp vs Q4</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-icon accent">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <div class="kpi-value accent">34</div>
+                <div class="kpi-label">Articoli Pubblicati</div>
+                <div class="kpi-delta neutral">Q1 2026</div>
+            </div>
+        </div>
+
+        <section class="funnel-section">
+            <div class="section-label">Pipeline</div>
+            <h2 class="section-title">Outreach Funnel</h2>
+            <div class="funnel-card">
+                <div class="funnel">
+                    <div class="funnel-row">
+                        <div class="funnel-label">Identificati</div>
+                        <div class="funnel-bar-wrap"><div class="funnel-bar f1"></div></div>
+                        <div class="funnel-pct">47 <span>(100%)</span></div>
+                    </div>
+                    <div class="funnel-row">
+                        <div class="funnel-label">Contattati</div>
+                        <div class="funnel-bar-wrap"><div class="funnel-bar f2"></div></div>
+                        <div class="funnel-pct">38 <span>(81%)</span></div>
+                    </div>
+                    <div class="funnel-row">
+                        <div class="funnel-label">Risposto</div>
+                        <div class="funnel-bar-wrap"><div class="funnel-bar f3"></div></div>
+                        <div class="funnel-pct">23 <span>(49%)</span></div>
+                    </div>
+                    <div class="funnel-row">
+                        <div class="funnel-label">Pubblicato</div>
+                        <div class="funnel-bar-wrap"><div class="funnel-bar f4"></div></div>
+                        <div class="funnel-pct">18 <span>(38%)</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="nav-cards">
+            <label for="pg-active" class="nav-card">
+                <div class="nav-card-icon purple">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="nav-card-body">
+                    <h3>Publisher Attivi</h3>
+                    <p>Esplora l'elenco completo dei publisher nel network, con contatti, DA score e storico collaborazioni.</p>
+                </div>
+                <span class="nav-card-arrow">&rarr;</span>
+            </label>
+            <label for="pg-history" class="nav-card">
+                <div class="nav-card-icon teal">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="nav-card-body">
+                    <h3>Storico Outreach</h3>
+                    <p>Cronologia completa degli articoli inviati, esiti e pubblicazioni confermate per ogni publisher.</p>
+                </div>
+                <span class="nav-card-arrow">&rarr;</span>
+            </label>
+        </div>
+
+    </div><!-- /page-welcome -->
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 2 — PUBLISHER ATTIVI
+         ═══════════════════════════════════════════ -->
+    <div class="page page-active">
+        <div class="container">
+
+            <div class="page-header">
+                <h2>Publisher Attivi</h2>
+                <p>Database publisher e testate nel network Papernest per l'outreach off-page.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Paese</label>
+                    <select>
+                        <option>Tutti</option>
+                        <option selected>Italia</option>
+                        <option>Estero</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>DA Range</label>
+                    <select>
+                        <option selected>Tutti</option>
+                        <option>70+</option>
+                        <option>50–70</option>
+                        <option>30–50</option>
+                        <option>0–30</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Verticale</label>
+                    <select>
+                        <option selected>Tutti</option>
+                        <option>Energia</option>
+                        <option>Economia</option>
+                        <option>Ambiente</option>
+                        <option>News</option>
+                        <option>Tech</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select>
+                        <option selected>Tutti</option>
+                        <option>Attivo</option>
+                        <option>Da contattare</option>
+                        <option>Non risponde</option>
+                        <option>Non interessato</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Cerca</label>
+                    <input type="text" placeholder="Publisher, contatto...">
+                </div>
+            </div>
+
+            <div class="results-count"><strong>15</strong> publisher trovati</div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Publisher / Testata</th>
+                            <th>Contatto</th>
+                            <th>DA</th>
+                            <th>Verticale</th>
+                            <th>Status</th>
+                            <th>Ultimo Contatto</th>
+                            <th style="text-align:center">Articoli</th>
+                            <th style="text-align:center">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 1 — Repubblica -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">la Repubblica</div>
+                                <div class="pub-url">repubblica.it/economia</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Red. Economia</div>
+                                <div class="contact-email">economia@repubblica.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">92</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Economia</span></td>
+                            <td><span class="badge badge-non-risponde">Non risponde</span></td>
+                            <td>10/02/2026</td>
+                            <td><span class="articoli-num zero">0</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 2 — Corriere della Sera -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Corriere della Sera</div>
+                                <div class="pub-url">corriere.it/economia</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Red. Economia</div>
+                                <div class="contact-email">corriere.economia@rcs.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">91</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Economia</span></td>
+                            <td><span class="badge badge-da-contattare">Da contattare</span></td>
+                            <td>—</td>
+                            <td><span class="articoli-num zero">0</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 3 — Il Sole 24 Ore -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Il Sole 24 Ore</div>
+                                <div class="pub-url">ilsole24ore.com/energia</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Red. Energia</div>
+                                <div class="contact-email">redazione.energia@ilsole24ore.com</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">89</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Economia</span></td>
+                            <td><span class="badge badge-attivo">Attivo</span></td>
+                            <td>01/03/2026</td>
+                            <td><span class="articoli-num">1</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 4 — ANSA Energia -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">ANSA Energia</div>
+                                <div class="pub-url">ansa.it/canale/energia</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Red. Energia</div>
+                                <div class="contact-email">energia@ansa.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">85</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">News</span></td>
+                            <td><span class="badge badge-da-contattare">Da contattare</span></td>
+                            <td>—</td>
+                            <td><span class="articoli-num zero">0</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 5 — Adnkronos -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Adnkronos</div>
+                                <div class="pub-url">adnkronos.com/energia</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Red. Energia</div>
+                                <div class="contact-email">energia@adnkronos.com</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">78</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">News</span></td>
+                            <td><span class="badge badge-attivo">Attivo</span></td>
+                            <td>18/03/2026</td>
+                            <td><span class="articoli-num">2</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 6 — QualEnergia.it -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">QualEnergia.it</div>
+                                <div class="pub-url">qualenergia.it</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Marco Rossi</div>
+                                <div class="contact-email">m.rossi@qualenergia.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">62</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Energia</span></td>
+                            <td><span class="badge badge-attivo">Attivo</span></td>
+                            <td>12/03/2026</td>
+                            <td><span class="articoli-num">5</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 7 — Rinnovabili.it -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Rinnovabili.it</div>
+                                <div class="pub-url">rinnovabili.it</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Laura Bianchi</div>
+                                <div class="contact-email">l.bianchi@rinnovabili.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">58</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Energia / Ambiente</span></td>
+                            <td><span class="badge badge-attivo">Attivo</span></td>
+                            <td>15/03/2026</td>
+                            <td><span class="articoli-num">4</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 8 — Lifegate -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Lifegate</div>
+                                <div class="pub-url">lifegate.it</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Giulia Marini</div>
+                                <div class="contact-email">g.marini@lifegate.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">55</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Ambiente</span></td>
+                            <td><span class="badge badge-attivo">Attivo</span></td>
+                            <td>22/03/2026</td>
+                            <td><span class="articoli-num">3</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 9 — Staffetta Quotidiana -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Staffetta Quotidiana</div>
+                                <div class="pub-url">staffettaonline.com</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Redazione</div>
+                                <div class="contact-email">info@staffettaonline.com</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot high"></span>
+                                    <span class="da-num high">51</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Energia</span></td>
+                            <td><span class="badge badge-attivo">Attivo</span></td>
+                            <td>08/03/2026</td>
+                            <td><span class="articoli-num">3</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 10 — Quotidiano Energia -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Quotidiano Energia</div>
+                                <div class="pub-url">quotidianoenergia.it</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Redazione</div>
+                                <div class="contact-email">info@quotidianoenergia.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot mid"></span>
+                                    <span class="da-num mid">48</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Energia</span></td>
+                            <td><span class="badge badge-attivo">Attivo</span></td>
+                            <td>25/03/2026</td>
+                            <td><span class="articoli-num">2</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 11 — Canale Energia -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Canale Energia</div>
+                                <div class="pub-url">canaleenergia.com</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Sara Verdi</div>
+                                <div class="contact-email">s.verdi@canaleenergia.com</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot mid"></span>
+                                    <span class="da-num mid">45</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Energia</span></td>
+                            <td><span class="badge badge-attivo">Attivo</span></td>
+                            <td>20/03/2026</td>
+                            <td><span class="articoli-num">2</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 12 — E-Gazette -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">E-Gazette</div>
+                                <div class="pub-url">e-gazette.it</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Andrea Russo</div>
+                                <div class="contact-email">a.russo@e-gazette.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot mid"></span>
+                                    <span class="da-num mid">42</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Energia / Economia</span></td>
+                            <td><span class="badge badge-da-contattare">Da contattare</span></td>
+                            <td>—</td>
+                            <td><span class="articoli-num zero">0</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 13 — Greenreport.it -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Greenreport.it</div>
+                                <div class="pub-url">greenreport.it</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Paolo Neri</div>
+                                <div class="contact-email">p.neri@greenreport.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot mid"></span>
+                                    <span class="da-num mid">38</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Ambiente</span></td>
+                            <td><span class="badge badge-non-risponde">Non risponde</span></td>
+                            <td>05/01/2026</td>
+                            <td><span class="articoli-num zero">0</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 14 — Energia Oltre -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Energia Oltre</div>
+                                <div class="pub-url">energiaoltre.it</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Matteo Conti</div>
+                                <div class="contact-email">m.conti@energiaoltre.it</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot mid"></span>
+                                    <span class="da-num mid">35</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Energia</span></td>
+                            <td><span class="badge badge-non-interessato">Non interessato</span></td>
+                            <td>15/01/2026</td>
+                            <td><span class="articoli-num zero">0</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- 15 — Economia Circolare -->
+                        <tr>
+                            <td>
+                                <div class="pub-name">Economia Circolare</div>
+                                <div class="pub-url">economiacircolare.com</div>
+                            </td>
+                            <td>
+                                <div class="contact-name">Chiara Romano</div>
+                                <div class="contact-email">c.romano@economiacircolare.com</div>
+                            </td>
+                            <td>
+                                <div class="da-cell">
+                                    <span class="da-dot mid"></span>
+                                    <span class="da-num mid">33</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-verticale">Ambiente / Economia</span></td>
+                            <td><span class="badge badge-da-contattare">Da contattare</span></td>
+                            <td>—</td>
+                            <td><span class="articoli-num zero">0</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn email" title="Invia email"></button>
+                                    <button class="action-btn view" title="Dettagli"></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div><!-- /page-active -->
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 3 — STORICO OUTREACH
+         ═══════════════════════════════════════════ -->
+    <div class="page page-history">
+        <div class="container">
+
+            <div class="page-header">
+                <h2>Storico Outreach</h2>
+                <p>Cronologia completa degli articoli inviati ai publisher e relativi esiti.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Periodo</label>
+                    <select>
+                        <option selected>Q1 2026</option>
+                        <option>Marzo 2026</option>
+                        <option>Febbraio 2026</option>
+                        <option>Gennaio 2026</option>
+                        <option>Q4 2025</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Publisher</label>
+                    <select>
+                        <option selected>Tutti</option>
+                        <option>QualEnergia.it</option>
+                        <option>Rinnovabili.it</option>
+                        <option>Il Sole 24 Ore</option>
+                        <option>Adnkronos</option>
+                        <option>Lifegate</option>
+                        <option>Staffetta Quotidiana</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Esito</label>
+                    <select>
+                        <option selected>Tutti</option>
+                        <option>Pubblicato</option>
+                        <option>In attesa</option>
+                        <option>Nessuna risposta</option>
+                        <option>Rifiutato</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Cerca articolo</label>
+                    <input type="text" placeholder="Titolo articolo...">
+                </div>
+            </div>
+
+            <div class="results-count"><strong>12</strong> invii trovati</div>
+
+            <div class="table-wrap history-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data Invio</th>
+                            <th>Articolo</th>
+                            <th>Publisher</th>
+                            <th>Contatto</th>
+                            <th>Esito</th>
+                            <th>Data Pubbl.</th>
+                            <th style="text-align:center">Link</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>25/03/2026</td>
+                            <td><div class="article-title">Calo prezzi gas: impatto sulle bollette Q1 2026</div></td>
+                            <td><div class="pub-name">QualEnergia.it</div></td>
+                            <td><div class="contact-name">Marco Rossi</div></td>
+                            <td><span class="badge badge-pubblicato">Pubblicato</span></td>
+                            <td>27/03/2026</td>
+                            <td style="text-align:center"><a href="#" class="link-icon" title="Vedi articolo">&#8599;</a></td>
+                            <td><div class="note-text">Pubblicato con citazione Papernest nel primo paragrafo</div></td>
+                        </tr>
+                        <tr>
+                            <td>22/03/2026</td>
+                            <td><div class="article-title">Mercato libero energia: analisi tariffe marzo 2026</div></td>
+                            <td><div class="pub-name">Rinnovabili.it</div></td>
+                            <td><div class="contact-name">Laura Bianchi</div></td>
+                            <td><span class="badge badge-pubblicato">Pubblicato</span></td>
+                            <td>24/03/2026</td>
+                            <td style="text-align:center"><a href="#" class="link-icon" title="Vedi articolo">&#8599;</a></td>
+                            <td><div class="note-text">Versione adattata con dati regionali aggiunti</div></td>
+                        </tr>
+                        <tr>
+                            <td>20/03/2026</td>
+                            <td><div class="article-title">Rinnovabili Italia: crescita record nel primo trimestre</div></td>
+                            <td><div class="pub-name">Lifegate</div></td>
+                            <td><div class="contact-name">Giulia Marini</div></td>
+                            <td><span class="badge badge-pubblicato">Pubblicato</span></td>
+                            <td>22/03/2026</td>
+                            <td style="text-align:center"><a href="#" class="link-icon" title="Vedi articolo">&#8599;</a></td>
+                            <td><div class="note-text">Focus su impatto ambientale, ottimo engagement</div></td>
+                        </tr>
+                        <tr>
+                            <td>18/03/2026</td>
+                            <td><div class="article-title">Geopolitica energetica: effetti guerra su prezzi europei</div></td>
+                            <td><div class="pub-name">Adnkronos</div></td>
+                            <td><div class="contact-name">Red. Energia</div></td>
+                            <td><span class="badge badge-pubblicato">Pubblicato</span></td>
+                            <td>19/03/2026</td>
+                            <td style="text-align:center"><a href="#" class="link-icon" title="Vedi articolo">&#8599;</a></td>
+                            <td><div class="note-text">Ripreso integralmente come dispaccio ANSA</div></td>
+                        </tr>
+                        <tr>
+                            <td>15/03/2026</td>
+                            <td><div class="article-title">Bonus energia 2026: guida completa alle agevolazioni</div></td>
+                            <td><div class="pub-name">QualEnergia.it</div></td>
+                            <td><div class="contact-name">Marco Rossi</div></td>
+                            <td><span class="badge badge-pubblicato">Pubblicato</span></td>
+                            <td>17/03/2026</td>
+                            <td style="text-align:center"><a href="#" class="link-icon" title="Vedi articolo">&#8599;</a></td>
+                            <td><div class="note-text">Articolo top performer: 12k views in 3 giorni</div></td>
+                        </tr>
+                        <tr>
+                            <td>12/03/2026</td>
+                            <td><div class="article-title">Confronto tariffe luce: fisso vs variabile nel 2026</div></td>
+                            <td><div class="pub-name">Canale Energia</div></td>
+                            <td><div class="contact-name">Sara Verdi</div></td>
+                            <td><span class="badge badge-pubblicato">Pubblicato</span></td>
+                            <td>14/03/2026</td>
+                            <td style="text-align:center"><a href="#" class="link-icon" title="Vedi articolo">&#8599;</a></td>
+                            <td><div class="note-text">Richiesta follow-up con dati aggiornati ad aprile</div></td>
+                        </tr>
+                        <tr>
+                            <td>10/03/2026</td>
+                            <td><div class="article-title">Transizione energetica PMI: incentivi e roadmap 2026</div></td>
+                            <td><div class="pub-name">Il Sole 24 Ore</div></td>
+                            <td><div class="contact-name">Red. Energia</div></td>
+                            <td><span class="badge badge-pubblicato">Pubblicato</span></td>
+                            <td>15/03/2026</td>
+                            <td style="text-align:center"><a href="#" class="link-icon" title="Vedi articolo">&#8599;</a></td>
+                            <td><div class="note-text">Pubblicato nella rubrica settimanale "Energia & Imprese"</div></td>
+                        </tr>
+                        <tr>
+                            <td>08/03/2026</td>
+                            <td><div class="article-title">Prezzi energia elettrica: trend europeo Q1 2026</div></td>
+                            <td><div class="pub-name">Staffetta Quotidiana</div></td>
+                            <td><div class="contact-name">Redazione</div></td>
+                            <td><span class="badge badge-in-attesa">In attesa</span></td>
+                            <td>—</td>
+                            <td style="text-align:center"><span class="link-none">—</span></td>
+                            <td><div class="note-text">Confermato interesse, in coda editoriale per aprile</div></td>
+                        </tr>
+                        <tr>
+                            <td>05/03/2026</td>
+                            <td><div class="article-title">Calo prezzi gas: impatto sulle bollette Q1 2026</div></td>
+                            <td><div class="pub-name">la Repubblica</div></td>
+                            <td><div class="contact-name">Red. Economia</div></td>
+                            <td><span class="badge badge-nessuna-risposta">Nessuna risposta</span></td>
+                            <td>—</td>
+                            <td style="text-align:center"><span class="link-none">—</span></td>
+                            <td><div class="note-text">Secondo tentativo dopo follow-up del 10/02</div></td>
+                        </tr>
+                        <tr>
+                            <td>01/03/2026</td>
+                            <td><div class="article-title">Smart meter obbligatorio: cosa cambia per i consumatori</div></td>
+                            <td><div class="pub-name">Quotidiano Energia</div></td>
+                            <td><div class="contact-name">Redazione</div></td>
+                            <td><span class="badge badge-pubblicato">Pubblicato</span></td>
+                            <td>04/03/2026</td>
+                            <td style="text-align:center"><a href="#" class="link-icon" title="Vedi articolo">&#8599;</a></td>
+                            <td><div class="note-text">Buon riscontro, richiesta serie mensile</div></td>
+                        </tr>
+                        <tr>
+                            <td>25/02/2026</td>
+                            <td><div class="article-title">Mercato libero energia: analisi tariffe marzo 2026</div></td>
+                            <td><div class="pub-name">ANSA Energia</div></td>
+                            <td><div class="contact-name">Red. Energia</div></td>
+                            <td><span class="badge badge-nessuna-risposta">Nessuna risposta</span></td>
+                            <td>—</td>
+                            <td style="text-align:center"><span class="link-none">—</span></td>
+                            <td><div class="note-text">Primo contatto, pianificato follow-up marzo</div></td>
+                        </tr>
+                        <tr>
+                            <td>15/02/2026</td>
+                            <td><div class="article-title">Rinnovabili Italia: crescita record nel primo trimestre</div></td>
+                            <td><div class="pub-name">Greenreport.it</div></td>
+                            <td><div class="contact-name">Paolo Neri</div></td>
+                            <td><span class="badge badge-rifiutato">Rifiutato</span></td>
+                            <td>—</td>
+                            <td style="text-align:center"><span class="link-none">—</span></td>
+                            <td><div class="note-text">Linea editoriale incompatibile, preferiscono contenuti originali</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div><!-- /page-history -->
+
+</div><!-- /dash -->
+
+</body>
+</html>
