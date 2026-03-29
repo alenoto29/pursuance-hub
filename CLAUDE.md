@@ -75,8 +75,10 @@ Se una skill produce output consumato da un'altra skill, DEVE avere una sezione 
 3. Problema da scomporre / debugging strutturato → **problem-solver** (`personal/skills/problem-solver/SKILL.md`)
 4. **Qualsiasi output HTML/CSS per papernest.it** → **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — gate obbligatorio, leggere il Design System CAT prima di scrivere codice
 5. Messaggio Telegram mattutino / "coffee" / "report" → **morning-coffee** (`personal/skills/morning-coffee/SKILL.md`) — daily briefing con stato progetti, news, piano studi
-6. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
-7. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
+6. "Stato progetti" / "cosa ho fatto" / "log" / "review settimanale" / "segretario" → **secretary** (`personal/skills/secretary/SKILL.md`) — traccia progetti, decisioni, blockers, pattern cross-progetto
+7. Qualsiasi task in `study/python/` → **exercise-reviewer** only, MAI scrivere codice per Alessandro
+8. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
+9. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
    - `work/sentiment_insta/CLAUDE.md`
    - `work/spec_offerte_ready/CLAUDE.md`
    - `work/off-page/CLAUDE.md`
@@ -155,6 +157,12 @@ Tutti i progetti che producono HTML/CSS per papernest.it DEVONO rispettare il De
 - Commit in inglese, formato: `type: description`
 - Se c'è rischio di conflitto, avvisare prima di procedere
 - `.tmp/`, `__pycache__/`, `.env` non vanno committati (vedi `.gitignore`)
+
+### Directory `.tmp/`
+Cartella effimera dentro ogni progetto, usata come checkpoint tra step di pipeline (es. scheda-offerta, lead-gen). Non committata, può essere cancellata in sicurezza. Se manca, lo step precedente va rieseguito.
+
+### Study
+**Regola assoluta**: in `study/python/` Claude NON scrive codice — solo revisione tramite la skill `exercise-reviewer` (`study/python/skills/exercise-reviewer/SKILL.md`). Alessandro deve scrivere gli esercizi a mano per imparare.
 
 ### Vault
 - Naming: `YYYY-MM-DD_nome-descrittivo.md`

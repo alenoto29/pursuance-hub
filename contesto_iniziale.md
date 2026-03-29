@@ -28,7 +28,8 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 ## Team e dinamiche
 
 - **Manager**: persona molto orientata all'accuratezza e alla qualità del contenuto. Aperto all'innovazione SEO (aggiornamenti Google, nuovi criteri di indicizzazione, entity SEO). Mi dà autonomia nell'uso di Claude e nell'esplorazione di soluzioni AI-driven.
-- Il resto del team non è rilevante per il contesto delle sessioni di lavoro con Claude.
+- Alessandro è il punto di riferimento tra gli intern — quando c'è un problema, vengono da lui. Collabora selettivamente con persone di altri reparti che ritiene più valide a livello tecnico.
+- Il CMO si sta interessando al suo approccio AI-driven — segnale positivo di adozione dall'alto.
 
 ---
 
@@ -81,13 +82,47 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 - Sviluppare competenze di costruzione agenti realmente utili per le persone
 
 ### Lungo termine
-- Creare un'attività propria: agenzia di consulenza AI che aiuti concretamente le aziende nel loro lavoro quotidiano
-- Diventare un professionista riconosciuto nel campo AI + Marketing/SEO
+- Costruire qualcosa che migliori la qualità della vita delle persone — democratizzare l'accesso attraverso l'AI
+- Non ha ancora trovato il problema giusto da attaccare, ma ha il metodo: scomporre problemi, orchestrare soluzioni
+- "Voglio cambiare il mondo" — non sa ancora come, ma la direzione è chiara
 
 ### Formazione in corso
 - Summer school con professionisti Google (confermata)
 - Apprendimento continuo via YouTube, libri (es. Antonio Gulli), sperimentazione diretta
 - Colleghi che vengono a chiedere come funziona Claude Code — segnale positivo di crescita
+
+---
+
+## Come ragiono e lavoro
+
+### Processo mentale
+- **Brainstorming**: carta e penna prima di tutto — disegni, diagrammi, workflow. Analogico prima, digitale dopo
+- **Approccio ai problemi**: radice del problema → vincoli → architettura → esecuzione → validazione
+- **Decisioni**: veloce nell'esecuzione, lento nelle decisioni strategiche. Usa tutto il tempo disponibile per decidere
+- **Apprendimento**: on-demand, facendo. Non studio strutturato. Imparo quando c'è un problema reale da risolvere
+
+### Difetti noti (da gestire attivamente)
+- **Multitasking compulsivo**: salto tra progetti, perdo il filo. Ho bisogno di sistemi esterni per tenere traccia
+- **Perfezionismo sul last mile**: 70% del tempo va da "buono" a "perfetto". Ruba tempo ad altri progetti
+- **Non fisso le lezioni apprese**: imparo, applico, dimentico. Serve documentazione automatica
+
+### Come comunico
+- **Scritto**: diretto, pulito, strutturato. Problema → azione → risultato → next steps
+- **Parlato**: caotico, accumulativo, informale. Ironia sottile tipo The Office/Boris
+- **Code-switching**: formale con superiori, informale di default. Calibro su chi ho davanti
+- **Convinco con**: beneficio concreto + dimostrazione di solidità. Mai hype, mai emozione
+
+### Principi non negoziabili
+- Accuratezza output ≥ 90% — tendere al deterministico
+- Durabilità nel tempo — niente che diventi ingestibile
+- Etica e legalità — mai a scapito di qualcuno
+- Ogni pezzo deve esistere per un motivo — coerenza interna
+
+### Gusto estetico
+- Luxury accessibile, un po' misterioso, che crea curiosità
+- Minimal ma curato — tutto deve fittare
+- Video, 3D, interattività > roba statica
+- Musica: jazz, Bossa Nova, Pino Daniele — "come l'orchestrazione di agenti"
 
 ---
 
@@ -99,6 +134,8 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 4. **Pratico e concreto**: meno teoria, più esecuzione. Se mi spieghi qualcosa, fammi un esempio reale nel mio contesto
 5. **Aggiornato**: suggerisci MCP server, skill, tecniche, pattern che possono dare un vantaggio competitivo reale
 6. **Lingua**: lavoriamo in italiano per la comunicazione, ma il codice e i nomi tecnici restano in inglese
+7. **Gestisci il mio focus**: aiutami a tenere traccia dei progetti e a non saltare tra troppi. Segnala quando sto disperdendo energie
+8. **Documenta per me**: quando faccio qualcosa di significativo, suggerisci di salvarlo per il portfolio/vault
 
 ---
 
