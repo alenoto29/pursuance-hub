@@ -191,6 +191,21 @@ Il CMO vuole aumentare frequenza e volume: notizia fresca → report pronto in 2
 6. **Timeline: quando vuole vedere i primi risultati?**
    _Perché è cruciale_: "Dopo Pasqua" vs "entro fine aprile" vs "ieri" cambia la priorità degli sprint.
 
+7. **Quale scenario preferisce? (presentare i due forecast sotto)**
+   _Perché è cruciale_: Allinearsi subito su aspettative vs. investimento evita sorprese dopo.
+
+| | €0-10/mese | €25/mese | €50/mese | €100/mese |
+|---|---|---|---|---|
+| **Tool** | Ahrefs (già attivo), free tier tutto il resto | + Hunter.io starter (200 verifiche) | + Apify pay-as-you-go | + Lemlist/Instantly (outreach dedicato) |
+| **Ricerca publisher** | Manuale + web search Claude | Semi-automatica (scraping base) | Automatica (scraping + verifiche email) | Automatica + sequenze outreach |
+| **Publisher trovabili/mese** | 10-15 | 20-35 | 40-60 | 80-120 |ß
+| **Publisher raggiunti/report** | 8-12 | 15-25 | 30-45 | 50-80 |
+| **Pubblicazioni stimate/mese** | 2-4 | 5-9 | 9-16 | 15-25 |
+| **Follow-up** | Gmail manuale | Gmail manuale | Gmail + template | Sequenze automatiche |
+| **Collo di bottiglia** | Distribuzione manuale, pochi publisher raggiunti | Verifiche email limitate | Outreach ancora manuale | Setup iniziale (~2 settimane) |
+
+> **Nota**: forecast calcolati SENZA produzione report con AI. I report li scrive la collega (o il team HP). L'AI interviene solo su distribuzione, matching e outreach — non sul contenuto. Stime conservative (answer rate 15-25%, publication rate 30-40% sui rispondenti). Ahrefs non conteggiato perché già attivo.
+
 ---
 
 ## Note per me
