@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alessandro — Voice Profile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap');
+
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #1a1a27;
+    --bg-accent: #16162280;
+    --text-primary: #e8e8f0;
+    --text-secondary: #8888a0;
+    --text-muted: #55556a;
+    --accent-purple: #7c6aff;
+    --accent-purple-glow: #7c6aff40;
+    --accent-teal: #00c5af;
+    --accent-teal-glow: #00c5af30;
+    --accent-warm: #ff6b4a;
+    --accent-warm-glow: #ff6b4a25;
+    --accent-gold: #f0c040;
+    --border: #ffffff08;
+    --border-hover: #ffffff15;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* --- HERO --- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 40%, var(--accent-purple-glow) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, var(--accent-teal-glow) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(30px, -20px) rotate(1deg); }
+    66% { transform: translate(-20px, 15px) rotate(-1deg); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent-purple);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 550px;
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-teal);
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .scroll-hint span {
+    display: block;
+    width: 2px;
+    height: 30px;
+    background: var(--accent-purple);
+    margin: 0 auto;
+    border-radius: 2px;
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.2; transform: scaleY(0.5); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- LAYOUT --- */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section {
+    padding: 6rem 0;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- SECTION HEADERS --- */
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent-purple);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  /* --- CARDS --- */
+  .card-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .card-grid.two-col {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* --- QUOTE --- */
+  .quote-block {
+    border-left: 3px solid var(--accent-purple);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    background: var(--bg-accent);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote-block p {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.8;
+  }
+
+  .quote-block .quote-attr {
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+  }
+
+  /* --- TRAIT BAR --- */
+  .trait {
+    margin-bottom: 1.5rem;
+  }
+
+  .trait-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+  }
+
+  .trait-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .trait-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .trait-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .trait-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.2s ease;
+    width: 0;
+  }
+
+  .trait-fill.purple { background: linear-gradient(90deg, var(--accent-purple), #a78bfa); }
+  .trait-fill.teal { background: linear-gradient(90deg, var(--accent-teal), #34d399); }
+  .trait-fill.warm { background: linear-gradient(90deg, var(--accent-warm), #fb923c); }
+  .trait-fill.gold { background: linear-gradient(90deg, var(--accent-gold), #fbbf24); }
+
+  /* --- EXPAND CARDS --- */
+  .expand-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+  }
+
+  .expand-card:hover { border-color: var(--border-hover); }
+
+  .expand-header {
+    padding: 1.2rem 1.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .expand-header h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .expand-arrow {
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+    font-size: 0.8rem;
+  }
+
+  .expand-card.open .expand-arrow { transform: rotate(180deg); }
+
+  .expand-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .expand-body-inner {
+    padding: 0 1.8rem 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  /* --- TAG --- */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    margin: 0.2rem;
+  }
+
+  .tag.purple { background: var(--accent-purple-glow); color: var(--accent-purple); border: 1px solid #7c6aff30; }
+  .tag.teal { background: var(--accent-teal-glow); color: var(--accent-teal); border: 1px solid #00c5af30; }
+  .tag.warm { background: var(--accent-warm-glow); color: var(--accent-warm); border: 1px solid #ff6b4a30; }
+  .tag.gold { background: rgba(240,192,64,0.15); color: var(--accent-gold); border: 1px solid #f0c04030; }
+
+  /* --- DIVIDER --- */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+    margin: 0;
+  }
+
+  /* --- ANALYSIS --- */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .analysis-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .analysis-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .analysis-card.green::before { background: linear-gradient(90deg, var(--accent-teal), #34d399); }
+  .analysis-card.purple::before { background: linear-gradient(90deg, var(--accent-purple), #a78bfa); }
+  .analysis-card.warm::before { background: linear-gradient(90deg, var(--accent-warm), #fb923c); }
+  .analysis-card.gold::before { background: linear-gradient(90deg, var(--accent-gold), #fbbf24); }
+
+  .analysis-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .analysis-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .analysis-card li {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    padding: 0.4rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .analysis-card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+
+  .analysis-card.green li::before { background: var(--accent-teal); }
+  .analysis-card.purple li::before { background: var(--accent-purple); }
+  .analysis-card.warm li::before { background: var(--accent-warm); }
+  .analysis-card.gold li::before { background: var(--accent-gold); }
+
+  /* --- FOOTER --- */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .footer-line {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 600px) {
+    .hero-stats { gap: 1.5rem; }
+    .card { padding: 1.4rem; }
+    section { padding: 4rem 0; }
+    .container { padding: 0 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Voice Profile</div>
+    <h1>Questo e' <span>Alessandro</span></h1>
+    <p class="hero-subtitle">100 domande senza filtri. Quello che e' emerso: un architetto di sistemi che ragiona in jazz, costruisce in spec, e vuole cambiare il mondo — appena trova il problema giusto.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number">100</div>
+        <div class="hero-stat-label">Domande</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">24</div>
+        <div class="hero-stat-label">Anni</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">15+</div>
+        <div class="hero-stat-label">Progetti</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">90%+</div>
+        <div class="hero-stat-label">Accuracy target</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</div>
+
+<!-- CORE IDENTITY -->
+<div class="container">
+<section id="identity">
+  <div class="section-header">
+    <div class="section-number">01 — Identita'</div>
+    <h2 class="section-title">L'architetto invisibile</h2>
+    <p class="section-subtitle">Chi e' Alessandro sotto la superficie</p>
+  </div>
+
+  <div class="card-grid two-col">
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <div class="card-label">Ruolo naturale</div>
+      <h3>Architetto con leadership selettiva</h3>
+      <p>Disegna sistemi, mette vincoli, valida output. Non vuole gestire il quotidiano — vuole decidere la direzione. Esecuzione delegata all'AI o a chi sa fare.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎷</div>
+      <div class="card-label">Metafora</div>
+      <h3>Jazz, non orchestra classica</h3>
+      <p>Ogni pezzo ha il suo ruolo, c'e' improvvisazione dentro una struttura. Quando funziona, tutto si tiene insieme. Quando no, si sente subito.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <div class="card-label">Processo</div>
+      <h3>Problema → Radice → Architettura → Esecuzione → Validazione</h3>
+      <p>Sempre. Ogni volta. Non parte mai dalla soluzione. Scompone, capisce i vincoli, costruisce, verifica. Il 70% del tempo va dal "buono" al "perfetto".</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <div class="card-label">Missione</div>
+      <h3>"Voglio cambiare il mondo"</h3>
+      <p>Usare l'AI per dare accesso a cose che prima erano inaccessibili. Non sa ancora il problema — ma ha il metodo, gli strumenti, e l'energia. Manca la destinazione.</p>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top: 2rem;">
+    <p>"Un curioso di AI che vuole cambiare il mondo e, al contempo, avere connessioni reali e dare conoscenza alle generazioni future per un mondo migliore. E anche godersi la vita, cazzo."</p>
+    <div class="quote-attr">— Q99, autodefinizione</div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- BELIEFS -->
+<div class="container">
+<section id="beliefs">
+  <div class="section-header">
+    <div class="section-number">02 — Convinzioni</div>
+    <h2 class="section-title">Cosa crede che gli altri non credono</h2>
+  </div>
+
+  <div class="expand-card">
+    <div class="expand-header" onclick="toggleCard(this)">
+      <h3><span class="tag purple">CORE</span> L'AI non e' un assistente — e' infrastruttura</h3>
+      <span class="expand-arrow">▼</span>
+    </div>
+    <div class="expand-body"><div class="expand-body-inner">
+      I colleghi la vedono come assistenza semplice. Alessandro la vede come qualcosa con una potenza tale da sostituire interi processi. Non teoria — lo applica ogni giorno. "Ogni tot settimane ognuno ci impiega mezza giornata per un articolo, quando basta dare il link a Claude, 30 secondi, te li fa tutti."
+    </div></div>
+  </div>
+
+  <div class="expand-card">
+    <div class="expand-header" onclick="toggleCard(this)">
+      <h3><span class="tag purple">CORE</span> Il valore umano e' nel processo decisionale</h3>
+      <span class="expand-arrow">▼</span>
+    </div>
+    <div class="expand-body"><div class="expand-body-inner">
+      "Il processo decisionale e la valutazione dell'output. Per il resto, puo' fare tutto." L'umano interviene nell'ideazione, mette vincoli, valuta. L'esecuzione e' delegabile al 100%.
+    </div></div>
+  </div>
+
+  <div class="expand-card">
+    <div class="expand-header" onclick="toggleCard(this)">
+      <h3><span class="tag teal">TECNICO</span> L'AI e' probabilistica — il lavoro e' renderla deterministica</h3>
+      <span class="expand-arrow">▼</span>
+    </div>
+    <div class="expand-body"><div class="expand-body-inner">
+      Accuratezza 90%+ non e' un target — e' una regola non negoziabile. "Il mio obiettivo e' cercare di aumentare questa probabilita' al massimo possibile." Per questo l'approccio spec-driven: spec precise → output prevedibile.
+    </div></div>
+  </div>
+
+  <div class="expand-card">
+    <div class="expand-header" onclick="toggleCard(this)">
+      <h3><span class="tag warm">VISIONE</span> Il vantaggio competitivo sara' orchestrare, non eseguire</h3>
+      <span class="expand-arrow">▼</span>
+    </div>
+    <div class="expand-body"><div class="expand-body-inner">
+      Non si ossessiona per il gap tecnico (Python, SQL) perche' sa che l'AI colmera' gran parte dell'esecuzione. "Le cose troppo specifiche serviranno solo per avere le basi, poi saranno adattate dalle AI." Il suo gioco e' a un livello diverso: visione + orchestrazione.
+    </div></div>
+  </div>
+
+  <div class="expand-card">
+    <div class="expand-header" onclick="toggleCard(this)">
+      <h3><span class="tag gold">LINEA ROSSA</span> Aperto all'AI finche' serve il suo giudizio</h3>
+      <span class="expand-arrow">▼</span>
+    </div>
+    <div class="expand-body"><div class="expand-body-inner">
+      "Finche' capisco che non e' in grado di sostituire il processo decisionale senza il mio input, io sono la persona piu' aperta alle AI di questo mondo." Sa che i suoi dati costruiscono profili. L'ha accettato. Ma il giorno in cui l'AI non ha piu' bisogno del giudizio umano — tutto cambia.
+    </div></div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- PERSONALITY TRAITS -->
+<div class="container">
+<section id="traits">
+  <div class="section-header">
+    <div class="section-number">03 — Personalita'</div>
+    <h2 class="section-title">Il calibro interno</h2>
+  </div>
+
+  <div class="trait">
+    <div class="trait-header">
+      <span class="trait-name">Direttezza</span>
+      <span class="trait-value">92%</span>
+    </div>
+    <div class="trait-bar"><div class="trait-fill purple" data-width="92"></div></div>
+  </div>
+
+  <div class="trait">
+    <div class="trait-header">
+      <span class="trait-name">Perfezionismo output</span>
+      <span class="trait-value">95%</span>
+    </div>
+    <div class="trait-bar"><div class="trait-fill teal" data-width="95"></div></div>
+  </div>
+
+  <div class="trait">
+    <div class="trait-header">
+      <span class="trait-name">Velocita' esecuzione</span>
+      <span class="trait-value">90%</span>
+    </div>
+    <div class="trait-bar"><div class="trait-fill purple" data-width="90"></div></div>
+  </div>
+
+  <div class="trait">
+    <div class="trait-header">
+      <span class="trait-name">Velocita' decisionale</span>
+      <span class="trait-value">35%</span>
+    </div>
+    <div class="trait-bar"><div class="trait-fill warm" data-width="35"></div></div>
+  </div>
+
+  <div class="trait">
+    <div class="trait-header">
+      <span class="trait-name">Tolleranza alla superficialita'</span>
+      <span class="trait-value">8%</span>
+    </div>
+    <div class="trait-bar"><div class="trait-fill warm" data-width="8"></div></div>
+  </div>
+
+  <div class="trait">
+    <div class="trait-header">
+      <span class="trait-name">Selettivita' nei rapporti</span>
+      <span class="trait-value">85%</span>
+    </div>
+    <div class="trait-bar"><div class="trait-fill gold" data-width="85"></div></div>
+  </div>
+
+  <div class="trait">
+    <div class="trait-header">
+      <span class="trait-name">Data-driven (attuale)</span>
+      <span class="trait-value">40%</span>
+    </div>
+    <div class="trait-bar"><div class="trait-fill teal" data-width="40"></div></div>
+  </div>
+
+  <div class="trait">
+    <div class="trait-header">
+      <span class="trait-name">Focus (single-tasking)</span>
+      <span class="trait-value">30%</span>
+    </div>
+    <div class="trait-bar"><div class="trait-fill warm" data-width="30"></div></div>
+  </div>
+
+  <div style="margin-top: 2.5rem;">
+    <div class="card-grid two-col">
+      <div class="card">
+        <div class="card-label">Comunicazione</div>
+        <h3>Code-switcher naturale</h3>
+        <p>Formale col CMO, informale di default, ironia sottile tipo Boris e The Office. Il filo costante: va al punto, non perde tempo. "Le comunicazioni scritte sono comunicazioni in cui non si puo' girare attorno."</p>
+        <div style="margin-top: 0.8rem;">
+          <span class="tag purple">tendenzialmente</span>
+          <span class="tag teal">cazzo</span>
+          <span class="tag warm">quant'altro</span>
+          <span class="tag gold">capi'?</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Rapporti</div>
+        <h3>Pochi ma veri</h3>
+        <p>Cerchia ristretta per le cose profonde — le dita di una mano. Aperto a tutti purche' positivo. Non forza rapporti che non vengono naturali. "Se loro si sentono esclusi non me ne frega un cazzo. Ho provato."</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- VOICE -->
+<div class="container">
+<section id="voice">
+  <div class="section-header">
+    <div class="section-number">04 — Voce</div>
+    <h2 class="section-title">Come scrive e comunica</h2>
+  </div>
+
+  <div class="card-grid two-col">
+    <div class="card">
+      <div class="card-label">Processo di scrittura</div>
+      <h3>Brain dump → riordinata → AI</h3>
+      <p>Butta tutto giu', le idee si accumulano in modo caotico, poi sistema al volo e fa lucidare all'AI. Non e' possessivo sul testo — e' una collaborazione.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Struttura</div>
+      <h3>Problema → Azione → Risultato → Next Steps</h3>
+      <p>Apre col problema, spiega cosa si e' fatto, mostra il risultato, chiude coi prossimi passi. Niente conclusioni filosofiche, niente riassunti.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Formato</div>
+      <h3>Prose brevi + bullet + link</h3>
+      <p>Mai muri di testo. Mix di paragrafi corti e bullet point con link esterni di supporto. Tutto deve essere navigabile e chiaro.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Parlato vs scritto</div>
+      <h3>Caos → disciplina</h3>
+      <p>Parlato: caotico, accumulativo, con digressioni. Scritto: diretto, pulito. La scrittura e' la versione disciplinata del pensiero.</p>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top: 2rem;">
+    <p>"Non e' una cosa che ho preso cosi' a cazzo di cane; e' una cosa che ha del fondamento, e' basata su cose deterministiche."</p>
+    <div class="quote-attr">— Come convince qualcuno</div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- AESTHETIC -->
+<div class="container">
+<section id="aesthetic">
+  <div class="section-header">
+    <div class="section-number">05 — Estetica</div>
+    <h2 class="section-title">Luxury accessibile, un po' misterioso</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card" style="text-align: center; padding: 2.5rem;">
+      <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.9;">
+        Minimal ma curato — tutto deve <strong style="color: var(--text-primary);">fittare</strong>.
+        Non minimalismo freddo: personalita' che ti <strong style="color: var(--accent-purple);">tira dentro</strong>.
+        Video, 3D, interattivita' > roba statica.
+        <br><br>
+        <span style="color: var(--text-muted);">Musica: jazz, Pino Daniele, Bossa Nova, Ornella Vanoni.</span>
+        <br>
+        <span style="color: var(--accent-teal);">"Come l'orchestrazione di agenti — tutte le cose interconnesse per suonare bene."</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="card-grid two-col" style="margin-top: 1rem;">
+    <div class="card">
+      <div class="card-label">Cosa lo aggancia</div>
+      <h3>Doppio filtro in 3 secondi</h3>
+      <p>Prima l'occhio: l'interfaccia deve essere armoniosa. Poi il contenuto: deve dare valore aggiunto. Se manca uno dei due, chiude.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Pattern culturali</div>
+      <h3>Storie di architetti dal basso</h3>
+      <p>Suits, Prison Break, Now You See Me. Pattern inconscio: gente che costruisce piani, e' piu' furba del sistema, parte dal basso. Non ci aveva mai pensato prima.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHAT HE HATES -->
+<div class="container">
+<section id="crimes">
+  <div class="section-header">
+    <div class="section-number">06 — Red flags</div>
+    <h2 class="section-title">Cosa lo fa incazzare</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card" style="border-left: 3px solid var(--accent-warm);">
+      <h3>Muri di testo statici</h3>
+      <p>"Roba statica, plain text, muri di testo lunghi quanto una rasa." Senza struttura, senza interattivita', senza niente che rompa la monotonia.</p>
+    </div>
+    <div class="card" style="border-left: 3px solid var(--accent-warm);">
+      <h3>Zero effort</h3>
+      <p>Gente che mette poco sforzo in quello che fa. "Facciamo il lavoro e via." Il cringe non e' stilistico — e' di atteggiamento. Se c'e' effort e non esce bene, ok. Se non c'e' effort, no.</p>
+    </div>
+    <div class="card" style="border-left: 3px solid var(--accent-warm);">
+      <h3>Sicurezza senza sostanza</h3>
+      <p>Chi parla con confidenza di cose che non conosce. Afferma cose che crollano appena le guardi da vicino. "Se crolla tutto il discorso, certo che mi da' fastidio."</p>
+    </div>
+    <div class="card" style="border-left: 3px solid var(--accent-warm);">
+      <h3>Roba spammata senza contesto</h3>
+      <p>Contenuti senza credibilita', senza studio dietro, senza valore aggiunto. L'opposto di quello che costruisce lui.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- ANALYSIS -->
+<div class="container">
+<section id="analysis">
+  <div class="section-header">
+    <div class="section-number">07 — Analisi cruda</div>
+    <h2 class="section-title">Nudo e crudo, come richiesto</h2>
+    <p class="section-subtitle">Oggettivo, senza filtri</p>
+  </div>
+
+  <div class="analysis-grid">
+    <div class="analysis-card green">
+      <h3>Cosa fa bene</h3>
+      <ul>
+        <li><strong>Pensiero architetturale naturale</strong> — ragiona in sistemi e connessioni a 24 anni. Non banale.</li>
+        <li><strong>Onesta' intellettuale</strong> — sa dove ha gap e non finge. Non parla di cose che non conosce.</li>
+        <li><strong>Velocita' di esecuzione</strong> — finisce prima e usa il margine per aggiungere valore extra.</li>
+        <li><strong>Visione temporale</strong> — vede l'AI come infrastruttura mentre gli altri la vedono come tool.</li>
+        <li><strong>Selettivita' pragmatica</strong> — non spreca energie in rapporti o attivita' che non producono valore.</li>
+      </ul>
+    </div>
+
+    <div class="analysis-card purple">
+      <h3>Cosa puo' implementare</h3>
+      <ul>
+        <li><strong>Documentare quello che fa</strong> — impara e dimentica. Un portfolio strutturato cambierebbe la traiettoria.</li>
+        <li><strong>Presenza online</strong> — ha contenuti da condividere, punto di vista originale. LinkedIn + Reddit sarebbero un moltiplicatore.</li>
+        <li><strong>Essere piu' data-driven</strong> — lo riconosce lui. Integrare i dati prima nel processo decisionale.</li>
+        <li><strong>Trovare un mentor/pari</strong> — l'isolamento intellettuale e' un freno. Serve qualcuno che sfidi la sua architettura.</li>
+      </ul>
+    </div>
+
+    <div class="analysis-card warm">
+      <h3>Robe da testa di cazzo</h3>
+      <ul>
+        <li><strong>Multitasking compulsivo</strong> — salta tra progetti, perde il filo. Lo sa, ha provato Trello, non l'ha usato. Non e' un problema di tool — e' di disciplina.</li>
+        <li><strong>70% del tempo sul last mile</strong> — perfezionismo che ruba tempo. 5 progetti a 70% di rifinitura = 1 completato.</li>
+        <li><strong>"Ci benzo" sulle decisioni</strong> — usare tutto il tempo disponibile e' un modo elegante per dire procrastinazione decisionale.</li>
+        <li><strong>Non stacca mai</strong> — Claude ogni sera non e' sostenibile. L'energia a 24 e' alta, ma il burnout non avvisa.</li>
+        <li><strong>Python non toccato</strong> — piano nel repo, zero progresso. L'apprendimento on-demand non costruisce basi solide.</li>
+      </ul>
+    </div>
+
+    <div class="analysis-card gold">
+      <h3>Dove puo' migliorare</h3>
+      <ul>
+        <li><strong>Basi tecniche</strong> — Python, SQL, backend. Non per diventare engineer, ma per parlare la stessa lingua.</li>
+        <li><strong>Gestione del focus</strong> — un sistema passivo, non Trello. Qualcosa che traccia senza richiedere input manuale.</li>
+        <li><strong>Comunicare il valore</strong> — sa fare cose impressionanti ma non le rende visibili. Portfolio, case study, post.</li>
+        <li><strong>Trovare il problema</strong> — ha metodo, strumenti, energia. Deve esporsi di piu', osservare inefficienze nella vita reale.</li>
+        <li><strong>Networking strategico</strong> — 2-3 persone fuori dal lavoro per confronto. Community, cohort, qualsiasi cosa rompa l'isolamento.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- FEARS & DRIVES -->
+<div class="container">
+<section id="deep">
+  <div class="section-header">
+    <div class="section-number">08 — Il profondo</div>
+    <h2 class="section-title">Paure, motori, e filosofia</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">😰</div>
+      <div class="card-label">Paura #1</div>
+      <h3>Un evento catastrofico che distrugga il progresso</h3>
+      <p>Geopolitico, nucleare, biologico. Che tutto quello costruito verso la superintelligenza, la medicina, le scoperte — venga distrutto. O peggio, si rivolti contro.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">😰</div>
+      <div class="card-label">Paura #2</div>
+      <h3>Non essere pronto per il next step</h3>
+      <p>Quando provera' a fare il salto — software vero, prodotti, cose grandi — scoprire di non avere le basi. Il gap tecnico che diventa un muro.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔥</div>
+      <div class="card-label">Motore</div>
+      <h3>Dimostrare un approccio, non un output</h3>
+      <p>La cosa che lo renderebbe piu' fiero non e' un singolo progetto — e' far capire agli altri che si puo' lavorare in modo radicalmente diverso. Cambiare la mentalita'.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧘</div>
+      <div class="card-label">Filosofia</div>
+      <h3>"La soluzione si sta avvicinando a noi"</h3>
+      <p>"Se non c'e' una soluzione in quel momento, vuol dire che si sta avvicinando. Pero' anche noi ci dobbiamo avvicinare." Lavorare sulle basi e la connessione arriva. Molto Siddhartha.</p>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top: 2rem;">
+    <p>"Quel ragazzo chiuso in cameretta a Barcellona che non ha mollato un secondo su ogni notizia AI che poteva uscire e ha continuato a dar da mangiare la sua fame di creativita', arte e cose belle. E che tutto il tempo impiegato in quello che si fa ha portato i suoi frutti nella maniera piu' assoluta."</p>
+    <div class="quote-attr">— Q95, messaggio al se stesso futuro</div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- NON-NEGOTIABLES -->
+<div class="container">
+<section id="rules">
+  <div class="section-header">
+    <div class="section-number">09 — Non negoziabili</div>
+    <h2 class="section-title">Le linee che non attraversa</h2>
+  </div>
+
+  <div class="card-grid two-col">
+    <div class="card" style="border-top: 3px solid var(--accent-teal);">
+      <div class="card-label">Sempre</div>
+      <ul style="list-style: none; padding: 0;">
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Partire dal problema, mai dalla soluzione</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Accuratezza 90%+ su ogni output</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Ogni pezzo esiste per un motivo</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Studio dietro a tutto — mai buttato li'</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Deliverable perfetto o non si consegna</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Etica e legalita' — mai a scapito di qualcuno</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top: 3px solid var(--accent-warm);">
+      <div class="card-label">Mai</div>
+      <ul style="list-style: none; padding: 0;">
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Muri di testo statici senza struttura</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Output senza studio dietro</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Parlare con sicurezza di cose che non conosce</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Esecuzione manuale se automatizzabile</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Forzare rapporti che non vengono</li>
+        <li style="color: var(--text-secondary); padding: 0.3rem 0; font-size: 0.9rem;">→ Consegnare "abbastanza buono"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-line">Il motore c'e'. Manca la destinazione.</div>
+  <p>Voice Profile compilato il 29 marzo 2026 — 100 domande, zero filtri.<br>
+  <span style="color: var(--accent-purple);">personal/extra/voice_profile.html</span></p>
+</div>
+
+<script>
+  // Expand cards
+  function toggleCard(header) {
+    const card = header.parentElement;
+    const body = card.querySelector('.expand-body');
+    const isOpen = card.classList.contains('open');
+
+    if (isOpen) {
+      body.style.maxHeight = '0';
+      card.classList.remove('open');
+    } else {
+      body.style.maxHeight = body.scrollHeight + 'px';
+      card.classList.add('open');
+    }
+  }
+
+  // Intersection Observer for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+
+        // Animate trait bars when visible
+        entry.target.querySelectorAll('.trait-fill').forEach(fill => {
+          const width = fill.dataset.width;
+          setTimeout(() => { fill.style.width = width + '%'; }, 200);
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('section').forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

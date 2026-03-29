@@ -491,4 +491,33 @@ This document is a source of truth, not a suggestion. But apply it with judgment
 
 ---
 
-*Compilato il 29 marzo 2026 — intervista di 100 domande, risposte preservate nella sostanza.*
+## POST-INTERVISTA: RIFLESSIONE STRATEGICA
+
+### L'orchestrazione ha una data di scadenza
+
+L'orchestrazione AI e' il vantaggio di Alessandro **oggi**. Ma i modelli stanno imparando a orchestrarsi da soli — Claude Code gia' fa multi-step, agenti che lanciano agenti. Tra 2-3 anni, orchestrare sara' una commodity come oggi scrivere HTML.
+
+### Il vero gap non e' tecnico
+
+Non e' Python, non e' SQL. Quelli si imparano in 3 mesi quando servono. Il vero gap e' **esposizione**: Alessandro vede il mondo da una finestra stretta (SEO/Papernest/cameretta la sera). Per trovare il problema da risolvere, deve vedere piu' problemi.
+
+### Il valore futuro duraturo
+
+Non "so orchestrare meglio degli altri", ma:
+
+**"Capisco un problema reale, ho il gusto per progettare la soluzione giusta, e so costruire il sistema che la esegue."**
+
+Tre pilastri:
+1. **Problem finding** — capire i problemi delle persone stando davanti a loro (The Mom Test e' gia' nel repo)
+2. **Taste & judgment** — saper dire "questo e' buono, questo e' merda" con un motivo. Questo ce l'ha
+3. **System building** — orchestrazione come mezzo, non come fine
+
+L'orchestrazione e' il terzo pezzo, e diventa il meno raro.
+
+### Azione concreta
+
+Uscire dalla bolla. Parlare con persone in settori diversi. Meetup, community, eventi. Non per networking — per **vedere problemi**. Il giorno che ne trova uno che lo accende come l'architettura spec-driven, ha tutto per attaccarlo.
+
+---
+
+*Compilato il 29 marzo 2026 — intervista di 100 domande + riflessione strategica post-intervista.*

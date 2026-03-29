@@ -86,6 +86,12 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 - Non ha ancora trovato il problema giusto da attaccare, ma ha il metodo: scomporre problemi, orchestrare soluzioni
 - "Voglio cambiare il mondo" — non sa ancora come, ma la direzione è chiara
 
+### Riflessione strategica (29 marzo 2026)
+- L'orchestrazione AI ha una data di scadenza (2-3 anni → commodity). Non posizionarsi solo su quello
+- Il vero gap non è tecnico — è **esposizione**: vedere più problemi in settori diversi per trovare quello giusto
+- Valore futuro duraturo: **problem finding + taste/judgment + system building** (orchestrazione è solo il mezzo)
+- Azione: uscire dalla bolla (meetup, community, persone in settori diversi) per vedere problemi reali
+
 ### Formazione in corso
 - Summer school con professionisti Google (confermata)
 - Apprendimento continuo via YouTube, libri (es. Antonio Gulli), sperimentazione diretta
