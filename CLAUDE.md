@@ -74,8 +74,9 @@ Se una skill produce output consumato da un'altra skill, DEVE avere una sezione 
 2. "Crea una skill" / "nuova skill per X" → **skill-builder** (`personal/skills/skill-builder/SKILL.md`)
 3. Problema da scomporre / debugging strutturato → **problem-solver** (`personal/skills/problem-solver/SKILL.md`)
 4. **Qualsiasi output HTML/CSS per papernest.it** → **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — gate obbligatorio, leggere il Design System CAT prima di scrivere codice
-5. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
-6. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
+5. Messaggio Telegram mattutino / "coffee" / "report" → **morning-coffee** (`personal/skills/morning-coffee/SKILL.md`) — daily briefing con stato progetti, news, piano studi
+6. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
+7. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
    - `work/sentiment_insta/CLAUDE.md`
    - `work/spec_offerte_ready/CLAUDE.md`
    - `work/off-page/CLAUDE.md`
@@ -128,6 +129,7 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 | high-energy-funnel | `work/high-energy-funnel/` | Plugin WP comparatore energia (PHP 8+, Vanilla JS) | No |
 | 29 | `personal/29/` | Workspace contenuti SEO papernest.it, HTML/CSS per WP | **Sì** |
 | study/python | `study/python/` | Piano formativo 6 settimane. NO Claude per scrivere codice | No |
+| study/architettura | `study/architettura/` | Piano 4 settimane: mastery architettura spec-driven e L4 orchestration | No |
 
 ### Palette tools-brainstorming (condivisa)
 Navy `#1f2340`, Purple `#5a51ff`, Lime `#d9f247`, Teal `#00c5af`.
