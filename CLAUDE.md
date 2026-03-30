@@ -85,6 +85,7 @@ Se una skill produce output consumato da un'altra skill, DEVE avere una sezione 
    - `personal/29/CLAUDE.md`
    - `work/lead-gen/CLAUDE.md`
    - `work/landing-risparmio/CLAUDE.md`
+   - `work/team-kit/CLAUDE.md`
 
 ## Setup & comandi
 
@@ -130,8 +131,12 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 | tools-brainstorming | `work/tools-brainstorming/` | 15 tool SEO interattivi HTML/CSS/JS, Google Sheets integration | No |
 | high-energy-funnel | `work/high-energy-funnel/` | Plugin WP comparatore energia (PHP 8+, Vanilla JS) | No |
 | papernest-blocks | `work/papernest-blocks/` | Gutenberg animated blocks (hero-animated, how-it-works). Registrazione da tema via `papernest-blocks.php` + `require_once` in `functions.php`. Ogni block: `block.json`, `render.php`, `style.scss`, `view.js` | No |
+| outreach-engine | `work/outreach-engine/` | Graph-based lead qualification per outreach. Skills: `decision-mapper`, `entity-builder`, `message-crafter` | No |
+| outreach-publishers | `work/outreach-publishers/` | Publisher outreach pipeline. Skills: `orchestrator`, `lead-finder`, `lead-qualifier`, `dashboard-pusher`, `scenario-router` | No |
+| ai-seo-course | `work/ai-seo-course/` | Corso AI-SEO interattivo, 5 moduli HTML | No |
+| team-kit | `work/team-kit/` | Kit spec-driven portabile per il team SEO (skill + design system + contesto) | **Sì** |
 | 29 | `personal/29/` | Workspace contenuti SEO papernest.it, HTML/CSS per WP | **Sì** |
-| study/python | `study/python/` | Piano formativo 6 settimane (`PIANO.md`). **NO Claude per scrivere codice** — solo revisione con exercise-reviewer | No |
+| study/python | `study/python/` | Piano formativo 7 settimane (`PIANO.md`). **NO Claude per scrivere codice** — solo revisione con exercise-reviewer | No |
 | study/architettura | `study/architettura/` | Piano 4 settimane (`PIANO.md`): mastery architettura spec-driven e L4 orchestration | No |
 
 ### Palette tools-brainstorming (condivisa)
@@ -139,8 +144,8 @@ Navy `#1f2340`, Purple `#5a51ff`, Lime `#d9f247`, Teal `#00c5af`.
 
 ### Design System Papernest CAT
 Tutti i progetti che producono HTML/CSS per papernest.it DEVONO rispettare il Design System CAT.
-- **Spec completa**: `work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md` (colori, font, spacing, componenti, shadow — estratto da Figma)
-- **CSS Variables**: `work/landing-risparmio/design-system/design_tokens.css`
+- **Spec completa**: `work/design-system/DESIGN_SYSTEM_SPEC.md` (colori, font, spacing, componenti, shadow — estratto da Figma). Copia identica anche in `work/landing-risparmio/design-system/` e `work/team-kit/design-system/`
+- **CSS Variables**: `work/design-system/design_tokens.css`
 - **Skill gate**: `personal/skills/ppn-design-system/SKILL.md` — da attivare come pre-step per qualsiasi task HTML/CSS
 - **Colori core**: `#5a52ff` (primary), `#212430` (navy), `#02c5ae` (teal), `#00bc7d` (success), `#ff2056` (error)
 - **Font**: Avenir (heading/body), Inter (system), Exo (display)
@@ -150,6 +155,7 @@ Tutti i progetti che producono HTML/CSS per papernest.it DEVONO rispettare il De
 - `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni
 - `work/spec_offerte_ready/` produce il Differentiation Report che alimenta la generazione HTML delle schede offerta
 - `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02) adattati e compattati
+- `work/team-kit/` contiene una copia portabile del Design System e delle skill condivise (per uso multi-agente/multi-piattaforma)
 
 ## Convenzioni
 
