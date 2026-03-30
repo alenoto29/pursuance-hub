@@ -33,6 +33,7 @@ Genera e modifica il file HTML unico (codice_testo) per la landing page check-up
 - **`<style>` iniettati dal Sheet**: se il Sheet HTML contiene `<style>` tags, vengono iniettati nel DOM e sovrascrivono il CSS. Sempre `.replace(/<style[\s\S]*?<\/style>/gi,'')` prima di `innerHTML`. Stesso per `<script>`.
 - **Carte troppo larghe da Sheet**: `pn-altre-desktop` cards hanno `max-width:900px` → overflow. Dopo sanitize, trovare `[class*="desktop"],[class*="pn-"]` e forzare `max-width:100%;width:100%;box-sizing:border-box`.
 - **renderOfferCard() genera .tk-ofc cards**: tutte le classi CSS usano prefisso `.tk-` per evitare conflitti col tema WP. Mai usare classi generiche `.ofc`.
+- **Commenti accordion reali**: i commenti in `.rv-q` sono estratti da fonti reali (Reddit, X, YouTube) con link alla fonte. Struttura: `.rv-cmt` con badge piattaforma (`r/`, `𝕏`, `▶`), testo tra virgolette, `.au` con autore + link. Per testo lungo usare `<details class="rv-expand">`. Mai aggiungere date ai commenti.
 - **normalizeOffers() deve essere chiamata nel fetch callback PRIMA di buildAccordion/buildQuizOffers**: senza normalizzazione, i dati offerte_db non hanno il formato atteso.
 - **offerte_db fallback**: se offerte_db è vuoto, il JS fa fallback al formato legacy offerte HTML. Testare sempre entrambi i path.
 - **applyTipoFilter() è JS-only**: il CSS radio gate non può filtrare l'accordion perché è fuori `.ckq-wb`. Il filtro tipo usa `addEventListener` su `ck-tipo` radio change.

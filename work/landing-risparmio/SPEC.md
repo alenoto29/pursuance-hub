@@ -184,10 +184,10 @@ Box informativo con border-left purple. Spiega che la differenza tra fornitori p
 `<details>/<summary>` con **layout 50/50**. Ogni `<details>` ha attributo `data-partner` che controlla la visibilità.
 
 - **Summary** (header accordion): solo nome fornitore (17px bold) + chevron. Nessuna icona `.alo` nella summary. Rating stelle rimosso.
-- **Card recensione** `.rv` (50% larghezza): icona `.alo` + piattaforme (**X**, **Reddit**, **YouTube** — NO Trustpilot), pro/con, commento con username realistico. Rating e conteggio recensioni nascosti (`.rv-rt{display:none}`)
+- **Card recensione** `.rv` (50% larghezza): icona `.alo` + piattaforme (**X**, **Reddit**, **YouTube** — NO Trustpilot), pro/con, commenti reali con link alla fonte originale (Reddit thread, tweet, video YouTube). Badge piattaforma: `r/` (Reddit #ff4500), `𝕏` (X #000), `▶` (YouTube #ff0000). Autore + link "fonte ↗" o "guarda ↗", senza date. Rating e conteggio recensioni nascosti (`.rv-rt{display:none}`)
 - **Card offerte** `.acc-offers` (50% larghezza): 2 card compatte `.tk-ofc` stacked verticalmente — 1 fisso + 1 variabile per il tipo energia selezionato. Ogni `.tk-ofc` ha: titolo, sottotitolo, dettagli prezzo, stima mensile via `calcEstimate()`, CTA "Scopri →".
 
-**Commenti espandibili**: 1 commento visibile (es. da X), poi una freccia che espande un secondo commento (da Reddit o YouTube) tramite `<details>/<summary>` nativo CSS.
+**Commenti espandibili**: 1 commento visibile, poi "Altra opinione ▾" che espande il secondo commento tramite `<details class="rv-more">`. Per commenti lunghi (Edison, Enel, Engie), il testo è troncato con `<details class="rv-expand">` "leggi tutto ▾" inline. CSS: `.rv-expand` ha stile identico a `.rv-more` (border:none, color #5A51FF, list-style:none). Link nelle attribuzioni: `.rv-q .au a{color:#5A51FF;text-decoration:none}`.
 
 **Generazione da Offerte_DB (v1.0)**: `buildAccordion(data)` genera le card offerta da template JS usando i dati strutturati di `offerte_db` via `renderOfferCard()`. Non inietta più HTML dal tab "Offerte" — le card `.tk-ofc` sono costruite da template con i campi (offer_name, pricing_type, prezzo_unitario, CCV_mensile, cta_url). 2 card per fornitore per tipo energia selezionato.
 

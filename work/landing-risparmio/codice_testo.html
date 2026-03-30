@@ -36,6 +36,14 @@
 .ckq input[type="checkbox"]:checked+.ckq-cl .ckq-bx{background:#5A51FF;border-color:#5A51FF}
 .ckq input[type="checkbox"]:checked+.ckq-cl .ckq-bx::after{content:'\2713';color:#fff;font-size:12px;font-weight:700}
 
+/* uso-more toggle — CSS only, WP-safe, no <details> */
+#ck-uso-more{display:none}
+.ckq-uso-toggle{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:10px 14px;border:1px solid #e8e7f0;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#5A51FF;user-select:none}
+.ckq-uso-toggle .ckq-uarr::before{content:'＋';font-size:15px}
+.ckq-uso-panel{display:none;margin-top:8px}
+#ck-uso-more:checked~.ckq-uso-toggle .ckq-uarr::before{content:'－'}
+#ck-uso-more:checked~.ckq-uso-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
 /* Nav */
 .ckq .ckq-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .ckq .ckq-bk{font-size:14px;color:#999;cursor:pointer;background:none;border:none;padding:6px 0;text-decoration:none}
@@ -175,6 +183,7 @@
 .tk summary::marker{display:none}
 .tk summary:hover{background:#fafaff}
 .tk .alo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:10px;color:#fff;flex-shrink:0}
+.tk .alo-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid #e8e7f0;flex-shrink:0;padding:3px}
 .tk summary .nm{flex:1;font-size:17px;font-weight:700;color:#2B2B2B}
 .tk summary .rt{font-size:14px;font-weight:700;color:#5A51FF;margin-right:8px}
 .tk summary .chv{font-size:18px;color:#999;transition:transform .3s;flex-shrink:0}
@@ -227,6 +236,12 @@
 .tk .rv-more summary{font-size:11px;color:#5A51FF;cursor:pointer;list-style:none;font-weight:600;padding:4px 0}
 .tk .rv-more summary::-webkit-details-marker{display:none}
 .tk .rv-more summary::marker{display:none}
+.tk .rv-expand{border:none;margin:2px 0 0;padding:0;font-style:italic}
+.tk .rv-expand summary{font-size:11px;color:#5A51FF;cursor:pointer;list-style:none;font-weight:600;padding:2px 0;font-style:normal}
+.tk .rv-expand summary::-webkit-details-marker{display:none}
+.tk .rv-expand summary::marker{display:none}
+.tk .rv-q .au a{color:#5A51FF;text-decoration:none;font-weight:600}
+.tk .rv-q .au a:hover{text-decoration:underline}
 
 /* ═══ Partner filter + offer cards (v1.0) ═══ */
 /* Non-partner accordion: slightly muted border */
@@ -237,6 +252,7 @@
 .tk .tk-np-badge::before{content:'\2139';font-style:normal;font-weight:700;font-size:13px;color:#bbb;flex-shrink:0}
 /* Offer cards — sized to fill accordion space */
 .tk .tk-ofc{background:#fff;border:1.5px solid #DDE2F7;border-radius:10px;padding:16px 18px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:border-color .2s;flex:1}
+.tk .acc-offers>.tk-ofc{margin-bottom:0}
 .tk .tk-ofc:hover{border-color:#5A51FF}
 .tk .tk-ofc-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;color:#fff}
 .tk .tk-ofc-tag.fisso{background:#5A51FF}
@@ -369,6 +385,15 @@
 <input type="checkbox" id="ck-u5" name="ck-uso" value="asciugatrice"><label for="ck-u5" class="ckq-cl"><div class="ckq-bx"></div><span>&#127744; Asciugatrice</span></label>
 <input type="checkbox" id="ck-u6" name="ck-uso" value="piano_induzione"><label for="ck-u6" class="ckq-cl"><div class="ckq-bx"></div><span>&#9889; Piano induzione</span></label>
 </div>
+<input type="checkbox" id="ck-uso-more">
+<label for="ck-uso-more" class="ckq-uso-toggle"><span>Altri 5 che consumano energia</span><span class="ckq-uarr"></span></label>
+<div class="ckq-uso-panel">
+<input type="checkbox" id="ck-u7" name="ck-uso" value="auto_elettrica"><label for="ck-u7" class="ckq-cl"><div class="ckq-bx"></div><span>&#128268; Auto elettrica</span></label>
+<input type="checkbox" id="ck-u8" name="ck-uso" value="pompa_calore"><label for="ck-u8" class="ckq-cl"><div class="ckq-bx"></div><span>&#127777;&#65039; Pompa di calore</span></label>
+<input type="checkbox" id="ck-u9" name="ck-uso" value="forno_pizza"><label for="ck-u9" class="ckq-cl"><div class="ckq-bx"></div><span>&#127829; Forno / barbecue</span></label>
+<input type="checkbox" id="ck-u10" name="ck-uso" value="lavatrice"><label for="ck-u10" class="ckq-cl"><div class="ckq-bx"></div><span>&#129767; Lavatrice</span></label>
+<input type="checkbox" id="ck-u11" name="ck-uso" value="lavastoviglie"><label for="ck-u11" class="ckq-cl"><div class="ckq-bx"></div><span>&#127869;&#65039; Lavastoviglie</span></label>
+</div>
 <div class="ckq-nav"><label for="ck-g3" class="ckq-bk">&larr; Indietro</label><label for="ck-g5" class="ckq-nx">Avanti &rarr;</label></div>
 </div>
 
@@ -479,22 +504,24 @@
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>App MyA2A intuitiva per monitorare i consumi</li><li>Rete di punti vendita fisici diffusa</li><li>Offerte dual luce+gas competitive</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Contratti modificati senza consenso esplicito del cliente</li><li>Costi di subentro e voltura tra i più alti del mercato</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#ff4500">r/</span>
-"Sono incompetenti: mi hanno cambiato un contratto in fascia tutelata con uno a mercato libero senza dirmelo."
-<div class="au">&mdash; Antonio</div>
+<span class="rv-plt" style="background:#000">&#120143;</span>
+"Mi avete tormentata per mesi, alla fine ho sottoscritto la vostra offerta luce e gas ad agosto e siete spariti. Email al servizio clienti 2 settimane fa per chiedere info sull'attivazione, nessuna risposta!!!"
+<div class="au">&mdash; @MaraDallOglio &middot; <a href="https://x.com/MaraDallOglio/status/1171364715915874304" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"Prima bolletta del gas dopo il subentro: 156 euro, peraltro con il riscaldamento spento."
-<div class="au">&mdash; Fabrizio</div>
+<span class="rv-plt" style="background:#ff0000">&#9654;</span>
+"A2A Energia Offerte Luce e Gas &mdash; Conviene cambiare?"
+<div class="au">&mdash; Valerio Novelli &middot; YouTube &middot; <a href="https://www.youtube.com/watch?v=0N2V2e6e9iE" target="_blank" rel="noopener">guarda &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Click Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1380 &euro;/kWh &middot; <b>Gas:</b> 0,50 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">99&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-np-badge">Questo fornitore non &egrave; partner di papernest. Le offerte sono mostrate a solo scopo informativo.</div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">Click Luce</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1380 &euro;/kWh &middot; <b>Quota fissa:</b> 5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">36&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Click Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,50 &euro;/Smc &middot; <b>Quota fissa:</b> 5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">64&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -511,22 +538,24 @@
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Lunga storia nel settore (dal 1909)</li><li>Offerte dual luce+gas competitive</li><li>Programmi fedeltà e mobilità elettrica</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Servizio clienti difficile da raggiungere</li><li>Attivazioni bloccate senza comunicazione al cliente</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"Gli operatori di Acea ormai mi prendono in giro: uno mi dice che verrò richiamata entro la giornata, ma nessuno mi ha mai richiamata."
-<div class="au">&mdash; Ilaria</div>
+<span class="rv-plt" style="background:#ff0000">&#9654;</span>
+"Acea Energia multata per telemarketing aggressivo"
+<div class="au">&mdash; Salvatore Maniaci &middot; YouTube &middot; <a href="https://www.youtube.com/shorts/Ff7ahUyBCAw" target="_blank" rel="noopener">guarda &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#ff4500">r/</span>
-"Ho sottoscritto un’offerta a gennaio convinta che l’attivazione fosse in corso, per poi scoprire mesi dopo che tutto era bloccato."
-<div class="au">&mdash; Martina B.</div>
+"Avuto ACEA Energia per il gas per 1 anno. Nessun problema, anzi: sono riuscito a guadagnare 5&euro; grazie al programma fedelt&agrave;. ACEA &egrave; stata recentemente venduta ad ENI; questione di tempo prima che il brand scompaia."
+<div class="au">&mdash; utente Reddit &middot; <a href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1o4ysbr/" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Acea Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1420 &euro;/kWh &middot; <b>Gas:</b> 0,53 &euro;/Smc &middot; Quota: 72 &euro;/anno</div></div><div class="ofc-bot"><div><span class="ofc-val">110&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-np-badge">Questo fornitore non &egrave; partner di papernest. Le offerte sono mostrate a solo scopo informativo.</div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">Acea Luce</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1420 &euro;/kWh &middot; <b>Quota fissa:</b> 6 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">38&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Acea Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,53 &euro;/Smc &middot; <b>Quota fissa:</b> 6 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">68&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -543,22 +572,25 @@
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Fornitura stabile e affidabile nel tempo</li><li>Offerte bundle fibra+energia disponibili</li><li>Tariffe fisse con prezzi bloccati</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Assistenza lenta per pratiche amministrative</li><li>Volture e subentri complessi da gestire</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#ff4500">r/</span>
-"Assistenza inutile. Diventa un problema anche fare una semplice voltura."
-<div class="au">&mdash; Stefano</div>
+<span class="rv-plt" style="background:#ff0000">&#9654;</span>
+"Confronto fra due bollette di corrente, Edison ed Enel"
+<div class="au">&mdash; The-Badboy &middot; YouTube &middot; <a href="https://www.youtube.com/watch?v=Afc6Pwei9As" target="_blank" rel="noopener">guarda &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"La fornitura EDISON è ottimale, ma un punto negativo lo si deve esprimere verso i collaboratori del servizio clienti."
-<div class="au">&mdash; Maria Grazia</div>
+<span class="rv-plt" style="background:#ff4500">r/</span>
+"Ho ricevuto una fattura di Edison di circa 250&euro;, quando di solito &egrave; di 120 circa."
+<details class="rv-expand"><summary>leggi tutto &#9662;</summary>"La centralinista confessa che questo errore capita fisso a circa 1500 persone ogni mese. Senza nessun motivo apparente. Pu&ograve; essere che provino a colpire i poveri anziani che non si accorgono dell'errore e pagano di pi&ugrave;?"</details>
+<div class="au">&mdash; u/Scarlet-Poro &middot; <a href="https://www.reddit.com/r/Italia/comments/khb5k8/" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Edison Dynamic</h4><div class="ofc-sub">Variabile PUN &middot; Dual</div><div class="ofc-det"><b>Luce:</b> PUN + 0,018 &euro;/kWh &middot; <b>Gas:</b> PSV + 0,07 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">75&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-np-badge">Questo fornitore non &egrave; partner di papernest. Le offerte sono mostrate a solo scopo informativo.</div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="variabile"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag variabile">Variabile</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">Edison Dynamic Luce</span></div><div class="tk-ofc-det"><b>Prezzo:</b> PUN + 0,018 &euro;/kWh &middot; <b>Quota fissa:</b> 0 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">27&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="variabile"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag variabile">Variabile</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Edison Dynamic Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> PSV + 0,07 &euro;/Smc &middot; <b>Quota fissa:</b> 0 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">49&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -575,22 +607,25 @@
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Rete capillare con oltre 900 sportelli fisici</li><li>App e area clienti digitale funzionale</li><li>Tariffe concorrenziali per i nuovi clienti</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Call center aggressivo al momento della disdetta</li><li>Bollette poco chiare per i clienti di vecchia data</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"In 24 ore ho ricevuto 111 chiamate perché vogliono sapere perché cambio fornitore."
-<div class="au">&mdash; Valentina</div>
+<span class="rv-plt" style="background:#ff0000">&#9654;</span>
+"IO HO DETTO BASTA AD ENEL ENERGIA E A TUTTI QUESTI..."
+<div class="au">&mdash; Avvocato in Famiglia &middot; YouTube &middot; <a href="https://www.youtube.com/watch?v=isI0eFtkrQ4" target="_blank" rel="noopener">guarda &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#ff4500">r/</span>
-"Una garanzia, sai sempre come contattarli, rispondono subito e hanno anche tariffe molto concorrenziali."
-<div class="au">&mdash; Valeria</div>
+"Gente che viaggia ancora a 0,25-0,30 &euro;/kWh di sola materia energia, quando il PUN oggi &egrave; praticamente meno della met&agrave;."
+<details class="rv-expand"><summary>leggi tutto &#9662;</summary>"La fedelt&agrave; in bolletta non &egrave; una virt&ugrave;, &egrave; una tassa sulla pigrizia. A maggio 2025 l'Antitrust ha costretto Enel a rimborsare 5 milioni di euro ai clienti."</details>
+<div class="au">&mdash; u/Busy_Pirate_3633 &middot; <a href="https://www.reddit.com/r/bollette/comments/1qlrllv/" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>E-Light Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1452 &euro;/kWh &middot; <b>Gas:</b> 0,52 &euro;/Smc &middot; Quota: 60 &euro;/anno</div></div><div class="ofc-bot"><div><span class="ofc-val">106&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-np-badge">Questo fornitore non &egrave; partner di papernest. Le offerte sono mostrate a solo scopo informativo.</div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">E-Light Luce</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1452 &euro;/kWh &middot; <b>Quota fissa:</b> 5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">38&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">E-Light Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,52 &euro;/Smc &middot; <b>Quota fissa:</b> 5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">66&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -600,28 +635,30 @@
 <summary><div class="nm">Engie</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#009de0,#00b4f0)">E</div><div><h4>Engie Italia</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-h"><img class="alo-logo" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo-1.png" alt="Engie"><div><h4>Engie Italia</h4><span class="su">Mercato libero</span></div></div>
 <div class="rv-rt"><span class="rn">3.6</span><span class="rs">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rc">5.120 recensioni</span></div>
 <div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Offerte green con energia da fonti rinnovabili</li><li>Area clienti digitale moderna e intuitiva</li><li>Premi e sconti fedelt&agrave; per i clienti storici</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Tempi di risposta del servizio clienti migliorabili</li><li>Prezzi non sempre i pi&ugrave; competitivi sul mercato</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"Sono passato a Engie per l'offerta verde. Area clienti fatta bene, bollette chiare."
-<div class="au">&mdash; Marco R.</div>
+<span class="rv-plt" style="background:#ff0000">&#9654;</span>
+"ENGIE Luce e Gas: come scegliere il fornitore giusto?"
+<div class="au">&mdash; Valerio Novelli &middot; YouTube &middot; <a href="https://www.youtube.com/watch?v=xXscXQkpMYw" target="_blank" rel="noopener">guarda &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#ff4500">r/</span>
-"Servizio clienti lento, ma alla fine hanno risolto il problema senza costi aggiuntivi."
-<div class="au">&mdash; Giulia</div>
+"Ho stipulato un contratto con Engie con tariffa fissa bloccata per 2 anni. Lo stato della pratica &egrave; fermo su 'verifica documenti'."
+<details class="rv-expand"><summary>leggi tutto &#9662;</summary>"Ho ricevuto un sollecito con minaccia di annullamento per documentazione non pervenuta, nonostante sia stata inviata sia via mail che caricata nel portale. Sar&agrave; una coincidenza che facciano i furbi ora che ci sono dei rincari del gas?"</details>
+<div class="au">&mdash; u/EnricoTanz &middot; <a href="https://www.reddit.com/r/bollette/comments/1rlk7kt/" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div style="text-align:center;padding:16px;color:#999;font-size:13px">Offerte in caricamento...</div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">Engie Luce</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1300 &euro;/kWh &middot; <b>Quota fissa:</b> 5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">32&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Engie Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,50 &euro;/Smc &middot; <b>Quota fissa:</b> 5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">55&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -638,22 +675,24 @@
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Servizio clienti apprezzato per cortesia e velocità</li><li>Offerte fotovoltaico e servizi casa integrati</li><li>Attivazioni rapide e puntuali</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Prezzi che aumentano in modo significativo nel tempo</li><li>Sospensioni senza preavviso segnalate da alcuni clienti</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#ff4500">r/</span>
-"Il gas sospeso senza preavviso, lasciando i miei bambini piccoli senza possibilità di cucinare né acqua calda."
-<div class="au">&mdash; Yesenia</div>
+<span class="rv-plt" style="background:#ff0000">&#9654;</span>
+"Costo della corrente elettrica in Italia? Con Eni Plenitude quasi 1 euro al kWh"
+<div class="au">&mdash; The-Badboy &middot; YouTube &middot; <a href="https://www.youtube.com/watch?v=pHvRKvLJQcc" target="_blank" rel="noopener">guarda &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"Il servizio clienti è eccezionale per cortesia, velocità e capacità di risoluzione dei problemi. Fornitore serio e affidabile."
-<div class="au">&mdash; Silvia</div>
+<span class="rv-plt" style="background:#ff4500">r/</span>
+"Da NEN sono passato ad Eni a dicembre ed &egrave; stato un cambio scemo. Non conoscevo questo sub e mi sono fidato di un comparatore, ed &egrave; stato un errore. In generale credo ci sia di meglio."
+<div class="au">&mdash; u/Born-Ad-9775 &middot; <a href="https://www.reddit.com/r/bollette/comments/1qq48wp/" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Fixa Time</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1452 &euro;/kWh &middot; <b>Gas:</b> 0,54 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">95&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-np-badge">Questo fornitore non &egrave; partner di papernest. Le offerte sono mostrate a solo scopo informativo.</div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce + Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Fixa Time</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1452 &euro;/kWh &middot; <b>Quota fissa:</b> 0 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">33&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-luce-gas/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Fixa Time Gas Smart</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,54 &euro;/Smc &middot; <b>Quota fissa:</b> 0 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">63&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -664,28 +703,29 @@
 <summary><div class="nm">Illumia</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#f7941d,#ff6600)">I</div><div><h4>Illumia</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-h"><img class="alo-logo" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia"><div><h4>Illumia</h4><span class="su">Mercato libero</span></div></div>
 <div class="rv-rt"><span class="rn">4.0</span><span class="rs">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rc">1.650 recensioni</span></div>
 <div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Prezzi competitivi rispetto ai grandi operatori</li><li>Gestione online semplice e app funzionale</li><li>Attivazione rapida del contratto</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Distacchi senza preavviso segnalati da alcuni clienti</li><li>Costi fissi elevati che incidono sulla bolletta</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#ff4500">r/</span>
-"Centralino scortese e maleducato. Senza alcun preavviso ci hanno tolto la fornitura."
-<div class="au">&mdash; Lorenzo G.</div>
+<span class="rv-plt" style="background:#000">&#120143;</span>
+"Ero cliente Enel Energia e spendevo mediamente 50&euro; a bolletta. Pensando di risparmiare sono passato con Illumia e ho appurato che: ‘chi cambia il vecchio per la nuova non sa quello che trova’!"
+<div class="au">&mdash; @Humberto051952 &middot; <a href="https://x.com/Humberto051952/status/1570756259661619200" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"Spendo l’80% in più rispetto al contratto vecchio. Non ci torno."
-<div class="au">&mdash; Dario</div>
+<span class="rv-plt" style="background:#ff4500">r/</span>
+"Ieri ho fatto il passaggio a Illumia con la tariffa bloccata a 3 anni, senza nessun intoppo. Fatto tutto online: richiesta ieri sera verso le 11, stamattina arrivati per mail i contratti."
+<div class="au">&mdash; u/GFer88 &middot; <a href="https://www.reddit.com/r/bollette/comments/1rm997k/" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Wow Luce + Gas</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1250 &euro;/kWh &middot; <b>Gas:</b> 0,48 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">90&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">Wow Luce</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1250 &euro;/kWh &middot; <b>Quota fissa:</b> 4 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">32&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Wow Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,48 &euro;/Smc &middot; <b>Quota fissa:</b> 4 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">57&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -696,28 +736,29 @@
 <summary><div class="nm">Iren</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#0072bc,#00a3e0)">I</div><div><h4>Iren Luce Gas</h4><span class="su">Mercato libero</span></div></div>
+<div class="rv-h"><img class="alo-logo" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren"><div><h4>Iren Luce Gas</h4><span class="su">Mercato libero</span></div></div>
 <div class="rv-rt"><span class="rn">3.6</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">2.100 recensioni</span></div>
 <div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span><span class="rv-plt" style="background:#ff0000">YouTube</span></div>
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Tariffe trasparenti senza costi nascosti</li><li>App intuitiva per la gestione dei consumi</li><li>Assistenza apprezzata nel Nord-Ovest</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Errori di lettura del contatore segnalati</li><li>Problemi di fatturazione in chiusura contratto</li></ul></div></div>
 <div class="rv-q">
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#ff4500">r/</span>
-"Ho ricevuto una bolletta di 300€ — verificando sul contatore ho visto che mi sono stati addebitati esattamente 90 m³ in più."
-<div class="au">&mdash; Antonietta</div>
+<span class="rv-plt" style="background:#000">&#120143;</span>
+"La bolletta a me inviata via SMS di 312,42 euro non &egrave; da addebitare a me, in quanto io cliente Iren Luce e Gas."
+<div class="au">&mdash; @michele_canta &middot; <a href="https://x.com/michele_canta/status/1359930971806720003" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#000">&#120143;</span>
-"Apprezzo particolarmente l’approccio umano di IREN: ho potuto verificarlo nei casi di amici in seria difficoltà."
-<div class="au">&mdash; Utente verificato</div>
+<span class="rv-plt" style="background:#ff4500">r/</span>
+"L’app &egrave; semplice e basic, le bollette arrivano tutti i mesi con misure reali. A Torino sono il fornitore pi&ugrave; utilizzato, in quanto ex-AEM. L’azienda sta andando bene, tanto che il Comune di Torino si &egrave; comprato delle azioni aggiuntive."
+<div class="au">&mdash; u/D4vidrim &middot; <a href="https://www.reddit.com/r/bollette/comments/1mef73o/" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Iren 10 per Tre</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1390 &euro;/kWh &middot; <b>Gas:</b> 0,51 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">88&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">10 per Tre Luce</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1390 &euro;/kWh &middot; <b>Quota fissa:</b> 5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">41&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">10 per Tre Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,51 &euro;/Smc &middot; <b>Quota fissa:</b> 5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">77&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -727,7 +768,7 @@
 <summary><div class="nm">Magis</div><span class="chv">&#9660;</span></summary>
 <div class="acc-body">
 <div class="rv">
-<div class="rv-h"><div class="alo" style="background:linear-gradient(135deg,#e4002b,#ff3b5c)">M</div><div><h4>Magis Energia</h4><span class="su">Mercato libero &middot; ex AGSM</span></div></div>
+<div class="rv-h"><img class="alo-logo" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis"><div><h4>Magis Energia</h4><span class="su">Mercato libero &middot; ex AGSM</span></div></div>
 <div class="rv-rt"><span class="rn">3.4</span><span class="rs">&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class="rc">1.280 recensioni</span></div>
 <div class="rv-pl"><span class="rv-plt" style="background:#000">&#120143;</span><span class="rv-plt" style="background:#ff4500">Reddit</span></div>
 <div class="rv-pc"><div><div class="lb plb">Pro</div><ul class="ps"><li>Radicamento forte nel Nord-Est (ex multiutility pubblica)</li><li>Offerte trasparenti con pochi costi nascosti</li><li>Servizio clienti con sportelli fisici in Veneto</li></ul></div><div><div class="lb clb">Contro</div><ul class="cs"><li>Poco conosciuta fuori dal Triveneto</li><li>App e area digitale meno evolute dei grandi player</li></ul></div></div>
@@ -748,7 +789,8 @@
 </div>
 </div>
 <div class="acc-offers">
-<div style="text-align:center;padding:16px;color:#999;font-size:13px">Offerte in caricamento...</div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">Magis Luce</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1320 &euro;/kWh &middot; <b>Quota fissa:</b> 4 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">34&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Magis Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,49 &euro;/Smc &middot; <b>Quota fissa:</b> 4 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">60&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -766,21 +808,24 @@
 <div class="rv-q">
 <div class="rv-cmt">
 <span class="rv-plt" style="background:#000">&#120143;</span>
-"Sono passato a Sorgenia 4 anni fa, mi ci trovo benissimo rispetto al precedente gestore."
-<div class="au">&mdash; Toni</div>
+"Sono cliente business dal 1/04/2023, ad oggi non ho ancora ricevuto nessuna fattura. Neanche il servizio clienti sa darmi risposte. Non vorrei ritrovarmi una bolletta cumulativa di 5 mesi."
+<div class="au">&mdash; @MichiBibi17 &middot; <a href="https://x.com/MichiBibi17/status/1686392446568267777" target="_blank" rel="noopener">fonte &#8599;</a></div>
 </div>
 <details class="rv-more">
 <summary>Altra opinione &#9662;</summary>
 <div class="rv-cmt">
-<span class="rv-plt" style="background:#ff4500">r/</span>
-"Servizio clienti a dir poco vergognoso. Ogni operatore dice una cosa diversa, nessuno ti risolve niente."
-<div class="au">&mdash; Mauro P.</div>
+<span class="rv-plt" style="background:#ff0000">&#9654;</span>
+"Sorgenia opinioni &mdash; Cosa ne penso del gestore Sorgenia Luce e Gas"
+<div class="au">&mdash; Ciro Muto &middot; YouTube &middot; <a href="https://www.youtube.com/watch?v=m8wQ4eNX_V0" target="_blank" rel="noopener">guarda &#8599;</a></div>
 </div>
 </details>
 </div>
 </div>
 <div class="acc-offers">
-<div class="ofc"><div><h4>Next Energy</h4><div class="ofc-sub">Fisso 12 mesi &middot; Dual</div><div class="ofc-det"><b>Luce:</b> 0,1290 &euro;/kWh &middot; <b>Gas:</b> 0,49 &euro;/Smc</div></div><div class="ofc-bot"><div><span class="ofc-val">82&euro;</span><span class="ofc-per">/mese L+G</span></div><a class="ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-np-badge">Questo fornitore non &egrave; partner di papernest. Le offerte sono mostrate a solo scopo informativo.</div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">Next Energy Sunlight</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,1290 &euro;/kWh &middot; <b>Quota fissa:</b> 0 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">29&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="gas" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Gas</span><span style="font-size:14px;font-weight:700;color:#1f2340">Next Energy Gas</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,49 &euro;/Smc &middot; <b>Quota fissa:</b> 0 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">57&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
+<div class="tk-ofc" data-tipo="luce" data-pricing="fisso"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="tk-ofc-tag fisso">Fisso</span><span class="tk-ofc-tag" style="background:#1f2340">Luce</span><span style="font-size:14px;font-weight:700;color:#1f2340">Next Energy Smart</span></div><div class="tk-ofc-det"><b>Prezzo:</b> 0,165 &euro;/kWh &middot; <b>Quota fissa:</b> 8,5 &euro;/mese</div><div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima media italiana</div></div><div class="tk-ofc-bot"><div><span class="tk-ofc-val">43&euro;</span><span class="tk-ofc-per">/mese</span></div><a class="tk-ofc-cta" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener">Scopri &rarr;</a></div></div>
 </div>
 </div>
 </details>
@@ -1265,13 +1310,16 @@ setTimeout(function(){try{
       var ann=pu*_userKwh+(sf.avg_CCV_luce||0);
       var men=Math.round(ann/12);
       var puLabel=isVar?('PUN + '+sf.avg_f0_luce.toFixed(4)+' \u20AC/kWh'):(pu.toFixed(4)+' \u20AC/kWh');
+      var offerName=sf.offerta_luce||(sf.nome+' Luce');
       html+='<div class="tk-ofc" data-tipo="luce" data-pricing="'+(isVar?'variabile':'fisso')+'">'
-        +'<div>'
-          +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">'
+        +'<div style="flex:1;min-width:0">'
+          +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'
             +'<span class="tk-ofc-tag '+(isVar?'variabile':'fisso')+'">'+(isVar?'Variabile':'Fisso')+'</span>'
-            +'<span style="font-size:13px;font-weight:700;color:#1f2340">Offerta Luce</span>'
+            +'<span class="tk-ofc-tag" style="background:#1f2340">Luce</span>'
+            +'<span style="font-size:14px;font-weight:700;color:#1f2340">'+offerName+'</span>'
           +'</div>'
-          +'<div class="tk-ofc-det"><b>Prezzo:</b> '+puLabel+'</div>'
+          +'<div class="tk-ofc-det"><b>Prezzo:</b> '+puLabel+' &middot; <b>Quota fissa:</b> '+(sf.avg_CCV_luce||0).toFixed(0)+' \u20AC/mese</div>'
+          +'<div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima basata sul tuo consumo</div>'
         +'</div>'
         +'<div class="tk-ofc-bot">'
           +'<div><span class="tk-ofc-val">'+men+'\u20AC</span><span class="tk-ofc-per">/mese</span></div>'
@@ -1286,13 +1334,16 @@ setTimeout(function(){try{
       var annG=puG*_userSmc+(sf.avg_CCV_gas||0);
       var menG=Math.round(annG/12);
       var puLabelG=isVarG?('PSV + '+sf.avg_f0_gas.toFixed(4)+' \u20AC/Smc'):(puG.toFixed(4)+' \u20AC/Smc');
+      var offerNameG=sf.offerta_gas||(sf.nome+' Gas');
       html+='<div class="tk-ofc" data-tipo="gas" data-pricing="'+(isVarG?'variabile':'fisso')+'">'
-        +'<div>'
-          +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">'
+        +'<div style="flex:1;min-width:0">'
+          +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'
             +'<span class="tk-ofc-tag '+(isVarG?'variabile':'fisso')+'">'+(isVarG?'Variabile':'Fisso')+'</span>'
-            +'<span style="font-size:13px;font-weight:700;color:#1f2340">Offerta Gas</span>'
+            +'<span class="tk-ofc-tag" style="background:#1f2340">Gas</span>'
+            +'<span style="font-size:14px;font-weight:700;color:#1f2340">'+offerNameG+'</span>'
           +'</div>'
-          +'<div class="tk-ofc-det"><b>Prezzo:</b> '+puLabelG+'</div>'
+          +'<div class="tk-ofc-det"><b>Prezzo:</b> '+puLabelG+' &middot; <b>Quota fissa:</b> '+(sf.avg_CCV_gas||0).toFixed(0)+' \u20AC/mese</div>'
+          +'<div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima basata sul tuo consumo</div>'
         +'</div>'
         +'<div class="tk-ofc-bot">'
           +'<div><span class="tk-ofc-val">'+menG+'\u20AC</span><span class="tk-ofc-per">/mese</span></div>'
@@ -1345,7 +1396,7 @@ setTimeout(function(){try{
           // Non-partner: disclaimer badge + cards from Fornitori avg data
           var sf=fornLookup[nome];
           var npHtml='<div class="tk-np-badge">Questo fornitore non \u00E8 partner di papernest. Le offerte sono mostrate a solo scopo informativo.</div>';
-          npHtml+=renderNonPartnerCard(sf,tipoSel,cfg);
+          npHtml+=renderNonPartnerCard(sf,'entrambi',cfg);
           if(npHtml) offersEl.innerHTML=npHtml;
 
         }else if(data.offerte&&data.offerte[nome]){

@@ -32,6 +32,7 @@ skills/
   wp-page-builder/      → skill per modificare codice_testo.html
   italian-proofreader/  → gate linguistico finale pre-publish
   landing-validator/    → audit pre-publish su 9 check (WP compat, JS binding, Sheet, prezzi, canvas, partner consistency)
+  card-offerta/         → genera le 2 card HTML (luce + gas) per un fornitore nell'accordion
 ```
 
 ## Workflow di modifica
@@ -42,6 +43,7 @@ skills/
 4. Esegui `italian-proofreader` prima di pubblicare
 
 **Per qualsiasi modifica al codice**: attivare skill `skills/wp-page-builder/SKILL.md`.
+**Per aggiungere/aggiornare card offerta nell'accordion**: attivare skill `skills/card-offerta/SKILL.md`.
 **Prima di pubblicare**: attivare skill `skills/italian-proofreader/SKILL.md`.
 
 ## Regole dati (non negoziabili)
@@ -76,13 +78,16 @@ skills/
 3. Esegui `italian-proofreader` skill
 4. Copia in WP
 
-## Stato tecnico (2026-03-27 — versione v1.0)
+## Stato tecnico (2026-03-30 — versione v1.2)
 
 | Componente | Stato |
 |---|---|
 | Accordion layout | `.rv` chiuso con `</div>` prima di `.acc-offers` (siblings, non nested). `flex-wrap:nowrap` + `min-width:0`. Mobile < 580px |
 | Accordion summary | Solo nome fornitore + chevron. Rating stelle rimosso |
 | Accordion rv | `.rv-rt{display:none}` — rating e conteggio recensioni nascosti |
+| Partner logo | `<img class="alo-logo">` sostituisce `.alo` per Engie/Illumia/Iren/Magis. Non-partner mantengono `.alo` colorato |
+| Accordion card format | `.ofc` (vecchio) rimosso. Tutte le card ora `.tk-ofc` (di norma 2 per fornitore: luce + gas). Sorgenia ha 3 card: Next Energy Sunlight (luce), Next Energy Gas (gas), Next Energy Smart (luce fisso). Eni Plenitude: Fixa Time (luce+gas dual, `data-tipo="luce"`), Fixa Time Gas Smart (gas) |
+| CCV non-partner | `renderNonPartnerCard()` struttura identica a `renderOfferCard()`: tipo badge `#1f2340` + nome offerta (`sf.offerta_luce`/`sf.offerta_gas` da Sheet, fallback `nome + Luce/Gas`) + stima note "Stima basata sul tuo consumo" |
 | Offerte_DB | Nuovo tab Sheet — 1 riga per offerta. 2 luce + 2 gas per partner (fisso + variabile) |
 | buildQuizOffers | Template-based da offerte_db. Top 3 partner per stima mensile. Fallback a legacy HTML parsing |
 | buildAccordion | Template-based da offerte_db via renderOfferCard(). 2 card compatte .tk-ofc per partner. Fallback a legacy HTML injection |
@@ -92,6 +97,7 @@ skills/
 | Pie chart | Centro canvas vuoto (nessun testo €/mese) |
 | Quiz header | `.ckq-wh h3{color:#fff}` esplicito |
 | CSS quiz offers | `display:flex` solo quando radio checked (no normalize rule separata → evita duplicazione 3x) |
+| Accordion comments | Commenti reali da Reddit/X/YouTube con link alla fonte. Badge piattaforma: `r/` (#ff4500), `𝕏` (#000), `▶` (#ff0000). Autore + link "fonte ↗" o "guarda ↗". Nessuna data. `.rv-expand` per testo lungo (Edison, Enel, Engie). Magis: commenti placeholder (nessun URL fornito) |
 
 ## Sezioni in codice_testo.html (ordine)
 

@@ -129,6 +129,7 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 | audit | `work/audit/` | Audit SEO pagine Papernest (audit podi + migliori gas). Skills in `migliori gas/`: wp-page-modifier, ppn-ux-reviewer, ppn-fe-validator | No |
 | tools-brainstorming | `work/tools-brainstorming/` | 15 tool SEO interattivi HTML/CSS/JS, Google Sheets integration | No |
 | high-energy-funnel | `work/high-energy-funnel/` | Plugin WP comparatore energia (PHP 8+, Vanilla JS) | No |
+| papernest-blocks | `work/papernest-blocks/` | Gutenberg animated blocks (hero-animated, how-it-works). Registrazione da tema via `papernest-blocks.php` + `require_once` in `functions.php`. Ogni block: `block.json`, `render.php`, `style.scss`, `view.js` | No |
 | 29 | `personal/29/` | Workspace contenuti SEO papernest.it, HTML/CSS per WP | **Sì** |
 | study/python | `study/python/` | Piano formativo 6 settimane (`PIANO.md`). **NO Claude per scrivere codice** — solo revisione con exercise-reviewer | No |
 | study/architettura | `study/architettura/` | Piano 4 settimane (`PIANO.md`): mastery architettura spec-driven e L4 orchestration | No |
