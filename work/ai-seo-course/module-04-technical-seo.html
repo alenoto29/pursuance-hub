@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modulo 4: Technical SEO Automation con AI — AI-Assisted SEO for Energy Sector Marketing</title>
+    <meta name="description" content="Automazione della SEO tecnica con AI: crawl analysis, internal linking, log file analysis, schema markup, Core Web Vitals e hreflang per il mercato italiano.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #1f2340;
+            --purple: #5a51ff;
+            --lime: #d9f247;
+            --teal: #00c5af;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #f0f1f4;
+            --gray-200: #e2e4ea;
+            --gray-300: #c8cbd6;
+            --gray-500: #6b7080;
+            --gray-700: #3a3f54;
+            --shadow: 0 4px 6px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.12), 0 4px 10px rgba(0,0,0,0.08);
+            --radius-card: 12px;
+            --radius-btn: 8px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--gray-50);
+            color: var(--navy);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Exo', sans-serif;
+            line-height: 1.25;
+        }
+
+        /* ── Sticky Nav ── */
+        .course-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--navy);
+            border-bottom: 3px solid var(--purple);
+            padding: 0;
+        }
+
+        .course-nav__inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: stretch;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .course-nav__inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .course-nav__link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 18px;
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -3px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .course-nav__link:hover {
+            color: var(--white);
+        }
+
+        .course-nav__link--active {
+            color: var(--lime);
+            border-bottom-color: var(--lime);
+            font-weight: 700;
+        }
+
+        .course-nav__num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gray-700);
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .course-nav__link--active .course-nav__num {
+            background: var(--lime);
+            color: var(--navy);
+        }
+
+        /* ── Header ── */
+        .module-header {
+            background: linear-gradient(135deg, var(--navy) 0%, #2a2f55 50%, var(--navy) 100%);
+            padding: 60px 24px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 140%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(90, 81, 255, 0.12) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 30%, rgba(0, 197, 175, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .module-header__badge {
+            display: inline-block;
+            background: rgba(217, 242, 71, 0.15);
+            color: var(--lime);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(217, 242, 71, 0.3);
+            margin-bottom: 20px;
+            position: relative;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .module-header h1 {
+            color: var(--white);
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .module-header h1 span {
+            color: var(--lime);
+        }
+
+        .module-header__sub {
+            color: var(--gray-300);
+            font-size: 18px;
+            max-width: 640px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* ── Main Content ── */
+        .content-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .content-wrap h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--purple);
+            display: inline-block;
+        }
+
+        .content-wrap h2:first-child {
+            margin-top: 0;
+        }
+
+        .content-wrap h3 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--gray-700);
+            margin: 32px 0 12px;
+        }
+
+        .content-wrap p {
+            margin-bottom: 16px;
+            color: var(--gray-700);
+        }
+
+        .content-wrap ul, .content-wrap ol {
+            margin: 0 0 16px 24px;
+            color: var(--gray-700);
+        }
+
+        .content-wrap li {
+            margin-bottom: 8px;
+        }
+
+        .content-wrap strong {
+            color: var(--navy);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(90, 81, 255, 0.06), rgba(0, 197, 175, 0.06));
+            border-left: 4px solid var(--purple);
+            padding: 20px 24px;
+            border-radius: 0 var(--radius-card) var(--radius-card) 0;
+            margin: 24px 0;
+        }
+
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .prompt-example {
+            background: var(--navy);
+            color: var(--gray-100);
+            padding: 20px 24px;
+            border-radius: var(--radius-card);
+            margin: 16px 0 24px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .prompt-example::before {
+            content: 'PROMPT';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--lime);
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        /* ── Interactive Checklist ── */
+        .checklist-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 48px;
+        }
+
+        .checklist-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .checklist-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .checklist-header p {
+            color: var(--gray-500);
+            font-size: 16px;
+        }
+
+        .progress-overview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .progress-ring-wrap {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            flex-shrink: 0;
+        }
+
+        .progress-ring-wrap svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring__bg {
+            fill: none;
+            stroke: var(--gray-200);
+            stroke-width: 10;
+        }
+
+        .progress-ring__fill {
+            fill: none;
+            stroke: var(--purple);
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-ring__text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-ring__pct {
+            font-family: 'Exo', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .progress-ring__label {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 600;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-bars {
+            flex: 1;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cat-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cat-bar__label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-700);
+            min-width: 130px;
+            text-align: right;
+        }
+
+        .cat-bar__track {
+            flex: 1;
+            height: 10px;
+            background: var(--gray-200);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .cat-bar__fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0;
+        }
+
+        .cat-bar__fill--crawl { background: var(--purple); }
+        .cat-bar__fill--perf { background: var(--teal); }
+        .cat-bar__fill--schema { background: var(--lime); }
+        .cat-bar__fill--intl { background: #ff7e5f; }
+
+        .cat-bar__count {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gray-500);
+            min-width: 36px;
+        }
+
+        /* Category Cards */
+        .category-card {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .category-card__header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .category-card__header:hover {
+            background: var(--gray-50);
+        }
+
+        .category-card__icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .category-card__icon--crawl { background: rgba(90, 81, 255, 0.1); }
+        .category-card__icon--perf { background: rgba(0, 197, 175, 0.1); }
+        .category-card__icon--schema { background: rgba(217, 242, 71, 0.15); }
+        .category-card__icon--intl { background: rgba(255, 126, 95, 0.1); }
+
+        .category-card__title {
+            font-family: 'Exo', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            flex: 1;
+        }
+
+        .category-card__badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: var(--gray-100);
+            color: var(--gray-500);
+        }
+
+        .category-card__badge--done {
+            background: rgba(0, 197, 175, 0.1);
+            color: var(--teal);
+        }
+
+        .category-card__items {
+            padding: 0 24px 20px;
+        }
+
+        /* Checklist Item */
+        .check-item {
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-btn);
+            margin-bottom: 10px;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .check-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .check-item:hover {
+            border-color: var(--gray-300);
+        }
+
+        .check-item--checked {
+            border-color: rgba(0, 197, 175, 0.3);
+            background: rgba(0, 197, 175, 0.03);
+        }
+
+        .check-item__main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .check-item__checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--gray-300);
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .check-item--checked .check-item__checkbox {
+            background: var(--teal);
+            border-color: var(--teal);
+        }
+
+        .check-item__checkbox svg {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s;
+        }
+
+        .check-item--checked .check-item__checkbox svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .check-item__label {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--navy);
+            transition: color 0.2s;
+        }
+
+        .check-item--checked .check-item__label {
+            color: var(--gray-500);
+            text-decoration: line-through;
+        }
+
+        .check-item__expand {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gray-100);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .check-item__expand:hover {
+            background: var(--gray-200);
+        }
+
+        .check-item__expand svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.3s;
+            color: var(--gray-500);
+        }
+
+        .check-item--expanded .check-item__expand svg {
+            transform: rotate(180deg);
+        }
+
+        .check-item__detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .check-item--expanded .check-item__detail {
+            max-height: 400px;
+        }
+
+        .check-item__detail-inner {
+            padding: 0 16px 16px;
+            font-size: 14px;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        .ai-tip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(90, 81, 255, 0.08), rgba(0, 197, 175, 0.08));
+            border: 1px solid rgba(90, 81, 255, 0.15);
+            border-radius: var(--radius-btn);
+            padding: 10px 14px;
+            margin-top: 12px;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .ai-tip__badge {
+            background: var(--purple);
+            color: var(--white);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .ai-tip__text {
+            font-style: italic;
+            color: var(--gray-700);
+        }
+
+        /* ── Takeaways ── */
+        .takeaways {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px 48px;
+        }
+
+        .takeaways__card {
+            background: linear-gradient(135deg, var(--navy) 0%, #2d3360 100%);
+            border-radius: var(--radius-card);
+            padding: 36px 32px;
+            color: var(--white);
+        }
+
+        .takeaways__card h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--lime);
+        }
+
+        .takeaways__list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .takeaways__list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--gray-200);
+        }
+
+        .takeaways__list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .takeaways__icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(217, 242, 71, 0.15);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            font-size: 12px;
+        }
+
+        /* ── Prev/Next Navigation ── */
+        .module-nav {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .module-nav__btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 24px;
+            background: var(--white);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            transition: box-shadow 0.2s, transform 0.15s;
+        }
+
+        .module-nav__btn:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .module-nav__btn--prev {
+            justify-content: flex-start;
+        }
+
+        .module-nav__btn--next {
+            justify-content: flex-end;
+            text-align: right;
+        }
+
+        .module-nav__btn-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .module-nav__btn-title {
+            font-family: 'Exo', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-top: 2px;
+        }
+
+        .module-nav__arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--purple);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .progress-overview {
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .course-nav__link {
+                padding: 12px 14px;
+                font-size: 12px;
+            }
+
+            .module-header {
+                padding: 40px 20px 36px;
+            }
+
+            .content-wrap {
+                padding: 32px 20px;
+            }
+
+            .content-wrap h2 {
+                font-size: 24px;
+            }
+
+            .content-wrap h3 {
+                font-size: 19px;
+            }
+
+            .progress-overview {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .progress-ring-wrap {
+                width: 130px;
+                height: 130px;
+            }
+
+            .progress-ring__pct {
+                font-size: 28px;
+            }
+
+            .cat-bar__label {
+                min-width: 100px;
+                font-size: 12px;
+            }
+
+            .checklist-section {
+                padding: 0 20px 40px;
+            }
+
+            .category-card__header {
+                padding: 16px 18px;
+            }
+
+            .check-item__main {
+                padding: 12px 14px;
+            }
+
+            .module-nav {
+                flex-direction: column;
+            }
+
+            .module-nav__btn--prev {
+                order: 2;
+            }
+
+            .module-nav__btn--next {
+                order: 1;
+                justify-content: flex-start;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Sticky Navigation ── -->
+    <nav class="course-nav" aria-label="Navigazione corso">
+        <div class="course-nav__inner">
+            <a href="module-01-ai-fundamentals.html" class="course-nav__link">
+                <span class="course-nav__num">1</span>
+                Fondamenti AI
+            </a>
+            <a href="module-02-keyword-research.html" class="course-nav__link">
+                <span class="course-nav__num">2</span>
+                Keyword Research
+            </a>
+            <a href="module-03-content-optimization.html" class="course-nav__link">
+                <span class="course-nav__num">3</span>
+                Content Optimization
+            </a>
+            <a href="module-04-technical-seo.html" class="course-nav__link course-nav__link--active" aria-current="page">
+                <span class="course-nav__num">4</span>
+                Technical SEO
+            </a>
+            <a href="module-05-measuring-iterating.html" class="course-nav__link">
+                <span class="course-nav__num">5</span>
+                Misurazione & Iterazione
+            </a>
+        </div>
+    </nav>
+
+    <!-- ── Header ── -->
+    <header class="module-header">
+        <span class="module-header__badge">Modulo 4 di 5</span>
+        <h1>Technical SEO <span>Automation con AI</span></h1>
+        <p class="module-header__sub">Crawl analysis, internal linking, schema markup e Core Web Vitals: come l'intelligenza artificiale trasforma la SEO tecnica nel settore energia.</p>
+    </header>
+
+    <!-- ── Content ── -->
+    <main class="content-wrap">
+        <h2>Introduzione: la SEO tecnica nell'era dell'AI</h2>
+        <p>La SEO tecnica è sempre stata il fondamento invisibile di ogni strategia di posizionamento. Nel settore energia italiano, dove decine di operatori competono per le stesse query transazionali come "offerta luce e gas", "miglior tariffa energia" o "cambio fornitore", la differenza tra chi appare in prima pagina e chi resta invisibile spesso si gioca su fattori tecnici: velocità di caricamento, struttura dei link interni, qualità dello schema markup e corretta implementazione dell'hreflang.</p>
+
+        <p>Con l'arrivo dei modelli linguistici avanzati (LLM) e dei tool di AI, molti processi che prima richiedevano ore di lavoro manuale — analisi dei log file, mappatura dei redirect, audit della crawlability — possono ora essere automatizzati o semi-automatizzati, liberando tempo per decisioni strategiche a più alto valore.</p>
+
+        <div class="highlight-box">
+            <p><strong>Obiettivo del modulo:</strong> al termine saprai usare l'AI per automatizzare le 4 aree chiave della SEO tecnica — crawlability, performance, dati strutturati e internazionalizzazione — con un focus specifico sul mercato energetico italiano.</p>
+        </div>
+
+        <h2>1. Crawl Analysis e Internal Linking con AI</h2>
+
+        <h3>Capire come Googlebot vede il tuo sito</h3>
+        <p>L'analisi del crawl è il punto di partenza di qualsiasi audit tecnico. Googlebot ha un budget limitato per ogni sito: se le pagine più importanti (le schede offerta, le landing per provincia, i comparatori) non vengono crawlate con frequenza sufficiente, il loro posizionamento ne risente direttamente.</p>
+
+        <p>Tradizionalmente, l'analisi dei log file richiedeva competenze in regex, scripting e una buona dose di pazienza. Oggi puoi usare un LLM per:</p>
+        <ul>
+            <li><strong>Parsare log file grezzi</strong> — chiedi all'AI di estrarre pattern dal file di log del server, identificando le pagine crawlate più e meno frequentemente</li>
+            <li><strong>Identificare crawl waste</strong> — pagine con parametri URL, filtri di ricerca interna o paginazione infinita che consumano budget senza valore</li>
+            <li><strong>Suggerire regole robots.txt</strong> — basate sui pattern reali di crawl, non su ipotesi teoriche</li>
+        </ul>
+
+        <div class="prompt-example">Analizza questo log file del server (in allegato). Identifica:<br>1. Le 20 URL più crawlate da Googlebot negli ultimi 30 giorni<br>2. Le pagine con status code 3xx/4xx/5xx con frequenza di hit<br>3. Pattern di crawl waste (parametri, filtri, paginazione)<br>4. Suggerimenti per ottimizzare il robots.txt<br><br>Formato output: tabella riassuntiva + regole robots.txt pronte all'uso.</div>
+
+        <h3>Internal linking intelligente per il settore energia</h3>
+        <p>Nel settore energia, la struttura dei link interni è critica. Un sito tipico ha centinaia di pagine offerta (luce, gas, dual, per regione), guide informative, tool interattivi e landing transazionali. L'AI può mappare automaticamente le relazioni semantiche tra queste pagine e suggerire link interni basati sul <strong>topic clustering</strong>, non su criteri arbitrari.</p>
+
+        <p>Il principio è semplice: le pagine offerta per la luce dovrebbero linkare verso la guida "come leggere la bolletta della luce", che a sua volta linka al tool di confronto prezzi. Questa catena di link interni rafforza il topical authority e guida l'utente lungo il funnel.</p>
+
+        <div class="prompt-example">Ho un sito di comparazione energia con queste categorie di pagine:<br>- 45 schede offerta (luce, gas, dual fuel)<br>- 30 guide informative (bolletta, mercato libero, voltura, ecc.)<br>- 8 tool interattivi (comparatore, calcolatore risparmio, ecc.)<br>- 12 landing per città (Roma, Milano, Napoli, ecc.)<br><br>Crea una matrice di internal linking che:<br>1. Raggruppi le pagine in topic cluster<br>2. Identifichi le pillar page per ogni cluster<br>3. Suggerisca i link anchor text ottimali (in italiano)<br>4. Prioritizzi i link per impatto SEO stimato</div>
+
+        <h2>2. Log File Analysis e Redirect Mapping</h2>
+
+        <h3>Automatizzare l'analisi dei log</h3>
+        <p>L'analisi dei log file del server è una delle attività più sottovalutate nella SEO tecnica. Nel settore energia, dove i siti vengono aggiornati frequentemente (nuove offerte, offerte scadute, cambi normativi ARERA), i redirect si accumulano rapidamente creando catene che rallentano il crawl e diluiscono il link equity.</p>
+
+        <p>Un LLM può trasformare un file di log grezzo in insight azionabili in minuti. Il workflow tipico prevede tre passaggi: <strong>parsing</strong> (estrazione degli eventi rilevanti), <strong>pattern recognition</strong> (identificazione di anomalie e trend), e <strong>remediation plan</strong> (lista di azioni ordinate per priorità).</p>
+
+        <h3>Redirect mapping per migrazioni e offerte scadute</h3>
+        <p>Nel mercato energia italiano, le offerte cambiano costantemente. Quando un'offerta viene ritirata, la pagina corrispondente non deve restituire un 404: serve un redirect 301 verso la pagina più pertinente. L'AI eccelle nel trovare la "migliore corrispondenza" semantica tra la pagina vecchia e quelle attive.</p>
+
+        <p>Immagina di avere 120 URL di offerte scadute da reindirizzare. Invece di mappare manualmente ogni redirect, puoi fornire all'LLM la lista delle URL vecchie con i rispettivi title/H1, la lista delle pagine attive, e chiedere una mappatura basata su similarità semantica e tipo di offerta (luce/gas/dual, prezzo fisso/variabile).</p>
+
+        <div class="prompt-example">Ho 85 URL di offerte energia scadute da reindirizzare (lista in allegato con URL, H1, tipo offerta).<br><br>Pagine attive disponibili come destinazione (in allegato).<br><br>Per ogni URL vecchia, suggerisci il redirect 301 migliore basandoti su:<br>- Tipo offerta (luce/gas/dual)<br>- Tipo prezzo (fisso/variabile/indicizzato)<br>- Target geografico (se presente)<br>- Similarità semantica del contenuto<br><br>Output: file CSV pronto per import (old_url, new_url, match_confidence, note).</div>
+
+        <h2>3. Schema Markup con LLM</h2>
+
+        <h3>Dati strutturati per il settore energia</h3>
+        <p>I dati strutturati (schema.org) sono essenziali per ottenere rich snippet nelle SERP del settore energia. I tipi di schema più rilevanti includono <strong>Product</strong> (per le offerte), <strong>FAQPage</strong> (per le guide), <strong>HowTo</strong> (per le procedure come il cambio fornitore), e <strong>Organization</strong> (per i dati aziendali dei fornitori).</p>
+
+        <p>L'AI può generare schema markup JSON-LD completo partendo dal contenuto della pagina, rispettando le specifiche Google e le best practice per evitare spam di dati strutturati. Il vantaggio principale è la coerenza: quando generi schema per decine di pagine offerta, un LLM mantiene lo stesso standard qualitativo su tutte.</p>
+
+        <p>Un errore comune è sovraccaricare le pagine con schema non pertinenti. Google ha chiarito che i dati strutturati devono riflettere il contenuto visibile della pagina. L'AI può aiutare a validare questa corrispondenza analizzando il contenuto HTML e confrontandolo con lo schema generato.</p>
+
+        <div class="highlight-box">
+            <p><strong>Attenzione:</strong> Google penalizza l'uso di schema markup per contenuti non visibili in pagina. Chiedi sempre all'AI di verificare che ogni proprietà del JSON-LD corrisponda a testo effettivamente presente nella pagina.</p>
+        </div>
+
+        <div class="prompt-example">Genera il JSON-LD schema markup per questa pagina offerta energia:<br><br>[Inserisci H1, prezzo, condizioni, durata offerta, fornitore]<br><br>Usa schema type "Product" con le seguenti proprietà:<br>- name, description, brand (fornitore)<br>- offers (prezzo, valuta EUR, validità, availability)<br>- aggregateRating (se presente in pagina)<br><br>Verifica che ogni proprietà corrisponda a contenuto visibile.<br>Includi FAQ schema se la pagina ha una sezione domande frequenti.<br>Output: JSON-LD pronto per inserimento in &lt;head&gt;.</div>
+
+        <h3>Validazione automatica dello schema</h3>
+        <p>Dopo la generazione, la validazione è fondamentale. Puoi usare l'AI per effettuare un pre-check prima di testare con lo strumento ufficiale di Google (Rich Results Test). L'LLM può verificare la sintassi JSON, la conformità alle specifiche schema.org, e la completezza delle proprietà obbligatorie per ciascun tipo.</p>
+
+        <h2>4. Core Web Vitals e Performance</h2>
+
+        <h3>Diagnosi automatizzata con AI</h3>
+        <p>I Core Web Vitals — LCP (Largest Contentful Paint), INP (Interaction to Next Paint) e CLS (Cumulative Layout Shift) — sono fattori di ranking confermati da Google. Nel settore energia, dove le pagine spesso includono comparatori JavaScript, widget di calcolo e tabelle dinamiche, mantenere performance ottimali è una sfida costante.</p>
+
+        <p>L'AI può analizzare i report di PageSpeed Insights o i dati del Chrome User Experience Report (CrUX) per identificare pattern e prioritizzare gli interventi. Invece di leggere decine di report pagina per pagina, puoi fornire i dati aggregati e ottenere un piano d'azione strutturato.</p>
+
+        <ul>
+            <li><strong>LCP:</strong> spesso causato da immagini hero non ottimizzate o CSS blocking — l'AI può suggerire il formato ideale (WebP/AVIF) e la strategia di preload</li>
+            <li><strong>INP:</strong> tipicamente legato a JavaScript pesante nei tool interattivi — l'AI può analizzare il codice e suggerire ottimizzazioni come debouncing, code splitting o web worker</li>
+            <li><strong>CLS:</strong> causato da elementi che si spostano durante il caricamento (banner, immagini senza dimensioni esplicite) — l'AI identifica i colpevoli dall'HTML</li>
+        </ul>
+
+        <h3>Ottimizzazione del codice front-end</h3>
+        <p>Un caso d'uso potente è chiedere all'LLM di analizzare il codice HTML/CSS/JS di una pagina e suggerire ottimizzazioni specifiche per i CWV. Per esempio, nel settore energia i comparatori di offerte spesso caricano dati via API al primo rendering, causando un LCP elevato. L'AI può suggerire pattern come lo skeleton loading, il prefetch dei dati, o il server-side rendering dei dati iniziali.</p>
+
+        <h2>5. Hreflang e SEO Internazionale per il Mercato Italiano</h2>
+
+        <h3>La complessità dell'hreflang nel settore energia</h3>
+        <p>Per i siti energetici che operano in più mercati europei (Italia, Francia, Spagna, Germania), l'implementazione corretta dell'hreflang è cruciale. Gli errori più comuni — tag mancanti, URL non reciproci, codici lingua/paese errati — possono causare la cannibalizzazione delle pagine tra mercati diversi.</p>
+
+        <p>Il mercato italiano ha le sue specificità: l'uso corretto di <code>it-IT</code> (italiano per l'Italia) vs <code>it</code> generico, la gestione delle pagine che esistono solo nel mercato italiano (come quelle relative a ARERA, il mercato tutelato o il Servizio a Tutele Graduali), e la strategia per le pagine x-default.</p>
+
+        <p>L'AI può generare automaticamente i tag hreflang per centinaia di pagine, verificando la reciprocità (se la pagina IT linka la pagina FR, la pagina FR deve linkare la pagina IT) e segnalando incongruenze. Questo processo, fatto manualmente, è notoriamente soggetto a errori.</p>
+
+        <div class="prompt-example">Ho un sito di comparazione energia attivo in 4 mercati:<br>- Italia (it-IT): papernest.it<br>- Francia (fr-FR): papernest.fr<br>- Spagna (es-ES): papernest.es<br>- Germania (de-DE): papernest.de<br><br>Genera i tag hreflang per queste pagine (lista in allegato).<br>Regole:<br>- papernest.fr è il dominio x-default<br>- Le pagine "/offerte-arera/" e "/servizio-tutele-graduali/" esistono SOLO su .it<br>- Verifica reciprocità bidirezionale<br>- Output: sitemap XML hreflang pronto per upload</div>
+
+        <h3>Site architecture per il mercato energia italiano</h3>
+        <p>L'architettura del sito nel settore energia italiano deve bilanciare due esigenze: una struttura piatta che permetta a Googlebot di raggiungere tutte le pagine in pochi click, e una gerarchia logica che rifletta la tassonomia naturale del mercato (fornitore > tipo offerta > variante regionale).</p>
+
+        <p>L'AI può analizzare la struttura attuale del sito (via sitemap XML o crawl export) e suggerire riorganizzazioni basate su dati di ricerca e comportamento utente. Una struttura tipica ottimizzata prevede tre livelli: hub category (/offerte-luce/, /offerte-gas/) → pagine comparazione (/offerte-luce/prezzo-fisso/) → schede singole (/offerte-luce/eni-fix-casa/).</p>
+
+        <div class="highlight-box">
+            <p><strong>Best practice per il mercato italiano:</strong> le URL dovrebbero essere in italiano, usare il trattino come separatore, evitare caratteri speciali e accenti. I breadcrumb con schema BreadcrumbList rafforzano la comprensione della gerarchia da parte di Google.</p>
+        </div>
+
+        <h2>6. Workflow Completo: Audit Tecnico con AI</h2>
+        <p>Mettendo insieme tutti gli elementi di questo modulo, ecco il workflow consigliato per un audit tecnico completo assistito dall'AI nel settore energia:</p>
+
+        <ol>
+            <li><strong>Crawl audit:</strong> esporta il crawl da Screaming Frog → chiedi all'AI di identificare errori, orphan page e catene di redirect</li>
+            <li><strong>Log file analysis:</strong> carica i log del server → pattern recognition automatica su crawl budget e bot behavior</li>
+            <li><strong>Internal linking audit:</strong> esporta la mappa dei link interni → AI genera la matrice di linking ottimale per topic cluster</li>
+            <li><strong>Schema validation:</strong> estrai i JSON-LD dal sito → AI verifica conformità, completezza e coerenza con il contenuto</li>
+            <li><strong>CWV analysis:</strong> raccogli i dati PageSpeed/CrUX → AI prioritizza gli interventi per impatto</li>
+            <li><strong>Hreflang check:</strong> esporta i tag hreflang → AI verifica reciprocità e completezza</li>
+            <li><strong>Report e prioritizzazione:</strong> AI genera il report finale con effort/impact matrix</li>
+        </ol>
+
+        <p>Questo workflow può ridurre i tempi di un audit tecnico completo da 2-3 giorni a meno di mezza giornata, mantenendo (o superando) la qualità dell'analisi manuale. La chiave è usare l'AI per il lavoro analitico pesante e riservare l'interpretazione strategica al professionista SEO.</p>
+    </main>
+
+    <!-- ── Interactive Checklist ── -->
+    <section class="checklist-section" id="checklist">
+        <div class="checklist-header">
+            <h2>Technical SEO Checklist</h2>
+            <p>Traccia i tuoi progressi nell'implementazione. I dati vengono salvati nel browser.</p>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="progress-overview">
+            <div class="progress-ring-wrap">
+                <svg width="100%" height="100%" viewBox="0 0 160 160">
+                    <circle class="progress-ring__bg" cx="80" cy="80" r="65" />
+                    <circle class="progress-ring__fill" id="progressRing" cx="80" cy="80" r="65"
+                        stroke-dasharray="408.4" stroke-dashoffset="408.4" />
+                </svg>
+                <div class="progress-ring__text">
+                    <span class="progress-ring__pct" id="progressPct">0%</span>
+                    <span class="progress-ring__label">Completato</span>
+                </div>
+            </div>
+            <div class="category-bars">
+                <div class="cat-bar">
+                    <span class="cat-bar__label">Crawlability</span>
+                    <div class="cat-bar__track"><div class="cat-bar__fill cat-bar__fill--crawl" id="barCrawl"></div></div>
+                    <span class="cat-bar__count" id="countCrawl">0/4</span>
+                </div>
+                <div class="cat-bar">
+                    <span class="cat-bar__label">Performance</span>
+                    <div class="cat-bar__track"><div class="cat-bar__fill cat-bar__fill--perf" id="barPerf"></div></div>
+                    <span class="cat-bar__count" id="countPerf">0/4</span>
+                </div>
+                <div class="cat-bar">
+                    <span class="cat-bar__label">Structured Data</span>
+                    <div class="cat-bar__track"><div class="cat-bar__fill cat-bar__fill--schema" id="barSchema"></div></div>
+                    <span class="cat-bar__count" id="countSchema">0/4</span>
+                </div>
+                <div class="cat-bar">
+                    <span class="cat-bar__label">International</span>
+                    <div class="cat-bar__track"><div class="cat-bar__fill cat-bar__fill--intl" id="barIntl"></div></div>
+                    <span class="cat-bar__count" id="countIntl">0/3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category: Crawlability -->
+        <div class="category-card" data-category="crawl">
+            <div class="category-card__header">
+                <div class="category-card__icon category-card__icon--crawl">🕷️</div>
+                <span class="category-card__title">Crawlability</span>
+                <span class="category-card__badge" id="badgeCrawl">0/4</span>
+            </div>
+            <div class="category-card__items">
+                <div class="check-item" data-id="crawl-1">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Analisi log file server con identificazione crawl budget waste</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Scarica i log file del server (almeno 30 giorni) e analizzali per identificare le pagine che consumano crawl budget senza restituire valore SEO: parametri URL, paginazione infinita, pagine filtro. Obiettivo: ridurre il crawl waste di almeno il 20%.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Analizza questi log e categorizza ogni URL crawlata come: alto valore, basso valore, waste. Per le waste, suggerisci azione: noindex, robots block, o canonical."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="crawl-2">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Audit e ottimizzazione robots.txt</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Verifica che il robots.txt blocchi le aree a basso valore (admin, search interni, tag cloud) senza bloccare accidentalmente risorse importanti (CSS, JS, immagini) necessarie per il rendering.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Rivedi questo robots.txt per un sito energia italiano. Identifica regole mancanti, troppo permissive o troppo restrittive. Confronta con le best practice di settore."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="crawl-3">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Mappatura e risoluzione catene di redirect</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Esporta tutti i redirect dal crawl e identifica le catene (A → B → C). Ogni catena aggiunge latenza e disperde link equity. Nel settore energia, le offerte scadute creano catene rapidamente — risolvi puntando sempre direttamente alla destinazione finale.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Data questa lista di redirect, identifica tutte le catene con 2+ hop. Per ognuna, fornisci il redirect diretto corretto. Output: CSV con colonne old_url, current_chain, direct_redirect."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="crawl-4">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Internal linking audit con topic clustering AI-driven</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Analizza la struttura dei link interni corrente e confrontala con i topic cluster ideali. Identifica orphan page (pagine con 0-1 link interni in entrata), pagine hub senza link in uscita, e opportunita di cross-linking tra cluster correlati.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Ecco il mio export Screaming Frog con tutti i link interni. Raggruppa le pagine in topic cluster e per ogni pagina indica: link interni in entrata, in uscita, e 3 link mancanti da aggiungere con anchor text suggerito."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category: Performance -->
+        <div class="category-card" data-category="perf">
+            <div class="category-card__header">
+                <div class="category-card__icon category-card__icon--perf">⚡</div>
+                <span class="category-card__title">Performance & Core Web Vitals</span>
+                <span class="category-card__badge" id="badgePerf">0/4</span>
+            </div>
+            <div class="category-card__items">
+                <div class="check-item" data-id="perf-1">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Ottimizzazione LCP sotto 2.5s su tutte le landing principali</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Il Largest Contentful Paint misura il tempo di rendering dell'elemento più grande nel viewport. Per le pagine offerta energia, spesso si tratta dell'hero image o della tabella comparativa. Ottimizza con: preload delle risorse critiche, WebP/AVIF, lazy loading sugli elementi sotto la fold.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Analizza l'HTML di questa pagina e identifica l'elemento LCP probabile. Suggerisci 5 ottimizzazioni specifiche ordinate per impatto, con snippet di codice per ciascuna."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="perf-2">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Riduzione INP sotto 200ms sui tool interattivi</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            L'Interaction to Next Paint e particolarmente rilevante per i tool interattivi (comparatori, calcolatori). Ogni click, tap o input deve produrre un feedback visivo entro 200ms. Strategie: debounce degli handler, requestAnimationFrame, code splitting del JS non critico.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Ecco il JavaScript del mio comparatore offerte. Identifica i long task (>50ms) e suggerisci come suddividerli usando requestIdleCallback o web worker. Riscrivi le funzioni critiche."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="perf-3">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">CLS sotto 0.1: dimensioni esplicite e font loading strategy</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Il Cumulative Layout Shift colpisce l'esperienza utente quando gli elementi si spostano durante il caricamento. Cause comuni nel settore energia: banner promozionali che si caricano in ritardo, immagini senza width/height, web font che causano FOUT. Soluzione: aspect ratio box, font-display: swap, placeholder per i banner.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Analizza questo HTML e CSS. Trova tutti gli elementi che possono causare CLS: immagini senza dimensioni, iframe, font senza fallback, elementi iniettati via JS. Per ognuno, mostra il fix."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="perf-4">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Audit risorse: CSS/JS critici inline, il resto defer/async</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Identifica il CSS critico (above the fold) e inlinalo nell'HTML. Tutto il CSS e JS non critico deve essere caricato in modo asincrono. Per WordPress (comune nel settore energia), usa plugin specifici o chiedi all'AI di generare lo script di critical CSS extraction.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Dato questo HTML, estrai il CSS critico necessario per il rendering above-the-fold su viewport 1440x900 e 375x812. Output: CSS inline + link preload per il resto."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category: Structured Data -->
+        <div class="category-card" data-category="schema">
+            <div class="category-card__header">
+                <div class="category-card__icon category-card__icon--schema">📋</div>
+                <span class="category-card__title">Structured Data & Schema Markup</span>
+                <span class="category-card__badge" id="badgeSchema">0/4</span>
+            </div>
+            <div class="category-card__items">
+                <div class="check-item" data-id="schema-1">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Product schema su tutte le pagine offerta con dati verificati</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Ogni pagina offerta deve avere schema Product con: name, description, brand (fornitore), offers (prezzo, valuta, validita), e aggregateRating se disponibile. Tutti i dati devono corrispondere al contenuto visibile della pagina per evitare penalizzazioni.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Genera il JSON-LD Product schema per questa offerta energia. Verifica che ogni campo sia presente nel testo visibile. Includi offers con priceSpecification e validThrough."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="schema-2">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">FAQPage schema su guide con sezione domande frequenti</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Le pagine guida con sezioni FAQ devono avere schema FAQPage. Le FAQ devono essere visibili in pagina (no hidden content) e pertinenti al topic principale. Massimo 10 FAQ per pagina per evitare segnali di spam. L'AI puo generarle direttamente dall'HTML.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Estrai tutte le FAQ dal contenuto di questa pagina (identifica pattern domanda-risposta) e genera il JSON-LD FAQPage. Segnala se qualche FAQ sembra artificiale o keyword-stuffed."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="schema-3">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">BreadcrumbList schema coerente con la navigazione visibile</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Il BreadcrumbList schema rafforza la comprensione della gerarchia del sito. Deve essere identico ai breadcrumb visibili in pagina. Per il settore energia: Home > Offerte Luce > [Fornitore] > [Nome Offerta]. Verifica con l'AI che non ci siano incoerenze.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Confronta i breadcrumb visibili nell'HTML con il BreadcrumbList JSON-LD. Identifica discrepanze nei nomi, URL o nell'ordine gerarchico. Genera la versione corretta."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="schema-4">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Validazione batch di tutti gli schema con Rich Results Test</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Dopo aver generato tutti gli schema, esegui una validazione batch. Esporta tutti i JSON-LD dal sito, chiedi all'AI di pre-validare la sintassi e la conformita, poi testa un campione con Google Rich Results Test. Obiettivo: 0 errori, 0 warning critici.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Ecco 20 JSON-LD dal nostro sito. Per ognuno: valida la sintassi JSON, verifica le proprieta obbligatorie per il tipo, identifica warning potenziali. Output: tabella con status per ogni schema."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category: International -->
+        <div class="category-card" data-category="intl">
+            <div class="category-card__header">
+                <div class="category-card__icon category-card__icon--intl">🌍</div>
+                <span class="category-card__title">International SEO & Hreflang</span>
+                <span class="category-card__badge" id="badgeIntl">0/3</span>
+            </div>
+            <div class="category-card__items">
+                <div class="check-item" data-id="intl-1">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Implementazione hreflang con reciprocita bidirezionale verificata</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Ogni tag hreflang deve essere reciproco: se pagina-IT linka pagina-FR, allora pagina-FR deve linkare pagina-IT. L'assenza di reciprocita e il motivo numero uno per cui Google ignora i tag hreflang. Usa l'AI per generare la matrice completa e verificare automaticamente.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Ecco gli hreflang tag da tutte le pagine del cluster italiano e francese. Verifica la reciprocita bidirezionale e identifica tutti i tag mancanti o non corrispondenti."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="intl-2">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Gestione x-default e pagine Italia-only (ARERA, tutele graduali)</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            Definisci la strategia x-default (solitamente il dominio principale o la versione inglese). Per le pagine che esistono solo nel mercato italiano (normativa ARERA, Servizio a Tutele Graduali), non serve hreflang ma serve un self-referencing hreflang tag per chiarezza.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Ecco la lista delle pagine per mercato. Genera la sitemap XML hreflang includendo: x-default per le pagine multi-mercato, self-referencing per le pagine Italia-only. Formato: XML pronto per upload."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check-item" data-id="intl-3">
+                    <div class="check-item__main">
+                        <div class="check-item__checkbox">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="check-item__label">Audit architettura sito: profondita max 3 click, URL in italiano</span>
+                        <button class="check-item__expand" aria-label="Espandi dettagli">
+                            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item__detail">
+                        <div class="check-item__detail-inner">
+                            L'architettura del sito deve garantire che ogni pagina importante sia raggiungibile in massimo 3 click dalla homepage. Le URL devono essere in italiano, con trattini come separatori, senza caratteri speciali o accenti. Struttura ideale: /{categoria}/{sotto-categoria}/{pagina}.
+                            <div class="ai-tip">
+                                <span class="ai-tip__badge">AI TIP</span>
+                                <span class="ai-tip__text">"Analizza questa sitemap XML e calcola la profondita di crawl per ogni URL. Identifica le pagine a profondita >3 e suggerisci come ridurla con link interni o riorganizzazione della struttura."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Takeaways ── -->
+    <section class="takeaways">
+        <div class="takeaways__card">
+            <h2>Punti Chiave del Modulo</h2>
+            <ul class="takeaways__list">
+                <li>
+                    <span class="takeaways__icon">&#10003;</span>
+                    <span>L'AI riduce i tempi di un audit tecnico completo da giorni a ore, ma il giudizio strategico resta umano: l'LLM analizza, il professionista decide.</span>
+                </li>
+                <li>
+                    <span class="takeaways__icon">&#10003;</span>
+                    <span>Nel settore energia italiano, i redirect delle offerte scadute sono la prima causa di degradazione tecnica: automatizzane la mappatura con l'AI per mantenerti aggiornato.</span>
+                </li>
+                <li>
+                    <span class="takeaways__icon">&#10003;</span>
+                    <span>Lo schema markup generato dall'AI deve sempre corrispondere al contenuto visibile: verifica prima con l'LLM, poi con il Rich Results Test di Google.</span>
+                </li>
+                <li>
+                    <span class="takeaways__icon">&#10003;</span>
+                    <span>Per i Core Web Vitals, l'analisi AI del codice front-end identifica colli di bottiglia specifici molto piu velocemente della lettura manuale dei report PageSpeed.</span>
+                </li>
+                <li>
+                    <span class="takeaways__icon">&#10003;</span>
+                    <span>L'hreflang nel multi-mercato energetico europeo e una fonte continua di errori: usa l'AI per la generazione automatica e la verifica di reciprocita su tutte le pagine.</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ── Prev / Next Navigation ── -->
+    <nav class="module-nav" aria-label="Navigazione moduli">
+        <a href="module-03-content-optimization.html" class="module-nav__btn module-nav__btn--prev">
+            <div class="module-nav__arrow">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+                <div class="module-nav__btn-label">Modulo Precedente</div>
+                <div class="module-nav__btn-title">Content Optimization con AI</div>
+            </div>
+        </a>
+        <a href="module-05-measuring-iterating.html" class="module-nav__btn module-nav__btn--next">
+            <div>
+                <div class="module-nav__btn-label">Modulo Successivo</div>
+                <div class="module-nav__btn-title">Misurazione & Iterazione</div>
+            </div>
+            <div class="module-nav__arrow">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+        </a>
+    </nav>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var STORAGE_KEY = 'ai-seo-mod4-checklist';
+        var circumference = 2 * Math.PI * 65; // ~408.4
+
+        var checklistData = {
+            crawl: { total: 4, items: ['crawl-1', 'crawl-2', 'crawl-3', 'crawl-4'] },
+            perf: { total: 4, items: ['perf-1', 'perf-2', 'perf-3', 'perf-4'] },
+            schema: { total: 4, items: ['schema-1', 'schema-2', 'schema-3', 'schema-4'] },
+            intl: { total: 3, items: ['intl-1', 'intl-2', 'intl-3'] }
+        };
+
+        var totalItems = 15;
+
+        // Load state from localStorage
+        function loadState() {
+            try {
+                var saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        // Save state to localStorage
+        function saveState(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                // silently fail
+            }
+        }
+
+        var state = loadState();
+
+        // Initialize checkboxes from state
+        function initCheckboxes() {
+            Object.keys(state).forEach(function(id) {
+                if (state[id]) {
+                    var item = document.querySelector('[data-id="' + id + '"]');
+                    if (item) {
+                        item.classList.add('check-item--checked');
+                    }
+                }
+            });
+        }
+
+        // Count checked items per category
+        function countCategory(cat) {
+            var count = 0;
+            checklistData[cat].items.forEach(function(id) {
+                if (state[id]) count++;
+            });
+            return count;
+        }
+
+        // Update all progress indicators
+        function updateProgress() {
+            var totalChecked = 0;
+
+            Object.keys(checklistData).forEach(function(cat) {
+                var checked = countCategory(cat);
+                var total = checklistData[cat].total;
+                totalChecked += checked;
+
+                // Category bar
+                var bar = document.getElementById('bar' + cat.charAt(0).toUpperCase() + cat.slice(1));
+                if (bar) {
+                    bar.style.width = (checked / total * 100) + '%';
+                }
+
+                // Category count
+                var count = document.getElementById('count' + cat.charAt(0).toUpperCase() + cat.slice(1));
+                if (count) {
+                    count.textContent = checked + '/' + total;
+                }
+
+                // Category badge
+                var badge = document.getElementById('badge' + cat.charAt(0).toUpperCase() + cat.slice(1));
+                if (badge) {
+                    badge.textContent = checked + '/' + total;
+                    if (checked === total) {
+                        badge.classList.add('category-card__badge--done');
+                    } else {
+                        badge.classList.remove('category-card__badge--done');
+                    }
+                }
+            });
+
+            // Overall progress ring
+            var pct = Math.round(totalChecked / totalItems * 100);
+            var offset = circumference - (totalChecked / totalItems * circumference);
+
+            var ring = document.getElementById('progressRing');
+            var pctEl = document.getElementById('progressPct');
+
+            if (ring) ring.style.strokeDashoffset = offset;
+            if (pctEl) pctEl.textContent = pct + '%';
+        }
+
+        // Toggle checkbox
+        function toggleCheck(item) {
+            var id = item.getAttribute('data-id');
+            state[id] = !state[id];
+            item.classList.toggle('check-item--checked');
+            saveState(state);
+            updateProgress();
+        }
+
+        // Toggle expand
+        function toggleExpand(item) {
+            item.classList.toggle('check-item--expanded');
+        }
+
+        // Event delegation for checklist items
+        document.querySelectorAll('.check-item__main').forEach(function(main) {
+            main.addEventListener('click', function(e) {
+                var item = main.closest('.check-item');
+                // If clicking the expand button, don't toggle checkbox
+                if (e.target.closest('.check-item__expand')) {
+                    e.stopPropagation();
+                    toggleExpand(item);
+                    return;
+                }
+                toggleCheck(item);
+            });
+        });
+
+        // Expand button direct click
+        document.querySelectorAll('.check-item__expand').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                var item = btn.closest('.check-item');
+                toggleExpand(item);
+            });
+        });
+
+        // Initialize
+        initCheckboxes();
+        updateProgress();
+    });
+    </script>
+
+</body>
+</html>

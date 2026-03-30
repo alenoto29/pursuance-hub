@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 3: Ottimizzazione dei Contenuti con l'AI | AI-Assisted SEO for Energy Sector Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1f2340;
+      --purple: #5a51ff;
+      --lime: #d9f247;
+      --teal: #00c5af;
+      --white: #ffffff;
+      --gray-50: #f8f9fa;
+      --gray-100: #f1f3f5;
+      --gray-200: #e9ecef;
+      --gray-300: #dee2e6;
+      --gray-500: #adb5bd;
+      --gray-600: #868e96;
+      --gray-700: #495057;
+      --gray-800: #343a40;
+      --red: #ff4757;
+      --yellow: #ffc107;
+      --green: #00bc7d;
+      --shadow: 0 4px 6px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+      --radius-card: 12px;
+      --radius-btn: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--gray-800);
+      background: var(--gray-50);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Exo', sans-serif;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+
+    a { color: var(--purple); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--teal); }
+
+    img { max-width: 100%; height: auto; }
+
+    /* ========== NAV ========== */
+    .nav {
+      background: var(--navy);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+    }
+
+    .nav-brand {
+      font-family: 'Exo', sans-serif;
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 1rem 0;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 1rem 1rem;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-links li a:hover { color: var(--white); }
+
+    .nav-links li a.active {
+      color: var(--lime);
+      border-bottom-color: var(--lime);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      margin: 5px 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ========== HEADER ========== */
+    .course-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #2a2f5a 100%);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .module-badge {
+      display: inline-block;
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'Exo', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .course-header h1 {
+      color: var(--white);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .course-header .meta {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .course-header .meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .main h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--purple);
+    }
+
+    .main h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--purple);
+    }
+
+    .main p { margin-bottom: 1rem; }
+
+    .main ul, .main ol {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    .main li { margin-bottom: 0.4rem; }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(90,81,255,0.08), rgba(0,197,175,0.08));
+      border-left: 4px solid var(--purple);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+      margin: 1.5rem 0;
+    }
+
+    .highlight-box strong { color: var(--purple); }
+
+    .example-block {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-card);
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+      overflow-x: auto;
+    }
+
+    .example-block code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .example-block .label {
+      display: inline-block;
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'Exo', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ========== INTERACTIVE TOOL ========== */
+    .tool-section {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      margin: 3rem 0;
+      border: 2px solid var(--purple);
+    }
+
+    .tool-section h2 {
+      margin-top: 0;
+      border-bottom: none;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    .tool-section .tool-subtitle {
+      text-align: center;
+      color: var(--gray-600);
+      margin-bottom: 1.5rem;
+    }
+
+    .tool-textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-btn);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 0.3s;
+      color: var(--gray-800);
+    }
+
+    .tool-textarea:focus {
+      outline: none;
+      border-color: var(--purple);
+    }
+
+    .tool-textarea::placeholder { color: var(--gray-500); }
+
+    .char-count {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 0.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .analyze-btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 2rem;
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'Exo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.15s;
+    }
+
+    .analyze-btn:hover { background: #4a42e6; transform: translateY(-1px); }
+    .analyze-btn:active { transform: translateY(0); }
+
+    .results-container {
+      margin-top: 2rem;
+      display: none;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .results-container.visible { display: block; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gauge */
+    .gauge-wrapper {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .gauge {
+      position: relative;
+      width: 200px;
+      height: 110px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .gauge-bg, .gauge-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 18px solid var(--gray-200);
+      border-bottom-color: transparent;
+      border-left-color: transparent;
+      transform: rotate(225deg);
+      box-sizing: border-box;
+    }
+
+    .gauge-fill {
+      border-color: var(--green);
+      border-bottom-color: transparent;
+      border-left-color: transparent;
+      clip-path: none;
+      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gauge-score {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Exo', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .gauge-label {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      margin-top: 0.3rem;
+    }
+
+    /* Score bars */
+    .dimension {
+      margin-bottom: 1.25rem;
+    }
+
+    .dimension-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .dimension-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .dimension-score {
+      font-family: 'Exo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--gray-200);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 0;
+    }
+
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.yellow { background: var(--yellow); }
+    .bar-fill.green { background: var(--green); }
+
+    /* Suggestions */
+    .suggestions {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .suggestions h4 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: var(--navy);
+    }
+
+    .suggestion-item {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--gray-50);
+      border-radius: var(--radius-btn);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .suggestion-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .suggestion-icon.red { background: var(--red); }
+    .suggestion-icon.yellow { background: var(--yellow); color: var(--navy); }
+    .suggestion-icon.green { background: var(--green); }
+
+    /* ========== TAKEAWAYS ========== */
+    .takeaways {
+      background: linear-gradient(135deg, var(--navy) 0%, #2a2f5a 100%);
+      color: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius-card);
+      margin: 3rem 0;
+    }
+
+    .takeaways h2 {
+      color: var(--lime);
+      border-bottom-color: var(--lime);
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+
+    .takeaways ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .takeaways li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .takeaways li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    /* ========== PREV/NEXT NAV ========== */
+    .module-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .module-nav a {
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 1.5rem;
+      background: var(--white);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .module-nav a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    }
+
+    .module-nav a .direction {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-500);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .module-nav a .title {
+      font-family: 'Exo', sans-serif;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .module-nav a.next { text-align: right; }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        box-shadow: var(--shadow);
+        padding: 0.5rem 0;
+      }
+      .nav-links.open li a { padding: 0.75rem 1.5rem; border-bottom: none; }
+      .hamburger { display: block; }
+
+      .course-header h1 { font-size: 1.5rem; }
+      .main h2 { font-size: 1.35rem; }
+      .tool-section { padding: 1.25rem; }
+      .gauge { width: 160px; height: 90px; }
+      .gauge-bg, .gauge-fill { width: 160px; height: 160px; border-width: 14px; }
+      .gauge-score { font-size: 1.8rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .course-header { padding: 4rem 2rem 3rem; }
+      .course-header h1 { font-size: 2.4rem; }
+      .main { padding: 3rem 2rem 5rem; }
+    }
+
+    /* ========== PRINT ========== */
+    @media print {
+      .nav, .tool-section, .module-nav, .footer { display: none; }
+      .main { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">AI SEO Energy Course</div>
+      <button class="hamburger" aria-label="Apri menu" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="module-01-ai-fundamentals.html">Modulo 1</a></li>
+        <li><a href="module-02-keyword-research.html">Modulo 2</a></li>
+        <li><a href="module-03-content-optimization.html" class="active">Modulo 3</a></li>
+        <li><a href="module-04-technical-seo.html">Modulo 4</a></li>
+        <li><a href="module-05-measuring-iterating.html">Modulo 5</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== COURSE HEADER ========== -->
+  <header class="course-header">
+    <span class="module-badge">Modulo 3 di 5</span>
+    <h1>Ottimizzazione dei Contenuti con l'AI per Pagine Energia</h1>
+    <div class="meta">
+      <span>&#128218; ~20 min di lettura</span>
+      <span>&#9889; Livello intermedio</span>
+      <span>&#128295; Tool interattivo incluso</span>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main">
+
+    <!-- INTRO -->
+    <h2>Introduzione: Perché i Contenuti Energia Richiedono un Approccio Diverso</h2>
+    <p>Il settore energetico è classificato da Google come YMYL (Your Money or Your Life): le informazioni sulle tariffe luce e gas, i contratti di fornitura e i confronti tra operatori hanno un impatto diretto sulle finanze delle persone. Questo significa che ogni contenuto che pubblichiamo deve rispettare standard di qualità significativamente più alti rispetto ad altri settori.</p>
+
+    <p>L'intelligenza artificiale ha trasformato il modo in cui creiamo e ottimizziamo i contenuti SEO, ma nel settore energia il rischio di affidarsi ciecamente all'AI è particolarmente elevato. Un dato errato su una tariffa, una semplificazione eccessiva sulle condizioni contrattuali o un confronto fuorviante tra offerte possono danneggiare sia l'utente che il posizionamento del sito.</p>
+
+    <p>In questo modulo vedremo come usare l'AI come acceleratore del processo creativo, mantenendo il controllo umano sulla qualità, l'accuratezza e la conformità E-E-A-T. Parleremo di framework di scoring, ottimizzazione dei meta tag, dati strutturati specifici per il settore energia, content brief assistiti dall'AI e strategie per conquistare i featured snippet.</p>
+
+    <div class="highlight-box">
+      <strong>Concetto chiave:</strong> L'AI non sostituisce l'esperto di energia — amplifica la sua capacità di produrre contenuti accurati, completi e ottimizzati per i motori di ricerca in meno tempo.
+    </div>
+
+    <!-- SECTION: CONTENT SCORING -->
+    <h2>Content Scoring Framework: Valutare la Qualità Prima di Pubblicare</h2>
+    <p>Un content scoring framework è un sistema strutturato per valutare la qualità di un contenuto su più dimensioni prima della pubblicazione. Nel settore energia, le dimensioni critiche sono cinque:</p>
+
+    <h3>1. Densità e Rilevanza delle Keyword</h3>
+    <p>Non parliamo della keyword density degli anni 2000 (ripetere ossessivamente la stessa parola). Parliamo di copertura semantica: il contenuto affronta tutti i sotto-argomenti che l'utente si aspetta di trovare? Per una pagina sulle "offerte luce", l'utente cerca anche informazioni su prezzo fisso vs variabile, costo kWh, potenza contatore, oneri di sistema e condizioni contrattuali.</p>
+    <p>L'AI può analizzare le SERP dei competitor e identificare cluster semantici mancanti nel nostro contenuto. Strumenti come il TF-IDF applicato ai primi 10 risultati rivelano i termini che Google associa fortemente a quel topic. Il nostro obiettivo non è inserire ogni termine, ma assicurarci di non trascurare sotto-argomenti rilevanti per l'utente.</p>
+
+    <h3>2. Leggibilità</h3>
+    <p>I contenuti energetici tendono a essere tecnici e verbosi. Le bollette sono già complicate — i nostri contenuti devono semplificare, non aggiungere confusione. Una buona leggibilità significa frasi brevi (idealmente sotto le 25 parole), paragrafi contenuti (3-4 frasi), e un uso strategico di elenchi puntati per spezzare muri di testo.</p>
+    <p>L'AI eccelle nell'analisi della leggibilità: può calcolare indici come il Gulpease (specifico per l'italiano) e suggerire riformulazioni di frasi troppo complesse. Il trucco è usare l'AI per identificare i punti critici, poi riscrivere manualmente mantenendo il tono autorevole necessario per il settore YMYL.</p>
+
+    <h3>3. Struttura del Contenuto</h3>
+    <p>La gerarchia H2/H3 non è solo un requisito tecnico SEO — è una mappa cognitiva per l'utente. Un utente che cerca "come risparmiare sulla bolletta del gas" vuole scansionare rapidamente le sezioni e saltare a quella che gli interessa. Google usa i heading per comprendere la struttura tematica della pagina e potenzialmente estrarre contenuti per i featured snippet.</p>
+    <p>Una struttura efficace per pagine energia segue uno schema prevedibile: contesto del problema, opzioni disponibili, confronto, guida alla scelta, FAQ. L'AI può generare outline strutturate partendo da un topic, ma sta all'esperto di settore validare che la gerarchia rifletta le reali priorità informative dell'utente.</p>
+
+    <h3>4. Segnali E-E-A-T</h3>
+    <p>E-E-A-T sta per Experience, Expertise, Authoritativeness, Trustworthiness. Per contenuti YMYL come quelli energetici, questi segnali sono fondamentali. In pratica, significano: citare le fonti ufficiali (ARERA, ASOS, GME), menzionare dati aggiornati con date precise, fare riferimento a competenze specifiche dell'autore, e linkare a documenti istituzionali.</p>
+    <p>L'AI può aiutare a identificare dove mancano citazioni, dove i dati sono generici e andrebbero specificati, e dove il contenuto beneficerebbe di un riferimento a una fonte autorevole. Ma l'accuratezza dei dati citati deve essere verificata manualmente — l'AI può inventare statistiche plausibili ma false.</p>
+
+    <h3>5. Call-to-Action (CTA)</h3>
+    <p>Ogni pagina ha un obiettivo di conversione. Per le pagine energia, le CTA tipiche sono: confronta le offerte, calcola il risparmio, richiedi un preventivo, cambia fornitore. Un contenuto informativo senza CTA è un'opportunità sprecata. Ma una CTA ogni paragrafo è spam.</p>
+    <p>L'equilibrio ideale prevede una CTA principale posizionata dopo il contenuto più persuasivo (tipicamente dopo un confronto o un calcolo di risparmio) e CTA secondarie contestuali inserite dove l'utente potrebbe voler agire. L'AI può analizzare il flusso del contenuto e suggerire i punti di inserimento ottimali.</p>
+
+    <!-- SECTION: META TAG OPTIMIZATION -->
+    <h2>Ottimizzazione dei Meta Tag con l'AI</h2>
+    <p>I meta tag — in particolare title e description — sono il primo punto di contatto tra l'utente e il nostro contenuto nelle SERP. Nel settore energia, dove le SERP sono dense di risultati simili (confrontatori, fornitori, blog), un title e una description efficaci fanno la differenza nel Click-Through Rate.</p>
+
+    <h3>Title Tag: La Formula per l'Energia</h3>
+    <p>Un title tag efficace per pagine energia combina tre elementi: la keyword principale, un beneficio concreto e un trigger di urgenza o specificità. Ad esempio:</p>
+
+    <div class="example-block">
+      <div class="label">Esempio</div>
+      <code>❌ Offerte Luce 2025 - Le Migliori Tariffe
+✅ Offerte Luce Marzo 2025: Confronta e Risparmia Fino a €180/anno
+
+❌ Come Leggere la Bolletta del Gas
+✅ Come Leggere la Bolletta Gas: Guida ARERA alle 9 Voci di Costo</code>
+    </div>
+
+    <p>L'AI può generare decine di varianti di title in pochi secondi, ma il lavoro umano sta nella selezione: quale variante bilancia meglio keyword, CTR e accuratezza? Un title che promette un risparmio che non possiamo dimostrare è peggio di un title generico.</p>
+
+    <h3>Meta Description: Micro-Copy che Converte</h3>
+    <p>La meta description non è un fattore di ranking diretto, ma influenza pesantemente il CTR. Per le pagine energia, le description più efficaci includono un numero specifico (prezzo, risparmio, numero di offerte confrontate), una prova di aggiornamento (mese/anno), e un micro-CTA. L'AI è eccellente nel produrre varianti A/B da testare, accelerando il processo di ottimizzazione iterativa.</p>
+
+    <!-- SECTION: STRUCTURED DATA -->
+    <h2>Dati Strutturati per Pagine Energia</h2>
+    <p>I dati strutturati (schema markup) comunicano a Google informazioni esplicite sul contenuto della pagina, aumentando le probabilità di ottenere rich snippet nelle SERP. Per il settore energia, tre tipi di schema sono particolarmente rilevanti:</p>
+
+    <h3>FAQ Schema</h3>
+    <p>Perfetto per le domande frequenti sulle tariffe, il cambio fornitore, la lettura della bolletta. Ogni pagina informativa dovrebbe includere un blocco FAQ con schema FAQPage. L'AI può generare le FAQ partendo dal contenuto della pagina e dalle domande correlate di Google (People Also Ask), ma le risposte devono essere verificate per accuratezza.</p>
+
+    <div class="example-block">
+      <div class="label">Schema FAQ — Esempio JSON-LD</div>
+      <code>{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Quanto costa cambiare fornitore di energia?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Il cambio fornitore è gratuito per legge (Delibera ARERA). Non ci sono costi di disattivazione o attivazione..."
+    }
+  }]
+}</code>
+    </div>
+
+    <h3>HowTo Schema</h3>
+    <p>Ideale per guide procedurali: come cambiare fornitore, come leggere il contatore, come richiedere il bonus energia. Lo schema HowTo permette a Google di mostrare i singoli step direttamente nelle SERP, conquistando spazio visivo prezioso.</p>
+
+    <h3>Product Schema per Offerte Energia</h3>
+    <p>Ogni scheda offerta energia può beneficiare dello schema Product con proprietà come name, description, offers (con prezzo e valuta), e aggregateRating se disponibili recensioni. Questo è particolarmente potente per le pagine di confronto offerte, dove i rich snippet con stelline e prezzi aumentano significativamente il CTR.</p>
+
+    <div class="highlight-box">
+      <strong>Tip AI:</strong> Usa l'AI per generare il markup JSON-LD partendo dal contenuto della pagina, poi valida manualmente con il Rich Results Test di Google. L'AI tende a inventare proprietà schema inesistenti — controlla sempre la specifica su schema.org.
+    </div>
+
+    <!-- SECTION: CONTENT BRIEFS -->
+    <h2>Content Brief Assistiti dall'AI</h2>
+    <p>Un content brief è il documento che guida la creazione di un contenuto: definisce topic, keyword target, struttura, fonti da citare, competitor da superare e obiettivi di conversione. Tradizionalmente, creare un content brief richiede 2-3 ore di ricerca. Con l'AI, possiamo ridurre questo tempo a 30-45 minuti mantenendo (o migliorando) la qualità.</p>
+
+    <h3>Il Workflow in 4 Step</h3>
+    <ol>
+      <li><strong>Input iniziale:</strong> keyword principale, intent dell'utente, pagina target. Questi li definisce il SEO specialist.</li>
+      <li><strong>Analisi SERP con AI:</strong> l'AI analizza i primi 10 risultati per la keyword, estrae la struttura (H2/H3), identifica i sotto-topic coperti, conta la lunghezza media, e nota i contenuti multimediali presenti (tabelle, calcolatori, video).</li>
+      <li><strong>Gap analysis:</strong> confrontando l'analisi SERP con il nostro contenuto esistente (o con un draft iniziale), l'AI identifica cosa manca: sotto-topic non coperti, domande non risposte, formati non utilizzati.</li>
+      <li><strong>Brief strutturato:</strong> l'AI produce un brief con outline H2/H3, keyword secondarie per sezione, fonti da citare, e suggerimenti per elementi interattivi. Il SEO specialist rivede, taglia il superfluo, e aggiunge il contesto di business.</li>
+    </ol>
+
+    <p>Questo workflow funziona perché separa chiaramente il lavoro AI (raccolta e strutturazione dati) dal lavoro umano (decisioni strategiche e validazione). L'AI non decide cosa scrivere — prepara tutto il necessario perché l'umano decida meglio e più velocemente.</p>
+
+    <!-- INTERACTIVE TOOL -->
+    <div class="tool-section" id="scoringTool">
+      <h2>&#128200; Tool: Content Scoring per Pagine Energia</h2>
+      <p class="tool-subtitle">Incolla il tuo testo e ottieni un punteggio su 5 dimensioni chiave della qualità SEO</p>
+
+      <textarea class="tool-textarea" id="contentInput" maxlength="2000" placeholder="Incolla qui il testo del tuo contenuto energia (max 2000 caratteri). Puoi usare '##' per indicare i titoli H2 e '###' per gli H3."></textarea>
+      <div class="char-count"><span id="charCount">0</span> / 2000 caratteri</div>
+
+      <button class="analyze-btn" id="analyzeBtn">Analizza Contenuto</button>
+
+      <div class="results-container" id="results">
+        <!-- Gauge -->
+        <div class="gauge-wrapper">
+          <div class="gauge">
+            <div class="gauge-bg"></div>
+            <div class="gauge-fill" id="gaugeFill"></div>
+            <div class="gauge-score" id="gaugeScore">0</div>
+          </div>
+          <div class="gauge-label">Punteggio Complessivo</div>
+        </div>
+
+        <!-- Dimension Bars -->
+        <div id="dimensionBars"></div>
+
+        <!-- Suggestions -->
+        <div class="suggestions" id="suggestions">
+          <h4>Suggerimenti per Migliorare</h4>
+          <div id="suggestionList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: FEATURED SNIPPETS -->
+    <h2>Ottimizzare per i Featured Snippet nelle Query Energia</h2>
+    <p>I featured snippet sono le risposte in evidenza che Google mostra sopra i risultati organici. Nel settore energia, le opportunità di snippet sono enormi: domande come "quanto costa un kWh", "differenza tra mercato libero e tutelato", "come si legge il contatore" generano snippet di tipo paragrafo, lista o tabella.</p>
+
+    <h3>Strategie per Tipo di Snippet</h3>
+    <p><strong>Snippet paragrafo:</strong> rispondi alla domanda nelle prime 40-60 parole subito dopo l'H2 che contiene la domanda. Sii diretto, preciso, e includi un dato numerico se possibile. L'AI può aiutare a riformulare risposte esistenti in formato "snippet-ready" — concise ma complete.</p>
+    <p><strong>Snippet lista:</strong> usa elenchi H3 per guide procedurali (come cambiare fornitore in 5 step). Google estrae automaticamente i sottotitoli come voci della lista. Assicurati che ogni H3 sia autoesplicativo anche fuori contesto.</p>
+    <p><strong>Snippet tabella:</strong> le tabelle di confronto tariffe sono candidati naturali. Usa tag &lt;table&gt; con &lt;thead&gt; e &lt;tbody&gt; corretti. L'AI può formattare dati grezzi in tabelle HTML strutturate, risparmiando tempo prezioso.</p>
+
+    <div class="highlight-box">
+      <strong>Dato:</strong> Le pagine con FAQ schema e struttura H2/H3 coerente hanno il 35-45% di probabilità in più di conquistare un featured snippet rispetto a pagine con struttura piatta. (Fonte: studi Ahrefs/SEMrush su SERP features, 2024)
+    </div>
+
+    <!-- SECTION: E-E-A-T -->
+    <h2>Segnali E-E-A-T per Contenuti YMYL Energia</h2>
+    <p>Google dedica un'intera sezione delle Search Quality Rater Guidelines ai contenuti YMYL, e l'energia rientra pienamente in questa categoria. I quality rater cercano segnali specifici:</p>
+
+    <ul>
+      <li><strong>Experience:</strong> l'autore ha esperienza diretta? Menzioni di analisi effettuate, bollette confrontate, fornitori testati personalmente aggiungono credibilità.</li>
+      <li><strong>Expertise:</strong> competenza dimostrabile. Pagine autore con bio, certificazioni, esperienza nel settore. Link a profili LinkedIn o pubblicazioni.</li>
+      <li><strong>Authoritativeness:</strong> il sito è riconosciuto come fonte autorevole? Citazioni da parte di altri siti, menzioni su testate di settore, partnership con enti istituzionali.</li>
+      <li><strong>Trustworthiness:</strong> trasparenza. Chi siamo, come guadagniamo, perché raccomandiamo un fornitore piuttosto che un altro. Disclosure obbligatoria sugli accordi commerciali.</li>
+    </ul>
+
+    <p>L'AI può aiutare a fare un audit E-E-A-T di una pagina: analizzare se mancano citazioni, se i dati sono datati, se la pagina autore è incompleta. Ma i segnali E-E-A-T autentici non si possono generare — vanno costruiti con lavoro reale e reputazione guadagnata nel tempo.</p>
+
+    <!-- SECTION: AI WRITING VS AI-ASSISTED -->
+    <h2>AI Writing vs AI-Assisted Writing: Il Controllo Qualità</h2>
+    <p>C'è una differenza fondamentale tra "scrivere con l'AI" e "farsi scrivere dall'AI". Nel settore energia, questa distinzione è critica.</p>
+
+    <h3>AI Writing (da evitare per contenuti YMYL)</h3>
+    <p>Prompt → output → pubblicazione. Questo approccio produce contenuti generici, a volte inaccurati, e facilmente riconoscibili come generati da AI. Google non penalizza l'AI-generated content in quanto tale, ma penalizza i contenuti di bassa qualità — e l'AI writing puro per l'energia è quasi sempre di bassa qualità perché manca di dati aggiornati, contesto normativo specifico e verifica fattuale.</p>
+
+    <h3>AI-Assisted Writing (best practice)</h3>
+    <p>L'approccio corretto usa l'AI in fasi specifiche del workflow, mantenendo il controllo umano nelle fasi critiche:</p>
+    <ol>
+      <li><strong>Ricerca e outline (AI 70%, umano 30%):</strong> l'AI raccoglie dati, analizza competitor, propone strutture. L'umano seleziona e priorizza.</li>
+      <li><strong>Prima bozza (AI 50%, umano 50%):</strong> l'AI espande l'outline in paragrafi. L'umano riscrive le sezioni critiche (dati, confronti, raccomandazioni).</li>
+      <li><strong>Ottimizzazione SEO (AI 60%, umano 40%):</strong> l'AI suggerisce keyword placement, meta tag, schema markup. L'umano verifica la naturalezza e l'accuratezza.</li>
+      <li><strong>Quality check finale (AI 30%, umano 70%):</strong> l'AI fa un check di leggibilità, struttura e completezza. L'umano valida fatti, dati e tono.</li>
+    </ol>
+
+    <p>Questo modello ibrido produce contenuti che sono contemporaneamente ottimizzati per i motori di ricerca e affidabili per gli utenti — il sweet spot del content marketing per l'energia.</p>
+
+    <h3>Checklist di Quality Control</h3>
+    <p>Prima di pubblicare qualsiasi contenuto energia assistito da AI, verifica:</p>
+    <ul>
+      <li>Tutti i dati numerici (prezzi, percentuali, date) sono verificati su fonti ufficiali?</li>
+      <li>Le condizioni contrattuali citate sono aggiornate e accurate?</li>
+      <li>I confronti tra offerte sono equi e basati su criteri omogenei?</li>
+      <li>Le fonti ARERA/istituzionali sono linkate e non solo menzionate?</li>
+      <li>Il tono è informativo e non manipolativo?</li>
+      <li>Le CTA sono contestuali e non aggressive?</li>
+      <li>Lo schema markup è stato validato con il Rich Results Test?</li>
+    </ul>
+
+    <!-- TAKEAWAYS -->
+    <div class="takeaways">
+      <h2>Punti Chiave del Modulo 3</h2>
+      <ul>
+        <li>Usa un framework di scoring a 5 dimensioni per valutare ogni contenuto prima della pubblicazione</li>
+        <li>I meta tag per l'energia devono combinare keyword, beneficio concreto e dato specifico</li>
+        <li>FAQ, HowTo e Product schema sono i tre tipi di dati strutturati più efficaci per l'energia</li>
+        <li>I content brief AI-assistiti riducono il tempo di ricerca del 60-70% mantenendo la qualità</li>
+        <li>Per i featured snippet, rispondi alla domanda nelle prime 40-60 parole dopo l'H2</li>
+        <li>I segnali E-E-A-T non si generano con l'AI — si costruiscono con lavoro reale e trasparenza</li>
+        <li>AI-assisted writing (non AI writing) è l'unico approccio sostenibile per contenuti YMYL energia</li>
+        <li>La checklist di quality control è il gate finale obbligatorio prima di ogni pubblicazione</li>
+      </ul>
+    </div>
+
+    <!-- PREV/NEXT NAVIGATION -->
+    <div class="module-nav">
+      <a href="module-02-keyword-research.html" class="prev">
+        <span class="direction">&larr; Modulo precedente</span>
+        <span class="title">Keyword Research con l'AI</span>
+      </a>
+      <a href="module-04-technical-seo.html" class="next">
+        <span class="direction">Modulo successivo &rarr;</span>
+        <span class="title">SEO Tecnica per Siti Energia</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>AI-Assisted SEO for Energy Sector Marketing &mdash; Corso completo in 5 moduli</p>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+
+    /* ---- Mobile Nav Toggle ---- */
+    var hamburger = document.getElementById('hamburger');
+    var navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+    });
+
+    /* ---- Character Counter ---- */
+    var textarea = document.getElementById('contentInput');
+    var charCount = document.getElementById('charCount');
+    textarea.addEventListener('input', function() {
+      charCount.textContent = textarea.value.length;
+    });
+
+    /* ---- Energy Terms List ---- */
+    var energyTerms = [
+      'energia', 'luce', 'gas', 'tariffa', 'offerta', 'bolletta', 'kwh',
+      'fornitore', 'contratto', 'risparmio', 'consumo', 'contatore',
+      'potenza', 'mercato libero', 'mercato tutelato', 'arera', 'prezzo',
+      'costo', 'fornitura', 'attivazione', 'voltura', 'subentro',
+      'rinnovabile', 'fotovoltaico', 'pannelli', 'solare', 'eolico',
+      'biomassa', 'metano', 'gpl', 'elettricità', 'watt', 'kilowatt',
+      'megawatt', 'iva', 'accise', 'oneri', 'componente', 'pun',
+      'fascia', 'monoraria', 'bioraria', 'conguaglio', 'autolettura',
+      'distributore', 'pod', 'pdr', 'bonus sociale', 'tutela graduale',
+      'placet', 'switching', 'delibera'
+    ];
+
+    /* ---- E-E-A-T Signal Words ---- */
+    var eeatSignals = [
+      'fonte', 'fonti', 'studio', 'studi', 'ricerca', 'dati', 'dato',
+      'secondo', 'esperto', 'esperti', 'analisi', 'report', 'arera',
+      'autorità', 'istat', 'enea', 'gse', 'gme', 'delibera',
+      'normativa', 'legge', 'decreto', 'regolamento', 'certificato',
+      'certificazione', 'peer-reviewed', 'pubblicazione', 'statistica',
+      'percentuale', 'media', 'anno', '2024', '2025', '2026',
+      'esperienza', 'competenza', 'specialista', 'professionista'
+    ];
+
+    /* ---- CTA Words ---- */
+    var ctaWords = [
+      'scopri', 'confronta', 'calcola', 'richiedi', 'attiva', 'cambia',
+      'passa', 'prova', 'inizia', 'contatta', 'chiama', 'iscriviti',
+      'scarica', 'ottieni', 'risparmia', 'approfitta', 'verifica',
+      'clicca', 'vai', 'scegli'
+    ];
+
+    /* ---- Analysis Functions ---- */
+    function analyzeKeywordDensity(text) {
+      var lower = text.toLowerCase();
+      var wordCount = lower.split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+      if (wordCount === 0) return { score: 0, found: [], missing: [] };
+
+      var found = [];
+      var missing = [];
+      energyTerms.forEach(function(term) {
+        if (lower.indexOf(term) !== -1) {
+          found.push(term);
+        }
+      });
+
+      /* Score based on coverage: at least 8 terms for full score */
+      var coverage = found.length / 8;
+      var score = Math.min(100, Math.round(coverage * 100));
+
+      /* Collect a few missing high-value terms as suggestions */
+      var highValue = ['energia', 'tariffa', 'offerta', 'bolletta', 'kwh', 'fornitore', 'risparmio', 'consumo', 'arera', 'mercato libero'];
+      highValue.forEach(function(t) {
+        if (lower.indexOf(t) === -1) missing.push(t);
+      });
+
+      return { score: score, found: found, missing: missing.slice(0, 4) };
+    }
+
+    function analyzeReadability(text) {
+      var sentences = text.split(/[.!?]+/).filter(function(s) { return s.trim().length > 5; });
+      if (sentences.length === 0) return { score: 0, avgLen: 0, longSentences: 0 };
+
+      var totalWords = 0;
+      var longSentences = 0;
+      sentences.forEach(function(s) {
+        var wc = s.trim().split(/\s+/).length;
+        totalWords += wc;
+        if (wc > 25) longSentences++;
+      });
+
+      var avgLen = Math.round(totalWords / sentences.length);
+      var paragraphs = text.split(/\n\s*\n/).filter(function(p) { return p.trim().length > 0; });
+      var hasParagraphBreaks = paragraphs.length > 1;
+
+      var score = 100;
+      if (avgLen > 30) score -= 40;
+      else if (avgLen > 25) score -= 25;
+      else if (avgLen > 20) score -= 10;
+
+      var longRatio = sentences.length > 0 ? longSentences / sentences.length : 0;
+      score -= Math.round(longRatio * 30);
+
+      if (!hasParagraphBreaks && text.length > 300) score -= 15;
+
+      return { score: Math.max(0, Math.min(100, score)), avgLen: avgLen, longSentences: longSentences, paragraphs: paragraphs.length };
+    }
+
+    function analyzeStructure(text) {
+      var h2Matches = text.match(/^##\s+.+/gm) || [];
+      var h3Matches = text.match(/^###\s+.+/gm) || [];
+      var h2Count = h2Matches.length;
+      var h3Count = h3Matches.length;
+      var totalHeadings = h2Count + h3Count;
+
+      var score = 0;
+      if (totalHeadings >= 3) score += 50;
+      else if (totalHeadings >= 1) score += 25;
+
+      if (h2Count >= 2) score += 25;
+      else if (h2Count >= 1) score += 15;
+
+      if (h3Count >= 1) score += 25;
+      else if (h2Count >= 2) score += 10;
+
+      return { score: Math.min(100, score), h2Count: h2Count, h3Count: h3Count };
+    }
+
+    function analyzeEEAT(text) {
+      var lower = text.toLowerCase();
+      var found = [];
+      eeatSignals.forEach(function(signal) {
+        if (lower.indexOf(signal) !== -1) found.push(signal);
+      });
+
+      /* Check for numbers/stats */
+      var hasNumbers = /\d+[%€]|\d+\s*(euro|kwh|mwh|gwh)/i.test(text);
+      var hasYears = /20[2-3]\d/.test(text);
+
+      var score = 0;
+      var signalCoverage = found.length / 6;
+      score += Math.min(50, Math.round(signalCoverage * 50));
+      if (hasNumbers) score += 25;
+      if (hasYears) score += 25;
+
+      return { score: Math.min(100, score), found: found, hasNumbers: hasNumbers, hasYears: hasYears };
+    }
+
+    function analyzeCTA(text) {
+      var lower = text.toLowerCase();
+      var found = [];
+      ctaWords.forEach(function(cta) {
+        var regex = new RegExp('\\b' + cta + '\\b', 'i');
+        if (regex.test(lower)) found.push(cta);
+      });
+
+      var score = 0;
+      if (found.length >= 3) score = 100;
+      else if (found.length === 2) score = 75;
+      else if (found.length === 1) score = 50;
+      else score = 10;
+
+      return { score: score, found: found };
+    }
+
+    function getColorClass(score) {
+      if (score >= 70) return 'green';
+      if (score >= 40) return 'yellow';
+      return 'red';
+    }
+
+    function buildSuggestions(kw, read, struct, eeat, cta) {
+      var suggestions = [];
+
+      /* Keyword suggestions */
+      if (kw.score < 70) {
+        var tip = 'Aggiungi termini chiave del settore energia';
+        if (kw.missing.length > 0) tip += ': ' + kw.missing.join(', ');
+        suggestions.push({ text: tip, level: kw.score < 40 ? 'red' : 'yellow' });
+      } else {
+        suggestions.push({ text: 'Buona copertura dei termini chiave del settore energia', level: 'green' });
+      }
+
+      /* Readability suggestions */
+      if (read.avgLen > 25) {
+        suggestions.push({ text: 'Le frasi sono troppo lunghe (media ' + read.avgLen + ' parole). Punta a un massimo di 20-25 parole per frase.', level: 'red' });
+      }
+      if (read.longSentences > 0) {
+        suggestions.push({ text: read.longSentences + ' frase/i superano le 25 parole. Spezzale in frasi più brevi.', level: 'yellow' });
+      }
+      if (read.paragraphs <= 1 && read.avgLen > 0) {
+        suggestions.push({ text: 'Aggiungi interruzioni di paragrafo per migliorare la scansionabilità del testo.', level: 'yellow' });
+      }
+      if (read.score >= 70) {
+        suggestions.push({ text: 'Buona leggibilità complessiva del testo', level: 'green' });
+      }
+
+      /* Structure suggestions */
+      if (struct.h2Count === 0) {
+        suggestions.push({ text: 'Aggiungi almeno 2-3 titoli H2 (usa "## Titolo") per strutturare il contenuto.', level: 'red' });
+      } else if (struct.h2Count < 2) {
+        suggestions.push({ text: 'Aggiungi più titoli H2 per creare una gerarchia più ricca.', level: 'yellow' });
+      }
+      if (struct.h3Count === 0 && struct.h2Count > 0) {
+        suggestions.push({ text: 'Considera di aggiungere sottotitoli H3 (usa "### Sottotitolo") per approfondire le sezioni.', level: 'yellow' });
+      }
+      if (struct.score >= 70) {
+        suggestions.push({ text: 'Struttura del contenuto ben organizzata con gerarchia H2/H3', level: 'green' });
+      }
+
+      /* E-E-A-T suggestions */
+      if (!eeat.hasNumbers) {
+        suggestions.push({ text: 'Aggiungi dati numerici concreti (prezzi, percentuali, statistiche) per aumentare la credibilità.', level: 'red' });
+      }
+      if (!eeat.hasYears) {
+        suggestions.push({ text: 'Includi riferimenti temporali (anno, mese) per dimostrare che il contenuto è aggiornato.', level: 'yellow' });
+      }
+      if (eeat.found.length < 3) {
+        suggestions.push({ text: 'Cita fonti autorevoli (ARERA, studi, esperti) per rafforzare i segnali E-E-A-T.', level: 'red' });
+      }
+      if (eeat.score >= 70) {
+        suggestions.push({ text: 'Buoni segnali E-E-A-T: citazioni, dati e riferimenti autorevoli presenti', level: 'green' });
+      }
+
+      /* CTA suggestions */
+      if (cta.found.length === 0) {
+        suggestions.push({ text: 'Il testo non contiene Call-to-Action. Aggiungi verbi d\'azione come "confronta", "scopri", "calcola".', level: 'red' });
+      } else if (cta.found.length === 1) {
+        suggestions.push({ text: 'Solo 1 CTA trovata. Aggiungi 1-2 CTA contestuali in punti strategici del contenuto.', level: 'yellow' });
+      } else {
+        suggestions.push({ text: 'CTA presenti e ben distribuite nel testo (' + cta.found.join(', ') + ')', level: 'green' });
+      }
+
+      return suggestions;
+    }
+
+    /* ---- Gauge Animation ---- */
+    function updateGauge(score) {
+      var gaugeFill = document.getElementById('gaugeFill');
+      var gaugeScore = document.getElementById('gaugeScore');
+
+      /* The arc covers 270 degrees (from 225deg base rotation).
+         We rotate the fill element from 225deg (0%) to 225 + 270*score/100 deg */
+      var maxAngle = 270;
+      var angle = (score / 100) * maxAngle;
+
+      /* Color based on score */
+      var color = score >= 70 ? 'var(--green)' : score >= 40 ? 'var(--yellow)' : 'var(--red)';
+      gaugeFill.style.borderTopColor = color;
+      gaugeFill.style.borderRightColor = color;
+
+      /* Clip using conic gradient approach: we'll use clip-path for precision */
+      /* Simpler approach: animate the dash offset concept via border + rotation */
+      gaugeFill.style.transform = 'rotate(' + (225 + angle) + 'deg)';
+
+      /* Animate score number */
+      var current = 0;
+      var step = Math.max(1, Math.floor(score / 30));
+      var interval = setInterval(function() {
+        current += step;
+        if (current >= score) {
+          current = score;
+          clearInterval(interval);
+        }
+        gaugeScore.textContent = current;
+      }, 30);
+    }
+
+    /* ---- Render Dimension Bars ---- */
+    function renderDimensions(dimensions) {
+      var container = document.getElementById('dimensionBars');
+      container.innerHTML = '';
+
+      dimensions.forEach(function(dim) {
+        var colorClass = getColorClass(dim.score);
+        var html = '<div class="dimension">' +
+          '<div class="dimension-header">' +
+            '<span class="dimension-name">' + dim.name + '</span>' +
+            '<span class="dimension-score" style="color:var(--' + colorClass + ')">' + dim.score + '/100</span>' +
+          '</div>' +
+          '<div class="bar-bg">' +
+            '<div class="bar-fill ' + colorClass + '" id="bar-' + dim.id + '"></div>' +
+          '</div>' +
+        '</div>';
+        container.insertAdjacentHTML('beforeend', html);
+
+        /* Animate bar after small delay */
+        setTimeout(function() {
+          var bar = document.getElementById('bar-' + dim.id);
+          if (bar) bar.style.width = dim.score + '%';
+        }, 100);
+      });
+    }
+
+    /* ---- Render Suggestions ---- */
+    function renderSuggestions(suggestions) {
+      var container = document.getElementById('suggestionList');
+      container.innerHTML = '';
+
+      var icons = { red: '!', yellow: '~', green: '✓' };
+      suggestions.forEach(function(s) {
+        var html = '<div class="suggestion-item">' +
+          '<span class="suggestion-icon ' + s.level + '">' + icons[s.level] + '</span>' +
+          '<span>' + s.text + '</span>' +
+        '</div>';
+        container.insertAdjacentHTML('beforeend', html);
+      });
+    }
+
+    /* ---- Main Analysis ---- */
+    document.getElementById('analyzeBtn').addEventListener('click', function() {
+      var text = textarea.value.trim();
+      if (text.length < 20) {
+        alert('Inserisci almeno 20 caratteri di testo da analizzare.');
+        return;
+      }
+
+      var kw = analyzeKeywordDensity(text);
+      var read = analyzeReadability(text);
+      var struct = analyzeStructure(text);
+      var eeat = analyzeEEAT(text);
+      var cta = analyzeCTA(text);
+
+      var overall = Math.round(
+        kw.score * 0.25 +
+        read.score * 0.20 +
+        struct.score * 0.20 +
+        eeat.score * 0.20 +
+        cta.score * 0.15
+      );
+
+      var dimensions = [
+        { id: 'kw', name: 'Densità Keyword Energia', score: kw.score },
+        { id: 'read', name: 'Leggibilità', score: read.score },
+        { id: 'struct', name: 'Struttura (H2/H3)', score: struct.score },
+        { id: 'eeat', name: 'Segnali E-E-A-T', score: eeat.score },
+        { id: 'cta', name: 'Presenza CTA', score: cta.score }
+      ];
+
+      var suggestions = buildSuggestions(kw, read, struct, eeat, cta);
+
+      /* Show results */
+      var results = document.getElementById('results');
+      results.classList.add('visible');
+
+      /* Scroll to results */
+      setTimeout(function() {
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+
+      updateGauge(overall);
+      renderDimensions(dimensions);
+      renderSuggestions(suggestions);
+    });
+
+  });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modulo 1: Fondamenti di AI per Professionisti SEO | AI-Assisted SEO for Energy Sector Marketing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #1f2340;
+            --purple: #5a51ff;
+            --lime: #d9f247;
+            --teal: #00c5af;
+            --white: #ffffff;
+            --gray-50: #f8f9fc;
+            --gray-100: #eef0f6;
+            --gray-200: #d8dce8;
+            --gray-400: #8b90a5;
+            --gray-600: #4a4e64;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.14);
+            --radius-card: 12px;
+            --radius-btn: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--gray-50);
+            color: var(--navy);
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Exo', 'Inter', sans-serif;
+            line-height: 1.25;
+        }
+
+        /* ── NAV BAR ── */
+        .nav {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            padding: 0 24px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 20px;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: color var(--transition), border-color var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--gray-200);
+        }
+
+        .nav-link.active {
+            color: var(--lime);
+            border-bottom-color: var(--lime);
+            font-weight: 600;
+        }
+
+        .nav-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gray-600);
+            color: var(--gray-200);
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .nav-link.active .nav-num {
+            background: var(--lime);
+            color: var(--navy);
+        }
+
+        /* ── HERO HEADER ── */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #2a2f55 50%, var(--purple) 100%);
+            padding: 64px 24px 72px;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(217, 242, 71, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(217, 242, 71, 0.15);
+            color: var(--lime);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(217, 242, 71, 0.25);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gray-200);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ── MAIN CONTENT ── */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        .content-section {
+            margin-bottom: 48px;
+        }
+
+        .content-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--lime);
+            display: inline-block;
+        }
+
+        .content-section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--purple);
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        .content-section p {
+            margin-bottom: 16px;
+            color: var(--gray-600);
+        }
+
+        .content-section ul, .content-section ol {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+
+        .content-section li {
+            margin-bottom: 8px;
+            color: var(--gray-600);
+        }
+
+        .content-section strong {
+            color: var(--navy);
+        }
+
+        /* ── CALLOUT BOXES ── */
+        .callout {
+            background: var(--white);
+            border-left: 4px solid var(--teal);
+            border-radius: var(--radius-card);
+            padding: 20px 24px;
+            margin: 24px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .callout.callout-warning {
+            border-left-color: #ff9f43;
+            background: #fffbf5;
+        }
+
+        .callout.callout-purple {
+            border-left-color: var(--purple);
+            background: #f8f7ff;
+        }
+
+        .callout-title {
+            font-family: 'Exo', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+
+        .callout p {
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        /* ── CODE BLOCK ── */
+        .prompt-example {
+            background: var(--navy);
+            color: var(--gray-200);
+            border-radius: var(--radius-card);
+            padding: 20px 24px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-x: auto;
+            box-shadow: var(--shadow);
+            white-space: pre-wrap;
+        }
+
+        .prompt-example .label {
+            display: inline-block;
+            background: var(--purple);
+            color: var(--white);
+            font-family: 'Exo', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        /* ── QUIZ ── */
+        .quiz-section {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-lg);
+            padding: 40px 32px;
+            margin: 56px 0;
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .quiz-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            border: none;
+            padding: 0;
+            display: block;
+        }
+
+        .quiz-header p {
+            color: var(--gray-400);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        /* Progress bar */
+        .progress-bar-container {
+            background: var(--gray-100);
+            border-radius: 20px;
+            height: 10px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple), var(--teal));
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 13px;
+            color: var(--gray-400);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* Question card */
+        .question-card {
+            display: none;
+            animation: fadeSlideIn 0.4s ease-out forwards;
+        }
+
+        .question-card.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeSlideOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+        }
+
+        .question-number {
+            font-family: 'Exo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-family: 'Exo', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 16px 20px;
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-btn);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: var(--navy);
+            cursor: pointer;
+            transition: all var(--transition);
+            line-height: 1.5;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            border-color: var(--purple);
+            background: #f8f7ff;
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            border-color: var(--teal);
+            background: #e8fdf8;
+            color: var(--navy);
+        }
+
+        .option-btn.wrong {
+            border-color: #ff4d6a;
+            background: #fff0f3;
+            color: var(--navy);
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .option-btn.correct.disabled,
+        .option-btn.wrong.disabled {
+            opacity: 1;
+        }
+
+        .feedback-msg {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: var(--radius-btn);
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            animation: fadeSlideIn 0.3s ease-out forwards;
+        }
+
+        .feedback-msg.show {
+            display: block;
+        }
+
+        .feedback-msg.correct-feedback {
+            background: #e8fdf8;
+            color: #0a7c5e;
+            border: 1px solid #b3ece0;
+        }
+
+        .feedback-msg.wrong-feedback {
+            background: #fff0f3;
+            color: #c9293e;
+            border: 1px solid #ffc5cf;
+        }
+
+        .next-question-btn {
+            margin-top: 20px;
+            display: none;
+            padding: 12px 28px;
+            background: var(--purple);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-btn);
+            font-family: 'Exo', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .next-question-btn:hover {
+            background: #4a42e0;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .next-question-btn.show {
+            display: inline-block;
+        }
+
+        /* Results */
+        .quiz-results {
+            display: none;
+            text-align: center;
+            animation: fadeSlideIn 0.5s ease-out forwards;
+        }
+
+        .quiz-results.active {
+            display: block;
+        }
+
+        .results-score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .results-score-circle .score-num {
+            font-family: 'Exo', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .results-score-circle .score-label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .score-tier-principiante {
+            background: linear-gradient(135deg, #ff4d6a, #ff7e95);
+            color: var(--white);
+        }
+
+        .score-tier-intermedio {
+            background: linear-gradient(135deg, #ff9f43, #ffc068);
+            color: var(--white);
+        }
+
+        .score-tier-avanzato {
+            background: linear-gradient(135deg, var(--teal), #47e0cc);
+            color: var(--white);
+        }
+
+        .results-tier {
+            font-family: 'Exo', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .results-desc {
+            color: var(--gray-400);
+            font-size: 15px;
+            margin-bottom: 28px;
+            max-width: 440px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .retry-btn {
+            padding: 14px 32px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-btn);
+            font-family: 'Exo', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .retry-btn:hover {
+            background: #2a2f55;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ── KEY TAKEAWAYS ── */
+        .takeaways {
+            background: linear-gradient(135deg, var(--navy) 0%, #2a2f55 100%);
+            border-radius: var(--radius-card);
+            padding: 36px 32px;
+            margin: 48px 0;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .takeaways h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--lime);
+            margin-bottom: 20px;
+            border: none;
+            padding: 0;
+        }
+
+        .takeaways ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .takeaways li {
+            padding: 10px 0 10px 28px;
+            position: relative;
+            color: var(--gray-200);
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .takeaways li:last-child {
+            border-bottom: none;
+        }
+
+        .takeaways li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 10px;
+            height: 10px;
+            background: var(--lime);
+            border-radius: 50%;
+        }
+
+        /* ── NEXT CTA ── */
+        .next-module-cta {
+            text-align: center;
+            padding: 48px 24px;
+            background: var(--white);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow);
+        }
+
+        .next-module-cta p {
+            color: var(--gray-400);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .next-module-cta h3 {
+            font-size: 1.35rem;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--purple), #7a6fff);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--radius-btn);
+            font-family: 'Exo', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-btn::after {
+            content: ' \2192';
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 40px 20px 64px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-inner {
+                padding: 0 12px;
+            }
+
+            .nav-link {
+                padding: 14px 14px;
+                font-size: 13px;
+            }
+
+            .nav-link .nav-label {
+                display: none;
+            }
+
+            .hero {
+                padding: 48px 20px 56px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 32px 16px 48px;
+            }
+
+            .content-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .quiz-section {
+                padding: 28px 20px;
+            }
+
+            .question-text {
+                font-size: 1.05rem;
+            }
+
+            .takeaways {
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="nav" aria-label="Moduli del corso">
+    <div class="nav-inner">
+        <a href="module-01-ai-fundamentals.html" class="nav-link active">
+            <span class="nav-num">1</span>
+            <span class="nav-label">Fondamenti AI</span>
+        </a>
+        <a href="module-02-keyword-research.html" class="nav-link">
+            <span class="nav-num">2</span>
+            <span class="nav-label">Keyword Research</span>
+        </a>
+        <a href="module-03-content-optimization.html" class="nav-link">
+            <span class="nav-num">3</span>
+            <span class="nav-label">Content Optimization</span>
+        </a>
+        <a href="module-04-technical-seo.html" class="nav-link">
+            <span class="nav-num">4</span>
+            <span class="nav-label">Technical SEO</span>
+        </a>
+        <a href="module-05-measuring-iterating.html" class="nav-link">
+            <span class="nav-num">5</span>
+            <span class="nav-label">Misurare e Iterare</span>
+        </a>
+    </div>
+</nav>
+
+<!-- ── HERO HEADER ── -->
+<header class="hero">
+    <span class="hero-badge">Modulo 1 di 5</span>
+    <h1>Fondamenti di AI per Professionisti SEO</h1>
+    <p>Cos'è l'intelligenza artificiale, come funzionano i Large Language Model e perché cambiano le regole del gioco nel settore energia.</p>
+</header>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="container">
+
+    <!-- Section 1 -->
+    <section class="content-section">
+        <h2>Cos'è l'Intelligenza Artificiale (e cosa non è)</h2>
+        <p>Prima di applicare l'AI alla SEO, è fondamentale capire cosa intendiamo quando parliamo di <strong>intelligenza artificiale</strong>. L'AI non è magia, non è una mente pensante e non è infallibile. È un insieme di tecniche matematiche e statistiche che permettono a un software di riconoscere pattern, generare contenuti e prendere decisioni basate su dati.</p>
+        <p>Nel marketing digitale per il settore energetico, l'AI si manifesta principalmente attraverso tre applicazioni:</p>
+        <ul>
+            <li><strong>Analisi predittiva</strong>: prevedere quali keyword guadagneranno traffico nei prossimi mesi, anticipare trend stagionali (es. "bolletta gas inverno") e identificare gap di contenuto rispetto ai competitor.</li>
+            <li><strong>Generazione di contenuti</strong>: creare bozze di articoli, meta description, FAQ e schede offerta a partire da brief strutturati, sempre con supervisione umana.</li>
+            <li><strong>Automazione di task ripetitivi</strong>: audit tecnici, classificazione di keyword per intento, analisi di SERP feature e monitoraggio di posizionamenti.</li>
+        </ul>
+        <p>La distinzione chiave è tra <strong>AI generativa</strong> (che crea nuovo contenuto) e <strong>AI analitica</strong> (che estrae insight da dati esistenti). Per la SEO nel settore energia, entrambe sono essenziali: la prima accelera la produzione, la seconda migliora le decisioni strategiche.</p>
+
+        <h3>Machine Learning vs Deep Learning vs LLM</h3>
+        <p>Il <strong>Machine Learning</strong> (ML) è il sottoinsieme dell'AI che impara dai dati senza essere programmato esplicitamente. Quando Google aggiorna il suo algoritmo, sta raffinando modelli di ML che valutano miliardi di segnali per determinare il ranking.</p>
+        <p>Il <strong>Deep Learning</strong> usa reti neurali con molti strati (da qui "deep") per processare informazioni complesse come il linguaggio naturale, le immagini e i pattern di navigazione degli utenti. BERT e MUM di Google sono modelli di deep learning progettati per comprendere il significato delle query di ricerca.</p>
+        <p>I <strong>Large Language Model</strong> (LLM) come GPT-4, Claude e Gemini sono la frontiera attuale. Sono modelli addestrati su enormi quantità di testo che possono generare, riassumere, tradurre e ragionare sul linguaggio. Per i professionisti SEO, gli LLM sono lo strumento più direttamente utilizzabile: puoi interagire con loro in linguaggio naturale per ottenere output strutturati e utili.</p>
+
+        <div class="callout">
+            <div class="callout-title">Concetto chiave</div>
+            <p>Un LLM non "capisce" il settore energia come lo capisce un esperto umano. Genera testo basandosi su probabilità statistiche. Per questo il ruolo dell'esperto di dominio resta insostituibile: l'AI amplifica le competenze, non le sostituisce.</p>
+        </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="content-section">
+        <h2>Come funzionano i Large Language Model</h2>
+        <p>Per usare gli LLM in modo efficace nella SEO, devi capire i loro meccanismi fondamentali. Non serve essere data scientist, ma conoscere i principi ti aiuterà a ottenere output migliori e a evitare errori costosi.</p>
+
+        <h3>Addestramento e conoscenza</h3>
+        <p>Un LLM viene addestrato su miliardi di documenti: pagine web, libri, articoli scientifici, documentazione tecnica. Durante l'addestramento, il modello impara le relazioni statistiche tra le parole. Quando gli chiedi "Qual è la differenza tra mercato libero e maggior tutela?", non consulta un database: genera la risposta parola per parola, basandosi su pattern appresi.</p>
+        <p>Questo ha implicazioni dirette per la SEO nel settore energia:</p>
+        <ul>
+            <li><strong>Il modello ha una data di cutoff</strong>: non conosce le ultime delibere ARERA o le offerte lanciate ieri. Devi sempre fornire dati aggiornati nel prompt.</li>
+            <li><strong>Può generare informazioni plausibili ma false</strong> (hallucination): particolarmente pericoloso in YMYL. Ogni output va verificato contro fonti ufficiali.</li>
+            <li><strong>La qualità dell'output dipende dalla qualità dell'input</strong>: un prompt vago produce contenuto generico, un prompt strutturato produce contenuto utilizzabile.</li>
+        </ul>
+
+        <h3>Token, contesto e limiti</h3>
+        <p>Gli LLM ragionano in <strong>token</strong>, non in parole. In italiano, un token corrisponde a circa 0,7 parole. Ogni modello ha una <strong>finestra di contesto</strong> (context window) che determina quante informazioni può processare in una singola conversazione. GPT-4 Turbo gestisce fino a 128K token, Claude fino a 200K token.</p>
+        <p>Per la SEO questo significa che puoi inserire nel prompt intere pagine competitor, export di keyword da Ahrefs, linee guida editoriali e brief dettagliati. Ma attenzione: più contesto non significa sempre output migliore. Il modello può "perdersi" in troppi dati. La struttura del prompt conta più della sua lunghezza.</p>
+
+        <div class="callout callout-warning">
+            <div class="callout-title">Attenzione: Temperature e creatività</div>
+            <p>Il parametro <strong>temperature</strong> controlla la "creatività" dell'output. Per contenuti YMYL nel settore energia, usa sempre temperature bassa (0.2-0.4): vuoi accuratezza e coerenza, non fantasia. Temperature alta (0.8+) è utile per brainstorming di titoli o angoli editoriali, mai per dati tecnici o normativi.</p>
+        </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="content-section">
+        <h2>YMYL ed E-E-A-T nel Settore Energia</h2>
+        <p>Il settore energia rientra pienamente nelle categorie <strong>YMYL (Your Money or Your Life)</strong> di Google. Le informazioni su bollette, contratti, tariffe e forniture energetiche impattano direttamente le finanze delle persone. Questo significa che Google applica standard di qualità molto più alti a questi contenuti.</p>
+
+        <h3>Perché l'energia è YMYL</h3>
+        <p>Quando un utente cerca "come cambiare fornitore luce", sta prendendo una decisione finanziaria. Se il contenuto che trova è impreciso, incompleto o fuorviante, può subire un danno economico reale: contratti non convenienti, costi nascosti, periodi di disservizio. Google lo sa e per questo valuta questi contenuti con criteri più severi.</p>
+        <p>Le implicazioni per chi usa AI nella creazione di contenuti YMYL sono profonde:</p>
+        <ul>
+            <li><strong>Ogni dato numerico va verificato</strong>: prezzo medio kWh, costi fissi, oneri di sistema. L'AI può generare numeri plausibili ma non aggiornati alle ultime delibere ARERA.</li>
+            <li><strong>Le procedure normative cambiano</strong>: il passaggio dal mercato tutelato al mercato libero, le scadenze, i diritti dei consumatori. L'AI non conosce le modifiche più recenti.</li>
+            <li><strong>Il linguaggio deve essere preciso</strong>: nel settore energia, la differenza tra "tariffa fissa" e "prezzo fisso della componente energia" è sostanziale. L'AI tende a semplificare in modo pericoloso.</li>
+        </ul>
+
+        <h3>E-E-A-T: Esperienza, Competenza, Autorevolezza, Affidabilità</h3>
+        <p>Google valuta i contenuti attraverso il framework <strong>E-E-A-T</strong> (Experience, Expertise, Authoritativeness, Trustworthiness), rafforzato con la prima E (Experience) nel 2022. Per i contenuti energia generati o assistiti da AI, ogni dimensione richiede attenzione specifica:</p>
+        <ul>
+            <li><strong>Experience (Esperienza)</strong>: l'AI non ha esperienze dirette. Integra sempre testimonianze reali, case study, dati proprietari. "Ho confrontato 15 offerte gas per un trilocale a Milano" ha più valore di "le offerte gas variano in base al consumo".</li>
+            <li><strong>Expertise (Competenza)</strong>: dimostra conoscenza tecnica specifica. Usa terminologia corretta, cita delibere ARERA con numero e data, fai riferimento a framework normativi precisi. L'AI può aiutarti a strutturare l'informazione, ma la competenza deve essere tua.</li>
+            <li><strong>Authoritativeness (Autorevolezza)</strong>: costruisci backlink da fonti autorevoli nel settore (ARERA, associazioni consumatori, testate specializzate). L'AI non può farlo al posto tuo, ma può aiutarti a identificare opportunità di link building e outreach.</li>
+            <li><strong>Trustworthiness (Affidabilità)</strong>: trasparenza totale. Cita le fonti, aggiorna i contenuti regolarmente, indica la data dell'ultimo aggiornamento. Se un contenuto è stato assistito da AI, il processo editoriale umano deve essere robusto e documentabile.</li>
+        </ul>
+
+        <div class="callout callout-purple">
+            <div class="callout-title">Best practice per contenuti energia AI-assisted</div>
+            <p>Usa l'AI per generare la struttura e la bozza. Poi verifica ogni dato contro fonti ufficiali ARERA, aggiungi la tua esperienza diretta, inserisci link a fonti autorevoli e fai revisionare da un esperto di dominio. Il workflow non è "AI scrive, umano pubblica", ma "AI accelera, umano garantisce".</p>
+        </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="content-section">
+        <h2>Prompt Engineering per la SEO: le Basi</h2>
+        <p>Il <strong>prompt engineering</strong> è la competenza di comunicare efficacemente con un LLM per ottenere output utili e strutturati. Per i professionisti SEO nel settore energia, è la skill più immediatamente applicabile di tutto il corso.</p>
+
+        <h3>Anatomia di un prompt SEO efficace</h3>
+        <p>Un buon prompt per la SEO segue una struttura precisa, che possiamo riassumere nell'acronimo <strong>CRISP</strong>:</p>
+        <ol>
+            <li><strong>Context (Contesto)</strong>: chi sei, per chi scrivi, in quale mercato operi. "Sei un content strategist specializzato nel mercato energetico italiano, scrivi per un comparatore online."</li>
+            <li><strong>Role (Ruolo)</strong>: quale competenza specifica stai attivando. "Il tuo compito è analizzare queste 50 keyword e classificarle per intento di ricerca."</li>
+            <li><strong>Input (Dati)</strong>: tutto il materiale che il modello deve processare. Keyword list, pagine competitor, dati GSC, linee guida editoriali.</li>
+            <li><strong>Specifiche</strong>: formato dell'output desiderato, lunghezza, tono, vincoli. "Output in tabella markdown con colonne: keyword, volume, intento, cluster, priorità."</li>
+            <li><strong>Proof (Verifica)</strong>: chiedi al modello di giustificare le sue scelte. "Per ogni classificazione, spiega il ragionamento in una riga."</li>
+        </ol>
+
+        <div class="prompt-example">
+<span class="label">Esempio Prompt</span>
+
+Contesto: Sono un SEO specialist per un comparatore di
+offerte energia in Italia. Devo creare contenuto per
+una pagina che targetta "come leggere bolletta gas".
+
+Ruolo: Agisci come content strategist specializzato in
+YMYL content per il settore energia italiano.
+
+Input: La keyword principale ha volume 2.400/mese,
+KD 35. Le SERP mostrano: 3 guide lunghe (2000+ parole),
+2 video, 1 featured snippet con lista numerata.
+
+Task: Crea un content brief con:
+- H1 ottimizzato (max 60 char)
+- 8-10 H2 in ordine logico
+- Per ogni H2: 2-3 bullet point con cosa coprire
+- 5 keyword secondarie da integrare
+- Suggerimento per featured snippet
+
+Vincoli: Tono professionale ma accessibile. Cita
+delibera ARERA 501/2014 per la struttura della bolletta.
+Nessuna informazione inventata sui prezzi.</div>
+
+        <h3>I 5 errori più comuni nei prompt SEO</h3>
+        <p>Dopo aver lavorato con decine di professionisti SEO, questi sono gli errori che vedo ripetere più spesso:</p>
+        <ol>
+            <li><strong>Prompt troppo vaghi</strong>: "Scrivi un articolo sulle offerte luce" produce contenuto generico e inutile. Specifica sempre target keyword, intento, lunghezza, formato e vincoli.</li>
+            <li><strong>Nessun dato di input</strong>: l'AI non ha accesso ai tuoi dati GSC, Ahrefs o alle SERP attuali. Se non li fornisci, inventa. Copia e incolla i dati rilevanti nel prompt.</li>
+            <li><strong>Fidarsi ciecamente dell'output</strong>: specialmente per dati YMYL. L'AI può affermare con sicurezza che "il prezzo medio del gas in Italia è X" usando dati obsoleti. Verifica sempre.</li>
+            <li><strong>Non specificare il formato</strong>: se vuoi una tabella, chiedila esplicitamente. Se vuoi bullet point, dillo. L'AI non legge nel pensiero.</li>
+            <li><strong>Un solo prompt per tutto</strong>: dividere task complessi in step sequenziali produce risultati migliori. Prima analizza le keyword, poi crea i cluster, poi genera i brief, poi scrivi i contenuti.</li>
+        </ol>
+
+        <h3>Prompt chaining: il segreto dei professionisti</h3>
+        <p>Il <strong>prompt chaining</strong> è la tecnica di concatenare più prompt in sequenza, dove l'output del primo diventa input del secondo. È particolarmente potente per workflow SEO complessi nel settore energia:</p>
+        <ol>
+            <li><strong>Step 1 - Analisi</strong>: "Analizza queste 200 keyword e raggruppale in cluster tematici"</li>
+            <li><strong>Step 2 - Prioritizzazione</strong>: "Per ogni cluster, calcola un priority score basato su volume, KD e business relevance"</li>
+            <li><strong>Step 3 - Brief</strong>: "Per i top 5 cluster, genera un content brief dettagliato"</li>
+            <li><strong>Step 4 - Contenuto</strong>: "Usando il brief del cluster 1, scrivi l'introduzione e i primi 3 paragrafi"</li>
+        </ol>
+        <p>Ogni step produce output verificabile prima di procedere al successivo. Questo approccio riduce le hallucination e permette correzioni incrementali, esattamente come una pipeline di produzione contenuti professionale.</p>
+
+        <div class="callout">
+            <div class="callout-title">Regola d'oro</div>
+            <p>L'AI è potente quanto il professionista che la guida. Un prompt mediocre da un esperto SEO produce risultati migliori di un prompt perfetto da un principiante, perché l'esperto sa valutare, correggere e arricchire l'output. Investi prima nelle competenze SEO fondamentali, poi nell'AI.</p>
+        </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="content-section">
+        <h2>AI e Motori di Ricerca: il Nuovo Panorama</h2>
+        <p>L'integrazione dell'AI nei motori di ricerca sta ridefinendo le regole della SEO. <strong>Google SGE</strong> (Search Generative Experience), le <strong>AI Overviews</strong> e i chatbot come Perplexity stanno cambiando il modo in cui gli utenti trovano e consumano informazioni.</p>
+
+        <h3>Cosa cambia per il settore energia</h3>
+        <p>Quando un utente chiede a Google "quanto costa il gas al metro cubo oggi", la risposta AI generata direttamente in SERP può ridurre drasticamente i click verso i siti. Per il settore energia, questo impatto è ancora più marcato perché molte query sono informazionali e fattualmente rispondibili in poche righe.</p>
+        <p>Le strategie di adattamento includono:</p>
+        <ul>
+            <li><strong>Contenuti comparison e tool interattivi</strong>: l'AI in SERP può dare una risposta generica, ma non può personalizzarla. Un comparatore interattivo che chiede i consumi reali dell'utente offre valore che la SGE non replica.</li>
+            <li><strong>Dati proprietari e aggiornati</strong>: se il tuo sito ha i prezzi aggiornati quotidianamente con fonte ARERA, diventi una fonte che l'AI stessa cita. Punta a essere la fonte, non il riassuntore.</li>
+            <li><strong>Contenuti di esperienza</strong>: recensioni reali di fornitori, case study di cambio operatore, guide passo-passo con screenshot aggiornati. L'AI non può replicare l'esperienza diretta.</li>
+            <li><strong>Long-tail e query complesse</strong>: "come contestare bolletta gas anomala con fornitore X dopo cambio contatore" è troppo specifica per una risposta AI generica. Qui vince il contenuto profondo e specializzato.</li>
+        </ul>
+        <p>Il futuro della SEO nel settore energia non è competere con l'AI, ma usarla per produrre contenuti che l'AI stessa non può generare: aggiornati, verificati, basati su dati proprietari e arricchiti dall'esperienza reale.</p>
+    </section>
+
+    <!-- ── QUIZ ── -->
+    <section class="quiz-section" id="quiz">
+        <div class="quiz-header">
+            <h2>Self-Assessment Quiz</h2>
+            <p>Verifica quanto hai appreso in questo modulo. 8 domande a risposta multipla.</p>
+        </div>
+
+        <div class="progress-text" id="progressText">Domanda 1 di 8</div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+
+        <div id="quizContainer">
+            <!-- Questions injected by JS -->
+        </div>
+
+        <div class="quiz-results" id="quizResults">
+            <div class="results-score-circle" id="scoreCircle">
+                <span class="score-num" id="scoreNum">0%</span>
+                <span class="score-label">corretto</span>
+            </div>
+            <div class="results-tier" id="tierText"></div>
+            <div class="results-desc" id="tierDesc"></div>
+            <button class="retry-btn" id="retryBtn">Riprova il Quiz</button>
+        </div>
+    </section>
+
+    <!-- ── KEY TAKEAWAYS ── -->
+    <section class="takeaways">
+        <h2>Punti Chiave del Modulo 1</h2>
+        <ul>
+            <li>L'AI amplifica le competenze SEO esistenti, non le sostituisce. Un professionista esperto con AI produce risultati 10x migliori di un principiante con la stessa AI.</li>
+            <li>Gli LLM generano testo basandosi su probabilità statistiche: possono produrre informazioni false con grande sicurezza. La verifica umana è obbligatoria, specialmente per contenuti YMYL nel settore energia.</li>
+            <li>Il framework E-E-A-T richiede esperienza diretta, competenza verificabile e fonti autorevoli. L'AI può aiutare con struttura e bozze, ma autenticità e accuratezza restano responsabilità umana.</li>
+            <li>Il prompt engineering segue la struttura CRISP: Contesto, Ruolo, Input, Specifiche, Proof. Prompt strutturati producono output utilizzabili; prompt vaghi producono contenuto generico.</li>
+            <li>Il prompt chaining (catena di prompt sequenziali) è la tecnica più potente per workflow SEO complessi: ogni step produce output verificabile prima di procedere.</li>
+            <li>Nel nuovo panorama con AI Overviews e SGE, il valore competitivo sta nei dati proprietari, negli strumenti interattivi e nei contenuti basati su esperienza reale non replicabile dall'AI generativa.</li>
+        </ul>
+    </section>
+
+    <!-- ── NEXT MODULE CTA ── -->
+    <section class="next-module-cta">
+        <p>Prossimo modulo</p>
+        <h3>Modulo 2: Keyword Research potenziata dall'AI</h3>
+        <a href="module-02-keyword-research.html" class="cta-btn">Vai al Modulo 2</a>
+    </section>
+
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    /* ── QUIZ DATA ── */
+    var questions = [
+        {
+            question: "Qual è la differenza fondamentale tra AI generativa e AI analitica nel contesto SEO?",
+            options: [
+                "L'AI generativa è più costosa dell'AI analitica",
+                "L'AI generativa crea nuovi contenuti, l'AI analitica estrae insight da dati esistenti",
+                "L'AI analitica è più recente dell'AI generativa",
+                "Non c'è differenza, sono sinonimi"
+            ],
+            correct: 1,
+            feedback: "Corretto! L'AI generativa (es. ChatGPT, Claude) produce nuovo contenuto, mentre l'AI analitica elabora dati esistenti per estrarre pattern e insight. Per la SEO nel settore energia servono entrambe."
+        },
+        {
+            question: "Perché il settore energia rientra nella categoria YMYL di Google?",
+            options: [
+                "Perché i siti energia hanno molto traffico",
+                "Perché le informazioni su tariffe e contratti impattano direttamente le finanze degli utenti",
+                "Perché Google ha un accordo con i fornitori di energia",
+                "Perché i contenuti energia contengono molti numeri"
+            ],
+            correct: 1,
+            feedback: "Esatto. YMYL (Your Money or Your Life) si applica a contenuti che possono influenzare decisioni finanziarie, sanitarie o di sicurezza. Bollette, contratti e tariffe energetiche rientrano pienamente in questa categoria."
+        },
+        {
+            question: "Cosa si intende per 'hallucination' di un LLM e perché è problematica per contenuti energia?",
+            options: [
+                "Quando il modello genera informazioni plausibili ma false, particolarmente pericoloso per dati YMYL come prezzi e normative",
+                "Quando il modello non risponde alla domanda",
+                "Quando il modello copia testi da altre fonti senza citarle",
+                "Quando il modello produce testi troppo lunghi e ripetitivi"
+            ],
+            correct: 0,
+            feedback: "Perfetto. Le hallucination sono generazioni di contenuto che appaiono credibili ma sono fattuali mente errate. Nel settore energia, un prezzo kWh inventato o una normativa inesistente possono causare danni reali agli utenti."
+        },
+        {
+            question: "Nella struttura CRISP per i prompt SEO, cosa rappresenta la 'P' (Proof)?",
+            options: [
+                "La prova che il prompt funziona",
+                "Il prezzo del servizio AI",
+                "La richiesta al modello di giustificare e spiegare le sue scelte nell'output",
+                "La pubblicazione del contenuto generato"
+            ],
+            correct: 2,
+            feedback: "Giusto! Proof significa chiedere al modello di motivare le sue scelte. Ad esempio: 'Per ogni keyword classificata, spiega perché hai assegnato quell'intento'. Questo rende l'output verificabile e riduce le hallucination."
+        },
+        {
+            question: "Qual è il parametro da impostare basso (0.2-0.4) quando si generano contenuti YMYL per il settore energia?",
+            options: [
+                "Il numero di token",
+                "La finestra di contesto",
+                "La temperature, che controlla la creatività/casualità dell'output",
+                "Il numero di risposte generate"
+            ],
+            correct: 2,
+            feedback: "Corretto. La temperature bassa produce output più deterministici e prevedibili, ideale per contenuti dove l'accuratezza è prioritaria rispetto alla creatività. Per dati normativi e prezzi energia, mai usare temperature alta."
+        },
+        {
+            question: "Quale delle seguenti è la prima 'E' aggiunta al framework E-E-A-T nel 2022?",
+            options: [
+                "Engagement (Coinvolgimento)",
+                "Efficiency (Efficienza)",
+                "Experience (Esperienza diretta)",
+                "Evolution (Evoluzione)"
+            ],
+            correct: 2,
+            feedback: "Esatto! Google ha aggiunto Experience per valorizzare contenuti basati su esperienza diretta e reale. Per il settore energia, questo significa case study reali, recensioni autentiche e guide basate su esperienze concrete di cambio fornitore."
+        },
+        {
+            question: "Cos'è il 'prompt chaining' e perché è utile per workflow SEO complessi?",
+            options: [
+                "Usare lo stesso prompt per più modelli AI contemporaneamente",
+                "Concatenare più prompt in sequenza, dove l'output di uno diventa input del successivo, permettendo verifiche incrementali",
+                "Scrivere prompt molto lunghi con tutte le istruzioni in un unico blocco",
+                "Copiare prompt da altri professionisti SEO"
+            ],
+            correct: 1,
+            feedback: "Perfetto. Il prompt chaining scompone task complessi in step verificabili. Es: prima analizzi le keyword, poi clusterizzi, poi crei i brief, poi generi il contenuto. Ogni passaggio è controllabile prima di procedere."
+        },
+        {
+            question: "Come dovrebbe adattarsi la strategia SEO nel settore energia all'arrivo delle AI Overviews in SERP?",
+            options: [
+                "Smettere di fare SEO perché l'AI risponde direttamente agli utenti",
+                "Generare più contenuti con AI per competere in volume",
+                "Puntare su dati proprietari aggiornati, tool interattivi e contenuti basati su esperienza reale non replicabile dall'AI",
+                "Concentrarsi solo su keyword a basso volume"
+            ],
+            correct: 2,
+            feedback: "Esatto! Il valore competitivo nel nuovo panorama sta nel fornire ciò che l'AI generativa in SERP non può: dati aggiornati quotidianamente, strumenti personalizzati e contenuti di esperienza autentica. Diventare la fonte citata dall'AI, non competere con essa."
+        }
+    ];
+
+    /* ── STATE ── */
+    var currentQuestion = 0;
+    var score = 0;
+    var answered = false;
+
+    /* ── DOM REFS ── */
+    var quizContainer = document.getElementById('quizContainer');
+    var progressBar = document.getElementById('progressBar');
+    var progressText = document.getElementById('progressText');
+    var quizResults = document.getElementById('quizResults');
+    var scoreCircle = document.getElementById('scoreCircle');
+    var scoreNum = document.getElementById('scoreNum');
+    var tierText = document.getElementById('tierText');
+    var tierDesc = document.getElementById('tierDesc');
+    var retryBtn = document.getElementById('retryBtn');
+
+    /* ── RENDER QUESTION ── */
+    function renderQuestion(index) {
+        var q = questions[index];
+        answered = false;
+
+        progressText.textContent = 'Domanda ' + (index + 1) + ' di ' + questions.length;
+        progressBar.style.width = ((index / questions.length) * 100) + '%';
+
+        var card = document.createElement('div');
+        card.className = 'question-card active';
+        card.innerHTML =
+            '<div class="question-number">Domanda ' + (index + 1) + '</div>' +
+            '<div class="question-text">' + q.question + '</div>' +
+            '<ul class="options-list" id="optionsList"></ul>' +
+            '<div class="feedback-msg" id="feedbackMsg"></div>' +
+            '<button class="next-question-btn" id="nextBtn">' +
+                (index < questions.length - 1 ? 'Prossima domanda' : 'Vedi risultati') +
+            '</button>';
+
+        quizContainer.innerHTML = '';
+        quizContainer.appendChild(card);
+
+        var optionsList = document.getElementById('optionsList');
+        q.options.forEach(function (opt, i) {
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.setAttribute('data-index', i);
+            btn.addEventListener('click', function () {
+                handleAnswer(i, q.correct, q.feedback);
+            });
+            li.appendChild(btn);
+            optionsList.appendChild(li);
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', function () {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion(currentQuestion);
+            } else {
+                showResults();
+            }
+        });
+    }
+
+    /* ── HANDLE ANSWER ── */
+    function handleAnswer(selected, correct, feedbackText) {
+        if (answered) return;
+        answered = true;
+
+        var buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(function (btn) {
+            btn.classList.add('disabled');
+            var idx = parseInt(btn.getAttribute('data-index'));
+            if (idx === correct) {
+                btn.classList.add('correct');
+            } else if (idx === selected) {
+                btn.classList.add('wrong');
+            }
+        });
+
+        if (selected === correct) {
+            score++;
+        }
+
+        var feedbackEl = document.getElementById('feedbackMsg');
+        feedbackEl.textContent = feedbackText;
+        feedbackEl.className = 'feedback-msg show ' + (selected === correct ? 'correct-feedback' : 'wrong-feedback');
+
+        var nextBtn = document.getElementById('nextBtn');
+        nextBtn.classList.add('show');
+    }
+
+    /* ── SHOW RESULTS ── */
+    function showResults() {
+        quizContainer.innerHTML = '';
+        progressBar.style.width = '100%';
+        progressText.textContent = 'Quiz completato!';
+
+        var pct = Math.round((score / questions.length) * 100);
+        var tier, desc, tierClass;
+
+        if (pct < 50) {
+            tier = 'Principiante';
+            desc = 'Hai le basi ma c\'è ancora molto da esplorare. Rileggi il modulo con attenzione, concentrandoti sulle sezioni YMYL/E-E-A-T e prompt engineering.';
+            tierClass = 'score-tier-principiante';
+        } else if (pct < 75) {
+            tier = 'Intermedio';
+            desc = 'Buona comprensione dei concetti fondamentali. Approfondisci la parte sul prompt chaining e sull\'impatto delle AI Overviews per il settore energia.';
+            tierClass = 'score-tier-intermedio';
+        } else {
+            tier = 'Avanzato';
+            desc = 'Ottima padronanza dei fondamenti! Sei pronto per il Modulo 2 dove applicherai questi concetti alla keyword research potenziata dall\'AI.';
+            tierClass = 'score-tier-avanzato';
+        }
+
+        scoreCircle.className = 'results-score-circle ' + tierClass;
+        scoreNum.textContent = pct + '%';
+        tierText.textContent = 'Livello: ' + tier;
+        tierDesc.textContent = desc;
+
+        quizResults.classList.add('active');
+    }
+
+    /* ── RETRY ── */
+    retryBtn.addEventListener('click', function () {
+        currentQuestion = 0;
+        score = 0;
+        quizResults.classList.remove('active');
+        renderQuestion(0);
+    });
+
+    /* ── INIT ── */
+    renderQuestion(0);
+
+});
+</script>
+
+</body>
+</html>

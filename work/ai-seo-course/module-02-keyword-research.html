@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 2: Keyword Research con AI per il Settore Energia | AI-Assisted SEO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============ RESET & BASE ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1f2340;
+      --purple: #5a51ff;
+      --lime: #d9f247;
+      --teal: #00c5af;
+      --white: #ffffff;
+      --gray-50: #f8f9fa;
+      --gray-100: #f1f3f5;
+      --gray-200: #e9ecef;
+      --gray-300: #dee2e6;
+      --gray-500: #adb5bd;
+      --gray-700: #495057;
+      --gray-800: #343a40;
+      --gray-900: #212529;
+      --shadow: 0 4px 6px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.12), 0 4px 10px rgba(0,0,0,0.08);
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gray-900);
+      background: var(--gray-50);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Exo', sans-serif;
+      line-height: 1.3;
+    }
+
+    a { color: var(--purple); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--teal); }
+
+    img { max-width: 100%; height: auto; }
+
+    /* ============ NAV BAR ============ */
+    .navbar {
+      background: var(--navy);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+    }
+
+    .navbar-brand {
+      color: var(--white);
+      font-family: 'Exo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 1rem 0;
+      white-space: nowrap;
+    }
+
+    .navbar-brand span { color: var(--lime); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      margin: 5px 0;
+      transition: var(--transition);
+    }
+
+    .nav-modules {
+      display: flex;
+      list-style: none;
+      gap: 0;
+    }
+
+    .nav-modules li a {
+      display: block;
+      padding: 1rem 1rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all var(--transition);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-modules li a:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .nav-modules li a.active {
+      color: var(--lime);
+      border-bottom-color: var(--lime);
+    }
+
+    /* ============ COURSE HEADER ============ */
+    .course-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #2a2f55 50%, var(--purple) 100%);
+      padding: 4rem 1.5rem 3rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(217,242,71,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .course-header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .module-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(217,242,71,0.15);
+      border: 1px solid rgba(217,242,71,0.3);
+      color: var(--lime);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+    }
+
+    .module-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--lime);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .course-header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .course-header p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 650px;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .header-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ============ MAIN CONTENT ============ */
+    .main-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .content-section {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--gray-200);
+    }
+
+    .content-section h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--purple);
+      margin-top: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .content-section p {
+      margin-bottom: 1rem;
+      color: var(--gray-800);
+    }
+
+    .content-section ul, .content-section ol {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    .content-section li {
+      margin-bottom: 0.5rem;
+      color: var(--gray-800);
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(90,81,255,0.06) 0%, rgba(0,197,175,0.06) 100%);
+      border-left: 4px solid var(--purple);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+      margin: 1.5rem 0;
+    }
+
+    .highlight-box p { margin-bottom: 0; color: var(--navy); }
+    .highlight-box strong { color: var(--purple); }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    .comparison-table th {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.8rem 1rem;
+      text-align: left;
+      font-family: 'Exo', sans-serif;
+      font-weight: 600;
+    }
+
+    .comparison-table th:first-child { border-radius: var(--radius-btn) 0 0 0; }
+    .comparison-table th:last-child { border-radius: 0 var(--radius-btn) 0 0; }
+
+    .comparison-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .comparison-table tr:nth-child(even) { background: var(--gray-50); }
+
+    .tag-intent {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tag-info { background: rgba(90,81,255,0.12); color: var(--purple); }
+    .tag-trans { background: rgba(0,197,175,0.12); color: #009e8b; }
+    .tag-nav { background: rgba(217,242,71,0.3); color: #5a6600; }
+    .tag-commercial { background: rgba(255,152,0,0.12); color: #c77700; }
+
+    /* ============ INTERACTIVE TOOL ============ */
+    .tool-section {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      border: 2px solid var(--purple);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tool-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--purple), var(--teal), var(--lime));
+    }
+
+    .tool-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tool-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      border-radius: var(--radius-btn);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .tool-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tool-header p {
+      font-size: 0.9rem;
+      color: var(--gray-700);
+      margin: 0;
+    }
+
+    .tool-input-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-btn);
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color var(--transition);
+    }
+
+    .tool-input:focus {
+      outline: none;
+      border-color: var(--purple);
+    }
+
+    .tool-btn {
+      background: var(--purple);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius-btn);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover {
+      background: #4840e0;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .preset-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .preset-btn {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-300);
+      padding: 0.4rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .preset-btn:hover {
+      background: rgba(90,81,255,0.1);
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    /* Cluster visualization area */
+    .cluster-canvas {
+      position: relative;
+      min-height: 500px;
+      background: var(--gray-50);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--gray-200);
+      margin-top: 1rem;
+      overflow: hidden;
+    }
+
+    .cluster-canvas.empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cluster-canvas.empty::after {
+      content: 'Inserisci una keyword o seleziona un preset per generare il cluster';
+      color: var(--gray-500);
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Cluster nodes */
+    .cluster-node {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      font-weight: 600;
+      font-size: 0.78rem;
+      line-height: 1.2;
+      padding: 0.5rem;
+      opacity: 0;
+      transform: scale(0);
+      box-shadow: var(--shadow);
+    }
+
+    .cluster-node.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cluster-node:hover {
+      transform: scale(1.12);
+      z-index: 10;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cluster-node.parent {
+      background: linear-gradient(135deg, var(--purple), #7b6fff);
+      color: var(--white);
+      width: 130px;
+      height: 130px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 5;
+    }
+
+    .cluster-node.subtopic {
+      background: var(--white);
+      border: 2px solid var(--purple);
+      color: var(--navy);
+      width: 105px;
+      height: 105px;
+    }
+
+    .cluster-node.subtopic:hover {
+      background: rgba(90,81,255,0.06);
+    }
+
+    .cluster-node.keyword {
+      background: var(--white);
+      border: 2px solid var(--teal);
+      color: var(--gray-800);
+      width: 90px;
+      height: 90px;
+      font-size: 0.72rem;
+    }
+
+    .cluster-node.keyword:hover {
+      background: rgba(0,197,175,0.06);
+    }
+
+    .cluster-node.active {
+      box-shadow: 0 0 0 4px rgba(90,81,255,0.25), var(--shadow-lg);
+    }
+
+    /* Connection lines (SVG) */
+    .cluster-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cluster-lines line {
+      stroke: var(--gray-300);
+      stroke-width: 1.5;
+      transition: all 0.4s ease;
+    }
+
+    .cluster-lines line.primary { stroke: var(--purple); stroke-width: 2; opacity: 0.4; }
+    .cluster-lines line.secondary { stroke: var(--teal); stroke-width: 1.5; opacity: 0.3; }
+
+    /* Detail panel */
+    .cluster-detail {
+      background: var(--white);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      margin-top: 1rem;
+      display: none;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .cluster-detail.visible { display: block; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cluster-detail h4 {
+      font-family: 'Exo', sans-serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .detail-card {
+      background: var(--gray-50);
+      padding: 1rem;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--gray-200);
+    }
+
+    .detail-card h5 {
+      font-family: 'Exo', sans-serif;
+      font-size: 0.85rem;
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .detail-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .detail-card li {
+      font-size: 0.85rem;
+      padding: 0.25rem 0;
+      color: var(--gray-800);
+    }
+
+    .detail-card li::before {
+      content: '\2022';
+      color: var(--teal);
+      margin-right: 0.4rem;
+      font-weight: bold;
+    }
+
+    /* ============ TAKEAWAYS ============ */
+    .takeaways {
+      background: linear-gradient(135deg, var(--navy) 0%, #2a2f55 100%);
+      border-radius: var(--radius-card);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      color: var(--white);
+    }
+
+    .takeaways h2 {
+      color: var(--lime);
+      border-bottom-color: rgba(255,255,255,0.15);
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid rgba(255,255,255,0.15);
+    }
+
+    .takeaways ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .takeaways li {
+      padding: 0.6rem 0;
+      padding-left: 1.8rem;
+      position: relative;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.95rem;
+    }
+
+    .takeaways li::before {
+      content: '\2713';
+      position: absolute;
+      left: 0;
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* ============ PREV / NEXT NAV ============ */
+    .module-nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+    }
+
+    .module-nav a {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1.2rem 1.5rem;
+      background: var(--white);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+      text-decoration: none;
+      border: 2px solid transparent;
+    }
+
+    .module-nav a:hover {
+      border-color: var(--purple);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .module-nav a .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray-500);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .module-nav a .title {
+      font-family: 'Exo', sans-serif;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .module-nav a.next { text-align: right; }
+
+    /* ============ FOOTER ============ */
+    .site-footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .site-footer strong { color: var(--lime); }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1024px) {
+      .course-header h1 { font-size: 1.9rem; }
+      .cluster-canvas { min-height: 450px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+
+      .nav-modules {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .nav-modules.open { display: flex; }
+
+      .nav-modules li a {
+        padding: 0.8rem 1.5rem;
+        border-bottom: none;
+        border-left: 3px solid transparent;
+      }
+
+      .nav-modules li a.active {
+        border-left-color: var(--lime);
+        border-bottom: none;
+      }
+
+      .navbar-inner { position: relative; }
+
+      .course-header { padding: 3rem 1.5rem 2rem; }
+      .course-header h1 { font-size: 1.6rem; }
+      .course-header p { font-size: 1rem; }
+
+      .content-section { padding: 1.5rem; }
+      .tool-section { padding: 1.5rem; }
+
+      .detail-grid { grid-template-columns: 1fr; }
+
+      .comparison-table { font-size: 0.85rem; }
+      .comparison-table th, .comparison-table td { padding: 0.5rem 0.6rem; }
+
+      .cluster-canvas { min-height: 400px; }
+
+      .module-nav { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" role="navigation" aria-label="Navigazione corso">
+    <div class="navbar-inner">
+      <div class="navbar-brand">AI-Assisted SEO <span>/ Energia</span></div>
+      <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-modules" role="list">
+        <li><a href="module-01-ai-fundamentals.html">Modulo 1 &mdash; Fondamenti AI</a></li>
+        <li><a href="module-02-keyword-research.html" class="active">Modulo 2 &mdash; Keyword Research</a></li>
+        <li><a href="module-03-content-optimization.html">Modulo 3 &mdash; Content Optimization</a></li>
+        <li><a href="module-04-technical-seo.html">Modulo 4 &mdash; Technical SEO</a></li>
+        <li><a href="module-05-measuring-iterating.html">Modulo 5 &mdash; Misurare e Iterare</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ COURSE HEADER ============ -->
+  <header class="course-header">
+    <div class="course-header-inner">
+      <div class="module-badge"><span class="dot"></span> Modulo 2 di 5</div>
+      <h1>Keyword Research Potenziata dall'AI per il Settore Energia</h1>
+      <p>Impara a combinare strumenti tradizionali e Large Language Models per scoprire opportunit&agrave; di keyword che i tuoi competitor non vedono. Dal seed keyword al cluster semantico completo, con focus sul mercato energetico italiano.</p>
+      <div class="header-meta">
+        <span>&#128214; Lettura: ~18 minuti</span>
+        <span>&#9881; 1 tool interattivo</span>
+        <span>&#127919; Livello: Intermedio</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main-content">
+
+    <!-- SECTION 1: Introduzione -->
+    <section class="content-section">
+      <h2>1. Perch&eacute; la Keyword Research &egrave; Diversa nel Settore Energia</h2>
+      <p>Il settore energetico italiano presenta caratteristiche uniche che rendono la keyword research particolarmente complessa e, allo stesso tempo, ricca di opportunit&agrave;. A differenza di settori come fashion o food, l'energia &egrave; regolamentata da ARERA, soggetta a fluttuazioni di prezzo mensili e influenzata da cicli stagionali ben definiti.</p>
+      <p>Chi cerca informazioni sull'energia in Italia si muove lungo un percorso che parte dall'urgenza (&laquo;bolletta troppo alta&raquo;, &laquo;come risparmiare luce&raquo;) e arriva alla decisione (&laquo;miglior offerta luce mercato libero 2026&raquo;, &laquo;confronto tariffe gas&raquo;). Comprendere questo percorso &egrave; la base di qualsiasi strategia SEO efficace nel settore.</p>
+      <p>L'intelligenza artificiale sta trasformando il modo in cui facciamo keyword research. Non si tratta di sostituire strumenti come Ahrefs o Google Search Console, ma di potenziarli con capacit&agrave; che prima non avevamo: espansione semantica su larga scala, classificazione automatica dell'intento di ricerca, e identificazione di pattern nascosti nei dati.</p>
+
+      <div class="highlight-box">
+        <p><strong>Il vantaggio competitivo:</strong> mentre la maggior parte dei competitor nel settore energia fa keyword research manuale con i soliti tool, chi integra l'AI nel processo scopre keyword long-tail e cluster semantici che restano invisibili ai metodi tradizionali.</p>
+      </div>
+
+      <h3>Le sfide specifiche del mercato energetico</h3>
+      <ul>
+        <li><strong>Volatilit&agrave; delle SERP:</strong> i prezzi dell'energia cambiano frequentemente, e con essi le query degli utenti. Una keyword che oggi ha alto volume potrebbe calare drasticamente il mese successivo.</li>
+        <li><strong>Terminologia tecnica vs. linguaggio utente:</strong> gli utenti cercano &laquo;bolletta luce&raquo;, non &laquo;fattura fornitura energia elettrica&raquo;. L'AI aiuta a colmare questo gap linguistico.</li>
+        <li><strong>Regolamentazione ARERA:</strong> termini come &laquo;mercato tutelato&raquo;, &laquo;maggior tutela&raquo;, &laquo;PUN&raquo; creano un sottoinsieme di keyword altamente specifiche.</li>
+        <li><strong>Stagionalit&agrave; marcata:</strong> il gas ha picchi invernali, il condizionamento estivo spinge ricerche sulla luce, e la fine del mercato tutelato ha creato onde di ricerca senza precedenti.</li>
+        <li><strong>Competitor con budget enormi:</strong> grandi fornitori come Enel, Eni Plenitude, Edison dominano le SERP con risorse che le aziende pi&ugrave; piccole non hanno &mdash; la strategia long-tail diventa essenziale.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 2: Tradizionale vs AI -->
+    <section class="content-section">
+      <h2>2. Keyword Research Tradizionale vs. AI-Powered</h2>
+      <p>Prima di integrare l'AI nel nostro workflow, &egrave; fondamentale capire cosa fa bene il metodo tradizionale e dove i Large Language Models aggiungono valore reale. Non si tratta di una sostituzione, ma di un'integrazione che moltiplica i risultati.</p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Aspetto</th>
+            <th>Metodo Tradizionale</th>
+            <th>Con AI / LLM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Scoperta keyword</strong></td>
+            <td>Seed keyword &rarr; tool (Ahrefs, SEMrush) &rarr; lista filtrata per volume/KD</td>
+            <td>Seed keyword &rarr; LLM espande semanticamente &rarr; tool valida con dati reali</td>
+          </tr>
+          <tr>
+            <td><strong>Classificazione intento</strong></td>
+            <td>Manuale, basata su esperienza e pattern SERP</td>
+            <td>Automatica con prompt strutturati, validata su SERP features</td>
+          </tr>
+          <tr>
+            <td><strong>Clustering</strong></td>
+            <td>Spreadsheet, raggruppamento manuale o con regex</td>
+            <td>Clustering semantico con embeddings o prompt chain</td>
+          </tr>
+          <tr>
+            <td><strong>Gap analysis</strong></td>
+            <td>Confronto domini su tool, export CSV</td>
+            <td>LLM analizza gap e suggerisce angoli editoriali unici</td>
+          </tr>
+          <tr>
+            <td><strong>Tempo medio (500 kw)</strong></td>
+            <td>4&ndash;6 ore</td>
+            <td>1&ndash;2 ore</td>
+          </tr>
+          <tr>
+            <td><strong>Copertura long-tail</strong></td>
+            <td>Limitata ai suggerimenti del tool</td>
+            <td>Molto pi&ugrave; ampia grazie alla generativit&agrave; dell'LLM</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Il workflow ibrido ottimale</h3>
+      <p>Il processo che funziona meglio combina entrambi gli approcci in una pipeline strutturata:</p>
+      <ol>
+        <li><strong>Seed con LLM:</strong> chiedi all'AI di generare varianti, sinonimi, domande correlate partendo da 3&ndash;5 keyword principali del settore energia.</li>
+        <li><strong>Validazione con dati:</strong> importa la lista espansa in Ahrefs/GSC per ottenere volumi, keyword difficulty e trend reali.</li>
+        <li><strong>Clustering con AI:</strong> usa un LLM per raggruppare le keyword validate in cluster tematici coerenti.</li>
+        <li><strong>Classificazione intento:</strong> per ogni cluster, l'AI classifica l'intento dominante (informazionale, transazionale, navigazionale).</li>
+        <li><strong>Mappatura contenuti:</strong> l'AI suggerisce il tipo di contenuto ideale per ogni cluster (guida, comparatore, landing, FAQ).</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 3: LLM per espansione keyword -->
+    <section class="content-section">
+      <h2>3. Usare LLM per l'Espansione delle Keyword</h2>
+      <p>I Large Language Models come Claude eccellono in un compito specifico della keyword research: generare varianti semantiche che un tool basato su dati di ricerca non pu&ograve; produrre. Questo perch&eacute; un LLM comprende il <em>significato</em> dietro le parole, non solo le co-occorrenze statistiche.</p>
+
+      <h3>Tecniche di prompting per keyword expansion</h3>
+      <p>La qualit&agrave; dell'espansione dipende dalla qualit&agrave; del prompt. Ecco le tecniche pi&ugrave; efficaci per il settore energia:</p>
+      <ul>
+        <li><strong>Persona-based expansion:</strong> chiedi all'LLM di mettersi nei panni di diversi utenti (inquilino, proprietario, PMI, over-65) e generare le keyword che ciascuno userebbe.</li>
+        <li><strong>Question expansion:</strong> partendo da un topic, genera tutte le domande che un utente potrebbe fare, organizzate per fase del funnel.</li>
+        <li><strong>Modifier stacking:</strong> combina sistematicamente la keyword base con modificatori (citt&agrave;, anno, &laquo;come&raquo;, &laquo;quanto costa&raquo;, &laquo;migliore&raquo;, &laquo;opinioni&raquo;).</li>
+        <li><strong>Competitor angle:</strong> chiedi quali keyword userebbero brand specifici del settore per posizionarsi su un topic.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Prompt avanzato per energia:</strong> &laquo;Agisci come un esperto SEO del settore energia italiano. Data la keyword seed "confronto tariffe luce", genera 30 keyword correlate organizzate in: domande utente, keyword transazionali, keyword informazionali, long-tail con localizzazione, keyword stagionali. Per ciascuna, indica il search intent probabile.&raquo;</p>
+      </div>
+
+      <h3>Dall'espansione alla validazione</h3>
+      <p>Un errore comune &egrave; usare l'output dell'LLM come lista finale. Le keyword generate dall'AI sono <em>ipotesi semanticamente plausibili</em>, non dati di ricerca reali. Il passaggio obbligatorio successivo &egrave; la validazione:</p>
+      <ul>
+        <li>Importa la lista in Ahrefs Keywords Explorer per verificare volumi e difficolt&agrave;</li>
+        <li>Controlla su Google Search Console se alcune keyword generano gi&agrave; impression per il tuo dominio</li>
+        <li>Verifica la SERP reale per confermare l'intento di ricerca suggerito dall'AI</li>
+        <li>Elimina le keyword con volume zero o irrilevanti per il tuo business</li>
+      </ul>
+      <p>Tipicamente, il 40&ndash;60% delle keyword generate dall'LLM si rivela valido dopo la validazione &mdash; una percentuale eccellente se consideri che stai scoprendo opportunit&agrave; che i tool da soli non avrebbero mostrato.</p>
+    </section>
+
+    <!-- SECTION 4: Clustering semantico -->
+    <section class="content-section">
+      <h2>4. Clustering Semantico: Dai Keyword Isolati alla Strategia</h2>
+      <p>Avere una lista di 300 keyword validata &egrave; solo met&agrave; del lavoro. La vera potenza emerge quando organizzi queste keyword in cluster semantici coerenti che guidano la tua strategia editoriale.</p>
+      <p>Un cluster semantico &egrave; un gruppo di keyword che condividono lo stesso <em>topic</em> e che possono (e dovrebbero) essere coperte dallo stesso contenuto o da un hub di contenuti collegati. Google stesso ragiona per entit&agrave; e topic, non per singole keyword &mdash; la tua strategia deve riflettere questo.</p>
+
+      <h3>Come l'AI clusterizza meglio dell'umano</h3>
+      <p>Il clustering manuale si basa su intuizione e pattern evidenti (&laquo;tutte le keyword con 'bolletta' vanno insieme&raquo;). L'AI va oltre, riconoscendo relazioni semantiche profonde:</p>
+      <ul>
+        <li><strong>&laquo;bolletta gas troppo alta&raquo;</strong> e <strong>&laquo;come ridurre consumi riscaldamento&raquo;</strong> sono nello stesso cluster anche se non condividono parole</li>
+        <li><strong>&laquo;ARERA delibera 2026&raquo;</strong> e <strong>&laquo;nuove regole mercato libero&raquo;</strong> trattano lo stesso topic regolamentare</li>
+        <li><strong>&laquo;enel vs edison&raquo;</strong> e <strong>&laquo;miglior fornitore luce casa&raquo;</strong> servono lo stesso intento comparativo</li>
+      </ul>
+
+      <h3>Struttura gerarchica dei cluster energia</h3>
+      <p>Nel settore energia italiano, i cluster si organizzano naturalmente in una gerarchia a 3 livelli:</p>
+      <ol>
+        <li><strong>Macro-topic</strong> (pillar): es. &laquo;Bollette&raquo;, &laquo;Tariffe&raquo;, &laquo;Fornitori&raquo;, &laquo;Regolamentazione&raquo;</li>
+        <li><strong>Sub-topic</strong> (cluster): es. sotto &laquo;Bollette&raquo; &rarr; &laquo;Lettura bolletta&raquo;, &laquo;Risparmio bolletta&raquo;, &laquo;Bolletta gas&raquo;, &laquo;Bolletta luce&raquo;</li>
+        <li><strong>Long-tail</strong> (keyword): es. sotto &laquo;Risparmio bolletta&raquo; &rarr; &laquo;come risparmiare sulla bolletta del gas in inverno&raquo;, &laquo;trucchi per abbassare la bolletta della luce&raquo;</li>
+      </ol>
+      <p>Questa struttura mappa direttamente sulla topical architecture del sito: ogni macro-topic diventa una pillar page, ogni sub-topic un articolo di supporto, e le long-tail guidano i paragrafi e le FAQ all'interno degli articoli.</p>
+    </section>
+
+    <!-- SECTION 5: Classificazione intento -->
+    <section class="content-section">
+      <h2>5. Classificazione dell'Intento di Ricerca con AI</h2>
+      <p>Ogni keyword porta con s&eacute; un intento: cosa vuole ottenere l'utente quando la digita su Google? Classificare correttamente l'intento &egrave; cruciale perch&eacute; determina il tipo di contenuto da creare, il formato della pagina, e la CTA da utilizzare.</p>
+
+      <h3>I quattro intenti nel settore energia</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Intento</th>
+            <th>Segnali</th>
+            <th>Esempio Energia</th>
+            <th>Contenuto Ideale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-intent tag-info">Informazionale</span></td>
+            <td>&laquo;come&raquo;, &laquo;cosa&raquo;, &laquo;perch&eacute;&raquo;, &laquo;guida&raquo;</td>
+            <td>come leggere la bolletta del gas</td>
+            <td>Guida, articolo educativo, infografica</td>
+          </tr>
+          <tr>
+            <td><span class="tag-intent tag-trans">Transazionale</span></td>
+            <td>&laquo;migliore&raquo;, &laquo;prezzo&raquo;, &laquo;acquista&raquo;, &laquo;attiva&raquo;</td>
+            <td>attivare offerta luce pi&ugrave; conveniente</td>
+            <td>Landing page, comparatore, scheda offerta</td>
+          </tr>
+          <tr>
+            <td><span class="tag-intent tag-nav">Navigazionale</span></td>
+            <td>Nome brand, &laquo;login&raquo;, &laquo;area clienti&raquo;</td>
+            <td>enel energia area clienti</td>
+            <td>Pagina brand, login, contatti</td>
+          </tr>
+          <tr>
+            <td><span class="tag-intent tag-commercial">Commerciale</span></td>
+            <td>&laquo;confronto&raquo;, &laquo;recensioni&raquo;, &laquo;vs&raquo;, &laquo;opinioni&raquo;</td>
+            <td>confronto tariffe gas 2026 opinioni</td>
+            <td>Comparazione, review, tabella pro/contro</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Prompt per classificazione automatica</h3>
+      <p>Con un LLM, puoi classificare centinaia di keyword in pochi minuti. La chiave &egrave; fornire contesto e criteri chiari nel prompt:</p>
+
+      <div class="highlight-box">
+        <p><strong>Tecnica &laquo;few-shot classification&raquo;:</strong> fornisci 5&ndash;10 esempi gi&agrave; classificati, poi chiedi all'LLM di classificare il resto della lista seguendo lo stesso schema. Questo riduce gli errori dal 15&ndash;20% a meno del 5%.</p>
+      </div>
+
+      <p>L'accuratezza della classificazione AI dipende da due fattori: la qualit&agrave; degli esempi forniti e la specificit&agrave; del dominio. Per il settore energia, &egrave; essenziale includere nel prompt esempi che coprono le ambiguit&agrave; tipiche &mdash; ad esempio, &laquo;tariffe luce&raquo; potrebbe essere sia informazionale (&laquo;voglio capire come funzionano&raquo;) che commerciale (&laquo;voglio confrontare le offerte&raquo;). In questi casi, l'analisi della SERP reale fa da arbitro finale.</p>
+    </section>
+
+    <!-- SECTION 6: Keyword patterns energia -->
+    <section class="content-section">
+      <h2>6. Pattern di Keyword Specifici per l'Energia Italiana</h2>
+      <p>Anni di lavoro nel settore energia rivelano pattern ricorrenti che l'AI pu&ograve; sfruttare per espandere e organizzare le keyword in modo sistematico. Ecco i principali cluster tematici del mercato energetico italiano:</p>
+
+      <h3>Cluster &laquo;Bollette&raquo;</h3>
+      <p>Il cluster pi&ugrave; ampio e con maggior volume. Include keyword su lettura, comprensione, contestazione e riduzione delle bollette di luce e gas. Pattern tipici: <em>&laquo;bolletta [luce/gas] + [aggettivo/azione]&raquo;</em> &mdash; es. &laquo;bolletta luce alta&raquo;, &laquo;bolletta gas media&raquo;, &laquo;contestare bolletta enel&raquo;.</p>
+
+      <h3>Cluster &laquo;Tariffe e Offerte&raquo;</h3>
+      <p>Keyword ad alto intento commerciale. Gli utenti cercano confronti, classifiche e il &laquo;migliore&raquo; in assoluto. Pattern: <em>&laquo;[migliore/confronto] + tariffa/offerta + [luce/gas] + [anno/periodo]&raquo;</em> &mdash; es. &laquo;migliore offerta gas aprile 2026&raquo;, &laquo;confronto tariffe luce monoraria&raquo;.</p>
+
+      <h3>Cluster &laquo;Fornitori&raquo;</h3>
+      <p>Keyword navigazionali e comparative che includono nomi di brand. Pattern: <em>&laquo;[brand] + [azione/attributo]&raquo;</em> e <em>&laquo;[brand] vs [brand]&raquo;</em> &mdash; es. &laquo;eni plenitude opinioni&raquo;, &laquo;enel vs a2a confronto&raquo;.</p>
+
+      <h3>Cluster &laquo;Mercato Libero e Regolamentazione&raquo;</h3>
+      <p>Keyword legate alla transizione dal mercato tutelato al mercato libero, delibere ARERA, PUN. Pattern: <em>&laquo;mercato [libero/tutelato] + [azione/domanda]&raquo;</em> &mdash; es. &laquo;passaggio mercato libero obbligatorio&raquo;, &laquo;ARERA aggiornamento prezzi&raquo;.</p>
+
+      <h3>Cluster &laquo;Risparmio ed Efficienza&raquo;</h3>
+      <p>Keyword informazionali con alto potenziale di conversione indiretta. L'utente cerca di risparmiare e pu&ograve; essere intercettato con contenuti che guidano verso un cambio fornitore. Pattern: <em>&laquo;come risparmiare + [bolletta/luce/gas/energia]&raquo;</em>, <em>&laquo;trucchi/consigli + risparmio energetico&raquo;</em>.</p>
+
+      <h3>Strategie long-tail con AI</h3>
+      <p>Le keyword long-tail nel settore energia sono particolarmente preziose perch&eacute; hanno bassa competition e alto conversion rate. L'AI eccelle nel generarle perch&eacute; pu&ograve; combinare sistematicamente:</p>
+      <ul>
+        <li><strong>Localizzazione:</strong> &laquo;miglior fornitore gas Milano&raquo;, &laquo;offerte luce Roma 2026&raquo;</li>
+        <li><strong>Specificit&agrave; temporale:</strong> &laquo;tariffe energia elettrica secondo trimestre 2026&raquo;</li>
+        <li><strong>Segmento utente:</strong> &laquo;offerta luce per single monolocale&raquo;, &laquo;tariffa gas famiglia numerosa&raquo;</li>
+        <li><strong>Contesto d'uso:</strong> &laquo;offerta luce con pompa di calore&raquo;, &laquo;tariffa bioraria con auto elettrica&raquo;</li>
+        <li><strong>Domande specifiche:</strong> &laquo;conviene prezzo fisso o variabile per il gas nel 2026?&raquo;</li>
+      </ul>
+    </section>
+
+    <!-- ============ INTERACTIVE TOOL ============ -->
+    <section class="tool-section" id="keyword-tool">
+      <div class="tool-header">
+        <div class="tool-icon">&#128269;</div>
+        <div>
+          <h2>Simulatore di Clustering Keyword</h2>
+          <p>Esplora visivamente come le keyword si organizzano in cluster semantici</p>
+        </div>
+      </div>
+
+      <div class="tool-input-row">
+        <input type="text" class="tool-input" id="seedInput" placeholder="Inserisci una keyword seed (es. bollette luce)..." aria-label="Keyword seed">
+        <button class="tool-btn" id="generateBtn">Genera Cluster</button>
+      </div>
+
+      <div class="preset-keywords">
+        <span style="font-size:0.8rem;color:var(--gray-500);margin-right:0.3rem;">Preset:</span>
+        <button class="preset-btn" data-seed="bollette">bollette</button>
+        <button class="preset-btn" data-seed="tariffe energia">tariffe energia</button>
+        <button class="preset-btn" data-seed="confronto fornitori">confronto fornitori</button>
+        <button class="preset-btn" data-seed="mercato libero">mercato libero</button>
+        <button class="preset-btn" data-seed="risparmio energetico">risparmio energetico</button>
+        <button class="preset-btn" data-seed="ARERA">ARERA</button>
+      </div>
+
+      <div class="cluster-canvas empty" id="clusterCanvas">
+        <svg class="cluster-lines" id="clusterLines"></svg>
+      </div>
+
+      <div class="cluster-detail" id="clusterDetail"></div>
+    </section>
+
+    <!-- SECTION 7: Takeaways -->
+    <section class="takeaways">
+      <h2>Punti Chiave del Modulo</h2>
+      <ul>
+        <li>La keyword research nel settore energia richiede un approccio ibrido: AI per l'espansione semantica, tool tradizionali per la validazione con dati reali.</li>
+        <li>I Large Language Models eccellono nel generare varianti long-tail, classificare intenti e creare cluster semantici &mdash; riducendo il tempo del 60&ndash;70%.</li>
+        <li>I 5 macro-cluster del settore energia (bollette, tariffe, fornitori, regolamentazione, risparmio) sono il framework su cui costruire la topical authority.</li>
+        <li>La classificazione dell'intento (informazionale, transazionale, navigazionale, commerciale) determina il formato del contenuto da creare.</li>
+        <li>Le keyword long-tail generate con AI e validate con dati reali offrono le migliori opportunit&agrave; per siti con budget SEO limitati.</li>
+        <li>Ogni output dell'AI deve essere validato: le keyword generate sono ipotesi, non certezze. Il dato reale ha sempre l'ultima parola.</li>
+        <li>Il clustering semantico mappa direttamente sull'architettura del sito: pillar page &rarr; cluster &rarr; contenuti di supporto.</li>
+      </ul>
+    </section>
+
+    <!-- PREV/NEXT -->
+    <nav class="module-nav" aria-label="Navigazione moduli">
+      <a href="module-01-ai-fundamentals.html" class="prev">
+        <span class="label">&larr; Modulo precedente</span>
+        <span class="title">Modulo 1: Fondamenti di AI per la SEO</span>
+      </a>
+      <a href="module-03-content-optimization.html" class="next">
+        <span class="label">Modulo successivo &rarr;</span>
+        <span class="title">Modulo 3: Content Optimization con AI</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>AI-Assisted SEO per il Settore Energia &mdash; <strong>Modulo 2 di 5</strong></p>
+    <p style="margin-top:0.3rem;">Un percorso formativo per professionisti del digital marketing energetico.</p>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+
+    /* ---- Mobile nav toggle ---- */
+    var navToggle = document.querySelector('.nav-toggle');
+    var navModules = document.querySelector('.nav-modules');
+    navToggle.addEventListener('click', function() {
+      var open = navModules.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+    });
+
+    /* ---- Keyword Database ---- */
+    var keywordDB = {
+      "bollette": {
+        label: "Bollette",
+        intent: "misto",
+        subtopics: [
+          {
+            label: "Lettura Bolletta",
+            intent: "informazionale",
+            keywords: [
+              { label: "come leggere bolletta luce", intent: "informazionale" },
+              { label: "voci bolletta gas significato", intent: "informazionale" },
+              { label: "costo kWh in bolletta", intent: "informazionale" },
+              { label: "bolletta enel spiegazione", intent: "informazionale" }
+            ],
+            contentTypes: ["Guida completa", "Infografica interattiva", "Video tutorial", "FAQ strutturata"],
+            searchIntent: "Informazionale: l'utente vuole capire come leggere e interpretare la propria bolletta energetica."
+          },
+          {
+            label: "Bolletta Alta",
+            intent: "informazionale",
+            keywords: [
+              { label: "bolletta luce troppo alta", intent: "informazionale" },
+              { label: "perche bolletta gas aumentata", intent: "informazionale" },
+              { label: "contestare bolletta anomala", intent: "transazionale" },
+              { label: "conguaglio bolletta gas", intent: "informazionale" }
+            ],
+            contentTypes: ["Articolo diagnostico", "Checklist PDF", "Tool calcolo anomalia", "Guida reclamo"],
+            searchIntent: "Informazionale con urgenza: l'utente ha ricevuto una bolletta inaspettatamente alta e cerca spiegazioni e soluzioni."
+          },
+          {
+            label: "Risparmio Bolletta",
+            intent: "commerciale",
+            keywords: [
+              { label: "come risparmiare bolletta luce", intent: "informazionale" },
+              { label: "trucchi abbassare bolletta gas", intent: "informazionale" },
+              { label: "ridurre costi energia casa", intent: "informazionale" },
+              { label: "offerte risparmio bolletta 2026", intent: "transazionale" }
+            ],
+            contentTypes: ["Guida pratica con CTA", "Comparatore offerte", "Calcolatore risparmio", "Newsletter tips"],
+            searchIntent: "Commerciale: l'utente cerca modi per risparmiare, alto potenziale di conversione verso cambio fornitore."
+          },
+          {
+            label: "Bolletta Online",
+            intent: "navigazionale",
+            keywords: [
+              { label: "bolletta digitale enel", intent: "navigazionale" },
+              { label: "pagare bolletta luce online", intent: "transazionale" },
+              { label: "domiciliazione bollette gas", intent: "transazionale" },
+              { label: "app gestione bollette energia", intent: "navigazionale" }
+            ],
+            contentTypes: ["Guida step-by-step", "Confronto app fornitori", "Landing servizi digitali"],
+            searchIntent: "Navigazionale/Transazionale: l'utente vuole gestire o pagare la bolletta in modo digitale."
+          }
+        ]
+      },
+      "tariffe energia": {
+        label: "Tariffe Energia",
+        intent: "commerciale",
+        subtopics: [
+          {
+            label: "Confronto Tariffe",
+            intent: "commerciale",
+            keywords: [
+              { label: "confronto tariffe luce 2026", intent: "commerciale" },
+              { label: "migliore tariffa gas casa", intent: "transazionale" },
+              { label: "classifica offerte energia", intent: "commerciale" },
+              { label: "tariffa monoraria vs bioraria", intent: "informazionale" }
+            ],
+            contentTypes: ["Tabella comparativa aggiornata", "Comparatore interattivo", "Articolo ranking mensile"],
+            searchIntent: "Commerciale: l'utente sta valutando attivamente quale tariffa scegliere. Altissimo potenziale di conversione."
+          },
+          {
+            label: "Prezzo Fisso vs Variabile",
+            intent: "informazionale",
+            keywords: [
+              { label: "conviene prezzo fisso o variabile", intent: "informazionale" },
+              { label: "tariffa indicizzata gas rischi", intent: "informazionale" },
+              { label: "prezzo bloccato luce 12 mesi", intent: "commerciale" },
+              { label: "offerta prezzo fisso 2026", intent: "transazionale" }
+            ],
+            contentTypes: ["Guida decisionale", "Simulatore prezzo", "Articolo con scenari"],
+            searchIntent: "Informazionale/Commerciale: l'utente cerca di capire quale tipo di tariffa sia piu adatta, con intento di acquisto latente."
+          },
+          {
+            label: "Tariffe Business",
+            intent: "transazionale",
+            keywords: [
+              { label: "offerta energia piccole imprese", intent: "transazionale" },
+              { label: "tariffa luce partita IVA", intent: "transazionale" },
+              { label: "fornitore gas PMI confronto", intent: "commerciale" },
+              { label: "energia elettrica ufficio costo", intent: "informazionale" }
+            ],
+            contentTypes: ["Landing B2B", "Comparatore business", "Case study risparmio aziendale"],
+            searchIntent: "Transazionale B2B: professionisti e imprenditori cercano offerte specifiche per la propria attivita."
+          }
+        ]
+      },
+      "confronto fornitori": {
+        label: "Confronto Fornitori",
+        intent: "commerciale",
+        subtopics: [
+          {
+            label: "Ranking Fornitori",
+            intent: "commerciale",
+            keywords: [
+              { label: "migliori fornitori luce Italia", intent: "commerciale" },
+              { label: "classifica fornitori gas 2026", intent: "commerciale" },
+              { label: "fornitore energia piu economico", intent: "transazionale" },
+              { label: "top 10 fornitori energia", intent: "commerciale" }
+            ],
+            contentTypes: ["Classifica aggiornata mensile", "Tabella comparativa", "Tool di confronto"],
+            searchIntent: "Commerciale: l'utente e in fase di valutazione attiva tra diversi fornitori."
+          },
+          {
+            label: "Recensioni Fornitori",
+            intent: "commerciale",
+            keywords: [
+              { label: "eni plenitude opinioni clienti", intent: "commerciale" },
+              { label: "edison energia recensioni", intent: "commerciale" },
+              { label: "enel affidabile servizio", intent: "commerciale" },
+              { label: "a2a energia problemi", intent: "informazionale" }
+            ],
+            contentTypes: ["Review approfondita", "Raccolta opinioni verificate", "Pro/Contro strutturato"],
+            searchIntent: "Commerciale: l'utente cerca social proof prima di scegliere un fornitore specifico."
+          },
+          {
+            label: "Cambio Fornitore",
+            intent: "transazionale",
+            keywords: [
+              { label: "come cambiare fornitore luce", intent: "informazionale" },
+              { label: "tempi cambio fornitore gas", intent: "informazionale" },
+              { label: "costo cambio fornitore energia", intent: "informazionale" },
+              { label: "passaggio fornitore online", intent: "transazionale" }
+            ],
+            contentTypes: ["Guida pratica step-by-step", "FAQ cambio fornitore", "Checklist documenti"],
+            searchIntent: "Transazionale: l'utente ha deciso di cambiare e cerca informazioni operative per procedere."
+          }
+        ]
+      },
+      "mercato libero": {
+        label: "Mercato Libero",
+        intent: "informazionale",
+        subtopics: [
+          {
+            label: "Fine Mercato Tutelato",
+            intent: "informazionale",
+            keywords: [
+              { label: "fine mercato tutelato quando", intent: "informazionale" },
+              { label: "mercato tutelato abolizione 2026", intent: "informazionale" },
+              { label: "cosa succede senza mercato tutelato", intent: "informazionale" },
+              { label: "passaggio obbligatorio mercato libero", intent: "informazionale" }
+            ],
+            contentTypes: ["Guida aggiornata", "Timeline interattiva", "FAQ completa", "Articolo news"],
+            searchIntent: "Informazionale con urgenza: l'utente cerca di capire cosa cambia con la fine del mercato tutelato."
+          },
+          {
+            label: "Mercato Libero vs Tutelato",
+            intent: "informazionale",
+            keywords: [
+              { label: "differenza mercato libero tutelato", intent: "informazionale" },
+              { label: "conviene mercato libero o tutelato", intent: "commerciale" },
+              { label: "prezzi mercato libero vs tutelato", intent: "commerciale" },
+              { label: "vantaggi mercato libero energia", intent: "informazionale" }
+            ],
+            contentTypes: ["Articolo comparativo", "Tabella pro/contro", "Simulatore convenienza"],
+            searchIntent: "Informazionale/Commerciale: l'utente vuole capire quale mercato sia piu conveniente per la propria situazione."
+          },
+          {
+            label: "Regole e Diritti",
+            intent: "informazionale",
+            keywords: [
+              { label: "diritti consumatore energia", intent: "informazionale" },
+              { label: "reclamo fornitore energia come fare", intent: "informazionale" },
+              { label: "sportello consumatore ARERA", intent: "navigazionale" },
+              { label: "contratto luce clausole importanti", intent: "informazionale" }
+            ],
+            contentTypes: ["Guida legale semplificata", "Template reclamo", "Articolo diritti"],
+            searchIntent: "Informazionale: l'utente cerca informazioni su diritti e tutele nel mercato energetico."
+          }
+        ]
+      },
+      "risparmio energetico": {
+        label: "Risparmio Energetico",
+        intent: "informazionale",
+        subtopics: [
+          {
+            label: "Risparmio Casa",
+            intent: "informazionale",
+            keywords: [
+              { label: "come risparmiare energia casa", intent: "informazionale" },
+              { label: "ridurre consumi elettrici", intent: "informazionale" },
+              { label: "elettrodomestici basso consumo", intent: "commerciale" },
+              { label: "lampadine LED risparmio reale", intent: "informazionale" }
+            ],
+            contentTypes: ["Guida pratica illustrata", "Calcolatore risparmio", "Checklist azioni", "Infografica"],
+            searchIntent: "Informazionale: l'utente vuole consigli pratici per ridurre i consumi domestici."
+          },
+          {
+            label: "Efficienza Energetica",
+            intent: "informazionale",
+            keywords: [
+              { label: "classe energetica casa significato", intent: "informazionale" },
+              { label: "bonus efficienza energetica 2026", intent: "informazionale" },
+              { label: "cappotto termico conviene", intent: "commerciale" },
+              { label: "pompa di calore risparmio", intent: "commerciale" }
+            ],
+            contentTypes: ["Guida completa", "Simulatore ROI", "Articolo incentivi aggiornato"],
+            searchIntent: "Informazionale/Commerciale: l'utente valuta investimenti per migliorare l'efficienza energetica dell'abitazione."
+          },
+          {
+            label: "Energia Rinnovabile",
+            intent: "commerciale",
+            keywords: [
+              { label: "pannelli solari casa costo 2026", intent: "commerciale" },
+              { label: "fotovoltaico conviene ancora", intent: "commerciale" },
+              { label: "comunita energetica come funziona", intent: "informazionale" },
+              { label: "offerta luce 100% verde", intent: "transazionale" }
+            ],
+            contentTypes: ["Guida investimento", "Comparatore offerte green", "Articolo ROI fotovoltaico"],
+            searchIntent: "Commerciale: l'utente e interessato a soluzioni rinnovabili con forte attenzione al rapporto costi/benefici."
+          }
+        ]
+      },
+      "ARERA": {
+        label: "ARERA",
+        intent: "informazionale",
+        subtopics: [
+          {
+            label: "Aggiornamenti Prezzi",
+            intent: "informazionale",
+            keywords: [
+              { label: "ARERA aggiornamento tariffe trimestrale", intent: "informazionale" },
+              { label: "prezzo energia ARERA oggi", intent: "informazionale" },
+              { label: "PUN andamento mensile 2026", intent: "informazionale" },
+              { label: "costo materia prima energia", intent: "informazionale" }
+            ],
+            contentTypes: ["Articolo news aggiornato", "Grafico interattivo prezzi", "Newsletter alert prezzi"],
+            searchIntent: "Informazionale: l'utente cerca dati ufficiali sui prezzi dell'energia regolamentati da ARERA."
+          },
+          {
+            label: "Delibere e Normativa",
+            intent: "informazionale",
+            keywords: [
+              { label: "delibere ARERA 2026", intent: "informazionale" },
+              { label: "nuove regole bolletta trasparenza", intent: "informazionale" },
+              { label: "ARERA bonus sociale energia", intent: "informazionale" },
+              { label: "normativa autolettura contatore", intent: "informazionale" }
+            ],
+            contentTypes: ["Articolo esplicativo", "Riassunto delibera", "FAQ normativa", "Timeline regolamentare"],
+            searchIntent: "Informazionale: l'utente cerca informazioni su regolamenti e delibere dell'autorita energetica."
+          },
+          {
+            label: "Servizi ARERA",
+            intent: "navigazionale",
+            keywords: [
+              { label: "portale offerte ARERA confronta", intent: "navigazionale" },
+              { label: "sportello consumatore energia", intent: "navigazionale" },
+              { label: "conciliazione ARERA procedura", intent: "informazionale" },
+              { label: "segnalazione disservizio fornitore", intent: "transazionale" }
+            ],
+            contentTypes: ["Guida servizi ARERA", "Tutorial portale offerte", "Template conciliazione"],
+            searchIntent: "Navigazionale: l'utente cerca di accedere ai servizi ufficiali dell'autorita per il settore energetico."
+          }
+        ]
+      }
+    };
+
+    /* ---- Elements ---- */
+    var seedInput = document.getElementById('seedInput');
+    var generateBtn = document.getElementById('generateBtn');
+    var canvas = document.getElementById('clusterCanvas');
+    var svgLines = document.getElementById('clusterLines');
+    var detailPanel = document.getElementById('clusterDetail');
+    var presetBtns = document.querySelectorAll('.preset-btn');
+
+    /* ---- State ---- */
+    var currentCluster = null;
+    var nodes = [];
+
+    /* ---- Preset buttons ---- */
+    presetBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        seedInput.value = btn.dataset.seed;
+        generateCluster(btn.dataset.seed);
+      });
+    });
+
+    /* ---- Generate button ---- */
+    generateBtn.addEventListener('click', function() {
+      var seed = seedInput.value.trim().toLowerCase();
+      if (seed) generateCluster(seed);
+    });
+
+    seedInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        var seed = seedInput.value.trim().toLowerCase();
+        if (seed) generateCluster(seed);
+      }
+    });
+
+    /* ---- Find best match ---- */
+    function findCluster(seed) {
+      seed = seed.toLowerCase();
+      /* Exact match */
+      if (keywordDB[seed]) return keywordDB[seed];
+      /* Partial match */
+      var keys = Object.keys(keywordDB);
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i].indexOf(seed) !== -1 || seed.indexOf(keys[i]) !== -1) {
+          return keywordDB[keys[i]];
+        }
+      }
+      /* Keyword-level search */
+      for (var k = 0; k < keys.length; k++) {
+        var cluster = keywordDB[keys[k]];
+        for (var s = 0; s < cluster.subtopics.length; s++) {
+          var sub = cluster.subtopics[s];
+          if (sub.label.toLowerCase().indexOf(seed) !== -1) return cluster;
+          for (var w = 0; w < sub.keywords.length; w++) {
+            if (sub.keywords[w].label.toLowerCase().indexOf(seed) !== -1) return cluster;
+          }
+        }
+      }
+      /* Default: first */
+      return keywordDB[keys[0]];
+    }
+
+    /* ---- Generate cluster visualization ---- */
+    function generateCluster(seed) {
+      currentCluster = findCluster(seed);
+      canvas.classList.remove('empty');
+      detailPanel.classList.remove('visible');
+      detailPanel.innerHTML = '';
+
+      /* Clear old nodes (not SVG) */
+      var oldNodes = canvas.querySelectorAll('.cluster-node');
+      oldNodes.forEach(function(n) { n.remove(); });
+      svgLines.innerHTML = '';
+      nodes = [];
+
+      var rect = canvas.getBoundingClientRect();
+      var w = canvas.offsetWidth;
+      var h = canvas.offsetHeight;
+      var centerX = w / 2;
+      var centerY = h / 2;
+
+      /* Parent node */
+      var parent = createNode(currentCluster.label, 'parent', centerX, centerY);
+      parent.dataset.type = 'parent';
+      canvas.appendChild(parent);
+      nodes.push({ el: parent, x: centerX, y: centerY, type: 'parent' });
+
+      /* Subtopic nodes */
+      var subs = currentCluster.subtopics;
+      var subRadius = Math.min(w, h) * 0.32;
+      var angleStep = (2 * Math.PI) / subs.length;
+      var startAngle = -Math.PI / 2;
+
+      subs.forEach(function(sub, i) {
+        var angle = startAngle + angleStep * i;
+        var sx = centerX + Math.cos(angle) * subRadius;
+        var sy = centerY + Math.sin(angle) * subRadius;
+
+        var node = createNode(sub.label, 'subtopic', sx, sy);
+        node.dataset.type = 'subtopic';
+        node.dataset.index = i;
+        canvas.appendChild(node);
+        nodes.push({ el: node, x: sx, y: sy, type: 'subtopic', index: i, keywords: [], expanded: false });
+
+        /* Line to parent */
+        addLine(centerX, centerY, sx, sy, 'primary');
+
+        /* Click: expand keywords */
+        node.addEventListener('click', function(e) {
+          e.stopPropagation();
+          toggleSubtopic(i);
+        });
+      });
+
+      /* Animate in */
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          nodes.forEach(function(n, idx) {
+            setTimeout(function() {
+              n.el.classList.add('visible');
+            }, idx * 80);
+          });
+        });
+      });
+    }
+
+    /* ---- Toggle subtopic: show/hide keyword children ---- */
+    function toggleSubtopic(subIndex) {
+      var subNode = nodes.find(function(n) { return n.type === 'subtopic' && n.index === subIndex; });
+      if (!subNode) return;
+
+      /* Remove active from all subtopics */
+      nodes.forEach(function(n) {
+        if (n.type === 'subtopic') n.el.classList.remove('active');
+      });
+
+      /* Collapse all other subtopics' keywords */
+      nodes.forEach(function(n) {
+        if (n.type === 'subtopic' && n.index !== subIndex && n.expanded) {
+          collapseKeywords(n);
+        }
+      });
+
+      if (subNode.expanded) {
+        collapseKeywords(subNode);
+        detailPanel.classList.remove('visible');
+      } else {
+        expandKeywords(subNode, subIndex);
+        subNode.el.classList.add('active');
+        showDetail(subIndex);
+      }
+    }
+
+    function expandKeywords(subNode, subIndex) {
+      var sub = currentCluster.subtopics[subIndex];
+      var keywords = sub.keywords;
+      var kwRadius = 80;
+      var angleStep = (2 * Math.PI) / keywords.length;
+      var parentAngle = Math.atan2(subNode.y - canvas.offsetHeight / 2, subNode.x - canvas.offsetWidth / 2);
+
+      keywords.forEach(function(kw, ki) {
+        var angle = parentAngle - Math.PI / 3 + (angleStep * ki * 0.5);
+        var kx = subNode.x + Math.cos(angle) * kwRadius;
+        var ky = subNode.y + Math.sin(angle) * kwRadius;
+
+        /* Clamp to canvas */
+        kx = Math.max(50, Math.min(canvas.offsetWidth - 50, kx));
+        ky = Math.max(50, Math.min(canvas.offsetHeight - 50, ky));
+
+        var node = createNode(kw.label, 'keyword', kx, ky);
+        node.dataset.type = 'keyword';
+        canvas.appendChild(node);
+
+        var lineId = addLine(subNode.x, subNode.y, kx, ky, 'secondary');
+
+        subNode.keywords.push({ el: node, lineId: lineId });
+
+        setTimeout(function() {
+          node.classList.add('visible');
+        }, ki * 60);
+      });
+
+      subNode.expanded = true;
+    }
+
+    function collapseKeywords(subNode) {
+      subNode.keywords.forEach(function(kw) {
+        kw.el.classList.remove('visible');
+        setTimeout(function() {
+          if (kw.el.parentNode) kw.el.parentNode.removeChild(kw.el);
+        }, 300);
+        var line = document.getElementById(kw.lineId);
+        if (line) line.remove();
+      });
+      subNode.keywords = [];
+      subNode.expanded = false;
+    }
+
+    /* ---- Show detail panel ---- */
+    function showDetail(subIndex) {
+      var sub = currentCluster.subtopics[subIndex];
+      var intentClass = 'tag-info';
+      if (sub.intent === 'transazionale') intentClass = 'tag-trans';
+      else if (sub.intent === 'commerciale') intentClass = 'tag-commercial';
+      else if (sub.intent === 'navigazionale') intentClass = 'tag-nav';
+
+      var html = '<h4>' + sub.label + ' <span class="tag-intent ' + intentClass + '">' + sub.intent + '</span></h4>';
+      html += '<p style="margin-bottom:1rem;font-size:0.9rem;color:var(--gray-700);">' + sub.searchIntent + '</p>';
+      html += '<div class="detail-grid">';
+      html += '<div class="detail-card"><h5>Keyword del Cluster</h5><ul>';
+      sub.keywords.forEach(function(kw) {
+        var ic = 'tag-info';
+        if (kw.intent === 'transazionale') ic = 'tag-trans';
+        else if (kw.intent === 'commerciale') ic = 'tag-commercial';
+        else if (kw.intent === 'navigazionale') ic = 'tag-nav';
+        html += '<li>' + kw.label + ' <span class="tag-intent ' + ic + '" style="font-size:0.65rem;">' + kw.intent + '</span></li>';
+      });
+      html += '</ul></div>';
+      html += '<div class="detail-card"><h5>Contenuti Suggeriti</h5><ul>';
+      sub.contentTypes.forEach(function(ct) {
+        html += '<li>' + ct + '</li>';
+      });
+      html += '</ul></div>';
+      html += '</div>';
+
+      detailPanel.innerHTML = html;
+      detailPanel.classList.add('visible');
+      detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ---- Helpers ---- */
+    var lineCounter = 0;
+    function addLine(x1, y1, x2, y2, cls) {
+      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      var id = 'line-' + (++lineCounter);
+      line.setAttribute('id', id);
+      line.setAttribute('x1', x1);
+      line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2);
+      line.setAttribute('y2', y2);
+      line.setAttribute('class', cls);
+      svgLines.appendChild(line);
+      return id;
+    }
+
+    function createNode(text, cls, x, y) {
+      var div = document.createElement('div');
+      div.className = 'cluster-node ' + cls;
+      div.textContent = text;
+      var size = cls === 'parent' ? 130 : cls === 'subtopic' ? 105 : 90;
+      div.style.left = (x - size / 2) + 'px';
+      div.style.top = (y - size / 2) + 'px';
+      return div;
+    }
+
+  });
+  </script>
+</body>
+</html>
