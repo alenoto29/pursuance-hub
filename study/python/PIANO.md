@@ -1,4 +1,4 @@
-# Piano Basi Tecniche — 6 Settimane
+# Piano Basi Tecniche — 7 Settimane
 
 > 45 min/giorno | Inizio: 24 marzo 2026 | Regola: zero Claude per scrivere codice
 
@@ -19,9 +19,12 @@
 | [The Pragmatic Programmer — Hunt & Thomas](https://pragprog.com/titles/tpp20/) | Libro | Dopo settimana 3 — mentalità e principi da developer |
 | [APIs for Beginners — freeCodeCamp](https://www.youtube.com/watch?v=GZvSYJDk-us) | Corso video (gratis) | Sett. 4 — risorsa primaria API |
 | [SQL in 100 Seconds — Fireship](https://www.youtube.com/watch?v=zsjvFFKOm3c) | Video | Sett. 5 giorno 1 — intro concettuale |
-| [SQLBolt](https://sqlbolt.com) | Corso interattivo | Sett. 5 — pratica SQL |
-| [cs.fyi — How the Internet Works](https://cs.fyi/guide/how-does-internet-work) | Guida | Sett. 6 — come funziona il web |
-| [Learn Git Branching](https://learngitbranching.js.org) | Interattivo | Sett. 6 — Git vero |
+| [SQLBolt](https://sqlbolt.com) | Corso interattivo | Sett. 5 — fondamentali SQL, esercizi guidati |
+| [Select Star SQL](https://selectstarsql.com) | Libro interattivo (gratis) | Sett. 5 — complemento a SQLBolt, approccio narrativo con dataset reale |
+| [W3Resource — SQL Exercises](https://www.w3resource.com/sql-exercises/) | Esercizi | Sett. 5-6 — pratica extra dopo ogni argomento SQL |
+| [SQLZoo](https://sqlzoo.net) | Tutorial interattivo | Sett. 5-6 — esercizi alternativi quando vuoi variare |
+| [cs.fyi — How the Internet Works](https://cs.fyi/guide/how-does-internet-work) | Guida | Sett. 7 — come funziona il web |
+| [Learn Git Branching](https://learngitbranching.js.org) | Interattivo | Sett. 7 — Git vero |
 | [Teach Yourself CS](https://teachyourselfcs.com) | Guida curata | Riferimento continuo — roadmap per capire cosa sai e cosa no |
 | [roadmap.sh/computer-science](https://roadmap.sh/computer-science) | Mappa visiva | Riferimento continuo — orientamento generale |
 
@@ -103,37 +106,62 @@
 
 ---
 
-## Settimana 5: Database + SQL
+## Settimana 5: SQL Fondamentali
 
-**Risorse attive**: SQLBolt | CS50 Lezione 4 (weekend) | Petzold Cap.12-14 | Pragmatic Programmer Cap.5-6
+**Risorse attive**: SQLBolt | Select Star SQL | CS50 Lezione 4 (weekend) | Petzold Cap.12-14 | Pragmatic Programmer Cap.5-6
 
-| Giorno | Data | Argomento | Risorse | Esercizio |
-|--------|------|-----------|---------|-----------|
-| 29 | Lun 21/4 | Cos'è un database (tabelle, righe, PK) | [SQL in 100 Seconds](https://www.youtube.com/watch?v=zsjvFFKOm3c) + [Computerphile: SQL](https://www.youtube.com/watch?v=Ls_LzOZ7x0c) | Guarda i video, leggi intro SQLBolt |
-| 30 | Mar 22/4 | SQLBolt lezioni 1-4 (SELECT, WHERE, ORDER BY) | [SQLBolt](https://sqlbolt.com) | Esercizi interattivi |
-| 31 | Mer 23/4 | SQLBolt lezioni 5-8 (JOIN, GROUP BY) | [SQLBolt](https://sqlbolt.com) + [W3R: SQL](https://www.w3resource.com/sql-exercises/) | Esercizi interattivi |
-| 32 | Gio 24/4 | SQLite con Python | [Real Python: SQLite](https://realpython.com/python-sql-libraries/) | Crea DB + tabella "keywords" (keyword, volume, difficulty, url) |
-| 33 | Ven 25/4 | INSERT + Query | [Real Python: SQLite](https://realpython.com/python-sql-libraries/) continua | Importa dati da CSV Ahrefs → query top 10 e difficulty < 30 |
-| 34-35 | Sab-Dom 26-27/4 | **PROGETTO + CS50** | CS50 Lezione 4 (Memory) + Project Euler #6-7 | Mini DB SEO: 3 tabelle (keywords, pages, rankings) → query "quali keyword hanno perso posizioni?" |
-
----
-
-## Settimana 6: Web + Git + Integrazione
-
-**Risorse attive**: cs.fyi | Learn Git Branching | CS50 Lezione 5 (weekend) | Petzold ultimi capitoli | Pragmatic Programmer Cap.7-8
+> Questa settimana è SQL puro — niente Python. L'obiettivo è pensare in termini di tabelle, relazioni e query prima di toccare sqlite3.
 
 | Giorno | Data | Argomento | Risorse | Esercizio |
 |--------|------|-----------|---------|-----------|
-| 36 | Lun 28/4 | Come funziona il web (DNS, HTTP, client-server) | [cs.fyi](https://cs.fyi/guide/how-does-internet-work) + [Fireship: DNS in 100 Seconds](https://www.youtube.com/watch?v=UVR9lhUGAyU) | Appunti: dal browser al server e ritorno |
-| 37 | Mar 29/4 | Come funziona WordPress sotto (PHP, MySQL) | [Fireship: PHP in 100 Seconds](https://www.youtube.com/watch?v=a7_WFUlFS94) + ricerca autonoma | Appunti: cosa succede quando carichi una pagina WordPress |
-| 38 | Mer 30/4 | Git vero (branch, merge, rebase) | [Learn Git Branching](https://learngitbranching.js.org) | Completa livelli "Main" |
-| 39 | Gio 1/5 | Git pratico | [Atlassian Git Tutorials](https://www.atlassian.com/git/tutorials) | Repo di test: branch, merge, conflitto, risolvi |
-| 40 | Ven 2/5 | Cos'è un MCP server sotto il cofano | [MCP Spec](https://spec.modelcontextprotocol.io) + appunti con le nuove conoscenze | Scrivi un documento: "come funziona un MCP server" con le tue parole |
-| 41-42 | Sab-Dom 3-4/5 | **PROGETTO FINALE + CS50** | CS50 Lezione 5 (Data Structures) + Project Euler #8-10 | Da zero: CSV → SQLite → API locale con Flask → GET /keywords?min_volume=100 → JSON |
+| 29 | Lun 21/4 | Cos'è un database relazionale (tabelle, righe, colonne, PK, FK) | [SQL in 100 Seconds](https://www.youtube.com/watch?v=zsjvFFKOm3c) + [Computerphile: SQL](https://www.youtube.com/watch?v=Ls_LzOZ7x0c) + SQLBolt Intro | Guarda i video, completa intro SQLBolt. Appunti: "cos'è una tabella, cos'è una query, cos'è una primary key" |
+| 30 | Mar 22/4 | SELECT, WHERE, ORDER BY, LIMIT | [SQLBolt](https://sqlbolt.com) Lezioni 1-4 | Completa tutti gli esercizi SQLBolt 1-4 |
+| 31 | Mer 23/4 | Filtering: DISTINCT, LIKE, BETWEEN, IN, AND/OR | [SQLBolt](https://sqlbolt.com) Lezioni 5-6 + [W3R: SQL WHERE](https://www.w3resource.com/sql-exercises/sql-boolean-operators.php) | Scrivi 5 query diverse sulla stessa tabella usando operatori diversi |
+| 32 | Gio 24/4 | Aggregate: COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING | [SQLBolt](https://sqlbolt.com) Lezioni 7-8 + [Select Star SQL](https://selectstarsql.com) Cap.1 | Esercizi: conta, somma, raggruppa. "Quante keyword hanno volume > 1000?" pensando SQL |
+| 33 | Ven 25/4 | JOINs: INNER JOIN, LEFT JOIN, concetto di relazione tra tabelle | [SQLBolt](https://sqlbolt.com) Lezioni 9-12 + [Select Star SQL](https://selectstarsql.com) Cap.2 | Esercizi JOIN: unisci 2 tabelle, capisci la differenza tra INNER e LEFT |
+| 34-35 | Sab-Dom 26-27/4 | **PROGETTO + CS50** | CS50 Lezione 4 (Memory) + Project Euler #6-7 | **Design su carta**: disegna lo schema di un DB SEO con 3 tabelle (keywords, pages, rankings). Per ogni tabella: colonne, tipi, PK, FK. Poi scrivi 10 query SQL su SQLBolt/SQLZoo che rispondono a domande reali ("top 10 keyword per volume", "pagine con più di 3 keyword", "volume medio per difficulty range") |
+
+**Petzold**: Cap.12-14. Ora capisci come funziona la memoria — e un database è esattamente questo: dati strutturati in memoria persistente.
 
 ---
 
-## Dopo le 6 settimane: paper e letture avanzate
+## Settimana 6: SQL + Python
+
+**Risorse attive**: Real Python SQLite | W3R SQL Exercises | SQLZoo | CS50 Lezione 5 (weekend) | Petzold Cap.15+ | Pragmatic Programmer Cap.7-8
+
+> Ora colleghi SQL a Python. Tutto quello che hai fatto a mano su SQLBolt, lo fai da codice con sqlite3.
+
+| Giorno | Data | Argomento | Risorse | Esercizio |
+|--------|------|-----------|---------|-----------|
+| 36 | Lun 28/4 | Subqueries + CREATE TABLE, INSERT, UPDATE, DELETE | [SQLBolt](https://sqlbolt.com) Lezioni 13-18 + [W3R: SQL Subqueries](https://www.w3resource.com/sql-exercises/subqueries/index.php) | Completa SQLBolt 13-18. Scrivi una subquery: "keyword con volume sopra la media" |
+| 37 | Mar 29/4 | Data modeling: normalizzazione (1NF, 2NF), chiavi primarie e foreign key | [Computerphile: Normalization](https://www.youtube.com/watch?v=GFQaEYEc8_8) + appunti | Prendi lo schema su carta della sett.5: normalizzalo. Elimina duplicazioni, aggiungi FK dove servono. Riscrivi lo schema pulito |
+| 38 | Mer 30/4 | SQLite con Python: connect, cursor, execute, fetchall | [Real Python: SQLite](https://realpython.com/python-sql-libraries/) | Crea DB `seo.db` con tabella `keywords` (keyword TEXT, volume INT, difficulty INT, url TEXT). Inserisci 5 righe da Python |
+| 39 | Gio 1/5 | CSV → SQLite pipeline | [Real Python: CSV](https://realpython.com/python-csv/) (ripasso) + sqlite3 docs | Script: leggi CSV Ahrefs → inserisci tutte le righe in SQLite → query da Python: top 10 per volume con difficulty < 30 |
+| 40 | Ven 2/5 | Query da Python + output formattato | Real Python SQLite continua | Script: leggi dal DB → filtra → ordina → stampa report formattato a terminale con f-strings. Aggiungi parametri da command line (argparse o input) |
+| 41-42 | Sab-Dom 3-4/5 | **PROGETTO + CS50** | CS50 Lezione 5 (Data Structures) + Project Euler #8-10 | **Mini DB SEO completo**: crea 3 tabelle (keywords, pages, rankings) con FK → importa dati da CSV → scrivi 5 query Python che rispondono a domande business: "keyword che hanno perso posizioni", "pagine con più keyword in top 10", "difficulty media per pagina", "keyword senza ranking", "confronto volume vs posizione" |
+
+**Petzold**: ultimi capitoli. Hai completato il viaggio dal codice binario ai sistemi operativi.
+
+---
+
+## Settimana 7: Web + Git + Integrazione
+
+**Risorse attive**: cs.fyi | Learn Git Branching | Pragmatic Programmer ultimi capitoli
+
+> Settimana di chiusura: capisci come funziona il web sotto, impari Git vero, e costruisci un progetto finale che usa tutto — Python, SQL, API, Flask.
+
+| Giorno | Data | Argomento | Risorse | Esercizio |
+|--------|------|-----------|---------|-----------|
+| 43 | Lun 5/5 | Come funziona il web (DNS, HTTP, client-server) | [cs.fyi](https://cs.fyi/guide/how-does-internet-work) + [Fireship: DNS in 100 Seconds](https://www.youtube.com/watch?v=UVR9lhUGAyU) | Appunti: dal browser al server e ritorno |
+| 44 | Mar 6/5 | Come funziona WordPress sotto (PHP, MySQL) | [Fireship: PHP in 100 Seconds](https://www.youtube.com/watch?v=a7_WFUlFS94) + ricerca autonoma | Appunti: cosa succede quando carichi una pagina WordPress. Nota il collegamento: WordPress usa MySQL — lo stesso SQL che hai imparato |
+| 45 | Mer 7/5 | Git vero (branch, merge, rebase) | [Learn Git Branching](https://learngitbranching.js.org) | Completa livelli "Main" |
+| 46 | Gio 8/5 | Git pratico | [Atlassian Git Tutorials](https://www.atlassian.com/git/tutorials) | Repo di test: branch, merge, conflitto, risolvi |
+| 47 | Ven 9/5 | Cos'è un MCP server sotto il cofano | [MCP Spec](https://spec.modelcontextprotocol.io) + appunti con le nuove conoscenze | Scrivi un documento: "come funziona un MCP server" con le tue parole |
+| 48-49 | Sab-Dom 10-11/5 | **PROGETTO FINALE** | Project Euler #8-10 | Da zero: CSV → SQLite (3 tabelle con JOIN) → API locale con Flask → `GET /keywords?min_volume=100&max_difficulty=30` → risposta JSON. Bonus: aggiungi `POST /keywords` per inserire nuove keyword via API |
+
+---
+
+## Dopo le 7 settimane: paper e letture avanzate
 
 Da leggere con calma, 1 paper ogni 1-2 settimane. Non serve capire ogni formula — serve capire l'IDEA.
 
@@ -173,6 +201,7 @@ Sett.3: [ ] [ ] [ ] [ ] [ ] [ ] [ ]
 Sett.4: [ ] [ ] [ ] [ ] [ ] [ ] [ ]
 Sett.5: [ ] [ ] [ ] [ ] [ ] [ ] [ ]
 Sett.6: [ ] [ ] [ ] [ ] [ ] [ ] [ ]
+Sett.7: [ ] [ ] [ ] [ ] [ ] [ ] [ ]
 ```
 
 CS50 Lezioni:
@@ -198,4 +227,4 @@ Pragmatic Programmer:
 
 ---
 
-*Creato: 23 marzo 2026*
+*Creato: 23 marzo 2026 | Aggiornato: 31 marzo 2026 — integrato SQL come secondo pilastro*
