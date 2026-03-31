@@ -78,8 +78,11 @@ Se una skill produce output consumato da un'altra skill, DEVE avere una sezione 
 6. "Stato progetti" / "cosa ho fatto" / "log" / "review settimanale" / "segretario" → **secretary** (`personal/skills/secretary/SKILL.md`) — traccia progetti, decisioni, blockers, pattern cross-progetto
 7. "whale" / "offpage" / "articolo papernest" / "outreach" → **whale-offpage-seo** (skill registrata, corrisponde a `work/off-page/skills/off-page-skill/SKILL.md`) — articoli notizia SEO con output DOCX
 8. Qualsiasi task in `study/python/` → **exercise-reviewer** (`study/python/skills/exercise-reviewer/SKILL.md`) only, MAI scrivere codice per Alessandro
-9. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
-10. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
+9. "costanti" / "analisi prezzi offerte" → **costanti-price-analyzer** (skill registrata in `~/.claude/skills/costanti-price-analyzer/`)
+10. "genera scheda offerta" / "pagina offerta" → **offer-page-generator** (skill registrata in `~/.claude/skills/offer-page-generator/`)
+11. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
+12. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
+   - `work/design-system/CLAUDE.md` — **gate obbligatorio per qualsiasi output HTML/CSS papernest**
    - `work/sentiment_insta/CLAUDE.md`
    - `work/spec_offerte_ready/CLAUDE.md`
    - `work/off-page/CLAUDE.md`
@@ -127,13 +130,14 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 | landing-risparmio | `work/landing-risparmio/` | Landing page alta conversione con 4 tool interattivi. Skills: `landing-validator`, `wp-page-builder`, `italian-proofreader`, `card-offerta` | **Sì** |
 | lead-gen | `work/lead-gen/` | B2B lead generation: Input Composer → Company Sourcer → Lead Extractor | **Sì** |
 | off-page | `work/off-page/` | Articoli notizia per outreach Whale/Papernest, output DOCX | **Sì** |
+| design-system | `work/design-system/` | Design System CAT Papernest — palette Tailwind, typography, componenti, SEO guidelines, Figma exports | **Sì** |
 | seo-audit | `work/skills/seo-audit/` | 5 sub-skill: orchestratore + page/serp/gap/data analyzer | No |
 | audit | `work/audit/` | Audit SEO pagine Papernest (audit podi + migliori gas). Skills in `migliori gas/`: wp-page-modifier, ppn-ux-reviewer, ppn-fe-validator | No |
 | tools-brainstorming | `work/tools-brainstorming/` | 15 tool SEO interattivi HTML/CSS/JS, Google Sheets integration | No |
 | high-energy-funnel | `work/high-energy-funnel/` | Plugin WP comparatore energia (PHP 8+, Vanilla JS) | No |
 | papernest-blocks | `work/papernest-blocks/` | Gutenberg animated blocks (hero-animated, how-it-works). Registrazione da tema via `papernest-blocks.php` + `require_once` in `functions.php`. Ogni block: `block.json`, `render.php`, `style.scss`, `view.js` | No |
-| outreach-engine | `work/outreach-engine/` | Graph-based lead qualification per outreach. Skills: `decision-mapper`, `entity-builder`, `message-crafter` | No |
-| outreach-publishers | `work/outreach-publishers/` | Publisher outreach pipeline. Skills: `orchestrator`, `lead-finder`, `lead-qualifier`, `dashboard-pusher`, `scenario-router` | No |
+| outreach-engine | `work/outreach-engine/` | Graph-based lead qualification per outreach (`scripts/build_topic_graph.py`) — skills planned, non ancora create | No |
+| outreach-publishers | `work/outreach-publishers/` | Publisher outreach pipeline (references + input scaffolded) — skills planned, non ancora create | No |
 | ai-seo-course | `work/ai-seo-course/` | Corso AI-SEO interattivo, 5 moduli HTML | No |
 | team-kit | `work/team-kit/` | Kit spec-driven portabile per il team SEO (skill + design system + contesto) | **Sì** |
 | 29 | `personal/29/` | Workspace contenuti SEO papernest.it, HTML/CSS per WP | **Sì** |
@@ -145,8 +149,11 @@ Navy `#1f2340`, Purple `#5a51ff`, Lime `#d9f247`, Teal `#00c5af`.
 
 ### Design System Papernest CAT
 Tutti i progetti che producono HTML/CSS per papernest.it DEVONO rispettare il Design System CAT.
-- **Spec completa**: `work/design-system/DESIGN_SYSTEM_SPEC.md` (colori, font, spacing, componenti, shadow — estratto da Figma). Copia identica anche in `work/landing-risparmio/design-system/` e `work/team-kit/design-system/`
-- **CSS Variables**: `work/design-system/design_tokens.css`
+- **Entry point**: `work/design-system/CLAUDE.md` — **leggere SEMPRE prima di scrivere HTML/CSS**. Contiene palette completa (scala Tailwind 50→950), typography, spacing, componenti, Do's & Don'ts ufficiali dal design team
+- **CSS Variables**: `work/design-system/design_tokens.css` — token pronti all'uso con scala Tailwind
+- **Reference dettagliato**: `work/design-system/DESIGN_SYSTEM_SPEC.md` (82KB raw Figma export)
+- **SEO Guidelines**: `work/design-system/SEO_GUIDELINES.md` — regole ufficiali dal design team
+- **Figma exports**: `work/design-system/FIGMA/` — 24 PNG con anatomia componenti
 - **Skill gate**: `personal/skills/ppn-design-system/SKILL.md` — da attivare come pre-step per qualsiasi task HTML/CSS
 - **Colori core**: `#5a52ff` (primary), `#212430` (navy), `#02c5ae` (teal), `#00bc7d` (success), `#ff2056` (error)
 - **Font**: Avenir (heading/body), Inter (system), Exo (display)
@@ -192,7 +199,7 @@ Il repo è collegato a un bot Telegram per interazioni remote (morning-coffee br
 
 ## Contesto aggiuntivo
 
-`contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team, stile di lavoro). Utile per calibrare risposte e suggerimenti.
+`contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team, stile di lavoro). Utile per calibrare risposte e suggerimenti. Copie esistono anche in `personal/context/` e `work/context/` — la root è la versione canonica.
 
 ## Come lavorare con Alessandro
 
