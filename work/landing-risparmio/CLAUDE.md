@@ -51,7 +51,7 @@ skills/
 | Operazione | Come |
 |------------|------|
 | Aggiornare prezzi mensili | Modifica `PUN_corrente` e `PSV_corrente` nel tab Config del Google Sheet |
-| Aggiornare card accordion | Le card sono generate dal JS via renderOfferCard(). Aggiornare dati in Offerte_DB |
+| Aggiornare card accordion | Partner: 4 card statiche in HTML (2 luce + 2 gas). Dati da CSV O&R. JS sovrascrive solo se offerte_db nel Sheet è popolato. Non-partner: 4 card statiche, JS non le tocca |
 | Aggiornare offerte quiz | Le offerte nel quiz vengono dalla prima `desktop-card` dei fornitori `rec:true` nel Sheet |
 | Aggiornare offerte partner | Modifica tab Offerte_DB nel Google Sheet (CSV import) |
 | Aggiungere partner | Nuova riga in Fornitori (partner=TRUE) + 4 righe in Offerte_DB + flip data-partner attr in HTML |
@@ -78,26 +78,28 @@ skills/
 3. Esegui `italian-proofreader` skill
 4. Copia in WP
 
-## Stato tecnico (2026-03-30 — versione v1.2)
+## Stato tecnico (2026-03-31 — versione v1.3)
 
 | Componente | Stato |
 |---|---|
 | Accordion layout | `.rv` chiuso con `</div>` prima di `.acc-offers` (siblings, non nested). `flex-wrap:nowrap` + `min-width:0`. Mobile < 580px |
 | Accordion summary | Solo nome fornitore + chevron. Rating stelle rimosso |
 | Accordion rv | `.rv-rt{display:none}` — rating e conteggio recensioni nascosti |
-| Partner logo | `<img class="alo-logo">` sostituisce `.alo` per Engie/Illumia/Iren/Magis. Non-partner mantengono `.alo` colorato |
-| Accordion card format | `.ofc` (vecchio) rimosso. Tutte le card ora `.tk-ofc`. Partner: 2 card (1 luce + 1 gas) da offerte_db via JS. Non-partner: 4 card statiche (2 luce + 2 gas, 1 fisso + 1 variabile) con nomi reali — JS non le sovrascrive |
-| Non-partner cards | 4 card statiche per fornitore (2 luce + 2 gas, 1 fisso + 1 variabile ciascuno) con nomi offerte reali. JS NON sovrascrive le card non-partner — solo `applyTipoFilter()` le filtra. Offerte: A2A (Start/Easy), Acea (Fix/Sprint Web), Edison (Web/Dynamic), Enel (Fix Web/Flex Web), Eni (Fixa Time Smart/Trend Casa), Sorgenia (Smart/Sunlight) |
-| Offerte_DB | Nuovo tab Sheet — 1 riga per offerta. 2 luce + 2 gas per partner (fisso + variabile) |
-| buildQuizOffers | Template-based da offerte_db. Top 3 partner per stima mensile. Fallback a legacy HTML parsing |
-| buildAccordion | Template-based da offerte_db via renderOfferCard(). 2 card compatte .tk-ofc per partner. Fallback a legacy HTML injection |
+| Partner (3) | Engie, Iren, Magis. Illumia rimossa (non ancora live). Logo: `<img class="alo-logo">`. 4 card statiche ciascuno (2 luce + 2 gas, 1 fisso + 1 variabile). Badge `.tk-partner-badge` SOTTO le card: "[nome] è partner di papernest" |
+| Non-partner (6) | A2A, Acea, Edison, Enel, Eni, Sorgenia. 4 card statiche ciascuno. Badge `.tk-np-badge` SOTTO le card: "[nome] non è partner di papernest" |
+| Partner card names | Engie: Ok Punto Fisso (placeholder) + Vedo Chiaro Smile. Iren: Quick Web Top + 10x3 Verde Variabile. Magis: Scudo Casa Smeraldo + Mia Fix Pro / Mia Smeraldo Gas |
+| Non-partner cards | A2A (Start/Easy), Acea (Fix/Sprint Web), Edison (Web/Dynamic), Enel (Fix Web/Flex Web), Eni (Fixa Time Smart/Trend Casa), Sorgenia (Smart/Sunlight) |
+| Offerte_DB | Tab Sheet — 1 riga per offerta. Offerte partner aggiornate da CSV O&R |
+| buildQuizOffers | Template-based da offerte_db. Top 3 partner per stima mensile. Fallback: Iren/Sorgenia/Edison (no Illumia) |
+| buildAccordion | Template-based da offerte_db via renderOfferCard(). 4 card per partner. Fallback a legacy HTML injection |
 | applyTipoFilter | JS filtering accordion cards by data-tipo attribute. Listener su ck-tipo radio change |
-| Bar chart fallback | `_fbCosts` hardcoded (non moltiplicatori `annual*X`). Partners-only + calcEstimate() |
-| Metodologia papernest | `.ckq-disc <details>` FUORI dal box quiz (tra chiusura quiz e `.tk`). 10 punti: formula, consumo, esclusioni ~56%, fonti con link (ARERA/GME/Snam), aggiornamento, disclaimer recensioni, team editoriale, modello business gratuito + commissioni partner, trasparenza ranking. No dati societari/reclami/diritti |
+| Bar chart fallback | `_fbPartnerCosts` hardcoded per Iren/Engie/Magis (no Illumia). Partners-only + calcEstimate() |
+| CTA wording | "offerta adattata al tuo profilo" (legal compliance — MAI "offerta migliore") |
+| Metodologia papernest | `.ckq-disc <details>` FUORI dal box quiz. 10 punti: formula, consumo, nota costi aggiuntivi (% esatta in arrivo da Andrea), fonti ARERA/GME/Snam, disclaimer recensioni, modello business, trasparenza ranking |
 | Pie chart | Centro canvas vuoto (nessun testo €/mese) |
 | Quiz header | `.ckq-wh h3{color:#fff}` esplicito |
 | CSS quiz offers | `display:flex` solo quando radio checked (no normalize rule separata → evita duplicazione 3x) |
-| Accordion comments | Commenti reali da Reddit/X/YouTube con link alla fonte. Badge piattaforma: `r/` (#ff4500), `𝕏` (#000), `▶` (#ff0000). Autore + link "fonte ↗" o "guarda ↗". Nessuna data. `.rv-expand` per testo lungo (Edison, Enel, Engie). Magis: commenti placeholder (nessun URL fornito) |
+| Accordion comments | Commenti reali da Reddit/X/YouTube con link alla fonte. Badge piattaforma: `r/` (#ff4500), `𝕏` (#000), `▶` (#ff0000). Magis: commenti placeholder (nessun URL fornito) |
 
 ## Sezioni in codice_testo.html (ordine)
 
@@ -105,7 +107,7 @@ skills/
 2. Grafico barre — confronto costo annuale (Canvas, animato post-quiz)
 3. Metodologia papernest (`.ckq-disc <details>` — FUORI dal box quiz, 10 punti trasparenza/legal)
 4. Callout — perché i prezzi variano
-5. Accordion fornitori (8 fornitori, layout rv 38% + acc-offers flex:1, flex-wrap:nowrap, mobile breakpoint 580px)
+5. Accordion fornitori (7 fornitori: 3 partner + 4 non-partner. Layout rv 38% + acc-offers flex:1, flex-wrap:nowrap, mobile breakpoint 580px)
 6. Callout — cambio fornitore gratis
 7. Mappa Italia SVG — prezzi per macro-area (5 aree, highlight via JS)
 8. Torta 3D — composizione bolletta (Canvas API, no librerie)

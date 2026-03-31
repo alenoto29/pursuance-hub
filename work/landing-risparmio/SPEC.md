@@ -95,15 +95,16 @@ Nuova tab strutturata con 1 riga per offerta, 8 colonne:
 | # | Fornitore | Slug URL papernest | Partner? |
 |---|-----------|-------------------|----------|
 | 1 | Enel Energia | enel-energia | NO |
-| 2 | Iren Luce Gas | iren-luce-gas | NO |
-| 3 | Acea Energia | acea-energia | NO |
-| 4 | Eni Plenitude | eni-plenitude | NO |
-| 5 | A2A Energia | a2a-energia | NO |
-| 6 | Edison Energia | edison-energia | YES |
-| 7 | Sorgenia | sorgenia | YES |
-| 8 | Illumia | illumia | YES |
+| 2 | Acea Energia | acea-energia | NO |
+| 3 | Eni Plenitude | eni-plenitude | NO |
+| 4 | A2A Energia | a2a-energia | NO |
+| 5 | Edison | edison-energia | NO |
+| 6 | Sorgenia | sorgenia | NO |
+| 7 | Engie | engie | YES |
+| 8 | Iren | iren | YES |
+| 9 | Magis | magis | YES |
 
-La colonna `rec` nel Sheet è ora aliasata come `partner`. La lista definitiva dei partner verrà confermata da Legal.
+Illumia rimossa (non ancora live, confermato da Andrea 2026-03-31). La lista partner è confermata da Legal (Alice Lesage).
 
 URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
 
@@ -116,13 +117,13 @@ URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia
 2. **Tipo casa** — Monolocale / Appartamento / Casa / Villa
 3. **Persone** — 1 / 2-3 / 4+ / 5+
 4. **Uso energia** — checkbox: Cottura, Acqua calda, Riscaldamento, Condizionatore, Asciugatrice, Piano induzione
-5. **Spesa + Regione + Fornitore** — Spesa mensile (input number), Regione (select 20 regioni), Fornitore attuale (select 8 fornitori + "Altro / Non lo so")
+5. **Spesa + Regione + Fornitore** — Spesa mensile (input number), Regione (select 20 regioni), Fornitore attuale (select 9 fornitori + "Altro / Non lo so")
 
 **Risultati con delay 1 secondo**: dopo il click su "Vedi i risultati", appare uno spinner di caricamento. Dopo 1s i risultati si rivelano con fade-in (CSS transition `opacity` + `transform`).
 
 **Profilo energetico**: consumo stimato kWh/Smc + spesa annua + confronto media italiana.
 
-**Offerte consigliate**: top 3 fornitori partner per set (luce/gas/entrambi), rankati per stima mensile più bassa via `calcEstimate()`. Toggleati via CSS radio gate in base alla scelta step 1. Ogni card mostra: logo + nome offerta + prezzo unitario (€/kWh o €/Smc, bold) + prezzo fisso mensile (CCV €/mese, bold) + stima mensile + CTA "Scopri →". Dati da tab Offerte_DB. I fornitori partner attuali: Edison, Sorgenia, Illumia.
+**Offerte consigliate**: top 3 fornitori partner per set (luce/gas/entrambi), rankati per stima mensile più bassa via `calcEstimate()`. Toggleati via CSS radio gate in base alla scelta step 1. Ogni card mostra: logo + nome offerta + prezzo unitario (€/kWh o €/Smc, bold) + prezzo fisso mensile (CCV €/mese, bold) + stima mensile + CTA "Scopri →". Dati da tab Offerte_DB. I fornitori partner attuali: Engie, Iren, Magis.
 
 ### Sezione 2 (integrata nel quiz): Grafico barre — Confronto costo annuale
 
@@ -177,7 +178,7 @@ Box informativo con border-left purple. Spiega che la differenza tra fornitori p
 
 **Fallback**: se `_landingData` non è caricato, le card hardcoded rimangono visibili.
 
-**Fornitori partner** (Sheet tab Fornitori, colonna `partner`): Edison, Sorgenia, Illumia.
+**Fornitori partner** (Sheet tab Fornitori, colonna `partner`): Engie, Iren, Magis.
 
 ### Sezione 4: Accordion fornitori (partner, attualmente 3 — previsti 5-6)
 
