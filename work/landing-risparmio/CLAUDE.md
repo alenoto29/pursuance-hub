@@ -86,14 +86,14 @@ skills/
 | Accordion summary | Solo nome fornitore + chevron. Rating stelle rimosso |
 | Accordion rv | `.rv-rt{display:none}` — rating e conteggio recensioni nascosti |
 | Partner logo | `<img class="alo-logo">` sostituisce `.alo` per Engie/Illumia/Iren/Magis. Non-partner mantengono `.alo` colorato |
-| Accordion card format | `.ofc` (vecchio) rimosso. Tutte le card ora `.tk-ofc` (di norma 2 per fornitore: luce + gas). Sorgenia ha 3 card: Next Energy Sunlight (luce), Next Energy Gas (gas), Next Energy Smart (luce fisso). Eni Plenitude: Fixa Time (luce+gas dual, `data-tipo="luce"`), Fixa Time Gas Smart (gas) |
-| CCV non-partner | `renderNonPartnerCard()` struttura identica a `renderOfferCard()`: tipo badge `#1f2340` + nome offerta (`sf.offerta_luce`/`sf.offerta_gas` da Sheet, fallback `nome + Luce/Gas`) + stima note "Stima basata sul tuo consumo" |
+| Accordion card format | `.ofc` (vecchio) rimosso. Tutte le card ora `.tk-ofc`. Partner: 2 card (1 luce + 1 gas) da offerte_db via JS. Non-partner: 4 card statiche (2 luce + 2 gas, 1 fisso + 1 variabile) con nomi reali — JS non le sovrascrive |
+| Non-partner cards | 4 card statiche per fornitore (2 luce + 2 gas, 1 fisso + 1 variabile ciascuno) con nomi offerte reali. JS NON sovrascrive le card non-partner — solo `applyTipoFilter()` le filtra. Offerte: A2A (Start/Easy), Acea (Fix/Sprint Web), Edison (Web/Dynamic), Enel (Fix Web/Flex Web), Eni (Fixa Time Smart/Trend Casa), Sorgenia (Smart/Sunlight) |
 | Offerte_DB | Nuovo tab Sheet — 1 riga per offerta. 2 luce + 2 gas per partner (fisso + variabile) |
 | buildQuizOffers | Template-based da offerte_db. Top 3 partner per stima mensile. Fallback a legacy HTML parsing |
 | buildAccordion | Template-based da offerte_db via renderOfferCard(). 2 card compatte .tk-ofc per partner. Fallback a legacy HTML injection |
 | applyTipoFilter | JS filtering accordion cards by data-tipo attribute. Listener su ck-tipo radio change |
 | Bar chart fallback | `_fbCosts` hardcoded (non moltiplicatori `annual*X`). Partners-only + calcEstimate() |
-| Legal disclaimer | `.ckq-disc <details>` sotto quiz. Formula, fonti, esclusioni (~56% bolletta) |
+| Metodologia papernest | `.ckq-disc <details>` FUORI dal box quiz (tra chiusura quiz e `.tk`). 10 punti: formula, consumo, esclusioni ~56%, fonti con link (ARERA/GME/Snam), aggiornamento, disclaimer recensioni, team editoriale, modello business gratuito + commissioni partner, trasparenza ranking. No dati societari/reclami/diritti |
 | Pie chart | Centro canvas vuoto (nessun testo €/mese) |
 | Quiz header | `.ckq-wh h3{color:#fff}` esplicito |
 | CSS quiz offers | `display:flex` solo quando radio checked (no normalize rule separata → evita duplicazione 3x) |
@@ -103,7 +103,7 @@ skills/
 
 1. Quiz "Check-up energia" (5 step, CSS radio gate)
 2. Grafico barre — confronto costo annuale (Canvas, animato post-quiz)
-3. Legal disclaimer (`.ckq-disc <details>` — formula, fonti, esclusioni)
+3. Metodologia papernest (`.ckq-disc <details>` — FUORI dal box quiz, 10 punti trasparenza/legal)
 4. Callout — perché i prezzi variano
 5. Accordion fornitori (8 fornitori, layout rv 38% + acc-offers flex:1, flex-wrap:nowrap, mobile breakpoint 580px)
 6. Callout — cambio fornitore gratis

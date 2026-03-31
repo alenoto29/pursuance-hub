@@ -1,0 +1,223 @@
+<!-- GSAP (caricare UNA SOLA VOLTA per pagina) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+/* === HERO === */
+.ppn-hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0D0D1A;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+.ppn-hero__bg{position:absolute;inset:0;background:linear-gradient(135deg,#0D0D1A 0%,rgba(26,26,255,.13) 50%,rgba(255,107,53,.07) 100%)}
+.ppn-hero__bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(26,26,255,.25) 0%,transparent 60%);animation:ppnGlow 6s ease-in-out infinite alternate}
+@keyframes ppnGlow{from{opacity:.6;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
+.ppn-hero__grid{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px}
+.ppn-hero__content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:900px}
+.ppn-hero__eyebrow{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#FF6B35;margin-bottom:24px;opacity:0}
+.ppn-hero__title{font-size:clamp(48px,9vw,110px);font-weight:900;line-height:.95;color:#fff;letter-spacing:-3px;margin-bottom:32px;overflow:hidden}
+.ppn-hero__word{display:inline-block;overflow:hidden}
+.ppn-hero__word--accent{color:#FF6B35}
+.ppn-hero__spacer{display:inline-block;width:.3em}
+.ppn-hero__char{display:inline-block;transform:translateY(110%)}
+.ppn-hero__sub{font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,.6);max-width:520px;margin:0 auto 48px;line-height:1.6;opacity:0}
+.ppn-hero__ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0}
+.ppn-hero__btn{padding:16px 36px;border-radius:100px;font-size:16px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;display:inline-block}
+.ppn-hero__btn--solid{background:#1A1AFF;color:#fff}
+.ppn-hero__btn--solid:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(26,26,255,.4)}
+.ppn-hero__btn--outline{border:1.5px solid rgba(255,255,255,.3);color:#fff;background:transparent}
+.ppn-hero__btn--outline:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.05)}
+.ppn-hero__scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0}
+.ppn-hero__scroll span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.ppn-hero__scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);animation:ppnScroll 2s ease-in-out infinite}
+@keyframes ppnScroll{0%{transform:scaleY(0);transform-origin:top;opacity:1}50%{transform:scaleY(1);transform-origin:top;opacity:1}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+
+/* === HOW IT WORKS === */
+.ppn-how{padding:120px 48px;background:#F5F5F7;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+.ppn-how__inner{max-width:1200px;margin:0 auto}
+.ppn-how__label{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1A1AFF;margin-bottom:16px}
+.ppn-how__title{font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-2px;line-height:1.05;max-width:600px;margin-bottom:80px;color:#0D0D1A}
+.ppn-how__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.ppn-how__card{background:#fff;border-radius:20px;padding:40px 32px;border:1px solid rgba(0,0,0,.06);position:relative;overflow:hidden;opacity:0;transform:translateY(60px);transition:box-shadow .3s}
+.ppn-how__card:hover{box-shadow:0 20px 60px rgba(26,26,255,.08)}
+.ppn-how__card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1A1AFF,#FF6B35);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.ppn-how__card:hover::before{transform:scaleX(1)}
+.ppn-how__card-num{font-size:72px;font-weight:900;color:rgba(26,26,255,.07);line-height:1;margin-bottom:16px}
+.ppn-how__card-icon{width:48px;height:48px;background:linear-gradient(135deg,#1A1AFF,#6B6BFF);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:22px}
+.ppn-how__card h3{font-size:20px;font-weight:700;margin-bottom:12px;color:#0D0D1A}
+.ppn-how__card p{font-size:15px;color:#6B7280;line-height:1.7}
+
+/* === STATS === */
+.ppn-stats{padding:120px 48px;background:#1A1AFF;text-align:center;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+.ppn-stats__inner{max-width:900px;margin:0 auto}
+.ppn-stats__label{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:16px}
+.ppn-stats__title{font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-2px;line-height:1.05;color:#fff;margin-bottom:80px}
+.ppn-stats__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:48px}
+.ppn-stats__item{opacity:0;transform:translateY(40px)}
+.ppn-stats__num{font-size:clamp(48px,7vw,88px);font-weight:900;line-height:1;letter-spacing:-3px;color:#fff;margin-bottom:8px}
+.ppn-stats__num .s{color:#FF6B35}
+.ppn-stats__desc{font-size:15px;color:rgba(255,255,255,.6);font-weight:500}
+
+/* === TESTIMONIAL === */
+.ppn-quote{padding:120px 48px;background:#0D0D1A;display:flex;align-items:center;justify-content:center;min-height:60vh;position:relative;overflow:hidden;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+.ppn-quote__bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 70%,rgba(255,107,53,.15) 0%,transparent 60%)}
+.ppn-quote__content{position:relative;z-index:1;max-width:800px;text-align:center;opacity:0}
+.ppn-quote__mark{font-size:80px;line-height:.5;color:#FF6B35;font-family:Georgia,serif;margin-bottom:32px;display:block}
+.ppn-quote blockquote{font-size:clamp(22px,3vw,36px);font-weight:700;color:#fff;line-height:1.4;letter-spacing:-.5px;margin-bottom:40px;border:none;padding:0}
+.ppn-quote__author{display:flex;align-items:center;justify-content:center;gap:14px}
+.ppn-quote__avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#1A1AFF,#FF6B35);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px}
+.ppn-quote__name{font-weight:700;color:#fff;font-size:15px;text-align:left}
+.ppn-quote__role{font-size:13px;color:rgba(255,255,255,.5);text-align:left}
+
+/* === CTA FINALE === */
+.ppn-cta{padding:120px 48px;background:#F5F5F7;text-align:center;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+.ppn-cta__inner{max-width:700px;margin:0 auto}
+.ppn-cta__label{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1A1AFF;margin-bottom:16px}
+.ppn-cta__title{font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-2px;line-height:1.05;color:#0D0D1A;margin-bottom:16px}
+.ppn-cta__desc{font-size:18px;color:#6B7280;margin-bottom:48px}
+.ppn-cta__btn{display:inline-block;background:#1A1AFF;color:#fff;padding:18px 44px;border-radius:100px;font-size:17px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.ppn-cta__btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(26,26,255,.4)}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  .ppn-hero{min-height:500px}
+  .ppn-hero__content{padding:0 16px}
+  .ppn-how,.ppn-stats,.ppn-quote,.ppn-cta{padding:80px 24px}
+  .ppn-how__title{margin-bottom:48px}
+  .ppn-stats__title{margin-bottom:48px}
+}
+</style>
+
+<!-- ██ HERO ██ -->
+<section class="ppn-hero" id="ppn-hero">
+  <div class="ppn-hero__bg"></div>
+  <div class="ppn-hero__grid"></div>
+  <div class="ppn-hero__content">
+    <p class="ppn-hero__eyebrow">Energia &middot; Assicurazione &middot; Telefonia</p>
+    <h1 class="ppn-hero__title">
+      <span class="ppn-hero__line"><span class="ppn-hero__word"><span class="ppn-hero__char">C</span><span class="ppn-hero__char">a</span><span class="ppn-hero__char">m</span><span class="ppn-hero__char">b</span><span class="ppn-hero__char">i</span><span class="ppn-hero__char">a</span></span><span class="ppn-hero__spacer"></span><span class="ppn-hero__word"><span class="ppn-hero__char">t</span><span class="ppn-hero__char">u</span><span class="ppn-hero__char">t</span><span class="ppn-hero__char">t</span><span class="ppn-hero__char">o</span><span class="ppn-hero__char">,</span></span></span>
+      <br>
+      <span class="ppn-hero__line"><span class="ppn-hero__word ppn-hero__word--accent"><span class="ppn-hero__char">i</span><span class="ppn-hero__char">n</span></span><span class="ppn-hero__spacer"></span><span class="ppn-hero__word"><span class="ppn-hero__char">u</span><span class="ppn-hero__char">n</span></span><span class="ppn-hero__spacer"></span><span class="ppn-hero__word"><span class="ppn-hero__char">c</span><span class="ppn-hero__char">l</span><span class="ppn-hero__char">i</span><span class="ppn-hero__char">c</span><span class="ppn-hero__char">.</span></span></span>
+    </h1>
+    <p class="ppn-hero__sub">Papernest gestisce tutti i tuoi contratti &mdash; energia, assicurazione, telefono &mdash; in pochi minuti. Senza stress.</p>
+    <div class="ppn-hero__ctas">
+      <a href="#" class="ppn-hero__btn ppn-hero__btn--solid">Trasloca facilmente</a>
+      <a href="#ppn-how" class="ppn-hero__btn ppn-hero__btn--outline">Scopri come funziona</a>
+    </div>
+  </div>
+  <div class="ppn-hero__scroll"><span>Scroll</span><div class="ppn-hero__scroll-line"></div></div>
+</section>
+
+<!-- ██ COME FUNZIONA ██ -->
+<section class="ppn-how" id="ppn-how">
+  <div class="ppn-how__inner">
+    <p class="ppn-how__label">Procedura</p>
+    <h2 class="ppn-how__title">Semplice. Veloce.<br>Davvero.</h2>
+    <div class="ppn-how__grid">
+      <div class="ppn-how__card">
+        <div class="ppn-how__card-num">01</div>
+        <div class="ppn-how__card-icon">📋</div>
+        <h3>Il tuo indirizzo</h3>
+        <p>Inserisci il nuovo indirizzo e recuperiamo automaticamente tutto il necessario.</p>
+      </div>
+      <div class="ppn-how__card">
+        <div class="ppn-how__card-num">02</div>
+        <div class="ppn-how__card-icon">⚡</div>
+        <h3>Scegli le offerte</h3>
+        <p>Energia, assicurazione, internet — confronta le migliori offerte del mercato in un unico posto.</p>
+      </div>
+      <div class="ppn-how__card">
+        <div class="ppn-how__card-num">03</div>
+        <div class="ppn-how__card-icon">✅</div>
+        <h3>Ci pensiamo noi</h3>
+        <p>Disdetta, sottoscrizione, trasferimento linea — gestiamo tutto al posto tuo. Ricevi solo la conferma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ██ NUMERI ██ -->
+<section class="ppn-stats" id="ppn-stats">
+  <div class="ppn-stats__inner">
+    <p class="ppn-stats__label">In cifre</p>
+    <h2 class="ppn-stats__title">Milioni di vite<br>semplificate.</h2>
+    <div class="ppn-stats__grid">
+      <div class="ppn-stats__item">
+        <div class="ppn-stats__num"><span class="count" data-target="3">0</span><span class="s">M+</span></div>
+        <div class="ppn-stats__desc">Clienti in 6 paesi</div>
+      </div>
+      <div class="ppn-stats__item">
+        <div class="ppn-stats__num"><span class="count" data-target="15">0</span><span class="s">min</span></div>
+        <div class="ppn-stats__desc">Per cambiare tutto</div>
+      </div>
+      <div class="ppn-stats__item">
+        <div class="ppn-stats__num"><span class="count" data-target="98">0</span><span class="s">%</span></div>
+        <div class="ppn-stats__desc">Clienti soddisfatti</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ██ TESTIMONIANZA ██ -->
+<section class="ppn-quote" id="ppn-quote">
+  <div class="ppn-quote__bg"></div>
+  <div class="ppn-quote__content">
+    <span class="ppn-quote__mark">&ldquo;</span>
+    <blockquote>In 20 minuti il mio trasloco era risolto. Energia, internet, assicurazione — tutto. Non avrei mai creduto fosse possibile.</blockquote>
+    <div class="ppn-quote__author">
+      <div class="ppn-quote__avatar">M</div>
+      <div>
+        <div class="ppn-quote__name">Maria L.</div>
+        <div class="ppn-quote__role">Trasloco Milano &rarr; Roma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ██ CTA FINALE ██ -->
+<section class="ppn-cta" id="ppn-cta">
+  <div class="ppn-cta__inner">
+    <p class="ppn-cta__label">Pronto?</p>
+    <h2 class="ppn-cta__title">Il tuo trasloco<br>inizia qui.</h2>
+    <p class="ppn-cta__desc">Gratuito, senza impegno, in pochi minuti.</p>
+    <a href="#" class="ppn-cta__btn">Inizio subito &rarr;</a>
+  </div>
+</section>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* Hero: stagger caratteri */
+(function(){
+  if(!document.querySelector('.ppn-hero'))return;
+  var tl=gsap.timeline({defaults:{ease:'power4.out'}});
+  tl.to('.ppn-hero__eyebrow',{opacity:1,duration:.8})
+    .to('.ppn-hero__char',{y:0,duration:.7,stagger:.035,ease:'power3.out'},'-=.4')
+    .to('.ppn-hero__sub',{opacity:1,duration:.7},'-=.3')
+    .to('.ppn-hero__ctas',{opacity:1,duration:.6},'-=.3')
+    .to('.ppn-hero__scroll',{opacity:1,duration:.6},'-=.2');
+})();
+
+/* Cards: stagger on scroll */
+gsap.to('.ppn-how__card',{
+  opacity:1,y:0,duration:.7,stagger:.15,ease:'power3.out',
+  scrollTrigger:{trigger:'.ppn-how__grid',start:'top 75%'}
+});
+
+/* Stats: counter + fade */
+gsap.to('.ppn-stats__item',{
+  opacity:1,y:0,duration:.7,stagger:.18,ease:'power3.out',
+  scrollTrigger:{trigger:'.ppn-stats__grid',start:'top 75%',
+    onEnter:function(){
+      document.querySelectorAll('.count').forEach(function(el){
+        var t=+el.dataset.target;
+        gsap.to({v:0},{v:t,duration:1.8,ease:'power2.out',
+          onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)}
+        });
+      });
+    }
+  }
+});
+
+/* Testimonial: fade */
+gsap.to('.ppn-quote__content',{
+  opacity:1,duration:1,ease:'power3.out',
+  scrollTrigger:{trigger:'.ppn-quote',start:'top 65%'}
+});
+</script>

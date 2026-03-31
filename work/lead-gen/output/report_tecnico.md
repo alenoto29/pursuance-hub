@@ -176,6 +176,47 @@ La Fase B e' leggera — il database e' gia' pronto dalla Fase A. Target: **2 or
 | `data/publishers_schema.json` | Schema CSV per output Orch 2 (publisher) | Da creare — schema formale per passaggio dati |
 | `data/excel_output_schema.json` | Schema colonne Excel finale | Da creare — per coerenza output |
 
+## Guida operativa
+
+La guida completa step-by-step per setup e run e' in `SETUP_GUIDE.md`. Copre:
+- Setup una tantum (MCP servers, Python deps, verifica crediti API)
+- Come compilare i 3 file input (con template completi ed esempi)
+- Come configurare matrice affinita' e scoring (opzionale, Fase 1 lo fa auto)
+- Come lanciare le 3 fasi con comandi esatti e cosa aspettarsi
+- Costi per run (~$1.50 Apify per 30 aziende, resto free)
+- Post-run: aggiornare budget, feedback scoring, gotchas
+
+---
+
+## Dashboard operativa
+
+**Stack deciso**: Google Sheets (backend) + Google Apps Script Web App (frontend)
+
+Dettagli architetturali in `dashboard/REPORT.md`. Preview statica in `dashboard/preview.html`.
+
+| Pagina | Contenuto | Interazione |
+|--------|-----------|-------------|
+| **Welcome** | 4 KPI live + funnel conversione + card navigazione | Sola lettura |
+| **Lead Attivi** | Filtri (prodotto, score, settore, regione) + tabella CRM-ready + messaggio sales espandibile (5 blocchi) | Sola lettura |
+| **Storico** | Filtri (data, status, azienda) + tabella con dropdown status editabili | Sales aggiorna status |
+
+Condizioni non negoziabili: auth Google Workspace, sanitizzazione XSS, feedback salvataggio, integrazione pipeline→Sheet.
+
+---
+
+## Preparazione meeting CMO (31 marzo)
+
+7 domande strategiche preparate per allineare: chi scrive il report, target numerico, mercati (IT/stranieri), KPI dashboard, budget tool, timeline, scenario preferito.
+
+Forecast 4 tier (€0-100/mese) calcolati senza AI per produzione report:
+
+| | €0-10 | €25 | €50 | €100 |
+|---|---|---|---|---|
+| Publisher trovabili/mese | 10-15 | 20-35 | 40-60 | 80-120 |
+| Pubblicazioni stimate/mese | 2-4 | 5-9 | 9-16 | 15-25 |
+
+35 domande strutturate per la collega off-page in `dashboard/DOMANDE_COLLEGA_OFFPAGE.md` (7 sezioni: publisher attuali, workflow, metriche, tool, contenuti, pain point, dashboard design).
+
 ---
 
 ## Le protezioni
@@ -261,7 +302,7 @@ La Fase B e' leggera — il database e' gia' pronto dalla Fase A. Target: **2 or
 | Qualificazione | Rule-based JSON + Claude solo per fallback | Incluso |
 | Output | Python openpyxl → Excel + Google Sheets (gspread) | Free |
 | Database persistente | Google Sheets | Free |
-| Dashboard | Google Sheets + Apps Script (roadmap) | Free |
+| Dashboard | Google Sheets + Apps Script (architettura decisa, preview pronta) | Free |
 | Orchestrazione | Claude Code skill workflow | Incluso |
 
 ---
@@ -270,12 +311,14 @@ La Fase B e' leggera — il database e' gia' pronto dalla Fase A. Target: **2 or
 
 - **Skill non ancora scritte**: le 4 SKILL.md in `skills/` sono da popolare dopo il brief CMO di lunedi' 31 marzo
 - **Schema intermedi da formalizzare**: `publishers_schema.json` e `excel_output_schema.json` da creare
-- **GDPR basis da estendere**: `references/gdpr_basis.md` e' scritto per B2B sales, va aggiunta sezione per publisher outreach (partnership editoriale)
-- **Scoring ~75% deterministico** (non 90% come dichiarato prima): dipende dalla copertura della matrice di affinita'. Per prodotti nuovi, il fallback AI puo' essere maggiore
-- **Dashboard**: solo preview statica. Implementazione live (Apps Script + Google Sheets) dopo il primo run con dati reali
-- **Free tier**: una run realistica e' 30-80 entita'. Per volumi piu' alti serve upgrade API
+- **GDPR basis da estendere**: `references/gdpr_basis.md` e' scritto per B2B sales, va aggiunta sezione per publisher outreach (partnership editoriale — balancing test diverso)
+- **Scoring ~75% deterministico** (non 90%): dipende dalla copertura della matrice di affinita'. Per prodotti nuovi, il fallback AI puo' essere maggiore
+- **Dashboard**: architettura decisa, preview statica pronta. Implementazione live (Apps Script + Google Sheets) dopo il primo run con dati reali
+- **Free tier**: una run realistica e' 30-80 entita'. Per volumi piu' alti serve upgrade API (vedi forecast 4 tier nel report executive)
 - **Email non verificate**: il sistema genera pattern probabili, non verifica. Hunter.io ha solo 25 verifiche/mese
+- **Dipende dal meeting CMO (31 marzo)**: budget, KPI, mercati target, chi scrive i report — tutto da confermare. Il sistema e' pronto architetturalmente ma i parametri operativi dipendono dalle risposte
+- **Interview collega non ancora fatta**: le 35 domande sono pronte (`DOMANDE_COLLEGA_OFFPAGE.md`), le risposte definiranno i requisiti reali del workflow e della dashboard
 
 ---
 
-*Documento aggiornato il 2026-03-27 — Lead Generation Engine v1.1*
+*Documento aggiornato il 2026-03-30 — Lead Generation Engine v1.2*

@@ -1,19 +1,6 @@
 # Lead Generation Engine
 ### Sistema automatizzato di lead generation per Papernest
 
----
-
-<br>
-
-> **Progettato e architettato da Alessandro Noto**
-> Digital Marketing & SEO — Papernest, Barcellona
->
-> *Sistema product-agnostic: funziona con qualsiasi prodotto, servizio o contenuto — cambia l'input, non l'infrastruttura.*
-
-<br>
-
----
-
 ## Il problema
 
 Papernest ha bisogno di contatti qualificati per diverse iniziative: vendita B2B, distribuzione contenuti, partnership editoriali. Oggi il processo e' **interamente manuale**: cercare aziende o publisher, trovare contatti, valutare se sono in target, scrivere messaggi uno per uno. Tempo stimato per 50 contatti: **~40 ore di lavoro manuale**.
@@ -163,9 +150,14 @@ Il sistema è progettato con la compliance integrata, non aggiunta dopo.
 | Chi | Effort | Ruolo |
 |-----|--------|-------|
 | **Alessandro** | 20% | Architettura, sistema, configurazione, esecuzione pipeline |
-| **Collega off-page** | 50% | Ricerca publisher, compilazione database, outreach, relazioni |
+| **Collega off-page** | 50% | Ricerca publisher (Ahrefs), compilazione database, outreach, relazioni |
 
-La collega alimenta il database con ricerca manuale (Ahrefs, Google) su un Google Sheet strutturato. Alessandro gestisce il motore che arricchisce, qualifica e prepara i contatti per la distribuzione.
+**Flusso operativo:**
+1. Collega cerca publisher su Ahrefs e compila il Google Sheet template
+2. Alessandro importa i dati come seed list nel sistema
+3. Il sistema arricchisce, qualifica e produce il database completo
+4. Collega usa il database per l'outreach quotidiano
+5. Quando esce notizia → Fase B → lista distribuzione → collega invia
 
 ---
 
@@ -175,10 +167,23 @@ La collega alimenta il database con ricerca manuale (Ahrefs, Google) su un Googl
 |---------|--------|
 | Entita' processabili per run | 30-80 (free tier) |
 | Canali di ricerca | 5+ (web, Ahrefs, LinkedIn, Google News, directory) |
-| Costo infrastruttura | **€0** (tutto free tier) |
-| Tempo setup per nuovo target | ~15 min (compilare 3 file input) |
+| Costo infrastruttura | **€0-100/mese** (4 tier, vedi forecast sotto) |
+| Tempo setup per nuovo target | ~15 min (compilare 3 file input — guida in `SETUP_GUIDE.md`) |
 | Tempo attivazione (Fase B) | **~2 ore** da notizia a distribuzione |
 | Supervisione umana | 3 checkpoint obbligatori |
+
+## Forecast per tier di investimento
+
+| | €0-10/mese | €25/mese | €50/mese | €100/mese |
+|---|---|---|---|---|
+| **Tool** | Ahrefs (gia' attivo) + free tier | + Hunter.io starter (200 verifiche) | + Apify pay-as-you-go | + Lemlist/Instantly (outreach) |
+| **Publisher trovabili/mese** | 10-15 | 20-35 | 40-60 | 80-120 |
+| **Publisher raggiunti/report** | 8-12 | 15-25 | 30-45 | 50-80 |
+| **Pubblicazioni stimate/mese** | 2-4 | 5-9 | 9-16 | 15-25 |
+| **Follow-up** | Gmail manuale | Gmail manuale | Gmail + template | Sequenze automatiche |
+| **Collo di bottiglia** | Distribuzione manuale | Verifiche email limitate | Outreach manuale | Setup iniziale (~2 sett.) |
+
+> Stime conservative (answer rate 15-25%, publication rate 30-40%). Report NON prodotti con AI — scritti dalla collega o dal team HP. L'AI interviene solo su distribuzione, matching e outreach.
 
 ---
 
@@ -194,7 +199,28 @@ La collega alimenta il database con ricerca manuale (Ahrefs, Google) su un Googl
 
 5. **GDPR-by-design** — La compliance e' integrata, non aggiunta dopo. Regole codificate: blacklist domini personali, opt-out obbligatorio, retention automatica, logging di ogni trattamento. Adattata sia per outreach commerciale che per partnership editoriale.
 
-6. **Scalabile e a costo zero** — Costruito su tool gratuiti. Quando i volumi crescono, si scala upgrading i singoli servizi senza cambiare l'architettura.
+6. **Scalabile con 4 tier** — 4 livelli di investimento (€0-100/mese), ognuno con capacita' e automazione crescenti. Si parte a costo zero e si scala solo quando i volumi lo giustificano.
+
+## Dashboard operativa
+
+Stack deciso: **Google Sheets** (backend) + **Google Apps Script Web App** (frontend).
+
+3 pagine:
+- **Welcome** — 4 KPI live (Lead Attivi, Qualificati, Tasso Conversione, Da Contattare) + funnel di conversione
+- **Lead Attivi** — Filtri per prodotto, score, settore, regione. Colonne CRM-ready con messaggio sales espandibile
+- **Storico** — Filtri per data, status. Dropdown editabili dal sales (Non contattato → In attesa → Convertito)
+
+Preview statica approvata (`dashboard/preview.html`). Implementazione live post-primo run con dati reali.
+
+## Preparazione operativa
+
+| Documento | Cosa contiene | Stato |
+|-----------|---------------|-------|
+| `SETUP_GUIDE.md` | Guida passo-passo: setup MCP, compilare input, lanciare run, calibrare scoring | ✅ Pronto |
+| `DOMANDE_COLLEGA_OFFPAGE.md` | 35 domande strutturate per mappare workflow collega (7 sezioni: publisher, workflow, metriche, tool, contenuti, pain point, dashboard) | ✅ Pronto |
+| Domande CMO | 7 domande strategiche per il meeting (chi scrive, target numerico, mercati, KPI, budget, timeline, scenario) | ✅ Pronto |
+| `dashboard/preview.html` | Preview 3 pagine stile Papernest con dati fittizi | ✅ Pronto |
+| Forecast 4 tier | Tabella €0-100/mese con stime conservative (senza AI per produzione report) | ✅ Pronto |
 
 ---
 
@@ -206,24 +232,18 @@ La collega alimenta il database con ricerca manuale (Ahrefs, Google) su un Googl
 | Architettura 2 fasi | Separazione build database / attivazione rapida | ✅ Completato |
 | Scoring configurabile | Modelli adattivi per publisher e B2B | ✅ Completato |
 | Dashboard preview | Preview statica 3 pagine, stile Papernest | ✅ Completato |
-| Brief CMO | Definizione dettagli operativi, KPI, mercati target | ⏳ Lunedi' 31 marzo |
+| Setup Guide | Guida operativa completa per setup e run | ✅ Completato |
+| Domande collega off-page | 35 domande strutturate per mappare workflow attuale | ✅ Completato |
+| Domande + forecast CMO | 7 domande strategiche + forecast 4 tier (€0-100/mese) | ✅ Completato |
+| Dashboard architecture | Stack deciso: Google Sheets + Apps Script, 3 pagine, auth Workspace | ✅ Completato |
+| Brief CMO | Meeting con CMO per allineare KPI, target, budget, mercati | ⏳ Lunedi' 31 marzo |
 | Setup orchestrazione | Skill workflow, MCP servers, pipeline | 🔄 In corso |
+| Interview collega | Raccolta risposte alle 35 domande → requisiti sistema | ⏳ Post-brief |
 | Google Sheet collega | Template strutturato per ricerca publisher | ⏳ Post-brief |
 | Prima run pilota | Test end-to-end: report off-page → publisher | ⏳ Settimana 7-11 aprile |
 | Dashboard live | Google Sheets + Apps Script, dati reali | 📋 Post-primo run |
 | Multi-mercato | Publisher stranieri (da confermare al brief) | 📋 Roadmap |
 
----
 
-<br>
-costruito da Alessandro
 
-Architettura del sistema, design del data model, framework di scoring adattivo, compliance GDPR, orchestrazione AI. Costruito con Claude Code come infrastruttura di esecuzione, il design — le decisioni su *cosa* costruire, *come* strutturarlo, e *perche'* ogni pezzo esiste
-
-> *"L'AI esegue. L'architettura e' umana."*
-
-<br>
-
----
-
-*Documento aggiornato il 2026-03-27 — Lead Generation Engine v1.1*
+*Documento aggiornato il 2026-03-30 — Lead Generation Engine v1.2*

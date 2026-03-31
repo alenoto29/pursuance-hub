@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papernest – Preview Blocchi Gutenberg (IT)</title>
+
+  <!-- GSAP + ScrollTrigger — stesse versioni registrate in papernest-blocks.php -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* =============================================================
+       Compiled CSS — output identico a style.scss dei 2 blocchi.
+       I token SCSS sono risolti in valori reali.
+       ============================================================= */
+
+    /* --- Reset & base (simula tema WP) --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      background: #fff;
+      color: #0D0D1A;
+      overflow-x: hidden;
+    }
+
+    /* --- Navbar (contesto pagina, non è un blocco) --- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1A1AFF;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: #FF6B35; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #0D0D1A;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #1A1AFF; }
+    .nav-cta {
+      background: #1A1AFF;
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: #0F0FAA; transform: translateY(-1px); }
+
+    /* =============================================================
+       BLOCCO 1: papernest/hero-animated
+       Source: blocks/hero-animated/style.scss (compiled)
+       ============================================================= */
+    .ppn-hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0D0D1A;
+    }
+
+    .ppn-hero__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0D0D1A 0%, rgba(26,26,255,0.13) 50%, rgba(255,107,53,0.07) 100%);
+      z-index: 0;
+    }
+    .ppn-hero__bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(26,26,255,0.25) 0%, transparent 60%);
+      animation: ppnHeroGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes ppnHeroGlow {
+      from { opacity: 0.6; transform: scale(1); }
+      to   { opacity: 1;   transform: scale(1.08); }
+    }
+
+    .ppn-hero__grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .ppn-hero__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 900px;
+    }
+
+    .ppn-hero__eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #FF6B35;
+      margin-bottom: 24px;
+      opacity: 0;
+    }
+
+    .ppn-hero__title {
+      font-size: clamp(56px, 9vw, 120px);
+      font-weight: 900;
+      line-height: 0.95;
+      color: #FFFFFF;
+      letter-spacing: -3px;
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+
+    .ppn-hero__word {
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    .ppn-hero__word--accent {
+      color: #FF6B35;
+    }
+
+    .ppn-hero__spacer {
+      display: inline-block;
+      width: 0.3em;
+    }
+
+    .ppn-hero__char {
+      display: inline-block;
+      transform: translateY(110%);
+    }
+
+    .ppn-hero__subtitle {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+      opacity: 0;
+    }
+
+    .ppn-hero__cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+    }
+
+    .ppn-hero__btn {
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .ppn-hero__btn--primary {
+      background: #1A1AFF;
+      color: #fff;
+      box-shadow: 0 0 0 0 rgba(26,26,255,0.4);
+    }
+    .ppn-hero__btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(26,26,255,0.4);
+    }
+    .ppn-hero__btn--ghost {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: #fff;
+      background: transparent;
+    }
+    .ppn-hero__btn--ghost:hover {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .ppn-hero__scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+    }
+    .ppn-hero__scroll-indicator span {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .ppn-hero__scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: ppnScrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes ppnScrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* =============================================================
+       BLOCCO 2: papernest/how-it-works
+       Source: blocks/how-it-works/style.scss (compiled)
+       ============================================================= */
+    .ppn-how {
+      padding: 120px 48px;
+      background: #F5F5F7;
+    }
+
+    .ppn-how__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ppn-how__label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #1A1AFF;
+      margin-bottom: 16px;
+    }
+
+    .ppn-how__title {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      max-width: 600px;
+      margin-bottom: 80px;
+    }
+
+    .ppn-how__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .ppn-how__card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 40px 32px;
+      border: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: box-shadow 0.3s;
+    }
+    .ppn-how__card:hover {
+      box-shadow: 0 20px 60px rgba(26,26,255,0.08);
+    }
+    .ppn-how__card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1A1AFF, #FF6B35);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .ppn-how__card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .ppn-how__card-number {
+      font-size: 72px;
+      font-weight: 900;
+      color: rgba(26,26,255,0.07);
+      line-height: 1;
+      margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ppn-how__card-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #1A1AFF, #6B6BFF);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .ppn-how__card-heading {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .ppn-how__card-text {
+      font-size: 15px;
+      color: #6B7280;
+      line-height: 1.7;
+    }
+
+    /* =============================================================
+       RESPONSIVE — da entrambi i blocchi
+       ============================================================= */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+
+      .ppn-hero { min-height: 500px; }
+      .ppn-hero__content { padding: 0 16px; }
+
+      .ppn-how { padding: 80px 24px; }
+      .ppn-how__title { margin-bottom: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV (contesto pagina) -->
+  <nav>
+    <div class="nav-logo">paper<span>nest</span></div>
+    <ul class="nav-links">
+      <li><a href="#ppn-how">Come funziona</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Inizia</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BLOCCO 1: papernest/hero-animated
+       Output identico a render.php con attributi in italiano
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="ppn-hero" id="ppn-hero">
+    <div class="ppn-hero__bg"></div>
+    <div class="ppn-hero__grid"></div>
+
+    <div class="ppn-hero__content">
+      <p class="ppn-hero__eyebrow">Energia &middot; Assicurazione &middot; Telefonia</p>
+
+      <h1 class="ppn-hero__title">
+        <span class="ppn-hero__line"><!--
+          titleLine1: "Cambia tutto,"
+        --><span class="ppn-hero__word"><span class="ppn-hero__char">C</span><span class="ppn-hero__char">a</span><span class="ppn-hero__char">m</span><span class="ppn-hero__char">b</span><span class="ppn-hero__char">i</span><span class="ppn-hero__char">a</span></span><span class="ppn-hero__spacer"></span><span class="ppn-hero__word"><span class="ppn-hero__char">t</span><span class="ppn-hero__char">u</span><span class="ppn-hero__char">t</span><span class="ppn-hero__char">t</span><span class="ppn-hero__char">o</span><span class="ppn-hero__char">,</span></span></span>
+        <br>
+        <span class="ppn-hero__line"><!--
+          titleLine2: "in un clic."
+          titleLine2Accent: "un"
+        --><span class="ppn-hero__word ppn-hero__word--accent"><span class="ppn-hero__char">i</span><span class="ppn-hero__char">n</span></span><span class="ppn-hero__spacer"></span><span class="ppn-hero__word"><span class="ppn-hero__char">u</span><span class="ppn-hero__char">n</span></span><span class="ppn-hero__spacer"></span><span class="ppn-hero__word"><span class="ppn-hero__char">c</span><span class="ppn-hero__char">l</span><span class="ppn-hero__char">i</span><span class="ppn-hero__char">c</span><span class="ppn-hero__char">.</span></span></span>
+      </h1>
+
+      <p class="ppn-hero__subtitle">
+        Papernest gestisce tutti i tuoi contratti &mdash; energia, assicurazione, telefono &mdash;
+        in pochi minuti. Senza stress.
+      </p>
+
+      <div class="ppn-hero__cta-group">
+        <a href="#" class="ppn-hero__btn ppn-hero__btn--primary">Trasloca facilmente</a>
+        <a href="#ppn-how" class="ppn-hero__btn ppn-hero__btn--ghost">Scopri come funziona</a>
+      </div>
+    </div>
+
+    <div class="ppn-hero__scroll-indicator">
+      <span>Scroll</span>
+      <div class="ppn-hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BLOCCO 2: papernest/how-it-works
+       Output identico a render.php con attributi in italiano
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="ppn-how" id="ppn-how">
+    <div class="ppn-how__inner">
+      <p class="ppn-how__label">Procedura</p>
+      <h2 class="ppn-how__title">Semplice. Veloce.<br>Davvero.</h2>
+
+      <div class="ppn-how__grid">
+        <div class="ppn-how__card">
+          <div class="ppn-how__card-number">01</div>
+          <div class="ppn-how__card-icon">📋</div>
+          <h3 class="ppn-how__card-heading">Il tuo indirizzo</h3>
+          <p class="ppn-how__card-text">Inserisci il nuovo indirizzo e recuperiamo automaticamente tutto il necessario.</p>
+        </div>
+        <div class="ppn-how__card">
+          <div class="ppn-how__card-number">02</div>
+          <div class="ppn-how__card-icon">⚡</div>
+          <h3 class="ppn-how__card-heading">Scegli le offerte</h3>
+          <p class="ppn-how__card-text">Energia, assicurazione, internet &mdash; confronta le migliori offerte del mercato in un unico posto.</p>
+        </div>
+        <div class="ppn-how__card">
+          <div class="ppn-how__card-number">03</div>
+          <div class="ppn-how__card-icon">✅</div>
+          <h3 class="ppn-how__card-heading">Ci pensiamo noi</h3>
+          <p class="ppn-how__card-text">Disdetta, sottoscrizione, trasferimento linea &mdash; gestiamo tutto al posto tuo. Ricevi solo la conferma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       JS — identico a view.js di entrambi i blocchi
+       ═══════════════════════════════════════════════════════════════ -->
+  <script>
+    /* --- blocks/hero-animated/view.js --- */
+    (function () {
+      'use strict';
+
+      var hero = document.querySelector('.ppn-hero');
+      if (!hero || typeof gsap === 'undefined') return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+      tl.to('.ppn-hero__eyebrow', { opacity: 1, y: 0, duration: 0.8 })
+        .to('.ppn-hero__char', {
+          y: 0,
+          duration: 0.7,
+          stagger: 0.035,
+          ease: 'power3.out'
+        }, '-=0.4')
+        .to('.ppn-hero__subtitle', { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
+        .to('.ppn-hero__cta-group', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
+        .to('.ppn-hero__scroll-indicator', { opacity: 1, duration: 0.6 }, '-=0.2');
+    })();
+
+    /* --- blocks/how-it-works/view.js --- */
+    (function () {
+      'use strict';
+
+      var section = document.querySelector('.ppn-how');
+      if (!section || typeof gsap === 'undefined') return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.to('.ppn-how__card', {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.ppn-how__grid',
+          start: 'top 75%'
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -76,9 +76,10 @@ Se una skill produce output consumato da un'altra skill, DEVE avere una sezione 
 4. **Qualsiasi output HTML/CSS per papernest.it** → **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — gate obbligatorio, leggere il Design System CAT prima di scrivere codice
 5. Messaggio Telegram mattutino / "coffee" / "report" → **morning-coffee** (`personal/skills/morning-coffee/SKILL.md`) — daily briefing con stato progetti, news, piano studi. Sub-skill tematiche: `seo-digest`, `arch-digest`, `ai-neuroscience`, `ai-philosophy`, `ai-breakthroughs`
 6. "Stato progetti" / "cosa ho fatto" / "log" / "review settimanale" / "segretario" → **secretary** (`personal/skills/secretary/SKILL.md`) — traccia progetti, decisioni, blockers, pattern cross-progetto
-7. Qualsiasi task in `study/python/` → **exercise-reviewer** only, MAI scrivere codice per Alessandro
-8. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
-9. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
+7. "whale" / "offpage" / "articolo papernest" / "outreach" → **whale-offpage-seo** (skill registrata, corrisponde a `work/off-page/skills/off-page-skill/SKILL.md`) — articoli notizia SEO con output DOCX
+8. Qualsiasi task in `study/python/` → **exercise-reviewer** (`study/python/skills/exercise-reviewer/SKILL.md`) only, MAI scrivere codice per Alessandro
+9. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
+10. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
    - `work/sentiment_insta/CLAUDE.md`
    - `work/spec_offerte_ready/CLAUDE.md`
    - `work/off-page/CLAUDE.md`
@@ -122,8 +123,8 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 |---|---|---|---|
 | scheda-offerta | `work/scheda-offerta/` | Pipeline SEO 10-step per pagine offerta energia (Python). Skills: `frontend-scheda-offerta`, `seo-scheda-offerta`. Vedi anche `FRONTEND_DESIGN_HANDOFF.md` | No |
 | spec_offerte_ready | `work/spec_offerte_ready/` | Skill L4 per generazione offerte con Agentic Design Patterns | **Sì** |
-| sentiment_insta | `work/sentiment_insta/` | Sentiment analysis Instagram, Claude API. Skills: `scraper`, `reporter` | **Sì** |
-| landing-risparmio | `work/landing-risparmio/` | Landing page alta conversione con 4 tool interattivi. Skills: `landing-validator`, `wp-page-builder`, `italian-proofreader` | **Sì** |
+| sentiment_insta | `work/sentiment_insta/` | Sentiment analysis Instagram, Claude API. Skills: `scraper`, `reporter`, `preprocessor`, `sentiment` | **Sì** |
+| landing-risparmio | `work/landing-risparmio/` | Landing page alta conversione con 4 tool interattivi. Skills: `landing-validator`, `wp-page-builder`, `italian-proofreader`, `card-offerta` | **Sì** |
 | lead-gen | `work/lead-gen/` | B2B lead generation: Input Composer → Company Sourcer → Lead Extractor | **Sì** |
 | off-page | `work/off-page/` | Articoli notizia per outreach Whale/Papernest, output DOCX | **Sì** |
 | seo-audit | `work/skills/seo-audit/` | 5 sub-skill: orchestratore + page/serp/gap/data analyzer | No |
