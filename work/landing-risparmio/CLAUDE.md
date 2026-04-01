@@ -15,6 +15,7 @@ Landing page verticale ad alta conversione per papernest.it — "Check-up Bollet
 ```
 codice_intro.html   → SEMPRE VUOTO (H1 manuale in WP, non toccare)
 codice_testo.html   → output unico: quiz + contenuti + JS + CTA (~1400 righe)
+Italy O&R __ Ops offers overview - Energy.csv → prezzi offerte partner da Ops (fonte di verità)
 SPEC.md             → spec completa, leggere sempre
 it.svg              → SVG mappa Italia (simplemaps, 20 regioni)
 design-system/
@@ -78,7 +79,7 @@ skills/
 3. Esegui `italian-proofreader` skill
 4. Copia in WP
 
-## Stato tecnico (2026-03-31 — versione v1.3)
+## Stato tecnico (2026-04-01 — versione v1.4)
 
 | Componente | Stato |
 |---|---|
@@ -87,11 +88,11 @@ skills/
 | Accordion rv | `.rv-rt{display:none}` — rating e conteggio recensioni nascosti |
 | Partner (3) | Engie, Iren, Magis. Illumia rimossa (non ancora live). Logo: `<img class="alo-logo">`. 4 card statiche ciascuno (2 luce + 2 gas, 1 fisso + 1 variabile). Badge `.tk-partner-badge` SOTTO le card: "[nome] è partner di papernest" |
 | Non-partner (6) | A2A, Acea, Edison, Enel, Eni, Sorgenia. 4 card statiche ciascuno. Badge `.tk-np-badge` SOTTO le card: "[nome] non è partner di papernest" |
-| Partner card names | Engie: Ok Punto Fisso (placeholder) + Vedo Chiaro Smile. Iren: Quick Web Top + 10x3 Verde Variabile. Magis: Scudo Casa Smeraldo + Mia Fix Pro / Mia Smeraldo Gas |
+| Partner card names | Engie: Ok Punto Fisso + Vedo Chiaro Smile. Iren: Quick Web Luce/Gas Top + 10x3 Verde Variabile. Magis: Scudo Casa Smeraldo Luce + Mia Smeraldo Gas |
 | Non-partner cards | A2A (Start/Easy), Acea (Fix/Sprint Web), Edison (Web/Dynamic), Enel (Fix Web/Flex Web), Eni (Fixa Time Smart/Trend Casa), Sorgenia (Smart/Sunlight) |
 | Offerte_DB | Tab Sheet — 1 riga per offerta. Offerte partner aggiornate da CSV O&R |
 | buildQuizOffers | Template-based da offerte_db. Top 3 partner per stima mensile. Fallback: Iren/Sorgenia/Edison (no Illumia) |
-| buildAccordion | Template-based da offerte_db via renderOfferCard(). 4 card per partner. Fallback a legacy HTML injection |
+| buildAccordion | Template-based da offerte_db via renderOfferCard(). Card per partner + ri-appende `.tk-partner-badge` dopo innerHTML. Fallback a legacy HTML injection |
 | applyTipoFilter | JS filtering accordion cards by data-tipo attribute. Listener su ck-tipo radio change |
 | Bar chart fallback | `_fbPartnerCosts` hardcoded per Iren/Engie/Magis (no Illumia). Partners-only + calcEstimate() |
 | CTA wording | "offerta adattata al tuo profilo" (legal compliance — MAI "offerta migliore") |

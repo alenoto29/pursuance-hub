@@ -80,7 +80,7 @@ Nuova tab strutturata con 1 riga per offerta, 8 colonne:
 | cta_url | string | URL pagina offerta papernest |
 | ordine | number | Ordine visualizzazione (1 = primo) |
 
-**Regola**: ogni fornitore partner ha 4 righe — 2 luce (1 fisso + 1 variabile) + 2 gas (1 fisso + 1 variabile).
+**Regola**: ogni fornitore partner ha 2-4 righe (2 per tipo energia: 1 fisso + 1 variabile). Magis ha solo 2 righe (entrambe variabili).
 
 **Backward compat**: la vecchia tab "Offerte" (con `accordion_html`) è mantenuta per compatibilità. Le nuove funzioni leggono da Offerte_DB.
 
@@ -88,23 +88,50 @@ Nuova tab strutturata con 1 riga per offerta, 8 colonne:
 
 **Aggiornamento prezzi**: eseguire `tools/xml_extractor.py` quando arriva nuovo XML Arera → aggiornare tab Fornitori.
 
-**Fallback**: se fetch fallisce, `updateBars()` usa logica random e le card accordion restano statiche (hardcoded nel file HTML).
+**Fallback**: se fetch fallisce, `updateBars()` usa `_fbPartnerCosts` hardcoded (Iren/Engie/Magis) e le card accordion restano statiche (hardcoded nel file HTML). Le card quiz fallback mostrano Iren/Sorgenia/Edison.
 
-## Fornitori (ordine fisso, 8 totali)
+## Fornitori (ordine fisso, 9 totali — 3 partner + 6 non-partner)
 
-| # | Fornitore | Slug URL papernest | Partner? |
-|---|-----------|-------------------|----------|
-| 1 | Enel Energia | enel-energia | NO |
-| 2 | Acea Energia | acea-energia | NO |
-| 3 | Eni Plenitude | eni-plenitude | NO |
-| 4 | A2A Energia | a2a-energia | NO |
-| 5 | Edison | edison-energia | NO |
-| 6 | Sorgenia | sorgenia | NO |
-| 7 | Engie | engie | YES |
-| 8 | Iren | iren | YES |
-| 9 | Magis | magis | YES |
+| # | Fornitore | Slug URL papernest | Partner? | Offerte accordion |
+|---|-----------|-------------------|----------|-------------------|
+| 1 | Enel Energia | enel-energia | NO | Fix Web / Flex Web (luce+gas) |
+| 2 | Acea Energia | acea-energia | NO | Fix / Sprint Web (luce+gas) |
+| 3 | Eni Plenitude | eni-plenitude | NO | Fixa Time Smart / Trend Casa (luce+gas) |
+| 4 | A2A Energia | a2a-energia | NO | Start / Easy (luce+gas) |
+| 5 | Edison | edison-energia | NO | Web / Dynamic (luce+gas) |
+| 6 | Sorgenia | sorgenia | NO | Smart / Sunlight (luce+gas) |
+| 7 | Engie | engie | YES | Ok Punto Fisso (fisso) + Vedo Chiaro Smile (variabile) |
+| 8 | Iren | iren | YES | Quick Web Luce/Gas Top (fisso) + 10x3 Verde Variabile |
+| 9 | Magis | magis | YES | Scudo Casa Smeraldo Luce (variabile) + Mia Smeraldo Gas (variabile) |
 
-Illumia rimossa (non ancora live, confermato da Andrea 2026-03-31). La lista partner è confermata da Legal (Alice Lesage).
+Illumia rimossa (non live, confermato da Andrea 2026-03-31). Lista partner confermata da Legal (Alice Lesage).
+
+### Prezzi partner (fonte: O&R CSV, 2026-04-01)
+
+| Partner | Offerta | Tipo | Pricing | Prezzo | CCV/mese |
+|---------|---------|------|---------|--------|----------|
+| Iren | Quick Web Luce Top | luce | fisso | 0,1658 €/kWh | €12 |
+| Iren | 10x3 Luce Verde Variabile | luce | variabile | PUN + 0,0332 | €13 |
+| Iren | Quick Web Gas Top | gas | fisso | 0,69 €/Smc | €12 |
+| Iren | 10x3 Gas Variabile | gas | variabile | PSV + 0,23 | €13 |
+| Engie | Ok Punto Fisso Luce | luce | fisso | 0,105 €/kWh | €7 |
+| Engie | Vedo Chiaro Smile Luce | luce | variabile | PUN + 0,015 | €11,50 |
+| Engie | Ok Punto Fisso Gas | gas | fisso | 0,374 €/Smc | €7 |
+| Engie | Vedo Chiaro Smile Gas | gas | variabile | PSV + 0,07 | €11,50 |
+| Magis | Scudo Casa Smeraldo Luce | luce | variabile | PUN + 0,0385 | €13,25 |
+| Magis | Mia Smeraldo Gas | gas | variabile | PSV + 0,16 | €13,25 |
+
+### Badge compliance (Legal — Alice Lesage, 2026-03-31)
+
+- **Partner**: badge `.tk-partner-badge` SOTTO le card → "[nome] è partner di papernest"
+- **Non-partner**: badge `.tk-np-badge` SOTTO le card → "[nome] non è partner di papernest"
+- **CTA wording**: MAI "offerta migliore" → usare "offerta adattata al tuo profilo"
+- Il badge partner viene ri-generato dal JS in `buildAccordion()` dopo injection delle card da Sheet
+
+### Google Sheet endpoint
+
+`LANDING_DATA_URL` in codice_testo.html punta al Web App che serve il JSON (config + fornitori + offerte_db).
+Il JS usa `offerte_db` come fonte primaria per card quiz, accordion partner e bar chart.
 
 URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
 
@@ -145,11 +172,17 @@ URL pattern pagina offerte: `https://www.papernest.it/luce-gas/fornitori-energia
 
 `<details>` espandibile con classe `.ckq-disc`, posizionato sotto i risultati del quiz (offerte + grafico barre).
 
-**Contenuto**:
-- Spiega la formula di stima usata (solo componente energia + CCV)
-- Elenca cosa è escluso: oneri di sistema, trasporto, imposte, IVA (~56% della bolletta reale)
-- Indica le fonti dati (Arera, siti fornitori)
-- Nota che la stima serve per confronto relativo, non come previsione di spesa assoluta
+**Contenuto** (10 punti):
+- Formula di stima (solo componente energia + CCV)
+- Come stimiamo il consumo (da spesa utente + profili ISTAT)
+- Cosa NON include: oneri di rete, imposte, accise, IVA — la stima copre solo una parte % della bolletta reale (% esatta in arrivo da Andrea Caperchi)
+- Fonti dati: Portale Offerte ARERA, GME (PUN), Snam (PSV)
+- Aggiornamento mensile dal team editoriale
+- Recensioni: raccolte da fonti pubbliche (Reddit, X, YouTube), non verificate da papernest
+- Team editoriale: chi cura l'analisi
+- Modello business: gratuito per utente, commissioni da partner
+- Trasparenza: ranking basato su prezzo stimato, indipendente da accordi commerciali
+- Link a papernest.it/business-model
 
 **Classe CSS**: `.ckq-disc` — styling compatto, testo 13px, background `#F8F9FF`.
 
@@ -190,7 +223,7 @@ Box informativo con border-left purple. Spiega che la differenza tra fornitori p
 
 **Commenti espandibili**: 1 commento visibile, poi "Altra opinione ▾" che espande il secondo commento tramite `<details class="rv-more">`. Per commenti lunghi (Edison, Enel, Engie), il testo è troncato con `<details class="rv-expand">` "leggi tutto ▾" inline. CSS: `.rv-expand` ha stile identico a `.rv-more` (border:none, color #5A51FF, list-style:none). Link nelle attribuzioni: `.rv-q .au a{color:#5A51FF;text-decoration:none}`.
 
-**Generazione da Offerte_DB (v1.0)**: `buildAccordion(data)` genera le card offerta da template JS usando i dati strutturati di `offerte_db` via `renderOfferCard()`. Non inietta più HTML dal tab "Offerte" — le card `.tk-ofc` sono costruite da template con i campi (offer_name, pricing_type, prezzo_unitario, CCV_mensile, cta_url). 2 card per fornitore per tipo energia selezionato.
+**Generazione da Offerte_DB (v1.0)**: `buildAccordion(data)` genera le card offerta da template JS usando i dati strutturati di `offerte_db` via `renderOfferCard()`. Non inietta più HTML dal tab "Offerte" — le card `.tk-ofc` sono costruite da template con i campi (offer_name, pricing_type, prezzo_unitario, CCV_mensile, cta_url). Dopo le card, il JS ri-appende il badge `.tk-partner-badge` ("[nome] è partner di papernest") perché `innerHTML` sovrascrive il badge statico.
 
 **Filtro tipo energia via JS**: `applyTipoFilter(tipo)` filtra le card accordion in base al tipo energia scelto nello step 1 del quiz. Questo filtro opera via JS (non CSS) perché l'accordion è fuori dal container `.ckq-wb` e quindi non raggiungibile dal selettore sibling `~` dei radio gate.
 
@@ -326,10 +359,12 @@ I radio gate DEVONO essere **dentro** lo stesso contenitore dei div che controll
 ```
 work/landing-risparmio/
   SPEC.md                     ← questo file
+  CLAUDE.md                   ← guida operativa per Claude Code
   BRAINSTORMING.md            ← contesto iniziale
   codice_intro.html           ← VUOTO (H1 manuale in WP)
   codice_testo.html           ← output unico: quiz + contenuti + JS + CTA
   it.svg                      ← SVG mappa Italia (simplemaps)
+  Italy O&R __ Ops offers overview - Energy.csv  ← prezzi offerte partner da Ops (fonte di verità)
   tools/
     xml_extractor.py          ← parser XML Arera → CSV per Google Sheet
     output_luce.csv           ← output generato (gitignore)
@@ -340,6 +375,8 @@ work/landing-risparmio/
   skills/
     wp-page-builder/SKILL.md  ← skill per generare/modificare il file
     italian-proofreader/SKILL.md ← gate linguistico pre-publish
+    landing-validator/SKILL.md ← audit pre-publish su 9 check
+    card-offerta/SKILL.md     ← genera card HTML per accordion
 ```
 
 **Google Sheet tabs**: Fornitori, Offerte (legacy), Offerte_DB (v1.0 — dati strutturati per offerte), Config.
