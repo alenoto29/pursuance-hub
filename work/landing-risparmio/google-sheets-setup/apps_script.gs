@@ -293,10 +293,10 @@ function setupOfferteDB(ss) {
     ['Iren', 'Iren Quick Web Gas Top',             'gas',  'fisso',     0.6900, 12, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
     ['Iren', 'Iren 10x3 Gas Variabile',           'gas',  'variabile', 0.2300, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
     // Engie — partner
-    ['Engie', 'Ok Punto Fisso Luce',               'luce', 'fisso',     0.1050,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
-    ['Engie', 'Vedo Chiaro Smile Luce',            'luce', 'variabile', 0.0150, 11.50, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
-    ['Engie', 'Ok Punto Fisso Gas',                'gas',  'fisso',     0.3740,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
-    ['Engie', 'Vedo Chiaro Smile Gas',             'gas',  'variabile', 0.0700, 11.50, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
+    ['Engie', 'Vedo Chiaro Smile Luce',            'luce', 'variabile', 0.0150, 11.50, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
+    ['Engie', 'Ok Punto Fisso Luce',               'luce', 'fisso',     0.1050,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
+    ['Engie', 'Vedo Chiaro Smile Gas',             'gas',  'variabile', 0.0700, 11.50, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
+    ['Engie', 'Ok Punto Fisso Gas',                'gas',  'fisso',     0.3740,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
     // Magis (ex AGSM) — partner
     ['Magis', 'Scudo Casa Smeraldo Luce',          'luce', 'variabile', 0.0385, 13.25, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/', 1],
     ['Magis', 'Mia Smeraldo Gas',                  'gas',  'variabile', 0.1600, 13.25, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/', 1]
