@@ -1,0 +1,315 @@
+<!--
+  XY Review Carousel — Component Template
+  Sostituisce il blocco .ppn-reviews-grid nel TESTO delle pagine X-or-Y.
+  Placeholder: {{SUPPLIER_A_NAME}}, {{SUPPLIER_B_NAME}}, {{REVIEWS_A}}, {{REVIEWS_B}}
+-->
+
+<style>
+/* ── Review Carousel Grid ── */
+.ppn-reviews-carousel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 18px;
+  margin-bottom: 24px;
+}
+
+/* ── Single Carousel Wrapper (arrow + box + arrow) ── */
+.ppn-review-carousel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Arrow Buttons ── */
+.ppn-review-arrow {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #5a52ff;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.ppn-review-arrow:hover {
+  background: #3e38b2;
+}
+
+/* ── Review Box (card) ── */
+.ppn-review-box {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e7eaff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ppn-review-box__title {
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1f2440;
+  margin: 0 0 14px;
+  line-height: 1.3;
+}
+
+/* ── Slides ── */
+.ppn-review-box__track {
+  position: relative;
+}
+
+.ppn-review-slide {
+  display: none;
+}
+
+.ppn-review-slide--active {
+  display: block;
+}
+
+/* ── Source Badge (X, YouTube, Reddit) ── */
+.ppn-review-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ppn-review-source--x {
+  background: #0f1419;
+  color: #fff;
+}
+
+.ppn-review-source--youtube {
+  background: #ff0000;
+  color: #fff;
+}
+
+.ppn-review-source--reddit {
+  background: #ff4500;
+  color: #fff;
+}
+
+.ppn-review-source--facebook {
+  background: #1877F2;
+  color: #fff;
+}
+
+.ppn-review-source svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ── Review Text ── */
+.ppn-review-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #2f3557;
+  margin: 0 0 4px;
+}
+
+/* ── "Leggi tutto" expand via <details> ── */
+.ppn-review-expand {
+  border: none;
+  padding: 0;
+  margin: 0 0 4px;
+}
+
+.ppn-review-expand summary {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #5a52ff;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.ppn-review-expand summary::-webkit-details-marker { display: none; }
+
+.ppn-review-expand[open] summary {
+  display: none;
+}
+
+.ppn-review-expand .ppn-review-text--full {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #2f3557;
+  margin: 0;
+}
+
+/* ── Author ── */
+.ppn-review-author {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #63697f;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+/* ── "Scopri di piu" link ── */
+.ppn-review-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #5a52ff;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 6px;
+  display: inline-block;
+}
+
+.ppn-review-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Slide Counter ── */
+.ppn-review-counter {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: #81859a;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .ppn-reviews-carousel-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ppn-review-box {
+    padding: 14px;
+  }
+
+  .ppn-review-box__title {
+    font-size: 16px;
+  }
+
+  .ppn-review-arrow {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    font-size: 12px;
+  }
+}
+</style>
+
+<div class="ppn-reviews-carousel-grid">
+
+  <!-- ── Carousel Fornitore A ── -->
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-a">
+      <h3 class="ppn-review-box__title">Recensioni {{SUPPLIER_A_NAME}}</h3>
+      <div class="ppn-review-box__track">
+        {{REVIEWS_A}}
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">5</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+
+  <!-- ── Carousel Fornitore B ── -->
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-b">
+      <h3 class="ppn-review-box__title">Recensioni {{SUPPLIER_B_NAME}}</h3>
+      <div class="ppn-review-box__track">
+        {{REVIEWS_B}}
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">5</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+
+</div>
+
+<!--
+  TEMPLATE PER SINGOLA SLIDE (ripetuto per ogni recensione):
+
+  <div class="ppn-review-slide">
+    <div class="ppn-review-source ppn-review-source--{{SOURCE}}">
+      {{SOURCE_ICON_SVG}}
+      {{SOURCE_LABEL}}
+    </div>
+    <p class="ppn-review-text">"{{TEXT_SHORT}}"</p>
+    <details class="ppn-review-expand">
+      <summary>Leggi tutto</summary>
+      <p class="ppn-review-text--full">"{{TEXT_FULL}}"</p>
+    </details>
+    <div class="ppn-review-author">&mdash; {{AUTHOR}}</div>
+    <a class="ppn-review-link" href="{{SOURCE_URL}}" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+  </div>
+
+  NOTE:
+  - La prima slide di ogni carousel ha classe aggiuntiva "ppn-review-slide--active"
+  - Se text_full == text_short, omettere il <details> "Leggi tutto"
+  - {{SOURCE}} = "x" | "youtube" | "reddit"
+  - {{SOURCE_ICON_SVG}} vedi sotto
+  - {{SOURCE_LABEL}} = "X" | "YouTube" | "Reddit"
+-->
+
+<!--
+  SVG ICONS (da inserire dentro .ppn-review-source):
+
+  X (Twitter):
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+
+  YouTube:
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg>
+
+  Reddit:
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+-->
+
+<script>
+setTimeout(function(){try{
+  document.querySelectorAll('.ppn-review-carousel').forEach(function(wrap){
+    var box = wrap.querySelector('.ppn-review-box');
+    if(!box) return;
+    var slides = box.querySelectorAll('.ppn-review-slide');
+    var counter = box.querySelector('.ppn-review-current');
+    var total = box.querySelector('.ppn-review-total');
+    var idx = 0;
+    if(!slides.length) return;
+    slides[0].classList.add('ppn-review-slide--active');
+    if(total) total.textContent = slides.length;
+    if(counter) counter.textContent = '1';
+    wrap.querySelectorAll('.ppn-review-arrow').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        slides[idx].classList.remove('ppn-review-slide--active');
+        if(btn.getAttribute('data-dir')==='next'){
+          idx = (idx+1) % slides.length;
+        } else {
+          idx = (idx-1+slides.length) % slides.length;
+        }
+        slides[idx].classList.add('ppn-review-slide--active');
+        if(counter) counter.textContent = (idx+1).toString();
+      });
+    });
+  });
+}catch(e){}},300);
+</script>

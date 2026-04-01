@@ -80,8 +80,11 @@ Se una skill produce output consumato da un'altra skill, DEVE avere una sezione 
 8. Qualsiasi task in `study/python/` → **exercise-reviewer** (`study/python/skills/exercise-reviewer/SKILL.md`) only, MAI scrivere codice per Alessandro
 9. "costanti" / "analisi prezzi offerte" → **costanti-price-analyzer** (skill registrata in `~/.claude/skills/costanti-price-analyzer/`)
 10. "genera scheda offerta" / "pagina offerta" → **offer-page-generator** (skill registrata in `~/.claude/skills/offer-page-generator/`)
-11. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
-12. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
+11. "arera" / "confronta snapshot" / "comparatore offerte" → **arera-comparator** (`work/skills/arera-comparator/SKILL.md`) — confronta 2 snapshot ARERA → change report + ranking
+12. "x or y" / "confronto fornitori" / "carousel recensioni" → **xy-review-carousel** (`work/x or Y/skills/xy-review-carousel/SKILL.md`) — confronti fornitori energia con output HTML WP-ready
+    - "audit pre-pubblicazione" / "prepub" / "pagina pronta?" → **xy-prepub-audit** (`work/x or Y/skills/xy-prepub-audit/SKILL.md`) — audit SEO pre-publish calibrato su core update marzo 2026
+13. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
+14. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
    - `work/design-system/CLAUDE.md` — **gate obbligatorio per qualsiasi output HTML/CSS papernest**
    - `work/sentiment_insta/CLAUDE.md`
    - `work/spec_offerte_ready/CLAUDE.md`
@@ -138,6 +141,8 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 | papernest-blocks | `work/papernest-blocks/` | Gutenberg animated blocks (hero-animated, how-it-works). Registrazione da tema via `papernest-blocks.php` + `require_once` in `functions.php`. Ogni block: `block.json`, `render.php`, `style.scss`, `view.js` | No |
 | outreach-engine | `work/outreach-engine/` | Graph-based lead qualification per outreach (`scripts/build_topic_graph.py`) — skills planned, non ancora create | No |
 | outreach-publishers | `work/outreach-publishers/` | Publisher outreach pipeline (references + input scaffolded) — skills planned, non ancora create | No |
+| arera | `work/arera/` | Snapshot dati ARERA Portale Offerte (XML luce/gas + CSV PLACET). Skill comparatore in `work/skills/arera-comparator/` | No |
+| x-or-y | `work/x or Y/` | Confronti fornitori energia (RTF input → HTML WP-ready). Skills: `xy-review-carousel`, `xy-prepub-audit`. Cartelle per pagina in `enel-o-edison/`, `enel-o-hera/` | No |
 | ai-seo-course | `work/ai-seo-course/` | Corso AI-SEO interattivo, 5 moduli HTML | No |
 | team-kit | `work/team-kit/` | Kit spec-driven portabile per il team SEO (skill + design system + contesto) | **Sì** |
 | 29 | `personal/29/` | Workspace contenuti SEO papernest.it, HTML/CSS per WP | **Sì** |
@@ -164,6 +169,7 @@ Tutti i progetti che producono HTML/CSS per papernest.it DEVONO rispettare il De
 - `work/spec_offerte_ready/` produce il Differentiation Report che alimenta la generazione HTML delle schede offerta
 - `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02) adattati e compattati
 - `work/team-kit/` contiene una copia portabile del Design System e delle skill condivise (per uso multi-agente/multi-piattaforma)
+- `work/skills/arera-comparator/` opera sui dati snapshot in `work/arera/` (XML luce/gas + CSV PLACET)
 
 ## Convenzioni
 
