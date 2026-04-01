@@ -222,7 +222,7 @@ function setupFornitori(ss) {
   var data = [
     // nome               | piva          | tipo      | f0_l    | CCV_l | f0_g    | CCV_g | logo | gradient                                     | rec   | vis  | vl    | vg
     ['Enel Energia',       '06655971007',  'entrambi',  0.1493,   151,    0.5920,   164,    '',   'linear-gradient(90deg,#5a51ff,#7b73ff)',      false,  true,  false, false],
-    ['Iren',               '01178580997',  'entrambi',  0.1658,   144,    0.6900,   144,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg',   'linear-gradient(90deg,#0072bc,#00a3e0)',      true,   true,  false, false],
+    ['Iren',               '01178580997',  'entrambi',  0.1503,   144,    0.6260,   144,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg',   'linear-gradient(90deg,#0072bc,#00a3e0)',      true,   true,  false, false],
     ['Acea Energia',       '07305361003',  'entrambi',  0.1590,   122,    0.5900,   122,    '',   'linear-gradient(90deg,#003da5,#0066cc)',      false,  true,  false, false],
     ['Eni Plenitude',      '12300020158',  'entrambi',  0.1588,   130,    0.4983,   144,    '',   'linear-gradient(90deg,#ff6b35,#ff8f65)',      false,  true,  false, false],
     ['A2A Energia',        '12883420155',  'entrambi',  0.1495,   141,    0.5200,   141,    '',   'linear-gradient(90deg,#e3001b,#ff4444)',      false,  true,  false, false],
@@ -288,13 +288,12 @@ function setupOfferteDB(ss) {
   // CCV_mensile: quota fissa mensile in €/mese
   var data = [
     // Iren — partner
-    ['Iren', 'Iren Quick Web Luce Top',            'luce', 'fisso',     0.1658, 12, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
-    ['Iren', 'Iren 10x3 Luce Verde Variabile',    'luce', 'variabile', 0.0332, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
-    ['Iren', 'Iren Quick Web Gas Top',             'gas',  'fisso',     0.6900, 12, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
-    ['Iren', 'Iren 10x3 Gas Variabile',           'gas',  'variabile', 0.2300, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
+    ['Iren', 'Iren Quick Luce Web Top',            'luce', 'fisso',     0.1503, 12, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
+    ['Iren', 'Iren 10x2 Luce Servizi Variabile',  'luce', 'variabile', 0.0199,  6, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
+    ['Iren', 'Iren Quick Web Gas Top',             'gas',  'fisso',     0.6260, 12, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
     // Engie — partner
-    ['Engie', 'Vedo Chiaro Smile Luce',            'luce', 'variabile', 0.0150, 11.50, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
-    ['Engie', 'Vedo Chiaro Smile Gas',             'gas',  'variabile', 0.0700, 11.50, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
+    ['Engie', 'Resti&Risparmi Luce',               'luce', 'fisso',     0.14598, 12.40, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
+    ['Engie', 'Gas Fisso 12 Mesi',                 'gas',  'fisso',     0.5900, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
     // Magis (ex AGSM) — partner
     ['Magis', 'Scudo Casa Smeraldo Luce',          'luce', 'variabile', 0.0385, 13.25, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/', 1],
     ['Magis', 'Mia Smeraldo Gas',                  'gas',  'variabile', 0.1600, 13.25, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/', 1]
