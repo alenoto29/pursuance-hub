@@ -194,7 +194,7 @@ function setupConfig(ss) {
     ['PSV_corrente',          0.3768],   // €/Smc — aggiorna ogni mese (fonte: Snam/ARERA)
     ['consumo_medio_luce_kwh', 2600],    // ISTAT media domestica nazionale
     ['consumo_medio_gas_smc',  1400],    // ISTAT media domestica nazionale
-    ['last_updated',          '2026-03-26']
+    ['last_updated',          '2026-04-01']
   ];
 
   sheet.getRange(1, 1, 1, 2).setValues(headers);
@@ -222,16 +222,15 @@ function setupFornitori(ss) {
   var data = [
     // nome               | piva          | tipo      | f0_l    | CCV_l | f0_g    | CCV_g | logo | gradient                                     | rec   | vis  | vl    | vg
     ['Enel Energia',       '06655971007',  'entrambi',  0.1493,   151,    0.5920,   164,    '',   'linear-gradient(90deg,#5a51ff,#7b73ff)',      false,  true,  false, false],
-    ['Iren',               '01178580997',  'entrambi',  0.1557,   150,    0.6983,   151,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg',   'linear-gradient(90deg,#0072bc,#00a3e0)',      true,   true,  false, false],
+    ['Iren',               '01178580997',  'entrambi',  0.1658,   144,    0.6900,   144,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg',   'linear-gradient(90deg,#0072bc,#00a3e0)',      true,   true,  false, false],
     ['Acea Energia',       '07305361003',  'entrambi',  0.1590,   122,    0.5900,   122,    '',   'linear-gradient(90deg,#003da5,#0066cc)',      false,  true,  false, false],
     ['Eni Plenitude',      '12300020158',  'entrambi',  0.1588,   130,    0.4983,   144,    '',   'linear-gradient(90deg,#ff6b35,#ff8f65)',      false,  true,  false, false],
     ['A2A Energia',        '12883420155',  'entrambi',  0.1495,   141,    0.5200,   141,    '',   'linear-gradient(90deg,#e3001b,#ff4444)',      false,  true,  false, false],
     ['Edison',             '08526440154',  'entrambi',  0.1597,   147,    0.5983,   160,    '',   'linear-gradient(90deg,#e30613,#ff6b7a)',      false,  true,  false, false],
     ['Sorgenia',           '12874490159',  'entrambi',  0.1650,   105,    0.6500,   110,    '',   'linear-gradient(90deg,#00a651,#40d970)',      false,  true,  false, false],
-    ['Illumia',            '02356770988',  'entrambi',  0.1321,   143,    0.1593,   142,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png',   'linear-gradient(90deg,#f7941d,#ffa940)',      true,   true,  false, true],
-    //                                                                             ↑ gas variabile (spread PSV+0.159) → var_gas=TRUE
     ['Engie',              '97236260152',  'entrambi',  0.1480,   138,    0.5600,   140,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo-1.png',   'linear-gradient(90deg,#009de0,#00b4f0)',      true,   true,  false, false],
-    ['Magis',              '03516890238',  'entrambi',  0.1420,   130,    0.5300,   132,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png',   'linear-gradient(90deg,#e4002b,#ff3b5c)',      true,   true,  false, false]
+    ['Magis',              '03516890238',  'entrambi',  0.0385,   159,    0.1600,   159,    'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png',   'linear-gradient(90deg,#e4002b,#ff3b5c)',      true,   true,  true,  true]
+    //                                                  ↑ Magis: entrambe variabili (PUN+0.0385 / PSV+0.16) → var_luce=TRUE, var_gas=TRUE
   ];
 
   sheet.getRange(1, 1, 1, headers[0].length).setValues(headers);
@@ -257,7 +256,7 @@ function setupOfferte(ss) {
   var fornitori = [
     'Enel Energia', 'Iren', 'Acea Energia',
     'Eni Plenitude', 'A2A Energia', 'Edison',
-    'Sorgenia', 'Illumia', 'Engie', 'Magis'
+    'Sorgenia', 'Engie', 'Magis'
   ];
 
   var data = fornitori.map(function(n) {
@@ -283,31 +282,24 @@ function setupOfferteDB(ss) {
 
   var headers = [['fornitore', 'offer_name', 'tipo', 'pricing_type', 'prezzo_unitario', 'CCV_mensile', 'cta_url', 'ordine']];
 
-  // Real partner offers — source: offerte_completo.csv (2026-03-27)
-  // Partners (da Legal): Iren, Engie, Magis (ex AGSM), Illumia
+  // Real partner offers — source: O&R Ops offers overview (2026-04-01)
+  // Partners (confermati da Legal): Iren, Engie, Magis
   // prezzo_unitario: €/kWh (luce) o €/Smc (gas). Per variabile = spread (JS aggiunge PUN/PSV)
   // CCV_mensile: quota fissa mensile in €/mese
   var data = [
     // Iren — partner
-    ['Iren', 'Iren Web Self Luce Prezzo Fisso', 'luce', 'fisso',     0.1430, 10, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
-    ['Iren', 'Iren 10x3 Luce Variabile',       'luce', 'variabile', 0.0332, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
-    ['Iren', 'Iren Web Self Gas Prezzo Fisso',  'gas',  'fisso',     0.5700, 10, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
-    ['Iren', 'Iren 10x3 Gas Variabile',        'gas',  'variabile', 0.2300, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
+    ['Iren', 'Iren Quick Web Luce Top',            'luce', 'fisso',     0.1658, 12, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
+    ['Iren', 'Iren 10x3 Luce Verde Variabile',    'luce', 'variabile', 0.0332, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
+    ['Iren', 'Iren Quick Web Gas Top',             'gas',  'fisso',     0.6900, 12, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 1],
+    ['Iren', 'Iren 10x3 Gas Variabile',           'gas',  'variabile', 0.2300, 13, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/', 2],
     // Engie — partner
-    ['Engie', 'Energia PuntoFisso 12 Mesi Luce', 'luce', 'fisso',     0.1147,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
-    ['Engie', 'Energia VedoChiaro Luce',         'luce', 'variabile', 0.0080,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
-    ['Engie', 'Energia PuntoFisso 12 Mesi Gas',  'gas',  'fisso',     0.4475,  8, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
-    ['Engie', 'Energia VedoChiaro Gas',           'gas',  'variabile', 0.0300,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
+    ['Engie', 'Ok Punto Fisso Luce',               'luce', 'fisso',     0.1050,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
+    ['Engie', 'Vedo Chiaro Smile Luce',            'luce', 'variabile', 0.0150, 11.50, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
+    ['Engie', 'Ok Punto Fisso Gas',                'gas',  'fisso',     0.3740,  7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 1],
+    ['Engie', 'Vedo Chiaro Smile Gas',             'gas',  'variabile', 0.0700, 11.50, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/', 2],
     // Magis (ex AGSM) — partner
-    ['Magis', 'Mia Luce Fix',  'luce', 'fisso',     0.12150,   8, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agsm-aim-energia/', 1],
-    ['Magis', 'Mia Luce',      'luce', 'variabile', 0.016640, 10, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agsm-aim-energia/', 2],
-    ['Magis', 'Mia Gas Fix',   'gas',  'fisso',     0.6330,    8, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agsm-aim-energia/', 1],
-    ['Magis', 'Mia Gas',       'gas',  'variabile', 0.0550,   10, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agsm-aim-energia/', 2],
-    // Illumia — partner (no gas fisso)
-    ['Illumia', 'Energia Lunga Luce', 'luce', 'fisso',     0.1190, 7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/', 1],
-    ['Illumia', 'Luce Flex',          'luce', 'variabile', 0.0000, 7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/', 2],
-    // Illumia gas fisso: non disponibile — riga omessa
-    ['Illumia', 'Gas Flex',            'gas',  'variabile', 0.0500, 7, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/', 1]
+    ['Magis', 'Scudo Casa Smeraldo Luce',          'luce', 'variabile', 0.0385, 13.25, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/', 1],
+    ['Magis', 'Mia Smeraldo Gas',                  'gas',  'variabile', 0.1600, 13.25, 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/', 1]
   ];
 
   sheet.getRange(1, 1, 1, headers[0].length).setValues(headers);
@@ -320,7 +312,7 @@ function setupOfferteDB(ss) {
   }
 
   sheet.getRange(data.length + 3, 1).setValue(
-    '📝 Per ogni partner: 2 offerte luce (1 fisso + 1 variabile) + 2 offerte gas (1 fisso + 1 variabile).\n' +
+    '📝 Partner: Iren (4 offerte), Engie (4 offerte), Magis (2 offerte — solo variabili).\n' +
     '⚠️ Per offerte variabili, prezzo_unitario = spread. Il JS somma PUN/PSV corrente da tab Config.'
   );
 }
