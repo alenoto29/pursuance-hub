@@ -16,7 +16,11 @@ Accessibile da 2 laptop via GitHub — fare sempre `git pull` a inizio sessione.
 ### Struttura top-level
 ```
 work/           → progetti lavorativi (Papernest, SEO, tool)
+  context/      → contesto condiviso livello work
+  workflows/    → workflow condivisi (scaffolded, da popolare)
 personal/       → skill riutilizzabili (skills/), contesto, risorse (extra/)
+  agents/       → agenti custom (scaffolded, da popolare)
+  projects/     → progetti personali (scaffolded, da popolare)
 study/          → formazione (Python, esercizi, materiali) — ogni corso ha un PIANO.md come entry point
 vault/          → output salvati (prompts/, workflows/, outputs/) — scaffolded, popolato on-demand
 ```
@@ -83,8 +87,9 @@ Se una skill produce output consumato da un'altra skill, DEVE avere una sezione 
 11. "arera" / "confronta snapshot" / "comparatore offerte" → **arera-comparator** (`work/skills/arera-comparator/SKILL.md`) — confronta 2 snapshot ARERA → change report + ranking
 12. "x or y" / "confronto fornitori" / "carousel recensioni" → **xy-review-carousel** (`work/x or Y/skills/xy-review-carousel/SKILL.md`) — confronti fornitori energia con output HTML WP-ready
     - "audit pre-pubblicazione" / "prepub" / "pagina pronta?" → **xy-prepub-audit** (`work/x or Y/skills/xy-prepub-audit/SKILL.md`) — audit SEO pre-publish calibrato su core update marzo 2026
-13. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
-14. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
+13. "giornalisti" / "publisher" / "email outreach" / "planner" → **outreach-planner** (`work/outreach-publishers/skills/outreach-planner/SKILL.md`) — ranking giornalisti + email personalizzate per invio report
+14. Task specifico di un progetto → leggere la SKILL.md del progetto corrispondente
+15. **Progetti con CLAUDE.md proprio → leggere SEMPRE il loro CLAUDE.md prima di operare**. Le regole locali sovrascrivono questo file root:
    - `work/design-system/CLAUDE.md` — **gate obbligatorio per qualsiasi output HTML/CSS papernest**
    - `work/sentiment_insta/CLAUDE.md`
    - `work/spec_offerte_ready/CLAUDE.md`
@@ -140,7 +145,7 @@ Ogni progetto ha il suo SPEC.md (e talvolta CLAUDE.md) con dettagli specifici. L
 | high-energy-funnel | `work/high-energy-funnel/` | Plugin WP comparatore energia (PHP 8+, Vanilla JS) | No |
 | papernest-blocks | `work/papernest-blocks/` | Gutenberg animated blocks (hero-animated, how-it-works). Registrazione da tema via `papernest-blocks.php` + `require_once` in `functions.php`. Ogni block: `block.json`, `render.php`, `style.scss`, `view.js` | No |
 | outreach-engine | `work/outreach-engine/` | Graph-based lead qualification per outreach (`scripts/build_topic_graph.py`) — skills planned, non ancora create | No |
-| outreach-publishers | `work/outreach-publishers/` | Publisher outreach pipeline (references + input scaffolded) — skills planned, non ancora create | No |
+| outreach-publishers | `work/outreach-publishers/` | Publisher outreach pipeline: entity DB (838 giornalisti), scraper, dashboard HTML, skill `outreach-planner` (ranking + email gen) | No |
 | arera | `work/arera/` | Snapshot dati ARERA Portale Offerte (XML luce/gas + CSV PLACET). Skill comparatore in `work/skills/arera-comparator/` | No |
 | x-or-y | `work/x or Y/` | Confronti fornitori energia (RTF input → HTML WP-ready). Skills: `xy-review-carousel`, `xy-prepub-audit`. Cartelle per pagina in `enel-o-edison/`, `enel-o-hera/` | No |
 | ai-seo-course | `work/ai-seo-course/` | Corso AI-SEO interattivo, 5 moduli HTML | No |
@@ -177,7 +182,7 @@ Tutti i progetti che producono HTML/CSS per papernest.it DEVONO rispettare il De
 - `git pull` prima di qualsiasi sessione
 - Commit in inglese, formato: `type: description`
 - Se c'è rischio di conflitto, avvisare prima di procedere
-- `.tmp/`, `__pycache__/`, `.env` non vanno committati (vedi `.gitignore`)
+- `.tmp/`, `__pycache__/`, `.env`, `.claude/worktrees/` non vanno committati (vedi `.gitignore`)
 
 ### Directory `.tmp/`
 Cartella effimera dentro ogni progetto, usata come checkpoint tra step di pipeline (es. scheda-offerta, lead-gen). Non committata, può essere cancellata in sicurezza. Se manca, lo step precedente va rieseguito.
