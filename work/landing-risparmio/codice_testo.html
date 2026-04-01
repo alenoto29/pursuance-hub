@@ -952,7 +952,7 @@
 // === SHEET DATA CONFIG ===
 // Sostituisci con l'URL del tuo Apps Script Web App dopo il deploy
 // Vedi: work/landing-risparmio/google-sheets-setup/sheet_structure.md
-var LANDING_DATA_URL = 'https://script.google.com/macros/s/AKfycbzhvWt9yMl65Pivn1cCK2IclJfoTKxATjLIznA6nyVsb9EXVxaf2acdgbO_0LGNZs0/exec';
+var LANDING_DATA_URL = 'https://script.google.com/macros/s/AKfycbyAqrM-pxKRZcV-djlXXNWCDRdxAKaLCsRaijjWMQOwVc24wQbN3nqqnL39Xsv5ZdY/exec';
 var _landingData = null;
 var _quizDone = false;
 var _partners = [];          // fornitori con partner=true (populated by normalizeOffers)
@@ -1383,6 +1383,7 @@ setTimeout(function(){try{
           for(var k=0;k<offers.gas.length;k++){
             html+=renderOfferCard(offers.gas[k],_userSmc,cfg);
           }
+          html+='<div class="tk-partner-badge">'+nome+' \u00e8 partner di papernest</div>';
           if(html) offersEl.innerHTML=html;
 
         }else if(!isPartner){
