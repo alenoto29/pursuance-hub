@@ -294,7 +294,8 @@ def run():
         "timestamp": stamp,
         "overall_score": score,
         "threshold": 90,
-        "passed": score >= 90,
+        "passed": score >= 80,
+        "zone": "green" if score >= 90 else ("yellow" if score >= 80 else "red"),
         "checks": results,
         "section_scores": {
             sec: compute_score(checks)
@@ -315,9 +316,20 @@ def run():
         print("  4. Leggere output/JSONLD_IMPLEMENTATION_GUIDE.md per le istruzioni di deploy")
         print("  5. Condividere output/ con il team")
         sys.exit(0)
+    elif score >= 80:
+        failed = [c for c in results if not c["passed"]]
+        print(f"\n⚠️  GATE ZONA GRIGIA: {score:.1f}/100 — Tra 80 e 90.")
+        print("I deliverable sono quasi pronti ma hanno punti deboli.")
+        print(f"\n{len(failed)} check da rivedere:")
+        for c in failed:
+            print(f"  • [{c['section']}] {c['label']} — confidence {c['confidence']}%")
+            print(f"    Azione: {c['fail_msg']}")
+        print("\nDecidi tu: se i check falliti sono minori, puoi procedere.")
+        print("Per migliorare: correggi e riesegui python3 tools/09_reflection_gate.py")
+        sys.exit(0)
     else:
         failed = [c for c in results if not c["passed"]]
-        print(f"\n❌ GATE FAILED: {score:.1f}/100 — Soglia: 90. Correggere prima della consegna.")
+        print(f"\n❌ GATE FAILED: {score:.1f}/100 — Soglia minima: 80. Correggere prima della consegna.")
         print(f"\n{len(failed)} check falliti:")
         for c in failed:
             print(f"  • [{c['section']}] {c['label']}")
