@@ -25,7 +25,7 @@ Da popolare dopo 3-5 usi reali.
 
 ## Runtime Rules
 1. **Query mirate**: cercare ultimi 7 giorni su AI breakthroughs, nuovi modelli, capacità emergenti
-2. **Fonti prioritarie**: arXiv (cs.AI, cs.LG, cs.CL, cs.CV), Google DeepMind blog, OpenAI research, Anthropic research, Meta AI (FAIR), Papers With Code, Hugging Face blog
+2. **Fonti prioritarie**: arXiv (cs.AI, cs.LG, cs.CL, cs.CV), Google DeepMind blog, OpenAI research, Anthropic research, Meta AI (FAIR), Papers With Code, Hugging Face blog, Hacker News newest (`news.ycombinator.com/newest`)
 3. **Gerarchia di credibilità**: paper arXiv > blog di ricerca del lab > coverage giornalistica > tweet/post social
 4. **Analisi tecnica accessibile**: spiegare la complessità tecnica in modo che un developer non-ML capisce, senza banalizzare
 5. **Implicazioni concrete**: per ogni scoperta, "cosa significa in pratica" — per l'industria, per il suo workflow, per il futuro

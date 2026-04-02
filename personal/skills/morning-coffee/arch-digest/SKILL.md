@@ -23,7 +23,7 @@ Da popolare dopo 3-5 usi reali.
 
 ## Runtime Rules
 1. **Query mirate**: cercare sviluppi ultimi 7-14 giorni su spec-driven development, agentic patterns, AI orchestration
-2. **Fonti prioritarie**: Simon Willison blog, Anthropic engineering blog, LangChain/LangGraph blog, arXiv (cs.SE, cs.AI), Latent Space podcast/blog
+2. **Fonti prioritarie**: Simon Willison blog, Anthropic engineering blog, LangChain/LangGraph blog, arXiv (cs.SE, cs.AI), Latent Space podcast/blog, Hacker News newest (`news.ycombinator.com/newest`)
 3. **Filtro applicabilità**: per ogni risultato chiedersi "Alessandro può usare questo nel suo skill system, nelle pipeline L4, o nell'orchestrazione agenti?"
 4. **Piano studi**: se `study/architettura/PIANO.md` è attivo, collegare i risultati all'esercizio del giorno/settimana corrente
 5. **Output**: ~350 parole, max 400. Struttura: insight → cosa è → come si applica

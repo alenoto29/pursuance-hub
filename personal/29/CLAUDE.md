@@ -1,25 +1,39 @@
-# Project: 29
+# CLAUDE.md — 29
 
-## Context
-Workspace di lavoro per Alessandro — Intern SEO & Digital Marketing @ Papernest (mercato IT).
-Task principale: creazione contenuti SEO (HTML/CSS puro) per papernest.it.
+Workspace contenuti SEO per papernest.it. HTML/CSS puro per WordPress.
+
+## Design System (gate obbligatorio)
+
+**Prima di scrivere qualsiasi HTML/CSS**: leggere `work/design-system/CLAUDE.md` (entry point Design System CAT).
+
+Reference rapido:
+- `work/design-system/design_tokens.css` — CSS variables pronte all'uso
+- `work/design-system/DESIGN_SYSTEM_SPEC.md` — spec completa (82KB Figma export)
+- Skill gate: `personal/skills/ppn-design-system/SKILL.md`
+
+Colori core: primary `#5a52ff`, navy `#212430`, teal `#02c5ae`, success `#00bc7d`, error `#ff2056`.
+Font: Avenir (heading/body), Inter (system), Exo (display). Radius base: 8px.
 
 ## Tech Stack
-- HTML/CSS puro (inline flexbox > grid per compatibilità WordPress)
-- Deploy su WordPress con componenti custom (`<ppn-deal>`)
-- Brand colors: Purple `#5A51FF` / `#6C75F4`, Green `#49C5AE`
 
-## Design System (obbligatorio)
-**Prima di scrivere qualsiasi HTML/CSS**, leggere la skill **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`).
+- HTML/CSS puro (flexbox > grid per compatibilità WP)
+- Componenti custom WP: `<ppn-deal>`, `<ppn-cta>`, `<ppn-callout>`
+- Placeholder CMS: `$IT_*$`, `$italy_*$` — mai modificarli
 
-Reference files:
-- `work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md` — spec completa colori, font, spacing, componenti
-- `work/landing-risparmio/design-system/design_tokens.css` — CSS variables pronte all'uso
+## Task principali
 
-Token rapidi: primary `#5a52ff`, navy `#212430`, teal `#02c5ae`, success `#00bc7d`, error `#ff2056`. Font: Avenir (heading/body), Inter (system), Exo (display). Radius base: 8px. Border card: `#DDE2F7`.
+- Creazione/modifica pagine comparatore energia (HTML WP-ready)
+- Output diviso in 2 blocchi: INTRO (CSS/JS) + TESTO (contenuto) — campi WP separati
+- Revisione contenuti SEO esistenti
 
-## Conventions
-- Lingua comunicazione: italiano
-- Codice e nomi tecnici: inglese
-- Output HTML: separare testo in un blocco, CSS/JS intro in un altro (per deploy WP)
+## Progetti collegati
+
+- `work/landing-risparmio/` — landing page con tool interattivi
+- `work/audit/` — audit pagine esistenti
+- `work/x or Y/` — confronti fornitori
+- `work/spec_offerte_ready/` — generazione schede offerta
+
+## Convenzioni
+
+- Comunicazione: italiano. Codice e termini tecnici: inglese
 - Qualità production-ready su ogni output

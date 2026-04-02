@@ -24,7 +24,7 @@ Da popolare dopo 3-5 usi reali.
 
 ## Runtime Rules
 1. **Query mirate**: cercare ultimi 14 giorni su AI philosophy, consciousness, alignment, ethics
-2. **Fonti prioritarie**: Stanford HAI, MIT Technology Review, arXiv (cs.AI sezione philosophy, phil-sci), LessWrong (post curati), Noema Magazine, Aeon, Philosophy of AI (journal), Nick Bostrom, David Chalmers, Yoshua Bengio (su alignment)
+2. **Fonti prioritarie**: Stanford HAI, MIT Technology Review, arXiv (cs.AI sezione philosophy, phil-sci), LessWrong (post curati), Noema Magazine, Aeon, Philosophy of AI (journal), Nick Bostrom, David Chalmers, Yoshua Bengio (su alignment), Hacker News newest (`news.ycombinator.com/newest`)
 3. **Bilanciamento**: se la fonte è alignment-focused, bilanciare con prospettiva filosofica accademica e viceversa
 4. **Chiusura con domanda**: ogni output deve chiudere con 1 domanda aperta provocatoria collegata al contenuto
 5. **Output**: ~350 parole, max 400

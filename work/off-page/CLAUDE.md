@@ -54,6 +54,12 @@ Il documento finale segue questo ordine esatto:
 
 ## File di riferimento
 
-- `references/link_pool.md` → pool 633+ URL interni papernest.it (in `work/spec_offerte_ready/references/`)
+- `references/link_pool.md` → pool 633+ URL interni papernest.it (in `work/spec_offerte_ready/references/`). Formato: una riga per link con URL + descrizione
 - Articolo esempio: "Prezzi gasolio" DOCX (struttura e tono di riferimento)
 - TIPS scrittura: regole formattazione e checklist
+
+## Error handling
+
+- Fonte non raggiungibile / 403 → STOP, chiedere ad Alessandro
+- Fonte troppo corta (< 200 parole utili) → STOP, chiedere un'altra fonte
+- Topic non pertinente energia/telco → segnalare prima di procedere

@@ -31,6 +31,7 @@ Da popolare dopo 3-5 usi reali.
 3. **Fonti con data**: ogni news/paper/articolo citato deve avere la data di pubblicazione tra parentesi. Se non trovi la data, non includerlo
 4. **Delivery in 2 parti**: output diretto in Claude Code. Parte 1 (sezioni 1-2-3), poi chiedere "continuo?" e Parte 2 (sezioni 4-5-6-7)
 5. **Ricerca parallela**: lanciare le WebSearch per le sezioni 3-6 in parallelo per velocità
+   - **Hacker News** (`news.ycombinator.com/newest`) come fonte trasversale: controllare sempre per segnali rilevanti su architettura, AI, e trend tech
 6. **Tono**: collega informato che ti fa il punto, non newsletter. Diretto, con opinione quando serve
 7. **Se un topic è secco**: meglio 1 insight profondo con analisi che riempire con filler. Se davvero non c'è niente, dirlo in 1 riga e espandere un'altra sezione
 8. **Link alle fonti**: includere URL quando possibile, specialmente per paper e articoli

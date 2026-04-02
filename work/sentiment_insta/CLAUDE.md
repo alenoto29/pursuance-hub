@@ -200,9 +200,14 @@ L'analisi sentiment viene eseguita direttamente da Claude Code in conversazione 
 
 Caricalo sempre con `python-dotenv` negli script. Mai hardcodare.
 
-## Convenzioni ereditate dal repo
+## Setup
+
+1. `pip3 install -r requirements.txt`
+2. Creare `.env` con `APIFY_TOKEN=apify_api_...`
+3. Leggere `SPEC.md` per dettagli Apify setup e error handling
+
+## Convenzioni
 
 - Commit in inglese, formato: `type: description`
 - Dati raw mai modificati, solo letti
 - Skills definiscono il COSA, tools il COME
-- Segue il WAT framework (Workflows, Agents, Tools) del repo padre
