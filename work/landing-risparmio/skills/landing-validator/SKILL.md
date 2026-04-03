@@ -1,142 +1,142 @@
 ---
 name: landing-validator
-description: "Audita codice_testo.html per la landing check-up bollette. 9 check: WP compat, JS binding, Sheet integration, CSS radio gate, prezzi, canvas pie, CTA links, Sheet data quality, partner consistency. Attivare prima di ogni publish o dopo modifiche sostanziali."
+description: "Audits codice_testo.html for the bill check-up landing. 9 checks: WP compat, JS binding, Sheet integration, CSS radio gate, pricing, canvas pie, CTA links, Sheet data quality, partner consistency. Activate before every publish or after substantial changes."
 ---
 
-# Landing Validator — Check-up Bollette
+# Landing Validator — Bill Check-up
 
-Skill di controllo e debug per la landing page. Trova problemi **prima** che diventino bug in produzione.
+Control and debug skill for the landing page. Finds problems **before** they become production bugs.
 
 ## Intent
 
-- Obiettivo: individuare tutti i punti di rottura potenziali in `codice_testo.html`
-- Successo: il report elenca ogni problema con severità, causa e fix proposto
-- Fallimento: segnalare solo problemi superficiali senza diagnosi della causa radice
+- Goal: identify all potential breakage points in `codice_testo.html`
+- Success: the report lists every issue with severity, cause, and proposed fix
+- Failure: reporting only superficial problems without root cause diagnosis
 
 ## Gotchas
 
-- **WP strippa handler inline**: anche se il codice è corretto, WP può rimuovere `onclick`/`onchange`. Cerca SEMPRE questi pattern nell'HTML.
-- **Il try/catch inghiotte errori silenziosamente**: se una funzione lancia eccezione, il `catch(e){}` la nasconde. I punti critici vanno controllati logicamente, non solo cercando `console.error`.
-- **buildAccordion/buildQuizOffers injection**: la chiave del match è `.nm` textContent vs nome in Sheet. Un solo carattere di differenza (es. "Iren Luce Gas" vs "Iren") causa injection silenziosa fallita.
-- **LANDING_DATA_URL vuota o sbagliata**: se la URL è `''` o non HTTPS, il fetch non parte. Controllare sempre.
-- **Sheet JSON malformato**: se una cella del Sheet contiene HTML con virgolette non escaped, il JSON può essere invalido. Il fetch fallisce silenziosamente (va nel `.catch`).
-- **Torta 3D e canvas**: il canvas disegna solo se `document.getElementById('tk-pie3d')` trova l'elemento. Se l'ID è cambiato o il canvas è inside un `display:none` al momento del draw, rimane vuoto.
-- **Radio gate e `~` siblings**: il selettore CSS `~` funziona solo tra siblings diretti dello stesso parent. Qualsiasi restructuring dell'HTML che sposta un radio fuori dal suo container rompe la navigazione quiz.
-- **`_quizDone` flag**: se `updateBars()` viene chiamata prima che `_landingData` sia caricato, usa il fallback random. Se chiamata dopo che il Sheet non risponde (timeout), stessa cosa. Verificare che il fetch abbia il timeout giusto.
-- **Accordion `.nm` names**: dopo ogni modifica ai `<summary>`, ri-verificare che i nomi corrispondano ESATTAMENTE alle chiavi del Sheet tab "Offerte".
-- **CSS `.tk` prefix**: le barre e altri componenti dentro `.ckq` devono avere un wrapper `<div class="tk">` per mantenere gli stili. Verificare dopo ogni spostamento di sezioni.
+- **WP strips inline handlers**: even if the code is correct, WP can remove `onclick`/`onchange`. ALWAYS search for these patterns in the HTML.
+- **try/catch silently swallows errors**: if a function throws, `catch(e){}` hides it. Critical points must be checked logically, not just by looking for `console.error`.
+- **buildAccordion/buildQuizOffers injection**: the match key is `.nm` textContent vs name in Sheet. A single character difference (e.g., "Iren Luce Gas" vs "Iren") causes silent injection failure.
+- **Empty or wrong LANDING_DATA_URL**: if the URL is `''` or not HTTPS, the fetch won't start. Always check.
+- **Malformed Sheet JSON**: if a Sheet cell contains HTML with unescaped quotes, the JSON may be invalid. The fetch fails silently (goes to `.catch`).
+- **3D pie and canvas**: the canvas draws only if `document.getElementById('tk-pie3d')` finds the element. If the ID changed or the canvas is inside a `display:none` at draw time, it stays blank.
+- **Radio gate and `~` siblings**: the CSS `~` selector works only between direct siblings of the same parent. Any HTML restructuring that moves a radio out of its container breaks quiz navigation.
+- **`_quizDone` flag**: if `updateBars()` is called before `_landingData` loads, it uses the random fallback. If called after the Sheet doesn't respond (timeout), same thing. Verify the fetch has the right timeout.
+- **Accordion `.nm` names**: after every `<summary>` modification, re-verify that names match EXACTLY the keys in the Sheet "Offerte" tab.
+- **CSS `.tk` prefix**: bars and other components inside `.ckq` must have a `<div class="tk">` wrapper to maintain styles. Verify after every section move.
 
 ## Runtime Rules
 
-1. Leggi `codice_testo.html` per intero prima di fare il report (in chunk da 150 righe)
-2. Per ogni categoria di problemi, assegna severità: 🔴 Critico / 🟡 Medio / 🟢 Basso
-3. Proponi il fix esatto (non generico) per ogni problema critico
-4. Verifica le 9 categorie di check nell'ordine indicato nel Workflow
-5. Se trovi un problema critico, segnalalo subito senza aspettare il report finale
-6. Non modificare il file — solo analizzare e riportare
-7. Per verificare l'integrità Sheet, leggi il JSON dall'endpoint se disponibile
-8. Documenta i casi in cui non puoi verificare (es. WP runtime, fetch live)
+1. Read `codice_testo.html` in full before producing the report (in 150-line chunks)
+2. For each problem category, assign severity: 🔴 Critical / 🟡 Medium / 🟢 Low
+3. Propose the exact fix (not generic) for every critical problem
+4. Verify the 9 check categories in the order listed in the Workflow
+5. If you find a critical problem, flag it immediately without waiting for the final report
+6. Don't modify the file — only analyze and report
+7. To verify Sheet integrity, read the JSON from the endpoint if available
+8. Document cases you can't verify (e.g., WP runtime, live fetch)
 
 ## Test Prompt
 
-### Test 1 — Post-modifica
-Input: "Ho spostato il grafico barre dentro il quiz, verifica che non si sia rotto niente"
-Comportamento atteso: controlla che `id="tk-bars"` sia unico, che il wrapper `.tk` sia presente, che `updateBars()` sia ancora collegata a `runCalc()`.
+### Test 1 — Post-modification
+Input: "I moved the bar chart inside the quiz, verify nothing broke"
+Expected behavior: checks that `id="tk-bars"` is unique, that the `.tk` wrapper is present, that `updateBars()` is still connected to `runCalc()`.
 
 ### Test 2 — Pre-publish
-Input: "Sto per pubblicare su WP, esegui il validator"
-Comportamento atteso: report completo su tutti e 9 i check, con lista prioritizzata di fix da fare prima del publish.
+Input: "I'm about to publish on WP, run the validator"
+Expected behavior: full report on all 9 checks, with prioritized fix list before publish.
 
-### Test 3 — Debug Sheet
-Input: "Le offerte nell'accordion non si aggiornano dal Sheet"
-Comportamento atteso: verifica LANDING_DATA_URL, verifica nomi `.nm` vs chiavi Sheet, verifica JSON endpoint, propone debug steps.
+### Test 3 — Sheet debug
+Input: "The accordion offers aren't updating from the Sheet"
+Expected behavior: verifies LANDING_DATA_URL, verifies `.nm` names vs Sheet keys, verifies JSON endpoint, proposes debug steps.
 
 ## Input
 
-- `codice_testo.html` (sempre)
-- URL endpoint Sheet (opzionale — per verificare che risponda JSON valido)
-- Descrizione del sintomo (opzionale — per prioritizzare i check)
+- `codice_testo.html` (always)
+- Sheet endpoint URL (optional — to verify it responds with valid JSON)
+- Symptom description (optional — to prioritize checks)
 
 ## Workflow
 
 ### Check 1 — WP Compatibility
-- [ ] Zero `onclick`/`onchange`/`onfocus` inline nell'HTML
-- [ ] Tutti i `<input type="radio/checkbox">` dentro wrapper `<div>` (non figli diretti del root)
-- [ ] Zero classi CSS generiche senza prefisso (`.card`, `.btn`, `.box`)
-- [ ] Zero `<link>` Google Fonts o CSS esterni
-- [ ] Zero plugin-specific markup non supportato
+- [ ] Zero `onclick`/`onchange`/`onfocus` inline in the HTML
+- [ ] All `<input type="radio/checkbox">` inside `<div>` wrappers (not direct children of root)
+- [ ] Zero generic CSS classes without prefix (`.card`, `.btn`, `.box`)
+- [ ] Zero Google Fonts or external CSS `<link>`
+- [ ] Zero unsupported plugin-specific markup
 
 ### Check 2 — JS Binding Integrity
-- [ ] Tutti gli ID referenziati in JS esistono nell'HTML: `ck-spesa`, `ck-forn`, `ck-reg`, `ck-gr`, `ck-calc-btn`, `tk-bars`, `tk-pie3d`, `ck-res-body`
-- [ ] Tutti i `name` referenziati esistono: `ck-tipo`, `ck-casa`, `ck-pers`, `ck-uso`, `tk-dn`
-- [ ] `runCalc()` ha DOPPIO listener: `click` su `#ck-calc-btn` + `change` su `#ck-gr`
-- [ ] `updateBars()` chiamata SOLO da `runCalc()`, non da listener live
-- [ ] `drawPie3dFull()` chiamata sia all'init che su click canvas e change radio `tk-dn`
+- [ ] All IDs referenced in JS exist in HTML: `ck-spesa`, `ck-forn`, `ck-reg`, `ck-gr`, `ck-calc-btn`, `tk-bars`, `tk-pie3d`, `ck-res-body`
+- [ ] All `name` references exist: `ck-tipo`, `ck-casa`, `ck-pers`, `ck-uso`, `tk-dn`
+- [ ] `runCalc()` has DOUBLE listener: `click` on `#ck-calc-btn` + `change` on `#ck-gr`
+- [ ] `updateBars()` called ONLY from `runCalc()`, not from live listeners
+- [ ] `drawPie3dFull()` called both at init and on canvas click and radio `tk-dn` change
 
 ### Check 3 — Sheet Integration
-- [ ] `LANDING_DATA_URL` non è stringa vuota
-- [ ] `buildAccordion()` inietta in `.acc-offers`, NON in `.acc-body`
-- [ ] `buildQuizOffers()` inietta in `.ckq-off-luce`, `.ckq-off-gas`, `.ckq-off-both`
-- [ ] Nomi nei `<div class="nm">` corrispondono ESATTAMENTE alle chiavi Sheet: "Enel Energia", "Iren", "Acea Energia", "Eni Plenitude", "A2A Energia", "Edison", "Sorgenia", "Illumia"
-- [ ] Il fetch ha `.catch` con fallback (non crasha la pagina se Sheet è down)
-- [ ] `offerte_db` array presente nella risposta JSON (se tab Offerte_DB esiste)
-- [ ] `normalizeOffers()` chiamata prima di `buildAccordion()` nel fetch callback
+- [ ] `LANDING_DATA_URL` is not empty string
+- [ ] `buildAccordion()` injects into `.acc-offers`, NOT into `.acc-body`
+- [ ] `buildQuizOffers()` injects into `.ckq-off-luce`, `.ckq-off-gas`, `.ckq-off-both`
+- [ ] Names in `<div class="nm">` match EXACTLY the Sheet keys: "Enel Energia", "Iren", "Acea Energia", "Eni Plenitude", "A2A Energia", "Edison", "Sorgenia", "Illumia"
+- [ ] The fetch has `.catch` with fallback (doesn't crash the page if Sheet is down)
+- [ ] `offerte_db` array present in the JSON response (if Offerte_DB tab exists)
+- [ ] `normalizeOffers()` called before `buildAccordion()` in the fetch callback
 
 ### Check 4 — CSS Radio Gate
-- [ ] `#tk-bars` appare UNA SOLA VOLTA nel DOM
-- [ ] Il `#tk-bars` dentro `.ckq-sr` ha wrapper `<div class="tk">` per mantenere stili
-- [ ] La sezione bars originale (vecchia) è stata rimossa
-- [ ] Radio gate quiz: ogni radio è sibling dei div che controlla (stesso parent)
-- [ ] Selettori `~` non usati tra elementi di parent diversi
+- [ ] `#tk-bars` appears ONLY ONCE in the DOM
+- [ ] The `#tk-bars` inside `.ckq-sr` has `<div class="tk">` wrapper to maintain styles
+- [ ] The original (old) bars section has been removed
+- [ ] Quiz radio gate: every radio is a sibling of the divs it controls (same parent)
+- [ ] `~` selectors not used between elements of different parents
 
-### Check 5 — Prezzi e Stima
-- [ ] Nessuna stima hardcoded nella landing principale (escluso fallback quiz)
-- [ ] `updateBars()` usa formula `calcEstimate()`: prezzo_unitario x consumo + CCV_mensile x 12 quando `_landingData` disponibile
-- [ ] Fallback random attivo solo se `_landingData === null`
-- [ ] Formula per variabili usa `sf.var_luce`/`sf.var_gas` flag (non euristica `< 0.05`)
-- [ ] Tutte le stime usano `_userKwh`/`_userSmc` (non default ISTAT dopo completamento quiz)
+### Check 5 — Pricing & Estimates
+- [ ] No hardcoded estimates in the main landing (excluding quiz fallback)
+- [ ] `updateBars()` uses formula `calcEstimate()`: unit_price x consumption + monthly_CCV x 12 when `_landingData` is available
+- [ ] Random fallback active only if `_landingData === null`
+- [ ] Formula for variable offers uses `sf.var_luce`/`sf.var_gas` flag (not `< 0.05` heuristic)
+- [ ] All estimates use `_userKwh`/`_userSmc` (not ISTAT defaults after quiz completion)
 
 ### Check 6 — Canvas Pie Chart
-- [ ] `<canvas id="tk-pie3d">` esiste nell'HTML
-- [ ] `drawPie3dFull()` chiamata una volta all'init (fuori da qualsiasi `if`)
-- [ ] Il canvas non è dentro un elemento con `display:none` al page load
-- [ ] Click handler canvas e change handler radio `tk-dn` sono registrati
+- [ ] `<canvas id="tk-pie3d">` exists in the HTML
+- [ ] `drawPie3dFull()` called once at init (outside any `if`)
+- [ ] The canvas is not inside an element with `display:none` at page load
+- [ ] Canvas click handler and radio `tk-dn` change handler are registered
 
-### Check 7 — CTA e Link
-- [ ] Nessun link papernest con `/offerte/` che porta a 404 (verifica pattern URL)
-- [ ] `codice_intro.html` è ancora vuoto
-- [ ] `<ppn-cta-block-double>` ha tutti gli attributi obbligatori
-- [ ] Nessun link rotto o URL placeholder non sostituito
+### Check 7 — CTA & Links
+- [ ] No papernest link with `/offerte/` leading to 404 (verify URL pattern)
+- [ ] `codice_intro.html` is still empty
+- [ ] `<ppn-cta-block-double>` has all required attributes
+- [ ] No broken links or unsubstituted URL placeholders
 
-### Check 8 — Sheet Data Quality (se URL disponibile)
-- [ ] Endpoint risponde con JSON valido (non HTML di errore)
-- [ ] `config.PUN` e `config.PSV` sono numeri, non null
-- [ ] `fornitori` array ha almeno 8 elementi
-- [ ] Almeno 3 fornitori hanno `rec: true`
-- [ ] Tab "Offerte" ha almeno qualche `accordion_html` non vuoto
+### Check 8 — Sheet Data Quality (if URL available)
+- [ ] Endpoint responds with valid JSON (not HTML error)
+- [ ] `config.PUN` and `config.PSV` are numbers, not null
+- [ ] `fornitori` array has at least 8 elements
+- [ ] At least 3 suppliers have `rec: true`
+- [ ] "Offerte" tab has at least some non-empty `accordion_html`
 
 ### Check 9 — Partner Consistency
-- [ ] `data-partner` attributes su `<details>` corrispondono al flag partner nel tab Fornitori
-- [ ] I partner in Offerte_DB hanno righe corrispondenti in Fornitori
-- [ ] `applyTipoFilter()` chiamata dopo `buildAccordion()`
+- [ ] `data-partner` attributes on `<details>` match the partner flag in the Fornitori tab
+- [ ] Partners in Offerte_DB have corresponding rows in Fornitori
+- [ ] `applyTipoFilter()` called after `buildAccordion()`
 
 ## Output
 
-Report strutturato con:
-- **Riepilogo**: X critici / Y medi / Z bassi
-- **Problemi critici**: descrizione, causa, fix esatto
-- **Problemi medi**: descrizione + suggerimento
-- **Problemi bassi**: lista compatta
-- **Pronto per publish**: ✅ Sì / ❌ No (solo se zero critici)
+Structured report with:
+- **Summary**: X critical / Y medium / Z low
+- **Critical issues**: description, cause, exact fix
+- **Medium issues**: description + suggestion
+- **Low issues**: compact list
+- **Ready to publish**: ✅ Yes / ❌ No (only if zero critical)
 
 ## QA Gates
 
-- [ ] Tutti e 9 i check completati
-- [ ] Ogni problema critico ha fix specifico proposto
-- [ ] Nessun problema di categoria WP compatibility rimasto aperto
-- [ ] Sheet integration verificata
-- [ ] Verdetto finale chiaro: publish OK o cosa fixare prima
+- [ ] All 9 checks completed
+- [ ] Every critical issue has a specific proposed fix
+- [ ] No WP compatibility issue left open
+- [ ] Sheet integration verified
+- [ ] Clear final verdict: publish OK or what to fix first
 
 ---
 
-v1.1 — Landing check-up bollette. Covers WP compat, JS binding, Sheet integration, CSS radio gate, prezzi, canvas pie, CTA links, Sheet data quality, partner consistency.
+v1.1 — Bill check-up landing. Covers WP compat, JS binding, Sheet integration, CSS radio gate, pricing, canvas pie, CTA links, Sheet data quality, partner consistency.

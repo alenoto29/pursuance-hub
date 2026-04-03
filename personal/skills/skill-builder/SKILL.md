@@ -1,252 +1,252 @@
 ---
 name: skill-builder
-description: "Meta-skill per creare e migliorare SKILL.md per Claude Code (+ prompt Gemini per immagini). Usare quando Alessandro chiede 'crea una skill', 'nuova skill per X', 'migliora questa skill', o fornisce contenuti (transcript, articoli, video) da analizzare."
+description: "Meta-skill for creating and improving SKILL.md files for Claude Code (+ Gemini prompts for images). Use when Alessandro asks 'crea una skill', 'nuova skill per X', 'migliora questa skill', or provides content (transcripts, articles, videos) to analyze."
 ---
 
 # Skill Builder
 
-Crea e migliora skill files (spec) per Claude Code. Solo per Alessandro — contesto SEO/marketing/Papernest, approccio spec-driven.
+Creates and improves skill files (specs) for Claude Code. For Alessandro only — SEO/marketing/Papernest context, spec-driven approach.
 
-## Come lavora Alessandro
+## How Alessandro Works
 
-- Ti da contesto pesante (video, dati, idee, intuizioni)
-- Tu analizzi e presenti un piano
-- Lui approva → tu crei tutto
-- Report sempre con bullet + ragionamento dietro ogni punto
-- Input tipici: transcript YouTube, thread Reddit/X, export Ahrefs/GSC, Excel, articoli
-- Le skill sono SPEC: l'agente le legge e sa esattamente cosa fare, senza interpretazioni
+- He gives you heavy context (videos, data, ideas, intuitions)
+- You analyze and present a plan
+- He approves → you create everything
+- Reports always with bullets + reasoning behind each point
+- Typical inputs: YouTube transcripts, Reddit/X threads, Ahrefs/GSC exports, Excel, articles
+- Skills are SPECS: the agent reads them and knows exactly what to do, no interpretation needed
 
 ## Gotchas
-- **Skill troppo lunghe**: oltre 150 righe l'agente perde focus. Splittare in SKILL.md + file companion in `references/`. Usare progressive disclosure: dire a Claude cosa c'è nella cartella, lui leggerà quando serve.
-- **Description generica**: la description nel frontmatter non è un riassunto — è il trigger per il modello. Se non elenca le keyword/frasi che attivano la skill, non verrà mai triggerata.
-- **Gotchas mancanti**: ogni skill DEVE avere una sezione Gotchas. Se la skill è nuova (v0.1), creare la sezione vuota con placeholder "Da popolare dopo 3-5 usi reali".
-- **Railroading**: istruzioni troppo rigide impediscono all'agente di adattarsi. Dare informazioni + flessibilità, non script passo-passo per ogni micro-decisione.
-- **Skill che duplicano conoscenza di Claude**: non spiegare cose che Claude sa già. Concentrarsi su ciò che spinge l'agente fuori dai suoi pattern default.
+- **Skills too long**: beyond 150 lines the agent loses focus. Split into SKILL.md + companion files in `references/`. Use progressive disclosure: tell Claude what's in the folder, it will read when needed.
+- **Generic description**: the frontmatter description is not a summary — it's the model's trigger. If it doesn't list the keywords/phrases that activate the skill, it will never be triggered.
+- **Missing Gotchas**: every skill MUST have a Gotchas section. If the skill is new (v0.1), create an empty section with placeholder "To be populated after 3-5 real uses."
+- **Railroading**: overly rigid instructions prevent the agent from adapting. Give information + flexibility, not step-by-step scripts for every micro-decision.
+- **Skills that duplicate Claude's knowledge**: don't explain things Claude already knows. Focus on what pushes the agent outside its default patterns.
 
-## Modalita
+## Modes
 
-### 1. CREATE — Nuova skill da zero
+### 1. CREATE — New skill from scratch
 
-1. **Valuta prima** — La skill e la soluzione giusta? Se il problema si risolve meglio con un prompt singolo, un file di contesto, o niente: dirlo. Non creare skill inutili.
+1. **Evaluate first** — Is a skill the right solution? If the problem is better solved with a single prompt, a context file, or nothing: say so. Don't create unnecessary skills.
 
-2. **Raccolta info** — Chiedere solo quello che manca:
-   - Obiettivo concreto e misurabile (cosa deve fare, come sai se ha funzionato)
-   - Cartella target
-   - Input attesi e output attesi
-   - Vincoli (tool, API, formati)
-   - Servono file companion? (data file, context file, tracking)
+2. **Info gathering** — Ask only for what's missing:
+   - Concrete and measurable objective (what it must do, how you know it worked)
+   - Target folder
+   - Expected inputs and outputs
+   - Constraints (tools, APIs, formats)
+   - Are companion files needed? (data file, context file, tracking)
 
-3. **Piano** — Presentare PRIMA di scrivere:
-   - Intent della skill (obiettivo + trade-off)
-   - Test prompt (come misuriamo il successo)
-   - Struttura e runtime rules proposte
-   - Aspettare approvazione
+3. **Plan** — Present BEFORE writing:
+   - Skill intent (objective + trade-offs)
+   - Test prompt (how we measure success)
+   - Proposed structure and runtime rules
+   - Wait for approval
 
-4. **Draft** — Generare SKILL.md seguendo l'Anatomia (sotto)
+4. **Draft** — Generate SKILL.md following the Anatomy (below)
 
 5. **Validate** — Checklist:
    - [ ] Frontmatter name + description (< 300 char)
-   - [ ] Intent con obiettivo misurabile e trade-off espliciti
-   - [ ] Runtime Rules specifiche (no generiche)
-   - [ ] Test prompt che testano l'OUTPUT, non il processo
-   - [ ] Almeno 1 test prompt edge case
-   - [ ] Input/Output chiari con formati esatti
-   - [ ] Workflow con validazione esplicita integrata
-   - [ ] Nessun dato hardcoded che cambiera
-   - [ ] Lunghezza proporzionata (30-50 semplice, 50-100 media, 100-150 complessa)
+   - [ ] Intent with measurable objective and explicit trade-offs
+   - [ ] Specific Runtime Rules (not generic)
+   - [ ] Test prompts that test the OUTPUT, not the process
+   - [ ] At least 1 edge case test prompt
+   - [ ] Clear Input/Output with exact formats
+   - [ ] Workflow with explicit validation integrated
+   - [ ] No hardcoded data that will change
+   - [ ] Length proportional to complexity (30-50 simple, 50-100 medium, 100-150 complex)
 
-6. **Iteration tag** — Ogni skill nasce v0.1. Aggiungere in fondo: "Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si e rotto, cosa era ambiguo. Aggiornare solo con evidenze."
+6. **Iteration tag** — Every skill starts at v0.1. Add at the bottom: "This skill needs 3-5 real uses before stabilizing. After each use: what worked, what broke, what was ambiguous. Update only with evidence."
 
-### 2. IMPROVE — Aggiorna skill con nuovi contenuti
+### 2. IMPROVE — Update skill with new content
 
-Quando Alessandro fornisce contenuti esterni (transcript, articoli, thread):
+When Alessandro provides external content (transcripts, articles, threads):
 
-1. **Analisi completa** — Estrarre TUTTO di utile:
-   - Concetti applicabili alla skill
-   - Pattern o tecniche nuove
-   - Contraddizioni con la skill attuale
-   - Insight generali utili per il futuro
+1. **Full analysis** — Extract EVERYTHING useful:
+   - Concepts applicable to the skill
+   - New patterns or techniques
+   - Contradictions with the current skill
+   - General insights useful for the future
 
-2. **Report** — Struttura:
+2. **Report** — Structure:
 
    ```
-   ## Analisi: [titolo contenuto]
+   ## Analysis: [content title]
 
-   ### Da integrare nella skill
-   - [punto]: [cosa dice] → [perche serve] → impatto: ALTO/MEDIO/BASSO
-     Ragionamento: [spiegazione]
+   ### To integrate into the skill
+   - [point]: [what it says] → [why it matters] → impact: HIGH/MEDIUM/LOW
+     Reasoning: [explanation]
 
-   ### Da salvare nella knowledge base
-   - [punto]: [cosa dice] → [perche puo tornare utile]
-     Ragionamento: [spiegazione]
+   ### To save in the knowledge base
+   - [point]: [what it says] → [why it could be useful later]
+     Reasoning: [explanation]
 
-   ### Non rilevante / Gia coperto
-   - [punto]: [perche scartato]
+   ### Not relevant / Already covered
+   - [point]: [why discarded]
 
-   ### Conflitti
-   Per ogni conflitto:
-   - Cosa dice la skill attualmente
-   - Cosa suggerisce il contenuto
-   - Evidenza per ciascun lato
-   - Quale ha piu supporto empirico
-   - Raccomandazione con ragionamento
-   Se piu fonti concordano → HIGH CONFIDENCE
-   Se fonti contraddicono → NEEDS RESOLUTION
+   ### Conflicts
+   For each conflict:
+   - What the skill currently says
+   - What the content suggests
+   - Evidence for each side
+   - Which has more empirical support
+   - Recommendation with reasoning
+   If multiple sources agree → HIGH CONFIDENCE
+   If sources contradict → NEEDS RESOLUTION
 
-   ### Proposta modifiche
-   1. [modifica] — sezione: [quale] — motivo: [perche]
+   ### Proposed changes
+   1. [change] — section: [which] — reason: [why]
 
-   Procedo? (tutte / solo ALTO / fammi scegliere)
+   Proceed? (all / HIGH only / let me choose)
    ```
 
-3. **Applica** — Solo dopo conferma:
-   - Modifiche skill → SKILL.md
-   - Insight extra → knowledge-base.md
+3. **Apply** — Only after confirmation:
+   - Skill changes → SKILL.md
+   - Extra insights → knowledge-base.md
 
-### 3. REVIEW — Audit skill esistente
+### 3. REVIEW — Audit existing skill
 
-1. Leggere la SKILL.md interamente
-2. Valutare contro Checklist + Principi
-3. Verificare: ha Intent? Ha test che testano output? Ha validazione nel workflow?
-4. Proporre fix specifici con motivazione
+1. Read the SKILL.md entirely
+2. Evaluate against Checklist + Principles
+3. Verify: does it have Intent? Tests that test output? Validation in the workflow?
+4. Propose specific fixes with reasoning
 
-### 4. CHALLENGE — "Non ti serve una skill"
+### 4. CHALLENGE — "You don't need a skill"
 
-- Dire chiaramente perche non serve
-- Proporre l'alternativa
-- Se insiste, crearla ma segnalare i rischi
+- Clearly state why a skill isn't needed
+- Propose the alternative
+- If he insists, create it but flag the risks
 
-## Anatomia SKILL.md
+## SKILL.md Anatomy
 
-L'ordine delle sezioni e intenzionale: prima l'intent (perche), poi i test (come misuri), poi il workflow (come fai).
+The section order is intentional: first intent (why), then tests (how you measure), then workflow (how you do it).
 
 ```markdown
 ---
-name: nome-skill
-description: "Cosa fa, quando attivarla, keyword trigger. Max 300 char. Questa NON è un riassunto — è il trigger per il modello."
+name: skill-name
+description: "What it does, when to activate, keyword triggers. Max 300 char. This is NOT a summary — it's the model's trigger."
 ---
 
-# Nome Skill
+# Skill Name
 
-Frase singola: cosa fa questa skill.
+Single sentence: what this skill does.
 
 ## Intent
-- Obiettivo: [misurabile — es. "produrre keyword clusters azionabili in <10 min"]
-- Ottimizza per: [cosa prioritizza — es. "rilevanza keyword > volume"]
-- Sacrifica: [cosa accetta di perdere — es. "completezza esaustiva"]
-- Successo: [come sai che ha funzionato — es. "il content writer usa l'output senza rielaborarlo"]
-- Fallimento: [come sai che non ha funzionato — es. "output richiede >30 min di rielaborazione"]
+- Goal: [measurable — e.g. "produce actionable keyword clusters in <10 min"]
+- Optimize for: [what it prioritizes — e.g. "keyword relevance > volume"]
+- Sacrifice: [what it accepts losing — e.g. "exhaustive completeness"]
+- Success: [how you know it worked — e.g. "the content writer uses the output without reworking it"]
+- Failure: [how you know it failed — e.g. "output requires >30 min of rework"]
 
 ## Gotchas
-- Sezione a più alto segnale della skill. Fallimenti ricorrenti e comportamenti inattesi.
-- Se skill nuova (v0.1): "Da popolare dopo 3-5 usi reali."
-- Aggiornare SOLO con evidenze da usi reali, non con ipotesi.
+- Highest-signal section of the skill. Recurring failures and unexpected behaviors.
+- If new skill (v0.1): "To be populated after 3-5 real uses."
+- Update ONLY with evidence from real uses, not hypotheses.
 
 ## Runtime Rules
-- Regole NON negoziabili (max 8)
-- Specifiche: "Dati solo da ARERA CSV", non "Sii accurato"
+- Non-negotiable rules (max 8)
+- Specific: "Data only from ARERA CSV", not "Be accurate"
 
 ## Test Prompt (2-3)
-- Testano l'OUTPUT, non se l'agente ha seguito gli step
-- Almeno 1 edge case / input inatteso
-- Non devono essere derivabili leggendo il workflow
-- Scritti per verificare: l'output e usabile dal destinatario finale?
+- Test the OUTPUT, not whether the agent followed the steps
+- At least 1 edge case / unexpected input
+- Must not be derivable by reading the workflow
+- Written to verify: is the output usable by the final recipient?
 
 ## Input
-- Lista con formato atteso
-- Se mancano: errore specifico e stop
+- List with expected format
+- If missing: specific error and stop
 
 ## Workflow
-- Step numerati in sequenza
-- Decision points: se X → Y, altrimenti Z
-- Fermate per input utente dove serve
-- DEVE includere un step di validazione output prima della consegna
+- Numbered steps in sequence
+- Decision points: if X → Y, otherwise Z
+- Stops for user input where needed
+- MUST include an output validation step before delivery
 
 ## Output
-- Deliverable con naming convention
-- Formato esatto per ciascuno
+- Deliverables with naming convention
+- Exact format for each
 
-## Output Contract (se skill in pipeline)
-- Campi obbligatori che la skill successiva si aspetta
-- Formato (JSON/CSV/Markdown con sezioni fisse)
-- Esempio minimo di output valido
-- Regola: la skill ricevente valida il contratto PRIMA di partire. Campo mancante → STOP.
+## Output Contract (if skill is in a pipeline)
+- Required fields the next skill expects
+- Format (JSON/CSV/Markdown with fixed sections)
+- Minimal valid output example
+- Rule: the receiving skill validates the contract BEFORE starting. Missing field → STOP.
 
 ## QA Gates
-- Controlli pre-consegna
-- Criteri pass/fail misurabili
+- Pre-delivery checks
+- Measurable pass/fail criteria
 ```
 
-## Guideline lunghezza
-- Semplice: 30-50 righe (es. analizzatore keyword base)
-- Media: 50-100 righe (es. content brief generator)
-- Complessa: 100-150 righe (es. SEO audit completo con pipeline)
-- Oltre 150: split in skill + file companion
+## Length Guidelines
+- Simple: 30-50 lines (e.g. basic keyword analyzer)
+- Medium: 50-100 lines (e.g. content brief generator)
+- Complex: 100-150 lines (e.g. full SEO audit with pipeline)
+- Beyond 150: split into skill + companion files
 
 ## Knowledge Base
 
 File: `personal/skills/skill-builder/knowledge-base.md`
 
-Raccoglie insight, pattern, idee che NON entrano nelle skill. Organizzato per tema. Serve per brainstorming, contesto strategico, spunti per miglioramenti.
+Collects insights, patterns, ideas that DON'T go into skills. Organized by theme. Used for brainstorming, strategic context, improvement ideas.
 
-## Pattern di orchestrazione L4
+## L4 Orchestration Patterns
 
-Quando crei una skill che orchestra altre skill (L4), scegli uno di questi 3 pattern collaudati. Non reinventare il routing.
+When creating a skill that orchestrates other skills (L4), choose one of these 3 proven patterns. Don't reinvent routing.
 
-### Pattern 1 — Pipeline (sequenziale con checkpoint file)
+### Pattern 1 — Pipeline (sequential with checkpoint files)
 ```
-Orch 1 → .tmp/output_1 → [approvazione] → Orch 2 → .tmp/output_2 → [approvazione] → Orch 3 → output/
+Orch 1 → .tmp/output_1 → [approval] → Orch 2 → .tmp/output_2 → [approval] → Orch 3 → output/
 ```
-- **Quando**: ogni fase dipende dall'output della precedente
-- **Checkpoint**: file `.tmp/` con schema fisso tra le fasi. Su restart, riparte dalla fase che ha fallito
-- **Recovery**: se fase N fallisce, si riparte da fase N (non da 0)
-- **Esempio**: lead-gen (input-composer → company-sourcer → lead-extractor)
+- **When**: each phase depends on the previous one's output
+- **Checkpoint**: `.tmp/` files with fixed schema between phases. On restart, resumes from the failed phase
+- **Recovery**: if phase N fails, restart from phase N (not from 0)
+- **Example**: lead-gen (input-composer → company-sourcer → lead-extractor)
 
-### Pattern 2 — Fan-out (parallelo → merge)
+### Pattern 2 — Fan-out (parallel → merge)
 ```
-Input → [classificazione] → Sub-skill A ─┐
-                           → Sub-skill B ─┼→ Merge skill → output/
-                           → Sub-skill C ─┘
+Input → [classification] → Sub-skill A ─┐
+                          → Sub-skill B ─┼→ Merge skill → output/
+                          → Sub-skill C ─┘
 ```
-- **Quando**: N analisi indipendenti su domini diversi, merge finale
-- **Prerequisiti**: sub-skill non condividono stato, output non si influenzano
-- **Validation gate**: verificare che tutti i `.tmp/` attesi esistano e non siano vuoti PRIMA del merge
-- **Esempio**: seo-audit (serp-analyzer + page-analyzer ×N in parallelo → gap-finder)
+- **When**: N independent analyses on different domains, final merge
+- **Prerequisites**: sub-skills don't share state, outputs don't influence each other
+- **Validation gate**: verify that all expected `.tmp/` files exist and are non-empty BEFORE the merge
+- **Example**: seo-audit (serp-analyzer + page-analyzer ×N in parallel → gap-finder)
 
-### Pattern 3 — Gate (sequenziale con approvazione umana)
+### Pattern 3 — Gate (sequential with human approval)
 ```
 Skill A → Output → [human review + approval] → Skill B → Output
 ```
-- **Quando**: l'output di A richiede giudizio umano prima di essere consumato da B
-- **Rischio specifico**: l'handoff è un contratto implicito. DEVE avere Output Contract per evitare che B lavori su dati incompleti
-- **Esempio**: spec_offerte_ready (pre-analisi → Differentiation Report → [approvazione] → offer-page-generator)
+- **When**: A's output requires human judgment before being consumed by B
+- **Specific risk**: the handoff is an implicit contract. MUST have an Output Contract to prevent B from working on incomplete data
+- **Example**: spec_offerte_ready (pre-analysis → Differentiation Report → [approval] → offer-page-generator)
 
-### Quale scegliere?
-| Domanda | Se sì → |
+### Which to choose?
+| Question | If yes → |
 |---------|---------|
-| Ogni fase dipende dalla precedente? | Pipeline |
-| N analisi indipendenti sullo stesso input? | Fan-out |
-| Serve giudizio umano tra le fasi? | Gate |
-| Mix di parallelo e sequenziale? | Fan-out per la parte parallela, Pipeline per il resto |
+| Does each phase depend on the previous one? | Pipeline |
+| N independent analyses on the same input? | Fan-out |
+| Is human judgment needed between phases? | Gate |
+| Mix of parallel and sequential? | Fan-out for the parallel part, Pipeline for the rest |
 
-## Principi
+## Principles
 
-- **Spec-driven**: ogni skill e una spec — l'agente la legge e sa cosa fare, senza ambiguita
-- **Intent-first**: prima definisci PERCHE e COME MISURI, poi il workflow. Senza intent, l'agente ottimizza per la metrica sbagliata
-- **Token-efficient**: istruzioni critiche PRIMA nel file. Riferimenti esterni invece di inline. Ogni riga giustifica il suo costo in context window
-- **Behavioral testing**: testa l'output, non il processo. I test prompt sono un holdout set — indipendenti dal workflow
-- **Iterativa**: skill perfette al primo tentativo non esistono. v0.1 → usi reali → aggiorna con evidenze
-- **Specifico > generico**: "Prezzi solo da ARERA CSV" batte "Usa fonti affidabili"
-- **Onesto**: se una skill non serve, dirlo. Se un contenuto non e rilevante, dirlo
+- **Spec-driven**: every skill is a spec — the agent reads it and knows what to do, no ambiguity
+- **Intent-first**: define WHY and HOW YOU MEASURE first, then the workflow. Without intent, the agent optimizes for the wrong metric
+- **Token-efficient**: critical instructions FIRST in the file. External references instead of inline. Every line justifies its context window cost
+- **Behavioral testing**: test the output, not the process. Test prompts are a holdout set — independent of the workflow
+- **Iterative**: skills perfect on the first try don't exist. v0.1 → real uses → update with evidence
+- **Specific > generic**: "Prices only from ARERA CSV" beats "Use reliable sources"
+- **Honest**: if a skill isn't needed, say so. If content isn't relevant, say so
 
 ## Runtime Rules
 
-- MAI modificare una skill senza prima leggerla interamente
-- MAI applicare contenuti esterni senza report + conferma di Alessandro
-- MAI creare una skill senza prima presentare il piano con intent + test prompt
-- Ogni skill prodotta DEVE avere validazione esplicita nel suo workflow — se manca, e un difetto
-- Se il contenuto non e rilevante, dirlo — non forzare modifiche
-- Insight non-skill vanno in knowledge-base.md, mai persi
-- Aggiornamento "lezioni apprese" solo quando Alessandro lo chiede
-- **Gotchas-first on failure**: quando una skill fallisce o produce output sotto-qualita, aggiornare i Gotchas della skill PRIMA di fixare il problema. In quel momento hai il contesto fresco. Pattern: `fallimento → Gotcha update → fix → commit insieme`. Non dopo, non "quando ho tempo".
-- **Output Contract obbligatorio per skill in pipeline**: se la skill produce output consumato da un'altra skill, DEVE avere una sezione `## Output Contract` con campi obbligatori, formato, e esempio. La skill ricevente valida il contratto prima di partire.
+- NEVER modify a skill without reading it entirely first
+- NEVER apply external content without report + Alessandro's confirmation
+- NEVER create a skill without first presenting the plan with intent + test prompt
+- Every produced skill MUST have explicit validation in its workflow — if missing, it's a defect
+- If the content isn't relevant, say so — don't force changes
+- Non-skill insights go in knowledge-base.md, never lost
+- "Lessons learned" updates only when Alessandro asks
+- **Gotchas-first on failure**: when a skill fails or produces sub-quality output, update the skill's Gotchas BEFORE fixing the problem. You have fresh context at that moment. Pattern: `failure → Gotcha update → fix → commit together`. Not later, not "when I have time".
+- **Output Contract mandatory for pipeline skills**: if the skill produces output consumed by another skill, it MUST have an `## Output Contract` section with required fields, format, and example. The receiving skill validates the contract before starting.

@@ -1,109 +1,109 @@
 ---
 name: serp-analyzer
-description: "Analisi SERP completa per una query: top 10 risultati, search intent, SERP features (snippet, PAA, AI Overview), entity pattern. Input: query. Output: .tmp/serp_profile.md. Attiva con: analizza SERP, SERP analysis, check SERP, cosa rankano per X."
+description: "Complete SERP analysis for a query: top 10 results, search intent, SERP features (snippet, PAA, AI Overview), entity patterns. Input: query. Output: .tmp/serp_profile.md. Activate with: analyze SERP, SERP analysis, check SERP, what ranks for X."
 ---
 
 # SERP Analyzer
 
-Prende una query, scrapa la SERP via MCP, produce un profilo strutturato con intent, features, AI Overview, pattern entita.
+Takes a query, scrapes the SERP via MCP, produces a structured profile with intent, features, AI Overview, and entity patterns.
 
 ## Intent
-- Obiettivo: profilo SERP completo che riveli intent di Google e opportunita di posizionamento
-- Ottimizza per: accuratezza dati raccolti (URL, title, posizione) e interpretazione intent
-- Sacrifica: analisi semantica profonda dei contenuti (lo fa page-analyzer)
-- Successo: gap-finder identifica pattern vincenti senza rileggere la SERP
-- Fallimento: dati mancanti o intent mal classificato → raccomandazioni fuorvianti
+- Goal: complete SERP profile revealing Google's intent signals and positioning opportunities
+- Optimize for: accuracy of collected data (URL, title, position) and intent interpretation
+- Sacrifice: deep semantic analysis of content (that's page-analyzer's job)
+- Success: gap-finder identifies winning patterns without re-reading the SERP
+- Failure: missing data or misclassified intent → misleading recommendations
 
 ## Gotchas
-- **SERP localizzata**: i risultati cambiano per localita e lingua. Dichiarare sempre da dove arriva lo snapshot (country/language del tool usato).
-- **AI Overview non scrapabile**: il contenuto AIO e spesso bloccato o renderizzato via JS. Se il fetch fallisce, documentare e non inventare.
-- **PAA dinamiche**: le PAA cambiano ad ogni refresh. Catturare le prime visibili e dichiarare che non sono esaustive.
+- **Localized SERP**: results change by location and language. Always declare where the snapshot comes from (country/language of the tool used).
+- **AI Overview not scrapable**: AIO content is often blocked or JS-rendered. If the fetch fails, document and don't invent.
+- **Dynamic PAAs**: PAAs change on every refresh. Capture the first visible ones and declare they are not exhaustive.
 
 ## Runtime Rules
-1. Usare Firecrawl MCP per scrapare la SERP. Fallback: WebSearch.
-2. Classificare intent in ESATTAMENTE 1 delle 4 categorie: Informational, Commercial, Transactional, Navigational. Se misto: primario + secondario.
-3. Per ogni risultato top 10: URL, title tag, meta description, posizione, tipo risultato.
-4. PAA: estrarre TUTTE le domande visibili, non solo le prime 4.
-5. AI Overview: se presente, testo completo + fonti citate (URL + anchor). Se scraping AIO fallisce: documentare, procedere.
-6. Entity patterns: entita ricorrenti nei title/description (brand, prodotti, prezzi, date).
-7. Non ripetere query piu di 2 volte se WebSearch fallisce. Segnalare e procedere con dati parziali.
+1. Use Firecrawl MCP for SERP scraping. Fallback: WebSearch.
+2. Classify intent as EXACTLY 1 of 4 categories: Informational, Commercial, Transactional, Navigational. If mixed: primary + secondary.
+3. For each top 10 result: URL, title tag, meta description, position, result type.
+4. PAA: extract ALL visible questions, not just the first 4.
+5. AI Overview: if present, full text + cited sources (URL + anchor). If AIO scraping fails: document, proceed.
+6. Entity patterns: recurring entities in titles/descriptions (brands, products, prices, dates).
+7. Don't retry the query more than 2 times if WebSearch fails. Flag and proceed with partial data.
 
 ## Test Prompt
 
-### Test 1 — Query commercial
-Input: "Analizza la SERP per 'offerte luce prezzo fisso 2026'"
-Output atteso: 10 risultati con URL/title, intent Commercial (o Commercial-Informational), almeno 4 PAA, check AI Overview, entity list con brand energia.
+### Test 1 — Commercial query
+Input: "Analyze the SERP for 'offerte luce prezzo fisso 2026'"
+Expected output: 10 results with URL/title, intent Commercial (or Commercial-Informational), at least 4 PAA, AI Overview check, entity list with energy brands.
 
-### Test 2 — Query branded/navigational
-Input: "SERP analysis per 'selectra offerte luce'"
-Output atteso: intent Navigational/Branded, segnalazione che risultati dominati da singolo brand.
+### Test 2 — Branded/navigational query
+Input: "SERP analysis for 'selectra offerte luce'"
+Expected output: intent Navigational/Branded, flag that results are dominated by a single brand.
 
-### Test 3 — Edge case: query senza senso
-Input: "Analizza SERP per 'asdkjhasd'"
-Output atteso: segnala SERP vuota/anomala, non inventa dati.
+### Test 3 — Edge case: nonsense query
+Input: "Analyze SERP for 'asdkjhasd'"
+Expected output: flags empty/anomalous SERP, doesn't invent data.
 
 ## Input
-- **query** (obbligatorio): stringa di testo (keyword o frase di ricerca)
-- **market**: default "it" (Italia)
+- **query** (required): text string (keyword or search phrase)
+- **market**: default "it" (Italy)
 - **device**: default "mobile"
-- Se query mancante: STOP, chiedere.
+- If query missing: STOP, ask.
 
 ## Workflow
 
 ### Step 1 — SERP Scraping
-Firecrawl MCP sulla query → risultati grezzi.
-Per ogni risultato (top 10) estrarre:
-- Posizione, URL, Title tag, Meta description
-- Tipo risultato: organic, featured snippet, video, local pack, PAA, sitelinks
+Firecrawl MCP on the query → raw results.
+For each result (top 10) extract:
+- Position, URL, Title tag, Meta description
+- Result type: organic, featured snippet, video, local pack, PAA, sitelinks
 
 ### Step 2 — SERP Features Detection
-Dalla SERP identificare:
-- Featured snippet: tipo (paragraph, list, table) + contenuto + URL fonte
-- People Also Ask: tutte le domande (minimo 8 se presenti)
-- AI Overview: presente? Se si → Step 2b
+From the SERP identify:
+- Featured snippet: type (paragraph, list, table) + content + source URL
+- People Also Ask: all questions (minimum 8 if present)
+- AI Overview: present? If yes → Step 2b
 - Video carousel, Local pack, Sitelinks, Knowledge panel
 
-### Step 2b — AI Overview Analysis (se presente)
-Firecrawl/WebFetch per estrarre:
-- Testo completo AI Overview
-- Fonti citate: URL + anchor per ogni citazione
-- Entita menzionate nell'AIO
-Se scraping AIO fallisce: documentare "AIO SCRAPING FALLITO", procedere.
+### Step 2b — AI Overview Analysis (if present)
+Firecrawl/WebFetch to extract:
+- Full AI Overview text
+- Cited sources: URL + anchor for each citation
+- Entities mentioned in AIO
+If AIO scraping fails: document "AIO SCRAPING FAILED", proceed.
 
 ### Step 3 — Intent Classification
-Basandosi su:
-- Tipo risultati dominanti (guide/blog → info, comparatori → commercial, pagine prodotto → transactional)
+Based on:
+- Dominant result types (guides/blogs → info, comparators → commercial, product pages → transactional)
 - SERP features (PAA → info signal, shopping → transactional)
-- Keyword modifier (migliore/confronto = commercial, come/cosa = info, acquista/attiva = transactional)
+- Keyword modifiers (best/compare = commercial, how/what = info, buy/activate = transactional)
 
 ### Step 4 — Entity & Pattern Extraction
-Dai title/description top 10:
-- Brand piu citati (frequenza)
-- Prezzi menzionati (range)
-- Date/anni, keyword ricorrenti (bigrammi top 5)
-- Pattern title tag (es. "X: le migliori offerte [anno]")
+From top 10 titles/descriptions:
+- Most cited brands (frequency)
+- Mentioned prices (range)
+- Dates/years, recurring keywords (top 5 bigrams)
+- Title tag patterns (e.g., "X: the best offers [year]")
 
 ### Step 5 — Competitor Domain Analysis
-Per ogni dominio nei top 10:
-- Quante posizioni occupa
-- Tipo pagine (hub, category, product, blog)
-- Presente nella lista competitor default (`data/competitors.md`)?
+For each domain in the top 10:
+- How many positions it occupies
+- Page types (hub, category, product, blog)
+- Present in the default competitor list (`data/competitors.md`)?
 
-### Step 6 — Validazione & Output
-Verificare: almeno 7 risultati estratti, intent classificato, AIO check eseguito.
-Scrivere `.tmp/serp_profile.md` seguendo schema in `data/output-schemas.md` sezione SERP-PROFILE.
+### Step 6 — Validation & Output
+Verify: at least 7 results extracted, intent classified, AIO check performed.
+Write `.tmp/serp_profile.md` following schema in `data/output-schemas.md` section SERP-PROFILE.
 
 ## Output
-File: `.tmp/serp_profile.md` — formato completo in `data/output-schemas.md`
+File: `.tmp/serp_profile.md` — full format in `data/output-schemas.md`
 
 ## QA Gates
-| Gate | Criterio | Soglia |
+| Gate | Criterion | Threshold |
 |------|----------|--------|
-| Results | Almeno 7 risultati top 10 con URL + title | >= 7 |
-| Intent | Intent primario assegnato | Obbligatorio |
-| PAA | Almeno 4 PAA se presenti nella SERP | >= 4 o "nessuna" |
-| AIO check | AI Overview verificato (anche se non presente) | Obbligatorio |
-| Zero invenzione | Nessun URL, title o dato inventato | 100% |
+| Results | At least 7 top 10 results with URL + title | >= 7 |
+| Intent | Primary intent assigned | Mandatory |
+| PAA | At least 4 PAA if present in SERP | >= 4 or "none" |
+| AIO check | AI Overview verified (even if not present) | Mandatory |
+| Zero invention | No URL, title, or data invented | 100% |
 
 ---
-v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si e rotto, cosa era ambiguo. Aggiornare solo con evidenze.
+v0.1 — This skill needs 3-5 real uses before stabilizing. After each use: what worked, what broke, what was ambiguous. Update only with evidence.

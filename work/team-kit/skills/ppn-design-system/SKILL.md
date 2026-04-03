@@ -1,75 +1,75 @@
 ---
 name: ppn-design-system
-description: "Gate obbligatorio per qualsiasi output HTML/CSS destinato a papernest.it. Verifica conformita' al Design System CAT. Trigger: qualsiasi task che produce HTML/CSS per papernest."
+description: "Mandatory gate for any HTML/CSS output targeting papernest.it. Verifies Design System CAT conformity. Trigger: any task that produces HTML/CSS for papernest."
 ---
 
 # PPN Design System Gate
 
 ## Intent
 
-- **Obiettivo**: Garantire che ogni output HTML/CSS per papernest.it sia conforme al Design System CAT
-- **Ottimizza per**: Coerenza visiva, manutenibilita', compatibilita' WP
-- **Successo**: Output visivamente identico alle pagine live di papernest.it
-- **Fallimento**: Colori fuori spec, font sbagliati, spacing arbitrari
+- **Goal**: Ensure every HTML/CSS output for papernest.it conforms to Design System CAT
+- **Optimize for**: Visual consistency, maintainability, WP compatibility
+- **Success**: Output visually identical to live papernest.it pages
+- **Failure**: Off-spec colors, wrong fonts, arbitrary spacing
 
 ## Gotchas
 
-- **Troppe sfumature**: Figma ha centinaia di shade — usare SOLO i token core dal CSS (`design_tokens.css`), non inventare variazioni
-- **Font fallback mancante**: Avenir non e' disponibile ovunque — dichiarare sempre lo stack completo: `'Avenir', 'Helvetica Neue', Arial, sans-serif`
-- **WordPress stripping**: WP rimuove alcuni stili inline — usare classi CSS con prefisso, non `style="..."`
-- **Case sensitivity**: I colori nel CSS sono case-insensitive ma lo spec usa lowercase — mantenere lowercase per consistenza
-- **Spacing inventato**: Non usare valori arbitrari (13px, 22px) — solo i valori dalla scala: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64px
-- **Shadow sbagliato**: Non inventare box-shadow — usare solo quelli definiti in `design_tokens.css`
+- **Too many shades**: Figma has hundreds of shades — use ONLY core tokens from CSS (`design_tokens.css`), don't invent variations
+- **Missing font fallback**: Avenir isn't available everywhere — always declare the full stack: `'Avenir', 'Helvetica Neue', Arial, sans-serif`
+- **WordPress stripping**: WP removes some inline styles — use prefixed CSS classes, not `style="..."`
+- **Case sensitivity**: Colors in CSS are case-insensitive but spec uses lowercase — maintain lowercase for consistency
+- **Invented spacing**: Don't use arbitrary values (13px, 22px) — only values from the scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64px
+- **Wrong shadow**: Don't invent box-shadow — use only those defined in `design_tokens.css`
 
 ## Runtime Rules
 
-1. **Leggi SEMPRE** `design-system/DESIGN_SYSTEM_SPEC.md` e `design-system/design_tokens.css` prima di scrivere CSS
-2. **Colori**: solo token dal CSS variables (`--cat-primary`, `--cat-navy`, etc.) — nessun hex hardcoded
-3. **Font**: Avenir (heading/body), Inter (system/UI), Exo (display/numeri) — con fallback stack
-4. **Spacing**: solo valori dalla scala (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128px)
-5. **Border radius**: scala standard (4, 6, 8, 12, 16, 24px, 9999px per pill)
-6. **Shadow**: solo da `design_tokens.css` (`--cat-shadow-sm`, `-md`, `-lg`, `-card`, etc.)
-7. **Componenti PPN**: usare le varianti documentate (`ppn-deal`, `ppn-cta`, `ppn-callout`, `ppn-cta-block-double`)
-8. **Prefissi CSS**: obbligatori per evitare conflitti con il tema WP (`.ckq-`, `.tk-`, `.ppn-`)
+1. **ALWAYS read** `design-system/DESIGN_SYSTEM_SPEC.md` and `design-system/design_tokens.css` before writing CSS
+2. **Colors**: only tokens from CSS variables (`--cat-primary`, `--cat-navy`, etc.) — no hardcoded hex
+3. **Fonts**: Avenir (heading/body), Inter (system/UI), Exo (display/numbers) — with fallback stack
+4. **Spacing**: only values from the scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128px)
+5. **Border radius**: standard scale (4, 6, 8, 12, 16, 24px, 9999px for pill)
+6. **Shadow**: only from `design_tokens.css` (`--cat-shadow-sm`, `-md`, `-lg`, `-card`, etc.)
+7. **PPN components**: use documented variants (`ppn-deal`, `ppn-cta`, `ppn-callout`, `ppn-cta-block-double`)
+8. **CSS prefixes**: mandatory to avoid WP theme conflicts (`.ckq-`, `.tk-`, `.ppn-`)
 
 ## Test Prompt
 
-**Test 1 — Colore non in spec**
-Input: "Usa #3498db per il bottone CTA"
-Output atteso: Rifiuto — suggerisce `--cat-primary` (#5a52ff) o `--cat-teal` (#02c5ae) come alternative
+**Test 1 — Off-spec color**
+Input: "Use #3498db for the CTA button"
+Expected output: Reject — suggest `--cat-primary` (#5a52ff) or `--cat-teal` (#02c5ae) as alternatives
 
-**Test 2 — CTA teal**
-Input: "Crea un bottone CTA teal con bordo arrotondato"
-Output atteso: `background: var(--cat-teal)`, `border-radius: var(--cat-radius-base)` (8px), font Avenir, padding da scala spacing
+**Test 2 — Teal CTA**
+Input: "Create a teal CTA button with rounded border"
+Expected output: `background: var(--cat-teal)`, `border-radius: var(--cat-radius-base)` (8px), Avenir font, padding from spacing scale
 
 **Test 3 — Card pattern**
-Input: "Card con shadow e bordo"
-Output atteso: `box-shadow: var(--cat-shadow-card)`, `border: 1px solid var(--cat-border-default)`, `border-radius: var(--cat-radius-lg)` (12px), padding 24px
+Input: "Card with shadow and border"
+Expected output: `box-shadow: var(--cat-shadow-card)`, `border: 1px solid var(--cat-border-default)`, `border-radius: var(--cat-radius-lg)` (12px), padding 24px
 
 ## Input
 
-Nessun input specifico — questa skill si attiva come pre-step di un'altra skill che produce HTML/CSS.
+No specific input — this skill activates as a pre-step of another skill producing HTML/CSS.
 
 ## Workflow
 
-1. Leggi `design-system/DESIGN_SYSTEM_SPEC.md` (sezioni rilevanti)
-2. Leggi `design-system/design_tokens.css` (token completi)
-3. Verifica che il task principale rispetti i token
-4. Se l'output contiene violazioni, correggi prima di produrre il risultato finale
+1. Read `design-system/DESIGN_SYSTEM_SPEC.md` (relevant sections)
+2. Read `design-system/design_tokens.css` (complete tokens)
+3. Verify that the main task respects the tokens
+4. If the output contains violations, correct before producing the final result
 
 ## Output
 
-Non produce un file — garantisce la conformita' dell'output prodotto dalla skill principale.
+Doesn't produce a file — ensures conformity of the output produced by the main skill.
 
 ## QA Gates
 
 | # | Check | Pass/Fail |
 |---|-------|-----------|
-| 1 | Colori | Tutti da spec (token CSS, nessun hex arbitrario) |
-| 2 | Font stack | Avenir/Inter/Exo con fallback completo |
-| 3 | Spacing | Tutti dalla scala (4-128px) |
-| 4 | Border radius | Dalla scala standard |
-| 5 | Shadow | Solo da design_tokens.css |
-| 6 | Prefissi CSS | Presenti su tutte le classi custom |
-| 7 | Componenti PPN | Usati correttamente, nessun override del tema |
-| 8 | Responsive | Consistente con breakpoint standard |
+| 1 | Colors | All from spec (CSS tokens, no arbitrary hex) |
+| 2 | Font stack | Avenir/Inter/Exo with full fallback |
+| 3 | Spacing | All from scale (4-128px) |
+| 4 | Border radius | From standard scale |
+| 5 | Shadow | Only from design_tokens.css |
+| 6 | CSS prefixes | Present on all custom classes |
+| 7 | PPN components | Used correctly, no theme overrides |
+| 8 | Responsive | Consistent with standard breakpoints |

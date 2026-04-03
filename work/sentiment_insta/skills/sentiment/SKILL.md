@@ -1,116 +1,116 @@
 ---
 name: sentiment
-description: "Analisi sentiment e classificazione tematica dei commenti Instagram sul settore mutuelle francese via Claude Code. Input: cleaned_comments.csv. Output: analyzed_comments.csv con sentiment, tema, pain_point, intensità, verbatim flag. Attivare dopo il cleaning o quando l'utente dice 'analizza', 'sentiment', 'classifica i commenti'."
+description: "Sentiment analysis and thematic classification of Instagram comments on the French mutuelle sector via Claude Code. Input: cleaned_comments.csv. Output: analyzed_comments.csv with sentiment, topic, pain_point, intensity, verbatim flag. Activate after cleaning or when the user says 'analyze', 'sentiment', 'classify comments'."
 ---
 
 # Sentiment Analyzer — Mutuelle France
 
-Classifica ogni commento con sentiment, tema, pain point, intensità emotiva e flag per verbatim/ads. L'analisi viene eseguita direttamente da Claude Code in conversazione.
+Classifies each comment with sentiment, topic, pain point, emotional intensity, and flags for verbatim/ads. Analysis is performed directly by Claude Code in conversation.
 
 ## Intent
 
-- **Obiettivo:** classificare ogni commento con accuratezza >= 95% su sentiment e tema, producendo dati direttamente utilizzabili per estrazione pain point e creative briefs
-- **Ottimizza per:** accuratezza classificazione e qualità dei pain point estratti > velocità o costo
-- **Sacrifica:** costo — meglio spendere $1 in più che avere classificazioni imprecise
-- **Successo:** i pain point estratti sono coerenti con una lettura manuale dei commenti, i verbatim selezionati sono effettivamente rappresentativi
-- **Fallimento:** classificazioni incoerenti, pain point generici, verbatim irrilevanti selezionati
+- **Goal:** classify each comment with >= 95% accuracy on sentiment and topic, producing data directly usable for pain point extraction and creative briefs
+- **Optimize for:** classification accuracy and pain point quality > speed or cost
+- **Sacrifice:** cost — better to spend $1 more than have inaccurate classifications
+- **Success:** extracted pain points are consistent with a manual reading of the comments, selected verbatims are actually representative
+- **Failure:** inconsistent classifications, generic pain points, irrelevant verbatims selected
 
 ## Gotchas
-- **Ironia/sarcasmo francese**: "super service 👏" puo essere sarcasmo. Se il contesto del post e negativo e il commento sembra troppo positivo, flaggare come AMBIGUOUS.
-- **Batch troppo grandi**: processare 500+ commenti in un singolo prompt degrada la qualita. Max 50 commenti per batch.
-- **Pain point troppo generici**: "mauvais service" non e un pain point — e un sentiment. Il pain point deve essere specifico: "delai de remboursement trop long", "impossible de joindre le service client".
+- **French irony/sarcasm**: "super service 👏" can be sarcasm. If the post context is negative and the comment seems overly positive, flag as AMBIGUOUS.
+- **Batches too large**: processing 500+ comments in a single prompt degrades quality. Max 50 comments per batch.
+- **Pain points too generic**: "mauvais service" is not a pain point — it's a sentiment. The pain point must be specific: "delai de remboursement trop long", "impossible de joindre le service client".
 
 ## Runtime Rules
 
-1. L'analisi viene eseguita direttamente da Claude Code in conversazione (no API key necessaria)
-2. I commenti vengono processati in batch leggendo il CSV
-3. Controllare `processed_data/registry.json` per non ri-analizzare commenti già processati
-4. Salvare risultati in `analyzed_comments.csv` al termine dell'analisi
+1. Analysis is performed directly by Claude Code in conversation (no API key needed)
+2. Comments are processed in batches by reading the CSV
+3. Check `processed_data/registry.json` to avoid re-analyzing already processed comments
+4. Save results in `analyzed_comments.csv` after analysis completes
 5. Log in `logs/session_{YYYYMMDD}.log`
 
 ## Test Prompt
 
-### Test 1 — Batch minimo
-Input: 10 commenti francesi sul tema mutuelle.
-Comportamento atteso: ogni commento ha tutti i campi compilati, sentiment coerente con il testo, temi appropriati.
+### Test 1 — Minimum batch
+Input: 10 French comments on the mutuelle topic.
+Expected behavior: every comment has all fields filled, sentiment consistent with text, appropriate topics.
 
-### Test 2 — Commenti ambigui
-Input: 5 commenti sarcastici/ironici in francese.
-Comportamento atteso: sentiment = opposto del letterale, intensità coerente col tono reale. Nessun crash.
+### Test 2 — Ambiguous comments
+Input: 5 sarcastic/ironic French comments.
+Expected behavior: sentiment = opposite of literal, intensity consistent with real tone. No crashes.
 
-### Test 3 — Volume reale
-Input: `cleaned_comments.csv` con ~500 commenti.
-Comportamento atteso: tutti analizzati, distribuzione sentiment plausibile (non > 80% su un valore), file di output valido.
+### Test 3 — Real volume
+Input: `cleaned_comments.csv` with ~500 comments.
+Expected behavior: all analyzed, plausible sentiment distribution (not > 80% on one value), valid output file.
 
 ## Input
 
 - **File:** `processed_data/cleaned_comments.csv`
-- **Colonne richieste:** `comment_id`, `text_clean`, `post_url`, `source_account`
-- **Volume atteso:** 2.000-5.000 commenti per run completa, 1.000-2.500 per test run
+- **Required columns:** `comment_id`, `text_clean`, `post_url`, `source_account`
+- **Expected volume:** 2,000-5,000 comments for full run, 1,000-2,500 for test run
 
 ## Workflow
 
-### Step 1 — Caricamento e validazione
+### Step 1 — Load and validate
 
-1. Caricare `cleaned_comments.csv`
-2. Verificare colonne obbligatorie: `comment_id`, `text_clean`
-3. Scartare righe con `text_clean` vuoto (log count)
-4. Caricare `registry.json` per escludere commenti già analizzati
-5. Log: "Commenti da analizzare: N (N già analizzati, N nuovi)"
+1. Load `cleaned_comments.csv`
+2. Verify required columns: `comment_id`, `text_clean`
+3. Discard rows with empty `text_clean` (log count)
+4. Load `registry.json` to exclude already analyzed comments
+5. Log: "Comments to analyze: N (N already analyzed, N new)"
 
 ### Step 2 — Batching
 
-Raggruppare i commenti in batch da 50.
+Group comments into batches of 50.
 
-Motivazione batch size 50:
-- < 30: troppe chiamate, overhead token di prompt ripetuto
-- 50: buon equilibrio — prompt + 50 commenti ~4.000 token input
-- \> 60: rischio degradazione qualità sui commenti in coda
+Batch size rationale:
+- < 30: too many calls, repeated prompt token overhead
+- 50: good balance — prompt + 50 comments ~4,000 input tokens
+- \> 60: quality degradation risk on trailing comments
 
-### Step 3 — Analisi in conversazione
+### Step 3 — In-conversation analysis
 
-Claude Code legge i commenti dal CSV e li classifica direttamente, producendo per ognuno:
+Claude Code reads comments from the CSV and classifies them directly, producing for each:
 - sentiment, tema, sottotema, pain_point, intensita_emotiva, verbatim_notevole, usabile_in_ads
 
-La classificazione segue il prompt template definito sotto e la tassonomia dei 10 temi.
+Classification follows the prompt template defined below and the 10-topic taxonomy.
 
-### Step 4 — Validazione risultati
+### Step 4 — Result validation
 
-Per ogni commento classificato:
-1. Validare valori: `sentiment` ∈ {positivo, negativo, neutro, misto}, `intensita_emotiva` ∈ [1,5], `tema` ∈ tassonomia
-2. Se un commento ha classificazione dubbia: flag `needs_review: true`
+For each classified comment:
+1. Validate values: `sentiment` ∈ {positivo, negativo, neutro, misto}, `intensita_emotiva` ∈ [1,5], `tema` ∈ taxonomy
+2. If a comment has doubtful classification: flag `needs_review: true`
 
-### Step 5 — Salvataggio
+### Step 5 — Save
 
-1. Scrivere tutti i risultati in `analyzed_comments.csv`
-2. Aggiornare `registry.json`
+1. Write all results to `analyzed_comments.csv`
+2. Update `registry.json`
 
-### Step 6 — Sanity checks post-analisi
+### Step 6 — Post-analysis sanity checks
 
-Dopo tutti i batch:
+After all batches:
 
 ```
-Distribuzione sentiment:
-  positivo: XX% — OK/WARNING se > 80%
+Sentiment distribution:
+  positivo: XX% — OK/WARNING if > 80%
   negativo: XX%
   neutro:   XX%
   misto:    XX%
 
-Distribuzione temi (top 5):
+Topic distribution (top 5):
   PRIX: XX%
   REMBOURSEMENT: XX%
   ...
 
-Verbatim selezionati: N (X% del totale)
-Usabili in ads: N (X% del totale)
-Commenti con needs_review: N
+Verbatims selected: N (X% of total)
+Usable in ads: N (X% of total)
+Comments with needs_review: N
 ```
 
-Se distribuzione anomala (> 80% un sentiment, o > 50% un tema): log WARNING + suggerimento di rivedere il prompt.
+If anomalous distribution (> 80% one sentiment, or > 50% one topic): log WARNING + suggestion to review the prompt.
 
-### Step 7 — Report di analisi
+### Step 7 — Analysis report
 
-Salvare `processed_data/analysis_report.json`:
+Save `processed_data/analysis_report.json`:
 
 ```json
 {
@@ -130,112 +130,112 @@ Salvare `processed_data/analysis_report.json`:
 ## Prompt Template
 
 ```
-Tu es un analyste marketing spécialisé dans le secteur de l'assurance santé complémentaire en France (mutuelle). Tu analyses des commentaires d'utilisateurs sur Instagram pour identifier les pain points réels des consommateurs.
+Tu es un analyste marketing specialise dans le secteur de l'assurance sante complementaire en France (mutuelle). Tu analyses des commentaires d'utilisateurs sur Instagram pour identifier les pain points reels des consommateurs.
 
-Pour chaque commentaire, produis une classification structurée en JSON.
+Pour chaque commentaire, produis une classification structuree en JSON.
 
 ### Instructions:
 
 1. **sentiment**: "positivo", "negativo", "neutro" ou "misto"
-   - "misto" = le commentaire contient des éléments positifs ET négatifs
-   - Pour les commentaires très courts, base-toi sur le ton général
+   - "misto" = le commentaire contient des elements positifs ET negatifs
+   - Pour les commentaires tres courts, base-toi sur le ton general
 
-2. **tema**: un des thèmes suivants:
-   - PRIX: coût, cotisation, augmentation, cher
-   - REMBOURSEMENT: remboursement refusé/lent/partiel, reste à charge
-   - SERVICE_CLIENT: contact difficile, attente, opérateurs
+2. **tema**: un des themes suivants:
+   - PRIX: cout, cotisation, augmentation, cher
+   - REMBOURSEMENT: remboursement refuse/lent/partiel, reste a charge
+   - SERVICE_CLIENT: contact difficile, attente, operateurs
    - COUVERTURE: lacunes, exclusions, plafonds bas
-   - ADMINISTRATIVE: complexité, paperasse, formulaires
+   - ADMINISTRATIVE: complexite, paperasse, formulaires
    - DIGITAL: app, site, espace client, bugs
-   - MEDECIN: accès médecins, réseau, spécialistes
-   - RESILIATION: résiliation difficile, engagement, renouvellement auto
-   - TRANSPARENCE: conditions cachées, surprises, petites lignes
+   - MEDECIN: acces medecins, reseau, specialistes
+   - RESILIATION: resiliation difficile, engagement, renouvellement auto
+   - TRANSPARENCE: conditions cachees, surprises, petites lignes
    - AUTRE: tout le reste
 
-3. **sottotema**: description libre plus spécifique (en français, max 5 mots)
+3. **sottotema**: description libre plus specifique (en francais, max 5 mots)
 
-4. **pain_point**: description synthétique du problème exprimé (null si positif/neutre sans plainte). En italien.
+4. **pain_point**: description synthetique du probleme exprime (null si positif/neutre sans plainte). En italien.
 
 5. **intensita_emotiva**: 1-5
-   - 1 = légère insatisfaction
-   - 2 = plainte modérée
+   - 1 = legere insatisfaction
+   - 2 = plainte moderee
    - 3 = frustration claire
    - 4 = forte indignation
-   - 5 = rage/désespoir
+   - 5 = rage/desespoir
 
-6. **verbatim_notevole**: true si le commentaire est représentatif, détaillé, ou particulièrement éloquent — le genre de citation qu'on mettrait dans une présentation
+6. **verbatim_notevole**: true si le commentaire est representatif, detaille, ou particulierement eloquent — le genre de citation qu'on mettrait dans une presentation
 
 7. **usabile_in_ads**: true si ce commentaire peut directement inspirer un copy publicitaire — il exprime un besoin clair, une frustration universelle, ou une aspiration commune
 
 ### Cas particuliers:
-- Sarcasme/ironie: le sentiment est l'OPPOSÉ du sens littéral
-- Commentaires très courts ("nul", "scandaleux"): classifiables, intensité 3-4
-- Expériences personnelles détaillées: presque toujours verbatim_notevole=true
-- Spam/promo: sentiment=neutro, tema=AUTRE, intensité=1
+- Sarcasme/ironie: le sentiment est l'OPPOSE du sens litteral
+- Commentaires tres courts ("nul", "scandaleux"): classifiables, intensite 3-4
+- Experiences personnelles detaillees: presque toujours verbatim_notevole=true
+- Spam/promo: sentiment=neutro, tema=AUTRE, intensite=1
 
 ### Exemples:
 
-[CM001]: "Franchement j'en ai marre, ça fait 3 mois que j'attends mon remboursement et personne ne répond au téléphone"
-→ {"comment_id":"CM001","sentiment":"negativo","tema":"REMBOURSEMENT","sottotema":"délai remboursement + injoignabilité","pain_point":"Rimborso in attesa da 3 mesi, servizio clienti irraggiungibile","intensita_emotiva":4,"verbatim_notevole":true,"usabile_in_ads":true}
+[CM001]: "Franchement j'en ai marre, ca fait 3 mois que j'attends mon remboursement et personne ne repond au telephone"
+→ {"comment_id":"CM001","sentiment":"negativo","tema":"REMBOURSEMENT","sottotema":"delai remboursement + injoignabilite","pain_point":"Rimborso in attesa da 3 mesi, servizio clienti irraggiungibile","intensita_emotiva":4,"verbatim_notevole":true,"usabile_in_ads":true}
 
-[CM002]: "Super satisfaite de ma mutuelle, les remboursements sont rapides et le service client très réactif 👍"
+[CM002]: "Super satisfaite de ma mutuelle, les remboursements sont rapides et le service client tres reactif 👍"
 → {"comment_id":"CM002","sentiment":"positivo","tema":"REMBOURSEMENT","sottotema":"satisfaction globale","pain_point":null,"intensita_emotiva":1,"verbatim_notevole":false,"usabile_in_ads":false}
 
 [CM003]: "L'appli est pratique pour suivre ses remboursements mais elle bugue tout le temps, c'est insupportable"
 → {"comment_id":"CM003","sentiment":"misto","tema":"DIGITAL","sottotema":"app utile mais instable","pain_point":"App utile ma con bug frequenti che la rendono frustrante","intensita_emotiva":3,"verbatim_notevole":true,"usabile_in_ads":true}
 
-[CM004]: "Quelqu'un sait si on peut changer de mutuelle en cours d'année ?"
+[CM004]: "Quelqu'un sait si on peut changer de mutuelle en cours d'annee ?"
 → {"comment_id":"CM004","sentiment":"neutro","tema":"RESILIATION","sottotema":"question changement mutuelle","pain_point":null,"intensita_emotiva":1,"verbatim_notevole":false,"usabile_in_ads":false}
 
-### Commentaires à analyser:
+### Commentaires a analyser:
 
 {comments}
 
-### Réponds UNIQUEMENT avec un array JSON valide. Chaque élément: comment_id, sentiment, tema, sottotema, pain_point, intensita_emotiva, verbatim_notevole, usabile_in_ads.
+### Reponds UNIQUEMENT avec un array JSON valide. Chaque element: comment_id, sentiment, tema, sottotema, pain_point, intensita_emotiva, verbatim_notevole, usabile_in_ads.
 ```
 
-### Note sul prompt
+### Notes on the prompt
 
-- Il prompt è in francese per massimizzare la comprensione dei commenti
-- I pain_point sono in italiano (lingua del team marketing)
-- I few-shot examples coprono tutti e 4 i sentiment e i temi più rilevanti
-- La scala di intensità 1-5 è esplicitamente calibrata con descrizioni
+- The prompt is in French to maximize comment comprehension
+- Pain points are in Italian (marketing team language)
+- Few-shot examples cover all 4 sentiments and the most relevant topics
+- The 1-5 intensity scale is explicitly calibrated with descriptions
 
 ## Output
 
 ### File: `processed_data/analyzed_comments.csv`
 
-Schema = tutte le colonne di `cleaned_comments.csv` + :
+Schema = all columns from `cleaned_comments.csv` + :
 
-| Campo | Tipo | Descrizione |
+| Field | Type | Description |
 |-------|------|-------------|
 | `sentiment` | string | positivo / negativo / neutro / misto |
-| `tema` | string | Uno dei 10 temi codificati |
-| `sottotema` | string | Descrizione libera in francese |
-| `pain_point` | string/null | Descrizione in italiano (null se non applicabile) |
+| `tema` | string | One of 10 coded topics |
+| `sottotema` | string | Free-form description in French |
+| `pain_point` | string/null | Description in Italian (null if not applicable) |
 | `intensita_emotiva` | int | 1-5 |
-| `verbatim_notevole` | bool | Selezionato come rappresentativo |
-| `usabile_in_ads` | bool | Ispira direttamente un copy ads |
-| `batch_id` | string | ID del batch di analisi |
-| `needs_review` | bool | Flag per commenti con parsing fallito |
+| `verbatim_notevole` | bool | Selected as representative |
+| `usabile_in_ads` | bool | Directly inspires ad copy |
+| `batch_id` | string | Analysis batch ID |
+| `needs_review` | bool | Flag for comments with failed parsing |
 
 ## Cost Estimation
 
-L'analisi sentiment viene eseguita direttamente da Claude Code in conversazione — nessun costo API aggiuntivo. Incluso nel piano Claude Code Max.
+Sentiment analysis is performed directly by Claude Code in conversation — no additional API cost. Included in the Claude Code Max plan.
 
 ## Failure Modes
 
-| Scenario | Comportamento |
+| Scenario | Behavior |
 |----------|--------------|
-| > 80% stesso sentiment | WARNING, suggerire review del prompt/criteri |
-| CSV input vuoto o malformato | Errore: "Eseguire prima il cleaning" — stop |
-| Commenti non classificabili | Flag `needs_review: true`, continuare con gli altri |
+| > 80% same sentiment | WARNING, suggest reviewing prompt/criteria |
+| Empty or malformed input CSV | Error: "Run cleaning first" — stop |
+| Unclassifiable comments | Flag `needs_review: true`, continue with others |
 
 ## QA Gates
 
-- Ogni commento ha tutti i campi non-null (tranne `pain_point` che può essere null)
+- Every comment has all non-null fields (except `pain_point` which can be null)
 - `sentiment` ∈ {positivo, negativo, neutro, misto}
-- `tema` ∈ tassonomia dei 10 temi
+- `tema` ∈ 10-topic taxonomy
 - `intensita_emotiva` ∈ [1, 5]
-- Nessun `comment_id` duplicato
-- File CSV valido UTF-8
+- No duplicate `comment_id`
+- Valid UTF-8 CSV file

@@ -1,204 +1,204 @@
 ---
 name: reporter
-description: "Genera pain points summary, verbatim selection e creative briefs dai dati sentiment analizzati. Input: analyzed_comments.csv. Output: 3 file in insights/. Attivare dopo l'analisi sentiment o quando l'utente dice 'genera report', 'brief creativo', 'dammi gli insight', 'verbatim'."
+description: "Generates pain point summaries, verbatim selections, and creative briefs from analyzed sentiment data. Input: analyzed_comments.csv. Output: 3 files in insights/. Activate after sentiment analysis or when the user says 'generate report', 'creative brief', 'give me insights', 'verbatim'."
 ---
 
-# Insight Reporter — Creative Briefs per Ads Mutuelle
+# Insight Reporter — Creative Briefs for Mutuelle Ads
 
-Aggrega i dati sentiment e produce tre deliverable azionabili: pain point summary, selezione verbatim, e creative briefs per il team ads.
+Aggregates sentiment data and produces three actionable deliverables: pain point summary, verbatim selection, and creative briefs for the ads team.
 
 ## Intent
 
-- **Obiettivo:** produrre 3 file in `insights/` che un team creativo possa usare direttamente per creare ads Meta, senza bisogno di tornare ai dati grezzi
-- **Ottimizza per:** azionabilità — ogni insight deve suggerire un'azione creativa concreta
-- **Sacrifica:** completezza accademica — meglio 5 insight forti che 15 osservazioni generiche
-- **Successo:** il team creativo legge i brief e produce ads in <1 ora senza domande aggiuntive
-- **Fallimento:** gli insight sono generici ("il sentiment è prevalentemente negativo"), i verbatim non sono rappresentativi, i brief richiedono rielaborazione
+- **Goal:** produce 3 files in `insights/` that a creative team can use directly to create Meta ads, without needing to go back to raw data
+- **Optimize for:** actionability — every insight must suggest a concrete creative action
+- **Sacrifice:** academic completeness — 5 strong insights are better than 15 generic observations
+- **Success:** the creative team reads the briefs and produces ads in <1 hour without additional questions
+- **Failure:** generic insights ("sentiment is predominantly negative"), non-representative verbatims, briefs that need reworking
 
 ## Gotchas
-- **Verbatim cherry-picking**: selezionare solo i commenti piu estremi distorce il quadro. I verbatim devono essere rappresentativi del cluster, non gli outlier.
-- **Brief troppo astratti**: "fai leva sulla frustrazione" non e un brief creativo. Servono: headline proposta, angolo specifico, emotion target, CTA suggerita.
-- **Lingua mista nel report**: report in italiano, verbatim in francese, headline ads in francese. Non mischiarli — sezioni separate e chiare.
+- **Verbatim cherry-picking**: selecting only the most extreme comments distorts the picture. Verbatims must be representative of the cluster, not outliers.
+- **Briefs too abstract**: "leverage the frustration" is not a creative brief. Required: proposed headline, specific angle, target emotion, suggested CTA.
+- **Mixed language in reports**: reports in Italian, verbatims in French, ad headlines in French. Don't mix them — separate and clear sections.
 
 ## Runtime Rules
 
-1. `analyzed_comments.csv` è l'unica fonte dati — mai inventare o interpolare
-2. Report e briefs in **italiano** — verbatim restano in **francese**
-3. Ogni affermazione deve avere un dato a supporto (volume, %, intensità)
-4. I commenti nei report sono **anonimizzati** — nessun username
-5. Le headline proposte nei brief sono in **francese** (lingua target ads)
-6. Se un tema ha < 5 commenti, non includerlo nei top pain point
-7. Ordinare sempre per frequenza × intensità media (non solo frequenza)
-8. Max 5 brief creativi — forzare la prioritizzazione
+1. `analyzed_comments.csv` is the only data source — never invent or interpolate
+2. Reports and briefs in **Italian** — verbatims stay in **French**
+3. Every claim must have supporting data (volume, %, intensity)
+4. Comments in reports are **anonymized** — no usernames
+5. Proposed headlines in briefs are in **French** (target ad language)
+6. If a topic has < 5 comments, don't include it in top pain points
+7. Always sort by frequency × average intensity (not frequency alone)
+8. Max 5 creative briefs — force prioritization
 
 ## Test Prompt
 
-### Test 1 — Output completo
-"Genera tutti i report e brief."
-Verifica: esistono `pain_points_summary.md`, `verbatim_selection.csv`, `creative_briefs.md` in `insights/`. Ogni file è completo e coerente con i dati.
+### Test 1 — Full output
+"Generate all reports and briefs."
+Verify: `pain_points_summary.md`, `verbatim_selection.csv`, `creative_briefs.md` exist in `insights/`. Each file is complete and consistent with the data.
 
-### Test 2 — Rigenera singolo brief
-"Aggiorna il brief per REMBOURSEMENT."
-Verifica: solo la sezione REMBOURSEMENT in `creative_briefs.md` viene aggiornata, il resto resta invariato.
+### Test 2 — Regenerate single brief
+"Update the brief for REMBOURSEMENT."
+Verify: only the REMBOURSEMENT section in `creative_briefs.md` is updated, the rest stays unchanged.
 
-### Test 3 — Pochi dati
-"Genera report con solo 50 commenti analizzati."
-Verifica: report generato con warning "campione ridotto", top pain point adattati al volume disponibile.
+### Test 3 — Limited data
+"Generate report with only 50 analyzed comments."
+Verify: report generated with "small sample" warning, top pain points adapted to available volume.
 
 ## Input
 
 - **File:** `processed_data/analyzed_comments.csv`
-- **Colonne richieste:** `comment_id`, `text_original`, `text_clean`, `post_url`, `source_account`, `sentiment`, `tema`, `sottotema`, `pain_point`, `intensita_emotiva`, `verbatim_notevole`, `usabile_in_ads`
-- Se il file non esiste: errore "Eseguire prima l'analisi sentiment."
-- Se colonne mancanti: errore specifico per colonna
+- **Required columns:** `comment_id`, `text_original`, `text_clean`, `post_url`, `source_account`, `sentiment`, `tema`, `sottotema`, `pain_point`, `intensita_emotiva`, `verbatim_notevole`, `usabile_in_ads`
+- If file doesn't exist: error "Run sentiment analysis first."
+- If columns missing: specific error per column
 
 ## Workflow
 
-### Step 1 — Caricamento e calcolo metriche
+### Step 1 — Load data and compute metrics
 
-1. Caricare `analyzed_comments.csv`
-2. Calcolare metriche aggregate:
-   - Distribuzione sentiment globale (% e conteggi)
-   - Distribuzione per tema (% e conteggi)
-   - Intensità media per tema
-   - Score composito per tema: `frequenza_normalizzata * 0.6 + intensita_media_normalizzata * 0.4`
-   - Distribuzione per account
-3. Identificare top 10 pain point per score composito (solo temi con >= 5 commenti)
-4. Estrarre verbatim con `verbatim_notevole: true`
-5. Estrarre commenti con `usabile_in_ads: true`
+1. Load `analyzed_comments.csv`
+2. Compute aggregate metrics:
+   - Global sentiment distribution (% and counts)
+   - Distribution by topic (% and counts)
+   - Average intensity by topic
+   - Composite score per topic: `normalized_frequency * 0.6 + normalized_avg_intensity * 0.4`
+   - Distribution by account
+3. Identify top 10 pain points by composite score (only topics with >= 5 comments)
+4. Extract verbatims with `verbatim_notevole: true`
+5. Extract comments with `usabile_in_ads: true`
 
 ### Step 2 — Pain Points Summary (`insights/pain_points_summary.md`)
 
-Struttura:
+Structure:
 
 ```markdown
 # Pain Points — Mutuelle France | Sentiment Analysis
 
 ## Executive Summary
-[Max 5 righe: il quadro generale. Quanti commenti, quanti negativi, i 3 pain point dominanti, il trend più significativo]
+[Max 5 lines: the big picture. How many comments, how many negative, the 3 dominant pain points, the most significant trend]
 
-## Metodologia
-- Commenti analizzati: N
-- Post Instagram analizzati: N
-- Account monitorati: [lista]
-- Distribuzione sentiment: positivo X%, negativo Y%, neutro Z%, misto W%
+## Methodology
+- Comments analyzed: N
+- Instagram posts analyzed: N
+- Accounts monitored: [list]
+- Sentiment distribution: positive X%, negative Y%, neutral Z%, mixed W%
 
-## Top 10 Pain Point
+## Top 10 Pain Points
 
-### 1. [TEMA] — [Titolo descrittivo]
-- **Volume:** X commenti (Y% del totale negativo/misto)
-- **Intensità media:** Z/5
+### 1. [TOPIC] — [Descriptive title]
+- **Volume:** X comments (Y% of total negative/mixed)
+- **Average intensity:** Z/5
 - **Score:** W
-- **Sottotemi ricorrenti:** [lista]
-- **Verbatim rappresentativi:**
-  > "[citazione in francese]"
-  > "[citazione in francese]"
-- **Insight:** [cosa significa questo per il business]
+- **Recurring subtopics:** [list]
+- **Representative verbatims:**
+  > "[French quote]"
+  > "[French quote]"
+- **Insight:** [what this means for the business]
 
-[... ripetere per top 10]
+[... repeat for top 10]
 
-## Trend per Account
-[Tabella: account | tema dominante | sentiment prevalente | commenti analizzati]
+## Trends by Account
+[Table: account | dominant topic | prevailing sentiment | comments analyzed]
 
-## Segnali Deboli
-[Temi emergenti con volume basso ma intensità alta — potenziali trend futuri]
+## Weak Signals
+[Emerging topics with low volume but high intensity — potential future trends]
 ```
 
 ### Step 3 — Verbatim Selection (`insights/verbatim_selection.csv`)
 
-1. Filtrare commenti con `verbatim_notevole: true`
-2. Se > 100: prendere i top 100 per intensità
-3. Se < 50: abbassare la soglia e includere anche commenti con intensità >= 3
+1. Filter comments with `verbatim_notevole: true`
+2. If > 100: take the top 100 by intensity
+3. If < 50: lower the threshold and include comments with intensity >= 3
 
-Schema CSV:
+CSV schema:
 
-| Colonna | Descrizione |
+| Column | Description |
 |---------|-------------|
-| `text_original` | Testo originale in francese |
-| `tema` | Tema codificato |
-| `sottotema` | Descrizione specifica |
-| `sentiment` | Classificazione sentiment |
+| `text_original` | Original French text |
+| `tema` | Coded topic |
+| `sottotema` | Specific description |
+| `sentiment` | Sentiment classification |
 | `intensita_emotiva` | 1-5 |
-| `pain_point` | Descrizione in italiano |
-| `post_url` | URL del post originale |
+| `pain_point` | Description in Italian |
+| `post_url` | Original post URL |
 | `platform` | Instagram |
-| `source_account` | Account del post |
+| `source_account` | Post account |
 | `usabile_in_ads` | true/false |
 
-Ordinati per `intensita_emotiva` decrescente, poi per `tema`.
+Sorted by `intensita_emotiva` descending, then by `tema`.
 
 ### Step 4 — Creative Briefs (`insights/creative_briefs.md`)
 
-Per i top 5 pain point (per score composito), generare un brief creativo:
+For the top 5 pain points (by composite score), generate a creative brief:
 
 ```markdown
-# Creative Briefs — Ads Meta Mutuelle
+# Creative Briefs — Meta Ads Mutuelle
 
-> Generato da sentiment analysis su N commenti da X post Meta.
-> Ogni brief è basato su dati reali dei consumatori francesi.
+> Generated from sentiment analysis on N comments from X Meta posts.
+> Every brief is based on real data from French consumers.
 
 ---
 
-## Pain Point 1: [TEMA — titolo]
+## Pain Point 1: [TOPIC — title]
 
-**Volume:** X commenti (Y% del totale negativo)
-**Intensità media:** Z/5
-**Piattaforma:** Instagram
+**Volume:** X comments (Y% of total negative)
+**Average intensity:** Z/5
+**Platform:** Instagram
 
-**Insight chiave:** [Cosa vogliono davvero gli utenti — la frustrazione sotto la frustrazione]
+**Key insight:** [What users really want — the frustration beneath the frustration]
 
-**Angolo creativo suggerito:** [Come fare leva su questo pain point in modo empatico, non aggressivo]
+**Suggested creative angle:** [How to leverage this pain point empathetically, not aggressively]
 
-**Esempio copy headline (FR):**
+**Example ad headline (FR):**
 1. "[Headline 1]"
 2. "[Headline 2]"
 3. "[Headline 3]"
 
-**Verbatim di riferimento:**
-> "[Citazione 1 in francese]"
-> "[Citazione 2 in francese]"
-> "[Citazione 3 in francese]"
+**Reference verbatims:**
+> "[French quote 1]"
+> "[French quote 2]"
+> "[French quote 3]"
 
-**Formato ad consigliato:** [es. Video testimonial, Carosello prima/dopo, Statico con verbatim, Story interattiva]
+**Recommended ad format:** [e.g., Video testimonial, Before/after carousel, Static with verbatim, Interactive story]
 
-**Targeting suggerito:** [es. 25-45 anni, urbani, ricerca attiva mutuelle]
+**Suggested targeting:** [e.g., 25-45 years, urban, active mutuelle search]
 
 ---
 
-[... ripetere per top 5]
+[... repeat for top 5]
 ```
 
-### Step 5 — Validazione finale
+### Step 5 — Final validation
 
-- [ ] `pain_points_summary.md`: ogni pain point ha dati a supporto, no frasi generiche
-- [ ] `verbatim_selection.csv`: 50-100 righe, tutti i campi compilati, encoding UTF-8
-- [ ] `creative_briefs.md`: 5 brief completi, headline in francese, insight specifici
-- [ ] Nessun username esposto in nessun file
-- [ ] Coerenza numeri tra i 3 file (stessi conteggi, stesse %)
+- [ ] `pain_points_summary.md`: every pain point has supporting data, no generic phrases
+- [ ] `verbatim_selection.csv`: 50-100 rows, all fields populated, UTF-8 encoding
+- [ ] `creative_briefs.md`: 5 complete briefs, French headlines, specific insights
+- [ ] No username exposed in any file
+- [ ] Number consistency across all 3 files (same counts, same %)
 
 ## Output
 
-| File | Formato | Descrizione |
+| File | Format | Description |
 |------|---------|-------------|
-| `insights/pain_points_summary.md` | Markdown | Executive summary + top 10 pain point con dati |
-| `insights/verbatim_selection.csv` | CSV UTF-8 | 50-100 verbatim selezionati, ordinati per intensità |
-| `insights/creative_briefs.md` | Markdown | 5 brief creativi per ads Meta con headline FR |
+| `insights/pain_points_summary.md` | Markdown | Executive summary + top 10 pain points with data |
+| `insights/verbatim_selection.csv` | CSV UTF-8 | 50-100 selected verbatims, sorted by intensity |
+| `insights/creative_briefs.md` | Markdown | 5 creative briefs for Meta ads with FR headlines |
 
 ## Failure Modes
 
-| Scenario | Comportamento |
+| Scenario | Behavior |
 |----------|--------------|
-| `analyzed_comments.csv` non trovato | Errore: "Eseguire prima l'analisi sentiment" — stop |
-| < 50 commenti analizzati | Warning "campione ridotto", generare comunque con nota |
-| Nessun commento negativo/misto | Warning: "Nessun pain point identificato", generare report con soli dati positivi/neutri |
-| Colonne mancanti | Errore specifico, stop |
-| Tema con < 5 commenti | Escluso dai top pain point, menzionato in "Segnali Deboli" |
-| `insights/` non esiste | Creare automaticamente |
+| `analyzed_comments.csv` not found | Error: "Run sentiment analysis first" — stop |
+| < 50 analyzed comments | Warning "small sample", generate anyway with note |
+| No negative/mixed comments | Warning: "No pain points identified", generate report with positive/neutral data only |
+| Missing columns | Specific error, stop |
+| Topic with < 5 comments | Excluded from top pain points, mentioned in "Weak Signals" |
+| `insights/` doesn't exist | Create automatically |
 
 ## QA Gates
 
-- Ogni pain point ha: volume, intensità, almeno 1 verbatim
-- Le % sommano a ~100% (tolleranza ±1% arrotondamento)
-- I verbatim nel CSV corrispondono a commenti reali in `analyzed_comments.csv`
-- Le headline nei brief sono in francese grammaticalmente corretto
-- Nessun username in nessun output
+- Every pain point has: volume, intensity, at least 1 verbatim
+- Percentages sum to ~100% (±1% rounding tolerance)
+- Verbatims in CSV correspond to real comments in `analyzed_comments.csv`
+- Headlines in briefs are grammatically correct French
+- No username in any output

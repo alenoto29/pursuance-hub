@@ -1,139 +1,139 @@
 ---
 name: ppn-fe-validator
-description: "Sub-skill FE per validazione tecnica HTML destinato a WordPress Papernest. Verifica compatibilità componenti ppn-*, correttezza inline styles, pattern desktop/mobile card, media query, nesting HTML e design system. Trigger: invocata automaticamente da wp-page-modifier dopo ogni modifica, o manualmente per audit tecnico pre-deploy."
+description: "FE sub-skill for technical HTML validation targeting WordPress Papernest. Verifies ppn-* component compatibility, inline style correctness, desktop/mobile card patterns, media queries, HTML nesting, and design system compliance. Trigger: invoked automatically by wp-page-modifier after every change, or manually for pre-deploy technical audit."
 ---
 
 # PPN Front-End Validator
 
-Valida che l'HTML prodotto da wp-page-modifier sia tecnicamente corretto e compatibile con l'ambiente WordPress Papernest, senza rotture al deploy.
+Validates that the HTML produced by wp-page-modifier is technically correct and compatible with the WordPress Papernest environment, with zero breakage on deploy.
 
 ## Intent
-- Obiettivo: intercettare errori tecnici che romperebbero la pagina su WP — zero bug visibili post-incolla
-- Ottimizza per: compatibilità WP Papernest (componenti custom, inline styles, no JS) > pulizia del codice
-- Sacrifica: best practice HTML/CSS puriste — su WP Papernest si usano inline styles e pattern specifici, non è codice ideale ma deve funzionare
-- Successo: ogni errore segnalato è un bug reale che avrebbe rotto la pagina; nessun falso positivo
-- Fallimento: l'HTML passa la validazione ma rompe su WP, o la validazione blocca HTML che funzionerebbe perfettamente
+- Goal: catch technical errors that would break the page on WP — zero visible bugs post-paste
+- Optimize for: WP Papernest compatibility (custom components, inline styles, no JS) > code cleanliness
+- Sacrifice: purist HTML/CSS best practices — WP Papernest uses inline styles and specific patterns; it's not ideal code but it must work
+- Success: every flagged error is a real bug that would have broken the page; no false positives
+- Failure: the HTML passes validation but breaks on WP, or validation blocks HTML that would have worked fine
 
 ## Gotchas
-- **Best practices ≠ WP reality**: inline styles, tag non semantici, pattern non convenzionali sono NORMALI in WP Papernest. Non segnalarli come errori.
-- **CSS :has() supportato**: browser target sono moderni, `:has()` funziona. Non flaggare come incompatibilita.
-- **Tag custom ppn-* non sono errori HTML**: `ppn-deal`, `ppn-cta` sono web components validi nell'ambiente WP. I validatori HTML standard li flaggano — ignorare.
+- **Best practices ≠ WP reality**: inline styles, non-semantic tags, and unconventional patterns are NORMAL in WP Papernest. Don't flag them as errors.
+- **CSS :has() is supported**: target browsers are modern, `:has()` works. Don't flag as incompatibility.
+- **Custom ppn-* tags are not HTML errors**: `ppn-deal`, `ppn-cta` are valid web components in the WP environment. Standard HTML validators flag them — ignore.
 
 ## Runtime Rules
-1. **Validare contro l'ambiente reale, non contro standard ideali** — WP Papernest usa inline styles ovunque, tag custom `ppn-*`, e pattern non convenzionali. Se funziona su WP, è valido
-2. **Errori bloccanti vs warning** — un tag non chiuso è bloccante (rompe la pagina). Un colore leggermente diverso dal design system è warning (non rompe, ma è incoerente)
-3. **Controllare sempre desktop E mobile** — se esiste un pattern `.desktop-card` / `.mobile-card`, verificare che entrambe le versioni siano presenti e coerenti
-4. **Placeholder sacri** — `$IT_*$` e `$italy_*$` devono essere esattamente come nell'originale. Anche un spazio in più li rompe
-5. **Non modificare, solo segnalare** — questa skill non produce HTML corretto, segnala errori a wp-page-modifier che li fixa
-6. **CSS :has() è supportato** — WP Papernest gira su browser moderni, `:has()` funziona. Non segnalarlo come incompatibilità
+1. **Validate against the real environment, not ideal standards** — WP Papernest uses inline styles everywhere, custom `ppn-*` tags, and unconventional patterns. If it works on WP, it's valid
+2. **Blocking errors vs warnings** — an unclosed tag is blocking (breaks the page). A slightly different color from the design system is a warning (doesn't break, but is inconsistent)
+3. **Always check desktop AND mobile** — if a `.desktop-card` / `.mobile-card` pattern exists, verify that both versions are present and consistent
+4. **Sacred placeholders** — `$IT_*$` and `$italy_*$` must be exactly as in the original. Even one extra space breaks them
+5. **Don't modify, only report** — this skill doesn't produce corrected HTML, it reports errors to wp-page-modifier for fixing
+6. **CSS :has() is supported** — WP Papernest runs on modern browsers, `:has()` works. Don't flag it as incompatibility
 
 ## Test Prompt
 
-### Test 1 — Media query mancante
-Input: `<div class="desktop-card" style="display: flex; ...">` presente nel codice, ma nessuna media query per `.desktop-card { display: none !important; }` su mobile
-Output atteso: ERRORE BLOCCANTE — "Card desktop presente ma media query per hide su mobile mancante. La card si sovrapporrà alla versione mobile. Serve: `@media (max-width: 768px) { .desktop-card { display: none !important; } .mobile-card { display: flex !important; } }`"
+### Test 1 — Missing media query
+Input: `<div class="desktop-card" style="display: flex; ...">` present in the code, but no media query for `.desktop-card { display: none !important; }` on mobile
+Expected output: BLOCKING ERROR — "Desktop card present but media query for mobile hide is missing. The card will overlap the mobile version. Required: `@media (max-width: 768px) { .desktop-card { display: none !important; } .mobile-card { display: flex !important; } }`"
 
-### Test 2 — ppn-podium con JSON malformato
-Input: `<ppn-podium podium-items="[ { &quot;logo&quot;: &quot;url&quot;, &quot;title&quot;: &quot;nome, &quot;subtitle&quot;: ... }]">` (virgoletta mancante dopo "nome")
-Output atteso: ERRORE BLOCCANTE — "JSON malformato nell'attributo podium-items di ppn-podium. Virgoletta di chiusura mancante dopo il valore 'title'. Il componente non renderizzerà."
+### Test 2 — ppn-podium with malformed JSON
+Input: `<ppn-podium podium-items="[ { &quot;logo&quot;: &quot;url&quot;, &quot;title&quot;: &quot;nome, &quot;subtitle&quot;: ... }]">` (closing quote missing after "nome")
+Expected output: BLOCKING ERROR — "Malformed JSON in ppn-podium podium-items attribute. Missing closing quote after 'title' value. The component will not render."
 
-### Test 3 — Tutto valido
-Input: badge "Aggiornato GME/ARERA" con inline styles coerenti, placeholder `$IT_today_date$` intatto, nesting corretto
-Output atteso: "PASS — HTML valido, placeholder intatti, stili coerenti con design system."
+### Test 3 — All valid
+Input: "Updated GME/ARERA" badge with consistent inline styles, `$IT_today_date$` placeholder intact, correct nesting
+Expected output: "PASS — Valid HTML, placeholders intact, styles consistent with design system."
 
 ## Input
-- **HTML modificato**: il blocco HTML prodotto da wp-page-modifier
-- **Tipo di blocco**: INTRO o TESTO
-- **Contesto**: quali media query e `<style>` block sono già presenti nella pagina (per evitare duplicati o conflitti)
+- **Modified HTML**: the HTML block produced by wp-page-modifier
+- **Block type**: INTRO or TESTO
+- **Context**: which media queries and `<style>` blocks already exist on the page (to avoid duplicates or conflicts)
 
-Se manca il contesto delle media query esistenti → chiedere o leggere il file sorgente completo.
+If existing media query context is missing → ask or read the complete source file.
 
 ## Workflow
 
-### Step 1 — Validazione struttura HTML
-Verificare:
-- [ ] Tutti i tag aperti hanno un tag di chiusura corrispondente
-- [ ] Il nesting è corretto (nessun `</div>` che chiude un `<p>`, nessun tag incrociato)
-- [ ] Nessun tag `<br />` con syntax errata per WP (accettati: `<br>`, `<br/>`, `<br />`)
-- [ ] Nessun tag `<script>` (non consentito nelle pagine offerte)
-- [ ] I commenti HTML `<!-- ... -->` sono sintatticamente corretti
+### Step 1 — HTML structure validation
+Verify:
+- [ ] All opened tags have a corresponding closing tag
+- [ ] Nesting is correct (no `</div>` closing a `<p>`, no crossed tags)
+- [ ] No `<br />` with syntax errors for WP (accepted: `<br>`, `<br/>`, `<br />`)
+- [ ] No `<script>` tags (not allowed in offer pages)
+- [ ] HTML comments `<!-- ... -->` are syntactically correct
 
-### Step 2 — Validazione componenti ppn-*
-Per ogni componente `ppn-*` presente nell'HTML modificato, verificare:
+### Step 2 — ppn-* component validation
+For each `ppn-*` component present in the modified HTML, verify:
 
-**ppn-intro**: contenuto testo presente, tag chiuso
-**ppn-cta**: attributi richiesti → `call-href` o `app-text`, `cta-color`
-**ppn-cta-block-double**: attributi richiesti → `text-title`, `first-cta-text` (per call-opened) o `first-cta-icon` (per call-closed), `compliance-text`, classe `show-call-opened` o `show-call-closed`
-**ppn-podium**: attributo `podium-items` presente e contenente JSON valido (array di oggetti con `logo`, `title`, `subtitle`, `rating`)
-**ppn-accordion**: attributi richiesti → `title`, `as` (tipicamente "div")
-**ppn-highlight**: contenuto testo presente, tag chiuso
-**ppn-callout**: attributi richiesti → `type` (info/warning), `title`
-**ppn-cta-fullwidth**: attributi richiesti → `title`, `info-text`
+**ppn-intro**: text content present, tag closed
+**ppn-cta**: required attributes → `call-href` or `app-text`, `cta-color`
+**ppn-cta-block-double**: required attributes → `text-title`, `first-cta-text` (for call-opened) or `first-cta-icon` (for call-closed), `compliance-text`, class `show-call-opened` or `show-call-closed`
+**ppn-podium**: `podium-items` attribute present and containing valid JSON (array of objects with `logo`, `title`, `subtitle`, `rating`)
+**ppn-accordion**: required attributes → `title`, `as` (typically "div")
+**ppn-highlight**: text content present, tag closed
+**ppn-callout**: required attributes → `type` (info/warning), `title`
+**ppn-cta-fullwidth**: required attributes → `title`, `info-text`
 
-### Step 3 — Validazione placeholder
-Scansionare tutti i pattern `$...$` nell'HTML e verificare:
-- [ ] Ogni placeholder presente nell'originale è ancora presente nell'output (non eliminato per errore)
-- [ ] Nessun placeholder è stato modificato (anche parzialmente: `$IT_acea` ≠ `$IT_Acea`)
-- [ ] Nessuno spazio aggiunto dentro i dollari (`$ IT_acea $` → rotto)
-- [ ] Se sono stati aggiunti nuovi placeholder (da luce): verificare che seguano la naming convention `$IT_fornitore_TIPO_NUM_Campo$`
+### Step 3 — Placeholder validation
+Scan all `$...$` patterns in the HTML and verify:
+- [ ] Every placeholder present in the original is still present in the output (not accidentally removed)
+- [ ] No placeholder has been modified (even partially: `$IT_acea` ≠ `$IT_Acea`)
+- [ ] No spaces added inside dollar signs (`$ IT_acea $` → broken)
+- [ ] If new placeholders were added (from electricity): verify they follow the naming convention `$IT_fornitore_TIPO_NUM_Campo$`
 
-### Step 4 — Validazione pattern card desktop/mobile
-Se l'HTML contiene card offerta, verificare:
-- [ ] Per ogni `.desktop-card` esiste una `.mobile-card` corrispondente (e viceversa)
-- [ ] Le informazioni sono coerenti tra le due versioni (stesso nome offerta, stesso prezzo, stessa CTA)
-- [ ] Esiste una media query che gestisce `display: none/flex` tra le due versioni
-- [ ] La media query usa il breakpoint corretto: `768px`
-- [ ] La media query è presente una sola volta nel file (non duplicata)
+### Step 4 — Desktop/mobile card pattern validation
+If the HTML contains offer cards, verify:
+- [ ] For each `.desktop-card` there is a corresponding `.mobile-card` (and vice versa)
+- [ ] Information is consistent between the two versions (same offer name, same price, same CTA)
+- [ ] A media query managing `display: none/flex` between the two versions exists
+- [ ] The media query uses the correct breakpoint: `768px`
+- [ ] The media query appears only once in the file (not duplicated)
 
-### Step 5 — Validazione stili inline
-Verificare coerenza con il design system Papernest:
-- [ ] Colore primario: `#5A51FF` o `#5a51ff` o `#5a52ff` (tutte varianti accettate)
-- [ ] Colore secondario header tabelle: `#6c75f4`
+### Step 5 — Inline style validation
+Verify consistency with the Papernest design system:
+- [ ] Primary color: `#5A51FF` or `#5a51ff` or `#5a52ff` (all variants accepted)
+- [ ] Table header secondary color: `#6c75f4`
 - [ ] CTA green: `#00c5af`
-- [ ] Background card vantaggi: `#f5f5ff`
-- [ ] Border card offerta: `2px solid #5A51FF`
-- [ ] Border radius card: `8px`
-- [ ] Box shadow card: `0 0 15px rgba(0, 0, 0, 0.1)` o simile
-- [ ] Font family card: `Arial, sans-serif`
-- [ ] Max-width desktop card: `900px`
-- [ ] Max-width mobile card: `340px`
+- [ ] Benefits card background: `#f5f5ff`
+- [ ] Offer card border: `2px solid #5A51FF`
+- [ ] Card border radius: `8px`
+- [ ] Card box shadow: `0 0 15px rgba(0, 0, 0, 0.1)` or similar
+- [ ] Card font family: `Arial, sans-serif`
+- [ ] Desktop card max-width: `900px`
+- [ ] Mobile card max-width: `340px`
 
-**Nota**: variazioni minori nei colori (es. `#5A51FF` vs `#5a52ff`) sono warning, non errori. Entrambi funzionano.
+**Note**: minor color variations (e.g., `#5A51FF` vs `#5a52ff`) are warnings, not errors. Both work.
 
-### Step 6 — Check conflitti CSS
-- [ ] Nessun blocco `<style>` con selettori che possono collidere con stili esistenti nella pagina
-- [ ] Se si aggiunge un nuovo `<style>`: i nomi delle classi non conflittano con classi già usate
-- [ ] Nessun `!important` su proprietà che potrebbe sovrascrivere stili WP globali (es. `body`, `a`, `p`)
+### Step 6 — CSS conflict check
+- [ ] No `<style>` block with selectors that can collide with existing page styles
+- [ ] If adding a new `<style>`: class names don't conflict with already-used classes
+- [ ] No `!important` on properties that could override global WP styles (e.g., `body`, `a`, `p`)
 
 ### Step 7 — Output
-Se tutti i check passano:
+If all checks pass:
 ```
 ✅ FE Validation: PASS
-[Nota opzionale su warning non bloccanti]
+[Optional note about non-blocking warnings]
 ```
 
-Se ci sono errori:
+If there are errors:
 ```
-❌ FE Validation: FAIL — [N] errori, [M] warning
+❌ FE Validation: FAIL — [N] errors, [M] warnings
 
-ERRORI BLOCCANTI:
-1. **[Categoria]**: [Descrizione] → [Come fixare]
+BLOCKING ERRORS:
+1. **[Category]**: [Description] → [How to fix]
 
-WARNING:
-1. **[Categoria]**: [Descrizione] → [Suggerimento]
+WARNINGS:
+1. **[Category]**: [Description] → [Suggestion]
 ```
 
 ## Output
-- **Verdetto**: PASS o FAIL
-- **Errori bloccanti**: lista numerata con categoria, descrizione, fix. L'HTML NON deve andare su WP finché ci sono errori bloccanti
-- **Warning**: lista numerata con categoria e suggerimento. Non bloccano il deploy ma vanno valutati
+- **Verdict**: PASS or FAIL
+- **Blocking errors**: numbered list with category, description, fix. The HTML MUST NOT go to WP while blocking errors exist
+- **Warnings**: numbered list with category and suggestion. Don't block deploy but should be evaluated
 
 ## QA Gates
-- [ ] Ogni errore bloccante è effettivamente un bug che romperebbe la pagina su WP (no falsi positivi)
-- [ ] Tutti i 6 check del workflow sono stati eseguiti (struttura, ppn-*, placeholder, card, stili, conflitti CSS)
-- [ ] Se il verdetto è PASS, il validator ha effettivamente controllato tutto (non ha skippato check)
-- [ ] Il validator non ha segnalato come errore un pattern valido per WP Papernest (es. inline styles, tag custom)
+- [ ] Every blocking error is actually a bug that would break the page on WP (no false positives)
+- [ ] All 6 workflow checks were performed (structure, ppn-*, placeholders, cards, styles, CSS conflicts)
+- [ ] If the verdict is PASS, the validator actually checked everything (didn't skip checks)
+- [ ] The validator didn't flag a valid WP Papernest pattern as an error (e.g., inline styles, custom tags)
 
 ---
 
-*v0.1 — questa skill si stabilizza dopo 3-5 validazioni reali. Dopo ogni uso: falsi positivi? Errori mancati? Check ridondanti? Aggiornare solo con evidenze.*
+*v0.1 — this skill stabilizes after 3-5 real validations. After each use: false positives? Missed errors? Redundant checks? Update only with evidence.*

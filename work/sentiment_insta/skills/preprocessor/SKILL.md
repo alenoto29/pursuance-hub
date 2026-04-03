@@ -1,130 +1,130 @@
 ---
 name: preprocessor
-description: "Pulizia e filtraggio commenti Instagram scrappati. Filtra lingua (solo francese), rimuove spam/duplicati/commenti troppo corti, arricchisce con metadati. Input: raw_data/*.json. Output: processed_data/cleaned_comments.csv. Attivare dopo lo scraping o quando l'utente dice 'pulisci i dati', 'cleaning', 'prepara i commenti'."
+description: "Cleaning and filtering of scraped Instagram comments. Filters by language (French only), removes spam/duplicates/too-short comments, enriches with metadata. Input: raw_data/*.json. Output: processed_data/cleaned_comments.csv. Activate after scraping or when the user says 'clean the data', 'cleaning', 'prepare comments'."
 ---
 
 # Comment Cleaner
 
-Trasforma i JSON grezzi dallo scraping in un CSV pulito e strutturato, filtrando per lingua francese, rimuovendo spam e duplicati, pronto per l'analisi sentiment.
+Transforms raw JSON files from scraping into a clean, structured CSV, filtering for French language, removing spam and duplicates, ready for sentiment analysis.
 
 ## Intent
 
-- **Obiettivo:** produrre `processed_data/cleaned_comments.csv` con tasso di ritenzione commenti rilevanti >= 60% e zero record con campi vuoti o malformati
-- **Ottimizza per:** qualità dei commenti mantenuti > quantità
-- **Sacrifica:** volume — meglio perdere qualche commento valido che tenere spam
-- **Successo:** il CSV contiene solo commenti in francese, significativi, senza duplicati, pronti per l'analisi
-- **Fallimento:** spam che passa i filtri, commenti validi scartati in massa, campi vuoti nel CSV
+- **Goal:** produce `processed_data/cleaned_comments.csv` with relevant comment retention rate >= 60% and zero records with empty or malformed fields
+- **Optimize for:** quality of retained comments > quantity
+- **Sacrifice:** volume — better to lose some valid comments than keep spam
+- **Success:** the CSV contains only French, meaningful, deduplicated comments ready for analysis
+- **Failure:** spam passing filters, valid comments discarded in bulk, empty fields in CSV
 
 ## Gotchas
-- **Commenti code-switching**: molti utenti francesi mischiano francese e arabo/inglese. Il filtro lingua puo scartare commenti validi con qualche parola straniera. Tenere se >60% del testo e francese.
-- **Duplicati non identici**: utenti che riscrivono lo stesso commento con piccole variazioni. Usare similarita >90% come soglia, non solo match esatto.
-- **Emoji come contenuto**: un commento "😤😤😤 franchement" ha contenuto emotivo valido. Scartare SOLO commenti che sono unicamente emoji senza testo.
+- **Code-switching comments**: many French users mix French and Arabic/English. The language filter can discard valid comments with some foreign words. Keep if >60% of text is French.
+- **Non-identical duplicates**: users who rewrite the same comment with small variations. Use >90% similarity as threshold, not just exact match.
+- **Emoji as content**: a comment "😤😤😤 franchement" has valid emotional content. Discard ONLY comments that are purely emoji with no text.
 
 ## Runtime Rules
 
-1. Leggere solo da `raw_data/` — mai modificare i file raw
-2. Controllare `processed_data/registry.json` per evitare ri-processing
-3. Solo commenti in francese — tutto il resto viene scartato
-4. Commenti < 5 parole → scartati
-5. Commenti solo emoji → scartati
-6. Encoding UTF-8 obbligatorio (caratteri francesi: é, è, ê, ç, à, ù, ô, î, û, ë, ï, ü, æ, œ)
-7. Report di cleaning stampato a console + salvato in `processed_data/cleaning_report.json`
-8. Creare `processed_data/` se non esiste
+1. Read only from `raw_data/` — never modify raw files
+2. Check `processed_data/registry.json` to avoid re-processing
+3. French comments only — everything else is discarded
+4. Comments < 5 words → discarded
+5. Emoji-only comments → discarded
+6. UTF-8 encoding mandatory (French characters: e, e, e, c, a, u, o, i, u, e, i, u, ae, oe)
+7. Cleaning report printed to console + saved in `processed_data/cleaning_report.json`
+8. Create `processed_data/` if it doesn't exist
 
 ## Test Prompt
 
-### Test 1 — Cleaning standard
-Input: 3 file JSON in `raw_data/` con ~200 commenti ciascuno.
-Comportamento atteso: produce `cleaned_comments.csv` con ~360-480 commenti (60-80% retention). Report mostra breakdown per filtro applicato.
+### Test 1 — Standard cleaning
+Input: 3 JSON files in `raw_data/` with ~200 comments each.
+Expected behavior: produces `cleaned_comments.csv` with ~360-480 comments (60-80% retention). Report shows breakdown by applied filter.
 
-### Test 2 — Commenti multilingua
-Input: file JSON con 50% commenti in francese, 30% inglese, 20% altro.
-Comportamento atteso: mantiene solo il 50% francese. Report mostra distribuzione linguistica.
+### Test 2 — Multilingual comments
+Input: JSON file with 50% French, 30% English, 20% other comments.
+Expected behavior: keeps only the 50% French. Report shows language distribution.
 
-### Test 3 — File già processato
-Input: `raw_data/` con 2 file, di cui 1 già in `registry.json`.
-Comportamento atteso: processa solo il nuovo, aggiunge i commenti al CSV esistente.
+### Test 3 — Already processed file
+Input: `raw_data/` with 2 files, 1 already in `registry.json`.
+Expected behavior: processes only the new one, appends comments to existing CSV.
 
 ## Input
 
-- **Sorgente:** `raw_data/{postid}_{YYYYMMDD}.json`
-- **Formato:** JSON prodotto dallo scraper
-- **Struttura attesa:** ogni file contiene `comments[]` con `id`, `text`, `username`, `timestamp`, `likes`
+- **Source:** `raw_data/{postid}_{YYYYMMDD}.json`
+- **Format:** JSON produced by the scraper
+- **Expected structure:** each file contains `comments[]` with `id`, `text`, `username`, `timestamp`, `likes`
 
 ## Workflow
 
-### Step 1 — Caricamento e inventario
+### Step 1 — Loading and inventory
 
-1. Listare tutti i `*.json` in `raw_data/`
-2. Caricare `processed_data/registry.json` (se esiste)
-3. Escludere file già processati
-4. Se non ci sono file nuovi → log "Nessun file nuovo da processare" → stop
+1. List all `*.json` in `raw_data/`
+2. Load `processed_data/registry.json` (if it exists)
+3. Exclude already processed files
+4. If no new files → log "No new files to process" → stop
 
-### Step 2 — Estrazione commenti in struttura piatta
+### Step 2 — Extract comments into flat structure
 
-Per ogni file JSON:
-1. Parsare il JSON
-2. Estrarre ogni commento come record individuale
-3. Aggiungere metadati dal file: `post_url`, `source_account`, `scraped_date`
-4. Generare `comment_id` univoco se non presente
+For each JSON file:
+1. Parse the JSON
+2. Extract each comment as an individual record
+3. Add metadata from the file: `post_url`, `source_account`, `scraped_date`
+4. Generate unique `comment_id` if not present
 
-### Step 3 — Pulizia testo
+### Step 3 — Text cleaning
 
-Applicare in sequenza:
+Apply in sequence:
 
-| Operazione | Dettaglio |
+| Operation | Detail |
 |---|---|
-| Rimozione URL | Eliminare link (`http://`, `https://`, `www.`) |
-| Rimozione menzioni | Rimuovere `@mention` dal testo, conservare in campo `mentions` |
-| Rimozione spazi eccessivi | Collassare spazi multipli, newline, tab in singolo spazio |
-| Normalizzazione unicode | NFC normalization per caratteri accentati francesi |
-| Trim | Rimuovere spazi iniziali e finali |
+| URL removal | Eliminate links (`http://`, `https://`, `www.`) |
+| Mention removal | Remove `@mention` from text, preserve in `mentions` field |
+| Excess whitespace removal | Collapse multiple spaces, newlines, tabs into single space |
+| Unicode normalization | NFC normalization for French accented characters |
+| Trim | Remove leading and trailing whitespace |
 
-**NOTA:** Le emoji NON vengono rimosse né convertite in label. Vengono mantenute nel testo originale ma non contano ai fini del word count per il filtro lunghezza.
+**NOTE:** Emojis are NOT removed or converted to labels. They are kept in the original text but don't count toward word count for the length filter.
 
 ### Step 4 — Language detection
 
-Usare `langdetect` per identificare la lingua di ogni commento:
-- **Mantenere:** solo commenti con lingua rilevata = `fr`
-- **Scartare:** tutto il resto
-- **Edge case:** commenti troppo corti per language detection affidabile (< 10 caratteri) → mantenerli se contengono parole francesi comuni
+Use `langdetect` to identify each comment's language:
+- **Keep:** only comments with detected language = `fr`
+- **Discard:** everything else
+- **Edge case:** comments too short for reliable language detection (< 10 characters) → keep if they contain common French words
 
-### Step 5 — Filtri di qualità
+### Step 5 — Quality filters
 
-| Filtro | Criterio | Azione |
+| Filter | Criterion | Action |
 |--------|----------|--------|
-| Lunghezza | < 5 parole (escluse emoji) | Scartare |
-| Solo emoji | Nessun testo dopo rimozione emoji | Scartare |
-| Spam FR | "suivez-moi", "lien dans ma bio", "DM pour", "abonnez-vous", "code promo" | Scartare |
-| Spam EN | "follow me", "check my page", "DM for collab", "link in bio" | Scartare |
-| Hashtag eccessivi | > 3 hashtag | Scartare |
-| Menzioni eccessive | > 3 menzioni | Scartare |
-| Pattern ripetuti | Stesso testo identico dallo stesso utente su post diversi | Scartare |
+| Length | < 5 words (excluding emoji) | Discard |
+| Emoji only | No text after emoji removal | Discard |
+| FR spam | "suivez-moi", "lien dans ma bio", "DM pour", "abonnez-vous", "code promo" | Discard |
+| EN spam | "follow me", "check my page", "DM for collab", "link in bio" | Discard |
+| Excessive hashtags | > 3 hashtags | Discard |
+| Excessive mentions | > 3 mentions | Discard |
+| Repeated patterns | Same identical text from same user on different posts | Discard |
 
-### Step 6 — Deduplicazione
+### Step 6 — Deduplication
 
-Rimuovere commenti con testo identico (case-insensitive, dopo pulizia). Mantenere la prima occorrenza.
+Remove comments with identical text (case-insensitive, after cleaning). Keep the first occurrence.
 
 ### Step 7 — Enrichment
 
-Aggiungere campi calcolati:
+Add computed fields:
 
-| Campo | Tipo | Descrizione |
+| Field | Type | Description |
 |---|---|---|
-| `word_count` | int | Parole nel testo pulito |
-| `has_question` | bool | Contiene `?` |
-| `has_exclamation` | bool | Contiene `!` |
+| `word_count` | int | Words in cleaned text |
+| `has_question` | bool | Contains `?` |
+| `has_exclamation` | bool | Contains `!` |
 
-### Step 8 — Salvataggio
+### Step 8 — Save
 
-1. Se `cleaned_comments.csv` esiste già → appendere i nuovi commenti (no duplicati)
-2. Se non esiste → creare da zero
-3. Encoding UTF-8, separatore virgola
-4. Aggiornare `registry.json` con i file appena processati
+1. If `cleaned_comments.csv` already exists → append new comments (no duplicates)
+2. If it doesn't exist → create from scratch
+3. UTF-8 encoding, comma separator
+4. Update `registry.json` with just-processed files
 
-### Step 9 — Report di cleaning
+### Step 9 — Cleaning report
 
-Stampare e salvare in `processed_data/cleaning_report.json`:
+Print and save in `processed_data/cleaning_report.json`:
 
 ```json
 {
@@ -146,38 +146,38 @@ Stampare e salvare in `processed_data/cleaning_report.json`:
 
 ## Output
 
-### Schema CSV: `processed_data/cleaned_comments.csv`
+### CSV schema: `processed_data/cleaned_comments.csv`
 
-| Colonna | Tipo | Nullable | Descrizione |
+| Column | Type | Nullable | Description |
 |---------|------|----------|-------------|
-| `comment_id` | string | No | ID univoco |
-| `post_url` | string | No | URL del post Instagram |
-| `source_account` | string | No | Handle Instagram |
-| `username` | string | No | Autore del commento |
-| `text_original` | string | No | Testo originale |
-| `text_clean` | string | No | Testo dopo pulizia |
-| `mentions` | string | Sì | Menzioni estratte, separate da virgola |
-| `word_count` | int | No | Parole nel testo pulito |
-| `has_question` | bool | No | Contiene `?` |
-| `has_exclamation` | bool | No | Contiene `!` |
-| `scraped_date` | date | No | Data dello scraping |
+| `comment_id` | string | No | Unique ID |
+| `post_url` | string | No | Instagram post URL |
+| `source_account` | string | No | Instagram handle |
+| `username` | string | No | Comment author |
+| `text_original` | string | No | Original text |
+| `text_clean` | string | No | Text after cleaning |
+| `mentions` | string | Yes | Extracted mentions, comma-separated |
+| `word_count` | int | No | Words in cleaned text |
+| `has_question` | bool | No | Contains `?` |
+| `has_exclamation` | bool | No | Contains `!` |
+| `scraped_date` | date | No | Scraping date |
 
 ## Validation
 
-Prima del salvataggio:
-1. Nessun `text_clean` vuoto
-2. Tutti i campi non-nullable presenti
-3. `word_count` coerente con `len(text_clean.split())`
-4. Nessun duplicato residuo
-5. Encoding UTF-8 corretto
+Before saving:
+1. No empty `text_clean`
+2. All non-nullable fields present
+3. `word_count` consistent with `len(text_clean.split())`
+4. No residual duplicates
+5. Correct UTF-8 encoding
 
 ## Failure Modes
 
-| Scenario | Comportamento |
+| Scenario | Behavior |
 |----------|--------------|
-| File JSON malformato | Log errore, saltare, continuare |
-| File JSON vuoto / 0 commenti | Log warning, nessun contributo al CSV |
-| `langdetect` non disponibile | Fallback: mantenere tutti i commenti, flag nel report |
-| Tutti i commenti di un post scartati | Log warning, annotare nel report |
-| Disco pieno | Log errore critico, stop, segnalare file salvati con successo |
-| `raw_data/` vuota | Messaggio: "Nessun file raw trovato. Eseguire prima lo scraping." — stop |
+| Malformed JSON file | Log error, skip, continue |
+| Empty JSON file / 0 comments | Log warning, no CSV contribution |
+| `langdetect` not available | Fallback: keep all comments, flag in report |
+| All comments from a post discarded | Log warning, annotate in report |
+| Disk full | Log critical error, stop, report successfully saved files |
+| `raw_data/` empty | Message: "No raw files found. Run scraping first." — stop |

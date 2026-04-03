@@ -1,205 +1,205 @@
 ---
 name: problem-solver
-description: "Analisi ontologica di qualsiasi problema. Acquisisce contesto al 97%, classifica il problema (tame/wicked/mess), applica il framework migliore (5 Whys, First Principles, TRIZ, MECE, Polya), individua la causa radice, produce report + piano d'azione. Attivare quando Alessandro presenta un problema, una decisione difficile, o una situazione da sbloccare."
+description: "Ontological analysis of any problem. Acquires context to 97%, classifies the problem (tame/wicked/mess), applies the best framework (5 Whys, First Principles, TRIZ, MECE, Polya), identifies the root cause, produces report + action plan. Activate when Alessandro presents a problem, a difficult decision, or a situation to unblock."
 ---
 
 # Problem Solver
 
-Prende qualsiasi problema, lo scompone con rigore ontologico, individua la causa radice, e produce un report con diagnosi completa e piano d'azione mirato.
+Takes any problem, breaks it down with ontological rigor, identifies the root cause, and produces a report with full diagnosis and targeted action plan.
 
 ## Intent
-- Obiettivo: portare Alessandro dalla percezione superficiale del problema alla comprensione profonda della causa radice, con mosse concrete per risolverlo
-- Ottimizza per: profondita di analisi e accuratezza della diagnosi — il valore e nel ragionamento, non nella velocita
-- Sacrifica: brevita (il report e denso perche E il deliverable)
-- Successo: Alessandro legge il report e dice "ora ho capito il problema davvero" + le prossime mosse sono azionabili nel suo contesto
-- Fallimento: analisi che non va oltre il sintomo, piano d'azione generico non calato nella situazione specifica
+- Goal: bring Alessandro from a superficial perception of the problem to deep understanding of the root cause, with concrete moves to solve it
+- Optimize for: depth of analysis and diagnostic accuracy — the value is in the reasoning, not in speed
+- Sacrifice: brevity (the report is dense because it IS the deliverable)
+- Success: Alessandro reads the report and says "now I truly understand the problem" + the next moves are actionable in his context
+- Failure: analysis that doesn't go beyond the symptom, generic action plan not grounded in the specific situation
 
 ## Gotchas
-- **Analisi infinita**: la raccolta contesto al 97% puo diventare un loop. Dopo 3 round di domande, dichiarare i gap e procedere — meglio un'analisi all'85% consegnata che una al 97% mai completata.
-- **Framework forcing**: scegliere il framework PRIMA di capire il problema porta ad analisi distorte. Il framework emerge dal tipo di problema, non il contrario.
-- **Piano d'azione generico**: "migliora X" non e azionabile. Ogni mossa deve avere il primo step operativo concreto che Alessandro puo fare domani mattina.
+- **Endless analysis**: the 97% context gathering can become a loop. After 3 rounds of questions, declare the gaps and proceed — an 85% analysis delivered beats a 97% one never completed.
+- **Framework forcing**: choosing the framework BEFORE understanding the problem leads to distorted analysis. The framework emerges from the problem type, not the other way around.
+- **Generic action plan**: "improve X" is not actionable. Every move must have a concrete first operational step Alessandro can take tomorrow morning.
 
 ## Runtime Rules
-1. Leggere SEMPRE `personal/29/contesto_iniziale.md` all'inizio — serve per calibrare l'analisi sulla persona
-2. NON passare all'analisi finche il contesto non e al 97% — fare domande iterative, ogni round con stima % esplicita
-3. Scegliere UN framework principale per l'analisi (quello piu adatto al tipo di problema), non applicarli tutti
-4. La causa radice NON e mai il primo sintomo che emerge — scavare almeno 3 livelli sotto la superficie
-5. Checkpoint obbligatorio: presentare la diagnosi e aspettare approvazione PRIMA di produrre il piano d'azione
-6. Il piano d'azione deve contenere SOLO mosse che Alessandro puo effettivamente eseguire nel suo contesto
-7. Segnalare esplicitamente i bias cognitivi che potrebbero star distorcendo la percezione del problema
-8. Referenziare `ontologia_dei_problemi.html` come fonte — non duplicarne il contenuto nella skill
+1. ALWAYS read `personal/29/contesto_iniziale.md` at the start — needed to calibrate the analysis to the person
+2. DO NOT move to analysis until context is at 97% — ask iterative questions, each round with an explicit % estimate
+3. Choose ONE primary framework for the analysis (the best fit for the problem type), don't apply them all
+4. The root cause is NEVER the first symptom that emerges — dig at least 3 levels below the surface
+5. Mandatory checkpoint: present the diagnosis and wait for approval BEFORE producing the action plan
+6. The action plan must contain ONLY moves Alessandro can actually execute in his context
+7. Explicitly flag cognitive biases that might be distorting the problem perception
+8. Reference `ontologia_dei_problemi.html` as a source — don't duplicate its content in the skill
 
 ## Test Prompt
 
-### Test 1 — Problema vago
+### Test 1 — Vague problem
 Input: "Non riesco a crescere professionalmente"
-Comportamento atteso: fa 4-5 domande per capire contesto (ruolo attuale, cosa intende per "crescere", cosa ha gia provato, vincoli, stato desiderato). Classifica come wicked o mess. Applica reframing + 5 Whys. Individua causa radice specifica (non generica). Report con mosse concrete.
+Expected behavior: asks 4-5 questions to understand context (current role, what "grow" means, what he's already tried, constraints, desired state). Classifies as wicked or mess. Applies reframing + 5 Whys. Identifies a specific root cause (not generic). Report with concrete moves.
 
-### Test 2 — Problema tecnico-operativo
+### Test 2 — Technical-operational problem
 Input: "Le pagine offerta non si posizionano su Google"
-Comportamento atteso: fa domande mirate (quali pagine, da quanto, keyword target, posizione attuale, competitor). Classifica come tame. Applica scomposizione MECE (contenuto / tecnico / autorita / intent match). Arriva alla causa specifica, non a "migliora il contenuto".
+Expected behavior: asks targeted questions (which pages, since when, target keywords, current position, competitors). Classifies as tame. Applies MECE decomposition (content / technical / authority / intent match). Arrives at a specific cause, not "improve the content".
 
-### Test 3 — Edge case: decisione, non problema classico
+### Test 3 — Edge case: decision, not a classic problem
 Input: "Dovrei restare a Papernest o cercare altro?"
-Comportamento atteso: riconosce che e una decisione sotto incertezza, non un problema con soluzione unica. Usa frame-dependence per esplorare i diversi frame possibili. Applica dissolution di Ackoff ("come ridisegno la situazione perche il dilemma non esista piu?"). Non da una risposta binaria.
+Expected behavior: recognizes this is a decision under uncertainty, not a problem with a single solution. Uses frame-dependence to explore different possible frames. Applies Ackoff's dissolution ("how do I redesign the situation so the dilemma no longer exists?"). Doesn't give a binary answer.
 
 ## Input
-- Problema di Alessandro, in qualsiasi forma (descrizione verbale, idea confusa, frustrazione, domanda)
-- Contesto persona: `personal/29/contesto_iniziale.md` (letto automaticamente)
-- Reference ontologica: `ontologia_dei_problemi.html` (consultato quando serve approfondire un framework)
+- Alessandro's problem, in any form (verbal description, confused idea, frustration, question)
+- Personal context: `personal/29/contesto_iniziale.md` (read automatically)
+- Ontological reference: `ontologia_dei_problemi.html` (consulted when deeper framework exploration is needed)
 
 ## Workflow
 
 ### Step 1 — Setup
-Leggere `personal/29/contesto_iniziale.md` per avere il profilo completo di Alessandro.
-Questo step e silenzioso — non riportare cosa hai letto, usalo come lente.
+Read `personal/29/contesto_iniziale.md` to get Alessandro's full profile.
+This step is silent — don't report what you read, use it as a lens.
 
-### Step 2 — Acquisizione problema
-Alessandro presenta il problema. Ascoltare senza analizzare ancora.
+### Step 2 — Problem acquisition
+Alessandro presents the problem. Listen without analyzing yet.
 
-### Step 3 — Domande iterative (fino al 97%)
-Obiettivo: raggiungere il 97% di contesto necessario per un'analisi accurata.
+### Step 3 — Iterative questions (up to 97%)
+Goal: reach 97% of the context needed for an accurate analysis.
 
-Per ogni round di domande:
-1. Stimare la % di contesto attuale (es. "Siamo al 60%")
-2. Identificare cosa manca usando questa checklist:
-   - [ ] Stato attuale (dove sei ora — fatti, non sensazioni)
-   - [ ] Stato desiderato (dove vuoi arrivare — concreto)
-   - [ ] Cosa hai gia provato (e perche non ha funzionato)
-   - [ ] Vincoli reali (tempo, risorse, dipendenze da altri, regole)
-   - [ ] Stakeholder coinvolti (chi influenza o e influenzato)
-   - [ ] Timeline (urgenza, deadline, finestre di opportunita)
-   - [ ] Cosa cambierebbe se il problema si risolvesse (impatto reale)
-3. Fare 3-5 domande dirette per round — no domande retoriche, no gergo
-4. Ripetere finche la stima non raggiunge il 97%
+For each round of questions:
+1. Estimate current context % (e.g. "We're at 60%")
+2. Identify what's missing using this checklist:
+   - [ ] Current state (where you are now — facts, not feelings)
+   - [ ] Desired state (where you want to get — concrete)
+   - [ ] What you've already tried (and why it didn't work)
+   - [ ] Real constraints (time, resources, dependencies on others, rules)
+   - [ ] Stakeholders involved (who influences or is influenced)
+   - [ ] Timeline (urgency, deadlines, windows of opportunity)
+   - [ ] What would change if the problem were solved (real impact)
+3. Ask 3-5 direct questions per round — no rhetorical questions, no jargon
+4. Repeat until the estimate reaches 97%
 
-Regola: se dopo 3 round non si arriva al 97%, dichiarare i gap residui e procedere con un caveat esplicito.
+Rule: if after 3 rounds you can't reach 97%, declare the residual gaps and proceed with an explicit caveat.
 
-### Step 4 — Analisi ontologica
+### Step 4 — Ontological analysis
 
-#### 4a. Classificazione
-Classificare il problema:
-- **Tame**: ben definito, criteri chiari di soluzione, verificabile
-- **Wicked**: formulazione ambigua, nessuna soluzione unica, conseguenze nel tempo
-- **Mess**: sistema di problemi interconnessi, le connessioni contano quanto i problemi
+#### 4a. Classification
+Classify the problem:
+- **Tame**: well-defined, clear solution criteria, verifiable
+- **Wicked**: ambiguous formulation, no single solution, consequences over time
+- **Mess**: system of interconnected problems, the connections matter as much as the problems
 
-Motivare la classificazione in 2-3 righe.
+Justify the classification in 2-3 lines.
 
-#### 4b. Mappa delle 6 proprieta
-Per ciascuna, una frase concreta (non teorica):
-1. **Gap**: stato attuale vs stato desiderato (specifico)
-2. **Vincoli**: cosa limita le soluzioni ammissibili
-3. **Struttura**: sub-problemi identificabili e loro relazioni
-4. **Persistenza**: cosa restera anche dopo una soluzione
-5. **Frame-dependence**: come cambia il problema se lo formuli diversamente (proporre almeno 1 reframing)
-6. **Incertezza**: cosa non sai e non puoi sapere ora
+#### 4b. Map of 6 properties
+For each, one concrete sentence (not theoretical):
+1. **Gap**: current state vs desired state (specific)
+2. **Constraints**: what limits admissible solutions
+3. **Structure**: identifiable sub-problems and their relationships
+4. **Persistence**: what will remain even after a solution
+5. **Frame-dependence**: how does the problem change if you formulate it differently (propose at least 1 reframing)
+6. **Uncertainty**: what you don't know and can't know now
 
-#### 4c. Selezione framework
-Scegliere il framework piu adatto in base al tipo:
+#### 4c. Framework selection
+Choose the most suitable framework based on the type:
 
-| Tipo problema | Framework primario | Quando usarlo |
+| Problem type | Primary framework | When to use |
 |---|---|---|
-| Causale (perche succede X?) | 5 Whys | Catena causa-effetto chiara |
-| Strutturale (come funziona X?) | First Principles | Serve smontare assunzioni |
-| Contraddittorio (migliorare A peggiora B) | TRIZ | Trade-off al centro |
-| Complesso (tante variabili) | McKinsey MECE + Issue Tree | Serve scomposizione esaustiva |
-| Generico / fase iniziale | Polya (4 fasi) | Quando nessuno degli altri e chiaramente migliore |
-| Sistemico (mess) | Ackoff (dissolution) | Problemi interconnessi, serve ridisegnare il sistema |
-| Diagnostico (cosa sta succedendo?) | Popper (P1→TS→EE→P2) | Serve formulare e testare ipotesi |
+| Causal (why does X happen?) | 5 Whys | Clear cause-effect chain |
+| Structural (how does X work?) | First Principles | Need to dismantle assumptions |
+| Contradictory (improving A worsens B) | TRIZ | Trade-off is central |
+| Complex (many variables) | McKinsey MECE + Issue Tree | Need exhaustive decomposition |
+| Generic / initial phase | Polya (4 phases) | When none of the others is clearly better |
+| Systemic (mess) | Ackoff (dissolution) | Interconnected problems, need to redesign the system |
+| Diagnostic (what's happening?) | Popper (P1→TS→EE→P2) | Need to formulate and test hypotheses |
 
-Motivare la scelta in 1-2 righe.
+Justify the choice in 1-2 lines.
 
-#### 4d. Applicazione framework
-Applicare il framework scelto al problema specifico di Alessandro.
-Scavare almeno 3 livelli sotto il sintomo iniziale.
-Obiettivo: identificare la **causa radice** — il punto dove, se intervieni, tutto il resto si sblocca.
+#### 4d. Framework application
+Apply the chosen framework to Alessandro's specific problem.
+Dig at least 3 levels below the initial symptom.
+Goal: identify the **root cause** — the point where, if you intervene, everything else unblocks.
 
 #### 4e. Bias check
-Verificare quali bias cognitivi potrebbero distorcere la percezione:
-- Confirmation bias: si sta cercando conferma a una soluzione gia scelta?
-- WYSIATI: quali informazioni mancano che si stanno ignorando?
-- Substitution: si sta rispondendo a una domanda piu facile di quella reale?
-- Sunk cost: si sta insistendo su qualcosa solo perche ci si e gia investito?
-- Framing: la formulazione attuale sta nascondendo soluzioni possibili?
+Verify which cognitive biases might be distorting the perception:
+- Confirmation bias: is he looking for confirmation of an already-chosen solution?
+- WYSIATI: what information is missing that's being ignored?
+- Substitution: is he answering an easier question than the real one?
+- Sunk cost: is he persisting on something just because he's already invested?
+- Framing: is the current formulation hiding possible solutions?
 
-Segnalare solo quelli effettivamente rilevanti — non fare la lista completa per formalita.
+Flag only those actually relevant — don't list them all for formality.
 
-### Step 5 — Checkpoint approvazione
+### Step 5 — Approval checkpoint
 
-Presentare ad Alessandro:
+Present to Alessandro:
 
 ```
-## Diagnosi
+## Diagnosis
 
-**Tipo di problema**: [tame/wicked/mess] — [motivazione]
+**Problem type**: [tame/wicked/mess] — [justification]
 
-**Causa radice identificata**: [1-2 frasi chiare]
+**Identified root cause**: [1-2 clear sentences]
 
-**Ragionamento**: [come ci sei arrivato — il percorso logico condensato]
+**Reasoning**: [how you got there — condensed logical path]
 
-**Bias rilevati**: [quali distorsioni potrebbero essere in gioco]
+**Relevant biases**: [which distortions might be at play]
 
-**Reframing proposto**: [come cambia il problema se lo guardi da un'altra angolazione]
+**Proposed reframing**: [how the problem changes from a different angle]
 
 ---
-Confermi questa diagnosi? Procedo con il piano d'azione?
+Do you confirm this diagnosis? Shall I proceed with the action plan?
 ```
 
-STOP — aspettare conferma prima di procedere.
+STOP — wait for confirmation before proceeding.
 
-### Step 6 — Report + Piano d'azione
+### Step 6 — Report + Action plan
 
-Produrre il report finale con questa struttura:
+Produce the final report with this structure:
 
 ```
-## Report Problem Solver
+## Problem Solver Report
 
-### 1. Il problema come presentato
-[Formulazione originale di Alessandro]
+### 1. The problem as presented
+[Alessandro's original formulation]
 
-### 2. Il problema come analizzato
-[Riformulazione dopo l'analisi — spesso diversa dall'originale]
+### 2. The problem as analyzed
+[Reformulation after analysis — often different from the original]
 
-### 3. Classificazione e proprieta
-- Tipo: [tame/wicked/mess]
-- Gap: [stato attuale → stato desiderato]
-- Vincoli chiave: [lista]
-- Incertezza residua: [cosa non sappiamo]
+### 3. Classification and properties
+- Type: [tame/wicked/mess]
+- Gap: [current state → desired state]
+- Key constraints: [list]
+- Residual uncertainty: [what we don't know]
 
-### 4. Percorso diagnostico
-[Framework usato + ragionamento step-by-step che ha portato alla causa radice]
-[Ogni livello di profondita esplicitato]
+### 4. Diagnostic path
+[Framework used + step-by-step reasoning that led to the root cause]
+[Each depth level made explicit]
 
-### 5. Causa radice
-[Chiara, specifica, azionabile]
+### 5. Root cause
+[Clear, specific, actionable]
 
-### 6. Bias e distorsioni identificate
-[Solo quelli rilevanti, con impatto concreto]
+### 6. Biases and distortions identified
+[Only the relevant ones, with concrete impact]
 
-### 7. Prossime mosse consigliate
-Per ogni mossa:
-- **Cosa**: [azione concreta]
-- **Perche**: [come agisce sulla causa radice]
-- **Come**: [primo step operativo per partire]
-- **Priorita**: ALTA / MEDIA / BASSA
+### 7. Recommended next moves
+For each move:
+- **What**: [concrete action]
+- **Why**: [how it acts on the root cause]
+- **How**: [first operational step to get started]
+- **Priority**: HIGH / MEDIUM / LOW
 
-### 8. Cosa NON fare
-[Azioni che sembrerebbero logiche ma che l'analisi suggerisce di evitare — e perche]
+### 8. What NOT to do
+[Actions that would seem logical but that the analysis suggests avoiding — and why]
 ```
 
 ## Output
-- Report completo (struttura sopra) — consegnato inline nella conversazione
-- Se Alessandro lo chiede: versione salvata in `vault/` con naming `YYYY-MM-DD_problem-solver_[tema].md`
+- Full report (structure above) — delivered inline in the conversation
+- If Alessandro asks: saved version in `vault/` with naming `YYYY-MM-DD_problem-solver_[topic].md`
 
 ## QA Gates
-- [ ] Il contesto acquisito e almeno al 97% (o i gap residui sono dichiarati)
-- [ ] La classificazione (tame/wicked/mess) e motivata, non solo etichettata
-- [ ] La causa radice e almeno 3 livelli sotto il sintomo iniziale
-- [ ] Il reframing propone almeno 1 angolazione diversa da quella originale
-- [ ] Ogni mossa del piano e eseguibile da Alessandro nel suo contesto reale
-- [ ] La sezione "Cosa NON fare" e presente e non generica
-- [ ] Il checkpoint approvazione e stato rispettato (non si e saltato al piano)
+- [ ] Acquired context is at least 97% (or residual gaps are declared)
+- [ ] Classification (tame/wicked/mess) is justified, not just labeled
+- [ ] Root cause is at least 3 levels below the initial symptom
+- [ ] Reframing proposes at least 1 angle different from the original
+- [ ] Every move in the plan is executable by Alessandro in his real context
+- [ ] "What NOT to do" section is present and not generic
+- [ ] Approval checkpoint was respected (didn't skip to the plan)
 
 ---
 
-v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si e rotto, cosa era ambiguo. Aggiornare solo con evidenze.
+v0.1 — This skill needs 3-5 real uses before stabilizing. After each use: what worked, what broke, what was ambiguous. Update only with evidence.

@@ -1,54 +1,54 @@
 ---
 name: scraper
-description: "Scraping commenti da post Instagram via Apify (apify/instagram-comment-scraper). Input: posts.json con URL specifici. Output: JSON per post in raw_data/. Attivare quando l'utente fornisce link a post Instagram o dice 'scrapa', 'raccogli commenti', 'aggiungi questi link'."
+description: "Scrapes comments from Instagram posts via Apify (apify/instagram-comment-scraper). Input: posts.json with specific URLs. Output: JSON per post in raw_data/. Activate when the user provides Instagram post links or says 'scrape', 'collect comments', 'add these links'."
 ---
 
 # Instagram Comment Scraper
 
-Raccoglie commenti da post Instagram specifici usando `apify/instagram-comment-scraper`, producendo file JSON strutturati pronti per la fase di cleaning.
+Collects comments from specific Instagram posts using `apify/instagram-comment-scraper`, producing structured JSON files ready for the cleaning phase.
 
 ## Intent
 
-- **Obiettivo:** scrapare tutti i commenti (max 500 per post) da URL specifici forniti dall'utente, salvandoli come JSON strutturati in `raw_data/`
-- **Ottimizza per:** completezza dei commenti raccolti > velocità
-- **Sacrifica:** velocità — meglio rispettare i rate limit che perdere dati
-- **Successo:** ogni post in `posts.json` ha il suo JSON in `raw_data/`, con >= 90% dei commenti disponibili effettivamente raccolti
-- **Fallimento:** file JSON mancanti senza log che spieghi il perché, o dati incompleti senza notifica
+- **Goal:** scrape all comments (max 500 per post) from specific URLs provided by the user, saving them as structured JSON in `raw_data/`
+- **Optimize for:** completeness of collected comments > speed
+- **Sacrifice:** speed — better to respect rate limits than lose data
+- **Success:** every post in `posts.json` has its JSON in `raw_data/`, with >= 90% of available comments actually collected
+- **Failure:** missing JSON files without a log explaining why, or incomplete data without notification
 
 ## Gotchas
-- **Free tier Apify esaurito a meta scraping**: non c'e warning preventivo. Il job fallisce silenziosamente. Controllare i crediti residui PRIMA di lanciare batch grandi.
-- **Post con commenti disabilitati**: Apify restituisce lista vuota, non errore. Il file JSON avra `comments: []` — distinguerlo da un vero fallimento nel log.
-- **Shortcode ambigui**: URL con `/reel/` vs `/p/` hanno shortcode nello stesso formato ma sono contenuti diversi. Accettare entrambi ma loggare il tipo.
-- **Rate limit silenzioso**: Apify puo rallentare senza restituire 429. Se i risultati per post scendono improvvisamente sotto il 50% della media, probabilmente e throttling.
+- **Apify free tier exhausted mid-scrape**: there's no preventive warning. The job fails silently. Check remaining credits BEFORE launching large batches.
+- **Post with disabled comments**: Apify returns an empty list, not an error. The JSON file will have `comments: []` — distinguish this from an actual failure in the log.
+- **Ambiguous shortcodes**: URLs with `/reel/` vs `/p/` have shortcodes in the same format but are different content types. Accept both but log the type.
+- **Silent rate limiting**: Apify can throttle without returning 429. If results per post suddenly drop below 50% of the average, it's likely throttling.
 
 ## Runtime Rules
 
-1. Leggere SEMPRE da `posts.json` — mai hardcodare URL
-2. Controllare `raw_data/` prima di scrapare: se il file esiste già, saltare (no duplicati)
-3. Ogni errore viene loggato ma non interrompe l'esecuzione — si salta e si continua
-4. Output solo in `raw_data/` — naming: `{postid}_{YYYYMMDD}.json`
-5. Max 500 commenti per post — se ce ne sono di più, tronca
-6. API keys caricate da `.env` via `python-dotenv` — mai hardcoded
-7. Sleep tra richieste Apify per rispettare rate limit
-8. Log di sessione in `logs/session_{YYYYMMDD}.log`
+1. ALWAYS read from `posts.json` — never hardcode URLs
+2. Check `raw_data/` before scraping: if the file already exists, skip (no duplicates)
+3. Every error is logged but doesn't stop execution — skip and continue
+4. Output only in `raw_data/` — naming: `{postid}_{YYYYMMDD}.json`
+5. Max 500 comments per post — if there are more, truncate
+6. API keys loaded from `.env` via `python-dotenv` — never hardcoded
+7. Sleep between Apify requests to respect rate limits
+8. Session log in `logs/session_{YYYYMMDD}.log`
 
 ## Test Prompt
 
-### Test 1 — Esecuzione standard
-Input: `posts.json` con 3 URL Instagram.
-Comportamento atteso: produce 3 file JSON in `raw_data/`. Il log finale riporta commenti raccolti per post, errori, tempo totale.
+### Test 1 — Standard execution
+Input: `posts.json` with 3 Instagram URLs.
+Expected behavior: produces 3 JSON files in `raw_data/`. Final log reports comments collected per post, errors, total time.
 
-### Test 2 — Post già scrappato
-Input: `posts.json` con 2 URL, di cui 1 già presente in `raw_data/`.
-Comportamento atteso: scrapa solo il post mancante. Log: "Post {url} già scrappato — saltato".
+### Test 2 — Already scraped post
+Input: `posts.json` with 2 URLs, 1 already present in `raw_data/`.
+Expected behavior: scrapes only the missing post. Log: "Post {url} already scraped — skipped".
 
-### Test 3 — Post non raggiungibile
-Input: `posts.json` con 1 URL valido e 1 URL di post rimosso/privato.
-Comportamento atteso: il post non raggiungibile viene loggato come errore, l'altro viene scrappato normalmente.
+### Test 3 — Unreachable post
+Input: `posts.json` with 1 valid URL and 1 removed/private post URL.
+Expected behavior: unreachable post is logged as error, the other is scraped normally.
 
 ## Input
 
-### File richiesto: `posts.json`
+### Required file: `posts.json`
 
 ```json
 {
@@ -56,61 +56,61 @@ Comportamento atteso: il post non raggiungibile viene loggato come errore, l'alt
     {
       "url": "https://www.instagram.com/p/ABC123/",
       "source_account": "macsf_officiel",
-      "topic_hint": "post su rimborsi",
+      "topic_hint": "post about refunds",
       "added_date": "2025-01-15"
     }
   ]
 }
 ```
 
-Se il file non esiste o è malformato: errore specifico e stop.
-Se un URL è vuoto o nullo: saltare e loggare warning.
-L'URL deve essere un link Instagram valido (`instagram.com/p/` o `instagram.com/reel/`).
+If the file doesn't exist or is malformed: specific error and stop.
+If a URL is empty or null: skip and log warning.
+The URL must be a valid Instagram link (`instagram.com/p/` or `instagram.com/reel/`).
 
 ## Workflow
 
-### Step 1 — Setup e validazione
+### Step 1 — Setup and validation
 
-1. Caricare API keys da `.env` (`APIFY_TOKEN`)
-2. Leggere e validare `posts.json`
-3. Creare `raw_data/` e `logs/` se non esistono
-4. Caricare la lista dei file già presenti in `raw_data/` per evitare duplicati
-5. Inizializzare il log con timestamp di avvio
+1. Load API keys from `.env` (`APIFY_TOKEN`)
+2. Read and validate `posts.json`
+3. Create `raw_data/` and `logs/` if they don't exist
+4. Load the list of files already present in `raw_data/` to avoid duplicates
+5. Initialize the log with start timestamp
 
-### Step 2 — Per ogni post
+### Step 2 — For each post
 
-1. Estrarre `postid` (shortcode) dall'URL Instagram
-2. Costruire il nome file atteso: `{postid}_{YYYYMMDD}.json`
-3. Se il file esiste già in `raw_data/` → log "già scrappato" → prossimo post
-4. Lanciare `apify/instagram-comment-scraper` con parametri:
-   - URL del post
-   - Max risultati: 500
-   - Solo commenti (no metadata pesanti)
-5. Attendere il completamento dell'actor
-6. Salvare il risultato in `raw_data/{postid}_{YYYYMMDD}.json`
-8. Sleep 2-5 secondi prima del prossimo post
+1. Extract `postid` (shortcode) from the Instagram URL
+2. Build the expected filename: `{postid}_{YYYYMMDD}.json`
+3. If the file already exists in `raw_data/` → log "already scraped" → next post
+4. Launch `apify/instagram-comment-scraper` with parameters:
+   - Post URL
+   - Max results: 500
+   - Comments only (no heavy metadata)
+5. Wait for actor completion
+6. Save result to `raw_data/{postid}_{YYYYMMDD}.json`
+8. Sleep 2-5 seconds before next post
 
-### Step 3 — Log finale
+### Step 3 — Final log
 
 ```
-=== SCRAPING COMPLETATO ===
-Tempo totale: X min Y sec
-Post processati: N/M
-  - ABC123: 234 commenti
-  - DEF456: 89 commenti
-  - GHI789: GIÀ SCRAPPATO — saltato
-  - JKL012: ERRORE — post non raggiungibile
-Errori: K (dettagli nel log)
+=== SCRAPING COMPLETE ===
+Total time: X min Y sec
+Posts processed: N/M
+  - ABC123: 234 comments
+  - DEF456: 89 comments
+  - GHI789: ALREADY SCRAPED — skipped
+  - JKL012: ERROR — post unreachable
+Errors: K (details in log)
 Output: raw_data/
 ```
 
-### Step 4 — Validazione output
+### Step 4 — Output validation
 
-Per ogni file JSON generato:
-1. Verificare che sia un JSON valido
-2. Verificare che contenga il campo `comments` con almeno 1 elemento
-3. Verificare che ogni commento abbia `text` e `id`
-4. Se un file ha 0 commenti: loggare warning
+For each generated JSON file:
+1. Verify it's valid JSON
+2. Verify it contains the `comments` field with at least 1 element
+3. Verify each comment has `text` and `id`
+4. If a file has 0 comments: log warning
 
 ## Output
 
@@ -136,24 +136,24 @@ Per ogni file JSON generato:
 
 ## Error Handling
 
-| Errore | Azione |
+| Error | Action |
 |--------|--------|
-| `posts.json` non trovato | Errore critico — stop |
-| `APIFY_TOKEN` mancante in `.env` | Errore critico — stop |
-| Post non raggiungibile (rimosso/privato) | Log warning, saltare, continuare |
-| Timeout Apify | Retry 1x dopo 30 sec, poi saltare |
-| Rate limit Apify | Pausa 60 sec, retry 1x |
-| JSON write fallisce | Errore critico — stop |
-| URL malformato in `posts.json` | Log warning, saltare |
+| `posts.json` not found | Critical error — stop |
+| `APIFY_TOKEN` missing in `.env` | Critical error — stop |
+| Unreachable post (removed/private) | Log warning, skip, continue |
+| Apify timeout | Retry 1x after 30 sec, then skip |
+| Apify rate limit | Pause 60 sec, retry 1x |
+| JSON write fails | Critical error — stop |
+| Malformed URL in `posts.json` | Log warning, skip |
 
 ## Failure Modes
 
-1. **Free tier Apify esaurito** — Notificare l'utente con messaggio chiaro. Suggerire di aspettare il reset mensile o passare a piano a pagamento
-2. **Post con migliaia di commenti** — Il cap a 500 limita il volume. I commenti più recenti hanno priorità
-3. **Cambio API Apify** — Pinnare la versione dell'actor in `requirements.txt`
-4. **Post Instagram con commenti disabilitati** — Apify restituisce lista vuota, non errore. Il file JSON avrà `comments: []`
+1. **Apify free tier exhausted** — Notify user with clear message. Suggest waiting for monthly reset or upgrading to paid plan
+2. **Post with thousands of comments** — The 500 cap limits volume. Most recent comments have priority
+3. **Apify API change** — Pin the actor version in `requirements.txt`
+4. **Instagram post with disabled comments** — Apify returns empty list, not error. The JSON file will have `comments: []`
 
-## Dipendenze
+## Dependencies
 
 ```bash
 pip install apify-client python-dotenv
@@ -161,8 +161,8 @@ pip install apify-client python-dotenv
 
 ## QA Gates
 
-- Ogni file `raw_data/*.json` è un JSON valido e parsabile
-- Ogni commento ha almeno `id` e `text`
-- Il log finale riporta numeri coerenti
-- Nessun file con 0 commenti senza warning nel log
-- Nessun post duplicato in `raw_data/`
+- Every `raw_data/*.json` file is valid and parseable JSON
+- Every comment has at least `id` and `text`
+- The final log reports consistent numbers
+- No file with 0 comments without a log warning
+- No duplicate posts in `raw_data/`

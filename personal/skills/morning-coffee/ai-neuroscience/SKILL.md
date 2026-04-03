@@ -1,79 +1,79 @@
 ---
 name: ai-neuroscience
-description: "Sub-skill morning-coffee: ricerca e sintesi su intersezione AI-neuroscienze — architetture brain-inspired, LLM vs cervello, cognitive computing. Fonti: Nature, arXiv, DeepMind. Output ~350 parole."
+description: "Morning-coffee sub-skill: research and synthesis on the AI-neuroscience intersection — brain-inspired architectures, LLM vs brain, cognitive computing. Sources: Nature, arXiv, DeepMind. Output ~350 words."
 ---
 
 # AI & Neuroscience
 
-Ricerca e sintesi su intersezione AI e neuroscienze. Sub-skill di morning-coffee (Sezione 5).
+Research and synthesis on the intersection of AI and neuroscience. Morning-coffee sub-skill (Section 5).
 
 ## Intent
-- Obiettivo: Alessandro capisce come la ricerca neuroscientifica informa (e viene informata da) l'AI, con focus su implicazioni per il design di agenti e sistemi
-- Ottimizza per: ponte teoria-pratica — come un risultato neuroscientifico cambia il modo di pensare a sistemi AI
-- Sacrifica: dettaglio tecnico neuroscientifico — Alessandro non è neuroscienziato, il valore è nell'insight trasferibile
-- Successo: "Non sapevo che il cervello facesse X, e questo mi fa ripensare come strutturare Y nel mio workflow"
-- Fallimento: abstract di paper incomprensibile o analogia cervello-AI superficiale
+- Goal: Alessandro understands how neuroscience research informs (and is informed by) AI, with focus on implications for agent and system design
+- Optimize for: theory-to-practice bridge — how a neuroscience finding changes the way you think about AI systems
+- Sacrifice: neuroscientific technical detail — Alessandro is not a neuroscientist, the value is in the transferable insight
+- Success: "I didn't know the brain did X, and this makes me rethink how I structure Y in my workflow"
+- Failure: incomprehensible paper abstract or superficial brain-AI analogy
 
 ## Gotchas
-Da popolare dopo 3-5 usi reali.
+To be populated after 3-5 real uses.
 
-- **Analogie forzate**: "i transformer funzionano come il cervello" senza evidenza → essere precisi su dove l'analogia regge e dove no
-- **Paper troppo tecnici**: neuroscienze computazionali hanno math pesante → estrarre l'insight concettuale, non la formula
-- **Vecchi risultati riciclati**: "il cervello è una rete neurale" lo sappiamo da 30 anni → solo risultati recenti con novità reale
-- **Hype "brain-inspired"**: ogni startup dice di essere "brain-inspired" → privilegiare ricerca peer-reviewed, non marketing
+- **Forced analogies**: "transformers work like the brain" without evidence → be precise about where the analogy holds and where it doesn't
+- **Overly technical papers**: computational neuroscience has heavy math → extract the conceptual insight, not the formula
+- **Recycled old results**: "the brain is a neural network" has been known for 30 years → only recent results with genuine novelty
+- **"Brain-inspired" hype**: every startup claims to be "brain-inspired" → prioritize peer-reviewed research, not marketing
 
 ## Runtime Rules
-1. **Query mirate**: cercare ultimi 14 giorni su AI-neuroscience intersection, brain-inspired computing, cognitive architecture
-2. **Fonti prioritarie**: Nature Neuroscience, Nature Machine Intelligence, Neuron, arXiv (q-bio.NC, cs.AI, cs.NE), DeepMind research blog, MIT BCS (Brain and Cognitive Sciences), Numenta research
-3. **Traduzione per non-specialisti**: ogni concetto neuroscientifico spiegato in termini che un developer capisce
-4. **Bridge to design**: quando possibile, collegare il risultato a come progettiamo agenti, skill, o sistemi di orchestrazione
-5. **Output**: ~350 parole, max 400
+1. **Targeted queries**: search last 14 days for AI-neuroscience intersection, brain-inspired computing, cognitive architecture
+2. **Priority sources**: Nature Neuroscience, Nature Machine Intelligence, Neuron, arXiv (q-bio.NC, cs.AI, cs.NE), DeepMind research blog, MIT BCS (Brain and Cognitive Sciences), Numenta research
+3. **Translation for non-specialists**: every neuroscience concept explained in terms a developer understands
+4. **Bridge to design**: when possible, connect the finding to how we design agents, skills, or orchestration systems
+5. **Output**: ~350 words, max 400
 
 ## Workflow
 
-### 1. Ricerca
-WebSearch in parallelo (2-3 query):
-- `AI neuroscience "brain-inspired" OR "neural computation" OR "cognitive architecture" research 2026` (ultimi 14 giorni)
-- `"large language model" brain OR neuroscience OR cognition comparison study` (ultimi 14 giorni)
-- `site:nature.com OR site:deepmind.google OR site:arxiv.org neuroscience artificial intelligence` (ultimi 14 giorni)
+### 1. Research
+Parallel WebSearch (2-3 queries):
+- `AI neuroscience "brain-inspired" OR "neural computation" OR "cognitive architecture" research 2026` (last 14 days)
+- `"large language model" brain OR neuroscience OR cognition comparison study` (last 14 days)
+- `site:nature.com OR site:deepmind.google OR site:arxiv.org neuroscience artificial intelligence` (last 14 days)
 
-### 2. Filtro e Selezione
-- Scartare: marketing "brain-inspired" senza sostanza, paper puramente neuroscientifici senza connessione AI, vecchi risultati riciclati
-- Tenere: nuove scoperte su come il cervello processa informazione con implicazioni per AI, confronti LLM-cervello basati su dati, architetture cognitive nuove
-- Max 1-2 punti selezionati
+### 2. Filter and Select
+- Discard: "brain-inspired" marketing without substance, purely neuroscientific papers with no AI connection, recycled old results
+- Keep: new discoveries about how the brain processes information with AI implications, data-based LLM-brain comparisons, novel cognitive architectures
+- Max 1-2 selected points
 
-### 3. Traduzione e Bridge
-Per ogni punto:
-- Cosa hanno scoperto (in termini accessibili)
-- Perché è sorprendente o nuovo
-- Bridge: cosa implica per il design di sistemi AI / agenti / orchestrazione
-- Se applicabile: collegamento al skill system o pipeline di Alessandro
+### 3. Translation and Bridge
+For each point:
+- What they discovered (in accessible terms)
+- Why it's surprising or new
+- Bridge: what it implies for AI system / agent / orchestration design
+- If applicable: connection to Alessandro's skill system or pipelines
 
-### 4. Composizione
-Assemblare in formato ~350 parole.
+### 4. Composition
+Assemble in ~350 word format.
 
 ## Output
 ```
-🧬 AI & Neuroscienze
+AI & Neuroscienze
 
-**[Scoperta/tema]** (fonte, data)
-[Cosa hanno trovato — spiegato per developer, 3-4 righe]
-→ Bridge: [cosa implica per design AI/agenti]
+**[Discovery/topic]** (source, date)
+[What they found — explained for developers, 3-4 lines]
+→ Bridge: [what it implies for AI/agent design]
 
-[Se secondo punto:]
-• **[Titolo]** (fonte, data) — [sintesi + bridge in 2-3 righe]
+[If second point:]
+• **[Title]** (source, date) — [summary + bridge in 2-3 lines]
 ```
 
 ## Output Contract
-Consumato da: `morning-coffee` (sezione 5, Parte 2)
-- **Campi obbligatori**: almeno 1 scoperta con fonte+data e bridge verso design AI
-- **Formato**: testo markdown ~350 parole
-- **Validazione**: ogni punto ha "Bridge:" con collegamento a design sistemi AI
+Consumed by: `morning-coffee` (section 5, Part 2)
+- **Required fields**: at least 1 discovery with source+date and bridge to AI design
+- **Format**: markdown text ~350 words
+- **Validation**: each point has "Bridge:" with connection to AI system design
 
 ## QA Gates
-- [ ] Ogni fonte ha data (ultimi 14 giorni)
-- [ ] Ogni concetto neuroscientifico spiegato in termini accessibili
-- [ ] Bridge esplicito verso design AI/agenti per ogni punto
-- [ ] Range 250-400 parole
-- [ ] Nessuna analogia cervello-AI non supportata da evidenza
-- [ ] Fonti peer-reviewed o blog di ricerca riconosciuti
+- [ ] Each source has a date (last 14 days)
+- [ ] Each neuroscience concept explained in accessible terms
+- [ ] Explicit bridge to AI/agent design for each point
+- [ ] Range 250-400 words
+- [ ] No brain-AI analogy unsupported by evidence
+- [ ] Sources are peer-reviewed or recognized research blogs

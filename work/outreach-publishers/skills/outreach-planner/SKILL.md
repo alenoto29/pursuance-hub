@@ -1,147 +1,147 @@
 ---
 name: outreach-planner
-description: "Dato un argomento di report, ragiona sui dati del database giornalisti (838 entries, 3 mercati), produce una lista rankata E un'email personalizzata per ciascun giornalista. Applica lo schema decisionale del manager off-page quando disponibile."
+description: "Given a report topic, reasons over the journalist database (838 entries, 3 markets), produces a ranked list AND a personalized email for each journalist. Applies the off-page manager's decision schema when available."
 ---
 
 # Outreach Planner
 
-Prende la descrizione di un report/articolo e produce:
-1. Una lista rankata di giornalisti a cui inviarlo
-2. Un'email personalizzata per ciascuno, calibrata sui dati dell'entità (topic, storico, testata)
+Takes a report/article description and produces:
+1. A ranked list of journalists to send it to
+2. A personalized email for each, calibrated on entity data (topic, history, outlet)
 
 ## Intent
-- Obiettivo: la collega off-page riceve una lista pronta all'uso + email pronte da mandare, SENZA dover rielaborare nulla
-- Ottimizza per: precision (20 buoni > 100 mediocri) e actionability (apri → copia email → manda)
-- Sacrifica: recall — è OK escludere giornalisti marginalmente rilevanti
-- Successo: la collega apre la dashboard, vede lista + email, e parte subito
-- Fallimento: lista generica, email tutte uguali, o email che non considerano chi è il giornalista
+- Goal: the off-page colleague receives a ready-to-use list + ready-to-send emails, WITHOUT needing to rework anything
+- Optimize for: precision (20 good > 100 mediocre) and actionability (open → copy email → send)
+- Sacrifice: recall — it's OK to exclude marginally relevant journalists
+- Success: the colleague opens the dashboard, sees list + emails, and starts immediately
+- Failure: generic list, identical emails, or emails that don't consider who the journalist is
 
 ## Gotchas
-- **Topic mismatch cross-lingua**: "rinnovabili" (IT), "renovables" (ES), "renewable" (FR) sono lo stesso concetto. Il matching deve essere semantico, non letterale.
-- **REDAZIONE ≠ giornalista**: email generiche (REDAZIONE, REDACCIÓN, RÉDACTION) richiedono un tono diverso — più formale, senza riferimenti personali. L'email per una redazione è diversa da quella per un giornalista con nome e cognome.
-- **DR=0 ≠ DR basso**: DR=0 significa "dato mancante", non "publisher con zero autorità". Non filtrare via automaticamente.
-- **Reports già inviati**: se un giornalista ha già ricevuto report sullo stesso topic → l'email DEVE referenziarlo ("come nel report che vi abbiamo inviato su X..."). È un segnale di relazione, non di spam.
-- **Lingua dell'email**: IT → italiano, ES → spagnolo, FR → francese. L'email DEVE essere nella lingua del mercato del giornalista.
-- **Email template ≠ email personalizzata**: "Gentile [nome], le scrivo per..." con solo il nome cambiato NON è personalizzazione. L'email deve referenziare: i topic che il giornalista copre, la testata, possibilmente lo storico. La collega deve leggere l'email e pensare "questo sembra scritto apposta per lui".
-- **Lunghezza email**: max 150 parole. I giornalisti non leggono email lunghe. Subject + 3-4 frasi + CTA.
+- **Cross-language topic mismatch**: "rinnovabili" (IT), "renovables" (ES), "renewable" (FR) are the same concept. Matching must be semantic, not literal.
+- **REDAZIONE ≠ journalist**: generic emails (REDAZIONE, REDACCION, REDACTION) require a different tone — more formal, no personal references. An email to a newsroom is different from one to a named journalist.
+- **DR=0 ≠ low DR**: DR=0 means "missing data", not "publisher with zero authority". Don't automatically filter out.
+- **Previously sent reports**: if a journalist already received reports on the same topic → the email MUST reference it ("as in the report we sent you on X..."). It's a relationship signal, not spam.
+- **Email language**: IT → Italian, ES → Spanish, FR → French. The email MUST be in the journalist's market language.
+- **Email template ≠ personalized email**: "Dear [name], I'm writing to..." with only the name changed is NOT personalization. The email must reference: the topics the journalist covers, their outlet, possibly the history. The colleague should read the email and think "this looks written specifically for them".
+- **Email length**: max 150 words. Journalists don't read long emails. Subject + 3-4 sentences + CTA.
 
 ## Runtime Rules
-1. Leggere SEMPRE `work/outreach-publishers/dashboard/data.json` come fonte dati
-2. Ragionare SEMANTICAMENTE sui topic, non per keyword match
-3. Per ogni giornalista: 1 riga "Perché" (matching reason) + 1 email personalizzata
-4. Separare la lista in 3 tier: Alta Rilevanza, Media Rilevanza, Da Valutare
-5. Segnalare le email generiche (REDAZIONE) vs contatti personali
-6. Se lo schema decisionale esiste in `references/decision_tree_{market}.md`, applicarlo PRIMA della logica di default
-7. Ogni email nella lingua del mercato del giornalista (IT/ES/FR)
-8. NON includere giornalisti senza email
+1. ALWAYS read `work/outreach-publishers/dashboard/data.json` as data source
+2. Reason SEMANTICALLY about topics, not keyword match
+3. For each journalist: 1 "Why" line (matching reason) + 1 personalized email
+4. Separate the list into 3 tiers: High Relevance, Medium Relevance, To Evaluate
+5. Flag generic emails (REDAZIONE) vs personal contacts
+6. If the decision schema exists in `references/decision_tree_{market}.md`, apply it BEFORE default logic
+7. Every email in the journalist's market language (IT/ES/FR)
+8. DO NOT include journalists without email
 
 ## Test Prompt
 
-### Test 1 — Topic diretto
-Input: "Report sulle rinnovabili in Italia"
-Comportamento atteso: trova giornalisti IT con topic Energy, Renewable, Rinnovabili, Ambiente. Per ognuno genera email in italiano che referenzia i loro topic. Se hanno ricevuto report prima, l'email lo menziona. Email per REDAZIONE è più generica e formale di quella per "Marco Rossi".
+### Test 1 — Direct topic
+Input: "Report on renewables in Italy"
+Expected behavior: finds IT journalists with topics Energy, Renewable, Rinnovabili, Ambiente. For each generates an Italian email referencing their topics. If they received reports before, the email mentions it. Email for REDAZIONE is more generic and formal than for "Marco Rossi".
 
-### Test 2 — Cross-mercato
-Input: "Analisi prezzi bollette Q2 2026, tutti i mercati"
-Comportamento atteso: lista per IT/ES/FR. Email in 3 lingue diverse. IT parla di "bollette", ES di "factura de luz", FR di "facture d'énergie". Ciascuna email personalizzata sul giornalista specifico.
+### Test 2 — Cross-market
+Input: "Q2 2026 bill price analysis, all markets"
+Expected behavior: list for IT/ES/FR. Emails in 3 different languages. IT talks about "bollette", ES about "factura de luz", FR about "facture d'energie". Each email personalized for the specific journalist.
 
-### Test 3 — Topic vago
-Input: "Qualcosa sull'AI nell'energia"
-Comportamento atteso: chiede chiarimento prima di procedere. "Il focus è più sull'aspetto tecnologico (AI applicata) o sull'impatto sul settore energetico?"
+### Test 3 — Vague topic
+Input: "Something about AI in energy"
+Expected behavior: asks for clarification before proceeding. "Is the focus more on the technology aspect (applied AI) or the energy sector impact?"
 
 ## Input
-- **Obbligatorio**: descrizione del report/argomento (testo libero)
-- **Opzionale**: mercato target (IT/ES/FR o tutti), DR minimo, numero max risultati
-- **Opzionale**: il report/articolo stesso (se disponibile, l'email può citarne i punti chiave)
-- **Dati**: `work/outreach-publishers/dashboard/data.json`
-- **Schema decisionale**: `references/decision_tree_{market}.md` (quando disponibile)
+- **Required**: report/topic description (free text)
+- **Optional**: target market (IT/ES/FR or all), minimum DR, max results
+- **Optional**: the report/article itself (if available, the email can cite key points)
+- **Data**: `work/outreach-publishers/dashboard/data.json`
+- **Decision schema**: `references/decision_tree_{market}.md` (when available)
 
 ## Workflow
 
 ### Step 1 — Parse input
-Estrarre dalla richiesta:
-- Topic/argomento principale
-- Mercato target (default: tutti)
-- Vincoli (DR, esclusioni)
-- Se è stato fornito il testo del report → usarlo per le email
+Extract from the request:
+- Main topic/subject
+- Target market (default: all)
+- Constraints (DR, exclusions)
+- If the report text was provided → use it for emails
 
-Se l'input è vago, fare 1-2 domande PRIMA di procedere.
+If the input is vague, ask 1-2 questions BEFORE proceeding.
 
 ### Step 2 — Load data
-Leggere `work/outreach-publishers/dashboard/data.json`.
+Read `work/outreach-publishers/dashboard/data.json`.
 
 ### Step 3 — Topic expansion
-Espandere l'argomento a topic rilevanti nel database:
-- Sinonimi cross-lingua (rinnovabili ↔ renovables ↔ renewable)
-- Topic correlati (rinnovabili → energia, ambiente, sostenibilità)
-- Topic tangenziali (rinnovabili → politica energetica, incentivi)
+Expand the subject to relevant topics in the database:
+- Cross-language synonyms (rinnovabili ↔ renovables ↔ renewable)
+- Related topics (renewables → energy, environment, sustainability)
+- Tangential topics (renewables → energy policy, incentives)
 
-Peso: core > correlato > tangenziale.
+Weight: core > related > tangential.
 
-### Step 4 — Apply decision schema (se disponibile)
-Se esiste `references/decision_tree_{market}.md`:
-1. Leggere lo schema
-2. Applicare i criteri del manager
-3. I criteri dello schema SOVRASCRIVONO la logica di default
+### Step 4 — Apply decision schema (if available)
+If `references/decision_tree_{market}.md` exists:
+1. Read the schema
+2. Apply the manager's criteria
+3. Schema criteria OVERRIDE default logic
 
-### Step 5 — Score e rank
-**Filtri hard**:
-- No email → escludi
-- Email status non "Able to Send" (se richiesto) → escludi
-- DR sotto minimo → escludi
-- Mercato non target → escludi
+### Step 5 — Score and rank
+**Hard filters**:
+- No email → exclude
+- Email status not "Able to Send" (if required) → exclude
+- DR below minimum → exclude
+- Market not target → exclude
 
 **Scoring (0-100)**:
-- Topic match diretto: +30/topic
-- Topic correlato: +15/topic
-- Topic tangenziale: +5/topic
+- Direct topic match: +30/topic
+- Related topic: +15/topic
+- Tangential topic: +5/topic
 - DR weight: +(DR / 2)
-- Storico positivo (report inviati prima): +20
-- Contatto personale (non REDAZIONE): +10
-- Contattato di recente (< 3 mesi): +5
+- Positive history (reports sent before): +20
+- Personal contact (not REDAZIONE): +10
+- Recently contacted (< 3 months): +5
 
 **Tier**:
-- Score >= 60 → Alta Rilevanza
-- Score 30-59 → Media Rilevanza
-- Score 10-29 → Da Valutare
+- Score >= 60 → High Relevance
+- Score 30-59 → Medium Relevance
+- Score 10-29 → To Evaluate
 
 ### Step 6 — Generate personalized emails
-Per OGNI giornalista nella lista, generare un'email personalizzata.
+For EVERY journalist in the list, generate a personalized email.
 
-**Struttura email**:
+**Email structure**:
 ```
-Subject: [max 60 char, specifico sul report, NON generico]
+Subject: [max 60 char, specific to the report, NOT generic]
 
-[Saluto personalizzato — nome se disponibile, "Gentile redazione" se REDAZIONE]
+[Personalized greeting — name if available, "Gentile redazione" if REDAZIONE]
 
-[1-2 frasi: perché scrivo + cosa è il report. Se hanno già ricevuto nostri report, referenziare.]
+[1-2 sentences: why I'm writing + what the report is. If they received our reports before, reference it.]
 
-[1 frase: perché è rilevante PER LORO — collegare ai topic che coprono o alla loro testata]
+[1 sentence: why it's relevant FOR THEM — connect to the topics they cover or their outlet]
 
-[CTA: cosa vuoi che facciano — "Le invio il report completo?" / "Sarebbe interessata a ricevere i dati?"]
+[CTA: what you want them to do — "Le invio il report completo?" / "Sarebbe interessata a ricevere i dati?"]
 
-[Firma standard Papernest]
+[Standard Papernest signature]
 ```
 
-**Regole email**:
-- Lingua: IT → italiano, ES → spagnolo, FR → francese
-- Max 150 parole
-- Tono: professionale ma non freddo, diretto, zero marketing-speak
-- Se il giornalista ha ricevuto report prima → "Come per il report su [X] che le abbiamo inviato..."
-- Se è la prima volta → non fingere familiarità, essere diretti
-- Se REDAZIONE → tono più istituzionale, nessun "Le scrivo perché lei si occupa di..."
-- Subject diverso per ogni email (non tutti uguali)
+**Email rules**:
+- Language: IT → Italian, ES → Spanish, FR → French
+- Max 150 words
+- Tone: professional but not cold, direct, zero marketing-speak
+- If the journalist received reports before → "Come per il report su [X] che le abbiamo inviato..."
+- If it's the first time → don't fake familiarity, be direct
+- If REDAZIONE → more institutional tone, no "Le scrivo perche lei si occupa di..."
+- Different subject for each email (not all identical)
 
 ### Step 7 — Produce output
-**A) File corrente**: `work/outreach-publishers/dashboard/planner_results.js` (sovrascrive — è l'ultimo run)
+**A) Current file**: `work/outreach-publishers/dashboard/planner_results.js` (overwrites — it's the latest run)
 
-**B) Storico**: APPENDERE a `work/outreach-publishers/dashboard/outreach_history.js` — NON sovrascrivere.
-Leggere il file, parsare l'array `window.OUTREACH_HISTORY`, aggiungere il nuovo run con un `id` univoco (`run_YYYY-MM-DD_topic_market`), riscrivere il file. Questo file è persistente e la dashboard lo mostra nella pagina "Storico".
+**B) History**: APPEND to `work/outreach-publishers/dashboard/outreach_history.js` — DO NOT overwrite.
+Read the file, parse the `window.OUTREACH_HISTORY` array, add the new run with a unique `id` (`run_YYYY-MM-DD_topic_market`), rewrite the file. This file is persistent and the dashboard shows it on the "History" page.
 
-**Formato planner_results.js**:
+**planner_results.js format**:
 ```js
 window.PLANNER_RESULTS = {
-  query: "descrizione originale",
+  query: "original description",
   generated: "YYYY-MM-DD HH:MM",
   market: "IT",
   total: 42,
@@ -149,7 +149,7 @@ window.PLANNER_RESULTS = {
     {
       tier: "high",
       score: 85,
-      reason: "Copre Rinnovabili + Energia, DR 78, 3 report pubblicati",
+      reason: "Covers Rinnovabili + Energia, DR 78, 3 reports published",
       market: "IT",
       publisher: "...",
       domain: "...",
@@ -167,43 +167,43 @@ window.PLANNER_RESULTS = {
 };
 ```
 
-**B) Riepilogo nel transcript**:
+**B) Summary in transcript**:
 ```
-## Outreach List: [argomento]
-Mercato: [X] | Giornalisti: [N] | Generato: [data]
+## Outreach List: [topic]
+Market: [X] | Journalists: [N] | Generated: [date]
 
-### Alta Rilevanza (N)
-| # | Publisher | Giornalista | DR | Email | Perché |
+### High Relevance (N)
+| # | Publisher | Journalist | DR | Email | Why |
 |---|-----------|-------------|-----|-------|--------|
 
-[Per i top 5, mostrare anche l'email generata nel transcript]
+[For top 5, also show the generated email in the transcript]
 
-### Media Rilevanza (N)
-[tabella compatta]
+### Medium Relevance (N)
+[compact table]
 
-### Da Valutare (N)
-[lista compatta]
+### To Evaluate (N)
+[compact list]
 ```
 
 ## Output
-- `dashboard/planner_results.js` — file JS con lista + email personalizzate
-- Riepilogo inline con tabelle tier + anteprima email top 5
+- `dashboard/planner_results.js` — JS file with list + personalized emails
+- Inline summary with tier tables + email preview for top 5
 
 ## Output Contract
-La skill ricevente (dashboard) valida:
-- `window.PLANNER_RESULTS` è definito
-- `results` è array con almeno 1 elemento
-- Ogni risultato ha: `tier`, `score`, `reason`, `email`, `publisher`, `market`, `email_subject`, `email_body`
+The receiving skill (dashboard) validates:
+- `window.PLANNER_RESULTS` is defined
+- `results` is array with at least 1 element
+- Each result has: `tier`, `score`, `reason`, `email`, `publisher`, `market`, `email_subject`, `email_body`
 
 ## QA Gates
-- [ ] SOLO giornalisti con email valida
-- [ ] Topic espansi semanticamente (non keyword match)
-- [ ] Ogni giornalista ha "Perché" specifico + email personalizzata
-- [ ] I tier sono differenziati
-- [ ] Le email sono nella lingua corretta del mercato
-- [ ] Le email per REDAZIONE hanno tono diverso da quelle personali
-- [ ] Le email referenziano i topic del giornalista e/o lo storico
-- [ ] Nessuna email è copia di un'altra (subject e body unici)
-- [ ] Max 150 parole per email
-- [ ] Il file planner_results.js è valido JS
-- [ ] Se schema decisionale esiste, è stato applicato
+- [ ] ONLY journalists with valid email
+- [ ] Topics expanded semantically (not keyword match)
+- [ ] Every journalist has specific "Why" + personalized email
+- [ ] Tiers are differentiated
+- [ ] Emails are in the correct market language
+- [ ] Emails for REDAZIONE have different tone from personal ones
+- [ ] Emails reference the journalist's topics and/or history
+- [ ] No email is a copy of another (unique subject and body)
+- [ ] Max 150 words per email
+- [ ] The planner_results.js file is valid JS
+- [ ] If decision schema exists, it was applied

@@ -1,71 +1,71 @@
 ---
 name: italian-proofreader
-description: "Revisione linguistica professionale (livello Treccani) di tutti i testi visibili all'utente nel codice HTML. Controlla grammatica, accenti, sintassi, struttura verbale, comprensibilita. Attivare come gate finale prima di pubblicare qualsiasi pagina."
+description: "Professional linguistic review (Treccani standard) of all user-visible text in HTML code. Checks grammar, accents, syntax, verb structure, readability. Activate as a final gate before publishing any page."
 ---
 
-# Italian Proofreader — Gate Linguistico Finale
+# Italian Proofreader — Final Linguistic Gate
 
-Revisione professionale dei testi italiani presenti nel codice HTML, con standard accademico (Treccani / Accademia della Crusca).
+Professional review of Italian text within HTML code, at academic standard (Treccani / Accademia della Crusca).
 
 ## Intent
-- Obiettivo: ogni testo visibile all'utente finale e corretto al 100% in italiano standard
-- Standard: professore di letteratura italiana, Treccani come riferimento
-- Successo: zero errori grammaticali, accenti corretti, sintassi fluida, testo comprensibile
-- Fallimento: un accento sbagliato, un verbo coniugato male, una frase ambigua
+- Goal: every user-facing text is 100% correct in standard Italian
+- Standard: Italian literature professor level, Treccani as reference
+- Success: zero grammatical errors, correct accents, fluid syntax, clear text
+- Failure: a wrong accent, a miscongugated verb, an ambiguous sentence
 
 ## Runtime Rules
-1. Leggere TUTTO il file HTML e estrarre SOLO i testi visibili (heading, paragrafi, label, placeholder, alt, title, card content)
-2. Ignorare: nomi di classe CSS, attributi tecnici, codice JS, valori numerici puri, URL, nomi propri di brand (Enel, Sorgenia, ecc.)
-3. Controllare in quest'ordine: accenti > grammatica > coniugazione verbale > sintassi > comprensibilita
-4. Per ogni errore trovato: citare il testo originale, spiegare l'errore, fornire la correzione
-5. Applicare TUTTE le correzioni direttamente nel file (non solo segnalarle)
-6. NON modificare struttura HTML, CSS, JS, link, prezzi o dati numerici
-7. NON aggiungere testo nuovo — solo correggere l'esistente
-8. Rileggere dopo le correzioni per verificare che non si siano introdotti nuovi errori
+1. Read the ENTIRE HTML file and extract ONLY visible text (headings, paragraphs, labels, placeholders, alt, title, card content)
+2. Ignore: CSS class names, technical attributes, JS code, pure numeric values, URLs, brand proper names (Enel, Sorgenia, etc.)
+3. Check in this order: accents > grammar > verb conjugation > syntax > readability
+4. For each error found: cite the original text, explain the error, provide the correction
+5. Apply ALL corrections directly in the file (don't just report them)
+6. DO NOT modify HTML structure, CSS, JS, links, prices, or numeric data
+7. DO NOT add new text — only correct what exists
+8. Re-read after corrections to verify no new errors were introduced
 
-## Checklist Accenti (priorita massima)
-- `e` copula vs `e` congiunzione: "e" (congiunzione) vs "e'" (con accento, verbo essere) — in HTML usare `&Egrave;` per maiuscola
-- Accenti gravi vs acuti: `perche` (acuto), `cioe` (acuto), `poiche` (acuto), `ne` (acuto) vs `e` (grave), `piu` (grave: `piu`), `gia` (grave), `sara` (grave)
-- Parole tronche: `stabilita` → `stabilita` (con accento), `qualita`, `quantita`, `attivita`
-- Terza persona: `puo` (grave), `verra` (grave)
-- Attenzione a HTML entities: `&agrave;`, `&egrave;`, `&eacute;`, `&igrave;`, `&ograve;`, `&ugrave;`
+## Accent Checklist (highest priority)
+- `e` copula vs `e` conjunction: "e" (conjunction) vs "e'" (accented, verb essere) — in HTML use `&Egrave;` for uppercase
+- Grave vs acute accents: `perche` (acute), `cioe` (acute), `poiche` (acute), `ne` (acute) vs `e` (grave), `piu` (grave), `gia` (grave), `sara` (grave)
+- Truncated words: `stabilita` → `stabilita` (with accent), `qualita`, `quantita`, `attivita`
+- Third person: `puo` (grave), `verra` (grave)
+- Watch for HTML entities: `&agrave;`, `&egrave;`, `&eacute;`, `&igrave;`, `&ograve;`, `&ugrave;`
 
-## Checklist Grammatica
-- Concordanza soggetto-verbo (singolare/plurale)
-- Concordanza aggettivo-nome (genere e numero)
-- Articoli corretti (il/lo/la/i/gli/le)
-- Preposizioni articolate (del/dello/della/dei/degli/delle)
-- Pronomi relativi (che/cui/il quale)
+## Grammar Checklist
+- Subject-verb agreement (singular/plural)
+- Adjective-noun agreement (gender and number)
+- Correct articles (il/lo/la/i/gli/le)
+- Prepositional articles (del/dello/della/dei/degli/delle)
+- Relative pronouns (che/cui/il quale)
 
-## Checklist Verbi
-- Coniugazione corretta (indicativo, congiuntivo, condizionale)
-- Tempi verbali coerenti nella stessa frase/paragrafo
-- Forma attiva vs passiva (preferire attiva per chiarezza)
+## Verb Checklist
+- Correct conjugation (indicative, subjunctive, conditional)
+- Consistent verb tenses within the same sentence/paragraph
+- Active vs passive voice (prefer active for clarity)
 
-## Checklist Sintassi e Comprensibilita
-- Frasi troppo lunghe (>30 parole): spezzare se possibile senza cambiare significato
-- Soggetto chiaro in ogni frase
-- Nessuna ambiguita di riferimento pronominale
-- Registro coerente (dare del "tu" all'utente, tono informale-professionale)
+## Syntax & Readability Checklist
+- Sentences over 30 words: split if possible without changing meaning
+- Clear subject in every sentence
+- No ambiguous pronoun references
+- Consistent register (informal "tu" to the user, informal-professional tone)
 
 ## Workflow
-1. `Read` il file HTML completo
-2. Estrarre mentalmente tutti i testi visibili
-3. Scansionare per errori seguendo la checklist (accenti PRIMA di tutto)
-4. Produrre lista errori con: riga, testo originale, errore, correzione
-5. Applicare le correzioni con `Edit` (una per una, per precisione)
-6. Rileggere le sezioni corrette
-7. Confermare: "Revisione completata — X errori corretti" con lista riassuntiva
+1. `Read` the full HTML file
+2. Mentally extract all visible text
+3. Scan for errors following the checklist (accents FIRST)
+4. Produce error list with: line, original text, error, correction
+5. Apply corrections with `Edit` (one at a time, for precision)
+6. Re-read corrected sections
+7. Confirm: "Review complete — X errors corrected" with summary list
 
 ## Output
-- File HTML corretto in-place
-- Report testuale: lista errori trovati e corretti (formato: originale → corretto, motivo)
+- HTML file corrected in-place
+- Text report: list of errors found and corrected (format: original → corrected, reason)
 
 ## QA Gate
-- [ ] Tutti gli accenti sono corretti (e/e, piu, perche, ecc.)
-- [ ] Nessun verbo coniugato in modo errato
-- [ ] Concordanze soggetto-verbo e aggettivo-nome corrette
-- [ ] Sintassi chiara, nessuna frase ambigua
-- [ ] Registro coerente ("tu" all'utente)
-- [ ] Nessuna modifica a struttura HTML, CSS, JS, link, prezzi
-- [ ] Rilettura post-correzione completata
+- [ ] All accents are correct (e/e, piu, perche, etc.)
+- [ ] No incorrectly conjugated verbs
+- [ ] Subject-verb and adjective-noun agreements correct
+- [ ] Clear syntax, no ambiguous sentences
+- [ ] Consistent register ("tu" to the user)
+- [ ] No modifications to HTML structure, CSS, JS, links, or prices
+- [ ] Post-correction re-read completed

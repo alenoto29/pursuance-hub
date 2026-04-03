@@ -1,136 +1,136 @@
 ---
 name: content-revamp
-description: "Pipeline completa: brief SEO validato + HTML esistente -> HTML ottimizzato WordPress Gutenberg-ready. Trigger: 'revamp', 'migrazione', 'ottimizza pagina', 'content da brief'"
+description: "Full pipeline: validated SEO brief + existing HTML -> optimized WordPress Gutenberg-ready HTML. Trigger: 'revamp', 'migration', 'optimize page', 'content from brief'"
 ---
 
 # Content Revamp
 
 ## Intent
 
-- **Obiettivo**: Trasformare un brief SEO validato in HTML pronto per WordPress Gutenberg, ottimizzato per ranking
-- **Ottimizza per**: Keyword coverage, readability, UX, conformita' Design System CAT
-- **Sacrifica**: Velocita' di produzione (meglio lento e corretto che veloce e da rifare)
-- **Successo**: HTML copia-incollato su WP senza modifiche manuali, pagina indicizzata con keyword target in top 10
-- **Fallimento**: HTML che richiede rework manuale, keyword mancanti, heading non conformi al brief
+- **Goal**: Transform a validated SEO brief into WordPress Gutenberg-ready HTML, optimized for ranking
+- **Optimize for**: Keyword coverage, readability, UX, Design System CAT conformity
+- **Sacrifice**: Production speed (slow and correct is better than fast and needs redoing)
+- **Success**: HTML copy-pasted into WP without manual changes, page indexed with target keywords in top 10
+- **Failure**: HTML requiring manual rework, missing keywords, headings not matching the brief
 
 ## Gotchas
 
-- **Heading inventati**: L'agente tende ad aggiungere H2/H3 non presenti nel brief. VIETATO — seguire la struttura del brief alla lettera
-- **Keyword stuffing**: Ripetere la main keyword 15 volte non aiuta. Density 1-2%, variazioni naturali
-- **Blocchi WP sbagliati**: Dimenticare i commenti `<!-- wp:paragraph -->` rende il contenuto un blocco unico in Gutenberg
-- **Link generici**: "Clicca qui" o "scopri di piu'" come anchor text = zero valore SEO. Anchor con keyword descrittive
-- **FAQ senza schema**: Le FAQ devono avere markup `<details><summary>` per lo schema, non semplici H3 + paragrafo
-- **Design System ignorato**: Se l'output usa colori o font non del Design System CAT, va rifatto. Leggere la skill ppn-design-system PRIMA
-- **Meta tag dimenticati**: Title e meta description sono parte dell'output, non un "nice to have"
-- **Contenuto tradotto**: Se la fonte e' in inglese, non tradurre letteralmente. Riscrivere in italiano naturale per il mercato IT
+- **Invented headings**: The agent tends to add H2/H3 not in the brief. FORBIDDEN — follow the brief structure to the letter
+- **Keyword stuffing**: Repeating the main keyword 15 times doesn't help. Density 1-2%, natural variations
+- **Wrong WP blocks**: Forgetting `<!-- wp:paragraph -->` comments renders content as a single block in Gutenberg
+- **Generic links**: "Click here" or "learn more" as anchor text = zero SEO value. Descriptive keyword anchors
+- **FAQ without schema**: FAQs must have `<details><summary>` markup for schema, not simple H3 + paragraph
+- **Design System ignored**: If the output uses off-spec colors or fonts, it needs redoing. Read ppn-design-system FIRST
+- **Forgotten meta tags**: Title and meta description are part of the output, not a "nice to have"
+- **Translated content**: If the source is in English, don't translate literally. Rewrite in natural Italian for the IT market
 
 ## Runtime Rules
 
-1. **Leggi il brief completo** prima di scrivere qualsiasi cosa — non iniziare dalla prima sezione
-2. **Segui la struttura heading del brief** alla lettera — non inventare, non riordinare, non saltare
-3. **Attiva ppn-design-system** come pre-step per qualsiasi output HTML/CSS
-4. **Ogni H2/H3 deve contenere** la keyword assegnata nel brief (naturalmente, non forzata)
-5. **Link interni**: min 3, anchor text descrittivi con keyword, contestuali al paragrafo
-6. **FAQ**: formato `<details><summary>` con schema markup, risposte 40-80 parole
-7. **Meta tag obbligatori**: title (max 65 char, main KW front-loaded), meta description (max 145 char)
-8. **Revisione finale**: esegui italian-proofreader prima di dichiarare l'output completo
+1. **Read the complete brief** before writing anything — don't start from the first section
+2. **Follow the brief's heading structure** to the letter — don't invent, don't reorder, don't skip
+3. **Activate ppn-design-system** as pre-step for any HTML/CSS output
+4. **Every H2/H3 must contain** its assigned keyword from the brief (naturally, not forced)
+5. **Internal links**: min 3, descriptive anchor text with keywords, contextual to the paragraph
+6. **FAQ**: `<details><summary>` format with schema markup, 40-80 word answers
+7. **Mandatory meta tags**: title (max 65 chars, main KW front-loaded), meta description (max 145 chars)
+8. **Final review**: run italian-proofreader before declaring output complete
 
 ## Test Prompt
 
-**Test 1 — Revamp standard**
-Input: Brief con main KW "enel numero verde", 4 H2, 2 H3, 3 secondary KW
-Output atteso: HTML con tutti gli heading del brief, main KW in H1 e primo paragrafo, secondary KW distribuite, 3+ link interni, FAQ section, meta tag
+**Test 1 — Standard revamp**
+Input: Brief with main KW "enel numero verde", 4 H2s, 2 H3s, 3 secondary KWs
+Expected output: HTML with all brief headings, main KW in H1 and first paragraph, distributed secondary KWs, 3+ internal links, FAQ section, meta tags
 
-**Test 2 — Migrazione con HTML esistente**
-Input: Brief + codice HTML della pagina attuale da un altro sito
-Output atteso: Contenuto rielaborato (non copiato), struttura da brief (non dalla pagina originale), keyword ottimizzate, HTML WP-ready
+**Test 2 — Migration with existing HTML**
+Input: Brief + current page HTML from another site
+Expected output: Reworked content (not copied), structure from brief (not original page), optimized keywords, WP-ready HTML
 
-**Test 3 — Brief con callout e FAQ**
-Input: Brief con `<callout>` e `FAQ` nella struttura
-Output atteso: Callout renderizzato come blocco evidenziato con classe `.ppn-callout`, FAQ con `<details><summary>`, nessun heading extra non presente nel brief
+**Test 3 — Brief with callout and FAQ**
+Input: Brief with `<callout>` and `FAQ` in structure
+Expected output: Callout rendered as highlighted block with `.ppn-callout` class, FAQ with `<details><summary>`, no extra headings not in the brief
 
 ## Input
 
-**Obbligatorio:**
-- Brief SEO compilato (formato Brief.xlsx o equivalente)
+**Required:**
+- Compiled SEO brief (Brief.xlsx format or equivalent)
   - Main Keyword + volume
-  - Secondary KW (SERP, Explorer, Provider, Competitor)
+  - Secondary KWs (SERP, Explorer, Provider, Competitor)
   - User Intent
-  - Struttura heading validata (H1, H2, H3, callout, FAQ)
+  - Validated heading structure (H1, H2, H3, callout, FAQ)
   - PAA (People Also Ask)
 
-**Opzionale:**
-- HTML sorgente della pagina attuale (se revamp/migrazione)
-- Export GSC (query, CTR, posizione)
-- Export Ahrefs (keyword, volume, difficulty)
+**Optional:**
+- Current page source HTML (if revamp/migration)
+- GSC export (query, CTR, position)
+- Ahrefs export (keyword, volume, difficulty)
 
-**Errore se manca:** Brief senza struttura heading = STOP, chiedere completamento
+**Error if missing:** Brief without heading structure = STOP, request completion
 
 ## Workflow
 
-### Step 1 — Analisi Brief
-1. Leggi il brief completo: main KW, secondary KW, user intent, struttura H1-H3, PAA
-2. Identifica: tipo pagina (revamp vs migrazione vs nuova), target snippet, micro-moments
-3. Crea mappa keyword -> heading (ogni heading ha la sua keyword assegnata)
+### Step 1 — Brief Analysis
+1. Read complete brief: main KW, secondary KW, user intent, H1-H3 structure, PAA
+2. Identify: page type (revamp vs migration vs new), snippet target, micro-moments
+3. Create keyword → heading map (each heading has its assigned keyword)
 
-### Step 2 — Analisi Pagina Esistente (se presente)
-1. Parsa l'HTML attuale: heading structure, word count, keyword density attuale
-2. Identifica: cosa tenere (contenuto ancora valido), cosa eliminare, cosa aggiungere
-3. Nota: NON copiare contenuto dall'originale — riscrivere seguendo il brief
+### Step 2 — Existing Page Analysis (if present)
+1. Parse current HTML: heading structure, word count, current keyword density
+2. Identify: what to keep (still-valid content), what to remove, what to add
+3. Note: DO NOT copy content from original — rewrite following the brief
 
-### Step 3 — Pre-step Design System
-1. Leggi `skills/ppn-design-system/SKILL.md`
-2. Leggi `design-system/design_tokens.css` per i token CSS
-3. Conferma: colori, font, spacing, componenti WP disponibili
+### Step 3 — Design System Pre-step
+1. Read `skills/ppn-design-system/SKILL.md`
+2. Read `design-system/design_tokens.css` for CSS tokens
+3. Confirm: colors, fonts, spacing, available WP components
 
-### Step 4 — Generazione Contenuto
-Per ogni sezione del brief (in ordine):
-1. Scrivi il contenuto seguendo heading e keyword assegnata
-2. Integra secondary KW naturalmente (variazioni, sinonimi, entita' correlate)
-3. Usa blocchi WP corretti: `<!-- wp:heading -->`, `<!-- wp:paragraph -->`
+### Step 4 — Content Generation
+For each brief section (in order):
+1. Write content following assigned heading and keyword
+2. Integrate secondary KWs naturally (variations, synonyms, related entities)
+3. Use correct WP blocks: `<!-- wp:heading -->`, `<!-- wp:paragraph -->`
 4. Callout: `<div class="ppn-callout">...</div>`
-5. FAQ: `<details><summary>Domanda?</summary><p>Risposta</p></details>`
-6. Link interni: distribuiti nei paragrafi, anchor con keyword
+5. FAQ: `<details><summary>Question?</summary><p>Answer</p></details>`
+6. Internal links: distributed in paragraphs, keyword anchors
 
-### Step 5 — Ottimizzazione SEO
-1. **Title tag**: max 65 char, main KW nelle prime parole
-2. **Meta description**: max 145 char, include main KW + call-to-action
+### Step 5 — SEO Optimization
+1. **Title tag**: max 65 chars, main KW in first words
+2. **Meta description**: max 145 chars, includes main KW + call-to-action
 3. **Keyword density check**: main 1-2%, secondary 0.5-1%
-4. **Heading hierarchy**: H1 unico, H2 per sezioni, H3 per sotto-sezioni — nessun salto
-5. **Internal linking**: min 3, anchor descrittivi, pagine rilevanti di papernest.it
-6. **Entita' semantiche**: termini correlati al topic (es. per "numero verde" -> "assistenza clienti", "servizio clienti", "contatto telefonico")
+4. **Heading hierarchy**: unique H1, H2 for sections, H3 for subsections — no skips
+5. **Internal linking**: min 3, descriptive anchors, relevant papernest.it pages
+6. **Semantic entities**: topic-related terms (e.g., for "numero verde" -> "assistenza clienti", "servizio clienti", "contatto telefonico")
 
-### Step 6 — Revisione Linguistica
-1. Esegui `skills/italian-proofreader/SKILL.md` sull'output
-2. Correggi tutti gli errori trovati
+### Step 6 — Linguistic Review
+1. Run `skills/italian-proofreader/SKILL.md` on output
+2. Fix all errors found
 
-### Step 7 — QA Finale
-1. Verifica checklist completa (vedi QA Gates)
-2. Produci output finale
+### Step 7 — Final QA
+1. Verify complete checklist (see QA Gates)
+2. Produce final output
 
 ## Output
 
-Due file HTML:
-- **`codice_intro.html`** — H1 + paragrafo introduttivo (blocco intro WP)
-- **`codice_testo.html`** — Corpo completo: heading, paragrafi, FAQ, callout, CTA, link interni
+Two HTML files:
+- **`codice_intro.html`** — H1 + introductory paragraph (WP intro block)
+- **`codice_testo.html`** — Full body: headings, paragraphs, FAQ, callout, CTA, internal links
 
-Meta tag suggeriti (in testa all'output o come commento):
+Suggested meta tags (at the top of output or as comment):
 - Title tag
 - Meta description
 
-Checklist SEO compilata (inline come commento HTML o come nota separata)
+Compiled SEO checklist (inline as HTML comment or separate note)
 
 ## QA Gates
 
 | # | Check | Pass/Fail |
 |---|-------|-----------|
-| 1 | H1 unico con main keyword | Main KW presente nel H1 |
-| 2 | Tutti gli heading del brief presenti | Nessun H2/H3 mancante o aggiunto |
+| 1 | Unique H1 with main keyword | Main KW present in H1 |
+| 2 | All brief headings present | No H2/H3 missing or added |
 | 3 | Keyword density | Main 1-2%, secondary 0.5-1% |
-| 4 | Link interni | Min 3, anchor descrittivi |
-| 5 | FAQ con schema markup | `<details><summary>` presente |
-| 6 | Title tag | Max 65 char, main KW front-loaded |
-| 7 | Meta description | Max 145 char, CTA + main KW |
-| 8 | HTML Gutenberg-valid | Commenti WP corretti, no tag non supportati |
-| 9 | Design System CAT | Colori, font, spacing da spec |
-| 10 | Italian-proofreader eseguito | Zero errori linguistici |
+| 4 | Internal links | Min 3, descriptive anchors |
+| 5 | FAQ with schema markup | `<details><summary>` present |
+| 6 | Title tag | Max 65 chars, main KW front-loaded |
+| 7 | Meta description | Max 145 chars, CTA + main KW |
+| 8 | Gutenberg-valid HTML | Correct WP comments, no unsupported tags |
+| 9 | Design System CAT | Colors, fonts, spacing from spec |
+| 10 | Italian-proofreader run | Zero linguistic errors |

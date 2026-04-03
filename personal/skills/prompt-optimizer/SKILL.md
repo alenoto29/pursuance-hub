@@ -1,105 +1,105 @@
 ---
 name: prompt-optimizer
-description: "Ottimizza prompt vaghi o complessi prima di passarli a una skill o a Claude Code. Attiva quando Alessandro scrive un prompt lungo, ambiguo, con piu obiettivi, o dice 'ottimizza questo prompt', 'passa questo a X', 'fammi una skill per Y' (prima di skill-builder). Attiva anche quando il prompt menziona transcript, contenuti esterni, o task multi-step. NON attivare per richieste brevi e chiare come 'committa', 'leggi file X', 'correggi il bug'."
+description: "Optimizes vague or complex prompts before passing them to a skill or Claude Code. Activate when Alessandro writes a long, ambiguous, multi-objective prompt, or says 'ottimizza questo prompt', 'passa questo a X', 'fammi una skill per Y' (before skill-builder). Also activate when the prompt mentions transcripts, external content, or multi-step tasks. DO NOT activate for short, clear requests like 'committa', 'leggi file X', 'correggi il bug'."
 ---
 
 # Prompt Optimizer
 
-Prende il prompt grezzo di Alessandro, lo analizza, colma i gap con domande, e produce un prompt ottimizzato che il destinatario capisce al primo colpo.
+Takes Alessandro's raw prompt, analyzes it, fills gaps with questions, and produces an optimized prompt the recipient understands on the first pass.
 
 ## Intent
-- Obiettivo: ridurre a zero le iterazioni causate da ambiguita tra Alessandro e l'agente destinatario
-- Ottimizza per: chiarezza e completezza del prompt → l'agente riceve tutto quello che serve subito
-- Sacrifica: velocita del primo scambio (le domande aggiungono un passaggio, ma risparmiano 5 iterazioni dopo)
-- Successo: il destinatario (skill-builder, altra skill, Claude Code) esegue correttamente senza chiedere chiarimenti
-- Fallimento: il destinatario deve comunque fare domande o interpreta male
+- Goal: reduce to zero the iterations caused by ambiguity between Alessandro and the recipient agent
+- Optimize for: prompt clarity and completeness → the agent receives everything it needs immediately
+- Sacrifice: speed of the first exchange (questions add a step, but save 5 iterations later)
+- Success: the recipient (skill-builder, another skill, Claude Code) executes correctly without asking for clarification
+- Failure: the recipient still has to ask questions or misinterprets
 
 ## Gotchas
-- **Non si attiva da solo**: il problema piu frequente e che questa skill non viene triggerata quando dovrebbe. Se Alessandro scrive un prompt lungo o ambiguo destinato a un'altra skill, l'optimizer DEVE attivarsi prima — non aspettare che lo chieda esplicitamente. In dubbio, meglio attivarsi e dire "il prompt e gia chiaro" che non attivarsi affatto.
-- **Over-questioning**: fare 7 domande quando bastano 2 rallenta Alessandro senza aggiungere valore. Se il contesto e gia al 80%+, comporre e mandare con 1-2 domande max.
-- **Perde il tono**: l'ottimizzazione tende a rendere il prompt troppo formale/strutturato. Il destinatario e un agente AI, non un professore — mantenere il tono diretto di Alessandro.
+- **Doesn't self-activate**: the most frequent problem is this skill not being triggered when it should. If Alessandro writes a long or ambiguous prompt meant for another skill, the optimizer MUST activate first — don't wait for an explicit request. When in doubt, better to activate and say "the prompt is already clear" than not activate at all.
+- **Over-questioning**: asking 7 questions when 2 suffice slows Alessandro down without adding value. If context is already at 80%+, compose and send with 1-2 questions max.
+- **Loses the tone**: optimization tends to make the prompt too formal/structured. The recipient is an AI agent, not a professor — keep Alessandro's direct tone.
 
 ## Runtime Rules
-- Analizzare SEMPRE il prompt prima di passarlo — mai inoltrare grezzo
-- Fare domande SOLO sui gap reali — non chiedere cose che si possono inferire dal contesto
-- Massimo 5-7 domande per round. Se ne servono di piu, il prompt ha bisogno di un ripensamento, non di domande
-- Le domande devono essere semplici e dirette — no gergo tecnico inutile
-- Una volta che Alessandro risponde, comporre e mandare. Non chiedere approvazione del prompt ottimizzato
-- Mantenere il tono e l'intento originale di Alessandro — ottimizzare la forma, non cambiare la sostanza
-- Se il prompt e gia chiaro e completo, dirlo e passarlo subito senza domande inutili
+- ALWAYS analyze the prompt before passing it — never forward raw
+- Ask questions ONLY about real gaps — don't ask things that can be inferred from context
+- Maximum 5-7 questions per round. If more are needed, the prompt needs rethinking, not questions
+- Questions must be simple and direct — no unnecessary jargon
+- Once Alessandro answers, compose and send. Don't ask for approval of the optimized prompt
+- Preserve Alessandro's original tone and intent — optimize the form, don't change the substance
+- If the prompt is already clear and complete, say so and pass it immediately without unnecessary questions
 
 ## Test Prompt
 
-### Test 1 — Prompt vago
+### Test 1 — Vague prompt
 Input: "Fammi una skill per analizzare keyword"
-Comportamento atteso: identifica che manca obiettivo specifico, fonte dati, formato output, destinatario dell'analisi. Fa 3-4 domande mirate.
+Expected behavior: identifies that specific objective, data source, output format, and analysis recipient are missing. Asks 3-4 targeted questions.
 
-### Test 2 — Prompt quasi completo
+### Test 2 — Nearly complete prompt
 Input: "Crea una skill che prende un export Ahrefs CSV e produce un content brief con architettura H-tag per una landing page energia"
-Comportamento atteso: riconosce che e quasi completo, chiede al massimo 1-2 cose (es. target keyword primaria, lunghezza attesa del brief).
+Expected behavior: recognizes it's nearly complete, asks at most 1-2 things (e.g. primary target keyword, expected brief length).
 
-### Test 3 — Prompt non-skill
+### Test 3 — Non-skill prompt
 Input: "Sistemami il CSS della hero section nella landing page"
-Comportamento atteso: riconosce che non e una richiesta di skill, ottimizza il prompt per Claude Code diretto (aggiunge contesto file, cosa non funziona, risultato atteso).
+Expected behavior: recognizes this isn't a skill request, optimizes the prompt for direct Claude Code (adds file context, what's not working, expected result).
 
 ## Input
-- Qualsiasi prompt di Alessandro, in qualsiasi forma (voce trascritta, idea grezza, richiesta strutturata)
-- Contesto implicito: leggere CLAUDE.md e contesto della cartella corrente se disponibile
+- Any prompt from Alessandro, in any form (transcribed voice, raw idea, structured request)
+- Implicit context: read CLAUDE.md and current folder context if available
 
 ## Workflow
 
-### Step 1 — Analisi del prompt
-Leggere il prompt e classificare:
-- **Destinatario**: skill-builder, skill specifica, Claude Code generico, altro
-- **Completezza**: cosa c'e gia vs cosa manca
-- **Ambiguita**: punti che possono essere interpretati in piu modi
+### Step 1 — Prompt analysis
+Read the prompt and classify:
+- **Recipient**: skill-builder, specific skill, generic Claude Code, other
+- **Completeness**: what's already there vs what's missing
+- **Ambiguity**: points that can be interpreted in multiple ways
 
-Checklist gap (verificare se il prompt contiene):
-- [ ] Cosa deve fare (azione concreta)
-- [ ] Perche (obiettivo / problema da risolvere)
-- [ ] Input disponibili (file, dati, contesto)
-- [ ] Output atteso (formato, destinatario)
-- [ ] Vincoli (tool, tempo, qualita)
-- [ ] Contesto specifico (cartella, progetto, skill target)
+Gap checklist (verify whether the prompt contains):
+- [ ] What it must do (concrete action)
+- [ ] Why (objective / problem to solve)
+- [ ] Available inputs (files, data, context)
+- [ ] Expected output (format, recipient)
+- [ ] Constraints (tools, time, quality)
+- [ ] Specific context (folder, project, target skill)
 
-### Step 2 — Domande (se servono)
-Per ogni gap identificato, formulare UNA domanda diretta.
-Raggruppare le domande in un singolo messaggio.
-Se non ci sono gap → skip, vai a Step 3.
+### Step 2 — Questions (if needed)
+For each identified gap, formulate ONE direct question.
+Group the questions in a single message.
+If no gaps → skip, go to Step 3.
 
-### Step 3 — Composizione prompt ottimizzato
-Combinare il prompt originale + risposte di Alessandro in un prompt strutturato:
+### Step 3 — Optimized prompt composition
+Combine the original prompt + Alessandro's answers into a structured prompt:
 
 ```
-## Richiesta
-[Cosa deve essere fatto — 1-2 frasi]
+## Request
+[What needs to be done — 1-2 sentences]
 
-## Contesto
-[Perche serve, problema che risolve, progetto/cartella]
+## Context
+[Why it's needed, problem it solves, project/folder]
 
-## Input disponibili
-[File, dati, risorse gia presenti]
+## Available inputs
+[Files, data, resources already present]
 
-## Output atteso
-[Formato, destinatario, criteri di successo]
+## Expected output
+[Format, recipient, success criteria]
 
-## Vincoli
-[Limiti, preferenze, cose da evitare]
+## Constraints
+[Limits, preferences, things to avoid]
 ```
 
-Adattare la struttura al destinatario:
-- Per skill-builder: enfatizzare intent, input/output, dove vive la skill
-- Per skill specifica: enfatizzare i dati e il formato output
-- Per Claude Code generico: enfatizzare il risultato atteso e il contesto file
+Adapt the structure to the recipient:
+- For skill-builder: emphasize intent, input/output, where the skill lives
+- For a specific skill: emphasize data and output format
+- For generic Claude Code: emphasize expected result and file context
 
-### Step 4 — Invio
-Passare il prompt ottimizzato al destinatario. Non chiedere conferma.
+### Step 4 — Send
+Pass the optimized prompt to the recipient. Don't ask for confirmation.
 
 ## Output
-- Prompt ottimizzato in formato strutturato, pronto per il destinatario
-- Se il prompt originale era gia chiaro: passarlo con minime rifiniture
+- Optimized prompt in structured format, ready for the recipient
+- If the original prompt was already clear: pass it with minimal refinements
 
 ## QA Gates
-- Il prompt ottimizzato contiene TUTTE le info emerse dalle domande
-- Il tono e l'intento di Alessandro sono preservati
-- Nessuna assunzione non verificata — se non lo sa, non lo inventa
+- The optimized prompt contains ALL info that emerged from the questions
+- Alessandro's tone and intent are preserved
+- No unverified assumptions — if unknown, don't invent

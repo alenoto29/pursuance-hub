@@ -1,82 +1,82 @@
 ---
 name: wp-page-builder
-description: "Genera o modifica HTML compatibile WordPress Gutenberg per papernest.it. Gestisce vincoli WP, blocchi custom, Design System CAT. Trigger: 'html wordpress', 'modifica pagina wp', 'codice gutenberg', 'wp-page'"
+description: "Generates or modifies WordPress Gutenberg-compatible HTML for papernest.it. Handles WP constraints, custom blocks, Design System CAT. Trigger: 'html wordpress', 'modify wp page', 'gutenberg code', 'wp-page'"
 ---
 
 # WP Page Builder
 
 ## Intent
 
-- **Obiettivo**: Produrre HTML che funziona al 100% copiato-incollato in WordPress Gutenberg, senza modifiche manuali
-- **Ottimizza per**: Compatibilita' WP, funzionamento al primo tentativo, manutenibilita'
-- **Sacrifica**: Eleganza del codice (WP ha i suoi vincoli, rispettarli > codice bello)
-- **Successo**: Copia-incolla su WP, salva, preview = tutto funziona
-- **Fallimento**: Layout rotto, JS non eseguito, stili persi, elementi scomparsi
+- **Goal**: Produce HTML that works 100% when copy-pasted into WordPress Gutenberg, no manual modifications needed
+- **Optimize for**: WP compatibility, first-attempt success, maintainability
+- **Sacrifice**: Code elegance (WP has its constraints, respecting them > beautiful code)
+- **Success**: Copy-paste into WP, save, preview = everything works
+- **Failure**: Broken layout, JS not executing, lost styles, missing elements
 
 ## Gotchas
 
-- **WP autoparagraph** (`wpautop`): Wrappa automaticamente il testo in `<p>`. Se un `<input>` o `<radio>` e' figlio diretto del root, WP lo wrappa in `<p>` e il layout si rompe. Mettere SEMPRE in `<div>` wrapper
-- **Inline handler stripping**: WP rimuove `onclick`, `onchange`, `onsubmit`. Usare SOLO `addEventListener` via `<script>`
-- **JS execution timing**: Il DOM potrebbe non essere pronto quando lo script esegue. Wrappare SEMPRE in `setTimeout(fn, 300)` + `try/catch`
-- **CSS class collision**: Il tema WP ha classi generiche (`.card`, `.btn`, `.container`). Usare SEMPRE prefissi (`.ckq-`, `.tk-`, `.ppn-`)
-- **Selettore CSS `~`**: Funziona SOLO tra siblings diretti dello stesso parent. Se gli elementi sono nested diversamente, non funziona
-- **Commenti Gutenberg mancanti**: Senza `<!-- wp:paragraph -->` e `<!-- wp:heading -->`, Gutenberg tratta tutto come un blocco HTML unico
-- **Font esterni**: Non si possono caricare font via `<link>` — usare solo quelli gia' nel tema (Avenir, Inter, Exo)
-- **Plugin**: Non si possono installare. Tutto deve funzionare con HTML/CSS/JS puro
-- **Style injection da Google Sheet**: Se la pagina carica dati da Sheet, l'HTML potrebbe contenere `<style>` tags inattesi. Sanitizzare SEMPRE con `.replace(/<style>.*?<\/style>/gi, '')`
+- **WP autoparagraph** (`wpautop`): Auto-wraps text in `<p>`. If an `<input>` or `<radio>` is a direct child of root, WP wraps it in `<p>` and layout breaks. ALWAYS put in `<div>` wrapper
+- **Inline handler stripping**: WP removes `onclick`, `onchange`, `onsubmit`. Use ONLY `addEventListener` via `<script>`
+- **JS execution timing**: DOM might not be ready when the script runs. ALWAYS wrap in `setTimeout(fn, 300)` + `try/catch`
+- **CSS class collision**: The WP theme has generic classes (`.card`, `.btn`, `.container`). ALWAYS use prefixes (`.ckq-`, `.tk-`, `.ppn-`)
+- **CSS `~` selector**: Works ONLY between direct siblings of the same parent. If elements are nested differently, it won't work
+- **Missing Gutenberg comments**: Without `<!-- wp:paragraph -->` and `<!-- wp:heading -->`, Gutenberg treats everything as a single HTML block
+- **External fonts**: Can't load fonts via `<link>` — use only those in the theme (Avenir, Inter, Exo)
+- **Plugins**: Can't install any. Everything must work with pure HTML/CSS/JS
+- **Style injection from Google Sheet**: If the page loads Sheet data, the HTML may contain unexpected `<style>` tags. ALWAYS sanitize with `.replace(/<style>.*?<\/style>/gi, '')`
 
 ## Runtime Rules
 
-1. **Pre-step obbligatorio**: attivare `ppn-design-system` per verificare conformita' Design System CAT
-2. **Un file = un blocco WP**: `codice_intro.html` (H1 + intro), `codice_testo.html` (corpo completo)
-3. **`codice_intro.html` = H1 manuale**: spesso gestito direttamente in WP, non sovrascrivere se non richiesto
-4. **Zero inline handler**: solo `addEventListener` in `<script>`
-5. **Tutti `<input>`/`<radio>`/`<checkbox>`** dentro `<div>` wrapper — MAI figli diretti del root
+1. **Mandatory pre-step**: activate `ppn-design-system` to verify Design System CAT conformity
+2. **One file = one WP block**: `codice_intro.html` (H1 + intro), `codice_testo.html` (full body)
+3. **`codice_intro.html` = manual H1**: often managed directly in WP, don't overwrite unless requested
+4. **Zero inline handlers**: only `addEventListener` in `<script>`
+5. **All `<input>`/`<radio>`/`<checkbox>`** inside `<div>` wrapper — NEVER direct children of root
 6. **JS wrapping**: `setTimeout(function(){ try { ... } catch(e) { console.warn(e); } }, 300);`
-7. **Classi con prefisso**: `.ckq-` (quiz), `.tk-` (contenuti), `.ppn-` (componenti) — zero classi generiche
-8. **Commenti Gutenberg**: ogni blocco con `<!-- wp:paragraph -->`, `<!-- wp:heading {"level":N} -->`
+7. **Prefixed classes**: `.ckq-` (quiz), `.tk-` (content), `.ppn-` (components) — zero generic classes
+8. **Gutenberg comments**: every block with `<!-- wp:paragraph -->`, `<!-- wp:heading {"level":N} -->`
 
-## Componenti WP Disponibili
+## Available WP Components
 
-| Componente | Uso | Esempio |
+| Component | Use | Example |
 |-----------|-----|---------|
-| `<!-- wp:paragraph -->` | Paragrafi di testo | `<!-- wp:paragraph --><p>Testo</p><!-- /wp:paragraph -->` |
-| `<!-- wp:heading -->` | Heading H2-H6 | `<!-- wp:heading {"level":2} --><h2>Titolo</h2><!-- /wp:heading -->` |
-| `<ppn-deal>` | Card offerta fornitore | Blocco custom con dati offerta |
-| `<ppn-cta-block-double>` | CTA doppio (luce + gas) | Blocco con 2 bottoni CTA |
-| `<ppn-callout>` | Box evidenziato | Informazioni importanti, tips |
-| `<details><summary>` | FAQ/accordion | Schema FAQ markup |
+| `<!-- wp:paragraph -->` | Text paragraphs | `<!-- wp:paragraph --><p>Text</p><!-- /wp:paragraph -->` |
+| `<!-- wp:heading -->` | Heading H2-H6 | `<!-- wp:heading {"level":2} --><h2>Title</h2><!-- /wp:heading -->` |
+| `<ppn-deal>` | Supplier offer card | Custom block with offer data |
+| `<ppn-cta-block-double>` | Double CTA (electricity + gas) | Block with 2 CTA buttons |
+| `<ppn-callout>` | Highlighted box | Important info, tips |
+| `<details><summary>` | FAQ/accordion | FAQ schema markup |
 
 ## Input
 
-- Contenuto da trasformare in HTML WP (testo, brief, o HTML esistente)
-- Tipo di blocco: intro o testo
-- Indicazioni specifiche (se modifica a file esistente)
+- Content to transform into WP HTML (text, brief, or existing HTML)
+- Block type: intro or text
+- Specific instructions (if modifying an existing file)
 
 ## Workflow
 
-1. Leggi le istruzioni/contenuto da trasformare
-2. Attiva pre-step `ppn-design-system`
-3. Struttura l'HTML con commenti Gutenberg corretti
-4. Applica classi con prefisso, font da tema, colori da token
-5. Se c'e' JS: wrappa in setTimeout + try/catch, addEventListener only
-6. Se ci sono form elements: verifica wrapper `<div>`
-7. Valida con checklist QA
+1. Read the instructions/content to transform
+2. Activate pre-step `ppn-design-system`
+3. Structure HTML with correct Gutenberg comments
+4. Apply prefixed classes, theme fonts, token colors
+5. If JS needed: wrap in setTimeout + try/catch, addEventListener only
+6. If form elements present: verify `<div>` wrapper
+7. Validate with QA checklist
 
 ## Output
 
-File HTML pronto per copia-incolla su WordPress Gutenberg.
+HTML file ready for copy-paste into WordPress Gutenberg.
 
 ## QA Gates
 
 | # | Check | Pass/Fail |
 |---|-------|-----------|
-| 1 | HTML valido | No tag non chiusi, nesting corretto |
-| 2 | Commenti Gutenberg | Presenti su ogni blocco |
-| 3 | Zero inline handler | Nessun onclick/onchange/onsubmit |
-| 4 | Input/radio in wrapper | Tutti in `<div>`, mai figli root |
+| 1 | Valid HTML | No unclosed tags, correct nesting |
+| 2 | Gutenberg comments | Present on every block |
+| 3 | Zero inline handlers | No onclick/onchange/onsubmit |
+| 4 | Input/radio in wrapper | All in `<div>`, never root children |
 | 5 | JS wrapping | setTimeout + try/catch |
-| 6 | Classi con prefisso | .ckq- / .tk- / .ppn- su tutte |
-| 7 | Design System | Colori, font, spacing da spec |
-| 8 | No font esterni | Solo Avenir, Inter, Exo dal tema |
-| 9 | No plugin dipendenze | Tutto HTML/CSS/JS puro |
+| 6 | Prefixed classes | .ckq- / .tk- / .ppn- on all |
+| 7 | Design System | Colors, fonts, spacing from spec |
+| 8 | No external fonts | Only Avenir, Inter, Exo from theme |
+| 9 | No plugin dependencies | Pure HTML/CSS/JS only |

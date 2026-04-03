@@ -1,83 +1,83 @@
 ---
 name: arch-digest
-description: "Sub-skill morning-coffee: ricerca e sintesi su architettura spec-driven, agentic patterns, orchestrazione AI. Output ~350 parole con fonti autorevoli e applicazioni al workflow di Alessandro."
+description: "Morning-coffee sub-skill: research and synthesis on spec-driven architecture, agentic patterns, AI orchestration. Output ~350 words with authoritative sources and applications to Alessandro's workflow."
 ---
 
 # Arch Digest
 
-Ricerca e sintesi su architettura spec-driven e agentic design patterns. Sub-skill di morning-coffee (Sezione 2).
+Research and synthesis on spec-driven architecture and agentic design patterns. Morning-coffee sub-skill (Section 2).
 
 ## Intent
-- Obiettivo: trovare sviluppi recenti su architettura spec-driven e agentic patterns che Alessandro può applicare al suo workflow
-- Ottimizza per: applicabilità diretta — ogni punto deve avere un "come si applica al tuo lavoro"
-- Sacrifica: completezza accademica — meglio 1-2 insight azionabili che un survey della letteratura
-- Successo: Alessandro legge e pensa "questo posso usarlo nella prossima skill/pipeline"
-- Fallimento: lista di paper astratti senza collegamento al suo workflow
+- Goal: find recent developments in spec-driven architecture and agentic patterns that Alessandro can apply to his workflow
+- Optimize for: direct applicability — every point must have a "how this applies to your work"
+- Sacrifice: academic completeness — better 1-2 actionable insights than a literature survey
+- Success: Alessandro reads it and thinks "I can use this in the next skill/pipeline"
+- Failure: list of abstract papers with no connection to his workflow
 
 ## Gotchas
-Da popolare dopo 3-5 usi reali.
+To be populated after 3-5 real uses.
 
-- **Astrattismo**: articolo su "agentic architecture" troppo generico → filtrare per implementazioni concrete con esempi di codice o workflow
-- **Hype cycle**: tool/framework nuovo ogni settimana → privilegiare pattern stabili e approcci architetturali, non il tool del giorno
-- **Disconnessione dal workflow**: insight interessante ma non applicabile → ogni punto DEVE avere il collegamento esplicito al sistema skill/pipeline/L4
+- **Abstractionism**: article on "agentic architecture" too generic → filter for concrete implementations with code or workflow examples
+- **Hype cycle**: new tool/framework every week → prioritize stable patterns and architectural approaches, not the tool of the day
+- **Workflow disconnect**: interesting insight but not applicable → every point MUST have an explicit connection to the skill/pipeline/L4 system
 
 ## Runtime Rules
-1. **Query mirate**: cercare sviluppi ultimi 7-14 giorni su spec-driven development, agentic patterns, AI orchestration
-2. **Fonti prioritarie**: Simon Willison blog, Anthropic engineering blog, LangChain/LangGraph blog, arXiv (cs.SE, cs.AI), Latent Space podcast/blog, Hacker News newest (`news.ycombinator.com/newest`)
-3. **Filtro applicabilità**: per ogni risultato chiedersi "Alessandro può usare questo nel suo skill system, nelle pipeline L4, o nell'orchestrazione agenti?"
-4. **Piano studi**: se `study/architettura/PIANO.md` è attivo, collegare i risultati all'esercizio del giorno/settimana corrente
-5. **Output**: ~350 parole, max 400. Struttura: insight → cosa è → come si applica
+1. **Targeted queries**: search developments from the last 7-14 days on spec-driven development, agentic patterns, AI orchestration
+2. **Priority sources**: Simon Willison blog, Anthropic engineering blog, LangChain/LangGraph blog, arXiv (cs.SE, cs.AI), Latent Space podcast/blog, Hacker News newest (`news.ycombinator.com/newest`)
+3. **Applicability filter**: for each result ask "can Alessandro use this in his skill system, L4 pipelines, or agent orchestration?"
+4. **Study plan**: if `study/architettura/PIANO.md` is active, connect results to the current day/week exercise
+5. **Output**: ~350 words, max 400. Structure: insight → what it is → how it applies
 
 ## Workflow
 
-### 1. Ricerca
-WebSearch in parallelo (2-3 query):
-- `"spec driven" OR "specification driven" development AI agent workflow 2026` (ultimi 14 giorni)
-- `"agentic design patterns" OR "AI orchestration" OR "agent pipeline" implementation` (ultimi 14 giorni)
-- `site:simonwillison.net OR site:anthropic.com/research OR site:blog.langchain.dev agent architecture` (ultimi 14 giorni)
+### 1. Research
+Parallel WebSearch (2-3 queries):
+- `"spec driven" OR "specification driven" development AI agent workflow 2026` (last 14 days)
+- `"agentic design patterns" OR "AI orchestration" OR "agent pipeline" implementation` (last 14 days)
+- `site:simonwillison.net OR site:anthropic.com/research OR site:blog.langchain.dev agent architecture` (last 14 days)
 
-### 2. Filtro e Selezione
-- Scartare: articoli senza implementazione concreta, hype senza sostanza, tool announcement senza pattern
-- Tenere: pattern architetturali nuovi, approcci all'orchestrazione, lesson learned da implementazioni reali
-- Max 2-3 punti selezionati
+### 2. Filter and Select
+- Discard: articles without concrete implementation, hype without substance, tool announcements without patterns
+- Keep: new architectural patterns, orchestration approaches, lessons learned from real implementations
+- Max 2-3 selected points
 
-### 3. Collegamento al Workflow
-Per ogni punto selezionato:
-- Verificare se è rilevante per: skill system (SKILL.md anatomy), pipeline L4 (pipeline/fan-out/gate), output contracts, orchestrazione agenti
-- Scrivere il collegamento esplicito: "Questo si applica a [aspetto specifico] del tuo workflow perché..."
+### 3. Workflow Connection
+For each selected point:
+- Check if it's relevant to: skill system (SKILL.md anatomy), L4 pipelines (pipeline/fan-out/gate), output contracts, agent orchestration
+- Write the explicit connection: "This applies to [specific aspect] of your workflow because..."
 
-### 4. Piano Studi (se attivo)
-- Leggere `study/architettura/PIANO.md`
-- Calcolare settimana/giorno corrente
-- Collegare almeno 1 risultato all'esercizio o tema della settimana
+### 4. Study Plan (if active)
+- Read `study/architettura/PIANO.md`
+- Calculate current week/day
+- Connect at least 1 result to the week's exercise or topic
 
-### 5. Composizione
-Assemblare in formato ~350 parole con struttura per bullet.
+### 5. Composition
+Assemble in ~350 word format with bullet structure.
 
 ## Output
 ```
-🏗️ Architettura & Workflow
+Architettura & Workflow
 
-• **[Titolo/concetto]** (fonte, data)
-  [Cosa è in 1-2 righe]
-  → Come si applica: [collegamento specifico al workflow]
+• **[Title/concept]** (source, date)
+  [What it is in 1-2 lines]
+  → How it applies: [specific workflow connection]
 
-• **[Titolo/concetto]** (fonte, data)
-  [Cosa è in 1-2 righe]
-  → Come si applica: [collegamento specifico al workflow]
+• **[Title/concept]** (source, date)
+  [What it is in 1-2 lines]
+  → How it applies: [specific workflow connection]
 
-📖 Piano studi: [esercizio/tema del giorno con link]
+Study plan: [exercise/topic of the day with link]
 ```
 
 ## Output Contract
-Consumato da: `morning-coffee` (sezione 2, Parte 1)
-- **Campi obbligatori**: almeno 1 insight con fonte, data, e collegamento al workflow
-- **Formato**: testo markdown ~350 parole
-- **Validazione**: ogni punto ha "Come si applica:" con riferimento specifico al skill system o pipeline
+Consumed by: `morning-coffee` (section 2, Part 1)
+- **Required fields**: at least 1 insight with source, date, and workflow connection
+- **Format**: markdown text ~350 words
+- **Validation**: each point has "How it applies:" with specific reference to skill system or pipelines
 
 ## QA Gates
-- [ ] Ogni fonte ha data di pubblicazione (ultimi 14 giorni)
-- [ ] Ogni punto ha collegamento esplicito al workflow di Alessandro
-- [ ] Range 250-400 parole
-- [ ] Nessun tool/framework consigliato senza spiegare il pattern sottostante
-- [ ] Se piano studi attivo → collegamento presente
+- [ ] Each source has a publication date (last 14 days)
+- [ ] Each point has an explicit connection to Alessandro's workflow
+- [ ] Range 250-400 words
+- [ ] No tool/framework recommended without explaining the underlying pattern
+- [ ] If study plan is active → connection present

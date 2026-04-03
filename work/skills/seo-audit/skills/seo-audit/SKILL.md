@@ -1,142 +1,142 @@
 ---
 name: seo-audit
-description: "Orchestratore audit SEO per landing page energia. Entry point unico: 'audit di X'. 3 modalita input (query, URL, CSV). Coordina serp-analyzer, page-analyzer, data-analyzer, gap-finder. Output: audit report con gap e azioni prioritizzate. Attiva con: audit SEO, analisi SEO, check SEO, confronta competitor."
+description: "SEO audit orchestrator for energy landing pages. Single entry point: 'audit of X'. 3 input modes (query, URL, CSV). Coordinates serp-analyzer, page-analyzer, data-analyzer, gap-finder. Output: audit report with gaps and prioritized actions. Activate with: SEO audit, SEO analysis, SEO check, compare competitors."
 ---
 
 # SEO Audit
 
-Entry point unico per audit SEO. Classifica l'input, orchestra le sub-skill, produce l'audit finale.
+Single entry point for SEO audits. Classifies input, orchestrates sub-skills, produces the final audit.
 
 ## Intent
-- Obiettivo: audit SEO azionabile in <15 minuti di lavoro agente, partendo da qualsiasi tipo di input
-- Ottimizza per: completezza analisi (no blind spots) e azionabilita raccomandazioni
-- Sacrifica: profondita su singoli aspetti tecnici (non e un audit full-site, e un audit landing page)
-- Successo: output gap-finder usabile direttamente da content agent o Alessandro senza rielaborazione
-- Fallimento: Alessandro deve fare analisi manuali aggiuntive per colmare lacune
+- Goal: actionable SEO audit in <15 minutes of agent work, starting from any input type
+- Optimize for: analysis completeness (no blind spots) and recommendation actionability
+- Sacrifice: depth on individual technical aspects (this is a landing page audit, not a full-site audit)
+- Success: gap-finder output is directly usable by a content agent or Alessandro without reworking
+- Failure: Alessandro has to do additional manual analysis to fill gaps
 
 ## Gotchas
-- **Sub-skill silenziosa fallisce**: page-analyzer puo restituire un file vuoto senza errore esplicito. Validare SEMPRE che ogni `.tmp/` abbia contenuto prima di passare a gap-finder.
-- **Competitor default stale**: `data/competitors.md` puo contenere URL obsoleti. Se un competitor restituisce 404/redirect, loggare e procedere con gli altri.
-- **SERP volatility**: la SERP per la stessa query cambia tra sessioni. Se l'audit e per confronto storico, dichiarare data/ora dello snapshot.
-- **Audit troppo superficiale in Mode C**: con solo CSV, manca il contesto qualitativo delle pagine. Suggerire sempre di aggiungere almeno 1 URL (Mode Combo).
+- **Sub-skill silently fails**: page-analyzer can return an empty file without explicit error. ALWAYS validate that every `.tmp/` has content before passing to gap-finder.
+- **Stale default competitors**: `data/competitors.md` may contain obsolete URLs. If a competitor returns 404/redirect, log and proceed with the others.
+- **SERP volatility**: the SERP for the same query changes between sessions. If the audit is for historical comparison, declare the snapshot date/time.
+- **Mode C too shallow**: with CSV only, qualitative page context is missing. Always suggest adding at least 1 URL (Combo Mode).
 
 ## Runtime Rules
-1. Classificare input in modalita (Query / URL / Data CSV / Combo) PRIMA di attivare sub-skill.
-2. Input ambiguo → chiedere chiarimento, non indovinare.
-3. Ogni sub-skill scrive in `.tmp/` con naming fisso. Non eseguire gap-finder finche tutti gli input non sono processati.
-4. Sub-skill fallisce → segnalare e procedere con dati parziali. Mai inventare.
-5. Human-in-the-loop: mostrare piano esecuzione PRIMA di lanciare (query, competitor, N pagine).
-6. Competitor: leggere `data/competitors.md`. Se utente specifica altri: usare quelli.
-7. Parallelizzare: page-analyzer puo essere chiamato in parallelo per URL indipendenti.
-8. Reflection Gate finale: verificare output gap-finder prima di consegnare.
+1. Classify input into mode (Query / URL / Data CSV / Combo) BEFORE activating sub-skills.
+2. Ambiguous input → ask for clarification, don't guess.
+3. Each sub-skill writes to `.tmp/` with fixed naming. Don't run gap-finder until all inputs are processed.
+4. Sub-skill fails → flag and proceed with partial data. Never invent.
+5. Human-in-the-loop: show execution plan BEFORE launching (query, competitors, N pages).
+6. Competitors: read `data/competitors.md`. If user specifies others: use those.
+7. Parallelize: page-analyzer can be called in parallel for independent URLs.
+8. Final Reflection Gate: verify gap-finder output before delivering.
 
 ## Test Prompt
 
 ### Test 1 — Mode A (Query)
-Input: "Audit di 'migliori offerte luce prezzo fisso 2026'"
-Atteso: serp-analyzer + page-analyzer su top competitor + gap-finder. Output con SERP profile + almeno 3 page profiles.
+Input: "Audit of 'migliori offerte luce prezzo fisso 2026'"
+Expected: serp-analyzer + page-analyzer on top competitors + gap-finder. Output with SERP profile + at least 3 page profiles.
 
 ### Test 2 — Mode B (URL)
-Input: "Audit di https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time/"
-Atteso: page-analyzer(own) → estrae keyword → serp-analyzer → page-analyzer(competitor) → gap-finder. Non chiede query.
+Input: "Audit of https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time/"
+Expected: page-analyzer(own) → extract keywords → serp-analyzer → page-analyzer(competitors) → gap-finder. Doesn't ask for query.
 
-### Test 3 — Edge case: input vuoto
+### Test 3 — Edge case: empty input
 Input: "Audit"
-Atteso: chiede chiarimento su cosa auditare, non procede con assunzioni.
+Expected: asks for clarification on what to audit, doesn't proceed with assumptions.
 
 ## Input
-Obbligatorio (almeno 1):
-- **A.** Query/keyword (testo libero)
-- **B.** URL (propria o competitor)
-- **C.** File CSV in `data/gsc/` e/o `data/ahrefs/`
+Required (at least 1):
+- **A.** Query/keyword (free text)
+- **B.** URL (own or competitor)
+- **C.** CSV files in `data/gsc/` and/or `data/ahrefs/`
 
-Opzionale:
-- Competitor specifici (override default)
-- Focus area: "solo contenuto", "solo tecnico", "completo" (default: completo)
+Optional:
+- Specific competitors (override defaults)
+- Focus area: "content only", "technical only", "full" (default: full)
 
-Se nessun input: STOP, chiedere.
+If no input: STOP, ask.
 
 ## Workflow
 
 ### Step 1 — Input Classification
-Analizzare input utente:
-- Contiene URL? → Mode B
-- Contiene keyword/query? → Mode A
-- Riferimento a file GSC/Ahrefs/CSV? → Mode C
-- Piu tipi? → Combo (es. URL + GSC = Mode B + C)
-- Niente riconoscibile? → STOP, chiedere
+Analyze user input:
+- Contains URL? → Mode B
+- Contains keyword/query? → Mode A
+- References GSC/Ahrefs/CSV files? → Mode C
+- Multiple types? → Combo (e.g., URL + GSC = Mode B + C)
+- Nothing recognizable? → STOP, ask
 
 ### Step 2 — Execution Plan (Human-in-the-Loop)
-Mostrare all'utente:
-- Modalita rilevata
-- Sub-skill che verranno eseguiti
-- Query/URL/file che verranno analizzati
-- Competitor da confrontare (default o custom)
-- Stima: "Analizzo N pagine, 1 SERP, X fonti dati"
-**Attendere conferma prima di procedere.**
+Show the user:
+- Detected mode
+- Sub-skills that will be executed
+- Queries/URLs/files that will be analyzed
+- Competitors to compare (default or custom)
+- Estimate: "Analyzing N pages, 1 SERP, X data sources"
+**Wait for confirmation before proceeding.**
 
 ### Step 3 — Execute Sub-Skills
 
 **Mode A (Query):**
 1. `serp-analyzer(query)` → `.tmp/serp_profile.md`
-2. Estrarre top URL competitor dalla SERP
-3. `page-analyzer(URL)` × N in parallelo → `.tmp/page_profile_{domain}.md`
-4. Se utente ha URL propria: `page-analyzer(own_url)` → `.tmp/page_profile_own.md`
-5. Se CSV disponibili: `data-analyzer()` → `.tmp/data_report.md`
+2. Extract top competitor URLs from SERP
+3. `page-analyzer(URL)` x N in parallel → `.tmp/page_profile_{domain}.md`
+4. If user has own URL: `page-analyzer(own_url)` → `.tmp/page_profile_own.md`
+5. If CSVs available: `data-analyzer()` → `.tmp/data_report.md`
 
 **Mode B (URL):**
-1. `page-analyzer(URL_propria)` → `.tmp/page_profile_own.md`
-2. Estrarre keyword principale da title/H1
+1. `page-analyzer(own_URL)` → `.tmp/page_profile_own.md`
+2. Extract main keyword from title/H1
 3. `serp-analyzer(keyword)` → `.tmp/serp_profile.md`
-4. `page-analyzer(competitor_URLs)` × N → `.tmp/page_profile_{domain}.md`
-5. Se CSV disponibili: `data-analyzer()` → `.tmp/data_report.md`
+4. `page-analyzer(competitor_URLs)` x N → `.tmp/page_profile_{domain}.md`
+5. If CSVs available: `data-analyzer()` → `.tmp/data_report.md`
 
 **Mode C (Data CSV):**
 1. `data-analyzer()` → `.tmp/data_report.md`
-2. Estrarre top opportunity query dal report
+2. Extract top opportunity query from report
 3. `serp-analyzer(top_query)` → `.tmp/serp_profile.md`
-4. `page-analyzer(own + competitor)` × N → `.tmp/page_profile_*.md`
+4. `page-analyzer(own + competitor)` x N → `.tmp/page_profile_*.md`
 
 ### Step 4 — Validation Gate
-Verificare che tutti i `.tmp/` attesi esistano e non siano vuoti.
-Se mancano: segnalare quali sub-skill hanno fallito e perche.
-Se tutti presenti: procedere.
+Verify all expected `.tmp/` files exist and are not empty.
+If missing: flag which sub-skills failed and why.
+If all present: proceed.
 
 ### Step 5 — Gap Finder
-`gap-finder(tutti i .tmp/)` → `output/audit_YYYYMMDD_{slug}.md`
+`gap-finder(all .tmp/)` → `output/audit_YYYYMMDD_{slug}.md`
 
 ### Step 6 — Reflection Gate
-Rileggere output finale e verificare:
-- Tutte le sezioni del template presenti
-- Ogni azione ha COSA/DOVE/PERCHE/PRIORITY
-- Nessun dato inventato
-- Brief strutturale completo
-Se check fallisce: segnalare cosa manca, correggere.
+Re-read final output and verify:
+- All template sections present
+- Every action has WHAT/WHERE/WHY/PRIORITY
+- No invented data
+- Structural brief complete
+If check fails: flag what's missing, correct.
 
 ### Step 7 — Delivery
-Mostrare report finale all'utente.
-Se output di alta qualita: suggerire "Vuoi che salvi in vault?"
+Show final report to user.
+If high-quality output: suggest "Want me to save to vault?"
 
 ## Output
-- File finale: `output/audit_YYYYMMDD_{slug}.md` (prodotto da gap-finder)
-- File intermedi in `.tmp/` (riusabili per re-run gap-finder con parametri diversi)
+- Final file: `output/audit_YYYYMMDD_{slug}.md` (produced by gap-finder)
+- Intermediate files in `.tmp/` (reusable for re-running gap-finder with different parameters)
 
 ## Sub-Skill Reference
-| Skill | Input | Output | Quando |
+| Skill | Input | Output | When |
 |-------|-------|--------|--------|
-| `serp-analyzer` | query keyword | `.tmp/serp_profile.md` | Sempre (Mode A diretto, Mode B/C dopo estrazione query) |
-| `page-analyzer` | URL singola | `.tmp/page_profile_{label}.md` | Sempre, N volte (own + competitor) |
-| `data-analyzer` | CSV in data/ | `.tmp/data_report.md` | Solo se CSV disponibili |
-| `gap-finder` | tutti i .tmp/ | `output/audit_YYYYMMDD_{slug}.md` | Sempre, ultimo step |
+| `serp-analyzer` | keyword query | `.tmp/serp_profile.md` | Always (Mode A direct, Mode B/C after query extraction) |
+| `page-analyzer` | single URL | `.tmp/page_profile_{label}.md` | Always, N times (own + competitors) |
+| `data-analyzer` | CSV in data/ | `.tmp/data_report.md` | Only if CSVs available |
+| `gap-finder` | all .tmp/ | `output/audit_YYYYMMDD_{slug}.md` | Always, last step |
 
 ## QA Gates
-| Gate | Criterio | Soglia |
+| Gate | Criterion | Threshold |
 |------|----------|--------|
-| Input validated | Modalita classificata correttamente | 100% |
-| Sub-skills | Tutti i sub-skill attivati hanno prodotto output | >= 80% |
-| Page coverage | Almeno 3 competitor analizzati | >= 3 |
-| Gap-finder input | Almeno serp_profile + 2 page_profiles | Obbligatorio |
-| Reflection | Report finale supera check Step 6 | Obbligatorio |
+| Input validated | Mode classified correctly | 100% |
+| Sub-skills | All activated sub-skills produced output | >= 80% |
+| Page coverage | At least 3 competitors analyzed | >= 3 |
+| Gap-finder input | At least serp_profile + 2 page_profiles | Mandatory |
+| Reflection | Final report passes Step 6 check | Mandatory |
 
 ---
-v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si e rotto, cosa era ambiguo. Aggiornare solo con evidenze.
+v0.1 — This skill needs 3-5 real uses before stabilizing. After each use: what worked, what broke, what was ambiguous. Update only with evidence.

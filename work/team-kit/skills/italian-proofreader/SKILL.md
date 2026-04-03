@@ -1,99 +1,99 @@
 ---
 name: italian-proofreader
-description: "Revisione linguistica professionale italiano (standard Treccani) pre-pubblicazione. Trigger: 'revisione', 'proofreading', 'controlla italiano', 'pre-publish', ultimo step prima di pubblicare"
+description: "Professional Italian linguistic review (Treccani standard) pre-publication. Trigger: 'review', 'proofreading', 'check Italian', 'pre-publish', last step before publishing"
 ---
 
 # Italian Proofreader
 
 ## Intent
 
-- **Obiettivo**: Ogni testo visibile al 100% italiano corretto — accenti, grammatica, sintassi, registro
-- **Ottimizza per**: Correttezza linguistica, leggibilita', tono coerente
-- **Sacrifica**: Nulla — gli errori linguistici danneggiano credibilita' e SEO
-- **Successo**: Zero errori linguistici nell'output pubblicato
-- **Fallimento**: Accento sbagliato, concordanza errata, o registro misto (tu/lei) in produzione
+- **Goal**: Every visible text 100% correct in Italian — accents, grammar, syntax, register
+- **Optimize for**: Linguistic correctness, readability, consistent tone
+- **Sacrifice**: Nothing — linguistic errors damage credibility and SEO
+- **Success**: Zero linguistic errors in published output
+- **Failure**: Wrong accent, incorrect agreement, or mixed register (tu/Lei) in production
 
 ## Gotchas
 
-- **Accenti gravi vs acuti**: L'errore piu' comune. `perche'` vuole l'accento acuto (perche'), `cioe'` grave (cioe'). Controllare SEMPRE la lista accenti
-- **HTML entity trap**: In HTML gli accenti possono essere entity (`&agrave;`, `&eacute;`) — verificare che siano corretti, non solo belli
-- **Contenuto tecnico**: NON correggere nomi brand (Enel, Iren, A2A), sigle (kWh, PSV, PUN), URL, o valori numerici
-- **Modifica struttura**: Questa skill corregge SOLO la lingua — non toccare HTML, CSS, JS, link, prezzi, numeri
-- **Registro misto**: papernest.it usa il "tu" — verificare che non ci siano "Lei" o forme impersonali
+- **Grave vs acute accents**: The most common error. `perche` requires acute accent, `cioe` grave. ALWAYS check the accent list
+- **HTML entity trap**: In HTML, accents can be entities (`&agrave;`, `&eacute;`) — verify they're correct, not just visually fine
+- **Technical content**: DO NOT correct brand names (Enel, Iren, A2A), abbreviations (kWh, PSV, PUN), URLs, or numeric values
+- **Structure modification**: This skill corrects ONLY language — don't touch HTML, CSS, JS, links, prices, numbers
+- **Mixed register**: papernest.it uses informal "tu" — verify there are no "Lei" or impersonal forms
 
 ## Runtime Rules
 
-1. **Leggi tutto l'HTML**, estrai solo il testo visibile (heading, paragrafi, label, placeholder, alt, title, contenuto card)
-2. **Ignora**: classi CSS, attributi tecnici, JS, numeri puri, URL, nomi brand
-3. **Ordine check**: accenti -> grammatica -> coniugazioni -> sintassi -> leggibilita'
-4. **Cita sempre**: originale + errore + correzione (con numero riga se possibile)
-5. **Applica le correzioni** direttamente nel file
-6. **Non aggiungere testo** — solo correzioni all'esistente
-7. **Rileggi dopo le correzioni** per verificare che siano state applicate correttamente
-8. **Registro "tu"** coerente in tutto il documento
+1. **Read all HTML**, extract only visible text (headings, paragraphs, labels, placeholders, alt, title, card content)
+2. **Ignore**: CSS classes, technical attributes, JS, pure numbers, URLs, brand names
+3. **Check order**: accents -> grammar -> conjugations -> syntax -> readability
+4. **Always cite**: original + error + correction (with line number if possible)
+5. **Apply corrections** directly in the file
+6. **Don't add text** — corrections to existing only
+7. **Re-read after corrections** to verify they were applied correctly
+8. **Consistent "tu" register** throughout the document
 
-## Checklist Accenti (priorita' massima)
+## Accent Checklist (highest priority)
 
-| Corretto | Errore comune | Regola |
+| Correct | Common error | Rule |
 |----------|---------------|--------|
-| e (congiunzione) | e' | Senza accento |
-| e' (verbo essere) | e | Con accento grave |
-| perche' | perche | Acuto |
+| e (conjunction) | e' | No accent |
+| e' (verb essere) | e | Grave accent |
+| perche' | perche | Acute |
 | cioe' | cioe | Grave |
-| poiche' | poiche | Acuto |
+| poiche' | poiche | Acute |
 | pero' | pero | Grave |
 | puo' | puo | Grave |
 | stabilita', qualita' | stabilita, qualita | Grave |
 | verra' | verra | Grave |
 
-## Checklist Grammatica
+## Grammar Checklist
 
-- Concordanza soggetto-verbo (singolare/plurale)
-- Concordanza aggettivo-nome (genere + numero)
-- Articoli corretti (il/lo/la/i/gli/le)
-- Preposizioni articolate (del/dello/della/dei/degli/delle)
+- Subject-verb agreement (singular/plural)
+- Adjective-noun agreement (gender + number)
+- Correct articles (il/lo/la/i/gli/le)
+- Prepositional articles (del/dello/della/dei/degli/delle)
 
-## Checklist Verbi
+## Verb Checklist
 
-- Coniugazione corretta (persona, tempo, modo)
-- Coerenza temporale (non saltare tra presente e passato)
-- Preferire attivo > passivo (per chiarezza)
+- Correct conjugation (person, tense, mood)
+- Temporal consistency (don't jump between present and past)
+- Prefer active > passive (for clarity)
 
-## Checklist Sintassi
+## Syntax Checklist
 
-- Frasi > 30 parole -> valutare se spezzare
-- Soggetto chiaro in ogni frase
-- Nessuna ambiguita' pronominale
-- Registro "tu" coerente (no "Lei", no impersonale misto)
+- Sentences > 30 words -> consider splitting
+- Clear subject in every sentence
+- No ambiguous pronoun reference
+- Consistent "tu" register (no "Lei", no mixed impersonal)
 
 ## Input
 
-File HTML con contenuto in italiano da revisionare.
+HTML file with Italian content to review.
 
-**Errore se manca:** Nessun file fornito = STOP
+**Error if missing:** No file provided = STOP
 
 ## Workflow
 
-1. Leggi l'intero file HTML
-2. Estrai tutto il testo visibile (ignora markup, JS, CSS)
-3. Scansiona seguendo le checklist in ordine (accenti PRIMA di tutto)
-4. Per ogni errore trovato: annota riga, originale, tipo errore, correzione
-5. Applica tutte le correzioni nel file
-6. Rileggi le sezioni corrette per verificare
-7. Conferma completamento con report degli errori trovati/corretti
+1. Read the entire HTML file
+2. Extract all visible text (ignore markup, JS, CSS)
+3. Scan following checklists in order (accents FIRST)
+4. For each error found: note line, original, error type, correction
+5. Apply all corrections in the file
+6. Re-read corrected sections to verify
+7. Confirm completion with report of errors found/corrected
 
 ## Output
 
-- File HTML corretto in-place
-- Report testuale: numero errori trovati, tipo, correzioni applicate
+- HTML file corrected in-place
+- Text report: number of errors found, type, corrections applied
 
 ## QA Gates
 
 | # | Check | Pass/Fail |
 |---|-------|-----------|
-| 1 | Accenti | Tutti corretti (gravi/acuti, entity HTML) |
-| 2 | Verbi | Nessun errore di coniugazione |
-| 3 | Concordanze | Soggetto-verbo, aggettivo-nome corretti |
-| 4 | Sintassi | Frasi chiare, no ambiguita' |
-| 5 | Registro | "Tu" coerente, nessun "Lei" |
-| 6 | Nessuna modifica non-linguistica | HTML/CSS/JS/link/prezzi/numeri intatti |
+| 1 | Accents | All correct (grave/acute, HTML entities) |
+| 2 | Verbs | No conjugation errors |
+| 3 | Agreements | Subject-verb, adjective-noun correct |
+| 4 | Syntax | Clear sentences, no ambiguity |
+| 5 | Register | Consistent "tu", no "Lei" |
+| 6 | No non-linguistic changes | HTML/CSS/JS/links/prices/numbers intact |

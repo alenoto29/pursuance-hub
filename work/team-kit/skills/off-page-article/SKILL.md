@@ -1,83 +1,83 @@
 ---
 name: off-page-article
-description: "Generazione articoli notizia per outreach e link building. Input: URL notizia + topic. Output: articolo giornalistico con link interni papernest.it. Trigger: 'off-page', 'articolo outreach', 'link building', 'articolo notizia'"
+description: "Generates news-style articles for outreach and link building. Input: news URL + topic. Output: journalistic article with papernest.it internal links. Trigger: 'off-page', 'outreach article', 'link building', 'news article'"
 ---
 
 # Off-Page Article
 
 ## Intent
 
-- **Obiettivo**: Produrre un articolo in stile notizia (500 parole max) che integri naturalmente link interni a papernest.it, per outreach e link building
-- **Ottimizza per**: Naturalezza giornalistica, integrazione link non forzata, valore informativo
-- **Sacrifica**: Lunghezza (breve e denso > lungo e diluito)
-- **Successo**: Articolo accettato dall'editore senza rework, link interni percepiti come naturali
-- **Fallimento**: Articolo promozionale, link forzati, tono marketing
+- **Goal**: Produce a news-style article (500 words max) that naturally integrates internal links to papernest.it, for outreach and link building
+- **Optimize for**: Journalistic naturalness, non-forced link integration, informational value
+- **Sacrifice**: Length (short and dense > long and diluted)
+- **Success**: Article accepted by the editor without rework, internal links perceived as natural
+- **Failure**: Promotional article, forced links, marketing tone
 
 ## Gotchas
 
-- **Tono pubblicitario**: L'articolo deve sembrare una notizia, NON un comunicato stampa. Se suona come marketing, va riscritto
-- **Link forzati**: Il link a papernest.it deve essere contestuale e naturale. Se non c'entra col paragrafo, non metterlo
-- **Troppi link**: Max 1 link interno ogni ~100 parole. Piu' di 5 in 500 parole = spam
-- **Fonte non verificata**: Se la notizia fonte non e' verificabile, segnalare. Non inventare dati
-- **Copia-incolla dalla fonte**: L'articolo deve essere ORIGINALE — non riscrittura della fonte con sinonimi
-- **Firma dimenticata**: L'articolo ha un formato preciso con autore e contesto editoriale
+- **Promotional tone**: The article must read like news, NOT a press release. If it sounds like marketing, rewrite it
+- **Forced links**: The papernest.it link must be contextual and natural. If it doesn't fit the paragraph, don't place it
+- **Too many links**: Max 1 internal link per ~100 words. More than 5 in 500 words = spam
+- **Unverified source**: If the source news can't be verified, flag it. Don't invent data
+- **Copy-paste from source**: The article must be ORIGINAL — not a rewrite of the source with synonyms
+- **Forgotten byline**: The article has a precise format with author and editorial context
 
 ## Runtime Rules
 
-1. **Leggi la fonte** (URL notizia) completamente prima di scrivere
-2. **Max 500 parole** — ogni parola deve aggiungere valore
-3. **1 link interno ogni ~100 parole** — da pool link interni (se disponibile) o da pagine rilevanti papernest.it
-4. **Tono giornalistico**: chi, cosa, quando, dove, perche'. No opinioni personali, no marketing
-5. **Anchor text**: descrittivi, contestuali, con keyword SEO quando naturale
-6. **Nessun dato inventato** — solo fatti dalla fonte o da fonti ufficiali (ARERA, ISTAT, etc.)
-7. **Struttura**: titolo + sottotitolo + 3-5 paragrafi + link interni distribuiti
-8. **Italiano impeccabile** — eseguire italian-proofreader prima dell'output finale
+1. **Read the source** (news URL) completely before writing
+2. **Max 500 words** — every word must add value
+3. **1 internal link per ~100 words** — from internal link pool (if available) or from relevant papernest.it pages
+4. **Journalistic tone**: who, what, when, where, why. No personal opinions, no marketing
+5. **Anchor text**: descriptive, contextual, with SEO keywords when natural
+6. **No invented data** — only facts from the source or official sources (ARERA, ISTAT, etc.)
+7. **Structure**: title + subtitle + 3-5 paragraphs + distributed internal links
+8. **Flawless Italian** — run italian-proofreader before final output
 
 ## Input
 
-**Obbligatorio:**
-- URL della notizia fonte (o testo della notizia)
-- Topic/angolo editoriale (es. "aumento prezzi gas Q1 2026")
+**Required:**
+- Source news URL (or news text)
+- Topic/editorial angle (e.g., "gas price increase Q1 2026")
 
-**Opzionale:**
-- Pool link interni (lista URL papernest.it con descrizione)
-- Keyword target per i link
-- Nome autore / firma editoriale
+**Optional:**
+- Internal link pool (list of papernest.it URLs with descriptions)
+- Target keywords for links
+- Author name / editorial byline
 
-**Errore se manca:** Nessuna fonte = STOP
+**Error if missing:** No source = STOP
 
 ## Workflow
 
-1. **Leggi la fonte**: URL o testo della notizia, identifica i fatti chiave
-2. **Identifica l'angolo**: qual e' la notizia? Perche' interessa al lettore italiano nel settore energia?
-3. **Seleziona link interni**: scegli 3-5 pagine papernest.it rilevanti al topic (dal pool o da conoscenza)
-4. **Scrivi l'articolo**:
-   - Titolo: max 70 char, informativo, con keyword se naturale
-   - Sottotitolo: 1 frase che espande il titolo
-   - Paragrafo 1: i fatti (chi, cosa, quando, dove)
-   - Paragrafo 2-3: contesto e impatto per il consumatore italiano
-   - Paragrafo 4: cosa puo' fare il lettore (qui entrano i link interni)
-   - Paragrafo 5 (opzionale): prospettiva/outlook
-5. **Integra link**: inserisci i link interni nei paragrafi appropriati con anchor naturali
-6. **Revisione**: esegui italian-proofreader
-7. **Formatta output**: DOCX o HTML secondo richiesta
+1. **Read the source**: URL or news text, identify key facts
+2. **Identify the angle**: what's the news? Why does it matter to Italian readers in the energy sector?
+3. **Select internal links**: choose 3-5 relevant papernest.it pages (from pool or knowledge)
+4. **Write the article**:
+   - Title: max 70 chars, informative, with keyword if natural
+   - Subtitle: 1 sentence expanding the title
+   - Paragraph 1: the facts (who, what, when, where)
+   - Paragraphs 2-3: context and impact for Italian consumers
+   - Paragraph 4: what the reader can do (internal links fit here)
+   - Paragraph 5 (optional): outlook/perspective
+5. **Integrate links**: insert internal links in appropriate paragraphs with natural anchors
+6. **Review**: run italian-proofreader
+7. **Format output**: DOCX or HTML as requested
 
 ## Output
 
-Articolo formattato:
-- **Titolo** (max 70 char)
-- **Sottotitolo** (1 frase)
-- **Corpo** (400-500 parole, 3-5 paragrafi)
-- **Link interni** integrati (3-5, con anchor descrittivi)
-- **Fonti citate** (URL della notizia fonte)
+Formatted article:
+- **Title** (max 70 chars)
+- **Subtitle** (1 sentence)
+- **Body** (400-500 words, 3-5 paragraphs)
+- **Internal links** integrated (3-5, with descriptive anchors)
+- **Cited sources** (source news URL)
 
 ## QA Gates
 
 | # | Check | Pass/Fail |
 |---|-------|-----------|
-| 1 | Word count | 400-500 parole |
-| 2 | Link interni | 3-5, anchor descrittivi, contestuali |
-| 3 | Tono | Giornalistico, no marketing |
-| 4 | Fatti verificabili | Nessun dato inventato |
-| 5 | Italiano | Proofreader eseguito, zero errori |
-| 6 | Originalita' | Contenuto originale, non riscrittura fonte |
+| 1 | Word count | 400-500 words |
+| 2 | Internal links | 3-5, descriptive anchors, contextual |
+| 3 | Tone | Journalistic, no marketing |
+| 4 | Verifiable facts | No invented data |
+| 5 | Italian | Proofreader run, zero errors |
+| 6 | Originality | Original content, not source rewrite |

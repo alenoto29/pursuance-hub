@@ -1,85 +1,85 @@
 ---
 name: ai-breakthroughs
-description: "Sub-skill morning-coffee: ricerca e sintesi su scoperte AI clamorose — nuovi modelli, benchmark, capacità emergenti. Focus innovazione e complessità tecnica, no hype. Fonti: arXiv, labs ufficiali. Output ~350 parole."
+description: "Morning-coffee sub-skill: research and synthesis on major AI breakthroughs — new models, benchmarks, emergent capabilities. Focus on real innovation and technical depth, no hype. Sources: arXiv, official labs. Output ~350 words."
 ---
 
 # AI Breakthroughs
 
-Ricerca e sintesi su scoperte AI recenti e significative. Sub-skill di morning-coffee (Sezione 6).
+Research and synthesis on recent and significant AI breakthroughs. Morning-coffee sub-skill (Section 6).
 
 ## Intent
-- Obiettivo: Alessandro conosce le scoperte AI più significative della settimana, con focus su innovazione reale e complessità tecnica
-- Ottimizza per: segnale su rumore — solo scoperte che cambiano qualcosa, non annunci marketing
-- Sacrifica: copertura completa — meglio 1 breakthrough analizzato bene che 5 titoli
-- Successo: Alessandro capisce cosa è stato scoperto, perché è significativo, e quali implicazioni ha
-- Fallimento: lista di "X rilascia nuovo modello" senza analisi tecnica
+- Goal: Alessandro knows the most significant AI breakthroughs of the week, with focus on real innovation and technical depth
+- Optimize for: signal over noise — only breakthroughs that change something, not marketing announcements
+- Sacrifice: complete coverage — better 1 well-analyzed breakthrough than 5 headlines
+- Success: Alessandro understands what was discovered, why it's significant, and what the implications are
+- Failure: list of "X releases new model" without technical analysis
 
 ## Gotchas
-Da popolare dopo 3-5 usi reali.
+To be populated after 3-5 real uses.
 
-- **Hype da annuncio**: ogni lab annuncia "il modello più potente di sempre" → guardare i benchmark, i paper, le limitazioni
-- **Benchmark gaming**: SOTA su benchmark X non significa breakthrough reale → cercare capacità emergenti qualitative, non solo numeri
-- **Marketing vs ricerca**: blog post aziendale ≠ paper peer-reviewed → privilegiare paper con methodology e risultati replicabili
-- **Recency bias**: scoperta di 2 giorni fa sembra più importante di quella di 2 settimane fa → valutare per impatto reale, non per novità
-- **Complessità esclusa**: semplificare troppo un risultato tecnico complesso → mantenere la complessità che rende la scoperta significativa
+- **Announcement hype**: every lab announces "the most powerful model ever" → look at benchmarks, papers, limitations
+- **Benchmark gaming**: SOTA on benchmark X doesn't mean real breakthrough → look for qualitative emergent capabilities, not just numbers
+- **Marketing vs research**: corporate blog post ≠ peer-reviewed paper → prioritize papers with methodology and replicable results
+- **Recency bias**: a 2-day-old discovery seems more important than a 2-week-old one → evaluate by real impact, not novelty
+- **Excluded complexity**: oversimplifying a complex technical result → preserve the complexity that makes the discovery significant
 
 ## Runtime Rules
-1. **Query mirate**: cercare ultimi 7 giorni su AI breakthroughs, nuovi modelli, capacità emergenti
-2. **Fonti prioritarie**: arXiv (cs.AI, cs.LG, cs.CL, cs.CV), Google DeepMind blog, OpenAI research, Anthropic research, Meta AI (FAIR), Papers With Code, Hugging Face blog, Hacker News newest (`news.ycombinator.com/newest`)
-3. **Gerarchia di credibilità**: paper arXiv > blog di ricerca del lab > coverage giornalistica > tweet/post social
-4. **Analisi tecnica accessibile**: spiegare la complessità tecnica in modo che un developer non-ML capisce, senza banalizzare
-5. **Implicazioni concrete**: per ogni scoperta, "cosa significa in pratica" — per l'industria, per il suo workflow, per il futuro
-6. **Output**: ~350 parole, max 400
+1. **Targeted queries**: search last 7 days for AI breakthroughs, new models, emergent capabilities
+2. **Priority sources**: arXiv (cs.AI, cs.LG, cs.CL, cs.CV), Google DeepMind blog, OpenAI research, Anthropic research, Meta AI (FAIR), Papers With Code, Hugging Face blog, Hacker News newest (`news.ycombinator.com/newest`)
+3. **Credibility hierarchy**: arXiv paper > lab research blog > journalistic coverage > social media tweet/post
+4. **Accessible technical analysis**: explain technical complexity so a non-ML developer understands, without trivializing
+5. **Concrete implications**: for each discovery, "what this means in practice" — for the industry, for his workflow, for the future
+6. **Output**: ~350 words, max 400
 
 ## Workflow
 
-### 1. Ricerca
-WebSearch in parallelo (2-3 query):
-- `AI breakthrough OR "state of the art" OR "new model" research paper 2026` (ultimi 7 giorni)
-- `site:arxiv.org "artificial intelligence" OR "machine learning" OR "language model" breakthrough` (ultimi 7 giorni)
-- `AI announcement OR release OR research site:deepmind.google OR site:openai.com OR site:anthropic.com OR site:ai.meta.com` (ultimi 7 giorni)
+### 1. Research
+Parallel WebSearch (2-3 queries):
+- `AI breakthrough OR "state of the art" OR "new model" research paper 2026` (last 7 days)
+- `site:arxiv.org "artificial intelligence" OR "machine learning" OR "language model" breakthrough` (last 7 days)
+- `AI announcement OR release OR research site:deepmind.google OR site:openai.com OR site:anthropic.com OR site:ai.meta.com` (last 7 days)
 
-### 2. Filtro e Selezione
-- Scartare: annunci marketing senza paper, benchmark improvements incrementali (<5%), modelli minori senza novità architetturale
-- Tenere: capacità emergenti nuove, breakthrough architetturali, risultati che cambiano assunzioni precedenti, scaling law nuove
-- Max 1-2 scoperte selezionate (privilegiare qualità)
+### 2. Filter and Select
+- Discard: marketing announcements without papers, incremental benchmark improvements (<5%), minor models without architectural novelty
+- Keep: new emergent capabilities, architectural breakthroughs, results that change previous assumptions, new scaling laws
+- Max 1-2 selected discoveries (prioritize quality)
 
-### 3. Analisi Tecnica
-Per ogni scoperta:
-- **Cosa**: descrizione accessibile ma non banalizzata
-- **Perché è significativo**: cosa cambia rispetto allo stato dell'arte precedente
-- **Come funziona**: intuizione tecnica (non formula, ma meccanismo)
-- **Limitazioni**: cosa NON può fare, dove fallisce
-- **Implicazioni**: cosa significa per l'industria e per il lavoro di Alessandro
+### 3. Technical Analysis
+For each discovery:
+- **What**: accessible but not trivialized description
+- **Why it's significant**: what changes compared to previous state of the art
+- **How it works**: technical intuition (not formula, but mechanism)
+- **Limitations**: what it CANNOT do, where it fails
+- **Implications**: what it means for the industry and for Alessandro's work
 
-### 4. Composizione
-Assemblare in formato ~350 parole.
+### 4. Composition
+Assemble in ~350 word format.
 
 ## Output
 ```
-🚀 Scoperte AI
+Scoperte AI
 
-**[Nome scoperta/modello]** (lab, data) — [paper link se disponibile]
-[Cosa è — spiegazione accessibile, 3-4 righe]
-[Perché è significativo — 2-3 righe]
-[Limitazioni — 1-2 righe]
-→ Implicazioni: [cosa cambia in pratica]
+**[Discovery/model name]** (lab, date) — [paper link if available]
+[What it is — accessible explanation, 3-4 lines]
+[Why it's significant — 2-3 lines]
+[Limitations — 1-2 lines]
+→ Implications: [what changes in practice]
 
-[Se seconda scoperta:]
-• **[Nome]** (lab, data) — [sintesi + significato in 3-4 righe]
+[If second discovery:]
+• **[Name]** (lab, date) — [summary + significance in 3-4 lines]
 ```
 
 ## Output Contract
-Consumato da: `morning-coffee` (sezione 6, Parte 2)
-- **Campi obbligatori**: almeno 1 scoperta con lab+data, spiegazione, significato, e implicazioni
-- **Formato**: testo markdown ~350 parole
-- **Validazione**: ogni scoperta ha paper/annuncio ufficiale come fonte (no speculazione)
+Consumed by: `morning-coffee` (section 6, Part 2)
+- **Required fields**: at least 1 discovery with lab+date, explanation, significance, and implications
+- **Format**: markdown text ~350 words
+- **Validation**: each discovery has a paper/official announcement as source (no speculation)
 
 ## QA Gates
-- [ ] Ogni scoperta ha fonte primaria (paper o annuncio ufficiale del lab)
-- [ ] Data di pubblicazione verificata (ultimi 7 giorni)
-- [ ] Spiegazione tecnica accessibile ma non banalizzata
-- [ ] Limitazioni menzionate (non solo hype)
-- [ ] Implicazioni concrete presenti
-- [ ] Range 250-400 parole
-- [ ] Nessun annuncio marketing spacciato per breakthrough
+- [ ] Each discovery has a primary source (paper or official lab announcement)
+- [ ] Publication date verified (last 7 days)
+- [ ] Technical explanation accessible but not trivialized
+- [ ] Limitations mentioned (not just hype)
+- [ ] Concrete implications present
+- [ ] Range 250-400 words
+- [ ] No marketing announcement passed off as breakthrough

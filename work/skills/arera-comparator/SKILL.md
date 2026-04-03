@@ -1,65 +1,65 @@
 ---
 name: arera-comparator
-description: "Confronta 2 snapshot ARERA (4+4 file XML/CSV) e genera: change report (offerte aggiunte/rimosse/variate) + classifica migliori offerte per luce/gas ML/PLACET fisse/variabili con CCV. Trigger: 'confronto ARERA', 'variazioni offerte', 'classifica offerte energia'"
+description: "Compares 2 ARERA snapshots (4+4 XML/CSV files) and generates: change report (offers added/removed/changed) + ranking of cheapest offers for electricity/gas ML/PLACET fixed/variable with CCV. Trigger: 'ARERA comparison', 'offer changes', 'energy offer ranking'"
 ---
 
 # ARERA Comparator
 
-Confronta due snapshot del Portale Offerte ARERA e genera un report completo di variazioni + classifica delle offerte più economiche.
+Compares two ARERA Offer Portal snapshots and generates a comprehensive report of changes + cheapest offer rankings.
 
 ## Intent
-- Obiettivo: confrontare 8 file ARERA (4 per data) e produrre un report Markdown con change report + ranking in <5 min
-- Ottimizza per: completezza e accuratezza dei dati — nessuna offerta persa, nessun prezzo sbagliato
-- Sacrifica: estetica del report (Markdown funzionale, non bello)
-- Successo: Alessandro legge il report e sa esattamente cosa è cambiato + quali sono le offerte migliori per ogni categoria
-- Fallimento: offerte mancanti, prezzi errati, o classifiche che includono valori fittizi (zero) come se fossero reali
+- Goal: compare 8 ARERA files (4 per date) and produce a Markdown report with change report + ranking in <5 min
+- Optimize for: data completeness and accuracy — no missed offers, no wrong prices
+- Sacrifice: report aesthetics (functional Markdown, not pretty)
+- Success: Alessandro reads the report and knows exactly what changed + which are the best offers per category
+- Failure: missing offers, wrong prices, or rankings that include fictitious (zero) values as if they were real
 
 ## Gotchas
-- **Valori zero nelle fisse**: alcune offerte fisse hanno prezzo 0 — è un valore fittizio/placeholder, NON un'offerta gratuita. Flaggare sempre e mettere in fondo alla classifica.
-- **Delimiter CSV**: i file ARERA italiani possono usare `;` come delimiter, non `,`. Il script auto-detecta.
-- **Encoding**: possibile latin-1 o cp1252 sui CSV. Il parser usa `errors="ignore"` per resilienza.
-- **Namespace XML**: varia tra file E e G. Il parser auto-detecta dal root element.
-- **Match offerte tra date**: usare `id_offerta`/`COD_OFFERTA` come chiave primaria. Se assente, fallback su `nome_offerta|fornitore`.
-- **CCV mancante**: non tutti i file/formati hanno il campo CCV. Riportare "N/A" se assente, non inventare valori.
-- **Colonne CSV non standard**: i nomi colonna variano tra export. Il parser ha alias multipli per ogni campo.
-- Da popolare dopo 3-5 usi reali con ulteriori gotchas.
+- **Zero values in fixed offers**: some fixed offers have price 0 — this is a fictitious/placeholder value, NOT a free offer. Always flag and push to bottom of rankings.
+- **CSV delimiter**: Italian ARERA files may use `;` as delimiter, not `,`. The script auto-detects.
+- **Encoding**: possible latin-1 or cp1252 on CSVs. The parser uses `errors="ignore"` for resilience.
+- **XML namespace**: varies between E and G files. The parser auto-detects from root element.
+- **Offer matching between dates**: use `id_offerta`/`COD_OFFERTA` as primary key. If absent, fallback to `nome_offerta|fornitore`.
+- **Missing CCV**: not all files/formats have the CCV field. Report "N/A" if absent, don't invent values.
+- **Non-standard CSV columns**: column names vary between exports. The parser has multiple aliases per field.
+- To be populated after 3-5 real uses with additional gotchas.
 
 ## Runtime Rules
-1. **Eseguire SEMPRE lo script Python** — il confronto è deterministico, non farlo "a mano" leggendo i file
-2. **Ispezionare i file prima di eseguire** — se il formato è nuovo/inatteso, adattare il parser PRIMA di lanciare
-3. **Zero = fittizio per fisse** — mai classificare un'offerta fissa con prezzo 0 come "la più economica"
-4. **8 classifiche obbligatorie** — Luce ML fisse/var, Luce PLACET fisse/var, Gas ML fisse/var, Gas PLACET fisse/var
-5. **Ogni offerta in classifica deve avere**: nome offerta, fornitore, livelli di prezzo, CCV
-6. **Report in italiano** — il codice è in inglese, l'output è in italiano
-7. **Se un file non viene parsato** — STOP e avvisare Alessandro, non procedere con dati parziali
+1. **ALWAYS run the Python script** — the comparison is deterministic, don't do it "by hand" by reading files
+2. **Inspect files before running** — if the format is new/unexpected, adapt the parser BEFORE launching
+3. **Zero = fictitious for fixed offers** — never rank a fixed offer with price 0 as "the cheapest"
+4. **8 mandatory rankings** — Electricity ML fixed/var, Electricity PLACET fixed/var, Gas ML fixed/var, Gas PLACET fixed/var
+5. **Every ranked offer must have**: offer name, supplier, price tiers, CCV
+6. **Report in Italian** — code is in English, output is in Italian
+7. **If a file can't be parsed** — STOP and notify Alessandro, don't proceed with partial data
 
 ## Test Prompt
-1. "I file Gas PLACET hanno 3 offerte in meno rispetto a prima — il report le elenca tutte e 3 come rimosse?"
-2. "L'offerta fissa con F1=0.000000 è in fondo alla classifica con flag ⚠️, non in cima?"
-3. Edge: "Un file CSV usa `;` come delimiter e l'altro `,` — entrambi vengono parsati correttamente?"
+1. "The Gas PLACET files have 3 fewer offers than before — does the report list all 3 as removed?"
+2. "Is the fixed offer with F1=0.000000 at the bottom of the ranking with a ⚠️ flag, not at the top?"
+3. Edge: "One CSV uses `;` as delimiter and the other uses `,` — are both parsed correctly?"
 
 ## Input
-- **8 file ARERA** (4 per data, mix XML/CSV accettato):
-  - `*E_MLIBERO*` — Elettricità Mercato Libero
-  - `*E_PLACET*` — Elettricità PLACET
-  - `*G_MLIBERO*` — Gas Mercato Libero
+- **8 ARERA files** (4 per date, XML/CSV mix accepted):
+  - `*E_MLIBERO*` — Electricity Free Market
+  - `*E_PLACET*` — Electricity PLACET
+  - `*G_MLIBERO*` — Gas Free Market
   - `*G_PLACET*` — Gas PLACET
-- I file vengono messi nella cartella `input/` della skill, organizzati in `before/` e `after/`
-- Se i file non seguono la naming convention ARERA, chiedere ad Alessandro quale file è quale
+- Files go in the skill's `input/` folder, organized in `before/` and `after/`
+- If files don't follow ARERA naming convention, ask Alessandro which file is which
 
 ## Workflow
 
-### Step 1 — Organizza input
-1. Ricevi i file da Alessandro
-2. Salva in `work/skills/arera-comparator/input/before/` e `input/after/`
-3. Verifica: 4 file per cartella, 4 categorie coperte
+### Step 1 — Organize input
+1. Receive files from Alessandro
+2. Save in `work/skills/arera-comparator/input/before/` and `input/after/`
+3. Verify: 4 files per folder, 4 categories covered
 
-### Step 2 — Ispezione file
-1. Per ogni file: verifica formato (XML/CSV), encoding, delimiter
-2. Leggi le prime 5 righe per confermare struttura
-3. Se formato inatteso → adatta il parser → torna a Step 2
+### Step 2 — Inspect files
+1. For each file: verify format (XML/CSV), encoding, delimiter
+2. Read the first 5 rows to confirm structure
+3. If unexpected format → adapt parser → return to Step 2
 
-### Step 3 — Esecuzione script
+### Step 3 — Run script
 ```bash
 cd work/skills/arera-comparator
 python3 scripts/arera_comparator.py \
@@ -69,28 +69,28 @@ python3 scripts/arera_comparator.py \
   --output output/report.md
 ```
 
-### Step 4 — Validazione output
-1. Verifica che tutte e 4 le categorie abbiano dati nel change report
-2. Verifica che tutte e 8 le classifiche siano presenti
-3. Verifica che nessuna offerta con prezzo 0 (fissa) sia in cima alla classifica
-4. Se fallisce → correggi e riesegui
+### Step 4 — Validate output
+1. Verify all 4 categories have data in the change report
+2. Verify all 8 rankings are present
+3. Verify no offer with price 0 (fixed) is at the top of any ranking
+4. If validation fails → fix and re-run
 
-### Step 5 — Consegna
-1. Presenta il report ad Alessandro nel chat
-2. File salvato in `output/report.md`
+### Step 5 — Deliver
+1. Present the report to Alessandro in chat
+2. File saved in `output/report.md`
 
 ## Output
-- `output/report.md` — Report Markdown con:
-  - **Parte 1 — Change Report**: per ogni categoria, tabelle di offerte rimosse/aggiunte/variate + conteggio invariate
-  - **Parte 2 — Classifica**: 8 tabelle (luce/gas × ML/PLACET × fisse/var), top 20 per ciascuna, con nome, fornitore, prezzi, CCV, flag zero
+- `output/report.md` — Markdown report with:
+  - **Part 1 — Change Report**: per category, tables of removed/added/changed offers + unchanged count
+  - **Part 2 — Rankings**: 8 tables (electricity/gas x ML/PLACET x fixed/var), top 20 each, with name, supplier, prices, CCV, zero flag
 
 ## QA Gates
-- [ ] Tutti i file parsati senza errori (0 file skippati)
-- [ ] 4 categorie presenti nel change report
-- [ ] 8 classifiche presenti nel ranking
-- [ ] Nessuna offerta fissa con prezzo 0 nelle prime 10 posizioni
-- [ ] CCV riportato dove disponibile
-- [ ] Conteggio offerte before/after coerente (removed + unchanged + changed = before; added + unchanged + changed = after)
+- [ ] All files parsed without errors (0 files skipped)
+- [ ] 4 categories present in change report
+- [ ] 8 rankings present in the ranking section
+- [ ] No fixed offer with price 0 in the top 10 positions
+- [ ] CCV reported where available
+- [ ] Offer counts before/after are consistent (removed + unchanged + changed = before; added + unchanged + changed = after)
 
 ---
-*v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si è rotto, cosa era ambiguo. Aggiornare solo con evidenze.*
+*v0.1 — This skill needs 3-5 real uses before stabilizing. After each use: what worked, what broke, what was ambiguous. Update only with evidence.*

@@ -1,142 +1,142 @@
 ---
 name: gap-finder
-description: "Cross-referenzia output di serp-analyzer, page-analyzer, data-analyzer. Produce audit finale: content gaps, entity gaps, structural gaps, winning patterns, keyword opportunities, azioni prioritizzate, structural brief. Attiva con: trova gap, gap analysis, produci audit finale."
+description: "Cross-references output from serp-analyzer, page-analyzer, data-analyzer. Produces final audit: content gaps, entity gaps, structural gaps, winning patterns, keyword opportunities, prioritized actions, structural brief. Activate with: find gaps, gap analysis, produce final audit."
 ---
 
 # Gap Finder
 
-Incrocia tutti i dati raccolti dalle altre sub-skill e produce IL deliverable finale: audit report con gap, pattern e brief azionabile.
+Cross-references all data collected by other sub-skills and produces THE final deliverable: audit report with gaps, patterns, and actionable brief.
 
 ## Intent
-- Obiettivo: audit report azionabile — COSA manca, COSA migliorare, in che ORDINE
-- Ottimizza per: azionabilita (ogni raccomandazione dice cosa/dove/perche) e prioritizzazione
-- Sacrifica: completezza enciclopedica (meglio 10 azioni precise che 50 generiche)
-- Successo: Alessandro o un content agent usa il report direttamente senza chiedere chiarimenti
-- Fallimento: raccomandazioni vaghe tipo "migliora il contenuto" senza dettaglio
+- Goal: actionable audit report — WHAT's missing, WHAT to improve, in what ORDER
+- Optimize for: actionability (every recommendation says what/where/why) and prioritization
+- Sacrifice: encyclopedic completeness (10 precise actions are better than 50 generic ones)
+- Success: Alessandro or a content agent uses the report directly without asking for clarification
+- Failure: vague recommendations like "improve content" without detail
 
 ## Gotchas
-- **False gap**: un topic presente in 2 competitor ma non nella own page potrebbe non essere rilevante (competitor diversi, intent diverso). Verificare che il gap sia effettivamente una mancanza, non una scelta.
-- **Raccomandazioni circolari**: "aggiungi piu contenuto" non e una raccomandazione — e una tautologia. Ogni azione deve specificare COSA aggiungere, DOVE, e PERCHE migliorerebbe il ranking.
-- **Dati insufficienti confusi con gap reali**: se manca un page_profile perche il scraping e fallito, non confondere i dati mancanti con gap SEO.
+- **False gaps**: a topic present in 2 competitors but not in the own page might not be relevant (different competitors, different intent). Verify that the gap is actually a shortcoming, not a choice.
+- **Circular recommendations**: "add more content" is not a recommendation — it's a tautology. Every action must specify WHAT to add, WHERE, and WHY it would improve ranking.
+- **Insufficient data confused with real gaps**: if a page_profile is missing because scraping failed, don't confuse missing data with SEO gaps.
 
 ## Runtime Rules
-1. Leggere TUTTI i file `.tmp/` disponibili prima di iniziare. Non partire se manca almeno 1 serp_profile O almeno 1 page_profile.
-2. Confronto sempre: own_page vs competitors. Se no "own page" esplicita: benchmark = mediana competitor.
-3. Content gaps: topic/heading presenti in 2+ competitor ma assenti nella own page.
-4. Entity gaps: entita in 2+ competitor ma assenti. Priorita massima se anche in AI Overview.
-5. Ogni raccomandazione ha PRIORITY: P0 (critico, subito), P1 (importante, questa settimana), P2 (nice-to-have).
-6. Il brief strutturale deve essere specifico abbastanza per un content agent (H-tag esatti, entita, word count).
-7. FAQ suggerite: da PAA (serp_profile) + keyword informazionali con trigger "cos/come/quando/perche/qual/quanto".
-8. Dati insufficienti per una sezione → scrivere "DATI INSUFFICIENTI: {motivo}" invece di speculare.
+1. Read ALL available `.tmp/` files before starting. Don't start if at least 1 serp_profile OR at least 1 page_profile is missing.
+2. Comparison always: own_page vs competitors. If no explicit "own page": benchmark = competitor median.
+3. Content gaps: topics/headings present in 2+ competitors but absent from own page.
+4. Entity gaps: entities in 2+ competitors but absent. Highest priority if also in AI Overview.
+5. Every recommendation has PRIORITY: P0 (critical, immediately), P1 (important, this week), P2 (nice-to-have).
+6. The structural brief must be specific enough for a content agent (exact H-tags, entities, word count).
+7. Suggested FAQs: from PAA (serp_profile) + informational keywords with triggers "what/how/when/why/which/how much".
+8. Insufficient data for a section → write "INSUFFICIENT DATA: {reason}" instead of speculating.
 
 ## Test Prompt
 
-### Test 1 — Dati completi
+### Test 1 — Complete data
 Input: serp_profile + 4 page_profiles (1 own + 3 competitor) + data_report
-Output atteso: almeno 5 content gaps, almeno 3 entity gaps, brief strutturale con H2 suggeriti, azioni con P0/P1/P2.
+Expected output: at least 5 content gaps, at least 3 entity gaps, structural brief with suggested H2s, actions with P0/P1/P2.
 
-### Test 2 — Dati parziali
-Input: solo serp_profile + page_profile_papernest (no competitor, no data report)
-Output atteso: report utile basato su SERP data, sezioni non analizzabili segnalate, nessun dato inventato.
+### Test 2 — Partial data
+Input: only serp_profile + page_profile_papernest (no competitors, no data report)
+Expected output: useful report based on SERP data, non-analyzable sections flagged, no invented data.
 
-### Test 3 — Edge case: gap minimi
-Input: pagina propria molto simile ai competitor
-Output atteso: segnala "gap minimi", sposta focus su CWV, schema, AIO optimization, keyword long-tail.
+### Test 3 — Edge case: minimal gaps
+Input: own page very similar to competitors
+Expected output: flags "minimal gaps", shifts focus to CWV, schema, AIO optimization, long-tail keywords.
 
 ## Input
-Obbligatorio (almeno 1 di ciascuno):
-- `.tmp/serp_profile.md` (da serp-analyzer)
-- `.tmp/page_profile_*.md` (almeno 1, da page-analyzer)
+Required (at least 1 of each):
+- `.tmp/serp_profile.md` (from serp-analyzer)
+- `.tmp/page_profile_*.md` (at least 1, from page-analyzer)
 
-Opzionale:
-- `.tmp/data_report.md` (da data-analyzer)
-- `.tmp/page_profile_own.md` (se presente = pagina da migliorare)
+Optional:
+- `.tmp/data_report.md` (from data-analyzer)
+- `.tmp/page_profile_own.md` (if present = page to improve)
 
-Se nessun file: STOP, segnalare input necessari.
+If no files: STOP, indicate required inputs.
 
 ## Workflow
 
 ### Step 1 — Input Loading
-Leggere tutti i `.tmp/` files. Inventariare: N page profiles, SERP: si/no, data report: si/no.
-Identificare quale page profile e "own" (se label contiene "own" o "papernest").
-Se manca serp_profile E page_profiles: STOP.
+Read all `.tmp/` files. Inventory: N page profiles, SERP: yes/no, data report: yes/no.
+Identify which page profile is "own" (if label contains "own" or "papernest").
+If both serp_profile AND page_profiles are missing: STOP.
 
 ### Step 2 — Benchmark Construction
-Se own page presente:
-- own = page_profile con label own/papernest
-- competitors = tutti gli altri page_profiles
-Se no own page: benchmark = mediana metriche competitor.
-Calcolare metriche aggregate competitor: word count medio, N H2 medio, entita uniche (union), schema types, CWV medie.
+If own page present:
+- own = page_profile with own/papernest label
+- competitors = all other page_profiles
+If no own page: benchmark = competitor metric medians.
+Calculate aggregate competitor metrics: average word count, average N H2s, unique entities (union), schema types, average CWVs.
 
 ### Step 3 — Content Gap Analysis
-Confronto own vs competitor su:
-- Topic coverage: heading competitor non coperti dalla own
-- Word count: se own < competitor medio × 0.7 → gap significativo
-- Content elements: tabelle, liste, FAQ, video presenti nei competitor ma non in own
-- Content depth: sezioni con H3 nei competitor ma non in own
+Compare own vs competitors on:
+- Topic coverage: competitor headings not covered by own
+- Word count: if own < competitor average x 0.7 → significant gap
+- Content elements: tables, lists, FAQs, videos present in competitors but not in own
+- Content depth: sections with H3 in competitors but not in own
 
 ### Step 4 — Entity Gap Analysis
-a) Union entita da tutti i competitor page_profiles
-b) Intersezione con entita AI Overview (dal serp_profile)
-c) Differenza con entita own page
-d) Ordinare per frequenza nei competitor
-e) Segnalare separatamente: "entita in AI Overview assenti dalla tua pagina" → priorita massima
+a) Union of entities from all competitor page_profiles
+b) Intersection with AI Overview entities (from serp_profile)
+c) Difference with own page entities
+d) Sort by frequency across competitors
+e) Separately flag: "entities in AI Overview absent from your page" → highest priority
 
 ### Step 5 — Structural Gap Analysis
-a) Schema markup: tipi usati da competitor ma non da own
-b) H-tag: anomalie own vs struttura pulita competitor
-c) CWV: own vs competitor. POOR dove competitor ha GOOD → gap critico
-d) Link profile: rapporto interni/esterni, anchor diversity
-e) Meta tags: lunghezza title/description, keyword nel title
+a) Schema markup: types used by competitors but not by own
+b) H-tags: own anomalies vs clean competitor structure
+c) CWV: own vs competitors. POOR where competitors have GOOD → critical gap
+d) Link profile: internal/external ratio, anchor diversity
+e) Meta tags: title/description length, keyword in title
 
 ### Step 6 — Winning Patterns
-Dal serp_profile:
-a) Pattern title tag top 3
-b) Pattern struttura contenuto top 3
-c) Contenuto citato in AI Overview (tabelle, FAQ, definizioni)
-d) PAA → FAQ da integrare
+From serp_profile:
+a) Top 3 title tag patterns
+b) Top 3 content structure patterns
+c) Content cited in AI Overview (tables, FAQs, definitions)
+d) PAA → FAQs to integrate
 
-### Step 7 — Keyword Opportunities (se data_report)
-a) Quick wins top 5 → collegare a content gap specifici
-b) Low CTR → suggerire riscrittura meta basata su winning patterns
-c) Content gap Ahrefs → keyword dove competitor rankano e noi no
-d) Cannibalization → suggerire consolidamento o differenziazione
+### Step 7 — Keyword Opportunities (if data_report)
+a) Top 5 quick wins → link to specific content gaps
+b) Low CTR → suggest meta rewrite based on winning patterns
+c) Ahrefs content gap → keywords where competitors rank and we don't
+d) Cannibalization → suggest consolidation or differentiation
 
-### Step 8 — Azioni Prioritizzate
-Per ogni gap, formulare azione:
-- **COSA**: descrizione precisa (es. "Aggiungere H2 'Confronto offerte prezzo fisso' con tabella comparativa")
-- **DOVE**: sezione della pagina
-- **PERCHE**: dato che supporta (es. "3/5 competitor hanno questa sezione")
-- **IMPATTO**: alto/medio/basso con ragionamento
+### Step 8 — Prioritized Actions
+For each gap, formulate an action:
+- **WHAT**: precise description (e.g., "Add H2 'Fixed price offer comparison' with comparative table")
+- **WHERE**: page section
+- **WHY**: supporting data (e.g., "3/5 competitors have this section")
+- **IMPACT**: high/medium/low with reasoning
 - **PRIORITY**: P0/P1/P2
-Ordinare per priority, poi impatto.
+Sort by priority, then impact.
 
 ### Step 9 — Structural Brief
-Sintesi implementabile:
-- H-tag architecture suggerita (H1 + H2 + H3 principali)
-- Entity list da integrare (con contesto d'uso)
-- Word count target (competitor benchmark + 20%)
-- Schema markup da aggiungere
-- CWV fix prioritarie
-- FAQ suggerite (da PAA non coperte)
-- Internal linking suggestions (link da/verso la pagina)
+Implementable synthesis:
+- Suggested H-tag architecture (H1 + H2 + main H3s)
+- Entity list to integrate (with usage context)
+- Target word count (competitor benchmark + 20%)
+- Schema markup to add
+- Priority CWV fixes
+- Suggested FAQs (from uncovered PAA)
+- Internal linking suggestions (links to/from the page)
 
-### Step 10 — Validazione & Output
-Verificare: tutti i .tmp/ usati, almeno 3 content gap, ogni azione ha COSA/DOVE/PERCHE/PRIORITY.
-Scrivere `output/audit_YYYYMMDD_{slug}.md` seguendo schema in `data/output-schemas.md` sezione AUDIT-REPORT.
+### Step 10 — Validation & Output
+Verify: all .tmp/ used, at least 3 content gaps, every action has WHAT/WHERE/WHY/PRIORITY.
+Write `output/audit_YYYYMMDD_{slug}.md` following schema in `data/output-schemas.md` section AUDIT-REPORT.
 
 ## Output
-File: `output/audit_YYYYMMDD_{slug}.md` — formato completo in `data/output-schemas.md`
+File: `output/audit_YYYYMMDD_{slug}.md` — full format in `data/output-schemas.md`
 
 ## QA Gates
-| Gate | Criterio | Soglia |
+| Gate | Criterion | Threshold |
 |------|----------|--------|
-| Input coverage | Tutti i .tmp/ disponibili letti e usati | 100% |
-| Content gaps | Almeno 3 specifici (se dati sufficienti) | >= 3 |
-| Actions | Ogni azione ha COSA + DOVE + PERCHE + PRIORITY | 100% |
-| Brief | H-tags + entity list + word count target presenti | Obbligatorio |
-| Zero speculazione | Ogni affermazione supportata da dato .tmp/ | 100% |
-| Data coverage | Sezione 9 documenta cosa analizzato e cosa no | Obbligatorio |
+| Input coverage | All available .tmp/ read and used | 100% |
+| Content gaps | At least 3 specific (if sufficient data) | >= 3 |
+| Actions | Every action has WHAT + WHERE + WHY + PRIORITY | 100% |
+| Brief | H-tags + entity list + word count target present | Mandatory |
+| Zero speculation | Every claim supported by .tmp/ data | 100% |
+| Data coverage | Section 9 documents what was analyzed and what wasn't | Mandatory |
 
 ---
-v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si e rotto, cosa era ambiguo. Aggiornare solo con evidenze.
+v0.1 — This skill needs 3-5 real uses before stabilizing. After each use: what worked, what broke, what was ambiguous. Update only with evidence.

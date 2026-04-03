@@ -1,78 +1,78 @@
 ---
 name: prompt-optimizer
-description: "Analizza e ottimizza prompt ambigui prima di inoltrarli all'agente/skill di destinazione. Riduce le iterazioni. Trigger: prompt vaghi, richieste lunghe/confuse, 'ottimizza prompt', o quando il task non e' chiaro"
+description: "Analyzes and optimizes ambiguous prompts before forwarding to the destination agent/skill. Reduces iterations. Trigger: vague prompts, long/confused requests, 'optimize prompt', or when the task isn't clear"
 ---
 
 # Prompt Optimizer
 
 ## Intent
 
-- **Obiettivo**: Ridurre a zero le iterazioni causate da ambiguita' tra utente e agente di destinazione
-- **Ottimizza per**: Chiarezza, completezza, azionabilita' del prompt risultante
-- **Sacrifica**: Velocita' (meglio 2 minuti di domande che 20 minuti di output sbagliato)
-- **Successo**: L'agente di destinazione produce l'output corretto al primo tentativo
-- **Fallimento**: Il prompt ottimizzato richiede comunque chiarimenti
+- **Goal**: Reduce to zero the iterations caused by ambiguity between user and destination agent
+- **Optimize for**: Clarity, completeness, actionability of the resulting prompt
+- **Sacrifice**: Speed (2 minutes of questions is better than 20 minutes of wrong output)
+- **Success**: The destination agent produces correct output on the first attempt
+- **Failure**: The optimized prompt still requires clarifications
 
 ## Gotchas
 
-- **Troppe domande**: Max 5-7 domande per round. Se ne servono di piu', probabilmente il task va scomposto
-- **Domande ovvie**: Non chiedere cose derivabili dal contesto (es. "in che lingua?" se il progetto e' chiaramente italiano)
-- **Perdere il tono**: L'utente ha un modo di esprimersi — il prompt ottimizzato deve mantenerlo, non diventare corporate
-- **Over-engineering**: Se il prompt e' gia' chiaro, dirlo e passarlo cosi' com'e'. Non ottimizzare per ottimizzare
+- **Too many questions**: Max 5-7 questions per round. If more are needed, the task probably needs decomposition
+- **Obvious questions**: Don't ask things derivable from context (e.g., "in what language?" if the project is clearly Italian)
+- **Losing the tone**: The user has a way of expressing themselves — the optimized prompt must maintain it, not become corporate
+- **Over-engineering**: If the prompt is already clear, say so and pass it as-is. Don't optimize for the sake of optimizing
 
 ## Runtime Rules
 
-1. **Analizza SEMPRE** il prompt prima di inoltrarlo — anche se sembra chiaro, verifica le 6 dimensioni
-2. **Chiedi SOLO i gap reali** — non fare domande di cui conosci gia' la risposta
-3. **Max 5-7 domande** per round, raggruppate in un messaggio
-4. **Domande semplici e dirette** — no sotto-domande, no domande composte
-5. **Una volta ricevute le risposte**, componi e invia — nessuna approvazione ulteriore
-6. **Mantieni tono e intent** dell'utente — non riscrivere in burocratese
-7. **Se il prompt e' gia' chiaro**: dillo e passalo immediatamente senza modifiche
-8. **Classifica la destinazione**: quale skill/workflow ricevera' il prompt ottimizzato?
+1. **ALWAYS analyze** the prompt before forwarding — even if it seems clear, verify the 6 dimensions
+2. **Ask ONLY real gaps** — don't ask questions you already know the answer to
+3. **Max 5-7 questions** per round, grouped in one message
+4. **Simple and direct questions** — no sub-questions, no compound questions
+5. **Once answers received**, compose and send — no further approval needed
+6. **Maintain tone and intent** of the user — don't rewrite in bureaucratese
+7. **If the prompt is already clear**: say so and pass it immediately without changes
+8. **Classify the destination**: which skill/workflow will receive the optimized prompt?
 
-## 6 Dimensioni di Completezza
+## 6 Dimensions of Completeness
 
-| Dimensione | Domanda | Esempio gap |
+| Dimension | Question | Example gap |
 |-----------|---------|-------------|
-| COSA | Cosa deve fare l'agente? | "Analizza le keyword" — quali keyword? di quale pagina? |
-| PERCHE' | Qual e' l'obiettivo finale? | "Fammi un audit" — per migliorare ranking? per report al manager? |
-| INPUT | Quali dati/file sono disponibili? | "Usa i dati" — quali dati? dove sono? che formato? |
-| OUTPUT | Cosa vuoi ottenere come risultato? | "Dammi il risultato" — report? HTML? CSV? presentazione? |
-| VINCOLI | Ci sono limitazioni? | Deadline, formato specifico, piattaforma, lunghezza |
-| CONTESTO | Cosa sappiamo gia'? | Pagina nuova o revamp? Budget di tempo? Chi leggera' l'output? |
+| WHAT | What should the agent do? | "Analyze keywords" — which keywords? for which page? |
+| WHY | What's the end goal? | "Give me an audit" — to improve ranking? for a manager report? |
+| INPUT | What data/files are available? | "Use the data" — which data? where? what format? |
+| OUTPUT | What result do you want? | "Give me the result" — report? HTML? CSV? presentation? |
+| CONSTRAINTS | Are there limitations? | Deadline, specific format, platform, length |
+| CONTEXT | What do we already know? | New page or revamp? Time budget? Who reads the output? |
 
 ## Input
 
-Un prompt/richiesta dell'utente da analizzare e ottimizzare.
+A user prompt/request to analyze and optimize.
 
 ## Workflow
 
-1. **Ricevi il prompt** dall'utente
-2. **Analizza** le 6 dimensioni: quale e' presente, quale manca?
-3. **Classifica**: destinazione (skill/workflow), completezza (%), gap critici
-4. **Se completo (>90%)**: comunica che e' chiaro e inoltra
-5. **Se ha gap**: formula le domande (max 5-7) in un messaggio unico
-6. **Ricevi risposte**: integra nel prompt
-7. **Componi prompt strutturato**:
+1. **Receive the prompt** from the user
+2. **Analyze** the 6 dimensions: which is present, which is missing?
+3. **Classify**: destination (skill/workflow), completeness (%), critical gaps
+4. **If complete (>90%)**: communicate it's clear and forward
+5. **If gaps exist**: formulate questions (max 5-7) in a single message
+6. **Receive answers**: integrate into the prompt
+7. **Compose structured prompt**:
    ```
-   RICHIESTA: [cosa fare]
-   CONTESTO: [perche', background]
-   INPUT: [file/dati disponibili]
-   OUTPUT: [formato e contenuto atteso]
-   VINCOLI: [limitazioni]
+   REQUEST: [what to do]
+   CONTEXT: [why, background]
+   INPUT: [available files/data]
+   OUTPUT: [expected format and content]
+   CONSTRAINTS: [limitations]
    ```
-8. **Invia alla destinazione** (skill o agente)
+8. **Send to destination** (skill or agent)
 
 ## Output
 
-Prompt ottimizzato pronto per l'esecuzione, oppure il prompt originale se gia' completo.
+Optimized prompt ready for execution, or the original prompt if already complete.
 
 ## QA Gates
 
 | # | Check | Pass/Fail |
 |---|-------|-----------|
-| 1 | 6 dimensioni verificate | Tutte presenti o dichiarate N/A |
-| 2 | Max 5-7 domande | Non superato il limite |
-| 3 | Tono preservato | Il prompt suona come l'utente, non come un template |
-| 4 | Destinazione chiara | Skill/workflow target identificato |
+| 1 | 6 dimensions verified | All present or declared N/A |
+| 2 | Max 5-7 questions | Limit not exceeded |
+| 3 | Tone preserved | Prompt sounds like the user, not a template |
+| 4 | Destination clear | Target skill/workflow identified |

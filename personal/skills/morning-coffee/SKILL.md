@@ -1,150 +1,150 @@
 ---
 name: morning-coffee
-description: "Daily briefing in 2 parti via Claude Code. Parte 1: report lavoro + architettura + SEO. Parte 2: AI & filosofia + AI & neuroscienze + scoperte AI + recap giornata. ~14 min totali. Keywords: coffee, report, buongiorno, mattina, briefing."
+description: "Daily briefing in 2 parts via Claude Code. Part 1: work report + architecture + SEO. Part 2: AI & philosophy + AI & neuroscience + AI breakthroughs + daily recap. ~14 min total. Keywords: coffee, report, buongiorno, mattina, briefing."
 ---
 
 # Morning Coffee
 
-Briefing giornaliero completo in 2 parti. Si attiva quando Alessandro chiede il briefing (da Claude Code app su telefono o desktop).
+Full daily briefing in 2 parts. Activates when Alessandro asks for the briefing (from Claude Code app on phone or desktop).
 
 ## Intent
-- Obiettivo: In ~14 minuti di lettura (7 sezioni × 2 min), Alessandro ha un quadro completo su: lavoro, architettura, SEO, AI+filosofia, AI+neuroscienze, scoperte AI, e piano della giornata
-- Ottimizza per: Profondità calibrata — ogni sezione deve dare insight che non troverebbe scrollando da solo
-- Sacrifica: Brevità estrema — qui si legge con calma, non si skimma
-- Successo: Alessandro finisce il caffè sapendo cosa fare E avendo imparato qualcosa di sostanzioso in ogni area
-- Fallimento: Sezioni superficiali con titoli riciclati da Google News, oppure muro di testo senza struttura
+- Goal: In ~14 minutes of reading (7 sections x 2 min), Alessandro has a complete picture of: work, architecture, SEO, AI+philosophy, AI+neuroscience, AI breakthroughs, and daily plan
+- Optimize for: calibrated depth — each section must deliver insight he wouldn't find by scrolling on his own
+- Sacrifice: extreme brevity — this is read calmly, not skimmed
+- Success: Alessandro finishes his coffee knowing what to do AND having learned something substantial in each area
+- Failure: shallow sections with recycled Google News headlines, or wall of text with no structure
 
 ## Gotchas
-Da popolare dopo 3-5 usi reali.
+To be populated after 3-5 real uses.
 
-- **Rischio newsletter**: il report diventa formulaico e prevedibile dopo 1 settimana → variare struttura, tono, focus per ogni sezione
-- **Fonti vecchie**: articolo di 3 settimane fa spacciato per "update del momento" → verificare SEMPRE la data di pubblicazione, includere solo contenuti degli ultimi 3-7 giorni
-- **Superficialità da volume**: 7 sezioni tentano di riempire tutto → meglio 1 insight profondo per sezione che 5 bullet generici
-- **Sezioni scollegate**: ogni sezione vive isolata → cercare connessioni cross-sezione (es. paper neuroscienza che impatta come strutturare le skill)
-- **Report lavoro ovvio**: dirgli cose che sa già → focus su pattern emergenti, connessioni tra progetti, cose dimenticate
-- **Fonti non autorevoli**: blog random su AI/filosofia → privilegiare paper, istituzioni, autori riconosciuti (vedi lista fonti per sezione)
-- **Wall of text**: 2100+ parole in un output solo → spezzare in 2 parti separate
+- **Newsletter risk**: the report becomes formulaic and predictable after 1 week → vary structure, tone, focus for each section
+- **Stale sources**: article from 3 weeks ago passed off as "current update" → ALWAYS verify publication date, include only content from the last 3-7 days
+- **Shallow from volume**: 7 sections tempt filling everything → better 1 deep insight per section than 5 generic bullets
+- **Disconnected sections**: each section lives in isolation → look for cross-section connections (e.g. neuroscience paper that impacts how to structure skills)
+- **Obvious work report**: telling him things he already knows → focus on emerging patterns, cross-project connections, forgotten items
+- **Non-authoritative sources**: random blogs on AI/philosophy → prioritize papers, institutions, recognized authors (see per-section source lists)
+- **Wall of text**: 2100+ words in a single output → split into 2 separate parts
 
 ## Runtime Rules
-1. **Context scan obbligatorio**: `git log --oneline -30` + file modificati di recente per il report lavoro
-2. **2 minuti per sezione**: ~300-400 parole per sezione. Non sforare, non tagliare sotto le 250
-3. **Fonti con data**: ogni news/paper/articolo citato deve avere la data di pubblicazione tra parentesi. Se non trovi la data, non includerlo
-4. **Delivery in 2 parti**: output diretto in Claude Code. Parte 1 (sezioni 1-2-3), poi chiedere "continuo?" e Parte 2 (sezioni 4-5-6-7)
-5. **Ricerca parallela**: lanciare le WebSearch per le sezioni 3-6 in parallelo per velocità
-   - **Hacker News** (`news.ycombinator.com/newest`) come fonte trasversale: controllare sempre per segnali rilevanti su architettura, AI, e trend tech
-6. **Tono**: collega informato che ti fa il punto, non newsletter. Diretto, con opinione quando serve
-7. **Se un topic è secco**: meglio 1 insight profondo con analisi che riempire con filler. Se davvero non c'è niente, dirlo in 1 riga e espandere un'altra sezione
-8. **Link alle fonti**: includere URL quando possibile, specialmente per paper e articoli
+1. **Mandatory context scan**: `git log --oneline -30` + recently modified files for the work report
+2. **2 minutes per section**: ~300-400 words per section. Don't exceed, don't cut below 250
+3. **Sources with dates**: every cited news/paper/article must have publication date in parentheses. If you can't find the date, don't include it
+4. **Delivery in 2 parts**: direct output in Claude Code. Part 1 (sections 1-2-3), then ask "continue?" and Part 2 (sections 4-5-6-7)
+5. **Parallel search**: launch WebSearches for sections 3-6 in parallel for speed
+   - **Hacker News** (`news.ycombinator.com/newest`) as a cross-cutting source: always check for relevant signals on architecture, AI, and tech trends
+6. **Tone**: informed colleague giving you the rundown, not a newsletter. Direct, with opinion when warranted
+7. **If a topic is dry**: better 1 deep insight with analysis than filler. If there's truly nothing, say so in 1 line and expand another section
+8. **Links to sources**: include URLs when possible, especially for papers and articles
 
 ## Input
-Richiesta diretta di Alessandro in Claude Code (app telefono o desktop). Trigger: "coffee", "briefing", "buongiorno", o invocazione diretta della skill.
+Direct request from Alessandro in Claude Code (phone or desktop app). Triggers: "coffee", "briefing", "buongiorno", or direct skill invocation.
 
 ## Workflow
 
-### 1. Context Scan (per Sezione 1 e 7)
-- `git log --oneline -30` — attività recente
-- Glob file modificati nelle ultime 48-72h nei progetti attivi
-- Check `.tmp/` dei progetti attivi per lavori in corso
-- Leggere memory files per contesto persistente
-- Leggere SPEC.md/CLAUDE.md dei progetti con attività recente
-- Identificare: pattern emergenti, idee implementate di recente, next step logici
+### 1. Context Scan (for Sections 1 and 7)
+- `git log --oneline -30` — recent activity
+- Glob recently modified files in the last 48-72h across active projects
+- Check `.tmp/` of active projects for in-progress work
+- Read memory files for persistent context
+- Read SPEC.md/CLAUDE.md of projects with recent activity
+- Identify: emerging patterns, recently implemented ideas, logical next steps
 
-### 2. Sub-Skill Parallele (per Sezioni 2-6)
-Ogni sezione informativa ha una sub-skill dedicata con query, fonti, e filtri propri.
-Eseguire le 5 sub-skill in parallelo:
+### 2. Parallel Sub-Skills (for Sections 2-6)
+Each informational section has a dedicated sub-skill with its own queries, sources, and filters.
+Run all 5 sub-skills in parallel:
 
-| Sezione | Sub-skill | Path |
+| Section | Sub-skill | Path |
 |---|---|---|
-| 2. Architettura | `arch-digest` | `morning-coffee/arch-digest/SKILL.md` |
+| 2. Architecture | `arch-digest` | `morning-coffee/arch-digest/SKILL.md` |
 | 3. SEO | `seo-digest` | `morning-coffee/seo-digest/SKILL.md` |
-| 4. AI & Filosofia | `ai-philosophy` | `morning-coffee/ai-philosophy/SKILL.md` |
-| 5. AI & Neuroscienze | `ai-neuroscience` | `morning-coffee/ai-neuroscience/SKILL.md` |
-| 6. Scoperte AI | `ai-breakthroughs` | `morning-coffee/ai-breakthroughs/SKILL.md` |
+| 4. AI & Philosophy | `ai-philosophy` | `morning-coffee/ai-philosophy/SKILL.md` |
+| 5. AI & Neuroscience | `ai-neuroscience` | `morning-coffee/ai-neuroscience/SKILL.md` |
+| 6. AI Breakthroughs | `ai-breakthroughs` | `morning-coffee/ai-breakthroughs/SKILL.md` |
 
-Ogni sub-skill produce ~350 parole con fonti verificate. L'orchestratore (questa skill) assembla gli output.
+Each sub-skill produces ~350 words with verified sources. The orchestrator (this skill) assembles the outputs.
 
-### 3. Composizione Sezioni Locali
+### 3. Local Section Composition
 
-**Sezione 1 — 📊 Report Lavoro** (~350 parole) — composta direttamente dall'orchestratore
-- Cosa è stato fatto negli ultimi 2-3 giorni (basato su git log reale)
-- Idee implementate di recente: cosa funziona, cosa va raffinato
-- Pattern emergenti nel lavoro (connessioni cross-progetto)
-- Prossimi step concreti per oggi/questa settimana
+**Section 1 — Report Lavoro** (~350 words) — composed directly by the orchestrator
+- What was done in the last 2-3 days (based on real git log)
+- Recently implemented ideas: what works, what needs refinement
+- Emerging patterns in the work (cross-project connections)
+- Concrete next steps for today/this week
 
-**Sezioni 2-6** — output dalle rispettive sub-skill (vedi tabella sopra)
+**Sections 2-6** — output from respective sub-skills (see table above)
 
-**Sezione 7 — ✅ Recap Giornata** (~200 parole) — composta dall'orchestratore dopo aver ricevuto tutti gli output
-- Lista prioritizzata di cosa fare oggi (basata su report lavoro + context)
-- Esercizio piano studi del giorno (se attivo)
-- 1 azione collegata a qualcosa letto nelle sezioni precedenti
-- Chiusura motivazionale breve (1 riga, non cringe)
+**Section 7 — Recap Giornata** (~200 words) — composed by the orchestrator after receiving all outputs
+- Prioritized list of what to do today (based on work report + context)
+- Study plan exercise of the day (if active)
+- 1 action linked to something read in previous sections
+- Brief motivational close (1 line, not cringe)
 
-### 4. Delivery in 2 Parti
-Output diretto in Claude Code (no Telegram). Spezzare in 2 parti per leggibilità su telefono:
+### 4. Delivery in 2 Parts
+Direct output in Claude Code (no Telegram). Split in 2 parts for phone readability:
 
-**Parte 1**: Sezione 1 (Report) + Sezione 2 (Architettura) + Sezione 3 (SEO)
-→ Dopo Parte 1, chiedere: "Continuo con la Parte 2?"
+**Part 1**: Section 1 (Report) + Section 2 (Architecture) + Section 3 (SEO)
+→ After Part 1, ask: "Continue with Part 2?"
 
-**Parte 2**: Sezione 4 (AI & Filosofia) + Sezione 5 (AI & Neuroscienze) + Sezione 6 (Scoperte AI) + Sezione 7 (Recap)
+**Part 2**: Section 4 (AI & Philosophy) + Section 5 (AI & Neuroscience) + Section 6 (AI Breakthroughs) + Section 7 (Recap)
 
 ## Output
 
-### Formato Parte 1
+### Part 1 Format
 
 ```
-Buongiorno! ☀️
+Buongiorno!
 
-📊 Report Lavoro
-[contenuto strutturato, 300-400 parole]
-
----
-
-🏗️ Architettura & Workflow
-[contenuto strutturato, 300-400 parole]
+Report Lavoro
+[structured content, 300-400 words]
 
 ---
 
-🔍 SEO Updates
-[contenuto strutturato, 300-400 parole]
+Architettura & Workflow
+[structured content, 300-400 words]
+
+---
+
+SEO Updates
+[structured content, 300-400 words]
 ```
 
-### Formato Parte 2
+### Part 2 Format
 
 ```
-🧠 AI & Filosofia
-[contenuto strutturato, 300-400 parole]
+AI & Filosofia
+[structured content, 300-400 words]
 
 ---
 
-🧬 AI & Neuroscienze
-[contenuto strutturato, 300-400 parole]
+AI & Neuroscienze
+[structured content, 300-400 words]
 
 ---
 
-🚀 Scoperte AI
-[contenuto strutturato, 300-400 parole]
+Scoperte AI
+[structured content, 300-400 words]
 
 ---
 
-✅ Recap Giornata
-[lista prioritizzata, 150-200 parole]
+Recap Giornata
+[prioritized list, 150-200 words]
 ```
 
-### Regole formato
-- Sotto-struttura con bullet e bold per scannabilità
-- Separare sezioni con `---` per chiarezza visuale
-- Ogni fonte citata: **[Titolo]** (data) — [insight in 1 riga] + URL se disponibile
-- Emoji solo come separator di sezione, non nel testo
-- Markdown standard (funziona bene su Claude Code app)
+### Format rules
+- Sub-structure with bullets and bold for scannability
+- Separate sections with `---` for visual clarity
+- Each cited source: **[Title]** (date) — [insight in 1 line] + URL if available
+- Emoji only as section separators, not in text
+- Standard markdown (works well on Claude Code app)
 
 ## QA Gates
-- [ ] Ogni sezione rispetta il range 250-400 parole (sezione 7: 150-200)
-- [ ] Ogni fonte ha data di pubblicazione verificata (ultimi 7-14 giorni)
-- [ ] Report lavoro basato su git log reale, non ipotesi
-- [ ] Sezioni 2-6 hanno almeno 1 fonte autorevole ciascuna con URL
-- [ ] Nessuna notizia riciclata dal giorno precedente (se memoria disponibile)
-- [ ] Sezione Architettura collegata al workflow spec-driven di Alessandro
-- [ ] Sezione SEO filtrata per rilevanza mercato italiano/energia
-- [ ] Recap giornata con azioni concrete e prioritizzate
-- [ ] Delivery in 2 parti con pausa tra le due
-- [ ] Tono: collega informato, non newsletter aziendale
+- [ ] Each section respects the 250-400 word range (section 7: 150-200)
+- [ ] Each source has a verified publication date (last 7-14 days)
+- [ ] Work report based on real git log, not assumptions
+- [ ] Sections 2-6 each have at least 1 authoritative source with URL
+- [ ] No recycled news from the previous day (if memory is available)
+- [ ] Architecture section connected to Alessandro's spec-driven workflow
+- [ ] SEO section filtered for Italian energy market relevance
+- [ ] Daily recap with concrete, prioritized actions
+- [ ] Delivery in 2 parts with a pause between them
+- [ ] Tone: informed colleague, not corporate newsletter

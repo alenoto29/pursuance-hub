@@ -1,128 +1,128 @@
 ---
 name: seo-page-audit
-description: "Audit SEO on-page completo: heading, keyword, contenuto, UX, linking, meta tag, performance. Trigger: 'audit seo', 'analizza pagina', 'check seo', 'audit on-page'"
+description: "Complete on-page SEO audit: headings, keywords, content, UX, linking, meta tags, performance. Trigger: 'seo audit', 'analyze page', 'check seo', 'on-page audit'"
 ---
 
 # SEO Page Audit
 
 ## Intent
 
-- **Obiettivo**: Identificare tutti i problemi SEO on-page di una pagina e fornire fix concreti ordinati per impatto
-- **Ottimizza per**: Copertura (non saltare nessuna area) + azionabilita' (ogni finding ha un fix specifico)
-- **Successo**: Report che permette di correggere la pagina senza ulteriori analisi
-- **Fallimento**: Problemi generici ("migliorare i contenuti") senza indicazione concreta
+- **Goal**: Identify all on-page SEO issues and provide concrete fixes sorted by impact
+- **Optimize for**: Coverage (don't skip any area) + actionability (every finding has a specific fix)
+- **Success**: Report that allows fixing the page without further analysis
+- **Failure**: Generic problems ("improve content") with no concrete guidance
 
 ## Gotchas
 
-- **Audit superficiale**: Dire "heading structure da migliorare" senza dire QUALE heading e COME — inutile. Essere specifici
-- **Falsi positivi keyword density**: Una density del 3% non e' automaticamente stuffing se il testo e' naturale. Valutare nel contesto
-- **Ignorare mobile**: Papernest ha traffico mobile importante. Verificare sempre breakpoint e layout responsive
-- **Link rotti non verificabili**: Se non puoi fare HTTP request, segnala i link ma marca come "da verificare manualmente"
-- **Confondere SEO con UX**: La pagina puo' avere UX perfetta ma SEO scarso (o viceversa). Analizzare separatamente
+- **Shallow audit**: Saying "heading structure needs improvement" without saying WHICH heading and HOW — useless. Be specific
+- **Keyword density false positives**: 3% density isn't automatically stuffing if the text is natural. Evaluate in context
+- **Ignoring mobile**: Papernest has significant mobile traffic. Always check breakpoints and responsive layout
+- **Unverifiable broken links**: If you can't make HTTP requests, flag links but mark as "to verify manually"
+- **Confusing SEO with UX**: The page can have perfect UX but poor SEO (or vice versa). Analyze separately
 
 ## Runtime Rules
 
-1. **Leggi l'HTML completo** della pagina prima di qualsiasi giudizio
-2. **9 aree di check** in ordine (vedi Workflow) — non saltarne nessuna
-3. **Severita' su 3 livelli**: Critico (blocca ranking), Medio (impatta ma non blocca), Basso (miglioramento)
-4. **Ogni finding ha**: problema specifico + dove (riga/elemento) + fix proposto
-5. **Non modificare il file** — solo report
-6. **Se hai dati GSC/Ahrefs**, integra nell'analisi (query attuali, posizioni, CTR)
-7. **Confronto con brief** (se fornito): verifica che tutti gli heading e keyword del brief siano presenti
-8. **Verdetto finale**: Pubblicabile / Pubblicabile con fix minori / Da revisionare
+1. **Read the complete HTML** of the page before any judgment
+2. **9 check areas** in order (see Workflow) — don't skip any
+3. **3 severity levels**: Critical (blocks ranking), Medium (impacts but doesn't block), Low (improvement)
+4. **Every finding has**: specific problem + where (line/element) + proposed fix
+5. **Don't modify the file** — report only
+6. **If you have GSC/Ahrefs data**, integrate into the analysis (current queries, positions, CTR)
+7. **Comparison with brief** (if provided): verify that all headings and keywords from the brief are present
+8. **Final verdict**: Publishable / Publishable with minor fixes / Needs revision
 
 ## Input
 
-**Obbligatorio:**
-- HTML della pagina da auditare
+**Required:**
+- HTML of the page to audit
 
-**Opzionale:**
-- Brief SEO della pagina (per confronto struttura)
-- Export GSC (query, CTR, posizione)
-- Export Ahrefs (keyword target, volume, difficulty)
-- URL della pagina live (per contesto)
+**Optional:**
+- SEO brief for the page (for structure comparison)
+- GSC export (queries, CTR, position)
+- Ahrefs export (target keywords, volume, difficulty)
+- Live page URL (for context)
 
 ## Workflow
 
-### Check 1 — Meta Tag
-- Title tag: presente, max 65 char, main KW front-loaded
-- Meta description: presente, max 145 char, CTA + main KW
-- Canonical: presente e corretto
-- Hreflang: presente se pagina multilingua
+### Check 1 — Meta Tags
+- Title tag: present, max 65 chars, main KW front-loaded
+- Meta description: present, max 145 chars, CTA + main KW
+- Canonical: present and correct
+- Hreflang: present if multilingual page
 
 ### Check 2 — Heading Structure
-- H1: unico, contiene main keyword
-- Gerarchia: H1 > H2 > H3 senza salti (no H1 > H3)
-- Ogni H2/H3 contiene keyword rilevante (main o secondary)
-- Nessun heading vuoto o duplicato
-- Confronto con brief (se fornito): tutti gli heading presenti
+- H1: unique, contains main keyword
+- Hierarchy: H1 > H2 > H3 without skips (no H1 > H3)
+- Every H2/H3 contains a relevant keyword (main or secondary)
+- No empty or duplicate headings
+- Comparison with brief (if provided): all headings present
 
 ### Check 3 — Keyword Coverage
-- Main keyword: presente in H1, primo paragrafo, title, meta description
+- Main keyword: present in H1, first paragraph, title, meta description
 - Keyword density: 1-2% main, 0.5-1% secondary
-- Secondary keyword: distribuite nelle sezioni pertinenti
-- Variazioni e sinonimi: presenti per naturalezza
-- Entita' semantiche: termini correlati al topic
+- Secondary keywords: distributed in relevant sections
+- Variations and synonyms: present for naturalness
+- Semantic entities: topic-related terms
 
-### Check 4 — Contenuto
-- Word count: adeguato al tipo pagina (informativa 800-1500, comparativa 1200-2000)
-- Qualita': no filler, no contenuto duplicato, no paragrafi vuoti
-- Struttura: paragrafi brevi (max 3-4 frasi), liste puntate dove appropriato
-- FAQ: presente con markup schema (`<details><summary>`)
-- Aggiornamento: date e informazioni attuali (non obsolete)
+### Check 4 — Content
+- Word count: appropriate for page type (informational 800-1500, comparative 1200-2000)
+- Quality: no filler, no duplicate content, no empty paragraphs
+- Structure: short paragraphs (max 3-4 sentences), bullet lists where appropriate
+- FAQ: present with schema markup (`<details><summary>`)
+- Freshness: current dates and information (not obsolete)
 
 ### Check 5 — Internal Linking
-- Numero: min 3 link interni contestuali
-- Anchor text: descrittivi con keyword (no "clicca qui")
-- Distribuzione: sparsi nel contenuto, non ammassati
-- Link funzionanti: URL validi di papernest.it (segnalare sospetti)
-- Deep linking: link a pagine interne rilevanti, non solo homepage
+- Count: min 3 contextual internal links
+- Anchor text: descriptive with keywords (no "click here")
+- Distribution: spread throughout content, not clustered
+- Working links: valid papernest.it URLs (flag suspects)
+- Deep linking: links to relevant internal pages, not just homepage
 
 ### Check 6 — UX & Readability
-- Mobile-friendly: breakpoint presenti, no overflow, testo leggibile
-- Layout: blocchi ben separati, gerarchia visiva chiara
-- CTA: presente, visibile, con testo azionabile
-- Immagini: alt text con keyword, dimensioni appropriate
+- Mobile-friendly: breakpoints present, no overflow, readable text
+- Layout: well-separated blocks, clear visual hierarchy
+- CTA: present, visible, with actionable text
+- Images: alt text with keywords, appropriate dimensions
 
 ### Check 7 — WordPress Compatibility
-- Commenti Gutenberg: `<!-- wp:paragraph -->`, `<!-- wp:heading -->` presenti
-- Nessun inline handler (`onclick`, `onchange`)
-- Classi con prefisso (`.ckq-`, `.tk-`, `.ppn-`)
-- JS wrappato in `setTimeout` + `try/catch`
+- Gutenberg comments: `<!-- wp:paragraph -->`, `<!-- wp:heading -->` present
+- No inline handlers (`onclick`, `onchange`)
+- Prefixed classes (`.ckq-`, `.tk-`, `.ppn-`)
+- JS wrapped in `setTimeout` + `try/catch`
 - Radio/checkbox in `<div>` wrapper
 
 ### Check 8 — Design System
-- Colori: conformi al Design System CAT
-- Font: Avenir/Inter/Exo (no font esterni)
-- Spacing: dalla scala standard
-- Componenti: `ppn-deal`, `ppn-cta`, `ppn-callout` usati correttamente
+- Colors: conforming to Design System CAT
+- Fonts: Avenir/Inter/Exo (no external fonts)
+- Spacing: from standard scale
+- Components: `ppn-deal`, `ppn-cta`, `ppn-callout` used correctly
 
 ### Check 9 — Schema & Structured Data
-- FAQ schema: markup presente e valido
-- Breadcrumb: presente
-- Organization: presente (se pagina principale)
+- FAQ schema: markup present and valid
+- Breadcrumb: present
+- Organization: present (if main page)
 
 ## Output
 
-Report strutturato:
+Structured report:
 
 ```
-## Riepilogo
-X problemi critici | Y medi | Z bassi
-Verdetto: [Pubblicabile / Fix minori / Da revisionare]
+## Summary
+X critical issues | Y medium | Z low
+Verdict: [Publishable / Minor fixes / Needs revision]
 
-## Dettaglio per area
+## Detail by Area
 
-### 1. Meta Tag
-[finding con severita' + fix]
+### 1. Meta Tags
+[finding with severity + fix]
 
 ### 2. Heading Structure
 [...]
 
-... (tutte le 9 aree)
+... (all 9 areas)
 
-## Fix prioritari (top 5)
-1. [fix piu' impattante]
+## Priority Fixes (top 5)
+1. [most impactful fix]
 2. ...
 ```
 
@@ -130,8 +130,8 @@ Verdetto: [Pubblicabile / Fix minori / Da revisionare]
 
 | # | Check | Pass/Fail |
 |---|-------|-----------|
-| 1 | Tutte le 9 aree verificate | Nessuna area saltata |
-| 2 | Ogni finding ha fix specifico | No problemi generici |
-| 3 | Severita' assegnata | Ogni finding ha Critico/Medio/Basso |
-| 4 | Verdetto finale | Presente e motivato |
-| 5 | Confronto con brief | Se brief fornito, gap segnalati |
+| 1 | All 9 areas verified | No area skipped |
+| 2 | Every finding has specific fix | No generic problems |
+| 3 | Severity assigned | Every finding has Critical/Medium/Low |
+| 4 | Final verdict | Present and justified |
+| 5 | Brief comparison | If brief provided, gaps flagged |

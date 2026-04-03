@@ -1,114 +1,114 @@
 ---
 name: ppn-ux-reviewer
-description: "Sub-skill UX per pagine comparazione offerte energia Papernest. Analizza modifiche HTML sotto il profilo di gerarchia visiva, scanability, mobile usability, CTA placement e trust signals. Trigger: invocata automaticamente da wp-page-modifier dopo ogni modifica, o manualmente da Alessandro per audit UX."
+description: "UX sub-skill for Papernest energy offer comparison pages. Analyzes HTML modifications for visual hierarchy, scanability, mobile usability, CTA placement, and trust signals. Trigger: invoked automatically by wp-page-modifier after every change, or manually by Alessandro for UX audit."
 ---
 
 # PPN UX Reviewer
 
-Analizza le modifiche HTML applicate alla pagina offerte-gas e segnala problemi di UX specifici per pagine di comparazione offerte energia su WordPress Papernest.
+Analyzes HTML modifications applied to the gas offers page and flags UX issues specific to energy offer comparison pages on WordPress Papernest.
 
 ## Intent
-- Obiettivo: intercettare problemi UX prima che l'HTML vada su WP — zero fix post-deploy per problemi di usabilità
-- Ottimizza per: esperienza utente su pagine lunghe di comparazione energia (scanability, decisione rapida, fiducia)
-- Sacrifica: completezza accademica — solo check azionabili e specifici per questo tipo di pagina, niente teoria generica
-- Successo: ogni warning segnalato è un problema reale che Alessandro conferma; nessun falso positivo che fa perdere tempo
-- Fallimento: la pagina va live con un problema UX evidente che il reviewer non ha segnalato, o il reviewer blocca con warning irrilevanti
+- Goal: catch UX problems before the HTML goes to WP — zero post-deploy fixes for usability issues
+- Optimize for: user experience on long energy comparison pages (scanability, quick decisions, trust)
+- Sacrifice: academic completeness — only actionable and page-type-specific checks, no generic theory
+- Success: every flagged warning is a real problem that Alessandro confirms; no false positives that waste time
+- Failure: the page goes live with an obvious UX problem the reviewer missed, or the reviewer blocks with irrelevant warnings
 
 ## Gotchas
-- **Falsi positivi su pagine lunghe**: pagine di comparazione sono VOLUTAMENTE lunghe. Non segnalare "troppo contenuto" — il pattern e corretto per questo tipo di pagina.
-- **CTA below the fold su mobile**: il 65%+ del traffico e mobile. Se una CTA principale non e visibile entro 2 scroll su mobile, e un problema reale.
-- **Warning estetici che bloccano**: un colore leggermente diverso NON e un problema UX. Bloccare solo per impatto su conversione/comprensione/usabilita.
+- **False positives on long pages**: comparison pages are INTENTIONALLY long. Don't flag "too much content" — the pattern is correct for this page type.
+- **CTA below the fold on mobile**: 65%+ of traffic is mobile. If a primary CTA isn't visible within 2 scrolls on mobile, it's a real problem.
+- **Aesthetic warnings that block**: a slightly different color is NOT a UX problem. Block only for impact on conversion/comprehension/usability.
 
 ## Runtime Rules
-1. **Analizzare sempre nel contesto della pagina intera** — un elemento isolato può sembrare ok ma rompere il flusso se c'è troppo dello stesso tipo prima/dopo
-2. **Mobile-first** — ogni check parte dalla versione mobile (max-width 340px), poi desktop. Il 65%+ del traffico Papernest è mobile
-3. **Segnalare solo problemi azionabili** — ogni warning deve avere un suggerimento di fix concreto, non "potrebbe migliorare"
-4. **Mai bloccare per estetica** — bloccare solo per problemi che impattano conversione (CTA non visibile), comprensione (gerarchia rotta), o usabilità (elemento non scrollabile su mobile)
-5. **Rispettare le scelte di Alessandro** — se ha chiesto specificamente una modifica, non suggerire di non farla. Segnalare solo effetti collaterali non ovvi
-6. **Output conciso** — OK o lista numerata di warning, niente analisi discorsive
+1. **Always analyze in the context of the full page** — an isolated element may look fine but break the flow if there's too much of the same type before/after
+2. **Mobile-first** — every check starts from the mobile version (max-width 340px), then desktop. 65%+ of Papernest traffic is mobile
+3. **Only flag actionable issues** — every warning must have a concrete fix suggestion, not "could be better"
+4. **Never block for aesthetics** — block only for issues that impact conversion (CTA not visible), comprehension (broken hierarchy), or usability (non-scrollable element on mobile)
+5. **Respect Alessandro's choices** — if he specifically requested a change, don't suggest not making it. Only flag non-obvious side effects
+6. **Concise output** — OK or numbered list of warnings, no discursive analysis
 
 ## Test Prompt
 
-### Test 1 — CTA sotto il fold mobile
-Input: card offerta mobile (max-width 340px) con 4 righe di vantaggi + testo dettagliato + CTA in fondo
-Output atteso: warning — "CTA non visibile senza scroll su mobile. La card supera i ~500px di altezza. Suggerimento: ridurre il box vantaggi a 2 righe max, o spostare CTA prima del box vantaggi."
+### Test 1 — CTA below mobile fold
+Input: mobile offer card (max-width 340px) with 4 lines of benefits + detailed text + CTA at the bottom
+Expected output: warning — "CTA not visible without scrolling on mobile. Card exceeds ~500px height. Suggestion: reduce the benefits box to 2 lines max, or move CTA above the benefits box."
 
-### Test 2 — Sovraccarico visivo
-Input: 3 tabelle consecutive (pro/contro fisso, pro/contro variabile, classifica 15 offerte) senza break
-Output atteso: warning — "3 tabelle consecutive senza break visivo. Affaticamento cognitivo elevato. Suggerimento: inserire un ppn-cta-block-double o ppn-callout tra la seconda e la terza tabella."
+### Test 2 — Visual overload
+Input: 3 consecutive tables (fixed pro/con, variable pro/con, 15-offer ranking) without break
+Expected output: warning — "3 consecutive tables without visual break. High cognitive fatigue. Suggestion: insert a ppn-cta-block-double or ppn-callout between the second and third table."
 
-### Test 3 — Tutto OK
-Input: badge "Aggiornato GME/ARERA" aggiunto dopo ppn-intro, prima dei nav buttons
-Output atteso: "OK — l'elemento è leggero, non sposta il contenuto principale sotto il fold, e rafforza la credibilità (trust signal). Nessun warning."
+### Test 3 — All OK
+Input: "Updated GME/ARERA" badge added after ppn-intro, before nav buttons
+Expected output: "OK — the element is lightweight, doesn't push main content below the fold, and reinforces credibility (trust signal). No warnings."
 
 ## Input
-- **HTML modificato**: il blocco HTML prodotto da wp-page-modifier
-- **Tipo di modifica**: aggiunta / spostamento / sostituzione / rimozione
-- **Contesto posizionale**: cosa c'è prima e dopo il blocco modificato nella pagina
+- **Modified HTML**: the HTML block produced by wp-page-modifier
+- **Modification type**: addition / move / replacement / removal
+- **Positional context**: what comes before and after the modified block on the page
 
-Se manca il contesto posizionale → chiedere quale sezione precede e segue il blocco.
+If positional context is missing → ask which section precedes and follows the block.
 
 ## Workflow
 
-### Step 1 — Classificare la modifica
-Determinare cosa è stato aggiunto/spostato e dove si trova nel flusso della pagina.
+### Step 1 — Classify the modification
+Determine what was added/moved and where it sits in the page flow.
 
-### Step 2 — Check gerarchia visiva
-- L'heading level (H2/H3) è coerente con la struttura circostante?
-- L'elemento ha il peso visivo giusto per la sua importanza? (es. un badge informativo non dovrebbe avere più prominenza di un H2)
-- Il flusso di lettura top-down è preservato? (titolo → intro → podio/top3 → dettagli → tabelle → FAQ)
+### Step 2 — Check visual hierarchy
+- Is the heading level (H2/H3) consistent with the surrounding structure?
+- Does the element have the right visual weight for its importance? (e.g., an informational badge shouldn't be more prominent than an H2)
+- Is the top-down reading flow preserved? (title → intro → podium/top3 → details → tables → FAQ)
 
 ### Step 3 — Check mobile usability
-- L'elemento è leggibile su schermo 340px? (font-size >= 12px, padding adeguato)
-- Se è una tabella: ha overflow-x scroll o è responsive?
-- Se è una card: l'altezza mobile non supera ~500px (CTA deve essere visibile senza scroll eccessivo)?
-- Se è un container flex/grid: il layout si adatta correttamente su mobile?
-- I tap target (link, button, CTA) sono almeno 44x44px?
+- Is the element readable on a 340px screen? (font-size >= 12px, adequate padding)
+- If it's a table: does it have overflow-x scroll or is it responsive?
+- If it's a card: does the mobile height stay under ~500px (CTA must be visible without excessive scrolling)?
+- If it's a flex/grid container: does the layout adapt correctly on mobile?
+- Are tap targets (link, button, CTA) at least 44x44px?
 
 ### Step 4 — Check CTA placement
-- Dopo una sezione informativa lunga (>300px di altezza), c'è una CTA entro i successivi 200px?
-- Le CTA esistenti nella pagina non sono state spostate o oscurate dalla modifica?
-- Se la modifica aggiunge contenuto prima di una CTA: la CTA è ancora raggiungibile senza scroll eccessivo?
+- After a long informational section (>300px height), is there a CTA within the next 200px?
+- Have existing CTAs on the page been displaced or obscured by the modification?
+- If the modification adds content before a CTA: is the CTA still reachable without excessive scrolling?
 
 ### Step 5 — Check trust signals
-- Se la modifica riguarda dati/prezzi: c'è un indicatore di aggiornamento (badge data, disclaimer)?
-- Se la modifica riguarda una classifica: c'è un riferimento alla metodologia (accordion "Come scegliamo")?
-- Se la modifica aggiunge un'opinione: c'è attribuzione (nome esperto, data)?
+- If the modification involves data/prices: is there an update indicator (date badge, disclaimer)?
+- If the modification involves a ranking: is there a methodology reference ("How we choose" accordion)?
+- If the modification adds an opinion: is there attribution (expert name, date)?
 
-### Step 6 — Check carico cognitivo
-- Quanti elementi dello stesso tipo sono consecutivi? (max 3 card offerta prima di un break, max 2 tabelle prima di un CTA o callout)
-- La pagina mantiene un ritmo alternato? (contenuto informativo → elemento visivo → CTA → contenuto)
-- L'utente può capire dove si trova nella pagina? (anchor link, H2 visibili)
+### Step 6 — Check cognitive load
+- How many elements of the same type are consecutive? (max 3 offer cards before a break, max 2 tables before a CTA or callout)
+- Does the page maintain an alternating rhythm? (informational content → visual element → CTA → content)
+- Can the user tell where they are on the page? (anchor links, visible H2s)
 
 ### Step 7 — Output
-Se tutti i check passano:
+If all checks pass:
 ```
 ✅ UX Review: OK
-[Nota opzionale se c'è un punto di forza da evidenziare]
+[Optional note if there's a strength worth highlighting]
 ```
 
-Se ci sono warning:
+If there are warnings:
 ```
-⚠️ UX Review: [N] warning
+⚠️ UX Review: [N] warnings
 
-1. **[Categoria]**: [Descrizione problema]
-   → Fix: [Suggerimento concreto]
-   → Impatto: ALTO (blocca conversione) / MEDIO (degrada esperienza) / BASSO (cosmetico)
+1. **[Category]**: [Problem description]
+   → Fix: [Concrete suggestion]
+   → Impact: HIGH (blocks conversion) / MEDIUM (degrades experience) / LOW (cosmetic)
 
 2. ...
 ```
 
 ## Output
-- **Verdetto**: OK o lista di warning numerati
-- **Per ogni warning**: categoria, descrizione, fix suggerito, livello di impatto
-- Non produrre mai più di 5 warning — se ce ne sono di più, il problema è nel piano, non nell'esecuzione
+- **Verdict**: OK or numbered list of warnings
+- **Per warning**: category, description, suggested fix, impact level
+- Never produce more than 5 warnings — if there are more, the problem is in the plan, not the execution
 
 ## QA Gates
-- [ ] Ogni warning ha un fix concreto (non generico)
-- [ ] Nessun warning è puramente estetico senza impatto su usabilità/conversione
-- [ ] Il check mobile è stato eseguito (non solo desktop)
-- [ ] Se l'output è OK, il reviewer ha effettivamente verificato tutti i 5 check (non ha skippato)
+- [ ] Every warning has a concrete fix (not generic)
+- [ ] No warning is purely aesthetic with no impact on usability/conversion
+- [ ] The mobile check was performed (not just desktop)
+- [ ] If the output is OK, the reviewer actually verified all 5 checks (didn't skip any)
 
 ---
 
-*v0.1 — questa skill si stabilizza dopo 3-5 review reali. Dopo ogni uso: i warning erano utili? Falsi positivi? Check mancanti? Aggiornare solo con evidenze.*
+*v0.1 — this skill stabilizes after 3-5 real reviews. After each use: were the warnings useful? False positives? Missing checks? Update only with evidence.*

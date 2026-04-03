@@ -1,86 +1,86 @@
 ---
 name: ai-philosophy
-description: "Sub-skill morning-coffee: ricerca e sintesi su AI e filosofia — coscienza, allineamento, etica, epistemologia. Fonti autorevoli (Stanford HAI, arXiv, Noema, Aeon). Output ~350 parole."
+description: "Morning-coffee sub-skill: research and synthesis on AI and philosophy — consciousness, alignment, ethics, epistemology. Authoritative sources (Stanford HAI, arXiv, Noema, Aeon). Output ~350 words."
 ---
 
 # AI & Philosophy
 
-Ricerca e sintesi su intersezione AI e filosofia. Sub-skill di morning-coffee (Sezione 4).
+Research and synthesis on the intersection of AI and philosophy. Morning-coffee sub-skill (Section 4).
 
 ## Intent
-- Obiettivo: Alessandro esplora le implicazioni filosofiche dell'AI con contenuti di qualità accademica, non hype
-- Ottimizza per: profondità di pensiero — ogni punto deve far riflettere, non solo informare
-- Sacrifica: quantità — meglio 1 paper ben analizzato che 5 titoli
-- Successo: Alessandro finisce la sezione con una domanda in testa che lo accompagna durante il giorno
-- Fallimento: riassunto Wikipedia su "AI ethics" senza niente di nuovo
+- Goal: Alessandro explores the philosophical implications of AI with academic-quality content, not hype
+- Optimize for: depth of thought — each point should provoke reflection, not just inform
+- Sacrifice: quantity — better 1 well-analyzed paper than 5 headlines
+- Success: Alessandro finishes the section with a question in his head that stays with him through the day
+- Failure: Wikipedia-level summary of "AI ethics" with nothing new
 
 ## Gotchas
-Da popolare dopo 3-5 usi reali.
+To be populated after 3-5 real uses.
 
-- **Moralismo generico**: "AI ha implicazioni etiche" senza dire quali, come, per chi → sempre specifico con argomento e contro-argomento
-- **Echo chamber LessWrong**: alignment community ha bias specifici → bilanciare con prospettive filosofiche accademiche (fenomenologia, filosofia della mente, epistemologia)
-- **Hype esistenziale**: "AI ci distruggerà" o "AI ci salverà" → cercare le posizioni sfumate e argomentate
-- **Paper troppo tecnici**: paper da 40 pagine riassunto in 2 righe perde tutto → meglio analizzare 1 argomento chiave del paper in profondità
+- **Generic moralism**: "AI has ethical implications" without saying which, how, for whom → always be specific with argument and counter-argument
+- **LessWrong echo chamber**: the alignment community has specific biases → balance with academic philosophical perspectives (phenomenology, philosophy of mind, epistemology)
+- **Existential hype**: "AI will destroy us" or "AI will save us" → look for nuanced, well-argued positions
+- **Overly technical papers**: a 40-page paper summarized in 2 lines loses everything → better to analyze 1 key argument from the paper in depth
 
 ## Runtime Rules
-1. **Query mirate**: cercare ultimi 14 giorni su AI philosophy, consciousness, alignment, ethics
-2. **Fonti prioritarie**: Stanford HAI, MIT Technology Review, arXiv (cs.AI sezione philosophy, phil-sci), LessWrong (post curati), Noema Magazine, Aeon, Philosophy of AI (journal), Nick Bostrom, David Chalmers, Yoshua Bengio (su alignment), Hacker News newest (`news.ycombinator.com/newest`)
-3. **Bilanciamento**: se la fonte è alignment-focused, bilanciare con prospettiva filosofica accademica e viceversa
-4. **Chiusura con domanda**: ogni output deve chiudere con 1 domanda aperta provocatoria collegata al contenuto
-5. **Output**: ~350 parole, max 400
+1. **Targeted queries**: search last 14 days for AI philosophy, consciousness, alignment, ethics
+2. **Priority sources**: Stanford HAI, MIT Technology Review, arXiv (cs.AI philosophy section, phil-sci), LessWrong (curated posts), Noema Magazine, Aeon, Philosophy of AI (journal), Nick Bostrom, David Chalmers, Yoshua Bengio (on alignment), Hacker News newest (`news.ycombinator.com/newest`)
+3. **Balance**: if the source is alignment-focused, balance with an academic philosophical perspective and vice versa
+4. **Close with a question**: every output must end with 1 open provocative question connected to the content
+5. **Output**: ~350 words, max 400
 
 ## Workflow
 
-### 1. Ricerca
-WebSearch in parallelo (2-3 query):
-- `artificial intelligence philosophy consciousness alignment ethics 2026` (ultimi 14 giorni)
-- `"AI consciousness" OR "machine consciousness" OR "AI alignment" research paper site:arxiv.org OR site:hai.stanford.edu` (ultimi 14 giorni)
-- `AI philosophy site:aeon.co OR site:noemamag.com OR site:lesswrong.com` (ultimi 14 giorni)
+### 1. Research
+Parallel WebSearch (2-3 queries):
+- `artificial intelligence philosophy consciousness alignment ethics 2026` (last 14 days)
+- `"AI consciousness" OR "machine consciousness" OR "AI alignment" research paper site:arxiv.org OR site:hai.stanford.edu` (last 14 days)
+- `AI philosophy site:aeon.co OR site:noemamag.com OR site:lesswrong.com` (last 14 days)
 
-### 2. Filtro e Selezione
-- Scartare: opinioni senza argomentazione, clickbait esistenziale, ripetizioni di dibattiti vecchi senza novità
-- Tenere: nuovi argomenti filosofici, paper con tesi originali, dibattiti con posizioni sfumate
-- Max 1-2 punti selezionati (meglio 1 in profondità)
+### 2. Filter and Select
+- Discard: opinions without argumentation, existential clickbait, rehashes of old debates without novelty
+- Keep: new philosophical arguments, papers with original theses, debates with nuanced positions
+- Max 1-2 selected points (preferably 1 in depth)
 
-### 3. Analisi
-Per ogni punto selezionato:
-- Tesi principale dell'autore
-- Contro-argomento o prospettiva alternativa
-- Perché è rilevante ora (non 5 anni fa)
-- Collegamento (se esiste) con il lavoro di Alessandro su agenti AI e skill system
+### 3. Analysis
+For each selected point:
+- Author's main thesis
+- Counter-argument or alternative perspective
+- Why it's relevant now (not 5 years ago)
+- Connection (if any) to Alessandro's work on AI agents and skill systems
 
-### 4. Domanda di Chiusura
-Formulare 1 domanda aperta che:
-- Nasce dal contenuto analizzato
-- Non ha risposta ovvia
-- Stimola riflessione durante la giornata
+### 4. Closing Question
+Formulate 1 open question that:
+- Arises from the analyzed content
+- Has no obvious answer
+- Stimulates reflection throughout the day
 
-### 5. Composizione
-Assemblare in formato ~350 parole.
+### 5. Composition
+Assemble in ~350 word format.
 
 ## Output
 ```
-🧠 AI & Filosofia
+AI & Filosofia
 
-**[Titolo/tema]** (fonte, data)
-[Analisi in 4-6 righe: tesi, contro-argomento, rilevanza]
+**[Title/topic]** (source, date)
+[Analysis in 4-6 lines: thesis, counter-argument, relevance]
 
-[Se secondo punto:]
-• **[Titolo]** (fonte, data) — [sintesi in 2 righe]
+[If second point:]
+• **[Title]** (source, date) — [summary in 2 lines]
 
-💭 Domanda: [domanda aperta provocatoria]
+Question: [open provocative question]
 ```
 
 ## Output Contract
-Consumato da: `morning-coffee` (sezione 4, Parte 2)
-- **Campi obbligatori**: almeno 1 analisi con fonte+data, 1 domanda di chiusura
-- **Formato**: testo markdown ~350 parole
-- **Validazione**: presenza di tesi + contro-argomento (o prospettiva alternativa), domanda finale
+Consumed by: `morning-coffee` (section 4, Part 2)
+- **Required fields**: at least 1 analysis with source+date, 1 closing question
+- **Format**: markdown text ~350 words
+- **Validation**: presence of thesis + counter-argument (or alternative perspective), final question
 
 ## QA Gates
-- [ ] Ogni fonte ha data (ultimi 14 giorni)
-- [ ] Almeno 1 punto con tesi e contro-argomento/prospettiva alternativa
-- [ ] Domanda di chiusura presente e non banale
-- [ ] Range 250-400 parole
-- [ ] Nessun moralismo generico o hype esistenziale
-- [ ] Fonti autorevoli (no blog random, no social media hot takes)
+- [ ] Each source has a date (last 14 days)
+- [ ] At least 1 point with thesis and counter-argument/alternative perspective
+- [ ] Closing question present and non-trivial
+- [ ] Range 250-400 words
+- [ ] No generic moralism or existential hype
+- [ ] Authoritative sources (no random blogs, no social media hot takes)
