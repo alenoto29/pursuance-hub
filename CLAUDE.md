@@ -44,7 +44,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 2. "Crea una skill" / "nuova skill per X" → **skill-builder** (`personal/skills/skill-builder/SKILL.md`)
 3. Problema da scomporre / debugging → **problem-solver** (`personal/skills/problem-solver/SKILL.md`)
 4. **Qualsiasi output HTML/CSS per papernest.it** → **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima di scrivere codice
-5. Messaggio Telegram / "coffee" / "report" → **morning-coffee** (`personal/skills/morning-coffee/SKILL.md`)
+5. Messaggio Telegram / "coffee" / "report" → **morning-coffee** (`personal/skills/morning-coffee/SKILL.md`) — 5 digest: ai-breakthroughs, ai-philosophy, ai-neuroscience, arch-digest, seo-digest
 6. "Stato progetti" / "log" / "segretario" → **secretary** (`personal/skills/secretary/SKILL.md`)
 7. "whale" / "offpage" / "articolo papernest" → **whale-offpage-seo** (`work/off-page/skills/off-page-skill/SKILL.md`)
 8. Task in `study/python/` → **exercise-reviewer** (`study/python/skills/exercise-reviewer/SKILL.md`) — MAI scrivere codice per Alessandro
@@ -54,7 +54,8 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 12. "x or y" / "confronto fornitori" → **xy-review-carousel** (`work/x or Y/skills/xy-review-carousel/SKILL.md`)
     - "prepub" / "pagina pronta?" → **xy-prepub-audit** (`work/x or Y/skills/xy-prepub-audit/SKILL.md`)
 13. "giornalisti" / "publisher" / "planner" → **outreach-planner** (`work/outreach-publishers/skills/outreach-planner/SKILL.md`)
-14. Task specifico di un progetto → leggere il CLAUDE.md del progetto
+14. "audit pagina" / "revamp wp" / "migliori gas" → skill chain in `work/audit/` (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator)
+15. Task specifico di un progetto → leggere il CLAUDE.md del progetto
 
 ## Progetti — leggere SEMPRE il CLAUDE.md locale prima di operare
 
@@ -98,6 +99,7 @@ Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
 - `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02)
 - `work/team-kit/` contiene copia portabile di Design System e skill condivise
 - `work/skills/arera-comparator/` opera sui dati snapshot in `work/arera/`
+- `work/outreach-publishers/` produce il database publisher → `work/outreach-engine/` lo usa per qualificazione e outreach
 
 ## Convenzioni
 

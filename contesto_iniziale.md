@@ -19,9 +19,14 @@ Alessandro, 24 anni, laureato in Economics & Finance (La Sapienza). Tesi su antr
 - **Creazione di template per schede offerta** — attualmente in fase di A/B test tra due varianti per capire quale performa meglio
 - **Entity SEO** — focus crescente su ottimizzazione per entità, knowledge graph e AI citation
 
-### Task principale in corso
+### Task principali in corso
 
-Creazione e test di 2 template diversi per schede offerta energia da caricare online. Un template è già stato prodotto. L'obiettivo è validare quale dei due genera migliori risultati in termini di ranking e conversioni.
+- **Outreach engine per il CMO**: graph-based lead qualification con knowledge graph (279 giornalisti, 94 publisher, 31 topic) — progetto nato dall'interesse del CMO per l'approccio AI-driven di Alessandro
+- **Audit e revamp pagine comparatore**: pipeline skill chain (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator) per "migliori offerte gas" e altre pagine
+- **Pagine x-or-y (confronto fornitori)**: carousel review + prepub audit per pagine comparazione
+- **Schede offerta energia**: A/B test tra 2 template (uno completato), con spec_offerte_ready che produce differentiation report
+- **Papernest-blocks**: 2 Gutenberg block animati (hero-animated, how-it-works) con GSAP + ScrollTrigger
+- **ARERA comparator**: confronto snapshot dati regolatore per monitoraggio prezzi
 
 ---
 
@@ -29,7 +34,7 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 
 - **Manager**: persona molto orientata all'accuratezza e alla qualità del contenuto. Aperto all'innovazione SEO (aggiornamenti Google, nuovi criteri di indicizzazione, entity SEO). Mi dà autonomia nell'uso di Claude e nell'esplorazione di soluzioni AI-driven.
 - Alessandro è il punto di riferimento tra gli intern — quando c'è un problema, vengono da lui. Collabora selettivamente con persone di altri reparti che ritiene più valide a livello tecnico.
-- Il CMO si sta interessando al suo approccio AI-driven — segnale positivo di adozione dall'alto.
+- Il CMO ha commissionato un progetto concreto (outreach-engine) basato sull'approccio AI-driven di Alessandro — passato da interesse a investimento reale.
 
 ---
 
@@ -44,7 +49,9 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 | **CMS** | WordPress (con componenti custom come `<ppn-deal>`) |
 | **Brand colors** | Purple `#5A51FF` / `#6C75F4`, Green `#49C5AE` |
 | **Dati e analisi** | Ahrefs, Google Search Console, Portale Offerte ARERA |
-| **Automazioni** | Claude Code CLI, skill system, reflection loop (Reflector + Refiner) |
+| **Automazioni** | Claude Code CLI, skill system (42+ SKILL.md), morning-coffee briefing, secretary |
+| **Telegram** | MCP server `plugin:telegram` per remote control — briefing e comandi da mobile |
+| **Animazioni** | GSAP 3.x + ScrollTrigger (papernest-blocks) |
 
 ---
 
@@ -53,16 +60,17 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 ### Quello che so fare bene
 - Progettazione e architettura di workflow e automazioni
 - Capire *cosa* serve per una task e *come* strutturarla
-- Creare e usare skill per Claude Code
-- HTML/CSS per landing page SEO
-- Analisi keyword, SERP, strategia di contenuto
+- Creare e usare skill per Claude Code — architettura spec-driven con 42+ skill attive
+- HTML/CSS per landing page SEO + componenti WordPress custom
+- Analisi keyword, SERP, strategia di contenuto — ora anche entity SEO strutturata
 - Pensiero creativo e capacità di connettere ambiti diversi
+- Orchestrazione multi-skill: pipeline sequenziali, fan-out paralleli, gate umani
 
 ### Dove ho gap (e dove serve il tuo aiuto)
-- **Basi tecniche di ingegneria software**: API, pattern architetturali, concetti di backend — conosco la superficie ma non la profondità
-- **Ultime feature di Claude Code**: ad esempio le lead skill dell'ultimo aggiornamento — non ho ancora capito come sfruttarle al 100%
+- **Basi tecniche di ingegneria software**: API, pattern architetturali, concetti di backend — in corso di colmare con piano studio 7 settimane (Python + SQL + API, iniziato 24 marzo 2026)
 - **Implementazione avanzata di agenti**: so progettarli concettualmente ma mi manca la parte di esecuzione tecnica raffinata
 - **Conoscenze da "addetti ai lavori"**: pattern, best practice, tecniche che usano engineer di livello senior e che alzerebbero la qualità del mio output
+- **SQL e database**: in fase di apprendimento (settimana 5 del piano), non ancora operativo
 
 > **Istruzione per Claude**: Quando noti che sto usando un approccio subottimale o che esiste una tecnica migliore per quello che sto facendo, **segnalalo proattivamente**. Suggerisci MCP server, skill, pattern o approcci che possono migliorare il risultato, anche se non li ho chiesti.
 
@@ -93,6 +101,8 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 - Azione: uscire dalla bolla (meetup, community, persone in settori diversi) per vedere problemi reali
 
 ### Formazione in corso
+- **Piano basi tecniche 7 settimane** (iniziato 24/3/2026): Python → SQL → API → Web + Git. 45 min/giorno, regola zero Claude per scrivere codice. Risorse: ATBS, CS50, SQLBolt, Petzold "Code"
+- **Studio architettura software**: PIANO.md attivo in `study/architettura/`
 - Summer school con professionisti Google (confermata)
 - Apprendimento continuo via YouTube, libri (es. Antonio Gulli), sperimentazione diretta
 - Colleghi che vengono a chiedere come funziona Claude Code — segnale positivo di crescita
@@ -154,4 +164,4 @@ Creazione e test di 2 template diversi per schede offerta energia da caricare on
 
 ---
 
-*Ultimo aggiornamento: 16 marzo 2026*
+*Ultimo aggiornamento: 3 aprile 2026*
