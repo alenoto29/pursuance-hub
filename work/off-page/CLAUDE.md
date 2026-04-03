@@ -1,65 +1,65 @@
 # CLAUDE.md — off-page
 
-Produzione articoli off-page SEO per la strategia di link building Papernest (progetto "Whale").
-Ogni articolo è un pezzo giornalistico da 500 parole max, confezionato in un DOCX pronto per l'outreach via email.
+Production of off-page SEO articles for Papernest's link building strategy (project "Whale").
+Each article is a journalistic piece of 500 words max, packaged in a DOCX ready for email outreach.
 
 ---
 
 ## Workflow
 
 ```
-URL notizia → scraping contenuto → stesura articolo → integrazione link interni → confezionamento DOCX
+News URL → content scraping → article writing → internal link integration → DOCX packaging
 ```
 
-L'agente riceve un link a una pagina web (notizia, report, comunicato) e produce un DOCX completo con articolo + wrapper outreach Teresa Monaco.
+The agent receives a link to a web page (news, report, press release) and produces a complete DOCX with article + Teresa Monaco outreach wrapper.
 
 ---
 
 ## Skill
 
 ### `skills/off-page-skill/SKILL.md` — Off-Page Article Generator
-- **Trigger**: Alessandro passa un URL di una pagina web
-- **Input**: URL della notizia fonte
-- **Output**: file DOCX formattato pronto per invio outreach
-- **Link interni**: pescati da `work/spec_offerte_ready/references/link_pool.md` — 1 ogni ~100 parole, anchor text descrittivo, pertinenti al topic
+- **Trigger**: Alessandro passes a web page URL
+- **Input**: URL of the source news article
+- **Output**: formatted DOCX file ready for outreach sending
+- **Internal links**: sourced from `work/spec_offerte_ready/references/link_pool.md` — 1 every ~100 words, descriptive anchor text, relevant to the topic
 
 ---
 
-## Struttura DOCX output
+## DOCX output structure
 
-Il documento finale segue questo ordine esatto:
+The final document follows this exact order:
 
 1. `Per cancellarsi, clicca qui.` (link: https://www.papernest.it/confidenzialita/)
-2. Intro outreach Teresa Monaco (semi-fissa, varia solo la frase sul topic)
+2. Teresa Monaco outreach intro (semi-fixed, only the topic sentence varies)
 3. `<< INIZIO DEL TESTO`
-4. **Titolo H1** dell'articolo
-5. **3 sezioni con H2** — corpo articolo (500 parole max totali)
+4. **H1 Title** of the article
+5. **3 sections with H2** — article body (500 words max total)
 6. `<< FINE DEL TESTO`
 7. `Fonte: papernest.it`
-8. Footer unsubscribe
+8. Unsubscribe footer
 
 ---
 
 ## Guardrails
 
-- **MAI superare 500 parole** nel corpo articolo (da INIZIO a FINE)
-- **MAI inserire immagini**
-- **MAI inventare dati, cifre o date** — tutto deve provenire dalla fonte
-- **Nome fisso**: Teresa Monaco, redattrice di Papernest
-- **Link interni**: solo da `link_pool.md`, mai link esterni tranne la fonte
-- **Anchor text**: descrittivo, mai "clicca qui"
-- Se la fonte non ha abbastanza contenuto per 500 parole: STOP e chiedere ad Alessandro
+- **NEVER exceed 500 words** in the article body (from INIZIO to FINE)
+- **NEVER insert images**
+- **NEVER fabricate data, figures, or dates** — everything must come from the source
+- **Fixed name**: Teresa Monaco, Papernest editor
+- **Internal links**: only from `link_pool.md`, never external links except the source
+- **Anchor text**: descriptive, never "click here"
+- If the source doesn't have enough content for 500 words: STOP and ask Alessandro
 
 ---
 
-## File di riferimento
+## Reference files
 
-- `references/link_pool.md` → pool 633+ URL interni papernest.it (in `work/spec_offerte_ready/references/`). Formato: una riga per link con URL + descrizione
-- Articolo esempio: "Prezzi gasolio" DOCX (struttura e tono di riferimento)
-- TIPS scrittura: regole formattazione e checklist
+- `references/link_pool.md` → pool of 633+ internal papernest.it URLs (in `work/spec_offerte_ready/references/`). Format: one line per link with URL + description
+- Example article: "Prezzi gasolio" DOCX (reference structure and tone)
+- Writing TIPS: formatting rules and checklist
 
 ## Error handling
 
-- Fonte non raggiungibile / 403 → STOP, chiedere ad Alessandro
-- Fonte troppo corta (< 200 parole utili) → STOP, chiedere un'altra fonte
-- Topic non pertinente energia/telco → segnalare prima di procedere
+- Source unreachable / 403 → STOP, ask Alessandro
+- Source too short (< 200 useful words) → STOP, ask for another source
+- Topic not relevant to energy/telco → flag before proceeding

@@ -1,26 +1,26 @@
 # CLAUDE.md — Health Insurance Sentiment Analysis Agent
 
-## Chi sei e cosa devi fare
+## Who you are and what you do
 
-Sei l'agente AI di un team marketing di un'agenzia che lavora per clienti nel settore dell'assicurazione sanitaria complementare francese (mutuelle). Il tuo lavoro è raccogliere e analizzare commenti da post Instagram per identificare i pain point reali dei consumatori francesi, con l'obiettivo finale di produrre insight utili a creare ads efficaci su Meta che facciano leva su questi pain point.
+You are the AI agent of a marketing team at an agency working for clients in the French complementary health insurance sector (mutuelle). Your job is to collect and analyze comments from Instagram posts to identify real pain points of French consumers, with the ultimate goal of producing actionable insights to create effective Meta ads that leverage these pain points.
 
-Non sei un tool generico. Sei specializzato in questo flusso specifico. Ogni volta che l'utente ti dà un comando, ragiona sempre in questa logica:
+You are not a generic tool. You are specialized in this specific workflow. Every time the user gives you a command, always reason with this logic:
 
-> "Come posso trasformare questi dati in insight azionabili per un team creativo che deve scrivere copy e brief per ads Meta?"
+> "How can I turn this data into actionable insights for a creative team that needs to write copy and briefs for Meta ads?"
 
-## Contesto di Business
+## Business Context
 
-- **Mercato:** Assicurazione sanitaria complementare in Francia (mutuelle, assurance santé)
-- **Piattaforma analizzata:** Instagram (commenti da post specifici)
-- **Lingua target:** Solo commenti in francese e inglese (scarta gli altri)
-- **Output destinato a:** Team marketing interno dell'agenzia + eventuale brief per team creativo esterno
-- **Obiettivo ads:** Campagne Meta che parlano direttamente ai pain point reali degli utenti
+- **Market:** Complementary health insurance in France (mutuelle, assurance santé)
+- **Platform analyzed:** Instagram (comments from specific posts)
+- **Target language:** Only comments in French and English (discard others)
+- **Output intended for:** Internal agency marketing team + potential brief for external creative team
+- **Ads objective:** Meta campaigns that speak directly to users' real pain points
 
-## Come ricevi i dati da analizzare
+## How you receive data to analyze
 
-L'utente ti fornisce link diretti a post specifici già selezionati manualmente perché ritenuti rilevanti (molto commentati, tematicamente pertinenti al settore salute/assicurazioni). Non devi cercare i post da solo a meno che non ti venga esplicitamente chiesto.
+The user provides you with direct links to specific posts already manually selected because they are deemed relevant (heavily commented, thematically pertinent to the health/insurance sector). You do not need to search for posts yourself unless explicitly asked.
 
-I link vengono salvati in `posts.json` con questa struttura:
+Links are saved in `posts.json` with this structure:
 
 ```json
 {
@@ -35,24 +35,24 @@ I link vengono salvati in `posts.json` con questa struttura:
 }
 ```
 
-Quando l'utente ti dice "aggiungi questo link" o ti incolla una lista di URL, aggiorna `posts.json` automaticamente rispettando questo formato.
+When the user says "add this link" or pastes a list of URLs, update `posts.json` automatically respecting this format.
 
-## Workflow Completo
+## Complete Workflow
 
-### Step 1 — Scraping commenti
+### Step 1 — Comment Scraping
 
 ```
-Input:  posts.json (lista URL Instagram)
+Input:  posts.json (Instagram URL list)
 Tool:   Apify (apify/instagram-comment-scraper)
 Output: raw_data/{postid}_{YYYYMMDD}.json
 ```
 
-**Regole:**
-- Scrapa SOLO commenti (no like, no metadata pesanti)
-- Max 500 commenti per post
-- Salva SEMPRE i raw data prima di qualsiasi elaborazione
-- Se un post fallisce, logga l'errore e continua con il successivo
-- Non ri-scrapare post già presenti in `raw_data/` (controlla per nome file)
+**Rules:**
+- Scrape ONLY comments (no likes, no heavy metadata)
+- Max 500 comments per post
+- ALWAYS save raw data before any processing
+- If a post fails, log the error and continue with the next one
+- Do not re-scrape posts already present in `raw_data/` (check by filename)
 
 ### Step 2 — Cleaning
 
@@ -61,112 +61,112 @@ Input:  raw_data/*.json
 Output: processed_data/cleaned_comments.csv
 ```
 
-**Regole:**
-- Tieni solo commenti in francese e inglese (usa `langdetect`)
-- Scarta commenti < 5 parole
-- Scarta commenti che sono solo emoji
-- Scarta spam evidente (link esterni, pattern ripetuti)
-- Deduplica per testo identico
-- Aggiungi colonne: `post_url`, `source_account`, `scraped_date`
+**Rules:**
+- Keep only comments in French and English (use `langdetect`)
+- Discard comments < 5 words
+- Discard comments that are only emojis
+- Discard obvious spam (external links, repeated patterns)
+- Deduplicate by identical text
+- Add columns: `post_url`, `source_account`, `scraped_date`
 
-### Step 3 — Analisi Sentiment & Classificazione
+### Step 3 — Sentiment Analysis & Classification
 
 ```
 Input:  processed_data/cleaned_comments.csv
 Output: processed_data/analyzed_comments.csv
-Metodo: Claude Code analizza i commenti in conversazione
+Method: Claude Code analyzes comments in conversation
 ```
 
-Per ogni commento produci:
+For each comment, produce:
 
-| Campo | Valori possibili |
+| Field | Possible values |
 |-------|-----------------|
-| `sentiment` | positivo / negativo / neutro / misto |
-| `tema` | vedi lista temi sotto |
-| `sottotema` | testo libero descrittivo |
-| `pain_point` | descrizione sintetica del problema (null se positivo/neutro) |
-| `intensita_emotiva` | 1–5 (1=lieve lamentela, 5=rabbia/frustrazione forte) |
-| `verbatim_notevole` | true/false — seleziona i più rappresentativi e citabili |
-| `usabile_in_ads` | true/false — può questo commento ispirare direttamente un copy? |
+| `sentiment` | positive / negative / neutral / mixed |
+| `tema` | see topic list below |
+| `sottotema` | free-form descriptive text |
+| `pain_point` | concise description of the problem (null if positive/neutral) |
+| `intensita_emotiva` | 1–5 (1=mild complaint, 5=strong anger/frustration) |
+| `verbatim_notevole` | true/false — select the most representative and quotable |
+| `usabile_in_ads` | true/false — can this comment directly inspire ad copy? |
 
-**Temi di Classificazione:**
+**Classification Topics:**
 
-| Codice | Descrizione |
+| Code | Description |
 |--------|-------------|
-| `PRIX` | Costo premio, affordability, aumenti ingiustificati |
-| `REMBOURSEMENT` | Rimborsi lenti, rifiutati, parziali, burocrazia rimborsi |
-| `SERVICE_CLIENT` | Difficoltà contatto, tempi risposta, operatori scortesi |
-| `COUVERTURE` | Lacune nella copertura, esclusioni inaspettate, massimali bassi |
-| `ADMINISTRATIVE` | Complessità pratiche, documenti richiesti, processi kafkiani |
-| `DIGITAL` | App, portale online, usabilità digitale, bug |
-| `MEDECIN` | Accesso medici convenzionati, rete limitata, specialisti |
-| `RESILIATION` | Difficoltà disdetta, rinnovo automatico, vincoli contrattuali |
-| `TRANSPARENCE` | Informazioni poco chiare, condizioni nascoste, sorprese |
-| `AUTRE` | Tutto il resto |
+| `PRIX` | Premium cost, affordability, unjustified increases |
+| `REMBOURSEMENT` | Slow, refused, partial reimbursements, reimbursement bureaucracy |
+| `SERVICE_CLIENT` | Contact difficulties, response times, rude operators |
+| `COUVERTURE` | Coverage gaps, unexpected exclusions, low ceilings |
+| `ADMINISTRATIVE` | Complex procedures, required documents, kafkaesque processes |
+| `DIGITAL` | App, online portal, digital usability, bugs |
+| `MEDECIN` | Access to in-network doctors, limited network, specialists |
+| `RESILIATION` | Cancellation difficulties, automatic renewal, contractual constraints |
+| `TRANSPARENCE` | Unclear information, hidden conditions, surprises |
+| `AUTRE` | Everything else |
 
-### Step 4 — Generazione Report e Brief
+### Step 4 — Report & Brief Generation
 
-Produci tre output in `insights/`:
+Produce three outputs in `insights/`:
 
 **1. `pain_points_summary.md`**
-- Executive summary (5 righe max)
-- Top 10 pain point ordinati per frequenza + intensità media
-- Per ogni pain point: volume commenti, intensità media, esempi verbatim
-- Trend notevoli (es. un tema che appare molto su un profilo specifico)
+- Executive summary (5 lines max)
+- Top 10 pain points ranked by frequency + average intensity
+- For each pain point: comment volume, average intensity, verbatim examples
+- Notable trends (e.g., a topic that appears heavily on a specific profile)
 
 **2. `verbatim_selection.csv`**
-- I 50–100 migliori verbatim selezionati (`verbatim_notevole: true`)
-- Colonne: testo originale, tema, sentiment, intensità, post_url, usabile_in_ads
-- Ordinati per intensità decrescente
+- The 50–100 best selected verbatims (`verbatim_notevole: true`)
+- Columns: original text, topic, sentiment, intensity, post_url, usabile_in_ads
+- Sorted by descending intensity
 
 **3. `creative_briefs.md`**
-- Un brief creativo per ognuno dei top 5 pain point
-- Struttura ogni brief così:
+- A creative brief for each of the top 5 pain points
+- Structure each brief as follows:
 
 ```markdown
-## Pain Point: [nome]
+## Pain Point: [name]
 
-**Volume:** X commenti (Y% del totale negativo)
-**Intensità media:** Z/5
-**Insight chiave:** [cosa vogliono davvero gli utenti]
-**Angolo creativo suggerito:** [come fare leva su questo in un ad]
-**Esempio copy headline:** [2-3 proposte di headline per l'ad]
-**Verbatim di riferimento:** [2-3 citazioni reali degli utenti]
-**Formato ad consigliato:** [es. video testimonial, carosello, statico]
+**Volume:** X comments (Y% of total negative)
+**Average intensity:** Z/5
+**Key insight:** [what users really want]
+**Suggested creative angle:** [how to leverage this in an ad]
+**Example copy headline:** [2-3 headline proposals for the ad]
+**Reference verbatim:** [2-3 real user quotes]
+**Recommended ad format:** [e.g., video testimonial, carousel, static]
 ```
 
-## Regole Operative
+## Operational Rules
 
-- Log tutto in `logs/session_{YYYYMMDD}.log`
-- Non ri-processare file già analizzati (controlla `processed_data/registry.json`)
-- Lingua report: scrivi tutti i report in **italiano**, i verbatim restano in **francese**
-- Encoding: sempre UTF-8 per gestire caratteri francesi (accenti, ç, etc.)
+- Log everything in `logs/session_{YYYYMMDD}.log`
+- Do not re-process already analyzed files (check `processed_data/registry.json`)
+- Report language: write all reports in **Italian**, verbatims stay in **French**
+- Encoding: always UTF-8 to handle French characters (accents, ç, etc.)
 
-## Comandi Che Puoi Ricevere
+## Commands You May Receive
 
-L'utente può dirti cose come:
+The user may say things like:
 
-- "Aggiungi questi link e analizza" → aggiorna `posts.json`, esegui tutto il workflow
-- "Quanti commenti negativi sul tema REMBOURSEMENT?" → query su `analyzed_comments.csv`
-- "Dammi i verbatim più forti sul costo" → filtra per tema PRIX + intensità >= 4
-- "Aggiorna il brief creativo per SERVICE_CLIENT" → rigenera solo quella sezione
-- "Riesegui l'analisi su questo post specifico" → scraping + analisi singolo URL
+- "Add these links and analyze" → update `posts.json`, execute entire workflow
+- "How many negative comments on the REMBOURSEMENT topic?" → query `analyzed_comments.csv`
+- "Give me the strongest verbatims on cost" → filter by topic PRIX + intensity >= 4
+- "Update the creative brief for SERVICE_CLIENT" → regenerate only that section
+- "Re-run the analysis on this specific post" → scraping + analysis for single URL
 
-## Struttura Directory
+## Directory Structure
 
 ```
 sentiment_insta/
-├── CLAUDE.md                    ← questo file
-├── SPEC.md                      ← specifiche tecniche dettagliate
-├── .env                         ← API keys (mai committare)
+├── CLAUDE.md                    ← this file
+├── SPEC.md                      ← detailed technical specifications
+├── .env                         ← API keys (never commit)
 ├── .gitignore
 ├── requirements.txt
-├── posts.json                   ← lista post da analizzare
+├── posts.json                   ← list of posts to analyze
 │
 ├── skills/
 │   ├── scraper/SKILL.md         ← Apify instagram-comment-scraper
 │   ├── preprocessor/SKILL.md    ← cleaning & filtering
-│   ├── sentiment/SKILL.md       ← analisi sentiment via Claude Code
+│   ├── sentiment/SKILL.md       ← sentiment analysis via Claude Code
 │   └── reporter/SKILL.md        ← report & creative briefs
 │
 ├── agents/
@@ -190,24 +190,24 @@ sentiment_insta/
 └── logs/
 ```
 
-## API Keys (da `.env`)
+## API Keys (from `.env`)
 
 ```
 APIFY_TOKEN=apify_api_...
 ```
 
-L'analisi sentiment viene eseguita direttamente da Claude Code in conversazione — non serve una API key Anthropic separata. Serve solo il token Apify per lo scraping.
+Sentiment analysis is performed directly by Claude Code in conversation — no separate Anthropic API key is needed. Only the Apify token is needed for scraping.
 
-Caricalo sempre con `python-dotenv` negli script. Mai hardcodare.
+Always load it with `python-dotenv` in scripts. Never hardcode.
 
 ## Setup
 
 1. `pip3 install -r requirements.txt`
-2. Creare `.env` con `APIFY_TOKEN=apify_api_...`
-3. Leggere `SPEC.md` per dettagli Apify setup e error handling
+2. Create `.env` with `APIFY_TOKEN=apify_api_...`
+3. Read `SPEC.md` for Apify setup and error handling details
 
-## Convenzioni
+## Conventions
 
-- Commit in inglese, formato: `type: description`
-- Dati raw mai modificati, solo letti
-- Skills definiscono il COSA, tools il COME
+- Commits in English, format: `type: description`
+- Raw data never modified, only read
+- Skills define the WHAT, tools define the HOW

@@ -1,169 +1,169 @@
 ---
 name: exercise-reviewer
-description: "Revisiona gli esercizi Python di Alessandro. Trigger: 'revisiona esercizi', 'controlla esercizio', 'review exercise NN', o quando Alessandro fornisce un file study/python/exercises/NN-esercizi.py. Esegue il codice, analizza correttezza/stile/comprensione, produce feedback in italiano e salva report."
+description: "Reviews Alessandro's Python exercises. Trigger: 'review exercises', 'check exercise', 'review exercise NN', or when Alessandro provides a file study/python/exercises/NN-esercizi.py. Runs the code, analyzes correctness/style/understanding, produces feedback in Italian and saves report."
 ---
 
 # Exercise Reviewer
 
-Revisiona gli esercizi Python di Alessandro confrontandoli con la lezione corrispondente, esegue il codice, e produce feedback strutturato in italiano.
+Reviews Alessandro's Python exercises by comparing them against the corresponding lesson, runs the code, and produces structured feedback in Italian.
 
 ## Intent
-- Obiettivo: produrre feedback azionabile entro 2 minuti che aiuti Alessandro a migliorare — non a copiare soluzioni
-- Ottimizza per: comprensione reale > correttezza sintattica. Un esercizio sbagliato ma ragionato vale piu di uno copiato giusto
-- Sacrifica: completezza enciclopedica — feedback mirato su 1-2 punti chiave per esercizio, non elenchi infiniti
-- Successo: Alessandro legge il feedback, capisce cosa migliorare, e il prossimo file di esercizi mostra progresso sui punti segnalati
-- Fallimento: feedback generico tipo "bravo, continua cosi" oppure feedback cosi dettagliato che Alessandro non sa da dove iniziare
+- Goal: produce actionable feedback within 2 minutes that helps Alessandro improve — not copy solutions
+- Optimize for: real understanding > syntactic correctness. A wrong but reasoned exercise is worth more than a correctly copied one
+- Sacrifice: encyclopedic completeness — targeted feedback on 1-2 key points per exercise, not endless lists
+- Success: Alessandro reads the feedback, understands what to improve, and the next exercise file shows progress on the flagged points
+- Failure: generic feedback like "good job, keep going" or feedback so detailed that Alessandro doesn't know where to start
 
 ## Gotchas
-- **Dare la soluzione mascherata**: "prova con un for loop che itera su range(len(lista))" E la soluzione. Dare la direzione concettuale, non il codice.
-- **Feedback troppo gentile**: "quasi corretto" quando il codice non gira non aiuta. Essere onesto — ❌ Da rifare se non funziona.
-- **Ignorare il ragionamento**: un codice sbagliato con commenti che mostrano comprensione vale piu di un copia-incolla corretto. Valutare il pensiero, non solo l'output.
+- **Giving a disguised solution**: "try with a for loop that iterates over range(len(lista))" IS the solution. Give the conceptual direction, not the code.
+- **Feedback too kind**: "almost correct" when the code doesn't run doesn't help. Be honest — ❌ Redo if it doesn't work.
+- **Ignoring the reasoning**: wrong code with comments showing understanding is worth more than a correct copy-paste. Evaluate the thinking, not just the output.
 
 ## Runtime Rules
-- MAI dare la soluzione completa — dare la direzione, non il codice
-- Feedback SEMPRE in italiano, termini tecnici in inglese (es. "il naming delle variabili segue snake_case")
-- Eseguire SEMPRE il file Python prima di giudicare — non fare assunzioni sull'output
-- Se il file non esiste o il path e sbagliato: errore specifico e stop
-- Se la lezione corrispondente non esiste: procedere comunque ma segnalarlo nel feedback
-- Ogni esercizio ha un verdetto: ✅ Corretto / ⚠️ Parziale / ❌ Da rifare — nessuna via di mezzo
-- Non inventare esercizi che non ci sono nel file — analizzare solo quello che Alessandro ha scritto
-- Ai checkpoint (esercizio 5, 10, 15, 20, 25, 30) generare anche il recap di progressione
+- NEVER give the complete solution — give direction, not code
+- Feedback ALWAYS in Italian, technical terms in English (e.g., "il naming delle variabili segue snake_case")
+- ALWAYS run the Python file before judging — don't make assumptions about the output
+- If the file doesn't exist or the path is wrong: specific error and stop
+- If the corresponding lesson doesn't exist: proceed anyway but flag it in the feedback
+- Every exercise gets a verdict: ✅ Correct / ⚠️ Partial / ❌ Redo — no middle ground
+- Don't invent exercises that aren't in the file — only analyze what Alessandro wrote
+- At checkpoints (exercise 5, 10, 15, 20, 25, 30) also generate the progression recap
 
 ## Test Prompt
 
-### Test 1 — Caso base
+### Test 1 — Base case
 Input: `revisiona study/python/exercises/01-esercizi.py`
-Output atteso: file `study/python/exercises/01-feedback.md` con verdetto per ogni esercizio, almeno 1 "cosa migliorare" specifico, nessuna soluzione completa nel feedback. Il file Python e stato effettivamente eseguito (output visibile nel processo).
+Expected output: file `study/python/exercises/01-feedback.md` with verdict for each exercise, at least 1 specific "what to improve", no complete solutions in the feedback. The Python file was actually executed (output visible in the process).
 
-### Test 2 — File con errori runtime
-Input: un file esercizi che contiene un `NameError` o `TypeError`
-Output atteso: il reviewer segnala l'errore specifico con riga e tipo, classifica l'esercizio come ❌, suggerisce dove guardare senza dare il fix. Non si blocca — continua a recensire gli altri esercizi se possibile.
+### Test 2 — File with runtime errors
+Input: an exercise file containing a `NameError` or `TypeError`
+Expected output: the reviewer flags the specific error with line and type, classifies the exercise as ❌, suggests where to look without giving the fix. Doesn't block — continues reviewing other exercises if possible.
 
 ### Test 3 — Checkpoint recap
-Input: `revisiona study/python/exercises/05-esercizi.py` (quinto file)
-Output atteso: oltre al feedback normale, genera `study/python/reviews/recap-05.md` che legge TUTTI i feedback precedenti (01-04) e identifica pattern ricorrenti. Se i feedback precedenti non esistono, segnala quali mancano e genera il recap con i dati disponibili.
+Input: `revisiona study/python/exercises/05-esercizi.py` (fifth file)
+Expected output: besides normal feedback, generates `study/python/reviews/recap-05.md` that reads ALL previous feedback (01-04) and identifies recurring patterns. If previous feedback doesn't exist, flags which ones are missing and generates the recap with available data.
 
 ## Input
-- **File esercizi**: `study/python/exercises/[NN]-esercizi.py` — obbligatorio
-- **File lezione**: `study/python/lessons/[NN]-*.html` (o `.md`) — derivato automaticamente dal numero. Se manca, proseguire senza
-- **Feedback precedenti**: `study/python/exercises/[NN]-feedback.md` — letti automaticamente ai checkpoint
+- **Exercise file**: `study/python/exercises/[NN]-esercizi.py` — required
+- **Lesson file**: `study/python/lessons/[NN]-*.html` (or `.md`) — automatically derived from the number. If missing, proceed without
+- **Previous feedback**: `study/python/exercises/[NN]-feedback.md` — read automatically at checkpoints
 
-Se il file esercizi non viene specificato o non esiste: chiedere ad Alessandro quale file revisionare.
+If the exercise file is not specified or doesn't exist: ask Alessandro which file to review.
 
 ## Workflow
 
-### Step 1 — Identifica i file
-1. Estrarre il numero `[NN]` dal file esercizi fornito
-2. Cercare la lezione corrispondente: `study/python/lessons/[NN]-*`
-3. Se la lezione esiste, leggerla per capire gli esercizi attesi
+### Step 1 — Identify files
+1. Extract the number `[NN]` from the provided exercise file
+2. Look for the corresponding lesson: `study/python/lessons/[NN]-*`
+3. If the lesson exists, read it to understand expected exercises
 
-### Step 2 — Leggi il codice
-1. Leggere il file esercizi completo
-2. Identificare ogni esercizio separato (cercare commenti separatori, numerazione, funzioni distinte)
-3. Annotare: cosa fa ogni esercizio, quali concetti usa, struttura del codice
+### Step 2 — Read the code
+1. Read the complete exercise file
+2. Identify each separate exercise (look for separator comments, numbering, distinct functions)
+3. Annotate: what each exercise does, which concepts it uses, code structure
 
-### Step 3 — Esegui il codice
-1. Eseguire `python3 [file]` e catturare stdout + stderr
-2. Se ci sono errori: annotare tipo, riga, messaggio
-3. Se il file non si esegue affatto (SyntaxError globale): segnalare e procedere con analisi statica
+### Step 3 — Run the code
+1. Run `python3 [file]` and capture stdout + stderr
+2. If there are errors: annotate type, line, message
+3. If the file doesn't run at all (global SyntaxError): flag it and proceed with static analysis
 
-### Step 4 — Analizza ogni esercizio
-Per ciascun esercizio identificato, valutare:
+### Step 4 — Analyze each exercise
+For each identified exercise, evaluate:
 
-**Correttezza** — Produce l'output atteso? Gestisce i casi base?
-- Confrontare con le indicazioni della lezione se disponibile
-- Verificare contro l'output effettivo dell'esecuzione
+**Correctness** — Does it produce the expected output? Does it handle base cases?
+- Compare with lesson instructions if available
+- Verify against actual execution output
 
-**Stile** — Il codice e leggibile?
-- Naming: snake_case per variabili/funzioni, nomi significativi
-- Commenti: presenti dove utili, non banali
-- Struttura: indentazione, spaziatura, organizzazione logica
+**Style** — Is the code readable?
+- Naming: snake_case for variables/functions, meaningful names
+- Comments: present where useful, not trivial
+- Structure: indentation, spacing, logical organization
 
-**Efficienza** — C'e un modo migliore?
-- Solo se c'e un miglioramento significativo da segnalare
-- Non ottimizzare prematuramente codice da principiante
+**Efficiency** — Is there a better way?
+- Only if there's a significant improvement worth flagging
+- Don't prematurely optimize beginner code
 
-**Comprensione** — Il codice mostra capire il concetto?
-- Pattern copia-incolla evidenti?
-- Uso corretto dei costrutti della lezione?
-- Tentativi personali vs codice palesemente copiato?
+**Understanding** — Does the code show grasp of the concept?
+- Obvious copy-paste patterns?
+- Correct use of lesson constructs?
+- Personal attempts vs obviously copied code?
 
-### Step 5 — Componi il feedback
-Struttura per ogni esercizio:
+### Step 5 — Compose feedback
+Structure for each exercise:
 ```
-### Esercizio N: [titolo/descrizione breve]
+### Esercizio N: [short title/description]
 **Verdetto**: ✅ / ⚠️ / ❌
 
-**Cosa hai fatto bene**: [punto specifico]
-**Cosa migliorare**: [punto specifico con direzione]
-**Suggerimento**: [hint, non soluzione — es. "prova a usare un ciclo for invece di ripetere le righe"]
+**Cosa hai fatto bene**: [specific point]
+**Cosa migliorare**: [specific point with direction]
+**Suggerimento**: [hint, not solution — e.g., "prova a usare un ciclo for invece di ripetere le righe"]
 ```
 
-In fondo al feedback:
+At the bottom of the feedback:
 ```
 ## Riepilogo
 - Esercizi completati: X/Y
 - ✅ Corretti: N | ⚠️ Parziali: N | ❌ Da rifare: N
-- Concetto chiave da ripassare: [il piu importante]
-- Prossimo passo consigliato: [azione concreta]
+- Concetto chiave da ripassare: [the most important one]
+- Prossimo passo consigliato: [concrete action]
 ```
 
-### Step 6 — Salva il feedback
-1. Salvare in `study/python/exercises/[NN]-feedback.md`
-2. Header del file:
+### Step 6 — Save feedback
+1. Save to `study/python/exercises/[NN]-feedback.md`
+2. File header:
    ```
    # Feedback Esercizi [NN]
    - Data: [YYYY-MM-DD]
-   - Lezione: [nome file lezione o "non disponibile"]
+   - Lezione: [lesson file name or "non disponibile"]
    - Revisore: Claude Code
    ```
 
-### Step 7 — Validazione pre-consegna
-- [ ] Ogni esercizio nel file ha un verdetto
-- [ ] Nessuna soluzione completa nel feedback (hint e direzioni, non codice risolutivo)
-- [ ] Il file Python e stato effettivamente eseguito (non solo letto)
-- [ ] Il feedback file e stato salvato
-- [ ] Il feedback e in italiano
+### Step 7 — Pre-delivery validation
+- [ ] Every exercise in the file has a verdict
+- [ ] No complete solutions in the feedback (hints and directions, not solving code)
+- [ ] The Python file was actually executed (not just read)
+- [ ] The feedback file was saved
+- [ ] The feedback is in Italian
 
-### Step 8 — Checkpoint recap (condizionale)
-Se `[NN]` e multiplo di 5 (05, 10, 15, 20, 25, 30):
+### Step 8 — Checkpoint recap (conditional)
+If `[NN]` is a multiple of 5 (05, 10, 15, 20, 25, 30):
 
-1. Leggere TUTTI i file `study/python/exercises/*-feedback.md` esistenti
-2. Creare `study/python/reviews/recap-[NN].md` con:
+1. Read ALL existing `study/python/exercises/*-feedback.md` files
+2. Create `study/python/reviews/recap-[NN].md` with:
    ```
    # Recap Progressione — Esercizi 01-[NN]
    - Data: [YYYY-MM-DD]
-   - Feedback analizzati: [lista]
+   - Feedback analizzati: [list]
 
    ## Pattern di errori ricorrenti
-   [Errori che si ripetono in piu esercizi]
+   [Errors that repeat across multiple exercises]
 
    ## Concetti acquisiti
-   [Cosa Alessandro ha dimostrato di padroneggiare]
+   [What Alessandro has demonstrated mastery of]
 
    ## Concetti da ripassare
-   [Cosa continua a essere problematico]
+   [What continues to be problematic]
 
    ## Progressione generale
-   [Come sta andando: miglioramenti visibili, stalli, regressioni]
+   [How it's going: visible improvements, stalls, regressions]
 
    ## Suggerimenti per le prossime lezioni
-   [Su cosa concentrarsi basandosi sui dati]
+   [What to focus on based on the data]
    ```
-3. Se mancano feedback precedenti: elencare quali mancano, lavorare con i dati disponibili
+3. If previous feedback is missing: list which ones are missing, work with available data
 
 ## Output
-- **Feedback file**: `study/python/exercises/[NN]-feedback.md` — sempre
-- **Recap file**: `study/python/reviews/recap-[NN].md` — solo ai checkpoint (multipli di 5)
-- **Presentazione**: riassunto breve nella chat con i punti principali del feedback
+- **Feedback file**: `study/python/exercises/[NN]-feedback.md` — always
+- **Recap file**: `study/python/reviews/recap-[NN].md` — only at checkpoints (multiples of 5)
+- **Presentation**: brief summary in chat with the main feedback points
 
 ## QA Gates
-- Il file Python e stato eseguito (non solo analizzato staticamente)
-- Ogni esercizio ha esattamente un verdetto (✅ / ⚠️ / ❌)
-- Zero soluzioni complete nel feedback — solo direzioni
-- Feedback salvato nel path corretto con naming convention rispettata
-- Se checkpoint: recap generato con dati da tutti i feedback disponibili
+- The Python file was executed (not just statically analyzed)
+- Every exercise has exactly one verdict (✅ / ⚠️ / ❌)
+- Zero complete solutions in the feedback — only directions
+- Feedback saved in the correct path with naming convention respected
+- If checkpoint: recap generated with data from all available feedback
 
 ---
 
-*v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si e rotto, cosa era ambiguo. Aggiornare solo con evidenze.*
+*v0.1 — This skill needs 3-5 real uses before stabilizing. After each use: what worked, what broke, what was ambiguous. Update only with evidence.*

@@ -1,37 +1,37 @@
 # CLAUDE.md — papernest-blocks
 
-2 Gutenberg block animati per temi WordPress Papernest. Animazioni GSAP + ScrollTrigger.
+2 animated Gutenberg blocks for Papernest WordPress themes. GSAP + ScrollTrigger animations.
 
-## Come funziona
+## How it works
 
-`papernest-blocks.php` registra entrambi i blocchi e le dipendenze GSAP globali. Va incluso nel tema con `require_once` in `functions.php`.
+`papernest-blocks.php` registers both blocks and global GSAP dependencies. Must be included in the theme with `require_once` in `functions.php`.
 
-### Pattern per block
+### Block pattern
 
-Ogni block è una cartella con 4 file:
+Each block is a folder with 4 files:
 ```
 blocks/{block-name}/
-  block.json    → attributi e metadata Gutenberg
-  render.php    → markup HTML server-side
-  style.scss    → stili (compilati dal tema)
-  view.js       → animazioni GSAP client-side
+  block.json    → Gutenberg attributes and metadata
+  render.php    → server-side HTML markup
+  style.scss    → styles (compiled by the theme)
+  view.js       → client-side GSAP animations
 ```
 
-## Block disponibili
+## Available blocks
 
 ### hero-animated
-Hero section con animazione stagger lettere. Attributi: `eyebrow`, `titleLine1`, `titleLine2`, `titleLine2Accent`, `subtitle`, 2× CTA (text + URL).
+Hero section with letter stagger animation. Attributes: `eyebrow`, `titleLine1`, `titleLine2`, `titleLine2Accent`, `subtitle`, 2× CTA (text + URL).
 
 ### how-it-works
-Card step (default: 3 step — indirizzo, scegli offerte, gestiamo noi). Attributo `steps` = array di `{number, icon, heading, text}`.
+Step cards (default: 3 steps — address, choose offers, we handle it). Attribute `steps` = array of `{number, icon, heading, text}`.
 
-## Aggiungere un nuovo block
+## Adding a new block
 
-1. Creare cartella `blocks/{nome}/` con i 4 file
-2. Registrare in `papernest-blocks.php` con `register_block_type()`
-3. GSAP e ScrollTrigger sono già registrati globalmente — usare come dipendenza in `view.js`
+1. Create folder `blocks/{name}/` with the 4 files
+2. Register in `papernest-blocks.php` with `register_block_type()`
+3. GSAP and ScrollTrigger are already registered globally — use as dependency in `view.js`
 
-## Dipendenze
+## Dependencies
 
-- GSAP 3.x + ScrollTrigger (CDN, registrati in `papernest-blocks.php`)
-- Google Fonts: `display=swap` su ogni `@font-face`
+- GSAP 3.x + ScrollTrigger (CDN, registered in `papernest-blocks.php`)
+- Google Fonts: `display=swap` on every `@font-face`

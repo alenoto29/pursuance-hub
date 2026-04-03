@@ -1,25 +1,25 @@
 # CLAUDE.md — outreach-engine
 
-Graph-based lead qualification per outreach. Costruisce knowledge graph topic → publisher → giornalista dal DB italiano.
+Graph-based lead qualification for outreach. Builds a knowledge graph topic → publisher → journalist from the Italian DB.
 
-## Stato
+## Status
 
-Parzialmente scaffolded. Parti funzionanti:
-- `scripts/build_topic_graph.py` — costruisce `data/topic_graph.json` da CSV giornalisti IT
-- `outreach_roadmap_generator.py` — genera Excel roadmap progetto (openpyxl)
-- `outreach_roadmap_2026-03-30.xlsx` — roadmap generata
+Partially scaffolded. Working parts:
+- `scripts/build_topic_graph.py` — builds `data/topic_graph.json` from Italian journalists CSV
+- `outreach_roadmap_generator.py` — generates project roadmap Excel (openpyxl)
+- `outreach_roadmap_2026-03-30.xlsx` — generated roadmap
 
-Parti scaffoldate (vuote): `data/decision_trees/`, `data/message_templates/`, `references/`
+Scaffolded parts (empty): `data/decision_trees/`, `data/message_templates/`, `references/`
 
 ## Knowledge graph
 
-`data/topic_graph.json` (415 KB, 17K righe):
-- 279 giornalisti, 94 publisher, 31 topic
-- **Nodi**: topic, publisher, lead (giornalista)
-- **Relazioni**: `covers_topic` (lead→topic), `works_at` (lead→publisher), `published_at` (publisher→topic), `correlated` (topic↔topic co-occorrenza)
+`data/topic_graph.json` (415 KB, 17K lines):
+- 279 journalists, 94 publishers, 31 topics
+- **Nodes**: topic, publisher, lead (journalist)
+- **Relationships**: `covers_topic` (lead→topic), `works_at` (lead→publisher), `published_at` (publisher→topic), `correlated` (topic↔topic co-occurrence)
 
-**Input sorgente**: `work/outreach-publishers/input/DB Journalists - IT General DB.csv`
+**Source input**: `work/outreach-publishers/input/DB Journalists - IT General DB.csv`
 
 ## Scope
 
-Questo progetto NON genera articoli. Scope: articolo/report esiste → routing verso giornalisti giusti → messaggio personalizzato. La generazione articoli è in `work/off-page/`.
+This project does NOT generate articles. Scope: article/report exists → routing to the right journalists → personalized message. Article generation is in `work/off-page/`.
