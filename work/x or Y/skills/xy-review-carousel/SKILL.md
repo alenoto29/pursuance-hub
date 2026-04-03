@@ -1,47 +1,47 @@
 # XY Review Carousel
 
-Genera il TESTO completo per le pagine X-or-Y di Papernest con carousel recensioni reali, pronto per copia-incolla nel campo TESTO di WordPress. Lo script `generate_full_testo.py` processa tutti gli 8 RTF in un colpo.
+Generates the complete TESTO for X-or-Y Papernest pages with real review carousels, ready for copy-paste into the WordPress TESTO field. The `generate_full_testo.py` script processes all 8 RTFs in one go.
 
 ## Intent
 
-- **Obiettivo**: generare TESTO completo per ogni pagina X-or-Y — contenuto originale + H3 SEO-ottimizzato + carousel recensioni reali con frecce laterali, branding social, "Leggi tutto" e "Scopri di piu"
-- **Ottimizza per**: automazione totale (1 script → 8 file pronti per WP) > personalizzazione manuale
-- **Sacrifica**: varieta' visiva — tutte le 8 pagine usano lo stesso template carousel
-- **Successo**: Alessandro copia ogni file nel campo TESTO di WP, le frecce funzionano, recensioni reali con link verificabili
-- **Fallimento**: JS si rompe su WP, link non funzionano, layout rotto su mobile, vecchio CSS residuo
+- **Goal**: generate complete TESTO for each X-or-Y page — original content + SEO-optimized H3 + real review carousel with side arrows, social branding, "Read more" and "Learn more"
+- **Optimize for**: full automation (1 script → 8 WP-ready files) > manual customization
+- **Sacrifice**: visual variety — all 8 pages use the same carousel template
+- **Success**: Alessandro copies each file into the WP TESTO field, arrows work, real reviews with verifiable links
+- **Failure**: JS breaks on WP, links don't work, layout broken on mobile, old residual CSS
 
 ## Gotchas
 
-1. **RTF encoding**: `textutil -convert txt` perde formattazione ma preserva il testo. Accenti nei commenti vanno escapati in HTML entities.
-2. **WP autoparagraph**: tutto wrappato in `<div>`, mai `<button>` orfani.
-3. **I placeholder `$IT_*$` nel TESTO**: lo script li preserva intatti — NON toccarli.
-4. **`<details>` su Safari/iOS**: funziona nativamente. Il CSS non usa `overflow: hidden` sul track.
-5. **Enel compare in 6 pagine**: stesse 4 recensioni riusate per coerenza cross-pagina.
-6. **Vecchio CSS residuo**: lo script rimuove `.ppn-reviews-grid`, `.ppn-review-item`, `.ppn-stars`, `.ppn-meta` dal `<style>` originale.
-7. **Deal links**: ogni `ppn-deal` ha un unico CTA "Scopri l'offerta" che linka a `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`. Il secondo CTA e' stato rimosso.
-8. **Fonti**: solo YouTube, Reddit, Facebook, X — no Trustpilot/Google. I commenti vengono da `data/reviews.json`.
+1. **RTF encoding**: `textutil -convert txt` loses formatting but preserves text. Accents in comments must be escaped as HTML entities.
+2. **WP autoparagraph**: everything wrapped in `<div>`, never orphan `<button>` elements.
+3. **`$IT_*$` placeholders in TESTO**: the script preserves them intact — DO NOT touch them.
+4. **`<details>` on Safari/iOS**: works natively. The CSS does not use `overflow: hidden` on the track.
+5. **Enel appears in 6 pages**: same 4 reviews reused for cross-page consistency.
+6. **Old residual CSS**: the script removes `.ppn-reviews-grid`, `.ppn-review-item`, `.ppn-stars`, `.ppn-meta` from the original `<style>`.
+7. **Deal links**: each `ppn-deal` has a single CTA "Scopri l'offerta" linking to `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`. The second CTA has been removed.
+8. **Sources**: only YouTube, Reddit, Facebook, X — no Trustpilot/Google. Comments come from `data/reviews.json`.
 
 ## Runtime Rules
 
-1. Leggere `data/reviews.json` PRIMA di generare — MAI inventare recensioni
-2. Il `<script>` DEVE essere wrappato in `setTimeout(fn, 300)` + `try/catch`
-3. Nessun `onclick`, `onchange` o handler inline — solo `addEventListener`
-4. La prima slide ha classe `ppn-review-slide--active` nel markup (graceful degradation senza JS)
-5. Ogni pagina ha un H3 SEO-ottimizzato unico (nomi fornitori + "opinioni"/"recensioni"/"esperienze clienti")
-6. Deal links: unico CTA → `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
-7. La tabella pro/contro servizio clienti e' stata RIMOSSA — resta solo l'H3 + carousel
-8. Expert card e CTA block restano invariati alla fine del TESTO
+1. Read `data/reviews.json` BEFORE generating — NEVER invent reviews
+2. The `<script>` MUST be wrapped in `setTimeout(fn, 300)` + `try/catch`
+3. No `onclick`, `onchange` or inline handlers — only `addEventListener`
+4. The first slide has the `ppn-review-slide--active` class in markup (graceful degradation without JS)
+5. Each page has a unique SEO-optimized H3 (supplier names + "opinioni"/"recensioni"/"esperienze clienti")
+6. Deal links: single CTA → `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
+7. The customer service pros/cons table has been REMOVED — only the H3 + carousel remains
+8. Expert card and CTA block remain unchanged at the end of TESTO
 
 ## Input
 
-- **RTF files**: 8 file `.rtf` in `work/x or Y/` con il codice INTRO + TESTO originale
-- **reviews.json**: `data/reviews.json` — recensioni reali per tutti i 10 fornitori
-- **Script**: `scripts/generate_full_testo.py` — genera tutti i TESTO in un colpo
+- **RTF files**: 8 `.rtf` files in `work/x or Y/` with the original INTRO + TESTO code
+- **reviews.json**: `data/reviews.json` — real reviews for all 10 suppliers
+- **Script**: `scripts/generate_full_testo.py` — generates all TESTO files in one go
 
-### Le 8 pagine
+### The 8 pages
 
-| Pagina | Fornitore A | Fornitore B | Slug A | Slug B |
-|--------|------------|------------|--------|--------|
+| Page | Supplier A | Supplier B | Slug A | Slug B |
+|------|-----------|-----------|--------|--------|
 | Enel o Edison | enel | edison | enel | edison |
 | Enel o Hera | enel | hera | enel | hera |
 | Enel o Estra | enel | estra | enel | estra |
@@ -51,10 +51,10 @@ Genera il TESTO completo per le pagine X-or-Y di Papernest con carousel recensio
 | A2A o Hera | a2a | hera | a2a | hera |
 | Eni o Sorgenia | eni | sorgenia | eni | sorgenia |
 
-### H3 per pagina (SEO-ottimizzati)
+### H3 per page (SEO-optimized)
 
-| Pagina | H3 |
-|--------|-----|
+| Page | H3 |
+|------|-----|
 | Enel o Edison | Opinioni reali su Enel Energia e Edison Energia: cosa dicono i clienti |
 | Enel o Hera | Esperienze clienti Enel Energia e Hera Comm: opinioni dal web |
 | Enel o Estra | Enel Energia o Estra Energie: le opinioni di chi li ha provati |
@@ -66,41 +66,41 @@ Genera il TESTO completo per le pagine X-or-Y di Papernest con carousel recensio
 
 ## Workflow
 
-1. **Aggiornare** `data/reviews.json` se ci sono nuove recensioni
-2. **Eseguire** `python3 scripts/generate_full_testo.py` dalla cartella `work/x or Y/`
-3. **Output**: 8 file `*_TESTO.html` in `output/`
-4. **Per ogni pagina WP**: copiare il contenuto del file nel campo TESTO
-5. **INTRO**: resta invariato (non viene generato dallo script — usare l'RTF originale)
+1. **Update** `data/reviews.json` if there are new reviews
+2. **Run** `python3 scripts/generate_full_testo.py` from the `work/x or Y/` folder
+3. **Output**: 8 `*_TESTO.html` files in `output/`
+4. **For each WP page**: copy the file content into the TESTO field
+5. **INTRO**: remains unchanged (not generated by the script — use the original RTF)
 
-### Cosa fa lo script
+### What the script does
 
-Per ogni RTF:
-1. Converte RTF → testo con `textutil`
-2. Estrae la porzione TESTO
-3. Rimuove vecchio CSS (`.ppn-reviews-grid`, `.ppn-stars`, `.ppn-meta`, etc.)
-4. Aggiunge CSS carousel + info-hover
-5. Taglia all'H2 "Servizio clienti" — rimuove tabella pro/contro + vecchie reviews statiche
-6. Inserisce H3 SEO + carousel con recensioni reali da `reviews.json`
-7. Preserva expert card + CTA block invariati
-8. Fixa deal links → unico CTA con href a `/fornitori-energia-elettrica/{slug}/offerte/`
+For each RTF:
+1. Converts RTF → text with `textutil`
+2. Extracts the TESTO portion
+3. Removes old CSS (`.ppn-reviews-grid`, `.ppn-stars`, `.ppn-meta`, etc.)
+4. Adds carousel CSS + info-hover
+5. Cuts at the "Servizio clienti" H2 — removes pros/cons table + old static reviews
+6. Inserts SEO H3 + carousel with real reviews from `reviews.json`
+7. Preserves expert card + CTA block unchanged
+8. Fixes deal links → single CTA with href to `/fornitori-energia-elettrica/{slug}/offerte/`
 
 ## Output
 
-- **Formato**: 8 file HTML in `output/`, uno per pagina
+- **Format**: 8 HTML files in `output/`, one per page
 - **Naming**: `{SUPPLIER_A}-O-{SUPPLIER_B}_TESTO.html`
-- **Destinazione**: campo TESTO di WordPress
+- **Destination**: WordPress TESTO field
 
 ## QA Gates
 
-- [ ] JS wrappato in `setTimeout` + `try/catch`
-- [ ] Nessun handler inline (`onclick`, `onchange`)
-- [ ] Tutte le recensioni provengono da `reviews.json` (nessuna inventata)
-- [ ] "Leggi tutto" usa `<details>` nativo (zero JS)
-- [ ] Link "Scopri di piu" punta a URL reale della piattaforma social
-- [ ] Responsive: 2 colonne desktop, 1 colonna mobile @768px
-- [ ] Prima slide ha classe `--active` nel markup
-- [ ] Counter "1 / N" corretto
-- [ ] Tutti i `$IT_*$` placeholder preservati
-- [ ] Deal links puntano a `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
-- [ ] Vecchio CSS `.ppn-reviews-grid` rimosso
-- [ ] H3 unico e SEO-ottimizzato per ogni pagina
+- [ ] JS wrapped in `setTimeout` + `try/catch`
+- [ ] No inline handlers (`onclick`, `onchange`)
+- [ ] All reviews come from `reviews.json` (none invented)
+- [ ] "Read more" uses native `<details>` (zero JS)
+- [ ] "Learn more" link points to real social platform URL
+- [ ] Responsive: 2 columns desktop, 1 column mobile @768px
+- [ ] First slide has `--active` class in markup
+- [ ] Counter "1 / N" correct
+- [ ] All `$IT_*$` placeholders preserved
+- [ ] Deal links point to `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
+- [ ] Old CSS `.ppn-reviews-grid` removed
+- [ ] Unique SEO-optimized H3 for each page

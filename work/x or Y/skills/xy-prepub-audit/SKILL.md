@@ -1,191 +1,191 @@
 # XY Pre-Publication Audit
 
-Audit SEO pre-pubblicazione per pagine X-or-Y, calibrato sul Google Core Update di marzo 2026. Analizza keyword, qualita' contenuto, Information Gain, E-E-A-T, humanization e produce un verdetto publish-ready con fix actionable.
+Pre-publication SEO audit for X-or-Y pages, calibrated on the March 2026 Google Core Update. Analyzes keywords, content quality, Information Gain, E-E-A-T, humanization and produces a publish-ready verdict with actionable fixes.
 
 ## Intent
 
-- **Obiettivo**: validare che una pagina X-or-Y (INTRO + TESTO) sia pronta per la pubblicazione su papernest.it, ottimizzata per il core update marzo 2026
-- **Ottimizza per**: ranking post-core-update (Information Gain + E-E-A-T + human voice) > velocita' di esecuzione
-- **Sacrifica**: perfezione accademica — il goal e' una pagina che rankhi, non un paper
-- **Successo**: pagina pubblicata che entra in top 10 entro 30 giorni, nessun segnale di contenuto AI-filtrato
-- **Fallimento**: pagina ignorata da Google, filtrata come AI-content, o penalizzata per thin content / template pattern
+- **Goal**: validate that an X-or-Y page (INTRO + TESTO) is ready for publication on papernest.it, optimized for the March 2026 core update
+- **Optimize for**: post-core-update ranking (Information Gain + E-E-A-T + human voice) > execution speed
+- **Sacrifice**: academic perfection — the goal is a page that ranks, not a paper
+- **Success**: published page entering top 10 within 30 days, no AI-filtered content signal
+- **Failure**: page ignored by Google, filtered as AI-content, or penalized for thin content / template pattern
 
 ## Gotchas
 
-1. **Template trap**: le 8 pagine X-or-Y condividono la stessa struttura. Google filtra contenuto con pattern ripetitivi e nomi swappati. Ogni pagina DEVE avere almeno 3 elementi unici non derivabili dalle altre (dati specifici, angolo editoriale, insight differenziante).
-2. **Pro/contro generici**: frasi come "buon equilibrio prezzo/praticita'" senza numeri o fonti = zero Information Gain. Ogni bullet pro/contro deve avere un fatto verificabile o un dato specifico.
-3. **Prezzi stima**: le card offerta mostrano "Stima mensile editoriale". Se i prezzi non sono aggiornati al mese corrente o non hanno fonte (ARERA, sito fornitore), penalizzazione E-E-A-T.
-4. **Recensioni dal nulla**: il carousel usa recensioni da `reviews.json`. Se i link sono rotti o le recensioni sono troppo vecchie (>12 mesi), il segnale di freshness crolla.
-5. **Keyword stuffing involontario**: i bold nel testo (`<strong>`) possono creare over-optimization se la keyword target compare troppo spesso. Controllare keyword density < 2.5%.
-6. **INTRO sconnesso dal TESTO**: l'INTRO (radar chart + metodologia + CTA) e il TESTO (contenuto editoriale) sono due blocchi separati in WP. Il tono e le keyword devono essere coerenti tra i due.
-7. **Humanization di facciata**: aggiungere "secondo la nostra esperienza" senza dettagli = peggio di non metterlo. La humanization deve portare dati first-hand o osservazioni specifiche verificabili.
-8. **CTA compliance**: i placeholder `$IT_*$` NON vanno toccati. L'info-text del CTA deve dichiarare correttamente la non-partnership con i fornitori.
+1. **Template trap**: the 8 X-or-Y pages share the same structure. Google filters content with repetitive patterns and swapped names. Each page MUST have at least 3 unique elements not derivable from the others (specific data, editorial angle, differentiating insight).
+2. **Generic pros/cons**: phrases like "good balance of price/convenience" without numbers or sources = zero Information Gain. Each pro/con bullet must have a verifiable fact or specific data point.
+3. **Estimated prices**: the offer cards show "Editorial monthly estimate". If prices are not updated to the current month or lack a source (ARERA, supplier website), E-E-A-T penalization.
+4. **Reviews from nowhere**: the carousel uses reviews from `reviews.json`. If links are broken or reviews are too old (>12 months), the freshness signal drops.
+5. **Unintentional keyword stuffing**: bold text (`<strong>`) can create over-optimization if the target keyword appears too often. Check keyword density < 2.5%.
+6. **INTRO disconnected from TESTO**: the INTRO (radar chart + methodology + CTA) and TESTO (editorial content) are two separate blocks in WP. Tone and keywords must be consistent between the two.
+7. **Surface-level humanization**: adding "in our experience" without details = worse than not adding it. Humanization must bring first-hand data or specific verifiable observations.
+8. **CTA compliance**: the `$IT_*$` placeholders MUST NOT be touched. The CTA info-text must correctly declare the non-partnership with suppliers.
 
 ## Runtime Rules
 
-1. Leggere SEMPRE i file nella cartella della pagina (`exports/` per GSC/Ahrefs, HTML per INTRO e TESTO) PRIMA di qualsiasi analisi
-2. Ogni finding deve avere severity (`CRITICAL` / `WARNING` / `INFO`) + fix suggerito con testo concreto
-3. Lo score finale e' una media pesata: Keyword (20%) + Content Quality (25%) + Information Gain (25%) + E-E-A-T (15%) + Humanization (15%)
-4. Il verdetto e' binario: `READY` (score >= 80/100) o `NOT READY` (< 80) — con lista dei fix bloccanti
-5. I fix CRITICAL sono bloccanti: se ce n'e' anche solo 1, il verdetto e' `NOT READY` indipendentemente dallo score
-6. NON riscrivere il contenuto durante l'audit — l'audit produce solo il report. La riscrittura e' uno step separato
-7. Validare i link delle recensioni (non aprirli, ma controllare che gli URL siano ben formati e che la fonte corrisponda al badge)
-8. Se gli export GSC/Ahrefs non sono nella cartella `exports/`, chiedere ad Alessandro di caricarli e FERMARSI
+1. ALWAYS read the files in the page folder (`exports/` for GSC/Ahrefs, HTML for INTRO and TESTO) BEFORE any analysis
+2. Every finding must have severity (`CRITICAL` / `WARNING` / `INFO`) + suggested fix with concrete text
+3. The final score is a weighted average: Keyword (20%) + Content Quality (25%) + Information Gain (25%) + E-E-A-T (15%) + Humanization (15%)
+4. The verdict is binary: `READY` (score >= 80/100) or `NOT READY` (< 80) — with list of blocking fixes
+5. CRITICAL fixes are blocking: if there is even 1, the verdict is `NOT READY` regardless of the score
+6. DO NOT rewrite content during the audit — the audit produces only the report. Rewriting is a separate step
+7. Validate review links (don't open them, but check that URLs are well-formed and the source matches the badge)
+8. If GSC/Ahrefs exports are not in the `exports/` folder, ask Alessandro to upload them and STOP
 
-## Sub-skill disponibili
+## Available Sub-skills
 
-Questa skill puo' invocare:
-- **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — per validare HTML/CSS compliance con Design System CAT
-- **italian-proofreader** (`work/landing-risparmio/skills/italian-proofreader/`) — per quality check italiano (se esiste)
-- **seo-audit/page-analyzer** (`work/skills/seo-audit/page-analyzer/SKILL.md`) — per analisi tecnica on-page
+This skill can invoke:
+- **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — to validate HTML/CSS compliance with CAT Design System
+- **italian-proofreader** (`work/landing-risparmio/skills/italian-proofreader/`) — for Italian quality check (if it exists)
+- **seo-audit/page-analyzer** (`work/skills/seo-audit/page-analyzer/SKILL.md`) — for technical on-page analysis
 
 ## Input
 
-Per ogni pagina da auditare, nella cartella della pagina (es. `work/x or Y/enel-o-edison/`):
+For each page to audit, in the page folder (e.g., `work/x or Y/enel-o-edison/`):
 
-| File | Obbligatorio | Descrizione |
-|------|-------------|-------------|
-| `*_INTRO.html` o sezione INTRO nell'RTF | Si | Blocco INTRO con radar, metodologia, CTA |
-| `*_TESTO.html` | Si | Blocco TESTO con contenuto editoriale + carousel |
-| `exports/gsc_queries.csv` | Si | Export GSC: query, click, impressions, CTR, position |
-| `exports/ahrefs_keywords.csv` | Si | Export Ahrefs: keyword, volume, KD, CPC, SERP features |
-| `exports/ahrefs_organic.csv` | No | Traffico organico pagina (se gia' indicizzata) |
-| `exports/ahrefs_content_gap.csv` | No | Keyword dei competitor che la pagina non copre |
+| File | Required | Description |
+|------|----------|-------------|
+| `*_INTRO.html` or INTRO section in RTF | Yes | INTRO block with radar, methodology, CTA |
+| `*_TESTO.html` | Yes | TESTO block with editorial content + carousel |
+| `exports/gsc_queries.csv` | Yes | GSC export: query, click, impressions, CTR, position |
+| `exports/ahrefs_keywords.csv` | Yes | Ahrefs export: keyword, volume, KD, CPC, SERP features |
+| `exports/ahrefs_organic.csv` | No | Page organic traffic (if already indexed) |
+| `exports/ahrefs_content_gap.csv` | No | Competitor keywords the page doesn't cover |
 
-### Come esportare i dati
+### How to export data
 
 **GSC** (Google Search Console):
-1. Vai su Performance > Search Results
-2. Filtra per pagina: URL esatto della pagina X-or-Y
-3. Periodo: ultimi 3 mesi (o dalla creazione se piu' recente)
-4. Esporta come CSV → rinomina `gsc_queries.csv`
+1. Go to Performance > Search Results
+2. Filter by page: exact URL of the X-or-Y page
+3. Period: last 3 months (or since creation if more recent)
+4. Export as CSV → rename to `gsc_queries.csv`
 
 **Ahrefs**:
-1. Site Explorer > inserisci URL della pagina
-2. Organic Keywords > Export CSV → rinomina `ahrefs_keywords.csv`
-3. (Opzionale) Content Gap > inserisci 3-5 competitor URLs > Export → `ahrefs_content_gap.csv`
+1. Site Explorer > enter the page URL
+2. Organic Keywords > Export CSV → rename to `ahrefs_keywords.csv`
+3. (Optional) Content Gap > enter 3-5 competitor URLs > Export → `ahrefs_content_gap.csv`
 
 ## Workflow
 
 ### Step 1 — Keyword Mapping
 
-1. Leggere `exports/gsc_queries.csv` e `exports/ahrefs_keywords.csv`
-2. Identificare:
-   - **Primary keyword**: la query con piu' volume/impressions (es. "enel o edison")
-   - **Secondary keywords**: top 10 per volume (es. "enel o edison opinioni", "meglio enel o edison")
-   - **Long-tail opportunities**: keyword con impressions alte ma CTR < 3% (opportunita' di ottimizzazione title/snippet)
-   - **Content gap**: keyword dei competitor non coperte (se `ahrefs_content_gap.csv` disponibile)
-3. Mappare ogni keyword a una sezione specifica della pagina (H2/H3)
-4. Segnalare keyword importanti senza copertura nel contenuto attuale
+1. Read `exports/gsc_queries.csv` and `exports/ahrefs_keywords.csv`
+2. Identify:
+   - **Primary keyword**: the query with the most volume/impressions (e.g., "enel o edison")
+   - **Secondary keywords**: top 10 by volume (e.g., "enel o edison opinioni", "meglio enel o edison")
+   - **Long-tail opportunities**: keywords with high impressions but CTR < 3% (title/snippet optimization opportunity)
+   - **Content gap**: competitor keywords not covered (if `ahrefs_content_gap.csv` available)
+3. Map each keyword to a specific page section (H2/H3)
+4. Flag important keywords with no coverage in the current content
 
-**Output step**: tabella keyword → sezione → stato (coperta / parziale / mancante)
+**Step output**: keyword → section → status table (covered / partial / missing)
 
 ### Step 2 — Content Quality Audit
 
-Analizzare INTRO + TESTO contro questi criteri:
+Analyze INTRO + TESTO against these criteria:
 
-**Struttura**:
-- [ ] Gerarchia heading corretta (H2 > H3, no salti)
-- [ ] Ogni H2 ha contenuto sostanziale (non solo una tabella o un componente)
-- [ ] Table of Contents implicita: i titoli permettono di capire il contenuto senza leggere il body
+**Structure**:
+- [ ] Correct heading hierarchy (H2 > H3, no skips)
+- [ ] Every H2 has substantial content (not just a table or a component)
+- [ ] Implicit table of contents: titles allow understanding the content without reading the body
 
-**Specificita'**:
-- [ ] Prezzi offerte aggiornati (verificare data e fonte)
-- [ ] Pro/contro con fatti verificabili (non opinioni generiche)
-- [ ] Numeri concreti: €/kWh, €/Smc, costi fissi, durata contratto
-- [ ] Link interni pertinenti e funzionanti
+**Specificity**:
+- [ ] Offer prices updated (verify date and source)
+- [ ] Pros/cons with verifiable facts (not generic opinions)
+- [ ] Concrete numbers: €/kWh, €/Smc, fixed costs, contract duration
+- [ ] Relevant and working internal links
 
-**Completezza rispetto al search intent**:
-- [ ] La pagina risponde alla domanda principale ("meglio X o Y?") nei primi 200 parole
-- [ ] Copertura di tutti gli aspetti attesi: offerte, prezzi, servizio clienti, recensioni, come scegliere
-- [ ] Presenza di un "verdetto" o framework decisionale (non solo dati affiancati)
+**Completeness relative to search intent**:
+- [ ] The page answers the main question ("is X or Y better?") within the first 200 words
+- [ ] Coverage of all expected aspects: offers, prices, customer service, reviews, how to choose
+- [ ] Presence of a "verdict" or decision framework (not just data side by side)
 
 ### Step 3 — Information Gain Audit (Core Update 2026)
 
-Questo e' il check piu' importante post-core-update. Per ogni sezione principale:
+This is the most important post-core-update check. For each main section:
 
-1. **Cercare in SERP** (via web search) le top 3-5 pagine per la primary keyword
-2. **Identificare cosa offrono** i competitor per la stessa query
-3. **Valutare** cosa la nostra pagina aggiunge di unico:
-   - Dati proprietari (radar chart con scoring originale)? → OK
-   - Recensioni reali con link verificabili? → OK
-   - Framework decisionale specifico per scenario utente? → Verificare
-   - Dati ARERA/Portale Offerte originali? → Verificare
-   - Metriche specifiche non presenti altrove? → Verificare
-4. **Segnalare** sezioni a rischio zero-Information-Gain (contenuto che riscrive i competitor senza aggiungere nulla)
+1. **Search in SERP** (via web search) the top 3-5 pages for the primary keyword
+2. **Identify what competitors offer** for the same query
+3. **Evaluate** what our page adds that is unique:
+   - Proprietary data (radar chart with original scoring)? → OK
+   - Real reviews with verifiable links? → OK
+   - Decision framework specific to user scenario? → Verify
+   - Original ARERA/Portale Offerte data? → Verify
+   - Specific metrics not found elsewhere? → Verify
+4. **Flag** sections at risk of zero Information Gain (content that rewrites competitors without adding anything)
 
-**Criteri specifici per X-or-Y**:
-- Il radar chart e' Information Gain se il metodo di scoring e' documentato e non replicabile → CHECK metodologia accordion
-- Le recensioni sono Information Gain se curate da fonti diverse (YouTube, Reddit, Facebook) e non presenti su competitor → CHECK diversita' fonti
-- La expert card e' Information Gain se il nome dell'esperto e' reale e linkato a un profilo verificabile → CHECK author box
+**X-or-Y specific criteria**:
+- The radar chart is Information Gain if the scoring method is documented and not replicable → CHECK methodology accordion
+- Reviews are Information Gain if curated from diverse sources (YouTube, Reddit, Facebook) and not present on competitors → CHECK source diversity
+- The expert card is Information Gain if the expert's name is real and linked to a verifiable profile → CHECK author box
 
 ### Step 4 — E-E-A-T Audit
 
 **Experience**:
-- [ ] L'expert card ha nome reale, foto, titolo, link a pagina autore
-- [ ] Il link alla pagina autore (`/redazione/nome-cognome/`) funziona
-- [ ] C'e' almeno un'osservazione first-hand specifica (non "nella nostra esperienza" generico)
-- [ ] La metodologia e' documentata e trasparente (accordion aperto)
+- [ ] The expert card has a real name, photo, title, link to author page
+- [ ] The link to the author page (`/redazione/nome-cognome/`) works
+- [ ] There is at least one specific first-hand observation (not a generic "in our experience")
+- [ ] The methodology is documented and transparent (accordion open)
 
 **Expertise**:
-- [ ] L'autore ha credenziali pertinenti all'energia/finanza
-- [ ] I dati citati hanno fonti (ARERA, Altroconsumo, Trustpilot)
-- [ ] I disclaimer legali sono presenti e corretti
+- [ ] The author has credentials relevant to energy/finance
+- [ ] Cited data has sources (ARERA, Altroconsumo, Trustpilot)
+- [ ] Legal disclaimers are present and correct
 
 **Authority**:
-- [ ] Link interni verso guide di approfondimento papernest.it
-- [ ] Citazione di fonti istituzionali (Portale Offerte ARERA, AGCM)
-- [ ] Nessuna affermazione non supportata in area YMYL (prezzi, risparmio, convenienz)
+- [ ] Internal links to in-depth papernest.it guides
+- [ ] Citation of institutional sources (Portale Offerte ARERA, AGCM)
+- [ ] No unsupported claims in YMYL areas (prices, savings, value)
 
 **Trust**:
-- [ ] CTA compliance: dichiarazione non-partnership presente
-- [ ] Prezzi con nota "stima editoriale" (non presentati come ufficiali)
-- [ ] Data ultimo aggiornamento visibile (`$IT_today_date$` nel template)
-- [ ] Link alle fonti originali delle recensioni funzionanti
+- [ ] CTA compliance: non-partnership declaration present
+- [ ] Prices with "editorial estimate" note (not presented as official)
+- [ ] Last update date visible (`$IT_today_date$` in template)
+- [ ] Links to original review sources working
 
 ### Step 5 — Humanization Audit
 
-Verificare che il contenuto non presenti pattern tipici di AI-generated content:
+Verify that the content does not present typical AI-generated content patterns:
 
-**Red flags AI**:
-- [ ] Frasi troppo simmetriche tra i due fornitori (stessa struttura, parole diverse)
-- [ ] Hedging eccessivo ("potrebbe", "in genere", "tendenzialmente" ripetuti)
-- [ ] Transizioni generiche ("passiamo ora a", "vediamo quindi", "e' importante notare che")
-- [ ] Elenchi con bullet tutti della stessa lunghezza e struttura
-- [ ] Assenza di opinione editoriale (tutto neutro, mai una presa di posizione)
+**AI red flags**:
+- [ ] Overly symmetrical sentences between the two suppliers (same structure, different words)
+- [ ] Excessive hedging ("could", "generally", "tends to" repeated)
+- [ ] Generic transitions ("let's now move to", "let's therefore look at", "it's important to note that")
+- [ ] Lists with bullets all of the same length and structure
+- [ ] Absence of editorial opinion (everything neutral, never taking a stance)
 
-**Segnali human positivi** (da verificare che ci siano):
-- [ ] Almeno 1 frase con opinione editoriale chiara (es. "in questo caso Enel ha un vantaggio netto")
-- [ ] Variazione naturale nella lunghezza dei paragrafi
-- [ ] Riferimenti temporali specifici ("ad aprile 2026", "dopo l'ultimo aggiornamento ARERA")
-- [ ] Connettivi colloquiali italiani appropriati (non "inoltre" e "pertanto" ripetuti)
-- [ ] Almeno 1 dettaglio che solo chi ha esperienza nel settore conoscerebbe
+**Positive human signals** (verify they are present):
+- [ ] At least 1 sentence with a clear editorial opinion (e.g., "in this case Enel has a clear advantage")
+- [ ] Natural variation in paragraph length
+- [ ] Specific time references ("as of April 2026", "after the latest ARERA update")
+- [ ] Appropriate Italian colloquial connectives (not "furthermore" and "therefore" repeated)
+- [ ] At least 1 detail that only someone with industry experience would know
 
-**Se la humanization e' insufficiente** (score < 70 su questa dimensione):
-- Produrre una lista di interventi specifici con testo suggerito
-- Segnalare le frasi da riscrivere con il motivo
-- Suggerire punti dove inserire osservazioni editoriali first-hand
+**If humanization is insufficient** (score < 70 on this dimension):
+- Produce a list of specific interventions with suggested text
+- Flag sentences to rewrite with the reason
+- Suggest points where first-hand editorial observations should be inserted
 
 ### Step 6 — Technical Micro-Audit
 
-Controlli rapidi HTML (non un audit tecnico completo):
-- [ ] Heading hierarchy: un solo H2 principale, H3 per sottosezioni
-- [ ] Alt text su immagini/SVG (aria-label sui radar chart)
-- [ ] No CSS/JS inline che rompa su WP (verificare `setTimeout` wrap)
-- [ ] Placeholder `$IT_*$` tutti intatti
-- [ ] Responsive: media queries `@768px` presenti per tutti i componenti
-- [ ] Link `rel="noopener noreferrer"` su tutti i link esterni
+Quick HTML checks (not a full technical audit):
+- [ ] Heading hierarchy: one main H2, H3 for subsections
+- [ ] Alt text on images/SVG (aria-label on radar charts)
+- [ ] No inline CSS/JS that breaks on WP (verify `setTimeout` wrap)
+- [ ] All `$IT_*$` placeholders intact
+- [ ] Responsive: `@768px` media queries present for all components
+- [ ] `rel="noopener noreferrer"` on all external links
 
 ## Output
 
-### Report Audit (file markdown)
+### Audit Report (markdown file)
 
 ```
-# Pre-Publication Audit: [Nome Pagina]
-Data: YYYY-MM-DD
-URL target: papernest.it/luce-gas/compara/[slug]/
+# Pre-Publication Audit: [Page Name]
+Date: YYYY-MM-DD
+Target URL: papernest.it/luce-gas/compara/[slug]/
 
-## Verdetto: READY / NOT READY
+## Verdict: READY / NOT READY
 Score: XX/100
 - Keyword: XX/100
 - Content Quality: XX/100
@@ -193,36 +193,36 @@ Score: XX/100
 - E-E-A-T: XX/100
 - Humanization: XX/100
 
-## Fix bloccanti (CRITICAL)
-1. [Descrizione] → [Fix suggerito con testo concreto]
+## Blocking Fixes (CRITICAL)
+1. [Description] → [Suggested fix with concrete text]
 
-## Miglioramenti consigliati (WARNING)
-1. [Descrizione] → [Fix suggerito]
+## Recommended Improvements (WARNING)
+1. [Description] → [Suggested fix]
 
-## Note (INFO)
-1. [Osservazione]
+## Notes (INFO)
+1. [Observation]
 
 ## Keyword Coverage
-| Keyword | Volume | Sezione | Stato |
-|---------|--------|---------|-------|
+| Keyword | Volume | Section | Status |
+|---------|--------|---------|--------|
 | ... | ... | ... | ... |
 
 ## Information Gain Assessment
-[Cosa la pagina aggiunge vs competitor, cosa manca]
+[What the page adds vs competitors, what's missing]
 
 ## Humanization Interventions
-[Lista frasi da riscrivere con motivo e testo suggerito, se necessario]
+[List of sentences to rewrite with reason and suggested text, if needed]
 ```
 
-Salvare il report come `AUDIT_REPORT.md` nella cartella della pagina.
+Save the report as `AUDIT_REPORT.md` in the page folder.
 
 ## QA Gates
 
-- [ ] Export GSC e Ahrefs letti e analizzati (non saltati)
-- [ ] Ogni finding ha severity + fix concreto (non generico)
-- [ ] Information Gain valutato contro competitor reali (non ipotizzati)
-- [ ] Humanization check eseguito su INTRO e TESTO separatamente
-- [ ] Score calcolato con i pesi corretti (non a occhio)
-- [ ] Verdetto coerente: CRITICAL present → NOT READY, indipendentemente dallo score
-- [ ] Nessun placeholder `$IT_*$` modificato o rimosso
-- [ ] Report salvato come `AUDIT_REPORT.md` nella cartella pagina
+- [ ] GSC and Ahrefs exports read and analyzed (not skipped)
+- [ ] Every finding has severity + concrete fix (not generic)
+- [ ] Information Gain evaluated against real competitors (not hypothetical)
+- [ ] Humanization check performed on INTRO and TESTO separately
+- [ ] Score calculated with correct weights (not by eye)
+- [ ] Verdict consistent: CRITICAL present → NOT READY, regardless of score
+- [ ] No `$IT_*$` placeholder modified or removed
+- [ ] Report saved as `AUDIT_REPORT.md` in the page folder
