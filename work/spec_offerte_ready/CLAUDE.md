@@ -1,91 +1,91 @@
 # CLAUDE.md — spec_offerte_ready
 
-Pipeline production-ready per generare landing page schede offerta energia su papernest.it.
-Ogni pagina ha due file HTML output: `codice_intro.html` + `codice_testo.html`.
+Production-ready pipeline for generating energy offer landing pages on papernest.it.
+Each page outputs two HTML files: `codice_intro.html` + `codice_testo.html`.
 
-**Design System obbligatorio**: prima di generare HTML, leggere `personal/skills/ppn-design-system/SKILL.md` e consultare `work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md` per colori, font, spacing, componenti.
-
----
-
-## Pipeline obbligatoria (Pattern: Gate)
-
-```
-skill_pre_analisi.md → Differentiation Report → [approvazione umana] → skill_offerta.md → HTML
-```
-
-**Non saltare la pre-analisi.** Senza Differentiation Report, heading, FAQ e link interni convergono tra le pagine e si cannibalizzano.
-
-**Output Contract**: il Differentiation Report ha 9 sezioni obbligatorie (vedi `skill_pre_analisi.md § Output Contract`). `skill_offerta.md` le valida PRIMA di partire — se manca una sezione, STOP.
+**Design System mandatory**: before generating HTML, read `personal/skills/ppn-design-system/SKILL.md` and consult `work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md` for colors, fonts, spacing, components.
 
 ---
 
-## Le due skill
+## Mandatory pipeline (Pattern: Gate)
 
-### 1. `skill_pre_analisi.md` — Pre-analisi keyword + differenziazione
-- **Trigger**: nuova pagina offerta da generare
-- **Input dall'utente**: nome offerta + 5 keyword target con volume
-- **Output**: Differentiation Report (9 sezioni: cannibalizzazione, H2/H3/FAQ directives, link interni, content angle, competitor table, self-evaluation)
-- **Pipeline interna**: 5 fasi (keyword validation → GSC check → pattern extraction → SERP analysis → report generation)
-- **Gate finale**: report mostrato all'utente per approvazione prima di procedere
+```
+skill_pre_analisi.md → Differentiation Report → [human approval] → skill_offerta.md → HTML
+```
+
+**Do not skip the pre-analysis.** Without the Differentiation Report, headings, FAQs, and internal links converge across pages and cannibalize each other.
+
+**Output Contract**: the Differentiation Report has 9 mandatory sections (see `skill_pre_analisi.md § Output Contract`). `skill_offerta.md` validates them BEFORE starting — if a section is missing, STOP.
+
+---
+
+## The two skills
+
+### 1. `skill_pre_analisi.md` — Keyword pre-analysis + differentiation
+- **Trigger**: new offer page to generate
+- **User input**: offer name + 5 target keywords with volume
+- **Output**: Differentiation Report (9 sections: cannibalization, H2/H3/FAQ directives, internal links, content angle, competitor table, self-evaluation)
+- **Internal pipeline**: 5 phases (keyword validation → GSC check → pattern extraction → SERP analysis → report generation)
+- **Final gate**: report shown to user for approval before proceeding
 
 ### 2. `skill_offerta.md` — Offer Page Generator (Level 4)
-- **Trigger**: dopo approvazione del Differentiation Report
-- **Input**: nome offerta (+ report dalla pre-analisi come contesto)
-- **Output**: `codice_intro.html` + `codice_testo.html` + 7 FAQ + documentazione Yoast
-- **Pipeline interna**: 5 fasi (raccolta dati → validazione → changeset → generazione → reflection)
-- **Changeset obbligatorio**: mostrare all'utente ogni sostituzione prima di generare (principio Grigorev)
+- **Trigger**: after approval of the Differentiation Report
+- **Input**: offer name (+ report from pre-analysis as context)
+- **Output**: `codice_intro.html` + `codice_testo.html` + 7 FAQ + Yoast documentation
+- **Internal pipeline**: 5 phases (data collection → validation → changeset → generation → reflection)
+- **Mandatory changeset**: show user every substitution before generating (Grigorev principle)
 
 ---
 
-## Struttura file
+## File structure
 
 ```
 data/
   gsc/
-    Queries.csv          # Query GSC cluster fornitori (check cannibalizzazione)
-    Pages.csv            # Pagine GSC cluster fornitori
-  template/*/           # Pagine HTML già generate (una cartella per offerta)
-  page_registry.md      # Registro cross-pagina: H2, H3, FAQ, link, angoli per ogni pagina
-  PO_Offerte_E_MLIBERO_*.xml  # Export ARERA prezzi luce mercato libero
-  PO_Offerte_G_MLIBERO_*.xml  # Export ARERA prezzi gas mercato libero
+    Queries.csv          # GSC queries for supplier cluster (cannibalization check)
+    Pages.csv            # GSC pages for supplier cluster
+  template/*/           # Already generated HTML pages (one folder per offer)
+  page_registry.md      # Cross-page registry: H2, H3, FAQ, links, angles for each page
+  PO_Offerte_E_MLIBERO_*.xml  # ARERA electricity prices (free market)
+  PO_Offerte_G_MLIBERO_*.xml  # ARERA gas prices (free market)
 
 references/
-  codice_intro_reference.html   # Template gold standard (Fixa Time Plenitude) — sezione intro
-  codice_testo_reference.html   # Template gold standard (Fixa Time Plenitude) — sezione testo
-  link_pool.md                  # 633+ URL interni papernest.it per internal linking
+  codice_intro_reference.html   # Gold standard template (Fixa Time Plenitude) — intro section
+  codice_testo_reference.html   # Gold standard template (Fixa Time Plenitude) — text section
+  link_pool.md                  # 633+ papernest.it internal URLs for internal linking
 
-Agentic_Design_Patterns_Riassunto_IT 2.pdf  # Libro di riferimento (Antonio Gulli) sui pattern applicati
-contesto_iniziale.md            # Contesto su Alessandro e ruolo in Papernest
+Agentic_Design_Patterns_Riassunto_IT 2.pdf  # Reference book (Antonio Gulli) on applied patterns
+contesto_iniziale.md            # Context on Alessandro and role at Papernest
 ```
 
 ---
 
-## Guardrails assoluti (skill_offerta)
+## Absolute guardrails (skill_offerta)
 
-- **MAI inventare prezzi, date o condizioni** — zero creatività sui dati fattuali
-- **MAI modificare struttura HTML/CSS** del template — solo sostituzione dati
-- **MAI sovrascrivere file esistenti** senza conferma esplicita
-- **MAI includere Schema JSON-LD** (rimosso per decisione del manager)
-- **MAI usare `<ppn-cta>`** nelle card (usare `<a class="pn-btn-cta">`)
-- **MAI riusare H2 identici o quasi-identici a pagine già generate** — ogni pagina deve avere H2 con wording originale per evitare effetto copia-incolla; consultare sempre `data/page_registry.md` e il Pattern Registry prima di scegliere. L'ottimizzazione keyword e SEO va mantenuta, ma con formulazioni diverse.
-- **MAI includere `<link>` Google Fonts**
-- Se dato obbligatorio manca: STOP immediato con lista dei mancanti
-
----
-
-## Agentic Design Patterns implementati
-
-Entrambe le skill implementano 6 pattern dal libro di Gulli: **Prompt Chaining, Reflection, Tool Use, Parallelization, Evaluation, Human-in-the-Loop**. Vedere le skill per dettaglio applicazione per fase.
+- **NEVER invent prices, dates, or conditions** — zero creativity on factual data
+- **NEVER modify HTML/CSS structure** of the template — data substitution only
+- **NEVER overwrite existing files** without explicit confirmation
+- **NEVER include Schema JSON-LD** (removed by manager's decision)
+- **NEVER use `<ppn-cta>`** in cards (use `<a class="pn-btn-cta">`)
+- **NEVER reuse identical or near-identical H2s from already generated pages** — each page must have original H2 wording to avoid copy-paste effect; always consult `data/page_registry.md` and the Pattern Registry before choosing. Keyword optimization and SEO must be maintained, but with different phrasing.
+- **NEVER include `<link>` Google Fonts**
+- If a required field is missing: immediate STOP with list of missing items
 
 ---
 
-## Aggiornare il page_registry
+## Implemented Agentic Design Patterns
 
-Dopo ogni generazione HTML approvata, aggiornare `data/page_registry.md` con:
-- Nome offerta + fornitore
-- H2/H3 assegnati per sezione
-- FAQ usate
-- Link interni inclusi
-- Content angle scelto
+Both skills implement 6 patterns from Gulli's book: **Prompt Chaining, Reflection, Tool Use, Parallelization, Evaluation, Human-in-the-Loop**. See the skills for detailed per-phase application.
 
-Questo file è la fonte di verità per la differenziazione cross-pagina. Tenerlo aggiornato è obbligatorio.
+---
+
+## Updating the page_registry
+
+After every approved HTML generation, update `data/page_registry.md` with:
+- Offer name + supplier
+- Assigned H2/H3 per section
+- FAQs used
+- Internal links included
+- Chosen content angle
+
+This file is the source of truth for cross-page differentiation. Keeping it up to date is mandatory.

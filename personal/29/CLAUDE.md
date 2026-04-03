@@ -1,39 +1,39 @@
 # CLAUDE.md — 29
 
-Workspace contenuti SEO per papernest.it. HTML/CSS puro per WordPress.
+SEO content workspace for papernest.it. Pure HTML/CSS for WordPress.
 
-## Design System (gate obbligatorio)
+## Design System (mandatory gate)
 
-**Prima di scrivere qualsiasi HTML/CSS**: leggere `work/design-system/CLAUDE.md` (entry point Design System CAT).
+**Before writing any HTML/CSS**: read `work/design-system/CLAUDE.md` (CAT Design System entry point).
 
-Reference rapido:
-- `work/design-system/design_tokens.css` — CSS variables pronte all'uso
-- `work/design-system/DESIGN_SYSTEM_SPEC.md` — spec completa (82KB Figma export)
+Quick reference:
+- `work/design-system/design_tokens.css` — ready-to-use CSS variables
+- `work/design-system/DESIGN_SYSTEM_SPEC.md` — full spec (82KB Figma export)
 - Skill gate: `personal/skills/ppn-design-system/SKILL.md`
 
-Colori core: primary `#5a52ff`, navy `#212430`, teal `#02c5ae`, success `#00bc7d`, error `#ff2056`.
-Font: Avenir (heading/body), Inter (system), Exo (display). Radius base: 8px.
+Core colors: primary `#5a52ff`, navy `#212430`, teal `#02c5ae`, success `#00bc7d`, error `#ff2056`.
+Fonts: Avenir (heading/body), Inter (system), Exo (display). Base radius: 8px.
 
 ## Tech Stack
 
-- HTML/CSS puro (flexbox > grid per compatibilità WP)
-- Componenti custom WP: `<ppn-deal>`, `<ppn-cta>`, `<ppn-callout>`
-- Placeholder CMS: `$IT_*$`, `$italy_*$` — mai modificarli
+- Pure HTML/CSS (flexbox > grid for WP compatibility)
+- Custom WP components: `<ppn-deal>`, `<ppn-cta>`, `<ppn-callout>`
+- CMS placeholders: `$IT_*$`, `$italy_*$` — never modify them
 
-## Task principali
+## Main tasks
 
-- Creazione/modifica pagine comparatore energia (HTML WP-ready)
-- Output diviso in 2 blocchi: INTRO (CSS/JS) + TESTO (contenuto) — campi WP separati
-- Revisione contenuti SEO esistenti
+- Create/modify energy comparison pages (WP-ready HTML)
+- Output split into 2 blocks: INTRO (CSS/JS) + TEXT (content) — separate WP fields
+- Review existing SEO content
 
-## Progetti collegati
+## Related projects
 
-- `work/landing-risparmio/` — landing page con tool interattivi
-- `work/audit/` — audit pagine esistenti
-- `work/x or Y/` — confronti fornitori
-- `work/spec_offerte_ready/` — generazione schede offerta
+- `work/landing-risparmio/` — landing pages with interactive tools
+- `work/audit/` — existing page audits
+- `work/x or Y/` — supplier comparisons
+- `work/spec_offerte_ready/` — offer page generation
 
-## Convenzioni
+## Conventions
 
-- Comunicazione: italiano. Codice e termini tecnici: inglese
-- Qualità production-ready su ogni output
+- Communication: Italian. Code and technical terms: English
+- Production-ready quality on every output
