@@ -29,7 +29,21 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 - **Skill = cartella** che può contenere `scripts/`, `references/`, `examples/`, `assets/`, `data/`
 - **Gotchas**: sezione obbligatoria in ogni skill. Feedback loop: `fallimento → Gotcha update → fix → commit insieme`
 - **Output Contract**: obbligatorio tra skill in pipeline. Template in `personal/skills/skill-builder/SKILL.md § Anatomia`
+- **Contract enforcement**: in pipeline L4, la skill ricevente DEVE validare l'Output Contract dello step precedente prima di eseguire. Campo mancante/malformato → STOP con errore specifico, non fallback silenzioso.
 - **Orchestrazione L4**: Pipeline (sequenziale + `.tmp/`), Fan-out (parallelo → merge), Gate (approvazione umana)
+
+### Memory architecture
+
+Ispirata al pattern self-healing memory (pointer index + hot/cold split):
+
+- **`MEMORY.md`** (root): indice vivo di puntatori (~150 char/riga). Sempre leggibile, cross-sessione. Aggiornare solo dopo sessione produttiva o cambiamento significativo. Mai speculativamente.
+- **`.tmp/`** = hot store: checkpoint di pipeline in corso, dati volatili, output intermedi
+- **SKILL.md / CLAUDE.md** = cold store: conoscenza consolidata e stabile
+- **Consolidation rule**: quando una pipeline completa con successo:
+  1. Estrarre learnings da `.tmp/` → Gotchas della skill coinvolta
+  2. Se l'insight è cross-progetto → `MEMORY.md § Learned`
+  3. Se l'output merita persistenza → `vault/` con naming standard
+  4. Cancellare `.tmp/` del progetto
 
 ### Dove vivono le skill
 
@@ -45,7 +59,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 3. Problema da scomporre / debugging → **problem-solver** (`personal/skills/problem-solver/SKILL.md`)
 4. **Qualsiasi output HTML/CSS per papernest.it** → **ppn-design-system** (`personal/skills/ppn-design-system/SKILL.md`) — gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima di scrivere codice
 5. Messaggio Telegram / "coffee" / "report" → **morning-coffee** (`personal/skills/morning-coffee/SKILL.md`) — 5 digest: ai-breakthroughs, ai-philosophy, ai-neuroscience, arch-digest, seo-digest
-6. "Stato progetti" / "log" / "segretario" → **secretary** (`personal/skills/secretary/SKILL.md`)
+6. "Stato progetti" / "log" / "segretario" / "consolida" → **secretary** (`personal/skills/secretary/SKILL.md`)
 7. "whale" / "offpage" / "articolo papernest" → **whale-offpage-seo** (`work/off-page/skills/off-page-skill/SKILL.md`)
 8. Task in `study/python/` → **exercise-reviewer** (`study/python/skills/exercise-reviewer/SKILL.md`) — MAI scrivere codice per Alessandro
 9. "costanti" / "analisi prezzi offerte" → **costanti-price-analyzer** (`~/.claude/skills/costanti-price-analyzer/`)
@@ -57,49 +71,11 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 14. "audit pagina" / "revamp wp" / "migliori gas" → skill chain in `work/audit/` (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator)
 15. Task specifico di un progetto → leggere il CLAUDE.md del progetto
 
-## Progetti — leggere SEMPRE il CLAUDE.md locale prima di operare
+## Progetti e dipendenze
 
-| Progetto | Path | CLAUDE.md |
-|---|---|---|
-| scheda-offerta | `work/scheda-offerta/` | **Sì** |
-| spec_offerte_ready | `work/spec_offerte_ready/` | **Sì** |
-| sentiment_insta | `work/sentiment_insta/` | **Sì** |
-| landing-risparmio | `work/landing-risparmio/` | **Sì** |
-| lead-gen | `work/lead-gen/` | **Sì** |
-| off-page | `work/off-page/` | **Sì** |
-| design-system | `work/design-system/` | **Sì** (gate HTML/CSS) |
-| seo-audit | `work/skills/seo-audit/` | **Sì** |
-| audit | `work/audit/` | **Sì** |
-| outreach-publishers | `work/outreach-publishers/` | **Sì** |
-| outreach-engine | `work/outreach-engine/` | **Sì** |
-| arera | `work/arera/` | **Sì** |
-| x-or-y | `work/x or Y/` | **Sì** |
-| papernest-blocks | `work/papernest-blocks/` | **Sì** |
-| team-kit | `work/team-kit/` | **Sì** |
-| 29 | `personal/29/` | **Sì** |
-| tools-brainstorming | `work/tools-brainstorming/` | No (vedi README) |
-| high-energy-funnel | `work/high-energy-funnel/` | No (vedi SPEC+README) |
-| ai-seo-course | `work/ai-seo-course/` | No |
-| study/python | `study/python/` | No (vedi PIANO.md) |
-| study/architettura | `study/architettura/` | No (vedi PIANO.md) |
+Tabella completa, dipendenze cross-progetto, e setup → **`PROJECT-INDEX.md`**
 
-## Setup
-
-```bash
-# Python 3.14+. Verifica dipendenze globali:
-python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"
-```
-
-Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
-
-## Dipendenze cross-progetto
-
-- `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni
-- `work/spec_offerte_ready/` produce il Differentiation Report per le schede offerta
-- `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02)
-- `work/team-kit/` contiene copia portabile di Design System e skill condivise
-- `work/skills/arera-comparator/` opera sui dati snapshot in `work/arera/`
-- `work/outreach-publishers/` produce il database publisher → `work/outreach-engine/` lo usa per qualificazione e outreach
+Regola: leggere SEMPRE il CLAUDE.md locale del progetto prima di operare.
 
 ## Convenzioni
 
@@ -109,7 +85,7 @@ Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
 - `.tmp/`, `__pycache__/`, `.env`, `.claude/worktrees/` non vanno committati
 
 ### Directory `.tmp/`
-Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, rieseguire lo step precedente.
+Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, rieseguire lo step precedente. Vedi consolidation rule sopra per quando pulire.
 
 ### Study
 **Regola assoluta**: in `study/python/` Claude NON scrive codice — solo revisione con exercise-reviewer.
@@ -124,7 +100,8 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 ## Contesto aggiuntivo
 
-`contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team). Versione canonica, nessuna copia altrove.
+- `contesto_iniziale.md` nella root: profilo dettagliato di Alessandro. Versione canonica, nessuna copia altrove.
+- `MEMORY.md` nella root: indice vivo cross-sessione. Leggere a inizio sessione per contesto rapido.
 
 ## Come lavorare con Alessandro
 

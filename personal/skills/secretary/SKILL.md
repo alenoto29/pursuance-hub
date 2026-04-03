@@ -1,6 +1,6 @@
 ---
 name: secretary
-description: "Segretario personale: traccia progetti, decisioni, blockers e pattern cross-progetto. 3 modalita: scan (inizio sessione), wrap (fine sessione), review (settimanale). Keywords: segretario, track, log, decisione, review, cosa ho fatto, stato progetti."
+description: "Segretario personale: traccia progetti, decisioni, blockers e pattern cross-progetto. 4 modalita: scan (inizio sessione), wrap (fine sessione), review (settimanale), consolidate (pulizia + promozione hot→cold). Keywords: segretario, track, log, decisione, review, cosa ho fatto, stato progetti, consolida."
 ---
 
 # Secretary
@@ -52,9 +52,10 @@ Invocazione diretta. Il sistema auto-detecta la modalita':
 - **scan**: inizio sessione o richiesta esplicita "stato progetti" / "cosa devo fare"
 - **wrap**: fine sessione o richiesta esplicita "log" / "cosa ho fatto"
 - **review**: richiesta esplicita "review settimanale" / "recap settimana"
+- **consolidate**: richiesta esplicita "consolida" / "pulizia" / fine settimana
 - **decide**: richiesta esplicita "logga decisione" / "ho deciso che..."
 
-Se ambiguo, chiedere: "Scan, wrap, o review?"
+Se ambiguo, chiedere: "Scan, wrap, review, o consolidate?"
 
 ## Workflow
 
@@ -130,6 +131,62 @@ Se ambiguo, chiedere: "Scan, wrap, o review?"
    - Decisioni prese e loro stato
    - Portfolio candidates
    - Suggerimento focus per la prossima settimana
+
+### Mode: CONSOLIDATE (periodic — ispirato a KAIROS dream mode)
+
+Promozione hot→cold: trasforma lavoro volatile in conoscenza permanente.
+
+1. **Scan attivita' recente**
+   ```bash
+   python3 personal/skills/secretary/scripts/context_scanner.py --mode review
+   ```
+   Poi: `git log --since="7 days ago" --oneline --no-merges`
+
+2. **Scan .tmp/ di tutti i progetti attivi**
+   - Glob `work/*/.tmp/` e `personal/*/.tmp/`
+   - Per ogni `.tmp/` trovato: cosa contiene? E' un pipeline in corso o un residuo?
+
+3. **Audit MEMORY.md**
+   - Leggere `MEMORY.md`
+   - Verificare: le entry in Active sono ancora attive? Qualcosa si e' sbloccato?
+   - Verificare: Learned ha entry > 14 giorni che possono essere archiviate o promosse a Gotchas?
+   - Verificare: Cross-project connections sono aggiornate?
+
+4. **Proposta consolidation** — NON agire senza approvazione (Gate pattern):
+
+   ```
+   ## Consolidation Proposal
+
+   ### MEMORY.md updates
+   - [riga da aggiornare/aggiungere/rimuovere] — motivo
+
+   ### Gotchas da aggiungere
+   - Skill [nome]: "[gotcha]" — basato su [evidenza]
+
+   ### .tmp/ da pulire
+   - [path]: [motivo] (pipeline completata / residuo vecchio)
+
+   ### Vault candidates
+   - [output]: suggerisco `vault/outputs/YYYY-MM-DD_[topic].md` — [perche']
+
+   ### Nessuna azione necessaria
+   - [cosa] — [perche' va bene cosi']
+
+   Procedo? (tutto / seleziona / skip)
+   ```
+
+5. **Esecuzione** — Solo dopo conferma:
+   - Aggiornare MEMORY.md
+   - Aggiornare Gotchas delle skill coinvolte
+   - Spostare output in vault/ con header standard
+   - Cancellare .tmp/ approvati
+   - Commit unico: `chore: consolidation — [summary]`
+
+6. **Output consolidate** — max 300 parole:
+   - Cosa e' stato consolidato
+   - Cosa e' stato pulito
+   - Cosa e' stato promosso a vault
+   - Next: suggerimento proattivo se qualcosa merita attenzione
 
 ### Mode: DECIDE (on-demand)
 
