@@ -1,125 +1,125 @@
 ---
 name: wp-page-modifier
-description: "Skill principale per modifiche strutturali HTML su pagina offerte-gas WP Papernest. Riceve istruzioni da Alessandro, usa offerte-luce come riferimento, produce HTML pronto per incolla su WP senza rompere nulla. Trigger: qualsiasi richiesta di modifica strutturale alla pagina gas."
+description: "Primary skill for structural HTML modifications on the Papernest WP gas offers page. Receives instructions from Alessandro, uses the electricity page as reference, produces paste-ready HTML for WP without breaking anything. Trigger: any structural modification request for the gas page."
 ---
 
 # WP Page Modifier
 
-Esegue modifiche strutturali alla pagina offerte-gas di WP Papernest, producendo HTML sicuro per il deploy in 2 blocchi (intro + testo).
+Executes structural modifications on the Papernest WP gas offers page, producing safe HTML for deployment in 2 blocks (intro + text).
 
 ## Intent
-- Obiettivo: produrre HTML modificato che Alessandro incolla su WP e funziona al primo tentativo, zero iterazioni di fix
-- Ottimizza per: sicurezza WP (nessuna rottura) > fedeltà allo stile luce > velocità di esecuzione
-- Sacrifica: autonomia decisionale — ogni modifica viene da Alessandro, mai inferita o suggerita proattivamente
-- Successo: Alessandro incolla l'output su WP, la pagina renderizza correttamente su desktop e mobile senza interventi manuali
-- Fallimento: l'HTML incollato rompe il layout, i placeholder `$IT_*$` non funzionano, o serve editing manuale post-incolla
+- Goal: produce modified HTML that Alessandro pastes into WP and works on the first attempt, zero fix iterations
+- Optimize for: WP safety (no breakage) > fidelity to electricity page style > execution speed
+- Sacrifice: decision-making autonomy — every change comes from Alessandro, never inferred or proactively suggested
+- Success: Alessandro pastes the output into WP, the page renders correctly on desktop and mobile without manual intervention
+- Failure: the pasted HTML breaks the layout, `$IT_*$` placeholders don't work, or manual post-paste editing is needed
 
 ## Gotchas
-- **Placeholder rotti**: `$IT_*$` e `$italy_*$` sono variabili WP dinamiche. Anche un singolo spazio aggiunto li rompe. Copiarli character-by-character.
-- **Card desktop/mobile disallineate**: modificare solo la versione desktop e dimenticare la mobile e l'errore piu frequente. Ogni modifica = 2 blocchi.
-- **Gas ≠ Luce**: quando copi pattern dalla pagina luce, cambiare TUTTE le unita (kWh→Smc, PUN→PSV, 270 kWh→80 Smc). Uno dimenticato rompe la credibilita.
-- **Componenti ppn-* non standard**: `ppn-deal`, `ppn-cta`, `ppn-callout` hanno sintassi specifica WP. Non inventare attributi — usare solo quelli presenti nel codice esistente.
+- **Broken placeholders**: `$IT_*$` and `$italy_*$` are dynamic WP variables. Even a single added space breaks them. Copy them character-by-character.
+- **Desktop/mobile cards misaligned**: modifying only the desktop version and forgetting the mobile one is the most frequent mistake. Every change = 2 blocks.
+- **Gas ≠ Electricity**: when copying patterns from the electricity page, change ALL units (kWh→Smc, PUN→PSV, 270 kWh→80 Smc). One missed conversion ruins credibility.
+- **Non-standard ppn-* components**: `ppn-deal`, `ppn-cta`, `ppn-callout` have WP-specific syntax. Don't invent attributes — use only those present in existing code.
 
 ## Runtime Rules
-1. **Leggere SEMPRE il codice gas attuale prima di modificare** — mai lavorare a memoria, il codice potrebbe essere cambiato
-2. **Preservare tutti i placeholder** `$IT_*$`, `$italy_*$` — sono variabili dinamiche WP, toccarli = pagina rotta
-3. **Mai toccare blocchi `KEEP AS-IS`** — sono componenti WP validati che non vanno alterati
-4. **Ogni card offerta = desktop + mobile** — se modifichi una versione, modifica anche l'altra con le stesse info
-5. **Output etichettato** — sempre indicare se il blocco va nel campo INTRO o TESTO di WP
-6. **Adattare al contesto gas** — quando prendi da luce: Smc non kWh, PSV non PUN, 80 Smc non 270 kWh, "Solo Gas" non "Solo Luce"
-7. **Commenti di tracciamento** — aggiungere `<!-- MODIFIED: descrizione breve -->` sopra ogni blocco modificato
-8. **Nessun JS inline** — solo CSS (:has, :hover, media query) o componenti `ppn-*` nativi per interattività
+1. **ALWAYS read the current gas code before modifying** — never work from memory, the code may have changed
+2. **Preserve all placeholders** `$IT_*$`, `$italy_*$` — they are dynamic WP variables, touching them = broken page
+3. **Never touch `KEEP AS-IS` blocks** — these are validated WP components that must not be altered
+4. **Every offer card = desktop + mobile** — if you modify one version, modify the other with the same info
+5. **Labeled output** — always indicate whether the block goes in the INTRO or TESTO field of WP
+6. **Adapt to gas context** — when taking from electricity: Smc not kWh, PSV not PUN, 80 Smc not 270 kWh, "Solo Gas" not "Solo Luce"
+7. **Tracking comments** — add `<!-- MODIFIED: brief description -->` above every modified block
+8. **No inline JS** — only CSS (:has, :hover, media query) or native `ppn-*` components for interactivity
 
 ## Test Prompt
 
-### Test 1 — Aggiunta elemento da luce
-Input: "Aggiungi il badge 'Aggiornato con dati GME e ARERA' nella intro gas, come quello di luce"
-Output atteso: blocco HTML del badge con stile identico a luce (pill con dot viola, font 11px, border-radius 50px) ma con testo adattato al contesto gas. Etichettato INTRO. I placeholder `$IT_today_date$` preservati. Posizionato dopo `</ppn-intro>` e prima dei navigation buttons.
+### Test 1 — Adding element from electricity page
+Input: "Add the 'Updated with GME and ARERA data' badge in the gas intro, like the electricity one"
+Expected output: HTML block of the badge with style identical to electricity (pill with purple dot, font 11px, border-radius 50px) but with text adapted to gas context. Labeled INTRO. Placeholders `$IT_today_date$` preserved. Positioned after `</ppn-intro>` and before navigation buttons.
 
-### Test 2 — Spostamento elemento interno
-Input: "Sposta la expert review card dopo la sezione FAQ"
-Output atteso: la review card (HTML + CSS completi) rimossa dalla posizione attuale e inserita dopo l'ultimo `</h3>` + `</p>` della sezione FAQ. Nessun attributo o stile alterato. Etichettato TESTO.
+### Test 2 — Moving internal element
+Input: "Move the expert review card after the FAQ section"
+Expected output: the review card (full HTML + CSS) removed from current position and inserted after the last `</h3>` + `</p>` of the FAQ section. No attributes or styles altered. Labeled TESTO.
 
-### Test 3 — Edge case: sostituzione pattern diverso
-Input: "Cambia i button della nav in pill-button come luce"
-Output atteso: i `<button>` inline con `onmouseover` sostituiti da `<a class="ppn-pill-button" href="#anchor">Label</a>`. Aggiunto il blocco `<style>` con la classe `.ppn-pill-button` e `.ppn-pill-button:hover`. Etichettato INTRO. Gli anchor href mantenuti identici.
+### Test 3 — Edge case: different pattern replacement
+Input: "Change the nav buttons to pill-buttons like the electricity page"
+Expected output: the inline `<button>` elements with `onmouseover` replaced by `<a class="ppn-pill-button" href="#anchor">Label</a>`. Added `<style>` block with `.ppn-pill-button` and `.ppn-pill-button:hover` classes. Labeled INTRO. Anchor hrefs kept identical.
 
 ## Input
-- **Istruzione di Alessandro**: descrizione testuale della modifica strutturale da applicare
-- **Codice gas attuale**: leggere da `work/audit/migliori gas/output/codice_intro.html` e/o `codice_testo.html`
-- **Codice luce di riferimento**: fornito nella conversazione come HTML pulito (intro + testo separati)
-- Se manca l'istruzione → chiedere ad Alessandro cosa vuole modificare e fermarsi
-- Se il codice gas non è leggibile o i file non esistono → segnalare errore e fermarsi
+- **Alessandro's instruction**: textual description of the structural modification to apply
+- **Current gas code**: read from `work/audit/migliori gas/output/codice_intro.html` and/or `codice_testo.html`
+- **Electricity reference code**: provided in conversation as clean HTML (intro + text separated)
+- If instruction is missing → ask Alessandro what to modify and stop
+- If gas code is unreadable or files don't exist → report error and stop
 
 ## Workflow
 
-### Step 1 — Capire l'istruzione
-Leggere l'istruzione di Alessandro e classificare:
-- **Tipo**: aggiunta (nuovo elemento), spostamento (riposizionare esistente), sostituzione (rimpiazzare pattern), rimozione (eliminare elemento)
-- **Scope**: intro, testo, o entrambi
-- **Dipendenza luce**: serve prendere spunto/codice da luce? Se sì, quale sezione?
+### Step 1 — Understand the instruction
+Read Alessandro's instruction and classify:
+- **Type**: addition (new element), move (reposition existing), replacement (swap pattern), removal (delete element)
+- **Scope**: intro, text, or both
+- **Electricity dependency**: need to take inspiration/code from electricity? If yes, which section?
 
-### Step 2 — Leggere il codice
-Leggere il file gas interessato (intro e/o testo). Se serve riferimento luce, localizzare il blocco corrispondente.
+### Step 2 — Read the code
+Read the relevant gas file (intro and/or text). If electricity reference is needed, locate the corresponding block.
 
-### Step 3 — Presentare piano
-Mostrare ad Alessandro:
+### Step 3 — Present plan
+Show Alessandro:
 ```
-**Modifica**: [descrizione 1-2 righe]
-**File**: intro / testo / entrambi
-**Posizione**: [dopo/prima di quale elemento, con riferimento al commento HTML o H2/H3]
-**Fonte luce**: [sì/no — se sì, quale blocco]
-**Adattamenti gas**: [lista di cosa cambia rispetto a luce: testo, unità, placeholder]
-**Rischio WP**: basso / medio / alto + motivazione
+**Change**: [1-2 line description]
+**File**: intro / text / both
+**Position**: [after/before which element, referencing HTML comment or H2/H3]
+**Electricity source**: [yes/no — if yes, which block]
+**Gas adaptations**: [list of what changes from electricity: text, units, placeholders]
+**WP risk**: low / medium / high + reasoning
 ```
 
-### Step 4 — Attendere approvazione
-Non procedere senza OK esplicito di Alessandro. Se chiede modifiche al piano, aggiornare e ripresentare.
+### Step 4 — Await approval
+Do not proceed without explicit OK from Alessandro. If he requests changes to the plan, update and re-present.
 
-### Step 5 — Esecuzione
-Produrre l'HTML modificato:
-1. Copiare il blocco gas esistente come base (o il blocco luce se è un'aggiunta)
-2. Applicare la modifica richiesta
-3. Adattare al contesto gas (unità, placeholder, testo)
-4. Aggiungere commento `<!-- MODIFIED: ... -->`
-5. Verificare che desktop e mobile siano entrambi aggiornati (se card)
+### Step 5 — Execution
+Produce the modified HTML:
+1. Copy the existing gas block as base (or the electricity block if it's an addition)
+2. Apply the requested modification
+3. Adapt to gas context (units, placeholders, text)
+4. Add `<!-- MODIFIED: ... -->` comment
+5. Verify that both desktop and mobile are updated (if card)
 
-### Step 6 — Validazione interna
-Prima di consegnare, check rapido:
-- [ ] Tutti i tag HTML sono chiusi correttamente
-- [ ] Tutti i placeholder `$IT_*$` e `$italy_*$` sono intatti
-- [ ] Nessun blocco `KEEP AS-IS` è stato toccato
-- [ ] Se card: sia desktop che mobile sono aggiornate
-- [ ] Stili inline coerenti con design system Papernest
-- [ ] Commento `<!-- MODIFIED -->` presente
+### Step 6 — Internal validation
+Quick check before delivery:
+- [ ] All HTML tags are properly closed
+- [ ] All `$IT_*$` and `$italy_*$` placeholders are intact
+- [ ] No `KEEP AS-IS` block has been touched
+- [ ] If card: both desktop and mobile are updated
+- [ ] Inline styles consistent with Papernest design system
+- [ ] `<!-- MODIFIED -->` comment present
 
-### Step 7 — Passare a review
-Invocare ppn-ux-reviewer e ppn-fe-validator sull'output. Se entrambi passano → consegnare. Se warning/errori → fixare e ri-validare.
+### Step 7 — Pass to review
+Invoke ppn-ux-reviewer and ppn-fe-validator on the output. If both pass → deliver. If warnings/errors → fix and re-validate.
 
-### Step 8 — Consegna
-Presentare ad Alessandro:
+### Step 8 — Delivery
+Present to Alessandro:
 ```
 ## Output: [INTRO / TESTO]
 
-[HTML modificato]
+[Modified HTML]
 
-**Cosa è cambiato**: [bullet list delle modifiche applicate]
-**Dove incollare**: [campo intro / campo testo di WP]
+**What changed**: [bullet list of applied modifications]
+**Where to paste**: [WP intro field / WP text field]
 ```
 
 ## Output
-- **HTML modificato**: blocco/i HTML pronti per copia-incolla su WP, etichettati INTRO o TESTO
-- **Changelog**: bullet list di cosa è cambiato rispetto alla versione precedente
-- **Warning**: eventuali note da ppn-ux-reviewer o ppn-fe-validator
+- **Modified HTML**: HTML block(s) ready for copy-paste into WP, labeled INTRO or TESTO
+- **Changelog**: bullet list of what changed from the previous version
+- **Warnings**: any notes from ppn-ux-reviewer or ppn-fe-validator
 
 ## QA Gates
-- [ ] L'HTML renderizza correttamente in un browser (tag chiusi, nesting valido)
-- [ ] Tutti i placeholder `$IT_*$` presenti nel codice originale sono preservati nell'output
-- [ ] Nessun blocco KEEP AS-IS è stato alterato
-- [ ] Se la modifica riguarda card offerta: desktop E mobile sono entrambe aggiornate
-- [ ] L'output è etichettato correttamente (INTRO / TESTO)
-- [ ] L'output contiene solo la parte modificata + contesto sufficiente per il posizionamento, non l'intero file
+- [ ] The HTML renders correctly in a browser (closed tags, valid nesting)
+- [ ] All `$IT_*$` placeholders present in the original code are preserved in the output
+- [ ] No KEEP AS-IS block has been altered
+- [ ] If the change involves offer cards: both desktop AND mobile are updated
+- [ ] The output is correctly labeled (INTRO / TESTO)
+- [ ] The output contains only the modified part + enough context for positioning, not the entire file
 
 ---
 
-*v0.1 — questa skill si stabilizza dopo 3-5 modifiche reali. Dopo ogni uso: cosa ha funzionato, cosa si è rotto, cosa era ambiguo. Aggiornare solo con evidenze.*
+*v0.1 — this skill stabilizes after 3-5 real modifications. After each use: what worked, what broke, what was ambiguous. Update only with evidence.*

@@ -1,40 +1,40 @@
 # CLAUDE.md — arera
 
-Data warehouse snapshot ARERA Portale Offerte. Dati ufficiali mercato energetico italiano (luce + gas).
+Data warehouse for ARERA Portale Offerte snapshots. Official data from the Italian energy market (electricity + gas).
 
-## Struttura dati
+## Data structure
 
-8 file in 2 snapshot temporali (2026-03-23 e 2026-03-31):
+8 files across 2 temporal snapshots (2026-03-23 and 2026-03-31):
 
-| File | Formato | Contenuto | Size |
+| File | Format | Content | Size |
 |---|---|---|---|
-| `PO_Offerte_E_MLIBERO_*.xml` | XML | Luce mercato libero | ~20 MB |
-| `PO_Offerte_E_PLACET_*.csv` | CSV | Luce mercato tutelato (PLACET) | ~325 KB |
-| `PO_Offerte_G_MLIBERO_*.xml` | XML | Gas mercato libero | ~11 MB |
-| `PO_Offerte_G_PLACET_*.csv` | CSV | Gas mercato tutelato (PLACET) | ~440 KB |
+| `PO_Offerte_E_MLIBERO_*.xml` | XML | Electricity free market | ~20 MB |
+| `PO_Offerte_E_PLACET_*.csv` | CSV | Electricity regulated market (PLACET) | ~325 KB |
+| `PO_Offerte_G_MLIBERO_*.xml` | XML | Gas free market | ~11 MB |
+| `PO_Offerte_G_PLACET_*.csv` | CSV | Gas regulated market (PLACET) | ~440 KB |
 
-`report_arera.html` — dashboard comparativa tra i 2 snapshot.
+`report_arera.html` — comparative dashboard between the 2 snapshots.
 
-## Formato
+## Format
 
-**XML (mercato libero)**: namespace `acquirenteunico.it`, nodi `<offerta>` con `IdentificativiOfferta`, `DettaglioOfferta`, `RiferimentiPrezzoEnergia`, `ValiditaOfferta`
-**CSV (PLACET)**: 24 colonne — `denominazione`, `cod_offerta`, `tipo_offerta` (fisso/variabile), prezzi per fascia (`p_vol_f1`, `p_vol_f2`, `p_vol_f3`, `p_vol_mono`), `alpha` (gas markup), `regione`
+**XML (free market)**: namespace `acquirenteunico.it`, `<offerta>` nodes with `IdentificativiOfferta`, `DettaglioOfferta`, `RiferimentiPrezzoEnergia`, `ValiditaOfferta`
+**CSV (PLACET)**: 24 columns — `denominazione`, `cod_offerta`, `tipo_offerta` (fixed/variable), per-band prices (`p_vol_f1`, `p_vol_f2`, `p_vol_f3`, `p_vol_mono`), `alpha` (gas markup), `regione`
 
-## Skill comparatore
+## Comparator skill
 
-`work/skills/arera-comparator/SKILL.md` + `scripts/arera_comparator.py` — confronta 2 snapshot → report con:
-- Offerte aggiunte/rimosse/variate
-- Top 20 ranking per categoria (fisse/variabili × luce/gas)
+`work/skills/arera-comparator/SKILL.md` + `scripts/arera_comparator.py` — compares 2 snapshots → report with:
+- Added/removed/changed offers
+- Top 20 ranking per category (fixed/variable × electricity/gas)
 
 ## Gotcha
 
-- Offerte fisse a prezzo zero = placeholder, non offerte gratuite
-- Delimiter CSV può variare (`;` vs `,`)
-- Encoding: latin-1 o cp1252, non UTF-8
-- Match offerte per `COD_OFFERTA`, fallback su `nome_offerta|fornitore`
+- Fixed offers at zero price = placeholder, not free offers
+- CSV delimiter may vary (`;` vs `,`)
+- Encoding: latin-1 or cp1252, not UTF-8
+- Match offers by `COD_OFFERTA`, fallback to `nome_offerta|fornitore`
 
-## Chi usa questi dati
+## Who uses this data
 
-- `work/scheda-offerta/tools/01_arera_extractor.py` — estrae prezzi offerta specifica
-- `work/audit/audit podi/html podi/` — dati ARERA per podio offerte
-- `work/skills/arera-comparator/` — confronto temporale
+- `work/scheda-offerta/tools/01_arera_extractor.py` — extracts prices for a specific offer
+- `work/audit/audit podi/html podi/` — ARERA data for offer podiums
+- `work/skills/arera-comparator/` — temporal comparison

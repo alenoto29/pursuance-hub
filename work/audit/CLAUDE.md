@@ -1,36 +1,36 @@
 # CLAUDE.md — audit
 
-Audit SEO pagine comparatore energia papernest.it. Due sotto-progetti indipendenti.
+SEO audit of papernest.it energy comparator pages. Two independent sub-projects.
 
 ## audit podi/
 
-8 brief SEO per revamp pagine WordPress (offerte luce 6kW, gas PLACET, dual, servizi clienti, ecc.).
+8 SEO briefs for WordPress page revamps (6kW electricity offers, gas PLACET, dual, customer service, etc.).
 
-- `briefs/INDEX.md` — entry point, stato di ogni brief
-- `briefs/brief_01..08_*.md` — un brief per pagina con: score, posizione SERP, fix prioritari, heading analysis, link interni
-- `html podi/` — dati ARERA (XML/CSV) + HTML estratti dalle pagine + output elaborati
-- `report_seo_dashboard.html` — dashboard SEO visuale
+- `briefs/INDEX.md` — entry point, status of each brief
+- `briefs/brief_01..08_*.md` — one brief per page with: score, SERP position, priority fixes, heading analysis, internal links
+- `html podi/` — ARERA data (XML/CSV) + extracted page HTML + processed output
+- `report_seo_dashboard.html` — visual SEO dashboard
 
-**Stato**: brief completi (2026-03-23), in attesa dati offerte + expert picks da Alessandro.
+**Status**: briefs complete (2026-03-23), waiting for offer data + expert picks from Alessandro.
 
 ## migliori gas/
 
-Audit + revamp della pagina "migliori offerte gas". Pipeline: audit → HTML extraction → skill chain.
+Audit + revamp of the "migliori offerte gas" page. Pipeline: audit → HTML extraction → skill chain.
 
-- `audit_20260323_migliori-offerte-gas.md` (in output/) — report dettagliato (posizione ~9-15, CTR 0.31%, 1392 parole vs 4500+ competitor)
-- `competitor_seo_analysis.md` — analisi competitor
-- Dati SEO: `Pages.csv`, `Queries.csv`, `Keyword Stats*.csv` (export GSC/Ahrefs)
-- `output/` — HTML output WP-ready (codice_intro.html, codice_testo.html, tabella_gas_filtrabile.html)
+- `audit_20260323_migliori-offerte-gas.md` (in output/) — detailed report (position ~9-15, CTR 0.31%, 1392 words vs 4500+ competitor)
+- `competitor_seo_analysis.md` — competitor analysis
+- SEO data: `Pages.csv`, `Queries.csv`, `Keyword Stats*.csv` (GSC/Ahrefs exports)
+- `output/` — WP-ready HTML output (codice_intro.html, codice_testo.html, tabella_gas_filtrabile.html)
 
-### Skill chain (3 skill sequenziali)
+### Skill chain (3 sequential skills)
 
-1. **wp-page-modifier** (`skills/wp-page-modifier/SKILL.md`) — produce HTML safe per WP paste-and-go. Preserva placeholder `$IT_*$`, `$italy_*$`
-2. **ppn-ux-reviewer** (`skills/ppn-ux-reviewer/SKILL.md`) — valida UX mobile-first (65%+ traffico è mobile)
-3. **ppn-fe-validator** (`skills/ppn-fe-validator/SKILL.md`) — valida correttezza tecnica (componenti ppn-*, placeholder, media query)
+1. **wp-page-modifier** (`skills/wp-page-modifier/SKILL.md`) — produces WP-safe HTML for paste-and-go. Preserves `$IT_*$`, `$italy_*$` placeholders
+2. **ppn-ux-reviewer** (`skills/ppn-ux-reviewer/SKILL.md`) — validates mobile-first UX (65%+ traffic is mobile)
+3. **ppn-fe-validator** (`skills/ppn-fe-validator/SKILL.md`) — validates technical correctness (ppn-* components, placeholders, media queries)
 
-## Regole
+## Rules
 
-- Output HTML sempre diviso in 2 blocchi: INTRO + TESTO (campi WP separati)
-- Placeholder `$IT_*$` / `$italy_*$` sono variabili CMS dinamiche — **mai modificarli**
-- Gas: unità = Smc (non kWh), indice = PSV (non PUN)
-- Design System CAT obbligatorio per qualsiasi modifica HTML → `work/design-system/CLAUDE.md`
+- HTML output always split into 2 blocks: INTRO + TESTO (separate WP fields)
+- `$IT_*$` / `$italy_*$` placeholders are dynamic CMS variables — **never modify them**
+- Gas: unit = Smc (not kWh), index = PSV (not PUN)
+- CAT Design System mandatory for any HTML modification → `work/design-system/CLAUDE.md`

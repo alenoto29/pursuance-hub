@@ -1,230 +1,230 @@
 ---
 name: secretary
-description: "Segretario personale: traccia progetti, decisioni, blockers e pattern cross-progetto. 4 modalita: scan (inizio sessione), wrap (fine sessione), review (settimanale), consolidate (pulizia + promozione hot→cold). Keywords: segretario, track, log, decisione, review, cosa ho fatto, stato progetti, consolida."
+description: "Personal secretary: tracks projects, decisions, blockers, and cross-project patterns. 4 modes: scan (session start), wrap (session end), review (weekly), consolidate (cleanup + hot→cold promotion). Keywords: segretario, track, log, decisione, review, cosa ho fatto, stato progetti, consolida."
 ---
 
 # Secretary
 
-Segretario personale che traccia tutto quello che Alessandro fa, decide, e dimentica. Zero input manuale obbligatorio — il sistema osserva e organizza.
+Personal secretary that tracks everything Alessandro does, decides, and forgets. Zero mandatory manual input — the system observes and organizes.
 
 ## Intent
-- Obiettivo: Alessandro ha sempre il quadro completo di dove sta, cosa ha fatto, cosa ha trascurato, e quali decisioni ha preso — senza dover aggiornare niente a mano
-- Ottimizza per: basso attrito — il sistema deve funzionare anche se Alessandro non lo invoca per giorni
-- Sacrifica: granularita' estrema — meglio catturare i pattern che ogni singolo dettaglio
-- Successo: Alessandro smette di perdere il filo tra progetti e riesce a mostrare cosa ha fatto in qualsiasi momento
-- Fallimento: diventa un altro Trello che non aggiorna, oppure produce report formulaici che ignora
+- Goal: Alessandro always has the full picture of where he stands, what he's done, what he's neglected, and what decisions he's made — without manually updating anything
+- Optimize for: low friction — the system must work even if Alessandro doesn't invoke it for days
+- Sacrifice: extreme granularity — better to capture patterns than every single detail
+- Success: Alessandro stops losing track across projects and can show what he's done at any moment
+- Failure: becomes another Trello he doesn't update, or produces formulaic reports he ignores
 
 ## Gotchas
-Da popolare dopo 3-5 usi reali.
+To be populated after 3-5 real uses.
 
-- **Rischio Trello**: se richiede troppo input manuale, Alessandro lo abbandona. Il 90% del tracking deve essere automatico (git-based)
-- **Report formulaico**: se ogni wrap e' identico nella struttura, smette di leggerlo. Variare il focus in base a cosa e' emerso
-- **Overload di info**: 15+ progetti attivi → non elencarli tutti. Focus sui delta: cosa e' cambiato, cosa e' fermo
-- **Decisioni non loggate**: le decisioni importanti avvengono nel flusso di lavoro, non in un momento dedicato. Il wrap deve estrarle dal contesto git
+- **Trello risk**: if it requires too much manual input, Alessandro will abandon it. 90% of tracking must be automatic (git-based)
+- **Formulaic reports**: if every wrap is identical in structure, he stops reading it. Vary the focus based on what emerged
+- **Info overload**: 15+ active projects → don't list them all. Focus on deltas: what changed, what's stuck
+- **Unlogged decisions**: important decisions happen in the work flow, not in a dedicated moment. The wrap must extract them from git context
 
 ## Runtime Rules
-1. **Script first**: eseguire SEMPRE `context_scanner.py` come primo step — dati deterministici prima, ragionamento dopo
-2. **Delta over status**: mostrare cosa e' CAMBIATO, non lo stato completo. "Progetto X non toccato da 12 giorni" > "Elenco di tutti i progetti"
-3. **Max 3 minuti di lettura**: nessun output supera le 500 parole. Se c'e' di piu', sintetizzare e mettere dettagli in file
-4. **Vault trigger**: se un output/risultato merita di essere salvato per portfolio, segnalarlo esplicitamente con path suggerito
-5. **Decisioni con contesto**: ogni decisione loggata ha: cosa, perche', vincoli, alternativa scartata, confidence (alta/media/bassa)
-6. **Zero giudizio su inattivita'**: il segretario non rimprovera — segnala. "12 giorni senza toccare lead-gen", non "hai trascurato lead-gen"
-7. **Cross-project connections**: se due progetti hanno pattern simili o dipendenze, segnalarlo
-8. **Persistenza in data/**: session logs e decisioni salvati in `data/` per consultazione futura
+1. **Script first**: ALWAYS run `context_scanner.py` as the first step — deterministic data first, reasoning after
+2. **Delta over status**: show what CHANGED, not the full status. "Project X untouched for 12 days" > "List of all projects"
+3. **Max 3 minutes of reading**: no output exceeds 500 words. If there's more, summarize and put details in a file
+4. **Vault trigger**: if an output/result deserves to be saved for portfolio, flag it explicitly with a suggested path
+5. **Decisions with context**: every logged decision has: what, why, constraints, discarded alternative, confidence (high/medium/low)
+6. **Zero judgment on inactivity**: the secretary doesn't scold — it flags. "12 days without touching lead-gen", not "you've neglected lead-gen"
+7. **Cross-project connections**: if two projects have similar patterns or dependencies, flag it
+8. **Persistence in data/**: session logs and decisions saved in `data/` for future reference
 
 ## Test Prompt
 
-### Test 1 — Scan dopo 3 giorni di lavoro su un solo progetto
-Input: Alessandro ha lavorato solo su `off-page` per 3 giorni.
-Output atteso: scan mostra off-page come focus recente, segnala 2-3 progetti inattivi con giorni di inattivita', suggerisce se c'e' qualcosa di urgente tra quelli fermi.
+### Test 1 — Scan after 3 days of work on a single project
+Input: Alessandro has worked only on `off-page` for 3 days.
+Expected output: scan shows off-page as recent focus, flags 2-3 inactive projects with days of inactivity, suggests if anything is urgent among the stalled ones.
 
-### Test 2 — Wrap con decisione implicita
-Input: durante la sessione Alessandro ha cambiato l'architettura di una skill (visible nel git diff).
-Output atteso: il wrap identifica il cambio architetturale come decisione, chiede conferma, e la logga con contesto.
+### Test 2 — Wrap with an implicit decision
+Input: during the session Alessandro changed a skill's architecture (visible in the git diff).
+Expected output: the wrap identifies the architectural change as a decision, asks for confirmation, and logs it with context.
 
-### Test 3 — Review settimanale con portfolio candidate
-Input: nella settimana Alessandro ha completato una landing page che performa bene in SERP.
-Output atteso: la review lo identifica come portfolio candidate, suggerisce path vault, e mostra distribuzione focus settimanale.
+### Test 3 — Weekly review with portfolio candidate
+Input: during the week Alessandro completed a landing page that performs well in SERPs.
+Expected output: the review identifies it as a portfolio candidate, suggests a vault path, and shows weekly focus distribution.
 
 ## Input
 
-Invocazione diretta. Il sistema auto-detecta la modalita':
-- **scan**: inizio sessione o richiesta esplicita "stato progetti" / "cosa devo fare"
-- **wrap**: fine sessione o richiesta esplicita "log" / "cosa ho fatto"
-- **review**: richiesta esplicita "review settimanale" / "recap settimana"
-- **consolidate**: richiesta esplicita "consolida" / "pulizia" / fine settimana
-- **decide**: richiesta esplicita "logga decisione" / "ho deciso che..."
+Direct invocation. The system auto-detects the mode:
+- **scan**: session start or explicit request "stato progetti" / "cosa devo fare"
+- **wrap**: session end or explicit request "log" / "cosa ho fatto"
+- **review**: explicit request "review settimanale" / "recap settimana"
+- **consolidate**: explicit request "consolida" / "pulizia" / end of week
+- **decide**: explicit request "logga decisione" / "ho deciso che..."
 
-Se ambiguo, chiedere: "Scan, wrap, review, o consolidate?"
+If ambiguous, ask: "Scan, wrap, review, or consolidate?"
 
 ## Workflow
 
-### Mode: SCAN (inizio sessione)
+### Mode: SCAN (session start)
 
-1. **Context scan deterministico**
+1. **Deterministic context scan**
    ```bash
    python3 personal/skills/secretary/scripts/context_scanner.py --mode scan
    ```
-   Output: JSON con project freshness, focus ultimi 7 giorni, file piu' recenti
+   Output: JSON with project freshness, focus over the last 7 days, most recent files
 
-2. **Analisi pattern**
-   - Quali progetti sono fermi da piu' di 7 giorni?
-   - C'e' lavoro in `.tmp/` non completato?
-   - Ci sono decisioni pendenti in `data/decisions.md`?
-   - Check memory files per contesto persistente
+2. **Pattern analysis**
+   - Which projects have been stalled for more than 7 days?
+   - Is there unfinished work in `.tmp/`?
+   - Are there pending decisions in `data/decisions.md`?
+   - Check memory files for persistent context
 
-3. **Output scan** — max 300 parole:
-   - Focus recente (top 2-3 progetti per attivita')
-   - Alert inattivita' (progetti fermi > 7 giorni)
-   - Pendenze (`.tmp/` incompleti, decisioni aperte)
-   - Suggerimento: cosa ha piu' senso fare oggi
+3. **Scan output** — max 300 words:
+   - Recent focus (top 2-3 projects by activity)
+   - Inactivity alerts (projects stalled > 7 days)
+   - Pending items (incomplete `.tmp/`, open decisions)
+   - Suggestion: what makes the most sense to do today
 
-### Mode: WRAP (fine sessione)
+### Mode: WRAP (session end)
 
-1. **Session diff deterministico**
+1. **Deterministic session diff**
    ```bash
    python3 personal/skills/secretary/scripts/context_scanner.py --mode wrap
    ```
-   Output: JSON con file modificati nella sessione, commit recenti, progetti toccati
+   Output: JSON with files modified during the session, recent commits, projects touched
 
-2. **Estrazione decisioni implicite**
-   - Leggere i commit message e i file modificati
-   - Identificare cambi architetturali, nuove skill, nuovi approcci
-   - Proporre come decisioni da loggare: "Hai cambiato X in Y — lo loggo come decisione?"
+2. **Implicit decision extraction**
+   - Read commit messages and modified files
+   - Identify architectural changes, new skills, new approaches
+   - Propose as decisions to log: "You changed X to Y — should I log this as a decision?"
 
 3. **Portfolio check**
-   - Qualcosa completato merita di andare in `vault/outputs/`?
-   - Suggerire con path: `vault/outputs/YYYY-MM-DD_[topic].md`
+   - Does anything completed deserve to go into `vault/outputs/`?
+   - Suggest with path: `vault/outputs/YYYY-MM-DD_[topic].md`
 
-4. **Salva session log**
+4. **Save session log**
    - File: `data/sessions/YYYY-MM-DD_wrap.md`
-   - Contenuto: progetti toccati, file chiave, decisioni, blockers, note
+   - Content: projects touched, key files, decisions, blockers, notes
 
-5. **Output wrap** — max 400 parole:
-   - Cosa hai fatto (basato su git, non ipotesi)
-   - Decisioni identificate (chiede conferma prima di loggare)
-   - Portfolio candidates (se presenti)
-   - Blockers incontrati (se emergono dal contesto)
+5. **Wrap output** — max 400 words:
+   - What you did (based on git, not assumptions)
+   - Identified decisions (asks for confirmation before logging)
+   - Portfolio candidates (if any)
+   - Blockers encountered (if they emerge from context)
 
-### Mode: REVIEW (settimanale)
+### Mode: REVIEW (weekly)
 
-1. **Week scan deterministico**
+1. **Deterministic week scan**
    ```bash
    python3 personal/skills/secretary/scripts/context_scanner.py --mode review
    ```
-   Output: JSON con distribuzione focus settimanale, progetti per commit count, trend
+   Output: JSON with weekly focus distribution, projects by commit count, trends
 
-2. **Analisi cross-progetto**
-   - Leggere session logs della settimana (`data/sessions/`)
-   - Leggere decisioni della settimana (`data/decisions.md`)
-   - Pattern: dove e' andato il tempo? Cosa e' rimasto indietro?
-   - Connessioni: progetti che si influenzano, pattern ripetuti
+2. **Cross-project analysis**
+   - Read the week's session logs (`data/sessions/`)
+   - Read the week's decisions (`data/decisions.md`)
+   - Patterns: where did the time go? What fell behind?
+   - Connections: projects that influence each other, repeated patterns
 
 3. **Portfolio extraction**
-   - Risultati della settimana che meritano documentazione
-   - Suggerire formato case study: problema → approccio → risultato → lesson learned
+   - Results from the week that deserve documentation
+   - Suggest case study format: problem → approach → result → lesson learned
 
-4. **Output review** — max 500 parole:
-   - Distribuzione focus (% tempo per progetto)
-   - Top 3 cose fatte
-   - Progetti trascurati con raccomandazione
-   - Decisioni prese e loro stato
+4. **Review output** — max 500 words:
+   - Focus distribution (% time per project)
+   - Top 3 things done
+   - Neglected projects with recommendation
+   - Decisions made and their status
    - Portfolio candidates
-   - Suggerimento focus per la prossima settimana
+   - Focus suggestion for next week
 
-### Mode: CONSOLIDATE (periodic — ispirato a KAIROS dream mode)
+### Mode: CONSOLIDATE (periodic — inspired by KAIROS dream mode)
 
-Promozione hot→cold: trasforma lavoro volatile in conoscenza permanente.
+Hot→cold promotion: transforms volatile work into permanent knowledge.
 
-1. **Scan attivita' recente**
+1. **Scan recent activity**
    ```bash
    python3 personal/skills/secretary/scripts/context_scanner.py --mode review
    ```
-   Poi: `git log --since="7 days ago" --oneline --no-merges`
+   Then: `git log --since="7 days ago" --oneline --no-merges`
 
-2. **Scan .tmp/ di tutti i progetti attivi**
-   - Glob `work/*/.tmp/` e `personal/*/.tmp/`
-   - Per ogni `.tmp/` trovato: cosa contiene? E' un pipeline in corso o un residuo?
+2. **Scan .tmp/ across all active projects**
+   - Glob `work/*/.tmp/` and `personal/*/.tmp/`
+   - For each `.tmp/` found: what does it contain? Is it an ongoing pipeline or a leftover?
 
 3. **Audit MEMORY.md**
-   - Leggere `MEMORY.md`
-   - Verificare: le entry in Active sono ancora attive? Qualcosa si e' sbloccato?
-   - Verificare: Learned ha entry > 14 giorni che possono essere archiviate o promosse a Gotchas?
-   - Verificare: Cross-project connections sono aggiornate?
+   - Read `MEMORY.md`
+   - Verify: are entries in Active still active? Has anything unblocked?
+   - Verify: does Learned have entries > 14 days that can be archived or promoted to Gotchas?
+   - Verify: are Cross-project connections up to date?
 
-4. **Proposta consolidation** — NON agire senza approvazione (Gate pattern):
+4. **Consolidation proposal** — DO NOT act without approval (Gate pattern):
 
    ```
    ## Consolidation Proposal
 
    ### MEMORY.md updates
-   - [riga da aggiornare/aggiungere/rimuovere] — motivo
+   - [line to update/add/remove] — reason
 
-   ### Gotchas da aggiungere
-   - Skill [nome]: "[gotcha]" — basato su [evidenza]
+   ### Gotchas to add
+   - Skill [name]: "[gotcha]" — based on [evidence]
 
-   ### .tmp/ da pulire
-   - [path]: [motivo] (pipeline completata / residuo vecchio)
+   ### .tmp/ to clean
+   - [path]: [reason] (completed pipeline / old leftover)
 
    ### Vault candidates
-   - [output]: suggerisco `vault/outputs/YYYY-MM-DD_[topic].md` — [perche']
+   - [output]: suggest `vault/outputs/YYYY-MM-DD_[topic].md` — [why]
 
-   ### Nessuna azione necessaria
-   - [cosa] — [perche' va bene cosi']
+   ### No action needed
+   - [item] — [why it's fine as-is]
 
-   Procedo? (tutto / seleziona / skip)
+   Proceed? (all / select / skip)
    ```
 
-5. **Esecuzione** — Solo dopo conferma:
-   - Aggiornare MEMORY.md
-   - Aggiornare Gotchas delle skill coinvolte
-   - Spostare output in vault/ con header standard
-   - Cancellare .tmp/ approvati
-   - Commit unico: `chore: consolidation — [summary]`
+5. **Execution** — Only after confirmation:
+   - Update MEMORY.md
+   - Update Gotchas of involved skills
+   - Move outputs to vault/ with standard header
+   - Delete approved .tmp/
+   - Single commit: `chore: consolidation — [summary]`
 
-6. **Output consolidate** — max 300 parole:
-   - Cosa e' stato consolidato
-   - Cosa e' stato pulito
-   - Cosa e' stato promosso a vault
-   - Next: suggerimento proattivo se qualcosa merita attenzione
+6. **Consolidate output** — max 300 words:
+   - What was consolidated
+   - What was cleaned up
+   - What was promoted to vault
+   - Next: proactive suggestion if something deserves attention
 
 ### Mode: DECIDE (on-demand)
 
-1. Chiedere ad Alessandro: cosa hai deciso, perche', quali alternative hai scartato
-2. Aggiungere a `data/decisions.md` con formato:
+1. Ask Alessandro: what did you decide, why, what alternatives did you discard
+2. Add to `data/decisions.md` with format:
    ```
    ## YYYY-MM-DD — [Topic]
-   - **Decisione**: [cosa]
-   - **Perche'**: [reasoning]
-   - **Vincoli**: [constraints]
-   - **Alternativa scartata**: [cosa e perche']
-   - **Confidence**: alta/media/bassa
-   - **Stato**: aperta / validata / rivista
+   - **Decision**: [what]
+   - **Why**: [reasoning]
+   - **Constraints**: [constraints]
+   - **Discarded alternative**: [what and why]
+   - **Confidence**: high/medium/low
+   - **Status**: open / validated / revised
    ```
-3. Conferma in 1 riga
+3. Confirm in 1 line
 
 ## Output
 
 ### Session logs
 - Path: `data/sessions/YYYY-MM-DD_[mode].md`
-- Formato: markdown strutturato con header per sezione
+- Format: structured markdown with section headers
 
 ### Decision log
 - Path: `data/decisions.md`
-- Formato: entries cronologiche in append, mai sovrascrivere
+- Format: chronological entries in append mode, never overwrite
 
 ### Portfolio suggestions
-- Path suggerito: `vault/outputs/YYYY-MM-DD_[topic].md`
-- Formato: problema → approccio → risultato → lesson learned
+- Suggested path: `vault/outputs/YYYY-MM-DD_[topic].md`
+- Format: problem → approach → result → lesson learned
 
 ## QA Gates
-- [ ] Context scanner eseguito con successo (dati deterministici presenti)
-- [ ] Output entro limiti parole (scan 300, wrap 400, review 500)
-- [ ] Nessun progetto inventato — solo dati da git e file system reali
-- [ ] Decisioni loggate solo dopo conferma di Alessandro
-- [ ] Session log salvato in `data/sessions/`
-- [ ] Tono: segretario efficiente, non newsletter. Fatti, non opinioni non richieste
+- [ ] Context scanner ran successfully (deterministic data present)
+- [ ] Output within word limits (scan 300, wrap 400, review 500)
+- [ ] No invented projects — only data from real git and file system
+- [ ] Decisions logged only after Alessandro's confirmation
+- [ ] Session log saved in `data/sessions/`
+- [ ] Tone: efficient secretary, not newsletter. Facts, not unsolicited opinions
 
 ---
 
-*v0.1 — Da stabilizzare dopo 3-5 usi reali. Dopo ogni uso: cosa ha funzionato, cosa si e' rotto, cosa era ambiguo.*
+*v0.1 — To be stabilized after 3-5 real uses. After each use: what worked, what broke, what was ambiguous.*
