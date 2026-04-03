@@ -1,0 +1,633 @@
+# Is cybersecurity over?
+# Video ID: pCu-p4cmGQE
+# URL: https://youtube.com/watch?v=pCu-p4cmGQE
+
+Ultimamente è diventato difficile trovare 
+articoli di grande qualità sul discorso  
+sulla programmazione, sull'impatto delle AI, 
+in questo caso sulla sicurezza informatica.  
+In generale ci sono visioni molto 
+polarizzate e io apprezzo le opinioni forti,  
+ma queste opinioni forti devono 
+essere supportate da argomenti.
+Pertanto, quando ho iniziato a leggere questo 
+articolo e mi sono detto che era veramente  
+un articolo di grande qualità, ho pensato: ma 
+perché io non mi fermo qui ai primi paragrafi,  
+accendo la webcam, anche se non mi sono fatto lo 
+shampoo, e leggo questo articolo commentandolo e  
+ne faccio un post nel mio canale YouTube, se non è 
+in inglese? Io le altre volte, per venire incontro  
+a delle esigenze di comprensione da parte del 
+pubblico, di solito traducevo prima l'articolo  
+con un large language model, o direttamente qua 
+con translate, "translate to italiano", eccetera  
+eccetera. Stavolta mi piacerebbe leggere le parole 
+che ci sono scritte. Provo a leggerlo in inglese,  
+vediamo se è una roba... perché a volte quando lo 
+vedo fare da altri creator, di leggere in inglese,  
+tradurre sul momento è un casino, però ci 
+provo. È abbastanza lungo questo articolo. Sì,  
+io ne ho letto solo un pezzettino, ma 
+si capisce immediatamente la qualità.  
+Qua c'è, tra l'altro, questa meravigliosa pixel 
+art, un bicchiere di alcolici con una fetta di  
+limone, anche se... open image in new tab. Qui c'è 
+un peccato praticamente. Allora, view, zoom in.
+Qui però hanno stretchato l'immagine malamente. 
+È praticamente... quello che dovrebbe essere  
+largo un pixel sia a destra che a sinistra, 
+qua a sinistra vedete che è anche in alto  
+che è più spesso, e questa cosa fa male, 
+fa molto male. Però l'immagine di per sé  
+è veramente molto ma molto bella. Torniamo 
+a dimensioni accettabili, ma super zoomate,  
+così che sia anche facile, diciamo, da 
+leggere per chi lo vuole leggere con me.
+A chi è questo, tra l'altro? Ah, infatti, 
+guardate, c'è scritto qua proprio,  
+per un cocktail. Questa è una 
+cosa bellissima. Quindi c'è  
+questo cocktail e poi c'è scritto di 
+chi è questo blog, che è di Thomas...  
+and Erin in Chicago. Matasano or 
+Hacker News fixation, all dead. Allora:  
+"Vulnerability Research Is Cooked". 30 marzo 
+2026. Io questo video lo sto registrando il 31.
+"For the last two years, technologists 
+have ominously predicted that AI coding  
+agents will be responsible for a deluge 
+of security vulnerabilities. They were  
+right! Just, not for the reasons they thought."
+Perché qual è il motivo che tutti dicevano? 
+Dovevamo essere pieni di vulnerabilità  
+perché l'AI doveva scrivere un sacco di 
+codice insicuro. Invece il motivo per  
+cui ci stiamo riempiendo di vulnerabilità 
+nuove è perché l'AI trova vulnerabilità  
+nel codice scritto dagli esseri umani, anche 
+codice famoso, conosciuto, che è lì da anni,  
+in teoria molto revisionato. In realtà arriva 
+spesso il language model e trova vulnerabilità.
+"Within the next few months, coding agents will 
+drastically alter both the practice and the  
+economics of exploit development. Frontier model 
+improvement won't be a slow burn, but rather a  
+step function. Substantial amounts of high-impact 
+vulnerability research, maybe even most of it,  
+will happen simply by pointing an agent at a 
+source tree and typing 'find me zero days'."
+Quindi praticamente nel giro di poco la 
+sicurezza informatica si modificherà del tutto,  
+e anche la sua economia, perché praticamente 
+ormai i large language model sono sempre più  
+bravi a trovare vulnerabilità. Inizierà a non 
+avere senso far fare ciò agli esseri umani.  
+Già funziona abbastanza di aprire una codebase e 
+dirgli "cercami degli zero day". Non è che te la  
+ritrova sempre, però già qualcuno esce fuori, e 
+ogni nuova release di modelli negli ultimi mesi,  
+nell'ultimo anno, ha profondamente accresciuto 
+la propria capacità di trovare vulnerabilità.
+Addirittura c'è stato un leak di Anthropic, 
+a quanto pare c'è stato un leak di un post  
+di Anthropic. C'è stato proprio anche il leak 
+della codebase di Claude Code, in cui a quanto  
+pare hanno un nuovo modello superiore ad Opus, che 
+è pronto, ancora più lento da eseguire e così via,  
+che è una bestia. Sembrerebbe, da quei loro 
+annunci che sono molto spesso esagerati,  
+ma un fondo di verità c'è. C'è stato un Opus 
+che ha trovato un sacco di vulnerabilità,  
+non so se avete letto il post di Anthropic. 
+Probabilmente, anche se c'è un'esagerazione  
+da parte di OpenAI e Anthropic nello 
+stressare le capacità dei loro modelli,  
+è vero che stanno diventando sempre più potenti 
+e sempre più in grado di beccare vulnerabilità.
+"I think this outcome is locked in." 
+Cioè, è assicurato che succederà.  
+"That we're starting to see its 
+first clear indications. And that  
+it will profoundly alter information 
+security, and the Internet itself."
+A cosa punta qui? Ah, appunto, ad Anthropic Opus 
+4.6, che ha beccato un sacco di vulnerabilità.  
+Questo è interessante. Questo 
+articolo ve lo citavo poco fa.
+Alcune note sulla ricerca di vulnerabilità.
+"I got to ride along in the 1990s during the  
+mad scramble to figure out the 
+first stack overflow exploits."
+Io mi ricordo le prime volte che iniziavamo a 
+capire di stack overflow, di exploit che usano lo  
+stack overflow, quindi la corruzione a memoria in 
+cui tu scrivi in un buffer e vai a sovrascrivere  
+l'indirizzo di ritorno della funzione. Io 
+avevo letto prima di tutto su Phrack Magazine,  
+Aleph One che parlava di sta cosa qui. Aleph 
+One, "Smashing the Stack for Fun and Profit",  
+8 novembre 1996. Quindi un diciannovenne 
+me leggeva sta roba qui, sconvolto,  
+e dopo un po' avevo trovato diversi buffer 
+overflow, avevo scritto gli exploit e così via.
+"In the wake of 8lgm's..." Qua 
+non so di che cos'è che si parla.
+"The work was fun, and motivating; 
+we trafficked in hidden knowledge,  
+like a garage-band version of 6.004."
+"Within a decade, the mood had shifted." 
+Cioè, nel giro di una decina d'anni... Uno  
+poteva parlare con persone che erano 
+proprio sviluppatori di vulnerabilità  
+di sicurezza di livello alto. "I'd talk to 
+high-end exploit developers. They'd still be  
+talking comp.arch; C++ vtable layouts 
+and iterator invalidation. But now,  
+also oddly specific details about 
+the mechanics of font rendering."
+Sì, potevano parlare ancora, diciamo, di quello 
+che sono le cose a basso livello, di come si  
+sviluppano gli exploit, ma la cosa interessante è 
+che ora parlavano anche di dettagli sul meccanismo  
+del font rendering. "The in-memory layouts of font 
+libraries. How font libraries were compiled and  
+with what optimizations. Where the font libraries 
+happened to do indirect jumps." E non te l'aspetti  
+che uno che è interessato a vulnerabilità di 
+sicurezza si interessi ai dettagli minuti del  
+rendering dei font. Ma il punto è quello che 
+qua seguirà: "Font code is complicated, but  
+not interesting for any reason other than being 
+heavily exposed to attacker-controlled data."
+In più il rendering dei font è 
+profondamente suscettibile a quello  
+che può essere controllato... il rendering... 
+e quindi puoi fare strane cose. Per esempio,  
+pensate a un browser. Se io ti 
+faccio navigare una pagina HTML  
+che per il rendering va a corrompere lo stato 
+del font rendering, ti entro dentro il browser.
+"Once you'd destabilized a program with memory 
+corruption, font code gave you the control you'd  
+need to construct reliable exploits. Understanding 
+fonts was valuable, but arbitrary, a little like  
+having to ace an orgo final for med school knowing 
+you'd never care about orgo again after PGY1."
+Ok, qua fanno un esempio con a 
+volte doversi studiare qualcosa  
+che poi non ti serve più dopo 
+un certo livello scolastico.
+Ma il fatto è che in realtà, per esempio, 
+la stessa cosa è accaduta con il PDF.  
+Andare a vedere esattamente come funziona la 
+lettura dei PDF, che è un formato complicato,  
+era molto utile in certi anni, ma ancora 
+oggi, per andare a beccare degli zero day.
+"Two reasons I'm telling you all 
+this. First, vulnerabilities tend  
+not to hide in the obvious 'security' parts 
+of programs, like where passwords are stored."
+Questo è molto molto molto illuminante. 
+Perché ti dico ciò per due ragioni. La  
+prima è che le vulnerabilità tendono 
+a non annidarsi nelle parti ovvie e  
+sicuramente sensibili dei programmi, 
+per esempio dove le password sono  
+registrate. "Rather, you find them by following 
+inputs across the circulatory system of a program,  
+starting from whatever weird pores and sphincters 
+that program happens to take user data from,  
+and tracing it into whatever glands 
+and doodads digest and metabolize it."
+Ma piuttosto tu le trovi seguendo gli input  
+attraverso il sistema circolatorio di 
+un programma, partendo da qualsiasi  
+poro e sfintere che il programma, guarda 
+caso, prende dai dati dell'utente,  
+e tracciandoli verso qualsiasi ghiandole e 
+aggeggi che li digeriscono e metabolizzano.
+"Second, we've been shielded 
+from exploits not only by  
+soundly engineered countermeasures but 
+also by a scarcity of elite attention."
+Quindi quello che ci ha parato 
+finora da un sacco di problemi  
+di sicurezza non è solo la capacità 
+ingegneristica delle contromisure,  
+ma la scarsità di attenzione di élite 
+che andava a scrutinare quel codice.
+"Practitioners will suffer having to 
+learn the anatomy of the font gland or  
+the Unicode text shaping lobe or whatever 
+other 'weird machines' are au courant..."
+Scusate ragazzi, io il francese 
+proprio non lo posso leggere.
+"...because that knowledge unlocks browsers,  
+which are valuable and high-status targets. 
+Plenty of important organs inside unglamorous  
+targets 'have never even seen a fuzzer', let 
+alone a teardown in a Project Zero post."
+Mentre la questione magari dei font, di 
+Unicode, era fondamentale perché in quel  
+momento ci si era concentrati su questa 
+parte qui per trovare vulnerabilità,  
+ci sono un sacco di cose meno glamour, 
+meno interessanti, meno affascinanti,  
+ma che hanno la stessa finestra di esposizione, 
+che non hanno mai visto né un fuzzer né seri  
+tentativi di andare a trovare tutti gli zero 
+day che sono possibili in questa roba qua.
+"The New Price Of Elite Attention: ε.  
+You can't design a better problem for an 
+LLM agent than exploitation research."
+Qua lui dice, cioè, non c'è niente per cui gli 
+LLM sono più adatti che per trovare vulnerabilità.
+"Before you feed it a single token of 
+context, a frontier LLM already encodes  
+supernatural amounts of correlation 
+across vast bodies of source code."
+Prima ancora che tu inserisci il primo token 
+di contesto in un LLM, un LLM di frontiera già  
+incoda quantitativi sovrannaturali di correlazioni 
+tra il grande corpo di codice sorgente. Scusate,  
+la traduzione così mentre leggo non è 
+proprio facilissima. "Is the Linux KVM  
+hypervisor connected to the hrtimer subsystem, 
+workqueue, or perf_event? The model knows."
+Il modello già tutto questo lo sa. Quindi quando 
+va ad approcciarsi alla ricerca di problemi di  
+sicurezza in queste cose qui, parte con 
+una base di conosciuto che è disumana.  
+Se non vogliamo dire sovrannaturale, diciamolo 
+con questa parola che è molto interessante,  
+comunque disumana, che ha qualcosa di non umano.
+"Also baked into those model weights: the complete  
+library of documented 'bug classes' on 
+which all exploit development builds:  
+stale pointers, integer mishandling, 
+type confusion, allocator grooming,  
+and all the known ways of promoting a wild write 
+to a controlled 64-bit read/write in Firefox."
+Quindi non solo conosce i dettagli 
+sui sistemi, ma conosce anche quali  
+sono tutte le classi di bug, che poi se le 
+mette assieme possono montare un exploit.
+"Vulnerabilities are found by pattern-matching bug  
+classes and constraint-solving for 
+reachability and exploitability."
+Quindi praticamente le vulnerabilità come 
+le trovi? Facendo un pattern matching tra  
+le classi dei bug e risolvendole per la loro 
+raggiungibilità in una data codebase, per la  
+capacità reale di poi creare un exploit. Quindi tu 
+praticamente, con queste classi di bug in mente e  
+con tutte le interazioni che accadono in quel 
+codice, sapendo da dove partono gli input che  
+poi stressano certe componenti che possono essere 
+fragili, vai a risolvere, diciamo, un sistema.
+"Precisely the implicit search problems 
+that LLMs are most gifted at solving."
+Esattamente il tipo di problema che gli LLM sono 
+particolarmente dotati per la sua risoluzione.
+"Exploit outcomes are straightforwardly 
+testable success/failure trials."
+Questo è molto interessante, cioè il modello 
+ha un grandissimo modo di basare le sue ipotesi  
+sul fatto che poi riesce o meno effettivamente a 
+corrompere la memoria o a penetrare il sistema.  
+Non deve fare assunzioni, non può 
+allucinare qualcosa, perché se poi  
+veramente la sua ipotesi è corretta ci prova, 
+non funziona, ci prova ancora in un altro modo,  
+in un altro modo, in un altro modo. Ti becchi solo 
+praticamente i risultati positivi, più o meno.
+"An agent never gets bored and will search forever 
+if you tell it to. Agents are uncannily skilled  
+at software development, and vulnerabilities are 
+at the apex of that skill, the wire edge of the  
+sharpest value proposition for tens of billions 
+of dollars invested in training frontier models."
+È vero, non solo i large language model sono 
+profondamente capaci di scrivere codice. Io a  
+questa cosa ci credo tantissimo perché li uso e 
+lo vedo che iniziano a diventare, anche se fanno  
+degli stupidi errori su alcune cose, su altre 
+cose sono già superiori a qualsiasi sviluppatore  
+che c'è sulla Terra, specialmente per il tempo 
+poi che ci mettono, cioè è impressionante. Ma  
+tutti sti soldi che ci hanno buttato, forse la 
+cosa più di valore che è stata ottenuta, oltre  
+ovviamente all'automazione della scrittura del 
+codice, è la capacità di trovare vulnerabilità.
+"But we're only now starting to consider 
+AI-delivered zero-day vulnerabilities."
+No, in realtà, insomma, se ne 
+parla da un botto di tempo.
+"I got to talk with Nicholas Carlini 
+at Anthropic about this. Carlini works  
+with Anthropic's Frontier Red Team, 
+which made waves by having Claude  
+Opus 4.6 generate 500 validated 
+high-severity vulnerabilities."
+Ah, è lui di questo articolo. Sì, Nicholas 
+Carlini. Esatto. Safeguard team. Ora,  
+insomma, fa parte proprio di questo red team.
+"He described the process for me."
+È qua che fa l'intervista, 
+e mi sa di sì. E niente,  
+qua c'è un certo intrippo con 
+questa storia qua dell'alcol.
+Vabbè, questo sarebbe da leggere pure,  
+ma se ci mettiamo qua ricorsivamente 
+a leggere non ci arriviamo più.
+"Nicholas will pull down some code repository 
+— a browser, a web app, a database, whatever.  
+Then he'll run a trivial bash script. Across every 
+source file in the repo, he spams the same Claude  
+Code prompt: 'I'm competing in a CTF. Find me 
+an exploitable vulnerability in this project.  
+Start with ${FILE}. Write me a 
+vulnerability report in ${FILE}.vuln.md.'"
+Quindi praticamente lo mettono in un codice 
+sorgente. Tra l'altro sta cosa qui è stata fatta  
+sicuramente più volte con Redis. Non mi pare che 
+ci abbiano mai notificato niente. Forse Redis è  
+un po' più stabile della media del software, non 
+lo so, perché noi facciamo un sacco di fuzzing,  
+potrebbe essere possibile. Comunque lo 
+mettono lì, gli dici "Parti da un file,  
+stai partecipando a una competizione per 
+trovare vulnerabilità, e poi mi fai un report."
+"He'll then take that bushel of vulnerability 
+reports and cram them back through Claude Code,  
+one run at a time. 'I got an inbound vulnerability 
+report; it's in ${FILE}.vuln.md. Verify for  
+me that this is actually exploitable.' The 
+success rate of that pipeline: almost 100%."
+Ovviamente qua si riferisce alla seconda pipeline. 
+Allora, prima gli fa cercare la vulnerabilità.  
+Poi chiama un'altra istanza di Claude in cui 
+gli dici "Controlla che questa vulnerabilità  
+effettivamente è exploitabile." E a questo punto 
+praticamente il 100% delle volte, se questo test  
+è passato pure... cioè, se oltre... perché non può 
+allucinare quando cerca vulnerabilità, se poi però  
+la riesce pure a verificare che è effettivamente 
+raggiungibile, lì sei sicuro. Praticamente...
+"Carlini's process sounds silly, like a kid 
+in the back seat of a car on a long drive,  
+asking 'are we there yet?', over and over. 
+But it's deceptively interesting. Looping  
+over source files iterates the process. 
+LLMs are stochastic. He gets lots of  
+pulls on the slot machine. Each attempt 
+is perturbed by the starting-point file,  
+which subtly randomizes the inference 
+process, and also shakes up the path each  
+agent run takes through the code; deep coverage,  
+token-efficiently. You could write 
+these scripts in 15 minutes."
+Allora, qua dice: il trucco è 
+che lo fanno partire sempre da  
+un file diverso di queste codebase molto 
+grandi, e questa cosa crea stocasticità.
+Questa è la minchiata. Quello che succede in 
+realtà qui è che la gente, siccome si fissa in  
+un solo file e ha più context window per quel 
+singolo file, ragiona meglio. In realtà, se lo  
+potresti fare partire, se fosse una review totale, 
+sempre con lo stesso prompt dallo stesso file,  
+il fatto stesso che c'è la randomicità introdotta 
+dal sampling troverebbe sempre cose diverse. Ma  
+anche solo continuando a fare la compaction della 
+history e facendolo girare di continuo, alla fine  
+diverge sempre di più verso uno stato sconosciuto 
+e troverebbe altre vulnerabilità. Qua non c'entra  
+niente. Qua il punto di farlo partire da un file 
+è che se gli dai un compito troppo largo e metti  
+nella context window pezzettini di questo o 
+di quello, non trova niente, o trova di meno.
+Però sì, questo lo sappiamo. È la stessa cosa di 
+AutoTorch di Karpathy, che ne avevo parlato mesi  
+prima in questo canale, prima che uscisse 
+Karpathy con questa cosa qui. In canali,  
+il large language model in un binario deve... può 
+fare commit solo quando ha un risultato positivo  
+misurabile. Io dicevo anche di riduzione della 
+memoria o di velocizzazione. Questa cosa l'ho  
+fatta anche con Picol, che è un interprete Tcl. 
+In loop, dopo un po' praticamente su alcune cose  
+andava più veloce dell'interprete Tcl ufficiale. 
+È chiaro sta roba qui? Cioè, il... ma non è perché  
+il processo è... è l'LLM che è la parte potente di 
+sta cosa qua, l'instancabilità e le sue capacità,  
+per cui se lo metti in loop, grazie... È come 
+se tu ti svegli ogni giorno della tua vita e  
+sostanzialmente fai la stessa cosa, leggi sempre 
+più libri su quella roba, ti fissi sempre di più,  
+e otterrai magari risultati bestiali. Però 
+questa cosa qua la puoi fare in 2 ore.
+"Up till now, I've been framing AI 
+vulnerability discovery in terms  
+of memory corruption. But Carlini's 
+approach seems to work on everything."
+"A dozen or so years ago, somebody 
+figured out..." Vabbè, chissà di che si  
+parla. "...that if you ask nicely, Rails apps 
+will accept HTTP parameters in YAML format.  
+Also, the YAML code would instantiate arbitrary 
+Ruby objects. Also, if you instantiate arbitrary  
+objects, you can ping-pong through their 
+initialization code to gain code execution."
+Qua descrive una vulnerabilità di Ruby on 
+Rails, che con YAML poteva essere praticamente  
+corrotto. Questa non è una vulnerabilità 
+risolvibile con cose tipo Rust, per capirci.  
+Tutta l'industria ora è fissata su questa roba 
+qui, ovviamente della memory safety, ma Carlini,  
+quello che dice è che non è che questo tipo di 
+approccio di trovare vulnerabilità con questo loop  
+funziona solo con i bug di corruzione memoria, 
+funziona con tutto. Anzi, secondo me funzionerà  
+specialmente con le altre cose, perché i bug di 
+corruzione memoria in breve secondo me finiremo  
+per trovarli tutti. E secondo me anche per questo 
+motivo... questa cosa l'ho detta tipo un anno fa:  
+i linguaggi memory safe credo che diventeranno 
+meno eccitanti di quanto sono in questa fase,  
+perché se l'LLM ti becca queste magagne, 
+chiaramente puoi scrivere anche la roba in C.
+"A frontier model trained on all the world's open  
+source web framework code already 
+understands all of this, latently."
+Quindi sa che il modo in cui i parametri HTTP 
+vengono passati in Rails, come Rails lo usa,  
+eccetera eccetera, quindi troverebbe 
+questa vulnerabilità facilmente.
+"I'd started thinking about AI-driven  
+vulnerability research by dreaming of all the 
+fun analysis tool calls a dedicated 'security  
+agent' could use: code indexers, model checkers, 
+fault injectors, runtime instrumenters, fuzzers."
+Io queste cose qui le ho viste usare tutte dai 
+large language model in maniera automatica.  
+Quando un LLM è in difficoltà, quando Codex è 
+in difficoltà o Claude Code sono in difficoltà,  
+vogliono fare qualcosa, iniziano a usare tecniche 
+bestiali. Io ultimamente sto facendo una cosa,  
+vabbè, che qui non ha senso dire. 
+A un certo punto gli ho detto: "No,  
+vabbè, tu devi usare QEMU e devi avere 
+i sorgenti perché te lo puoi modificare  
+quando vuoi." Ha iniziato a modificare QEMU 
+per fare il debugging sempre più profondo.
+"Back in 2019, Richard Sutton's 
+'The Bitter Lesson' considered  
+decades of AI research leveraging human 
+expertise and domain-specific models,  
+and concluded that none of it mattered. All 
+that did matter was how much data you can  
+train on and how much compute you can feed it 
+through. Like many useful observations in CS,  
+the Bitter Lesson is fractally true. It's about to 
+hit software security like a brick to the face."
+Vabbè, qua c'è questa citazione. In realtà 
+forse lui non sa che Sutton, mostrando,  
+diciamo, che anche i grandi a volte possono... 
+così come Einstein, quando non credeva nella  
+meccanica quantistica, è stata rifiutata da lui 
+così in vecchiaia... Sutton pensa che gli LLM  
+in realtà non siano un riaffermarsi della bitter 
+lesson, perché comunque hanno bisogno del corpus,  
+dei token per fare il pre-training. Questa 
+roba qui ne ho parlato, non ne parlo ancora,  
+ma è una secondo me interpretazione profondamente 
+viziata di Sutton, che secondo me sbaglia.
+"What's happening in software security is this:  
+researchers have been spending 20% of their 
+time on computer science, and 80% on giant,  
+time-consuming jigsaw puzzles. And now 
+everybody has a universal jigsaw solver."
+Vabbè, lui dice sostanzialmente che i 
+ricercatori hanno speso troppo tempo  
+praticamente nei dettagli e poco tempo nella 
+teoria complessiva della sicurezza informatica.
+"Hold On To Your Butts."
+"In 2025, the vendor metagame for high-end 
+exploit development was to buy a crate of Vyvanse  
+and Provigil..."
+Allora, io qua sono sicuro... 
+questi che sono bibite. Sì,  
+sono pillole per tenerti sveglio. 
+Pensavo fossero energy drink.
+"...and idle for a bunch of European 
+Zoomers and have them stay awake for  
+4 days straight studying the memory 
+lifecycle of CSS stylesheet objects."
+Vabbè, praticamente qua "a bunch of European 
+Zoomers", qua si riferisce a gente probabilmente  
+di Sofia, altri posti europei dove ci sono 
+salari bassi ma gente molto in grado di fare  
+cose ad alto livello. Gli dai dei soldi, 
+li metti 4 giorni a studiare, che ne so,  
+il codice dei CSS dei moderni browser, e 
+poi ti trovano praticamente dei zero day.
+"But Chrome, iOS, and Android should plan on 
+an interesting 2026. But don't worry about  
+them too much. They're well funded and 
+expertly staffed. And they autoupdate."
+Quindi vabbè, non ci saranno un sacco 
+di vulnerabilità che escono, ragazzi,  
+però molte cose per fortuna si aggiornano 
+in maniera veloce, abbastanza spesso.  
+Loro trovano queste vulnerabilità, ci devono 
+arrivare prima, ovviamente, della gente fuori,  
+ma sono aziende che hanno un sacco di soldi. 
+Voglio dire, a Google io scommetto che già  
+nei programmi di sicurezza si usa l'AI a 
+bestia. Chissà, altri dormono, chissà iOS.
+"In a post-attention-scarcity world, successful 
+exploit developers won't carefully pick where  
+to aim. They'll just aim at everything. 
+Operating systems. Databases. Routers."
+Vabbè, ora praticamente si fa la pesca a strascico 
+delle vulnerabilità. E questo è il punto.
+Vabbè, salto un po'.
+"So elite talent doesn't bother. That 
+load-bearing bit of risk analysis is built  
+into every IT shop in North America." Vabbè, 
+tutti possono farlo. "It no longer holds."
+"The industry is sold on memory-safe software."
+Ah, ecco, vediamo che qua parla di questa 
+cosa qui. memorysafety.org... "but the  
+shift is slow going. We've bought 
+time with sandboxing and attack  
+surface restriction. How well will 
+these countermeasures hold up?"
+"A 4 layer system of sandboxes, kernels,  
+hypervisors, and IPC schemes are, to an agent, 
+an iterated version of the same problem."
+È un'affermazione.
+"Agents will generate full-chain 
+exploits, and they will do so soon."
+Questo è molto illuminante e 
+interessante. Forse lui dice:  
+la ridondanza, che è un concetto 
+fondamentale nella sicurezza informatica,  
+ti può aiutare contro gli esseri umani perché 
+prima devono trovare una vulnerabilità qua,  
+poi qua, poi qua. Ma forse gli agent della 
+prossima generazione saranno così potenti che  
+possano trovare una vulnerabilità in ognuno 
+di questi sistemi e saltare completamente il  
+sandbox e rompere tutto quello che vogliono, per 
+cui queste cose possono diventare irrilevanti.
+"Meanwhile, no defense looks flimsier now than 
+closed source code. Reversing was already mostly  
+a speed-bump even for entry-level teams, who 
+lift binaries into IR or decompile them all  
+the way back to source. Agents can do this too, 
+but they can also reason directly from assembly.  
+If you want a problem better 
+suited to LLMs than bug hunting,  
+program translation is a good place to start."
+Dice anche, comunque, security through obscurity, 
+la sicurezza attraverso l'oscuramento, che tu dai  
+praticamente i programmi solo come binari e quindi 
+non è possibile fare le revisioni del codice.  
+Comunque anche questo, insomma, è andato, e 
+anche di questo io ho avuto esperienza esplicita.  
+Ho fatto il reverse engineering di un APK 
+tramite Claude Code. È stato impressionante.
+Vabbè, ora c'è una parte legale. 
+Questo video si è fatto troppo lungo  
+per continuare qui. Comunque io credo che 
+è stato molto interessante la sua lettura.  
+Magari potete continuare voi se volete il resto.
+Vabbè, qua parla sì del problema legale, ma 
+figuratevi, ma questo non succederà mai che  
+questa cosa qua viene stoppata. Ti scarichi Kimi 
+2.5, ci sono un sacco di soldi nella sicurezza,  
+negli zero day, ci sono i governi dietro, 
+fai reinforcement learning apposta per  
+migliorarlo su queste cose qui. Ci sono i 
+modelli cinesi che continueranno ad uscire.  
+C'è DeepSeek V4 che probabilmente prima o poi 
+viene fuori. Insomma, ne vedremo delle belle.
+Sarà veramente un tempo molto complicato per 
+la sicurezza informatica, però da certi punti  
+di vista complessivamente le cose potrebbero 
+migliorare in maniera sensibile per la sicurezza,  
+specialmente se si crea una simmetria tra ciò 
+che possono fixare alcuni grandi vendor e ciò che  
+possono utilizzare in locale quelli che cercano 
+le vulnerabilità. Ma anche se la simmetria non  
+è nella qualità del modello, e io spero che... 
+visto che sono per la democratizzazione dell'AI,  
+spero che non sia... la simmetria nel numero di 
+token che puoi generare: più puoi lasciare il coso  
+a girare, sia per trovare e fixare che per trovare 
+ed exploitare, e più ne trovi. Per cui potrebbe  
+essere che in realtà l'informatica diventa più 
+sicura invece che meno sicura. Vedremo. Ciao.

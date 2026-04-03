@@ -1,0 +1,176 @@
+# Aren't juniors maturing into seniors because of AI? Maybe it's more complicated than that.
+# Video ID: 6mvq4kVkwzc
+# URL: https://youtube.com/watch?v=6mvq4kVkwzc
+
+Allora, c'è questa cosa che si ripete per ora 
+di continuo: la vedo scritta qua sul canale, la  
+vedo nei commenti di Hacker News e la vedo nelle 
+discussioni che si generano su X e su Blue Sky.  
+A proposito di ciò, sono costretto a ripetere 
+tutti i miei post di microblogging sia su  
+X/Twitter che su Blue Sky. Ma, mentre all'inizio 
+speravo che si fosse creato un traino verso Blue  
+Sky, ora mi pare che tutti siano banalmente 
+tornati su X e il volume delle discussioni su  
+Blue Sky — sulla sfera IT, quantomeno quella 
+che mi compete — mi sembra essere sempre più  
+scarno. Questa è una considerazione a margine di 
+una questione di cui avevamo parlato in questo  
+canale in maniera piuttosto approfondita e che 
+ora ha un'evoluzione. Alla fine i social network  
+si instaurano e vincono non per considerazioni di 
+tipo tecnico, ma per inerzia. Tutti vogliono stare  
+dove sono tutti, come quando i bar diventano 
+famosi nei centri delle città, a volte anche  
+posti che non hanno alcun merito; perché la 
+piattaforma di microblogging oggi, anche a  
+livelli di scalabilità importanti, la metti su con 
+10 persone per servire diversi milioni di utenti.
+Però questo è quello che sta succedendo. Comunque 
+in queste conversazioni si parla sempre di questa  
+storia qua: di come faremo ora che c'è l'AI 
+che scrive tanto codice per noi e ci assiste,  
+a formare i prossimi senior developer? Perché 
+sono quelli che saranno capaci di usare l'AI e  
+così via. Ma questa discussione secondo 
+me parte da un'analisi errata di quello  
+che succede in questo momento. In questo 
+momento c'è una grande percentuale degli  
+sviluppatori senior più anziani 
+— che hanno 40, 45 o 60 anni,  
+si pensi per esempio a Linus Torvalds — che 
+utilizza l'intelligenza artificiale. Lui ha  
+fatto delle dichiarazioni incredibili, dicendo 
+che su certe cose probabilmente l'AI scrive  
+meglio di come scriverebbe lui. Insomma, è 
+molto AI positive: i coding agent e gli LLM  
+li utilizza e reputa che siano uno strumento 
+potente, così come faccio io o come fa DHH.
+Quindi c'è la generazione dei programmatori senior 
+che si sono formati in quegli ambienti e in quelle  
+atmosfere di cui parlavamo mesi fa sul canale: 
+prima programmando in Basic o in Assembly negli  
+home computer, nello ZX Spectrum o nel Commodore 
+64, poi avendo una formazione di base forte con il  
+C o con altri linguaggi di alto livello come Ruby 
+e Python, ma non già nell'era dei framework. DHH i  
+framework li ha in qualche modo inventati, quelli 
+del backend con Ruby on Rails. Forse c'erano altre  
+cose prima, ma è stato il primo grande framework 
+backend a diventare di largo uso, permettendo di  
+creare applicazioni sfruttando dei pattern che 
+si incarnavano in moduli già precostituiti.
+Mentre invece gli sviluppatori che avevano già 
+una certa seniority, ma che non avevano la stessa  
+formazione e la stessa profondità — quindi quelli 
+più giovani, formati come "seconda generazione"  
+della grande ondata della programmazione — 
+molto spesso sono più scettici con l'AI o  
+dichiarano di avere meno risultati. E ancora di 
+più vedo questa cosa con i programmatori ancora  
+più giovani che dicono: "Ma a me non sembra 
+che si possano fare le cose che dite voi".  
+Per cui il problema potrebbe essere non tanto se 
+con l'AI si potranno creare questi sviluppatori.  
+I senior in questo momento utilizzano l'AI 
+con grandi risultati perché sanno già,  
+ogni volta che fanno scrivere codice, 
+cosa c'è dentro e come "sterzare" l'AI.
+La questione potrebbe essere quella più 
+spinosa — e capisco molto più difficile  
+da dire perché poi ti diranno "Ah, boomer" — 
+ovvero che forse, siccome con l'ondata della  
+nuova programmazione (JavaScript, i frontend dove 
+non capisci niente di quello che stai facendo,  
+la programmazione come mestiere e non come 
+passione), si hanno poche basi teoriche e poco  
+approfondimento. Forse quella situazione lì 
+ha creato i programmatori che ora non sono  
+in grado di utilizzare un mezzo così potente. 
+Perché questo mezzo lo puoi utilizzare se non  
+sai bene quello che si sta generando nel codice 
+a livello sintattico o di utilizzo spicciolo di  
+un framework, ma non lo puoi utilizzare se non 
+capisci invece le grandi questioni legate alla  
+cosa che stai facendo: devi essere padrone dei 
+concetti. Siccome abbiamo una quantità enorme  
+di sviluppatori formatisi nell'ultima decade 
+che sono capaci di scrivere piccoli frammenti  
+di programma in isolamento all'interno 
+di framework, ma che non capiscono i  
+concetti più generali dell'informatica, allora 
+probabilmente falliscono per questo motivo qui.
+Vi faccio un esempio. Per ora sto lavorando 
+moltissimo scrivendo l'inferenza di grandi  
+sistemi in C. Ho fatto Voxstral, Flux, ora 
+sto facendo Z-Image e così via. Io un kernel,  
+uno shader MPS per le GPU Metal di Apple, non 
+lo avevo mai scritto. Avevo letto alcuni shader  
+CUDA che tanto diversi non sono — alla fine 
+sono scritti in un sottoinsieme del C++ — ma  
+devi capire più o meno come funzionano le 
+GPU e la parallelizzazione per capire che  
+cos'è che sta accadendo. Quando orchestri 
+l'inferenza di un modello devi capire quali  
+sono le tecniche che lo fanno andare veloce. 
+Se una determinata parte è memory bound, puoi  
+ucciderti a scrivere kernel più efficienti, ma 
+non andrà perché il limite è la banda di memoria.  
+C'è una sproporzione enorme tra la banda di 
+memoria delle schede video Nvidia high-end e  
+Metal, ma la sproporzione non è assolutamente 
+proporzionale a quella che c'è invece nel  
+"compute", cioè quante operazioni al secondo 
+possono fare. Per cui, quando il problema è la  
+banda della memoria e non puoi fare il pipelining 
+di diversi utenti nella stessa inferenza,  
+allora con Metal te la puoi giocare. Invece 
+quando è compute bound, che è un problema di  
+numero di moltiplicazioni al secondo, allora lì 
+sei perso rispetto alle schede video high-end.
+Al di là di queste questioni specifiche, 
+poi capisci qual è l'architettura. Se stai  
+facendo l'inferenza di un modello di sintesi 
+delle immagini, devi sapere come funziona  
+l'architettura, cosa fa il VAE, cosa fanno i 
+diversi blocchi, perché alcuni sono singoli e  
+altri doppi, come funziona un text encoder, 
+perché prima c'è l'inferenza di un LLM per  
+fare l'estrazione o, se stai facendo Voxstral, 
+perché invece il decoder è un LLM. Quindi devi  
+fare sempre il sampling a temperatura zero, 
+o capire quando c'è ambiguità come muoverti.  
+Fatto sta che io capisco questi concetti, ma 
+gli shader MPS e le chiamate specifiche delle  
+API Metal non le avevo utilizzate mai; eppure 
+scrivo codice con successo su queste piattaforme.
+Quindi, evidentemente, il problema non è che 
+dovevi avere esperienza precisa su ogni API:  
+se non ti eri fatto le ossa a scrivere shader 
+Metal, non significa che non puoi scriverli con  
+l'intelligenza artificiale. Piuttosto la 
+questione è questa: puoi fare cose per cui  
+non avevi un'esperienza diretta nelle 
+minuzie, ma di cui capivi i concetti.  
+Può venire il dubbio che il problema 
+sia un altro, ovvero che abbiamo formato  
+generazioni di programmatori con un approccio un 
+po' debole ai concetti. Il problema con l'AI è  
+questo, e non il fatto che non si siano 
+arrovellati per anni a fixare il singolo bug.  
+Non voglio dire che necessariamente sia una o 
+l'altra cosa; forse c'è una compenetrazione dei  
+due problemi, unita alle questioni psicologiche 
+di perdita del lavoro o della diversa formazione  
+ricevuta. Alcuni sviluppatori, abituati a sentirsi 
+un po' delle "prime donne" ad aspirare a RAL e  
+stipendi alti, ora si sentono dire: "Guarda, 
+quello che sapevi fare e che consideravi così  
+importante è in parte replicabile". Per cui 
+o diventi una persona di idee, di concetto,  
+di "big picture", oppure sappi che per conoscere 
+solo l'ultimo framework e andarlo a scrivere  
+in qualche applicazione, nessuno più ti 
+considererà degno di paghe spropositate.  
+Al di là di tutto, bisogna essere onesti: ci 
+potrebbe essere un problema di tipo diverso.

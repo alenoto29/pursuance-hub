@@ -1,0 +1,513 @@
+# Learning C, Lesson 31: Evolving an Image for the ZX Spectrum (Part 2 of 2)
+# Video ID: fZmdsh0gQig
+# URL: https://youtube.com/watch?v=fZmdsh0gQig
+
+Benvenuti nel corso C di questo canale, che è 
+stato latitante per diverse settimane perché  
+sono stato impegnato con varie questioni 
+e non sono riuscito a registrare video che  
+non fossero fatti in macchina. Devo dire 
+che una parte della colpa è stata della  
+programmazione automatica, che mi ha molto 
+assorbito. E proprio di questo volevo parlare.
+Questo corso in C, ho riflettuto, non può essere 
+condotto nelle stesse modalità con le quali è  
+stato condotto finora. Finora io ho scritto il 
+codice a mano senza guardare nessun esempio,  
+senza utilizzare alcun LLM. Sempre di più, a gran 
+voce, mi chiedono gli utenti di questo canale,  
+visto che le cose vanno in questa direzione, 
+di provare a far vedere in che modo si usa in  
+maniera efficace la programmazione automatica. 
+Per cui avevo pensato di terminare il corso in  
+C in alcune lezioni e poi far partire un corso 
+di programmazione automatica, però in realtà  
+credo che sia un approccio non ideale. È più 
+interessante invece continuare immediatamente  
+questo corso, ma con gli strumenti di nuova 
+generazione: guardando il codice, spiegando  
+le cose, ma quando è necessario utilizzando anche 
+Claude Code. Io uso per lo più ormai Codex, ma per  
+le cose che faremo qui Claude Code credo che sia 
+un po' più veloce, un po' più spigliato. Quindi  
+far vedere come si coniuga un video didattico 
+e delle esplorazioni nel mondo sterminato  
+della programmazione con l'utilizzo della 
+programmazione automatica e dei coding agent.
+Quando noi sappiamo quale modifica vogliamo 
+fare, abbiamo una piena conoscenza di quello  
+che è il contesto nel quale operiamo, ma invece di 
+passare 5 o 10 minuti a scrivere il codice a mano,  
+lo facciamo fare in alcuni casi alla 
+large language model al posto nostro,  
+in modo da iterare più velocemente. Inutile 
+dire che se siete dei programmatori alle  
+prime armi e volete sviluppare certe capacità 
+di programmazione, a volte potete decidere,  
+invece di affidarvi al large language 
+model quando poi lanciamo il task,  
+di mettere il video in pausa e fare le cose 
+a mano, vedere a che risultato siete arrivati  
+e poi confrontarlo con quello che è stato 
+raggiunto utilizzando i large language model.
+Iniziamo quindi la nostra esplorazione. 
+Questa è la parte due di un programma che  
+avevo fatto vedere. Oggi utilizzeremo 
+l'Annunciata di Antonello da Messina,  
+che ve la faccio vedere: questo quadro che 
+a qualcuno potrà piacere, ad altri di meno,  
+ma io lo trovo estremamente evocativo 
+e interessante. Utilizziamo questa  
+scusa anche per esplorare il 
+mondo delle arti figurative.
+Vi ricordo brevemente cosa 
+faceva questo programma:  
+evolve, utilizzando un algoritmo di 
+simulated annealing, la memoria video  
+dello ZX Spectrum in modo che la differenza 
+tra l'immagine generata da una ULA simulata  
+dello Spectrum — il chip che trasforma la 
+memoria video nell'immagine a schermo — e  
+l'immagine target sia la minore possibile. 
+Guardate questa differenza percentuale tra  
+le due immagini. Avevamo spiegato precedentemente 
+in che modo questa differenza veniva calcolata.
+Io vorrei bloccare questa generazione qui 
+per farvi vedere una cosa. La scorsa volta  
+avevamo visto l'algoritmo che muta: per le 
+prime 200.000 iterazioni, se il byte è più  
+grande della parte bitmap della memoria video... 
+Questa immagine è molto chiara su come funziona  
+la memoria video dello Spectrum. Sostanzialmente 
+i primi 256 per 192 pixel — la prima parte della  
+memoria video — è il bitmap in bianco e nero: 
+c'è scritto solo se un pixel è spento o se è  
+acceso. Questo corrisponde esattamente a questa 
+condizione qui nel codice. Quindi se il byte  
+che ho isolato è maggiore di tutti i byte della 
+memoria video bitmap — siccome questi sono bit,  
+li dividiamo per 8 e abbiamo il numero di 
+byte della memoria video che gestisce la  
+bitmap — allora entro nella zona del colore. 
+Altrimenti si fa `continue` e si cerca un  
+altro byte che ricada dentro la memoria video 
+bitmap. Quindi sostanzialmente la prima parte  
+dell'algoritmo si concentra soltanto sull'evolvere 
+la parte bitmap, quindi un'immagine bianco e nero  
+con pixel accesi o spenti che somiglino 
+quanto più possibile all'immagine target.
+Poi vedremo cosa succede più giù. Stavo dicendo: 
+la prima parte della memoria video è la bitmap.  
+Poi, per ogni blocco 8x8 che esiste — quindi 
+per 32x24 blocchi 8x8 — c'è un altro byte  
+che identifica ognuno di questi blocchi e questo 
+byte dà gli attributi a ognuno di essi. Peraltro,  
+una coincidenza interessante: la compressione 
+JPEG funziona esattamente comprimendo blocchi 8x8.  
+La compressione avviene sostanzialmente trovando 
+i coefficienti di 64 pattern precalcolati,  
+in modo che i coefficienti vengano alcuni messi 
+a zero, altri quantizzati e poi compressi. In  
+questo caso l'attributo utilizza sempre un blocco 
+di 8x8, quindi questa idea che ci sia qualcosa di  
+interessante da fare con quadrati di 8x8 pixel 
+è ricorrente nell'informatica, evidentemente.
+Guardate qua cosa c'è scritto: "Color is not 
+at the level of pixels, but at the level of 8x8  
+pixel blocks." E ogni blocco ha un byte dove 3 bit 
+indicano il colore del foreground, cioè dei pixel  
+accesi; 3 bit indicano il colore del paper, quindi 
+del background; un bit indica se i colori sono più  
+accesi o meno, la brightness; e poi un bit indica 
+se il colore è lampeggiante. Noi non utilizzeremo  
+il lampeggiamento, che è una cosa atroce, 
+anche se veniva utilizzato in diversi giochi.
+Tra l'altro vi volevo far vedere una cosa. Ho 
+fatto un test. Eccolo qua. Zot — anche se poi  
+mi pare che gli ho cambiato nome. No, Zot, esatto, 
+questo è il nome già cambiato. Ho fatto fare a un  
+coding agent un'implementazione clean room in cui 
+prima l'agente ha scandagliato il web, ha scritto  
+una specifica dello Z80, dello ZX Spectrum e 
+del CP/M, e poi cancellando completamente il  
+contesto ho fatto partire una nuova sessione 
+per fare un'implementazione. È stato creato  
+un bellissimo emulatore dello Z80 e poi un 
+emulatore dello Spectrum che gira veramente bene.
+Guardate, questo è l'attributo Blink che viene 
+utilizzato in questo momento per far lampeggiare  
+le selezioni. Questo è Jetpac. Tra l'altro 
+c'è anche una simulazione del suono. Funziona  
+tutto. Prima botta. Ci ho fatto un articolo 
+su antirez.com, se vi interessa l'approccio  
+che ho utilizzato per far scrivere in maniera 
+del tutto automatica questo emulatore e poi  
+anche per verificare che non avesse nulla 
+di copiato da altri emulatori esistenti,  
+e quindi che fosse veramente un'implementazione 
+non soggetta al copyright altrui.
+Ora che abbiamo visto come funziona la mappa, 
+possiamo capire cosa succede dopo. Guardate:  
+dalla generazione 200.000 alla generazione 400.000 
+vengono invece rigettate le modifiche ai byte che  
+sono nella bitmap. La bitmap a questo punto 
+la teniamo fissa e modifichiamo solo i byte  
+che hanno a che fare con gli attributi 
+dei colori. Ma qui succede una cosa:  
+io prima nella variabile `clr` prendo in 
+realtà il byte attuale della memoria video,  
+quello che abbiamo isolato. Lo muto, 
+ma non lo muto veramente nella memoria,  
+lo muto dentro la variabile. Poi estraggo il 
+colore di foreground e il colore di background  
+e forzo questi colori a essere diversi. Solo 
+in questo caso effettivamente poi muto il byte,  
+perché ciò è necessario: altrimenti 
+quando faccio partire il mio esperimento,  
+nelle zone nere dell'immagine il programma trova 
+immediatamente un'ottimizzazione sconveniente — un  
+minimo locale — annullando completamente 
+il blocco, e questo noi non lo vogliamo.
+Alla fine, dalla generazione 400.000 alla 
+generazione 600.000, continuo a modificare  
+la mappa dei colori e a questo punto 
+permetto ai due colori anche di essere  
+uguali: non controllo più niente, semplicemente 
+muto il byte. Poi oltre la mutazione 600.000  
+quello che faccio è di modificare qualsiasi byte, 
+e ci penserà la funzione di differenza — che  
+diventa sconveniente — a evitare che vengano 
+accettate mutazioni che non portano a niente  
+di buono, ora che abbiamo già trovato 
+una buona approssimazione dell'immagine.
+Questo modo di fare le cose si chiama curriculum 
+learning: evolvo diversi aspetti uno dopo l'altro,  
+non tutti insieme, ma in maniera incrementale, 
+in modo da non incappare nei minimi locali.
+Qual è un problema enorme di questa roba? Allora, 
+facciamo una cosa: facciamo partire la simulazione  
+e poi utilizziamo... vediamo se ci riesco. 
+`sample` è il profiler di macOS. Si usa così:  
+`sample zxfile` e poi `--file zxfile_prof.txt`. 
+Per 10 secondi, per ogni millisecondo, vedremo in  
+quale funzione è incappato il nostro programma. 
+Se questa cosa di fare il sampling — vedere in  
+quale funzione è il programma, in quale parte 
+di codice si trova — la fai abbastanza spesso,  
+ovviamente saranno overrappresentate le funzioni 
+che prendono la maggior parte del runtime.
+Ecco qua, guardate: siamo moltissime volte dentro 
+`computeDiff`, che è praticamente la funzione che  
+si mangia la maggior parte del tempo di calcolo. 
+416 volte siamo dentro `main`. Abbastanza spesso  
+siamo dentro `zx2rgb`. Però questo modo di 
+guardare l'output non è il massimo, vabbè,  
+ce lo facciamo bastare. Quindi `computeDiff` e 
+`zx2rgb`. Vorrei la somma di queste percentuali.
+Questo è un caso in cui posso usare 
+la programmazione automatica per farmi  
+fare uno script che mi dica meglio dove il 
+mio programma perde tempo. Faccio partire  
+Claude Code e gli dico — io di solito 
+gli iconic agent li uso in inglese,  
+e questa volta continuerò così, dandovi la 
+traduzione in italiano perché altrimenti chi  
+guarda il video con l'auto-dubbing 
+di YouTube non capirebbe niente:
+"Take the text file that 
+was generated by `sample`,  
+the macOS profiler, and turn it into 
+a percentage of time used by function.  
+Turn this work into a Python script that I 
+can reuse. Put the script somewhere in /tmp."
+Dobbiamo aspettare un po'. Ovviamente se va 
+per le lunghe taglierò questa parte del video,  
+perché altrimenti — ecco una sfida 
+nell'utilizzare la programmazione  
+automatica in questi video — ci sono delle attese 
+che durante il video non si possono supportare.
+Ok, ce l'abbiamo fatta. Guardate: 94,2% 
+`computeDiff`, 4,8% `zx2rgb`. La differenza  
+è veramente bestiale. Vediamo come si usa 
+lo script. Esatto. E qui c'è scritto quante  
+volte siamo incappati in ciascuna 
+funzione mentre il programma girava.
+Chiaramente questo programma è troppo poco 
+ottimizzato, e ora vedremo perché. Tra l'altro,  
+l'esecuzione è andata avanti e ci siamo ritrovati 
+con un output che non è dei migliori, ma sono i  
+limiti dello Spectrum. Vi faccio vedere una cosa 
+interessante: un artista umano avrebbe ragionato  
+in termini diversi — per esempio, per il colore 
+di questa parte, usare il blu sarebbe stato più  
+distante dal punto di vista delle coordinate RGB 
+nello spazio, ma dal punto di vista percettivo  
+e artistico è chiaro che utilizzare per la veste 
+dell'Annunciata un colore omogeneo avrebbe avuto  
+un effetto assai positivo. Questo ci parla 
+anche dei limiti di questo approccio.
+Ma il limite più grande è che ogni volta che 
+cambiamo alcuni pixel andiamo a ricalcolare  
+la differenza di tutta l'immagine, anche 
+se è chiaro che la maggior parte dei pixel  
+non hanno cambiato differenza con i 
+loro pixel target. Noi modifichiamo  
+3 pixel e ogni volta andiamo a calcolare la 
+differenza per 256×192 pixel: ciò è assurdo.
+C'è un altro problema: fare più di una modifica 
+allo stesso tempo per uscire dai minimi locali ha  
+senso se le modifiche sono vicine, se hanno a che 
+fare con gruppi di pixel molto vicini. Ma qual è  
+il senso di fare una modifica qui, una modifica 
+qui e una modifica qui, in zone completamente  
+diverse? Devo avere la fortuna che tutte e tre 
+le modifiche siano effettivamente migliorative  
+delle rispettive parti dell'immagine, altrimenti 
+lo score complessivo non migliorerà e queste  
+modifiche saranno rigettate. Quindi questo 
+programma è profondamente poco ottimizzato.
+Cosa possiamo fare? Prima di tutto, vi volevo far 
+vedere da dove viene fuori il dithering — non ne  
+avevamo parlato l'altra volta. Questa funzione 
+`computeDiff` confronta col target dell'immagine  
+utilizzando un kernel di pixel 2x2. Perché se 
+noi modificassimo guardando solo al singolo  
+pixel... proviamoci. Commentiamo qui 
+e non dividiamo più per il kernel.
+Proviamo a lanciare il programma così. Dovremmo 
+vedere immediatamente una diversa modalità:  
+l'immagine perde la sua capacità di trovare il 
+dithering come invece accadeva prima. Quello che  
+si creerà sarà sostanzialmente un'immagine con un 
+effetto soglia tra i pixel che diventano bianchi  
+e i pixel che diventano neri. Infatti già si sta 
+creando esattamente una situazione del genere.  
+Guardate. E più andremo avanti e più vedremo 
+questo effetto soglia, che può essere anche  
+artisticamente interessante in qualche modo, ma 
+non è certo il dithering che ottenevamo prima.
+Quindi il motivo per cui il simulated annealing 
+riesce a ottenere quel risultato così interessante  
+è proprio perché utilizziamo un kernel 
+2x2: siccome deve ottimizzare uno spazio  
+locale, viene fuori il dithering. Guardate 
+anche come cambia in maniera fortissima la  
+seconda passata di ottimizzazioni, che deve 
+decidere di colorare tutto il blocco di un  
+colore o meno: a questo punto sceglie 
+diversamente e il risultato è peggiore.
+Allora, possiamo chiedere al programma — 
+anzi anche a Claude Code — di modificare  
+la funzione `computeDiff` in modo da prendere un  
+parametro `int kernel_size`. Ma prima 
+di tutto farei una modifica diversa.
+Noi abbiamo capito il problema: stiamo facendo 
+un pessimo lavoro di ottimizzazione, modificando  
+pixel a caso in tutta l'immagine. Proviamo ad 
+avere invece una fase nella quale lavoriamo con  
+blocchi 8x8. Il rischio, se lavorassimo solo su 
+blocchi 8x8 allineati a quelli dello Spectrum, è  
+che ai bordi dei blocchi — siccome non c'è 
+alcuna ottimizzazione complessiva — si vedano  
+dei grandi stacchi di colore, e il dithering 
+non riuscirebbe a ottimizzare per le zone a  
+metà. Tra l'altro questa cosa si vede proprio 
+nella compressione JPEG: siccome ogni blocco è  
+compresso a sé, quando la compressione è 
+molto spinta si vedono i quadratini 8x8.
+Quindi, cosa potremmo fare? Potremmo usare blocchi 
+8x8 non allineati ai blocchi dello Spectrum,  
+scelti a caso dentro l'immagine. Se lo prendiamo 
+a metà non abbiamo artefatti nei margini dei  
+blocchi perché stiamo operando in un blocco 8x8 
+arbitrario. Questa sarebbe una buona cosa per  
+la bitmap, ma può creare problemi nel colore. 
+In realtà, un blocco 8x8 non allineato ricadrà  
+all'interno di al massimo 4 blocchi di 
+attributi dello Spectrum: mi sta bene.
+Riavviamo Claude Code e chiediamo al 
+modello di fare quello che vogliamo:
+"ZX5.c is a C program that evolves the ZX 
+Spectrum memory to reach a target image.  
+The difference is computed using a function 
+that considers each obtained and target RGB  
+value as a point in a 3D space and the 
+distance function is computed. However,  
+right now we do changes at random in image 
+space and recompute the difference of the  
+whole image. Please change the program 
+in order to work on one 8x8 block each  
+time, without aligning this 8x8 block to the 
+actual ZX Spectrum pixel attribute blocks,  
+so local minima to blocks being optimized are 
+avoided, preventing JPEG-alike near-blocks  
+artifacts. Consider that when we modify 
+an 8x8 block, the actual color attributes  
+related to it map to potentially up to 4 bytes 
+of color attributes. So each time we do changes,  
+we change just pixels or colors within such 
+a block, using the same curriculum learning  
+we are using right now. The cost of computing 
+the difference of 8x8 is much cheaper and the  
+program should be much faster. Do the change 
+with clean code using minimal complexity."
+Facciamogli fare questa modifica.
+Vedete qual è lo shift mentale: noi iniziamo 
+a diventare sempre più progettisti di  
+quello che vogliamo fare e sempre meno 
+implementatori. Bisogna dire una cosa:  
+ora noi stiamo facendo questi esperimenti perché 
+questo è un corso in cui si impara qualcosa,  
+si spera. Ma come prova del nove bisognerebbe 
+anche avviare Claude Code e dirgli in maniera  
+aperta "ottimizza questo programma" — magari 
+lo trova da solo questo tipo di ottimizzazione.
+Vi dico che tra l'altro un'ottimizzazione migliore 
+sarebbe quella di ricordarsi i pixel che si  
+sono modificati, tenere sempre la mappa della 
+distanza dei pixel che non si sono modificati,  
+fare solo quella differenza incrementale. Noi 
+potremmo avere uno speedup enorme di questo  
+programma senza neanche cambiarne la logica: 
+facendo il caching della differenza di tutti  
+i pixel e andando a invalidare e ricomputare 
+solo la parte modificata. In questo caso però  
+credo che lavorare con gruppi di pixel 
+più piccoli potrebbe essere comunque una  
+interessante ottimizzazione per il fatto che 
+noi cambiamo più pixel alla volta e i pixel  
+vicini hanno delle combinazioni che possono 
+darci un risultato migliore in quell'area.
+Molto bene, ha finito. Ha implementato 
+`computeBlockDiff`. Fa il rendering praticamente  
+dei pixel in un blocco 8x8 direttamente dalla 
+memoria ZX Spectrum usando la stessa mappatura  
+degli indirizzi che usavamo in `zx2rgb`, ma solo 
+per questi 64 pixel invece di quasi 49.000. Ha  
+implementato `mutateBlock` che prende l'offset del 
+byte e gli attributi colore fino a 2x2 blocchi di  
+attributi. Ha capito che le posizioni devono 
+essere non allineate. Computa la differenza  
+eccetera. "Still computed, the full image" — 
+ogni tanto fa anche la differenza completa per  
+mostrarmi qual è la differenza totale. Questo con 
+l'approccio del caching si sarebbe potuto evitare:  
+se ti mappi la differenza per ogni pixel, 
+modifichi solo quella zona, sottrai le  
+differenze vecchie e aggiungi le differenze 
+nuove, hai una running map della differenza  
+che è sempre accurata. È il massimo dal 
+punto di vista algoritmico, ma lo posso  
+biasimare solo in parte perché gli ho detto di 
+fare le cose in un certo modo. Andiamo a provare.
+No, guardate, non va: la differenza a un certo 
+punto stalla. Ora cos'è che gli dico? Gli dico:
+"There is some problem with the implementation. 
+Add a `--no-sdl` option so that SDL is not used  
+and check the loss in the output to see if the 
+image converges, since I see it stuck at 25%  
+difference. Also print the loss and status line 
+after many more iterations since now an iteration  
+is too fast and would just spam the terminal. 
+Also note the difference still uses a 2x2 kernel —  
+this is a key feature of the 
+program for it to evolve dithering."
+Qui vedete che ora sta funzionando 
+ed è di una velocità spaventosa,  
+ma ha sbagliato alcune cose, in particolare 
+sembra che non usi più il kernel.
+"Another thing to change: instead of 
+computing the difference of the 8x8 block,  
+compute the difference of the 16x16 
+pixels the unaligned 8x8 block falls  
+within. This way you also fix 
+the attribute clashing issue."
+Perché qui il problema è che quando si 
+modifica un attributo e si migliora quell'area,  
+quell'attributo ha un effetto anche 
+su pixel vicini fuori dal blocco 8x8,  
+e quindi la modifica viene rigettata.  
+Gli ho detto: invece di fare la differenza sempre 
+nel blocco 8x8, identifichiamo una cella 8x8,  
+la mutiamo solo quella, però poi guardiamo 
+complessivamente la zona 16x16 in cui ricade.
+"That's exactly what my latest change 
+does. The evaluation region is already  
+expanded to all attribute cells." 
+— L'aveva capito da solo. "But let  
+me simplify it to be a fixed 16x16 
+region." — L'aveva complicata un po'.
+Velocità spaventosa, risultato 
+eccellente. Veramente bello.
+No, vabbè, che figata.
+Va bene, credo che ci possiamo 
+accontentare per stavolta. Ma  
+una cosa importante che molti non fanno: il 
+kernel 2x2 non lo aveva più usato. Gli dico:  
+"Do this: write down all you learned about this 
+project that will be useful for the next session.  
+Only what is really relevant 
+should be written in CLAUDE.md,  
+so that in the next session you will 
+know the fundamental ideas immediately."
+Questo è importante: lui ha lavorato, ha 
+ottenuto un'esperienza dal lavoro che ha  
+fatto. Questa esperienza include alcune cose 
+che gli ho dovuto correggere. Ora sicuramente  
+scriverà che deve usare il kernel, vediamo se 
+lo fa — così la prossima volta non sbaglia di  
+nuovo nelle stesse modalità. Noi nel frattempo ci 
+godiamo questo nuovo programma con l'Annunciata.
+Il curriculum learning continua a fare 
+il suo lavoro. Continua a scendere  
+la differenza, anche se lentamente; trova 
+ancora delle soluzioni interessanti. Credo  
+che l'ultima fase forse la faccia 
+ancora globale, non ne sono sicuro.  
+La colorizzazione è la cosa che mi piace di 
+meno; il dithering è veramente eccellente.
+Ma io voglio un'ultima cosa. Vediamo. CLAUDE.md: 
+ha registrato alcune cose. "Sliding kernel —  
+the difference function uses a 2x2 kernel — this 
+is critical. Evaluation computes... evaluation  
+region is expanded to 16x16 — attribute contention 
+due to overlapping blocks fighting over shared  
+attributes prevents convergence." Quindi ha 
+fatto esattamente quello che doveva fare.
+"Please add a `--zoom` option that 
+will display a zoomed SDL preview.  
+The parameter dictates the zoom 
+level, like `--zoom 2` for 2x."
+Ecco, è questo il punto di vista che bisogna 
+adottare. Lo so, non abbiamo visto come ha  
+fatto il codice, però se ne conosciamo i 
+concetti, la nostra capacità di evolvere  
+questo programma è estrema rispetto a prima. Ora 
+per esempio avremo immediatamente questo zoom.
+Vediamo se funziona bene. Esatto. 
+Quindi possiamo fare veramente un  
+sacco di cose in tempi brevi. Guardate, 
+ritrova sostanzialmente un dithering che  
+non ricordo come si chiama, ma è uno dei 
+dithering classici. Lo evolve praticamente.
+Va bene. Non so se farò un'altra puntata su 
+questo programma — forse è già stato detto  
+troppo su di esso. Si può sicuramente 
+migliorare, però spero che questa nuova  
+modalità non scontenti troppo chi non vede 
+di buon occhio la programmazione automatica.
+Ovviamente nessuno nega che ora possiamo 
+andare a vedere cosa fa `mutateBlock`.  
+Ecco, `bx` e `by` sono le coordinate e 
+va a fare praticamente il conto in modo  
+da beccare soltanto quei byte e andare a 
+modificarli. `zx2rgb`, `computeDiff`...  
+vabbè, ha fatto le modifiche che 
+avremmo sostanzialmente fatto noi.
+Secondo me una cosa molto interessante 
+sarebbe quella di provare che succede  
+se noi chiediamo che la differenza sia 
+in realtà la media tra la differenza col  
+kernel a 2 pixel e la differenza col kernel 
+a 3 pixel: potrebbe essere una cosa da fare.
+Va bene, per oggi basta.

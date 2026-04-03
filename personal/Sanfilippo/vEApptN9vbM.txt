@@ -1,0 +1,169 @@
+# Clean room? Not required under copyright law.
+# Video ID: vEApptN9vbM
+# URL: https://youtube.com/watch?v=vEApptN9vbM
+
+Una caratteristica che gli sviluppatori avevano 
+in media un po' di più negli anni '90, nei primi  
+anni 2000, e che man mano si è persa col passare 
+del tempo, è la comprensione delle questioni che  
+ruotano attorno al copyright del software. Perché 
+il copyright ha una sua struttura omogenea con  
+dei concetti che si applicano certamente a 
+tutte le classi di proprietà intellettuale,  
+quindi di output umano creativo, sia 
+esso nella forma della parola scritta,  
+della musica e così via. Ma certamente la 
+programmazione ha delle peculiarità particolari,  
+perché se io devo implementare il Quicksort è 
+chiaro che la mia implementazione finirà per  
+somigliare a quella di un'altra implementazione 
+e così via. Per cui ci sono anche delle sfumature  
+dovute alle tante licenze open source disponibili, 
+ai tanti diversi contratti di licenza proprietaria  
+e di condizione del servizio che si 
+possono mettere, eccetera eccetera.  
+Ci sono tante cose da capire, non è così 
+facile come con la musica. È più facile,  
+per esempio — per fare un esempio banale — 
+è più facile anche con le opere testuali.
+Ora, poco fa leggevo su Hacker News che 
+un tale Pilgrim, che credo sia anche uno  
+sviluppatore piuttosto famoso — credo che sia 
+l'autore di un libro che tra l'altro possiedo,  
+forse The Pragmatic Programmer, non me lo ricordo, 
+vi dico la verità — comunque, uno sviluppatore che  
+dovrebbe avere chiara la distinzione tra le cose 
+che la legge sul copyright permette attorno al  
+software e ciò che non permette, ma evidentemente 
+non è così. Ha aperto una pull request perché  
+i maintainer di un progetto open source che 
+aveva fatto partire lui con la licenza LGPL  
+hanno riscritto il progetto da capo, probabilmente 
+utilizzando anche la programmazione automatica,  
+quindi con l'utilizzo dell'AI, dei large language 
+model, eccetera eccetera, e hanno cambiato licenza  
+da LGPL a MIT. Non c'è codice comune, lo hanno 
+proprio riscritto da zero. E lui scrive a questa:  
+"Vi chiedo di rimettere la licenza a quella 
+passata perché ciò non è possibile. Anche se si  
+tratta di una implementazione nuova, voi eravate 
+a conoscenza del codice precedente, eravate stati  
+esposti all'implementazione precedente, quindi 
+questa non è una implementazione clean room."  
+Mostrando sostanzialmente di non 
+comprendere le leggi sul copyright.
+E quindi voglio utilizzare questo video 
+per spiegarvi com'è che funzionano le cose,  
+perché sono convinto che molti di 
+voi magari non sappiano come questa  
+roba è tenuta in piedi dall'impalcatura 
+legale. E perché le implementazioni clean  
+room si sono tradizionalmente fatte? In cosa 
+consistono e perché non sono una necessità,  
+in realtà, ma solo una semplificazione.
+Allora, qualcuno forse avrà visto — e se non l'ha 
+visto, io vi chiedo di vederla — la serie Halt  
+and Catch Fire. Credo che sia AMC, è difficile da 
+trovare ormai, ma in Italia credo che non sia in  
+streaming da nessuna parte. Ora c'è HBO Max che 
+ha allargato la disponibilità di alcune serie,  
+ma credo che alcune robe della AMC, in 
+particolare Halt and Catch Fire, che io  
+sappia, non sono in questo momento in alcun modo 
+disponibili in Italia. Se trovate modo di vederla,  
+vi consiglio di vedere questa serie bellissima 
+che parla degli esordi degli home computer negli  
+Stati Uniti negli anni '80 e poi segue i nostri 
+eroi man mano fino agli anni '90, all'avvento di  
+internet e così via. Una serie meravigliosa non 
+solo sul piano tecnico, ma anche sul piano della  
+scrittura, della recitazione, dello svelare certe 
+tensioni umane, quindi vi consiglio di vederla.
+Allora, a un certo punto si fa vedere che quando 
+si deve clonare l'IBM PC si usa un approccio clean  
+room in cui c'è un ingegnere che si legge il 
+codice del BIOS e lo trascrive in una specifica  
+testuale, e poi c'è una ingegnera che prende 
+questa specifica testuale e la reimplementa  
+da zero in assembly. Ora, siccome Cameron, 
+l'ingegnere donna che fa la traduzione da  
+specifica ad assembly, non ha visto il codice 
+originale del BIOS, non può copiare il BIOS,  
+non può copiare alcun codice presente nel BIOS 
+— neanche per il fatto che due implementazioni  
+finiscono per essere simili, cioè se 
+ci saranno delle similitudini saranno  
+casuali per il fatto che alcune cose si 
+possono implementare solo in un certo modo.
+Ora, questo trucco perché si utilizza? Si 
+utilizza per avere un'arma in più in tribunale,  
+cioè per rendere il litigio legale 
+più semplice, perché tu dici: "Guarda,  
+noi abbiamo preso tutte le contromisure affinché 
+la persona che ha scritto l'implementazione non  
+avesse accesso al codice originale." Ma questo 
+non è necessario dal punto di vista legale. Il  
+punto per cui si usa il clean room è proprio 
+il fatto che in realtà la legge permette  
+implementazioni che sono poi possedute dal 
+punto di vista della proprietà intellettuale  
+da chi ha scritto la reimplementazione. 
+Ora, siccome se c'è qualche codice  
+uguale ti devi andare a mettere con gli 
+avvocati là a spiegare che è stato un caso,  
+allora per evitare casini si usa questo trucco 
+della clean room, così tu alzi le mani e dici:  
+"No, guarda, potete dire quel che volete, ma 
+non c'era accesso al programma originale."
+Ma ovviamente Linus Torvalds aveva accesso a Unix, 
+aveva visto Unix, aveva visto i sorgenti di System  
+V, aveva visto i sorgenti di Minix, aveva avuto a 
+che fare con diverse implementazioni di Unix e di  
+altri sistemi operativi che sono sotto copyright 
+di altre persone. Ma non è che per questo poi  
+Linux non ha potuto decidere quale fosse la 
+licenza di Linux. Quindi è solo un trucco di tipo  
+aziendale per risolvere poi la causa in maniera 
+più semplice. Ma una implementazione, tutto quello  
+che deve fare, è di non violare il copyright 
+dell'implementazione alla quale si ispira.  
+Quindi non ci deve essere codice copiato. Se c'è 
+un'implementazione di Quicksort che somiglia,  
+va bene. Se c'è un'implementazione di binary tree 
+e ci somiglia, va bene, perché è così. Se ci sono  
+pezzi di codice che sono chiaramente copiati da 
+una parte all'altra, quella è una violazione del  
+copyright. Ma reimplementare le stesse idee 
+in maniera diversa, o leggermente simile,  
+ma che si capisce che è un'implementazione 
+che possa essere venuta in mente senza  
+necessariamente ricalcare il codice precedente, 
+è una cosa legale e supportata dalla legge.
+Quindi praticamente in questo caso Pilgrim si è 
+visto un po' alterato dalla realtà, diciamo, e  
+ha creduto che ci fosse una necessità legale. 
+Però tutto ciò un po' mi delude: quando vai a  
+sollevare un punto del genere, caspita, poi mica 
+ne avevano fatto un'implementazione proprietaria,  
+hanno lasciato su licenza MIT, ok? 
+Non è la licenza del tuo codice,  
+ma poi è una roba che serve per fare 
+la detection dell'encoding di un testo,  
+se è Unicode, se è — che lingua è, insomma — cioè 
+non è sto gran programma. Lo puoi riscrivere,  
+fai partire Claude e gli dici di riscrivertelo. 
+Non lo so, non capisco, mi delude non informarsi  
+in maniera veramente appropriata e scrupolosa 
+prima di andare a scrivere un commento del genere.
+Però ecco, sappiate che il trucco del clean 
+room è solo un'ottimizzazione delle aziende  
+che non vogliono avere casini legali, 
+ma non è assolutamente necessario per  
+le leggi sul copyright. Poi vi farò vedere 
+in uno dei video successivi come ho fatto  
+una implementazione clean room — ma davvero — 
+di un emulatore dello Z80 e dello ZX Spectrum,  
+perché il codice che è venuto fuori è 
+veramente interessante. Ve ne avevo parlato,  
+ma ve lo voglio fare vedere in un 
+video se riesco. Un saluto. Ciao.

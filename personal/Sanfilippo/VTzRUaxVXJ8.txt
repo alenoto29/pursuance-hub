@@ -1,0 +1,232 @@
+# Artificial slop? It's often just human.
+# Video ID: VTzRUaxVXJ8
+# URL: https://youtube.com/watch?v=VTzRUaxVXJ8
+
+Oggi parliamo di AI slop. Noi siamo entrati 
+in una condizione nella quale il codice non  
+viene scritto perlopiù da esseri umani. 
+Oggi si stima che il 90% del codice che  
+viene prodotto è scritto dall'intelligenza 
+artificiale, per cui manca il contatto tra  
+chi sta realizzando qualcosa e il codice che sta 
+scrivendo. E questa cosa determina due problemi.  
+Una mancanza di controllo diretto della qualità 
+del codice, perché ormai c'è la mediazione della  
+descrizione di ciò che bisogna fare, sia essa una 
+descrizione ad alto livello, anche a basso livello  
+con i dettagli, scusate la sveglia, dicevo, sia 
+una descrizione ad alto livello o a basso livello,  
+anche piena di dettagli e di magari di furbizia 
+algoritmica implementativa, però di fatto poi  
+si apre il codice, ma non c'è quel vaglio 
+certosino. Anche quando questo vaglio esiste,  
+nel senso che per certe implementazioni uno si 
+va a guardare davvero scrupolosamente il codice,  
+comunque c'è da dire che in quel momento quando 
+lo scrivi hai lo stato mentale chiaro di tutto  
+quello che può capitare, di tutte le condizioni 
+al limite. Quando lo vai a leggere non è così. Il  
+motivo per cui le code review sono una delle 
+più grandi truffe dell'informatica moderna.  
+Le code review in molti contesti a volte beccano 
+ovviamente magagne assurde quando c'è scarsa  
+qualità generale, altre volte può capitare che 
+generino più frizione, perché qualcosa te la  
+devono trovare, tu ci vai contro e così via, della 
+reale qualità dei feedback che vengono generati.  
+Questa cosa qui se uno la accetta per gli 
+esseri umani la deve accettare anche per i  
+large language model, che poi quando tu vai a 
+guardare il codice davvero non sei tanto nella  
+condizione di beccare ogni sottigliezza. Però 
+se il codice lo guardi, certo, tante cose che  
+non ti vanno bene escono fuori e le puoi sterzare 
+come vuoi tu. Però, ecco, manca lo stesso livello  
+di profondità e di quello che si sta cercando 
+di controllare, perché non sei nello stesso  
+stato mentale in cui hai tutto chiaro. C'è anche 
+però da dire una cosa, che un sacco di errori,  
+di classi di errori che fanno gli esseri umani, i 
+large language model li fanno raramente. Su alcune  
+parti possibilmente fanno una scelta concettuale 
+profondamente sbagliata. Non lo so, vi faccio un  
+esempio pratico perché altrimenti queste cose 
+rimangono inconsistenti. Sto implementando un  
+nuovo tipo di dato in Redis che spero vedrà la 
+luce presto. Stavolta, al contrario dai vector  
+set che sono stati tutti scritti a mano, mi 
+sto avvalendo dell'intelligenza artificiale  
+facendo review molto puntuali di ogni parte del 
+codice scritta dagli LLM, con una specifica che  
+mi ha preso un mese di tempo solo per scrivere 
+il file MD e così via. Quindi non è, diciamo,  
+esattamente vibe coding. Però poi per dire, 
+ecco, vedo che nelle funzioni locali, anche con  
+delle logiche molto complicate, in cui magari io 
+qualche bug lo avrei messo e poi l'avrei trovato  
+con il fuzzing eccetera eccetera, c'è una grande 
+precisione dell'AI nello scrivere quelle parti.
+Ma se c'avevo una chiave molto grande si sarebbe 
+bloccato il server che faceva l'active defrag con  
+l'allocatore che ti dà potenzialmente una copia 
+della parte della struttura dati. Non so se  
+conoscete come funziona la deframmentazione attiva 
+di Redis. Vabbè, ma non è questo il punto. Faceva  
+lo scan di tutta la struttura dati single pass e 
+quindi avrebbe creato problemi di latenza. Quindi  
+magari ci sono questo tipo di errori, delle classi 
+di errori sono presenti, altre classi di errori  
+non sono presenti. Molto spesso, tra l'altro, 
+quelle classi di errori che sono presenti sono dei  
+limiti dovuti al contesto, perché in quel momento, 
+quando il large language model stava scrivendo la  
+deframmentazione per questo tipo di dato, non 
+aveva nel contesto tutto il codice sorgente  
+di Redis per vedere com'è che funzionasse la 
+deframmentazione degli altri tipi, e ciò è quello  
+che succede. Quindi sono anche limiti dovuti molto 
+al contesto attuale dei large language model, non  
+dei limiti assoluti. Fatto sta che poi che succede 
+quando ti vai a guardare quel codice? Ho iniziato  
+step dopo step, ma non l'ho fatto solo con la 
+deframmentazione, con tutto, a fare refactoring  
+a mano e con il large language model. E poi arrivi 
+a un codice, se fai così, che rischia di essere  
+migliore anche di quello che avresti scritto 
+tu a mano con moltissimo tempo a disposizione,  
+ed è sicuramente migliore di quello che ha 
+scritto il large language model partendo solo  
+dalla specifica. Quindi questa collaborazione crea 
+qualità. Ma per moltissimi progetti questa cosa  
+qui non si può fare perché sarebbe troppo lento. I 
+large language model aumentano la produttività. Se  
+poi ci mettiamo a fare così con un codice che 
+non è di sistema e dove non ci può essere la  
+cura maniacale... Io ho una cura maniacale per il 
+codice che scrivo, codice di produzione in Redis.  
+Non mi aspetto che questo tipo di cura sia la 
+norma, diciamoci la verità. Metto pausa. Ecco,  
+ho parcheggiato. Dicevo, non è che mi aspetto che 
+il software medio possa essere scritto con questa  
+cura. Questa cura che ho io per Redis è frutto di 
+due cose, appunto. Si tratta di codice di sistema  
+che gira su tantissimi computer, un crash di Redis 
+abbastanza frequente, ripetuto, eccetera eccetera,  
+crea delle conseguenze veramente negative, e 
+poi al fatto che io ci tengo di più, diciamo,  
+della media di chi scrive codice. Ce ne sono 
+tanti altri come me, ma l'industria in media non è  
+certo orientata verso questo livello qualitativo. 
+Quindi questa è un'eccezione. Però dicevo, ecco,  
+il fatto che noi abbiamo meno rapporto col codice, 
+nei progetti in cui non si può fare questo tipo di  
+processo, ma l'LLM scrive e insomma uno testa 
+un po', e il fatto che i large language model,  
+appunto, a volte fanno degli errori che gli esseri 
+umani non commettono quando scrivono codice buono,  
+ma che commettono eccome quando scrivono 
+codice coi piedi, il che avviene molto spesso,  
+fa sì comunque che ci sono delle classi 
+di errore che possono essere inserite  
+da questa modalità di programmazione 
+automatica. Però appunto non bisogna  
+dimenticare che probabilmente un codice scritto 
+con il large language model senza guardarlo mai,
+da una persona che dà i giusti prompt e che 
+controlla le giuste cose, probabilmente è migliore  
+dal punto di vista qualitativo del 90% del codice 
+che c'è lì fuori. Ok? Però resta il fatto che in  
+realtà nella modalità normale ci si pone questo 
+problema dello slop, perché invece quando il  
+large language model non è ben addomesticato, non 
+parte da una codebase che è concisa, non viene ben  
+guidato e crea complessità su complessità senza 
+che un programmatore esperto dica all'AI "fermati,  
+perché qua stai facendo dei casini, torniamo 
+indietro" eccetera eccetera, si crea un puttanaio  
+irrisolvibile di schifo totale. Per cui questo 
+problema dello slop sicuramente c'è e se ne  
+parla. Ma se bisogna essere veramente onesti su 
+questi temi qua, altra sveglia... Nei progetti
+nei progetti che io ho scaricato e che sono stati 
+implementati in questa modalità, magari anche  
+codice abbastanza usato e famoso, dichiaratamente 
+scritto solo con le AI, ci sono delle mancanze che  
+non hanno niente a che fare col fatto di andarsi a 
+guardare il codice riga per riga. Cioè il software  
+non è testato. Mi sono scaricato un paio di 
+cose che se provi praticamente a usarle per  
+10 minuti con un po' di cervello ti rendi conto 
+che certe cose sono troppo lente, non è normale,  
+e quindi all'interno sta succedendo qualcosa che 
+non va. Certe cose sono completamente rotte e  
+quindi sta succedendo qualcosa che non va. Tutte 
+problematiche che sarebbero state risolvibili  
+semplicemente testando il codice a mano, 
+quindi l'output, senza guardare mai il codice,  
+e scrivendo al large language model "ma come mai 
+osservo questa cosa qui?" e da lì continuare con  
+le modifiche, continuare con i test, eccetera. 
+Quindi, alla base del fatto che il software fa  
+schifo oggi, e alla base del fatto che il software 
+faceva schifo anche 5 anni fa o 3 anni fa, quando  
+il codice scritto attraverso l'AI era lo 0,1%, c'è 
+il fatto che si crea un disinteresse profondo tra  
+il creatore o la creatrice di qualcosa e la sua 
+creatura. Perché la maggior parte delle volte o  
+non c'è veramente interesse, se si lavora per 
+un'azienda, se ci viene chiesto di fare una  
+cosa che non ce ne frega niente. Ma questo che io 
+riporto è dei software open source che sono stati  
+scritti per passione. Cioè se tu scrivi qualcosa 
+per passione e non ti curi del suo livello  
+qualitativo, allora c'è un problema culturale. 
+Non hai ben chiaro qual è il tuo compito, qual è
+il senso dell'atto creativo di scrivere un sistema 
+software, che può essere artistico, se dentro  
+quel software è bello da essere paragonabile a 
+un'opera d'arte. Poi anche la sua manifestazione  
+esterna è così bella da essere paragonabile a 
+un'opera d'arte. Ma se non vuoi arrivare lì,  
+quantomeno deve essere utile, stabile, chiaro 
+da utilizzare, ben documentato, eccetera.  
+Quindi, se manca anche questo, bisogna farsi 
+delle domande che vanno ben oltre lo slop  
+creato dal fatto che noi non vediamo più cosa 
+l'AI scrive dentro il sorgente in molti casi,  
+e che lei dentro questo sorgente può commettere 
+errori che sono, diciamo, a volte imprevedibili,  
+inaspettati, eccetera eccetera. Pur avendo 
+l'onestà di comunque affermare con forza  
+che ormai le AI di frontiera scrivono codice 
+comunque migliore della maggior parte degli  
+esseri umani che fanno questo lavoro, ma che 
+ancora è codice peggiore degli esseri umani  
+super esperti che fanno questo lavoro. Ma oltre a 
+questo c'è un problema di deresponsabilizzazione
+su ciò che abbiamo creato con l'AI. C'era un 
+problema di deresponsabilizzazione già prima:  
+"me lo faccio, basta che funziona, chi 
+se ne fotte." Questa cosa ora si è acuita  
+perché non c'è neanche la parte in cui tu 
+dici "comunque sta cosa l'ho prodotta io,  
+l'ho scritta io con le mie mani." Per 
+cui sì, anche se non mi interessa tanto,  
+se fa più schifo di tot, questo schifo 
+sarà una manifestazione del fatto che  
+faccio schifo io. Invece ora no, siccome 
+tu non hai scritto fisicamente il codice,  
+ti arroghi il diritto che possa essere pessimo 
+e non hai colpa fino in fondo. Beh, non è così.  
+Se è un software che per le modalità di scrittura 
+e per le finalità che ha non vuoi rivedere, mi  
+sta benissimo. Non vuoi rivedere il codice. Però 
+se non lo hai testato a fondo e il codice non fa  
+ciò che dovrebbe fare in maniera dignitosa, quella 
+è una grandissima cacata. Quindi lo slop dell'AI
+non si ferma al discorso che non c'è qualità, 
+diciamo, potenzialmente non c'è qualità nel  
+codice. Va molto più in profondità. Il fatto 
+è che gli esseri umani che utilizzano l'AI  
+per scrivere codice spesse volte non sono 
+interessati fino in fondo alla loro creatura.

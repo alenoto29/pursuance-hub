@@ -1,0 +1,182 @@
+# Stallman, Torvalds, Tanenbaum, and the Reimplementation Tradition
+# Video ID: BXO0BWinL6Y
+# URL: https://youtube.com/watch?v=BXO0BWinL6Y
+
+Vi racconto una storia, e questa storia ve la 
+racconto perché ora che con la programmazione  
+automatica è facile scrivere delle 
+reimplementazioni di alcuni sistemi  
+software che automaticamente ne copiano 
+le idee e i comportamenti — perché queste  
+due cose non sono sotto copyright — 
+ma ne modificano l'implementazione,  
+nei termini in cui il codice scritto 
+è diverso, anche se funzionalmente  
+uguale. E allora si muovono tante voci 
+sfavorevoli a questo processo, contrarie  
+a questo processo. Ma questo esatto processo è 
+stato il modo in cui è nato probabilmente il più  
+importante tassello dell'open source moderno, 
+ovvero Linux. Dal punto di vista, diciamo,  
+del kernel è il sistema operativo reale rispetto 
+alla parte, diciamo, dello user space, ovvero GNU.
+Chi ha messo in piedi il progetto GNU è la figura 
+di Richard Stallman, che però non è riuscito a  
+creare un kernel hard basato sul micro kernel — 
+questo design moderno che volevano utilizzare — e  
+che alla fine invece, con il matrimonio tra lo 
+user space del progetto GNU e il kernel di Linux,  
+ha fornito sotto una licenza open source un 
+sistema operativo completo e utilizzabile. Che  
+poi non solo ha avuto qualche penetrazione nei 
+sistemi desktop, ma che è diventato lo standard  
+industriale dei server e dei dispositivi mobile, 
+perché Android è basato sul kernel di Linux.  
+Anche se lo user space di Android non è, diciamo, 
+esattamente combaciante con quello di Unix — ci  
+sono un sacco di parti specifiche di Android e 
+così via — però la verità è che quella storia  
+ha avuto un impatto sull'informatica 
+e sulla società veramente molto forte.
+Non cito in questo caso specifico tutti i sistemi 
+software a corredo che hanno mimato quello che  
+avevano fatto altri con il software commerciale. 
+Ma limitiamoci per ora allo user space di Unix  
+e al kernel di Unix. Quando Richard Stallman 
+chiese di reimplementare lo user space, iniziò  
+lui stesso con il famoso editor uscito dalle sue 
+mani, ovvero Emacs, e poi scrivendo GCC e GDB,  
+quindi il compilatore C e il debugger, che sono i 
+pezzi più importanti della catena che compongono  
+poi tutto lo user space di Unix. Ma poi 
+assieme a molti altri collaboratori chiese  
+di reimplementare tutte le altre utility: da sed 
+a grep, ifconfig e tutto lo user space relativo al  
+networking. Il lavoro da fare era veramente 
+tanto. Iniziò negli anni '80 e si concluse,  
+diciamo, negli anni '90, ma è una cosa che 
+poi ha avuto un'evoluzione continua. La parte  
+iniziale però è stata quella in cui c'era 
+da copiare effettivamente i tool di Unix.
+Una delle cose che ha chiesto di fare Stallman in 
+questo specifico caso era di scrivere le utility  
+utilizzando, ove possibile, un approccio clean 
+room, ovvero sostanzialmente cercare non tanto  
+di far fede al codice sorgente, ma di guardare 
+le specifiche, i documenti POSIX, le descrizioni  
+di alto livello di come i tool funzionavano, o 
+interagendo direttamente con i tool di Unix per  
+vedere come funzionavano dal punto di vista del 
+comportamento, senza andare a guardare i sorgenti,  
+e poi reimplementarli cercando però di mettere 
+delle unicità all'interno di questi software.
+La questione dell'unicità — per esempio maggiori 
+feature o performance di molto superiori — era  
+sì interessante dal punto di vista tecnologico 
+per creare un sistema che non fosse solo una  
+copia di Unix, ma uno Unix migliorato. Ma era al 
+contempo una protezione legale. Stallman sapeva  
+che prima o poi gli avrebbero fatto causa — 
+infatti poi c'è stata la molto famosa causa  
+di SCO contro Linux — ma sapeva al contempo 
+che sarebbe stato molto più difficile provare  
+in tribunale che quei software fossero stati 
+copiati linea per linea, funzione per funzione.  
+A parte che era dimostrabilmente 
+falso guardando le implementazioni,  
+ma ancora di più se i software avevano funzioni 
+in più, se erano molto più performanti, se erano  
+in qualche modo capaci di estremizzare alcune 
+dimensioni nella progettazione del software,  
+ancor di più sarebbe stato difficile andare a 
+dire che fossero delle copie esatte e non dei  
+lavori che prendevano ispirazione dalle idee, dai 
+comportamenti, ma che poi facevano un lavoro di  
+reimplementazione ex novo, addirittura fornendo 
+anche a livello progettuale qualcosa in più.
+C'è da dire una cosa: nonostante ci fosse stato 
+questo sforzo di partire dalle specifiche e non  
+dal codice sorgente, molte delle persone che 
+hanno partecipato al progetto GNU erano persone  
+che avevano una storia di conoscenza del sistema 
+Unix e dei suoi codici sorgenti. Per cui questa  
+implementazione che partiva dalla specifica era 
+solo uno sforzo di correttezza, ma non c'era  
+alcuna garanzia del fatto che effettivamente 
+queste persone non fossero state esposte alle  
+implementazioni passate anche dal punto 
+di vista del codice sorgente. Ma ciò non  
+è necessario dal punto di vista legale. 
+Però se vuoi una reimplementazione che  
+sia poi capace di resistere meglio al giudizio 
+di chi sarà chiamato in sede legale a valutare  
+se hai fatto bene o male, è un extra che non fa 
+per niente male, che non guasta neanche un po'.
+Diverso è il caso di Linux. Qui la cosa è più 
+complicata perché c'è un'indirezione in più.  
+Infatti Linus Torvalds era profondamente familiare 
+con i sorgenti di Minix, scritti da Tanenbaum,  
+così come era familiare in maniera intima col 
+testo "Sistemi Operativi" scritto da Tanenbaum,  
+che costituiva una descrizione di Minix 
+senza però fornirne il codice sorgente.  
+Ma Linus non era stato direttamente 
+esposto al codice sorgente di Unix.
+Quindi poi, quando questo è stato portato 
+durante il caso legale con SCO, è stato un  
+asset importante da potersi giocare. Quindi 
+uno direbbe: "Ah, quella è un'implementazione  
+clean room", perché comunque Linus non aveva 
+visto effettivamente l'implementazione di Unix.  
+Tuttavia la questione è più 
+complicata. Tanto per iniziare,  
+Minix in quei tempi non era stato 
+rilasciato con una licenza aperta,  
+ed era esso stesso un'implementazione clean room 
+in cui si provava a non guardare i sorgenti,  
+ma Tanenbaum stesso era a conoscenza — ed 
+era stato esposto — ai sorgenti di Unix.
+Inoltre, quando Linus se ne esce con Linux, 
+con questa reimplementazione in parte di  
+Minix e in parte di Unix, se ne esce con 
+questo kernel che traeva forte ispirazione  
+dal lavoro di Tanenbaum. Tanenbaum non dice 
+"hai violato il copyright" — perché conosce  
+le leggi — dice che l'architettura 
+non è buona come dovrebbe essere.  
+Ovviamente Linus scrive un kernel monolitico 
+e non un kernel a microservizi come Minix,  
+quindi c'è già questo distinguo importante, 
+che però non si applica ai sottosistemi.  
+Tu puoi scrivere un kernel monolitico copiando un 
+micro kernel e poi copiare lo scheduling, diciamo,  
+in maniera verbale, quindi violare il copyright, 
+e copiare lo scheduler, copiare il file system,  
+copiare un sacco di robe, e finisce che insomma 
+può esserci lo stesso un problema di copyright.  
+Ma invece Tanenbaum, pur vedendo che Linux era 
+stato fortemente ispirato dai sorgenti di Minix,  
+non rivendica il copyright, anche se Minix era 
+in quel momento sotto un copyright proprietario.
+Mi pare che Tanenbaum vendesse il libro 
+dicendo che conteneva la descrizione di  
+questo sistema operativo, e poi, se volevi 
+il codice sorgente, dovevi pagare una cifra  
+in più e ti spediva il CD. Comunque questo 
+software — i sorgenti che ricevevi — erano  
+sotto una licenza stringente: non lo potevi 
+distribuire, modificare, non era open source.
+Quindi perché dico tutte queste cose? Perché 
+a volte gli esseri umani cascano nel tranello  
+di avere due pesi e due misure, quando le cose 
+sono convenienti e quando non lo sono. In quel  
+momento l'open source era considerato molto 
+positivo, per cui il fatto che il copyright  
+permettesse delle reimplementazioni era 
+visto come una grande libertà. Ora invece,  
+che l'AI scomoda molti, il fatto che con l'AI 
+si possano fare delle reimplementazioni — che  
+è concettualmente esattamente la stessa 
+cosa di quello che accadeva prima — non è  
+più per molti una cosa positiva, ma diventa una 
+questione che viola invece il nostro settore.

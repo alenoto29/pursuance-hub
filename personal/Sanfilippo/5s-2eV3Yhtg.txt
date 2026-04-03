@@ -1,0 +1,121 @@
+# There's always something new to do
+# Video ID: 5s-2eV3Yhtg
+# URL: https://youtube.com/watch?v=5s-2eV3Yhtg
+
+Ho visto con un certo interesse che hanno provato 
+a fare una cosa che avevo fatto una ventina di  
+anni fa, praticamente quasi identica, solo che 
+io — sarò sincero — l'avevo fatta un po' meglio.
+Erano tempi diversi da quelli di oggi, nel senso 
+che le connessioni a internet erano assai più  
+lente e sicuramente vi ricorderete che i software 
+di video chat che allora iniziavano, diciamo,  
+in qualche modo a imporsi — in particolare Skype, 
+ma prima di Skype ce n'erano degli altri — infatti  
+forse questa cosa è successa un po' più di 20 anni 
+fa, o 15, non lo so, molti anni fa — permettevano  
+una qualità video veramente terribile. Cioè tu 
+vedevi questo ammasso di pixel che si muoveva.
+A un certo punto mi sono detto — e diciamoci 
+la verità, anche oggi la qualità è migliorata  
+tantissimo, le larghezze di banda sono neanche 
+paragonabili — ma non è che tu hai quell'effetto  
+che speresti di avere. Diciamo, quell'effetto 
+futuristico che ti aspetti di avere, di una  
+fotografia che si muove, quasi vederti 
+allo specchio ma invece vedi un altro,  
+perché il bit rate complessivo per far transitare 
+tutti i frame di un'immagine ad alta risoluzione  
+alla massima qualità sono proibitivi anche per 
+oggi. Quindi gli stream video devono essere  
+molto compressi e tra l'altro la compressione deve 
+essere fatta in real time in quel caso e così via.
+Ma allora era veramente terribile, cioè tu non 
+vedevi niente dell'altra persona. Quindi a un  
+certo punto mi sono detto: "Scusa, ma com'è che 
+funziona JPEG?" JPEG converte i quadrati 8x8,  
+e se io facessi un compromesso fondamentale 
+qua e mi accontentassi di molto meno frame  
+rate — anche qualche frame per secondo 
+al più — però di un'immagine perfetta.
+E ho fatto così: ho fatto una chat, avevo 
+usato un encoder audio, l'avevo scritto,  
+e poi con un binding in C per la parte pesante. 
+Quindi comprimevo praticamente l'immagine webcam  
+con JPEG con una compressione abbastanza 
+spinta, ma che si vedeva infinitamente  
+meglio di quell'ammasso di pixel dei 
+codec di allora, e spedivo la JPEG e  
+spedivo l'audio con il codec. Quindi tu vedevi 
+questa immagine che si aggiornava lentamente,  
+ma vedevi veramente la faccia della persona 
+con cui stavi parlando. Era molto migliorativa,  
+secondo me, l'esperienza complessiva, anche se 
+non potevi vedere le labbra muoversi e così via.
+Poi però mi sono detto: "Ma scusa,  
+la JPEG comprime a blocchi di 8x8 — almeno 
+mettiamo una bitmap in cui dico quali sono  
+i quadrati di 8x8 che sono mutati." Quelli 
+che sono sostanzialmente uguali, dove alla  
+differenza non è cambiato niente — quindi tutto 
+lo sfondo eccetera eccetera — non li spedisco.
+Quindi a quel punto praticamente 
+utilizzavo la tecnologia di base JPEG,  
+però con questa capacità di fare un encoding 
+differenziale, perché in questo caso l'encoding  
+differenziale era il più basilare possibile: 
+l'unica cosa che controllavo — e non controllavo  
+neanche se certi blocchi erano quasi immutati 
+anche se spostati — era solo se erano ancora  
+nella stessa posizione ed erano uguali. 
+Ogni tanto spedivo però un frame intero.
+Chiaramente tra l'altro questi blocchi 
+mutati si potevano poi comprimere in run,  
+perché molto spesso sono continui, 
+e quindi praticamente riesci a far  
+transitare solo la parte che è mutata. 
+In quel modo praticamente la qualità  
+aumentava ancora di più — o meglio, la 
+qualità rimaneva invariata, ma il frame  
+rate aumentava e la qualità complessiva 
+dell'esperienza aumentava ancora di più.
+Quindi, praticamente avevo scoperto che 
+utilizzando di meno potevo fare di più,  
+perché alcuni compromessi 
+nell'informatica in generale,  
+nelle discipline che hanno qualcosa di tecnico, 
+non sfuggono: diventano degli assoluti,  
+degli imperativi, diventano dei 
+tabù. Mentre invece così non è.
+Ecco, quando pensate a questa cosa 
+— l'ho vista fare su Hacker News,  
+era passata per un attimo una cosa del genere 
+— non ho controllato la qualità con la quale  
+fosse fatta, non credo che utilizzassero 
+questa codifica differenziale con la bitmap,  
+spedivano solo JPEG, ora che la larghezza di 
+banda è sufficiente. Io, grazie al fatto che  
+ero limitato con la banda — perché ho fatto questo 
+esperimento 20 anni fa — avevo fatto di meglio.  
+Figurarsi farlo o riprovare oggi. Tra l'altro 
+i sorgenti non ce li ho più. Ho controllato.
+Ecco, quando pensate che non c'è più niente 
+da inventarsi, considerate che ci sono un  
+botto di tabù di vario tipo, tecnologici, 
+che nessuno riesce a rompere perché tutti  
+sono inquadrati sul fatto che "così si è 
+fatto, così si farà." Allora, voglio fare  
+un video più figo? Trovo il codec migliore 
+che hanno fatto di nuovo e lo applico. Sì,  
+ok, ma così competi con tutti gli altri che 
+stanno facendo esattamente la stessa cosa.
+Invece no: ripensa il problema da zero, 
+come se tu fossi la prima persona al mondo  
+a lavorarci. Neanche guardarti — per 
+la prima fase — cosa fanno gli altri.  
+Ripensalo da zero, cerca di capire nelle sue 
+fondamentali caratteristiche e tensioni come  
+puoi trovare delle soluzioni nuove, e 
+vedrai che anche in questo mondo in cui  
+sembra che tutti abbiano già fatto tutto, 
+qualcosa di interessante magari la trovi.

@@ -1,0 +1,246 @@
+# Reckless simplifications are ...
+# Video ID: 7Kga_nA-C3I
+# URL: https://youtube.com/watch?v=7Kga_nA-C3I
+
+C'è una frase che tutti conoscono nell'informatica 
+che viene spesso attribuita erroneamente a Hoare,  
+recentemente scomparso. Mentre invece la 
+frase è di Donald Knuth: "L'ottimizzazione  
+prematura è la radice di tutti i mali". Molti 
+sanno che effettivamente la frase è di Knuth,  
+è apparsa per la prima volta in un paper degli 
+anni 70, forse del 74 se non sbaglio, non ricordo  
+bene. E poi però a volte viene misattribuita, 
+come capita spesso con queste frasi famose.
+Questo concetto, diciamo, di cercare di 
+abbattere la complessità è una cosa che  
+allo stesso tempo è stata sempre presa 
+in grandissima considerazione dai grandi  
+dell'informatica e simultaneamente completamente 
+ignorata poi dalla pratica dell'informatica,  
+anche se io sono abbastanza convinto che queste 
+due diverse interpretazioni della complessità  
+poi seguono anche percorsi diversi. Perché 
+prendiamo per esempio le cose che dice Rob Pike,  
+le regole della programmazione di Rob Pike, 
+con cui io di solito non sono mai d'accordo.  
+Rob Pike è un grande programmatore, dice 
+delle cose spesso, delle affermazioni,  
+fa anche nel suo blog, scrive a volte degli 
+scritti che finiscono su Hacker News. Mi capita  
+molto spesso di non essere d'accordo con lui, e 
+anche in questo caso non sono d'accordo con lui.
+Dice, per esempio, non fare mai scelte sulla 
+velocità presunta di un programma perché poi  
+i colli di bottiglia avvengono sempre nelle parti 
+del codice che non ti aspetti. Cioè, non è vero.  
+Quando fai il profiling, spesso ti stupisci che 
+qualcosa è lento e invece tu pensavi che magari  
+non fosse un problema, però un programmatore 
+esperto perlopiù sa abbastanza bene identificare  
+già sulla carta quali saranno le parti lente del 
+programma, per cui iniziare a farci qualcosa sin  
+dall'inizio, secondo me, non è sbagliato. Dice 
+una serie di cose del genere, eccetera eccetera.
+Però ecco, questo per dire, così come uno 
+può riconoscere che una persona ha avuto  
+un ruolo importante nell'informatica, ma senza 
+apprezzarne in pieno l'opera, come capita a me  
+per esempio nel caso di Linus Torvalds. Gli 
+sono grato per il kernel di Linux e per Git,  
+ma non mi piace come programma. Io non 
+direi mai a una ragazza o un ragazzo che  
+si vogliono mettere a programmare: segui 
+lo stile di Linus. Linus ha la tendenza  
+a complicare. Le cose dovrebbero essere più 
+semplici, dalla famosa lista linkata in poi.
+Molti sottosistemi di Linux progettati da Linus 
+che ho letto quando, diciamo, mi sono messo a  
+programmare sul serio... Ho letto delle parti del 
+kernel, direi che ho letto quasi tutto il kernel  
+di Linux dei tempi, diciamo, della fine degli anni 
+90, che era molto più piccolo il kernel di Linux,  
+molto più gestibile, si poteva leggere tutto nel 
+giro di alcuni mesi. Prima ti leggevi la parte del  
+TCP/IP, che in realtà era stata scritta in gran 
+parte anche da altri, perfezionata da Alan Cox,  
+ma scritta poi non mi ricordo più da quale 
+kernel hacker per la maggior parte. Così via.  
+Ti potevi leggere il sottosistema USB, ti potevi 
+leggere il Virtual File System. Questo sì era  
+stato un progetto primariamente di Linus, 
+infatti a me non piaceva com'era progettato.
+Insomma, uno si poteva fare un'idea 
+molto chiara e dire "questa persona è  
+veramente eccezionale nella sua capacità 
+di produrre codice funzionante e ha dato  
+vita a un movimento incredibile", 
+ma io non vorrei programmare così.
+Comunque, in generale, al di là di 
+questo piccolo escursus poi in questi  
+grandi programmatori con cui possiamo non essere 
+d'accordo, a tutti i livelli, da Knuth a Hoare,  
+a tutti i grandi che hanno, diciamo, sempre 
+spinto per la programmazione strutturata,  
+evitare lo spaghetti code e evitare 
+di tentare di scrivere delle cose  
+complicate e ottimizzate prima ancora 
+di sapere cos'è che il profiler ci dirà.  
+La tendenza di ridurre la complessità nel codice 
+è stato un problema sempre sentito dai grandi,  
+ma il modo in cui ora si abusa della complessità è 
+diverso e secondo me è molto ortogonale a questo.
+La complessità moderna, il software moderno 
+non si crea perché un programmatore vuole  
+preottimizzare qualcosa che teme andrà 
+lento. Non ha spesso neanche idea della  
+complessità algoritmica nello spazio 
+e nel tempo, non gliene frega niente,  
+gli algoritmi non li scrive, usa le chiamate di 
+JavaScript o di un altro linguaggio o di Python,  
+senza sapere davvero cosa succede sotto. Il 
+problema è che invece crea complessità a livello  
+architetturale quando non è assolutamente 
+necessaria. Per cui tutte queste frasi non  
+aiuteranno questi programmatori a non scrivere 
+il casino che scrivono, perché è una mancanza  
+di capacità progettuale. Non è che vogliono 
+fare le cose più complicate perché vogliono  
+ottimizzarle sin dall'inizio: non sanno progettare 
+e finiscono con progetti di merda complicatissimi.
+Però il concetto rimane che di solito non dovremmo 
+complicare troppo le cose, specialmente per,  
+non lo so, dei vantaggi relativi o a volte 
+sappiamo che ci sono dei vantaggi che sono  
+francamente interessanti, però diciamo, anche se 
+poi andrà il 30% più veloce e userà il 50% meno  
+della memoria, come mi è capitato a me ieri 
+con la modifica che ho fatto sul Radix tree.  
+Ma ne vale la pena poi di gestire sta 
+complessità? Perché qua sto complicando  
+il progetto in maniera sensibile: c'è una 
+bitfield, a volte questo campo di puntatore  
+può significare un puntatore a una foglia 
+dell'albero, altre volte può significare  
+che invece c'è il valore inline. Uso i 
+tagged pointer per registrare gli interi.
+C'è un cazzo che suona. Ma 
+perché fanno così, ragazzi?
+Comunque vabbè, dicevo, è normale che una persona 
+di esperienza che sta gestendo un progetto grosso,  
+quando si parla di inserire complessità 
+ci pensa due tre volte, perché sa che poi,  
+tra l'altro, la complessità ha un 
+vizio. La complessità architetturale,  
+specialmente quella di ottimizzazione singola 
+sulla struttura dati e sull'algoritmo, no?  
+E questa è una cosa importante. La complessità 
+architetturale invece poi tende a moltiplicarsi,  
+perché faccio sto sistema che è molto più 
+complicato, parla con altri, questo crea delle  
+tensioni negli altri sottosistemi e finisce che 
+tutto è super fragile. Tocchi una cosa, si spacca  
+tutto, ma non in maniera evidente. Si spacca che 
+poi la replicazione 6 mesi dopo non ha funzionato  
+in un determinato contesto, e vai a capire. 
+Quindi c'è stata sempre questa resistenza della  
+programmazione buona, eccellente, alta, eccetera 
+eccetera, a introdurre complessità inutili.
+Ma anche questo caposaldo della 
+programmazione, secondo me,  
+l'AI finirà un po' per intaccarlo. Non dal 
+punto di vista della complessità architetturale,  
+perché anche i large language model ragionano 
+peggio quando c'è complessità architetturale.  
+Secondo me questa è una regola tipo fisica. 
+Più ci sono interazioni tra i sistemi,  
+più queste interazioni sono complicate, più il 
+codice diventa complesso e più è un casino. Credo  
+che questa cosa sia una cosa dalla quale non 
+si può scappare. Certo, man mano che gli LLM  
+e l'AI progrediranno e diventeranno molto più 
+intelligenti degli esseri umani, se capiterà,  
+potranno gestire complessità maggiori di quelle 
+che gli esseri umani possono oggi gestire. Ma è  
+un vincolo che comunque rimane: mano a mano che 
+tu fai le cose più complicate, tutto si complica.
+Che dire, però, per quanto riguarda la 
+complessità di tipo diverso, la complessità di:  
+ma io questa struttura dati, se gli metto questa 
+ottimizzazione, sono in grado poi di beccare tutti  
+i corner case o va in crash? Sono in grado 
+poi quando lo modifico di farlo per bene? E  
+poi mi accollo di dover gestire questa cosa 
+qui che richiederà più ore? Posso sottrarre  
+15 giorni di lavoro al resto per fare questa 
+ottimizzazione ed essere ragionevolmente poi  
+sicuro che questa ottimizzazione è stabile ed 
+è pronta per entrare in sistemi di produzione?
+Ecco, da questo punto di vista io credo che 
+l'AI cambi le cose. Ora io mi vedo molto più  
+disponibile a dire sì, io questo cambiamento che 
+complica le cose lo faccio, piuttosto che dire no,  
+cosa che facevo prima, perché poi sapevo 
+qual era il costo di programmazione,  
+costo che oggi io non devo pagare in maniera 
+diretta. Tra l'altro, faccio una cosa, faccio  
+una modifica al Radix tree che lo fa diventare 
+più veloce, più compatto, ma che ha un costo  
+di complessità e di potenziale di correttezza. 
+Bene, prima di tutto miglioro la suite di test,  
+in modo che diventi brutalmente difficile 
+da passare per codice non corretto. Poi,  
+sulla base di questa, mi accollo la complessità 
+maggiore perché c'ho gli LLM che pareranno i  
+miei colpi quando poi andrò a modificare, o quando 
+voglio essere sicuro che questo codice è corretto,  
+quando farò l'implementazione, e così via. E tutto 
+questo cambia la dinamica della programmazione.
+Io credo che oggi, quando c'è davvero qualcosa 
+da guadagnare, che non sia il 3% di qualcosa,  
+ma se una struttura dati può essere più veloce del 
+20%, può essere più compatta del 30% e così via,  
+dire di no sulla base della complessità aggiuntiva 
+che avrà il nostro codice inizia a diventare  
+un discorso complicato da fare, perché quella 
+complessità non è architetturale, è self-contained  
+in una struttura dati, è self-contained in un 
+algoritmo preciso. Non parlo solo di strutture  
+dati, anche un algoritmo che fa, che ne so, 
+la risoluzione dei conflitti in qualcosa. O  
+quando vedevamo, per esempio, con lo Spectrum, 
+con l'immagine, col programma che utilizzava  
+il simulated annealing per evolvere l'immagine 
+Spectrum: se io lo faccio andare molto più veloce,  
+complicandomi la vita per il fatto che devo 
+tenere la mappa delle differenze e così via, ma il  
+programma poi diventa tipo 10 volte più veloce... 
+Ma oggi io non ci penso neanche un attimo.
+Per gli algoritmi, per le strutture dati 
+e così via, quella complessità aumenta,  
+resta self-contained, nel senso che 
+l'interfaccia poi della mia struttura  
+dati col resto del programma è uguale. Ecco, 
+questa può essere una buona regola da seguire.  
+Ho un sottosistema del mio programma che posso 
+evolvere utilizzando anche l'intelligenza  
+artificiale per farlo diventare più veloce, più... 
+non lo so, che fa di più di quanto faceva prima,  
+che lo fa meglio, che lo fa in meno spazio. 
+L'API della programmazione rimane uguale, nel  
+senso che gli utilizzatori di quella API, di quel 
+sottosistema, avranno più o meno la stessa API.  
+Può cambiare, se fa più cose potrà 
+ritornare più tipi, più codici, però rimane  
+uguale sostanzialmente il modo in cui il mio 
+programma si interfaccia con quel sottosistema.
+Beh, allora io, se devo pagare un costo 
+di complessità contenuto dentro quel  
+sottosistema per farlo diventare più utile 
+per tutto il programma, lo pago. Ecco,  
+io credo che questo è un esempio molto più 
+brutale di quanto può sembrare di come l'AI  
+abbia cambiato un cardine della programmazione, 
+perché la questione della semplicità è stato un  
+cardine. E ora invece questo cardine si scardina, 
+per cui mi sembra molto molto interessante.

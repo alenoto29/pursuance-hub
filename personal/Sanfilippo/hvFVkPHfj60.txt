@@ -1,0 +1,322 @@
+# Claude Code writes a C compiler. Between marketing, hype, and hatred for the machine
+# Video ID: hvFVkPHfj60
+# URL: https://youtube.com/watch?v=hvFVkPHfj60
+
+Ma non c'è Galatine, cazzo. Una Galatina. Va...
+Allora, chi segue questo canale sin 
+dall'inizio, siccome è iniziato in inverno,  
+mi avete visto da gennaio in poi ammalarmi 
+ogni 5 minuti. Sappiate che questa è la  
+mia normale vita in inverno, c'ho le difese 
+immunitarie... No, non ce l'ho, non ce l'ho.
+Siccome però sono ipocondriaco, anche se sono 
+stato sempre così, mi preoccupo un sacco. Penso  
+che sto per morire. Mi farò gli esami, ma avrò 
+paura di farmi gli esami. Ma nonostante la mia  
+laringe imprechi al virus, probabilmente con una 
+sovrapposizione batterica da qui a pochi giorni,  
+volevo parlare di sta roba qua. Ma le Galatine? 
+Ma perché le mastico sempre dopo 2 secondi?
+Mi ha fatto arrabbiare quello che ho 
+sentito attorno a questo post di Anthropic.  
+Se non vivete in un bunker antiatomico, 
+sapete che è uscito Opus 4.6 e GPT Codex 5.3;  
+quindi la programmazione ce la siamo giocata, 
+e vabbè. Ma assieme al rilascio di Opus,  
+Anthropic ha fatto una comunicazione da 
+fuoriclasse. Dovrebbero imparare pure gli altri.
+Voi lo sapete che io ho delle tensioni con 
+Anthropic, nel senso che non apprezzo le  
+posizioni di Amodei pro-americane a ogni costo, 
+in cui gli altri sono i nemici della democrazia,  
+del mondo libero, eccetera eccetera. Solo gli 
+americani possono essere, diciamo, il salvagente  
+dell'umanità e si vede sempre alla Cina con un 
+profondo pregiudizio. Queste posizioni di Amodei  
+non mi piacciono, però questa è una società ben 
+guidata che ha fatto un rilascio eccezionale.
+Premessa: Opus è sulla bocca di tutti i 
+programmatori perché è l'agente più in  
+grado di aiutarti nel lavoro che svolgi in maniera 
+educata e organizzata. È mentalmente lucido. Ma  
+un sacco delle cose che ho fatto in questi giorni, 
+che normalmente avrebbero richiesto mesi di lavoro  
+e le ho fatte in alcune ore, le ho fatte anche 
+perché c'era GPT 5.2 in modalità "X High", quindi  
+con la più lunga catena di pensiero ad aiutare 
+questi sviluppi, tra cui vi voglio fare vedere...
+Allora, Mistral ha rilasciato 
+Voxral in maniera un po' equivoca,  
+cioè modello bellissimo, 4 miliardi di 
+parametri che fa la trascrizione di 12  
+lingue o 14. Quante sono? 1 2 3 4 5 6 7 8 9 10 
+11 12 13... quindi né l'una né l'altra. Vai.  
+Però hanno fatto una cosa che non mi è piaciuta 
+per niente. Metto un attimo il telefono muto.
+Il modello è open weights, ma non hanno rilasciato 
+un esempio di inferenza in PyTorch o in NumPy,  
+solo proprio con le operazioni da fare con i 
+tensori. La parte del decoder è un LLM abbastanza  
+ovvio. L'encoder, anche perché c'è da fare audio 
+preprocessing, devi fare i Mel-spectrogram che  
+sono una specie di rappresentazione a bin della 
+trasformata di Fourier che fai sull'audio,  
+devi fare il padding. Se tu non mi dici come devo 
+fare sta roba e fai una partnership con vLLM,  
+come si fa? Si fa che io ho fatto il 
+reverse della loro implementazione,  
+poi ho scritto (sempre con la programmazione 
+automatica, ma mettendoci del mio in diversi modi)  
+questa implementazione qui che fa l'inferenza 
+in real time di questo modello piuttosto grosso.
+"Use from mic". Guardate che meraviglia. "Loading 
+weights". In realtà usa la mmap, ma poi siccome fa  
+il pre-warming dei pesi, allora si vede questo 
+ritardo. Guardate che meraviglia assoluta.  
+Language issue? Perché non è soltanto un 
+modello online che supporta diversi linguaggi,  
+ma oltre a ciò può... non deve essere 
+configurato in un linguaggio preciso come  
+avveniva per Whisper. Cioè, veramente 
+ha la modalità auto, ma qui proprio è  
+language-agnostic l'input sin dall'inizio. 
+Vediamo. Perfetto. Guardate che meraviglia.
+34,2 millisecondi per step.  
+Questa macchina ha una... Allora, questo compito 
+qui è profondamente memory bandwidth bound,  
+cioè il limite è la velocità della memoria, 
+la banda della memoria, più che la velocità  
+di esecuzione della GPU (quanti megaflops 
+può fare la GPU), perché poche operazioni  
+matriciali devono avvenire su una grandissima 
+quantità di pesi. Quindi il problema è la memoria.  
+Questo modello quantizzato girerebbe molto 
+più velocemente. Questo sarà il mio next step.
+Ma dicevo: in maniera molto intelligente 
+hanno fatto costruire, come ovviamente  
+trovata pubblicitaria, un compilatore a Claude 
+Opus 4.6 in maniera completamente... loro com'è  
+che lo chiamano? Zero-shot. Vabbè, ora 
+ci leggiamo l'articolo. Cioè senza che  
+l'agente potesse leggere il codice di altri 
+compilatori, neanche i manuali delle ISA  
+(quindi neanche i manuali ARM o Intel). Si 
+voleva ricordare l'architettura a memoria,  
+cosa chiaramente impossibile. Non poteva accedere 
+neanche a internet, quindi tutti i paper sulla  
+compilazione, sull'allocazione di registri, 
+sulle ottimizzazioni che si possono fare: niente.
+Allora, leggiamone un po'. Non ce 
+la faccio a leggerlo tutto. Ah,  
+tra l'altro è scritto in Rust. "To stress 
+test it, it takes 16 agents with writing  
+a Rust-based C compiler from scratch 
+capable of compiling the Linux kernel.  
+Over nearly 2000 Claude Code sessions 
+and 20,000 dollars in API costs."
+Allora, questa cosa è una minchiata 
+bestiale. Tanti hanno criticato questa  
+scrittura di questo compilatore scritto in 
+Rust che compila il linguaggio C da zero,  
+capace di compilare il kernel di Linux (fanno 
+riferimento anche a Redis perché hanno provato  
+pure a compilare quello). Con 2000 sessioni 
+di Claude Code con minimo steering... perché  
+ovviamente cambia tutto se c'era uno che capiva 
+di compilatori a dirgli "fai questo, fai come  
+ho fatto io con le inferenze". Dargli una serie 
+di hint passo dopo passo cambia le performance.  
+Ma questo è proprio un compito da sostituzione 
+di un team di sviluppo, non di affiancamento.
+Parlare di soldi non ha senso perché gli 
+API costs non hanno minimamente un legame  
+con l'energia utilizzata. Avranno usato 
+pochissima energia per fare 2000 sessioni  
+di Claude Code. Ora bisognerebbe vedere 
+quanto è durata ognuna di queste sessioni,  
+ma l'inferenza di una singola sessione possiamo 
+calcolarla a 600W, 800W, 1000W per esagerare,  
+ma neanche. Ci sono un miliardo di pause in 
+cui non c'è inferenza. Quello che conta è  
+quanta energia hai speso per fare il task dal 
+punto di vista fisico. Dobbiamo ragionare come  
+fisici. Che poi loro abbiano comprato un sacco 
+di GPU e abbiano dato un sacco di soldi a Nvidia  
+per avere quell'hardware, a noi che facciamo 
+finta di essere fisici non ce ne frega nulla,  
+perché sennò questi fenomeni non li 
+riusciamo ad analizzare e tutti diranno "Ah,  
+per 20.000 dollari te lo facevo io". Bravo, non 
+hai capito niente del punto di tutta sta roba qua.
+"The compiler is the artifact, but here is 
+what I learned about designing for long running  
+autonomous agents teams." Allora, giustamente 
+qua il punto è come far sì che continui da solo.  
+Loro praticamente fanno uno script di shell 
+in cui continua a fare la stessa cosa. Io  
+in realtà con Opus ho avuto grande successo 
+nel fare questa cosa in maniera automatica,  
+cioè dicendo all'agente: "Ogni volta che 
+sei vicino alla saturazione del contesto,  
+aggiorna agent.md e subito dopo la computazione 
+rileggilo". E gli dico: "Guarda che io sono AFK  
+(Away From Keyboard)". Uso questo slang da 
+giovani, però del 1980. E quindi: "Continua,  
+keep going, otherwise the work will be delayed". 
+Vi dico così proprio per farlo sentire in colpa.
+E per esempio ho fatto delle ottimizzazioni 
+eroiche qui su Boxstral dicendogli:  
+"Devi provare a fare la fusione di tutti i 
+kernel che puoi; ogni volta che puoi evitare  
+di convertire i pesi tra BF16, F32, eccetera, 
+fai tutto quello che puoi per sfruttare al  
+limite l'architettura di Metal". Quant'è il 
+limite teorico qua? Tipo 26 millisecondi per  
+step. Ma questi step sono token, non parole, 
+e il modello mette un sacco di token di quelli  
+che si devono skippare solo per bookkeeping. 
+Se gli inquadri il problema, lui lavora per  
+te di notte ed è una figata. Sembra milanese, 
+no siciliano? Faccio sti cazzo di discorsi.
+Vabbè, comunque ora qua c'è un discorso: loro 
+utilizzano moltissimo i task paralleli multipli.  
+Allo stesso tempo questo è sicuramente quello 
+che ci riserva il futuro per fare delle cose  
+incredibili, così come è in questo momento 
+storico un modo per avere risultati peggiori.  
+Perché quando tu vuoi parallelizzare lo fai 
+per due motivi: uno per fare più cose assieme  
+e secondo per economizzare nel contesto. 
+Quando vuoi fare un'operazione isolata,  
+fai partire una nuova sessione di Claude 
+Code che fa questo compito specifico e poi  
+torna. Il problema è: hai trasferito in questa 
+sottosessione abbastanza contesto affinché il  
+compito sia svolto bene? Molto spesso no. Poi 
+finiscono quattro agenti, tornano nel contesto  
+dell'agente capo e a volte si incasina invece 
+di fare di meglio. Però qui stanno provando;  
+ovviamente questo è anche il modo dal loro 
+punto di vista di vendere molte più API.
+"Write extremely high test quality": 
+questo ha assolutamente senso. Sapete  
+lo steering che dicevamo? Ci ho fatto un 
+video con il titolo farlocco "Il segreto  
+che nessuno dice". Ve lo dice Anthropic 
+ora, io ve l'ho detto un mese fa:  
+il punto è inquadrare l'agente nei binari in 
+modo che abbia un auto-feedback del fatto che  
+stia facendo bene o male. Grazie, lo sapevo 
+anche io prima, ma è giusto che ce lo dicano.
+"For example, near the end of the project Claude 
+started to frequently break existing functionality  
+each time it implemented new features. To address 
+this, I built a continuous integration pipeline  
+and implemented stricter enforcement that 
+allowed Claude to better test its work so  
+that new commits can't break existing code." 
+Questa è esattamente la roba di cui parlavamo.  
+Questo secondo me è molto interessante. È un 
+titolo che apre scenari di "pensare dal punto di  
+vista dell'agente": pollution del context window, 
+time blindness, eccetera. Sì, questo è terribile.
+Vediamo qua che dicono dopo la compaction. Ah no, 
+lui dice proprio che non ha il senso del tempo.  
+Beh, però il resto non è del tutto vero. Claude sa 
+quanto il task ha impiegato; l'ho visto più volte  
+dire "così ci metto troppo tempo". Però in realtà 
+poi quando gli faccio produrre dei risultati,  
+molto spesso ho dovuto dirgli io: "Guarda che 
+devi vedere se c'è una regressione alla velocità,  
+devi trovarti un test che sia facile 
+da girare e veloce da eseguire perché  
+il ciclo compile-verify deve essere più stretto 
+possibile". Quindi a volte lo vede, a volte no.
+"When there are many distinct failing tests, 
+parallelization is trivial. Each agent picks  
+a different failing test to work on. After the 
+test suite reached 99% pass rate, each agent  
+worked on getting a different small open source 
+project (SQLite, Redis, LibJPEG) to compile." E io  
+sono proud che Redis sia considerato un sorgente 
+piccolo nonostante sia un progetto ormai vecchio.
+Sì, questi sono tutti trucchi 
+interessanti. Per chi dice che  
+questa roba qui non è significativa perché 
+ci sono altri compilatori scritti da esperti  
+(quei 10-20.000 programmatori esperti nel campo 
+dell'ottimizzazione), che sono solo 10-20.000  
+righe di codice e producono risultati migliori... 
+Beh, sono stati scritti da persone che avevano  
+già un'expertise profonda, ma non sono stati 
+scritti né senza i manuali dell'ISA davanti,  
+né senza poter utilizzare internet 
+o guardare i sorgenti altrui.
+Perché guardate qua: ci dice che non è vero che 
+il punto degli LLM è la sola memorizzazione. C'è  
+chi ha detto: "Ah, benissimo, avete decompresso 
+GCC dalla memoria dell'LLM". E allora come mai  
+è riuscito a scrivere il compilatore ma 
+non è riuscito a scrivere l'assembler?  
+Cioè quello che dal testo dell'assembly crea 
+il bytecode, l'eseguibile. Lì sì che è un  
+processo di memorizzazione. Lì ha fallito 
+perché gli servivano i manuali dell'ISA,  
+perché figurati se ti ricordi ISA come ARM o 
+Intel che in 40 anni hanno accumulato robe.  
+Come si fa l'encoding delle istruzioni? Non te 
+lo ricorderai mai se non per i casi più semplici.  
+Non è riuscito a fare neanche il compilatore che 
+emettesse codice valido per X86 a 16 bit, perché  
+non è quella la questione. Non è una questione 
+di memorizzazione e questo lo mostra benissimo.
+Inoltre, se metti anche un esperto in quelle 
+stesse condizioni a scrivere il compilatore...  
+allora Rust in questo caso è il peggior linguaggio 
+possibile. I compilatori sono tutta una questione  
+di strutture dati con puntatori incrociati o 
+referenze mutabili allo stesso oggetto; quindi  
+lo metti in una condizione di merda se glielo 
+fai scrivere in Rust. Questo è un compito che un  
+essere umano avrebbe seguito con grandissima 
+difficoltà. Quindi mettetevi d'accordo:  
+se dici che è una versione di GCC scompattata, 
+allora spiegami come sia possibile se: 1) non  
+ha tutte le ottimizzazioni di GCC; 2) è in Rust 
+e ha un'architettura completamente diversa; 3)  
+non riesce a scrivere la parte che è profondamente 
+di memorizzazione (l'assembler), ovvero la stessa  
+parte che non avrebbe potuto scrivere 
+neppure un essere umano a memoria.
+"The compiler, however, is not without 
+limitations. It lacks the 16-bit compiler  
+necessary to boot Linux out of real mode. It 
+does not have its own assembler and linker."  
+Queste sono le parti che Claude ha iniziato 
+ad automatizzare ma sono ancora buggy. Ci  
+ha provato perché ovviamente ti 
+puoi difendere: inizi con object  
+dump a guardare come sono codificati i 
+binari. Non poteva accedere ad internet,  
+ma questo è proprio il compito in cui 
+una roba che memorizza farebbe prima.
+Vabbè, non li può compilare tutti. Il 
+codice generato non è molto efficiente;  
+anche con le ottimizzazioni abilitate 
+emette codice meno efficiente di GCC  
+con le ottimizzazioni disabilitate. Questo 
+è veramente incredibile. Perché scrivere un  
+compilatore ottimizzante ha richiesto 40 
+anni e migliaia di persone specializzate.  
+Questa è la cosa... anche per chi dice che il 
+codice sarà solo specifica testuale in inglese  
+e non ci sarà più bisogno di ingegneri. 
+Non è possibile in questo momento perché  
+le grandi opere umane nel software si basano 
+sull'accumulazione di esperienze e capacità  
+specifiche di grandissima competenza. 
+Il processo scientifico funziona così.
+Vabbè, almeno ho fatto un 
+video. La tosse la smetto  
+perché più sforzo la laringe e 
+più tardi guarirò. Ciao amici.

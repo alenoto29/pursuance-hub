@@ -1,0 +1,126 @@
+# Neural networks as a proof of concept for traditional algorithms
+# Video ID: ify61yJYVec
+# URL: https://youtube.com/watch?v=ify61yJYVec
+
+Siccome, diciamo, ecco, la possibilità di 
+utilizzare i coding agent che ci sono ora  
+disponibili e il fatto che inizia a delinearsi 
+la modalità con la quale funzionano bene e quella  
+invece in cui sono destinati al fallimento, 
+per cui ne ho fatto un uso sempre più grande.  
+E in particolare uno degli utilizzi che secondo 
+me è più interessante di questi coding agent  
+è di sviluppare i progetti open source che per 
+questioni di tempo avevo lasciato un po' indietro.
+Parlavo l'altro giorno di Line Noise, ma 
+non mi sono fermato lì, ho fatto altro.  
+In particolare c'è questo progetto di cui vi ho 
+parlato diverse volte in questo canale. Se siete  
+persone che avete seguito diversi video ne avrete 
+sentito probabilmente parlare: Dump 1090, che è  
+appunto questo software che serve per captare i 
+segnali degli aerei, la loro posizione eccetera.  
+Ed era da tanto tempo che volevo provare delle 
+cose. Ho potuto constatare che a volte le reti  
+neurali sono utili anche quando le cose 
+si possono fare in termini algoritmici.
+Vi dico cosa ho fatto. Questo software, o 
+meglio l'hardware che si usa normalmente  
+con questo software che si chiama RTL-SDR, 
+dove SDR sta per Software Defined Radio,  
+è una radio quindi definibile via software. 
+Questa radio a basso costo si può sintonizzare  
+in qualsiasi frequenza che va dai, mi pare, forse 
+dai 300 MHz fino ai 2000, ecco, 2 GHz e qualcosa,  
+se ricordo bene. Qualcosa del genere. 
+Non arriva a 2.4, si ferma prima però,  
+o forse a 1.9 GHz, insomma, non me lo ricordo 
+di preciso. Ha questo range in cui, diciamo,  
+una delle cose più significative che ci sono 
+in questo range sono, tanto per iniziare,  
+appunto, ADS-B che arriva dagli aerei, 
+ma poi c'è tutta la banda dei 400 MHz,  
+c'è la banda sotto della radio FM, della 
+TV digitale, ci sono tante robe, insomma.
+Quindi ha una capacità, diciamo, di sintonizzarsi 
+in una gamma di frequenze veramente ampia,  
+però c'ha questo limite del sampling rate a 2 
+MHz. Che poi il limite non è del chip in sé,  
+ma il limite dell'USB, della versione del 
+chip USB che c'è. Forse questo chip ha  
+un'implementazione USB direttamente dentro. Oltre 
+ad essere, diciamo, una software defined radio,  
+credo che l'USB sia proprio interno, quindi non 
+è che ci sia un altro chip che si può modificare  
+su un'implementazione USB ed è finita lì. È 
+integrato e poi c'è il tuner che è un chip a sé.
+Invece, comunque questo problema dei 2 MHz 
+fa sì che appunto c'è il problema che noi  
+andiamo a campionare un segnale che ha la stessa 
+frequenza di campionamento massimo del device,  
+perché anche ADS-B è a 2 MHz dal punto di 
+vista del numero di simboli per secondo,  
+e questo è un problema perché a volte il 
+segnale è fuori fase. Ora, di solito io  
+avevo corretto la fase utilizzando DSP normale. 
+C'è in questo messaggio un preambolo in cui ci  
+sono dei picchi e delle valli, per cui vedevo la 
+distribuzione di energia di questi picchi e di  
+queste valli e potevo stimare qual era la fase 
+e poi applicare delle correzioni ai campioni  
+seguenti in modo da correggerli e permettere 
+il decoding, cosa che funziona abbastanza bene.
+Poi in uno dei fork di Dump 1090, perché questo 
+è un software che è stato forkatissimo, c'era  
+una correzione della fase che funzionava meglio e 
+l'ho importata. Ma a questo punto mi sono detto:  
+questo è il massimo che si può fare in termini 
+algoritmici? Per cui ho fatto utilizzando Claude,  
+quindi andando molto più veloce di quello che 
+potevo, ma come vedete però con idee che sono,  
+diciamo, appunto creative per 
+quanto possibile, ho detto:  
+proviamo a fare il training di una rete 
+neurale che faccia la correzione di fase.
+Avevo scritto a mano già un generatore di questi 
+messaggi corrotti con diverse fasi, con diversi  
+rumori di fondo e ho fatto il training. Ho 
+provato vari layout di reti neurali. Alla fine  
+quella che funzionava meglio probabilmente era 
+quella con una convoluzione 1D, unidimensionale,  
+abbastanza grande, 150.000 parametri per un 
+compito del genere. Capisco che con le reti  
+neurali noi siamo abituati a parlare di centinaia 
+di miliardi di parametri quando si parla di Large  
+Language Model, ma le reti neurali sono utili 
+anche quando sono piccole. Alla fine anche  
+una sugli 11.000 parametri, perché c'è anche 
+una questione di velocità poi di inferenza,  
+non era tanto più scarsa di quella con la 
+convoluzione grande tipo 12 volte tanto.
+Però volevo vedere qual era il massimo 
+ed era molto simile all'algoritmo che  
+io avevo preso dal fork Malcolm di 
+Dump 1090. Il fork si chiama Malcolm.  
+Sì, a quel punto tu sai che se hai 
+una rete neurale con un sacco di dati,  
+perché è un dominio in cui si possono sintetizzare 
+i dati con un programma, quindi un sacco di dati,  
+una rete neurale che comunque per quanto è piccola 
+il MacBook riesce a saturarla, cioè riesce a fare  
+un'epoca dopo l'altra molto velocemente, si ha la 
+certezza che l'algoritmo è la soluzione, diciamo,  
+migliore. Era un po' migliore la rete neurale, 
+ma in maniera marginale, cioè ma fa due conti  
+rispetto a fare l'inferenza di 140.000-150.000 
+parametri, per cui le reti neurali sono anche  
+utili in certi domini per essere sicuri che non 
+ti stai perdendo niente in termini algoritmici.
+È la prova del nove. Se io, diciamo, affronto 
+questo problema in maniera esagerata, diciamo,  
+sparando a una mosca con un cannone, posso 
+ottenere di più? Se la risposta è sì,  
+può essere che magari la tecnica che stai 
+utilizzando non è ottimale. Se la risposta è no,  
+invece stai facendo probabilmente tutto 
+per bene e hai avuto modo di verificarlo.

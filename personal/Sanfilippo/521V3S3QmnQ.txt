@@ -1,0 +1,347 @@
+# Software Testing: The Techniques I Use
+# Video ID: 521V3S3QmnQ
+# URL: https://youtube.com/watch?v=521V3S3QmnQ
+
+Oggi parliamo di test nel software, un 
+argomento che a me sta molto a cuore,  
+ma nell'ambito del quale le mie idee 
+effettivamente divergono in maniera  
+significativa rispetto a quello che è, diciamo, 
+la considerata buona pratica industriale.
+Siccome i software che ho sfornato nel corso 
+degli anni hanno solitamente la nomea di essere  
+particolarmente stabili, io immagino che 
+le tecniche di test che utilizzo comunque  
+abbiano avuto dei buoni risultati, anche se 
+sono stravaganti, bislacche rispetto a quello  
+che di solito si fa, per cui può valere la 
+pena di parlarne, anche perché un commento  
+di un iscritto a questo canale mi esortava 
+appunto a fare un video su questo argomento.
+Partiamo dalle due questioni più importanti. 
+Test driven development, che io non utilizzo,  
+e il fatto di avere degli unit test che testano 
+in maniera isolata il comportamento di singole  
+funzioni o di singoli moduli. Bene, io questo 
+tipo di approccio non lo seguo. Il test driven  
+development non lo seguo perché mi sembra un 
+modo poco organico di procedere. Io scrivo  
+una parte dell'implementazione. Una volta che 
+ho scritto quella parte dell'implementazione,  
+capisco durante la scrittura quali sono le vere 
+tensioni strutturali, progettuali del codice,  
+dove sarà più facile che i bug si annideranno. 
+Per cui poi la fase di scrittura del test non  
+sarà guidata solo dal mero comportamento che 
+mi aspetto, ma dal comportamento nei limiti,  
+negli stati, diciamo, in cui è 
+più facile che emergano dei bug.
+Per cui il mio approccio è 
+prima scrivere il codice,  
+farsi un'idea molto chiara dall'implementazione 
+delle sue dinamiche e andare a testare le parti  
+che sono ovviamente quelle del 
+comportamento di base, le testo,  
+ma poi andare a testare specialmente le parti più 
+fragili una volta che l'implementazione è finita.
+Inoltre, a me sembra un percorso dubbio dal 
+punto di vista proprio della progettazione  
+del software partire dal test. Io parto dalla 
+specifica, ho un'idea molto chiara di come il  
+software si comporterà e voglio essere guidato dai 
+meccanismi emergenti ad alto livello nel software,  
+non dal pensiero che devo andare a passare uno 
+specifico test che magari partiva da un'idea che  
+poi invece si evolve durante la progettazione. Per 
+cui per questi motivi io non uso questa tecnica.
+La cosa più importante è che però io poi 
+nei test anche delle unità singole non  
+utilizzo mai il test di componenti interni. 
+I test che io faccio sono sempre funzionali,  
+ovvero per esempio io non lo so, c'ho in Redis 
+una skip list che è la struttura dati sulla quale  
+si poggiano i sorted set, una delle strutture 
+dati più importanti di Redis e più conosciute,  
+o c'ho la hash table dove vengono, diciamo, 
+registrati lo spazio delle chiavi di Redis. Io  
+non testerò mai la hash table in maniera isolata. 
+Se non durante lo sviluppo della hash table stessa  
+è possibile che io scriva dei test per certe 
+strutture dati specifiche, ma poi quando ormai  
+queste strutture dati sono incorporate all'interno 
+di Redis, verranno testate attraverso...
+Allora, io vi dico la verità, ho utilizzato 
+probabilmente un esempio sbagliato perché  
+per alcune strutture dati raramente ho degli 
+unit test che stressano quella struttura dati,  
+ma anche in quel caso mai la singola funzione. 
+La stressano con l'API esterna dell'utente,  
+diciamo con quella che è l'API esportata, e quindi 
+creano una table molto grossa, guardano se tutte  
+le chiavi ci sono davvero. E quindi, per esempio, 
+si può utilizzare un generatore di numeri casuali,  
+però scritto dentro il test stesso e quindi 
+completamente con uno stato completamente  
+riproducibile, per settare chiavi casuali e 
+valori casuali e poi però andarli a leggere  
+senza averli memorizzati in un'altra struttura 
+dati d'appoggio. Questa è una cosa molto comoda.
+Ma ecco, tolte alcune strutture dati che ho 
+sviluppato in isolamento, tipo per esempio Rax,  
+il radix tree, è in un suo repository e quindi 
+ha un test suo, uno stress test abbastanza anche,  
+diciamo, brutale e completo che testa anche 
+cosa accade in una condizione di out of memory,  
+perché è molto difficile in certe librerie... 
+quella libreria è stata progettata per resistere  
+agli out of memory, quindi è un test specifico 
+per questa cosa qua. Il fuzz test è veramente  
+pesante. Il test dell'iteratore fa dei seek su 
+stringhe casuali e poi usa quicksort per ordinare  
+veramente lo spazio delle chiavi in termini 
+lessicografici e controllare se effettivamente la  
+prossima chiave ritornata è davvero la prossima 
+maggiore uguale o minore uguale e così via.
+Ma anche da questi rari test delle strutture 
+dati che faccio, vedete che cos'è che emerge?  
+Sono tutti test, perlopiù fuzz test, che 
+usano delle invarianti che io mi aspetto,  
+ma non su dati fissi. La maggior parte delle 
+volte i dati devono cambiare. E tra l'altro  
+quando c'è un N da veicolare, quindi il 
+numero di elementi in una hash table,  
+il numero di nodi in un radix tree e così via, 
+questo N viene poi portato ai limiti. Non so,  
+un test con 10 milioni o 100 milioni di chiavi 
+dentro il radix tree e poi il confronto con  
+una hash table implementata dentro il test 
+per vedere se c'è coerenza tra strutture  
+dati semplici e l'implementazione 
+complicata che io scrivo e così via.
+Ma nella gran parte dei casi, per esempio su 
+Redis, non ci sono i test per le ziplist o  
+altre strutture dati compresse, non c'è il test 
+per il sorted set come struttura dati in sé,  
+tutto viene testato dall'API. Perché se io, 
+utilizzando Redis come se fosse un programma  
+e stressandolo davvero, ho la risposta che mi 
+aspetto, e poi faccio partire il leak detector  
+e Redis è stato compilato con Address 
+Sanitizer o sta girando sotto Valgrind,  
+e quello che io praticamente ottengo è la risposta 
+corretta, allora a catena ho stressato tutta  
+l'implementazione con dei vantaggi enormi, ovvero 
+tanto per iniziare, se io cambio l'implementazione  
+il test rimarrà valido, perché non importa il modo 
+in cui quella implementazione è stata scritta,  
+in ogni caso, comunque sia implementato, sto 
+stressando anche l'implementazione sottostante.
+L'utilizzo massiccio di random testing è una 
+cosa fondamentale perché quando io testo per  
+esempio con gli unit test mi posso convincere in 
+maniera assolutamente errata che sto facendo un  
+buon lavoro, perché vedo per esempio che c'è una 
+copertura totale delle linee di codice di cui il  
+codice si compone, ma il problema è che ciò è 
+assolutamente insufficiente. Io per avere un  
+test decente devo testare molti stati. Siccome 
+testare tutti gli stati di un programma grosso  
+è sostanzialmente impossibile, utilizzando il 
+random testing, specialmente concentrando il  
+random testing... quando tu emetti per il random 
+testing i dati di testing, per esempio le chiavi,  
+cose del genere, puoi apposta stressare 
+le parti dello stato che sono più fragili.
+Per esempio, se io c'ho un algoritmo 
+di compressione, che cos'è che farò?  
+Genererò test random facendo byte randomici, 
+no? Perché sono poco comprimibili e ciò farà  
+sì che gli stati testati per ogni esecuzione 
+del test siano troppo pochi. Invece quello  
+che faccio è di generare stringhe con 
+una certa probabilità che siano lunghe,  
+e se c'è un encoding specifico per alcuni tipi 
+di stringhe, io nel mio generatore casuale di  
+stringhe sovrappopolerò certi tipi di stringhe 
+che hanno più codice da esporre e così via.
+Quindi queste sono, diciamo, il punto, ecco, che 
+uno si deve mettere in mente quando fa il testing:  
+quanti stati sto testando e sto testando 
+gli stati più fragili, quelli al limite.
+Ecco, nel frattempo, fine della 
+giornata lavorativa mattutina e  
+continuiamo a dire quello che stavo dicendo.
+Allora, dicevo, ad esempio, nel caso del radix 
+tree io c'ho i nodi che possono compattare  
+le stringhe lunghe, le chiavi lunghe, in che 
+modo? In modo da non materializzare per ogni  
+carattere della chiave un diverso nodo, se non 
+ci sono a metà della stringa altri sottonodi.  
+Se io come lunghezza massima di questa 
+compressione dei nodi ho 256 byte,  
+è chiaro che nel test, anche se sarà un 
+test eseguito sull'API di alto livello,  
+diciamo un black box testing, vado a vedere 
+che succede se metto esattamente una chiave  
+di 256 e di 257, in modo da beccare il 
+comportamento immediatamente di switch  
+da una dimensione all'altra. Vedo che succede con 
+una chiave 255. Vado a testare in quell'intorno.
+Ora qualcuno di voi potrebbe pensare che c'è una 
+contraddizione tra il black box testing, ovvero  
+testare i comportamenti utilizzando le API di alto 
+livello, e poi andare invece a cercare col black  
+box testing di sollecitare certi comportamenti 
+che sono di basso livello, che emergono  
+dal fatto di conoscere come l'implementazione a 
+basso livello è stata realizzata. Ma secondo me  
+così è proprio il modo in cui tu ottieni 
+il massimo della copertura degli stati,  
+e non delle linee di codice, ma anche delle 
+linee di codice, perché in tal caso chiaramente  
+quando ci sono delle condizioni particolari 
+che stanno dietro il cancello di una if,  
+di una condizione, eccetera eccetera. Questo 
+poi significa pure andare a testare più codice.
+Il random testing invece, quindi testare le 
+cose a caso e verificare che poi ci sono delle  
+condizioni che sono verificate, quindi o che 
+l'implementazione più semplice è in accordo  
+con l'implementazione del nostro sistema, o che 
+effettivamente poi quando vado a chiedere un range  
+ci sono solo degli elementi all'interno di quel 
+range e così via, aiuta immensamente a stressare  
+tanto per iniziare le condizioni limite a cui non 
+abbiamo pensato durante l'implementazione, e poi  
+le regressioni nel caso in cui queste condizioni 
+vengono testate perché il codice è stato  
+modificato, ma specialmente modifica moltissimo 
+la quantità di stati che io riesco a testare.
+Per esempio, io faccio un encoder JPEG. Mi posso 
+accontentare di avere alcuni file e poi so i  
+blocchi compressi quali output avranno, a parte 
+il fatto che così il test sarebbe molto fragile  
+perché appena cambia un po' l'implementazione è 
+ancora corretta, magari la compressione è anche  
+migliorata, ma i blocchi di output saranno un po' 
+diversi. Quindi tanto per iniziare che faccio?  
+Mi affido a una metrica di differenza, quindi la 
+differenza deve essere al massimo nell'ordine di  
+tot. Ma mi accontento solo di alcune immagini 
+che ho già? E se facessi le trasformazioni su  
+queste immagini, quindi le ingrandisco, le 
+sgrano, cambio l'offset, o se uso un modello  
+che genera immagini, un modello di sintesi 
+delle immagini abbastanza veloce tipo Flux  
+di 4 miliardi di parametri, quello distillato, 
+e nel test io c'ho generazione di immagine,  
+test della JPEG, generazione immagine, 
+test, per beccare diverse dimensioni,  
+faccio il cropping a diverse dimensioni. 
+Ecco, il random testing è potentissimo.
+Molto spesso avete scritto la vostra 
+implementazione, avete scritto i test,  
+aggiungete il random testing e vi 
+vengono fuori dei bug immediatamente,  
+dei memory leak, robe di tutti i tipi.
+La stessa cosa avviene, per esempio, nei parser. 
+Nei parser, ecco, se voi date in pasto delle  
+stringhe casuali, così come se date a un 
+compressore JPEG un'immagine che è noise,  
+cioè generate un'immagine che è solo rumore, 
+ve ne fate veramente poco perché in realtà  
+non riuscite a beccare, appunto, tipo per 
+dire in questo caso nella quantizzazione  
+quello che conta, perché quelle immagini casuali 
+saranno rappresentative praticamente sempre dello  
+stesso set di frequenze nei blocchi 8x8. Allo 
+stesso modo un parser, tipo un parser JSON,  
+dovete testarlo col random testing producendo 
+delle stringhe JSON che sono in parte valide, in  
+parte possono essere corrotte, in parte prendete 
+delle stringhe valide che corrompete facendo il  
+flipping di byte o di bit. Questo è quello che 
+veramente fa la differenza. O per esempio degli  
+attacchi in cui due JSON validi vengono in 
+qualche modo mischiati scegliendo gli offset,  
+quindi facendo dei crossover eccetera eccetera. 
+Insomma, questa tecnica qui funziona moltissimo.
+Tra l'altro questo ci dice anche una 
+cosa: tutte queste idee di testing,  
+anche se sono presenti nel training 
+set dei Large Language Model,  
+quando voi chiedete all'AI di scrivere i test 
+per la vostra applicazione, vedrete che molto  
+difficilmente le tecniche di cui io ho parlato 
+e che sono, diciamo, conosciute da chi sa fare  
+i test a un certo livello, verranno implementate. 
+E così come quelle intuizioni di implementazione,  
+di quella specifica implementazione, e quindi di 
+andare a stressare quella roba là. Difficilmente  
+con un prompt tipo "scrivi test per questa 
+applicazione" vedrete test scritti in questa  
+modalità, il che significa che ancora bisogna 
+intuire cosa dire all'AI per scrivere i test,  
+o se non siete in grado o se non vi va di 
+sbattervi, quantomeno dovete scrivere nel prompt:  
+"scrivi il test in modo da stressare al massimo 
+le condizioni al limite", o "cercando di avere in  
+mente come funziona l'implementazione e cercando 
+di stressare proprio le cose che potrebbero fare  
+comparire bug", o "scrivi nel prompt fuzz testing 
+con un'implementazione più semplice scritta  
+dentro il test per vedere se veramente l'output 
+combacia sempre con quelle che sono le invarianti  
+che noi ci aspettiamo". E questo cambia tutto. 
+Vedete, due parole sole, una frase di differenza  
+nel prompt produce un condizionamento del modello 
+fortissimo poi a fare delle cose o delle altre.
+Tutto ciò però, tutto quello che ho detto, alla 
+fine si riconduce a un'idea, a un'idea che io vi  
+consiglio di memorizzare, di non scordarvi mai. 
+Il testing è importantissimo, ma non è un rito,  
+non è il compitino, non è che scrivete 
+l'implementazione, "ah, ho testato questo", ta  
+ta ta ta ta. Il test è qualcosa che noi facciamo 
+per due ragioni. Perché vogliamo migliorare la  
+qualità del codice. Quindi il test serve a fare 
+uscire errori dall'implementazione appena scritta  
+e a trovare errori nelle modifiche che scriveremo, 
+nelle evoluzioni del programma, quindi ci dà anche  
+una salvaguardia per le modifiche. E appunto 
+il secondo motivo per cui noi scriviamo i test  
+è che proprio grazie a questa capacità di fare 
+uscire i bug, smettiamo di considerare la nostra  
+implementazione un vaso di cristallo che se è 
+sfiorato chissà che si rompe, meglio che non  
+lo tocco, perché questo significa la morte 
+del software, non si fanno più evoluzioni,  
+refactoring, perché ci si è terrorizzati 
+dal fatto che il software poi si romperà.
+E ora non utilizzare le AI da questo punto di 
+vista è sciocco. Non utilizzarla in maniera pigra,  
+"scrivimi test", ma utilizzarla in maniera 
+profonda per scrivere una test suite così  
+efficace, così anche veloce da eseguire, perché 
+questo poi nella software engineering la capacità  
+di far sì che i test vengano eseguiti velocemente 
+fa la differenza tra eseguirli ogni volta che  
+serve e dire "Ah, mannaggia, ora devo eseguire 
+i test, ci sta mezz'ora". Ci facciamo scrivere  
+questi test, abbiamo dei binari e ci sentiamo 
+più sicuri per modificare il codice. Inutile  
+dire che quando le modifiche vengono fatte con la 
+programmazione automatica, tutto ciò è ancora più  
+importante perché ciò dà dei binari al modello per 
+rigettare i propri cambiamenti se rompono le cose,  
+e anche noi siamo più sicuri che quello che il 
+Large Language Model ha generato possa essere più  
+degno di fiducia, oltre ovviamente a guardare che 
+qualità il codice prodotto avrà, ma se passa tutti  
+i test e i test sono brutalmente duri e accurati, 
+sicuramente questo ci dà una sicurezza in più.
+Quindi scrivere i test non è un compito, ma 
+è qualcosa che deve avere un effetto sulla  
+qualità del nostro codice e sulla 
+libertà di modificarlo in futuro,  
+siano esse modifiche fatte a mano che automatiche.

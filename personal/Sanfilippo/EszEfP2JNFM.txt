@@ -1,0 +1,226 @@
+# Indirection in programming (salvation and damnation)
+# Video ID: EszEfP2JNFM
+# URL: https://youtube.com/watch?v=EszEfP2JNFM
+
+Oggi un video in macchina di quelli 
+old style, perché sono con la Q5,  
+quella vecchia che mi sono tenuto quando ho 
+preso quella nuova, proprio per usarla come  
+macchina per caricare cose più o meno sporche, 
+o per scendere come questa sera sto facendo  
+a Catania per uscire con mio fratello. Quando 
+vado in centro ormai porto questa macchina qua,  
+perché tanto se se la portano, se la spaccano, 
+se ci vomitano sopra, me ne frega di meno.  
+Devo dire che sono molto disaffezionato 
+alle automobili, anche a quella nuova,  
+quindi anche se succede qualcosa me la prendo 
+fino a un certo punto, però certo, meglio evitare.
+In questo video parlerò di un concetto informatico 
+molto interessante e centrale, che è quello della  
+indirezione. In termini un po' generali, però poi 
+in realtà focalizzeremo la nostra attenzione in  
+due campi particolari. Comunque, il tema è quello 
+appunto dell'indirezione dal punto di vista delle  
+referenze, quindi della memoria che invece 
+di contenere direttamente un dato contiene un  
+puntatore che ci dice dove è registrato quel dato. 
+Quindi un indirizzo, una regione di memoria che  
+contiene indirizzi di memoria di altre regioni 
+di memoria che rappresentano qualcos'altro.
+L'indirezione in generale è un concetto 
+standard della programmazione in C, ma anche  
+della programmazione ad alto livello. Uno quando 
+usa, che ne so, Python e fa una struttura dati,  
+sotto sotto ci saranno degli oggetti Python che 
+hanno poi dei puntatori ad altri PyObject e così  
+via. Quindi è una cosa che fa parte proprio della 
+programmazione. Infatti si dice sempre: passare  
+per valore, passare per riferimento, che sarebbe 
+passare l'indirizzo di memoria, e così via.
+Ma ci sono dei casi — ed è qua che la cosa si 
+fa interessante — in cui è possibile scegliere  
+se utilizzare o meno una indirezione, e 
+poi ci sono dei casi in cui è possibile  
+scegliere quale indirezione usare, in che forma 
+spezzettare i dati in diverse allocazioni.
+Allora, iniziamo da un esempio molto concreto, 
+tanto per cominciare. L'indirezione è una cosa  
+che ha degli svantaggi. Non ha solo 
+vantaggi. Uno può dire: "Ah, bene,  
+io ho questi oggetti virtuali così di memoria." 
+Cioè, se ti astrai e consideri l'allocatore  
+come qualcosa di magico che ti ritorna dei 
+pezzetti di memoria, non sai dov'è che sono,  
+ma quando fai la free fai finta che non hai nessun 
+tipo di frammentazione, e quindi è tutto magico:  
+hai puntatori e puoi fare strutture dati 
+linkate, quel che vuoi. Ci sono due problemi.
+Uno: i puntatori occupano molta memoria. Un 
+puntatore in un sistema a 64 bit è 8 byte,  
+quindi se metti un sacco di puntatori 
+hai un sacco di spreco di memoria.  
+Inoltre, più hai puntatori e più la CPU 
+è costretta a passare da una locazione di  
+memoria a un'altra, e quest'altra è una locazione 
+di memoria che magari non è in cache, e quindi hai  
+dei ritardi dovuti al fatto che invece di avere i 
+dati pronti nella cache della CPU devi accedere a  
+dei livelli di cache più lenti o addirittura 
+alla memoria del computer, e lì si aspetta  
+ancora di più. Ci sono degli stati d'attesa 
+ancora più sensibili, per cui passare da un  
+pezzo di dato a un altro attraverso un puntatore 
+è uno svantaggio anche dal punto di vista delle  
+prestazioni. Sostanzialmente l'indirezione ci 
+crea problemi sia nel tempo che nello spazio,  
+e nell'informatica avere problemi sia di spazio 
+che di tempo non è una cosa divertentissima.
+Per cui, quando si può, la si evita o la si 
+riduce. Classico trucco che si usa tantissimo:  
+la lista linkata, bestialmente ostile alla cache, 
+perché ogni volta che navighi da un elemento  
+all'altro vai in un altro pezzo di memoria, 
+specialmente se questi pezzi di memoria sono  
+stati allocati in maniera non contigua, e perché 
+col tempo — se ci sono state riallocazioni nel  
+frattempo — sono anche distanti nella memoria, per 
+cui cache miss ogni volta. Inoltre, magari stai  
+registrando un intero di 4 byte e paghi, per ogni 
+nodo della tua linked list, 8 byte di puntatore, e  
+magari anche — se è una lista doppiamente linkata 
+— 16 byte di puntatori per registrare 4 byte. Poi  
+magari paghi anche 4 byte di allineamento 
+in base alla dimensione del tuo allocatore,  
+in base anche a come te la sei giocata. Se 
+hai messo, per esempio, uint32_t in C come  
+primo elemento della struttura e poi ci hai messo 
+i due puntatori, siccome il puntatore deve essere  
+allineato a 8 byte su un processore 64 bit, prima 
+paghi 4 byte di padding. Quindi in totale, per  
+registrare 4 byte per nodo, hai usato 8+16+4 = 24 
+byte. Chiaramente non è divertentissima come cosa.
+Cosa si fa in questi casi? Il trucco è quello 
+di legare assieme più nodi e appiccicarli.  
+Quindi io, invece di avere un nodo per 
+ogni elemento della mia lista linkata,  
+in realtà ho un macronodo. Ogni volta che 
+aggiungo un nuovo elemento non faccio altro  
+che incrementare il numero di elementi che ho 
+in questo macronodo, che avrà un campo count,  
+e accodo questo elemento da qualche parte in esso. 
+Tipo, metti che i macronodi abbiano 16 elementi  
+ognuno, 32 elementi ognuno. Ogni volta che alloco 
+un macronodo alloco 32 uint32_t — o 16 o 24,  
+quello che volete, dipende, è un trade-off 
+come vedremo — ma in una lista linkata c'è  
+poco da perdere e tanto da guadagnare anche 
+ad avere numeri più grossi. Il punto è che,  
+siccome ho 32 elementi per macronodo e 
+ho solo due puntatori next e previous,  
+se è una lista linkata di questi macronodi, dopo 
+un po' il vantaggio di memoria diventa piccolo e  
+i problemi potenziali diventano grandi, quindi non 
+ha senso esagerare col macronodo. Anche perché se  
+il macronodo non lo alloco in maniera incrementale 
+ma lo alloco già per tutti gli elementi che  
+può contenere, se lo faccio di 1024 elementi, 
+appena inserisco un elemento lo alloco per 1024.  
+Vedete che c'è una tensione. Ma in 
+questo modo ho spostato l'indirezione  
+da per-elemento a per-gruppo, e questo è un 
+modo in cui elimino l'indirezione e ottimizzo.
+Ma ce ne sono altri. Immaginate, per esempio, che 
+io voglia creare una struttura dati che è un array  
+sparso, quindi un array in cui posso settare 
+l'indice 1 e poi l'indice 5 milionesimo, senza  
+voler davvero allocare 5 milioni di elementi per 
+averne popolati due. Allora creo una directory in  
+cui ogni fetta dell'array ha 4096 elementi. Questa 
+directory è una indirezione in cui in realtà è un  
+array di array, quindi un array di puntatori; ogni 
+puntatore punta a una fetta dell'array di 4096  
+elementi. Quindi se setto l'elemento zero del mio 
+array alloco solo la prima fetta di 4096 elementi,  
+e poi all'elemento 5 milionesimo alloco 
+la fetta corrispondente, e così via.
+Questo gioco è bello finché però l'utente 
+non mi setta un indice molto grande. Anche  
+se posso allocare le fette dell'array in maniera 
+indipendente e incrementale, comunque la directory  
+l'ho dovuta allocare da 0 a 5 milioni diviso 
+4096, con tutti i puntatori, di cui moltissimi  
+saranno settati a null. A quel punto ho un 
+altro problema: comunque anche la directory,  
+sì, mi fa allocare 4096 volte meno di quanto avrei 
+allocato altrimenti, ma è lo stesso troppo. Però  
+è molto efficiente perché ho solo due livelli di 
+indirezione: arrivo direttamente al mio elemento.
+Qual è l'ottimizzazione successiva? Allocare 
+una indirezione che non sia densa come questa  
+directory ma sparsa. Quindi dico: "Ok, se il 
+mio array è più grande di tot — se qualcuno ha  
+settato un indice oltre un certo livello — cambio 
+rappresentazione e aggiungo una super-directory."  
+Chiamo questa, per esempio, la directory dei 
+blocchi. Ogni blocco è un pezzo di directory che  
+contiene altri 4096 puntatori a fette dell'array, 
+che possono contenere 4096 elementi a loro volta.
+Questo è un modo molto interessante 
+di procedere perché, visto che il  
+super-blocco l'ho dovuto allocare quando 
+le cose si fanno veramente sparse e grandi,  
+non lo voglio contiguo. Lo progetto in modo 
+che sia sparso: è un indice ordinato di ID di  
+super-blocco. L'ID del blocco lo calcolo dividendo 
+l'indice X per 4096 e poi di nuovo per 4096,  
+e poi ci metto ID del blocco e puntatore. 
+Alloco un'altra entry nel super-blocco,  
+la tengo ordinata, e quando devo accedere 
+posso fare una binary search sul sparso.
+A questo punto, se l'utente mi fa la carognata 
+di settare l'indice zero e poi settare l'indice  
+2 elevato a 50, anche col super-blocco — se fosse 
+denso e contiguo — avrei talmente tanti null nel  
+super-blocco che poi puntano a pezzi di directory 
+che poi puntano alle loro fette di array, con solo  
+due elementi dentro, che comunque è uno spreco 
+bestiale e il programma andrebbe in out of memory.
+Ma visto che l'ho fatto sparso, a questo punto 
+ho solo due entry nel mio super-blocco. Ognuna di  
+queste due entry punta a due pezzi di directory, 
+ognuno da 4096 fette dell'array, e così ho risolto  
+il problema. Ovviamente però conviene fare questa 
+promozione — da un solo grado di indirezione,  
+quindi directory di puntatori a fette 
+dell'array, a struttura con super-blocco  
+composta da blocchi — solo se l'array è più grande 
+di tot, ovvero se qualcuno ha settato un indice  
+oltre un certo livello. Per esempio, 10 milioni di 
+entry è un buon compromesso, se vi fate i conti.
+Tutta questa roba qua non è ancora la fine 
+di quello che si può fare, perché poi io,  
+per esempio, dentro i puntatori nelle mie 
+fette di array, nel caso in cui stessi  
+disegnando questa struttura dati per Python, avrò 
+i puntatori a PyObject. Si può fare ancora di più:  
+invece di avere questa nuova indirezione al 
+PyObject, posso usare dei puntatori taggati.  
+Uso gli ultimi due bit del puntatore. Tanto i 
+puntatori sono di solito allineati a 4 o 8 byte,  
+quindi a indirizzi che sono multipli di 4 o di 8, 
+e quindi questi due bit sono sempre a zero. Allora  
+li setto a valori diversi e uso lo spazio del 
+puntatore per codificare direttamente un float  
+o un intero o una piccola stringa, visto che ho 
+7 byte a disposizione. È interessante: tipo setto  
+gli ultimi due bit per dire "qua c'è una stringa", 
+gli altri 6 bit del byte che mi rimangono li uso  
+per mettere la lunghezza di sta stringa, e poi 
+negli altri 7 byte ci metto la stringa stessa. Di  
+questa cosa ne abbiamo parlato in passato: è una 
+tecnica che usa Objective-C e altri linguaggi di  
+programmazione per cercare di essere efficienti, 
+sempre per cercare di combattere l'allocazione,  
+l'indirezione, e quindi i problemi che 
+tutto ciò ci crea nello spazio e nel tempo.
