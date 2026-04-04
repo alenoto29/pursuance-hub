@@ -32,17 +32,20 @@ Entry point unico per audit SEO. Classifica l'input, orchestra le sub-skill, pro
 
 ## Test Prompt
 
-### Test 1 — Mode A (Query)
-Input: "Audit di 'migliori offerte luce prezzo fisso 2026'"
-Atteso: serp-analyzer + page-analyzer su top competitor + gap-finder. Output con SERP profile + almeno 3 page profiles.
+### Happy path
+1. **Mode A (Query)**: "Audit di 'migliori offerte luce prezzo fisso 2026'" → serp-analyzer + page-analyzer su top competitor + gap-finder. Output con SERP profile + almeno 3 page profiles.
+2. **Mode B (URL)**: "Audit di https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time/" → page-analyzer(own) → estrae keyword → serp-analyzer → page-analyzer(competitor) → gap-finder. Non chiede query.
+3. **Edge case input vuoto**: "Audit" → chiede chiarimento su cosa auditare, non procede con assunzioni.
 
-### Test 2 — Mode B (URL)
-Input: "Audit di https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time/"
-Atteso: page-analyzer(own) → estrae keyword → serp-analyzer → page-analyzer(competitor) → gap-finder. Non chiede query.
+### Stress test
+4. "Audit di un URL che restituisce 404 — page-analyzer segnala l'errore e il workflow prosegue con i competitor, o crasha?"
+5. "Audit con CSV che contiene solo 2 keyword e 0 click — data-analyzer produce comunque un report utile o si ferma?"
+6. "Un competitor usa lazy-loading pesante e page-analyzer cattura < 500 parole di HTML — il word count anomalo viene segnalato?"
 
-### Test 3 — Edge case: input vuoto
-Input: "Audit"
-Atteso: chiede chiarimento su cosa auditare, non procede con assunzioni.
+### Regressione (da Gotchas)
+7. "page-analyzer restituisce un `.tmp/page_profile_X.md` vuoto (0 byte) senza errore esplicito — la validation gate (Step 4) lo intercetta prima di passare a gap-finder?"
+8. "Un URL competitor in `data/competitors.md` fa redirect a dominio diverso — viene loggato e si procede con gli altri?"
+9. "L'audit è per confronto storico — il report finale dichiara data/ora dello snapshot SERP?"
 
 ## Input
 Obbligatorio (almeno 1):

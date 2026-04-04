@@ -32,6 +32,22 @@ Genera il TESTO completo per le pagine X-or-Y di Papernest con carousel recensio
 7. La tabella pro/contro servizio clienti e' stata RIMOSSA — resta solo l'H3 + carousel
 8. Expert card e CTA block restano invariati alla fine del TESTO
 
+## Test Prompt
+
+### Happy path
+1. "Esegui `generate_full_testo.py` per tutte le 8 pagine — ogni file HTML ha carousel funzionante con recensioni da reviews.json?"
+
+### Stress test
+2. "Un fornitore (es. Dolomiti) ha 0 recensioni in reviews.json — lo script gestisce il caso senza crash e l'HTML non mostra un carousel vuoto?"
+3. "Un RTF ha encoding corrotto con accenti sbagliati (es. `perch\xe8` invece di `perché`) — il testo nell'HTML ha le entities corrette?"
+4. "Esegui su 1 sola pagina che ha 15 recensioni per fornitore — il counter '1 / N' è corretto e le frecce funzionano?"
+
+### Regressione (da Gotchas)
+5. "L'output HTML contiene ancora classi `.ppn-reviews-grid`, `.ppn-review-item`, `.ppn-stars`, `.ppn-meta` dal vecchio CSS? (devono essere state rimosse)"
+6. "I placeholder `$IT_*$` nell'HTML generato sono preservati intatti (non sostituiti, non escapati, non rimossi)?"
+7. "Il `<script>` è wrappato in `setTimeout(fn, 300)` + `try/catch`? Nessun handler inline (`onclick`, `onchange`)?"
+8. "La prima slide ha classe `ppn-review-slide--active` nel markup HTML (funziona anche senza JS)?"
+
 ## Input
 
 - **RTF files**: 8 file `.rtf` in `work/x or Y/` con il codice INTRO + TESTO originale

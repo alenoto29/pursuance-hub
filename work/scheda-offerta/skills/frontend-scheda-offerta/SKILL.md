@@ -135,6 +135,21 @@ Checklist QA — punteggio /100:
 Totale: ___/100  (soglia: 90)
 ```
 
+## Test Prompt
+
+### Happy path
+1. "Crea la landing page Plenitude Fixa Time con il layout a sezioni dall'handoff completo."
+
+### Stress test
+2. "Il handoff ha un H1 da 200 caratteri, una sola fascia prezzo nella Sezione 3, e 0 FAQ nella Sezione 6h — l'HTML gestisce tutti i casi senza layout rotto?"
+3. "La Sezione 3 del handoff è vuota (nessun prezzo) — l'agente si ferma o inventa prezzi?"
+4. "Genera la pagina con 12 FAQ invece di 6 — l'accordion scala correttamente su mobile?"
+
+### Regressione (da Gotchas)
+5. "Verifica che il CSS contenga `-webkit-backdrop-filter` oltre a `backdrop-filter` — senza, il glass effect scompare su Safari/iOS."
+6. "Il JSON-LD nell'output HTML è identico byte-per-byte alla Sezione 9 del handoff? Nessuna riformattazione, nessun campo aggiunto/rimosso?"
+7. "Ogni `@font-face` ha `font-display: swap`? Senza, il paint è bloccato su connessioni lente."
+
 ## Dipendenze / Stack Tecnico
 
 - Nessuna dipendenza npm/pip

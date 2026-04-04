@@ -23,9 +23,19 @@ Dato un URL di una pagina web, generare un articolo off-page SEO di massimo 500 
 
 ## Test Prompt
 
-> Genera un articolo off-page da questo link: [URL notizia energia]
+### Happy path
+1. "Genera un articolo off-page da questo link: [URL notizia energia]" → DOCX con header unsubscribe → intro Teresa Monaco → INIZIO → H1 + 3×H2 (<=500 parole) con 5 link interni da link_pool.md → FINE → fonte → footer unsubscribe. Zero dati non presenti nella fonte.
 
-Risultato atteso: DOCX con header unsubscribe → intro Teresa Monaco → INIZIO → H1 + 3×H2 (<=500 parole) con 5 link interni da link_pool.md → FINE → fonte → footer unsubscribe. Zero dati non presenti nella fonte.
+### Stress test
+2. "L'URL fonte restituisce 403 (paywall) — l'agente si ferma con messaggio chiaro o tenta di inventare contenuto?"
+3. "La fonte ha solo 120 parole utili (sotto la soglia 200) — l'agente segnala insufficienza e chiede un'altra fonte?"
+4. "L'URL è un articolo di moda (topic non pertinente energia/telco) — l'agente segnala la non pertinenza prima di procedere?"
+5. "Genera l'articolo con corpo di esattamente 498 parole — il wrapper Teresa Monaco (intro + footer) NON viene contato nelle 500?"
+
+### Regressione (da Gotchas)
+6. "2 dei 5 link scelti da link_pool.md restituiscono 404 — vengono segnalati e sostituiti con altri link dal pool?"
+7. "I 5 anchor text sono tutti diversi e nessuno usa 'clicca qui', 'scopri di più' o 'leggi qui'? Ogni anchor contiene keyword rilevanti al topic della pagina linkata?"
+8. "Il conteggio parole include SOLO il corpo (INIZIO → FINE), NON il titolo H1, NON l'intro Teresa, NON il footer?"
 
 ## Input
 

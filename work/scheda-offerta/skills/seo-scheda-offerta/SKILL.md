@@ -93,11 +93,22 @@ pip3 install beautifulsoup4 requests
 # Già installati: xlsxwriter 3.2.9, lxml 6.0.2, httpx 0.28.1
 ```
 
-## 3 Test Prompt (per validare la skill)
+## Test Prompt (per validare la skill)
 
+### Happy path
 1. "Analizza la scheda offerta Plenitude Fixa Time su papernest.it e fornisci il keyword research XLSX con 4 sheet."
 2. "Genera il JSON-LD schema.org completo per la scheda offerta Fixa Time: Product, FAQPage e BreadcrumbList con dati ARERA."
 3. "Crea il content brief con architettura H-tag e keyword placement map per la pagina Fixa Time di Plenitude su papernest.it."
+
+### Stress test
+4. "Lancia la pipeline con un CSV GSC in encoding UTF-16 con BOM, colonne in ordine invertito, e 50% righe duplicate — tutti i tool parsano correttamente senza crash?"
+5. "Analizza un'offerta di un provider inesistente su ARERA (zero dati tariffari nel CSV) — la pipeline si ferma con messaggio chiaro o inventa prezzi?"
+6. "La keyword principale 'offerte luce Plenitude' è già targetizzata su un'altra pagina papernest.it — il content brief segnala il rischio di cannibalization PRIMA di proseguire?"
+
+### Regressione (da Gotchas)
+7. "Lancia 02_competitor_scraper.py su segugio.it quando restituisce 403 — il fallback gestisce l'errore senza crash e chiede l'HTML manuale?"
+8. "Il CSV ARERA ha colonne rinominate rispetto al formato atteso — lo script si ferma con errore chiaro o tenta di parsare con assunzioni?"
+9. "Esegui la pipeline saltando Tool 09 (Reflection Gate) — il workflow blocca la consegna?"
 
 ## Riferimento Completo
 

@@ -37,9 +37,20 @@ To be populated after 3-5 real uses. Candidati iniziali:
 
 ## Test Prompt
 
+### Happy path
 1. "Crea un banner promozionale per papernest.it" → deve usare `--cat-primary` (#5a52ff), font Avenir, radius 8px, shadow dalla spec. NO colori inventati.
 2. "Fammi un bottone CTA verde" → deve usare `--cat-teal` (#02c5ae) o `--cat-success` (#00bc7d), non un verde qualsiasi. Hover state coerente con il design system.
 3. "Crea una card per confronto fornitori" → deve seguire il pattern delle card esistenti (border `#DDE2F7`, radius 10px, shadow `--cat-shadow-card`), non inventare uno stile nuovo.
+
+### Stress test
+4. "L'HTML generato contiene 5 colori hardcoded (#333, #f0f0f0, #28a745, #dc3545, #6c757d) — la QA gate li rileva tutti come non conformi al design system?"
+5. "Un componente usa spacing 13px, 37px e 51px — tutti vengono flaggati come fuori dalla scala 4px?"
+6. "L'output usa font 'Roboto' come heading — viene bloccato e sostituito con Avenir + fallback?"
+
+### Regressione (da Gotchas)
+7. "I colori estratti da un SVG Figma (#5a52ff80, #212430cc) sono alpha variants non nel design system — vengono flaggati e non usati come token validi?"
+8. "Il font Avenir è dichiarato senza font-stack di fallback — la QA gate segnala l'assenza di fallback web standard?"
+9. "Le classi CSS non hanno prefisso progetto (`.banner`, `.card` generiche) — vengono segnalate come rischio conflitto WP?"
 
 ## Input
 

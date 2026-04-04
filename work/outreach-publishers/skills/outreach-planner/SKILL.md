@@ -37,17 +37,20 @@ Prende la descrizione di un report/articolo e produce:
 
 ## Test Prompt
 
-### Test 1 — Topic diretto
-Input: "Report sulle rinnovabili in Italia"
-Comportamento atteso: trova giornalisti IT con topic Energy, Renewable, Rinnovabili, Ambiente. Per ognuno genera email in italiano che referenzia i loro topic. Se hanno ricevuto report prima, l'email lo menziona. Email per REDAZIONE è più generica e formale di quella per "Marco Rossi".
+### Happy path
+1. **Topic diretto**: "Report sulle rinnovabili in Italia" → trova giornalisti IT con topic Energy, Renewable, Rinnovabili, Ambiente. Per ognuno genera email in italiano che referenzia i loro topic. Se hanno ricevuto report prima, l'email lo menziona. Email per REDAZIONE è più generica e formale di quella per "Marco Rossi".
+2. **Cross-mercato**: "Analisi prezzi bollette Q2 2026, tutti i mercati" → lista per IT/ES/FR. Email in 3 lingue diverse. IT parla di "bollette", ES di "factura de luz", FR di "facture d'énergie". Ciascuna email personalizzata sul giornalista specifico.
+3. **Topic vago**: "Qualcosa sull'AI nell'energia" → chiede chiarimento prima di procedere.
 
-### Test 2 — Cross-mercato
-Input: "Analisi prezzi bollette Q2 2026, tutti i mercati"
-Comportamento atteso: lista per IT/ES/FR. Email in 3 lingue diverse. IT parla di "bollette", ES di "factura de luz", FR di "facture d'énergie". Ciascuna email personalizzata sul giornalista specifico.
+### Stress test
+4. "Report su 'regolamentazione nucleare in Giappone' — topic che matcha 0 giornalisti nel database. L'output dichiara 'nessun match' o forza match con score bassissimo?"
+5. "Tutti i mercati, ma l'80% dei risultati sono REDAZIONE e tutti hanno DR=0 — le email hanno tono appropriato e nessun giornalista viene escluso per DR?"
+6. "Genera outreach per 'bollette gas' IT — il database ha 3 giornalisti a cui è già stato inviato lo stesso topic. Le email referenziano il report precedente?"
 
-### Test 3 — Topic vago
-Input: "Qualcosa sull'AI nell'energia"
-Comportamento atteso: chiede chiarimento prima di procedere. "Il focus è più sull'aspetto tecnologico (AI applicata) o sull'impatto sul settore energetico?"
+### Regressione (da Gotchas)
+7. "Il report è sulle 'rinnovabili' — il matching trova anche giornalisti ES taggati 'renovables' e FR taggati 'renewable'? (matching semantico, non letterale)"
+8. "Un giornalista con nome 'REDAZIONE' riceve un'email che inizia con 'Gentile REDAZIONE' e tono formale, non 'Gentile Marco' con tono personale?"
+9. "Un giornalista ha DR=0 nel database — viene incluso con nota 'DR mancante', non filtrato via come se avesse zero autorità?"
 
 ## Input
 - **Obbligatorio**: descrizione del report/argomento (testo libero)

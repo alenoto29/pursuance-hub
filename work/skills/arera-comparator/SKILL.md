@@ -34,9 +34,21 @@ Confronta due snapshot del Portale Offerte ARERA e genera un report completo di 
 7. **Se un file non viene parsato** — STOP e avvisare Alessandro, non procedere con dati parziali
 
 ## Test Prompt
+
+### Happy path
 1. "I file Gas PLACET hanno 3 offerte in meno rispetto a prima — il report le elenca tutte e 3 come rimosse?"
 2. "L'offerta fissa con F1=0.000000 è in fondo alla classifica con flag ⚠️, non in cima?"
-3. Edge: "Un file CSV usa `;` come delimiter e l'altro `,` — entrambi vengono parsati correttamente?"
+3. "Un file CSV usa `;` come delimiter e l'altro `,` — entrambi vengono parsati correttamente?"
+
+### Stress test
+4. "I due snapshot sono identici (zero differenze tra before e after) — il change report mostra 'nessuna variazione' per ogni categoria, non sezioni vuote?"
+5. "Un file XML ha un namespace mai visto prima e un CSV ha colonne con nomi completamente diversi dal parser — lo script si ferma con errore chiaro per ciascuno?"
+6. "Uno snapshot ha 500+ offerte e l'altro solo 50 — il conteggio removed/added/unchanged torna (no offerte perse nel confronto)?"
+
+### Regressione (da Gotchas)
+7. "Un CSV è in encoding latin-1 con caratteri accentati nei nomi fornitore — il parser gestisce senza crash e i nomi sono leggibili nel report?"
+8. "Il campo CCV è assente in 2 file su 8 — il report mostra 'N/A' dove manca, non inventa valori?"
+9. "3 offerte fisse hanno prezzo 0.000000 — tutte e 3 sono in fondo alla classifica con flag ⚠️, nessuna appare nelle prime 10 posizioni?"
 
 ## Input
 - **8 file ARERA** (4 per data, mix XML/CSV accettato):

@@ -48,8 +48,8 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 6. "Stato progetti" / "log" / "segretario" → **secretary** (`personal/skills/secretary/SKILL.md`)
 7. "whale" / "offpage" / "articolo papernest" → **whale-offpage-seo** (`work/off-page/skills/off-page-skill/SKILL.md`)
 8. Task in `study/python/` → **exercise-reviewer** (`study/python/skills/exercise-reviewer/SKILL.md`) — MAI scrivere codice per Alessandro
-9. "costanti" / "analisi prezzi offerte" → **costanti-price-analyzer** (`~/.claude/skills/costanti-price-analyzer/`)
-10. "genera scheda offerta" / "pagina offerta" → **offer-page-generator** (`~/.claude/skills/offer-page-generator/`)
+9. "costanti" / "analisi prezzi offerte" → **costanti-price-analyzer** — skill non ancora nel repo, da creare
+10. "genera scheda offerta" / "pagina offerta" → **offer-page-generator** — skill non ancora nel repo, da creare
 11. "arera" / "confronta snapshot" → **arera-comparator** (`work/skills/arera-comparator/SKILL.md`)
 12. "x or y" / "confronto fornitori" → **xy-review-carousel** (`work/x or Y/skills/xy-review-carousel/SKILL.md`)
     - "prepub" / "pagina pronta?" → **xy-prepub-audit** (`work/x or Y/skills/xy-prepub-audit/SKILL.md`)
@@ -77,6 +77,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 | papernest-blocks | `work/papernest-blocks/` | **Sì** |
 | team-kit | `work/team-kit/` | **Sì** |
 | 29 | `personal/29/` | **Sì** |
+| Sanfilippo | `personal/Sanfilippo/` | No (analisi YouTube antirez, transcript + report) |
 | tools-brainstorming | `work/tools-brainstorming/` | No (vedi README) |
 | high-energy-funnel | `work/high-energy-funnel/` | No (vedi SPEC+README) |
 | ai-seo-course | `work/ai-seo-course/` | No |
@@ -91,6 +92,7 @@ python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"
 ```
 
 Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
+Unico `requirements.txt` nel repo: `work/sentiment_insta/requirements.txt` (apify-client, python-dotenv, langdetect, pandas).
 
 ## Dipendenze cross-progetto
 
@@ -100,6 +102,18 @@ Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
 - `work/team-kit/` contiene copia portabile di Design System e skill condivise
 - `work/skills/arera-comparator/` opera sui dati snapshot in `work/arera/`
 - `work/outreach-publishers/` produce il database publisher → `work/outreach-engine/` lo usa per qualificazione e outreach
+
+## Contract Check (dipendenze cross-progetto)
+
+Script in `work/skills/contract-checks/` — validano integrità dei file condivisi tra progetti.
+Eseguire prima di lanciare pipeline che dipendono da dati cross-progetto.
+
+```bash
+python3 work/skills/contract-checks/run_all.py       # tutti i check
+python3 work/skills/contract-checks/check_link_pool.py      # link_pool.md (off-page, spec_offerte_ready)
+python3 work/skills/contract-checks/check_outreach_data.py  # data.json (outreach-planner, outreach-engine)
+python3 work/skills/contract-checks/check_page_registry.py  # page_registry.md (spec_offerte_ready)
+```
 
 ## Convenzioni
 
@@ -111,8 +125,20 @@ Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
 ### Directory `.tmp/`
 Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, rieseguire lo step precedente.
 
+### Pipeline script
+I tool Python in pipeline usano prefisso numerico per l'ordine di esecuzione (es. `00_demo.py` → `09_reflect.py` in `work/scheda-offerta/tools/`). Rispettare la numerazione quando si aggiungono step.
+
 ### Study
 **Regola assoluta**: in `study/python/` Claude NON scrive codice — solo revisione con exercise-reviewer.
+Entry point per ogni corso: `PIANO.md` nella root del corso (`study/python/PIANO.md`, `study/architettura/PIANO.md`).
+
+### Validazione output (ispirato da antirez)
+Quando Claude genera output per una pipeline o skill:
+- Testare almeno 1 input degenere (campi vuoti, encoding rotto, dimensioni estreme, dati mancanti)
+- Se lo step ha Gotchas, verificare che nessuno dei fallimenti noti si ripresenti
+- Per HTML: validare tag chiusi, nessun inline style > 500 char, responsive check
+- Per dati (CSV/JSON/XLSX): verificare struttura attesa (colonne, tipi, encoding)
+- Ogni nuova Gotcha deve diventare un test di regressione nella sezione Test Prompt della skill
 
 ### Vault
 Naming: `YYYY-MM-DD_nome-descrittivo.md`. Header con: data, tipo, contesto, perché funziona. Suggerire proattivamente quando un output merita di essere salvato.
