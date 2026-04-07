@@ -14,7 +14,9 @@ Landing page verticale ad alta conversione per papernest.it — "Check-up Bollet
 
 ```
 codice_intro.html   → SEMPRE VUOTO (H1 manuale in WP, non toccare)
-codice_testo.html   → output unico: quiz + contenuti + JS + CTA (~1400 righe)
+codice_testo.html   → output unico: quiz + contenuti + JS + CTA (~1850 righe)
+cta-simulatore.html        → CTA interattiva del quiz (4 step) da incollare come costante WP in altre pagine
+cta-simulatore-statica.html → CTA statica (no JS) con link diretto alla pagina simulatore, crawlabile
 Italy O&R __ Ops offers overview - Energy.csv → prezzi offerte partner da Ops (fonte di verità)
 SPEC.md             → spec completa, leggere sempre
 it.svg              → SVG mappa Italia (simplemaps, 20 regioni)
@@ -34,6 +36,7 @@ skills/
   italian-proofreader/  → gate linguistico finale pre-publish
   landing-validator/    → audit pre-publish su 9 check (WP compat, JS binding, Sheet, prezzi, canvas, partner consistency)
   card-offerta/         → genera le 2 card HTML (luce + gas) per un fornitore nell'accordion
+  cta-simulatore/       → skill per modificare cta-simulatore.html (quiz compatto 4 step + handoff landing)
 ```
 
 ## Workflow di modifica
@@ -91,7 +94,7 @@ skills/
 | Partner card names | Engie: Ok Punto Fisso + Vedo Chiaro Smile. Iren: Quick Web Luce/Gas Top + 10x3 Verde Variabile. Magis: Scudo Casa Smeraldo Luce + Mia Smeraldo Gas |
 | Non-partner cards | A2A (Start/Easy), Acea (Fix/Sprint Web), Edison (Web/Dynamic), Enel (Fix Web/Flex Web), Eni (Fixa Time Smart/Trend Casa), Sorgenia (Smart/Sunlight) |
 | Offerte_DB | Tab Sheet — 1 riga per offerta. Offerte partner aggiornate da CSV O&R |
-| buildQuizOffers | Template-based da offerte_db. Top 3 partner per stima mensile. Fallback: Iren/Sorgenia/Edison (no Illumia) |
+| buildQuizOffers | Template-based da offerte_db. Top 3 partner per stima mensile. Container HTML vuoti (no card statiche) — popolati solo da JS dopo risposta Sheet |
 | buildAccordion | Template-based da offerte_db via renderOfferCard(). Card per partner + ri-appende `.tk-partner-badge` dopo innerHTML. Fallback a legacy HTML injection |
 | applyTipoFilter | JS filtering accordion cards by data-tipo attribute. Listener su ck-tipo radio change |
 | Bar chart fallback | `_fbPartnerCosts` hardcoded per Iren/Engie/Magis (no Illumia). Partners-only + calcEstimate() |
@@ -101,6 +104,26 @@ skills/
 | Quiz header | `.ckq-wh h3{color:#fff}` esplicito |
 | CSS quiz offers | `display:flex` solo quando radio checked (no normalize rule separata → evita duplicazione 3x) |
 | Accordion comments | Commenti reali da Reddit/X/YouTube con link alla fonte. Badge piattaforma: `r/` (#ff4500), `𝕏` (#000), `▶` (#ff0000). Magis: commenti placeholder (nessun URL fornito) |
+
+## CTA Simulatore (`cta-simulatore.html`)
+
+Quiz in 4 step in formato compatto, da usare come costante WP (`$...$`) in altre pagine. L'utente compila tipo/casa/persone/elettrodomestici nella CTA, poi viene rimandato alla landing dove trova solo Step 5 (spesa/regione/fornitore) da completare. Così il Google Sheet ha tempo di caricare mentre l'utente compila l'ultimo step.
+
+| Aspetto | Dettaglio |
+|---------|-----------|
+| Step | 4: tipo energia → tipo casa → persone → uso energia |
+| Dimensione | `max-width:468px` (35% più compatto del quiz originale a 720px) |
+| Redirect | Al click "Avanti" su Step 4 → `simulatore-bolletta-luce-gas/?tipo={val}&casa={val}&pers={val}&cta=4` |
+| Persistenza scelte | `sessionStorage` (4 chiavi: `ckq-tipo`, `ckq-casa`, `ckq-pers`, `ckq-uso` JSON array) + URL params essenziali come fallback |
+| Flag `cta=4` | Distingue CTA 4-step da legacy 2-step. Con `cta=4` il pre-fill salta a Step 5 |
+| CSS | Stesse classi `.ckq-*` del quiz — non va MAI nella stessa pagina del quiz completo |
+| Radios hoisted | tipo, casa e persone a livello `ckq-wb` per sibling combinator CSS. Checkbox (step 4) dentro il div step |
+| Progress dots | 5 dots, avanzamento 1/5 → 4/5 |
+| ID JS redirect | `#ckq-cta-go` — `<span>` con event listener su Step 4 |
+| Handoff lato landing | `codice_testo.html` legge URL params + sessionStorage a `setTimeout(400)`. Se `cta=4`: pre-fill step 1-4, salta a Step 5 (`ck-g5`). Se no `cta`: fallback legacy (salta a Step 3) |
+
+**Per modificare il CTA**: editare `cta-simulatore.html`, poi aggiornare la costante su WP.
+**Se cambi gli ID/name dei radio nel quiz**: aggiornare anche i mapping nel CTA e nel pre-fill JS in `codice_testo.html` (`tipoMap`, `casaMap`, `persMap`).
 
 ## Sezioni in codice_testo.html (ordine)
 
@@ -113,6 +136,7 @@ skills/
 7. Mappa Italia SVG — prezzi per macro-area (5 aree, highlight via JS)
 8. Torta 3D — composizione bolletta (Canvas API, no librerie)
 9. CTA finale `<ppn-cta-block-double>`
+10. URL param pre-fill JS (`setTimeout 400ms`) — legge `?tipo=&casa=` + sessionStorage, avanza quiz a Step 3
 
 ## ID/name critici (non rinominare)
 
@@ -127,3 +151,7 @@ skills/
 | `tk-pie3d` | Canvas | Pie chart 3D |
 | `data-partner` | Attr su `<details>` accordion | JS `applyTipoFilter()` + CSS filtering |
 | `data-tipo` | Attr su `.tk-ofc` cards | JS `applyTipoFilter()` — filtra luce/gas/fisso/variabile |
+| `ckq-cta-go` | Span in cta-simulatore.html Step 4 | JS redirect con step 1-4 verso landing |
+| `ckq-tipo` / `ckq-casa` / `ckq-pers` | sessionStorage keys | Handoff CTA → landing (radios) |
+| `ckq-uso` | sessionStorage key (JSON array) | Handoff CTA → landing (checkboxes uso energia) |
+| `cta` | URL param | Flag CTA 4-step: se `4`, pre-fill step 1-4 e salta a Step 5 |

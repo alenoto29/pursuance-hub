@@ -1,0 +1,214 @@
+<style>
+/* ═══ CKQ CTA — Quiz teaser (4 step) ═══ */
+.ckq *,.ckq *::before,.ckq *::after{box-sizing:border-box}
+.ckq{font-family:inherit;color:#2B2B2B;line-height:1.5;max-width:468px;margin:20px auto 0}
+.ckq input[type="radio"],.ckq input[type="checkbox"]{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+
+/* Widget */
+.ckq .ckq-w{background:#fff;border:2px solid #DDE2F7;border-radius:10px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.ckq .ckq-wh{background:linear-gradient(135deg,#5A51FF,#6C75F4);padding:16px 24px;color:#fff;display:flex;align-items:center;justify-content:space-between}
+.ckq .ckq-wh h3{font-size:17px;font-weight:700;margin:0;color:#fff}
+.ckq .ckq-wh .ckq-badge{background:rgba(255,255,255,.2);font-size:12px;padding:4px 10px;border-radius:6px}
+.ckq .ckq-wb{padding:24px}
+
+/* Steps */
+.ckq .ckq-stp{display:none}
+.ckq .ckq-prog{display:flex;gap:5px;margin-bottom:18px}
+.ckq .ckq-prog span{height:4px;flex:1;border-radius:2px;background:#e8e7f0}
+.ckq .ckq-q{font-size:16px;font-weight:700;margin-bottom:14px}
+
+/* Option labels (cards) */
+.ckq .ckq-opts{display:flex;gap:10px;flex-wrap:wrap}
+.ckq .ckq-ol{flex:1;min-width:90px;border:2px solid #e8e7f0;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .15s;background:#fff;display:block}
+.ckq .ckq-ol:hover{border-color:#5A51FF;background:#fafaff}
+.ckq .ckq-ol .ckq-ic{font-size:26px;margin-bottom:2px}
+.ckq .ckq-ol .ckq-lb{font-size:13px;font-weight:700;display:block}
+.ckq .ckq-ol .ckq-su{font-size:11px;color:#999;margin-top:1px;display:block}
+
+/* Checkbox labels (step 4) */
+.ckq .ckq-chks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ckq .ckq-cl{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid #e8e7f0;border-radius:10px;cursor:pointer;transition:all .15s}
+.ckq .ckq-cl:hover{border-color:#5A51FF;background:#fafaff}
+.ckq .ckq-cl .ckq-bx{width:20px;height:20px;border:2px solid #ccc;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.ckq input[type="checkbox"]:checked+.ckq-cl{border-color:#5A51FF;background:#f0eeff}
+.ckq input[type="checkbox"]:checked+.ckq-cl .ckq-bx{background:#5A51FF;border-color:#5A51FF}
+.ckq input[type="checkbox"]:checked+.ckq-cl .ckq-bx::after{content:'\2713';color:#fff;font-size:12px;font-weight:700}
+
+/* uso-more toggle — CSS only */
+#ck-uso-more{display:none}
+.ckq-uso-toggle{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:10px 14px;border:1px solid #e8e7f0;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#5A51FF;user-select:none}
+.ckq-uso-toggle .ckq-uarr::before{content:'＋';font-size:15px}
+.ckq-uso-panel{display:none;margin-top:8px}
+#ck-uso-more:checked~.ckq-uso-toggle .ckq-uarr::before{content:'－'}
+#ck-uso-more:checked~.ckq-uso-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* Nav */
+.ckq .ckq-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.ckq .ckq-bk{font-size:14px;color:#999;cursor:pointer;background:none;border:none;padding:6px 0;text-decoration:none}
+.ckq .ckq-bk:hover{color:#5A51FF}
+.ckq .ckq-nx{display:inline-block;background:#5A51FF;color:#fff;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;border:none}
+.ckq .ckq-nx:hover{background:#4840e0}
+
+/* Step 1 Avanti hidden until tipo selection */
+.ckq .ckq-s1 .ckq-nx{display:none}
+.ckq #ck-t-luce:checked ~ .ckq-s1 .ckq-nx,
+.ckq #ck-t-gas:checked ~ .ckq-s1 .ckq-nx,
+.ckq #ck-t-both:checked ~ .ckq-s1 .ckq-nx{display:inline-block}
+
+/* Tipo card highlight (sibling combinator — radios hoisted) */
+.ckq #ck-t-luce:checked ~ .ckq-s1 label[for="ck-t-luce"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+.ckq #ck-t-gas:checked ~ .ckq-s1 label[for="ck-t-gas"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+.ckq #ck-t-both:checked ~ .ckq-s1 label[for="ck-t-both"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+
+/* Casa card highlight (sibling combinator — radios hoisted) */
+.ckq #ck-c-mono:checked ~ .ckq-s2 label[for="ck-c-mono"],
+.ckq #ck-c-app:checked ~ .ckq-s2 label[for="ck-c-app"],
+.ckq #ck-c-casa:checked ~ .ckq-s2 label[for="ck-c-casa"],
+.ckq #ck-c-villa:checked ~ .ckq-s2 label[for="ck-c-villa"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+
+/* Step 2 Avanti hidden until casa selection */
+.ckq .ckq-s2 .ckq-nx{display:none}
+.ckq #ck-c-mono:checked ~ .ckq-s2 .ckq-nx,
+.ckq #ck-c-app:checked ~ .ckq-s2 .ckq-nx,
+.ckq #ck-c-casa:checked ~ .ckq-s2 .ckq-nx,
+.ckq #ck-c-villa:checked ~ .ckq-s2 .ckq-nx{display:inline-block}
+
+/* Persone card highlight (sibling combinator — radios hoisted) */
+.ckq #ck-p-1:checked ~ .ckq-s3 label[for="ck-p-1"],
+.ckq #ck-p-23:checked ~ .ckq-s3 label[for="ck-p-23"],
+.ckq #ck-p-4:checked ~ .ckq-s3 label[for="ck-p-4"],
+.ckq #ck-p-5:checked ~ .ckq-s3 label[for="ck-p-5"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+
+/* Step 3 Avanti hidden until persone selection */
+.ckq .ckq-s3 .ckq-nx{display:none}
+.ckq #ck-p-1:checked ~ .ckq-s3 .ckq-nx,
+.ckq #ck-p-23:checked ~ .ckq-s3 .ckq-nx,
+.ckq #ck-p-4:checked ~ .ckq-s3 .ckq-nx,
+.ckq #ck-p-5:checked ~ .ckq-s3 .ckq-nx{display:inline-block}
+
+/* ═══ RADIO GATE — 4 step ═══ */
+.ckq .ckq-s1{display:block}
+.ckq #ck-g2:checked ~ .ckq-s1{display:none}
+.ckq #ck-g2:checked ~ .ckq-s2{display:block}
+
+.ckq #ck-g3:checked ~ .ckq-s1,.ckq #ck-g3:checked ~ .ckq-s2{display:none}
+.ckq #ck-g3:checked ~ .ckq-s3{display:block}
+
+.ckq #ck-g4:checked ~ .ckq-s1,.ckq #ck-g4:checked ~ .ckq-s2,.ckq #ck-g4:checked ~ .ckq-s3{display:none}
+.ckq #ck-g4:checked ~ .ckq-s4{display:block}
+
+/* Progress dots */
+.ckq #ck-g1:checked ~ .ckq-s1 .ckq-prog span:nth-child(1){background:#5A51FF}
+.ckq #ck-g2:checked ~ .ckq-s2 .ckq-prog span:nth-child(-n+1){background:#00C5AF}
+.ckq #ck-g2:checked ~ .ckq-s2 .ckq-prog span:nth-child(2){background:#5A51FF}
+.ckq #ck-g3:checked ~ .ckq-s3 .ckq-prog span:nth-child(-n+2){background:#00C5AF}
+.ckq #ck-g3:checked ~ .ckq-s3 .ckq-prog span:nth-child(3){background:#5A51FF}
+.ckq #ck-g4:checked ~ .ckq-s4 .ckq-prog span:nth-child(-n+3){background:#00C5AF}
+.ckq #ck-g4:checked ~ .ckq-s4 .ckq-prog span:nth-child(4){background:#5A51FF}
+
+@media(max-width:500px){.ckq .ckq-chks{grid-template-columns:1fr}}
+</style>
+
+<div class="ckq">
+<div class="ckq-w">
+<div class="ckq-wh"><h3>&#128269; Simula la tua bolletta luce e gas</h3><span class="ckq-badge">2 min</span></div>
+<div class="ckq-wb">
+
+<!-- GATE RADIOS -->
+<input type="radio" name="ck-gate" id="ck-g1" checked><input type="radio" name="ck-gate" id="ck-g2"><input type="radio" name="ck-gate" id="ck-g3"><input type="radio" name="ck-gate" id="ck-g4">
+<!-- Tipo radios (hoisted for sibling combinator) -->
+<input type="radio" name="ck-tipo" id="ck-t-luce" value="luce"><input type="radio" name="ck-tipo" id="ck-t-gas" value="gas"><input type="radio" name="ck-tipo" id="ck-t-both" value="entrambi">
+<!-- Casa radios (hoisted) -->
+<input type="radio" name="ck-casa" id="ck-c-mono" value="monolocale"><input type="radio" name="ck-casa" id="ck-c-app" value="appartamento"><input type="radio" name="ck-casa" id="ck-c-casa" value="casa"><input type="radio" name="ck-casa" id="ck-c-villa" value="villa">
+<!-- Persone radios (hoisted) -->
+<input type="radio" name="ck-pers" id="ck-p-1" value="1"><input type="radio" name="ck-pers" id="ck-p-23" value="2-3"><input type="radio" name="ck-pers" id="ck-p-4" value="4+"><input type="radio" name="ck-pers" id="ck-p-5" value="5+">
+
+<!-- S1: Luce / Gas / Entrambi -->
+<div class="ckq-stp ckq-s1">
+<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="ckq-q">Cosa vuoi analizzare?</div>
+<div class="ckq-opts">
+<label for="ck-t-luce" class="ckq-ol"><div class="ckq-ic">&#9889;</div><span class="ckq-lb">Luce</span><span class="ckq-su">Energia elettrica</span></label>
+<label for="ck-t-gas" class="ckq-ol"><div class="ckq-ic">&#128293;</div><span class="ckq-lb">Gas</span><span class="ckq-su">Gas naturale</span></label>
+<label for="ck-t-both" class="ckq-ol"><div class="ckq-ic">&#9889;&#128293;</div><span class="ckq-lb">Entrambi</span><span class="ckq-su">Luce e gas</span></label>
+</div>
+<div class="ckq-nav"><span></span><label for="ck-g2" class="ckq-nx">Avanti &rarr;</label></div>
+</div>
+
+<!-- S2: Tipo casa -->
+<div class="ckq-stp ckq-s2">
+<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="ckq-q">In che tipo di casa abiti?</div>
+<div class="ckq-opts">
+<label for="ck-c-mono" class="ckq-ol"><div class="ckq-ic">&#127970;</div><span class="ckq-lb">Monolocale</span><span class="ckq-su">&lt; 50 m&sup2;</span></label>
+<label for="ck-c-app" class="ckq-ol"><div class="ckq-ic">&#127970;</div><span class="ckq-lb">Appartamento</span><span class="ckq-su">50-100 m&sup2;</span></label>
+<label for="ck-c-casa" class="ckq-ol"><div class="ckq-ic">&#127968;</div><span class="ckq-lb">Casa</span><span class="ckq-su">100-150 m&sup2;</span></label>
+<label for="ck-c-villa" class="ckq-ol"><div class="ckq-ic">&#127969;</div><span class="ckq-lb">Villa</span><span class="ckq-su">&gt; 150 m&sup2;</span></label>
+</div>
+<div class="ckq-nav"><label for="ck-g1" class="ckq-bk">&larr; Indietro</label><label for="ck-g3" class="ckq-nx">Avanti &rarr;</label></div>
+</div>
+
+<!-- S3: Persone -->
+<div class="ckq-stp ckq-s3">
+<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="ckq-q">Quante persone vivono in casa?</div>
+<div class="ckq-opts">
+<label for="ck-p-1" class="ckq-ol"><div class="ckq-ic">&#128100;</div><span class="ckq-lb">1</span><span class="ckq-su">Single</span></label>
+<label for="ck-p-23" class="ckq-ol"><div class="ckq-ic">&#128101;</div><span class="ckq-lb">2-3</span><span class="ckq-su">Coppia / piccola</span></label>
+<label for="ck-p-4" class="ckq-ol"><div class="ckq-ic">&#128106;</div><span class="ckq-lb">4+</span><span class="ckq-su">Famiglia</span></label>
+<label for="ck-p-5" class="ckq-ol"><div class="ckq-ic">&#128106;</div><span class="ckq-lb">5+</span><span class="ckq-su">Famiglia grande</span></label>
+</div>
+<div class="ckq-nav"><label for="ck-g2" class="ckq-bk">&larr; Indietro</label><label for="ck-g4" class="ckq-nx">Avanti &rarr;</label></div>
+</div>
+
+<!-- S4: Uso energia → redirect -->
+<div class="ckq-stp ckq-s4">
+<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="ckq-q">Per cosa usi l'energia in casa?</div>
+<div class="ckq-chks">
+<input type="checkbox" id="ck-u1" name="ck-uso" value="cottura"><label for="ck-u1" class="ckq-cl"><div class="ckq-bx"></div><span>&#127859; Cottura</span></label>
+<input type="checkbox" id="ck-u2" name="ck-uso" value="acqua_calda"><label for="ck-u2" class="ckq-cl"><div class="ckq-bx"></div><span>&#128703; Acqua calda</span></label>
+<input type="checkbox" id="ck-u3" name="ck-uso" value="riscaldamento"><label for="ck-u3" class="ckq-cl"><div class="ckq-bx"></div><span>&#128293; Riscaldamento</span></label>
+<input type="checkbox" id="ck-u4" name="ck-uso" value="condizionatore"><label for="ck-u4" class="ckq-cl"><div class="ckq-bx"></div><span>&#10052;&#65039; Condizionatore</span></label>
+<input type="checkbox" id="ck-u5" name="ck-uso" value="asciugatrice"><label for="ck-u5" class="ckq-cl"><div class="ckq-bx"></div><span>&#127744; Asciugatrice</span></label>
+<input type="checkbox" id="ck-u6" name="ck-uso" value="piano_induzione"><label for="ck-u6" class="ckq-cl"><div class="ckq-bx"></div><span>&#9889; Piano induzione</span></label>
+</div>
+<input type="checkbox" id="ck-uso-more">
+<label for="ck-uso-more" class="ckq-uso-toggle"><span>Altri 5 che consumano energia</span><span class="ckq-uarr"></span></label>
+<div class="ckq-uso-panel">
+<input type="checkbox" id="ck-u7" name="ck-uso" value="auto_elettrica"><label for="ck-u7" class="ckq-cl"><div class="ckq-bx"></div><span>&#128268; Auto elettrica</span></label>
+<input type="checkbox" id="ck-u8" name="ck-uso" value="pompa_calore"><label for="ck-u8" class="ckq-cl"><div class="ckq-bx"></div><span>&#127777;&#65039; Pompa di calore</span></label>
+<input type="checkbox" id="ck-u9" name="ck-uso" value="forno_pizza"><label for="ck-u9" class="ckq-cl"><div class="ckq-bx"></div><span>&#127829; Forno / barbecue</span></label>
+<input type="checkbox" id="ck-u10" name="ck-uso" value="lavatrice"><label for="ck-u10" class="ckq-cl"><div class="ckq-bx"></div><span>&#129767; Lavatrice</span></label>
+<input type="checkbox" id="ck-u11" name="ck-uso" value="lavastoviglie"><label for="ck-u11" class="ckq-cl"><div class="ckq-bx"></div><span>&#127869;&#65039; Lavastoviglie</span></label>
+</div>
+<div class="ckq-nav"><label for="ck-g3" class="ckq-bk">&larr; Indietro</label><a href="https://www.papernest.it/luce-gas/compara/simulatore-bolletta-luce-gas/" class="ckq-nx" id="ckq-cta-go">Avanti &rarr;</a></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+setTimeout(function(){try{
+var goBtn=document.getElementById('ckq-cta-go');
+if(goBtn)goBtn.addEventListener('click',function(e){
+e.preventDefault();
+var tipo=document.querySelector('input[name="ck-tipo"]:checked');
+var casa=document.querySelector('input[name="ck-casa"]:checked');
+var pers=document.querySelector('input[name="ck-pers"]:checked');
+if(!tipo||!casa)return;
+var usoArr=[];document.querySelectorAll('input[name="ck-uso"]:checked').forEach(function(c){usoArr.push(c.value)});
+try{
+sessionStorage.setItem('ckq-tipo',tipo.value);
+sessionStorage.setItem('ckq-casa',casa.value);
+if(pers)sessionStorage.setItem('ckq-pers',pers.value);
+if(usoArr.length)sessionStorage.setItem('ckq-uso',JSON.stringify(usoArr));
+}catch(e){}
+var url='https://www.papernest.it/luce-gas/compara/simulatore-bolletta-luce-gas/?tipo='+encodeURIComponent(tipo.value)+'&casa='+encodeURIComponent(casa.value);
+if(pers)url+='&pers='+encodeURIComponent(pers.value);
+url+='&cta=4';
+window.location.href=url;
+});
+}catch(e){}},300);
+</script>

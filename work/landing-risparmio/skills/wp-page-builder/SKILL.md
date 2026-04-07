@@ -39,6 +39,7 @@ Genera e modifica il file HTML unico (codice_testo) per la landing page check-up
 - **applyTipoFilter() è JS-only**: il CSS radio gate non può filtrare l'accordion perché è fuori `.ckq-wb`. Il filtro tipo usa `addEventListener` su `ck-tipo` radio change.
 
 ### Sheet data — buildQuizOffers
+- **Container offerte quiz vuoti di default**: i div `.ckq-off-luce`, `.ckq-off-gas`, `.ckq-off-both` sono vuoti nell'HTML statico. Le card vengono iniettate solo da `buildQuizOffers` (partner only) dopo risposta Sheet. MAI inserire card statiche non-partner — causano flash di contenuto sbagliato prima che il Sheet risponda.
 - **Formato Sheet imprevedibile**: non normalizzare la carta Sheet esistente — estrarre i dati chiave (nome, prezzo, badge, URL, logo) e renderizzare in un formato standardizzato garantito.
 - **Rating che appare due volte**: il primo elemento bold nel card Sheet potrebbe essere il rating ("4.3 / 5"). Filtrare: skip se il testo matcha `/^\d+[.,\/]/` o contiene `"/ 5"` o `"★"`.
 - **"Stima mensile" sempre visibile**: usare `"Stima mensile"` come priceLabel di default se non trovato altro. Non lasciare mai la sezione prezzo senza etichetta.

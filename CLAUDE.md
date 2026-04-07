@@ -49,13 +49,13 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 7. "whale" / "offpage" / "articolo papernest" → **whale-offpage-seo** (`work/off-page/skills/off-page-skill/SKILL.md`)
 8. Task in `study/python/` → **exercise-reviewer** (`study/python/skills/exercise-reviewer/SKILL.md`) — MAI scrivere codice per Alessandro
 9. "costanti" / "analisi prezzi offerte" → **costanti-price-analyzer** — skill non ancora nel repo, da creare
-10. "genera scheda offerta" / "pagina offerta" → **offer-page-generator** — skill non ancora nel repo, da creare
+10. "genera scheda offerta" / "pagina offerta" → **offer-page-generator** (`work/spec_offerte_ready/skill_offerta.md`) — pipeline obbligatoria: pre-analisi → approvazione → generazione (vedi `work/spec_offerte_ready/CLAUDE.md`)
 11. "arera" / "confronta snapshot" → **arera-comparator** (`work/skills/arera-comparator/SKILL.md`)
 12. "x or y" / "confronto fornitori" → **xy-review-carousel** (`work/x or Y/skills/xy-review-carousel/SKILL.md`)
     - "prepub" / "pagina pronta?" → **xy-prepub-audit** (`work/x or Y/skills/xy-prepub-audit/SKILL.md`)
 13. "giornalisti" / "publisher" / "planner" → **outreach-planner** (`work/outreach-publishers/skills/outreach-planner/SKILL.md`)
-14. "audit pagina" / "revamp wp" / "migliori gas" → skill chain in `work/audit/` (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator)
-15. Task specifico di un progetto → leggere il CLAUDE.md del progetto
+14. "audit pagina" / "revamp wp" / "migliori gas" → skill chain in `work/audit/migliori gas/skills/` (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator)
+15. Task specifico di un progetto → leggere il CLAUDE.md del progetto (molti progetti hanno skill locali proprie)
 
 ## Progetti — leggere SEMPRE il CLAUDE.md locale prima di operare
 
@@ -83,6 +83,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 | ai-seo-course | `work/ai-seo-course/` | No |
 | study/python | `study/python/` | No (vedi PIANO.md) |
 | study/architettura | `study/architettura/` | No (vedi PIANO.md) |
+| study/materiali | `study/materiali/` | No (risorse corso: 10 giorni + indice) |
 
 ## Setup
 
@@ -120,7 +121,7 @@ python3 work/skills/contract-checks/check_page_registry.py  # page_registry.md (
 ### Git
 - `git pull` prima di qualsiasi sessione
 - Commit in inglese, formato: `type: description`
-- `.tmp/`, `__pycache__/`, `.env`, `.claude/worktrees/` non vanno committati
+- `.tmp/`, `__pycache__/`, `.env`, `.claude/worktrees/`, `.DS_Store`, `*.zip` non vanno committati (vedi `.gitignore`)
 
 ### Directory `.tmp/`
 Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, rieseguire lo step precedente.
@@ -150,7 +151,8 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 ## Contesto aggiuntivo
 
-`contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team). Versione canonica, nessuna copia altrove.
+- `contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team). Versione canonica, nessuna copia altrove.
+- `personal/come-funziona-il-mio-sistema.md` — spiegazione non-tecnica di come funziona il sistema skill-driven (utile per onboarding o condivisione esterna).
 
 ## Come lavorare con Alessandro
 
