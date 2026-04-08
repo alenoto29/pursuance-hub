@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Graph — Publisher Outreach</title>
+    <script src="graph.js"></script>
+    <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{
+            --bg:#0f0f1a;
+            --surface:#1a1a2e;
+            --surface-2:#252540;
+            --border:#2d2d4a;
+            --text:#e0e0f0;
+            --text-muted:#8888aa;
+            --primary:#5a52ff;
+            --teal:#02c5ae;
+            --orange:#fd9a00;
+            --red:#ff2056;
+            --green:#00bc7d;
+            --radius:12px;
+        }
+        html,body{height:100%;overflow:hidden}
+        body{font-family:'Inter','Avenir',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+
+        /* ── Layout ── */
+        .app{display:flex;height:100vh}
+        #graph-container{flex:1;position:relative}
+        #graph-canvas{width:100%;height:100%}
+
+        /* ── Top bar ── */
+        .topbar{
+            position:absolute;top:0;left:0;right:0;z-index:100;
+            display:flex;align-items:center;gap:16px;
+            padding:12px 20px;
+            background:linear-gradient(180deg,rgba(15,15,26,0.95),rgba(15,15,26,0.7) 80%,transparent);
+        }
+        .topbar-title{font-size:16px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+        .topbar-title span{color:var(--primary)}
+
+        /* ── Search ── */
+        .search-wrap{position:relative;flex:1;max-width:420px}
+        .search-input{
+            width:100%;padding:10px 16px 10px 40px;
+            background:var(--surface);border:1px solid var(--border);border-radius:99px;
+            color:var(--text);font-size:14px;font-family:inherit;outline:none;
+            transition:border-color 0.2s,box-shadow 0.2s;
+        }
+        .search-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(90,82,255,0.2)}
+        .search-input::placeholder{color:var(--text-muted)}
+        .search-icon{
+            position:absolute;left:14px;top:50%;transform:translateY(-50%);
+            color:var(--text-muted);pointer-events:none;
+        }
+        .search-results{
+            position:absolute;top:calc(100% + 4px);left:0;right:0;
+            background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+            max-height:300px;overflow-y:auto;display:none;
+            box-shadow:0 8px 32px rgba(0,0,0,0.4);
+        }
+        .search-results.visible{display:block}
+        .search-result{
+            padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;
+            border-bottom:1px solid var(--border);transition:background 0.15s;
+        }
+        .search-result:last-child{border-bottom:none}
+        .search-result:hover{background:var(--surface-2)}
+        .search-result .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+        .search-result .name{font-size:13px;font-weight:600}
+        .search-result .meta{font-size:11px;color:var(--text-muted)}
+
+        /* ── Stats bar ── */
+        .stats-bar{
+            display:flex;gap:12px;align-items:center;margin-left:auto;
+        }
+        .stat-pill{
+            padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;
+            background:var(--surface);border:1px solid var(--border);white-space:nowrap;
+        }
+
+        /* ── Legend ── */
+        .legend{
+            position:absolute;bottom:20px;left:20px;z-index:100;
+            background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+            padding:14px 18px;display:flex;flex-direction:column;gap:6px;
+        }
+        .legend-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:2px}
+        .legend-item{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;cursor:pointer;opacity:1;transition:opacity 0.2s}
+        .legend-item.dimmed{opacity:0.3}
+        .legend-dot{width:10px;height:10px;border-radius:50%}
+
+        /* ── Sidebar ── */
+        .sidebar{
+            width:0;overflow:hidden;background:var(--surface);border-left:1px solid var(--border);
+            transition:width 0.3s;display:flex;flex-direction:column;
+        }
+        .sidebar.open{width:380px}
+        .sidebar-header{
+            padding:16px 20px;border-bottom:1px solid var(--border);
+            display:flex;align-items:center;justify-content:space-between;
+        }
+        .sidebar-close{
+            width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+            background:transparent;color:var(--text-muted);cursor:pointer;font-size:18px;
+            display:flex;align-items:center;justify-content:center;transition:all 0.15s;
+        }
+        .sidebar-close:hover{background:var(--surface-2);color:var(--text)}
+        .sidebar-body{flex:1;overflow-y:auto;padding:0}
+
+        .detail-section{padding:16px 20px;border-bottom:1px solid var(--border)}
+        .detail-section:last-child{border-bottom:none}
+        .detail-label{
+            font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;
+            color:var(--text-muted);margin-bottom:8px;
+        }
+        .detail-value{font-size:14px;font-weight:600;margin-bottom:4px}
+        .detail-sub{font-size:12px;color:var(--text-muted);line-height:1.5}
+        .detail-field{display:flex;justify-content:space-between;padding:4px 0;font-size:12px}
+        .detail-field .label{color:var(--text-muted)}
+        .detail-field .value{font-weight:600;text-align:right;max-width:60%}
+        .detail-field .value a{color:var(--primary);text-decoration:none}
+        .detail-field .value a:hover{text-decoration:underline}
+
+        .badge{
+            display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;
+            margin:2px 2px 2px 0;
+        }
+        .badge-topic{background:rgba(253,154,0,0.15);color:var(--orange)}
+        .badge-campaign{background:rgba(255,32,86,0.15);color:var(--red)}
+        .badge-connection{background:rgba(90,82,255,0.15);color:var(--primary)}
+
+        .article-item{
+            padding:8px 0;border-bottom:1px solid var(--border);
+        }
+        .article-item:last-child{border-bottom:none}
+        .article-title{font-size:12px;font-weight:600;line-height:1.4}
+        .article-title a{color:var(--teal);text-decoration:none}
+        .article-title a:hover{text-decoration:underline}
+        .article-date{font-size:10px;color:var(--text-muted);margin-top:2px}
+
+        .connection-item{
+            padding:8px 12px;border-radius:8px;margin-bottom:4px;
+            background:var(--surface-2);cursor:pointer;transition:all 0.15s;
+            display:flex;align-items:center;gap:8px;
+        }
+        .connection-item:hover{background:var(--border)}
+        .connection-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+        .connection-info{flex:1;min-width:0}
+        .connection-name{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .connection-why{font-size:10px;color:var(--text-muted)}
+
+        /* ── Highlight state ── */
+        .highlight-info{
+            position:absolute;bottom:20px;right:20px;z-index:100;
+            background:var(--primary);color:white;padding:10px 20px;border-radius:99px;
+            font-size:13px;font-weight:600;display:none;cursor:pointer;
+            box-shadow:0 4px 16px rgba(90,82,255,0.4);transition:transform 0.15s;
+        }
+        .highlight-info:hover{transform:scale(1.03)}
+        .highlight-info.visible{display:block}
+
+        /* Scrollbar */
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+    </style>
+</head>
+<body>
+<div class="app">
+    <div id="graph-container">
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="topbar-title">Knowledge <span>Graph</span></div>
+            <div class="search-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" class="search-input" id="search" placeholder="Cerca giornalista, publisher, topic...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            <div class="stats-bar" id="stats-bar"></div>
+        </div>
+
+        <!-- Graph -->
+        <div id="graph-canvas"></div>
+
+        <!-- Legend -->
+        <div class="legend" id="legend">
+            <div class="legend-title">Legenda</div>
+            <div class="legend-item" data-type="journalist"><div class="legend-dot" style="background:#5a52ff"></div>Giornalista</div>
+            <div class="legend-item" data-type="publisher"><div class="legend-dot" style="background:#02c5ae"></div>Publisher</div>
+            <div class="legend-item" data-type="topic"><div class="legend-dot" style="background:#fd9a00"></div>Topic</div>
+            <div class="legend-item" data-type="campaign"><div class="legend-dot" style="background:#ff2056"></div>Campagna</div>
+            <div class="legend-item" data-type="region"><div class="legend-dot" style="background:#00bc7d"></div>Regione</div>
+        </div>
+
+        <!-- Highlight info -->
+        <div class="highlight-info" id="highlight-info" onclick="resetHighlight()">Clicca per resettare</div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="detail-label" id="sidebar-type">—</div>
+                <div class="detail-value" id="sidebar-title">—</div>
+            </div>
+            <button class="sidebar-close" onclick="closeSidebar()">&times;</button>
+        </div>
+        <div class="sidebar-body" id="sidebar-body"></div>
+    </div>
+</div>
+
+<script>
+(function() {
+    "use strict";
+
+    // ── Load data ──
+    const graphData = GRAPH_DATA;
+    const allNodes = [];
+    const allEdges = [];
+    const nodeMap = {};
+
+    const COLORS = {
+        journalist: "#5a52ff",
+        publisher: "#02c5ae",
+        topic: "#fd9a00",
+        campaign: "#ff2056",
+        region: "#00bc7d",
+    };
+
+    const TYPE_LABELS = {
+        journalist: "Giornalista",
+        publisher: "Publisher",
+        topic: "Topic",
+        campaign: "Campagna",
+        region: "Regione",
+    };
+
+    // ── Build vis.js datasets ──
+    graphData.nodes.forEach(n => {
+        const color = COLORS[n.type] || "#888";
+        let size = 6;
+        if (n.type === "publisher") size = Math.max(8, Math.min((n.dr || 0) / 4, 22));
+        else if (n.type === "journalist") size = n.article_count > 0 ? Math.min(6 + n.article_count, 16) : 6;
+        else if (n.type === "topic") size = 10;
+        else if (n.type === "campaign") size = 12;
+        else if (n.type === "region") size = 8;
+
+        const node = {
+            id: n.id,
+            label: (n.label || "").substring(0, 20),
+            color: { background: color, border: color, highlight: { background: "#fff", border: color }},
+            size: size,
+            font: { size: 9, color: "#aaa", face: "Inter, system-ui, sans-serif" },
+            shape: n.type === "publisher" ? "diamond" : n.type === "topic" ? "triangle" : "dot",
+            _data: n,
+            _origColor: color,
+            _origSize: size,
+        };
+        allNodes.push(node);
+        nodeMap[n.id] = node;
+    });
+
+    (graphData.links || graphData.edges || []).forEach((e, i) => {
+        let color = "#ffffff11";
+        const rel = e.relation || "";
+        if (rel === "WRITES_FOR") color = "#02c5ae22";
+        else if (rel.startsWith("COVERS")) color = "#fd9a0018";
+        else if (rel === "COLLEAGUE") color = "#5a52ff22";
+        else if (rel === "CO_CAMPAIGN") color = "#ff205618";
+        else if (rel === "IN_CAMPAIGN") color = "#ff205618";
+        else if (rel === "BASED_IN") color = "#00bc7d18";
+
+        allEdges.push({
+            id: "e" + i,
+            from: e.source,
+            to: e.target,
+            color: { color: color, highlight: "#ffffff66" },
+            width: (e.weight || 1) * 0.4,
+            _relation: rel,
+            _origColor: color,
+        });
+    });
+
+    const nodes = new vis.DataSet(allNodes);
+    const edges = new vis.DataSet(allEdges);
+
+    // ── Stats ──
+    const typeCounts = {};
+    allNodes.forEach(n => {
+        const t = n._data.type;
+        typeCounts[t] = (typeCounts[t] || 0) + 1;
+    });
+    document.getElementById("stats-bar").innerHTML = Object.entries(typeCounts)
+        .map(([t, c]) => `<div class="stat-pill"><span style="color:${COLORS[t]}">●</span> ${c} ${TYPE_LABELS[t] || t}</div>`)
+        .join("");
+
+    // ── Network ──
+    const container = document.getElementById("graph-canvas");
+    const network = new vis.Network(container, { nodes, edges }, {
+        physics: {
+            barnesHut: {
+                gravitationalConstant: -4000,
+                centralGravity: 0.25,
+                springLength: 140,
+                springConstant: 0.02,
+                damping: 0.5,
+                avoidOverlap: 0.1,
+            },
+            stabilization: { iterations: 200, updateInterval: 25 },
+        },
+        interaction: {
+            hover: true,
+            tooltipDelay: 50,
+            hideEdgesOnDrag: true,
+            hideEdgesOnZoom: true,
+            zoomSpeed: 0.4,
+        },
+        nodes: {
+            borderWidth: 1.5,
+            borderWidthSelected: 3,
+        },
+        edges: {
+            smooth: { type: "continuous", roundness: 0.15 },
+            selectionWidth: 2,
+        },
+    });
+
+    // ── Click → sidebar ──
+    network.on("click", function(params) {
+        if (params.nodes.length > 0) {
+            const nodeId = params.nodes[0];
+            highlightNode(nodeId);
+            showSidebar(nodeId);
+        }
+    });
+
+    network.on("doubleClick", function(params) {
+        if (params.nodes.length > 0) {
+            network.focus(params.nodes[0], { scale: 1.5, animation: { duration: 400, easingFunction: "easeInOutQuad" }});
+        }
+    });
+
+    // ── Highlight ──
+    let highlightActive = false;
+
+    function highlightNode(nodeId) {
+        highlightActive = true;
+        const connectedNodes = network.getConnectedNodes(nodeId);
+        const connectedEdges = network.getConnectedEdges(nodeId);
+        const connSet = new Set(connectedNodes);
+        connSet.add(nodeId);
+        const edgeSet = new Set(connectedEdges);
+
+        // Dim all nodes
+        const nodeUpdates = [];
+        allNodes.forEach(n => {
+            if (connSet.has(n.id)) {
+                nodeUpdates.push({
+                    id: n.id,
+                    color: { background: n._origColor, border: n._origColor },
+                    font: { size: n.id === nodeId ? 12 : 9, color: n.id === nodeId ? "#fff" : "#ccc" },
+                    opacity: 1,
+                    size: n.id === nodeId ? n._origSize * 1.5 : n._origSize,
+                });
+            } else {
+                nodeUpdates.push({
+                    id: n.id,
+                    color: { background: "#333", border: "#333" },
+                    font: { size: 0, color: "transparent" },
+                    opacity: 0.08,
+                    size: n._origSize * 0.5,
+                });
+            }
+        });
+        nodes.update(nodeUpdates);
+
+        // Dim edges
+        const edgeUpdates = [];
+        allEdges.forEach(e => {
+            if (edgeSet.has(e.id)) {
+                const rel = e._relation;
+                let highlightColor = "#ffffff55";
+                if (rel === "WRITES_FOR") highlightColor = "#02c5ae88";
+                else if (rel.startsWith("COVERS")) highlightColor = "#fd9a0066";
+                else if (rel === "COLLEAGUE") highlightColor = "#5a52ff66";
+                else if (rel === "CO_CAMPAIGN") highlightColor = "#ff205666";
+                edgeUpdates.push({ id: e.id, color: { color: highlightColor }, width: (e.width || 0.4) * 2.5 });
+            } else {
+                edgeUpdates.push({ id: e.id, color: { color: "#ffffff05" }, width: 0.2 });
+            }
+        });
+        edges.update(edgeUpdates);
+
+        // Show info bar
+        const d = nodeMap[nodeId]._data;
+        const count = connectedNodes.length;
+        document.getElementById("highlight-info").textContent =
+            `${d.label} — ${count} connessioni · Clicca qui per resettare`;
+        document.getElementById("highlight-info").classList.add("visible");
+    }
+
+    window.resetHighlight = function() {
+        if (!highlightActive) return;
+        highlightActive = false;
+
+        const nodeUpdates = allNodes.map(n => ({
+            id: n.id,
+            color: { background: n._origColor, border: n._origColor },
+            font: { size: 9, color: "#aaa" },
+            opacity: 1,
+            size: n._origSize,
+        }));
+        nodes.update(nodeUpdates);
+
+        const edgeUpdates = allEdges.map(e => ({
+            id: e.id, color: { color: e._origColor }, width: (e._relation === "WRITES_FOR" ? 1.2 : 0.4),
+        }));
+        edges.update(edgeUpdates);
+
+        document.getElementById("highlight-info").classList.remove("visible");
+    };
+
+    // ── Sidebar ──
+    function showSidebar(nodeId) {
+        const n = nodeMap[nodeId]._data;
+        const sidebar = document.getElementById("sidebar");
+        sidebar.classList.add("open");
+
+        document.getElementById("sidebar-type").textContent = TYPE_LABELS[n.type] || n.type;
+        document.getElementById("sidebar-title").textContent = n.label;
+
+        const body = document.getElementById("sidebar-body");
+        let html = "";
+
+        if (n.type === "journalist") {
+            html += journalistDetail(n, nodeId);
+        } else if (n.type === "publisher") {
+            html += publisherDetail(n, nodeId);
+        } else if (n.type === "topic") {
+            html += topicDetail(n, nodeId);
+        } else if (n.type === "campaign") {
+            html += campaignDetail(n, nodeId);
+        } else if (n.type === "region") {
+            html += regionDetail(n, nodeId);
+        }
+
+        // Connections
+        html += connectionsSection(nodeId);
+        body.innerHTML = html;
+
+        // Bind connection clicks
+        body.querySelectorAll(".connection-item").forEach(el => {
+            el.addEventListener("click", () => {
+                const targetId = el.dataset.nodeid;
+                highlightNode(targetId);
+                showSidebar(targetId);
+                network.focus(targetId, { scale: 1.2, animation: { duration: 300 }});
+            });
+        });
+    }
+
+    function journalistDetail(n, nodeId) {
+        let html = '<div class="detail-section">';
+        if (n.publisher) html += field("Publisher", n.publisher);
+        if (n.domain) html += field("Dominio", link("https://" + n.domain, n.domain));
+        if (n.dr) html += field("DR", n.dr);
+        if (n.market) html += field("Mercato", n.market);
+        if (n.email) html += field("Email", link("mailto:" + n.email, n.email));
+        if (n.author_page) html += field("Author Page", link(n.author_page, "Apri ↗"));
+        html += "</div>";
+
+        if (n.bio) {
+            html += '<div class="detail-section">';
+            html += '<div class="detail-label">Bio</div>';
+            html += '<div class="detail-sub">' + esc(n.bio) + '</div>';
+            html += "</div>";
+        }
+
+        if (n.topics && n.topics.length) {
+            html += '<div class="detail-section">';
+            html += '<div class="detail-label">Topics</div>';
+            html += n.topics.map(t => '<span class="badge badge-topic">' + esc(t) + '</span>').join("");
+            html += "</div>";
+        }
+
+        if (n.campaigns && n.campaigns.length) {
+            html += '<div class="detail-section">';
+            html += '<div class="detail-label">Campagne</div>';
+            html += n.campaigns.map(c => '<span class="badge badge-campaign">' + esc(c) + '</span>').join("");
+            html += "</div>";
+        }
+
+        // Articles from enrichment
+        const articles = n.articles_preview ? n.articles_preview.split("\n").filter(a => a) : [];
+        if (articles.length) {
+            html += '<div class="detail-section">';
+            html += `<div class="detail-label">Articoli Recenti (${n.article_count})</div>`;
+            articles.forEach(a => {
+                const clean = a.replace(/^[•·]\s*/, "");
+                html += '<div class="article-item"><div class="article-title">' + esc(clean) + '</div></div>';
+            });
+            html += "</div>";
+        }
+
+        return html;
+    }
+
+    function publisherDetail(n, nodeId) {
+        const journalists = getConnectedByType(nodeId, "journalist");
+        let html = '<div class="detail-section">';
+        if (n.domain) html += field("Dominio", link("https://" + n.domain, n.domain));
+        if (n.dr) html += field("DR", n.dr);
+        if (n.market) html += field("Mercato", n.market);
+        html += field("Giornalisti", journalists.length);
+        html += "</div>";
+        return html;
+    }
+
+    function topicDetail(n, nodeId) {
+        const journalists = getConnectedByType(nodeId, "journalist");
+        let html = '<div class="detail-section">';
+        html += field("Giornalisti che lo coprono", journalists.length);
+        const markets = {};
+        journalists.forEach(j => { markets[j._data.market] = (markets[j._data.market] || 0) + 1; });
+        Object.entries(markets).forEach(([m, c]) => { html += field(m, c + " giornalisti"); });
+        html += "</div>";
+        return html;
+    }
+
+    function campaignDetail(n, nodeId) {
+        const journalists = getConnectedByType(nodeId, "journalist");
+        let html = '<div class="detail-section">';
+        html += field("Giornalisti coinvolti", journalists.length);
+        const pubs = new Set();
+        journalists.forEach(j => { if (j._data.publisher) pubs.add(j._data.publisher); });
+        html += field("Publisher raggiunti", pubs.size);
+        html += "</div>";
+        return html;
+    }
+
+    function regionDetail(n, nodeId) {
+        const journalists = getConnectedByType(nodeId, "journalist");
+        let html = '<div class="detail-section">';
+        html += field("Giornalisti nella zona", journalists.length);
+        html += "</div>";
+        return html;
+    }
+
+    function connectionsSection(nodeId) {
+        const connNodes = network.getConnectedNodes(nodeId);
+        const connEdges = network.getConnectedEdges(nodeId);
+
+        // Group by type
+        const byType = {};
+        connNodes.forEach(cid => {
+            const cn = nodeMap[cid];
+            if (!cn) return;
+            const t = cn._data.type;
+            if (!byType[t]) byType[t] = [];
+
+            // Find the edge to get relation
+            let relation = "";
+            connEdges.forEach(eid => {
+                const e = edges.get(eid);
+                if (e && ((e.from === nodeId && e.to === cid) || (e.to === nodeId && e.from === cid))) {
+                    relation = e._relation || "";
+                }
+            });
+
+            const whyText = relationToItalian(relation, cn._data, nodeMap[nodeId]._data);
+            byType[t].push({ id: cid, node: cn, relation, whyText });
+        });
+
+        let html = '<div class="detail-section">';
+        html += `<div class="detail-label">Connessioni (${connNodes.length})</div>`;
+
+        const order = ["journalist", "publisher", "topic", "campaign", "region"];
+        order.forEach(type => {
+            const items = byType[type];
+            if (!items || !items.length) return;
+            html += `<div style="margin-top:8px;margin-bottom:4px;font-size:10px;font-weight:700;color:${COLORS[type]}">${(TYPE_LABELS[type] || type).toUpperCase()} (${items.length})</div>`;
+            items.slice(0, 10).forEach(item => {
+                html += `<div class="connection-item" data-nodeid="${item.id}">
+                    <div class="connection-dot" style="background:${COLORS[type]}"></div>
+                    <div class="connection-info">
+                        <div class="connection-name">${esc(item.node._data.label)}</div>
+                        <div class="connection-why">${esc(item.whyText)}</div>
+                    </div>
+                </div>`;
+            });
+            if (items.length > 10) {
+                html += `<div style="font-size:10px;color:var(--text-muted);padding:4px 12px">+ ${items.length - 10} altri</div>`;
+            }
+        });
+
+        html += "</div>";
+        return html;
+    }
+
+    function relationToItalian(relation, target, source) {
+        switch (relation) {
+            case "WRITES_FOR": return "Scrive per questa testata";
+            case "COVERS": return "Copre questo topic";
+            case "COVERS_INFERRED": return "Topic inferito dagli articoli";
+            case "COLLEAGUE": return "Colleghi — stessa testata (" + (target.publisher || source.publisher || "") + ")";
+            case "CO_CAMPAIGN": return "Stessa campagna";
+            case "IN_CAMPAIGN": return "Partecipa a questa campagna";
+            case "BASED_IN": return "Basato in questa zona";
+            default: return relation || "Connesso";
+        }
+    }
+
+    function getConnectedByType(nodeId, type) {
+        return network.getConnectedNodes(nodeId)
+            .map(id => nodeMap[id])
+            .filter(n => n && n._data.type === type);
+    }
+
+    // ── Helpers ──
+    function field(label, value) {
+        return `<div class="detail-field"><span class="label">${esc(label)}</span><span class="value">${value}</span></div>`;
+    }
+    function link(href, text) {
+        return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+    }
+    function esc(str) {
+        if (str === null || str === undefined) return "";
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    window.closeSidebar = function() {
+        document.getElementById("sidebar").classList.remove("open");
+        resetHighlight();
+    };
+
+    // ── Search ──
+    const searchInput = document.getElementById("search");
+    const searchResults = document.getElementById("search-results");
+
+    searchInput.addEventListener("input", function() {
+        const q = this.value.toLowerCase().trim();
+        if (q.length < 2) {
+            searchResults.classList.remove("visible");
+            return;
+        }
+
+        const matches = allNodes
+            .filter(n => {
+                const d = n._data;
+                return (d.label || "").toLowerCase().includes(q) ||
+                       (d.email || "").toLowerCase().includes(q) ||
+                       (d.publisher || "").toLowerCase().includes(q) ||
+                       (d.domain || "").toLowerCase().includes(q);
+            })
+            .slice(0, 12);
+
+        if (matches.length === 0) {
+            searchResults.innerHTML = '<div class="search-result"><span class="meta">Nessun risultato</span></div>';
+        } else {
+            searchResults.innerHTML = matches.map(n => {
+                const d = n._data;
+                let meta = TYPE_LABELS[d.type] || d.type;
+                if (d.type === "journalist" && d.publisher) meta += " — " + d.publisher;
+                if (d.type === "publisher" && d.dr) meta += " — DR " + d.dr;
+                return `<div class="search-result" data-nodeid="${d.id}">
+                    <div class="dot" style="background:${COLORS[d.type] || '#888'}"></div>
+                    <div>
+                        <div class="name">${esc(d.label)}</div>
+                        <div class="meta">${esc(meta)}</div>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+        searchResults.classList.add("visible");
+    });
+
+    searchResults.addEventListener("click", function(e) {
+        const item = e.target.closest(".search-result");
+        if (!item) return;
+        const nodeId = item.dataset.nodeid;
+        if (!nodeId) return;
+
+        searchInput.value = "";
+        searchResults.classList.remove("visible");
+
+        highlightNode(nodeId);
+        showSidebar(nodeId);
+        network.focus(nodeId, { scale: 1.5, animation: { duration: 500, easingFunction: "easeInOutQuad" }});
+    });
+
+    // Close search on click outside
+    document.addEventListener("click", function(e) {
+        if (!e.target.closest(".search-wrap")) {
+            searchResults.classList.remove("visible");
+        }
+    });
+
+    // ESC to reset
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            closeSidebar();
+            searchResults.classList.remove("visible");
+            searchInput.value = "";
+        }
+    });
+
+    // ── Legend filter ──
+    const hiddenTypes = new Set();
+    document.querySelectorAll(".legend-item").forEach(item => {
+        item.addEventListener("click", () => {
+            const type = item.dataset.type;
+            if (hiddenTypes.has(type)) {
+                hiddenTypes.delete(type);
+                item.classList.remove("dimmed");
+            } else {
+                hiddenTypes.add(type);
+                item.classList.add("dimmed");
+            }
+
+            // Update visibility
+            const nodeUpdates = allNodes.map(n => ({
+                id: n.id,
+                hidden: hiddenTypes.has(n._data.type),
+            }));
+            nodes.update(nodeUpdates);
+        });
+    });
+
+})();
+</script>
+</body>
+</html>

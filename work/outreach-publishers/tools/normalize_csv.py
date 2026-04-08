@@ -1,13 +1,16 @@
 """
-Normalizes the 3 market CSVs (IT, ES, FR) into a single unified JSON for the dashboard.
+Normalizes all market CSVs (IT, ES, FR) into a single unified JSON for the dashboard.
 
-Input:  work/outreach-publishers/input/DB Journalists - {flag} General DB.csv
-Output: work/outreach-publishers/dashboard/data.js
+Processes:
+  1. General DB CSVs (position-based parsers, most complete data)
+  2. Campaign-specific CSVs (header-based parser, adds campaign tag)
+
+Deduplication: by email — General DB wins, campaigns enrich with campaign tags.
+
+Input:  work/outreach-publishers/input/DB Journalists - *.csv
+Output: work/outreach-publishers/dashboard/data.js + data.json
 
 Run:    python3 work/outreach-publishers/tools/normalize_csv.py
-
-The output is a JS file that assigns `window.DASHBOARD_DATA = {...}` so the
-dashboard HTML can load it with a simple <script> tag. No server needed.
 """
 
 import csv
@@ -274,6 +277,267 @@ def parse_fr() -> list[dict]:
     return rows
 
 
+# ── Campaign CSV Parser (header-based) ────────────────────────────────
+
+# Map normalized header names → schema fields
+HEADER_MAP = {
+    "newspaper name": "publisher",
+    "newspaper": "publisher",
+    "nom du média": "publisher",
+    "domain newspaper": "domain",
+    "domain": "domain",
+    "domain newspaper": "domain",
+    "dr": "dr",
+    "name": "first_name",
+    "surname": "last_name",
+    "email": "email",
+    "adresse mail": "email",
+    "linkedin": "linkedin",
+    "mobile": "phone",
+    "téléphone": "phone",
+    "topic they write about": "topics",
+    "general topic they write about": "topics",
+    "kw": "kw",
+    "kw used": "kw",
+    "status": "status",
+    "type of email": "email_type",
+    "source of the email": "email_type",
+    "source of contact": "email_type",
+    "region": "region",
+    "región": "region",
+    "département": "region",
+    "ccaa": "ccaa",
+    "batch": "batch",
+    "batch date": "batch",
+    "comments": "notes",
+    "comments or feedback from journalist": "notes",
+    "comentarios": "notes",
+    "note": "notes",
+    "note giornalista": "notes",
+    "example article": "example_article",
+    "author page": "author_page",
+}
+
+
+def _norm_header(raw: str) -> str:
+    """Normalize a column header: first line, lowercase, strip."""
+    return raw.split("\n")[0].strip().lower().rstrip(".")
+
+
+def _detect_header_row(rows: list[list[str]]) -> tuple[int, list[str]]:
+    """Find the row with the most mappable columns (within first 3 rows)."""
+    best_idx, best_score, best_mapped = 0, 0, []
+    for i, row in enumerate(rows[:3]):
+        mapped = []
+        for col in row:
+            norm = _norm_header(col)
+            field = HEADER_MAP.get(norm)
+            mapped.append(field)
+        score = sum(1 for m in mapped if m is not None)
+        if score > best_score:
+            best_idx, best_score, best_mapped = i, score, mapped
+    return best_idx, best_mapped
+
+
+def _detect_market(filename: str) -> str:
+    """Extract market from filename flag emoji."""
+    if "🇮🇹" in filename:
+        return "IT"
+    if "🇪🇸" in filename:
+        return "ES"
+    if "🇫🇷" in filename:
+        return "FR"
+    return ""
+
+
+def _extract_campaign(filename: str) -> str:
+    """Extract campaign name from filename (part after flag).
+
+    'DB Journalists - 🇪🇸 Regional DB bono social.csv' → 'Regional DB bono social'
+    """
+    for flag in ("🇮🇹 ", "🇪🇸 ", "🇫🇷 "):
+        if flag in filename:
+            return filename.split(flag, 1)[1].replace(".csv", "").strip()
+    return filename.replace("DB Journalists - ", "").replace(".csv", "").strip()
+
+
+def parse_campaign_csv(filepath: Path) -> list[dict]:
+    """Parse a campaign CSV using header-based column detection."""
+    filename = filepath.name
+    market = _detect_market(filename)
+    campaign = _extract_campaign(filename)
+
+    if not market:
+        print(f"  ⚠ Skipping {filename}: cannot detect market")
+        return []
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        first_rows = []
+        for i, row in enumerate(reader):
+            first_rows.append(row)
+            if i >= 2:
+                break
+
+    if not first_rows:
+        return []
+
+    header_idx, field_map = _detect_header_row(first_rows)
+
+    # Build column index: field_name → column_index
+    col_idx = {}
+    for i, field in enumerate(field_map):
+        if field and field not in col_idx:  # first match wins
+            col_idx[field] = i
+
+    rows = []
+    last_publisher = ""
+    last_domain = ""
+    last_dr = 0
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        for i, row in enumerate(reader):
+            if i <= header_idx:
+                continue
+            if len(row) < 3:
+                continue
+
+            def get(field: str) -> str:
+                idx = col_idx.get(field)
+                if idx is not None and idx < len(row):
+                    return clean(row[idx])
+                return ""
+
+            # Forward-fill publisher info
+            pub = get("publisher")
+            if pub:
+                last_publisher = pub
+                last_domain = get("domain")
+                last_dr = parse_int(get("dr"))
+            elif not last_publisher:
+                # For regional CSVs, publisher might be in a different position
+                # Try "newspaper name" column directly
+                for ci, val in enumerate(row):
+                    v = clean(val)
+                    if v and "." in v and ci != col_idx.get("email", -1):
+                        # Looks like a domain
+                        last_domain = v
+                        break
+
+            first_name = get("first_name")
+            last_name = get("last_name")
+            email = get("email")
+
+            # Skip rows with no name AND no email
+            if not first_name and not last_name and not email:
+                continue
+
+            topics_raw = get("topics")
+            kw_raw = get("kw")
+            topics = parse_topics(topics_raw)
+            if kw_raw and kw_raw not in topics_raw:
+                topics.extend(parse_topics(kw_raw))
+
+            entry = {
+                "market": market,
+                "publisher": last_publisher,
+                "domain": last_domain,
+                "dr": last_dr,
+                "media_group": "",
+                "media_type": "",
+                "region": get("region") or get("ccaa"),
+                "first_name": first_name,
+                "last_name": last_name,
+                "job_title": "",
+                "email": email,
+                "email_type": get("email_type"),
+                "email_status": get("status"),
+                "response_status": "",
+                "linkedin": get("linkedin"),
+                "author_page": get("author_page"),
+                "twitter": "",
+                "phone": get("phone"),
+                "topics": topics,
+                "main_topic": "",
+                "reports_sent": [],
+                "reports_count": 0,
+                "last_contacted": "",
+                "priority": "",
+                "notes": get("notes"),
+                "linkedin_status": "",
+                "contacted_by": "",
+                "campaigns": [campaign],
+            }
+            rows.append(entry)
+
+    return rows
+
+
+def parse_all_campaigns() -> list[dict]:
+    """Parse all campaign CSVs (non-General DB files)."""
+    all_rows = []
+    for filepath in sorted(INPUT_DIR.glob("*.csv")):
+        if "General DB" in filepath.name:
+            continue
+        print(f"  Parsing {filepath.name}...")
+        rows = parse_campaign_csv(filepath)
+        print(f"    → {len(rows)} entries")
+        all_rows.extend(rows)
+    return all_rows
+
+
+# ── Deduplication ─────────────────────────────────────────────────────
+
+def deduplicate(general: list[dict], campaigns: list[dict]) -> list[dict]:
+    """Merge General DB + campaign entries. Dedup by email, General DB wins.
+
+    - General DB entries get a 'campaigns' field added (empty list by default)
+    - If a campaign entry shares an email with a General DB entry, the campaign
+      name is appended to the General DB entry's campaigns list
+    - Campaign-only entries (no email match in General DB) are added as new
+    """
+    # Add campaigns field to general entries
+    for j in general:
+        if "campaigns" not in j:
+            j["campaigns"] = []
+
+    # Index general by email (lowercase, non-empty only)
+    email_index = {}
+    for j in general:
+        if j["email"]:
+            key = j["email"].lower().strip()
+            if key not in email_index:
+                email_index[key] = j
+
+    new_entries = []
+    dupes = 0
+
+    for c in campaigns:
+        email = c["email"].lower().strip() if c["email"] else ""
+        if email and email in email_index:
+            # Enrich existing entry with campaign tag
+            existing = email_index[email]
+            for camp in c["campaigns"]:
+                if camp not in existing["campaigns"]:
+                    existing["campaigns"].append(camp)
+            # Fill empty fields from campaign data
+            if not existing["region"] and c["region"]:
+                existing["region"] = c["region"]
+            if not existing["topics"] and c["topics"]:
+                existing["topics"] = c["topics"]
+            if not existing["linkedin"] and c["linkedin"]:
+                existing["linkedin"] = c["linkedin"]
+            if not existing["phone"] and c["phone"]:
+                existing["phone"] = c["phone"]
+            dupes += 1
+        else:
+            new_entries.append(c)
+
+    print(f"\n  Dedup: {dupes} matched by email, {len(new_entries)} new from campaigns")
+    return general + new_entries
+
+
 # ── Aggregation ────────────────────────────────────────────────────────
 
 def compute_stats(journalists: list[dict]) -> dict:
@@ -296,6 +560,11 @@ def compute_stats(journalists: list[dict]) -> dict:
         if j["main_topic"]:
             all_topics.add(j["main_topic"].title())
 
+    # Collect all campaigns
+    all_campaigns = set()
+    for j in journalists:
+        all_campaigns.update(j.get("campaigns", []))
+
     return {
         "total_journalists": len(journalists),
         "total_publishers": sum(publishers_per_market.values()),
@@ -311,6 +580,7 @@ def compute_stats(journalists: list[dict]) -> dict:
             for m, jlist in markets.items()
         },
         "all_topics": sorted(all_topics),
+        "all_campaigns": sorted(all_campaigns),
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
     }
 
@@ -318,6 +588,7 @@ def compute_stats(journalists: list[dict]) -> dict:
 # ── Main ───────────────────────────────────────────────────────────────
 
 def main():
+    print("═══ General DB ═══")
     print("Parsing IT...")
     it = parse_it()
     print(f"  → {len(it)} journalists, {len({j['publisher'] for j in it})} publishers")
@@ -330,8 +601,16 @@ def main():
     fr = parse_fr()
     print(f"  → {len(fr)} journalists, {len({j['publisher'] for j in fr})} publishers")
 
-    all_journalists = it + es + fr
-    print(f"\nTotal: {len(all_journalists)} journalists")
+    general = it + es + fr
+    print(f"\nGeneral DB total: {len(general)} journalists")
+
+    print("\n═══ Campaign CSVs ═══")
+    campaigns = parse_all_campaigns()
+    print(f"\nCampaign total: {len(campaigns)} entries")
+
+    print("\n═══ Merging ═══")
+    all_journalists = deduplicate(general, campaigns)
+    print(f"\nFinal total: {len(all_journalists)} journalists")
 
     stats = compute_stats(all_journalists)
 
@@ -359,6 +638,9 @@ def main():
     print(f"   Publishers: {stats['total_publishers']}")
     print(f"   Journalists: {stats['total_journalists']}")
     print(f"   Topics: {len(stats['all_topics'])}")
+    print(f"   Campaigns: {len(stats['all_campaigns'])}")
+    if stats['all_campaigns']:
+        print(f"   → {', '.join(stats['all_campaigns'])}")
 
 
 if __name__ == "__main__":

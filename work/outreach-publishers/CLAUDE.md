@@ -1,34 +1,135 @@
 # CLAUDE.md — outreach-publishers
 
-Pipeline outreach per giornalisti energia: entity DB (838 giornalisti, 328 publisher, 3 mercati) → ranking → email personalizzate.
+Pipeline outreach per giornalisti energia: entity DB (2795 contatti, 1320 publisher, 3 mercati, 14 campagne) → enrichment articoli → knowledge graph → ranking → email personalizzate.
 
 ## Struttura
 
 ```
-input/          → 3 CSV sorgente (IT/ES/FR journalist database)
-entities/       → JSON per publisher (IT: 94, ES: 150, FR: 83)
-tools/          → normalize_csv.py, scrape_entities.py
-dashboard/      → index.html + data.js + planner_results.js + outreach_history.js
+input/          → 18 CSV sorgente (3 General DB + 15 campagna per IT/ES/FR)
+entities/       → JSON per publisher, arricchiti con articoli scrapati
+                  IT: 94 file, 28 giornalisti enriched, 321 articoli
+                  ES: 150 file, 126 giornalisti enriched, 1237 articoli
+                  FR: 83 file, 8 giornalisti enriched, 52 articoli
+tools/          → pipeline Python (normalize → enrich → build_knowledge_graph)
+dashboard/      → single-page app con 6 tab (Home, Database, Publishers, Entità, Knowledge Graph, Storico)
+                  data.js          → database normalizzato (window.DASHBOARD_DATA)
+                  data.json        → stessi dati, formato JSON per skill/agent
+                  graph.js         → grafo NetworkX serializzato (var GRAPH_DATA)
+                  graph.json       → stessi dati grafo, formato JSON
+                  planner_results.js → output skill outreach-planner
+                  outreach_history.js → storico campagne outreach
 references/     → Brief.xlsx, workflow_library.xlsx
 skills/         → outreach-planner (popolato), 5 scaffolded
 ```
 
+## Pipeline completa
+
+```
+[18 CSV] → normalize_csv.py → data.json + data.js
+                                    ↓
+                           enrich_journalists.py → entities/*.json (articoli, bio, topic inferiti)
+                                    ↓                       ↓
+                           data.json (aggiornato)    build_knowledge_graph.py
+                                    ↓                       ↓
+                           dashboard/index.html     graph.js + graph.json
+                                                         ↓
+                                                 Knowledge Graph (tab nella dashboard)
+```
+
+### Step 1: Normalizzazione CSV
+
+```bash
+python3 tools/normalize_csv.py
+```
+
+- Parsa 3 General DB (parser posizionali, dati più completi) + 15 CSV campagna (parser header-based flessibile)
+- Dedup per email: General DB vince, campagne arricchiscono con tag campagna
+- Output: 2795 contatti, 1320 publisher, 14 campagne, 216 topic
+- Ogni entry ha campo `campaigns: []`
+
+### Step 2: Enrichment giornalisti
+
+```bash
+python3 tools/enrich_journalists.py                         # 50/market, top DR
+python3 tools/enrich_journalists.py --market IT --limit 20  # singolo mercato
+python3 tools/enrich_journalists.py --dry-run               # preview
+python3 tools/enrich_journalists.py --force                 # ri-scrapa già arricchiti
+```
+
+- Seleziona top N giornalisti per DR (con nome + dominio)
+- Scopre author page: prova pattern URL comuni (/author/, /autore/, /auteur/, /autor/)
+- Scrapa articoli recenti: 3 strategie (tag `<article>`, heading+link, ld+json)
+- Estrae bio, topic inferiti da keyword matching multilingua (IT/ES/FR)
+- Salva in `entities/{market}/{publisher_slug}.json`
+- Rate limiting: 1.5s tra richieste, polite User-Agent
+
+### Step 3: Knowledge Graph
+
+```bash
+python3 tools/build_knowledge_graph.py                          # grafo completo
+python3 tools/build_knowledge_graph.py --enriched-only          # solo giornalisti arricchiti (demo)
+python3 tools/build_knowledge_graph.py --market IT              # singolo mercato
+python3 tools/build_knowledge_graph.py --min-dr 50              # filtro DR
+python3 tools/build_knowledge_graph.py --top journalist         # top per connessioni
+python3 tools/build_knowledge_graph.py --path "Nome1" "Nome2"   # shortest path
+python3 tools/build_knowledge_graph.py --connections "Nome"     # connessioni di un nodo
+```
+
+**Nodi** (5 tipi):
+- `journalist` — nome, email, publisher, DR, campagne, topic, bio, articoli
+- `publisher` — nome, dominio, DR, mercato
+- `topic` — nome (da CSV + inferiti da articoli)
+- `campaign` — nome campagna
+- `region` — nome regione
+
+**Archi** (9 tipi):
+- `WRITES_FOR` — giornalista → publisher
+- `COVERS` — giornalista → topic (da CSV)
+- `COVERS_INFERRED` — giornalista → topic (da articoli scrapati)
+- `IN_CAMPAIGN` — giornalista → campagna
+- `BASED_IN` — giornalista → regione
+- `COLLEAGUE` — giornalista ↔ giornalista (stessa testata)
+- `CO_CAMPAIGN` — giornalista ↔ giornalista (stessa campagna)
+- `SHARED_TOPICS` — publisher ↔ publisher (≥2 topic in comune tra i loro giornalisti)
+- `SHARED_CAMPAIGN` — publisher ↔ publisher (campagna in comune)
+
+**Stack**: NetworkX (grafo + algoritmi), pyvis (standalone HTML), vis-network (integrato nella dashboard)
+
+## Dashboard
+
+`dashboard/index.html` — single-page app vanilla JS, zero backend, aprire nel browser.
+
+**6 tab**:
+1. **Home** — 5 KPI (publisher, giornalisti, contattati, con report, campagne), breakdown mercato
+2. **Database** — tabella giornalisti con filtri (DR, topic, email status, report, campagna, search)
+3. **Publishers** — card per publisher con giornalisti, report, topic, campagne
+4. **Entità** — entity files enriched
+5. **Knowledge Graph** — grafo interattivo vis-network con search, highlight, sidebar dettagli, legenda filtro
+6. **Storico** — cronologia outreach
+
+**Filtro campagna**: disponibile nella barra filtri del Database e nelle card Publisher. Badge campagna arancioni nel dettaglio giornalista.
+
+**Knowledge Graph tab**: 
+- Search bar → cerca qualsiasi entità, focus + highlight
+- Click nodo → sidebar con dettagli completi + connessioni cliccabili (navigazione grafo)
+- Highlight → dimma tutto tranne il nodo e le sue connessioni, con spiegazione in italiano
+- Legenda cliccabile → clicca un tipo per isolarlo (solo quel tipo + connessioni dirette), clicca di nuovo per resettare
+- Double-click → zoom su nodo
+
 ## Skill attiva: outreach-planner
 
-`skills/outreach-planner/SKILL.md` — unica skill operativa. Prende descrizione report → produce:
+`skills/outreach-planner/SKILL.md` — prende descrizione report → produce:
 1. Lista ranked di giornalisti (30-100 score, 3 tier: high/medium/low)
 2. Email personalizzata per ciascuno (max 150 parole, lingua del mercato)
 
-**Input**: `dashboard/data.json` (database normalizzato)
-**Output**: `dashboard/planner_results.js` (sovrascrive) + append a `outreach_history.js` (persistente)
+**Input**: `dashboard/data.json`
+**Output**: `dashboard/planner_results.js` + append a `outreach_history.js`
 
-## Tool Python
+## Tool legacy
 
 ```bash
-python3 tools/normalize_csv.py          # 3 CSV → data.js + data.json
-python3 tools/scrape_entities.py        # enrichment entità da author pages
-python3 tools/scrape_entities.py --market IT  # singolo mercato
-python3 tools/scrape_entities.py --dry-run    # preview
+python3 tools/scrape_entities.py                        # enrichment da author pages già note (superato da enrich_journalists.py)
+python3 tools/scrape_entities.py --market IT
 ```
 
 ## Regole chiave
@@ -39,9 +140,12 @@ python3 tools/scrape_entities.py --dry-run    # preview
 - **Report già inviati**: se giornalista ha già ricevuto report su stesso topic → referenziarlo nell'email
 - **Precisione > recall**: 20 buoni contatti > 100 mediocri
 
-## Dashboard
+## Dipendenze Python
 
-`dashboard/index.html` — single-page app vanilla JS, no backend. Carica 3 file JS (data, planner_results, history). Aprire direttamente nel browser.
+```bash
+pip3 install requests beautifulsoup4 lxml networkx pyvis
+# recordlinkage → per dedup fuzzy (installato, non ancora usato nel workflow)
+```
 
 ## Skill scaffoldate (non ancora implementate)
 

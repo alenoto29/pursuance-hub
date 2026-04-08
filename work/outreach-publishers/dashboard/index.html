@@ -7,6 +7,8 @@
     <script src="data.js"></script>
     <script src="planner_results.js" onerror="window.PLANNER_RESULTS=null"></script>
     <script src="outreach_history.js" onerror="window.OUTREACH_HISTORY=[]"></script>
+    <script src="graph.js" onerror="window.GRAPH_DATA=null"></script>
+    <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
     <style>
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -90,6 +92,7 @@
         .container{max-width:1280px;margin:0 auto;padding:0 32px}
         .page{display:none}
         .page.active{display:block}
+        #page-graph.active{display:block;height:calc(100vh - 56px);overflow:hidden}
         .section-label{
             display:inline-block;font-size:11px;font-weight:700;
             font-family:'Inter',system-ui,sans-serif;text-transform:uppercase;
@@ -127,7 +130,7 @@
         /* ═══ KPI STRIP ═══ */
         .kpi-strip{
             max-width:1280px;margin:-36px auto 0;padding:0 32px;
-            display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+            display:grid;grid-template-columns:repeat(5,1fr);gap:16px;
             position:relative;z-index:2;
         }
         .kpi{
@@ -361,6 +364,7 @@
         .detail-topics{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
         .detail-reports{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
         .badge-report{background:rgba(2,197,174,0.1);color:var(--teal-dark)}
+        .badge-campaign{background:rgba(253,154,0,0.1);color:#b36b00}
 
         /* Market flag in table */
         .market-pill{
@@ -676,6 +680,107 @@
         .kpi:nth-child(4){animation-delay:0.15s}
         .market-card:nth-child(2){animation-delay:0.05s}
         .market-card:nth-child(3){animation-delay:0.1s}
+
+        /* ═══ KNOWLEDGE GRAPH ═══ */
+        .kg-toolbar{
+            position:absolute;top:0;left:0;right:0;z-index:50;
+            display:flex;align-items:center;gap:12px;
+            padding:12px 16px;
+            background:linear-gradient(180deg,rgba(15,15,26,0.95) 60%,transparent);
+        }
+        .kg-search-wrap{position:relative;flex:1;max-width:380px}
+        .kg-search-input{
+            width:100%;padding:9px 14px 9px 36px;
+            background:#1a1a2e;border:1px solid #2d2d4a;border-radius:99px;
+            color:#e0e0f0;font-size:13px;font-family:inherit;outline:none;
+            transition:border-color 0.2s,box-shadow 0.2s;
+        }
+        .kg-search-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(90,82,255,0.2)}
+        .kg-search-input::placeholder{color:#6666888}
+        .kg-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#666;pointer-events:none}
+        .kg-search-results{
+            position:absolute;top:calc(100% + 4px);left:0;right:0;
+            background:#1a1a2e;border:1px solid #2d2d4a;border-radius:12px;
+            max-height:280px;overflow-y:auto;display:none;
+            box-shadow:0 8px 32px rgba(0,0,0,0.5);
+        }
+        .kg-search-results.visible{display:block}
+        .kg-sr-item{
+            padding:9px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;
+            border-bottom:1px solid #2d2d4a;transition:background 0.12s;color:#e0e0f0;
+        }
+        .kg-sr-item:last-child{border-bottom:none}
+        .kg-sr-item:hover{background:#252540}
+        .kg-sr-item .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+        .kg-sr-item .name{font-size:12px;font-weight:600}
+        .kg-sr-item .meta{font-size:10px;color:#8888aa}
+        .kg-stats{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+        .kg-stat{
+            padding:3px 10px;border-radius:99px;font-size:10px;font-weight:700;
+            background:#1a1a2e;border:1px solid #2d2d4a;color:#ccc;white-space:nowrap;
+        }
+        .kg-legend{
+            position:absolute;bottom:16px;left:16px;z-index:50;
+            background:#1a1a2e;border:1px solid #2d2d4a;border-radius:12px;
+            padding:12px 16px;display:flex;flex-direction:column;gap:5px;
+        }
+        .kg-legend-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#8888aa;margin-bottom:2px}
+        .kg-legend-item{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;cursor:pointer;color:#ccc;transition:opacity 0.2s}
+        .kg-legend-item.dimmed{opacity:0.25}
+        .kg-dot{width:9px;height:9px;border-radius:50%}
+        .kg-highlight-pill{
+            position:absolute;bottom:16px;right:16px;z-index:50;
+            background:var(--primary);color:white;padding:8px 18px;border-radius:99px;
+            font-size:12px;font-weight:600;display:none;cursor:pointer;
+            box-shadow:0 4px 16px rgba(90,82,255,0.4);
+        }
+        .kg-highlight-pill.visible{display:block}
+        .kg-sidebar{
+            width:340px;min-width:340px;background:#1a1a2e;border-left:1px solid #2d2d4a;
+            display:flex;flex-direction:column;overflow:hidden;color:#e0e0f0;
+        }
+        .kg-sidebar-header{
+            padding:14px 18px;border-bottom:1px solid #2d2d4a;
+            display:flex;align-items:center;justify-content:space-between;
+        }
+        .kg-sidebar-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#8888aa}
+        .kg-sidebar-title{font-size:15px;font-weight:700;margin-top:2px}
+        .kg-sidebar-close{
+            width:28px;height:28px;border-radius:6px;border:1px solid #2d2d4a;
+            background:transparent;color:#888;cursor:pointer;font-size:16px;
+            display:flex;align-items:center;justify-content:center;
+        }
+        .kg-sidebar-close:hover{background:#252540;color:#e0e0f0}
+        .kg-sidebar-body{flex:1;overflow-y:auto;padding:0}
+        .kg-sidebar-empty{padding:40px 20px;text-align:center}
+        .kg-section{padding:14px 18px;border-bottom:1px solid #2d2d4a}
+        .kg-section:last-child{border-bottom:none}
+        .kg-section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#8888aa;margin-bottom:6px}
+        .kg-field{display:flex;justify-content:space-between;padding:3px 0;font-size:12px}
+        .kg-field .lbl{color:#8888aa}
+        .kg-field .val{font-weight:600;text-align:right;max-width:55%}
+        .kg-field .val a{color:var(--primary);text-decoration:none}
+        .kg-field .val a:hover{text-decoration:underline}
+        .kg-badge{
+            display:inline-block;padding:2px 7px;border-radius:99px;font-size:10px;font-weight:700;
+            margin:2px 2px 2px 0;
+        }
+        .kg-badge-topic{background:rgba(253,154,0,0.15);color:#fd9a00}
+        .kg-badge-campaign{background:rgba(255,32,86,0.15);color:#ff2056}
+        .kg-conn{
+            padding:7px 10px;border-radius:8px;margin-bottom:3px;
+            background:#252540;cursor:pointer;transition:background 0.12s;
+            display:flex;align-items:center;gap:8px;
+        }
+        .kg-conn:hover{background:#2d2d4a}
+        .kg-conn-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+        .kg-conn-name{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .kg-conn-why{font-size:10px;color:#8888aa}
+        .kg-article{padding:6px 0;border-bottom:1px solid #2d2d4a}
+        .kg-article:last-child{border-bottom:none}
+        .kg-article a{color:#02c5ae;text-decoration:none;font-size:12px;font-weight:500;line-height:1.4}
+        .kg-article a:hover{text-decoration:underline}
+        .kg-article .date{font-size:10px;color:#666;margin-top:1px}
     </style>
 </head>
 <body>
@@ -692,6 +797,7 @@
             <button data-page="database">Database</button>
             <button data-page="publishers">Publishers</button>
             <button data-page="entities">Entità</button>
+            <button data-page="graph">Knowledge Graph</button>
             <button data-page="history">Storico</button>
         </nav>
     </div>
@@ -787,6 +893,12 @@
                 </select>
             </div>
             <div class="filter-group">
+                <label>Campagna</label>
+                <select id="filter-campaign">
+                    <option value="">Tutte</option>
+                </select>
+            </div>
+            <div class="filter-group">
                 <label>Cerca</label>
                 <input type="text" id="filter-search" placeholder="Publisher, giornalista, email...">
             </div>
@@ -860,6 +972,61 @@
 
         <div class="results-count" id="pub-results-count" style="margin-bottom:12px"></div>
         <div class="pub-grid" id="pub-grid"></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: KNOWLEDGE GRAPH
+     ═══════════════════════════════════════════ -->
+<div class="page" id="page-graph">
+    <div style="display:flex;height:calc(100vh - 56px);overflow:hidden">
+        <!-- Graph area -->
+        <div style="flex:1;position:relative;background:#0f0f1a">
+            <!-- Search + stats -->
+            <div class="kg-toolbar">
+                <div class="kg-search-wrap">
+                    <svg class="kg-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input type="text" class="kg-search-input" id="kg-search" placeholder="Cerca giornalista, publisher, topic...">
+                    <div class="kg-search-results" id="kg-search-results"></div>
+                </div>
+                <div class="kg-stats" id="kg-stats"></div>
+            </div>
+
+            <!-- Canvas -->
+            <div id="kg-canvas" style="width:100%;height:calc(100vh - 56px)"></div>
+
+            <!-- Legend -->
+            <div class="kg-legend">
+                <div class="kg-legend-title">Filtra — clicca per isolare, clicca ancora per resettare</div>
+                <div class="kg-legend-item" data-type="journalist"><div class="kg-dot" style="background:#5a52ff"></div>Giornalista <span style="color:#555;font-size:10px" id="kg-lc-journalist"></span></div>
+                <div class="kg-legend-item" data-type="publisher"><div class="kg-dot" style="background:#02c5ae"></div>Publisher <span style="color:#555;font-size:10px" id="kg-lc-publisher"></span></div>
+                <div class="kg-legend-item" data-type="topic"><div class="kg-dot" style="background:#fd9a00"></div>Topic <span style="color:#555;font-size:10px" id="kg-lc-topic"></span></div>
+                <div class="kg-legend-item" data-type="campaign"><div class="kg-dot" style="background:#ff2056"></div>Campagna <span style="color:#555;font-size:10px" id="kg-lc-campaign"></span></div>
+                <div class="kg-legend-item" data-type="region"><div class="kg-dot" style="background:#00bc7d"></div>Regione <span style="color:#555;font-size:10px" id="kg-lc-region"></span></div>
+            </div>
+
+            <!-- Reset highlight -->
+            <div class="kg-highlight-pill" id="kg-highlight-pill">Clicca per resettare la vista</div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="kg-sidebar" id="kg-sidebar">
+            <div class="kg-sidebar-header">
+                <div>
+                    <div class="kg-sidebar-type" id="kg-sidebar-type">—</div>
+                    <div class="kg-sidebar-title" id="kg-sidebar-title">Seleziona un nodo</div>
+                </div>
+                <button class="kg-sidebar-close" id="kg-sidebar-close">&times;</button>
+            </div>
+            <div class="kg-sidebar-body" id="kg-sidebar-body">
+                <div class="kg-sidebar-empty">
+                    <div style="font-size:28px;margin-bottom:12px">🔍</div>
+                    <div style="font-size:13px;color:#8888aa;line-height:1.6">
+                        Clicca su un nodo nel grafo<br>oppure usa la barra di ricerca<br>per esplorare le connessioni.
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -1022,6 +1189,16 @@
         });
         if (page === "database") renderTable();
         if (page === "publishers") renderPublishers();
+        if (page === "graph") {
+            requestAnimationFrame(() => {
+                initKnowledgeGraph();
+                if (kgNetwork) {
+                    kgNetwork.setSize($("#kg-canvas").offsetWidth + "px", $("#kg-canvas").offsetHeight + "px");
+                    kgNetwork.redraw();
+                    kgNetwork.fit();
+                }
+            });
+        }
         if (page === "history") renderHistory();
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1068,6 +1245,11 @@
                 <div class="kpi-icon accent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
                 <div class="kpi-value accent">${meta.total_with_reports}</div>
                 <div class="kpi-label">Con Report Inviati</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-icon" style="background:rgba(253,154,0,0.1);color:var(--warning)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                <div class="kpi-value" style="color:var(--warning)">${(meta.all_campaigns || []).length}</div>
+                <div class="kpi-label">Campagne</div>
             </div>
         `;
 
@@ -1175,6 +1357,7 @@
         const topicFilter = $("#filter-topic").value;
         const emailFilter = $("#filter-email-status").value;
         const reportsFilter = $("#filter-reports").value;
+        const campaignFilter = $("#filter-campaign").value;
         const search = ($("#filter-search").value || "").toLowerCase().trim();
 
         return journalists.filter(j => {
@@ -1199,11 +1382,16 @@
             if (reportsFilter === "yes" && j.reports_count === 0) return false;
             if (reportsFilter === "no" && j.reports_count > 0) return false;
 
+            if (campaignFilter) {
+                const camps = j.campaigns || [];
+                if (!camps.includes(campaignFilter)) return false;
+            }
+
             if (search) {
                 const haystack = [
                     j.publisher, j.domain, j.first_name, j.last_name,
                     j.email, j.topics.join(" "), j.reports_sent.join(" "),
-                    j.notes, j.job_title
+                    j.notes, j.job_title, (j.campaigns || []).join(" ")
                 ].join(" ").toLowerCase();
                 if (!haystack.includes(search)) return false;
             }
@@ -1314,6 +1502,7 @@
                             ${j.response_status ? `<div class="detail-field"><strong>Risposta:</strong> ${esc(j.response_status)}</div>` : ""}
                             ${j.contacted_by ? `<div class="detail-field"><strong>Contattato da:</strong> ${esc(j.contacted_by)}</div>` : ""}
                             ${j.notes ? `<div class="detail-field" style="margin-top:8px"><strong>Note:</strong> <em>${esc(j.notes)}</em></div>` : ""}
+                            ${(j.campaigns || []).length ? `<div style="margin-top:8px"><strong style="font-size:11px;color:var(--text-muted)">CAMPAGNE</strong><div class="detail-topics">${j.campaigns.map(c => `<span class="badge badge-campaign">${esc(c)}</span>`).join("")}</div></div>` : ""}
                             ${j.topics.length ? `<div style="margin-top:8px"><strong style="font-size:11px;color:var(--text-muted)">TOPICS</strong><div class="detail-topics">${j.topics.map(t => `<span class="badge badge-topic">${esc(t)}</span>`).join("")}</div></div>` : ""}
                         </div>
                     </div>
@@ -1385,6 +1574,8 @@
             pubMap[key].journalists.push(j);
             pubMap[key].totalReports += j.reports_count;
             j.topics.forEach(t => pubMap[key].topics.add(t));
+            if (!pubMap[key].campaigns) pubMap[key].campaigns = new Set();
+            (j.campaigns || []).forEach(c => pubMap[key].campaigns.add(c));
         });
 
         let pubs = Object.values(pubMap);
@@ -1458,6 +1649,10 @@
                         <div class="pub-card-stat-val">${p.topics.size}</div>
                         <div class="pub-card-stat-label">Topics</div>
                     </div>
+                    <div class="pub-card-stat">
+                        <div class="pub-card-stat-val">${p.campaigns.size}</div>
+                        <div class="pub-card-stat-label">Campagne</div>
+                    </div>
                 </div>
                 <div class="pub-card-journalists">
                     ${journalistsList}
@@ -1489,10 +1684,21 @@
         });
     }
 
+    function initCampaignFilter() {
+        const camps = meta.all_campaigns || [];
+        const sel = $("#filter-campaign");
+        camps.forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            sel.appendChild(opt);
+        });
+    }
+
     // ── Bind filter events ────────────────────────────────────────
     function bindFilters() {
         // Database filters
-        ["#filter-dr", "#filter-topic", "#filter-email-status", "#filter-reports"].forEach(sel => {
+        ["#filter-dr", "#filter-topic", "#filter-email-status", "#filter-reports", "#filter-campaign"].forEach(sel => {
             $(sel).addEventListener("change", renderTable);
         });
         $("#filter-search").addEventListener("input", renderTable);
@@ -1501,6 +1707,7 @@
             $("#filter-topic").value = "";
             $("#filter-email-status").value = "";
             $("#filter-reports").value = "";
+            $("#filter-campaign").value = "";
             $("#filter-search").value = "";
             dbMarketFilter = "";
             renderMarketTabs();
@@ -1905,9 +2112,394 @@
         );
     }
 
+    // ── KNOWLEDGE GRAPH ────────────────────────────────────────────
+    let kgInitialized = false;
+    let kgNetwork = null;
+    let kgNodes = null;
+    let kgEdges = null;
+    let kgAllNodes = [];
+    let kgAllEdges = [];
+    let kgNodeMap = {};
+    let kgHighlightActive = false;
+    const kgHiddenTypes = new Set();
+
+    const KG_COLORS = {
+        journalist: "#5a52ff", publisher: "#02c5ae",
+        topic: "#fd9a00", campaign: "#ff2056", region: "#00bc7d",
+    };
+    const KG_TYPE_LABELS = {
+        journalist: "Giornalista", publisher: "Publisher",
+        topic: "Topic", campaign: "Campagna", region: "Regione",
+    };
+
+    function initKnowledgeGraph() {
+        if (!window.GRAPH_DATA) return;
+        // If already built nodes array but network failed to render, just redraw
+        if (kgInitialized && kgNetwork) return;
+        kgInitialized = true;
+
+        const gd = window.GRAPH_DATA;
+
+        // Build nodes
+        gd.nodes.forEach(n => {
+            const color = KG_COLORS[n.type] || "#888";
+            let size = 6;
+            if (n.type === "publisher") size = Math.max(8, Math.min((n.dr || 0) / 4, 22));
+            else if (n.type === "journalist") size = n.article_count > 0 ? Math.min(6 + n.article_count, 16) : 6;
+            else if (n.type === "topic") size = 10;
+            else if (n.type === "campaign") size = 12;
+            else if (n.type === "region") size = 8;
+
+            const node = {
+                id: n.id,
+                label: (n.label || "").substring(0, 24),
+                color: { background: color, border: color, highlight: { background: "#fff", border: color },
+                         hover: { background: "#fff", border: color } },
+                size: size,
+                font: { size: n.type === "publisher" ? 11 : n.type === "topic" ? 10 : 9,
+                        color: n.type === "publisher" ? "#e0e0f0" : n.type === "topic" ? "#ccc" : "#999",
+                        face: "Inter,system-ui,sans-serif",
+                        strokeWidth: 3, strokeColor: "#0f0f1a" },
+                shape: n.type === "publisher" ? "diamond" : n.type === "topic" ? "triangle" : "dot",
+                _data: n, _origColor: color, _origSize: size,
+            };
+            kgAllNodes.push(node);
+            kgNodeMap[n.id] = node;
+        });
+
+        (gd.links || gd.edges || []).forEach((e, i) => {
+            let color = "#ffffff0a";
+            const rel = e.relation || "";
+            if (rel === "WRITES_FOR") color = "#02c5ae33";
+            else if (rel.startsWith("COVERS")) color = "#fd9a0020";
+            else if (rel === "COLLEAGUE") color = "#5a52ff28";
+            else if (rel === "CO_CAMPAIGN") color = "#ff205620";
+            else if (rel === "SHARED_TOPICS") color = "#fd9a0040";
+            else if (rel === "SHARED_CAMPAIGN") color = "#ff205640";
+            else if (rel === "IN_CAMPAIGN") color = "#ff205618";
+            else if (rel === "BASED_IN") color = "#00bc7d18";
+            kgAllEdges.push({
+                id: "e" + i, from: e.source, to: e.target,
+                color: { color }, width: (e.weight || 1) * 0.5,
+                _relation: rel, _origColor: color,
+                _extra: e.shared_topics || e.shared_campaigns || null,
+            });
+        });
+
+        kgNodes = new vis.DataSet(kgAllNodes);
+        kgEdges = new vis.DataSet(kgAllEdges);
+
+        // Stats
+        const tc = {};
+        kgAllNodes.forEach(n => { const t = n._data.type; tc[t] = (tc[t] || 0) + 1; });
+        $("#kg-stats").innerHTML = Object.entries(tc)
+            .map(([t, c]) => `<div class="kg-stat"><span style="color:${KG_COLORS[t]}">●</span> ${c} ${KG_TYPE_LABELS[t] || t}</div>`)
+            .join("");
+        // Legend counts
+        Object.entries(tc).forEach(([t, c]) => {
+            const el = $(`#kg-lc-${t}`);
+            if (el) el.textContent = `(${c})`;
+        });
+
+        // Network
+        const canvasEl = $("#kg-canvas");
+        kgNetwork = new vis.Network(canvasEl, { nodes: kgNodes, edges: kgEdges }, {
+            physics: {
+                barnesHut: { gravitationalConstant: -5000, centralGravity: 0.3, springLength: 160, springConstant: 0.018, damping: 0.45, avoidOverlap: 0.15 },
+                stabilization: { iterations: 250, updateInterval: 20 },
+                maxVelocity: 30,
+                minVelocity: 0.5,
+            },
+            interaction: { hover: true, tooltipDelay: 50, hideEdgesOnDrag: true, hideEdgesOnZoom: true, zoomSpeed: 0.3, navigationButtons: false, keyboard: false },
+            nodes: { borderWidth: 2, borderWidthSelected: 3, shadow: { enabled: true, color: "rgba(0,0,0,0.3)", size: 8, x: 0, y: 2 } },
+            edges: { smooth: { type: "continuous", roundness: 0.2 }, selectionWidth: 2.5 },
+        });
+
+        kgNetwork.on("click", function(p) {
+            if (p.nodes.length > 0) { kgHighlight(p.nodes[0]); kgShowSidebar(p.nodes[0]); }
+        });
+        kgNetwork.on("doubleClick", function(p) {
+            if (p.nodes.length > 0) kgNetwork.focus(p.nodes[0], { scale: 1.5, animation: { duration: 400 }});
+        });
+
+        // Search
+        const si = $("#kg-search");
+        const sr = $("#kg-search-results");
+        si.addEventListener("input", function() {
+            const q = this.value.toLowerCase().trim();
+            if (q.length < 2) { sr.classList.remove("visible"); return; }
+            const matches = kgAllNodes.filter(n => {
+                const d = n._data;
+                return (d.label||"").toLowerCase().includes(q) || (d.email||"").toLowerCase().includes(q) ||
+                       (d.publisher||"").toLowerCase().includes(q) || (d.domain||"").toLowerCase().includes(q);
+            }).slice(0, 10);
+            if (!matches.length) {
+                sr.innerHTML = '<div class="kg-sr-item"><span class="meta">Nessun risultato</span></div>';
+            } else {
+                sr.innerHTML = matches.map(n => {
+                    const d = n._data;
+                    let meta = KG_TYPE_LABELS[d.type] || d.type;
+                    if (d.type === "journalist" && d.publisher) meta += " — " + d.publisher;
+                    if (d.type === "publisher" && d.dr) meta += " — DR " + d.dr;
+                    return `<div class="kg-sr-item" data-nid="${d.id}">
+                        <div class="dot" style="background:${KG_COLORS[d.type]||'#888'}"></div>
+                        <div><div class="name">${esc(d.label)}</div><div class="meta">${esc(meta)}</div></div>
+                    </div>`;
+                }).join("");
+            }
+            sr.classList.add("visible");
+        });
+        sr.addEventListener("click", function(e) {
+            const item = e.target.closest(".kg-sr-item");
+            if (!item) return;
+            const nid = item.dataset.nid;
+            if (!nid) return;
+            si.value = ""; sr.classList.remove("visible");
+            kgHighlight(nid); kgShowSidebar(nid);
+            kgNetwork.focus(nid, { scale: 1.5, animation: { duration: 500 }});
+        });
+        document.addEventListener("click", function(e) {
+            if (!e.target.closest(".kg-search-wrap")) sr.classList.remove("visible");
+        });
+
+        // Legend filter — click = show ONLY this type + connections, click again = reset
+        let kgSoloType = null;
+        $$(".kg-legend-item").forEach(item => {
+            item.addEventListener("click", () => {
+                const type = item.dataset.type;
+                if (kgSoloType === type) {
+                    // Reset: show all
+                    kgSoloType = null;
+                    $$(".kg-legend-item").forEach(i => i.classList.remove("dimmed"));
+                    kgNodes.update(kgAllNodes.map(n => ({ id: n.id, hidden: false })));
+                    kgEdges.update(kgAllEdges.map(e => ({ id: e.id, hidden: false })));
+                } else {
+                    // Solo mode: show only this type + its direct connections
+                    kgSoloType = type;
+                    $$(".kg-legend-item").forEach(i => i.classList.toggle("dimmed", i.dataset.type !== type));
+
+                    // Find all nodes of this type and their direct neighbors
+                    const visibleNodes = new Set();
+                    kgAllNodes.forEach(n => {
+                        if (n._data.type === type) {
+                            visibleNodes.add(n.id);
+                            kgNetwork.getConnectedNodes(n.id).forEach(cn => visibleNodes.add(cn));
+                        }
+                    });
+                    kgNodes.update(kgAllNodes.map(n => ({ id: n.id, hidden: !visibleNodes.has(n.id) })));
+                    // Show edges only between visible nodes
+                    kgEdges.update(kgAllEdges.map(e => ({
+                        id: e.id, hidden: !(visibleNodes.has(e.from) && visibleNodes.has(e.to))
+                    })));
+                }
+            });
+        });
+
+        // Sidebar close
+        $("#kg-sidebar-close").addEventListener("click", () => {
+            kgResetHighlight();
+            $("#kg-sidebar-type").textContent = "—";
+            $("#kg-sidebar-title").textContent = "Seleziona un nodo";
+            $("#kg-sidebar-body").innerHTML = '<div class="kg-sidebar-empty"><div style="font-size:28px;margin-bottom:12px">🔍</div><div style="font-size:13px;color:#8888aa;line-height:1.6">Clicca su un nodo nel grafo<br>oppure usa la barra di ricerca<br>per esplorare le connessioni.</div></div>';
+        });
+
+        // Highlight pill
+        $("#kg-highlight-pill").addEventListener("click", kgResetHighlight);
+    }
+
+    function kgHighlight(nodeId) {
+        kgHighlightActive = true;
+        const connNodes = new Set(kgNetwork.getConnectedNodes(nodeId));
+        connNodes.add(nodeId);
+        const connEdges = new Set(kgNetwork.getConnectedEdges(nodeId));
+
+        kgNodes.update(kgAllNodes.map(n => {
+            if (connNodes.has(n.id)) {
+                return { id: n.id, color: { background: n._origColor, border: n._origColor },
+                    font: { size: n.id === nodeId ? 12 : 9, color: n.id === nodeId ? "#fff" : "#ccc" },
+                    opacity: 1, size: n.id === nodeId ? n._origSize * 1.5 : n._origSize };
+            }
+            return { id: n.id, color: { background: "#2a2a2a", border: "#2a2a2a" },
+                font: { size: 0, color: "transparent" }, opacity: 0.06, size: n._origSize * 0.4 };
+        }));
+
+        kgEdges.update(kgAllEdges.map(e => {
+            if (connEdges.has(e.id)) {
+                let c = "#ffffff55";
+                if (e._relation === "WRITES_FOR") c = "#02c5aeaa";
+                else if (e._relation.startsWith("COVERS")) c = "#fd9a0088";
+                else if (e._relation === "COLLEAGUE") c = "#5a52ff88";
+                else if (e._relation === "CO_CAMPAIGN" || e._relation === "IN_CAMPAIGN") c = "#ff205688";
+                else if (e._relation === "SHARED_TOPICS") c = "#fd9a00bb";
+                else if (e._relation === "SHARED_CAMPAIGN") c = "#ff2056bb";
+                else if (e._relation === "BASED_IN") c = "#00bc7d88";
+                return { id: e.id, color: { color: c }, width: 2.5 };
+            }
+            return { id: e.id, color: { color: "#ffffff03" }, width: 0.1 };
+        }));
+
+        const d = kgNodeMap[nodeId]._data;
+        const pill = $("#kg-highlight-pill");
+        pill.textContent = `${d.label} — ${connNodes.size - 1} connessioni · Clicca per resettare`;
+        pill.classList.add("visible");
+    }
+
+    function kgResetHighlight() {
+        if (!kgHighlightActive) return;
+        kgHighlightActive = false;
+        kgNodes.update(kgAllNodes.map(n => ({
+            id: n.id, color: { background: n._origColor, border: n._origColor },
+            font: { size: 9, color: "#999" }, opacity: 1, size: n._origSize,
+        })));
+        kgEdges.update(kgAllEdges.map(e => ({
+            id: e.id, color: { color: e._origColor }, width: (e._relation === "WRITES_FOR" ? 1.2 : 0.4),
+        })));
+        $("#kg-highlight-pill").classList.remove("visible");
+    }
+
+    function kgShowSidebar(nodeId) {
+        const n = kgNodeMap[nodeId]._data;
+        $("#kg-sidebar-type").textContent = KG_TYPE_LABELS[n.type] || n.type;
+        $("#kg-sidebar-title").textContent = n.label;
+
+        const body = $("#kg-sidebar-body");
+        let html = "";
+
+        // Main info
+        html += '<div class="kg-section">';
+        if (n.type === "journalist") {
+            if (n.publisher) html += kgField("Publisher", n.publisher);
+            if (n.domain) html += kgField("Dominio", `<a href="https://${esc(n.domain)}" target="_blank">${esc(n.domain)}</a>`);
+            if (n.dr) html += kgField("DR", n.dr);
+            if (n.market) html += kgField("Mercato", n.market);
+            if (n.email) html += kgField("Email", `<a href="mailto:${esc(n.email)}">${esc(n.email)}</a>`);
+            if (n.author_page) html += kgField("Author Page", `<a href="${esc(n.author_page)}" target="_blank">Apri ↗</a>`);
+        } else if (n.type === "publisher") {
+            if (n.domain) html += kgField("Dominio", `<a href="https://${esc(n.domain)}" target="_blank">${esc(n.domain)}</a>`);
+            if (n.dr) html += kgField("DR", n.dr);
+            if (n.market) html += kgField("Mercato", n.market);
+            const jCount = kgNetwork.getConnectedNodes(nodeId).filter(id => kgNodeMap[id] && kgNodeMap[id]._data.type === "journalist").length;
+            html += kgField("Giornalisti", jCount);
+        } else if (n.type === "topic") {
+            const jCount = kgNetwork.getConnectedNodes(nodeId).filter(id => kgNodeMap[id] && kgNodeMap[id]._data.type === "journalist").length;
+            html += kgField("Giornalisti che lo coprono", jCount);
+        } else if (n.type === "campaign") {
+            const jCount = kgNetwork.getConnectedNodes(nodeId).filter(id => kgNodeMap[id] && kgNodeMap[id]._data.type === "journalist").length;
+            html += kgField("Giornalisti coinvolti", jCount);
+            const pubs = new Set();
+            kgNetwork.getConnectedNodes(nodeId).forEach(id => { const nd = kgNodeMap[id]; if (nd && nd._data.publisher) pubs.add(nd._data.publisher); });
+            html += kgField("Publisher raggiunti", pubs.size);
+        } else if (n.type === "region") {
+            const jCount = kgNetwork.getConnectedNodes(nodeId).filter(id => kgNodeMap[id] && kgNodeMap[id]._data.type === "journalist").length;
+            html += kgField("Giornalisti nella zona", jCount);
+        }
+        html += '</div>';
+
+        // Bio
+        if (n.bio) {
+            html += '<div class="kg-section"><div class="kg-section-label">Bio</div>';
+            html += `<div style="font-size:12px;color:#aaa;line-height:1.5">${esc(n.bio)}</div></div>`;
+        }
+
+        // Topics
+        if (n.topics && n.topics.length) {
+            html += '<div class="kg-section"><div class="kg-section-label">Topics</div>';
+            html += n.topics.map(t => `<span class="kg-badge kg-badge-topic">${esc(t)}</span>`).join("");
+            html += '</div>';
+        }
+
+        // Campaigns
+        if (n.campaigns && n.campaigns.length) {
+            html += '<div class="kg-section"><div class="kg-section-label">Campagne</div>';
+            html += n.campaigns.map(c => `<span class="kg-badge kg-badge-campaign">${esc(c)}</span>`).join("");
+            html += '</div>';
+        }
+
+        // Articles
+        const artLines = n.articles_preview ? n.articles_preview.split("\n").filter(a => a.trim()) : [];
+        if (artLines.length) {
+            html += `<div class="kg-section"><div class="kg-section-label">Articoli Recenti (${n.article_count})</div>`;
+            artLines.forEach(a => {
+                const clean = a.replace(/^[•·]\s*/, "");
+                html += `<div class="kg-article"><div>${esc(clean)}</div></div>`;
+            });
+            html += '</div>';
+        }
+
+        // Connections
+        const connIds = kgNetwork.getConnectedNodes(nodeId);
+        const connEdgeIds = kgNetwork.getConnectedEdges(nodeId);
+        const byType = {};
+        connIds.forEach(cid => {
+            const cn = kgNodeMap[cid];
+            if (!cn) return;
+            const t = cn._data.type;
+            if (!byType[t]) byType[t] = [];
+            let rel = "";
+            let extra = null;
+            connEdgeIds.forEach(eid => {
+                const e = kgEdges.get(eid);
+                if (e && ((e.from === nodeId && e.to === cid) || (e.to === nodeId && e.from === cid))) {
+                    rel = e._relation || "";
+                    extra = e._extra || null;
+                }
+            });
+            byType[t].push({ id: cid, label: cn._data.label, rel, why: kgRelText(rel, cn._data, n, extra) });
+        });
+
+        html += `<div class="kg-section"><div class="kg-section-label">Connessioni (${connIds.length})</div>`;
+        ["journalist","publisher","topic","campaign","region"].forEach(type => {
+            const items = byType[type];
+            if (!items || !items.length) return;
+            html += `<div style="margin-top:6px;margin-bottom:3px;font-size:10px;font-weight:700;color:${KG_COLORS[type]}">${(KG_TYPE_LABELS[type]||type).toUpperCase()} (${items.length})</div>`;
+            items.slice(0, 12).forEach(item => {
+                html += `<div class="kg-conn" data-nid="${item.id}">
+                    <div class="kg-conn-dot" style="background:${KG_COLORS[type]}"></div>
+                    <div style="flex:1;min-width:0">
+                        <div class="kg-conn-name">${esc(item.label)}</div>
+                        <div class="kg-conn-why">${esc(item.why)}</div>
+                    </div>
+                </div>`;
+            });
+            if (items.length > 12) html += `<div style="font-size:10px;color:#666;padding:4px 10px">+ ${items.length - 12} altri</div>`;
+        });
+        html += '</div>';
+
+        body.innerHTML = html;
+
+        // Bind connection clicks
+        body.querySelectorAll(".kg-conn").forEach(el => {
+            el.addEventListener("click", () => {
+                const nid = el.dataset.nid;
+                kgHighlight(nid); kgShowSidebar(nid);
+                kgNetwork.focus(nid, { scale: 1.2, animation: { duration: 300 }});
+            });
+        });
+    }
+
+    function kgField(label, value) {
+        return `<div class="kg-field"><span class="lbl">${esc(label)}</span><span class="val">${value}</span></div>`;
+    }
+
+    function kgRelText(rel, target, source, extra) {
+        switch (rel) {
+            case "WRITES_FOR": return "Scrive per questa testata";
+            case "COVERS": return "Copre questo topic";
+            case "COVERS_INFERRED": return "Topic inferito dagli articoli";
+            case "COLLEAGUE": return "Colleghi — stessa testata";
+            case "CO_CAMPAIGN": return "Stessa campagna";
+            case "IN_CAMPAIGN": return "Partecipa a questa campagna";
+            case "BASED_IN": return "Basato in questa zona";
+            case "SHARED_TOPICS": return extra ? "Topic in comune: " + extra.join(", ") : "Topic in comune";
+            case "SHARED_CAMPAIGN": return extra ? "Campagna in comune: " + extra.join(", ") : "Campagna in comune";
+            default: return rel || "Connesso";
+        }
+    }
+
     // ── Boot ──────────────────────────────────────────────────────
     renderHome();
     initTopicFilter();
+    initCampaignFilter();
     renderMarketTabs();
     renderPubMarketTabs();
     bindFilters();
