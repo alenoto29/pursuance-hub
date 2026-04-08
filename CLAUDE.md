@@ -48,7 +48,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 6. "Stato progetti" / "log" / "segretario" → **secretary** (`personal/skills/secretary/SKILL.md`)
 7. "whale" / "offpage" / "articolo papernest" → **whale-offpage-seo** (`work/off-page/skills/off-page-skill/SKILL.md`)
 8. Task in `study/python/` → **exercise-reviewer** (`study/python/skills/exercise-reviewer/SKILL.md`) — MAI scrivere codice per Alessandro
-9. "costanti" / "analisi prezzi offerte" → **costanti-price-analyzer** — skill non ancora nel repo, da creare
+9. "costanti" / "analisi prezzi offerte" → **costanti-price-analyzer** — ⚠️ skill non ancora nel repo, da creare (non cercarla)
 10. "genera scheda offerta" / "pagina offerta" → **offer-page-generator** (`work/spec_offerte_ready/skill_offerta.md`) — pipeline obbligatoria: pre-analisi → approvazione → generazione (vedi `work/spec_offerte_ready/CLAUDE.md`)
 11. "arera" / "confronta snapshot" → **arera-comparator** (`work/skills/arera-comparator/SKILL.md`)
 12. "x or y" / "confronto fornitori" → **xy-review-carousel** (`work/x or Y/skills/xy-review-carousel/SKILL.md`)
@@ -80,6 +80,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 | Sanfilippo | `personal/Sanfilippo/` | No (analisi YouTube antirez, transcript + report) |
 | tools-brainstorming | `work/tools-brainstorming/` | No (vedi README) |
 | high-energy-funnel | `work/high-energy-funnel/` | No (vedi SPEC+README) |
+| cta-analysis | `work/cta-analysis/` | **Sì** |
 | ai-seo-course | `work/ai-seo-course/` | No |
 | study/python | `study/python/` | No (vedi PIANO.md) |
 | study/architettura | `study/architettura/` | No (vedi PIANO.md) |
@@ -153,6 +154,16 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 - `contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team). Versione canonica, nessuna copia altrove.
 - `personal/come-funziona-il-mio-sistema.md` — spiegazione non-tecnica di come funziona il sistema skill-driven (utile per onboarding o condivisione esterna).
+
+## Prima cosa a inizio sessione
+
+```bash
+git pull                                                    # sync da altro laptop
+python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"  # solo se serve Python
+python3 work/skills/contract-checks/run_all.py              # solo se pipeline cross-progetto
+```
+
+Per qualsiasi task su un progetto specifico → leggere il CLAUDE.md locale **prima** di operare.
 
 ## Come lavorare con Alessandro
 
