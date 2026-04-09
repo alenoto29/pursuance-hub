@@ -158,12 +158,22 @@ deduplicate(general: list, campaigns: list) -> list
 
 ### Numeri attuali
 
-| Mercato | Giornalisti | Publisher | Con author page | Enriched | Articoli |
-|---------|-------------|-----------|-----------------|----------|----------|
-| IT      | 301         | 108       | 32              | 28       | 321      |
-| ES      | 1567        | 565       | 154             | 126      | 1237     |
-| FR      | 927         | 647       | 0               | 8        | 52       |
-| **TOT** | **2795**    | **1320**  | **186**         | **162**  | **1610** |
+| Mercato | Giornalisti | Publisher | Enriched | Articoli |
+|---------|-------------|-----------|----------|----------|
+| IT      | 301         | 108       | ~55      | ~450     |
+| ES      | 1567        | 565       | ~140     | ~1400    |
+| FR      | 927         | 647       | ~20      | ~60      |
+| **TOT** | **2795**    | **1320**  | **~200** | **~1845**|
+
+**Profili editoriali testata**: 20 publisher top (6 IT, 8 ES, 6 FR) con: tono_editoriale, topic_focus, apertura_pr, media_type, note.
+
+### Campi extra (aggiunti 2026-04-09)
+
+- `weeks_since_contact` — settimane dall'ultimo contatto (IT col 16, ES col 11, FR col 23)
+- `linkedin_conversation` — storico conversazioni LinkedIn (IT col 23, ES col 17)
+- `contact_count` — volte contattato via email (ES col 13, era erroneamente mappato a reports_count)
+- `authority` — tipo autorità/regione (ES col 2, FR col 3)
+- `merge_enrichment()` — rieseguendo normalize_csv.py, i dati enrichment da entities/ vengono ri-applicati a data.json
 
 ---
 
@@ -329,15 +339,22 @@ Node-link format NetworkX:
 
 **Nota**: NetworkX usa `edges` (non `links`). Il JS nella dashboard gestisce entrambi: `(gd.links || gd.edges || [])`.
 
-### Numeri grafo completo vs demo
+### Numeri grafo (enriched-only, 2026-04-09)
 
-| | Completo | Demo (--enriched-only) |
-|---|---------|----------------------|
-| Nodi | 1742 | 179 |
-| Archi | 11036 | 747 |
-| Giornalisti | 1063 | 75 |
-| Publisher | 436 | 19 |
-| Topic | 190 | 74 |
+| | Nodi | Archi | Giornalisti | Publisher | Topic |
+|---|------|-------|-------------|-----------|-------|
+| Demo | ~400 | ~2400 | ~200 | ~65 | ~115 |
+
+### Visualizzazione dashboard (aggiornata 2026-04-09)
+
+- **3 cluster per mercato**: nodi hub ITALIA/ESPAÑA/FRANCE con x fisso, separazione spaziale
+- **Gerarchia**: Mercato 45px > Topic 18-32px > Publisher 12-22px > Giornalista 6-11px
+- **Edge PUB_COVERS**: publisher → topic aggregati dai giornalisti (tratteggiati gialli)
+- **Campagne/regioni**: nascosti dal grafo, info solo in sidebar
+- **Physics**: barnesHut, gravitationalConstant -18000, springLength 280, 400 iter poi statico
+- **Filtri cumulativi** (sidebar destra): Mercato + Topic + Testata + Tipo — più ne aggiungi più screma
+- **Undo/Reset**: bottoni toolbar, undo stack 20 stati
+- **Palette**: IT=#4E79A7, ES=#E15759, FR=#59A14F, Topic=#EDC948
 
 ---
 
@@ -416,38 +433,39 @@ Canvas ha `height:calc(100vh - 56px)` (56px = topbar). Page-graph ha override CS
 - Detail row: badge arancioni nella sezione "CAMPAGNE"
 - Publisher cards: conteggio campagne per publisher
 
+### KG Layout (aggiornato 2026-04-09)
+
+**3 zone**:
+- Centro: grafo (flex:1)
+- Destra: pannello filtri (260px, `.kg-sidebar`, tutta l'altezza, overflow-y auto)
+- Sinistra basso: dettaglio nodo (`.kg-detail`, floating 300px, max-height 50vh, appare al click)
+
+**Filtri cumulativi** (`applyKgFilters()`):
+- `kgFilters = { markets, topics, publishers, types }` — 4 Set
+- Logica: market filtra per `d.market`, topic filtra per connessione a topic node, publisher filtra giornalisti per connessione a publisher node, type filtra per `d.type`
+- Se nessun topic selezionato, mostra topic connessi ai nodi visibili per contesto
+- Tag attivi con X per rimuovere, contatore nodi
+
+**Undo/Reset**:
+- `kgUndoStack[]` — salva snapshot dei 4 filtri Set prima di ogni `applyKgFilters`
+- Undo: pop stack, ripristina filtri + sync chip UI
+- Reset: clear tutto, resetHighlight, fit animato
+
+**Dettaglio nodo** (`.kg-detail`):
+- Connessioni raggruppate per tipo, prime 8 visibili
+- "▾ Mostra altri N" cliccabile → `.kg-conn-hidden` toggle
+- Ogni connessione cliccabile → `kgHighlight + kgShowSidebar + focus`
+
+**Edge PUB_COVERS**:
+- Calcolati a runtime in JS da WRITES_FOR + COVERS
+- Set `pubTopicPairs` per dedup
+- Stile: tratteggiato giallo `#EDC94830`
+
 ### KG Highlight
 
 ```javascript
-function kgHighlight(nodeId) {
-    // 1. trova nodi connessi
-    const connNodes = new Set(kgNetwork.getConnectedNodes(nodeId));
-    // 2. dimma tutto tranne connessi
-    kgNodes.update(kgAllNodes.map(n => connSet.has(n.id)
-        ? { bright styling }
-        : { dimmed: opacity 0.06, color #2a2a2a, size * 0.4 }
-    ));
-    // 3. edge connessi: colore per tipo di relazione, width 2.5
-    // 4. edge non connessi: quasi invisibili (#ffffff03, width 0.1)
-}
-```
-
-### KG Legend filter (solo-mode)
-
-```javascript
-// Click su tipo nella legenda → mostra SOLO quel tipo + connessioni dirette
-if (kgSoloType === type) {
-    // Reset: mostra tutto
-} else {
-    // Solo mode: trova nodi del tipo + loro vicini diretti
-    kgAllNodes.forEach(n => {
-        if (n._data.type === type) {
-            visibleNodes.add(n.id);
-            kgNetwork.getConnectedNodes(n.id).forEach(cn => visibleNodes.add(cn));
-        }
-    });
-    // nascondi tutto il resto
-}
+// kgHighlight(nodeId): nodo selezionato bianco, connessi bright, resto dimmed (opacity 0.08)
+// kgResetHighlight(): ripristina colori/size/label originali
 ```
 
 ---
@@ -471,6 +489,14 @@ if (kgSoloType === type) {
 8. **CO_CAMPAIGN O(n²)**: campagne regionali ES hanno 500+ giornalisti. Cap a 20 per evitare esplosione quadratica.
 
 9. **KPI grid 5 colonne**: aggiunto `grid-template-columns:repeat(5,1fr)` per il 5° KPI (campagne).
+
+10. **ES col 13 era reports_count, è contact_count**: "Veces contactado (Email)" = volte contattato, non report inviati. Fix: reports_count = len(reports_sent), contact_count = parse_int(col 13).
+
+11. **merge_enrichment perde dati senza**: rieseguendo normalize_csv.py si sovrascriveva data.json perdendo enrichment. Fix: merge_enrichment() rilegge entities/ e ri-applica.
+
+12. **KG nodi ammassati con forceAtlas2**: gravitationalConstant -60 troppo debole per ~400 nodi. Fix: barnesHut con -18000, springLength 280, avoidOverlap 0.9.
+
+13. **PUB_COVERS edge aggregati**: publisher→topic calcolati a runtime in JS aggregando journalist WRITES_FOR + COVERS.
 
 ---
 

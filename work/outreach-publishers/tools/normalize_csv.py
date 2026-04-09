@@ -21,6 +21,7 @@ from datetime import datetime
 
 ROOT = Path(__file__).parent.parent
 INPUT_DIR = ROOT / "input"
+ENTITIES_DIR = ROOT / "entities"
 OUTPUT_JS = ROOT / "dashboard" / "data.js"
 OUTPUT_JSON = ROOT / "dashboard" / "data.json"
 
@@ -138,6 +139,11 @@ def parse_it() -> list[dict]:
                 "notes": clean(row[17]) if len(row) > 17 else "",
                 "linkedin_status": clean(row[22]) if len(row) > 22 else "",
                 "contacted_by": "",
+                # Extra fields
+                "weeks_since_contact": parse_int(row[16] if len(row) > 16 else ""),
+                "linkedin_conversation": clean(row[23]) if len(row) > 23 else "",
+                "contact_count": 0,
+                "authority": "",
             }
             rows.append(entry)
 
@@ -174,6 +180,7 @@ def parse_es() -> list[dict]:
             if not first_name and not email:
                 continue
 
+            reports_sent = parse_topics(row[12] if len(row) > 12 else "")
             entry = {
                 "market": "ES",
                 "publisher": last_pub["publisher"],
@@ -195,13 +202,18 @@ def parse_es() -> list[dict]:
                 "phone": clean(row[23]) if len(row) > 23 else "",
                 "topics": parse_topics(row[14] if len(row) > 14 else ""),
                 "main_topic": "",
-                "reports_sent": parse_topics(row[12] if len(row) > 12 else ""),
-                "reports_count": parse_int(row[13] if len(row) > 13 else ""),
+                "reports_sent": reports_sent,
+                "reports_count": len(reports_sent),
                 "last_contacted": parse_date(row[10] if len(row) > 10 else ""),
                 "priority": clean(row[22]) if len(row) > 22 else "",
                 "notes": clean(row[24]) if len(row) > 24 else "",
                 "linkedin_status": clean(row[16]) if len(row) > 16 else "",
                 "contacted_by": "",
+                # Extra fields
+                "weeks_since_contact": parse_int(row[11] if len(row) > 11 else ""),
+                "linkedin_conversation": clean(row[17]) if len(row) > 17 else "",
+                "contact_count": parse_int(row[13] if len(row) > 13 else ""),
+                "authority": last_pub.get("authority", ""),
             }
             rows.append(entry)
 
@@ -271,6 +283,11 @@ def parse_fr() -> list[dict]:
                 "notes": "",
                 "linkedin_status": clean(row[14]) if len(row) > 14 else "",
                 "contacted_by": clean(row[15]) if len(row) > 15 else "",
+                # Extra fields
+                "authority": clean(row[3]) if len(row) > 3 else "",
+                "weeks_since_contact": parse_int(row[23] if len(row) > 23 else ""),
+                "linkedin_conversation": "",
+                "contact_count": 0,
             }
             rows.append(entry)
 
@@ -468,6 +485,11 @@ def parse_campaign_csv(filepath: Path) -> list[dict]:
                 "linkedin_status": "",
                 "contacted_by": "",
                 "campaigns": [campaign],
+                # Extra fields
+                "weeks_since_contact": 0,
+                "linkedin_conversation": "",
+                "contact_count": 0,
+                "authority": "",
             }
             rows.append(entry)
 
@@ -522,20 +544,57 @@ def deduplicate(general: list[dict], campaigns: list[dict]) -> list[dict]:
                 if camp not in existing["campaigns"]:
                     existing["campaigns"].append(camp)
             # Fill empty fields from campaign data
-            if not existing["region"] and c["region"]:
-                existing["region"] = c["region"]
-            if not existing["topics"] and c["topics"]:
-                existing["topics"] = c["topics"]
-            if not existing["linkedin"] and c["linkedin"]:
-                existing["linkedin"] = c["linkedin"]
-            if not existing["phone"] and c["phone"]:
-                existing["phone"] = c["phone"]
+            for field in ("region", "topics", "linkedin", "phone", "authority"):
+                if not existing.get(field) and c.get(field):
+                    existing[field] = c[field]
             dupes += 1
         else:
             new_entries.append(c)
 
     print(f"\n  Dedup: {dupes} matched by email, {len(new_entries)} new from campaigns")
     return general + new_entries
+
+
+# ── Enrichment merge ──────────────────────────────────────────────────
+
+def merge_enrichment(journalists: list[dict]) -> int:
+    """Read entities/*.json and merge enrichment data back into journalist entries.
+
+    This ensures that re-running normalize_csv.py doesn't lose enrichment data
+    from enrich_journalists.py (which lives in entity files).
+    """
+    if not ENTITIES_DIR.exists():
+        return 0
+
+    # Build index: email → enrichment dict + author_page
+    enrichment_index = {}
+    for market_dir in ENTITIES_DIR.iterdir():
+        if not market_dir.is_dir():
+            continue
+        for entity_file in market_dir.glob("*.json"):
+            try:
+                entity = json.loads(entity_file.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                continue
+            for jid, jdata in entity.get("journalists", {}).items():
+                enrichment = jdata.get("enrichment", {})
+                if enrichment.get("status") in ("complete", "partial"):
+                    email = jdata.get("email", jid).lower().strip()
+                    enrichment_index[email] = {
+                        "enrichment": enrichment,
+                        "author_page": jdata.get("author_page", ""),
+                    }
+
+    merged = 0
+    for j in journalists:
+        email = j.get("email", "").lower().strip()
+        if email and email in enrichment_index:
+            j["enrichment"] = enrichment_index[email]["enrichment"]
+            if not j.get("author_page") and enrichment_index[email]["author_page"]:
+                j["author_page"] = enrichment_index[email]["author_page"]
+            merged += 1
+
+    return merged
 
 
 # ── Aggregation ────────────────────────────────────────────────────────
@@ -565,17 +624,25 @@ def compute_stats(journalists: list[dict]) -> dict:
     for j in journalists:
         all_campaigns.update(j.get("campaigns", []))
 
+    total_enriched = sum(1 for j in journalists
+                         if j.get("enrichment", {}).get("status") in ("complete", "partial"))
+    total_articles = sum(j.get("enrichment", {}).get("article_count", 0) for j in journalists)
+
     return {
         "total_journalists": len(journalists),
         "total_publishers": sum(publishers_per_market.values()),
         "total_contacted": total_contacted,
         "total_with_reports": total_with_reports,
+        "total_enriched": total_enriched,
+        "total_articles": total_articles,
         "per_market": {
             m: {
                 "journalists": len(jlist),
                 "publishers": publishers_per_market[m],
                 "contacted": sum(1 for j in jlist if j["last_contacted"]),
                 "with_reports": sum(1 for j in jlist if j["reports_count"] > 0),
+                "enriched": sum(1 for j in jlist
+                               if j.get("enrichment", {}).get("status") in ("complete", "partial")),
             }
             for m, jlist in markets.items()
         },
@@ -612,6 +679,10 @@ def main():
     all_journalists = deduplicate(general, campaigns)
     print(f"\nFinal total: {len(all_journalists)} journalists")
 
+    print("\n═══ Enrichment merge ═══")
+    merged = merge_enrichment(all_journalists)
+    print(f"  Enrichment merged: {merged} journalists (from entities/)")
+
     stats = compute_stats(all_journalists)
 
     data = {
@@ -638,6 +709,8 @@ def main():
     print(f"   Publishers: {stats['total_publishers']}")
     print(f"   Journalists: {stats['total_journalists']}")
     print(f"   Topics: {len(stats['all_topics'])}")
+    print(f"   Enriched: {stats['total_enriched']}")
+    print(f"   Articles: {stats['total_articles']}")
     print(f"   Campaigns: {len(stats['all_campaigns'])}")
     if stats['all_campaigns']:
         print(f"   → {', '.join(stats['all_campaigns'])}")

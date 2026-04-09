@@ -111,6 +111,15 @@ def build_graph(data: dict, market_filter: str = "", min_dr: int = 0,
             articles_preview="\n".join(articles_preview),
             enriched=enrichment.get("status") in ("complete", "partial"),
             author_page=j.get("author_page", "") or enrichment.get("author_page", ""),
+            # Extra fields
+            region=j.get("region", ""),
+            contact_count=j.get("contact_count", 0),
+            weeks_since_contact=j.get("weeks_since_contact", 0),
+            authority=j.get("authority", ""),
+            response_status=j.get("response_status", ""),
+            reports_count=j.get("reports_count", 0),
+            last_contacted=j.get("last_contacted", ""),
+            has_linkedin_conversation=bool(j.get("linkedin_conversation", "")),
         )
 
         # Publisher node

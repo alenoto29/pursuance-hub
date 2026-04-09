@@ -80,16 +80,23 @@ Un singolo file HTML (`dashboard/index.html`) che apri nel browser. Nessun serve
 | **Database** | Tabella searchabile con filtri (DR, topic, campagna, email status). Click su riga → dettaglio completo |
 | **Publishers** | Card per testata: quanti giornalisti, topic, campagne, report inviati |
 | **Entità** | Giornalisti arricchiti con articoli e bio |
-| **Knowledge Graph** | Grafo interattivo: cerca, clicca, esplora connessioni |
+| **Knowledge Graph** | Grafo interattivo con 3 cluster (IT/ES/FR), filtri cumulativi, undo/reset |
 | **Storico** | Cronologia di tutte le liste outreach generate |
 
+**Layout Knowledge Graph** — 3 zone:
+- **Centro**: il grafo interattivo (prende tutto lo spazio)
+- **Destra**: pannello filtri (tutta l'altezza) — mercato, topic, testata, tipo
+- **Sinistra basso**: dettaglio nodo (appare al click, floating)
+
 **Come usare il Knowledge Graph**:
-1. **Cerca** nella barra in alto — giornalista, publisher, topic, qualsiasi cosa
-2. **Clicca** su un nodo → sidebar con tutti i dettagli e le connessioni
-3. **Clicca una connessione** nella sidebar → naviga nel grafo
-4. **Legenda** in basso a sinistra → clicca un tipo per isolarlo (es. "solo Publisher" per vedere le relazioni tra testate)
+1. **Filtri** (pannello destra) — seleziona mercato, topic, testata. Più ne aggiungi, più il grafo si screma. Es: 🇮🇹 + "Energia" → solo giornalisti italiani che coprono energia + loro testate
+2. **Cerca** nella barra in alto — giornalista, publisher, topic
+3. **Clicca** su un nodo → pannello dettaglio appare in basso a sinistra con info + connessioni. Se ci sono tante connessioni, clicca "▾ Mostra altri N" per vedere tutte
+4. **Clicca una connessione** nel pannello dettaglio → naviga a quel nodo nel grafo
 5. **Double-click** su un nodo → zoom
-6. **ESC** o "Clicca per resettare" → torna alla vista completa
+6. **↩ Undo** (toolbar in alto) → torna all'azione precedente
+7. **↻ Reset** (toolbar in alto) → ripristina vista iniziale con zoom fit
+8. **Legenda** compatta in basso — colori: blu=IT, rosso=ES, verde=FR, giallo=Topic
 
 ---
 

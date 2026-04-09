@@ -65,18 +65,20 @@
 **Così che** scopro connessioni non ovvie e il team capisce la struttura del network
 
 **Acceptance criteria:**
-- [ ] Given la tab "Grafo", When la apro, Then vedo i nodi (testate, giornalisti, topic) e gli archi che li collegano
-- [ ] Given un nodo testata, When ci clicco, Then vedo pannello laterale con: nome, DR, giornalisti collegati, topic focus
-- [ ] Given un nodo giornalista, When ci clicco, Then vedo: nome, email, bio, articoli recenti, topic, storico contatti
-- [ ] Given filtro mercato="IT", When lo applico, Then il grafo mostra solo nodi del mercato italiano
-- [ ] Given un topic, When lo seleziono, Then si evidenziano i nodi collegati (giornalisti che coprono quel topic + loro testate)
-- [ ] Il grafo è navigabile: zoom, pan, drag nodi
-- [ ] Zoom semantico: vista macro (solo testate) → media (testate + giornalisti) → micro (+ articoli)
+- [x] Given la tab "Grafo", When la apro, Then vedo 3 cluster (IT/ES/FR) con nodi testate, giornalisti e topic
+- [x] Given un nodo testata, When ci clicco, Then vedo pannello dettaglio (basso-sinistra) con: nome, DR, giornalisti collegati, topic. "Mostra altri N" se >8 connessioni
+- [x] Given un nodo giornalista, When ci clicco, Then vedo: nome, email, bio, articoli recenti, topic, connessioni navigabili
+- [x] Given filtro mercato="IT" (sidebar destra), When lo applico, Then il grafo mostra solo nodi IT + topic collegati
+- [x] Given un topic + mercato, When li combino, Then vedo solo giornalisti di quel mercato che coprono quel topic + testate
+- [x] Given filtro testata, When seleziono "La Repubblica", Then vedo solo giornalisti della testata + topic che coprono
+- [x] Il grafo è navigabile: zoom, pan, drag nodi, search, undo, reset
+- [ ] Zoom semantico: vista macro (solo testate) → media (testate + giornalisti) → micro (+ articoli) — P2
 
 **Edge cases:**
-- Giornalista senza topic → nodo isolato nel grafo, visibile ma non collegato a topic
+- Giornalista senza topic → nodo piccolo, visibile ma non collegato a topic
 - Testata con 1 solo giornalista → nodo piccolo, non nascosto
-- 838 nodi + archi → vis.js deve reggere senza lag (clustering per mercato se serve)
+- ~400 nodi + ~2400 archi → vis.js regge con barnesHut -18000, physics disabilitata post-stabilizzazione
+- Campagne e regioni nascosti dal grafo → zero rumore, info in sidebar dettaglio
 
 ---
 
@@ -334,17 +336,20 @@
 - [ ] Dashboard servita come static files
 - [ ] Verifica: dati identici alla v1
 
-### Fase 2 — Knowledge graph + visualizzazione
+### Fase 2 — Knowledge graph + visualizzazione ✅ (completata pre-backend)
 **User stories coperte**: US3
 **Deliverable**: grafo navigabile nel browser
 
-- [ ] build_graph.py: SQLite → NetworkX → JSON
-- [ ] API: GET /api/graph
-- [ ] Tab "Grafo" con vis.js
-- [ ] Nodi: testate + giornalisti + topic
-- [ ] Click nodo → dettaglio pannello laterale
-- [ ] Filtri mercato e topic
-- [ ] Zoom semantico
+- [x] build_graph.py: data.json → NetworkX → JSON (con enrichment merge)
+- [ ] API: GET /api/graph (da fare con backend)
+- [x] Tab "Grafo" con vis.js — 3 cluster mercato, gerarchia Mercato>Topic>Publisher>Giornalista
+- [x] Nodi: testate + giornalisti + topic + 3 hub mercato, campagne/regioni nascosti
+- [x] Click nodo → dettaglio pannello laterale
+- [x] Filtri cumulativi: mercato + topic + testata + tipo (sidebar destra)
+- [x] Edge publisher→topic aggregati da giornalisti
+- [x] Undo/Reset toolbar
+- [x] Physics statica post-stabilizzazione
+- [ ] Zoom semantico (P2, non prioritario)
 
 ### Fase 3 — Input colleghi + feedback loop
 **User stories coperte**: US4, US6

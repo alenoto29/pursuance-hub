@@ -44,7 +44,9 @@ python3 tools/normalize_csv.py
 
 - Parsa 3 General DB (parser posizionali, dati più completi) + 15 CSV campagna (parser header-based flessibile)
 - Dedup per email: General DB vince, campagne arricchiscono con tag campagna
-- Output: 2795 contatti, 1320 publisher, 14 campagne, 216 topic
+- **Merge enrichment**: rilegge `entities/*.json` e riapplica enrichment data a data.json (sopravvive a re-run)
+- Campi extra: `weeks_since_contact`, `linkedin_conversation`, `contact_count`, `authority`
+- Output: 2795 contatti, 1320 publisher, 14 campagne, 216 topic, ~200 enriched
 - Ogni entry ha campo `campaigns: []`
 
 ### Step 2: Enrichment giornalisti
@@ -109,12 +111,37 @@ python3 tools/build_knowledge_graph.py --connections "Nome"     # connessioni di
 
 **Filtro campagna**: disponibile nella barra filtri del Database e nelle card Publisher. Badge campagna arancioni nel dettaglio giornalista.
 
-**Knowledge Graph tab**: 
-- Search bar → cerca qualsiasi entità, focus + highlight
-- Click nodo → sidebar con dettagli completi + connessioni cliccabili (navigazione grafo)
-- Highlight → dimma tutto tranne il nodo e le sue connessioni, con spiegazione in italiano
-- Legenda cliccabile → clicca un tipo per isolarlo (solo quel tipo + connessioni dirette), clicca di nuovo per resettare
-- Double-click → zoom su nodo
+**Knowledge Graph tab** — layout a 3 zone:
+- **Centro**: grafo (tutto lo spazio)
+- **Destra**: pannello filtri (260px, tutta l'altezza)
+- **Sinistra basso**: pannello dettaglio nodo (floating 300px, appare al click, max 50vh)
+
+**Grafo**:
+- 3 cluster per mercato: ITALIA (blu #4E79A7), ESPAÑA (rosso #E15759), FRANCE (verde #59A14F) — nodi hub con X fisso
+- Gerarchia: Mercato 45px > Topic gialli 18-32px > Publisher colorati mercato 12-22px > Giornalisti 6-11px
+- Campagne/regioni nascosti — zero rumore
+- Edge publisher→topic: tratteggiati gialli, aggregati dai giornalisti (PUB_COVERS)
+- Physics: barnesHut -18000, springLength 280, 400 iter poi statico
+- Legenda compatta inline in basso
+
+**Filtri** (sidebar destra, cumulativi — piu' ne aggiungi, piu' screma):
+- Mercato (chip 🇮🇹 🇪🇸 🇫🇷)
+- Topic (search + chip)
+- Testata (search + chip)
+- Mostra solo (Publisher / Giornalisti / Topic)
+- Tag attivi con X per rimuovere singolarmente
+- Contatore nodi visibili
+
+**Toolbar** (sopra il grafo):
+- Search → cerca qualsiasi entità, focus + highlight
+- ↩ Undo → torna all'ultima azione (stack 20)
+- ↻ Reset → ripristina vista iniziale, pulisce filtri, zoom fit animato
+
+**Dettaglio nodo** (pannello floating basso-sinistra):
+- Appare al click su un nodo, X per chiudere
+- Mostra: tipo, label, info, connessioni raggruppate per tipo
+- Connessioni: prime 8 visibili, "▾ Mostra altri N" cliccabile per espandere
+- Ogni connessione cliccabile → naviga nel grafo
 
 ## Skill attiva: outreach-planner
 
