@@ -1,6 +1,6 @@
 # CLAUDE.md — x or Y
 
-Confronti fornitori energia (es. "Enel o Edison?") con output HTML WP-ready. 8 pagine attive.
+Confronti fornitori energia (es. "Enel o Edison?") con output HTML WP-ready. 9 pagine attive.
 
 ## Workflow
 
@@ -23,7 +23,7 @@ exports/                → CSV Ahrefs/GSC + competitive analysis
 ## Skill
 
 1. **xy-review-carousel** (`skills/xy-review-carousel/SKILL.md`) — genera TESTO per tutte le 8 pagine automaticamente
-   - Script: `scripts/generate_all.py` (1 esecuzione = 8 file)
+   - Script: `scripts/generate_all.py` (1 esecuzione = 9 file)
    - Dati: `data/reviews.json` (10 fornitori × 4-5 recensioni reali da YouTube/Reddit/Facebook/X)
    - Output: `output/{SUPPLIER_A}-O-{SUPPLIER_B}_TESTO.html`
 
@@ -33,7 +33,7 @@ exports/                → CSV Ahrefs/GSC + competitive analysis
 
 ## Pagine attive
 
-enel-o-edison, enel-o-hera, enel-o-estra, acea-o-enel, enel-o-iren, enel-o-dolomiti, a2a-o-hera, eni-o-sorgenia
+enel-o-edison, enel-o-hera, enel-o-estra, acea-o-enel, enel-o-iren, enel-o-dolomiti, a2a-o-hera, eni-o-sorgenia, eni-o-enel
 
 ## Regole
 
@@ -43,3 +43,4 @@ enel-o-edison, enel-o-hera, enel-o-estra, acea-o-enel, enel-o-iren, enel-o-dolom
 - Link deal: `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
 - No inline JS handler — wrap in `setTimeout` + `try/catch`
 - Design System CAT obbligatorio → `work/design-system/CLAUDE.md`
+- CTA dedicate: componenti CTA (stile simulatore) creati per embedding cross-page in altre pagine papernest.it

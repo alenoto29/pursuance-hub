@@ -1,6 +1,6 @@
 # Piano Architettura Spec-Driven — 4 Settimane
 
-> 30 min/giorno | Lun-Ven | Inizio: 31 marzo 2026 | Obiettivo: dato un problema complesso, progettare pipeline L4 completa con skill, contratti, gotchas predittivi
+> 30 min/giorno | Lun-Ven | Inizio: 10 aprile 2026 | Obiettivo: dato un problema complesso, progettare pipeline L4 completa con skill, contratti, gotchas predittivi
 
 ---
 
@@ -45,11 +45,11 @@ Hai costruito un sistema spec-driven con 4 meta-skill, 3 pattern L4, 12 progetti
 
 | Giorno | Data | Tema | Cosa fare (30 min) |
 |--------|------|------|---------------------|
-| 1 | Lun 31/3 | Anatomia di una skill | Leggi `skill-builder/SKILL.md` intero. Su un foglio disegna le 9 sezioni con una freccia dall'una all'altra. Per ogni sezione scrivi: *perché è in quella posizione e non un'altra?* Scoprirai che l'ordine non è casuale — è un funnel dall'intent alla validazione. |
-| 2 | Mar 1/4 | Smontare fan-out | Leggi `seo-audit/` — orchestratore + tutte le 4 sub-skill + output-schemas. Disegna il flusso dati: input → classificazione → sub-skill parallele → .tmp/ → gap-finder → output. Segna dove il dato si **trasforma** (non solo dove passa). |
-| 3 | Mer 2/4 | Smontare pipeline | Leggi `lead-gen/CLAUDE.md` + tutte le skill. Disegna: i checkpoint .tmp/ tra ogni fase, le frecce di approvazione umana. Cosa succede se fase 2 fallisce? Confronta con il fan-out di ieri — stessi principi, flusso diverso. |
-| 4 | Gio 3/4 | Smontare gate | Leggi `spec_offerte_ready/CLAUDE.md` + skill_pre_analisi + skill_offerta. Disegna il punto di approvazione umana. Domanda chiave: *cosa potrebbe andare storto se approvi un Differentiation Report incompleto?* Cerca la risposta nell'output contract. |
-| 5 | Ven 4/4 | Confronto pattern | Metti i 3 disegni affiancati. Per ciascuno scrivi: (1) quando lo usi, (2) il failure mode più probabile, (3) come si recupera da un errore. Scrivi la prima nota di riflessione in `notes/week1.md`. |
+| 1 | Gio 10/4 | Anatomia di una skill | Leggi `skill-builder/SKILL.md` intero. Su un foglio disegna le 9 sezioni con una freccia dall'una all'altra. Per ogni sezione scrivi: *perché è in quella posizione e non un'altra?* Scoprirai che l'ordine non è casuale — è un funnel dall'intent alla validazione. |
+| 2 | Ven 11/4 | Smontare fan-out | Leggi `seo-audit/` — orchestratore + tutte le 4 sub-skill + output-schemas. Disegna il flusso dati: input → classificazione → sub-skill parallele → .tmp/ → gap-finder → output. Segna dove il dato si **trasforma** (non solo dove passa). |
+| 3 | Lun 14/4 | Smontare pipeline | Leggi `lead-gen/CLAUDE.md` + tutte le skill. Disegna: i checkpoint .tmp/ tra ogni fase, le frecce di approvazione umana. Cosa succede se fase 2 fallisce? Confronta con il fan-out di ieri — stessi principi, flusso diverso. |
+| 4 | Mar 15/4 | Smontare gate | Leggi `spec_offerte_ready/CLAUDE.md` + skill_pre_analisi + skill_offerta. Disegna il punto di approvazione umana. Domanda chiave: *cosa potrebbe andare storto se approvi un Differentiation Report incompleto?* Cerca la risposta nell'output contract. |
+| 5 | Mer 16/4 | Confronto pattern | Metti i 3 disegni affiancati. Per ciascuno scrivi: (1) quando lo usi, (2) il failure mode più probabile, (3) come si recupera da un errore. Scrivi la prima nota di riflessione in `notes/week1.md`. |
 
 **Domande guida per tutta la settimana:**
 - Perché Intent viene prima di Workflow?
@@ -64,11 +64,11 @@ Hai costruito un sistema spec-driven con 4 meta-skill, 3 pattern L4, 12 progetti
 
 | Giorno | Data | Tema | Cosa fare (30 min) |
 |--------|------|------|---------------------|
-| 6 | Lun 7/4 | Output contracts | Leggi il contratto del Differentiation Report (`spec_offerte_ready`) e gli schema in `seo-audit/data/output-schemas.md`. Esercizio: scrivi un output contract per una skill ipotetica "competitor-monitor" che passa dati al gap-finder. Campi obbligatori, formato, regola di validazione. |
-| 7 | Mar 8/4 | Architettura .tmp/ | Mappa TUTTI i file .tmp/ del repo (seo-audit, lead-gen, scheda-offerta). Per ciascuno: nome file, chi lo scrive, chi lo legge, cosa contiene, cosa succede se è vuoto. Esercizio: progetta lo schema .tmp/ per una pipeline di 3 step che non esiste ancora (scegli un problema reale). |
-| 8 | Mer 9/4 | Tassonomia gotchas | Leggi TUTTI i gotchas di tutte le skill nel repo. Categorizzali: **(A)** errore dati/input, **(B)** errore comportamento agente, **(C)** errore umano nel loop, **(D)** errore servizio esterno. Conta: quale categoria domina? Cosa dice di dove si rompono le cose? |
-| 9 | Gio 10/4 | Validation gates | Analizza i 3 tipi di validazione nel repo: pre-merge (.tmp/ check in seo-audit), reflection gate (score 90/100 in scheda-offerta), contract validation (pre-start in spec_offerte_ready). Per ciascuno: cosa cattura e cosa lascia passare? Esercizio: scrivi validation gates per la pipeline del giorno 7. |
-| 10 | Ven 11/4 | Failure & recovery | Per ciascun L4 pattern, scrivi il protocollo di recovery completo: fase N fallisce → cosa succede? .tmp/ corrotto → cosa succede? Sub-skill ritorna vuoto → cosa succede? Output contract violato → cosa succede? Scrivi `notes/week2.md`. |
+| 6 | Gio 17/4 | Output contracts | Leggi il contratto del Differentiation Report (`spec_offerte_ready`) e gli schema in `seo-audit/data/output-schemas.md`. Esercizio: scrivi un output contract per una skill ipotetica "competitor-monitor" che passa dati al gap-finder. Campi obbligatori, formato, regola di validazione. |
+| 7 | Ven 18/4 | Architettura .tmp/ | Mappa TUTTI i file .tmp/ del repo (seo-audit, lead-gen, scheda-offerta). Per ciascuno: nome file, chi lo scrive, chi lo legge, cosa contiene, cosa succede se è vuoto. Esercizio: progetta lo schema .tmp/ per una pipeline di 3 step che non esiste ancora (scegli un problema reale). |
+| 8 | Lun 21/4 | Tassonomia gotchas | Leggi TUTTI i gotchas di tutte le skill nel repo. Categorizzali: **(A)** errore dati/input, **(B)** errore comportamento agente, **(C)** errore umano nel loop, **(D)** errore servizio esterno. Conta: quale categoria domina? Cosa dice di dove si rompono le cose? |
+| 9 | Mar 22/4 | Validation gates | Analizza i 3 tipi di validazione nel repo: pre-merge (.tmp/ check in seo-audit), reflection gate (score 90/100 in scheda-offerta), contract validation (pre-start in spec_offerte_ready). Per ciascuno: cosa cattura e cosa lascia passare? Esercizio: scrivi validation gates per la pipeline del giorno 7. |
+| 10 | Mer 23/4 | Failure & recovery | Per ciascun L4 pattern, scrivi il protocollo di recovery completo: fase N fallisce → cosa succede? .tmp/ corrotto → cosa succede? Sub-skill ritorna vuoto → cosa succede? Output contract violato → cosa succede? Scrivi `notes/week2.md`. |
 
 **Insight chiave della settimana**: Le skill sono neuroni. I contratti sono sinapsi. Se i contratti non funzionano, il cervello non pensa — anche se ogni neurone è perfetto.
 
@@ -80,11 +80,11 @@ Hai costruito un sistema spec-driven con 4 meta-skill, 3 pattern L4, 12 progetti
 
 | Giorno | Data | Tema | Cosa fare (30 min) |
 |--------|------|------|---------------------|
-| 11 | Lun 14/4 | Classificazione → Pattern | Usa il framework del problem-solver. Prendi 5 problemi reali dal tuo lavoro (passati o futuri). Per ciascuno: classifica (tame/wicked/mess), scegli il pattern L4, giustifica in 2 righe perché quello e non gli altri. |
-| 12 | Mar 15/4 | Design #1: Fan-out | Scegli il problema che si presta meglio a fan-out. Progetta: orchestratore + N sub-skill. Per ciascuna sub-skill: intent (1 riga), input, output (.tmp/ con nome esatto). Scrivi la merge logic: come unisce i risultati? |
-| 13 | Mer 16/4 | Design #2: Pipeline | Scegli un problema che richiede fasi sequenziali. Progetta: N fasi, checkpoint .tmp/ tra ciascuna, output contract tra le fasi, recovery protocol per ogni step. Domanda: se riparto dalla fase 3, il checkpoint della fase 2 è sufficiente? |
-| 14 | Gio 17/4 | Design #3: Gate | Scegli un problema che richiede approvazione umana. Progetta: cosa produce la fase pre-gate, cosa deve validare l'umano (checklist esplicita), cosa fa la fase post-gate. Focus: come impedisci che l'umano approvi output difettoso? |
-| 15 | Ven 18/4 | Predizione buchi | Per ciascun design (12, 13, 14): scrivi 3 gotchas **predittivi** — cose che sai andranno storte prima di eseguire. Per ciascuno: (1) cosa succede, (2) perché succede, (3) come mitighi. Scrivi `notes/week3.md`. |
+| 11 | Gio 24/4 | Classificazione → Pattern | Usa il framework del problem-solver. Prendi 5 problemi reali dal tuo lavoro (passati o futuri). Per ciascuno: classifica (tame/wicked/mess), scegli il pattern L4, giustifica in 2 righe perché quello e non gli altri. |
+| 12 | Ven 25/4 | Design #1: Fan-out | Scegli il problema che si presta meglio a fan-out. Progetta: orchestratore + N sub-skill. Per ciascuna sub-skill: intent (1 riga), input, output (.tmp/ con nome esatto). Scrivi la merge logic: come unisce i risultati? |
+| 13 | Lun 28/4 | Design #2: Pipeline | Scegli un problema che richiede fasi sequenziali. Progetta: N fasi, checkpoint .tmp/ tra ciascuna, output contract tra le fasi, recovery protocol per ogni step. Domanda: se riparto dalla fase 3, il checkpoint della fase 2 è sufficiente? |
+| 14 | Mar 29/4 | Design #3: Gate | Scegli un problema che richiede approvazione umana. Progetta: cosa produce la fase pre-gate, cosa deve validare l'umano (checklist esplicita), cosa fa la fase post-gate. Focus: come impedisci che l'umano approvi output difettoso? |
+| 15 | Mer 30/4 | Predizione buchi | Per ciascun design (12, 13, 14): scrivi 3 gotchas **predittivi** — cose che sai andranno storte prima di eseguire. Per ciascuno: (1) cosa succede, (2) perché succede, (3) come mitighi. Scrivi `notes/week3.md`. |
 
 **Regola d'oro della settimana**: Un design senza gotchas predittivi è un design che non hai pensato abbastanza.
 
@@ -96,11 +96,11 @@ Hai costruito un sistema spec-driven con 4 meta-skill, 3 pattern L4, 12 progetti
 
 | Giorno | Data | Tema | Cosa fare (30 min) |
 |--------|------|------|---------------------|
-| 16 | Lun 21/4 | Build | Dei 3 design della settimana 3, scegli quello più utile per il tuo lavoro adesso. Scrivi le SKILL.md vere usando skill-builder. Ogni skill con intent, gotchas (dal giorno 15), runtime rules, workflow, output contract se in pipeline. |
-| 17 | Mar 22/4 | Test run | Esegui la pipeline su un caso reale. NON fixare niente on-the-fly. Documenta tutto: cosa funziona, cosa si rompe, cosa è ambiguo, cosa l'agente ha interpretato diversamente da come intendevi. |
-| 18 | Mer 23/4 | Gotchas-first fix | Per ogni failure del giorno 17: aggiorna gotchas PRIMA (hai il contesto fresco), poi fixa il workflow/le rules. Pattern sacro: `fallimento → gotcha update → fix → commit insieme`. Mai il contrario. |
-| 19 | Gio 24/4 | Stress test | Lancia scenari edge di proposito: input malformato, sub-skill che ritorna vuoto, output contract violato, .tmp/ che manca. Per ciascuno: la pipeline si comporta come previsto? Se no → fix + gotcha. |
-| 20 | Ven 25/4 | Architect's Checklist | Scrivi la tua checklist personale: **"Quando progetto una pipeline L4, verifico sempre..."** — basata su 4 settimane di lavoro. Salvala in `CHECKLIST.md`. Scrivi `notes/week4.md` — la riflessione finale. |
+| 16 | Gio 1/5 | Build | Dei 3 design della settimana 3, scegli quello più utile per il tuo lavoro adesso. Scrivi le SKILL.md vere usando skill-builder. Ogni skill con intent, gotchas (dal giorno 15), runtime rules, workflow, output contract se in pipeline. |
+| 17 | Ven 2/5 | Test run | Esegui la pipeline su un caso reale. NON fixare niente on-the-fly. Documenta tutto: cosa funziona, cosa si rompe, cosa è ambiguo, cosa l'agente ha interpretato diversamente da come intendevi. |
+| 18 | Lun 5/5 | Gotchas-first fix | Per ogni failure del giorno 17: aggiorna gotchas PRIMA (hai il contesto fresco), poi fixa il workflow/le rules. Pattern sacro: `fallimento → gotcha update → fix → commit insieme`. Mai il contrario. |
+| 19 | Mar 6/5 | Stress test | Lancia scenari edge di proposito: input malformato, sub-skill che ritorna vuoto, output contract violato, .tmp/ che manca. Per ciascuno: la pipeline si comporta come previsto? Se no → fix + gotcha. |
+| 20 | Mer 7/5 | Architect's Checklist | Scrivi la tua checklist personale: **"Quando progetto una pipeline L4, verifico sempre..."** — basata su 4 settimane di lavoro. Salvala in `CHECKLIST.md`. Scrivi `notes/week4.md` — la riflessione finale. |
 
 ---
 
@@ -152,4 +152,4 @@ Deliverable finale:
 
 ---
 
-*Creato: 29 marzo 2026*
+*Creato: 29 marzo 2026 | Aggiornato: 10 aprile 2026 (reset date)*

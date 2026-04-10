@@ -1,0 +1,470 @@
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;"> <style> .ppn-body-content h2 { font-size: 26px; line-height: 1.25; color: #1f2440; margin: 40px 0 14px; font-weight: 800; letter-spacing: -0.02em; } .ppn-body-content h3 { font-size: 20px; line-height: 1.3; color: #2a2f50; margin: 26px 0 12px; font-weight: 700; }
+.ppn-body-content p {
+font-size: 16px;
+line-height: 1.7;
+margin: 0 0 14px;
+}
+
+.ppn-table-wrap {
+overflow-x: auto;
+border-radius: 14px;
+-webkit-overflow-scrolling: touch;
+margin-bottom: 26px;
+}
+
+.ppn-pros-cons-table {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+background: #fff;
+border: 1px solid #dfe3ff;
+border-radius: 14px;
+overflow: hidden;
+box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08);
+min-width: 760px;
+}
+
+.ppn-pros-cons-table thead th {
+background: linear-gradient(90deg, #5a52ff 0%, #6e66ff 100%);
+color: #fff;
+text-align: left;
+font-size: 15px;
+font-weight: 700;
+padding: 14px 16px;
+vertical-align: top;
+}
+
+.ppn-pros-cons-table td {
+border-top: 1px solid #edf0ff;
+padding: 16px;
+vertical-align: top;
+font-size: 15px;
+line-height: 1.55;
+background: #fff;
+}
+
+.ppn-pros-cons-table td:first-child {
+background: #f6f5ff;
+border-right: 1px solid #e7e5ff;
+width: 190px;
+}
+
+.ppn-pros-cons-table td:nth-child(2) {
+background: #f4f9ff;
+}
+
+.ppn-pros-cons-table td:nth-child(3) {
+background: #fff6f7;
+}
+
+.ppn-pros-cons-table tbody tr:hover td {
+background-image: linear-gradient(0deg, rgba(90, 82, 255, .03), rgba(90, 82, 255, .03));
+}
+
+.ppn-pros-cons-table .ppn-supplier {
+display: inline-block;
+font-weight: 700;
+color: #1f2440;
+background: #ffffff;
+border: 1px solid #d9ddff;
+border-radius: 999px;
+padding: 6px 10px;
+white-space: nowrap;
+}
+
+.ppn-list-clean {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+
+.ppn-list-clean li {
+margin: 0 0 7px;
+line-height: 1.45;
+font-size: 14px;
+}
+
+.ppn-deals-row {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 18px;
+margin-bottom: 12px;
+align-items: stretch;
+}
+
+.ppn-deals-row ppn-deals-list {
+display: block;
+border: 1px solid #ececff;
+border-radius: 12px;
+box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06);
+padding: 12px;
+min-width: 0;
+background: #fff;
+}
+
+.ppn-deals-row ppn-deals-list:first-child {
+background: #f3f1ff;
+border-color: #dfd9ff;
+}
+
+.ppn-deals-row ppn-deals-list:last-child {
+background: #edfbf8;
+border-color: #ccefe9;
+}
+
+.ppn-offer-notes-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+margin-bottom: 22px;
+}
+
+.ppn-offer-note {
+border-radius: 12px;
+padding: 12px 14px;
+font-size: 15px;
+line-height: 1.55;
+border: 1px solid transparent;
+}
+
+.ppn-offer-note h4 {
+margin: 0 0 8px;
+font-size: 15px;
+color: #1f2440;
+}
+
+.ppn-offer-note--enel {
+background: #f3f1ff;
+border-color: #dfd9ff;
+}
+
+.ppn-offer-note--eni {
+background: #edfbf8;
+border-color: #ccefe9;
+}
+
+.review-card {
+margin-top: 18px;
+margin-bottom: 34px;
+border: 1px solid #dfe3ff;
+border-radius: 14px;
+background: #fff;
+box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08);
+overflow: hidden;
+}
+
+.expert-header {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 14px 16px;
+background: linear-gradient(90deg, #f3f2ff 0%, #eefbf8 100%);
+border-bottom: 1px solid #e8ecff;
+}
+
+.expert-header .icon {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+flex: 0 0 28px;
+}
+
+.expert-title-container {
+display: flex;
+flex-direction: column;
+}
+
+.expert-title {
+font-size: 18px;
+font-weight: 800;
+color: #1f2440;
+line-height: 1.25;
+}
+
+.expert-subtitle {
+font-size: 13px;
+color: #5a52ff;
+font-weight: 700;
+margin-top: 2px;
+}
+
+.review-content {
+padding: 16px;
+font-size: 15px;
+line-height: 1.6;
+color: #2f3557;
+}
+
+.expert-grid {
+margin-top: 12px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+}
+
+.expert-item {
+border-radius: 10px;
+border: 1px solid #e5e9ff;
+padding: 10px 11px;
+background: #fff;
+}
+
+.expert-item--enel {
+background: #f5f3ff;
+border-color: #e0dbff;
+}
+
+.expert-item--eni {
+background: #eefbf8;
+border-color: #d6f3ed;
+}
+
+.expert-item strong {
+display: block;
+margin-bottom: 4px;
+color: #1f2440;
+}
+
+.author-box {
+display: flex;
+align-items: center;
+gap: 12px;
+border-top: 1px solid #ecefff;
+background: #fbfcff;
+padding: 12px 16px;
+}
+
+.author-box img {
+width: 48px;
+height: 48px;
+border-radius: 50%;
+object-fit: cover;
+flex: 0 0 48px;
+}
+
+.author-info .name a {
+color: #1f2440;
+font-weight: 700;
+text-decoration: none;
+}
+
+.author-info .title {
+font-size: 13px;
+color: #5b6282;
+}
+
+.author-info .date-update {
+font-size: 12px;
+color: #6b7397;
+}
+
+@media (max-width: 768px) {
+.ppn-body-content h2 {
+font-size: 23px;
+}
+
+.ppn-body-content h3 {
+font-size: 19px;
+}
+
+.ppn-deals-row,
+.ppn-offer-notes-grid,
+.expert-grid {
+grid-template-columns: 1fr;
+}
+
+.ppn-pros-cons-table {
+min-width: 680px;
+}
+
+.expert-title {
+font-size: 16px;
+}
+
+.review-card {
+margin-bottom: 28px;
+}
+}
+
+.ppn-reviews-carousel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; margin-bottom: 24px; justify-items: center; }
+.ppn-review-carousel { display: flex; align-items: center; gap: 12px; }
+.ppn-review-arrow { width: 32px; height: 32px; min-width: 32px; border: none; border-radius: 8px; background: #5a52ff; color: #fff; cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s ease; padding: 0; line-height: 1; }
+.ppn-review-arrow:hover { background: #3e38b2; }
+.ppn-review-box { flex: 1; min-width: 0; max-width: 320px; min-height: 280px; background: #fff; border: 1px solid #e7eaff; border-radius: 12px; box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06); padding: 16px; position: relative; display: flex; flex-direction: column; }
+.ppn-review-box__title { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 800; color: #1f2440; margin: 0 0 14px; line-height: 1.3; }
+.ppn-review-box__track { position: relative; flex: 1; }
+.ppn-review-slide { display: none; }
+.ppn-review-slide--active { display: block; }
+.ppn-review-source { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 4px 10px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; line-height: 1; }
+.ppn-review-source--x { background: #0f1419; color: #fff; }
+.ppn-review-source--youtube { background: #ff0000; color: #fff; }
+.ppn-review-source--reddit { background: #ff4500; color: #fff; }
+.ppn-review-source--facebook { background: #1877F2; color: #fff; }
+.ppn-review-source svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.ppn-review-text { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #2f3557; margin: 0 0 4px; }
+.ppn-review-expand { border: none; padding: 0; margin: 0 0 4px; }
+.ppn-review-expand summary { font-family: 'Inter', sans-serif; font-size: 13px; color: #5a52ff; cursor: pointer; list-style: none; font-weight: 700; display: inline-block; }
+.ppn-review-expand summary::-webkit-details-marker { display: none; }
+.ppn-review-expand[open] summary { display: none; }
+.ppn-review-expand .ppn-review-text--full { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #2f3557; margin: 0; }
+.ppn-review-author { font-family: 'Inter', sans-serif; font-size: 13px; color: #63697f; font-weight: 700; margin-top: 10px; }
+.ppn-review-link { font-family: 'Inter', sans-serif; font-size: 12px; color: #5a52ff; text-decoration: none; font-weight: 600; margin-top: 6px; display: inline-block; }
+.ppn-review-link:hover { text-decoration: underline; }
+.ppn-review-counter { font-family: 'Inter', sans-serif; font-size: 11px; color: #81859a; text-align: center; margin-top: 10px; }
+@media (max-width: 768px) {
+.ppn-reviews-carousel-grid { grid-template-columns: 1fr; gap: 16px; }
+.ppn-review-box { padding: 14px; max-width: 100%; min-height: 260px; }
+.ppn-review-box__title { font-size: 16px; }
+.ppn-review-arrow { width: 28px; height: 28px; min-width: 28px; font-size: 12px; }
+}
+</style> <h2>Meglio Enel Energia o Eni Plenitude? Confronto offerte luce e gas, recensioni e convenienza</h2>
+
+<p>Ad aprile 2026, <strong>Enel Energia ed Eni Plenitude</strong> sono i due fornitori con la <strong>maggiore riconoscibilita'</strong> nel mercato energia italiano — rispettivamente 96/100 e 93/100 nel nostro indice di notorieta' brand. Enel ha il catalogo piu' ampio: <strong>41 offerte luce attive</strong> sul Portale Offerte ARERA contro le 24 di Eni. Eni Plenitude risponde con un <strong>servizio clienti</strong> valutato leggermente meglio (62 vs 57 nel nostro indice) e <strong>costi fissi piu' contenuti</strong> sulle offerte web. In pratica: se il tuo criterio e' ampiezza di scelta e gestione digitale completa, Enel parte avanti. Se vuoi contenere la quota fissa e cerchi un brand comunque solido, Eni Plenitude e' un'alternativa concreta.</p>
+
+<p>Per approfondire il contesto puoi leggere le guide su <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/"><strong>mercato libero</strong></a>, <a href="https://www.papernest.it/luce-gas/mercato-energetico/costo-kwh/"><strong>costo kWh</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/"><strong>prezzo gas Smc</strong></a>.</p>
+
+<div class="ppn-table-wrap"> <table class="ppn-pros-cons-table"> <thead> <tr> <th>Fornitore</th> <th>&#10003; Pro</th> <th>&#10007; Contro</th> </tr> </thead> <tbody> <tr> <td><span class="ppn-supplier">Enel Energia</span></td> <td> <ul class="ppn-list-clean"> <li>&#9989; <strong>41 offerte luce attive</strong> sul Portale Offerte ARERA — il catalogo piu' ampio tra i due fornitori, con 34 offerte gas.</li> <li>&#9989; <strong>App Enel Energia</strong> tra le piu' complete del settore: autolettura, gestione contratto, pagamento bolletta e monitoraggio consumi da smartphone.</li> <li>&#9989; Brand con il <strong>piu' alto riconoscimento</strong> nel mercato energia italiano (96/100) e rete fisica <strong>Spazio Enel</strong> sul territorio.</li> </ul> </td> <td> <ul class="ppn-list-clean"> <li>&#9888;&#65039; <strong>Servizio clienti</strong> (57/100 nel nostro indice): resta il punto debole piu' citato nelle valutazioni online e nei commenti social.</li> <li>&#9888;&#65039; <strong>Quota fissa 144 &#8364;/anno</strong> (12 &#8364;/mese) sulle offerte web — piu' alta rispetto a Eni che ha canoni inferiori.</li> <li>&#9888;&#65039; Condizioni post-promozionali da verificare alla scadenza: attenzione al rinnovo automatico.</li> </ul> </td> </tr> <tr> <td><span class="ppn-supplier">Eni Plenitude</span></td> <td> <ul class="ppn-list-clean"> <li>&#9989; <strong>Brand molto riconosciuto</strong> (93/100 notorieta') con buon equilibrio tra prezzo e praticita' operativa.</li> <li>&#9989; <strong>Servizio clienti</strong> valutato leggermente meglio di Enel (62/100): comunicazione generalmente lineare tra commerciale e assistenza.</li> <li>&#9989; <strong>Quota fissa piu' contenuta</strong> sulle offerte web rispetto a Enel — vantaggio concreto per profili di consumo medio-bassi.</li> </ul> </td> <td> <ul class="ppn-list-clean"> <li>&#9888;&#65039; <strong>Profondita' offerte piu' limitata</strong>: 24 offerte luce e 12 gas sul Portale ARERA — meno scelta complessiva.</li> <li>&#9888;&#65039; Segnalazioni di <strong>letture presunte</strong> non corrette in fase di attivazione (vedi recensioni utenti sotto).</li> <li>&#9888;&#65039; Rinnovo offerta: verificare sempre le condizioni post-promozionali e i costi al termine del periodo garantito.</li> </ul> </td> </tr> </tbody> </table> </div>
+
+<h2>Conviene di piu' Enel o Eni? Offerte luce e gas a confronto</h2>
+
+<p>Sotto trovi le stime mensili editoriali per le offerte di punta di ciascun fornitore ad aprile 2026. <strong>Enel Fix Web Luce</strong> a 0,135 &#8364;/kWh (fisso 24 mesi, quota fissa 12 &#8364;/mese) contro <strong>Eni Fixa Time Smart Luce</strong> a 0,1360 &#8364;/kWh (canone 60 &#8364;/anno, ovvero 5 &#8364;/mese). Il prezzo kWh e' praticamente identico — la differenza reale sta nella <strong>quota fissa</strong>: 144 &#8364;/anno di Enel contro 60 &#8364;/anno di Eni, cioe' 84 &#8364; di differenza annua solo sulla componente fissa.</p>
+
+<p>Per supporto operativo su come cambiare fornitore trovi le guide su <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/"><strong>cambio fornitore luce e gas</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura contatore</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro contatore</strong></a>.</p>
+
+<h3>Offerte luce: Enel Fix Web Luce vs Eni Fixa Time Smart Luce</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="34,00&#8364;" img-src="" title-main="Enel Fix Web Luce" subtitle="Prezzo componente: 0,135 &euro;/kWh - Quota fissa 12 &euro;/mese - Profilo 1.200 kWh/anno - Stima mensile 34,00&euro;" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" cta-left-color="primary" cta-left-text="Scopri di pi&ugrave;"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="27,00&#8364;" img-src="" title-main="Fixa Time Smart Luce" subtitle="Prezzo componente: 0,1360 &euro;/kWh - Quota fissa 5 &euro;/mese - Profilo 1.200 kWh/anno - Stima mensile 27,00&euro;" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" cta-left-color="primary" cta-left-text="Scopri di pi&ugrave;"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Quando scegliere Enel per la luce</strong></h4> <ul class="ppn-list-clean"> <li>&#9889; Se vuoi un <strong>ecosistema completo</strong>: l'app Enel Energia ti permette di fare autolettura, pagare le bollette, gestire il contratto e monitorare i consumi — senza mai chiamare il call center.</li> <li> Se cerchi <strong>continuita' di servizio</strong> e un brand che gia' conosci. Enel ha anche la rete Spazio Enel per chi vuole parlare con un operatore di persona.</li> </ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Quando conviene Eni per la luce</strong></h4> <ul class="ppn-list-clean"> <li>&#128176; Eni Fixa Time Smart Luce ha una <strong>quota fissa di soli 60 &#8364;/anno</strong> (5 &#8364;/mese) contro i 144 &#8364;/anno di Enel — per profili di consumo medio-bassi la differenza sulla bolletta annua e' di oltre 80 &#8364;.</li> <li> Prezzo kWh simile a Enel (0,1360 vs 0,135 &#8364;/kWh): la vera differenza sta nella componente fissa, non nell'energia.</li> </ul> </div> </div>
+
+<h3>Offerte gas: Enel o Eni per il gas</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="40,00&#8364;" img-src="" title-main="Enel Fix Web Gas" subtitle="Prezzo componente: 0,420 &euro;/Smc - Quota fissa 12 &euro;/mese - Profilo 800 Smc/anno - Stima mensile 40,00&euro;" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" cta-left-color="primary" cta-left-text="Scopri di pi&ugrave;"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="51,25&#8364;" img-src="" title-main="Fixa Time Smart Gas" subtitle="Prezzo componente: 0,6935 &euro;/Smc - Quota fissa 5 &euro;/mese - Profilo 800 Smc/anno - Stima mensile 51,25&euro;" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" cta-left-color="primary" cta-left-text="Scopri di pi&ugrave;"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Enel per il gas: pro e contro</strong></h4> <ul class="ppn-list-clean"> <li> Gli strumenti digitali sono il punto di forza: gestione bollette, autolettura e controllo contratto dall'app — tutto centralizzato.</li> <li> Per le famiglie che hanno gia' la luce con Enel, avere anche il gas semplifica la gestione domestica.</li> </ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Eni gas: attenzione al prezzo Smc</strong></h4> <ul class="ppn-list-clean"> <li>&#9888;&#65039; Sul gas la situazione si ribalta: Eni Fixa Time Smart Gas ha un <strong>prezzo materia prima di 0,6935 &#8364;/Smc</strong> contro 0,420 &#8364;/Smc di Enel — una differenza di oltre 200 &#8364;/anno su un profilo da 800 Smc.</li> <li> Il canone resta basso (60 &#8364;/anno vs 144 &#8364;/anno), ma non compensa il gap sul prezzo gas. Per il gas, <strong>Enel e' piu' conveniente</strong>.</li> </ul> </div> </div>
+$IT_NRJ0_MLluce_fullwidth_convenienti$
+
+<h2><strong>Servizio clienti Enel Energia vs Eni Plenitude</strong>: pro, contro e recensioni</h2>
+
+<p><strong>Il servizio clienti</strong> resta uno dei fattori piu' decisivi nella scelta del fornitore — ed e' l'area dove Enel e Eni mostrano differenze concrete. Nel nostro indice, Eni Plenitude ottiene 62/100 contro il 57/100 di Enel. Qui sotto trovi il confronto sintetico e poi le <strong>recensioni reali</strong> degli utenti da YouTube, Reddit, Facebook e X.</p>
+
+<div class="ppn-table-wrap"> <table class="ppn-pros-cons-table"> <thead> <tr> <th>Fornitore</th> <th>&#10003; Pro servizio clienti</th> <th>&#10007; Contro servizio clienti</th> </tr> </thead> <tbody> <tr> <td><span class="ppn-supplier">Enel Energia</span></td> <td> <ul class="ppn-list-clean"> <li>&#9989; <strong>Rete di contatto ampia</strong>: call center, app, Spazio Enel fisici, chat. Piu' canali disponibili di qualsiasi altro fornitore.</li> <li>&#9989; Buona <strong>autonomia self-service</strong>: autolettura, pagamento e gestione contratto dall'app senza interazione con operatore.</li> </ul> </td> <td> <ul class="ppn-list-clean"> <li>&#9888;&#65039; <strong>Tempi di attesa non sempre costanti</strong>: nei momenti di punta il call center rallenta sensibilmente.</li> <li>&#9888;&#65039; Qualita' percepita <strong>variabile per canale</strong>: l'app funziona bene, il telefono meno — come confermano le recensioni sotto.</li> </ul> </td> </tr> <tr> <td><span class="ppn-supplier">Eni Plenitude</span></td> <td> <ul class="ppn-list-clean"> <li>&#9989; Comunicazione generalmente <strong>lineare e chiara</strong> fin dalla prima interazione.</li> <li>&#9989; Buona <strong>continuita' tra commerciale e assistenza</strong>: il passaggio dall'attivazione alla gestione e' fluido.</li> </ul> </td> <td> <ul class="ppn-list-clean"> <li>&#9888;&#65039; In <strong>casi complessi</strong> (contestazioni bolletta, letture presunte) servono piu' passaggi e i tempi si allungano.</li> <li>&#9888;&#65039; Esperienza che puo' <strong>cambiare in base al canale</strong>: app buona, telefono con tempi variabili.</li> </ul> </td> </tr> </tbody> </table> </div>
+
+<h3>Enel o Eni: recensioni e opinioni reali degli utenti</h3>
+
+<div class="ppn-reviews-carousel-grid">
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-a">
+      <h3 class="ppn-review-box__title">Recensioni Enel Energia</h3>
+      <div class="ppn-review-box__track">
+<div class="ppn-review-slide ppn-review-slide--active">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;A proposito di Enel. Mio padre da febbraio ha comprato un pannello solare da Enel ma ancora non arriva. Ha gi&agrave; fatto numerosi reclami e telefonate.&rdquo;</p>
+  <details class="ppn-review-expand">
+    <summary>Leggi tutto</summary>
+    <p class="ppn-review-text--full">&ldquo;A proposito di Enel. Mio padre da febbraio ha comprato un pannello solare da Enel ma ancora non arriva. Ha gi&agrave; fatto numerosi reclami e telefonate. Ma che altro deve fare se da febbraio ancora non arriva?&rdquo;</p>
+  </details>
+  <div class="ppn-review-author">&mdash; @mariateresacostante359</div>
+  <a class="ppn-review-link" href="https://youtube.com/shorts/r5y18-bWSco" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Io sono ancora con Enel, e finch&eacute; posso ci resto.&rdquo;</p>
+  <div class="ppn-review-author">&mdash; @manilagambarelli6143</div>
+  <a class="ppn-review-link" href="https://youtube.com/shorts/r5y18-bWSco" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Qualche giorno fa sono stato contattato da Enel e mi hanno offerto una tariffa pi&ugrave; bassa. Incredibilmente non era truffa.&rdquo;</p>
+  <details class="ppn-review-expand">
+    <summary>Leggi tutto</summary>
+    <p class="ppn-review-text--full">&ldquo;Qualche giorno fa sono stato contattato da Enel e mi hanno offerto una tariffa pi&ugrave; bassa. Incredibilmente non era truffa. Mi han fatto passare da 0.17 a 0.13. Sono rimasto positivamente stupito, nessuno mi ha mai chiamato proponendomi di pagare meno. Mi viene da pensare che probabilmente stanno perdendo clientela.&rdquo;</p>
+  </details>
+  <div class="ppn-review-author">&mdash; Sallao</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/bollette/comments/1qlrllv/ho_guardato_le_bollette_enel_di_alcuni_amici_ma/" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Esperienza personale con Enel come solo fornitore di corrente. Casa riscaldata solo in elettrico, la pompa di calore andava in blocco...&rdquo;</p>
+  <details class="ppn-review-expand">
+    <summary>Leggi tutto</summary>
+    <p class="ppn-review-text--full">&ldquo;Esperienza personale con Enel come solo fornitore di corrente. Casa riscaldata solo in elettrico, la pompa di calore d&rsquo;inverno andava continuamente in blocco perch&eacute; ha un sensore che la spenge quando rileva un calo di corrente sotto i 195v. Cambiato gestore (e solo quello, ovviamente), mai pi&ugrave; un blocco.&rdquo;</p>
+  </details>
+  <div class="ppn-review-author">&mdash; baio 73</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/Italia/comments/1jzp1br/il_servizio_offerto_da_enel_%C3%A8_al_limite_del/" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">4</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-b">
+      <h3 class="ppn-review-box__title">Recensioni Eni Plenitude</h3>
+      <div class="ppn-review-box__track">
+<div class="ppn-review-slide ppn-review-slide--active">
+  <div class="ppn-review-source ppn-review-source--x"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</div>
+  <p class="ppn-review-text">&ldquo;Con eni gas e luce invece bolletta da 280 a 640&hellip;&rdquo;</p>
+  <div class="ppn-review-author">&mdash; @SolariPaolo</div>
+  <a class="ppn-review-link" href="https://x.com/SolariPaolo/status/1503456577516359684" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Plenitude mi ha fatto una lettura presunta in apertura contratto di 100mc quando ne consumo 3 al mese...&rdquo;</p>
+  <details class="ppn-review-expand">
+    <summary>Leggi tutto</summary>
+    <p class="ppn-review-text--full">&ldquo;Plenitude mi ha fatto una lettura presunta in apertura contratto di 100mc quando ne consumo 3 al mese. Mi dissero &lsquo;non si preoccupi glieli scaliamo&rsquo;. Il contatore segnava 1230, addebitati fino a 1335. In buona fede ho pensato: finch&eacute; non arrivo a 1335 le bollette saranno a zero. E invece no, hanno fatto due bollette a zero e poi hanno ricominciato ad addebitare i metri cubi. Morale: sto pagando senza consumare.&rdquo;</p>
+  </details>
+  <div class="ppn-review-author">&mdash; @gaspy75</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=a1Yu070wzKw" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;A noi addirittura Eni Luce e Gas ci hanno annullato il contratto e messo gli aumenti, pur scritto nero su bianco che la scadenza era 2 anni in avanti.&rdquo;</p>
+  <div class="ppn-review-author">&mdash; @humanoidkiler95</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=a1Yu070wzKw" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Io per il gas ho scelto Eni: mi &egrave; arrivata la bolletta da 260 euro.&rdquo;</p>
+  <div class="ppn-review-author">&mdash; @rosariapierno7813</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=DuRgkG73po4" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Enel &egrave; Eni sono pi&ugrave; care, sto pagando una rateazione da 270 euro. Sono dei ladri.&rdquo;</p>
+  <div class="ppn-review-author">&mdash; @antoniolapietra7103</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=DuRgkG73po4" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">5</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+</div>
+
+<script>
+setTimeout(function(){try{
+  document.querySelectorAll('.ppn-review-carousel').forEach(function(wrap){
+    var box = wrap.querySelector('.ppn-review-box');
+    if(!box) return;
+    var slides = box.querySelectorAll('.ppn-review-slide');
+    var counter = box.querySelector('.ppn-review-current');
+    var total = box.querySelector('.ppn-review-total');
+    var idx = 0;
+    if(!slides.length) return;
+    slides[0].classList.add('ppn-review-slide--active');
+    if(total) total.textContent = slides.length;
+    if(counter) counter.textContent = '1';
+    wrap.querySelectorAll('.ppn-review-arrow').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        slides[idx].classList.remove('ppn-review-slide--active');
+        if(btn.getAttribute('data-dir')==='next'){
+          idx = (idx+1) % slides.length;
+        } else {
+          idx = (idx-1+slides.length) % slides.length;
+        }
+        slides[idx].classList.add('ppn-review-slide--active');
+        if(counter) counter.textContent = (idx+1).toString();
+      });
+    });
+  });
+}catch(e){}},300);
+</script>
+
+<div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">Enel Energia o Eni Plenitude: il verdetto del nostro esperto</div> <div class="expert-subtitle">L'opinione di Daniele Pjetri, esperto in energia</div> </div> </div> <div class="review-content"><p>Enel e Eni sono i <strong>due brand piu' riconosciuti</strong> del mercato energia italiano, ma puntano su leve diverse. <strong>Enel</strong> ha il catalogo piu' ampio (41 offerte luce ARERA), l'ecosistema digitale piu' maturo e la rete Spazio Enel per chi vuole assistenza di persona. <strong>Eni Plenitude</strong> risponde con costi fissi inferiori e un servizio clienti valutato leggermente meglio nei confronti indipendenti. Per un profilo domestico standard, la differenza sulla bolletta annua dipende soprattutto dalla <strong>quota fissa</strong>: 144 &#8364;/anno di Enel contro valori inferiori di Eni sulle offerte web.</p> <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>Se vuoi gestire tutto da app</strong> <span>L'app <strong>Enel Energia</strong> permette autolettura, pagamento bollette, gestione contratto e monitoraggio consumi — senza chiamare il call center.</span></div> <div class="expert-item expert-item--eni"><strong>Se vuoi contenere i costi fissi</strong> <span><strong>Eni Plenitude</strong> propone quote fisse inferiori sulle offerte web: su profili medio-bassi il risparmio annuo e' concreto.</span></div> <div class="expert-item expert-item--enel"><strong>Se preferisci un punto fisico</strong> <span>La rete <strong>Spazio Enel</strong> ti permette di parlare con un operatore di persona — un'opzione che Eni non offre con la stessa capillarita'.</span></div> <div class="expert-item expert-item--eni"><strong>Se vuoi approfondire prima di decidere</strong> <span>Consulta anche <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/"><strong>la guida Eni Plenitude</strong></a> e <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/"><strong>la guida Enel Energia</strong></a>.</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div> <p style="font-size: 12px; color: #6c7396; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili nel mercato puo' consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p> <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest per attivare in 5 minuti l'offerta pi&ugrave; giusta per te!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="Annuncio: Papernest non e' partner di Enel Energia ne' di ENI Plenitude. 4,8/5 su Trustpilot &#11088;&#11088;&#11088;&#11088;&#11088;" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double> <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Chiama Papernest per attivare in 5 minuti l'offerta pi&ugrave; giusta per te!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="Annuncio: Papernest non e' partner di Enel Energia ne' di ENI Plenitude. 4,8/5 su Trustpilot &#11088;&#11088;&#11088;&#11088;&#11088;" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double> </div>

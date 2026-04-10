@@ -150,7 +150,7 @@
 /* ═══ TK — Content section styles ═══ */
 .tk *,.tk *::before,.tk *::after{box-sizing:border-box}
 .tk{font-family:inherit;color:#2B2B2B;line-height:1.5}
-.tk h2{font-weight:800;font-size:22px;margin-bottom:14px}
+.tk h2{font-weight:700;font-size:22px;margin-bottom:14px}
 .tk p{font-size:15px;line-height:1.7;color:#444;margin-bottom:10px}
 .tk strong{color:#2B2B2B}
 .tk .sec{margin-bottom:40px}
@@ -328,9 +328,14 @@
 .tk .dc svg path:hover{filter:brightness(1.1)}
 </style>
 
+<div class="tk" style="margin-bottom:14px">
+<p>Inserisci la tua spesa mensile e il tipo di fornitura: il simulatore confronta le offerte di 9 fornitori con i prezzi reali dal <a href="https://www.ilportaleofferte.it/" target="_blank" rel="noopener">Portale Offerte ARERA</a> e ti mostra quanto puoi risparmiare. Bastano 2 minuti.</p>
+<p style="font-size:13px;color:#666">La stima si basa sulla formula (prezzo unitario &times; consumo annuo + quota fissa) / 12 e copre la componente energia. Non include oneri di rete, imposte e IVA &mdash; voci uguali per tutti i fornitori.</p>
+</div>
+
 <div class="ckq">
 <div class="ckq-w">
-<div class="ckq-wh"><h3>&#128269; Simula la tua bolletta luce e gas</h3><span class="ckq-badge">2 min</span></div>
+<div class="ckq-wh"><h3>&#128269; Simula la tua bolletta</h3><span class="ckq-badge">2 min</span></div>
 <div class="ckq-wb">
 
 <!-- ═══ GATE RADIOS (direct siblings of step divs — NO wrapper div) ═══ -->
@@ -481,6 +486,13 @@
 
 <ppn-cta-block-double class="show-call-opened" style="--primary-color:#5A52FF;--cta-txt-color:white;--cta-hover-color:#5A52FF;--cta-bg-color:#00C5AF" type="default" first-cta-active-mode="call" text-title="Scopri l'offerta adattata al tuo profilo per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">I nostri consulenti ti guidano gratuitamente nella scelta dell'offerta adattata al tuo profilo.</ppn-cta-block-double>
 <ppn-cta-block-double class="show-call-closed" style="--primary-color:#5A52FF;--cta-txt-color:white;--cta-hover-color:#5A52FF;--cta-bg-color:#00C5AF" type="default" text-title="Scopri l'offerta adattata al tuo profilo per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">I nostri consulenti ti guidano gratuitamente nella scelta dell'offerta adattata al tuo profilo.</ppn-cta-block-double>
+
+<!-- ═══ MERCATO LIBERO vs TUTELATO ═══ -->
+<section class="sec">
+<h2>Mercato libero e mercato tutelato: cosa cambia nel 2026</h2>
+<p>Dal luglio 2025 la tutela sul gas &egrave; terminata: tutti i clienti domestici sono passati al <a href="https://www.papernest.it/luce-gas/guida/differenza-mercato-libero-tutelato/">mercato libero</a>. Per la luce, il <a href="https://www.papernest.it/luce-gas/mercato-energetico/servizio-tutele-graduali/">Servizio a Tutele Graduali</a> resta attivo fino al 2027, ma le offerte del mercato libero possono gi&agrave; risultare pi&ugrave; convenienti.</p>
+<p>Confrontare le offerte non &egrave; mai stato cos&igrave; importante: i prezzi della materia prima variano ogni mese con il <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">PUN</a> (luce) e il <a href="https://www.papernest.it/luce-gas/mercato-energetico/psv/">PSV</a> (gas), e le differenze tra fornitori possono superare i 15-20&euro; al mese sullo stesso consumo.</p>
+</section>
 
 <!-- ═══ ACCORDION FORNITORI (native details/summary) ═══ -->
 <section class="sec">
@@ -873,6 +885,13 @@
 <p class="src">Fonte: elaborazione dati ARERA, Q1 2026. Spesa su consumo tipo 2.700 kWh/anno.</p>
 </div>
 </div>
+</section>
+
+<!-- ═══ COSTO MEDIO BOLLETTA ITALIA ═══ -->
+<section class="sec">
+<h2>Quanto costa la bolletta luce e gas in Italia nel 2026</h2>
+<p>Secondo i dati ARERA, una famiglia tipo con consumo di 2.700 kWh/anno di luce e 1.400 Smc/anno di gas spende in media tra 1.300 e 1.600&euro; all'anno, a seconda del fornitore e della zona geografica. Le variabili principali sono il <a href="https://www.papernest.it/luce-gas/guida/consumo-medio-luce/">consumo effettivo</a>, il tipo di tariffa scelta (fissa o variabile) e la <a href="https://www.papernest.it/luce-gas/guida/calcolo-costo-luce/">composizione del prezzo</a>.</p>
+<p>La differenza tra il fornitore pi&ugrave; caro e quello pi&ugrave; economico pu&ograve; arrivare a 200&euro;/anno sulla sola componente energia. Usa il simulatore per confrontare le offerte in base al tuo consumo reale.</p>
 </section>
 
 $IT_NRJ_CTA_fullwidth_general_nrj0$

@@ -82,7 +82,7 @@ skills/
 3. Esegui `italian-proofreader` skill
 4. Copia in WP
 
-## Stato tecnico (2026-04-01 — versione v1.4)
+## Stato tecnico (2026-04-08 — versione v1.5)
 
 | Componente | Stato |
 |---|---|
@@ -101,7 +101,11 @@ skills/
 | CTA wording | "offerta adattata al tuo profilo" (legal compliance — MAI "offerta migliore") |
 | Metodologia papernest | `.ckq-disc <details>` FUORI dal box quiz. 10 punti: formula, consumo, nota costi aggiuntivi (% esatta in arrivo da Andrea), fonti ARERA/GME/Snam, disclaimer recensioni, modello business, trasparenza ranking |
 | Pie chart | Centro canvas vuoto (nessun testo €/mese) |
-| Quiz header | `.ckq-wh h3{color:#fff}` esplicito |
+| Quiz header | `.ckq-wh h3{color:#fff}` esplicito. Titolo: "Simula la tua bolletta" (senza "luce e gas") |
+| H2 font-weight | `.tk h2{font-weight:700}` — allineato a standard papernest (era 800, corretto in v1.5) |
+| Intro pre-quiz | 2 paragrafi `.tk` prima del quiz: cosa fa il tool + nota formula/fonti. Nessun H2 |
+| Sezione mercato libero | H2 "Mercato libero e mercato tutelato: cosa cambia nel 2026" — tra CTA pre-accordion e accordion. 4 internal link |
+| Sezione costo medio | H2 "Quanto costa la bolletta luce e gas in Italia nel 2026" — tra mappa e torta. 2 internal link |
 | CSS quiz offers | `display:flex` solo quando radio checked (no normalize rule separata → evita duplicazione 3x) |
 | Accordion comments | Commenti reali da Reddit/X/YouTube con link alla fonte. Badge piattaforma: `r/` (#ff4500), `𝕏` (#000), `▶` (#ff0000). Magis: commenti placeholder (nessun URL fornito) |
 
@@ -127,16 +131,19 @@ Quiz in 4 step in formato compatto, da usare come costante WP (`$...$`) in altre
 
 ## Sezioni in codice_testo.html (ordine)
 
-1. Quiz "Check-up energia" (5 step, CSS radio gate)
-2. Grafico barre — confronto costo annuale (Canvas, animato post-quiz)
-3. Metodologia papernest (`.ckq-disc <details>` — FUORI dal box quiz, 10 punti trasparenza/legal)
-4. Callout — perché i prezzi variano
-5. Accordion fornitori (7 fornitori: 3 partner + 4 non-partner. Layout rv 38% + acc-offers flex:1, flex-wrap:nowrap, mobile breakpoint 580px)
-6. Callout — cambio fornitore gratis
-7. Mappa Italia SVG — prezzi per macro-area (5 aree, highlight via JS)
-8. Torta 3D — composizione bolletta (Canvas API, no librerie)
-9. CTA finale `<ppn-cta-block-double>`
-10. URL param pre-fill JS (`setTimeout 400ms`) — legge `?tipo=&casa=` + sessionStorage, avanza quiz a Step 3
+1. Intro pre-quiz (2 `<p>` dentro `.tk` — cosa fa il tool + nota formula)
+2. Quiz "Check-up energia" (5 step, CSS radio gate)
+3. Grafico barre — confronto costo annuale (Canvas, animato post-quiz)
+4. Metodologia papernest (`.ckq-disc <details>` — FUORI dal box quiz, 10 punti trasparenza/legal)
+5. Callout — perché i prezzi variano
+6. Mercato libero e mercato tutelato (H2 + 2 paragrafi, 4 internal link)
+7. Accordion fornitori (9 fornitori: 3 partner + 6 non-partner. Layout rv 38% + acc-offers flex:1, flex-wrap:nowrap, mobile breakpoint 580px)
+8. Callout — cambio fornitore gratis
+9. Mappa Italia SVG — prezzi per macro-area (5 aree, highlight via JS)
+10. Quanto costa la bolletta in Italia nel 2026 (H2 + 2 paragrafi, 2 internal link)
+11. Torta/Donut — composizione bolletta (SVG statico + legenda interattiva)
+12. CTA finale `<ppn-cta-block-double>`
+13. URL param pre-fill JS (`setTimeout 400ms`) — legge `?tipo=&casa=&pers=&uso=` + sessionStorage, avanza quiz
 
 ## ID/name critici (non rinominare)
 

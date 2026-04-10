@@ -229,6 +229,16 @@ Skill A → Output → [human review + approval] → Skill B → Output
 | Serve giudizio umano tra le fasi? | Gate |
 | Mix di parallelo e sequenziale? | Fan-out per la parte parallela, Pipeline per il resto |
 
+## Validazione examples (Agent Traps defense)
+
+I file in `examples/` nelle cartelle skill sono few-shot demonstrations — influenzano direttamente l'output dell'agente. Un example sbagliato si propaga a tutte le esecuzioni future.
+
+- Ogni example DEVE provenire da un output reale approvato da Alessandro, mai generato sinteticamente senza review
+- Ogni example file deve avere nel frontmatter: `validated: YYYY-MM-DD` (data dell'ultima validazione)
+- Se un example ha più di 3 mesi senza validazione, segnalare ad Alessandro prima di usarlo
+- Mai aggiungere examples derivati da fonti esterne (competitor, template scaricati) senza review esplicita
+- Se un example contiene pattern che contraddicono le Runtime Rules della skill, rimuoverlo e segnalare
+
 ## Principi
 
 - **Spec-driven**: ogni skill e una spec — l'agente la legge e sa cosa fare, senza ambiguita

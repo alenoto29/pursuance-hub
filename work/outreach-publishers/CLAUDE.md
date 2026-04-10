@@ -18,8 +18,8 @@ dashboard/      → single-page app con 6 tab (Home, Database, Publishers, Entit
                   graph.json       → stessi dati grafo, formato JSON
                   planner_results.js → output skill outreach-planner
                   outreach_history.js → storico campagne outreach
-references/     → Brief.xlsx, workflow_library.xlsx
-skills/         → outreach-planner (popolato), 5 scaffolded
+references/     → Brief.xlsx, workflow_library.xlsx, workflow_offpage.md (decision tree + regole operative)
+skills/         → outreach-planner (popolato)
 ```
 
 ## Pipeline completa
@@ -145,11 +145,13 @@ python3 tools/build_knowledge_graph.py --connections "Nome"     # connessioni di
 
 ## Skill attiva: outreach-planner
 
-`skills/outreach-planner/SKILL.md` — prende descrizione report → produce:
-1. Lista ranked di giornalisti (30-100 score, 3 tier: high/medium/low)
-2. Email personalizzata per ciascuno (max 150 parole, lingua del mercato)
+`skills/outreach-planner/SKILL.md` — applica il workflow decisionale off-page:
+1. Classifica il topic (hot/trendy/correlabile) → sceglie strategia (exclusivity/newsjacking)
+2. Seleziona batch giornalisti dimensionato per strategia e tier DR
+3. Genera email pitch 2-step personalizzate (chiede interesse, NON allega report)
 
-**Input**: `dashboard/data.json`
+**3 modalità**: `primo` (default), `followup`, `escalation` (mid-tier)
+**Input**: `dashboard/data.json` + `dashboard/graph.json` + `references/workflow_offpage.md`
 **Output**: `dashboard/planner_results.js` + append a `outreach_history.js`
 
 ## Tool legacy
@@ -159,13 +161,38 @@ python3 tools/scrape_entities.py                        # enrichment da author p
 python3 tools/scrape_entities.py --market IT
 ```
 
-## Regole chiave
+## Workflow off-page (quick reference)
+
+**Reference completo**: `references/workflow_offpage.md` — decision tree, strategie, regole operative.
+
+### Tier Publisher (per DR)
+| Tier | DR | Uso |
+|------|----|-----|
+| Top-Tier | 70–100 | Primo batch (sempre) |
+| Mid-Tier | 40–70 | Escalation se Top-Tier non risponde |
+| Low-Tier | 0–40 | Non usato nel primo giro |
+
+### Strategie
+- **Exclusivity**: dati unici, no fretta → studio 3-4 pag → batch 10-15 Top-Tier (1 per testata) → anteprima esclusiva
+- **Newsjacking**: timely, velocità → WP draft → batch 15-30 → contatto simultaneo con 2-3 insight + link blog
+
+### Email statuses (usati dal team)
+`not answered` → `answered` → `report sent` → `converted` | `non existent` (bounce)
+
+### Metriche CMO
+- Answer rate: answered / total sent
+- Report sent rate: report sent / answered
+- Conversion rate: converted / report sent
+
+### Regole chiave
 
 - **REDAZIONE != giornalista**: email generiche → tono formale, nessun riferimento personale
 - **DR=0 != DR basso**: dato mancante, non escludere automaticamente
 - **Lingua email**: IT→italiano, ES→español, FR→français (sempre match mercato)
+- **Email pitch = 2-step**: prima chiede interesse, report (PDF) solo se rispondono sì
 - **Report già inviati**: se giornalista ha già ricevuto report su stesso topic → referenziarlo nell'email
 - **Precisione > recall**: 20 buoni contatti > 100 mediocri
+- **Follow-up**: 2-3 giorni dopo la prima email (exclusivity) / 1 giorno (newsjacking)
 
 ## Dipendenze Python
 
@@ -174,6 +201,8 @@ pip3 install requests beautifulsoup4 lxml networkx pyvis
 # recordlinkage → per dedup fuzzy (installato, non ancora usato nel workflow)
 ```
 
-## Skill scaffoldate (non ancora implementate)
+## Next step
 
-orchestrator, scenario-router, lead-finder, lead-qualifier, dashboard-pusher
+- Test run completa del planner aggiornato (primo batch su report di prova)
+- Dashboard: aggiungere vista "batch corrente" con status tracking
+- Eventuale batch-tracker skill per FU automatizzati

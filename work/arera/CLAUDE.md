@@ -4,7 +4,7 @@ Data warehouse snapshot ARERA Portale Offerte. Dati ufficiali mercato energetico
 
 ## Struttura dati
 
-8 file in 2 snapshot temporali (2026-03-23 e 2026-03-31):
+12 file in 3 snapshot temporali (2026-03-23, 2026-03-31 e 2026-04-07):
 
 | File | Formato | Contenuto | Size |
 |---|---|---|---|
@@ -33,8 +33,13 @@ Data warehouse snapshot ARERA Portale Offerte. Dati ufficiali mercato energetico
 - Encoding: latin-1 o cp1252, non UTF-8
 - Match offerte per `COD_OFFERTA`, fallback su `nome_offerta|fornitore`
 
+## Workflow operativo
+
+Oltre al confronto temporale tra snapshot, la pipeline identifica quali pagine papernest.it esistenti necessitano aggiornamenti (prezzi variati, offerte rimosse/aggiunte) e produce le nuove costanti WP da importare. Aggiornamento settimanale.
+
 ## Chi usa questi dati
 
 - `work/scheda-offerta/tools/01_arera_extractor.py` — estrae prezzi offerta specifica
 - `work/audit/audit podi/html podi/` — dati ARERA per podio offerte
 - `work/skills/arera-comparator/` — confronto temporale
+- `work/arera/fornitori_changes.py` — report HTML per-fornitore con dropdown esplorativo
