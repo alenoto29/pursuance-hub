@@ -126,6 +126,7 @@ h1 span{color:var(--accent)}
 <li><strong>Workflow:</strong> Come lavori, preferenze, processi</li>
 <li><strong>Vincoli:</strong> Cosa NON fare, limiti, politiche</li>
 <li><strong>@import:</strong> Riferimenti a file specifici da leggere</li>
+<li><strong>Skill disponibili:</strong> Lista delle skill nel progetto, se presenti (<code>skills/nome-skill/SKILL.md</code>)</li>
 </ul>
 </div>
 <div class="card" style="border-color:rgba(239,68,68,.3)">
@@ -170,7 +171,11 @@ Sei un Growth Analyst senior specializzato in campagne Google Ads per il mercato
 <span style="color:var(--accent)">## Workflow</span>
 - Per analisi campagne: leggi il CSV, identifica pattern, suggerisci ottimizzazioni
 - Per copy ads: genera 5 varianti, poi auto-valuta con criteri CTR/chiarezza/CTA
-- Report: formato HTML quando possibile, con grafici Chart.js</div>
+- Report: formato HTML quando possibile, con grafici Chart.js
+
+<span style="color:var(--text)">## Skill disponibili</span>
+- campaign-analyzer: analisi automatica campagne Google Ads (`skills/campaign-analyzer/SKILL.md`)
+- ad-copy-generator: generazione e valutazione copy ads (`skills/ad-copy-generator/SKILL.md`)</div>
 </div>
 
 <div class="card">
@@ -213,6 +218,10 @@ Sei un Growth Analyst senior specializzato in campagne Google Ads per il mercato
 <div>
 <label style="color:var(--cyan)">Workflow (Come lavori)</label>
 <textarea id="bWorkflow" oninput="updatePreview()" placeholder="Es: Per analisi campagne: leggi CSV, identifica pattern, suggerisci..."></textarea>
+</div>
+<div>
+<label style="color:var(--purple, #a855f7)">Skill disponibili (Se il progetto ha skill)</label>
+<textarea id="bSkills" oninput="updatePreview()" placeholder="Es: - offer-page-generator: genera schede offerta HTML\n- seo-audit: audit SEO on-page completo"></textarea>
 </div>
 <div>
 <label style="color:var(--red)">Vincoli (Cosa NON fare)</label>
@@ -278,6 +287,7 @@ const prefills = {
         style: "- Lingua: italiano, termini tecnici in inglese\n- Formato: sempre strutturato con heading e bullet points\n- Dati: includi sempre numeri concreti, mai generalita\n- Ogni analisi deve concludersi con 'Next Steps' azionabili",
         context: "- Azienda: papernest — comparatore offerte energia\n- Mercati: Italia, Francia, Spagna\n- Modello: lead generation\n- Budget campagna: €3.000-8.000/mese per mercato\n- KPI: CPA, Conversion Rate, ROAS",
         workflow: "- Analisi campagne: leggi CSV → identifica pattern → suggerisci ottimizzazioni\n- Copy ads: genera 5 varianti → auto-valuta con criteri CTR/chiarezza/CTA\n- Report: formato HTML con grafici Chart.js quando possibile",
+        skills: "",
         constraints: "- NON inventare dati di performance\n- NON suggerire strategie >€10.000/mese\n- Compliance: evitare claim di risparmio non verificabili\n- Dati clienti confidenziali"
     },
     seo: {
@@ -285,6 +295,7 @@ const prefills = {
         style: "- Lingua: italiano, termini SEO in inglese\n- Formato: report strutturati con dati e raccomandazioni\n- Includi sempre: keyword target, search intent, volume stimato\n- Output HTML per deploy su WordPress quando richiesto",
         context: "- Sito: papernest.it\n- Nicchia: comparazione offerte energia (luce e gas)\n- Competitor: segugio.it, facile.it, selectra.net\n- CMS: WordPress\n- Componente offerte: ppn-deal\n- MCP disponibile: Firecrawl per scraping",
         workflow: "- Analisi keyword: clustering per intent, volume, difficulty\n- Contenuti: outline → draft → ottimizzazione on-page\n- Schede offerta: template HTML con dati strutturati\n- Deploy: testo separato da CSS/JS (regola WordPress)",
+        skills: "- seo-audit: audit SEO on-page completo\n- offer-page-generator: genera schede offerta HTML",
         constraints: "- NON copiare contenuti competitor\n- Rispettare le linee guida E-E-A-T di Google\n- Schede offerta: dati offerta DEVONO essere accurati\n- Non usare tecniche black-hat"
     }
 };
@@ -295,12 +306,13 @@ function prefill(type){
     document.getElementById('bStyle').value = p.style;
     document.getElementById('bContext').value = p.context;
     document.getElementById('bWorkflow').value = p.workflow;
+    document.getElementById('bSkills').value = p.skills || '';
     document.getElementById('bConstraints').value = p.constraints;
     updatePreview();
 }
 
 function clearBuilder(){
-    ['bRole','bStyle','bContext','bWorkflow','bConstraints'].forEach(id=>document.getElementById(id).value='');
+    ['bRole','bStyle','bContext','bWorkflow','bSkills','bConstraints'].forEach(id=>document.getElementById(id).value='');
     updatePreview();
 }
 
@@ -309,12 +321,14 @@ function updatePreview(){
     const s=document.getElementById('bStyle').value;
     const c=document.getElementById('bContext').value;
     const w=document.getElementById('bWorkflow').value;
+    const sk=document.getElementById('bSkills').value;
     const v=document.getElementById('bConstraints').value;
     let md='';
     if(r) md+=`# Ruolo\n${r}\n\n`;
     if(s) md+=`## Stile Output\n${s}\n\n`;
     if(c) md+=`## Contesto\n${c}\n\n`;
     if(w) md+=`## Workflow\n${w}\n\n`;
+    if(sk) md+=`## Skill disponibili\n${sk}\n\n`;
     if(v) md+=`## Vincoli\n${v}`;
     document.getElementById('previewPanel').textContent = md || 'Compila i campi a sinistra...';
     document.getElementById('charCount').textContent = md.length + ' caratteri';

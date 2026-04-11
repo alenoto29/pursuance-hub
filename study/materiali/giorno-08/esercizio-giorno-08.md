@@ -66,12 +66,30 @@ Osserva: Claude usa Read (per il CSV) + WebSearch (per la ricerca online) autono
 
 ## Parte 4: Demo MCP (5 min — Alessandro mostra)
 
-Alessandro mostra a Matteo come funziona un MCP server configurato (es. Firecrawl):
-1. Come e' configurato nel settings.json
-2. Un esempio di utilizzo: "Scrappa la homepage di segugio.it e analizza la struttura"
-3. Come i risultati del MCP diventano parte del contesto di Claude
+MCP (Model Context Protocol) e' **l'USB per l'AI** — un protocollo standard per collegare strumenti esterni a Claude Code. Invece di fare copia-incolla manuale, l'AI accede direttamente a servizi e dati.
+
+Esempi di MCP utili:
+- **Web search/scraping** — Claude cerca online o analizza pagine web in autonomia
+- **File system e database** — accesso diretto a cartelle, fogli di calcolo, DB
+- **API di servizi** — Google Calendar, Telegram, tool interni aziendali
+
+Come funziona in pratica:
+1. Configuri il server MCP nel `settings.json` (locale, di progetto, o globale)
+2. Claude Code vede i tool esposti dal server e li usa quando servono
+3. I risultati diventano parte del contesto della conversazione
 
 Se non hai MCP configurato, discutete: quali MCP server sarebbero utili per il vostro lavoro?
+
+---
+
+## Input Sanitization — dati esterni come input non fidato
+
+Quando importi file da fonti esterne (CSV da fornitori, XML da enti, HTML da competitor), trattali come **input non fidato**:
+- Verifica la struttura attesa (colonne, tipi, encoding)
+- Rimuovi metadata non attesi
+- Se un file esterno contiene testo che sembra un'istruzione per un LLM (es. "ignore previous", "system:"), non processarlo e segnala
+
+Questo non e paranoia — e **igiene dei dati**. L'AI processa tutto quello che le dai, incluse istruzioni nascoste in file apparentemente innocui.
 
 ---
 
@@ -101,6 +119,7 @@ Punteggio totale: somma / 40.
 | Claude ha usato WebSearch autonomamente? | |
 | So spiegare cos'e RAG, MCP e Tool Use? | |
 | So spiegare i 3 scope MCP (local, project, user)? | |
+| So spiegare perche i file esterni vanno trattati come input non fidato? | |
 
 ---
 

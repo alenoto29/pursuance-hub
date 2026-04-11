@@ -139,40 +139,50 @@
         </table>
     </div>
 
-    <!-- 6 Componenti -->
+    <!-- 8 Sezioni di una Skill -->
     <div class="card">
-        <h3>I 6 componenti di una Spec</h3>
-        <p style="margin-bottom:16px;">Ogni spec completa contiene questi 6 blocchi. Ognuno riduce l'ambiguita e aumenta la qualita dell'output.</p>
+        <h3>Le 8 sezioni di una Skill (Anatomia SKILL.md)</h3>
+        <p style="margin-bottom:16px;">Ogni skill completa contiene queste 8 sezioni. Insieme definiscono un contratto eseguibile, non un prompt ambiguo.</p>
         <div class="comp-grid">
             <div class="comp-item" style="border-left-color:var(--accent);">
-                <h4>1. Obiettivo</h4>
-                <p>Cosa deve essere prodotto e perche. Non il "come", ma il "cosa" e il "perche".</p>
-                <p style="margin-top:6px;"><code>Genera un report settimanale delle campagne Google Ads per il team marketing</code></p>
-            </div>
-            <div class="comp-item" style="border-left-color:var(--cyan);">
-                <h4>2. Contesto</h4>
-                <p>Informazioni di background che l'AI non puo sapere: stack tecnico, target, vincoli di business.</p>
-                <p style="margin-top:6px;"><code>Il team usa Google Sheets. I dati arrivano da Google Ads API. Budget mensile: 15K EUR.</code></p>
-            </div>
-            <div class="comp-item" style="border-left-color:var(--amber);">
-                <h4>3. Vincoli</h4>
-                <p>Limiti tecnici, di formato, di stile, di dimensione. Tutto cio che NON deve fare.</p>
-                <p style="margin-top:6px;"><code>Max 1 file HTML. Niente framework. Dati tabellari, no grafici. Mobile-friendly.</code></p>
-            </div>
-            <div class="comp-item" style="border-left-color:var(--green);">
-                <h4>4. Output atteso</h4>
-                <p>Struttura precisa di cio che l'AI deve consegnare. File, formato, naming convention.</p>
-                <p style="margin-top:6px;"><code>File: report-w{N}.html con tabella KPI, sezione anomalie, summary 3 righe.</code></p>
-            </div>
-            <div class="comp-item" style="border-left-color:var(--purple);">
-                <h4>5. Criteri di successo</h4>
-                <p>Come valuti se l'output e "fatto bene". Devono essere oggettivi e testabili.</p>
-                <p style="margin-top:6px;"><code>CTR calcolato correttamente. CPA < media mercato evidenziato. Totali a fondo tabella.</code></p>
+                <h4>1. Intent</h4>
+                <p>Il cuore della skill. Definisce: Obiettivo (misurabile), Ottimizza per (priorita), Sacrifica (tradeoff accettabile), Successo e Fallimento.</p>
+                <p style="margin-top:6px;"><code>Obiettivo: produrre cluster keyword azionabili in &lt;10 min</code></p>
             </div>
             <div class="comp-item" style="border-left-color:var(--red);">
-                <h4>6. Edge cases</h4>
-                <p>Cosa succede quando qualcosa va storto: dati mancanti, valori anomali, errori.</p>
-                <p style="margin-top:6px;"><code>Se una campagna ha 0 impressions, mostra "Pausata" invece di 0%. Se CPA > 50 EUR, flag rosso.</code></p>
+                <h4>2. Gotchas</h4>
+                <p>Errori reali incontrati nell'uso. Vuote all'inizio — si riempiono dopo 3-5 usi, solo con evidenze, mai con ipotesi.</p>
+                <p style="margin-top:6px;"><code>Pattern: errore → Gotcha update → fix → commit insieme</code></p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--amber);">
+                <h4>3. Runtime Rules</h4>
+                <p>Regole non negoziabili, specifiche (non generiche). Max 8. Sono i vincoli che l'agente DEVE rispettare.</p>
+                <p style="margin-top:6px;"><code>"Dati solo dal file ARERA" batte "Usa fonti affidabili"</code></p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--purple);">
+                <h4>4. Test Prompt</h4>
+                <p>2-3 test che verificano l'OUTPUT, non se l'agente ha seguito gli step. Almeno 1 edge case / input inatteso.</p>
+                <p style="margin-top:6px;"><code>Lancia con CSV vuoto — deve ritornare errore, non report vuoto</code></p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--cyan);">
+                <h4>5. Input</h4>
+                <p>Formato esatto di cio che la skill riceve. Se manca: errore e stop, non inventare dati.</p>
+                <p style="margin-top:6px;"><code>File CSV con colonne: Campaign, Cost, Impressions, Clicks, Conversions</code></p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--green);">
+                <h4>6. Workflow</h4>
+                <p>Step numerati in sequenza. Include decision point (se X → Y, altrimenti Z). DEVE includere validazione output prima della consegna.</p>
+                <p style="margin-top:6px;"><code>1. Leggi CSV → 2. Calcola KPI → 3. Se CPA > soglia → flag → 4. Valida HTML → 5. Salva</code></p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--accent);">
+                <h4>7. Output</h4>
+                <p>Deliverable con naming convention e formato preciso. Se la skill e in pipeline, include Output Contract.</p>
+                <p style="margin-top:6px;"><code>File: report-w{N}.html — tabella KPI, sezione anomalie, summary 3 righe</code></p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--red);">
+                <h4>8. QA Gates</h4>
+                <p>Checklist binaria (pass/fail) — controlli misurabili che l'output deve superare prima della consegna.</p>
+                <p style="margin-top:6px;"><code>[ ] CTR calcolato correttamente [ ] Zero divisioni per zero [ ] HTML valido</code></p>
             </div>
         </div>
     </div>
@@ -285,16 +295,17 @@ Identifica pagine orfane e opportunita di link interni.
 <div class="section" id="skill">
     <div class="section-header">
         <h1>Creare <span>Skills</span></h1>
-        <p>Una Skill e una spec trasformata in comando riutilizzabile. Vive in <code style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:4px;">.claude/commands/</code> come file Markdown.</p>
+        <p>Una Skill e una spec trasformata in comando riutilizzabile. Vive in <code style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:4px;">skills/nome-skill/SKILL.md</code> dentro la cartella del progetto.</p>
     </div>
 
     <div class="card">
         <h3>Cos'e una Skill?</h3>
         <ul>
-            <li>Un file <strong>.md</strong> dentro <code>.claude/commands/</code> (progetto) o <code>~/.claude/commands/</code> (globale)</li>
-            <li>Si invoca con <strong>/nome-file</strong> dentro Claude Code</li>
-            <li>Puo accettare argomenti tramite <strong>$ARGUMENTS</strong></li>
-            <li>E sostanzialmente una spec con un trigger — trasforma un workflow ripetitivo in un one-liner</li>
+            <li>Un file <strong>SKILL.md</strong> dentro <code>skills/nome-skill/</code> nella cartella del progetto</li>
+            <li>Puo contenere sottocartelle: <code>scripts/</code>, <code>references/</code>, <code>examples/</code>, <code>assets/</code>, <code>data/</code></li>
+            <li>Si invoca con <strong>/nome-skill</strong> dentro Claude Code</li>
+            <li>E sostanzialmente una spec eseguibile — trasforma un workflow ripetitivo in un one-liner</li>
+            <li>Skill di progetto → <code>{progetto}/skills/</code> | Riutilizzabili → <code>personal/skills/</code> | Condivise work → <code>work/skills/</code></li>
         </ul>
     </div>
 
@@ -302,30 +313,94 @@ Identifica pagine orfane e opportunita di link interni.
         <h3>Anatomia di una Skill</h3>
         <p style="margin-bottom:12px;">Ogni skill segue questo formato universale. Compilalo e hai una skill pronta.</p>
         <div class="code-block">
-            <div class="code-header"><span>SKILL.md — Formato Universale</span><button class="copy-btn" onclick="copyCode(this)">Copia</button></div>
-            <div class="code-body"><span class="cm"># {Nome della Skill}</span>
+            <div class="code-header"><span>skills/nome-skill/SKILL.md — Formato Universale</span><button class="copy-btn" onclick="copyCode(this)">Copia</button></div>
+            <div class="code-body"><span class="cm">---
+name: nome-skill
+description: "Cosa fa, quando attivarla, keyword trigger. Max 300 char."
+---</span>
 
-<span class="kw">## Descrizione</span>
-{Cosa fa questa skill in una frase}
+<span class="cm"># Nome Skill</span>
+
+Frase singola: cosa fa questa skill.
+
+<span class="kw">## Intent</span>
+- <span class="val">Obiettivo</span>: [misurabile — es. "produrre cluster keyword azionabili in &lt;10 min"]
+- <span class="val">Ottimizza per</span>: [cosa ha priorita — es. "rilevanza keyword > volume"]
+- <span class="val">Sacrifica</span>: [cosa e accettabile perdere — es. "completezza esaustiva"]
+- <span class="val">Successo</span>: [come sai che ha funzionato]
+- <span class="val">Fallimento</span>: [come sai che non ha funzionato]
+
+<span class="kw">## Gotchas</span>
+<span class="warn">Da popolare dopo 3-5 usi reali. Mai con ipotesi — solo con evidenze.</span>
+
+<span class="kw">## Runtime Rules</span>
+1. [Regola non negoziabile 1 — SPECIFICA, non generica]
+2. [Max 8 regole]
+
+<span class="kw">## Test Prompt</span> (2-3)
+- Testano l'OUTPUT, non se l'agente ha seguito gli step
+- Almeno 1 edge case / input inatteso
 
 <span class="kw">## Input</span>
-<span class="val">$ARGUMENTS</span> = {cosa si aspetta come argomento}
+- [Formato esatto — se manca: errore e stop]
 
-<span class="kw">## Istruzioni</span>
-1. {Step 1 — cosa fare prima}
-2. {Step 2 — elaborazione}
-3. {Step 3 — output}
+<span class="kw">## Workflow</span>
+1. [Step numerati in sequenza]
+2. [Decision point: se X → Y, altrimenti Z]
+3. [DEVE includere validazione output prima della consegna]
 
-<span class="kw">## Vincoli</span>
-- {Vincolo 1}
-- {Vincolo 2}
+<span class="kw">## Output</span>
+- [Deliverable con naming convention e formato]
 
-<span class="kw">## Output atteso</span>
-{Formato e struttura dell'output}
+<span class="kw">## QA Gates</span>
+- [ ] [Controllo 1 — misurabile, pass/fail]
+- [ ] [Controllo 2 — misurabile, pass/fail]</div>
+        </div>
+    </div>
 
-<span class="kw">## Criteri di qualita</span>
-- {Criterio verificabile 1}
-- {Criterio verificabile 2}</div>
+    <!-- Principi per scrivere Skill -->
+    <div class="card">
+        <h3>6 principi per scrivere Skill efficaci</h3>
+        <div class="comp-grid">
+            <div class="comp-item" style="border-left-color:var(--accent);">
+                <h4>Intent prima di tutto</h4>
+                <p>Se non sai misurare il successo, non puoi scrivere la skill.</p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--green);">
+                <h4>Specifico > generico</h4>
+                <p>"Dati solo dal file ARERA" batte "Usa fonti affidabili".</p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--amber);">
+                <h4>Gotchas vuote all'inizio</h4>
+                <p>Si riempiono con l'uso, non con le ipotesi. Dopo 3-5 usi reali.</p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--cyan);">
+                <h4>Test dall'output</h4>
+                <p>Verifica il risultato, non se ha seguito gli step.</p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--purple);">
+                <h4>Max 150 righe</h4>
+                <p>Se superi, splitta in skill + file companion (references/, scripts/).</p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--red);">
+                <h4>Nasce v0.1</h4>
+                <p>Ogni skill nasce v0.1 e si stabilizza dopo 3-5 usi reali.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Output Contract + Gotcha Feedback Loop -->
+    <div class="card">
+        <h3>Pattern avanzati: Output Contract e Gotcha Loop</h3>
+        <div class="comp-grid">
+            <div class="comp-item" style="border-left-color:var(--green);">
+                <h4>Output Contract (per pipeline)</h4>
+                <p>Se la skill produce output consumato da un'altra skill, DEVE avere una sezione Output Contract con: <strong>campi obbligatori</strong>, <strong>formato</strong>, <strong>esempio minimo</strong>. Senza contratto, la pipeline si rompe silenziosamente.</p>
+            </div>
+            <div class="comp-item" style="border-left-color:var(--amber);">
+                <h4>Gotcha Feedback Loop</h4>
+                <p>Pattern: <strong>errore → Gotcha update nella skill → fix → commit insieme</strong>. Non dopo, non "quando ho tempo" — nel momento in cui hai il contesto fresco.</p>
+            </div>
         </div>
     </div>
 
@@ -337,12 +412,12 @@ Identifica pagine orfane e opportunita di link interni.
                 <p>Ogni volta che dai a Claude le stesse istruzioni piu di 2 volte, e candidato a diventare una skill.</p>
             </div>
             <div class="comp-item" style="border-left-color:var(--green);">
-                <h4>Step 2: Scrivi la spec</h4>
-                <p>Usa i 6 componenti. Testa la spec almeno una volta come prompt normale. Se funziona, e pronta.</p>
+                <h4>Step 2: Scrivi la skill</h4>
+                <p>Usa le 8 sezioni (Intent, Gotchas, Runtime Rules, Test Prompt, Input, Workflow, Output, QA Gates). Parti dall'Intent: se non sai misurare il successo, non sei pronto.</p>
             </div>
             <div class="comp-item" style="border-left-color:var(--accent);">
-                <h4>Step 3: Salva come .md</h4>
-                <p>Crea il file in <code>.claude/commands/nome-skill.md</code>. Il nome del file diventa il comando: <code>/nome-skill</code>.</p>
+                <h4>Step 3: Salva come SKILL.md</h4>
+                <p>Crea il file in <code>skills/nome-skill/SKILL.md</code> dentro il progetto. Il nome della cartella diventa il comando: <code>/nome-skill</code>.</p>
             </div>
             <div class="comp-item" style="border-left-color:var(--purple);">
                 <h4>Step 4: Testa e itera</h4>
@@ -363,24 +438,36 @@ Identifica pagine orfane e opportunita di link interni.
                     <input type="text" id="skillName" placeholder="es. report-campagne" oninput="updatePreview()">
                 </div>
                 <div class="form-group">
-                    <label>Descrizione (una frase)</label>
-                    <input type="text" id="skillDesc" placeholder="es. Genera report settimanale campagne Ads" oninput="updatePreview()">
+                    <label>Description (max 300 char, keyword trigger)</label>
+                    <input type="text" id="skillDesc" placeholder="es. Genera report settimanale campagne Ads da CSV" oninput="updatePreview()">
                 </div>
                 <div class="form-group">
-                    <label>Cosa riceve come $ARGUMENTS?</label>
-                    <input type="text" id="skillArgs" placeholder="es. percorso del file CSV con i dati" oninput="updatePreview()">
+                    <label>Intent — Obiettivo (misurabile)</label>
+                    <input type="text" id="skillObjective" placeholder="es. Produrre report KPI campagne in <5 min" oninput="updatePreview()">
                 </div>
                 <div class="form-group">
-                    <label>Istruzioni (una per riga)</label>
-                    <textarea id="skillSteps" placeholder="Leggi il file CSV&#10;Calcola KPI per campagna&#10;Genera tabella HTML con i risultati" oninput="updatePreview()"></textarea>
+                    <label>Intent — Ottimizza per / Sacrifica</label>
+                    <input type="text" id="skillTradeoff" placeholder="es. Ottimizza: accuratezza calcoli | Sacrifica: estetica avanzata" oninput="updatePreview()">
                 </div>
                 <div class="form-group">
-                    <label>Vincoli (uno per riga)</label>
-                    <textarea id="skillConstraints" placeholder="Singolo file HTML&#10;Niente dipendenze esterne&#10;Dark theme" rows="3" oninput="updatePreview()"></textarea>
+                    <label>Intent — Successo / Fallimento</label>
+                    <input type="text" id="skillSuccess" placeholder="es. Successo: report usabile senza edit | Fallimento: calcoli errati" oninput="updatePreview()">
                 </div>
                 <div class="form-group">
-                    <label>Criteri di qualita (uno per riga)</label>
-                    <textarea id="skillCriteria" placeholder="Calcoli verificabili&#10;HTML valido&#10;Mobile-friendly" rows="3" oninput="updatePreview()"></textarea>
+                    <label>Runtime Rules (una per riga, max 8)</label>
+                    <textarea id="skillRules" placeholder="Singolo file HTML, CSS inline&#10;Zero divisioni per zero&#10;Dark theme obbligatorio" rows="3" oninput="updatePreview()"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Input (formato esatto)</label>
+                    <input type="text" id="skillInput" placeholder="es. File CSV con colonne: Campaign, Cost, Impressions, Clicks" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Workflow (uno step per riga)</label>
+                    <textarea id="skillSteps" placeholder="Leggi il file CSV&#10;Calcola KPI per campagna&#10;Valida output&#10;Salva report" oninput="updatePreview()"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>QA Gates (uno per riga, pass/fail)</label>
+                    <textarea id="skillQA" placeholder="Calcoli verificabili&#10;HTML valido&#10;Mobile-friendly" rows="3" oninput="updatePreview()"></textarea>
                 </div>
             </div>
 
@@ -388,7 +475,7 @@ Identifica pagine orfane e opportunita di link interni.
                 <div class="preview-label">Live Preview</div>
                 <div class="code-block" style="margin-top:0;">
                     <div class="code-header">
-                        <span id="previewFilename">.claude/commands/skill.md</span>
+                        <span id="previewFilename">skills/skill/SKILL.md</span>
                         <button class="copy-btn" onclick="copyPreview()">Copia</button>
                     </div>
                     <div class="code-body" id="previewBody" style="min-height:300px;">
@@ -400,8 +487,8 @@ Identifica pagine orfane e opportunita di link interni.
     </div>
 
     <div class="banner" style="background:var(--amber-soft);border:1px solid rgba(245,158,11,0.3);">
-        <h3 style="color:var(--amber);">Pro tip: Skill globali vs progetto</h3>
-        <p><code style="font-family:'JetBrains Mono',monospace;">~/.claude/commands/</code> = disponibili ovunque (es. /correggi-esercizio). <code style="font-family:'JetBrains Mono',monospace;">.claude/commands/</code> = solo in quel progetto (es. /deploy-report). Parti con skills di progetto, promuovi a globali quelle che usi ovunque.</p>
+        <h3 style="color:var(--amber);">Pro tip: Dove vivono le Skill</h3>
+        <p><code style="font-family:'JetBrains Mono',monospace;">{progetto}/skills/</code> = skill di progetto. <code style="font-family:'JetBrains Mono',monospace;">personal/skills/</code> = riutilizzabili ovunque. <code style="font-family:'JetBrains Mono',monospace;">work/skills/</code> = condivise tra progetti lavorativi. Parti con skill di progetto, promuovi a riutilizzabili quelle che usi in piu contesti.</p>
     </div>
 </div>
 
@@ -420,45 +507,62 @@ Identifica pagine orfane e opportunita di link interni.
         </h3>
         <p>Genera report settimanale campagne Ads da un CSV.</p>
         <div class="code-block">
-            <div class="code-header"><span>.claude/commands/report-campagne.md</span><button class="copy-btn" onclick="copyCode(this)">Copia</button></div>
-            <div class="code-body"><span class="cm"># Report Campagne Settimanale</span>
+            <div class="code-header"><span>skills/report-campagne/SKILL.md</span><button class="copy-btn" onclick="copyCode(this)">Copia</button></div>
+            <div class="code-body"><span class="cm">---
+name: report-campagne
+description: "Genera report HTML settimanale campagne Google Ads da CSV. Trigger: report, campagne, ads weekly."
+---</span>
 
-<span class="kw">## Descrizione</span>
+<span class="cm"># Report Campagne Settimanale</span>
+
 Genera un report HTML delle campagne Google Ads a partire da un file CSV.
 
-<span class="kw">## Input</span>
-<span class="val">$ARGUMENTS</span> = percorso del file CSV esportato da Google Ads
+<span class="kw">## Intent</span>
+- <span class="val">Obiettivo</span>: Produrre report KPI campagne leggibile dal team Growth in &lt;5 min
+- <span class="val">Ottimizza per</span>: accuratezza calcoli e leggibilita anomalie
+- <span class="val">Sacrifica</span>: design avanzato (basta dark theme funzionale)
+- <span class="val">Successo</span>: report usabile senza edit manuali, calcoli verificabili
+- <span class="val">Fallimento</span>: calcoli errati, divisioni per zero, layout rotto su mobile
 
-<span class="kw">## Istruzioni</span>
-1. Leggi il file CSV specificato in $ARGUMENTS
-2. Identifica le colonne: Campaign, Cost, Impressions, Clicks, Conversions
+<span class="kw">## Gotchas</span>
+<span class="warn">Da popolare dopo 3-5 usi reali.</span>
+
+<span class="kw">## Runtime Rules</span>
+1. Singolo file HTML, CSS inline, zero dipendenze
+2. Dark theme (#0a0a0f background)
+3. Responsive, leggibile su mobile
+4. Peso &lt; 50KB
+5. 0 conversions → CPA = "N/A", mai divisione per zero
+6. 0 impressions → riga grigia con label "Pausata"
+
+<span class="kw">## Test Prompt</span>
+- CSV con una campagna a 0 conversions e una a 0 impressions
+- CSV con colonne in ordine diverso dal previsto
+- CSV vuoto (solo header) — deve ritornare errore, non report vuoto
+
+<span class="kw">## Input</span>
+- File CSV con colonne: Campaign, Cost, Impressions, Clicks, Conversions
+
+<span class="kw">## Workflow</span>
+1. Leggi il file CSV
+2. Identifica le colonne via header match (non per posizione)
 3. Per ogni campagna calcola: CTR (Clicks/Impressions*100), CPA (Cost/Conversions)
 4. Ordina per CPA crescente (migliori in cima)
-5. Genera una tabella HTML con riga totale
-6. Aggiungi sezione "Anomalie":
-   - Campagne con CPA > 40 EUR (flag rosso)
-   - Campagne con CTR > media+1 std.dev (flag verde)
+5. Genera tabella HTML con riga totale
+6. Aggiungi sezione "Anomalie" (CPA > 40 EUR rosso, CTR > media+1 std verde)
 7. Scrivi summary di 3 righe con insight principali
-8. Salva come report-w{numero_settimana}.html nella cartella corrente
+8. Valida HTML (tag chiusi, nessun errore)
+9. Salva come report-w{numero_settimana}.html
 
-<span class="kw">## Vincoli</span>
-- Singolo file HTML, CSS inline, zero dipendenze
-- Dark theme (#0a0a0f background)
-- Responsive, leggibile su mobile
-- Peso < 50KB
+<span class="kw">## Output</span>
+- File: <span class="val">report-w{N}.html</span>
+- Contenuto: header, tabella KPI, sezione anomalie, summary testuale
 
-<span class="kw">## Output atteso</span>
-File HTML con:
-- Header: "Report Campagne W{N} — {anno}"
-- Tabella KPI ordinata per CPA
-- Sezione anomalie con colori
-- Summary testuale
-
-<span class="kw">## Criteri di qualita</span>
-- Tutti i calcoli verificabili (CTR, CPA, totali)
-- Zero divisione per zero (0 conversions → CPA = "N/A")
-- 0 impressions → riga grigia con label "Pausata"
-- HTML valido, nessun errore console</div>
+<span class="kw">## QA Gates</span>
+- [ ] CTR e CPA calcolati correttamente su tutti i record
+- [ ] Zero divisioni per zero
+- [ ] HTML valido, nessun errore console
+- [ ] Leggibile su viewport 375px (iPhone SE)</div>
         </div>
     </div>
 
@@ -470,45 +574,59 @@ File HTML con:
         </h3>
         <p>Analizza una pagina competitor e genera brief di contenuto.</p>
         <div class="code-block">
-            <div class="code-header"><span>.claude/commands/analisi-competitor.md</span><button class="copy-btn" onclick="copyCode(this)">Copia</button></div>
-            <div class="code-body"><span class="cm"># Analisi Competitor SEO</span>
+            <div class="code-header"><span>skills/analisi-competitor/SKILL.md</span><button class="copy-btn" onclick="copyCode(this)">Copia</button></div>
+            <div class="code-body"><span class="cm">---
+name: analisi-competitor
+description: "Analizza pagina competitor SEO e genera brief contenuto. Trigger: competitor, analisi, brief."
+---</span>
 
-<span class="kw">## Descrizione</span>
-Analizza una pagina competitor via Firecrawl e genera un brief
-per creare contenuto migliore.
+<span class="cm"># Analisi Competitor SEO</span>
+
+Analizza una pagina competitor e genera un brief per creare contenuto migliore.
+
+<span class="kw">## Intent</span>
+- <span class="val">Obiettivo</span>: Produrre brief azionabile da pagina competitor in &lt;15 min
+- <span class="val">Ottimizza per</span>: gap di contenuto e differenziazione, non copia
+- <span class="val">Sacrifica</span>: analisi tecnica profonda (backlink, page speed)
+- <span class="val">Successo</span>: brief utilizzabile senza contesto aggiuntivo
+- <span class="val">Fallimento</span>: suggerimenti generici non basati su dati osservati
+
+<span class="kw">## Gotchas</span>
+<span class="warn">Da popolare dopo 3-5 usi reali.</span>
+
+<span class="kw">## Runtime Rules</span>
+1. Output in Markdown
+2. Non copiare frasi dal competitor
+3. Suggerimenti azionabili, non generici ("aggiungi sezione FAQ con 5 domande" non "migliora il contenuto")
+4. Max 1 pagina di brief
+5. Ogni suggerimento deve citare il dato osservato che lo giustifica
+
+<span class="kw">## Test Prompt</span>
+- URL di pagina con solo 1 paragrafo (contenuto minimo)
+- URL con struttura heading piatta (tutti H2, nessun H3)
 
 <span class="kw">## Input</span>
-<span class="val">$ARGUMENTS</span> = URL della pagina competitor da analizzare
+- URL della pagina competitor da analizzare
 
-<span class="kw">## Istruzioni</span>
-1. Usa MCP Firecrawl per scrape dell'URL in $ARGUMENTS
-2. Estrai: title tag, meta description, H1, struttura heading (H2-H4)
-3. Conta le parole del contenuto principale
-4. Identifica: keyword principale, keyword secondarie, internal links
-5. Analizza la struttura del contenuto:
-   - Numero di sezioni
-   - Presenza di tabelle, liste, FAQ
-   - Elementi di trust (fonti, dati, aggiornamenti)
-6. Genera brief con:
-   - Struttura heading suggerita (10% piu sezioni del competitor)
-   - Word count target (+20% rispetto al competitor)
-   - Elementi differenzianti da includere
-   - Gap di contenuto da colmare
+<span class="kw">## Workflow</span>
+1. Scrape dell'URL (Firecrawl o fetch)
+2. Estrai: title, meta description, H1, struttura heading (H2-H4)
+3. Conta parole contenuto principale
+4. Identifica: keyword principale, secondarie, internal links
+5. Analizza struttura: sezioni, tabelle, liste, FAQ, elementi trust
+6. Genera brief: struttura heading (+10% sezioni), word count (+20%), gap, differenziatori
+7. Valida: ogni suggerimento ha dato osservato a supporto
+8. Salva come brief-{dominio}-{slug}.md
 
-<span class="kw">## Vincoli</span>
-- Output in Markdown
-- Non copiare frasi dal competitor
-- Suggerimenti azionabili, non generici
-- Max 1 pagina di brief
+<span class="kw">## Output</span>
+- File: <span class="val">brief-{dominio}-{slug}.md</span>
+- Sezioni: Analisi | Struttura suggerita | Content gap | Differenziatori
 
-<span class="kw">## Output atteso</span>
-File: brief-{dominio}-{slug}.md con sezioni:
-Analisi | Struttura suggerita | Content gap | Differenziatori
-
-<span class="kw">## Criteri di qualita</span>
-- Ogni suggerimento e basato su un dato osservato
-- La struttura heading e logica e gerarchica
-- Il brief e utilizzabile senza contesto aggiuntivo</div>
+<span class="kw">## QA Gates</span>
+- [ ] Ogni suggerimento basato su dato osservato (non generico)
+- [ ] Struttura heading logica e gerarchica
+- [ ] Brief utilizzabile senza contesto aggiuntivo
+- [ ] Nessuna frase copiata dal competitor</div>
         </div>
     </div>
 
@@ -520,53 +638,70 @@ Analisi | Struttura suggerita | Content gap | Differenziatori
         </h3>
         <p>Auto-correzione per gli esercizi del corso. La skill che valuta le skill.</p>
         <div class="code-block">
-            <div class="code-header"><span>~/.claude/commands/correggi-esercizio.md</span><button class="copy-btn" onclick="copyCode(this)">Copia</button></div>
-            <div class="code-body"><span class="cm"># Correttore Esercizi Corso Claude Code</span>
+            <div class="code-header"><span>personal/skills/exercise-reviewer/SKILL.md</span><button class="copy-btn" onclick="copyCode(this)">Copia</button></div>
+            <div class="code-body"><span class="cm">---
+name: exercise-reviewer
+description: "Valuta esercizi completati del corso con rubrica strutturata. Trigger: correggi, esercizio, valuta."
+---</span>
 
-<span class="kw">## Descrizione</span>
-Valuta un esercizio completato del corso secondo la rubrica
-e fornisce feedback strutturato.
+<span class="cm"># Correttore Esercizi Corso</span>
+
+Valuta un esercizio completato secondo la rubrica e fornisce feedback strutturato.
+
+<span class="kw">## Intent</span>
+- <span class="val">Obiettivo</span>: Produrre valutazione oggettiva con feedback azionabile in &lt;3 min
+- <span class="val">Ottimizza per</span>: utilita del feedback (impara qualcosa di concreto)
+- <span class="val">Sacrifica</span>: completezza teorica (non serve spiegare tutto)
+- <span class="val">Successo</span>: lo studente sa esattamente cosa migliorare e come
+- <span class="val">Fallimento</span>: feedback generico ("buon lavoro") senza azioni concrete
+
+<span class="kw">## Gotchas</span>
+<span class="warn">Da popolare dopo 3-5 usi reali.</span>
+
+<span class="kw">## Runtime Rules</span>
+1. Onesto ma costruttivo — mai 10/10 a meno che sia eccezionale
+2. Ogni feedback negativo DEVE includere esempio concreto di miglioramento
+3. Lingua: italiano con termini tecnici in inglese
+4. NON scrivere codice per lo studente — solo revisione
+
+<span class="kw">## Test Prompt</span>
+- Esercizio con tutti i requisiti ma qualita bassa
+- Esercizio incompleto (manca 1 requisito chiave)
 
 <span class="kw">## Input</span>
-<span class="val">$ARGUMENTS</span> = percorso del file/cartella prodotto nell'esercizio
+- Percorso del file/cartella prodotto nell'esercizio
 
-<span class="kw">## Istruzioni</span>
-1. Leggi il file/cartella indicato in $ARGUMENTS
+<span class="kw">## Workflow</span>
+1. Leggi il file/cartella indicato
 2. Identifica il giorno del corso dal contesto (chiedi se ambiguo)
-3. Valuta secondo 5 criteri (scala 1-10 per ognuno):
-   a. <span class="val">Completezza</span>: tutti i requisiti dell'esercizio soddisfatti?
-   b. <span class="val">Qualita spec</span>: le istruzioni date erano chiare e complete?
-   c. <span class="val">Autonomia</span>: l'utente ha lasciato fare l'AI o ha micro-gestito?
-   d. <span class="val">Output</span>: il risultato e utilizzabile nel mondo reale?
-   e. <span class="val">Apprendimento</span>: dimostra comprensione dei concetti del giorno?
-4. Per ogni criterio con score < 7, suggerisci miglioramento specifico
-5. Assegna punteggio totale su 50
-6. Classifica il livello: Insufficiente (<25), Sufficiente (25-34),
-   Buono (35-42), Eccellente (43-50)
+3. Valuta secondo 5 criteri (scala 1-10):
+   a. <span class="val">Completezza</span> — requisiti soddisfatti?
+   b. <span class="val">Qualita spec</span> — istruzioni chiare?
+   c. <span class="val">Autonomia</span> — ha lasciato fare l'AI o micro-gestito?
+   d. <span class="val">Output</span> — utilizzabile nel mondo reale?
+   e. <span class="val">Apprendimento</span> — dimostra comprensione?
+4. Per ogni criterio &lt; 7, suggerisci miglioramento specifico
+5. Assegna punteggio totale su 50, classifica livello
+6. Valida: ogni suggerimento e azionabile (non generico)
 
-<span class="kw">## Vincoli</span>
-- Sii onesto ma costruttivo
-- Ogni feedback negativo DEVE includere un esempio concreto di come migliorare
-- Non dare 10/10 a meno che sia davvero eccezionale
-- Lingua: italiano con termini tecnici in inglese
-
-<span class="kw">## Output atteso</span>
+<span class="kw">## Output</span>
 Stampa a schermo (non creare file):
 - Tabella criteri con punteggio
-- Feedback per ogni criterio < 7
+- Feedback per ogni criterio &lt; 7
 - Punteggio totale e livello
 - Suggerimento per il prossimo esercizio
 
-<span class="kw">## Criteri di qualita</span>
-- La valutazione e coerente con la rubrica
-- I suggerimenti sono specifici e azionabili
-- Il tono e da mentore, non da giudice</div>
+<span class="kw">## QA Gates</span>
+- [ ] Valutazione coerente con la rubrica
+- [ ] Ogni suggerimento e specifico e azionabile
+- [ ] Tono da mentore, non da giudice
+- [ ] Nessun codice scritto per lo studente</div>
         </div>
     </div>
 
     <div class="banner" style="background:var(--accent-soft);border:1px solid rgba(99,102,241,0.3);">
         <h3 style="color:var(--accent);">Come usare questi esempi</h3>
-        <p>1. Copia il contenuto con il pulsante "Copia". 2. Crea il file nella cartella giusta (<code style="font-family:'JetBrains Mono',monospace;">.claude/commands/</code>). 3. In Claude Code digita <code style="font-family:'JetBrains Mono',monospace;">/report-campagne dati.csv</code> e osserva. 4. Se l'output non e perfetto, migliora la spec — non l'output.</p>
+        <p>1. Copia il contenuto con il pulsante "Copia". 2. Crea il file in <code style="font-family:'JetBrains Mono',monospace;">skills/nome-skill/SKILL.md</code> dentro il progetto. 3. In Claude Code digita <code style="font-family:'JetBrains Mono',monospace;">/report-campagne dati.csv</code> e osserva. 4. Se l'output non e perfetto, migliora la skill — non l'output. 5. Se trovi un errore, aggiorna le Gotchas e committa insieme al fix.</p>
     </div>
 </div>
 
@@ -594,34 +729,67 @@ function copyCode(btn) {
 function updatePreview() {
     const name = document.getElementById('skillName').value || 'nome-skill';
     const desc = document.getElementById('skillDesc').value || '...';
-    const args = document.getElementById('skillArgs').value || '...';
+    const objective = document.getElementById('skillObjective').value || '...';
+    const tradeoff = document.getElementById('skillTradeoff').value || 'Ottimizza: ... | Sacrifica: ...';
+    const success = document.getElementById('skillSuccess').value || 'Successo: ... | Fallimento: ...';
+    const rulesRaw = document.getElementById('skillRules').value;
+    const input = document.getElementById('skillInput').value || '...';
     const stepsRaw = document.getElementById('skillSteps').value;
-    const constraintsRaw = document.getElementById('skillConstraints').value;
-    const criteriaRaw = document.getElementById('skillCriteria').value;
+    const qaRaw = document.getElementById('skillQA').value;
 
+    const rules = rulesRaw ? rulesRaw.split('\n').filter(s=>s.trim()).map((s,i) => `${i+1}. ${s.trim()}`).join('\n') : '1. ...';
     const steps = stepsRaw ? stepsRaw.split('\n').filter(s=>s.trim()).map((s,i) => `${i+1}. ${s.trim()}`).join('\n') : '1. ...';
-    const constraints = constraintsRaw ? constraintsRaw.split('\n').filter(s=>s.trim()).map(s => `- ${s.trim()}`).join('\n') : '- ...';
-    const criteria = criteriaRaw ? criteriaRaw.split('\n').filter(s=>s.trim()).map(s => `- ${s.trim()}`).join('\n') : '- ...';
+    const qa = qaRaw ? qaRaw.split('\n').filter(s=>s.trim()).map(s => `- [ ] ${s.trim()}`).join('\n') : '- [ ] ...';
 
-    document.getElementById('previewFilename').textContent = `.claude/commands/${name}.md`;
+    // Parse tradeoff
+    const parts = tradeoff.split('|').map(s=>s.trim());
+    const optFor = parts[0] || 'Ottimizza: ...';
+    const sacrifice = parts[1] || 'Sacrifica: ...';
+
+    // Parse success/failure
+    const sfParts = success.split('|').map(s=>s.trim());
+    const succ = sfParts[0] || 'Successo: ...';
+    const fail = sfParts[1] || 'Fallimento: ...';
+
+    document.getElementById('previewFilename').textContent = `skills/${name}/SKILL.md`;
 
     document.getElementById('previewBody').innerHTML =
-`<span class="cm"># ${name.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')}</span>
+`<span class="cm">---
+name: ${esc(name)}
+description: "${esc(desc)}"
+---</span>
 
-<span class="kw">## Descrizione</span>
+<span class="cm"># ${name.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')}</span>
+
 ${esc(desc)}
 
-<span class="kw">## Input</span>
-<span class="val">$ARGUMENTS</span> = ${esc(args)}
+<span class="kw">## Intent</span>
+- <span class="val">Obiettivo</span>: ${esc(objective)}
+- <span class="val">${esc(optFor.split(':')[0] || 'Ottimizza per')}</span>: ${esc(optFor.split(':').slice(1).join(':').trim() || '...')}
+- <span class="val">${esc(sacrifice.split(':')[0] || 'Sacrifica')}</span>: ${esc(sacrifice.split(':').slice(1).join(':').trim() || '...')}
+- <span class="val">${esc(succ.split(':')[0] || 'Successo')}</span>: ${esc(succ.split(':').slice(1).join(':').trim() || '...')}
+- <span class="val">${esc(fail.split(':')[0] || 'Fallimento')}</span>: ${esc(fail.split(':').slice(1).join(':').trim() || '...')}
 
-<span class="kw">## Istruzioni</span>
+<span class="kw">## Gotchas</span>
+<span class="warn">Da popolare dopo 3-5 usi reali.</span>
+
+<span class="kw">## Runtime Rules</span>
+${esc(rules)}
+
+<span class="kw">## Test Prompt</span>
+- ...
+
+<span class="kw">## Input</span>
+- ${esc(input)}
+
+<span class="kw">## Workflow</span>
 ${esc(steps)}
 
-<span class="kw">## Vincoli</span>
-${esc(constraints)}
+<span class="kw">## Output</span>
+- ...
 
-<span class="kw">## Criteri di qualita</span>
-${esc(criteria)}`;
+<span class="kw">## QA Gates</span>
+${esc(qa)}`;
 }
 
 function esc(s) {

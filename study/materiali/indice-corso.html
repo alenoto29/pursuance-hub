@@ -716,7 +716,7 @@
             <span class="chapter-number">4.1</span>
             <div class="chapter-body">
                 <div class="chapter-title">Il pattern Prompt Chaining</div>
-                <div class="chapter-desc">Suddividere un compito complesso in step sequenziali. Perche funziona meglio di un singolo prompt lungo.</div>
+                <div class="chapter-desc">Suddividere un compito complesso in step sequenziali. Checkpoint in <code>.tmp/</code>, Output Contract tra step. Perche funziona meglio di un singolo prompt lungo.</div>
                 <div class="chapter-tags"><span class="tag tag-pattern">Prompt Chaining</span></div>
             </div>
             <span class="chapter-dots"></span>
@@ -747,7 +747,7 @@
             <span class="chapter-number">5.1</span>
             <div class="chapter-body">
                 <div class="chapter-title">Il pattern Reflection</div>
-                <div class="chapter-desc">Il ciclo Genera &rarr; Critica &rarr; Migliora. Andrew Ng e l'Agentic Reviewer. Perche v3 batte sempre v1.</div>
+                <div class="chapter-desc">Il ciclo Genera &rarr; Critica &rarr; Migliora. Andrew Ng e l'Agentic Reviewer. Perche v3 batte sempre v1. Connessione al Gotcha feedback loop: la Reflection migliora un output, le Gotchas migliorano il sistema.</div>
                 <div class="chapter-tags"><span class="tag tag-pattern">Reflection</span></div>
             </div>
             <span class="chapter-dots"></span>
@@ -840,7 +840,7 @@
             <span class="chapter-number">7.1</span>
             <div class="chapter-body">
                 <div class="chapter-title">Anatomia di una Spec</div>
-                <div class="chapter-desc">Obiettivo, Contesto, Vincoli, Output atteso, Criteri di successo, Edge cases. Spec vs Prompt.</div>
+                <div class="chapter-desc">Anatomia di una SKILL.md: Intent, Gotchas, Runtime Rules, Test Prompt, Input, Workflow, Output, QA Gates.</div>
                 <div class="chapter-tags"><span class="tag tag-concept">Spec</span></div>
             </div>
             <span class="chapter-dots"></span>
@@ -851,10 +851,10 @@
             <span class="chapter-number">7.2</span>
             <div class="chapter-body">
                 <div class="chapter-title">Skill: workflow riutilizzabili</div>
-                <div class="chapter-desc">.claude/commands/*.md. Creare, invocare con /nome, formato Universal SKILL.md.</div>
+                <div class="chapter-desc"><code>skills/nome-skill/SKILL.md</code>. Creare, invocare, formato Universal SKILL.md. Struttura a cartella con scripts/, references/, examples/.</div>
                 <div class="chapter-tags">
                     <span class="tag tag-concept">Skill</span>
-                    <span class="tag tag-tool">.claude/commands/</span>
+                    <span class="tag tag-tool">skills/SKILL.md</span>
                 </div>
             </div>
             <span class="chapter-dots"></span>
@@ -910,7 +910,7 @@
             <span class="chapter-number">8.3</span>
             <div class="chapter-body">
                 <div class="chapter-title">Esercizio: RAG locale + ricerca online</div>
-                <div class="chapter-desc">Analisi CSV con dati reali. Confronto risposta con/senza dati. Demo MCP live.</div>
+                <div class="chapter-desc">Analisi CSV con dati reali. Confronto risposta con/senza dati. Demo MCP live. Input sanitization per dati esterni.</div>
                 <div class="chapter-tags"><span class="tag tag-exercise">RAG + MCP</span></div>
             </div>
             <span class="chapter-dots"></span>
@@ -930,7 +930,7 @@
             <span class="chapter-number">9.1</span>
             <div class="chapter-body">
                 <div class="chapter-title">Sistemi Multi-Agente</div>
-                <div class="chapter-desc">Manager-Worker, Pipeline, Blackboard. Subagenti in Claude Code. Agent Teams. Regola: max 3-5 teammate.</div>
+                <div class="chapter-desc">Manager-Worker, Pipeline, Blackboard. I 3 pattern L4: Pipeline, Fan-out, Gate. Output Contract. Subagent per pipeline lunghe. Regola: max 3-5 teammate.</div>
                 <div class="chapter-tags">
                     <span class="tag tag-pattern">Multi-Agent</span>
                     <span class="tag tag-tool">Subagenti</span>
@@ -944,7 +944,7 @@
             <span class="chapter-number">9.2</span>
             <div class="chapter-body">
                 <div class="chapter-title">Esercizio: Orchestra il tuo Team AI</div>
-                <div class="chapter-desc">Lancia agenti in parallelo. Fai il PM di un flusso Research &rarr; Copy &rarr; Valutazione. Confronto approcci.</div>
+                <div class="chapter-desc">Lancia agenti in parallelo. Fai il PM di un flusso Research &rarr; Copy &rarr; Valutazione. Etichettare ogni flusso con il pattern L4 usato. Confronto approcci.</div>
                 <div class="chapter-tags"><span class="tag tag-exercise">Orchestration</span></div>
             </div>
             <span class="chapter-dots"></span>
@@ -978,7 +978,7 @@
             <span class="chapter-number">10.2</span>
             <div class="chapter-body">
                 <div class="chapter-title">Scorecard: Level 4 Readiness</div>
-                <div class="chapter-desc">Checklist finale. Autovalutazione e valutazione reciproca. Definizione prossimi obiettivi.</div>
+                <div class="chapter-desc">Checklist finale. Autovalutazione e valutazione reciproca. Gotcha feedback loop. Definizione prossimi obiettivi.</div>
                 <div class="chapter-tags"><span class="tag tag-exercise">Scorecard</span></div>
             </div>
             <span class="chapter-dots"></span>

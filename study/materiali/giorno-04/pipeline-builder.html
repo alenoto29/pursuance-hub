@@ -78,6 +78,7 @@ h1 span{color:var(--accent)}
 <li><strong>3. Gate check tra step:</strong> Puoi verificare l'output di ogni step prima di procedere. Se lo step 2 produce risultati sbagliati, lo rifai senza dover rifare tutto da capo.</li>
 <li><strong>4. Debug chirurgico:</strong> Se il risultato finale e sbagliato, sai esattamente QUALE step ha fallito. Con un prompt singolo, il problema potrebbe essere ovunque.</li>
 <li><strong>5. Temperature diverse:</strong> Puoi usare temperatura bassa per l'analisi dati (step 1) e piu alta per il copy creativo (step 3). Un prompt singolo usa la stessa temperatura per tutto.</li>
+<li><strong>6. Checkpoint <code>.tmp/</code>:</strong> I risultati intermedi vengono salvati in <code>.tmp/</code>. Se lo step N fallisce, si riparte da N, non da zero. Nessun lavoro buttato.</li>
 </ul>
 </div>
 
@@ -92,6 +93,7 @@ h1 span{color:var(--accent)}
 <li>Servono "competenze" diverse (analisi vs creativita)</li>
 <li>Vuoi controllare la qualita step by step</li>
 <li>Il task e complesso e multi-dimensionale</li>
+<li>Pipeline &gt; 5 step &rarr; aggiungere un checkpoint di riepilogo a meta' per evitare approval fatigue</li>
 </ul>
 </div>
 <div class="card" style="border-color:rgba(239,68,68,.3)">
@@ -114,6 +116,7 @@ h1 span{color:var(--accent)}
 <div class="hl" style="background:var(--asoft);color:var(--accent)">
 <strong>In Claude Code:</strong> Il gate check avviene naturalmente — leggi l'output di ogni messaggio e decidi se proseguire o correggere. Al Level 4, scrivi i gate check nella spec stessa: "Dopo lo step 1, verifica che ci siano almeno 30 keyword. Se meno, ripeti con criteri piu ampi."
 </div>
+<p style="margin-top:12px">Nei sistemi avanzati, il Gate Check diventa un <strong>Output Contract</strong>: un contratto formale tra step che definisce i campi obbligatori, il formato, e un esempio minimo. Lo step successivo valida il contratto PRIMA di partire. Campo mancante &rarr; STOP.</p>
 </div>
 
 <div class="card">

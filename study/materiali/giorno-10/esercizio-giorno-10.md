@@ -24,32 +24,46 @@
 - La spec deve essere autosufficiente: un collega che non sa nulla del task deve capire cosa serve
 - Non comunicate tra voi durante la scrittura
 
-### Spec Template
+### Spec Template (anatomia completa SKILL.md)
 
 ```markdown
-## Task: [nome breve]
+---
+name: nome-skill
+description: "Cosa fa e quando attivarla. Max 300 char."
+---
 
-### Contesto
-[Perche serve questo task? Qual e la situazione attuale?]
+# Nome Skill
 
-### Obiettivo
-[Cosa deve produrre Claude, in termini concreti]
+Frase singola: cosa fa.
 
-### Vincoli
-- Stack/tool: [es. HTML/CSS, Python, solo testo]
-- Stile: [es. professionale, tecnico, colloquiale]
-- Lunghezza: [es. max 500 parole, 1 pagina HTML]
-- File path: [dove salvare l'output]
+## Intent
+- Obiettivo: [misurabile]
+- Successo: [come sai che ha funzionato]
+- Fallimento: [come sai che non ha funzionato]
 
-### Output atteso
-[Descrizione precisa del deliverable]
+## Gotchas
+Da popolare dopo il primo test.
 
-### Criteri di accettazione
-1. [ ] [criterio misurabile 1]
-2. [ ] [criterio misurabile 2]
-3. [ ] [criterio misurabile 3]
-4. [ ] [criterio misurabile 4]
+## Runtime Rules
+1. [Regola specifica 1]
+2. [Regola specifica 2]
+
+## Input
+- [Cosa serve — formato esatto]
+
+## Workflow
+1. [Step 1]
+2. [Step di validazione prima della consegna]
+
+## Output
+- [Formato esatto del deliverable]
+
+## QA Gates
+- [ ] [Criterio misurabile 1]
+- [ ] [Criterio misurabile 2]
 ```
+
+Usate questa struttura completa. Le sezioni chiave che mancavano nel template semplice: **Intent** (definisce successo e fallimento), **Gotchas** (si popola con l'uso), **QA Gates** (checklist binaria, non review aperta).
 
 ### Task suggeriti per Matteo
 1. **Report campagna Ads** — Genera un report settimanale per una campagna Google Ads con metriche, trend, e 3 raccomandazioni actionable
@@ -95,6 +109,7 @@
 | **Qualita del contenuto** | Errori evidenti o generico | Corretto ma superficiale | Accurato e utile | Pronto per l'uso senza modifiche |
 | **Struttura** | Disorganizzato | Struttura base presente | Ben organizzato | Struttura ottimale per il caso d'uso |
 | **Azionabilita** | Non si capisce cosa fare | Indicazioni vaghe | Azioni chiare | Piano d'azione step-by-step |
+| **Feedback loop** | Nessun errore documentato | Errori notati ma non documentati | Errori documentati come Gotcha | Gotcha + fix proposto per iterazione successiva |
 
 ### Template Feedback Strutturato
 
@@ -137,6 +152,7 @@ Se dovessi rilanciare questo task, direi a Claude:
 3. **L'output era usabile?** Su una scala 1-10, quanto lavoro manuale serviva per renderlo production-ready?
 4. **Cosa cambiereste nella spec?** Se rifaceste il task, cosa scrivereste diversamente?
 5. **Qual e stato il momento Level 2?** C'e stato un istante in cui avete pensato "faccio prima a farlo a mano"? Come avete reagito?
+6. **Avete documentato almeno un errore come Gotcha?** Se Claude ha sbagliato qualcosa, l'avete scritto nella sezione Gotchas della skill? Questo e il pattern che fa migliorare il sistema nel tempo.
 
 ### Lesson Learned da documentare
 ```markdown
@@ -165,19 +181,18 @@ Se dovessi rilanciare questo task, direi a Claude:
 
 ## Weekend 2: Homework
 
-### Per Matteo
-- [ ] Completa la scorecard su `level4-scorecard.html` in modo onesto
-- [ ] Scegli 1 task reale della prossima settimana e scrivi una spec Level 4
+### Per ognuno
+- [ ] Completa la scorecard in modo onesto
+- [ ] Scegli 1 task reale della prossima settimana e scrivi una spec completa (usa il template SKILL.md)
 - [ ] Esegui il task con Claude Code senza intervenire
 - [ ] Auto-valutati con la rubrica
 - [ ] Documenta il risultato con: spec originale, output, valutazione, lesson learned
+- [ ] Esegui la skill creata almeno 2 volte su input diversi. Dopo ogni esecuzione, aggiorna le Gotchas con errori reali trovati
 
-### Per Alessandro
-- [ ] Completa la scorecard
+### Extra
 - [ ] Fai un audit del tuo CLAUDE.md — elimina tutto il superfluo
-- [ ] Rivedi la tua skill library — ogni skill ha: nome, descrizione, input, output?
-- [ ] Prova a configurare l'ambiente Claude Code per un collega fittizio (documenta i passi)
-- [ ] Scrivi un "manuale di 1 pagina" per chi inizia da zero con Claude Code
+- [ ] Rivedi la tua skill library — ogni skill ha le sezioni obbligatorie (Intent, Gotchas, QA Gates)?
+- [ ] Prova a configurare l'ambiente Claude Code per un collega (documenta i passi)
 
 ### Per entrambi
 - [ ] Rileggete i vostri progress log dal Day 1 al Day 10
@@ -234,5 +249,7 @@ Questo e l'ultimo giorno strutturato del corso. Da qui in poi, il vostro miglior
 Ogni volta che fate copia-incolla nell'output di Claude, ogni volta che editate a mano invece di riscrivere la spec, ogni volta che "fate prima a farlo voi" — state scegliendo il Level 2.
 
 Il Level 4 non e comodo. Richiede la pazienza di scrivere spec chiare, la disciplina di non intervenire, e l'onesta di valutare criticamente. Ma e l'unico livello che scala.
+
+Il valore vero dell'approccio spec-driven e che **il sistema migliora con l'uso**. Ogni errore diventa una Gotcha, ogni Gotcha diventa un test di regressione, ogni test rende l'output migliore la volta dopo. Non state solo completando task — state costruendo un sistema che impara dai propri fallimenti.
 
 Buon lavoro.

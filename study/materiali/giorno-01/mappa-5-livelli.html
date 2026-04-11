@@ -155,14 +155,14 @@
 
         <div class="concept-card">
             <h3><span class="icon" style="background:var(--green-soft);color:var(--green);">T</span> Token</h3>
-            <p><strong>Unita base</strong> — I modelli non leggono parole, leggono token (~0.75 parole). Ogni richiesta costa token. Piu token = piu costo e piu lentezza. Claude ha un limite di ~200K token per conversazione.</p>
+            <p><strong>Unita base</strong> — I modelli non leggono parole, leggono token (~0.75 parole). Ogni richiesta costa token. Piu token = piu costo e piu lentezza. Claude ha un context window di fino a 1M token nei modelli piu recenti (200K standard).</p>
             <div class="analogy"><strong>Analogia:</strong> Se il testo fosse Lego, i token sarebbero i mattoncini. Alcuni pezzi (parole lunghe) richiedono piu mattoncini.</div>
         </div>
 
         <div class="concept-card">
             <h3><span class="icon" style="background:var(--cyan-soft);color:var(--cyan);">C</span> Context Window</h3>
             <p><strong>Memoria di lavoro</strong> — Tutto cio che l'AI "sa" in un dato momento: le tue istruzioni, la conversazione, i file letti. Quando si riempie, l'AI inizia a dimenticare le cose piu vecchie.</p>
-            <div class="analogy"><strong>Analogia:</strong> Una scrivania. Piu fogli ci metti, piu e difficile trovare quello che serve. 200K token = una scrivania molto grande, ma non infinita.</div>
+            <div class="analogy"><strong>Analogia:</strong> Una scrivania. Piu fogli ci metti, piu e difficile trovare quello che serve. Fino a 1M token nei modelli piu recenti (200K standard) = una scrivania molto grande, ma non infinita.</div>
         </div>
     </div>
 
@@ -263,8 +263,9 @@
                 <span class="level-tag" style="background:var(--accent-soft);color:var(--accent);">Obiettivo del corso</span>
             </div>
             <div class="level-details">
-                <p>Scrivi una spec in Markdown. Discuti il piano con l'AI. Crei skill riutilizzabili. Poi lasci l'AI lavorare per ore. Torni e valuti l'output.</p>
+                <p>Scrivi una SKILL.md con anatomia completa (Intent, Gotchas, Runtime Rules, Workflow, QA Gates). Discuti il piano con l'AI. Crei skill riutilizzabili. Poi lasci l'AI lavorare per ore. Torni e valuti l'output.</p>
                 <p><strong>Caso reale:</strong> StrongDM — 3 persone hanno generato 16.000+ righe Rust, 9.500 Go, 6.700 TypeScript da 3 file Markdown di specifiche.</p>
+                <p><strong>Feedback loop con Gotchas:</strong> ogni errore migliora il sistema — i fallimenti diventano Gotcha, le Gotcha diventano regole, le regole prevengono gli errori futuri.</p>
                 <div class="key-point" style="background:var(--accent-soft);color:var(--accent);"><strong>Bottleneck:</strong> La qualita delle spec. Chi scrive spec chiare moltiplica l'output. Chi scrive spec vaghe moltiplica i problemi.</div>
             </div>
         </div>

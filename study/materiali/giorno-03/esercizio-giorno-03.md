@@ -8,19 +8,20 @@ Creare il tuo CLAUDE.md per un progetto reale e misurare la differenza di qualit
 ## Parte 1: Crea il tuo CLAUDE.md (10 min)
 
 ### Matteo (Growth)
-Crea il file `~/claude-study/CLAUDE.md` con queste sezioni:
+Crea il file `CLAUDE.md` nella root del tuo progetto con queste sezioni:
 1. **Ruolo**: Growth Analyst per papernest, mercato energia
 2. **Stile output**: lingua, formato, tono
 3. **Contesto aziendale**: cosa fa papernest, KPI, budget
 4. **Workflow**: come analizzi campagne, come generi copy
 5. **Vincoli**: cosa NON fare
+6. **Skill disponibili**: lista delle skill presenti nel progetto (se esistono)
 
 Usa il Builder interattivo (tab "Builder" nell'HTML) per comporlo, poi copialo nel file.
 
 ### Alessandro (SEO)
 Rivedi il tuo CLAUDE.md esistente con queste domande:
 - E' sotto i 500 parole? (se no, taglialo)
-- Punta a documentazione esterna con @import?
+- Punta a file di reference esterni dove necessario?
 - Usa "IMPORTANT" solo per regole davvero critiche?
 - Ci sono info derivabili dal codice? (rimuovile)
 
@@ -98,7 +99,7 @@ Punteggio totale: somma / 40.
 | Il test A/B mostra una differenza MISURABILE? | |
 | Ho letto e dato feedback al CLAUDE.md dell'altro? | |
 | So spiegare cos'e il Context Engineering? | |
-| So spiegare la gerarchia dei 3 livelli di CLAUDE.md? | |
+| So spiegare la gerarchia di CLAUDE.md (globale → progetto → sotto-cartelle) e perche il contesto persistente elimina la ripetizione? | |
 
 **Target**: 5/5
 

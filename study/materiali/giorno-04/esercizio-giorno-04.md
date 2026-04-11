@@ -9,19 +9,21 @@ Sperimentare in prima persona la differenza tra un prompt singolo e una pipeline
 
 Esegui la pipeline sul TUO dominio. Tra ogni step, leggi l'output e valuta prima di procedere (gate check).
 
+> Questo e il pattern **Gate Check**: valutare l'output di ogni step prima di procedere al successivo. Nei sistemi avanzati, questo diventa un **Human Gate** — approvazione umana obbligatoria prima di passare alla fase successiva.
+
 ### Matteo (Growth) — 3 Step
 
 **Step 1:**
 ```
 Leggi il file campagne.csv nella cartella corrente. Riassumi: quante campagne ci sono, budget totale, range di CPA, campagna migliore e peggiore. Solo fatti, niente opinioni.
 ```
-*Gate check: i numeri sono corretti? Manca qualcosa?*
+*Gate check: i numeri sono corretti? Manca qualcosa?* (salva l'output in `.tmp/` se vuoi riprendere da qui)
 
 **Step 2:**
 ```
 Basandoti sul riassunto precedente, identifica 3 pattern: cosa accomuna le campagne con CPA basso? E quelle con CPA alto? Ci sono correlazioni budget-performance? Supporta ogni pattern con dati concreti dall'analisi.
 ```
-*Gate check: i pattern hanno senso? Sono supportati dai dati?*
+*Gate check: i pattern hanno senso? Sono supportati dai dati?* (salva l'output in `.tmp/` se vuoi riprendere da qui)
 
 **Step 3:**
 ```
@@ -74,6 +76,7 @@ Mettete i risultati side-by-side e rispondete:
 - [ ] Quale output useresti direttamente nel lavoro?
 - [ ] In quale caso hai dovuto correggere/ridirigere Claude?
 - [ ] Sai spiegare PERCHE la pipeline funziona meglio?
+- [ ] Sai spiegare cos'e un checkpoint `.tmp/` e perche evita di ricominciare da zero?
 
 **Discussione:** In quali casi il prompt singolo potrebbe essere sufficiente?
 
@@ -104,7 +107,7 @@ Punteggio totale: somma / 40.
 | Ho fatto i gate check tra step? | |
 | Ho completato anche il prompt singolo? | |
 | La pipeline ha prodotto output migliore? | |
-| So spiegare i 5 motivi per cui il chaining funziona? | |
+| So spiegare perche il chaining funziona e cos'e un checkpoint tra step? | |
 
 ---
 

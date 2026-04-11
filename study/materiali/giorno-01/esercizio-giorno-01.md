@@ -9,7 +9,7 @@ Fare il primo task reale con Claude Code su VS Code e osservare come l'agente la
 
 ### Setup (2 min)
 1. Apri VS Code
-2. Apri la cartella `~/claude-study/` come workspace
+2. Apri la cartella del tuo progetto come workspace
 3. Apri il pannello Claude Code (icona nella sidebar o Cmd+Shift+P → "Claude Code")
 
 ---
@@ -40,6 +40,7 @@ Mentre Claude lavora, presta attenzione a:
 - [ ] **Decide autonomamente lo stile CSS?** (senza che tu glielo dica nel dettaglio)
 - [ ] **Quanto tempo ci mette?** (cronometra)
 - [ ] **Ti chiede permesso prima di scrivere il file?** (sistema di permessi)
+- [ ] **Legge il CLAUDE.md se presente?** (contesto persistente del progetto)
 
 ### Dopo l'esecuzione
 
@@ -76,7 +77,7 @@ Punteggio totale: somma / 40.
 | L'HTML si apre correttamente nel browser? | |
 | La tabella contiene tutte le colonne richieste? | |
 | Non hai modificato manualmente il codice? | |
-| Sai spiegare cosa sono LLM, token e context window? | |
+| Sai spiegare cosa sono LLM, token e context window (fino a 1M token nei modelli recenti)? | |
 
 **Target Giorno 1**: almeno 4/5 check.
 
@@ -84,7 +85,7 @@ Punteggio totale: somma / 40.
 
 ### Salva i progressi
 
-Apri (o crea) il file `~/claude-study/progressi.md` e aggiungi:
+Apri (o crea) il file `progressi.md` nella root del tuo progetto e aggiungi:
 
 ```markdown
 ## Giorno 1 — [data di oggi]

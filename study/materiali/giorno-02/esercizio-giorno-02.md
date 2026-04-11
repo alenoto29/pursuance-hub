@@ -111,7 +111,7 @@ Punteggio totale: somma / 40.
 | La differenza di qualita tra P1, P2 e P3 e visibile? | |
 | So spiegare PERCHE il P3 produce output migliore? | |
 | Ho usato /clear tra un prompt e l'altro? | |
-| So spiegare cos'e un'API, system prompt, temperatura? | |
+| So spiegare cos'e un'API, system prompt, e perche il contesto batte la formulazione del prompt? | |
 
 **Target Giorno 2**: 5/5 check.
 

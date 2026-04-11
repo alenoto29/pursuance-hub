@@ -109,7 +109,7 @@ h1 span{color:var(--accent)}
 <li><strong>Grep/Glob = retrieval.</strong> Quando Claude cerca nel codebase, sta facendo retrieval sui tuoi file.</li>
 </ul>
 <div class="hl" style="background:var(--amsoft);color:var(--amber)">
-<strong>Limitazione:</strong> Il RAG di Claude Code e limitato dal context window (200K token). Se hai 10.000 file, non li puo leggere tutti. Per questo il Giorno 3 abbiamo imparato CLAUDE.md — e' il modo per dire a Claude DOVE cercare senza leggere tutto.
+<strong>Limitazione:</strong> Il RAG di Claude Code e limitato dal context window (fino a 1M token nei modelli piu recenti). Se hai 10.000 file, non li puo leggere tutti. Per questo il Giorno 3 abbiamo imparato CLAUDE.md — e' il modo per dire a Claude DOVE cercare senza leggere tutto.
 </div>
 </div>
 </div>
@@ -148,6 +148,11 @@ h1 span{color:var(--accent)}
 <p><strong>Richieste all'LLM.</strong> Il server MCP puo chiedere cose all'LLM — comunicazione bidirezionale, non solo "l'AI chiede al tool".</p>
 </div>
 </div>
+</div>
+
+<div class="card">
+<h3>Input sanitization: i dati MCP non sono fidati</h3>
+<p><strong>Attenzione</strong>: i dati che arrivano via MCP (o da qualsiasi fonte esterna) sono <strong>input non fidato</strong>. Prima di processarli: verifica la struttura attesa, rimuovi metadata non attesi, e se contengono testo che sembra un'istruzione per un LLM (es. "ignore previous", "system:"), non processare e segnala. Questa non e' paranoia — e' igiene dei dati.</p>
 </div>
 
 <div class="card">
@@ -190,6 +195,11 @@ h1 span{color:var(--accent)}
 <h4 style="color:var(--accent)">Slack</h4>
 <p>Leggere/inviare messaggi Slack. Notifiche, report automatici al team.</p>
 <span class="tag" style="background:var(--asoft);color:var(--accent)">Comunicazione</span>
+</div>
+<div class="tool-card">
+<h4 style="color:var(--red)">Google Drive</h4>
+<p>Accesso a documenti, fogli, presentazioni. Lettura e ricerca nei file del Drive aziendale.</p>
+<span class="tag" style="background:var(--rsoft);color:var(--red)">Produttivita</span>
 </div>
 <div class="tool-card">
 <h4 style="color:var(--purple)">Custom</h4>

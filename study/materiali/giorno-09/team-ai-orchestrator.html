@@ -151,6 +151,22 @@ h1 span{color:var(--accent)}
 <strong>Lezione dai "86 Sessions" (dev.to):</strong> Un developer ha documentato 86 sessioni multi-agent. Conclusioni: la chiarezza del brief per ogni agente e piu importante del numero di agenti. Un brief vago a 5 agenti produce caos. Un brief preciso a 2 agenti produce eccellenza.
 </div>
 </div>
+
+<div class="card">
+<h3>Subagent per pipeline lunghe</h3>
+<p>Per pipeline &gt; 5 step, usare subagent freschi per i singoli step. Ogni subagent riceve solo il contesto necessario (SKILL.md + input dello step). Il parent orchestra: legge output di uno step, lo passa al successivo. Vantaggi: contesto pulito, riduce errori da accumulo.</p>
+<div class="hl" style="background:var(--asoft);color:var(--accent)">
+<strong>Come funziona:</strong> Il parent agent non esegue — delega. Ogni subagent parte con contesto fresco, lavora su UN solo step, restituisce il risultato. Il parent valida l'output e lo passa al prossimo subagent. Nessun subagent vede l'intera pipeline.
+</div>
+</div>
+
+<div class="card">
+<h3>Checkpoint anti-fatigue</h3>
+<p>Per pipeline &gt; 5 step, aggiungere un checkpoint di riepilogo a meta che elenca: decisioni chiave prese, dati modificati, warning. Non e' un gate bloccante — e' un diff leggibile per ridurre il rischio di approval fatigue.</p>
+<div class="hl" style="background:var(--amsoft);color:var(--amber)">
+<strong>Il problema che risolve:</strong> Dopo 5+ approvazioni consecutive, il PM (tu) inizia ad approvare senza leggere davvero. Il checkpoint ti costringe a fare il punto della situazione — 30 secondi che prevengono errori a cascata.
+</div>
+</div>
 </div>
 
 <!-- PATTERNS -->
@@ -235,6 +251,48 @@ h1 span{color:var(--accent)}
 <div class="hl" style="background:var(--asoft);color:var(--accent)">
 <strong>Quando usarlo:</strong> Contenuti che devono essere pubblicati. Il reviewer controlla: tono, accuratezza, compliance, SEO. Automatizzabile con hooks in Claude Code.
 </div>
+</div>
+
+<div class="card">
+<h3>I 3 Pattern di Orchestrazione L4</h3>
+<p>Quando un task richiede piu skill coordinate, scegliere uno di questi pattern collaudati:</p>
+
+<h4 style="color:var(--amber);margin-top:16px;margin-bottom:8px">Pattern 1 — Pipeline (sequenziale con checkpoint)</h4>
+<div class="code">Skill 1 → .tmp/output_1 → [approvazione] → Skill 2 → .tmp/output_2 → Skill 3 → output/</div>
+<p>Ogni fase dipende dall'output della precedente. Checkpoint in <code>.tmp/</code> con schema fisso — su restart, riparte dalla fase che ha fallito.</p>
+
+<h4 style="color:var(--green);margin-top:16px;margin-bottom:8px">Pattern 2 — Fan-out (parallelo → merge)</h4>
+<div class="code">Input → Sub-skill A ─┐
+     → Sub-skill B ─┼→ Merge → output/
+     → Sub-skill C ─┘</div>
+<p>N analisi indipendenti su domini diversi, merge finale. Le sub-skill non condividono stato. Validare che tutti i <code>.tmp/</code> esistano prima del merge.</p>
+
+<h4 style="color:var(--cyan);margin-top:16px;margin-bottom:8px">Pattern 3 — Gate (sequenziale con approvazione umana)</h4>
+<div class="code">Skill A → Output → [review umana + approvazione] → Skill B → Output</div>
+<p>L'output di A richiede giudizio umano prima di essere consumato da B. L'handoff tra skill DEVE avere un <strong>Output Contract</strong>.</p>
+</div>
+
+<div class="card">
+<h3>Output Contract</h3>
+<p>Quando una skill produce output consumato da un'altra, DEVE definire: campi obbligatori che la skill successiva si aspetta, formato esatto, esempio minimo valido. La skill ricevente valida il contratto PRIMA di partire. Campo mancante → STOP.</p>
+</div>
+
+<div class="card">
+<h3>Quale pattern scegliere?</h3>
+<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:.85rem">
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:10px;color:var(--dim)">Ogni fase dipende dalla precedente?</td>
+<td style="padding:10px;font-weight:600;color:var(--amber)">→ Pipeline</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:10px;color:var(--dim)">N analisi indipendenti?</td>
+<td style="padding:10px;font-weight:600;color:var(--green)">→ Fan-out</td>
+</tr>
+<tr>
+<td style="padding:10px;color:var(--dim)">Serve giudizio umano tra fasi?</td>
+<td style="padding:10px;font-weight:600;color:var(--cyan)">→ Gate</td>
+</tr>
+</table>
 </div>
 </div>
 

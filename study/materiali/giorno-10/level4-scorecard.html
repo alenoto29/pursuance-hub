@@ -132,7 +132,19 @@ code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surf
   </div>
 
   <h3>Fase 1 &mdash; SPEC (5 min)</h3>
-  <p>Ognuno scrive una spec completa per un task reale. La spec deve contenere: contesto, obiettivo, vincoli, output atteso, criteri di accettazione. Nessuna interazione con Claude durante la scrittura.</p>
+  <p>Ognuno scrive una spec completa per un task reale usando il formato SKILL.md:</p>
+  <div style="margin:12px 0;padding:14px;background:var(--surface2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.8">
+    <code>## Intent</code><br>
+    - Obiettivo: [misurabile]<br>
+    - Successo: [come sai che ha funzionato]<br>
+    - Fallimento: [come sai che non ha funzionato]<br><br>
+    <code>## Gotchas</code><br>
+    Da popolare dopo il primo test.<br><br>
+    <code>## Runtime Rules</code><br>
+    1. [Regola specifica]<br><br>
+    <code>## Input / Workflow / Output / QA Gates</code>
+  </div>
+  <p>Nessuna interazione con Claude durante la scrittura.</p>
 
   <h3>Fase 2 &mdash; EXECUTION (10 min)</h3>
   <p>Lanciate la spec su Claude Code. <strong>Non toccate nulla</strong> durante l'esecuzione. Se Claude chiede chiarimenti, rispondete solo se la spec era ambigua (e segnatevelo come errore di spec).</p>
@@ -216,6 +228,10 @@ code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surf
   <div class="check-row"><input type="checkbox" id="a4" onchange="calc()"><label for="a4">Spec che girano in autonomia</label></div>
   <div class="check-row"><input type="checkbox" id="a5" onchange="calc()"><label for="a5">Esplorato 1+ pattern avanzato</label></div>
   <div class="check-row"><input type="checkbox" id="a6" onchange="calc()"><label for="a6">Sa configurare ambiente per nuovo membro</label></div>
+  <div class="check-row"><input type="checkbox" id="a7" onchange="calc()"><label for="a7">So scrivere una SKILL.md con anatomia completa (Intent, Gotchas, Runtime Rules, Test Prompt, Workflow, QA Gates)</label></div>
+  <div class="check-row"><input type="checkbox" id="a8" onchange="calc()"><label for="a8">Conosco i 3 pattern di orchestrazione L4 (Pipeline, Fan-out, Gate) e so quando usare ciascuno</label></div>
+  <div class="check-row"><input type="checkbox" id="a9" onchange="calc()"><label for="a9">So cos'e un Output Contract e perche e obbligatorio tra skill in pipeline</label></div>
+  <div class="check-row"><input type="checkbox" id="a10" onchange="calc()"><label for="a10">Documento gli errori come Gotcha nella skill (feedback loop)</label></div>
 </div>
 
 <div class="result-bar" id="result-bar">
@@ -256,6 +272,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surf
       <h4>Consolidamento</h4>
       <p><strong>Matteo:</strong> Applica il workflow spec &rarr; execution &rarr; eval a ogni campagna Ads. Costruisci 3-5 skill per task ricorrenti (report, copy, audience analysis). Obiettivo: zero intervento manuale sull'output.</p>
       <p style="margin-top:8px"><strong>Alessandro:</strong> Mantieni CLAUDE.md aggiornato. Crea una skill library per SEO (audit, content brief, internal linking). Documenta ogni pattern che funziona. Prova a onboardare un collega.</p>
+      <p style="margin-top:8px"><strong>Entrambi:</strong> Popola le Gotchas delle skill create con errori reali. Dopo 3-5 usi, le skill si stabilizzano e l'output diventa consistente.</p>
     </div>
   </div>
 
@@ -319,6 +336,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surf
 <div class="tip-box" style="margin-top:8px">
   <h4>La regola d'oro post-corso</h4>
   <p>Ogni volta che stai per fare qualcosa a mano, fermati e chiediti: <strong>"Potrei scrivere una spec per questo?"</strong>. Se si, fallo. Ogni volta che cedi alla tentazione di editare l'output a mano, stai tornando al Level 2. Il tuo lavoro e migliorare le spec, non gli output.</p>
+  <p style="margin-top:12px">E quando qualcosa va storto: <strong>errore &rarr; Gotcha nella skill &rarr; fix &rarr; commit insieme</strong>. Il sistema migliora ogni volta che lo usi.</p>
 </div>
 
 </div>
@@ -341,7 +359,7 @@ function calc(){
   // Matteo: 8 items, each worth ~5.7 points (total ~45.7 from 80 proportional)
   // Weight: Matteo 8 items, Alessandro 6 items = 14 total
   // Each checkbox = 80/14 ≈ 5.71 points
-  const pointsPer=80/14;
+  const pointsPer=80/18;
   mChecks.forEach(c=>{if(c.checked)mScore++});
   aChecks.forEach(c=>{if(c.checked)aScore++});
   const total=Math.round((mScore+aScore)*pointsPer);

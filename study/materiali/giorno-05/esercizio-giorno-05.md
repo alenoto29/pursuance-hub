@@ -85,6 +85,26 @@ Osservate: Claude legge il file, lo critica, e lo migliora — tutto in un ciclo
 
 ---
 
+## Connessione al Feedback Loop
+
+Il ciclo Genera → Critica → Migliora che hai sperimentato e la base del **feedback loop** del sistema spec-driven:
+
+```
+Esecuzione → Output → Valutazione
+    ↑                      ↓
+    ←── Gotcha + fix ←── Errore trovato
+```
+
+Quando trovi un errore in una skill:
+1. **Documenta** — aggiungi una Gotcha nella skill (cosa e successo, perche, come evitarlo)
+2. **Fix** — modifica la skill per prevenire quell'errore
+3. **Testa** — riesegui e verifica che non si ripeta
+4. **Committa insieme** — Gotcha update + fix nello stesso commit
+
+La differenza: il reflection loop e una tecnica per migliorare un singolo output. Il feedback loop con Gotchas migliora il **sistema** — la prossima esecuzione della skill non ripetera quell'errore.
+
+---
+
 ## Auto-correzione
 
 ```
@@ -109,7 +129,7 @@ Punteggio totale: somma / 40.
 | La v3 e misurabilmente migliore della v1? | |
 | So identificare i miglioramenti specifici? | |
 | Ho provato anche la reflection sull'HTML? | |
-| So spiegare Reflection, Self-Critique vs External? | |
+| So spiegare la differenza tra Reflection (migliora un output) e Gotcha feedback loop (migliora il sistema)? | |
 
 ---
 

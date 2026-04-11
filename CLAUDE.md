@@ -73,9 +73,10 @@ Quick reference (skill più usate):
 | team-kit | `work/team-kit/` |
 | cta-analysis | `work/cta-analysis/` |
 | transcript | `work/transcript/` |
+| cmo-onboarding | `work/cmo-onboarding/` |
 | 29 | `personal/29/` |
 
-Altri progetti senza CLAUDE.md: Sanfilippo, tools-brainstorming (README), high-energy-funnel (SPEC+README), ai-seo-course, context, workflows, study/* (vedi PIANO.md).
+Altri progetti senza CLAUDE.md: tools-brainstorming (README), high-energy-funnel (SPEC+README), ai-seo-course, context, workflows, study/* (vedi PIANO.md).
 
 ## Setup
 
@@ -120,6 +121,13 @@ Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, riesegu
 
 ### Pipeline script
 I tool Python in pipeline usano prefisso numerico per l'ordine di esecuzione (es. `00_demo.py` → `09_reflect.py` in `work/scheda-offerta/tools/`). Rispettare la numerazione quando si aggiungono step.
+
+### Subagent per pipeline lunghe
+Per pipeline > 5 step o task pesanti in contesto, usare subagent freschi (Agent tool) per i singoli step:
+- Ogni subagent riceve solo il contesto necessario (SKILL.md + input dello step), non l'intera conversazione
+- Il parent orchestra: legge output di uno step, lo passa come input al successivo
+- Vantaggi: contesto pulito per ogni step, riduce errori da accumulo, permette parallelismo su step indipendenti (fan-out)
+- Combinare con checkpoint anti-fatigue: il parent fa il riepilogo a metà pipeline, non il subagent
 
 ### Study
 **Regola assoluta**: in `study/python/` Claude NON scrive codice — solo revisione con exercise-reviewer.
@@ -174,8 +182,9 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 ## Prima cosa a inizio sessione
 
+`git pull` è automatico via hook SessionStart (`.claude/settings.json`).
+
 ```bash
-git pull                                                    # sync da altro laptop
 python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"  # solo se serve Python
 python3 work/skills/contract-checks/run_all.py              # solo se pipeline cross-progetto
 ```

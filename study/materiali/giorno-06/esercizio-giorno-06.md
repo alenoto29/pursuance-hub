@@ -62,7 +62,7 @@ CRITERI: dati basati su ricerca reale (WebSearch), non inventati. Report present
 3. **Valuta il piano** con queste domande:
    - [ ] Il piano e completo? Copre tutti i requisiti?
    - [ ] L'ordine degli step ha senso?
-   - [ ] Mancano edge case?
+   - [ ] Mancano edge case? Mancano vincoli specifici (non generici)? I criteri di successo sono misurabili?
    - [ ] La stima di complessita e realistica?
    - [ ] C'e qualcosa che farei diversamente?
 4. **Dai feedback strutturato** (se serve): "Il piano e buono ma manca X" oppure "Aggiungi uno step per Y"
@@ -104,7 +104,7 @@ Punteggio totale: somma / 40.
 | NON ho guidato gli step durante la pianificazione? | |
 | Ho valutato il piano con le 5 domande? | |
 | Ho dato feedback strutturato (non generico)? | |
-| So spiegare la differenza tra Spec e Prompt? | |
+| So spiegare la differenza tra Spec (specifica eseguibile con criteri misurabili) e Prompt (richiesta generica)? | |
 
 ---
 
