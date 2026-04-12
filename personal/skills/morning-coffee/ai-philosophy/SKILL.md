@@ -21,9 +21,10 @@ Da popolare dopo 3-5 usi reali.
 - **Echo chamber LessWrong**: alignment community ha bias specifici → bilanciare con prospettive filosofiche accademiche (fenomenologia, filosofia della mente, epistemologia)
 - **Hype esistenziale**: "AI ci distruggerà" o "AI ci salverà" → cercare le posizioni sfumate e argomentate
 - **Paper troppo tecnici**: paper da 40 pagine riassunto in 2 righe perde tutto → meglio analizzare 1 argomento chiave del paper in profondità
+- **Finestra vuota in 2 giorni**: paper filosofici escono con cadenza settimanale-mensile, non giornaliera → se in 48h non c'è nulla con data verificata, fallback esplicito ("Ultimi 2 giorni senza nuovi contributi filosofici rilevanti") + 1 domanda provocatoria dal buffer di riflessioni in sospeso. MAI citare fonti fuori finestra
 
 ## Runtime Rules
-1. **Query mirate**: cercare ultimi 14 giorni su AI philosophy, consciousness, alignment, ethics
+1. **Query mirate**: cercare ultimi 2 giorni su AI philosophy, consciousness, alignment, ethics
 2. **Fonti prioritarie**: Stanford HAI, MIT Technology Review, arXiv (cs.AI sezione philosophy, phil-sci), LessWrong (post curati), Noema Magazine, Aeon, Philosophy of AI (journal), Nick Bostrom, David Chalmers, Yoshua Bengio (su alignment), Hacker News newest (`news.ycombinator.com/newest`)
 3. **Bilanciamento**: se la fonte è alignment-focused, bilanciare con prospettiva filosofica accademica e viceversa
 4. **Chiusura con domanda**: ogni output deve chiudere con 1 domanda aperta provocatoria collegata al contenuto
@@ -33,9 +34,9 @@ Da popolare dopo 3-5 usi reali.
 
 ### 1. Ricerca
 WebSearch in parallelo (2-3 query):
-- `artificial intelligence philosophy consciousness alignment ethics 2026` (ultimi 14 giorni)
-- `"AI consciousness" OR "machine consciousness" OR "AI alignment" research paper site:arxiv.org OR site:hai.stanford.edu` (ultimi 14 giorni)
-- `AI philosophy site:aeon.co OR site:noemamag.com OR site:lesswrong.com` (ultimi 14 giorni)
+- `artificial intelligence philosophy consciousness alignment ethics 2026` (ultimi 2 giorni)
+- `"AI consciousness" OR "machine consciousness" OR "AI alignment" research paper site:arxiv.org OR site:hai.stanford.edu` (ultimi 2 giorni)
+- `AI philosophy site:aeon.co OR site:noemamag.com OR site:lesswrong.com` (ultimi 2 giorni)
 
 ### 2. Filtro e Selezione
 - Scartare: opinioni senza argomentazione, clickbait esistenziale, ripetizioni di dibattiti vecchi senza novità
@@ -78,7 +79,7 @@ Consumato da: `morning-coffee` (sezione 4, Parte 2)
 - **Validazione**: presenza di tesi + contro-argomento (o prospettiva alternativa), domanda finale
 
 ## QA Gates
-- [ ] Ogni fonte ha data (ultimi 14 giorni)
+- [ ] Ogni fonte ha data (ultimi 2 giorni)
 - [ ] Almeno 1 punto con tesi e contro-argomento/prospettiva alternativa
 - [ ] Domanda di chiusura presente e non banale
 - [ ] Range 250-400 parole

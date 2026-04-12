@@ -18,7 +18,7 @@ Briefing giornaliero completo in 2 parti. Si attiva quando Alessandro chiede il 
 Da popolare dopo 3-5 usi reali.
 
 - **Rischio newsletter**: il report diventa formulaico e prevedibile dopo 1 settimana → variare struttura, tono, focus per ogni sezione
-- **Fonti vecchie**: articolo di 3 settimane fa spacciato per "update del momento" → verificare SEMPRE la data di pubblicazione, includere solo contenuti degli ultimi 3-7 giorni
+- **Fonti vecchie**: articolo di 3 settimane fa spacciato per "update del momento" → verificare SEMPRE la data di pubblicazione, includere SOLO contenuti degli ultimi **2 giorni** (finestra stretta). Se un topic non ha nulla in finestra, fallback esplicito ("niente di nuovo negli ultimi 2 giorni") invece di stirare la finestra — vedi Runtime Rule 9
 - **Superficialità da volume**: 7 sezioni tentano di riempire tutto → meglio 1 insight profondo per sezione che 5 bullet generici
 - **Sezioni scollegate**: ogni sezione vive isolata → cercare connessioni cross-sezione (es. paper neuroscienza che impatta come strutturare le skill)
 - **Report lavoro ovvio**: dirgli cose che sa già → focus su pattern emergenti, connessioni tra progetti, cose dimenticate
@@ -35,6 +35,7 @@ Da popolare dopo 3-5 usi reali.
 6. **Tono**: collega informato che ti fa il punto, non newsletter. Diretto, con opinione quando serve
 7. **Se un topic è secco**: meglio 1 insight profondo con analisi che riempire con filler. Se davvero non c'è niente, dirlo in 1 riga e espandere un'altra sezione
 8. **Link alle fonti**: includere URL quando possibile, specialmente per paper e articoli
+9. **Finestra temporale stretta (2 giorni)**: ogni sub-skill filtra SOLO contenuti pubblicati negli ultimi 2 giorni (oggi e ieri, window = 48h). Se una sub-skill non trova nulla in finestra, deve restituire un fallback esplicito ("Ultimi 2 giorni senza X rilevante") invece di pescare fonti più vecchie. Mai stirare la finestra per riempire spazio
 
 ## Input
 Richiesta diretta di Alessandro in Claude Code (app telefono o desktop). Trigger: "coffee", "briefing", "buongiorno", o invocazione diretta della skill.
@@ -139,7 +140,7 @@ Buongiorno! ☀️
 
 ## QA Gates
 - [ ] Ogni sezione rispetta il range 250-400 parole (sezione 7: 150-200)
-- [ ] Ogni fonte ha data di pubblicazione verificata (ultimi 7-14 giorni)
+- [ ] Ogni fonte ha data di pubblicazione verificata **dentro gli ultimi 2 giorni** (finestra 48h). Se una sezione è vuota in finestra, deve usare fallback esplicito — MAI includere fonti fuori finestra
 - [ ] Report lavoro basato su git log reale, non ipotesi
 - [ ] Sezioni 2-6 hanno almeno 1 fonte autorevole ciascuna con URL
 - [ ] Nessuna notizia riciclata dal giorno precedente (se memoria disponibile)

@@ -21,9 +21,10 @@ Da popolare dopo 3-5 usi reali.
 - **Paper troppo tecnici**: neuroscienze computazionali hanno math pesante → estrarre l'insight concettuale, non la formula
 - **Vecchi risultati riciclati**: "il cervello è una rete neurale" lo sappiamo da 30 anni → solo risultati recenti con novità reale
 - **Hype "brain-inspired"**: ogni startup dice di essere "brain-inspired" → privilegiare ricerca peer-reviewed, non marketing
+- **Finestra vuota in 2 giorni**: il ciclo peer-reviewed in neuroscienze computazionali è settimanale-mensile, non giornaliero (arXiv concentra submission martedì-giovedì, weekend povero) → se in 48h non c'è nulla con data verificata, fallback esplicito ("Ultimi 2 giorni senza nuovi paper peer-reviewed rilevanti sull'intersezione AI-neuroscienze") + 1 riga su cosa monitorare prossimi giorni
 
 ## Runtime Rules
-1. **Query mirate**: cercare ultimi 14 giorni su AI-neuroscience intersection, brain-inspired computing, cognitive architecture
+1. **Query mirate**: cercare ultimi 2 giorni su AI-neuroscience intersection, brain-inspired computing, cognitive architecture
 2. **Fonti prioritarie**: Nature Neuroscience, Nature Machine Intelligence, Neuron, arXiv (q-bio.NC, cs.AI, cs.NE), DeepMind research blog, MIT BCS (Brain and Cognitive Sciences), Numenta research
 3. **Traduzione per non-specialisti**: ogni concetto neuroscientifico spiegato in termini che un developer capisce
 4. **Bridge to design**: quando possibile, collegare il risultato a come progettiamo agenti, skill, o sistemi di orchestrazione
@@ -33,9 +34,9 @@ Da popolare dopo 3-5 usi reali.
 
 ### 1. Ricerca
 WebSearch in parallelo (2-3 query):
-- `AI neuroscience "brain-inspired" OR "neural computation" OR "cognitive architecture" research 2026` (ultimi 14 giorni)
-- `"large language model" brain OR neuroscience OR cognition comparison study` (ultimi 14 giorni)
-- `site:nature.com OR site:deepmind.google OR site:arxiv.org neuroscience artificial intelligence` (ultimi 14 giorni)
+- `AI neuroscience "brain-inspired" OR "neural computation" OR "cognitive architecture" research 2026` (ultimi 2 giorni)
+- `"large language model" brain OR neuroscience OR cognition comparison study` (ultimi 2 giorni)
+- `site:nature.com OR site:deepmind.google OR site:arxiv.org neuroscience artificial intelligence` (ultimi 2 giorni)
 
 ### 2. Filtro e Selezione
 - Scartare: marketing "brain-inspired" senza sostanza, paper puramente neuroscientifici senza connessione AI, vecchi risultati riciclati
@@ -71,7 +72,7 @@ Consumato da: `morning-coffee` (sezione 5, Parte 2)
 - **Validazione**: ogni punto ha "Bridge:" con collegamento a design sistemi AI
 
 ## QA Gates
-- [ ] Ogni fonte ha data (ultimi 14 giorni)
+- [ ] Ogni fonte ha data (ultimi 2 giorni)
 - [ ] Ogni concetto neuroscientifico spiegato in termini accessibili
 - [ ] Bridge esplicito verso design AI/agenti per ogni punto
 - [ ] Range 250-400 parole
