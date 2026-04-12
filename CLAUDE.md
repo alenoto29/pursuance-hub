@@ -11,7 +11,7 @@ Lingua: italiano per comunicazione, inglese per codice e termini tecnici.
 ## Cosa è questo repo
 
 Hub centralizzato per tutto il lavoro e i progetti personali di Alessandro.
-Accessibile da 2 laptop via GitHub — fare sempre `git pull` a inizio sessione.
+Accessibile da 2 laptop via GitHub (`git pull` è gestito automaticamente dall'hook `SessionStart`).
 
 ```
 work/           → progetti lavorativi (Papernest, SEO, tool)
@@ -90,6 +90,8 @@ Unico `requirements.txt` nel repo: `work/sentiment_insta/requirements.txt` (apif
 
 ## Dipendenze cross-progetto
 
+Fonte autorevole del routing skill → **`personal/skills/ROUTING.md`** (15 route, trigger keyword → skill + path). Consultare sempre prima di decidere "quale skill usare".
+
 - `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni
 - `work/spec_offerte_ready/` produce il Differentiation Report per le schede offerta
 - `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02)
@@ -107,14 +109,22 @@ python3 work/skills/contract-checks/run_all.py       # tutti i check
 python3 work/skills/contract-checks/check_link_pool.py      # link_pool.md (off-page, spec_offerte_ready)
 python3 work/skills/contract-checks/check_outreach_data.py  # data.json (outreach-planner, outreach-engine)
 python3 work/skills/contract-checks/check_page_registry.py  # page_registry.md (spec_offerte_ready)
+python3 work/skills/contract-checks/check_routing.py        # ROUTING.md (personal/skills/)
+```
+
+### Red team tests (input-sanitizer)
+Test di regressione per difese anti-injection. Eseguire dopo ogni modifica a `work/skills/input-sanitizer/sanitize.py`:
+
+```bash
+python3 work/skills/input-sanitizer/tests/run_tests.py      # 8 sample (7 malicious + 1 clean control)
 ```
 
 ## Convenzioni
 
 ### Git
-- `git pull` prima di qualsiasi sessione
-- Commit in inglese, formato: `type: description`
-- `.tmp/`, `__pycache__/`, `.env`, `.claude/worktrees/`, `.DS_Store`, `*.zip` non vanno committati (vedi `.gitignore`)
+- `git pull` è automatico via hook `SessionStart` (`.claude/settings.json`) — non rieseguirlo manualmente
+- Commit in inglese, prefisso obbligatorio: `add | update | fix | refactor | remove | docs` seguito da `: description`. Esempi reali: `add: outreach-publishers knowledge graph`, `update: study materials`, `remove: TRANSCRIP.rtf`
+- `.tmp/`, `__pycache__/`, `.env`, `.claude/`, `.mcp.json`, `.DS_Store`, `*.zip` non vanno committati (vedi `.gitignore`)
 
 ### Directory `.tmp/`
 Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, rieseguire lo step precedente.
@@ -166,6 +176,7 @@ Per pipeline con più di 5 step sequenziali:
 - Il checkpoint elenca: decisioni chiave prese, dati modificati, eventuali warning
 - Non è un gate bloccante — è un diff leggibile per ridurre il rischio di approval fatigue
 - I QA gate nelle skill devono usare checklist binaria (si/no), non review aperta
+- Esempio concreto: `work/scheda-offerta/tools/` con pipeline `00_demo.py → 09_reflect.py` (10 step) — il checkpoint va piazzato dopo lo step 04/05 prima di entrare nella fase di generazione
 
 ### Vault
 Naming: `YYYY-MM-DD_nome-descrittivo.md`. Header con: data, tipo, contesto, perché funziona. Suggerire proattivamente quando un output merita di essere salvato.
@@ -182,7 +193,7 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 ## Prima cosa a inizio sessione
 
-`git pull` è automatico via hook SessionStart (`.claude/settings.json`).
+Comandi opzionali (eseguire solo se servono):
 
 ```bash
 python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"  # solo se serve Python

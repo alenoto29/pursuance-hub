@@ -7,6 +7,7 @@ checks = [
     ("link_pool", "check_link_pool"),
     ("outreach_data", "check_outreach_data"),
     ("page_registry", "check_page_registry"),
+    ("routing", "check_routing"),
 ]
 
 failed = []
