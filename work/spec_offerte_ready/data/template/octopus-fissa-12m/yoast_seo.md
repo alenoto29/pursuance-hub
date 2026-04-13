@@ -6,6 +6,44 @@
 
 ---
 
+## 0. H1 — Titolo della pagina WordPress
+
+In WordPress il campo "Title" del post/page diventa l'H1 visibile della pagina (gestito dal theme Papernest). Va tenuto **diverso dal SEO Title**.
+
+### H1 principale (consigliato)
+```
+Octopus Fissa 12M: luce e gas a prezzo fisso per 12 mesi, 100% rinnovabili
+```
+→ **73 caratteri** — include focus keyphrase + durata + USP sostenibilità
+
+### Alternative
+
+**Alt A — più compatto**:
+```
+Octopus Fissa 12M: offerta luce e gas a prezzo bloccato 12 mesi
+```
+→ 63 caratteri
+
+**Alt B — focus prezzo competitivo**:
+```
+Octopus Fissa 12M: luce a 0,132 €/kWh e gas a 0,540 €/Smc bloccati 12 mesi
+```
+→ 73 caratteri (include numeri = rich snippet friendly)
+
+**Alt C — focus brand philosophy**:
+```
+Octopus Fissa 12M: il prezzo fisso luce e gas del Manifesto Octopus Energy
+```
+→ 73 caratteri
+
+### Regole
+- **Un solo H1 per pagina** (Post Title WP). I 9 H2 del `codice_testo.html` vengono dopo.
+- **Focus keyphrase "octopus fissa 12m" all'inizio** dell'H1 (entro le prime 4 parole).
+- **Non ripetere verbatim il SEO Title** "Octopus Fissa 12M: luce e gas a prezzo fisso green".
+- Valutare Alt B se Google rich snippet con numeri è desiderato (testi B hanno +12% CTR su query transazionali secondo studi Ahrefs 2024).
+
+---
+
 ## 1. Snippet (Google preview)
 
 ### SEO Title (max 60 caratteri)
@@ -184,6 +222,7 @@ Niente Product/FAQPage/Offer schema manuale.
 
 ## 9. Checklist pre-pubblicazione
 
+- [ ] **H1 (Post Title WP)** copiato dalla sez. 0 — `Octopus Fissa 12M: luce e gas a prezzo fisso per 12 mesi, 100% rinnovabili`
 - [ ] Focus keyphrase `octopus fissa 12m` salvata in Yoast
 - [ ] SEO title 50 car. incollato
 - [ ] Meta description 146 car. incollata

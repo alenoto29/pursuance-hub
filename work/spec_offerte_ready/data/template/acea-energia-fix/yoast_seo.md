@@ -6,6 +6,43 @@
 
 ---
 
+## 0. H1 — Titolo della pagina WordPress
+
+In WordPress il campo "Title" del post/page diventa l'H1 visibile della pagina (gestito dal theme Papernest). Va tenuto **diverso dal SEO Title** per massimizzare copertura keyword.
+
+### H1 principale (consigliato)
+```
+Acea Energia Fix: luce 100% rinnovabile e gas a prezzo bloccato 12 mesi
+```
+→ **71 caratteri** — include focus keyphrase + USP sostenibilità + durata
+
+### Alternative
+
+**Alt A — più compatto, focus prezzo**:
+```
+Acea Energia Fix: offerta luce e gas a prezzo fisso 12 mesi
+```
+→ 59 caratteri
+
+**Alt B — focus sostenibilità**:
+```
+Acea Energia Fix: l'offerta luce e gas a prezzo fisso 100% sostenibile
+```
+→ 70 caratteri
+
+**Alt C — più caldo/marketing**:
+```
+Acea Energia Fix: 12 mesi di prezzo bloccato su luce green e gas con compensazione CO2
+```
+→ 86 caratteri (ai limiti, meglio non superare 90)
+
+### Regole
+- **Un solo H1 per pagina** (il Post Title WP). I 9 H2 del `codice_testo.html` vengono dopo e non entrano in conflitto.
+- **Focus keyphrase "acea energia fix" DEVE essere all'inizio** dell'H1 (entro le prime 5 parole).
+- **Non ripetere verbatim il SEO Title** (Yoast dà warning). Il consigliato sopra differisce dal SEO Title "Acea Energia Fix: luce e gas prezzo fisso 12 mesi".
+
+---
+
 ## 1. Snippet (Google preview)
 
 ### SEO Title (max 60 caratteri — hard cap Yoast)
@@ -183,6 +220,7 @@ Non aggiungere Product schema, FAQPage schema, o Offer schema manualmente.
 
 ## 9. Checklist pre-pubblicazione
 
+- [ ] **H1 (Post Title WP)** copiato dalla sez. 0 — `Acea Energia Fix: luce 100% rinnovabile e gas a prezzo bloccato 12 mesi`
 - [ ] Focus keyphrase `acea energia fix` salvata in Yoast
 - [ ] SEO title 50 car. incollato
 - [ ] Meta description 139 car. incollata
