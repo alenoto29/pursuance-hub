@@ -12,6 +12,8 @@ Esegui un'analisi SEO completa per una scheda offerta energia su papernest.it, p
 - **ARERA CSV con formato cambiato**: ARERA aggiorna il formato periodicamente. Se le colonne non matchano, STOP e segnalare — non cercare di parsare con assunzioni.
 - **Reflection Gate ignorata**: la tentazione e consegnare senza passare per Tool 09. La gate e obbligatoria — score < 90 = non consegnare.
 - **Keyword cannibalization**: se la keyword principale e gia targetizzata da un'altra pagina papernest.it, segnalare il rischio PRIMA di produrre il content brief.
+- **`offer_config.json` mancante per offerte multi-offer**: se l'utente chiede una scheda diversa da Plenitude Fixa Time, la pipeline legacy NON è utilizzabile. Serve una cartella `<offer>/` con `offer_config.json` + `input/ahrefs_keywords.csv`. Senza questi due file, fermarsi e richiederli. Schema del config in `lib/offer_loader.py`.
+- **Prezzi override utente vs ARERA**: se l'utente dichiara esplicitamente un prezzo diverso da ARERA (es. semplifica un triorario in monorario), salvarlo nel campo `data_source_notes` del config con motivazione. Mai mescolare override silenziosi con dati ARERA.
 
 ## Runtime Rules
 
@@ -45,8 +47,11 @@ Se i file `input/` mancano: stampare errore specifico e fermarsi.
 
 ## Esecuzione
 
-Seguire il workflow completo in `workflows/seo-scheda-offerta.md`.
-Tool scripts in `tools/`. Output finali in `output/`.
+Due percorsi, a seconda dell'offerta:
+
+### A) Legacy: Plenitude Fixa Time (single-offer)
+
+Pipeline completa 10-tool alla root del progetto, output in `output/`.
 
 ```bash
 # Fase 0-1 (no input utente richiesto)
@@ -66,6 +71,42 @@ python3 tools/08_operational_report.py
 # Reflection Gate
 python3 tools/09_reflection_gate.py
 ```
+
+### B) Multi-offer: nuove offerte (dal 2026-04-13)
+
+Per qualunque offerta diversa da Fixa Time, creare una cartella `<offer folder>/` con:
+
+```
+<offer folder>/
+  offer_config.json          # schema: lib/offer_loader.py
+  input/ahrefs_keywords.csv  # UTF-8, colonne Keyword,Volume,KD
+```
+
+Poi eseguire la pipeline multi-offer (2 tool):
+
+```bash
+# 1. XLSX deliverables (keyword research + operational report)
+python3 tools/build_xlsx_deliverables.py --offer "<offer folder>"
+
+# 2. Deliverable testuali (brief, copy, JSON-LD, handoff)
+#    → delegare a subagent con prompt dedicato (troppo creativo per script deterministico)
+#    Il subagent legge offer_config.json + template fixa time + produce:
+#      output/content_brief_<slug>_<YYYYMMDD>.md
+#      output/copy_suggestions_<slug>_<YYYYMMDD>.md
+#      output/jsonld_schema_<slug>_<YYYYMMDD>.json
+#      output/AGENT_HANDOFF.md
+#      <offer folder>/FRONTEND_DESIGN_HANDOFF.md
+
+# 3. Reflection gate per-offerta
+python3 tools/multi_offer_reflection.py --offer "<offer folder>"
+```
+
+**Quando preferire B)**: sempre, per offerte diverse da Fixa Time. Il path A resta per backward compat della pipeline originale.
+
+**Tool dedicati multi-offer:**
+- `lib/offer_loader.py` — `load_offer(folder)` carica config + risolve path (input/.tmp/output/landing-page)
+- `tools/build_xlsx_deliverables.py` — produce i 2 XLSX (keyword research + operational report) con 4+2 sheet
+- `tools/multi_offer_reflection.py` — reflection gate per-offerta con 9 check, soglia 90/100
 
 ## Deliverable Obbligatori (6)
 

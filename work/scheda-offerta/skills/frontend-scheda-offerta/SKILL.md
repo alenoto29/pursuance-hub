@@ -21,6 +21,8 @@ file di handoff SEO preparato dall'agente precedente.
 - **backdrop-filter su Safari**: serve sempre il prefix `-webkit-backdrop-filter`. Senza, il glass effect scompare su tutti i dispositivi Apple.
 - **JSON-LD modificato**: il JSON-LD della Sezione 9 va copiato VERBATIM. Qualsiasi modifica (anche formattazione) puo rompere i rich snippets.
 - **Font loading lento**: Google Fonts via CDN puo rallentare il paint. Usare `font-display: swap` su ogni `@font-face`.
+- **Path handoff multi-offer**: per offerte diverse da Fixa Time, il handoff vive in `<offer folder>/FRONTEND_DESIGN_HANDOFF.md` (non alla root del progetto). L'output HTML va in `<offer folder>/landing-page/<slug>_v1.html`. Mai mescolare i path.
+- **Variant selector su monorario**: se la struttura prezzo nel config è `monorario`, NON includere il selector Bioraria/Monoraria — solo il prezzo unico F1. Aggiungere il selector su un monorario crea confusione e un prezzo fantasma.
 
 ## Runtime Rules
 
@@ -165,7 +167,15 @@ La struttura card, orbital-box, selector e h2-block sono già definiti e testati
 
 ## Note Operative
 
-- Output dir: `/Users/alenoto29/Desktop/scheda offerta/landing page/`
-- Handoff: `/Users/alenoto29/Desktop/scheda offerta/landing page/FRONTEND_DESIGN_HANDOFF.md`
-- Versioning output: `_v1.html`, `_v2.html`, ecc. per ogni iterazione
+### Path per Plenitude Fixa Time (legacy)
+- Output dir: `work/scheda-offerta/landing-page/`
+- Handoff: `work/scheda-offerta/FRONTEND_DESIGN_HANDOFF.md`
+
+### Path per nuove offerte (multi-offer, dal 2026-04-13)
+- Output dir: `work/scheda-offerta/<offer folder>/landing-page/`
+- Handoff: `work/scheda-offerta/<offer folder>/FRONTEND_DESIGN_HANDOFF.md`
+- Config dati: `work/scheda-offerta/<offer folder>/offer_config.json` — la Sezione 3 del handoff è derivata da `offer_config.json.prices`
+
+### Versioning
+- `_v1.html`, `_v2.html`, ecc. per ogni iterazione
 - Se l'utente chiede varianti di layout: produrre file separati (`_v1_orbital.html`, `_v1_grid.html`, ecc.)

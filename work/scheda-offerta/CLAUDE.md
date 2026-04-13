@@ -42,6 +42,53 @@ Input richiesti in `input/`: `gsc_export.csv`, `ahrefs_keywords.csv`, `ahrefs_co
 | `output/JSONLD_IMPLEMENTATION_GUIDE.md` | Guida deploy WP (vanilla + Rank Math + Yoast) |
 | `landing-page/plenitude-fixa-time_v1.html` | Output frontend corrente |
 
+## Multi-offer workflow (dal 2026-04-13)
+
+Dal 2026-04-13 la pipeline supporta schede offerta multiple oltre a Fixa Time. Ogni nuova offerta vive nella sua cartella sibling con input/output/.tmp/landing-page isolati.
+
+### Struttura per-offerta
+
+```
+scheda-offerta/
+├── <offer folder>/                     # es. "acea fix", "octopus 12 m"
+│   ├── offer_config.json               # SOURCE OF TRUTH per prezzi, brand, SEO, entity coverage
+│   ├── input/ahrefs_keywords.csv       # UTF-8, colonne Keyword,Volume,KD
+│   ├── .tmp/                           # scratch, non committato
+│   ├── output/                         # 6 deliverable per-offerta
+│   │   ├── keyword_research_<slug>_<date>.xlsx
+│   │   ├── operational_report_<slug>_<date>.xlsx
+│   │   ├── content_brief_<slug>_<date>.md
+│   │   ├── copy_suggestions_<slug>_<date>.md
+│   │   ├── jsonld_schema_<slug>_<date>.json
+│   │   └── AGENT_HANDOFF.md
+│   ├── landing-page/<slug>_v1.html     # HTML Orbit Glass Brutal
+│   └── FRONTEND_DESIGN_HANDOFF.md      # handoff SEO→Frontend
+```
+
+### Tool multi-offer
+
+- **`lib/offer_loader.py`** — `load_offer(folder)` legge `offer_config.json`, valida schema minimo, ritorna `(config_dict, OfferPaths)` con path risolti. Default `None` = fixa time legacy (backward compat).
+- **`tools/build_xlsx_deliverables.py --offer "<folder>"`** — costruisce i 2 XLSX (keyword research 4-sheet + operational report 2-sheet). Classifica le keyword per cluster/intent/priority usando `cluster_seeds` del config.
+- **`tools/multi_offer_reflection.py --offer "<folder>"`** — reflection gate per-offerta (9 check ponderati, soglia 90/100).
+- **Deliverable testuali** (brief, copy, JSON-LD, handoff): delegati a subagent con prompt dedicato — troppo creativi per script deterministico. Il subagent legge `offer_config.json` + i reference fixa time in `output/*_20260312.*` come template strutturale.
+
+### Quando usare questa modalità
+
+- Sempre per offerte diverse da Plenitude Fixa Time.
+- Tool `01_arera_extractor.py` e `02_competitor_scraper.py` sono **bypassati** in multi-offer: i dati ARERA vengono pre-estratti manualmente dai file `work/arera/<data>/*.xml` e incorporati in `offer_config.json`. I competitor scrape sono disabilitati (no comparazione in pagina di default).
+- Override utente sui prezzi (es. semplificazione di un triorario in monorario) devono essere registrati nel campo `data_source_notes` del config con motivazione.
+
+### Esempio rapido
+
+```bash
+# 1. Creare la cartella con offer_config.json + input/ahrefs_keywords.csv
+# 2. XLSX
+python3 tools/build_xlsx_deliverables.py --offer "acea fix"
+# 3. Deliverable testuali via subagent (brief, copy, jsonld, handoff)
+# 4. Reflection gate
+python3 tools/multi_offer_reflection.py --offer "acea fix"
+```
+
 ## Dipendenze
 
 - Python 3.14+: `xlsxwriter`, `lxml`, `httpx`, `bs4`, `requests`

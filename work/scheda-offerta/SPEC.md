@@ -163,3 +163,4 @@ Score ponderato >= 90/100 su 8 check:
 | 2026-03-12 | Creato Tool 00b per normalizzazione input da Downloads | `00b_prepare_inputs.py` |
 | 2026-03-22 | Migrazione progetto in `/Desktop/git/work/scheda-offerta/` | Tutti |
 | 2026-03-22 | Creazione SPEC.md | `SPEC.md` |
+| 2026-04-13 | Supporto multi-offerta: nuove `lib/offer_loader.py`, `tools/build_xlsx_deliverables.py`, `tools/multi_offer_reflection.py`. Aggiunte cartelle `acea fix/` e `octopus 12 m/` con `offer_config.json` + pipeline dedicata. Tool 01/02 bypassati per offerte multi-offer (dati ARERA pre-estratti in config, no competitor scrape). Fixa Time legacy invariato. | `lib/`, `tools/build_xlsx_deliverables.py`, `tools/multi_offer_reflection.py`, `acea fix/`, `octopus 12 m/` |
