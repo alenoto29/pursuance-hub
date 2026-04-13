@@ -1,0 +1,171 @@
+{
+  "offer_slug": "octopus-fissa-12m",
+  "offer_folder": "octopus 12 m",
+  "generated": "2026-04-13",
+  "data_source_notes": [
+    "Prezzi match perfetto con ARERA 2026-04-13: Luce 0,132 €/kWh + 72 €/anno (6 €/mese), Gas 0,540 €/Smc + 84 €/anno (7 €/mese).",
+    "Data fine validità: override utente 2026-04-30. ARERA dichiara 15/04/2026 (finestra molto stretta, si presume rollover periodico).",
+    "Dati estratti da work/arera/2026-04-13/PO_Offerte_E_MLIBERO_20260413.xml (cod 000129ESFML38) e PO_Offerte_G_MLIBERO_20260413.xml (cod 000129GSFML58)."
+  ],
+
+  "brand": {
+    "provider_name": "Octopus Energy",
+    "provider_legal": "Octopus Energy Italia S.r.l.",
+    "provider_piva": "01771990445",
+    "parent_company": "Octopus Energy Group (UK)",
+    "brand_url": "https://octopusenergy.it",
+    "offer_url_official": "https://octopusenergy.it/offerta/tariffe",
+    "offer_url_luce": "https://octopusenergy.it/le-nostre-tariffe",
+    "offer_url_gas": "https://octopusenergy.it/le-nostre-tariffe",
+    "customer_service": "02 3858 2776",
+    "customer_email": "ciao@octopusenergy.it",
+    "legal_address": "Via dei Gorghi 9, 63100 Ascoli Piceno (AP)",
+    "same_as": [
+      "https://octopusenergy.it",
+      "https://octopusenergy.it/manifesto"
+    ],
+    "manifesto_url": "https://octopusenergy.it/manifesto"
+  },
+
+  "offer": {
+    "name": "Octopus Fissa 12M",
+    "short_name": "Octopus 12M",
+    "offer_code_luce": "000129ESFML38XXXXXXXXOCTOFIXv138",
+    "offer_code_gas": "000129GSFML58XXXXXXXXOCTOFIXGv58",
+    "duration_months": 12,
+    "price_type": "fisso",
+    "date_valid_from": "2026-04-10",
+    "date_valid_until": "2026-04-30",
+    "arera_validity_end_real": "2026-04-15",
+    "usp_short": "Prezzo bloccato 12 mesi, 100% rinnovabile certificato GSE, nessun costo nascosto",
+    "usp_long": "Octopus Fissa 12M è la tariffa luce 100% da fonti rinnovabili con il prezzo dell'energia bloccato per 12 mesi, certificata dal Gestore Servizi Energetici (GSE) tramite Garanzie d'Origine secondo la direttiva CE 2009/28/CE. Octopus Energy propone un modello di offerta radicalmente trasparente, con poche voci chiare e nessun costo nascosto, come descritto nel Manifesto del brand. L'offerta gas applica lo stesso principio di semplicità e prezzo bloccato 12 mesi.",
+    "renewal_policy": "Il prezzo resta fisso per 12 mesi dalla data di attivazione. Octopus si riserva di modificare unilateralmente il contratto con preavviso di 3 mesi; in tal caso il cliente può recedere senza oneri.",
+    "activation_modes": ["solo online"],
+    "payment_methods": ["SDD (addebito diretto)", "Bonifico bancario"],
+    "constraints": [
+      "Offerta riservata a utenze domestiche in bassa tensione",
+      "Consumo luce massimo 10.000 kWh/anno",
+      "Potenza massima 10 kW",
+      "Consumo gas massimo 10.000 Smc/anno"
+    ],
+    "regions_covered_count": null,
+    "regions_excluded": null,
+    "deposit": {
+      "luce": "16 €/kW di potenza impegnata (es. 48 € per 3 kW)",
+      "gas_scaling": [
+        {"range": "fino a 500 Smc/anno", "amount": "30 €"},
+        {"range": "fino a 1.500 Smc/anno", "amount": "90 €"},
+        {"range": "fino a 2.500 Smc/anno", "amount": "150 €"},
+        {"range": "fino a 5.000 Smc/anno", "amount": "300 €"},
+        {"range": "oltre 5.000 Smc/anno", "amount": "una mensilità di consumo medio"}
+      ]
+    },
+    "cooling_off_days": 14,
+    "min_consumption": 0,
+    "max_consumption": 10000,
+    "notice_period": "1 mese",
+    "brand_philosophy": "Octopus Energy si basa su un modello di trasparenza radicale: prezzi semplici, poche voci chiare, nessun costo nascosto. Il Manifesto del brand descrive l'impegno verso una bolletta finalmente semplice e verso l'eliminazione delle complessità burocratiche che rendono opache le offerte di energia."
+  },
+
+  "prices": {
+    "luce": {
+      "structure": "monorario",
+      "unit": "€/kWh",
+      "fasce": {
+        "F1": 0.132
+      },
+      "fasce_display": {
+        "F1": "0,132"
+      },
+      "fixed_annual": 72.0,
+      "fixed_monthly": 6.0,
+      "fixed_annual_display": "72",
+      "fixed_monthly_display": "6",
+      "currency": "EUR",
+      "energy_source": "100% rinnovabile certificata GSE (Garanzie d'Origine)",
+      "price_source": "ARERA 2026-04-13 — match con prezzi utente"
+    },
+    "gas": {
+      "unit": "€/Smc",
+      "price_smc": 0.540,
+      "price_smc_display": "0,540",
+      "fixed_annual": 84.0,
+      "fixed_monthly": 7.0,
+      "fixed_annual_display": "84",
+      "fixed_monthly_display": "7",
+      "currency": "EUR",
+      "sustainability": null,
+      "price_source": "ARERA 2026-04-13 — match con prezzi utente"
+    }
+  },
+
+  "seo": {
+    "primary_keyword": "octopus fissa 12m",
+    "primary_keyword_volume": null,
+    "primary_keyword_kd": null,
+    "secondary_keywords_source": "input/ahrefs_keywords.csv (da normalizzare)",
+    "canonical_path": "/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/octopus-fissa-12m/",
+    "canonical_url_full": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/octopus-fissa-12m/",
+    "meta_title_template": "Octopus Fissa 12M: luce e gas a prezzo fisso 100% green | papernest",
+    "meta_description_template": "Scopri Octopus Fissa 12M su papernest: luce a 0,132 €/kWh 100% rinnovabile + gas a 0,540 €/Smc, prezzi bloccati 12 mesi. Attivazione online.",
+    "cluster_seeds": {
+      "primary": ["octopus fissa 12m", "octopus fissa", "octopus 12m", "octopus energy fissa", "octopus fissa luce"],
+      "tariff_type": ["prezzo fisso", "tariffa fissa", "12 mesi", "prezzo bloccato", "monorario"],
+      "comparison": ["octopus energy recensioni", "octopus energy opinioni", "octopus fissa conviene"],
+      "brand": ["octopus energy", "octopus italia", "octopusenergy.it"],
+      "enti_regolatori": ["arera", "mercato libero", "gse", "garanzia d'origine"],
+      "long_tail": ["offerta octopus fissa", "attivazione octopus energy", "octopus fissa 12 mesi recensioni"]
+    },
+    "entity_coverage": [
+      "Octopus Energy",
+      "ARERA",
+      "GSE",
+      "mercato libero",
+      "prezzo fisso",
+      "100% rinnovabile",
+      "monorario",
+      "12 mesi",
+      "trasparenza",
+      "manifesto"
+    ],
+    "h1_template": "Octopus Fissa 12M: luce e gas a prezzo fisso per 12 mesi, 100% rinnovabili",
+    "h2_sections": [
+      "Cos'è Octopus Fissa 12M?",
+      "Prezzi Octopus Fissa 12M luce e gas: tariffe trasparenti",
+      "100% rinnovabile: cosa significa la certificazione GSE",
+      "Come attivare Octopus Fissa 12M su papernest",
+      "Octopus Fissa 12M Gas: prezzo bloccato e condizioni",
+      "Octopus Fissa 12M: domande frequenti"
+    ],
+    "faq_questions": [
+      "Quanto costa la luce con Octopus Fissa 12M?",
+      "Per quanto tempo è bloccato il prezzo di Octopus Fissa 12M?",
+      "L'energia di Octopus Fissa 12M è davvero 100% rinnovabile?",
+      "Come si attiva Octopus Fissa 12M su papernest?",
+      "Posso recedere da Octopus Fissa 12M prima dei 12 mesi?",
+      "Octopus Fissa 12M è monoraria o bioraria?",
+      "Quanto costa il gas con Octopus Fissa 12M?",
+      "Quali sono i limiti di consumo di Octopus Fissa 12M?",
+      "È richiesto un deposito cauzionale con Octopus?",
+      "Cos'è il Manifesto di Octopus Energy?"
+    ],
+    "internal_links": [
+      {"anchor": "offerte luce a prezzo fisso", "path": "/offerte/luce/"},
+      {"anchor": "fornitore Octopus Energy", "path": "/fornitori/octopus-energy/"},
+      {"anchor": "tariffa fissa vs variabile", "path": "/guide/tariffa-fissa-vs-variabile/"},
+      {"anchor": "offerte gas 2026", "path": "/offerte/gas/"},
+      {"anchor": "energia 100% rinnovabile", "path": "/guide/energia-rinnovabile/"}
+    ],
+    "has_competitor_section": false,
+    "has_variant_selector": false
+  },
+
+  "reflection_gate": {
+    "required_clusters": ["primary", "tariff_type", "long_tail"],
+    "required_entities_min_coverage": 0.80,
+    "prices_to_detect": ["0.132", "0,132", "0.540", "0,540", "72", "84", "6", "7"],
+    "min_brief_word_count": 1500,
+    "min_jsonld_nodes": 5,
+    "required_jsonld_types": ["WebPage", "Product", "FAQPage", "BreadcrumbList", "Organization"]
+  }
+}
