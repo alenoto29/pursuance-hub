@@ -893,8 +893,14 @@ def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
 
     # File paths
-    before_date = "20260323"
-    after_date = "20260407"
+    before_date = "20260407"
+    after_date = "20260413"
+
+    def subdir(d):
+        return f"{d[:4]}-{d[4:6]}-{d[6:]}"
+
+    before_dir = os.path.join(base_dir, subdir(before_date))
+    after_dir = os.path.join(base_dir, subdir(after_date))
 
     file_pairs = {
         "E_MLIBERO": ("xml", f"PO_Offerte_E_MLIBERO_{before_date}.xml", f"PO_Offerte_E_MLIBERO_{after_date}.xml"),
@@ -905,8 +911,8 @@ def main():
 
     # Verify all files exist
     for cat, (ext, bf, af) in file_pairs.items():
-        for fn in (bf, af):
-            fp = os.path.join(base_dir, fn)
+        for d, fn in ((before_dir, bf), (after_dir, af)):
+            fp = os.path.join(d, fn)
             if not os.path.exists(fp):
                 print(f"ERRORE: file mancante: {fp}", file=sys.stderr)
                 sys.exit(1)
@@ -920,8 +926,8 @@ def main():
     for cat, (ext, bf, af) in file_pairs.items():
         if ext != "csv":
             continue
-        bp = os.path.join(base_dir, bf)
-        ap = os.path.join(base_dir, af)
+        bp = os.path.join(before_dir, bf)
+        ap = os.path.join(after_dir, af)
 
         b_offers, pm = parse_csv_placet(bp, cat)
         piva_map.update(pm)
@@ -940,8 +946,8 @@ def main():
     for cat, (ext, bf, af) in file_pairs.items():
         if ext != "xml":
             continue
-        bp = os.path.join(base_dir, bf)
-        ap = os.path.join(base_dir, af)
+        bp = os.path.join(before_dir, bf)
+        ap = os.path.join(after_dir, af)
 
         b_offers = parse_xml_ml(bp, cat, piva_map)
         before_offers.extend(b_offers)

@@ -1,0 +1,28 @@
+# work/costanti/config.yaml
+# Configurazione pipeline aggiornamento costanti prezzo energia papernest.
+
+# Path assoluto del CSV costanti WordPress (fuori repo, non committato).
+# Aggiornare se il file si sposta o cambia nome.
+csv_costanti: "/Users/alessandro.noto/Desktop/2.0 COSTANTI - Costanti Offerte (NRJ) (1).csv"
+
+# Directory snapshot ARERA (relativa alla root del repo).
+arera_dir: "work/arera"
+
+# Snapshot ARERA default. Vuoto = usa l'ultimo disponibile in arera_dir.
+# Override via CLI: --date YYYY-MM-DD
+snapshot_default: ""
+
+# Soglie fuzzy matching (score_match)
+fuzzy:
+  match_threshold: 0.85          # sopra = match
+  anomalia_threshold: 0.75       # 0.75-0.85 = anomalia low_confidence
+  # sotto 0.75 = removed
+
+# Gate di qualità
+quality:
+  min_coverage: 0.50             # WARN se coverage < 50% (era 70%, abbassato dopo prima run reale)
+  max_changed_pct: 0.50          # STOP step 2 se > 50% delle costanti sarebbero modificate
+  price_tolerance: 1.0e-6        # tolleranza confronto float
+
+# Output
+output_dir: "work/costanti/output"

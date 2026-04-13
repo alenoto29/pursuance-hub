@@ -35,10 +35,13 @@ Data warehouse snapshot ARERA Portale Offerte. Dati ufficiali mercato energetico
 
 ## Workflow operativo
 
-Oltre al confronto temporale tra snapshot, la pipeline identifica quali pagine papernest.it esistenti necessitano aggiornamenti (prezzi variati, offerte rimosse/aggiunte) e produce le nuove costanti WP da importare. Aggiornamento settimanale.
+Oltre al confronto temporale tra snapshot, la pipeline identifica quali pagine papernest.it esistenti necessitano aggiornamenti (prezzi variati, offerte rimosse/aggiunte) e produce le nuove costanti WP da importare. Aggiornamento bisettimanale.
+
+L'aggiornamento del CSV WP delle costanti vive in `work/costanti/` (skill `costanti-updater`) e legge gli snapshot da qui.
 
 ## Chi usa questi dati
 
+- `work/costanti/` — pipeline aggiornamento CSV WP costanti (skill `costanti-updater`); legge `[date]/PO_Offerte_*.{csv,xml}` e produce 3 CSV in `work/costanti/output/[date]/`
 - `work/scheda-offerta/tools/01_arera_extractor.py` — estrae prezzi offerta specifica
 - `work/audit/audit podi/html podi/` — dati ARERA per podio offerte
 - `work/skills/arera-comparator/` — confronto temporale

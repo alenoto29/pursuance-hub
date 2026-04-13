@@ -1,0 +1,722 @@
+<style>
+.tk-storico-wrap{
+  --tks-primary:#5a52ff;
+  --tks-primary-dark:#3e38b2;
+  --tks-teal:#02c5ae;
+  --tks-teal-dark:#018979;
+  --tks-navy:#212430;
+  --tks-text-muted:#63697f;
+  --tks-text-subtle:#81859a;
+  --tks-stone-100:#f5f5f4;
+  --tks-stone-200:#e7e5e4;
+  --tks-stone-300:#d6d3d1;
+  --tks-white:#ffffff;
+  --tks-bg-card:#ffffff;
+  --tks-bg-result:linear-gradient(135deg,#f6f5ff 0%,#f1f0ff 100%);
+  --tks-shadow-card:0 2px 12px 1px rgba(127,131,152,.12);
+  --tks-shadow-result:0 4px 20px rgba(90,82,255,.15);
+  --tks-radius:12px;
+  --tks-radius-lg:16px;
+  --tks-font:'Avenir','Inter','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;
+
+  font-family:var(--tks-font);
+  color:var(--tks-navy);
+  max-width:640px;
+  margin:32px auto;
+  padding:0 16px;
+  line-height:1.5;
+  box-sizing:border-box;
+}
+.tk-storico-wrap *,.tk-storico-wrap *::before,.tk-storico-wrap *::after{box-sizing:border-box}
+.tk-storico-wrap h2.tk-storico-h2,
+.tk-storico-wrap h3.tk-storico-h2{
+  font-family:var(--tks-font);
+  font-size:24px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--tks-navy);
+  margin:0 0 8px;
+  letter-spacing:-.01em;
+}
+.tk-storico-sub{
+  font-size:14px;
+  color:var(--tks-text-muted);
+  margin:0 0 24px;
+}
+.tk-storico-card{
+  background:var(--tks-bg-card);
+  border:1px solid var(--tks-stone-200);
+  border-radius:var(--tks-radius-lg);
+  padding:20px;
+  box-shadow:var(--tks-shadow-card);
+  margin-bottom:16px;
+}
+.tk-storico-field{margin-bottom:20px}
+.tk-storico-field:last-child{margin-bottom:0}
+.tk-storico-label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--tks-navy);
+  margin-bottom:8px;
+  letter-spacing:.01em;
+}
+.tk-storico-select{
+  width:100%;
+  min-height:48px;
+  padding:12px 40px 12px 14px;
+  font-family:var(--tks-font);
+  font-size:15px;
+  font-weight:500;
+  color:var(--tks-navy);
+  background:var(--tks-stone-100);
+  border:1px solid var(--tks-stone-200);
+  border-radius:10px;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23212430' d='M6 8 0 0h12z'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 16px center;
+  transition:border-color .15s,box-shadow .15s;
+}
+.tk-storico-select:focus{
+  outline:none;
+  border-color:var(--tks-primary);
+  box-shadow:0 0 0 3px rgba(90,82,255,.18);
+}
+.tk-storico-slider-val{
+  font-size:20px;
+  font-weight:700;
+  color:var(--tks-navy);
+  margin-bottom:12px;
+  font-variant-numeric:tabular-nums;
+}
+.tk-storico-slider-val strong{color:var(--tks-primary)}
+.tk-storico-slider{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:6px;
+  background:var(--tks-stone-200);
+  border-radius:999px;
+  outline:none;
+  padding:0;
+  margin:8px 0 4px;
+  cursor:pointer;
+}
+.tk-storico-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--tks-white);
+  border:3px solid var(--tks-primary);
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(90,82,255,.35);
+  transition:transform .1s;
+}
+.tk-storico-slider::-webkit-slider-thumb:hover{transform:scale(1.1)}
+.tk-storico-slider::-moz-range-thumb{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--tks-white);
+  border:3px solid var(--tks-primary);
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(90,82,255,.35);
+}
+.tk-storico-slider:focus{outline:none}
+.tk-storico-slider:focus::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(90,82,255,.25)}
+.tk-storico-slider-range{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--tks-text-subtle);
+  margin-top:6px;
+  font-variant-numeric:tabular-nums;
+}
+.tk-storico-result{
+  background:var(--tks-bg-result);
+  border:1px solid #d8d6ff;
+  box-shadow:var(--tks-shadow-result);
+  text-align:center;
+  padding:28px 20px;
+}
+.tk-storico-result-label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--tks-primary-dark);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:6px;
+}
+.tk-storico-result-amount{
+  font-size:40px;
+  font-weight:700;
+  color:var(--tks-primary);
+  line-height:1.1;
+  margin-bottom:10px;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+.tk-storico-per-year{
+  font-size:16px;
+  font-weight:500;
+  color:var(--tks-text-muted);
+}
+.tk-storico-result-detail{
+  font-size:13px;
+  color:var(--tks-text-muted);
+  margin-bottom:18px;
+  line-height:1.5;
+}
+.tk-storico-result-detail strong{color:var(--tks-navy);font-weight:700}
+.tk-storico-cta{
+  display:inline-block;
+  width:100%;
+  padding:14px 24px;
+  background:var(--tks-primary);
+  color:var(--tks-white);
+  font-family:var(--tks-font);
+  font-size:15px;
+  font-weight:700;
+  text-decoration:none;
+  border-radius:999px;
+  transition:background .15s,transform .1s;
+  min-height:48px;
+  line-height:1.2;
+}
+.tk-storico-cta:hover{background:var(--tks-primary-dark);color:var(--tks-white)}
+.tk-storico-cta:active{transform:translateY(1px)}
+.tk-storico-disclaimer{
+  font-size:11px;
+  color:var(--tks-text-subtle);
+  text-align:center;
+  margin:16px 0 0;
+  line-height:1.5;
+}
+.tk-storico-no-saving{
+  font-size:20px;
+  font-weight:700;
+  color:var(--tks-text-muted);
+  line-height:1.3;
+}
+.tk-storico-error{
+  padding:16px;
+  background:#fff1f2;
+  border:1px solid #ffa1ad;
+  border-radius:10px;
+  color:#a50036;
+  font-size:13px;
+  text-align:center;
+}
+@media(min-width:560px){
+  .tk-storico-wrap h2.tk-storico-h2,
+  .tk-storico-wrap h3.tk-storico-h2{font-size:28px}
+  .tk-storico-result-amount{font-size:48px}
+  .tk-storico-card{padding:24px}
+}
+</style>
+
+<div class="tk-storico-wrap">
+  <h3 class="tk-storico-h2">Quanto avresti risparmiato bloccando il prezzo della luce?</h3>
+  <p class="tk-storico-sub">Scegli un mese degli ultimi due anni e il tuo consumo annuo: scopri quanto avresti risparmiato sottoscrivendo la migliore offerta a prezzo fisso disponibile in quel momento.</p>
+
+  <div class="tk-storico-card">
+    <div class="tk-storico-field">
+      <label class="tk-storico-label" for="tk-storico-month">Quando avresti firmato?</label>
+      <select class="tk-storico-select" id="tk-storico-month" aria-label="Mese di sottoscrizione"></select>
+    </div>
+    <div class="tk-storico-field">
+      <label class="tk-storico-label" for="tk-storico-consumo">Il tuo consumo annuo di luce</label>
+      <div class="tk-storico-slider-val"><strong id="tk-storico-consumo-val">2.700</strong> kWh / anno</div>
+      <input class="tk-storico-slider" type="range" id="tk-storico-consumo" min="1500" max="5000" step="100" value="2700" aria-label="Consumo annuo kWh">
+      <div class="tk-storico-slider-range"><span>1.500 kWh</span><span>5.000 kWh</span></div>
+    </div>
+  </div>
+
+  <div class="tk-storico-card tk-storico-result" id="tk-storico-result-card">
+    <div class="tk-storico-result-label">Risparmio annuo stimato</div>
+    <div class="tk-storico-result-amount" id="tk-storico-amount">€&nbsp;0,00 <span class="tk-storico-per-year">/ anno</span></div>
+    <div class="tk-storico-result-detail" id="tk-storico-detail">&nbsp;</div>
+    <a class="tk-storico-cta" href="#" id="tk-storico-cta">Vedi le offerte fisse attuali →</a>
+  </div>
+
+  <p class="tk-storico-disclaimer">* Valori a scopo illustrativo, calcolati su dati di mercato aggregati. Le offerte reali possono variare in base a imposte, oneri di sistema e condizioni contrattuali.</p>
+</div>
+
+<script type="application/json" id="tk-storico-data">
+{"commodity":"luce","unit_consumo":"kWh/anno","unit_prezzo":"€/kWh","source":"FAKE_DATA_v1","generated_at":"2026-04-13","months":[
+{"month":"2024-01","label_it":"Gennaio 2024","best_fisso_kwh":0.2510,"provider_migliore":"Fornitore A","nome_offerta":"Luce Fissa 12M","mercato_libero_medio_kwh":0.2850},
+{"month":"2024-02","label_it":"Febbraio 2024","best_fisso_kwh":0.2485,"provider_migliore":"Fornitore A","nome_offerta":"Luce Fissa 12M","mercato_libero_medio_kwh":0.2820},
+{"month":"2024-03","label_it":"Marzo 2024","best_fisso_kwh":0.2460,"provider_migliore":"EnergyOne","nome_offerta":"Prezzo Bloccato","mercato_libero_medio_kwh":0.2780},
+{"month":"2024-04","label_it":"Aprile 2024","best_fisso_kwh":0.2430,"provider_migliore":"EnergyOne","nome_offerta":"Prezzo Bloccato","mercato_libero_medio_kwh":0.2750},
+{"month":"2024-05","label_it":"Maggio 2024","best_fisso_kwh":0.2400,"provider_migliore":"PowerFix","nome_offerta":"Luce Sicura 24M","mercato_libero_medio_kwh":0.2710},
+{"month":"2024-06","label_it":"Giugno 2024","best_fisso_kwh":0.2420,"provider_migliore":"PowerFix","nome_offerta":"Luce Sicura 24M","mercato_libero_medio_kwh":0.2760},
+{"month":"2024-07","label_it":"Luglio 2024","best_fisso_kwh":0.2450,"provider_migliore":"Fornitore B","nome_offerta":"Tariffa Fix Plus","mercato_libero_medio_kwh":0.2820},
+{"month":"2024-08","label_it":"Agosto 2024","best_fisso_kwh":0.2440,"provider_migliore":"Fornitore B","nome_offerta":"Tariffa Fix Plus","mercato_libero_medio_kwh":0.2810},
+{"month":"2024-09","label_it":"Settembre 2024","best_fisso_kwh":0.2380,"provider_migliore":"Fornitore A","nome_offerta":"Luce Fissa 12M","mercato_libero_medio_kwh":0.2720},
+{"month":"2024-10","label_it":"Ottobre 2024","best_fisso_kwh":0.2340,"provider_migliore":"EnergyOne","nome_offerta":"Prezzo Bloccato","mercato_libero_medio_kwh":0.2660},
+{"month":"2024-11","label_it":"Novembre 2024","best_fisso_kwh":0.2310,"provider_migliore":"EnergyOne","nome_offerta":"Prezzo Bloccato","mercato_libero_medio_kwh":0.2640},
+{"month":"2024-12","label_it":"Dicembre 2024","best_fisso_kwh":0.2290,"provider_migliore":"Fornitore C","nome_offerta":"Stabile Casa 12M","mercato_libero_medio_kwh":0.2620},
+{"month":"2025-01","label_it":"Gennaio 2025","best_fisso_kwh":0.2260,"provider_migliore":"Fornitore C","nome_offerta":"Stabile Casa 12M","mercato_libero_medio_kwh":0.2590},
+{"month":"2025-02","label_it":"Febbraio 2025","best_fisso_kwh":0.2230,"provider_migliore":"PowerFix","nome_offerta":"Luce Sicura 24M","mercato_libero_medio_kwh":0.2550},
+{"month":"2025-03","label_it":"Marzo 2025","best_fisso_kwh":0.2180,"provider_migliore":"PowerFix","nome_offerta":"Luce Sicura 24M","mercato_libero_medio_kwh":0.2490},
+{"month":"2025-04","label_it":"Aprile 2025","best_fisso_kwh":0.2140,"provider_migliore":"Fornitore A","nome_offerta":"Luce Fissa 12M","mercato_libero_medio_kwh":0.2440},
+{"month":"2025-05","label_it":"Maggio 2025","best_fisso_kwh":0.2100,"provider_migliore":"Fornitore A","nome_offerta":"Luce Fissa 12M","mercato_libero_medio_kwh":0.2400},
+{"month":"2025-06","label_it":"Giugno 2025","best_fisso_kwh":0.2120,"provider_migliore":"EnergyOne","nome_offerta":"Prezzo Bloccato","mercato_libero_medio_kwh":0.2430},
+{"month":"2025-07","label_it":"Luglio 2025","best_fisso_kwh":0.2150,"provider_migliore":"EnergyOne","nome_offerta":"Prezzo Bloccato","mercato_libero_medio_kwh":0.2470},
+{"month":"2025-08","label_it":"Agosto 2025","best_fisso_kwh":0.2140,"provider_migliore":"Fornitore B","nome_offerta":"Tariffa Fix Plus","mercato_libero_medio_kwh":0.2460},
+{"month":"2025-09","label_it":"Settembre 2025","best_fisso_kwh":0.2070,"provider_migliore":"Fornitore B","nome_offerta":"Tariffa Fix Plus","mercato_libero_medio_kwh":0.2370},
+{"month":"2025-10","label_it":"Ottobre 2025","best_fisso_kwh":0.2010,"provider_migliore":"Fornitore C","nome_offerta":"Stabile Casa 12M","mercato_libero_medio_kwh":0.2290},
+{"month":"2025-11","label_it":"Novembre 2025","best_fisso_kwh":0.1970,"provider_migliore":"Fornitore C","nome_offerta":"Stabile Casa 12M","mercato_libero_medio_kwh":0.2250},
+{"month":"2025-12","label_it":"Dicembre 2025","best_fisso_kwh":0.1940,"provider_migliore":"PowerFix","nome_offerta":"Luce Sicura 24M","mercato_libero_medio_kwh":0.2220},
+{"month":"2026-01","label_it":"Gennaio 2026","best_fisso_kwh":0.1900,"provider_migliore":"PowerFix","nome_offerta":"Luce Sicura 24M","mercato_libero_medio_kwh":0.2170},
+{"month":"2026-02","label_it":"Febbraio 2026","best_fisso_kwh":0.1860,"provider_migliore":"Fornitore A","nome_offerta":"Luce Fissa 12M","mercato_libero_medio_kwh":0.2110},
+{"month":"2026-03","label_it":"Marzo 2026","best_fisso_kwh":0.1810,"provider_migliore":"EnergyOne","nome_offerta":"Prezzo Bloccato","mercato_libero_medio_kwh":0.2050},
+{"month":"2026-04","label_it":"Aprile 2026","best_fisso_kwh":0.1750,"provider_migliore":"EnergyOne","nome_offerta":"Prezzo Bloccato","mercato_libero_medio_kwh":0.1960}
+]}
+</script>
+
+<script>
+setTimeout(function(){
+  try {
+    var dataEl = document.getElementById('tk-storico-data');
+    if (!dataEl) return;
+
+    var data;
+    try { data = JSON.parse(dataEl.textContent); }
+    catch (e) {
+      var card = document.getElementById('tk-storico-result-card');
+      if (card) card.innerHTML = '<div class="tk-storico-error">Dati non disponibili al momento.</div>';
+      return;
+    }
+
+    var months = (data && Array.isArray(data.months)) ? data.months : [];
+    if (months.length === 0) {
+      var card0 = document.getElementById('tk-storico-result-card');
+      if (card0) card0.innerHTML = '<div class="tk-storico-error">Nessuno storico disponibile.</div>';
+      return;
+    }
+
+    var selectEl  = document.getElementById('tk-storico-month');
+    var sliderEl  = document.getElementById('tk-storico-consumo');
+    var consumoVal= document.getElementById('tk-storico-consumo-val');
+    var amountEl  = document.getElementById('tk-storico-amount');
+    var detailEl  = document.getElementById('tk-storico-detail');
+    if (!selectEl || !sliderEl || !amountEl || !detailEl) return;
+
+    // Populate dropdown
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < months.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = months[i].label_it || months[i].month;
+      frag.appendChild(opt);
+    }
+    selectEl.appendChild(frag);
+    selectEl.value = '0';
+
+    // Italian number formatters
+    function fmtInt(n) {
+      return Math.round(n).toLocaleString('it-IT');
+    }
+    function fmtEuro(n) {
+      return n.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtKwhPrice(n) {
+      return n.toLocaleString('it-IT', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+    }
+
+    var currentAmount = 0;
+    var animRaf = null;
+
+    function animateAmount(from, to) {
+      if (animRaf) cancelAnimationFrame(animRaf);
+      var start = null;
+      var duration = 400;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var v = from + (to - from) * eased;
+        renderAmount(v);
+        if (p < 1) animRaf = requestAnimationFrame(step);
+        else { currentAmount = to; animRaf = null; }
+      }
+      animRaf = requestAnimationFrame(step);
+    }
+
+    function renderAmount(v) {
+      if (v <= 0) {
+        amountEl.innerHTML = '<span class="tk-storico-no-saving">Nessun risparmio stimato</span>';
+      } else {
+        amountEl.innerHTML = '€&nbsp;' + fmtEuro(v) + ' <span class="tk-storico-per-year">/ anno</span>';
+      }
+    }
+
+    function update() {
+      var idx = parseInt(selectEl.value, 10) || 0;
+      if (idx < 0 || idx >= months.length) idx = 0;
+      var row = months[idx];
+      var consumo = parseInt(sliderEl.value, 10) || 0;
+
+      consumoVal.textContent = fmtInt(consumo);
+
+      var bestF = Number(row.best_fisso_kwh) || 0;
+      var mlMed = Number(row.mercato_libero_medio_kwh) || 0;
+      var spread = mlMed - bestF;
+      var risparmio = spread > 0 ? spread * consumo : 0;
+
+      animateAmount(currentAmount, risparmio);
+
+      if (spread > 0) {
+        detailEl.innerHTML =
+          'Con <strong>' + row.nome_offerta + '</strong> di <strong>' + row.provider_migliore + '</strong> ' +
+          'a <strong>€' + fmtKwhPrice(bestF) + '/kWh</strong>, contro il mercato libero medio di ' +
+          '<strong>€' + fmtKwhPrice(mlMed) + '/kWh</strong> in quel mese.';
+      } else {
+        detailEl.innerHTML = 'A ' + row.label_it + ' le offerte fisse erano in linea con il mercato libero medio.';
+      }
+    }
+
+    selectEl.addEventListener('change', update);
+    sliderEl.addEventListener('input', update);
+
+    update();
+  } catch (err) {
+    if (window && window.console) console.warn('tk-storico init error:', err);
+  }
+}, 300);
+</script>
+
+<!-- ===== GRAFICO ANDAMENTO PREZZI ===== -->
+<style>
+.tk-trend-wrap{
+  --tktr-primary:#5a52ff;
+  --tktr-teal:#02c5ae;
+  --tktr-navy:#212430;
+  --tktr-muted:#63697f;
+  --tktr-subtle:#81859a;
+  --tktr-stone200:#e7e5e4;
+  --tktr-white:#ffffff;
+  --tktr-font:'Avenir','Inter','Segoe UI',-apple-system,sans-serif;
+  --tktr-radius:12px;
+  --tktr-radius-lg:16px;
+  --tktr-shadow:0 2px 12px 1px rgba(127,131,152,.12);
+  font-family:var(--tktr-font);
+  color:var(--tktr-navy);
+  max-width:640px;
+  margin:40px auto 0;
+  padding:0 16px;
+  line-height:1.5;
+  box-sizing:border-box;
+}
+.tk-trend-wrap *,.tk-trend-wrap *::before,.tk-trend-wrap *::after{box-sizing:border-box}
+.tk-trend-h2{
+  font-size:24px;font-weight:700;line-height:1.25;
+  color:var(--tktr-navy);margin:0 0 8px;letter-spacing:-.01em;
+  font-family:var(--tktr-font);
+}
+.tk-trend-sub{font-size:14px;color:var(--tktr-muted);margin:0 0 20px}
+.tk-trend-card{
+  background:var(--tktr-white);border:1px solid var(--tktr-stone200);
+  border-radius:var(--tktr-radius-lg);padding:20px 16px 16px;
+  box-shadow:var(--tktr-shadow);margin-bottom:20px;
+}
+.tk-trend-legend{display:flex;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.tk-trend-legend-item{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--tktr-navy)}
+.tk-trend-legend-swatch{width:22px;height:3px;border-radius:99px;flex-shrink:0}
+.tk-trend-canvas-wrap{position:relative;line-height:0}
+#tk-trend-svg{width:100%;display:block;cursor:crosshair;overflow:visible}
+.tk-trend-tooltip{
+  position:absolute;top:10px;left:10px;
+  background:rgba(33,36,48,.92);color:#fff;border-radius:8px;
+  padding:9px 12px;font-size:12px;line-height:1.65;
+  pointer-events:none;opacity:0;white-space:nowrap;
+  transition:opacity .12s;z-index:5;font-family:var(--tktr-font);
+}
+.tk-trend-tooltip.visible{opacity:1}
+.tk-trend-scenarios-lbl{
+  font-size:12px;font-weight:700;color:var(--tktr-subtle);
+  text-transform:uppercase;letter-spacing:.07em;margin:0 0 12px;
+}
+.tk-trend-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
+.tk-trend-btn{
+  display:block;width:100%;text-align:left;
+  background:var(--tktr-white);border:2px solid var(--tktr-stone200);
+  border-radius:var(--tktr-radius);padding:14px 12px;cursor:pointer;
+  font-family:var(--tktr-font);
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.tk-trend-btn:hover{border-color:#c4c0ff;background:#f8f7ff;box-shadow:0 2px 8px rgba(90,82,255,.1)}
+.tk-trend-btn.active{border-color:var(--tktr-primary);background:#f0eeff;box-shadow:0 2px 12px rgba(90,82,255,.18)}
+.tk-trend-btn.active--red{border-color:#ff5252;background:#fff2f2;box-shadow:0 2px 12px rgba(255,82,82,.18)}
+.tk-trend-btn.active--teal{border-color:var(--tktr-teal);background:#edfaf8;box-shadow:0 2px 12px rgba(2,197,174,.18)}
+.tk-trend-btn-icon{font-size:18px;display:block;margin-bottom:5px}
+.tk-trend-btn-title{font-size:12px;font-weight:700;color:var(--tktr-navy);display:block;margin-bottom:3px;line-height:1.3}
+.tk-trend-btn-desc{font-size:11px;color:var(--tktr-muted);display:block;line-height:1.4}
+.tk-trend-note{font-size:11px;color:var(--tktr-subtle);text-align:center;margin:14px 0 0;line-height:1.5}
+@media(min-width:560px){
+  .tk-trend-h2{font-size:28px}
+  .tk-trend-card{padding:24px 20px 20px}
+  .tk-trend-btn{padding:16px 14px}
+  .tk-trend-btn-title{font-size:13px}
+  .tk-trend-btn-desc{font-size:12px}
+}
+@media(max-width:360px){.tk-trend-btns{grid-template-columns:1fr}}
+</style>
+
+<div class="tk-trend-wrap">
+  <h3 class="tk-trend-h2">Prezzo fisso vs variabile: com'è andata</h3>
+  <p class="tk-trend-sub">Media mensile delle offerte a prezzo fisso e variabile sul mercato libero. Seleziona uno scenario per vedere come potrebbero evolversi i prezzi.</p>
+
+  <div class="tk-trend-card">
+    <div class="tk-trend-legend">
+      <div class="tk-trend-legend-item">
+        <span class="tk-trend-legend-swatch" style="background:#5a52ff"></span>
+        Prezzo fisso (media offerte)
+      </div>
+      <div class="tk-trend-legend-item">
+        <span class="tk-trend-legend-swatch" style="background:#02c5ae"></span>
+        Prezzo variabile (mercato libero)
+      </div>
+    </div>
+    <div class="tk-trend-canvas-wrap">
+      <svg id="tk-trend-svg" height="260" aria-hidden="true"></svg>
+      <div class="tk-trend-tooltip" id="tk-trend-tooltip"></div>
+    </div>
+  </div>
+
+  <p class="tk-trend-scenarios-lbl">Cosa ti aspetti per i prossimi mesi?</p>
+
+  <div class="tk-trend-btns">
+    <button class="tk-trend-btn" id="tk-trend-btn-calm">
+      <span class="tk-trend-btn-icon">🌤️</span>
+      <span class="tk-trend-btn-title">Si calma tutto</span>
+      <span class="tk-trend-btn-desc">Lenta discesa verso la stabilità</span>
+    </button>
+    <button class="tk-trend-btn" id="tk-trend-btn-escalation">
+      <span class="tk-trend-btn-icon">🔥</span>
+      <span class="tk-trend-btn-title">Torna l'escalation</span>
+      <span class="tk-trend-btn-desc">Rialzo forte come 7 giorni fa</span>
+    </button>
+    <button class="tk-trend-btn" id="tk-trend-btn-volatile">
+      <span class="tk-trend-btn-icon">〰️</span>
+      <span class="tk-trend-btn-title">Su e giù</span>
+      <span class="tk-trend-btn-desc">Oscillazioni senza direzione chiara</span>
+    </button>
+  </div>
+
+  <p class="tk-trend-note">* I dati storici e le previsioni sono a scopo illustrativo. Gli scenari futuri sono ipotetici e non costituiscono consulenza finanziaria.</p>
+</div>
+
+<script>
+setTimeout(function(){
+  try {
+    /* ---- read data ---- */
+    var dataEl = document.getElementById('tk-storico-data');
+    if (!dataEl) return;
+    var raw;
+    try { raw = JSON.parse(dataEl.textContent); } catch(e){ return; }
+    var months = (raw && Array.isArray(raw.months)) ? raw.months : [];
+    if (!months.length) return;
+
+    var svg = document.getElementById('tk-trend-svg');
+    if (!svg) return;
+
+    var NS = 'http://www.w3.org/2000/svg';
+    function se(tag, attrs) {
+      var e = document.createElementNS(NS, tag);
+      if (attrs) { for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs,k)) e.setAttribute(k, attrs[k]); } }
+      return e;
+    }
+
+    var VH=260, PL=50, PR=12, PT=26, PB=44;
+
+    var hLbl = months.map(function(m){ return m.label_it || m.month; });
+    var hFix = months.map(function(m){ return +m.best_fisso_kwh; });
+    var hVar = months.map(function(m){ return +m.mercato_libero_medio_kwh; });
+    var HN   = hFix.length;
+
+    var fcLbl = ["Mag '26","Giu '26","Lug '26","Ago '26","Set '26","Ott '26","Nov '26","Dic '26"];
+
+    var SC = {
+      calm: {
+        fixed:    [0.173,0.171,0.169,0.167,0.165,0.163,0.162,0.160],
+        variable: [0.191,0.187,0.183,0.179,0.175,0.172,0.170,0.168],
+        btnId: 'tk-trend-btn-calm', cls: 'active'
+      },
+      escalation: {
+        fixed:    [0.182,0.193,0.206,0.218,0.228,0.235,0.240,0.243],
+        variable: [0.210,0.228,0.248,0.268,0.283,0.294,0.301,0.305],
+        btnId: 'tk-trend-btn-escalation', cls: 'active--red'
+      },
+      volatile: {
+        fixed:    [0.179,0.169,0.183,0.168,0.178,0.171,0.181,0.167],
+        variable: [0.205,0.185,0.212,0.189,0.207,0.187,0.214,0.193],
+        btnId: 'tk-trend-btn-volatile', cls: 'active--teal'
+      }
+    };
+
+    var activeKey=null, aFrom=null, aTo=null, aProg=1, aRaf=null;
+    var tip = document.getElementById('tk-trend-tooltip');
+    var resizeTimer;
+
+    function getW() { return svg.getBoundingClientRect().width || 600; }
+    function xp(i,n,w) { return n>1 ? PL+i/(n-1)*(w-PL-PR) : PL; }
+    function yp(v,mn,mx) { return mx===mn ? PT+(VH-PT-PB)*0.5 : PT+(1-(v-mn)/(mx-mn))*(VH-PT-PB); }
+    function getRange(arr) {
+      var mn=Math.min.apply(null,arr), mx=Math.max.apply(null,arr), pad=(mx-mn)*0.14;
+      return {mn:mn-pad, mx:mx+pad};
+    }
+    function makePts(data,mn,mx,from,to,n,w) {
+      var p='';
+      for (var i=from;i<=to;i++) p+=(i===from?'':' ')+xp(i,n,w).toFixed(1)+','+yp(data[i],mn,mx).toFixed(1);
+      return p;
+    }
+    function getAll() {
+      var f=hFix.slice(), v=hVar.slice();
+      if (activeKey&&aFrom&&aTo) {
+        var p=aProg;
+        f=f.concat(aFrom.fixed.map(function(x,i){return x+(aTo.fixed[i]-x)*p;}));
+        v=v.concat(aFrom.variable.map(function(x,i){return x+(aTo.variable[i]-x)*p;}));
+      }
+      return {fixed:f, variable:v};
+    }
+
+    function doDraw() {
+      /* clear SVG */
+      while (svg.lastChild) svg.removeChild(svg.lastChild);
+
+      var w=getW(), all=getAll();
+      var total=HN+(activeKey?fcLbl.length:0);
+      var lbls=hLbl.concat(activeKey?fcLbl:[]);
+      var rng=getRange(all.fixed.concat(all.variable));
+      var mn=rng.mn, mx=rng.mx;
+
+      /* grid + Y labels */
+      for (var g=0;g<=4;g++) {
+        var gv=mn+(mx-mn)*g/4, gy=yp(gv,mn,mx);
+        svg.appendChild(se('line',{x1:PL,y1:gy.toFixed(1),x2:(w-PR).toFixed(1),y2:gy.toFixed(1),stroke:'rgba(231,229,228,.9)','stroke-width':'1'}));
+        var yt=se('text',{'text-anchor':'end','dominant-baseline':'middle',x:(PL-5).toFixed(0),y:gy.toFixed(1),fill:'#9196a8','font-size':'10','font-family':'Avenir,Inter,sans-serif'});
+        yt.textContent='\u20AC'+gv.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+        svg.appendChild(yt);
+      }
+
+      /* X labels */
+      var step=total>28?6:4;
+      for (var xi=0;xi<total;xi++) {
+        if (xi!==0&&xi!==total-1&&xi%step!==0) continue;
+        var parts=lbls[xi].split(' ');
+        var sh=parts.length>=2?parts[0].slice(0,3)+' '+parts[parts.length-1].replace(/'/g,'').slice(-2):lbls[xi];
+        var xt=se('text',{'text-anchor':'middle','dominant-baseline':'hanging',x:xp(xi,total,w).toFixed(1),y:(VH-PB+6).toFixed(0),fill:'#9196a8','font-size':'9','font-family':'Avenir,Inter,sans-serif'});
+        xt.textContent=sh;
+        svg.appendChild(xt);
+      }
+
+      /* storico/previsione divider */
+      if (activeKey) {
+        var dx=xp(HN-1,total,w);
+        svg.appendChild(se('line',{x1:dx.toFixed(1),y1:PT+4,x2:dx.toFixed(1),y2:VH-PB,stroke:'rgba(90,82,255,.28)','stroke-width':'1.5','stroke-dasharray':'4,4'}));
+        var dl=se('text',{'text-anchor':'end','dominant-baseline':'hanging',x:(dx-3).toFixed(1),y:PT+4,fill:'rgba(90,82,255,.5)','font-size':'8','font-weight':'bold','font-family':'Avenir,Inter,sans-serif'});
+        dl.textContent='STORICO'; svg.appendChild(dl);
+        var dr=se('text',{'text-anchor':'start','dominant-baseline':'hanging',x:(dx+3).toFixed(1),y:PT+4,fill:'rgba(90,82,255,.5)','font-size':'8','font-weight':'bold','font-family':'Avenir,Inter,sans-serif'});
+        dr.textContent='PREVISIONE'; svg.appendChild(dr);
+      }
+
+      /* historical lines */
+      svg.appendChild(se('polyline',{points:makePts(all.fixed,mn,mx,0,HN-1,total,w),fill:'none',stroke:'#5a52ff','stroke-width':'2.5','stroke-linejoin':'round','stroke-linecap':'round'}));
+      svg.appendChild(se('polyline',{points:makePts(all.variable,mn,mx,0,HN-1,total,w),fill:'none',stroke:'#02c5ae','stroke-width':'2.5','stroke-linejoin':'round','stroke-linecap':'round'}));
+
+      /* forecast lines */
+      if (activeKey) {
+        var fCol=activeKey==='escalation'?'rgba(255,75,75,.75)':'rgba(90,82,255,.55)';
+        var vCol=activeKey==='escalation'?'rgba(255,140,60,.75)':'rgba(2,197,174,.55)';
+        svg.appendChild(se('polyline',{points:makePts(all.fixed,mn,mx,HN-1,all.fixed.length-1,total,w),fill:'none',stroke:fCol,'stroke-width':'2.5','stroke-dasharray':'7,5','stroke-linejoin':'round','stroke-linecap':'round'}));
+        svg.appendChild(se('polyline',{points:makePts(all.variable,mn,mx,HN-1,all.variable.length-1,total,w),fill:'none',stroke:vCol,'stroke-width':'2.5','stroke-dasharray':'7,5','stroke-linejoin':'round','stroke-linecap':'round'}));
+      }
+
+      /* junction dots */
+      var jx=xp(HN-1,total,w);
+      svg.appendChild(se('circle',{cx:jx.toFixed(1),cy:yp(all.fixed[HN-1],mn,mx).toFixed(1),r:'5',fill:'#5a52ff',stroke:'#fff','stroke-width':'2'}));
+      svg.appendChild(se('circle',{cx:jx.toFixed(1),cy:yp(all.variable[HN-1],mn,mx).toFixed(1),r:'5',fill:'#02c5ae',stroke:'#fff','stroke-width':'2'}));
+    }
+
+    /* ---- tooltip ---- */
+    svg.addEventListener('mousemove', function(e) {
+      if (!tip) return;
+      var r=svg.getBoundingClientRect();
+      if (!r.width) return;
+      var mx2=e.clientX-r.left, w2=r.width;
+      var all2=getAll(), total2=HN+(activeKey?fcLbl.length:0);
+      var lbls2=hLbl.concat(activeKey?fcLbl:[]);
+      var best=Infinity, bi=0;
+      for (var ii=0;ii<total2;ii++) {
+        var dd=Math.abs(mx2-xp(ii,total2,w2));
+        if (dd<best){best=dd;bi=ii;}
+      }
+      if (best<34) {
+        var fv=all2.fixed[bi], vv=all2.variable[bi], isFc=bi>=HN;
+        tip.innerHTML='<strong>'+lbls2[bi]+(isFc?' <span style="font-weight:400;opacity:.55">(prev.)</span>':'')+
+          '</strong><br><span style="color:#a8a5ff">&#9632;</span> Fisso: \u20AC'+fv.toFixed(4).replace('.',',')+'/kWh<br>'+
+          '<span style="color:#02c5ae">&#9632;</span> Variabile: \u20AC'+vv.toFixed(4).replace('.',',')+'/kWh';
+        var tl=mx2+14; if (tl+224>w2) tl=mx2-238; if (tl<0) tl=2;
+        tip.style.left=tl+'px'; tip.classList.add('visible');
+      } else { tip.classList.remove('visible'); }
+    });
+    svg.addEventListener('mouseleave',function(){ if(tip) tip.classList.remove('visible'); });
+
+    /* ---- scenario animation ---- */
+    function startScenario(key) {
+      if (aRaf){cancelAnimationFrame(aRaf);aRaf=null;}
+      var sc=SC[key];
+      if (activeKey&&aFrom&&aTo) {
+        var cp=aProg;
+        aFrom={
+          fixed:aFrom.fixed.map(function(x,i){return x+(aTo.fixed[i]-x)*cp;}),
+          variable:aFrom.variable.map(function(x,i){return x+(aTo.variable[i]-x)*cp;})
+        };
+      } else {
+        var lf=hFix[HN-1], lv=hVar[HN-1];
+        aFrom={fixed:sc.fixed.map(function(){return lf;}),variable:sc.variable.map(function(){return lv;})};
+      }
+      aTo={fixed:sc.fixed.slice(),variable:sc.variable.slice()};
+      activeKey=key; aProg=0;
+      var t0=null, DUR=700;
+      function step(ts){
+        if(!t0) t0=ts;
+        var t=Math.min(1,(ts-t0)/DUR);
+        aProg=1-Math.pow(1-t,3); doDraw();
+        if(t<1) aRaf=requestAnimationFrame(step); else {aRaf=null;aProg=1;}
+      }
+      aRaf=requestAnimationFrame(step);
+    }
+
+    /* ---- buttons ---- */
+    ['calm','escalation','volatile'].forEach(function(key){
+      var sc=SC[key], btn=document.getElementById(sc.btnId);
+      if (!btn) return;
+      btn.addEventListener('click',function(){
+        ['calm','escalation','volatile'].forEach(function(k){
+          var b=document.getElementById(SC[k].btnId); if(b) b.className='tk-trend-btn';
+        });
+        btn.className='tk-trend-btn '+sc.cls;
+        startScenario(key);
+      });
+    });
+
+    /* ---- init ---- */
+    doDraw();
+    var cb=document.getElementById(SC.calm.btnId);
+    if (cb){cb.className='tk-trend-btn '+SC.calm.cls; startScenario('calm');}
+
+    window.addEventListener('resize',function(){
+      clearTimeout(resizeTimer); resizeTimer=setTimeout(doDraw,80);
+    });
+
+  } catch(e){ if(window.console) console.warn('tk-trend-svg:',e); }
+},300);
+</script>

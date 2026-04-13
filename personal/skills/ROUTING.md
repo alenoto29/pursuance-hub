@@ -12,11 +12,13 @@ Tabella di routing: keyword/intent → skill da usare.
 | 6 | "Stato progetti" / "log" / "segretario" | **secretary** | `personal/skills/secretary/SKILL.md` |
 | 7 | "whale" / "offpage" / "articolo papernest" | **whale-offpage-seo** | `work/off-page/skills/off-page-skill/SKILL.md` |
 | 8 | Task in `study/python/` | **exercise-reviewer** | `study/python/skills/exercise-reviewer/SKILL.md` — MAI scrivere codice per Alessandro |
-| 9 | "costanti" / "analisi prezzi offerte" | **costanti-price-analyzer** | ⚠️ skill non ancora nel repo, da creare (non cercarla) |
+| 9 | "aggiorna costanti" / "costanti updater" / "aggiorna prezzi costanti" / "sincronizza costanti ARERA" | **costanti-updater** | `work/costanti/skills/costanti-updater/SKILL.md` — pipeline 2 step: confronta CSV WP vs snapshot ARERA, produce 3 CSV (updates_only, added_only, costanti_full_updated) |
 | 10 | "genera scheda offerta" / "pagina offerta" | **offer-page-generator** | `work/spec_offerte_ready/skill_offerta.md` — pipeline obbligatoria: pre-analisi → approvazione → generazione (vedi `work/spec_offerte_ready/CLAUDE.md`) |
 | 11 | "arera" / "confronta snapshot" | **arera-comparator** | `work/skills/arera-comparator/SKILL.md` |
-| 12 | "x or y" / "confronto fornitori" | **xy-review-carousel** | `work/x or Y/skills/xy-review-carousel/SKILL.md` |
-| 12b | "prepub" / "pagina pronta?" | **xy-prepub-audit** | `work/x or Y/skills/xy-prepub-audit/SKILL.md` |
+| 12 | "nuova pagina x or y" / "crea confronto fornitori X vs Y" | **xy-page-builder** | `work/x or Y/skills/xy-page-builder/SKILL.md` — primaria per pagine nuove, codifica regole editoriali validate aprile 2026 |
+| 12a | "rigenera carousel recensioni" / "aggiorna reviews block" | **xy-review-carousel** | `work/x or Y/skills/xy-review-carousel/SKILL.md` |
+| 12b | "prepub" / "pagina pronta?" / "audit x or y" | **xy-prepub-audit** | `work/x or Y/skills/xy-prepub-audit/SKILL.md` |
 | 13 | "giornalisti" / "publisher" / "planner" | **outreach-planner** | `work/outreach-publishers/skills/outreach-planner/SKILL.md` |
 | 14 | "audit pagina" / "revamp wp" / "migliori gas" | skill chain | `work/audit/migliori gas/skills/` (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator) |
-| 15 | Task specifico di un progetto | — | leggere il CLAUDE.md del progetto (molti progetti hanno skill locali proprie) |
+| 15 | "design UX da zero" / "stili UI" / "palette" / "font pairing" / "best practice UX" per tool o pagine web nuove | **ui-ux-pro-max** | `personal/skills/ui-ux-pro-max/SKILL.md` — CLI Python BM25 su 161 palette, 57 font pair, 99 UX guideline. Usare come REFERENCE, NON sovrascrivere mai i design tokens Papernest (work/landing-risparmio/design-system/design_tokens.css) |
+| 16 | Task specifico di un progetto | — | leggere il CLAUDE.md del progetto (molti progetti hanno skill locali proprie) |

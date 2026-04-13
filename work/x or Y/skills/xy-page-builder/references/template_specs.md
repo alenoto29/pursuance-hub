@@ -1,0 +1,198 @@
+# Template Specs (canonical)
+
+Riferimento canonico per la struttura delle pagine X-or-Y. Basato su [enel-o-edison/FINAL_TESTO.html](../../../enel-o-edison/FINAL_TESTO.html) e [enel-o-edison/FINAL_INTRO.html](../../../enel-o-edison/FINAL_INTRO.html).
+
+## INTRO (~13-14 KB)
+
+```
+<ppn-intro>{frase intro 4-5 righe con strong sui termini chiave}</ppn-intro>
+
+<style>{CSS radar + methodology, 1 blocco style}</style>
+
+<div class="ppn-radar-compare">
+  <div class="ppn-radar-compare__grid">
+    <div class="ppn-radar-compare__card ppn-radar-compare__card--enel">
+      <h3 class="ppn-radar-compare__name ppn-radar-compare__name--enel">{Supplier A}</h3>
+      <div class="ppn-radar-compare__svg">{SVG radar A con 5 numerini interni colore #5A52FF}</div>
+    </div>
+    <div class="ppn-radar-compare__card ppn-radar-compare__card--eni">
+      <h3 class="ppn-radar-compare__name ppn-radar-compare__name--eni">{Supplier B}</h3>
+      <div class="ppn-radar-compare__svg">{SVG radar B con 5 numerini interni colore #00c5af}</div>
+    </div>
+  </div>
+</div>
+
+<div class="ppn-methodology">
+  <details class="ppn-methodology__accordion">
+    <summary>📊 Metodologia dei valori</summary>
+    <div class="ppn-methodology__content">
+      <p class="ppn-methodology__legal">{disclaimer 1}</p>
+      <p class="ppn-methodology__legal">{disclaimer 2 stime prezzi}</p>
+      <div class="ppn-methodology__grid">
+        <article>{Offerte luce e gas}</article>
+        <article>{Notorietà brand}</article>
+        <article>{Servizio clienti}</article>
+        <article>{Ranking fornitore}</article>
+      </div>
+    </div>
+  </details>
+</div>
+
+<ppn-cta-block-double class="show-call-opened" ...>$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" ...>$IT_CTA_Testo$</ppn-cta-block-double>
+```
+
+## TESTO (~30-32 KB)
+
+```
+<div class="ppn-body-content" style="...">
+  <style>{CSS table + cards + carousel + faq + responsive, 1 blocco style}</style>
+
+  <h2>{H2 verdetto principale: "Meglio {A} o {B}? Confronto offerte luce e gas, recensioni e convenienza"}</h2>
+
+  <p>{verdetto qualitativo: chi vince, perché, tradeoff. NIENTE numeri €/X, max 1 numero chiave (gap totale)}</p>
+
+  <p>{link interni mercato libero, costo kWh, prezzo gas Smc}</p>
+
+  <div class="ppn-table-wrap">
+    <table class="ppn-pros-cons-table">
+      <thead><tr><th>Fornitore</th><th>✓ Pro</th><th>✗ Contro</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="ppn-supplier">{Supplier A}</span></td>
+          <td><ul class="ppn-list-clean">{3 bullet pro A — qualitativi, no citazioni utente}</ul></td>
+          <td><ul class="ppn-list-clean">{3 bullet contro A}</ul></td>
+        </tr>
+        <tr>
+          <td><span class="ppn-supplier">{Supplier B}</span></td>
+          <td><ul class="ppn-list-clean">{3 bullet pro B}</ul></td>
+          <td><ul class="ppn-list-clean">{3 bullet contro B}</ul></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>{H2 confronto offerte}</h2>
+
+  <p>{intro qualitativo alle offerte sotto}</p>
+
+  <p>{link interni cambio fornitore, voltura, subentro}</p>
+
+  <h3>Offerte luce: {nome offerta A} vs {nome offerta B}</h3>
+  <div class="ppn-deals-row">
+    <ppn-deals-list>
+      <ppn-deal price="{stima €}€" title-main="{nome offerta A luce}"
+        subtitle="Stima mensile · {prezzo €/kWh} fisso 12 mesi · Canone {N} €/anno · Profilo 1.200 kWh/anno"
+        cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_a}/offerte/"
+        cta-left-text="Scopri l'offerta"></ppn-deal>
+    </ppn-deals-list>
+    <ppn-deals-list>
+      <ppn-deal price="{stima €}€" title-main="{nome offerta B luce}" subtitle="..." cta-left-href="..."></ppn-deal>
+    </ppn-deals-list>
+  </div>
+
+  <div class="ppn-offer-notes-grid">
+    <div class="ppn-offer-note ppn-offer-note--enel">
+      <h4><strong>Quando scegliere {A} per la luce</strong></h4>
+      <ul class="ppn-list-clean">{2-3 bullet qualitativi}</ul>
+    </div>
+    <div class="ppn-offer-note ppn-offer-note--eni">
+      <h4><strong>Quando conviene {B} per la luce</strong></h4>
+      <ul class="ppn-list-clean">{2-3 bullet qualitativi}</ul>
+    </div>
+  </div>
+
+  <h3>Offerte gas: {A} o {B} per il gas</h3>
+  {stesso pattern di luce con card + offer notes}
+
+  $IT_NRJ0_MLluce_fullwidth_convenienti$
+
+  <h3>{H3 reviews SEO-friendly: "{A} e {B}: recensioni e opinioni reali dei clienti"}</h3>
+  <div class="ppn-reviews-carousel-grid">
+    <div class="ppn-review-carousel">
+      <button class="ppn-review-arrow" data-dir="prev">◀</button>
+      <div class="ppn-review-box" data-carousel="supplier-a">
+        <h3 class="ppn-review-box__title">Recensioni {A}</h3>
+        <div class="ppn-review-box__track">
+          {N slides da reviews.json — prima con --active}
+        </div>
+        <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">N</span></div>
+      </div>
+      <button class="ppn-review-arrow" data-dir="next">▶</button>
+    </div>
+    <div class="ppn-review-carousel">
+      {stesso per supplier B}
+    </div>
+  </div>
+
+  <script>setTimeout(function(){try{...carousel JS...}catch(e){}},300);</script>
+
+  <div class="review-card">
+    <div class="expert-header">
+      <img class="icon" src="papernest-favicon" alt="Logo">
+      <div class="expert-title-container">
+        <div class="expert-title">{A} o {B}: il verdetto del nostro esperto</div>
+        <div class="expert-subtitle">L'opinione di Daniele Pjetri, esperto in energia</div>
+      </div>
+    </div>
+    <div class="review-content">
+      <p>{verdetto esperto qualitativo, max 1 numero chiave}</p>
+      <div class="expert-grid">
+        <div class="expert-item expert-item--enel"><strong>{box1 title}</strong> <span>{box1 text qualitativo}</span></div>
+        <div class="expert-item expert-item--eni"><strong>{box2 title}</strong> <span>{box2 text}</span></div>
+        <div class="expert-item expert-item--enel"><strong>{box3 title}</strong> <span>{box3 text}</span></div>
+        <div class="expert-item expert-item--eni"><strong>{box4 title}</strong> <span>{box4 text}</span></div>
+      </div>
+    </div>
+    <div class="author-box">
+      <img src="daniele-pjetri.jpeg" alt="Daniele Pjetri">
+      <div class="author-info">
+        <div class="name"><a href="/redazione/daniele-pjetri/">Daniele Pjetri</a></div>
+        <div class="title">Esperto in energia</div>
+        <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size: 12px; color: #666;">Per informazioni sulla spesa personalizzata e altre offerte... www.ilportaleofferte.it</p>
+
+  <ppn-cta-block-double class="show-call-opened" ... info-text="Annuncio: Papernest non e' partner di {A} ne' di {B}. 4,8/5 su Trustpilot ⭐⭐⭐⭐⭐">$IT_CTA_Testo$</ppn-cta-block-double>
+  <ppn-cta-block-double class="show-call-closed" ...>$IT_CTA_Testo$</ppn-cta-block-double>
+</div>
+```
+
+## WP_METADATA.md
+
+```markdown
+# WordPress Metadata — {A} o {B}
+
+## H1
+Meglio {A} o {B}? Confronto offerte, prezzi e recensioni 2026
+
+## Titolo SEO (title tag)
+Meglio {A} o {B}? Confronto prezzi e offerte | papernest
+
+## Meta Description
+Meglio {A} o {B} ad aprile 2026? Confronto offerte luce e gas, prezzi reali, pro e contro con dati ARERA e recensioni verificate. Scopri chi conviene.
+
+## Frase Chiave (focus keyword)
+{focus_keyword}
+```
+
+## Strutture vietate (NON aggiungere mai)
+
+- ❌ FAQ block (`<details class="ppn-faq">`)
+- ❌ Box calcolo bolletta annua (`Bolletta annua a confronto`)
+- ❌ Identity block (`sono dello stesso gruppo?` / `stessa cosa?`)
+- ❌ Score "X/100 nel nostro indice di notorietà" nel testo (i numerini stanno solo nel radar)
+- ❌ Riferimenti SEO interni (Ahrefs, ricerche/mese, AI Overview, People Also Ask)
+- ❌ Citazioni utenti specifiche nei pros/cons (@gaspy75, Ok_Gold_2107) — solo nel carousel
+- ❌ "Fonte: dominio.it aprile 2026" nei subtitle
+- ❌ "(con sconto X € primo anno = Y € effettivi)" verbose nei subtitle
+
+## Numeri chiave per dimensione file
+
+| File | Size | div | H2 | H3 | $IT_* |
+|---|---|---|---|---|---|
+| INTRO | ~13-14 KB | 9 | 0 | 2 | 6 |
+| TESTO | ~30-32 KB | 53-60 | 2 | 5 | 8 |
