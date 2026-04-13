@@ -1,7 +1,7 @@
 # Page Registry — Offer Page Fleet
 
-Last updated: 2026-03-24
-Pages generated: 4
+Last updated: 2026-04-13
+Pages generated: 8
 
 ---
 
@@ -498,15 +498,186 @@ Gas PSV con cap: PSV + α (0,110 €/Smc) con tetto a 0,80 €/Smc — flessibil
 
 ---
 
-## 7-12. Da popolare
+## 7. Acea Energia Fix — Acea Energia
+
+- **Status**: TEST (generata 2026-04-13, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/acea/offerte/acea-energia-fix/
+- **Tipo**: dual_fuel (luce monoraria + gas)
+- **Output**: `data/template/acea-energia-fix/codice_intro.html` + `codice_testo.html`
+- **Differentiation Report**: `data/template/acea-energia-fix/differentiation_report.md`
+
+### H2 usati (Pattern D — Green heritage wording — nuovo)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | D | Acea Energia Fix: caratteristiche, prezzi e sostenibilità dell'offerta |
+| 2 | D | Termini del contratto Acea Energia Fix e tutele per il consumatore |
+| 3 | D | Esperienze e recensioni di chi ha scelto Acea Energia Fix |
+| 4 | D | Il portafoglio offerte Acea Energia 2026: oltre la Fix |
+| 5 | D | Acea Energia Fix spiegata: prezzo bloccato 12 mesi e 100% rinnovabile |
+| 6 | D | Dove si posiziona Acea Energia Fix tra le offerte luce fisse del 2026 |
+| 7 | D | Chi trae il massimo vantaggio dalla Acea Energia Fix |
+| 8 | D | Attivazione Acea Energia Fix: 4 passaggi per passare ad Acea Energia |
+| 9 | D | Acea Energia Fix: le risposte alle domande che ricevi più spesso |
+
+### H3 usati
+- Contratto a tempo indeterminato con prezzo bloccato 12 mesi (SEZ.2)
+- Luce certificata Garanzia d'Origine e compensazione CO2 per il gas (SEZ.2)
+- Bolletta Web obbligatoria: cosa significa nel contratto Acea Fix (SEZ.2)
+- La promessa del prezzo fisso 12 mesi contro le oscillazioni del PUN (SEZ.5)
+- Cosa c'è dietro la doppia sostenibilità di Acea Energia Fix (SEZ.5)
+- Stima del costo mensile: come incidono consumo e quota fissa (SEZ.5)
+
+### FAQ
+1. Quanto costa Acea Energia Fix su un consumo annuo di 2.700 kWh?
+2. Acea Energia Fix è davvero 100% da fonti rinnovabili?
+3. Cos'è la compensazione CO2 sul gas di Acea Energia?
+4. Perché Acea Energia Fix richiede la Bolletta Web obbligatoria?
+5. Posso attivare solo la luce o solo il gas con Acea Energia Fix?
+6. Cosa succede dopo i 12 mesi di prezzo bloccato di Acea Energia Fix?
+7. Acea Energia Fix ha penali in caso di cambio fornitore?
+
+### Content angle
+Green heritage + compensazione CO2: doppia leva di sostenibilità (luce 100% rinnovabile GO + gas compensato CO2 via crediti di carbonio certificati). Posizionamento come utility pubblica storica del gruppo Acea con 19 regioni servite. Unica nel registry con twin-sustainability (luce + gas) esplicita.
+
+### Competitor in tabella (SEZ.6)
+- Octopus Energy (Fissa 12M) — 0,132 €/kWh, 72 €/anno
+- A2A Energia (Click Luce Fissa 12M) — 0,165 €/kWh, 96 €/anno
+- Iren (Luce Fissa 12 mesi) — 0,169 €/kWh, 84 €/anno
+
+### Profile card titles (SEZ.7)
+- 🌱 Consumatore attento all'ambiente
+- 🏛️ Cliente di una utility pubblica storica
+- 💼 Chi vuole prezzo bloccato con gestione digitale
+
+### Step attivazione (SEZ.8)
+1. Raccogli i codici POD (luce) e PDR (gas)
+2. Conferma l'accettazione della Bolletta Web
+3. Attiva l'offerta online o con papernest
+4. Ricevi conferma in 2-4 giorni lavorativi
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/acea/ | Acea Energia S.p.A. |
+| /luce-gas/fornitori-energia-elettrica/acea/offerte/ | tutte le offerte Acea Energia 2026 |
+| /luce-gas/fornitori-energia-elettrica/acea/recensioni/ | opinioni clienti Acea Energia |
+| /luce-gas/fornitori-energia-elettrica/acea/numero-verde-contatti-assistenza/ | servizio clienti Acea 800 38 38 38 |
+| /luce-gas/fornitori-energia-elettrica/acea/area-clienti/ | area clienti MyAcea Energia |
+| /luce-gas/fornitori-energia-elettrica/acea/fasce-orarie/ | fasce orarie Acea Energia |
+| /luce-gas/compara/offerte-green/ | offerte luce 100% da fonti rinnovabili |
+| /luce-gas/mercato-energetico/mercato-libero/ | mercato libero dell'energia |
+| /luce-gas/guida/meglio-prezzo-fisso-indicizzato/ | prezzo fisso o indicizzato: cosa conviene |
+| /luce-gas/compara/offerte-luce/ | migliori offerte luce a prezzo fisso 2026 |
+| /luce-gas/bolletta/luce/ | costi della bolletta luce |
+| /luce-gas/bolletta/gas/ | come leggere la bolletta gas |
+| /luce-gas/cambio-fornitore-luce-gas/ | come cambiare fornitore luce e gas |
+| /luce-gas/fornitori-energia-elettrica/acea/allaccio/ | allaccio Acea Energia |
+
+### Bold opening sentences
+- SEZ.2: "Il contratto Acea Energia Fix è a tempo indeterminato con prezzo bloccato 12 mesi, luce 100% rinnovabile certificata Garanzia d'Origine e gas compensato in CO2 tramite crediti di carbonio."
+- SEZ.3: "Le recensioni dei clienti che hanno attivato Acea Energia Fix tramite papernest evidenziano prezzi coerenti con il comunicato al momento della firma e attivazione rapida, con qualche nota sulla gestione della Bolletta Web obbligatoria."
+- SEZ.4: "Acea Energia offre un portafoglio più ampio della sola Fix, con soluzioni variabili e indicizzate per chi preferisce seguire l'andamento del mercato dell'energia."
+- SEZ.5: "Acea Energia Fix è l'offerta dual fuel a prezzo fisso 12 mesi di Acea Energia, con luce 100% rinnovabile a 0,181 €/kWh e gas compensato CO2 a 0,660 €/Smc, quota fissa di 96 €/anno per commodity."
+- SEZ.6: "Tra le offerte luce a prezzo fisso 12 mesi disponibili ad aprile 2026, Acea Energia Fix è l'unica con doppia leva di sostenibilità — Garanzia d'Origine sulla luce e compensazione CO2 sul gas."
+- SEZ.7: "Acea Energia Fix è pensata per chi cerca un prezzo bloccato per 12 mesi e tiene alla sostenibilità certificata del proprio consumo energetico."
+- SEZ.8: "L'attivazione di Acea Energia Fix richiede circa 5 minuti online e la Bolletta Web obbligatoria è un vincolo da accettare esplicitamente durante la firma del contratto."
+
+---
+
+## 8. Octopus Fissa 12M — Octopus Energy
+
+- **Status**: TEST (generata 2026-04-13, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/octopus-fissa-12m/
+- **Tipo**: dual_fuel (luce monoraria + gas)
+- **Output**: `data/template/octopus-fissa-12m/codice_intro.html` + `codice_testo.html`
+- **Differentiation Report**: `data/template/octopus-fissa-12m/differentiation_report.md`
+
+### H2 usati (Pattern E — Trasparenza radicale wording — nuovo)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | E | Octopus Fissa 12M: offerta, prezzi e caratteristiche chiare senza sorprese |
+| 2 | E | Contratto Octopus Fissa 12M: trasparenza, recesso senza oneri e Manifesto |
+| 3 | E | Recensioni reali di chi ha attivato Octopus Fissa 12M |
+| 4 | E | Octopus Energy: tutte le tariffe luce e gas disponibili nel 2026 |
+| 5 | E | Cos'è Octopus Fissa 12M e perché Octopus Energy la chiama "semplice" |
+| 6 | E | Octopus Fissa 12M contro le altre tariffe luce fisse del 2026 |
+| 7 | E | Profili ideali per Octopus Fissa 12M: quando conviene davvero |
+| 8 | E | Attivare Octopus Fissa 12M in pochi minuti e 100% online |
+| 9 | E | Octopus Fissa 12M: risposte alle domande che i clienti ci fanno di più |
+
+### H3 usati
+- 12 mesi di prezzo fermo e recesso senza oneri, come previsto dal Manifesto Octopus (SEZ.2)
+- Energia 100% rinnovabile certificata GSE secondo la direttiva CE 2009/28/CE (SEZ.2)
+- Deposito cauzionale Octopus: quando è richiesto e come si calcola (SEZ.2)
+- Perché il prezzo di Octopus Fissa 12M resta fermo quando il PUN sale o scende (SEZ.5)
+- Il Manifesto Octopus: meno voci in bolletta, nessun costo nascosto (SEZ.5)
+- Calcolo della spesa mensile con Octopus Fissa 12M: componenti e formula (SEZ.5)
+
+### FAQ
+1. Quanto pago al mese con Octopus Fissa 12M su 2.700 kWh annui?
+2. Octopus Fissa 12M è davvero 100% da fonti rinnovabili?
+3. Quanto devo versare come deposito cauzionale con Octopus Energy?
+4. Cos'è il Manifesto di Octopus Energy e come influisce sul contratto?
+5. Perché Octopus Fissa 12M si attiva solo online senza canale telefonico?
+6. Cosa succede al prezzo dopo i 12 mesi di Octopus Fissa 12M?
+7. Octopus Energy si può recedere senza penali in qualsiasi momento?
+
+### Content angle
+Trasparenza radicale + manifesto brand: filosofia di Octopus Energy "bolletta finalmente semplice, nessun costo nascosto" cristallizzata nel [Manifesto ufficiale](https://octopusenergy.it/manifesto). Heritage UK del gruppo Octopus + attivazione esclusivamente online + prezzo kWh tra i più bassi del segmento fisso (0,132 €/kWh). Unica nel registry con brand philosophy come elemento contrattuale esplicito.
+
+### Competitor in tabella (SEZ.6)
+- Plenitude (Fixa Time) — 0,1452 €/kWh, 60 €/anno
+- Edison (Web Luce) — 0,148 €/kWh, 79 €/anno
+- Acea Energia (Fix) — 0,181 €/kWh, 96 €/anno
+
+### Profile card titles (SEZ.7)
+- ⚡ Cliente digital-native che vuole il prezzo più basso
+- 🧾 Chi odia le bollette complicate
+- 🌍 Consumatore attento alla sostenibilità e al prezzo
+
+### Step attivazione (SEZ.8)
+1. Procurati POD (luce) e PDR (gas)
+2. Vai su octopusenergy.it oppure passa da papernest
+3. Accetta il deposito cauzionale e firma digitalmente
+4. Attivazione in 2-4 giorni lavorativi
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/octopus-energy/ | Octopus Energy Italia |
+| /luce-gas/fornitori-energia-elettrica/octopus-energy/recensioni/ | opinioni clienti Octopus Energy |
+| /luce-gas/fornitori-energia-elettrica/octopus-energy/numero-verde-contatti-assistenza/ | contatti Octopus Energy |
+| /luce-gas/compara/offerte-green/ | offerte luce 100% rinnovabili |
+| /luce-gas/mercato-energetico/mercato-libero/ | mercato libero dell'energia elettrica |
+| /luce-gas/guida/meglio-prezzo-fisso-indicizzato/ | guida prezzo fisso vs variabile |
+| /luce-gas/compara/offerte-luce/ | confronto offerte luce 2026 |
+| /luce-gas/bolletta/luce/ | voci della bolletta luce |
+| /luce-gas/bolletta/gas/ | struttura della bolletta gas |
+| /luce-gas/cambio-fornitore-luce-gas/ | cambio fornitore a Octopus Energy |
+| /luce-gas/mercato-energetico/arera/ | ARERA Portale Offerte |
+| /luce-gas/mercato-energetico/pun/ | PUN (Prezzo Unico Nazionale) |
+| /luce-gas/guida/calcolo-costo-luce/ | calcolatore costo bolletta luce |
+| /luce-gas/costo-luce-kwh/ | costo medio kWh in Italia |
+
+### Bold opening sentences
+- SEZ.2: "Il contratto Octopus Fissa 12M blocca il prezzo dell'energia per 12 mesi, non prevede alcun onere di recesso e applica il principio del Manifesto Octopus: bolletta semplice, nessun costo nascosto."
+- SEZ.3: "Le recensioni dei clienti che hanno attivato Octopus Fissa 12M tramite papernest evidenziano il prezzo più competitivo del segmento fisso e la semplicità della bolletta, con qualche nota sull'attivazione esclusivamente online."
+- SEZ.4: "Oltre alla Fissa 12M, Octopus Energy propone tariffe flessibili indicizzate al PUN e pacchetti dual fuel per chi preferisce seguire il mercato."
+- SEZ.5: "Octopus Fissa 12M è la tariffa luce e gas a prezzo fisso 12 mesi di Octopus Energy Italia, con luce a 0,132 €/kWh (monoraria) e gas a 0,540 €/Smc, quote fisse di 72 €/anno (luce) e 84 €/anno (gas)."
+- SEZ.6: "Con un prezzo luce di 0,132 €/kWh, Octopus Fissa 12M è tra le offerte fisse monorarie più basse del mercato libero italiano nel 2026."
+- SEZ.7: "Octopus Fissa 12M è l'offerta ideale per chi cerca il prezzo fisso più competitivo del segmento e apprezza una gestione bolletta radicalmente semplice."
+- SEZ.8: "L'attivazione di Octopus Fissa 12M avviene esclusivamente online, in circa 5 minuti, e prevede un deposito cauzionale rimborsabile a fine contratto."
+
+---
+
+## 9-13. Da popolare
 
 Le seguenti pagine verranno aggiunte al registry dopo la generazione:
 
 | # | Offerta | Fornitore | Stato |
 |---|---------|-----------|-------|
-| 7 | Iren Web Self Luce Prezzo Fisso | Iren | Da creare |
-| 8 | Octopus Fissa 12M | Octopus | Da creare |
-| 9 | Sorgenia Next Energy Sunlight | Sorgenia | Da creare |
-| 10 | Acea Sprint Web | Acea | Da creare |
-| 11 | Edison Web Luce | Edison | Da creare |
-| 12 | A2A Click | A2A | Da creare |
+| 9 | Iren Web Self Luce Prezzo Fisso | Iren | Da creare |
+| 10 | Sorgenia Next Energy Sunlight | Sorgenia | Da creare |
+| 11 | Acea Sprint Web | Acea | Da creare (diversa da Acea Energia Fix #7) |
+| 12 | Edison Web Luce | Edison | Da creare |
+| 13 | A2A Click | A2A | Da creare |
