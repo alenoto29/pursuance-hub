@@ -73,6 +73,7 @@ Skill complementare a:
     - Edison Energia: `[82, 64, 77, 85, 81]` (da [enel-o-edison](../../enel-o-edison/ENEL-O-EDISON_INTRO.html))
     - Hera Comm: `[74, 61, 54, 34, 68]` (da [enel-o-hera/FINAL](../../enel-o-hera/FINAL_INTRO.html))
     - Sorgenia: `[88, 73, 15, 17, 85]` (da [eni-o-sorgenia](../../eni-o-sorgenia/ENI-O-SORGENIA_INTRO.html))
+    - Iren: `[70, 61, 70, 68, 75]` (da [enel-o-iren](../../enel-o-iren/ENEL-O-IREN_INTRO.html))
 
 13. **Numerini sul radar** — devono essere DENTRO il grafico, posizionati a ciascun vertice del poligono dei valori, con piccolo offset per leggibilità (vedi `scripts/build_page.py` funzione `radar_svg`). Format identico a [enel-o-edison/FINAL_INTRO.html](../../enel-o-edison/FINAL_INTRO.html).
 

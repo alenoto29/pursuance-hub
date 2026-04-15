@@ -397,6 +397,54 @@ PAGE2 = {
 ''',
 }
 
+# ==================== PAGE IREN O A2A ====================
+PAGE_IREN_A2A = {
+    "folder": "iren-o-a2a",
+    "name_a": "Iren", "slug_a": "iren",
+    "name_b": "A2A Energia", "slug_b": "a2a",
+    "vals_a": [70, 61, 70, 68, 75],
+    "vals_b": [85, 62, 62, 68, 72],
+    "intro": "<strong>Meglio Iren o A2A Energia</strong>? In questa guida confrontiamo <strong>Iren</strong> e <strong>A2A Energia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale &mdash; con dati ARERA e opinioni reali da YouTube e Reddit.",
+    "h2_main": "Meglio Iren o A2A Energia? Il confronto tra due multiutility del Nord Italia",
+    "p_intro_1": "Ad aprile 2026, sulla base delle stime mensili editoriali, <strong>A2A Click risulta pi&ugrave; leggera di Iren Revolution Salute sia sulla luce che sul gas</strong> per un profilo domestico standard. Ma il confronto non si esaurisce in bolletta: Iren e A2A sono due <strong>multiutility territoriali</strong> con radici industriali simili e vocazioni diverse. Iren nasce dalla tradizione dei servizi pubblici di Torino, Genova, Reggio Emilia e Parma, con un forte legame col ciclo idrico e con offerte che affiancano l&#39;energia a servizi non-commodity (polizze assistenza sanitaria, manutenzioni). A2A &egrave; la multiutility lombarda nata nel 2008 dalla fusione tra AEM Milano e ASM Brescia, con un posizionamento pi&ugrave; digital-first e un&#39;offerta commerciale essenziale. Due modelli diversi di presidio territoriale.",
+    "pro_a": '<li>&#9989; <strong>Radicamento territoriale storico</strong> su Torino, Genova, Reggio Emilia e Parma con sportelli fisici e rete distributiva diretta nei bacini del Nord-Ovest e dell&#39;Emilia.</li> <li>&#9989; <strong>Offerte non-commodity integrate</strong>: il flagship Iren Revolution Salute include polizza di assistenza sanitaria con teleconsulti medici e rete convenzionata abbinata all&#39;offerta energetica.</li> <li>&#9989; <strong>Prezzo bloccato fino al 2028</strong> su Iren Revolution Salute: una durata pi&ugrave; lunga rispetto ai classici 12 mesi della maggior parte dei competitor.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Canone mensile elevato</strong>: la quota di commercializzazione su Iren Revolution Salute pesa di pi&ugrave; rispetto ad A2A Click sulla stima mensile totale.</li> <li>&#9888;&#65039; <strong>Processo post-attivazione macchinoso</strong>: alcuni utenti segnalano attese lunghe per la prima bolletta e difficolt&agrave; a ricevere comunicazioni chiare dopo la sottoscrizione del contratto.</li> <li>&#9888;&#65039; <strong>Migrazione forzata ad app mobile</strong> per la gestione dell&#39;area clienti, senza comunicazione preventiva su alcune utenze &mdash; criticit&agrave; segnalata da utenti abituati alla gestione desktop.</li>',
+    "pro_b": '<li>&#9989; <strong>Bolletta totale pi&ugrave; leggera</strong> di Iren Revolution Salute sulle stime editoriali per un profilo domestico standard, con vantaggio distribuito su luce e gas.</li> <li>&#9989; <strong>Energia 100% green</strong>: A2A Click Luce eroga energia da fonti rinnovabili a prezzo bloccato 12 mesi, con attivazione completamente online.</li> <li>&#9989; <strong>Gestione full digital</strong>: attivazione, fatturazione e area clienti completamente online, senza passaggi cartacei o necessit&agrave; di sportelli.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Copertura fisica concentrata in Lombardia</strong>: fuori dal bacino A2A la rete territoriale &egrave; meno strutturata rispetto al presidio Iren sul Nord-Ovest e sull&#39;Emilia.</li> <li>&#9888;&#65039; <strong>Catalogo commerciale essenziale</strong>: A2A offre un numero ridotto di formule rispetto al ventaglio Iren, che include bundle con servizi non-commodity.</li> <li>&#9888;&#65039; <strong>Pratiche commerciali post-disdetta</strong>: alcuni utenti segnalano chiamate ripetute da call center esterni nei giorni successivi alla chiusura del contratto.</li>',
+    "h2_offerte": "Conviene di pi&ugrave; Iren o A2A? Offerte luce e gas a confronto",
+    "p_offerte_1": "Sotto trovi le offerte flagship di Iren e A2A Energia ad aprile 2026 con le stime mensili editoriali su profilo domestico standard. A2A Click risulta pi&ugrave; leggera sia sulla luce che sul gas, con un gap che si spiega soprattutto con il canone annuo pi&ugrave; basso e con una materia prima gas pi&ugrave; competitiva. Iren gioca la sua partita su un altro terreno: la durata pi&ugrave; lunga del prezzo bloccato e l&#39;inclusione di servizi non-commodity come l&#39;assistenza sanitaria nel bundle Revolution Salute. Le stime sono editoriali e non sostituiscono un preventivo personalizzato &mdash; usa i link di scoperta per verificare le condizioni aggiornate sul sito di ciascun fornitore.",
+    "h3_luce": "Offerte luce: Iren Revolution Salute Luce vs A2A Click Luce",
+    "luce_a_price": "45,00&#8364;",
+    "luce_a_title": "Iren Revolution Salute Luce Prezzo Fisso",
+    "luce_a_sub": "Stima mensile &middot; 0,1621 &#8364;/kWh monoraria prezzo bloccato fino al 2028 &middot; Canone 165 &#8364;/anno &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "35,00&#8364;",
+    "luce_b_title": "A2A Click Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,139 &#8364;/kWh monoraria fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Energia 100% green &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li> <strong>Prezzo bloccato fino al 2028</strong>: durata pi&ugrave; lunga rispetto ai tipici 12 mesi, protezione estesa contro le oscillazioni del PUN.</li> <li> <strong>Assistenza sanitaria inclusa</strong>: teleconsulti medici, servizi veterinari e rete convenzionata abbinati al contratto energia.</li> <li> <strong>Presidio territoriale con sportelli fisici</strong> nei bacini storici di Torino, Genova, Reggio Emilia e Parma.</li>',
+    "note_luce_b": '<li>&#127793; <strong>Energia 100% green</strong> da fonti rinnovabili a prezzo bloccato 12 mesi, attivazione esclusivamente online senza costi aggiuntivi sul contatore.</li> <li> <strong>Canone pi&ugrave; leggero</strong> di Iren Revolution Salute di circa 51 &#8364;/anno sulla quota fissa di commercializzazione.</li> <li> Gestione full digital: attivazione, area clienti e bollette senza passaggi cartacei.</li>',
+    "h3_gas": "Offerte gas: Iren o A2A per il gas",
+    "gas_a_price": "63,00&#8364;",
+    "gas_a_title": "Iren Web Self Gas Prezzo Fisso",
+    "gas_a_sub": "Stima mensile &middot; 0,53 &#8364;/Smc prezzo fisso online &middot; Canone 120 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "59,00&#8364;",
+    "gas_b_title": "A2A Click Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,49 &#8364;/Smc fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li> <strong>Attivazione online autonoma</strong> sul canale digitale Iren, in pochi minuti e senza intermediari.</li> <li> <strong>Gestione centralizzata</strong>: per chi ha gi&agrave; la luce con Iren, aggiungere il gas semplifica il monitoraggio da un&#39;unica area clienti.</li> <li>&#9888;&#65039; <strong>Materia prima gas leggermente sopra A2A Click</strong>: il gap pesa su profili di consumo gas medi o alti.</li>',
+    "note_gas_b": '<li>&#128176; <strong>Prezzo materia prima competitivo</strong> sulle offerte a prezzo fisso del mercato libero, tra i pi&ugrave; bassi rilevati sulle flagship nazionali.</li> <li> Stesso canone di Click Luce, gestione contratto unificata se si attivano entrambe le forniture dual fuel.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PSV per tutta la durata promozionale.</li>',
+    "h3_reviews": "Iren e A2A Energia: recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["iren"],
+    "reviews_b": REVIEWS["a2a"],
+    "expert_p": "Per un profilo domestico standard, ad aprile 2026 <strong>A2A Click risulta pi&ugrave; leggera di Iren Revolution Salute sia sulla luce che sul gas</strong> secondo le stime mensili editoriali. Ma il confronto tra queste due multiutility si gioca soprattutto sul <strong>modello di presidio territoriale</strong>: Iren &egrave; un operatore a vocazione tradizionale, con sportelli fisici nei bacini storici, prezzo bloccato a lunga durata e bundle che affiancano all&#39;energia servizi non-commodity come l&#39;assistenza sanitaria. A2A &egrave; digital-first, con un&#39;offerta commerciale essenziale ma leggera sulla bolletta. La scelta dipende da cosa cerchi: se privilegi il risparmio puro e la gestione full digital &rarr; A2A; se vivi nei bacini Iren e cerchi continuit&agrave; col fornitore storico dei servizi pubblici locali, con bundle articolati e sportelli fisici &rarr; Iren.",
+    "expert_box1_title": "Se vivi nei bacini storici Iren",
+    "expert_box1_text": "<strong>Iren</strong> mantiene sportelli fisici e presidio diretto su Torino, Genova, Reggio Emilia e Parma, con legame storico ai servizi pubblici locali.",
+    "expert_box2_title": "Se vuoi la bolletta pi&ugrave; leggera",
+    "expert_box2_text": "<strong>A2A Click</strong> ha stima mensile totale pi&ugrave; leggera di Iren Revolution Salute sia sulla luce che sul gas, con canone di commercializzazione pi&ugrave; contenuto.",
+    "expert_box3_title": "Se vuoi prezzo bloccato a lunga durata",
+    "expert_box3_text": "<strong>Iren Revolution Salute Luce</strong> blocca il prezzo fino al 2028, una durata pi&ugrave; estesa rispetto ai classici 12 mesi dei competitor.",
+    "expert_box4_title": "Se vuoi energia 100% green",
+    "expert_box4_text": "<strong>A2A Click Luce</strong> eroga energia da fonti rinnovabili al 100% con prezzo bloccato 12 mesi e attivazione completamente online.",
+}
+
 # ==================== PAGE 3: ENEL O SORGENIA ====================
 PAGE3 = {
     "folder": "enel-o-sorgenia",
@@ -445,6 +493,102 @@ PAGE3 = {
     "expert_box4_text": "La rete <strong>Spazio Enel</strong> permette di parlare con un operatore di persona &mdash; Sorgenia non offre assistenza fisica sul territorio italiano.",
 }
 
+# ==================== PAGE 4: ENI O A2A ====================
+PAGE4 = {
+    "folder": "eni-o-a2a",
+    "name_a": "Eni Plenitude", "slug_a": "eni-plenitude",
+    "name_b": "A2A Energia", "slug_b": "a2a",
+    "vals_a": [93, 62, 70, 51, 77],
+    "vals_b": [85, 62, 62, 68, 72],
+    "intro": "<strong>Meglio Eni Plenitude o A2A</strong>? In questa guida confrontiamo <strong>Eni Plenitude</strong> e <strong>A2A Energia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale &mdash; con dati ARERA e opinioni reali da YouTube, Reddit e X.",
+    "h2_main": "Meglio Eni Plenitude o A2A Energia? Confronto offerte luce e gas, recensioni e convenienza",
+    "p_intro_1": "Ad aprile 2026, sulla base delle stime mensili editoriali, <strong>A2A Click risulta pi&ugrave; conveniente di Eni Plenitude Fixa Time Smart</strong> su un profilo domestico standard, con il gap distribuito su luce e gas. Entrambe le offerte erogano energia certificata 100% da fonti rinnovabili e sono a prezzo bloccato per 12 mesi. Il trade-off non si gioca solo sul prezzo: Eni Plenitude ha un brand pi&ugrave; riconoscibile a livello nazionale, uno sconto canone di 84 &#8364;/anno il primo anno e un ecosistema app maturo, A2A Energia ha un presidio storico in Lombardia con radici pubbliche (Comuni di Milano e Brescia) e un canone full pi&ugrave; leggero.",
+    "pro_a": '<li>&#9989; <strong>Sconto canone primo anno</strong>: 84 &#8364; di sconto sulla quota fissa di commercializzazione su Fixa Time Smart, con ulteriore 5% sui corrispettivi a consumo in caso di addebito diretto.</li> <li>&#9989; <strong>Energia 100% green certificata</strong> con garanzie d&#39;origine europee, prezzo bloccato 12 mesi sia su luce che su gas.</li> <li>&#9989; <strong>Ecosistema app Plenitude</strong>: autolettura, gestione contratto, pagamento bollette e monitoraggio consumi disponibili senza chiamare il call center.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Canone pieno pi&ugrave; alto</strong> di A2A Click (144 &#8364;/anno contro 114 &#8364;/anno), lo sconto di 84 &#8364; vale solo il primo anno, dal secondo la quota fissa risale.</li> <li>&#9888;&#65039; <strong>Prezzo materia prima gas sopra A2A Click Gas</strong>: gap che pesa di pi&ugrave; per chi ha consumi gas elevati su profilo annuo standard.</li> <li>&#9888;&#65039; <strong>Letture presunte in apertura contratto</strong>: alcuni utenti segnalano addebiti elevati nei primi mesi non corrispondenti al consumo reale, verifica sempre il primo consuntivo.</li>',
+    "pro_b": '<li>&#9989; <strong>Bolletta totale pi&ugrave; leggera</strong> di Eni Plenitude Fixa Time Smart sulle stime editoriali per un profilo domestico standard, con vantaggio principale concentrato sul gas.</li> <li>&#9989; <strong>Energia 100% green</strong>: A2A Click Luce eroga energia da fonti rinnovabili a prezzo bloccato 12 mesi, attivazione completamente online senza costi aggiuntivi.</li> <li>&#9989; <strong>Radici pubbliche in Lombardia</strong>: gruppo nato nel 2008 dalla fusione tra AEM Milano e ASM Brescia, partecipato dai Comuni di Milano e Brescia, quotato in Borsa Italiana.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Nessuno sconto canone primo anno</strong>: canone full fin dal mese 1, nessuna promozione di benvenuto comparabile allo sconto 84 &#8364; di Eni Plenitude.</li> <li>&#9888;&#65039; <strong>Copertura fisica concentrata nel Nord Italia</strong>: fuori dal bacino A2A la rete territoriale &egrave; meno capillare rispetto al presidio nazionale di Eni Plenitude.</li> <li>&#9888;&#65039; <strong>Pratiche commerciali post-disdetta</strong>: alcuni utenti segnalano chiamate ripetute da call center esterni nei giorni successivi alla chiusura del contratto.</li>',
+    "h2_offerte": "Conviene di pi&ugrave; Eni Plenitude o A2A? Offerte luce e gas a confronto",
+    "p_offerte_1": "Sotto trovi le offerte flagship di Eni Plenitude e A2A Energia ad aprile 2026 con le stime mensili editoriali su profilo domestico standard. A2A Click batte Eni Plenitude Fixa Time Smart sia sulla luce che sul gas, con il gap pi&ugrave; ampio registrato sul gas dove la materia prima A2A &egrave; significativamente pi&ugrave; bassa. Le stime sono editoriali e non sostituiscono un preventivo personalizzato &mdash; usa i link di scoperta per verificare le condizioni aggiornate sul sito di ciascun fornitore.",
+    "h3_luce": "Offerte luce: Eni Plenitude Fixa Time Smart Luce vs A2A Click Luce",
+    "luce_a_price": "37,00&#8364;",
+    "luce_a_title": "Eni Plenitude Fixa Time Smart Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,1958 &#8364;/kWh fisso 12 mesi &middot; Canone 60 &#8364;/anno (1&deg; anno scontato) &middot; Energia 100% green &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "35,00&#8364;",
+    "luce_b_title": "A2A Click Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,139 &#8364;/kWh monoraria fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Energia 100% green &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li> <strong>Sconto canone primo anno</strong>: quota fissa di commercializzazione ridotta di 84 &#8364; sui primi 12 mesi, con ulteriore 5% sui corrispettivi a consumo per chi sceglie l&#39;addebito diretto.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PUN per tutta la durata promozionale, energia 100% green certificata con garanzie d&#39;origine.</li> <li>&#9888;&#65039; Alcuni utenti segnalano letture presunte elevate in apertura contratto &mdash; verifica il primo consuntivo prima di pagare a fiducia.</li>',
+    "note_luce_b": '<li>&#128176; <strong>Prezzo monoraria competitivo</strong>, canone full pi&ugrave; leggero del canone pieno di Eni Plenitude (114 &#8364; contro 144 &#8364; a regime dal secondo anno).</li> <li>&#127793; <strong>Energia 100% green</strong> da fonti rinnovabili a prezzo bloccato 12 mesi, attivazione esclusivamente online senza costi aggiuntivi.</li> <li> Possibilit&agrave; di scegliere tra <strong>tariffa monoraria o multioraria</strong> a fasce, con prezzi competitivi sulla F2-F3.</li>',
+    "h3_gas": "Offerte gas: Eni Plenitude o A2A per il gas",
+    "gas_a_price": "75,00&#8364;",
+    "gas_a_title": "Eni Plenitude Fixa Time Smart Gas",
+    "gas_a_sub": "Stima mensile &middot; 0,7300 &#8364;/Smc fisso 12 mesi &middot; Canone 60 &#8364;/anno (1&deg; anno scontato) &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "59,00&#8364;",
+    "gas_b_title": "A2A Click Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,49 &#8364;/Smc fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li> <strong>Gestione centralizzata</strong>: per chi ha gi&agrave; la luce con Eni Plenitude, aggiungere il gas semplifica il monitoraggio da un&#39;unica area clienti.</li> <li>&#9888;&#65039; <strong>Prezzo materia prima gas sopra A2A Click Gas</strong>: gap di qualche euro al mese sulla bolletta gas su profilo domestico standard.</li>',
+    "note_gas_b": '<li>&#128176; <strong>Prezzo materia prima competitivo</strong> sulle offerte a prezzo fisso del mercato libero, vantaggio strutturale sul gas rispetto ai principali competitor nazionali.</li> <li> Stesso canone di Click Luce (114 &#8364;/anno), gestione contratto unificata se si attivano entrambe le forniture.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PSV per tutta la durata promozionale.</li>',
+    "h3_reviews": "Eni Plenitude e A2A Energia: recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["eni"],
+    "reviews_b": REVIEWS["a2a"],
+    "expert_p": "Per un profilo domestico standard, ad aprile 2026 <strong>A2A Click risulta pi&ugrave; conveniente di Eni Plenitude Fixa Time Smart</strong> secondo le stime mensili editoriali, con il gap pi&ugrave; ampio concentrato sul gas dove la materia prima A2A &egrave; significativamente pi&ugrave; bassa. Entrambe le offerte erogano energia certificata 100% green e bloccano il prezzo per 12 mesi, quindi sul fattore sostenibilit&agrave; non c&#39;&egrave; vincitore. Il mio consiglio: se vuoi la bolletta pi&ugrave; leggera e non ti serve un brand nazionale scegli A2A Click; se valorizzi lo sconto canone del primo anno, l&#39;ecosistema digitale pi&ugrave; maturo e la riconoscibilit&agrave; del brand scegli Eni Plenitude Fixa Time Smart.",
+    "expert_box1_title": "Se vuoi la bolletta pi&ugrave; leggera",
+    "expert_box1_text": "<strong>A2A Click</strong> ha bolletta totale stimata pi&ugrave; leggera di Eni Plenitude Fixa Time Smart sulle stime editoriali, con il gap pi&ugrave; ampio concentrato sul gas.",
+    "expert_box2_title": "Se vuoi uno sconto di benvenuto",
+    "expert_box2_text": "<strong>Eni Plenitude Fixa Time Smart</strong> offre 84 &#8364; di sconto canone sul primo anno pi&ugrave; un 5% sui corrispettivi a consumo con addebito diretto.",
+    "expert_box3_title": "Se vuoi gestire tutto da app",
+    "expert_box3_text": "L&#39;app <strong>Plenitude</strong> di Eni permette autolettura, pagamento bollette, gestione contratto e monitoraggio consumi senza chiamare il call center.",
+    "expert_box4_title": "Se vivi in Lombardia",
+    "expert_box4_text": "<strong>A2A Energia</strong> ha presidio storico in Lombardia con radici pubbliche (Comuni di Milano e Brescia), vantaggio di prossimit&agrave; per eventuali problematiche operative.",
+}
+
+# ==================== PAGE ENI O IREN ====================
+PAGE_ENI_IREN = {
+    "folder": "eni-o-iren",
+    "name_a": "Eni Plenitude", "slug_a": "eni-plenitude",
+    "name_b": "Iren", "slug_b": "iren",
+    "vals_a": [93, 62, 70, 51, 77],
+    "vals_b": [70, 61, 70, 68, 75],
+    "intro": "<strong>Meglio Eni Plenitude o Iren</strong>? In questa guida confrontiamo <strong>Eni Plenitude</strong> e <strong>Iren</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale &mdash; con dati ARERA e opinioni reali da YouTube, Reddit e X.",
+    "h2_main": "Meglio Eni Plenitude o Iren? Confronto offerte luce e gas, recensioni e convenienza",
+    "p_intro_1": "Ad aprile 2026, sulla base delle stime mensili editoriali, <strong>Eni Plenitude Fixa Time Smart e Iren Revolution si giocano la scelta su criteri diversi</strong>. Eni Plenitude vince sulla luce grazie allo sconto canone del primo anno e ha un brand con copertura nazionale omogenea. Iren Revolution ha una durata del blocco prezzo pi&ugrave; lunga (fino al 2028) e include polizze sanitarie e protezione spese nel canone. Sul gas le due offerte sono sostanzialmente allineate sulle stime mensili per un profilo domestico standard. La scelta tra i due si gioca quindi pi&ugrave; sui fattori non economici e sulla durata contrattuale che sul prezzo istantaneo.",
+    "pro_a": '<li>&#9989; <strong>Sconto canone primo anno</strong>: 84 &#8364; di sconto sulla quota fissa di commercializzazione su Fixa Time Smart, con bonus aggiuntivo Telepass Base e voucher pedaggi.</li> <li>&#9989; <strong>Prezzo bloccato 12 mesi</strong> sia luce che gas: protezione dalle oscillazioni di mercato per tutta la durata promozionale, rinnovabile alla scadenza.</li> <li>&#9989; Catalogo di offerte domestiche attive sul Portale Offerte ARERA, con presenza nazionale omogenea su tutte le regioni italiane.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Sconto canone valido solo il primo anno</strong>: dal secondo anno la quota fissa risale al canone pieno, riducendo il vantaggio iniziale rispetto a Iren.</li> <li>&#9888;&#65039; <strong>Durata blocco prezzo pi&ugrave; corta</strong> di Iren Revolution (12 mesi contro blocco fino al 2028), con esposizione pi&ugrave; frequente al rinnovo tariffario.</li> <li>&#9888;&#65039; <strong>Letture presunte in apertura contratto</strong>: alcuni utenti segnalano addebiti elevati nei primi mesi non corrispondenti al consumo reale, verifica sempre il primo consuntivo.</li>',
+    "pro_b": '<li>&#9989; <strong>Blocco prezzo di lungo periodo</strong>: Iren Revolution mantiene il prezzo fisso fino al 31/05/2028, una durata significativamente pi&ugrave; lunga dei 12 mesi delle offerte concorrenti.</li> <li>&#9989; <strong>Polizza sanitaria inclusa</strong>: l&#39;offerta Revolution Salute Luce include teleconsulti medici e accesso a rete convenzionata nel canone.</li> <li>&#9989; <strong>Presidio storico nel Nord Italia</strong>: multiutility con radici in Piemonte, Liguria ed Emilia-Romagna, partecipata da diversi Comuni del Nord.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Canone flagship pi&ugrave; alto</strong> di Eni Plenitude sulle offerte Revolution: la quota fissa mensile pesa di pi&ugrave; sul totale bolletta rispetto alla versione scontata del primo anno di Eni.</li> <li>&#9888;&#65039; <strong>Copertura fisica concentrata al Nord</strong>: fuori dal bacino storico Iren la rete territoriale &egrave; meno capillare rispetto ai competitor nazionali.</li> <li>&#9888;&#65039; <strong>Gestione reclami</strong>: alcuni utenti segnalano criticit&agrave; nei tempi di risposta del servizio clienti su contenziosi specifici.</li>',
+    "h2_offerte": "Conviene di pi&ugrave; Eni Plenitude o Iren? Offerte luce e gas a confronto",
+    "p_offerte_1": "Sotto trovi le offerte flagship di Eni Plenitude e Iren ad aprile 2026 con le stime mensili editoriali su profilo domestico standard. Eni Plenitude Fixa Time Smart Luce &egrave; pi&ugrave; leggera di Iren Revolution Salute Luce sulla stima mensile grazie allo sconto canone primo anno; sul gas le due offerte sono sostanzialmente allineate. Iren controbilancia con un blocco prezzo di lungo periodo (fino al 2028) e polizze incluse nel canone. Le stime sono editoriali e non sostituiscono un preventivo personalizzato &mdash; usa i link di scoperta per verificare le condizioni aggiornate sul sito di ciascun fornitore.",
+    "h3_luce": "Offerte luce: Eni Plenitude Fixa Time Smart Luce vs Iren Revolution Salute Luce",
+    "luce_a_price": "37,00&#8364;",
+    "luce_a_title": "Eni Plenitude Fixa Time Smart Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,1958 &#8364;/kWh fisso 12 mesi &middot; Canone 60 &#8364;/anno (1&deg; anno scontato) &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "45,00&#8364;",
+    "luce_b_title": "Iren Revolution Salute Luce Prezzo Fisso",
+    "luce_b_sub": "Stima mensile &middot; 0,1621 &#8364;/kWh fisso fino al 31/05/2028 &middot; Canone 165 &#8364;/anno &middot; Polizza sanitaria inclusa &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li> <strong>Sconto canone primo anno</strong>: quota fissa di commercializzazione ridotta significativamente sui primi 12 mesi, con bonus Telepass Base e voucher 50 &#8364; per pedaggi.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PUN per tutta la durata promozionale, rinnovabile alla scadenza.</li> <li>&#9888;&#65039; Alcuni utenti segnalano letture presunte elevate in apertura contratto &mdash; verifica il primo consuntivo prima di pagare a fiducia.</li>',
+    "note_luce_b": '<li> <strong>Blocco prezzo di lungo periodo</strong>: prezzo kWh invariato fino al 31/05/2028, protezione contro oscillazioni del PUN su orizzonte pi&ugrave; ampio rispetto alle offerte annuali.</li> <li> <strong>Polizza sanitaria inclusa</strong> nel canone: teleconsulti medico generico, specialisti, veterinario e accesso a rete convenzionata.</li> <li>&#9888;&#65039; <strong>Canone pi&ugrave; alto</strong> di Eni Plenitude nel primo anno, compensato dalla durata del blocco e dai servizi inclusi.</li>',
+    "h3_gas": "Offerte gas: Eni Plenitude o Iren per il gas",
+    "gas_a_price": "75,00&#8364;",
+    "gas_a_title": "Eni Plenitude Fixa Time Smart Gas",
+    "gas_a_sub": "Stima mensile &middot; 0,7300 &#8364;/Smc fisso 12 mesi &middot; Canone 60 &#8364;/anno (1&deg; anno scontato) &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "77,00&#8364;",
+    "gas_b_title": "Iren Revolution Spese Protette Gas Prezzo Fisso",
+    "gas_b_sub": "Stima mensile &middot; 0,626 &#8364;/Smc fisso fino al 31/05/2028 &middot; Canone 162 &#8364;/anno &middot; Polizza protezione spese inclusa &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li> <strong>Gestione centralizzata</strong>: per chi ha gi&agrave; la luce con Eni Plenitude, aggiungere il gas semplifica il monitoraggio da un&#39;unica area clienti.</li> <li> <strong>Sconto canone primo anno</strong>: la quota fissa di commercializzazione risulta pi&ugrave; bassa rispetto al canone pieno di Iren Revolution Spese Protette Gas.</li>',
+    "note_gas_b": '<li> <strong>Prezzo materia prima bloccato a lungo termine</strong>: il prezzo Smc resta invariato fino al 31/05/2028, copertura su orizzonte pluriennale contro oscillazioni del PSV.</li> <li>&#9888;&#65039; <strong>Canone pi&ugrave; alto</strong> di Eni Plenitude nel primo anno: la quota fissa mensile pesa sulla stima totale rispetto alla versione scontata di Fixa Time Smart.</li>',
+    "h3_reviews": "Eni Plenitude e Iren: recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["eni"],
+    "reviews_b": REVIEWS["iren"],
+    "expert_p": "Per un profilo domestico standard, ad aprile 2026 <strong>Eni Plenitude Fixa Time Smart e Iren Revolution si giocano la scelta su orizzonti temporali diversi</strong>. Eni Plenitude ha la stima mensile pi&ugrave; leggera nel primo anno grazie allo sconto canone, ma il vantaggio si riduce dal secondo anno quando la quota fissa risale al canone pieno. Iren Revolution parte pi&ugrave; cara sul canone ma blocca il prezzo fino al 2028 e include polizze sanitarie e protezione spese: un vantaggio concreto per chi vuole certezza tariffaria di lungo periodo. Il mio consiglio: se ragioni su 12 mesi e ti interessa il brand nazionale scegli Eni Plenitude, se vuoi stabilit&agrave; pluriennale e servizi inclusi scegli Iren.",
+    "expert_box1_title": "Se vuoi la bolletta pi&ugrave; leggera il primo anno",
+    "expert_box1_text": "<strong>Eni Plenitude Fixa Time Smart</strong> ha lo sconto canone 84 &#8364; sul primo anno, che porta la stima luce a circa 37 &#8364;/mese contro i 45 &#8364; di Iren Revolution Salute.",
+    "expert_box2_title": "Se vuoi stabilit&agrave; pluriennale",
+    "expert_box2_text": "<strong>Iren Revolution</strong> blocca il prezzo fino al 31/05/2028: una durata significativamente pi&ugrave; lunga dei 12 mesi delle offerte concorrenti, utile per chi vuole programmare.",
+    "expert_box3_title": "Se cerchi un brand nazionale",
+    "expert_box3_text": "<strong>Eni Plenitude</strong> ha copertura nazionale omogenea su tutte le regioni italiane e un ecosistema digitale con app matura per la gestione contratto.",
+    "expert_box4_title": "Se vuoi servizi inclusi nel canone",
+    "expert_box4_text": "<strong>Iren Revolution Salute</strong> include teleconsulti medici e rete convenzionata; <strong>Revolution Spese Protette Gas</strong> aggiunge la polizza di protezione spese domestiche.",
+}
+
 def write_page(page):
     folder = os.path.join(BASE, page["folder"])
     os.makedirs(folder, exist_ok=True)
@@ -468,6 +612,12 @@ elif _arg == "eni-acea":
     write_page(PAGE1)
 elif _arg == "enel-a2a":
     write_page(PAGE2)
+elif _arg == "eni-a2a":
+    write_page(PAGE4)
+elif _arg == "iren-a2a":
+    write_page(PAGE_IREN_A2A)
+elif _arg == "eni-iren":
+    write_page(PAGE_ENI_IREN)
 else:
     write_page(PAGE1)
     write_page(PAGE2)
