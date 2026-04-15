@@ -1,7 +1,7 @@
 # Page Registry — Offer Page Fleet
 
-Last updated: 2026-04-13
-Pages generated: 8
+Last updated: 2026-04-15
+Pages generated: 11
 
 ---
 
@@ -670,14 +670,190 @@ Trasparenza radicale + manifesto brand: filosofia di Octopus Energy "bolletta fi
 
 ---
 
-## 9-13. Da popolare
+## 9. A2A Smart Casa — A2A Energia
+
+- **Status**: DRAFT (HTML generato 2026-04-15, non ancora pubblicato)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa/
+- **Tipo**: dual_fuel (luce + gas, indicizzato)
+
+### H2 usati (Pattern H — custom nuovo)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | H | A2A Smart Casa Luce e Gas: prezzi indicizzati, vantaggi e condizioni 2026 |
+| 2 | H | A2A Smart Casa: cosa c'è scritto nel contratto dual fuel di A2A Energia |
+| 3 | H | A2A Smart Casa recensioni: l'esperienza di chi ha attivato l'offerta indicizzata |
+| 4 | H | Oltre A2A Smart Casa: tutte le offerte A2A Energia luce e gas 2026 |
+| 5 | H | Smart Casa Luce A2A e Smart Casa Gas A2A: come funziona il prezzo al PUN e al PSV |
+| 6 | H | A2A Smart Casa a confronto: dove si colloca tra le offerte indicizzate del 2026 |
+| 7 | H | Smart Casa A2A: per quali profili di consumo conviene davvero |
+| 8 | H | Come attivare A2A Smart Casa Luce e Gas: i passaggi per passare ad A2A Energia |
+| 9 | H | A2A Smart Casa: domande frequenti di chi sta valutando l'offerta |
+
+### H3 usati
+- Durata 12 mesi, tacito rinnovo con silenzio-assenso e recesso libero senza penali (SEZ.2)
+- Energia 100% rinnovabile e gas con offerta green per tutto il contratto (SEZ.2)
+- Il bonus one-shot da 23 € di A2A Smart Casa e come viene applicato in bolletta (SEZ.2)
+- Prezzo al costo: come A2A applica PUN + 0,025 €/kWh sulla componente luce (SEZ.5)
+- Gas indicizzato: il meccanismo PSV + 0,12 €/Smc su Smart Casa Gas A2A (SEZ.5)
+- Esempio pratico: simulazione bolletta mensile di Smart Casa Luce A2A a 2.700 kWh/anno (SEZ.5)
+
+### FAQ
+1. A2A Smart Casa è a prezzo fisso o a prezzo variabile?
+2. Qual è la differenza tra A2A Smart Casa e A2A Smart Casa Plus?
+3. Posso attivare A2A Smart Casa solo per la luce o solo per il gas?
+4. Quanto è lo spread di A2A Smart Casa sul PUN e sul PSV?
+5. Cosa succede alla scadenza dei 12 mesi di A2A Smart Casa con il silenzio-assenso?
+6. Come si calcola la bolletta mensile di Smart Casa Luce A2A quando il PUN sale o scende?
+7. Quando viene erogato il bonus one-shot da 23 € di A2A Smart Casa?
+
+### Content angle
+Indicizzato puro dual fuel + utility regionale senza cap: A2A Smart Casa posizionata come indicizzata "nuda" (PUN + spread luce, PSV + spread gas) senza tetto massimo, offerta da utility storica regionale lombarda. Si differenzia dalle indicizzate cap (Enel Flex Control Luce/Gas #5-6) per assenza di protezione sui picchi e dalle fisse a 12 mesi per l'esposizione al mercato.
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/a2a/ | A2A Energia |
+| /luce-gas/fornitori-energia-elettrica/a2a/offerte/ | offerte A2A Energia |
+| /luce-gas/fornitori-energia-elettrica/a2a/numero-verde-contatti-assistenza/ | assistenza clienti A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/bolletta/ | bolletta A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/voltura/ | voltura A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/fasce-orarie/ | fasce orarie A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/area-clienti/ | area clienti A2A |
+| /luce-gas/mercato-energetico/pun/ | PUN |
+| /luce-gas/mercato-energetico/psv/ | PSV |
+| /luce-gas/compara/meglio-enel-a2a/ | meglio Enel o A2A |
+| /luce-gas/compara/offerte-luce/biorarie/ | offerte biorarie |
+| /luce-gas/mercato-energetico/prezzo-gas-smc/ | prezzo gas Smc |
+| /luce-gas/offerte-luce-piu-convenienti-mercato-libero/ | offerte luce convenienti |
+| /luce-gas/business/a2a/ | A2A business |
+
+---
+
+## 10. Acea Sprint Web — Acea Energia
+
+- **Status**: DRAFT (generato 2026-04-15, anomalia gas durata sotto verifica)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/acea/offerte/sprint-web/
+- **Tipo**: dual_fuel (luce + gas, indicizzato)
+
+### H2 usati (Pattern F — custom nuovo)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | F | Acea Sprint Web luce e gas: la scheda dell'offerta indicizzata dual di Acea Energia |
+| 2 | F | Acea Sprint Web: clausole contrattuali, durata spread e gestione 100% web |
+| 3 | F | Acea Sprint Web recensioni: cosa raccontano i clienti dell'offerta dual indicizzata |
+| 4 | F | Oltre ad Acea Sprint Web: le altre offerte luce e gas Acea Energia aprile 2026 |
+| 5 | F | Come funziona Acea Sprint Web: PUN, PSV e spread fisso spiegati passo passo |
+| 6 | F | Acea Sprint Web conviene? Il confronto con le migliori offerte indicizzate 2026 |
+| 7 | F | Offerta Acea Sprint Web: per quali consumatori ha davvero senso attivarla |
+| 8 | F | Attivare Acea Sprint Web online: i 4 passaggi per il passaggio ad Acea Energia |
+| 9 | F | Sprint Web Acea: le risposte rapide alle domande di chi valuta l'offerta |
+
+### H3 usati
+- Spread bloccato 12 mesi e materia prima gas fissa 12 mesi (SEZ.2, corretto da 24m post-verifica ARERA)
+- Energia da fonti rinnovabili e compensazione CO2 sul gas Acea Sprint (SEZ.2)
+- Bolletta web obbligatoria e gestione digitale 100% in MyAcea Energia (SEZ.2)
+- Formula Acea Sprint Web: PUN + spread luce, PSV + spread gas (SEZ.5)
+- Monoraria o fasce F1/F2/F3: come scegliere la struttura luce di Acea Sprint Web (SEZ.5)
+- Esempio di spesa mensile con Acea Sprint Web su 2.700 kWh e 1.400 Smc annui (SEZ.5)
+
+### FAQ
+1. Acea Sprint Web ha il prezzo indicizzato al PUN o è un'offerta a prezzo fisso?
+2. Con Acea Sprint Web posso scegliere tra luce monoraria e luce a tre fasce?
+3. Quanto costa la luce con Acea Sprint Web confrontata con il mercato tutelato?
+4. Acea Sprint Web ha costi di attivazione o deposito cauzionale?
+5. Cosa succede allo spread di Acea Sprint Web dopo i 12 mesi?
+6. Se il PUN sale a 0,15 €/kWh, quanto paghi con Acea Sprint Web?
+7. Perché Acea Sprint Web è considerata un'offerta "green" anche se è indicizzata?
+
+### Content angle
+Indicizzato dual fuel trasparente + green (angle double-tenor in verifica): Acea Sprint Web come dual fuel indicizzato 100% web del gruppo Acea, con spread fisso 12 mesi e green heritage ereditato dalla utility pubblica storica. Si differenzia da Acea Energia Fix (#7, dual fuel fisso 12m green) per il meccanismo di pricing (indicizzato vs fisso) e dal cluster Enel Flex Control (#5-6, indicizzate cap solo-luce/solo-gas) per il taglio dual fuel senza cap.
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/acea/ | Acea Energia |
+| /luce-gas/fornitori-energia-elettrica/acea/offerte/ | offerte Acea Energia |
+| /luce-gas/fornitori-energia-elettrica/acea/recensioni/ | recensioni Acea Energia |
+| /luce-gas/fornitori-energia-elettrica/acea/numero-verde-contatti-assistenza/ | assistenza clienti Acea |
+| /luce-gas/fornitori-energia-elettrica/acea/area-clienti/ | area clienti MyAcea Energia |
+| /luce-gas/fornitori-energia-elettrica/acea/fasce-orarie/ | fasce orarie Acea |
+| /luce-gas/mercato-energetico/pun/ | PUN |
+| /luce-gas/mercato-energetico/psv/ | PSV |
+| /luce-gas/guida/meglio-prezzo-fisso-indicizzato/ | prezzo fisso vs indicizzato |
+| /luce-gas/compara/offerte-luce-indicizzate/ | offerte luce indicizzate |
+| /luce-gas/compara/offerte-gas-indicizzate/ | offerte gas indicizzate |
+| /luce-gas/compara/offerte-dual-convenienti/ | offerte dual convenienti |
+| /luce-gas/guida/spread-bolletta/ | spread in bolletta |
+| /luce-gas/guida/risparmiare-in-bolletta/ | risparmiare in bolletta |
+| /luce-gas/bolletta/luce/componenti/ | componenti bolletta luce |
+
+---
+
+## 11. A2A Click — A2A Energia
+
+- **Status**: DRAFT (generato 2026-04-15)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/a2a/offerte/a2a-click/
+- **Tipo**: dual_fuel (luce + gas, prezzo fisso 12 mesi)
+
+### H2 usati (Pattern F — custom nuovo, riuso pattern wording)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | F | A2A Click Luce e Gas: prezzo, corrispettivo e caratteristiche dell'offerta 2026 |
+| 2 | F | Contratto A2A Click: durata 12 mesi, domiciliazione e Bolletta Mail obbligatoria |
+| 3 | F | A2A Click Luce: recensioni e voto dei clienti che l'hanno sottoscritta |
+| 4 | F | A2A Energia: tutte le offerte luce e gas oltre A2A Click nel 2026 |
+| 5 | F | A2A Click spiegata: energia 100% green, prezzo bloccato e corrispettivo unico 9,5 €/mese |
+| 6 | F | Click A2A vs migliori offerte luce a prezzo fisso 12 mesi: dove si colloca nel 2026 |
+| 7 | F | Per quali profili di consumo conviene davvero A2A Click Luce e Gas |
+| 8 | F | Attivare A2A Click in 4 passaggi: solo online su a2a.it o con papernest |
+| 9 | F | A2A Click: le risposte alle domande più frequenti sull'offerta |
+
+### H3 usati
+- Durata 12 mesi e rinnovo automatico: comunicazione 3 mesi prima della scadenza (SEZ.2)
+- Addebito diretto sul conto corrente e Bolletta Mail: le due condizioni obbligatorie (SEZ.2)
+- Energia 100% rinnovabile con certificazione di origine: cosa significa per A2A Click (SEZ.2)
+- Come funziona il prezzo bloccato 12 mesi sulla componente energia di A2A Click (SEZ.5)
+- A2A Click Luce: monoraria o bioraria F1/F23 — quando conviene l'una o l'altra (SEZ.5)
+- Il corrispettivo di vendita di 9,5 €/mese: cosa include e perché resta fisso (SEZ.5)
+
+### FAQ
+1. A2A Click Luce è davvero 100% da fonti rinnovabili?
+2. Quanto costa il corrispettivo di vendita fisso di A2A Click e cosa include?
+3. Con A2A Click Luce conviene scegliere la tariffa monoraria o bioraria?
+4. Perché A2A Click si può attivare solo online e non al telefono?
+5. Cosa succede dopo i 12 mesi di A2A Click quando parte il rinnovo automatico?
+6. Qual è la spesa mensile stimata con A2A Click Luce su 2.700 kWh annui?
+7. Cos'è la Bolletta Mail obbligatoria di A2A Click e come la si riceve?
+
+### Content angle
+Semplicità chiara + 100% green + corrispettivo unico 9,5 €/mese: A2A Click posizionata come fissa 12m "essenziale" con un solo costo fisso mensile (corrispettivo di vendita 9,5 €/mese) che ingloba quota commercializzazione senza voci frammentate, energia 100% green da fonti rinnovabili certificate e attivazione esclusivamente online con domiciliazione + Bolletta Mail obbligatorie. Si differenzia da A2A Smart Casa (#9, stesso fornitore ma indicizzata) per il meccanismo di pricing fisso e da Enel Fix Web (#4, dual fuel fisso 24m web-only con bonus 100€) per il corrispettivo unico e durata più breve.
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/a2a/ | A2A Energia |
+| /luce-gas/fornitori-energia-elettrica/a2a/offerte/ | offerte A2A Energia |
+| /luce-gas/fornitori-energia-elettrica/a2a/numero-verde-contatti-assistenza/ | assistenza clienti A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/area-clienti/ | area clienti A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/fasce-orarie/ | fasce orarie A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/bolletta/ | bolletta A2A |
+| /luce-gas/compara/meglio-enel-a2a/ | meglio Enel o A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/voltura/ | voltura A2A |
+| /luce-gas/fornitori-energia-elettrica/a2a/subentro/ | subentro A2A |
+| /luce-gas/compara/offerte-luce/biorarie/ | offerte biorarie |
+| /luce-gas/fornitori-energia-elettrica/a2a/bolletta/rateizzazione/ | rateizzazione bolletta A2A |
+| /luce-gas/compara/offerte-green/ | offerte green |
+| /luce-gas/fornitori-energia-elettrica/a2a/allaccio/ | allaccio A2A |
+| /luce-gas/business/a2a/ | A2A business |
+
+---
+
+## 12-13. Da popolare
 
 Le seguenti pagine verranno aggiunte al registry dopo la generazione:
 
 | # | Offerta | Fornitore | Stato |
 |---|---------|-----------|-------|
-| 9 | Iren Web Self Luce Prezzo Fisso | Iren | Da creare |
-| 10 | Sorgenia Next Energy Sunlight | Sorgenia | Da creare |
-| 11 | Acea Sprint Web | Acea | Da creare (diversa da Acea Energia Fix #7) |
-| 12 | Edison Web Luce | Edison | Da creare |
-| 13 | A2A Click | A2A | Da creare |
+| 12 | Iren Web Self Luce Prezzo Fisso | Iren | Da creare |
+| 13 | Sorgenia Next Energy Sunlight | Sorgenia | Da creare |
+| 14 | Edison Web Luce | Edison | Da creare |

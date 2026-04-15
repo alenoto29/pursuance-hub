@@ -1,0 +1,347 @@
+<!-- =====================================================
+  Provider Carousel — VERSIONE CSS ONLY
+  Prefisso classi: .ppn-pc-*
+  Embed: codice_testo WP (campo testo)
+  Loghi: sostituire .ppn-pc-logo-placeholder con <img>
+  Link: relativi, adattare al dominio del sito
+  ===================================================== -->
+
+<style>
+/* ---------- TOKENS (inline per WP) ---------- */
+.ppn-pc-wrap {
+  --pc-primary:    #5a52ff;
+  --pc-primary-bg: #f6f5ff;
+  --pc-border:     #e8e6ff;
+  --pc-text:       #1b194d;
+  --pc-text-muted: #6b6a8a;
+  --pc-radius:     12px;
+  --pc-shadow:     0 2px 8px rgba(90,82,255,.10);
+  --pc-card-w:     140px;
+  --pc-card-h:     100px;
+  --pc-gap:        16px;
+  --pc-speed:      32s;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ---------- LAYOUT ---------- */
+.ppn-pc-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  padding: 24px 0;
+  position: relative;
+}
+
+/* fade-out laterale */
+.ppn-pc-wrap::before,
+.ppn-pc-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+.ppn-pc-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 0%, transparent 100%);
+}
+.ppn-pc-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 0%, transparent 100%);
+}
+
+/* ---------- TRACK ---------- */
+.ppn-pc-track {
+  display: flex;
+  gap: var(--pc-gap);
+  /* larghezza = (cardW + gap) * 10 card * 2 set */
+  width: calc((var(--pc-card-w) + var(--pc-gap)) * 20);
+  animation: ppn-marquee var(--pc-speed) linear infinite;
+  will-change: transform;
+}
+
+.ppn-pc-wrap:hover .ppn-pc-track {
+  animation-play-state: paused;
+}
+
+@keyframes ppn-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(calc(-1 * (var(--pc-card-w) + var(--pc-gap)) * 10)); }
+}
+
+/* ---------- CARD ---------- */
+.ppn-pc-card {
+  flex: 0 0 var(--pc-card-w);
+  height: var(--pc-card-h);
+  background: #fff;
+  border: 1.5px solid var(--pc-border);
+  border-radius: var(--pc-radius);
+  box-shadow: var(--pc-shadow);
+  transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+  overflow: hidden;
+}
+
+.ppn-pc-card:hover {
+  box-shadow: 0 6px 20px rgba(90,82,255,.18);
+  border-color: var(--pc-primary);
+  transform: translateY(-2px);
+}
+
+.ppn-pc-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  padding: 12px 8px;
+  box-sizing: border-box;
+}
+
+/* ---------- LOGO AREA ---------- */
+.ppn-pc-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 36px;
+}
+
+/* Quando avrai i loghi reali:
+   sostituire .ppn-pc-logo-placeholder con
+   <img src="URL_LOGO" alt="Nome Fornitore"
+        class="ppn-pc-logo-img"
+        loading="lazy">
+*/
+.ppn-pc-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Placeholder colorato (rimuovere quando hai i loghi) */
+.ppn-pc-logo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .5px;
+}
+
+/* ---------- NOME ---------- */
+.ppn-pc-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+  text-align: center;
+  line-height: 1.2;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- TITOLO OPZIONALE ---------- */
+.ppn-pc-heading {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+</style>
+
+<div class="ppn-pc-wrap">
+
+  <!-- TITOLO OPZIONALE — rimuovere se non serve -->
+  <p class="ppn-pc-heading">I principali fornitori di energia in Italia</p>
+
+  <div class="ppn-pc-track">
+
+    <!-- ===== SET 1 (originale) ===== -->
+
+    <!-- 1. Enel Energia -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/enel-energia/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_ENEL" alt="Enel Energia" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#007ac2;">Enel</span>
+        </div>
+        <span class="ppn-pc-name">Enel Energia</span>
+      </a>
+    </div>
+
+    <!-- 2. Octopus Energy -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_OCTOPUS" alt="Octopus Energy" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#ec4ba2;">Oct.</span>
+        </div>
+        <span class="ppn-pc-name">Octopus Energy</span>
+      </a>
+    </div>
+
+    <!-- 3. A2A Energia -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/a2a-energia/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_A2A" alt="A2A Energia" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#0f3557;">A2A</span>
+        </div>
+        <span class="ppn-pc-name">A2A Energia</span>
+      </a>
+    </div>
+
+    <!-- 4. Edison -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/edison-energia/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_EDISON" alt="Edison" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#e30613;">EDS</span>
+        </div>
+        <span class="ppn-pc-name">Edison</span>
+      </a>
+    </div>
+
+    <!-- 5. Eni Plenitude -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_ENI" alt="Eni Plenitude" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#f5a800; color:#1b194d;">Eni</span>
+        </div>
+        <span class="ppn-pc-name">Eni Plenitude</span>
+      </a>
+    </div>
+
+    <!-- 6. Sorgenia -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_SORGENIA" alt="Sorgenia" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#8dc63f;">SRG</span>
+        </div>
+        <span class="ppn-pc-name">Sorgenia</span>
+      </a>
+    </div>
+
+    <!-- 7. Iren -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/iren/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_IREN" alt="Iren" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#0057a8;">Iren</span>
+        </div>
+        <span class="ppn-pc-name">Iren</span>
+      </a>
+    </div>
+
+    <!-- 8. Illumia -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/illumia/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_ILLUMIA" alt="Illumia" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#ff6600;">ILL</span>
+        </div>
+        <span class="ppn-pc-name">Illumia</span>
+      </a>
+    </div>
+
+    <!-- 9. Wekiwi -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/wekiwi/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_WEKIWI" alt="Wekiwi" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#4db88c;">WKW</span>
+        </div>
+        <span class="ppn-pc-name">Wekiwi</span>
+      </a>
+    </div>
+
+    <!-- 10. NeN -->
+    <div class="ppn-pc-card">
+      <a href="/luce-gas/fornitori-energia-elettrica/nen/offerte" class="ppn-pc-link" rel="noopener">
+        <div class="ppn-pc-logo-wrap">
+          <!-- LOGO: <img src="URL_LOGO_NEN" alt="NeN" class="ppn-pc-logo-img" loading="lazy"> -->
+          <span class="ppn-pc-logo-placeholder" style="background:#6c4e9b;">NeN</span>
+        </div>
+        <span class="ppn-pc-name">NeN</span>
+      </a>
+    </div>
+
+    <!-- ===== SET 2 (duplicato per loop seamless) ===== -->
+
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/enel-energia/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#007ac2;">Enel</span></div>
+        <span class="ppn-pc-name">Enel Energia</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#ec4ba2;">Oct.</span></div>
+        <span class="ppn-pc-name">Octopus Energy</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/a2a-energia/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#0f3557;">A2A</span></div>
+        <span class="ppn-pc-name">A2A Energia</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/edison-energia/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#e30613;">EDS</span></div>
+        <span class="ppn-pc-name">Edison</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#f5a800; color:#1b194d;">Eni</span></div>
+        <span class="ppn-pc-name">Eni Plenitude</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#8dc63f;">SRG</span></div>
+        <span class="ppn-pc-name">Sorgenia</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/iren/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#0057a8;">Iren</span></div>
+        <span class="ppn-pc-name">Iren</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/illumia/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#ff6600;">ILL</span></div>
+        <span class="ppn-pc-name">Illumia</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/wekiwi/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#4db88c;">WKW</span></div>
+        <span class="ppn-pc-name">Wekiwi</span>
+      </a>
+    </div>
+    <div class="ppn-pc-card" aria-hidden="true">
+      <a href="/luce-gas/fornitori-energia-elettrica/nen/offerte" class="ppn-pc-link" rel="noopener" tabindex="-1">
+        <div class="ppn-pc-logo-wrap"><span class="ppn-pc-logo-placeholder" style="background:#6c4e9b;">NeN</span></div>
+        <span class="ppn-pc-name">NeN</span>
+      </a>
+    </div>
+
+  </div><!-- /ppn-pc-track -->
+</div><!-- /ppn-pc-wrap -->

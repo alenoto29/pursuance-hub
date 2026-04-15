@@ -23,7 +23,23 @@ OUTPUT_DIR = ROOT / "processed_data"
 OUTPUT_DIR.mkdir(exist_ok=True)
 OUTPUT_FILE = OUTPUT_DIR / "cleaned_comments.csv"
 
-MIN_WORDS = 10
+MIN_WORDS = 7
+
+# Keyword di rilevanza: teniamo solo commenti che menzionano almeno un termine
+# della scelta fisso/variabile — filtra sfogo generico su bollette/governo
+RELEVANCE_KEYWORDS = [
+    "fisso", "variabile", "tariffa", "offerta", "pun", "kwh", "kw/h",
+    "spread", "gestore", "fornitore", "contratto", "prezzo bloccato",
+    "mercato libero", "tutelato", "bioraria", "monoraria",
+    "octopus", "nen", "plenitude", "sorgenia", "a2a", "iren", "enel",
+    "acea", "illumia", "wekiwi", "dolomiti energia"
+]
+
+
+def is_relevant(text: str) -> bool:
+    """Restituisce True se il testo menziona almeno un termine della scelta energetica."""
+    t = text.lower()
+    return any(kw in t for kw in RELEVANCE_KEYWORDS)
 
 
 def is_italian(text: str) -> bool:
@@ -67,6 +83,8 @@ for source, raw_dir in RAW_DIRS.items():
             if is_spam(text):
                 continue
             if not is_italian(text):
+                continue
+            if not is_relevant(text):
                 continue
             records.append({
                 "source": item.get("source", source),

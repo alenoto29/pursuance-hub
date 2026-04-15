@@ -62,6 +62,19 @@ if args.import_file:
     with open(import_path, encoding="utf-8") as f:
         new_data = json.load(f)
     df_new = pd.DataFrame(new_data)
+
+    # Sostituisce testi troncati con il testo completo dal CSV originale
+    # Match per prefisso (80 char) per gestire troncamenti da --batch
+    prefix_to_full = {row["text"][:80]: row["text"] for _, row in df.iterrows()}
+    matched = 0
+    for i, row in df_new.iterrows():
+        prefix = row["text"][:80]
+        if prefix in prefix_to_full and len(prefix_to_full[prefix]) > len(row["text"]):
+            df_new.at[i, "text"] = prefix_to_full[prefix]
+            matched += 1
+    if matched:
+        print(f"[info] Testi espansi al completo: {matched}")
+
     if OUTPUT_FILE.exists():
         existing = pd.read_csv(OUTPUT_FILE, encoding="utf-8")
         df_final = pd.concat([existing, df_new], ignore_index=True).drop_duplicates(subset="text")

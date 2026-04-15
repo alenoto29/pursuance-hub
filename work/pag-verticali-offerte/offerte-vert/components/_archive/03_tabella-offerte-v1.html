@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confronta Offerte Luce — Papernest</title>
+  <style>
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Scope root ── */
+.tk-ot {
+  --p50:  #f6f5ff;
+  --p100: #f1f0ff;
+  --p400: #8a85ff;
+  --p500: #5a52ff;
+  --p600: #443ec1;
+  --p700: #3e38b2;
+  --p800: #2d297f;
+
+  --g50:  #ecfdf5;
+  --g500: #00bc7d;
+  --g700: #007a55;
+
+  --w500: #fd9a00;
+  --e500: #ff2056;
+
+  --s50:  #fafaf9;
+  --s100: #f5f5f4;
+  --s200: #e7e5e4;
+  --s300: #d6d3d1;
+  --s400: #a6a09b;
+  --s500: #79716b;
+
+  --navy:  #212430;
+  --txt2:  #383c4c;
+  --txtm:  #63697f;
+  --txts:  #81859a;
+  --brd:   #e7e5e4;
+  --bg:    #f7f7f9;
+  --white: #ffffff;
+
+  --sh-sm:   0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --sh-card: 0 2px 10px rgba(127,131,152,.16);
+  --sh-pri:  0 2px 8px rgba(90,82,255,.35);
+
+  --r-sm:   4px;
+  --r-md:   6px;
+  --r-lg:   10px;
+  --r-xl:   12px;
+  --r-full: 9999px;
+
+  font-family: 'Avenir', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  line-height: 1.5;
+  padding: 28px 24px;
+}
+.tk-ot * { box-sizing: border-box; }
+
+/* ── Header ── */
+.tk-ot-header { margin-bottom: 20px; }
+.tk-ot-header-row {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.tk-ot-header-row svg { color: var(--p500); flex-shrink: 0; }
+.tk-ot-h1 {
+  font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -.3px;
+}
+.tk-ot-sub { font-size: 12px; color: var(--txtm); margin-left: 30px; }
+
+/* ── Filter card ── */
+.tk-ot-filters {
+  background: var(--white);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-sm);
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+.tk-ot-filters-label {
+  font-size: 10px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--txts); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 5px;
+}
+.tk-ot-filters-label svg { color: var(--txts); }
+.tk-ot-filters-grid {
+  display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-start;
+}
+.tk-ot-fg { display: flex; flex-direction: column; gap: 5px; }
+.tk-ot-fl { font-size: 11px; font-weight: 500; color: var(--txtm); }
+.tk-ot-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.tk-ot-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 4px 11px;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--brd);
+  background: var(--white);
+  color: var(--txt2);
+  font-size: 11px; font-weight: 400;
+  cursor: pointer; transition: border-color .12s, background .12s, color .12s;
+  font-family: inherit; white-space: nowrap; user-select: none; line-height: 1.4;
+}
+.tk-ot-chip:hover:not(.tk-ot-chip--on) {
+  border-color: var(--p400); color: var(--p600); background: var(--p50);
+}
+.tk-ot-chip--on {
+  background: var(--p500); border-color: var(--p500);
+  color: var(--white); font-weight: 500; box-shadow: var(--sh-pri);
+}
+.tk-ot-chip--on:hover { background: var(--p700); border-color: var(--p700); }
+
+.tk-ot-select {
+  height: 30px; padding: 0 28px 0 10px;
+  border: 1.5px solid var(--brd); border-radius: var(--r-md);
+  background: var(--white); color: var(--txt2);
+  font-size: 11px; font-family: inherit; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%2363697f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center; background-size: 13px;
+  transition: border-color .12s; min-width: 175px;
+}
+.tk-ot-select:focus { outline: none; border-color: var(--p500); box-shadow: 0 0 0 2px rgba(90,82,255,.18); }
+
+/* ── Results bar ── */
+.tk-ot-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px; gap: 10px; flex-wrap: wrap; min-height: 28px;
+}
+.tk-ot-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tk-ot-count { font-size: 12px; color: var(--txtm); }
+.tk-ot-count strong { font-size: 13px; font-weight: 700; color: var(--navy); }
+.tk-ot-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.tk-ot-pill {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 7px 2px 9px;
+  border-radius: var(--r-full); background: var(--p100);
+  color: var(--p700); font-size: 10px; font-weight: 500;
+  animation: ot-pill-in .12s ease;
+}
+@keyframes ot-pill-in {
+  from { opacity: 0; transform: scale(.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.tk-ot-pill-rm {
+  background: none; border: none; cursor: pointer; color: var(--p400);
+  padding: 0; display: flex; align-items: center; font-size: 12px;
+  margin-left: 1px; transition: color .12s; font-family: inherit;
+}
+.tk-ot-pill-rm:hover { color: var(--p800); }
+.tk-ot-clear {
+  background: none; border: none; color: var(--txts); font-size: 10px;
+  cursor: pointer; text-decoration: underline; font-family: inherit;
+  padding: 0; transition: color .12s;
+}
+.tk-ot-clear:hover { color: var(--e500); }
+
+/* ── Table wrapper ── */
+.tk-ot-wrap {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-card);
+  overflow: hidden;
+  border: 1px solid var(--brd);
+}
+table.tk-ot-table {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+}
+
+/* Header row */
+table.tk-ot-table thead tr { background: var(--navy); }
+table.tk-ot-table thead th {
+  padding: 11px 13px;
+  text-align: left; font-size: 10px; font-weight: 500;
+  color: rgba(255,255,255,.80); letter-spacing: .06em; text-transform: uppercase;
+  white-space: nowrap; border: none;
+}
+table.tk-ot-table thead th.tk-ot-col-stima {
+  color: rgba(255,255,255,.95);
+}
+
+/* Column widths */
+.tk-ot-col-nome       { width: 18%; }
+.tk-ot-col-fornitore  { width: 13%; }
+.tk-ot-col-tipo       { width: 10%; }
+.tk-ot-col-green      { width: 9%;  }
+.tk-ot-col-comp       { width: 27%; }
+.tk-ot-col-stima      { width: 23%; }
+
+/* Body */
+table.tk-ot-table tbody tr {
+  border-bottom: 1px solid var(--brd);
+  transition: background .1s;
+}
+table.tk-ot-table tbody tr:last-child { border-bottom: none; }
+table.tk-ot-table tbody tr:nth-child(odd)  { background: var(--white); }
+table.tk-ot-table tbody tr:nth-child(even) { background: var(--p100); }
+table.tk-ot-table tbody tr:hover           { background: #e8e6ff !important; }
+table.tk-ot-table tbody tr.tk-ot-hidden    { display: none; }
+
+table.tk-ot-table tbody td {
+  padding: 11px 13px; font-size: 13px; color: var(--txt2); vertical-align: middle;
+}
+
+/* Nome offerta */
+.tk-ot-name { font-weight: 700; color: var(--navy); font-size: 14px; line-height: 1.3; }
+.tk-ot-badge {
+  display: inline-block; margin-top: 4px;
+  padding: 1px 7px; border-radius: var(--r-full);
+  font-size: 9px; font-weight: 600; color: var(--white); letter-spacing: .02em;
+}
+.tk-ot-badge--pop   { background: var(--w500); }
+.tk-ot-badge--cheap { background: var(--g500); }
+.tk-ot-badge--web   { background: var(--p500); }
+
+/* Tags */
+.tk-ot-tag {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px 8px; border-radius: var(--r-full);
+  font-size: 10px; font-weight: 500; white-space: nowrap;
+}
+.tk-ot-tag--fissa   { background: var(--p100); color: var(--p700); }
+.tk-ot-tag--var     { background: var(--s100); color: var(--s500); }
+.tk-ot-tag--green   { background: var(--g50);  color: var(--g700); }
+.tk-ot-tag--nogreen { background: var(--s100); color: var(--s400); }
+
+/* Price components */
+.tk-ot-pc { display: flex; flex-direction: column; gap: 3px; }
+.tk-ot-pi { display: grid; grid-template-columns: 84px 1fr; align-items: baseline; gap: 4px; }
+.tk-ot-pi-l { font-size: 10px; color: var(--txts); white-space: nowrap; }
+.tk-ot-pi-v { font-size: 11px; font-weight: 500; color: var(--txt2); }
+.tk-ot-pi-v--hi { font-weight: 700; color: var(--p700); }
+
+/* Stima column */
+.tk-ot-stima { }
+.tk-ot-stima-main {
+  font-size: 19px; font-weight: 800; color: var(--navy);
+  letter-spacing: -.4px; line-height: 1; display: flex; align-items: baseline; gap: 2px;
+}
+.tk-ot-stima-unit { font-size: 11px; font-weight: 400; color: var(--txtm); letter-spacing: 0; }
+.tk-ot-stima-sub  { font-size: 10px; color: var(--txts); margin-top: 3px; }
+.tk-ot-stima-note { font-size: 9px;  color: var(--s400); margin-top: 2px; }
+.tk-ot-cta {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
+  padding: 5px 13px; border-radius: var(--r-full);
+  background: var(--p500); color: var(--white);
+  font-size: 11px; font-weight: 500; border: none; cursor: pointer;
+  font-family: inherit; transition: background .12s, box-shadow .12s;
+}
+.tk-ot-cta:hover { background: var(--p700); box-shadow: var(--sh-pri); }
+
+/* Empty state */
+.tk-ot-empty {
+  display: none; padding: 44px 24px; text-align: center; border-top: 1px solid var(--brd);
+}
+.tk-ot-empty-ico { display: flex; justify-content: center; margin-bottom: 12px; color: var(--s300); }
+.tk-ot-empty h3 { font-size: 14px; font-weight: 600; color: var(--txt2); margin-bottom: 6px; }
+.tk-ot-empty p  { font-size: 12px; color: var(--txtm); margin-bottom: 16px; }
+.tk-ot-reset {
+  padding: 7px 18px; border-radius: var(--r-full);
+  border: 1.5px solid var(--p500); background: var(--white);
+  color: var(--p500); font-size: 12px; font-weight: 500;
+  cursor: pointer; font-family: inherit; transition: background .12s;
+}
+.tk-ot-reset:hover { background: var(--p50); }
+
+/* Footnote */
+.tk-ot-foot {
+  display: flex; align-items: flex-start; gap: 5px;
+  padding: 9px 13px; font-size: 9px; color: var(--txts);
+  border-top: 1px solid var(--brd); background: var(--s50); line-height: 1.5;
+}
+.tk-ot-foot svg { flex-shrink: 0; margin-top: 1px; color: var(--s400); }
+  </style>
+</head>
+<body>
+<div class="tk-ot">
+
+  <!-- Header -->
+  <header class="tk-ot-header">
+    <div class="tk-ot-header-row">
+      <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+      <h1 class="tk-ot-h1">Confronta le offerte luce</h1>
+    </div>
+    <p class="tk-ot-sub">Aggiornato aprile 2025 &middot; Stima su 2.700 kWh/anno (utente tipo ARERA)</p>
+  </header>
+
+  <!-- Filters -->
+  <div class="tk-ot-filters">
+    <div class="tk-ot-filters-label">
+      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+      </svg>
+      Filtra le offerte
+    </div>
+
+    <div class="tk-ot-filters-grid">
+
+      <div class="tk-ot-fg">
+        <span class="tk-ot-fl">Tipo prezzo</span>
+        <div class="tk-ot-chips" data-group="tipo">
+          <button class="tk-ot-chip tk-ot-chip--on" data-filter="tipo" data-value="all">Tutti</button>
+          <button class="tk-ot-chip" data-filter="tipo" data-value="Fissa">Fissa</button>
+          <button class="tk-ot-chip" data-filter="tipo" data-value="Variabile">Variabile</button>
+        </div>
+      </div>
+
+      <div class="tk-ot-fg">
+        <span class="tk-ot-fl">Green</span>
+        <div class="tk-ot-chips" data-group="green">
+          <button class="tk-ot-chip tk-ot-chip--on" data-filter="green" data-value="all">Tutti</button>
+          <button class="tk-ot-chip" data-filter="green" data-value="si">Solo green</button>
+          <button class="tk-ot-chip" data-filter="green" data-value="no">No green</button>
+        </div>
+      </div>
+
+      <div class="tk-ot-fg">
+        <span class="tk-ot-fl">Fornitore</span>
+        <select class="tk-ot-select" id="tk-ot-sel-forn">
+          <option value="all">Tutti i fornitori</option>
+          <option value="Enel Energia">Enel Energia</option>
+          <option value="ENI Plenitude">ENI Plenitude</option>
+          <option value="Edison Energia">Edison Energia</option>
+          <option value="A2A Energia">A2A Energia</option>
+          <option value="Illumia">Illumia</option>
+          <option value="Iren Energia">Iren Energia</option>
+          <option value="Hera Comm">Hera Comm</option>
+          <option value="Acea Energia">Acea Energia</option>
+          <option value="E.ON Energia">E.ON Energia</option>
+          <option value="Sorgenia">Sorgenia</option>
+        </select>
+      </div>
+
+      <div class="tk-ot-fg">
+        <span class="tk-ot-fl">Fascia mensile</span>
+        <div class="tk-ot-chips" data-group="prezzo">
+          <button class="tk-ot-chip tk-ot-chip--on" data-filter="prezzo" data-value="all">Tutti</button>
+          <button class="tk-ot-chip" data-filter="prezzo" data-value="low">&lt; 39 €/mese</button>
+          <button class="tk-ot-chip" data-filter="prezzo" data-value="mid">39–42 €/mese</button>
+          <button class="tk-ot-chip" data-filter="prezzo" data-value="high">&gt; 42 €/mese</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Results bar -->
+  <div class="tk-ot-bar">
+    <div class="tk-ot-bar-left">
+      <span class="tk-ot-count"><strong id="tk-ot-num">10</strong> offerte trovate</span>
+      <div class="tk-ot-pills" id="tk-ot-pills"></div>
+    </div>
+    <button class="tk-ot-clear" id="tk-ot-clear" style="display:none">Rimuovi filtri</button>
+  </div>
+
+  <!-- Table -->
+  <div class="tk-ot-wrap">
+    <table class="tk-ot-table">
+      <colgroup>
+        <col class="tk-ot-col-nome">
+        <col class="tk-ot-col-fornitore">
+        <col class="tk-ot-col-tipo">
+        <col class="tk-ot-col-green">
+        <col class="tk-ot-col-comp">
+        <col class="tk-ot-col-stima">
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="tk-ot-col-nome">Nome offerta</th>
+          <th class="tk-ot-col-fornitore">Fornitore</th>
+          <th class="tk-ot-col-tipo">Tipo</th>
+          <th class="tk-ot-col-green">Green</th>
+          <th class="tk-ot-col-comp">Prezzi componenti</th>
+          <th class="tk-ot-col-stima">Stima prezzo mensile</th>
+        </tr>
+      </thead>
+      <tbody id="tk-ot-tbody">
+
+        <!-- 1 — Enel Energia · Fissa · Green · 495/anno → 41,25/mese -->
+        <tr data-tipo="Fissa" data-green="si" data-fornitore="Enel Energia" data-stima="495">
+          <td>
+            <div class="tk-ot-name">Luce Web FLAT</div>
+            <span class="tk-ot-badge tk-ot-badge--pop">Più scelta</span>
+          </td>
+          <td>Enel Energia</td>
+          <td><span class="tk-ot-tag tk-ot-tag--fissa">Fissa</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>Sì
+          </span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">0,185 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">41,25 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 495 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 2 — ENI Plenitude · Variabile · No green · 468/anno → 39,00/mese -->
+        <tr data-tipo="Variabile" data-green="no" data-fornitore="ENI Plenitude" data-stima="468">
+          <td><div class="tk-ot-name">Flex Luce Mercato</div></td>
+          <td>ENI Plenitude</td>
+          <td><span class="tk-ot-tag tk-ot-tag--var">Variabile</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--nogreen">No</span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">PUN + 0,020</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">39,00 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 468 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 3 — Edison Energia · Fissa · Green · 538/anno → 44,83/mese -->
+        <tr data-tipo="Fissa" data-green="si" data-fornitore="Edison Energia" data-stima="538">
+          <td><div class="tk-ot-name">Green Start 24</div></td>
+          <td>Edison Energia</td>
+          <td><span class="tk-ot-tag tk-ot-tag--fissa">Fissa</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>Sì
+          </span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">0,192 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">44,83 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 538 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 4 — A2A Energia · Fissa · No green · 484/anno → 40,33/mese -->
+        <tr data-tipo="Fissa" data-green="no" data-fornitore="A2A Energia" data-stima="484">
+          <td><div class="tk-ot-name">Casa Protetta 12M</div></td>
+          <td>A2A Energia</td>
+          <td><span class="tk-ot-tag tk-ot-tag--fissa">Fissa</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--nogreen">No</span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">0,178 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">40,33 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 484 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 5 — Illumia · Variabile · Green · 452/anno → 37,67/mese (CHEAPEST) -->
+        <tr data-tipo="Variabile" data-green="si" data-fornitore="Illumia" data-stima="452">
+          <td>
+            <div class="tk-ot-name">Energia Vera PUN</div>
+            <span class="tk-ot-badge tk-ot-badge--cheap">Più conveniente</span>
+          </td>
+          <td>Illumia</td>
+          <td><span class="tk-ot-tag tk-ot-tag--var">Variabile</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>Sì
+          </span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">PUN + 0,015</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">37,67 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 452 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 6 — Iren Energia · Fissa · Green · 556/anno → 46,33/mese -->
+        <tr data-tipo="Fissa" data-green="si" data-fornitore="Iren Energia" data-stima="556">
+          <td><div class="tk-ot-name">EcoLuce Fixed 24</div></td>
+          <td>Iren Energia</td>
+          <td><span class="tk-ot-tag tk-ot-tag--fissa">Fissa</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>Sì
+          </span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">0,201 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">46,33 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 556 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 7 — Hera Comm · Variabile · No green · 479/anno → 39,92/mese -->
+        <tr data-tipo="Variabile" data-green="no" data-fornitore="Hera Comm" data-stima="479">
+          <td><div class="tk-ot-name">Smart Variable</div></td>
+          <td>Hera Comm</td>
+          <td><span class="tk-ot-tag tk-ot-tag--var">Variabile</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--nogreen">No</span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">PUN + 0,025</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">39,92 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 479 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 8 — Acea Energia · Fissa · No green · 512/anno → 42,67/mese -->
+        <tr data-tipo="Fissa" data-green="no" data-fornitore="Acea Energia" data-stima="512">
+          <td><div class="tk-ot-name">Valore Casa</div></td>
+          <td>Acea Energia</td>
+          <td><span class="tk-ot-tag tk-ot-tag--fissa">Fissa</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--nogreen">No</span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">0,186 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">42,67 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 512 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 9 — E.ON Energia · Variabile · Green · 461/anno → 38,42/mese -->
+        <tr data-tipo="Variabile" data-green="si" data-fornitore="E.ON Energia" data-stima="461">
+          <td><div class="tk-ot-name">Flex Plus Green</div></td>
+          <td>E.ON Energia</td>
+          <td><span class="tk-ot-tag tk-ot-tag--var">Variabile</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>Sì
+          </span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">PUN + 0,018</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">38,42 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 461 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <!-- 10 — Sorgenia · Variabile · Green · 448/anno → 37,33/mese -->
+        <tr data-tipo="Variabile" data-green="si" data-fornitore="Sorgenia" data-stima="448">
+          <td>
+            <div class="tk-ot-name">Next Energy 100%</div>
+            <span class="tk-ot-badge tk-ot-badge--web">Solo online</span>
+          </td>
+          <td>Sorgenia</td>
+          <td><span class="tk-ot-tag tk-ot-tag--var">Variabile</span></td>
+          <td><span class="tk-ot-tag tk-ot-tag--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>Sì
+          </span></td>
+          <td>
+            <div class="tk-ot-pc">
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Materia energia</span><span class="tk-ot-pi-v tk-ot-pi-v--hi">PUN + 0,012</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Oneri sistema</span><span class="tk-ot-pi-v">0,023 €/kWh</span></div>
+              <div class="tk-ot-pi"><span class="tk-ot-pi-l">Trasporto</span><span class="tk-ot-pi-v">0,046 €/kWh</span></div>
+            </div>
+          </td>
+          <td class="tk-ot-stima">
+            <div class="tk-ot-stima-main">37,33 <span class="tk-ot-stima-unit">€/mese</span></div>
+            <div class="tk-ot-stima-sub">≈ 448 €/anno</div>
+            <div class="tk-ot-stima-note">IVA inclusa</div>
+            <button class="tk-ot-cta">Attiva
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <!-- Empty state -->
+    <div class="tk-ot-empty" id="tk-ot-empty">
+      <div class="tk-ot-empty-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          <line x1="8" y1="11" x2="14" y2="11"/>
+        </svg>
+      </div>
+      <h3>Nessuna offerta trovata</h3>
+      <p>Prova a rimuovere uno o più filtri.</p>
+      <button class="tk-ot-reset" id="tk-ot-empty-reset">Rimuovi tutti i filtri</button>
+    </div>
+
+    <!-- Footnote -->
+    <div class="tk-ot-foot" id="tk-ot-foot">
+      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      Stima su 2.700 kWh/anno (utente tipo ARERA), PUN medio aprile 2025 0,102 €/kWh. Prezzi indicativi — verificare condizioni aggiornate sul sito del fornitore.
+    </div>
+  </div>
+
+</div><!-- /.tk-ot -->
+
+<script>
+setTimeout(function () {
+  try {
+    var state = { tipo: 'all', green: 'all', fornitore: 'all', prezzo: 'all' };
+
+    /* Monthly ranges — data-stima is annual, divide by 12 for comparison */
+    var ranges = { low: [0, 38.99], mid: [39, 42], high: [42.01, 9999] };
+
+    var labels = {
+      tipo:      { Fissa: 'Fissa', Variabile: 'Variabile' },
+      green:     { si: 'Solo green', no: 'No green' },
+      fornitore: {},
+      prezzo:    { low: '< 39 €/mese', mid: '39–42 €/mese', high: '> 42 €/mese' }
+    };
+
+    document.querySelectorAll('#tk-ot-sel-forn option').forEach(function (o) {
+      if (o.value !== 'all') labels.fornitore[o.value] = o.value;
+    });
+
+    function getLabel(key, val) { return (labels[key] && labels[key][val]) || val; }
+
+    function applyFilters() {
+      var rows = document.querySelectorAll('#tk-ot-tbody tr');
+      var visible = 0;
+
+      rows.forEach(function (row) {
+        var monthly = parseFloat(row.dataset.stima) / 12;
+        var show = true;
+
+        if (state.tipo !== 'all' && row.dataset.tipo !== state.tipo) show = false;
+        if (state.green !== 'all' && row.dataset.green !== state.green) show = false;
+        if (state.fornitore !== 'all' && row.dataset.fornitore !== state.fornitore) show = false;
+        if (state.prezzo !== 'all') {
+          var r = ranges[state.prezzo];
+          if (monthly < r[0] || monthly > r[1]) show = false;
+        }
+
+        row.classList.toggle('tk-ot-hidden', !show);
+        if (show) visible++;
+      });
+
+      document.getElementById('tk-ot-num').textContent = visible;
+
+      var isEmpty = visible === 0;
+      document.getElementById('tk-ot-empty').style.display = isEmpty ? 'block' : 'none';
+      document.getElementById('tk-ot-foot').style.display  = isEmpty ? 'none'  : '';
+
+      renderPills();
+
+      var hasFilters = Object.keys(state).some(function (k) { return state[k] !== 'all'; });
+      document.getElementById('tk-ot-clear').style.display = hasFilters ? '' : 'none';
+    }
+
+    function renderPills() {
+      var c = document.getElementById('tk-ot-pills');
+      c.innerHTML = '';
+      Object.keys(state).forEach(function (key) {
+        var val = state[key];
+        if (val === 'all') return;
+        var pill = document.createElement('span');
+        pill.className = 'tk-ot-pill';
+        pill.innerHTML = getLabel(key, val) +
+          '<button class="tk-ot-pill-rm" title="Rimuovi">&#x2715;</button>';
+        pill.querySelector('button').addEventListener('click', function () { resetOne(key); });
+        c.appendChild(pill);
+      });
+    }
+
+    function resetOne(key) {
+      state[key] = 'all';
+      if (key !== 'fornitore') {
+        document.querySelectorAll('[data-filter="' + key + '"]').forEach(function (c) {
+          c.classList.toggle('tk-ot-chip--on', c.dataset.value === 'all');
+        });
+      } else {
+        document.getElementById('tk-ot-sel-forn').value = 'all';
+      }
+      applyFilters();
+    }
+
+    function resetAll() {
+      Object.keys(state).forEach(function (k) { state[k] = 'all'; });
+      document.querySelectorAll('.tk-ot-chip').forEach(function (c) {
+        c.classList.toggle('tk-ot-chip--on', c.dataset.value === 'all');
+      });
+      document.getElementById('tk-ot-sel-forn').value = 'all';
+      applyFilters();
+    }
+
+    /* Chip clicks */
+    document.querySelectorAll('.tk-ot-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var key = chip.dataset.filter;
+        state[key] = chip.dataset.value;
+        document.querySelectorAll('[data-filter="' + key + '"]').forEach(function (c) {
+          c.classList.remove('tk-ot-chip--on');
+        });
+        chip.classList.add('tk-ot-chip--on');
+        applyFilters();
+      });
+    });
+
+    /* Select change */
+    document.getElementById('tk-ot-sel-forn').addEventListener('change', function () {
+      state.fornitore = this.value;
+      applyFilters();
+    });
+
+    /* Clear buttons */
+    document.getElementById('tk-ot-clear').addEventListener('click', resetAll);
+    document.getElementById('tk-ot-empty-reset').addEventListener('click', resetAll);
+
+    applyFilters();
+  } catch (e) {}
+}, 300);
+</script>
+</body>
+</html>

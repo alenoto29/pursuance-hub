@@ -42,7 +42,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 
 ### Routing skill
 
-Tabella completa con 15 route: **`personal/skills/ROUTING.md`**
+Tabella completa con 16 route: **`personal/skills/ROUTING.md`**
 
 Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consultare ROUTING.md):
 - HTML/CSS papernest → **ppn-design-system** (gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima)
@@ -79,6 +79,8 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 | ai-seo-course | `work/ai-seo-course/` | — (naviga la cartella) |
 | context | `work/context/` | — |
 | workflows | `work/workflows/` | — |
+| sentiment-energia | `work/sentiment-energia/` | CLAUDE.md |
+| pag-verticali-offerte | `work/pag-verticali-offerte/` | — (naviga la cartella) |
 | study/* | `study/` | PIANO.md nella root di ogni corso |
 
 ## Setup
@@ -93,7 +95,7 @@ Unico `requirements.txt` nel repo: `work/sentiment_insta/requirements.txt` (apif
 
 ## Dipendenze cross-progetto
 
-Fonte autorevole del routing skill → **`personal/skills/ROUTING.md`** (15 route, trigger keyword → skill + path). Consultare sempre prima di decidere "quale skill usare".
+Fonte autorevole del routing skill → **`personal/skills/ROUTING.md`** (16 route, trigger keyword → skill + path). Consultare sempre prima di decidere "quale skill usare".
 
 - `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni
 - `work/spec_offerte_ready/` produce il Differentiation Report per le schede offerta
@@ -134,6 +136,9 @@ python3 work/skills/input-sanitizer/tests/run_tests.py      # 8 sample (7 malici
 
 ### Directory `.tmp/`
 Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, rieseguire lo step precedente.
+
+### Config progetto
+Alcuni progetti usano `config.yaml` per path, soglie e default (es. `work/costanti/config.yaml`). Usare questo formato per config strutturate — non creare `.env` per variabili non segrete.
 
 ### Pipeline script
 I tool Python in pipeline usano prefisso numerico per l'ordine di esecuzione (es. `00_demo.py` → `09_reflect.py` in `work/scheda-offerta/tools/`). Rispettare la numerazione quando si aggiungono step.

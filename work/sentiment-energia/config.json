@@ -1,16 +1,23 @@
 {
   "search_terms": {
     "reddit": [
-      "prezzo fisso luce",
-      "prezzo variabile energia elettrica",
-      "offerta luce fisso variabile",
-      "bolletta elettrica prezzo fisso",
-      "tariffe energia 2025"
+      "luce prezzo fisso o prezzo variabile",
+      "offerta energia elettrica fisso variabile",
+      "bolletta luce tariffa fissa",
+      "tariffa fissa o variabile energia consiglio",
+      "PUN energia elettrica conviene fisso"
     ],
     "youtube": [
-      "offerta luce prezzo fisso variabile",
-      "energia elettrica prezzo fisso 2025",
-      "bolletta luce risparmio fornitore italia"
+      "prezzo fisso o variabile luce quale scegliere",
+      "tariffe luce fisse o variabili confronto 2024 2025",
+      "offerta luce fissa conviene risparmio",
+      "energia elettrica fisso variabile differenza",
+      "Octopus energia tariffa variabile indicizzata",
+      "NeN energia prezzo fisso bloccato",
+      "tariffa indicizzata PUN energia elettrica",
+      "miglior offerta luce 2025 fisso variabile",
+      "luce prezzo bloccato 12 mesi conviene",
+      "cambiare fornitore luce prezzo fisso 2024"
     ],
     "x": [
       "prezzo fisso energia",
@@ -20,15 +27,20 @@
     ]
   },
   "reddit": {
-    "subreddits": ["italy", "finanzapersonale", "consulenza_finanziaria", "italyinformatica"],
-    "max_posts": 30,
+    "search_url": "https://www.reddit.com/search/?q=luce+prezzo+fisso+o+prezzo+variabile",
+    "subreddit_urls": [
+      "https://www.reddit.com/r/bollette/",
+      "https://www.reddit.com/r/finanzapersonale/"
+    ],
+    "max_posts": 50,
     "max_comments_per_post": 50,
     "sort": "relevance",
-    "time_filter": "year"
+    "time_filter": "year",
+    "max_age_days": 90
   },
   "youtube": {
-    "max_videos": 15,
-    "max_comments_per_video": 100,
+    "max_videos": 50,
+    "max_comments_per_video": 50,
     "language": "it",
     "published_after": "2024-01-01T00:00:00Z"
   },
@@ -38,7 +50,7 @@
     "since": "2024-01-01"
   },
   "cleaning": {
-    "min_words": 10,
+    "min_words": 7,
     "language_filter": ["it"]
   }
 }

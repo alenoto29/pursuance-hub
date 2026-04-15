@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podium Ideas Showcase — 10 Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #5a52ff;
+    --primary-100: #f1f0ff;
+    --primary-200: #ceccff;
+    --primary-400: #8a85ff;
+    --primary-700: #3e38b2;
+    --teal: #02c5ae;
+    --teal-100: #e0f8f6;
+    --teal-700: #018979;
+    --navy: #212430;
+    --text-secondary: #383c4c;
+    --text-muted: #63697f;
+    --text-subtle: #81859a;
+    --success: #00bc7d;
+    --warning: #fd9a00;
+    --stone-200: #e7e5e4;
+    --stone-50: #fafaf9;
+    --gold: #FFD700;
+    --silver: #C0C0C0;
+    --bronze: #CD7F32;
+    --stars: #ffd230;
+    --shadow-card: 0 2px 16px rgba(33,36,48,0.09);
+    --shadow-primary: 0 4px 16px rgba(90,82,255,0.35);
+    --shadow-teal: 0 4px 16px rgba(2,197,174,0.35);
+    --radius: 16px;
+    --t: 0.2s ease;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #eeecf8;
+    color: var(--navy);
+    padding: 48px 16px 100px;
+  }
+
+  .page-wrapper { max-width: 920px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .page-header { text-align: center; margin-bottom: 40px; }
+  .page-title {
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .page-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+
+  /* ── Quick Nav ── */
+  .quick-nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+  .qnav-pill {
+    background: #fff;
+    border: 1px solid var(--stone-200);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all var(--t);
+    white-space: nowrap;
+  }
+  .qnav-pill:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* ── Section ── */
+  .section {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 40px 32px 48px;
+    margin-bottom: 48px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    scroll-margin-top: 16px;
+  }
+  .section::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -8px; right: 20px;
+    font-size: 120px;
+    font-weight: 800;
+    color: var(--primary);
+    opacity: 0.04;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-100);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .section-title { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .section-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 36px; max-width: 520px; line-height: 1.65; }
+
+  /* ── Global CTA ── */
+  .cta-pill {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 9999px;
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-primary);
+    transition: transform var(--t), box-shadow var(--t);
+  }
+  .cta-pill:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(90,82,255,0.45); }
+  .cta-teal { background: var(--teal); box-shadow: var(--shadow-teal); }
+  .cta-teal:hover { box-shadow: 0 6px 20px rgba(2,197,174,0.45); }
+
+  /* ══ IDEA 1 — Olympic Platform 3D ══ */
+  .podium-scene {
+    perspective: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    padding-top: 60px;
+    padding-bottom: 8px;
+  }
+  .podium-col { display: flex; flex-direction: column; align-items: center; }
+  .pod-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-align: center;
+    margin-bottom: 6px;
+    animation: cardFloat 0.6s ease both;
+  }
+  .pod-card-gold  { width: 172px; border: 2px solid var(--gold);   box-shadow: 0 4px 24px rgba(255,215,0,0.30); animation-delay: 0.1s; }
+  .pod-card-silver{ width: 156px; border: 2px solid var(--silver); box-shadow: 0 4px 16px rgba(192,192,192,0.25); animation-delay: 0.3s; }
+  .pod-card-bronze{ width: 146px; border: 2px solid var(--bronze); box-shadow: 0 4px 16px rgba(205,127,50,0.25);  animation-delay: 0.5s; }
+  @keyframes cardFloat {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .pod-best-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #fffbeb;
+    color: #a16207;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+  }
+  .pod-logo {
+    width: 64px; height: 34px;
+    background: var(--primary-100);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: var(--primary);
+    margin: 0 auto 8px; text-transform: uppercase;
+  }
+  .pod-name { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.3px; }
+  .pod-price { font-size: 24px; font-weight: 800; color: var(--navy); line-height: 1; }
+  .pod-price-sub { font-size: 10px; color: var(--text-subtle); margin-top: 2px; margin-bottom: 10px; }
+  .pod-platform-gold {
+    width: 172px; height: 96px;
+    background: linear-gradient(160deg, #FFE34D, #d4a800);
+    border-radius: 8px 8px 0 0;
+    transform: perspective(500px) rotateX(12deg);
+    transform-origin: bottom center;
+    display: flex; align-items: center; justify-content: center;
+    animation: riseUp 0.7s ease 0.0s both;
+  }
+  .pod-platform-silver {
+    width: 156px; height: 68px;
+    background: linear-gradient(160deg, #d8d8d8, #a0a0a0);
+    border-radius: 8px 8px 0 0;
+    transform: perspective(500px) rotateX(12deg);
+    transform-origin: bottom center;
+    display: flex; align-items: center; justify-content: center;
+    animation: riseUp 0.7s ease 0.2s both;
+  }
+  .pod-platform-bronze {
+    width: 146px; height: 50px;
+    background: linear-gradient(160deg, #e0924a, #b06020);
+    border-radius: 8px 8px 0 0;
+    transform: perspective(500px) rotateX(12deg);
+    transform-origin: bottom center;
+    display: flex; align-items: center; justify-content: center;
+    animation: riseUp 0.7s ease 0.4s both;
+  }
+  @keyframes riseUp {
+    from { opacity: 0; transform: perspective(500px) rotateX(12deg) scaleY(0.05); }
+    to   { opacity: 1; transform: perspective(500px) rotateX(12deg) scaleY(1); }
+  }
+  .platform-rank { font-size: 22px; font-weight: 800; color: rgba(255,255,255,0.92); text-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+
+  /* ══ IDEA 2 — Energy Pulse Counter ══ */
+  .pulse-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .pulse-card {
+    background: #fff;
+    border: 1px solid var(--stone-200);
+    border-radius: var(--radius);
+    padding: 28px 20px 24px;
+    width: 210px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--t), box-shadow var(--t);
+  }
+  .pulse-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(33,36,48,0.14); }
+  .pulse-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .pulse-card.gold::before   { background: linear-gradient(90deg, #FFD700, #ffe566); }
+  .pulse-card.silver::before { background: linear-gradient(90deg, #aaa, #ddd); }
+  .pulse-card.bronze::before { background: linear-gradient(90deg, #CD7F32, #e09a55); }
+  .pulse-live {
+    position: absolute; top: 14px; right: 14px;
+    display: flex; align-items: center; gap: 4px;
+    font-size: 9px; color: var(--success); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .pulse-dot {
+    width: 6px; height: 6px;
+    background: var(--success); border-radius: 50%;
+    animation: pulseDot 1.4s infinite;
+  }
+  @keyframes pulseDot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.3; transform: scale(0.6); }
+  }
+  .pulse-medal { font-size: 30px; margin-bottom: 10px; }
+  .pulse-logo {
+    width: 72px; height: 38px; background: var(--primary-100); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: var(--primary); margin: 0 auto 8px; text-transform: uppercase;
+  }
+  .pulse-offer-name { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 14px; letter-spacing: 0.3px; }
+  .pulse-counter { font-size: 40px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1; }
+  .pulse-unit { font-size: 11px; color: var(--text-subtle); margin-top: 4px; margin-bottom: 10px; }
+  .pulse-saving {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #d0fae5; color: #009966;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 9999px; margin-bottom: 14px;
+  }
+
+  /* ══ IDEA 3 — Risparmio Gauge Radiale ══ */
+  .gauge-grid { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .gauge-card {
+    background: #fff; border: 1px solid var(--stone-200); border-radius: var(--radius);
+    padding: 28px 20px 24px; width: 210px; text-align: center;
+    box-shadow: var(--shadow-card); transition: transform var(--t);
+  }
+  .gauge-card:hover { transform: translateY(-3px); }
+  .gauge-svg { display: block; margin: 0 auto 14px; overflow: visible; }
+  .gauge-track { fill: none; stroke: var(--primary-100); stroke-width: 9; }
+  .gauge-arc-1 { fill: none; stroke: var(--primary);     stroke-width: 9; stroke-linecap: round; stroke-dasharray: 220 251; animation: fillArc1 1.2s ease 0.4s both; }
+  .gauge-arc-2 { fill: none; stroke: var(--primary-400); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 180 251; animation: fillArc2 1.2s ease 0.6s both; }
+  .gauge-arc-3 { fill: none; stroke: var(--primary-200); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 140 251; animation: fillArc3 1.2s ease 0.8s both; }
+  @keyframes fillArc1 { from { stroke-dasharray: 0 251; } to { stroke-dasharray: 220 251; } }
+  @keyframes fillArc2 { from { stroke-dasharray: 0 251; } to { stroke-dasharray: 180 251; } }
+  @keyframes fillArc3 { from { stroke-dasharray: 0 251; } to { stroke-dasharray: 140 251; } }
+  .gauge-center-price { font-size: 16px; font-weight: 800; fill: var(--navy); font-family: 'Inter', Arial, sans-serif; }
+  .gauge-center-label { font-size: 8px; fill: var(--text-subtle); font-family: 'Inter', Arial, sans-serif; }
+  .gauge-savings-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #d0fae5; color: #009966; font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px;
+  }
+  .gauge-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.3px; }
+  .gauge-logo {
+    width: 64px; height: 34px; background: var(--primary-100); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: var(--primary); margin: 0 auto 10px; text-transform: uppercase;
+  }
+
+  /* ══ IDEA 4 — Flip Card Medal Reveal ══ */
+  .flip-grid { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .flip-wrapper { width: 180px; height: 240px; perspective: 900px; cursor: pointer; }
+  .flip-inner {
+    width: 100%; height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4,0.2,0.2,1);
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  .flip-wrapper:hover .flip-inner,
+  .flip-wrapper.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+  }
+  .flip-front.gold-front   { background: linear-gradient(135deg, #2d2910, #5a4a00); border: 2px solid var(--gold); }
+  .flip-front.silver-front { background: linear-gradient(135deg, #1e1e1e, #3a3a3a); border: 2px solid var(--silver); }
+  .flip-front.bronze-front { background: linear-gradient(135deg, #2a1500, #5a3010); border: 2px solid var(--bronze); }
+  .flip-back {
+    background: #fff; border: 2px solid var(--stone-200);
+    box-shadow: var(--shadow-card); transform: rotateY(180deg);
+  }
+  .flip-hexagon {
+    width: 90px; height: 80px;
+    clip-path: polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 800; margin-bottom: 14px;
+  }
+  .hex-gold   { background: var(--gold);   color: #333; }
+  .hex-silver { background: var(--silver); color: #333; }
+  .hex-bronze { background: var(--bronze); color: #fff; }
+  .flip-front-text { color: rgba(255,255,255,0.5); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .flip-back-logo {
+    width: 68px; height: 38px; background: var(--primary-100); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: var(--primary); margin-bottom: 8px; text-transform: uppercase;
+  }
+  .flip-back-name  { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; text-align: center; }
+  .flip-back-price { font-size: 30px; font-weight: 800; color: var(--navy); }
+  .flip-back-sub   { font-size: 10px; color: var(--text-subtle); margin-bottom: 14px; }
+  .flip-hint { text-align: center; font-size: 12px; color: var(--text-subtle); margin-top: 20px; }
+
+  /* ══ IDEA 5 — Horizontal Savings Race Track ══ */
+  .track-wrapper { width: 100%; max-width: 640px; margin: 0 auto; }
+  .track-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .track-medal {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0;
+  }
+  .tm-gold   { background: var(--gold);   color: #333; }
+  .tm-silver { background: var(--silver); color: #333; }
+  .tm-bronze { background: var(--bronze); color: #fff; }
+  .track-info { width: 120px; flex-shrink: 0; }
+  .track-provider { font-size: 12px; font-weight: 700; color: var(--navy); }
+  .track-offer    { font-size: 10px; color: var(--text-subtle); margin-top: 1px; }
+  .track-bar-bg {
+    flex: 1; height: 32px; background: var(--stone-200);
+    border-radius: 9999px; overflow: hidden;
+  }
+  .track-bar-fill {
+    height: 100%; border-radius: 9999px;
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 12px;
+  }
+  .track-fill-1 { background: linear-gradient(90deg, var(--primary-200), var(--primary));     width: 92%; animation: growBar1 1.3s cubic-bezier(0.4,0,0.2,1) 0.2s both; }
+  .track-fill-2 { background: linear-gradient(90deg, var(--primary-200), var(--primary-400)); width: 78%; animation: growBar2 1.3s cubic-bezier(0.4,0,0.2,1) 0.4s both; }
+  .track-fill-3 { background: linear-gradient(90deg, var(--primary-100), var(--primary-200)); width: 62%; animation: growBar3 1.3s cubic-bezier(0.4,0,0.2,1) 0.6s both; }
+  @keyframes growBar1 { from { width:0; } to { width:92%; } }
+  @keyframes growBar2 { from { width:0; } to { width:78%; } }
+  @keyframes growBar3 { from { width:0; } to { width:62%; } }
+  .track-bar-label       { font-size: 11px; font-weight: 800; color: #fff; }
+  .track-bar-label-light { font-size: 11px; font-weight: 800; color: var(--text-muted); }
+  .track-flag      { flex-shrink: 0; font-size: 18px; }
+  .track-flag-dim  { opacity: 0.35; }
+  .track-flag-dimmer { opacity: 0.18; }
+  .track-legend { font-size: 11px; color: var(--text-subtle); text-align: right; margin-top: 4px; }
+
+  /* ══ IDEA 6 — Sticky Floating Bar ══ */
+  .sticky-demo-area {
+    height: 180px;
+    background: linear-gradient(to bottom, var(--primary-100), #fff);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-subtle); font-size: 12px;
+    margin-bottom: 16px; border: 2px dashed var(--primary-200);
+  }
+  .sticky-demo-label { font-size: 12px; color: var(--text-subtle); text-align: center; margin-bottom: 12px; }
+  .sticky-demo-label strong { color: var(--text-muted); }
+  .sticky-bar-demo {
+    background: var(--navy); border-radius: 14px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.18);
+  }
+  .sticky-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+  .sticky-offer {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08); border-radius: 10px;
+    padding: 7px 12px; flex: 1; min-width: 130px;
+  }
+  .sticky-medal-badge {
+    width: 22px; height: 22px; border-radius: 50%;
+    font-size: 9px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .smb-gold   { background: var(--gold);   color: #333; }
+  .smb-silver { background: var(--silver); color: #333; }
+  .smb-bronze { background: var(--bronze); color: #fff; }
+  .sticky-offer-info { flex: 1; }
+  .sticky-offer-provider { font-size: 11px; font-weight: 700; color: #fff; }
+  .sticky-offer-price    { font-size: 13px; font-weight: 800; color: var(--gold); }
+  .sticky-cta-btn {
+    display: inline-block; background: var(--primary); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 8px 16px; border-radius: 9999px;
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.4px;
+    white-space: nowrap; box-shadow: var(--shadow-primary);
+    transition: transform var(--t), box-shadow var(--t);
+  }
+  .sticky-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(90,82,255,0.45); }
+
+  /* ══ IDEA 7 — Market Feed (white / papernest) ══ */
+  .terminal-wrapper {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--stone-200);
+    box-shadow: var(--shadow-card);
+  }
+  .terminal-topbar {
+    background: var(--primary); padding: 12px 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .terminal-dot { width: 9px; height: 9px; border-radius: 50%; opacity: 0.7; }
+  .td-red    { background: #ffb3b0; }
+  .td-yellow { background: #fde68a; }
+  .td-green  { background: #a7f3d0; }
+  .terminal-topbar-label {
+    font-size: 11px; color: rgba(255,255,255,0.65);
+    margin-left: 8px; font-family: 'Courier New', monospace; letter-spacing: 0.4px;
+  }
+  .terminal-ticker-wrapper {
+    overflow: hidden;
+    background: var(--primary-100);
+    border-bottom: 1px solid var(--primary-200);
+    padding: 8px 0;
+  }
+  .terminal-ticker {
+    display: inline-flex; gap: 40px; white-space: nowrap;
+    animation: tickerScroll 20s linear infinite;
+    font-size: 11px; color: var(--primary);
+    padding: 0 16px; font-family: 'Courier New', monospace;
+  }
+  @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-up      { color: var(--success); font-weight: 700; }
+  .ticker-down    { color: #e03050; font-weight: 700; }
+  .ticker-neutral { color: var(--text-muted); }
+  .terminal-body { padding: 28px 22px; }
+  .terminal-header-line {
+    font-size: 11px; color: var(--teal); margin-bottom: 4px;
+    letter-spacing: 0.6px; font-family: 'Courier New', monospace; text-transform: uppercase;
+  }
+  .terminal-subtitle { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 20px; }
+  .terminal-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+  .terminal-card {
+    background: var(--stone-50);
+    border: 1px solid var(--stone-200);
+    border-radius: 12px; padding: 20px 18px; flex: 1; min-width: 160px;
+    transition: background var(--t), border-color var(--t), transform var(--t);
+  }
+  .terminal-card:hover { background: var(--primary-100); border-color: var(--primary-200); transform: translateY(-2px); }
+  .terminal-card-1 { border-top: 3px solid var(--primary); }
+  .terminal-card-2 { border-top: 3px solid var(--teal); }
+  .terminal-card-3 { border-top: 3px solid var(--stone-200); }
+  .terminal-rank-badge {
+    font-size: 10px; font-weight: 700; color: var(--text-subtle);
+    letter-spacing: 0.5px; margin-bottom: 10px; font-family: 'Courier New', monospace;
+  }
+  .terminal-provider { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .terminal-price { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .tp-primary { color: var(--primary); }
+  .tp-teal    { color: var(--teal); }
+  .tp-navy    { color: var(--text-secondary); }
+  .terminal-price-sub { font-size: 10px; color: var(--text-subtle); margin-bottom: 12px; }
+  .terminal-delta {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 700;
+    background: #d0fae5; color: #009966;
+    padding: 3px 8px; border-radius: 4px; margin-bottom: 14px;
+  }
+  .terminal-cta {
+    display: block; text-align: center;
+    background: var(--primary); color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 8px 12px; border-radius: 9999px;
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px;
+    box-shadow: var(--shadow-primary);
+    transition: transform var(--t), box-shadow var(--t);
+  }
+  .terminal-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(90,82,255,0.45); }
+
+  /* ══ IDEA 8 — Card Stack Mobile-First ══ */
+  .stack-wrapper { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .stack-scene {
+    position: relative; width: 300px; height: 180px;
+    transition: height 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .stack-scene.expanded { height: 540px; }
+  .stack-card {
+    position: absolute; width: 280px;
+    background: #fff; border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow-card);
+    border: 1px solid var(--stone-200);
+    transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+    left: 50%; transform: translateX(-50%);
+  }
+  .sc-1 { top: 0;    z-index: 3; border-top: 4px solid var(--gold); }
+  .sc-2 { top: 16px; z-index: 2; transform: translateX(-50%) scale(0.95); border-top: 4px solid var(--silver); opacity: 0.8; }
+  .sc-3 { top: 28px; z-index: 1; transform: translateX(-50%) scale(0.90); border-top: 4px solid var(--bronze); opacity: 0.55; }
+  .stack-scene.expanded .sc-1 { top: 0;    transform: translateX(-50%) scale(1); opacity: 1; }
+  .stack-scene.expanded .sc-2 { top: 180px; transform: translateX(-50%) scale(1); opacity: 1; }
+  .stack-scene.expanded .sc-3 { top: 360px; transform: translateX(-50%) scale(1); opacity: 1; }
+  .stack-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .sc-info { flex: 1; }
+  .sc-medal {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; flex-shrink: 0;
+  }
+  .sc-medal-gold   { background: var(--gold);   color: #333; }
+  .sc-medal-silver { background: var(--silver); color: #333; }
+  .sc-medal-bronze { background: var(--bronze); color: #fff; }
+  .sc-logo {
+    width: 56px; height: 32px; background: var(--primary-100); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: var(--primary); text-transform: uppercase;
+  }
+  .sc-card-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+  .sc-price     { font-size: 32px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 2px; }
+  .sc-price-sub { font-size: 11px; color: var(--text-subtle); margin-bottom: 14px; }
+  .sc-cta {
+    display: block; text-align: center; background: var(--primary); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 10px; border-radius: 8px;
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.4px;
+    transition: transform var(--t), box-shadow var(--t);
+  }
+  .sc-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-primary); }
+  .stack-toggle-btn {
+    background: var(--primary-100); color: var(--primary);
+    border: 2px solid var(--primary); border-radius: 9999px;
+    padding: 10px 28px; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: 'Inter', Arial, sans-serif;
+    transition: all var(--t);
+  }
+  .stack-toggle-btn:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+
+  /* ══ IDEA 9 — Score Trophy System ══ */
+  .trophy-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .trophy-card {
+    background: #fff; border: 1px solid var(--stone-200); border-radius: var(--radius);
+    padding: 28px 20px 24px; width: 210px; text-align: center;
+    box-shadow: var(--shadow-card); transition: transform var(--t);
+  }
+  .trophy-card:hover { transform: translateY(-4px); }
+  .trophy-icon { font-size: 38px; margin-bottom: 10px; }
+  .trophy-score { display: inline-flex; align-items: baseline; gap: 2px; margin-bottom: 10px; }
+  .trophy-score-num { font-size: 40px; font-weight: 800; color: var(--primary); line-height: 1; font-variant-numeric: tabular-nums; }
+  .trophy-score-denom { font-size: 14px; color: var(--text-muted); }
+  .trophy-stars { display: flex; justify-content: center; gap: 3px; margin-bottom: 12px; }
+  .star-filled { color: var(--stars); font-size: 15px; }
+  .star-empty  { color: var(--stone-200); font-size: 15px; }
+  .trophy-logo {
+    width: 68px; height: 38px; background: var(--primary-100); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: var(--primary); margin: 0 auto 8px; text-transform: uppercase;
+  }
+  .trophy-offer-name { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; }
+  .trophy-price      { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 2px; }
+  .trophy-price-sub  { font-size: 10px; color: var(--text-subtle); margin-bottom: 10px; }
+  .trophy-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 9999px; margin-bottom: 12px;
+  }
+  .tp-gold-pill   { background: #fffbeb; color: #a16207; border: 1px solid #fde68a; }
+  .tp-silver-pill { background: var(--stone-50); color: var(--text-secondary); border: 1px solid var(--stone-200); }
+  .tp-bronze-pill { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+
+  /* ══ IDEA 10 — Morphing Compare (VS) ══ */
+  .vs-wrapper {
+    display: flex; align-items: stretch; gap: 0;
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-card); max-width: 680px;
+    margin: 0 auto; border: 1px solid var(--stone-200);
+  }
+  .vs-card-left, .vs-card-right {
+    flex: 1; padding: 36px 28px; text-align: center;
+    transition: all 0.3s ease; cursor: pointer; position: relative;
+  }
+  .vs-card-left  { background: #fff; }
+  .vs-card-right { background: var(--primary-100); }
+  .vs-card-left:hover  { background: var(--primary-100); transform: scale(1.02); z-index: 2; box-shadow:  4px 0 24px rgba(90,82,255,0.12); }
+  .vs-card-right:hover { background: #fff; transform: scale(1.02); z-index: 2; box-shadow: -4px 0 24px rgba(2,197,174,0.12); }
+  .vs-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 700; padding: 3px 10px;
+    border-radius: 9999px; margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .vs-tag-fixed { background: #fffbeb; color: #a16207; border: 1px solid #fde68a; }
+  .vs-tag-var   { background: var(--teal-100); color: var(--teal-700); border: 1px solid #b4eee7; }
+  .vs-logo {
+    width: 80px; height: 48px; background: var(--primary-100); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--primary);
+    margin: 0 auto 14px; text-transform: uppercase; border: 1px solid var(--primary-200);
+  }
+  .vs-logo-teal { background: var(--teal-100); border-color: #b4eee7; color: var(--teal-700); }
+  .vs-offer-name  { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 16px; }
+  .vs-price       { font-size: 52px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .vs-price-euro  { font-size: 24px; }
+  .vs-price-unit  { font-size: 12px; color: var(--text-subtle); margin-bottom: 18px; }
+  .vs-feature {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-secondary); margin-bottom: 7px; text-align: left;
+  }
+  .vs-feature-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .vs-cta-primary {
+    display: block; text-align: center; background: var(--primary); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 12px; border-radius: 9999px;
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.4px;
+    margin-top: 18px; box-shadow: var(--shadow-primary);
+    transition: transform var(--t), box-shadow var(--t);
+  }
+  .vs-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(90,82,255,0.45); }
+  .vs-cta-teal {
+    display: block; text-align: center; background: var(--teal); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 12px; border-radius: 9999px;
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.4px;
+    margin-top: 18px; box-shadow: var(--shadow-teal);
+    transition: transform var(--t), box-shadow var(--t);
+  }
+  .vs-cta-teal:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(2,197,174,0.45); }
+  .vs-divider {
+    width: 1px; background: var(--stone-200);
+    position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .vs-badge {
+    position: absolute; width: 42px; height: 42px; border-radius: 50%;
+    background: var(--navy); color: #fff; font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+    letter-spacing: -0.5px; box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    body { padding: 24px 12px 80px; }
+    .section { padding: 28px 18px 36px; }
+    .vs-wrapper { flex-direction: column; }
+    .vs-divider { width: 100%; height: 1px; }
+    .vs-badge { top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .vs-price { font-size: 36px; }
+    .stack-scene { width: 100%; }
+    .stack-card { width: calc(100% - 20px); }
+    .terminal-card { min-width: 100%; }
+    .flip-wrapper { width: 150px; height: 210px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+<header class="page-header">
+  <h1 class="page-title">Podium Ideas — 10 Concept</h1>
+  <p class="page-sub">Showcase per codice intro · offerte selezionate papernest · design system CAT</p>
+  <nav class="quick-nav">
+    <a href="#s1"  class="qnav-pill">1 · Olympic 3D</a>
+    <a href="#s2"  class="qnav-pill">2 · Pulse Counter</a>
+    <a href="#s3"  class="qnav-pill">3 · Gauge Radiale</a>
+    <a href="#s4"  class="qnav-pill">4 · Flip Card</a>
+    <a href="#s5"  class="qnav-pill">5 · Race Track</a>
+    <a href="#s6"  class="qnav-pill">6 · Sticky Bar</a>
+    <a href="#s7"  class="qnav-pill">7 · Terminal</a>
+    <a href="#s8"  class="qnav-pill">8 · Card Stack</a>
+    <a href="#s9"  class="qnav-pill">9 · Trophy Score</a>
+    <a href="#s10" class="qnav-pill">10 · VS Compare</a>
+  </nav>
+</header>
+
+<!-- ══ DATI FITTIZI ══
+  #1 Engie — Energia PuntoFisso 24m — 27,44€
+  #2 Sunitaly — SUN Variabile Plus  — 29,80€
+  #3 A2A — A2A Luce Flex            — 32,10€
+  Media mercato — 35,20€
+-->
+
+<!-- ══════════════════════════ IDEA 1 ══════════════════════════ -->
+<div id="s1" class="section" data-num="1">
+  <div class="section-label">Idea 1</div>
+  <div class="section-title">Olympic Platform 3D</div>
+  <p class="section-desc">Podio olimpico reale in CSS 3D — le piattaforme salgono con stagger animation, le card fluttuano sopra.</p>
+
+  <div class="podium-scene">
+    <!-- 2° posto (sinistra) -->
+    <div class="podium-col">
+      <div class="pod-card pod-card-silver">
+        <div class="pod-logo">Sunitaly</div>
+        <div class="pod-name">SUN Var. Plus</div>
+        <div class="pod-price">29,80€</div>
+        <div class="pod-price-sub">stima mensile</div>
+        <a href="#" class="cta-pill">Scopri</a>
+      </div>
+      <div class="pod-platform-silver"><div class="platform-rank">2°</div></div>
+    </div>
+    <!-- 1° posto (centro) -->
+    <div class="podium-col">
+      <div class="pod-card pod-card-gold">
+        <div class="pod-best-badge">👑 Migliore offerta</div>
+        <div class="pod-logo">Engie</div>
+        <div class="pod-name">PuntoFisso 24m</div>
+        <div class="pod-price">27,44€</div>
+        <div class="pod-price-sub">stima mensile</div>
+        <a href="#" class="cta-pill">Scopri</a>
+      </div>
+      <div class="pod-platform-gold"><div class="platform-rank">1°</div></div>
+    </div>
+    <!-- 3° posto (destra) -->
+    <div class="podium-col">
+      <div class="pod-card pod-card-bronze">
+        <div class="pod-logo">A2A</div>
+        <div class="pod-name">Luce Flex</div>
+        <div class="pod-price">32,10€</div>
+        <div class="pod-price-sub">stima mensile</div>
+        <a href="#" class="cta-pill">Scopri</a>
+      </div>
+      <div class="pod-platform-bronze"><div class="platform-rank">3°</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IDEA 2 ══════════════════════════ -->
+<div id="s2" class="section" data-num="2">
+  <div class="section-label">Idea 2</div>
+  <div class="section-title">Energy Pulse Counter</div>
+  <p class="section-desc">I prezzi "contano" da 0 al valore reale appena la sezione entra nel viewport. Indicatore verde live pulsante.</p>
+
+  <div class="pulse-grid">
+    <div class="pulse-card gold">
+      <div class="pulse-live"><div class="pulse-dot"></div>live</div>
+      <div class="pulse-medal">🥇</div>
+      <div class="pulse-logo">Engie</div>
+      <div class="pulse-offer-name">PuntoFisso 24m</div>
+      <div class="pulse-counter" data-target="27.44" data-decimals="2" id="counter-1">27,44</div>
+      <div class="pulse-unit">€ / mese (stima)</div>
+      <div class="pulse-saving">▼ −22% vs media</div>
+      <a href="#" class="cta-pill">Scopri l'offerta</a>
+    </div>
+    <div class="pulse-card silver">
+      <div class="pulse-live"><div class="pulse-dot"></div>live</div>
+      <div class="pulse-medal">🥈</div>
+      <div class="pulse-logo">Sunitaly</div>
+      <div class="pulse-offer-name">SUN Variabile Plus</div>
+      <div class="pulse-counter" data-target="29.80" data-decimals="2" id="counter-2">29,80</div>
+      <div class="pulse-unit">€ / mese (stima)</div>
+      <div class="pulse-saving">▼ −15% vs media</div>
+      <a href="#" class="cta-pill">Scopri l'offerta</a>
+    </div>
+    <div class="pulse-card bronze">
+      <div class="pulse-live"><div class="pulse-dot"></div>live</div>
+      <div class="pulse-medal">🥉</div>
+      <div class="pulse-logo">A2A</div>
+      <div class="pulse-offer-name">A2A Luce Flex</div>
+      <div class="pulse-counter" data-target="32.10" data-decimals="2" id="counter-3">32,10</div>
+      <div class="pulse-unit">€ / mese (stima)</div>
+      <div class="pulse-saving">▼ −8% vs media</div>
+      <a href="#" class="cta-pill">Scopri l'offerta</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IDEA 3 ══════════════════════════ -->
+<div id="s3" class="section" data-num="3">
+  <div class="section-label">Idea 3</div>
+  <div class="section-title">Risparmio Gauge Radiale</div>
+  <p class="section-desc">SVG circolare animato che mostra il risparmio % vs media mercato. Più pieno = più conveniente.</p>
+
+  <div class="gauge-grid">
+    <div class="gauge-card">
+      <svg class="gauge-svg" width="130" height="130" viewBox="0 0 120 120">
+        <circle class="gauge-track" cx="60" cy="60" r="40" transform="rotate(-90 60 60)"/>
+        <circle class="gauge-arc-1" cx="60" cy="60" r="40" transform="rotate(-90 60 60)"/>
+        <text class="gauge-center-price" x="60" y="57" text-anchor="middle">27,44</text>
+        <text class="gauge-center-label" x="60" y="68" text-anchor="middle">€/mese</text>
+      </svg>
+      <div class="gauge-savings-badge">▼ −22% vs media</div>
+      <div class="gauge-logo">Engie</div>
+      <div class="gauge-name">PuntoFisso 24m</div>
+      <a href="#" class="cta-pill cta-teal">Scopri</a>
+    </div>
+    <div class="gauge-card">
+      <svg class="gauge-svg" width="130" height="130" viewBox="0 0 120 120">
+        <circle class="gauge-track" cx="60" cy="60" r="40" transform="rotate(-90 60 60)"/>
+        <circle class="gauge-arc-2" cx="60" cy="60" r="40" transform="rotate(-90 60 60)"/>
+        <text class="gauge-center-price" x="60" y="57" text-anchor="middle">29,80</text>
+        <text class="gauge-center-label" x="60" y="68" text-anchor="middle">€/mese</text>
+      </svg>
+      <div class="gauge-savings-badge">▼ −15% vs media</div>
+      <div class="gauge-logo">Sunitaly</div>
+      <div class="gauge-name">SUN Var. Plus</div>
+      <a href="#" class="cta-pill cta-teal">Scopri</a>
+    </div>
+    <div class="gauge-card">
+      <svg class="gauge-svg" width="130" height="130" viewBox="0 0 120 120">
+        <circle class="gauge-track" cx="60" cy="60" r="40" transform="rotate(-90 60 60)"/>
+        <circle class="gauge-arc-3" cx="60" cy="60" r="40" transform="rotate(-90 60 60)"/>
+        <text class="gauge-center-price" x="60" y="57" text-anchor="middle">32,10</text>
+        <text class="gauge-center-label" x="60" y="68" text-anchor="middle">€/mese</text>
+      </svg>
+      <div class="gauge-savings-badge">▼ −8% vs media</div>
+      <div class="gauge-logo">A2A</div>
+      <div class="gauge-name">Luce Flex</div>
+      <a href="#" class="cta-pill cta-teal">Scopri</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IDEA 4 ══════════════════════════ -->
+<div id="s4" class="section" data-num="4">
+  <div class="section-label">Idea 4</div>
+  <div class="section-title">Flip Card Medal Reveal</div>
+  <p class="section-desc">Fronte = medaglia misteriosa. Hover (desktop) o tap (mobile) rivela offerta completa con rotazione 3D.</p>
+
+  <div class="flip-grid">
+    <div class="flip-wrapper" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front gold-front">
+          <div class="flip-hexagon hex-gold">1°</div>
+          <div class="flip-front-text">Hover per scoprire</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-back-logo">Engie</div>
+          <div class="flip-back-name">PuntoFisso 24m</div>
+          <div class="flip-back-price">27,44€</div>
+          <div class="flip-back-sub">stima mensile</div>
+          <a href="#" class="cta-pill">Scopri</a>
+        </div>
+      </div>
+    </div>
+    <div class="flip-wrapper" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front silver-front">
+          <div class="flip-hexagon hex-silver">2°</div>
+          <div class="flip-front-text">Hover per scoprire</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-back-logo">Sunitaly</div>
+          <div class="flip-back-name">SUN Var. Plus</div>
+          <div class="flip-back-price">29,80€</div>
+          <div class="flip-back-sub">stima mensile</div>
+          <a href="#" class="cta-pill">Scopri</a>
+        </div>
+      </div>
+    </div>
+    <div class="flip-wrapper" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front bronze-front">
+          <div class="flip-hexagon hex-bronze">3°</div>
+          <div class="flip-front-text">Hover per scoprire</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-back-logo">A2A</div>
+          <div class="flip-back-name">Luce Flex</div>
+          <div class="flip-back-price">32,10€</div>
+          <div class="flip-back-sub">stima mensile</div>
+          <a href="#" class="cta-pill">Scopri</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="flip-hint" id="flip-hint">Hover o tap su ogni medaglia per scoprire l'offerta</p>
+</div>
+
+<!-- ══════════════════════════ IDEA 5 ══════════════════════════ -->
+<div id="s5" class="section" data-num="5">
+  <div class="section-label">Idea 5</div>
+  <div class="section-title">Horizontal Savings Race Track</div>
+  <p class="section-desc">Barre animate proporzionali al risparmio. Chi vince la gara del risparmio? La barra più lunga = l'offerta più conveniente.</p>
+
+  <div class="track-wrapper">
+    <div class="track-row">
+      <div class="track-medal tm-gold">1°</div>
+      <div class="track-info">
+        <div class="track-provider">Engie</div>
+        <div class="track-offer">PuntoFisso 24m</div>
+      </div>
+      <div class="track-bar-bg">
+        <div class="track-bar-fill track-fill-1">
+          <span class="track-bar-label">27,44€/mese</span>
+        </div>
+      </div>
+      <div class="track-flag">🏁</div>
+    </div>
+    <div class="track-row">
+      <div class="track-medal tm-silver">2°</div>
+      <div class="track-info">
+        <div class="track-provider">Sunitaly</div>
+        <div class="track-offer">SUN Var. Plus</div>
+      </div>
+      <div class="track-bar-bg">
+        <div class="track-bar-fill track-fill-2">
+          <span class="track-bar-label">29,80€/mese</span>
+        </div>
+      </div>
+      <div class="track-flag track-flag-dim">🏁</div>
+    </div>
+    <div class="track-row">
+      <div class="track-medal tm-bronze">3°</div>
+      <div class="track-info">
+        <div class="track-provider">A2A</div>
+        <div class="track-offer">Luce Flex</div>
+      </div>
+      <div class="track-bar-bg">
+        <div class="track-bar-fill track-fill-3">
+          <span class="track-bar-label track-bar-label-light">32,10€/mese</span>
+        </div>
+      </div>
+      <div class="track-flag track-flag-dimmer">🏁</div>
+    </div>
+    <div class="track-legend">← barra più lunga = risparmio maggiore vs media mercato (35,20€)</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IDEA 6 ══════════════════════════ -->
+<div id="s6" class="section" data-num="6">
+  <div class="section-label">Idea 6</div>
+  <div class="section-title">Sticky Floating Bar</div>
+  <p class="section-desc">Normale intro nella pagina. Quando l'utente scrolla, appare una barra fissa in basso con le top 3 sempre visibili. Qui simulata statica.</p>
+
+  <div class="sticky-demo-area">↑ simulazione contenuto pagina ↑</div>
+  <div class="sticky-demo-label">↓ La barra qui sotto sarebbe <strong>sticky bottom</strong> durante lo scroll ↓</div>
+
+  <div class="sticky-bar-demo">
+    <div class="sticky-label">Top 3 offerte</div>
+    <div class="sticky-offer">
+      <div class="sticky-medal-badge smb-gold">1°</div>
+      <div class="sticky-offer-info">
+        <div class="sticky-offer-provider">Engie</div>
+        <div class="sticky-offer-price">27,44€</div>
+      </div>
+    </div>
+    <div class="sticky-offer">
+      <div class="sticky-medal-badge smb-silver">2°</div>
+      <div class="sticky-offer-info">
+        <div class="sticky-offer-provider">Sunitaly</div>
+        <div class="sticky-offer-price">29,80€</div>
+      </div>
+    </div>
+    <div class="sticky-offer">
+      <div class="sticky-medal-badge smb-bronze">3°</div>
+      <div class="sticky-offer-info">
+        <div class="sticky-offer-provider">A2A</div>
+        <div class="sticky-offer-price">32,10€</div>
+      </div>
+    </div>
+    <a href="#s1" class="sticky-cta-btn">Vedi classifica</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IDEA 7 ══════════════════════════ -->
+<div id="s7" class="section" data-num="7">
+  <div class="section-label">Idea 7</div>
+  <div class="section-title">Terminal / Market Feed</div>
+  <p class="section-desc">Dark mode stile Bloomberg. Ticker che scorre con dati PUN/PSV. Card terminal con prezzi in monospace verde. Contrasto alto = autorevolezza.</p>
+
+  <div class="terminal-wrapper">
+    <div class="terminal-topbar">
+      <div class="terminal-dot td-red"></div>
+      <div class="terminal-dot td-yellow"></div>
+      <div class="terminal-dot td-green"></div>
+      <span class="terminal-topbar-label">papernest-market · IT/LUCE · live</span>
+    </div>
+    <div class="terminal-ticker-wrapper">
+      <div class="terminal-ticker">
+        <span>PUN APR-2026: <span class="ticker-up">118,42 €/MWh ▲ +2.1%</span></span>
+        <span>PSV APR-2026: <span class="ticker-up">31,20 €/MWh ▲ +0.8%</span></span>
+        <span>Spread Fisso/Var: <span class="ticker-down">−2,36€/mese ▼</span></span>
+        <span>Fornitori attivi IT: <span class="ticker-neutral">48</span></span>
+        <span>Aggiornamento: <span class="ticker-neutral">14/04/2026</span></span>
+        <span>PUN APR-2026: <span class="ticker-up">118,42 €/MWh ▲ +2.1%</span></span>
+        <span>PSV APR-2026: <span class="ticker-up">31,20 €/MWh ▲ +0.8%</span></span>
+        <span>Spread Fisso/Var: <span class="ticker-down">−2,36€/mese ▼</span></span>
+        <span>Fornitori attivi IT: <span class="ticker-neutral">48</span></span>
+        <span>Aggiornamento: <span class="ticker-neutral">14/04/2026</span></span>
+      </div>
+    </div>
+    <div class="terminal-body">
+      <div class="terminal-header-line">// TOP 3 OFFERTE SELEZIONATE · APRILE 2026</div>
+      <div class="terminal-subtitle">Le migliori offerte luce del mese</div>
+      <div class="terminal-grid">
+        <div class="terminal-card terminal-card-1">
+          <div class="terminal-rank-badge">[#1] GOLD · FISSO</div>
+          <div class="terminal-provider">Engie</div>
+          <div class="terminal-price tp-primary">27,44€</div>
+          <div class="terminal-price-sub">stima mensile · PuntoFisso 24m</div>
+          <div class="terminal-delta">▼ −7,76€ vs media</div>
+          <a href="#" class="terminal-cta">Scopri l'offerta</a>
+        </div>
+        <div class="terminal-card terminal-card-2">
+          <div class="terminal-rank-badge">[#2] SILVER · VAR.</div>
+          <div class="terminal-provider">Sunitaly</div>
+          <div class="terminal-price tp-teal">29,80€</div>
+          <div class="terminal-price-sub">stima mensile · SUN Var. Plus</div>
+          <div class="terminal-delta">▼ −5,40€ vs media</div>
+          <a href="#" class="terminal-cta">Scopri l'offerta</a>
+        </div>
+        <div class="terminal-card terminal-card-3">
+          <div class="terminal-rank-badge">[#3] BRONZE · FISSO</div>
+          <div class="terminal-provider">A2A</div>
+          <div class="terminal-price tp-navy">32,10€</div>
+          <div class="terminal-price-sub">stima mensile · Luce Flex</div>
+          <div class="terminal-delta">▼ −3,10€ vs media</div>
+          <a href="#" class="terminal-cta">Scopri l'offerta</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IDEA 8 ══════════════════════════ -->
+<div id="s8" class="section" data-num="8">
+  <div class="section-label">Idea 8</div>
+  <div class="section-title">Card Stack Mobile-First</div>
+  <p class="section-desc">Solo il #1 visibile, le altre due "spuntano" dietro. Bottone per espandere. Mobile-native, desktop friendly.</p>
+
+  <div class="stack-wrapper">
+    <div class="stack-scene" id="stackScene">
+      <div class="stack-card sc-3">
+        <div class="stack-card-header">
+          <div class="sc-medal sc-medal-bronze">3°</div>
+          <div class="sc-logo">A2A</div>
+          <div class="sc-info"><div class="sc-card-name">Luce Flex</div></div>
+        </div>
+        <div class="sc-price">32,10€</div>
+        <div class="sc-price-sub">stima mensile</div>
+        <a href="#" class="sc-cta">Scopri</a>
+      </div>
+      <div class="stack-card sc-2">
+        <div class="stack-card-header">
+          <div class="sc-medal sc-medal-silver">2°</div>
+          <div class="sc-logo">Sunitaly</div>
+          <div class="sc-info"><div class="sc-card-name">SUN Var. Plus</div></div>
+        </div>
+        <div class="sc-price">29,80€</div>
+        <div class="sc-price-sub">stima mensile</div>
+        <a href="#" class="sc-cta">Scopri</a>
+      </div>
+      <div class="stack-card sc-1">
+        <div class="stack-card-header">
+          <div class="sc-medal sc-medal-gold">1°</div>
+          <div class="sc-logo">Engie</div>
+          <div class="sc-info"><div class="sc-card-name">PuntoFisso 24m</div></div>
+        </div>
+        <div class="sc-price">27,44€</div>
+        <div class="sc-price-sub">stima mensile</div>
+        <a href="#" class="sc-cta">Scopri</a>
+      </div>
+    </div>
+    <button class="stack-toggle-btn" id="stackBtn" onclick="toggleStack()">Vedi tutte e 3</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IDEA 9 ══════════════════════════ -->
+<div id="s9" class="section" data-num="9">
+  <div class="section-label">Idea 9</div>
+  <div class="section-title">Score Trophy System</div>
+  <p class="section-desc">Ogni offerta ha un punteggio di convenienza (0–100) + trofeo + stelle. Gamification che rende la scelta intuitiva.</p>
+
+  <div class="trophy-grid">
+    <div class="trophy-card">
+      <div class="trophy-icon">🏆</div>
+      <div class="trophy-score">
+        <span class="trophy-score-num" data-score="92" id="score-1">92</span>
+        <span class="trophy-score-denom">/100</span>
+      </div>
+      <div class="trophy-stars">
+        <span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span>
+      </div>
+      <div class="trophy-logo">Engie</div>
+      <div class="trophy-offer-name">PuntoFisso 24m</div>
+      <div class="trophy-price">27,44€</div>
+      <div class="trophy-price-sub">stima mensile</div>
+      <div class="trophy-pill tp-gold-pill">🔒 Prezzo bloccato 24m</div>
+      <a href="#" class="cta-pill">Scopri</a>
+    </div>
+    <div class="trophy-card">
+      <div class="trophy-icon">🥈</div>
+      <div class="trophy-score">
+        <span class="trophy-score-num" data-score="85" id="score-2">85</span>
+        <span class="trophy-score-denom">/100</span>
+      </div>
+      <div class="trophy-stars">
+        <span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-empty">★</span>
+      </div>
+      <div class="trophy-logo">Sunitaly</div>
+      <div class="trophy-offer-name">SUN Var. Plus</div>
+      <div class="trophy-price">29,80€</div>
+      <div class="trophy-price-sub">stima mensile</div>
+      <div class="trophy-pill tp-silver-pill">📊 Segue mercato PUN</div>
+      <a href="#" class="cta-pill">Scopri</a>
+    </div>
+    <div class="trophy-card">
+      <div class="trophy-icon">🥉</div>
+      <div class="trophy-score">
+        <span class="trophy-score-num" data-score="78" id="score-3">78</span>
+        <span class="trophy-score-denom">/100</span>
+      </div>
+      <div class="trophy-stars">
+        <span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-empty">★</span>
+      </div>
+      <div class="trophy-logo">A2A</div>
+      <div class="trophy-offer-name">Luce Flex</div>
+      <div class="trophy-price">32,10€</div>
+      <div class="trophy-price-sub">stima mensile</div>
+      <div class="trophy-pill tp-bronze-pill">⚡ Servizio clienti top</div>
+      <a href="#" class="cta-pill">Scopri</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IDEA 10 ══════════════════════════ -->
+<div id="s10" class="section" data-num="10">
+  <div class="section-label">Idea 10</div>
+  <div class="section-title">Morphing Compare — VS</div>
+  <p class="section-desc">Due offerte si "sfidano". Hover su una card: scala e l'altra si ritira. Prezzi hero size. Perfetto per Fisso vs Variabile.</p>
+
+  <div class="vs-wrapper">
+    <div class="vs-card-left">
+      <div class="vs-tag vs-tag-fixed">🔒 Prezzo Fisso</div>
+      <div class="vs-logo">Engie</div>
+      <div class="vs-offer-name">PuntoFisso 24m</div>
+      <div class="vs-price">27,44<span class="vs-price-euro">€</span></div>
+      <div class="vs-price-unit">stima mensile</div>
+      <div class="vs-feature"><div class="vs-feature-dot"></div>Prezzo bloccato 24 mesi</div>
+      <div class="vs-feature"><div class="vs-feature-dot"></div>Nessun costo di attivazione</div>
+      <div class="vs-feature"><div class="vs-feature-dot"></div>Verde 100% certificato</div>
+      <a href="#" class="vs-cta-primary">Scopri l'offerta</a>
+    </div>
+    <div class="vs-divider"><div class="vs-badge">VS</div></div>
+    <div class="vs-card-right">
+      <div class="vs-tag vs-tag-var">📊 Prezzo Variabile</div>
+      <div class="vs-logo vs-logo-teal">Sunitaly</div>
+      <div class="vs-offer-name">SUN Variabile Plus</div>
+      <div class="vs-price">29,80<span class="vs-price-euro">€</span></div>
+      <div class="vs-price-unit">stima mensile</div>
+      <div class="vs-feature"><div class="vs-feature-dot"></div>Segue indice PUN mensile</div>
+      <div class="vs-feature"><div class="vs-feature-dot"></div>Nessun vincolo di durata</div>
+      <div class="vs-feature"><div class="vs-feature-dot"></div>Recesso libero in 30gg</div>
+      <a href="#" class="vs-cta-teal">Scopri l'offerta</a>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.page-wrapper -->
+
+<script>
+(function () {
+  /* ── Touch detection: aggiorna hint flip card ── */
+  var isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  if (isTouch) {
+    document.querySelectorAll('.flip-front-text').forEach(function (el) {
+      el.textContent = 'Tap per scoprire';
+    });
+    var hint = document.getElementById('flip-hint');
+    if (hint) hint.textContent = 'Tap su ogni medaglia per scoprire l\'offerta';
+  }
+
+  /* ── Utility: eased counter ── */
+  function animateValue(el, target, decimals, duration, formatter) {
+    var startTime = null;
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      var p = Math.min((ts - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      el.textContent = formatter ? formatter(val) : Math.round(val);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ── Idea 2: Pulse counters ── */
+  var counters = document.querySelectorAll('.pulse-counter');
+  if (counters.length && window.IntersectionObserver) {
+    var pulseTriggered = false;
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !pulseTriggered) {
+        pulseTriggered = true;
+        counters.forEach(function (c) {
+          var t = parseFloat(c.dataset.target);
+          var d = parseInt(c.dataset.decimals);
+          animateValue(c, t, d, 1000, function (v) {
+            return v.toFixed(d).replace('.', ',');
+          });
+        });
+      }
+    }, { threshold: 0.3 }).observe(counters[0]);
+  }
+
+  /* ── Idea 9: Trophy score counters ── */
+  var scores = document.querySelectorAll('.trophy-score-num');
+  if (scores.length && window.IntersectionObserver) {
+    var scoreTriggered = false;
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !scoreTriggered) {
+        scoreTriggered = true;
+        scores.forEach(function (el) {
+          animateValue(el, parseInt(el.dataset.score), 0, 900, null);
+        });
+      }
+    }, { threshold: 0.4 }).observe(scores[0]);
+  }
+})();
+
+/* ── Idea 8: Stack toggle ── */
+function toggleStack() {
+  var scene = document.getElementById('stackScene');
+  var btn   = document.getElementById('stackBtn');
+  var expanded = scene.classList.toggle('expanded');
+  btn.textContent = expanded ? 'Comprimi' : 'Vedi tutte e 3';
+}
+</script>
+
+</body>
+</html>

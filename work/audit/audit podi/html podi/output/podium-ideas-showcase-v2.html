@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podium Ideas V2 — 10 Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #5a52ff;
+    --primary-100: #f1f0ff;
+    --primary-200: #ceccff;
+    --primary-400: #8a85ff;
+    --primary-700: #3e38b2;
+    --teal: #02c5ae;
+    --teal-100: #e0f8f6;
+    --teal-700: #018979;
+    --navy: #212430;
+    --text-secondary: #383c4c;
+    --text-muted: #63697f;
+    --text-subtle: #81859a;
+    --success: #00bc7d;
+    --stone-200: #e7e5e4;
+    --stone-50: #fafaf9;
+    --gold: #f59e0b;
+    --gold-100: #fffbeb;
+    --gold-200: #fde68a;
+    --silver: #94a3b8;
+    --silver-100: #f1f5f9;
+    --bronze: #b45309;
+    --bronze-100: #fff7ed;
+    --stars: #fbbf24;
+    --shadow-card: 0 2px 16px rgba(33,36,48,0.09);
+    --shadow-gold: 0 4px 24px rgba(245,158,11,0.25);
+    --shadow-primary: 0 4px 16px rgba(90,82,255,0.35);
+    --radius: 16px;
+    --t: 0.22s ease;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', Arial, sans-serif; background: #eeecf8; color: var(--navy); padding: 48px 16px 100px; }
+  .page-wrapper { max-width: 960px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .page-header { text-align: center; margin-bottom: 40px; }
+  .page-title {
+    font-size: clamp(22px, 4vw, 34px); font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 10px;
+  }
+  .page-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+  .quick-nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .qnav-pill {
+    background: #fff; border: 1px solid var(--stone-200); color: var(--text-muted);
+    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 9999px;
+    text-decoration: none; transition: all var(--t); white-space: nowrap;
+  }
+  .qnav-pill:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* ── Section ── */
+  .section {
+    background: #fff; border-radius: var(--radius); padding: 40px 32px 48px;
+    margin-bottom: 48px; box-shadow: var(--shadow-card);
+    position: relative; overflow: hidden; scroll-margin-top: 16px;
+  }
+  .section::before {
+    content: attr(data-num); position: absolute; top: -8px; right: 20px;
+    font-size: 120px; font-weight: 800; color: var(--primary); opacity: 0.04;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary-100); color: var(--primary);
+    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 9999px;
+    margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .section-title { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .section-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 36px; max-width: 560px; line-height: 1.65; }
+
+  /* ── Shared atoms ── */
+  /* Logo pill */
+  .logo-pill {
+    height: 44px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .logo-engie    { background: #e8f5e9; color: #2e7d32; width: 80px; }
+  .logo-octopus  { background: #f3e5f5; color: #7b1fa2; width: 80px; }
+  .logo-illumia  { background: #fff3e0; color: #e65100; width: 80px; }
+  .logo-pill-sm  { height: 32px; width: 64px; font-size: 9px; border-radius: 6px; }
+  /* Rank badge */
+  .rank-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; width: 28px; height: 28px; border-radius: 50%;
+  }
+  .rank-1 { background: var(--gold);    color: #fff; box-shadow: 0 2px 8px rgba(245,158,11,0.4); }
+  .rank-2 { background: var(--silver);  color: #fff; }
+  .rank-3 { background: var(--bronze);  color: #fff; }
+  /* Stars */
+  .stars { display: inline-flex; gap: 1px; }
+  .star-on  { color: var(--stars); font-size: 13px; }
+  .star-off { color: var(--stone-200); font-size: 13px; }
+  .stars-lg .star-on, .stars-lg .star-off { font-size: 18px; }
+  /* Offer type pill */
+  .type-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .type-fixed { background: var(--gold-100); color: #92400e; border: 1px solid var(--gold-200); }
+  .type-var   { background: var(--teal-100); color: var(--teal-700); border: 1px solid #b4eee7; }
+  /* Savings badge */
+  .savings-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #d1fae5; color: #065f46; font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 9999px;
+  }
+  /* CTA */
+  .btn-primary {
+    display: block; text-align: center; background: var(--primary); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 11px 16px; border-radius: 9999px;
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.4px;
+    box-shadow: var(--shadow-primary); transition: transform var(--t), box-shadow var(--t);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(90,82,255,0.45); }
+  .btn-outline {
+    display: block; text-align: center; background: transparent; color: var(--primary);
+    font-size: 11px; font-weight: 700; padding: 9px 16px; border-radius: 9999px;
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.4px;
+    border: 2px solid var(--primary-200); transition: all var(--t);
+  }
+  .btn-outline:hover { background: var(--primary-100); border-color: var(--primary); }
+
+  /* ══════════════════════════════════════
+     IDEA 11 — Elevated Center (polished baseline)
+     Il podio reale, rifatto da zero: 1° centrato e elevato,
+     2° e 3° ai lati leggermente più bassi.
+  ══════════════════════════════════════ */
+  .el-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr 1fr;
+    align-items: end;
+    gap: 12px;
+  }
+  .el-card {
+    background: #fff; border: 1px solid var(--stone-200);
+    border-radius: var(--radius); padding: 24px 20px;
+    text-align: center; position: relative; transition: transform var(--t);
+  }
+  .el-card:hover { transform: translateY(-3px); }
+  .el-card-gold {
+    border: 2px solid var(--gold-200);
+    box-shadow: var(--shadow-gold);
+    padding: 28px 24px;
+  }
+  .el-rank {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  }
+  .el-logo-wrap { margin: 12px auto 10px; display: flex; justify-content: center; }
+  .el-offer-name { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .el-type-row { margin-bottom: 12px; }
+  .el-price { font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 2px; }
+  .el-price-sub { font-size: 10px; color: var(--text-subtle); margin-bottom: 10px; }
+  .el-stars-row { margin-bottom: 14px; }
+  .el-savings { margin-bottom: 14px; }
+
+  /* ══════════════════════════════════════
+     IDEA 12 — Hero + Compact Strip
+     1° = card orizzontale grande. 2° e 3° = righe compatte sotto.
+  ══════════════════════════════════════ */
+  .hero-card {
+    background: var(--primary-100); border: 2px solid var(--primary-200);
+    border-radius: var(--radius); padding: 28px 28px;
+    display: flex; align-items: center; gap: 24px;
+    margin-bottom: 12px; position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: ''; position: absolute; right: -40px; top: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: var(--primary-200); opacity: 0.35; pointer-events: none;
+  }
+  .hero-badge-wrap { flex-shrink: 0; }
+  .hero-logo-wrap { flex-shrink: 0; }
+  .hero-info { flex: 1; }
+  .hero-offer-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+  .hero-price { font-size: 36px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .hero-price-sub { font-size: 11px; color: var(--text-subtle); margin-bottom: 8px; }
+  .hero-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hero-cta { flex-shrink: 0; width: 180px; }
+  .compact-strip {
+    background: #fff; border: 1px solid var(--stone-200);
+    border-radius: 12px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 8px; transition: background var(--t);
+  }
+  .compact-strip:hover { background: var(--stone-50); }
+  .cs-logo { flex-shrink: 0; }
+  .cs-info { flex: 1; }
+  .cs-offer-name { font-size: 11px; font-weight: 700; color: var(--navy); }
+  .cs-offer-type { font-size: 10px; color: var(--text-subtle); margin-top: 2px; }
+  .cs-price { font-size: 18px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+  .cs-price-sub { font-size: 10px; color: var(--text-subtle); }
+  .cs-stars { flex-shrink: 0; }
+  .cs-cta { flex-shrink: 0; }
+
+  /* ══════════════════════════════════════
+     IDEA 13 — Comparison Table
+     Tabella pulita con rank, logo, nome, tipo, prezzo, stelle, CTA.
+     Riga 1° evidenziata in primary-100.
+  ══════════════════════════════════════ */
+  .comp-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--stone-200); }
+  .comp-table thead th {
+    background: var(--navy); color: rgba(255,255,255,0.7);
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 12px 16px; text-align: left;
+  }
+  .comp-table thead th:first-child { border-radius: 0; width: 52px; text-align: center; }
+  .comp-table tbody tr { transition: background var(--t); }
+  .comp-table tbody tr:hover { background: var(--stone-50); }
+  .comp-table tbody tr.row-gold { background: var(--gold-100); }
+  .comp-table tbody tr.row-gold:hover { background: #fef3c7; }
+  .comp-table tbody td { padding: 16px 16px; border-bottom: 1px solid var(--stone-200); vertical-align: middle; }
+  .comp-table tbody tr:last-child td { border-bottom: none; }
+  .td-rank { text-align: center; }
+  .td-logo { width: 100px; }
+  .td-name .offer-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .td-name .offer-sub   { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
+  .td-price { white-space: nowrap; }
+  .td-price .price-big  { font-size: 20px; font-weight: 800; color: var(--navy); }
+  .td-price .price-sub  { font-size: 10px; color: var(--text-subtle); }
+  .td-cta { width: 140px; }
+
+  /* ══════════════════════════════════════
+     IDEA 14 — Diagonal Ribbon + Hover CTA
+     3 card uguali. #1 ha ribbon "Migliore". CTA visibile solo su hover per 2° e 3°.
+  ══════════════════════════════════════ */
+  .ribbon-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .ribbon-card {
+    background: #fff; border: 1px solid var(--stone-200);
+    border-radius: var(--radius); padding: 28px 22px;
+    width: 280px; text-align: center; position: relative;
+    overflow: hidden; transition: transform var(--t), box-shadow var(--t);
+  }
+  .ribbon-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(33,36,48,0.12); }
+  .ribbon-card-gold { border: 2px solid var(--gold-200); box-shadow: var(--shadow-gold); }
+  .ribbon-tag {
+    position: absolute; top: 16px; right: -28px;
+    background: var(--gold); color: #fff;
+    font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 4px 36px; transform: rotate(45deg);
+    box-shadow: 0 2px 6px rgba(245,158,11,0.4);
+  }
+  .rb-rank { margin-bottom: 10px; }
+  .rb-logo-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
+  .rb-name { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .rb-type { margin-bottom: 12px; }
+  .rb-price { font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 2px; }
+  .rb-price-sub { font-size: 10px; color: var(--text-subtle); margin-bottom: 10px; }
+  .rb-stars { margin-bottom: 12px; }
+  .rb-cta-wrap { overflow: hidden; max-height: 0; transition: max-height 0.35s ease, opacity 0.25s ease; opacity: 0; }
+  .ribbon-card:hover .rb-cta-wrap { max-height: 60px; opacity: 1; }
+  .ribbon-card-gold .rb-cta-wrap  { max-height: 60px; opacity: 1; }
+
+  /* ══════════════════════════════════════
+     IDEA 15 — Savings Focus
+     L'hero content è il risparmio annuo, non il prezzo.
+     Prezzo e stelle sono secondari.
+  ══════════════════════════════════════ */
+  .sf-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .sf-card {
+    background: #fff; border: 1px solid var(--stone-200);
+    border-radius: var(--radius); padding: 28px 20px;
+    width: 280px; text-align: center; box-shadow: var(--shadow-card);
+    transition: transform var(--t);
+  }
+  .sf-card:hover { transform: translateY(-3px); }
+  .sf-rank-logo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .sf-savings-hero {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    border-radius: 12px; padding: 18px 16px; margin-bottom: 16px;
+  }
+  .sf-savings-label { font-size: 10px; font-weight: 700; color: #065f46; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .sf-savings-amount { font-size: 36px; font-weight: 800; color: #065f46; line-height: 1; }
+  .sf-savings-period { font-size: 11px; color: #065f46; opacity: 0.8; margin-top: 2px; }
+  .sf-offer-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.3px; }
+  .sf-price-row { display: flex; align-items: baseline; justify-content: center; gap: 4px; margin-bottom: 6px; }
+  .sf-price { font-size: 22px; font-weight: 800; color: var(--navy); }
+  .sf-price-sub { font-size: 10px; color: var(--text-subtle); }
+  .sf-stars { margin-bottom: 16px; }
+  .sf-card-gold .sf-savings-hero { background: linear-gradient(135deg, var(--gold-100), var(--gold-200)); }
+  .sf-card-gold .sf-savings-label,
+  .sf-card-gold .sf-savings-amount,
+  .sf-card-gold .sf-savings-period { color: #92400e; }
+
+  /* ══════════════════════════════════════
+     IDEA 16 — Pill Leaderboard (ultra-compact)
+     3 righe compatte: rank | logo | nome+tipo | prezzo | stelle | CTA.
+     Ultra scannable, tipo tabella Apple.
+  ══════════════════════════════════════ */
+  .lb-wrapper { max-width: 680px; margin: 0 auto; }
+  .lb-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px; border-radius: 12px;
+    background: #fff; border: 1px solid var(--stone-200);
+    margin-bottom: 8px; transition: all var(--t);
+  }
+  .lb-row:hover { background: var(--stone-50); transform: translateX(4px); }
+  .lb-row-gold { background: var(--gold-100); border-color: var(--gold-200); }
+  .lb-row-gold:hover { background: #fef3c7; }
+  .lb-rank { flex-shrink: 0; }
+  .lb-logo { flex-shrink: 0; }
+  .lb-info { flex: 1; min-width: 0; }
+  .lb-name { font-size: 13px; font-weight: 700; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-type-row { margin-top: 3px; }
+  .lb-price-block { text-align: right; flex-shrink: 0; }
+  .lb-price { font-size: 18px; font-weight: 800; color: var(--navy); }
+  .lb-price-sub { font-size: 10px; color: var(--text-subtle); margin-top: 1px; }
+  .lb-stars { flex-shrink: 0; }
+  .lb-cta { flex-shrink: 0; }
+
+  /* ══════════════════════════════════════
+     IDEA 17 — 60/40 Split Featured
+     Desktop: 1° card grande a sinistra, 2° e 3° impilate a destra.
+     Mobile: stack verticale.
+  ══════════════════════════════════════ */
+  .split-grid { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
+  .split-featured {
+    grid-row: 1 / 3;
+    background: var(--primary-100); border: 2px solid var(--primary-200);
+    border-radius: var(--radius); padding: 32px 28px;
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+  }
+  .split-featured::after {
+    content: ''; position: absolute; bottom: -50px; right: -50px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: var(--primary-200); opacity: 0.4; pointer-events: none;
+  }
+  .sf2-badge-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .sf2-offer-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px; }
+  .sf2-price { font-size: 44px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .sf2-price-sub { font-size: 12px; color: var(--text-subtle); margin-bottom: 12px; }
+  .sf2-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .sf2-cta { margin-top: auto; }
+  .split-secondary {
+    background: #fff; border: 1px solid var(--stone-200);
+    border-radius: var(--radius); padding: 20px 22px;
+    display: flex; align-items: center; gap: 14px; transition: background var(--t);
+  }
+  .split-secondary:hover { background: var(--stone-50); }
+  .ss-logo-rank { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+  .ss-info { flex: 1; }
+  .ss-name { font-size: 12px; font-weight: 700; color: var(--navy); }
+  .ss-offer { font-size: 10px; color: var(--text-subtle); margin-top: 2px; }
+  .ss-price { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 6px; }
+  .ss-stars { margin-top: 4px; }
+  .ss-cta-wrap { flex-shrink: 0; }
+
+  /* ══════════════════════════════════════
+     IDEA 18 — Filter Tabs (CSS-only)
+     Filtra: Tutti / Fisso / Variabile.
+     Le card non corrispondenti spariscono con fade.
+  ══════════════════════════════════════ */
+  .filter-tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+  .ft-btn {
+    background: #fff; border: 1px solid var(--stone-200); color: var(--text-muted);
+    font-size: 12px; font-weight: 600; padding: 6px 16px; border-radius: 9999px;
+    cursor: pointer; font-family: 'Inter', Arial, sans-serif; transition: all var(--t);
+  }
+  .ft-btn:hover, .ft-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .filter-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+  .ft-card {
+    background: #fff; border: 1px solid var(--stone-200); border-radius: var(--radius);
+    padding: 24px 20px; flex: 1; min-width: 240px; text-align: center;
+    box-shadow: var(--shadow-card); transition: all 0.35s ease;
+    transform-origin: top center;
+  }
+  .ft-card.hidden { opacity: 0; transform: scale(0.95); pointer-events: none; max-height: 0; overflow: hidden; padding: 0; margin: 0; flex: 0 0 0; min-width: 0; border: none; }
+  .ft-rank-logo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .ft-name { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+  .ft-type { margin-bottom: 12px; }
+  .ft-price { font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 2px; }
+  .ft-price-sub { font-size: 10px; color: var(--text-subtle); margin-bottom: 10px; }
+  .ft-stars { margin-bottom: 14px; }
+  .ft-card-gold { border: 2px solid var(--gold-200); box-shadow: var(--shadow-gold); }
+
+  /* ══════════════════════════════════════
+     IDEA 19 — Accordion: #1 aperto, 2° e 3° collassati
+     Click per espandere/comprimere.
+  ══════════════════════════════════════ */
+  .acc-wrapper { max-width: 640px; margin: 0 auto; }
+  .acc-item {
+    background: #fff; border: 1px solid var(--stone-200);
+    border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+  }
+  .acc-item-gold { border: 2px solid var(--gold-200); box-shadow: var(--shadow-gold); }
+  .acc-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px; cursor: pointer;
+    transition: background var(--t);
+  }
+  .acc-header:hover { background: var(--stone-50); }
+  .acc-item-gold .acc-header { background: var(--gold-100); }
+  .acc-item-gold .acc-header:hover { background: #fef3c7; }
+  .acc-rank { flex-shrink: 0; }
+  .acc-logo { flex-shrink: 0; }
+  .acc-summary { flex: 1; }
+  .acc-offer-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .acc-price-inline { font-size: 13px; font-weight: 800; color: var(--primary); }
+  .acc-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .acc-chevron { flex-shrink: 0; font-size: 14px; color: var(--text-subtle); transition: transform var(--t); }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .acc-item.open .acc-body { max-height: 300px; }
+  .acc-body-inner {
+    padding: 0 20px 20px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .acc-detail { background: var(--stone-50); border-radius: 10px; padding: 14px; }
+  .acc-detail-label { font-size: 10px; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .acc-detail-value { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .acc-detail-value.green { color: #065f46; }
+  .acc-cta-row { grid-column: 1 / 3; }
+
+  /* ══════════════════════════════════════
+     IDEA 20 — Score Bars (scorecard per criteri)
+     Ogni card ha mini barre animate per: Prezzo, Servizio, Flessibilità.
+  ══════════════════════════════════════ */
+  .score-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .score-card {
+    background: #fff; border: 1px solid var(--stone-200);
+    border-radius: var(--radius); padding: 24px 20px;
+    width: 280px; box-shadow: var(--shadow-card); transition: transform var(--t);
+  }
+  .score-card:hover { transform: translateY(-3px); }
+  .score-card-gold { border: 2px solid var(--gold-200); box-shadow: var(--shadow-gold); }
+  .sc2-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .sc2-logo-name { display: flex; align-items: center; gap: 10px; }
+  .sc2-name { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+  .sc2-price-row { display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; }
+  .sc2-price { font-size: 28px; font-weight: 800; color: var(--navy); }
+  .sc2-price-sub { font-size: 11px; color: var(--text-subtle); }
+  .sc2-stars { margin-bottom: 16px; }
+  .sc2-bars { margin-bottom: 18px; }
+  .sc2-bar-row { margin-bottom: 10px; }
+  .sc2-bar-label-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .sc2-bar-label { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+  .sc2-bar-score { font-size: 10px; font-weight: 800; color: var(--primary); }
+  .sc2-bar-bg { background: var(--stone-200); height: 6px; border-radius: 9999px; overflow: hidden; }
+  .sc2-bar-fill { height: 100%; border-radius: 9999px; background: var(--primary); animation-timing-function: cubic-bezier(0.4,0,0.2,1); animation-fill-mode: both; }
+  .sc2-bar-fill.teal { background: var(--teal); }
+  .sc2-bar-fill.gold { background: var(--gold); }
+  /* widths per card */
+  .bar-prezzo-1    { width: 94%; animation: growB 1s 0.3s both; }
+  .bar-servizio-1  { width: 90%; animation: growB 1s 0.5s both; }
+  .bar-flex-1      { width: 72%; animation: growB 1s 0.7s both; }
+  .bar-prezzo-2    { width: 91%; animation: growB 1s 0.4s both; }
+  .bar-servizio-2  { width: 80%; animation: growB 1s 0.6s both; }
+  .bar-flex-2      { width: 85%; animation: growB 1s 0.8s both; }
+  .bar-prezzo-3    { width: 78%; animation: growB 1s 0.5s both; }
+  .bar-servizio-3  { width: 88%; animation: growB 1s 0.7s both; }
+  .bar-flex-3      { width: 88%; animation: growB 1s 0.9s both; }
+  @keyframes growB { from { width: 0; } }
+
+  /* ── Responsive ── */
+  @media (max-width: 680px) {
+    .section { padding: 28px 18px 36px; }
+    .el-grid { grid-template-columns: 1fr; }
+    .el-card-gold { order: -1; }
+    .hero-card { flex-direction: column; text-align: center; }
+    .hero-cta { width: 100%; }
+    .split-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .split-featured { grid-row: auto; }
+    .comp-table { font-size: 12px; }
+    .comp-table thead th, .comp-table tbody td { padding: 10px 10px; }
+    .td-cta { display: none; }
+    .lb-row { flex-wrap: wrap; }
+    .lb-cta { width: 100%; margin-top: 8px; }
+    .acc-body-inner { grid-template-columns: 1fr; }
+    .acc-cta-row { grid-column: 1; }
+    .score-card, .sf-card, .ribbon-card { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+<header class="page-header">
+  <h1 class="page-title">Podium Ideas V2 — 10 Concept</h1>
+  <p class="page-sub">Basati sul podio reale papernest · logo + prezzo + stelle + rank badge · design system CAT</p>
+  <nav class="quick-nav">
+    <a href="#s11" class="qnav-pill">11 · Elevated Center</a>
+    <a href="#s12" class="qnav-pill">12 · Hero + Strip</a>
+    <a href="#s13" class="qnav-pill">13 · Table</a>
+    <a href="#s14" class="qnav-pill">14 · Ribbon</a>
+    <a href="#s15" class="qnav-pill">15 · Savings Focus</a>
+    <a href="#s16" class="qnav-pill">16 · Leaderboard</a>
+    <a href="#s17" class="qnav-pill">17 · 60/40 Split</a>
+    <a href="#s18" class="qnav-pill">18 · Filter Tabs</a>
+    <a href="#s19" class="qnav-pill">19 · Accordion</a>
+    <a href="#s20" class="qnav-pill">20 · Score Bars</a>
+  </nav>
+</header>
+
+<!-- ═══════════════════════ IDEA 11 ═══════════════════════ -->
+<div id="s11" class="section" data-num="11">
+  <div class="section-label">Idea 11</div>
+  <div class="section-title">Elevated Center</div>
+  <p class="section-desc">Il podio reale papernest rifatto da zero. #1 centrato, leggermente più grande e elevato con bordo oro, shadow e CTA prominente. 2° e 3° ai lati con la stessa struttura ma dimensioni ridotte.</p>
+
+  <div class="el-grid">
+    <!-- 2° posto (sinistra) -->
+    <div class="el-card">
+      <div class="el-rank"><span class="rank-badge rank-2">2°</span></div>
+      <div class="el-logo-wrap"><div class="logo-pill logo-octopus">Octopus</div></div>
+      <div class="el-offer-name">Octopus Fissa 12M</div>
+      <div class="el-type-row"><span class="type-pill type-fixed">🔒 Fisso 12m</span></div>
+      <div class="el-price">38,80€</div>
+      <div class="el-price-sub">stima mensile</div>
+      <div class="el-stars-row"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <div class="el-savings"><span class="savings-badge">▼ −75€/anno</span></div>
+      <a href="#" class="btn-outline">Scopri</a>
+    </div>
+    <!-- 1° posto (centro) -->
+    <div class="el-card el-card-gold">
+      <div class="el-rank"><span class="rank-badge rank-1">1°</span></div>
+      <div class="el-logo-wrap"><div class="logo-pill logo-engie">Engie</div></div>
+      <div class="el-offer-name">Energia PuntoFisso 24m</div>
+      <div class="el-type-row"><span class="type-pill type-fixed">🔒 Fisso 24m</span></div>
+      <div class="el-price">38,70€</div>
+      <div class="el-price-sub">stima mensile</div>
+      <div class="el-stars-row"><div class="stars stars-lg"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div></div>
+      <div class="el-savings"><span class="savings-badge">▼ −76€/anno</span></div>
+      <a href="#" class="btn-primary">Scopri l'offerta</a>
+    </div>
+    <!-- 3° posto (destra) -->
+    <div class="el-card">
+      <div class="el-rank"><span class="rank-badge rank-3">3°</span></div>
+      <div class="el-logo-wrap"><div class="logo-pill logo-illumia">Illumia</div></div>
+      <div class="el-offer-name">Energia Lunga Luce</div>
+      <div class="el-type-row"><span class="type-pill type-fixed">🔒 Fisso 12m</span></div>
+      <div class="el-price">41,20€</div>
+      <div class="el-price-sub">stima mensile</div>
+      <div class="el-stars-row"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <div class="el-savings"><span class="savings-badge">▼ −46€/anno</span></div>
+      <a href="#" class="btn-outline">Scopri</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 12 ═══════════════════════ -->
+<div id="s12" class="section" data-num="12">
+  <div class="section-label">Idea 12</div>
+  <div class="section-title">Hero + Compact Strip</div>
+  <p class="section-desc">Il #1 occupa tutta la larghezza in orizzontale: logo, dettagli e CTA in una sola riga. Sotto, 2° e 3° appaiono come strip compatte con meno spazio e meno peso visivo.</p>
+
+  <div class="hero-card">
+    <div class="hero-badge-wrap"><span class="rank-badge rank-1">1°</span></div>
+    <div class="hero-logo-wrap"><div class="logo-pill logo-engie" style="width:96px;height:52px;font-size:13px;">Engie</div></div>
+    <div class="hero-info">
+      <div class="hero-offer-name">Energia PuntoFisso 24m</div>
+      <div class="hero-price">38,70€<span style="font-size:16px;font-weight:600;color:var(--text-subtle);"> /mese</span></div>
+      <div class="hero-meta">
+        <span class="type-pill type-fixed">🔒 Fisso 24m</span>
+        <div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div>
+        <span class="savings-badge">▼ −76€/anno</span>
+      </div>
+    </div>
+    <div class="hero-cta"><a href="#" class="btn-primary">Scopri l'offerta</a></div>
+  </div>
+
+  <div class="compact-strip">
+    <div class="cs-logo"><span class="rank-badge rank-2">2°</span></div>
+    <div class="cs-logo"><div class="logo-pill logo-octopus logo-pill-sm">Octopus</div></div>
+    <div class="cs-info">
+      <div class="cs-offer-name">Octopus Fissa 12M</div>
+      <div class="cs-offer-type">Fisso 12 mesi</div>
+    </div>
+    <div>
+      <div class="cs-price">38,80€</div>
+      <div class="cs-price-sub">/mese stima</div>
+    </div>
+    <div class="cs-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+    <div class="cs-cta"><a href="#" class="btn-outline" style="padding:7px 14px;font-size:11px;">Scopri</a></div>
+  </div>
+
+  <div class="compact-strip">
+    <div class="cs-logo"><span class="rank-badge rank-3">3°</span></div>
+    <div class="cs-logo"><div class="logo-pill logo-illumia logo-pill-sm">Illumia</div></div>
+    <div class="cs-info">
+      <div class="cs-offer-name">Energia Lunga Luce</div>
+      <div class="cs-offer-type">Fisso 12 mesi</div>
+    </div>
+    <div>
+      <div class="cs-price">41,20€</div>
+      <div class="cs-price-sub">/mese stima</div>
+    </div>
+    <div class="cs-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+    <div class="cs-cta"><a href="#" class="btn-outline" style="padding:7px 14px;font-size:11px;">Scopri</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 13 ═══════════════════════ -->
+<div id="s13" class="section" data-num="13">
+  <div class="section-label">Idea 13</div>
+  <div class="section-title">Comparison Table</div>
+  <p class="section-desc">Tabella comparativa classica ma con header navy e riga #1 evidenziata in oro. Massima scannabilità. Perfetto per utenti analitici che vogliono confrontare tutto in un colpo.</p>
+
+  <div style="overflow-x:auto;">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Fornitore</th>
+          <th>Offerta</th>
+          <th>Tipo</th>
+          <th>Prezzo</th>
+          <th>Stelle</th>
+          <th>Risparmio</th>
+          <th>Azione</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-gold">
+          <td class="td-rank"><span class="rank-badge rank-1">1°</span></td>
+          <td class="td-logo"><div class="logo-pill logo-engie logo-pill-sm">Engie</div></td>
+          <td class="td-name">
+            <div class="offer-title">Energia PuntoFisso</div>
+            <div class="offer-sub">24 mesi</div>
+          </td>
+          <td><span class="type-pill type-fixed">🔒 Fisso</span></td>
+          <td class="td-price">
+            <div class="price-big">38,70€</div>
+            <div class="price-sub">/mese stima</div>
+          </td>
+          <td><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div></td>
+          <td><span class="savings-badge">−76€/anno</span></td>
+          <td class="td-cta"><a href="#" class="btn-primary" style="font-size:11px;padding:8px 14px;">Scopri</a></td>
+        </tr>
+        <tr>
+          <td class="td-rank"><span class="rank-badge rank-2">2°</span></td>
+          <td class="td-logo"><div class="logo-pill logo-octopus logo-pill-sm">Octopus</div></td>
+          <td class="td-name">
+            <div class="offer-title">Octopus Fissa 12M</div>
+            <div class="offer-sub">12 mesi</div>
+          </td>
+          <td><span class="type-pill type-fixed">🔒 Fisso</span></td>
+          <td class="td-price">
+            <div class="price-big">38,80€</div>
+            <div class="price-sub">/mese stima</div>
+          </td>
+          <td><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></td>
+          <td><span class="savings-badge">−75€/anno</span></td>
+          <td class="td-cta"><a href="#" class="btn-outline" style="font-size:11px;padding:8px 14px;">Scopri</a></td>
+        </tr>
+        <tr>
+          <td class="td-rank"><span class="rank-badge rank-3">3°</span></td>
+          <td class="td-logo"><div class="logo-pill logo-illumia logo-pill-sm">Illumia</div></td>
+          <td class="td-name">
+            <div class="offer-title">Energia Lunga Luce</div>
+            <div class="offer-sub">12 mesi</div>
+          </td>
+          <td><span class="type-pill type-fixed">🔒 Fisso</span></td>
+          <td class="td-price">
+            <div class="price-big">41,20€</div>
+            <div class="price-sub">/mese stima</div>
+          </td>
+          <td><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></td>
+          <td><span class="savings-badge">−46€/anno</span></td>
+          <td class="td-cta"><a href="#" class="btn-outline" style="font-size:11px;padding:8px 14px;">Scopri</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 14 ═══════════════════════ -->
+<div id="s14" class="section" data-num="14">
+  <div class="section-label">Idea 14</div>
+  <div class="section-title">Diagonal Ribbon + Hover CTA</div>
+  <p class="section-desc">3 card uguali nella struttura. Il #1 ha un ribbon diagonale "Migliore" e il CTA sempre visibile. Su 2° e 3° il CTA appare solo con l'hover — riduce il rumore visivo ma preserva l'accessibilità.</p>
+
+  <div class="ribbon-grid">
+    <div class="ribbon-card ribbon-card-gold">
+      <div class="ribbon-tag">Migliore</div>
+      <div class="rb-rank"><span class="rank-badge rank-1">1°</span></div>
+      <div class="rb-logo-wrap"><div class="logo-pill logo-engie">Engie</div></div>
+      <div class="rb-name">Energia PuntoFisso 24m</div>
+      <div class="rb-type"><span class="type-pill type-fixed">🔒 Fisso 24m</span></div>
+      <div class="rb-price">38,70€</div>
+      <div class="rb-price-sub">stima mensile</div>
+      <div class="rb-stars"><div class="stars stars-lg"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div></div>
+      <span class="savings-badge" style="margin-bottom:14px;display:inline-flex;">▼ −76€/anno</span>
+      <div class="rb-cta-wrap"><a href="#" class="btn-primary">Scopri l'offerta</a></div>
+    </div>
+    <div class="ribbon-card">
+      <div class="rb-rank"><span class="rank-badge rank-2">2°</span></div>
+      <div class="rb-logo-wrap"><div class="logo-pill logo-octopus">Octopus</div></div>
+      <div class="rb-name">Octopus Fissa 12M</div>
+      <div class="rb-type"><span class="type-pill type-fixed">🔒 Fisso 12m</span></div>
+      <div class="rb-price">38,80€</div>
+      <div class="rb-price-sub">stima mensile</div>
+      <div class="rb-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <span class="savings-badge" style="margin-bottom:14px;display:inline-flex;">▼ −75€/anno</span>
+      <div class="rb-cta-wrap"><a href="#" class="btn-primary">Scopri l'offerta</a></div>
+    </div>
+    <div class="ribbon-card">
+      <div class="rb-rank"><span class="rank-badge rank-3">3°</span></div>
+      <div class="rb-logo-wrap"><div class="logo-pill logo-illumia">Illumia</div></div>
+      <div class="rb-name">Energia Lunga Luce</div>
+      <div class="rb-type"><span class="type-pill type-fixed">🔒 Fisso 12m</span></div>
+      <div class="rb-price">41,20€</div>
+      <div class="rb-price-sub">stima mensile</div>
+      <div class="rb-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <span class="savings-badge" style="margin-bottom:14px;display:inline-flex;">▼ −46€/anno</span>
+      <div class="rb-cta-wrap"><a href="#" class="btn-primary">Scopri l'offerta</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 15 ═══════════════════════ -->
+<div id="s15" class="section" data-num="15">
+  <div class="section-label">Idea 15</div>
+  <div class="section-title">Savings Focus</div>
+  <p class="section-desc">L'hero è il risparmio annuo, non il prezzo mensile. La metrica "Risparmi X€/anno" è più comprensibile per l'utente medio rispetto a €/mese. Prezzo e stelle diventano informazioni di supporto.</p>
+
+  <div class="sf-grid">
+    <div class="sf-card sf-card-gold">
+      <div class="sf-rank-logo">
+        <span class="rank-badge rank-1">1°</span>
+        <div class="logo-pill logo-engie logo-pill-sm">Engie</div>
+      </div>
+      <div class="sf-savings-hero">
+        <div class="sf-savings-label">Risparmi fino a</div>
+        <div class="sf-savings-amount">76€</div>
+        <div class="sf-savings-period">all'anno vs media mercato</div>
+      </div>
+      <div class="sf-offer-name">Energia PuntoFisso 24m</div>
+      <div class="sf-price-row">
+        <span class="sf-price">38,70€</span>
+        <span class="sf-price-sub">/mese</span>
+      </div>
+      <div class="sf-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div></div>
+      <a href="#" class="btn-primary">Scopri l'offerta</a>
+    </div>
+    <div class="sf-card">
+      <div class="sf-rank-logo">
+        <span class="rank-badge rank-2">2°</span>
+        <div class="logo-pill logo-octopus logo-pill-sm">Octopus</div>
+      </div>
+      <div class="sf-savings-hero">
+        <div class="sf-savings-label">Risparmi fino a</div>
+        <div class="sf-savings-amount">75€</div>
+        <div class="sf-savings-period">all'anno vs media mercato</div>
+      </div>
+      <div class="sf-offer-name">Octopus Fissa 12M</div>
+      <div class="sf-price-row">
+        <span class="sf-price">38,80€</span>
+        <span class="sf-price-sub">/mese</span>
+      </div>
+      <div class="sf-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <a href="#" class="btn-outline">Scopri l'offerta</a>
+    </div>
+    <div class="sf-card">
+      <div class="sf-rank-logo">
+        <span class="rank-badge rank-3">3°</span>
+        <div class="logo-pill logo-illumia logo-pill-sm">Illumia</div>
+      </div>
+      <div class="sf-savings-hero">
+        <div class="sf-savings-label">Risparmi fino a</div>
+        <div class="sf-savings-amount">46€</div>
+        <div class="sf-savings-period">all'anno vs media mercato</div>
+      </div>
+      <div class="sf-offer-name">Energia Lunga Luce</div>
+      <div class="sf-price-row">
+        <span class="sf-price">41,20€</span>
+        <span class="sf-price-sub">/mese</span>
+      </div>
+      <div class="sf-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <a href="#" class="btn-outline">Scopri l'offerta</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 16 ═══════════════════════ -->
+<div id="s16" class="section" data-num="16">
+  <div class="section-label">Idea 16</div>
+  <div class="section-title">Pill Leaderboard</div>
+  <p class="section-desc">Ultra-compatto stile classifica Apple/Product Hunt. Ogni offerta è una riga: rank, logo, nome, tipo, prezzo, stelle, CTA. La riga #1 ha sfondo oro. Hover con slide a destra per dare feedback.</p>
+
+  <div class="lb-wrapper">
+    <div class="lb-row lb-row-gold">
+      <div class="lb-rank"><span class="rank-badge rank-1">1°</span></div>
+      <div class="lb-logo"><div class="logo-pill logo-engie logo-pill-sm">Engie</div></div>
+      <div class="lb-info">
+        <div class="lb-name">Energia PuntoFisso 24m</div>
+        <div class="lb-type-row"><span class="type-pill type-fixed">🔒 Fisso 24m</span></div>
+      </div>
+      <div class="lb-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div></div>
+      <div class="lb-price-block">
+        <div class="lb-price">38,70€</div>
+        <div class="lb-price-sub">/mese stima</div>
+      </div>
+      <div class="lb-cta"><a href="#" class="btn-primary" style="padding:8px 16px;font-size:11px;">Scopri</a></div>
+    </div>
+    <div class="lb-row">
+      <div class="lb-rank"><span class="rank-badge rank-2">2°</span></div>
+      <div class="lb-logo"><div class="logo-pill logo-octopus logo-pill-sm">Octopus</div></div>
+      <div class="lb-info">
+        <div class="lb-name">Octopus Fissa 12M</div>
+        <div class="lb-type-row"><span class="type-pill type-fixed">🔒 Fisso 12m</span></div>
+      </div>
+      <div class="lb-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <div class="lb-price-block">
+        <div class="lb-price">38,80€</div>
+        <div class="lb-price-sub">/mese stima</div>
+      </div>
+      <div class="lb-cta"><a href="#" class="btn-outline" style="padding:8px 16px;font-size:11px;">Scopri</a></div>
+    </div>
+    <div class="lb-row">
+      <div class="lb-rank"><span class="rank-badge rank-3">3°</span></div>
+      <div class="lb-logo"><div class="logo-pill logo-illumia logo-pill-sm">Illumia</div></div>
+      <div class="lb-info">
+        <div class="lb-name">Energia Lunga Luce</div>
+        <div class="lb-type-row"><span class="type-pill type-fixed">🔒 Fisso 12m</span></div>
+      </div>
+      <div class="lb-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <div class="lb-price-block">
+        <div class="lb-price">41,20€</div>
+        <div class="lb-price-sub">/mese stima</div>
+      </div>
+      <div class="lb-cta"><a href="#" class="btn-outline" style="padding:8px 16px;font-size:11px;">Scopri</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 17 ═══════════════════════ -->
+<div id="s17" class="section" data-num="17">
+  <div class="section-label">Idea 17</div>
+  <div class="section-title">60/40 Split Featured</div>
+  <p class="section-desc">Layout a due colonne: il #1 occupa il 60% con prezzo hero-size e tutti i dettagli. Il 40% restante ospita 2° e 3° impilati. Ottimo su desktop, fallback verticale su mobile.</p>
+
+  <div class="split-grid">
+    <div class="split-featured">
+      <div class="sf2-badge-row">
+        <span class="rank-badge rank-1">1°</span>
+        <div class="logo-pill logo-engie" style="width:96px;height:48px;font-size:13px;">Engie</div>
+        <span class="savings-badge">▼ −76€/anno</span>
+      </div>
+      <div class="sf2-offer-name">Energia PuntoFisso 24m</div>
+      <div class="sf2-price">38,70€</div>
+      <div class="sf2-price-sub">stima mensile</div>
+      <div class="sf2-meta">
+        <span class="type-pill type-fixed">🔒 Fisso 24m</span>
+        <div class="stars stars-lg"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div>
+      </div>
+      <div class="sf2-cta"><a href="#" class="btn-primary">Scopri l'offerta →</a></div>
+    </div>
+
+    <div class="split-secondary">
+      <div class="ss-logo-rank">
+        <span class="rank-badge rank-2">2°</span>
+        <div class="logo-pill logo-octopus logo-pill-sm">Octopus</div>
+      </div>
+      <div class="ss-info">
+        <div class="ss-name">Octopus Fissa 12M</div>
+        <div class="ss-offer">Fisso 12 mesi</div>
+        <div class="ss-price">38,80€<span style="font-size:11px;color:var(--text-subtle);font-weight:400;"> /mese</span></div>
+        <div class="ss-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      </div>
+      <div class="ss-cta-wrap"><a href="#" class="btn-outline" style="padding:8px 14px;font-size:11px;white-space:nowrap;">Scopri</a></div>
+    </div>
+
+    <div class="split-secondary">
+      <div class="ss-logo-rank">
+        <span class="rank-badge rank-3">3°</span>
+        <div class="logo-pill logo-illumia logo-pill-sm">Illumia</div>
+      </div>
+      <div class="ss-info">
+        <div class="ss-name">Energia Lunga Luce</div>
+        <div class="ss-offer">Fisso 12 mesi</div>
+        <div class="ss-price">41,20€<span style="font-size:11px;color:var(--text-subtle);font-weight:400;"> /mese</span></div>
+        <div class="ss-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      </div>
+      <div class="ss-cta-wrap"><a href="#" class="btn-outline" style="padding:8px 14px;font-size:11px;white-space:nowrap;">Scopri</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 18 ═══════════════════════ -->
+<div id="s18" class="section" data-num="18">
+  <div class="section-label">Idea 18</div>
+  <div class="section-title">Filter Tabs</div>
+  <p class="section-desc">Filtra le offerte per tipo: Tutti / Prezzo Fisso / Variabile. Le card non corrispondenti spariscono con una transizione CSS. Utile quando ci sono sia offerte fisse che variabili nel podio.</p>
+
+  <div class="filter-tabs">
+    <button class="ft-btn active" onclick="filterOffers('all',this)">Tutti</button>
+    <button class="ft-btn" onclick="filterOffers('fixed',this)">🔒 Prezzo Fisso</button>
+    <button class="ft-btn" onclick="filterOffers('var',this)">📊 Variabile</button>
+  </div>
+
+  <div class="filter-grid" id="filterGrid">
+    <div class="ft-card ft-card-gold" data-type="fixed">
+      <div class="ft-rank-logo">
+        <span class="rank-badge rank-1">1°</span>
+        <div class="logo-pill logo-engie logo-pill-sm">Engie</div>
+      </div>
+      <div class="ft-name">Energia PuntoFisso 24m</div>
+      <div class="ft-type"><span class="type-pill type-fixed">🔒 Fisso 24m</span></div>
+      <div class="ft-price">38,70€</div>
+      <div class="ft-price-sub">stima mensile</div>
+      <div class="ft-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div></div>
+      <a href="#" class="btn-primary">Scopri</a>
+    </div>
+    <div class="ft-card" data-type="fixed">
+      <div class="ft-rank-logo">
+        <span class="rank-badge rank-2">2°</span>
+        <div class="logo-pill logo-octopus logo-pill-sm">Octopus</div>
+      </div>
+      <div class="ft-name">Octopus Fissa 12M</div>
+      <div class="ft-type"><span class="type-pill type-fixed">🔒 Fisso 12m</span></div>
+      <div class="ft-price">38,80€</div>
+      <div class="ft-price-sub">stima mensile</div>
+      <div class="ft-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <a href="#" class="btn-outline">Scopri</a>
+    </div>
+    <div class="ft-card" data-type="var">
+      <div class="ft-rank-logo">
+        <span class="rank-badge rank-3">3°</span>
+        <div class="logo-pill logo-illumia logo-pill-sm">Illumia</div>
+      </div>
+      <div class="ft-name">Energia Lunga Luce</div>
+      <div class="ft-type"><span class="type-pill type-var">📊 Variabile</span></div>
+      <div class="ft-price">41,20€</div>
+      <div class="ft-price-sub">stima mensile</div>
+      <div class="ft-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <a href="#" class="btn-outline">Scopri</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 19 ═══════════════════════ -->
+<div id="s19" class="section" data-num="19">
+  <div class="section-label">Idea 19</div>
+  <div class="section-title">Accordion — #1 aperto di default</div>
+  <p class="section-desc">Il #1 è sempre espanso: l'utente vede immediatamente logo, prezzo, stelle e CTA. Il 2° e 3° sono collassati (mostrano solo rank + logo + prezzo). Click per espandere e vedere tutti i dettagli.</p>
+
+  <div class="acc-wrapper">
+    <!-- #1 open -->
+    <div class="acc-item acc-item-gold open">
+      <div class="acc-header" onclick="toggleAcc(this.parentElement)">
+        <div class="acc-rank"><span class="rank-badge rank-1">1°</span></div>
+        <div class="acc-logo"><div class="logo-pill logo-engie logo-pill-sm">Engie</div></div>
+        <div class="acc-summary">
+          <div class="acc-offer-name">Energia PuntoFisso 24m <span class="acc-price-inline">38,70€/mese</span></div>
+          <div class="acc-meta">
+            <span class="type-pill type-fixed">🔒 Fisso 24m</span>
+            <div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div>
+          </div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <div class="acc-detail">
+            <div class="acc-detail-label">Prezzo mensile</div>
+            <div class="acc-detail-value">38,70€</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Risparmio annuo</div>
+            <div class="acc-detail-value green">−76€/anno</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Tipo contratto</div>
+            <div class="acc-detail-value" style="font-size:13px;">Fisso 24 mesi</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Valutazione</div>
+            <div class="acc-detail-value"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div></div>
+          </div>
+          <div class="acc-cta-row"><a href="#" class="btn-primary">Scopri l'offerta</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #2 closed -->
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this.parentElement)">
+        <div class="acc-rank"><span class="rank-badge rank-2">2°</span></div>
+        <div class="acc-logo"><div class="logo-pill logo-octopus logo-pill-sm">Octopus</div></div>
+        <div class="acc-summary">
+          <div class="acc-offer-name">Octopus Fissa 12M <span class="acc-price-inline">38,80€/mese</span></div>
+          <div class="acc-meta">
+            <span class="type-pill type-fixed">🔒 Fisso 12m</span>
+            <div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div>
+          </div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <div class="acc-detail">
+            <div class="acc-detail-label">Prezzo mensile</div>
+            <div class="acc-detail-value">38,80€</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Risparmio annuo</div>
+            <div class="acc-detail-value green">−75€/anno</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Tipo contratto</div>
+            <div class="acc-detail-value" style="font-size:13px;">Fisso 12 mesi</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Valutazione</div>
+            <div class="acc-detail-value"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+          </div>
+          <div class="acc-cta-row"><a href="#" class="btn-primary">Scopri l'offerta</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #3 closed -->
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this.parentElement)">
+        <div class="acc-rank"><span class="rank-badge rank-3">3°</span></div>
+        <div class="acc-logo"><div class="logo-pill logo-illumia logo-pill-sm">Illumia</div></div>
+        <div class="acc-summary">
+          <div class="acc-offer-name">Energia Lunga Luce <span class="acc-price-inline">41,20€/mese</span></div>
+          <div class="acc-meta">
+            <span class="type-pill type-fixed">🔒 Fisso 12m</span>
+            <div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div>
+          </div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <div class="acc-detail">
+            <div class="acc-detail-label">Prezzo mensile</div>
+            <div class="acc-detail-value">41,20€</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Risparmio annuo</div>
+            <div class="acc-detail-value green">−46€/anno</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Tipo contratto</div>
+            <div class="acc-detail-value" style="font-size:13px;">Fisso 12 mesi</div>
+          </div>
+          <div class="acc-detail">
+            <div class="acc-detail-label">Valutazione</div>
+            <div class="acc-detail-value"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+          </div>
+          <div class="acc-cta-row"><a href="#" class="btn-primary">Scopri l'offerta</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ IDEA 20 ═══════════════════════ -->
+<div id="s20" class="section" data-num="20">
+  <div class="section-label">Idea 20</div>
+  <div class="section-title">Score Bars — Scorecard per criteri</div>
+  <p class="section-desc">Ogni card mostra 3 criteri con barre animate: Convenienza (prezzo), Servizio (recensioni), Flessibilità (durata/recesso). Rende trasparente il perché del ranking — utile per utenti che vogliono capire.</p>
+
+  <div class="score-grid">
+    <div class="score-card score-card-gold">
+      <div class="sc2-header">
+        <div class="sc2-logo-name">
+          <span class="rank-badge rank-1">1°</span>
+          <div>
+            <div class="sc2-name">Engie</div>
+          </div>
+        </div>
+        <div class="logo-pill logo-engie logo-pill-sm">Engie</div>
+      </div>
+      <div class="sc2-price-row">
+        <span class="sc2-price">38,70€</span>
+        <span class="sc2-price-sub">/mese</span>
+      </div>
+      <div class="sc2-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></div></div>
+      <div class="sc2-bars">
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Convenienza</span><span class="sc2-bar-score">94/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill bar-prezzo-1"></div></div>
+        </div>
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Servizio clienti</span><span class="sc2-bar-score">90/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill teal bar-servizio-1"></div></div>
+        </div>
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Flessibilità</span><span class="sc2-bar-score">72/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill gold bar-flex-1"></div></div>
+        </div>
+      </div>
+      <a href="#" class="btn-primary">Scopri l'offerta</a>
+    </div>
+
+    <div class="score-card">
+      <div class="sc2-header">
+        <div class="sc2-logo-name">
+          <span class="rank-badge rank-2">2°</span>
+          <div>
+            <div class="sc2-name">Octopus</div>
+          </div>
+        </div>
+        <div class="logo-pill logo-octopus logo-pill-sm">Octopus</div>
+      </div>
+      <div class="sc2-price-row">
+        <span class="sc2-price">38,80€</span>
+        <span class="sc2-price-sub">/mese</span>
+      </div>
+      <div class="sc2-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <div class="sc2-bars">
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Convenienza</span><span class="sc2-bar-score">91/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill bar-prezzo-2"></div></div>
+        </div>
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Servizio clienti</span><span class="sc2-bar-score">80/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill teal bar-servizio-2"></div></div>
+        </div>
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Flessibilità</span><span class="sc2-bar-score">85/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill gold bar-flex-2"></div></div>
+        </div>
+      </div>
+      <a href="#" class="btn-outline">Scopri l'offerta</a>
+    </div>
+
+    <div class="score-card">
+      <div class="sc2-header">
+        <div class="sc2-logo-name">
+          <span class="rank-badge rank-3">3°</span>
+          <div>
+            <div class="sc2-name">Illumia</div>
+          </div>
+        </div>
+        <div class="logo-pill logo-illumia logo-pill-sm">Illumia</div>
+      </div>
+      <div class="sc2-price-row">
+        <span class="sc2-price">41,20€</span>
+        <span class="sc2-price-sub">/mese</span>
+      </div>
+      <div class="sc2-stars"><div class="stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></div></div>
+      <div class="sc2-bars">
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Convenienza</span><span class="sc2-bar-score">78/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill bar-prezzo-3"></div></div>
+        </div>
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Servizio clienti</span><span class="sc2-bar-score">88/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill teal bar-servizio-3"></div></div>
+        </div>
+        <div class="sc2-bar-row">
+          <div class="sc2-bar-label-row"><span class="sc2-bar-label">Flessibilità</span><span class="sc2-bar-score">88/100</span></div>
+          <div class="sc2-bar-bg"><div class="sc2-bar-fill gold bar-flex-3"></div></div>
+        </div>
+      </div>
+      <a href="#" class="btn-outline">Scopri l'offerta</a>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.page-wrapper -->
+
+<script>
+/* ── Idea 18: Filter tabs ── */
+function filterOffers(type, btn) {
+  document.querySelectorAll('.ft-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('#filterGrid .ft-card').forEach(function(card) {
+    if (type === 'all' || card.dataset.type === type) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+/* ── Idea 19: Accordion ── */
+function toggleAcc(item) {
+  item.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1188 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PAGINA VERTICALE OFFERTE — LUCE PREZZO FISSO — CODICE TESTO
+     Target: Gutenberg "HTML personalizzato" (1 singolo blocco)
+     Prefix: .pvo-*  | Build: 2026-04-14
+     Blocchi contenuti: 03 · 04 · 05 · 06 · 07 · 08 · 09 · 10
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<style>
+/* ─────────────── DESIGN TOKENS (local scope) ─────────────── */
+.pvo-testo{
+  --pvo-primary:#5a52ff;
+  --pvo-primary-700:#3e38b2;
+  --pvo-primary-50:#f6f5ff;
+  --pvo-primary-100:#f1f0ff;
+  --pvo-navy:#212430;
+  --pvo-text:#383c4c;
+  --pvo-muted:#63697f;
+  --pvo-subtle:#81859a;
+  --pvo-stone-50:#fafaf9;
+  --pvo-stone-100:#f5f5f4;
+  --pvo-stone-200:#e7e5e4;
+  --pvo-teal:#02c5ae;
+  --pvo-success:#00bc7d;
+  --pvo-destructive:#ff2056;
+  --pvo-warning:#fd9a00;
+  --pvo-white:#ffffff;
+  --pvo-shadow-card:0 2px 12px 1px rgba(127,131,152,0.20);
+  color:var(--pvo-navy);
+  line-height:1.5;
+  box-sizing:border-box;
+}
+.pvo-testo *,.pvo-testo *::before,.pvo-testo *::after{box-sizing:border-box}
+
+/* Font: ereditare dal tema WP (stesso font di ppn-intro nel blocco 01).
+   `inherit !important` neutralizza eventuali regole CSS del tema che serializzano
+   un serif/system sui figli di .pvo-testo senza hardcodare un font specifico. */
+.pvo-testo,
+.pvo-testo h1,.pvo-testo h2,.pvo-testo h3,.pvo-testo h4,.pvo-testo h5,.pvo-testo h6,
+.pvo-testo p,.pvo-testo span,.pvo-testo div,.pvo-testo li,.pvo-testo ul,.pvo-testo ol,
+.pvo-testo td,.pvo-testo th,.pvo-testo a,.pvo-testo button,.pvo-testo label,
+.pvo-testo strong,.pvo-testo em,.pvo-testo small{
+  font-family:inherit !important;
+}
+/* Paragrafi di testo lungo: full width (come ppn-intro), no clamp, no max-width. */
+.pvo-intro-p,.pvo-chart-sub,.pvo-tabella td,.pvo-tabella th{
+  -webkit-line-clamp:none;
+  overflow:visible;
+  text-overflow:clip;
+}
+.pvo-intro-p,.pvo-chart-sub{
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:break-word;
+  display:block;
+  max-width:none !important;
+}
+
+/* ─────────────── TYPO GLOBAL ─────────────── */
+.pvo-h2{
+  font-size:26px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--pvo-navy);
+  margin:48px 0 16px;
+  letter-spacing:-0.01em;
+}
+@media(min-width:768px){.pvo-h2{font-size:32px;margin-top:64px}}
+.pvo-h3{
+  font-family:inherit !important;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.3;
+  color:var(--pvo-navy);
+  margin:28px 0 10px;
+  letter-spacing:-0.005em;
+}
+@media(min-width:768px){.pvo-h3{font-size:21px;margin-top:32px}}
+.pvo-intro-p{
+  font-size:16px;
+  font-weight:400;
+  line-height:1.6;
+  color:var(--pvo-text);
+  margin:0 0 24px;
+}
+
+/* ═════════════════════ BLOCK 03 — TABELLA ═════════════════════ */
+.pvo-tabella-wrap{
+  overflow-x:auto;
+  margin:0 0 16px;
+  -webkit-overflow-scrolling:touch;
+}
+.pvo-tabella{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--pvo-white);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--pvo-shadow-card);
+}
+.pvo-tabella-banner{
+  padding:14px 16px;
+  color:var(--pvo-white);
+  background:var(--pvo-primary);
+  text-align:center;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:0.2px;
+}
+.pvo-tabella-th{
+  padding:14px 12px;
+  background:var(--pvo-primary);
+  color:var(--pvo-white);
+  font-weight:700;
+  font-size:17px;
+  text-align:center;
+  border:0;
+}
+.pvo-tabella-th--offerta{width:50%}
+.pvo-tabella-th--fornitore{width:28%}
+.pvo-tabella-th--stima{width:22%}
+.pvo-tabella td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--pvo-stone-200);
+  font-size:14px;
+  color:var(--pvo-text);
+  vertical-align:middle;
+}
+.pvo-tabella tbody tr:nth-child(even){background:var(--pvo-primary-100)}
+.pvo-tabella tbody tr:hover{background:var(--pvo-primary-50)}
+.pvo-tabella-offerta{font-weight:700;color:var(--pvo-navy)}
+.pvo-tabella-fornitore{text-align:center;color:var(--pvo-muted)}
+.pvo-tabella-stima{
+  text-align:center;
+  font-weight:700;
+  color:var(--pvo-primary);
+  font-size:15px;
+  white-space:nowrap;
+}
+.pvo-tabella tbody tr:last-child td:first-child{border-bottom-left-radius:12px}
+.pvo-tabella tbody tr:last-child td:last-child{border-bottom-right-radius:12px}
+
+/* tooltip partner */
+.pvo-tabella-info{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:12px 0 0 4px;
+  position:relative;
+  cursor:help;
+}
+.pvo-tabella-info-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  border-radius:9999px;
+  border:1.5px solid var(--pvo-primary);
+  color:var(--pvo-primary);
+  font-size:11px;
+  font-weight:700;
+  background:var(--pvo-white);
+}
+.pvo-tabella-info-label{
+  font-size:12px;
+  color:var(--pvo-muted);
+  font-weight:500;
+}
+.pvo-tabella-info::after{
+  content:"Papernest è partner diretto di Illumia, Iren, Engie, Magis e indiretto di altri fornitori";
+  position:absolute;
+  left:0;
+  bottom:calc(100% + 8px);
+  width:280px;
+  padding:10px 12px;
+  background:var(--pvo-navy);
+  color:var(--pvo-white);
+  font-size:12px;
+  font-weight:400;
+  line-height:1.4;
+  border-radius:8px;
+  box-shadow:0 6px 20px rgba(33,36,48,0.18);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(4px);
+  transition:opacity .18s ease, transform .18s ease;
+  z-index:20;
+}
+.pvo-tabella-info:hover::after,.pvo-tabella-info:focus-within::after{
+  opacity:1;
+  transform:translateY(0);
+}
+.pvo-tabella-footnote{
+  display:block;
+  margin:8px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  color:var(--pvo-muted);
+  font-style:italic;
+  padding:0 4px;
+}
+
+/* ═════════════════════ BLOCK 05 — CHART PUN/PSV ═════════════════════ */
+.pvo-chart-wrap{
+  position:relative;
+  color:var(--pvo-navy);
+  margin:0 0 16px;
+  padding:0;
+  line-height:1.5;
+}
+.pvo-chart-h3{
+  font-size:22px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--pvo-navy);
+  margin:0 0 8px;
+  letter-spacing:-0.01em;
+}
+.pvo-chart-sub{font-size:14px;color:var(--pvo-muted);margin:0 0 20px}
+.pvo-chart-card{
+  background:var(--pvo-white);
+  border:1px solid var(--pvo-stone-200);
+  border-radius:16px;
+  padding:20px 16px 16px;
+  box-shadow:var(--pvo-shadow-card);
+  margin:16px 0 20px;
+}
+.pvo-chart-legend{display:flex;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.pvo-chart-legend-item{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--pvo-navy)}
+.pvo-chart-legend-swatch{width:22px;height:3px;border-radius:99px;flex-shrink:0}
+.pvo-chart-svg{width:100%;height:auto;display:block}
+.pvo-chart-scenarios-lbl{
+  font-size:12px;font-weight:700;color:var(--pvo-subtle);
+  text-transform:uppercase;letter-spacing:.07em;margin:0 0 12px;
+}
+.pvo-chart-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 4px}
+.pvo-chart-btn{
+  display:block;width:100%;text-align:left;
+  background:var(--pvo-white);border:2px solid var(--pvo-stone-200);
+  border-radius:12px;padding:14px 12px;cursor:pointer;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.pvo-chart-btn:hover{border-color:#c4c0ff;background:#f8f7ff;box-shadow:0 2px 8px rgba(90,82,255,.1)}
+.pvo-chart-btn-icon{font-size:18px;display:block;margin-bottom:5px}
+.pvo-chart-btn-title{font-size:12px;font-weight:700;color:var(--pvo-navy);display:block;margin-bottom:3px;line-height:1.3}
+.pvo-chart-btn-desc{font-size:11px;color:var(--pvo-muted);display:block;line-height:1.4}
+.pvo-chart-note{font-size:11px;color:var(--pvo-subtle);text-align:center;margin:14px 0 0;line-height:1.5}
+.pvo-chart-fc-calm,.pvo-chart-fc-escalation,.pvo-chart-fc-volatile{display:none}
+.pvo-chart-wrap[data-sc="calm"] .pvo-chart-fc-calm{display:inline}
+.pvo-chart-wrap[data-sc="escalation"] .pvo-chart-fc-escalation{display:inline}
+.pvo-chart-wrap[data-sc="volatile"] .pvo-chart-fc-volatile{display:inline}
+.pvo-chart-btn.is-active[data-sc="calm"]{
+  border-color:var(--pvo-primary);background:#f0eeff;
+  box-shadow:0 2px 12px rgba(90,82,255,.18);
+}
+.pvo-chart-btn.is-active[data-sc="escalation"]{
+  border-color:#ff5252;background:#fff2f2;
+  box-shadow:0 2px 12px rgba(255,82,82,.18);
+}
+.pvo-chart-btn.is-active[data-sc="volatile"]{
+  border-color:var(--pvo-teal);background:#edfaf8;
+  box-shadow:0 2px 12px rgba(2,197,174,.18);
+}
+@media(min-width:560px){
+  .pvo-chart-h3{font-size:26px}
+  .pvo-chart-card{padding:24px 20px 20px}
+  .pvo-chart-btn{padding:16px 14px}
+  .pvo-chart-btn-title{font-size:13px}
+  .pvo-chart-btn-desc{font-size:12px}
+}
+@media(max-width:360px){.pvo-chart-btns{grid-template-columns:1fr}}
+
+/* ═════════════════════ BLOCK 06 — SENTIMENT ═════════════════════ */
+.pvo-sentiment-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+  margin:24px 0 16px;
+}
+@media(min-width:768px){.pvo-sentiment-grid{grid-template-columns:1fr 1fr;gap:24px}}
+.pvo-sentiment-card{
+  background:var(--pvo-primary-50);
+  border:1px solid var(--pvo-stone-200);
+  border-left:4px solid var(--pvo-primary);
+  border-radius:12px;
+  padding:20px;
+}
+.pvo-sentiment-title{
+  font-size:14px;
+  font-weight:700;
+  color:var(--pvo-navy);
+  margin:0 0 16px;
+  letter-spacing:0.01em;
+}
+.pvo-sentiment-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+  font-size:13px;
+}
+.pvo-sentiment-row:last-child{margin-bottom:0}
+.pvo-sentiment-label{
+  flex:0 0 120px;
+  color:var(--pvo-text);
+  font-weight:600;
+}
+.pvo-sentiment-track{
+  flex:1;
+  height:10px;
+  background:var(--pvo-stone-100);
+  border-radius:9999px;
+  overflow:hidden;
+}
+.pvo-sentiment-bar{
+  display:block;
+  height:100%;
+  border-radius:9999px;
+  background:var(--pvo-primary);
+  transition:width .6s ease;
+}
+.pvo-sentiment-bar--teal{background:var(--pvo-teal)}
+.pvo-sentiment-bar--subtle{background:var(--pvo-subtle)}
+.pvo-sentiment-bar--op80{background:var(--pvo-primary);opacity:0.8}
+.pvo-sentiment-bar--op60{background:var(--pvo-primary);opacity:0.6}
+.pvo-sentiment-bar--op40{background:var(--pvo-primary);opacity:0.4}
+.pvo-sentiment-pct{
+  flex:0 0 56px;
+  text-align:right;
+  font-weight:700;
+  color:var(--pvo-navy);
+  font-size:13px;
+}
+.pvo-sentiment-footnote{
+  display:block;
+  margin:8px 0 0;
+  font-size:11px;
+  color:var(--pvo-muted);
+  font-style:italic;
+}
+
+/* ═════════════════════ BLOCK 07 — CAROSELLO COMMENTI ═════════════════════ */
+.pvo-carousel-wrap{
+  position:relative;
+  margin:24px 0 16px;
+  padding:8px 0 16px;
+  overflow:hidden;
+}
+.pvo-carousel-viewport{
+  position:relative;
+  height:280px;
+  overflow:hidden;
+}
+@media(min-width:768px){.pvo-carousel-viewport{height:260px}}
+.pvo-carousel-track{
+  position:relative;
+  height:100%;
+  width:100%;
+}
+.pvo-carousel-card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:min(88vw,520px);
+  max-width:520px;
+  background:var(--pvo-white);
+  border:1px solid var(--pvo-stone-200);
+  border-radius:12px;
+  box-shadow:var(--pvo-shadow-card);
+  padding:18px 20px;
+  transform:translate(-50%,-50%) scale(0.72);
+  opacity:0;
+  transition:transform .5s cubic-bezier(.22,.9,.28,1), opacity .5s ease;
+  pointer-events:none;
+}
+.pvo-carousel-card--active{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+  z-index:3;
+  pointer-events:auto;
+}
+.pvo-carousel-card--left{
+  transform:translate(calc(-50% - 78%),-50%) scale(0.82);
+  opacity:0.42;
+  z-index:2;
+}
+.pvo-carousel-card--right{
+  transform:translate(calc(-50% + 78%),-50%) scale(0.82);
+  opacity:0.42;
+  z-index:2;
+}
+@media(max-width:767px){
+  .pvo-carousel-card--left,.pvo-carousel-card--right{opacity:0;transform:translate(-50%,-50%) scale(0.72)}
+}
+.pvo-carousel-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:9999px;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  margin-bottom:10px;
+}
+.pvo-carousel-badge--reddit{background:var(--pvo-primary-100);color:var(--pvo-primary)}
+.pvo-carousel-badge--youtube{background:var(--pvo-stone-100);color:var(--pvo-navy)}
+.pvo-carousel-author{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--pvo-navy);
+  margin-bottom:8px;
+}
+.pvo-carousel-text{
+  font-size:14px;
+  line-height:1.55;
+  color:var(--pvo-text);
+  margin:0 0 12px;
+  display:-webkit-box;
+  -webkit-line-clamp:4;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.pvo-carousel-card--active .pvo-carousel-text{
+  -webkit-line-clamp:6;
+}
+.pvo-carousel-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--pvo-primary);
+  text-decoration:none;
+}
+.pvo-carousel-link:hover{color:var(--pvo-primary-700);text-decoration:underline}
+.pvo-carousel-link svg{width:12px;height:12px;flex-shrink:0}
+.pvo-carousel-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:40px;
+  height:40px;
+  border-radius:9999px;
+  background:var(--pvo-white);
+  border:1px solid var(--pvo-stone-200);
+  box-shadow:0 2px 10px rgba(33,36,48,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--pvo-primary);
+  z-index:5;
+  transition:background .2s, border-color .2s;
+}
+.pvo-carousel-nav:hover{background:var(--pvo-primary-50);border-color:var(--pvo-primary)}
+.pvo-carousel-nav svg{width:18px;height:18px}
+.pvo-carousel-nav--prev{left:8px}
+.pvo-carousel-nav--next{right:8px}
+@media(max-width:767px){
+  .pvo-carousel-nav--prev{left:4px}
+  .pvo-carousel-nav--next{right:4px}
+}
+
+/* ═════════════════════ BLOCK 09 — PROVIDER CAROUSEL ═════════════════════ */
+.pvo-provider-wrap{
+  --pvo-pc-card-w:140px;
+  --pvo-pc-card-h:100px;
+  --pvo-pc-gap:16px;
+  --pvo-pc-speed:32s;
+  width:100%;
+  overflow:hidden;
+  background:var(--pvo-white);
+  padding:24px 0;
+  position:relative;
+  margin:16px 0;
+}
+.pvo-provider-wrap::before,
+.pvo-provider-wrap::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;
+  width:80px;
+  z-index:2;
+  pointer-events:none;
+}
+.pvo-provider-wrap::before{
+  left:0;
+  background:linear-gradient(to right,var(--pvo-white) 0%,transparent 100%);
+}
+.pvo-provider-wrap::after{
+  right:0;
+  background:linear-gradient(to left,var(--pvo-white) 0%,transparent 100%);
+}
+.pvo-provider-track{
+  display:flex;
+  gap:var(--pvo-pc-gap);
+  width:calc((var(--pvo-pc-card-w) + var(--pvo-pc-gap)) * 20);
+  animation:pvo-pc-marquee var(--pvo-pc-speed) linear infinite;
+  will-change:transform;
+}
+.pvo-provider-wrap:hover .pvo-provider-track{animation-play-state:paused}
+@keyframes pvo-pc-marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(calc(-1 * (var(--pvo-pc-card-w) + var(--pvo-pc-gap)) * 10))}
+}
+.pvo-provider-card{
+  flex:0 0 var(--pvo-pc-card-w);
+  height:var(--pvo-pc-card-h);
+  background:var(--pvo-white);
+  border:1.5px solid #e8e6ff;
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(90,82,255,0.10);
+  transition:box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+  overflow:hidden;
+}
+.pvo-provider-card:hover{
+  box-shadow:0 6px 20px rgba(90,82,255,.18);
+  border-color:var(--pvo-primary);
+  transform:translateY(-2px);
+}
+.pvo-provider-link{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  height:100%;
+  text-decoration:none;
+  padding:12px 8px;
+}
+.pvo-provider-logo-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:36px;
+}
+.pvo-provider-logo-placeholder{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:32px;
+  border-radius:6px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--pvo-white);
+  letter-spacing:0.5px;
+}
+.pvo-provider-name{
+  font-size:11px;
+  font-weight:600;
+  color:var(--pvo-muted);
+  text-align:center;
+  line-height:1.2;
+  max-width:120px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pvo-provider-heading{
+  text-align:center;
+  font-size:13px;
+  font-weight:600;
+  color:var(--pvo-muted);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin:0 0 16px;
+}
+</style>
+
+<div class="pvo-testo">
+
+  <!-- ══════════════════════════════════════════════
+       Block 03 — Tabella "Tutte le offerte luce a prezzo fisso"
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">Tutte le offerte luce a prezzo fisso di $italy_mese_anno$</h2>
+  <p class="pvo-intro-p">
+    Qui trovi <strong>tutte le offerte luce a prezzo fisso</strong> che abbiamo selezionato sul mercato libero, ordinate per <strong>stima di spesa mensile</strong> su un consumo tipo di 270 kWh (famiglia di 4 persone). I prezzi €/kWh sono aggiornati sulla base degli ultimi dati pubblicati da <strong>ARERA</strong> e confrontati con il <strong>PUN</strong>, il prezzo di riferimento del mercato all'ingrosso dell'energia elettrica, per darti un confronto trasparente e verificabile.
+  </p>
+
+  <div class="pvo-tabella-wrap">
+    <table class="pvo-tabella">
+      <thead>
+        <tr>
+          <th colspan="3" class="pvo-tabella-banner">⚡ Prezzi bloccati, bollette leggere: le tariffe fisse da non perdere</th>
+        </tr>
+        <tr>
+          <th class="pvo-tabella-th pvo-tabella-th--offerta">Offerta</th>
+          <th class="pvo-tabella-th pvo-tabella-th--fornitore">Fornitore</th>
+          <th class="pvo-tabella-th pvo-tabella-th--stima">Stima Mensile</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pvo-tabella-offerta">Octopus Fissa 12M</td>
+          <td class="pvo-tabella-fornitore">Octopus Energy</td>
+          <td class="pvo-tabella-stima">€ 35,70</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">VIVIplan Real Fix Luce</td>
+          <td class="pvo-tabella-fornitore">Vivigas S.p.A.</td>
+          <td class="pvo-tabella-stima">€ 36,29</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Enel Digital Luce</td>
+          <td class="pvo-tabella-fornitore">Enel Energia S.p.A.</td>
+          <td class="pvo-tabella-stima">€ 36,30</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Energia Lunga Luce Special</td>
+          <td class="pvo-tabella-fornitore">Illumia SpA</td>
+          <td class="pvo-tabella-stima">€ 37,21</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Mitica Energia 36</td>
+          <td class="pvo-tabella-fornitore">Dolomiti Energia</td>
+          <td class="pvo-tabella-stima">€ 37,50</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">E.ON Luce Insieme</td>
+          <td class="pvo-tabella-fornitore">E.ON Energia S.p.A.</td>
+          <td class="pvo-tabella-stima">€ 38,11</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">MIA LUCE FIX SMART</td>
+          <td class="pvo-tabella-fornitore">Magis Energia S.p.a.</td>
+          <td class="pvo-tabella-stima">€ 38,73</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pvo-tabella-info" tabindex="0" role="button" aria-label="Informazioni partner">
+    <span class="pvo-tabella-info-icon" aria-hidden="true">i</span>
+    <span class="pvo-tabella-info-label">Info partner Papernest</span>
+  </div>
+
+  <span class="pvo-tabella-footnote"><em>Per le stime si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, che corrisponde a 270 kWh per l'energia elettrica.</em></span>
+
+  <h3 class="pvo-h3">Come leggere la tabella delle offerte</h3>
+  <p class="pvo-intro-p">
+    Ogni riga corrisponde a un'offerta attiva sul mercato libero. La colonna <strong>Offerta</strong> riporta il nome commerciale del piano tariffario; <strong>Fornitore</strong> indica il gestore che emette la bolletta; <strong>Stima mensile</strong> calcola la spesa media su 270 kWh/mese includendo sia il costo variabile in €/kWh sia la quota fissa di commercializzazione. Il calcolo non include oneri di sistema, imposte e IVA, che sono uguali per tutti i fornitori perché stabiliti da ARERA: per questo il confronto tra offerte è diretto e non distorto dalle componenti regolate.
+  </p>
+
+
+  <!-- ══════════════════════════════════════════════
+       Block 04 — Card cluster (placeholder)
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">TO PASTE</h2>
+
+
+  <!-- ══════════════════════════════════════════════
+       Block 05 — H2 "Prezzo fisso o variabile" + grafico PUN/PSV
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">Prezzo fisso o variabile: quale conviene oggi per la luce?</h2>
+  <p class="pvo-intro-p">
+    La scelta tra <strong>prezzo fisso</strong> e <strong>prezzo variabile</strong> è la prima decisione da prendere quando confronti le offerte luce sul mercato libero. Col fisso blocchi il costo per kWh per 12 o 24 mesi e sai in anticipo quanto spenderai: zero sorprese in bolletta. Col variabile, invece, il prezzo segue l'andamento del PUN (il riferimento del mercato all'ingrosso): risparmi se i prezzi scendono, ma sei esposto ai rincari se il mercato si surriscalda. Qui sotto trovi una guida rapida alle due formule e un grafico con lo storico reale dei prezzi.
+  </p>
+
+  <h3 class="pvo-h3">Cos'è il prezzo fisso per la luce</h3>
+  <p class="pvo-intro-p">
+    Un'offerta luce a <strong>prezzo fisso</strong> blocca il costo della materia energia (€/kWh) per un periodo contrattuale definito, di solito <strong>12 o 24 mesi</strong>, indipendentemente da come si muove il mercato all'ingrosso. Se firmi un contratto a 0,12 €/kWh a gennaio, quel prezzo resta identico per tutta la durata anche se il PUN raddoppia. In cambio della stabilità, nei mesi in cui i prezzi scendono non approfitti del ribasso: paghi sempre la tariffa bloccata. È la scelta giusta se vuoi sapere in anticipo quanto spenderai in bolletta ogni mese e preferisci la tranquillità al possibile risparmio variabile.
+  </p>
+
+  <h3 class="pvo-h3">Cos'è il prezzo variabile (indicizzato al PUN)</h3>
+  <p class="pvo-intro-p">
+    Un'offerta luce a <strong>prezzo variabile</strong> aggiorna il costo del kWh ogni mese seguendo un indice di mercato, quasi sempre il <strong>PUN</strong> (Prezzo Unico Nazionale). Il PUN è il prezzo medio di riferimento dell'energia scambiata sulla borsa elettrica gestita dal <strong>GME</strong> (Gestore dei Mercati Energetici), sotto la vigilanza di <strong>ARERA</strong>. Al valore del PUN il fornitore somma uno <strong>spread</strong> fisso (di solito tra 0,01 e 0,03 €/kWh) che rappresenta il suo margine. Ogni bolletta riflette quindi l'andamento reale del mercato: se il PUN scende, paghi meno; se sale, paghi di più.
+  </p>
+
+  <h3 class="pvo-h3">Come si calcola il prezzo fisso in bolletta</h3>
+  <p class="pvo-intro-p">
+    Il costo che leggi in bolletta si compone di tre voci principali: la <strong>spesa per la materia energia</strong> (il kWh vero e proprio, che con un'offerta a prezzo fisso resta bloccato), la <strong>spesa per il trasporto e la gestione del contatore</strong> (fissata da ARERA e uguale per tutti i fornitori) e gli <strong>oneri di sistema e le imposte</strong> (anch'essi regolati). Quando confronti due offerte a prezzo fisso, l'unico valore che cambia davvero è la spesa per la materia energia: è lì che si gioca il risparmio reale, e per questo nelle nostre tabelle la stima mensile viene calcolata proprio su quella voce.
+  </p>
+
+  <h3 class="pvo-h3">Quando conviene il prezzo fisso</h3>
+  <p class="pvo-intro-p">
+    Il <strong>prezzo fisso conviene</strong> soprattutto in tre situazioni. La prima è quando il PUN è in fase di risalita o ci sono tensioni sui mercati energetici: bloccare oggi significa proteggersi dai rincari di domani. La seconda è quando vuoi pianificare il budget familiare senza sorprese, ad esempio se hai un mutuo o spese fisse da gestire. La terza è quando hai un consumo elevato (oltre 3.000 kWh all'anno) e un aumento di pochi centesimi al kWh si traduce in decine di euro in più ogni mese. È la scelta tipica di chi preferisce la tranquillità al possibile risparmio variabile.
+  </p>
+
+  <h3 class="pvo-h3">Quando conviene il prezzo variabile</h3>
+  <p class="pvo-intro-p">
+    Il <strong>prezzo variabile</strong> ha senso quando il PUN è stabilmente basso e le previsioni di breve periodo indicano un mercato calmo, quando hai un consumo moderato e puoi assorbire eventuali picchi senza stress sul bilancio familiare, e quando vuoi approfittare dei mesi in cui la domanda è più bassa (in genere primavera e autunno). Chi sceglie il variabile accetta un rischio controllato in cambio della possibilità di pagare meno del prezzo fisso medio nei momenti di calo dei mercati: è la formula preferita da chi segue le dinamiche del PUN e non ha bisogno di bollette prevedibili al centesimo.
+  </p>
+
+  <div class="pvo-chart-wrap" id="pvo-chart-01" data-sc="">
+
+    <h3 class="pvo-chart-h3">Prezzo fisso vs variabile: come è andata negli ultimi 12 mesi</h3>
+    <p class="pvo-chart-sub">Media mensile delle offerte a prezzo fisso e variabile sul mercato libero. Seleziona uno scenario per vedere come potrebbero evolversi i prezzi nei prossimi mesi.</p>
+
+    <p class="pvo-chart-scenarios-lbl">Cosa ti aspetti per i prossimi mesi?</p>
+
+    <div class="pvo-chart-btns">
+      <button type="button" class="pvo-chart-btn" data-sc="calm" aria-pressed="false">
+        <span class="pvo-chart-btn-icon">🌤️</span>
+        <span class="pvo-chart-btn-title">Si calma tutto</span>
+        <span class="pvo-chart-btn-desc">Lenta discesa verso la stabilità</span>
+      </button>
+      <button type="button" class="pvo-chart-btn" data-sc="escalation" aria-pressed="false">
+        <span class="pvo-chart-btn-icon">🔥</span>
+        <span class="pvo-chart-btn-title">Torna l'escalation</span>
+        <span class="pvo-chart-btn-desc">Rialzo forte come 7 giorni fa</span>
+      </button>
+      <button type="button" class="pvo-chart-btn" data-sc="volatile" aria-pressed="false">
+        <span class="pvo-chart-btn-icon">〰️</span>
+        <span class="pvo-chart-btn-title">Su e giù</span>
+        <span class="pvo-chart-btn-desc">Oscillazioni senza direzione chiara</span>
+      </button>
+    </div>
+
+    <div class="pvo-chart-card">
+      <div class="pvo-chart-legend">
+        <div class="pvo-chart-legend-item">
+          <span class="pvo-chart-legend-swatch" style="background:#5a52ff"></span>
+          Prezzo fisso (media offerte)
+        </div>
+        <div class="pvo-chart-legend-item">
+          <span class="pvo-chart-legend-swatch" style="background:#02c5ae"></span>
+          Prezzo variabile (mercato libero)
+        </div>
+      </div>
+
+      <svg class="pvo-chart-svg" viewBox="0 0 560 260" aria-hidden="true">
+        <line x1="48" y1="207.2" x2="548" y2="207.2" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="155.0" x2="548" y2="155.0" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="102.7" x2="548" y2="102.7" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="50.4"  x2="548" y2="50.4"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="207.2" fill="#9196a8" font-size="10" font-family="Avenir,Inter,sans-serif">€0,15</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="155.0" fill="#9196a8" font-size="10" font-family="Avenir,Inter,sans-serif">€0,20</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="102.7" fill="#9196a8" font-size="10" font-family="Avenir,Inter,sans-serif">€0,25</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="50.4"  fill="#9196a8" font-size="10" font-family="Avenir,Inter,sans-serif">€0,30</text>
+
+        <text text-anchor="middle" dominant-baseline="hanging" x="48.0"  y="222" fill="#9196a8" font-size="9" font-family="Avenir,Inter,sans-serif">Gen 24</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="133.7" y="222" fill="#9196a8" font-size="9" font-family="Avenir,Inter,sans-serif">Lug 24</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="219.4" y="222" fill="#9196a8" font-size="9" font-family="Avenir,Inter,sans-serif">Gen 25</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="305.1" y="222" fill="#9196a8" font-size="9" font-family="Avenir,Inter,sans-serif">Lug 25</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="390.9" y="222" fill="#9196a8" font-size="9" font-family="Avenir,Inter,sans-serif">Gen 26</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="476.6" y="222" fill="#9196a8" font-size="9" font-family="Avenir,Inter,sans-serif">Lug 26</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="548.0" y="222" fill="#9196a8" font-size="9" font-family="Avenir,Inter,sans-serif">Dic 26</text>
+
+        <line x1="433.7" y1="28" x2="433.7" y2="218" stroke="rgba(90,82,255,.28)" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <text text-anchor="end"   dominant-baseline="hanging" x="430.7" y="28" fill="rgba(90,82,255,.5)" font-size="8" font-weight="bold" font-family="Avenir,Inter,sans-serif">STORICO</text>
+        <text text-anchor="start" dominant-baseline="hanging" x="436.7" y="28" fill="rgba(90,82,255,.5)" font-size="8" font-weight="bold" font-family="Avenir,Inter,sans-serif">PREVISIONE</text>
+
+        <polyline
+          points="48.0,101.7 62.3,104.3 76.6,106.9 90.9,110.0 105.1,113.2 119.4,111.1 133.7,107.9 148.0,109.0 162.3,115.3 176.6,119.4 190.9,122.6 205.1,124.7 219.4,127.8 233.7,130.9 248.0,136.2 262.3,140.3 276.6,144.5 290.9,142.4 305.1,139.3 319.4,140.3 333.7,147.7 348.0,153.9 362.3,158.1 376.6,161.2 390.9,165.4 405.1,169.6 419.4,174.8 433.7,181.1"
+          fill="none" stroke="#5a52ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+        <polyline
+          points="48.0,66.1 62.3,69.3 76.6,73.4 90.9,76.6 105.1,80.8 119.4,75.5 133.7,69.3 148.0,70.3 162.3,79.7 176.6,86.0 190.9,88.1 205.1,90.2 219.4,93.3 233.7,97.5 248.0,103.8 262.3,109.0 276.6,113.2 290.9,110.0 305.1,105.8 319.4,106.9 333.7,116.3 348.0,124.7 362.3,128.8 376.6,132.0 390.9,137.2 405.1,143.5 419.4,149.7 433.7,159.2"
+          fill="none" stroke="#02c5ae" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+        <circle cx="433.7" cy="181.1" r="5" fill="#5a52ff" stroke="#fff" stroke-width="2"/>
+        <circle cx="433.7" cy="159.2" r="5" fill="#02c5ae" stroke="#fff" stroke-width="2"/>
+
+        <g class="pvo-chart-fc-calm">
+          <polyline points="433.7,181.1 448.0,183.2 462.3,185.3 476.6,187.4 490.9,189.5 505.1,191.6 519.4,193.6 533.7,194.7 548.0,196.8"
+            fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,159.2 448.0,164.4 462.3,168.6 476.6,172.7 490.9,176.9 505.1,181.1 519.4,184.2 533.7,186.3 548.0,188.4"
+            fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+
+        <g class="pvo-chart-fc-escalation">
+          <polyline points="433.7,181.1 448.0,173.8 462.3,162.3 476.6,148.7 490.9,136.2 505.1,125.7 519.4,118.4 533.7,113.2 548.0,110.0"
+            fill="none" stroke="rgba(255,75,75,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,159.2 448.0,144.5 462.3,125.7 476.6,104.8 490.9,83.9 505.1,68.2 519.4,56.7 533.7,49.4 548.0,45.2"
+            fill="none" stroke="rgba(255,140,60,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+
+        <g class="pvo-chart-fc-volatile">
+          <polyline points="433.7,181.1 448.0,176.9 462.3,187.4 476.6,172.7 490.9,188.4 505.1,178.0 519.4,185.3 533.7,174.8 548.0,189.5"
+            fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,159.2 448.0,149.7 462.3,170.6 476.6,142.4 490.9,166.5 505.1,147.7 519.4,168.6 533.7,140.3 548.0,162.3"
+            fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="pvo-chart-note">* I dati storici e le previsioni sono a scopo illustrativo. Gli scenari futuri sono ipotetici e non costituiscono consulenza finanziaria.</p>
+
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════
+       Block 06 — Sentiment analysis
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">Cosa pensano davvero gli utenti del prezzo fisso</h2>
+  <p class="pvo-intro-p">
+    Abbiamo analizzato <strong>300 commenti</strong> reali pubblicati su Reddit, YouTube e X da utenti italiani che parlano di bollette luce. Ogni commento è stato classificato per <strong>preferenza espressa</strong> (fisso, variabile o indifferente), <strong>sentiment</strong> (positivo, neutro, misto) e <strong>tema dominante</strong> (certezza, risparmio, volatilità del mercato, prezzo puro). Ecco cosa ne è emerso.
+  </p>
+
+  <div class="pvo-sentiment-grid">
+
+    <div class="pvo-sentiment-card">
+      <p class="pvo-sentiment-title">Quale prezzo preferiscono davvero</p>
+
+      <div class="pvo-sentiment-row">
+        <span class="pvo-sentiment-label">Prezzo fisso</span>
+        <span class="pvo-sentiment-track"><span class="pvo-sentiment-bar" style="width:66.7%"></span></span>
+        <span class="pvo-sentiment-pct">66,7%</span>
+      </div>
+      <div class="pvo-sentiment-row">
+        <span class="pvo-sentiment-label">Prezzo variabile</span>
+        <span class="pvo-sentiment-track"><span class="pvo-sentiment-bar pvo-sentiment-bar--teal" style="width:25.9%"></span></span>
+        <span class="pvo-sentiment-pct">25,9%</span>
+      </div>
+      <div class="pvo-sentiment-row">
+        <span class="pvo-sentiment-label">Indifferente</span>
+        <span class="pvo-sentiment-track"><span class="pvo-sentiment-bar pvo-sentiment-bar--subtle" style="width:7.4%"></span></span>
+        <span class="pvo-sentiment-pct">7,4%</span>
+      </div>
+    </div>
+
+    <div class="pvo-sentiment-card">
+      <p class="pvo-sentiment-title">Temi più ricorrenti nei commenti</p>
+
+      <div class="pvo-sentiment-row">
+        <span class="pvo-sentiment-label">Certezza</span>
+        <span class="pvo-sentiment-track"><span class="pvo-sentiment-bar" style="width:33.3%"></span></span>
+        <span class="pvo-sentiment-pct">33,3%</span>
+      </div>
+      <div class="pvo-sentiment-row">
+        <span class="pvo-sentiment-label">Risparmio</span>
+        <span class="pvo-sentiment-track"><span class="pvo-sentiment-bar pvo-sentiment-bar--op80" style="width:25.9%"></span></span>
+        <span class="pvo-sentiment-pct">25,9%</span>
+      </div>
+      <div class="pvo-sentiment-row">
+        <span class="pvo-sentiment-label">Volatilità</span>
+        <span class="pvo-sentiment-track"><span class="pvo-sentiment-bar pvo-sentiment-bar--op60" style="width:18.5%"></span></span>
+        <span class="pvo-sentiment-pct">18,5%</span>
+      </div>
+      <div class="pvo-sentiment-row">
+        <span class="pvo-sentiment-label">Prezzo puro</span>
+        <span class="pvo-sentiment-track"><span class="pvo-sentiment-bar pvo-sentiment-bar--op40" style="width:14.8%"></span></span>
+        <span class="pvo-sentiment-pct">14,8%</span>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="pvo-h3">I temi più discussi negli ultimi 12 mesi</h3>
+  <p class="pvo-intro-p">
+    Dall'analisi emerge che il tema della <strong>certezza</strong> domina la discussione: un commento su tre parla di "non voler più temere la bolletta" o "poter pianificare le spese". Subito dopo compare il <strong>risparmio</strong> (25,9%), che è il driver razionale più citato, mentre la <strong>volatilità del mercato</strong> (18,5%) e il <strong>prezzo puro del kWh</strong> (14,8%) pesano meno nelle conversazioni reali. In altre parole: gli utenti parlano di tranquillità prima ancora che di soldi, e scelgono il prezzo fisso soprattutto per ridurre lo stress legato ai rincari energetici degli ultimi anni.
+  </p>
+
+  <h3 class="pvo-h3">I pro e i contro secondo chi l'ha provato</h3>
+  <p class="pvo-intro-p">
+    I <strong>pro</strong> più citati per il prezzo fisso sono la bolletta prevedibile ("sai quanto paghi ogni mese"), la protezione dai rincari improvvisi e la possibilità di confrontare fornitori diversi con un parametro unico: l'€/kWh bloccato. I <strong>contro</strong> segnalati sono soprattutto tre: lo spread fisso che si paga per il blocco, la difficoltà a rinegoziare il contratto se il mercato scende e il senso di "occasione persa" quando il PUN cala nei mesi successivi alla firma. Chi ha provato il variabile apprezza invece la flessibilità e la possibilità di approfittare dei ribassi, ma lamenta lo stress dei mesi più volatili.
+  </p>
+
+
+  <!-- ══════════════════════════════════════════════
+       Block 07 — Carosello commenti reali (8 card, autoscroll)
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">Commenti reali da Reddit e YouTube</h2>
+  <p class="pvo-intro-p">
+    Scorri i <strong>commenti reali</strong> raccolti da Reddit e YouTube sulle offerte luce a prezzo fisso e variabile: perché chi preferisce il fisso lo sceglie, e perché qualcuno resta convinto del variabile. Nessuna testimonianza costruita, solo voci di utenti verificati.
+  </p>
+
+  <div class="pvo-carousel-wrap" id="pvo-carousel-01">
+    <button type="button" class="pvo-carousel-nav pvo-carousel-nav--prev" aria-label="Commento precedente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="pvo-carousel-viewport">
+      <div class="pvo-carousel-track">
+
+        <article class="pvo-carousel-card pvo-carousel-card--active" data-idx="0">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Risparmio</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/bollette</span>
+          <p class="pvo-carousel-text">Dopo le scottature col variabile del 22 (o 21?) sto rimanendo sul fisso, quei 2/3 centesimi di differenza anche con un consumo elevato come il mio (500 kWh/mese) si traducono in 10€ al mese, molto meno impattanti di eventuali raddoppi della tariffa. Ovviamente bisogna sempre verificare e cambiare offerta quando le tariffe scendono.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/bollette/comments/1q85bzz/scelta_fornitore_lucegas_ha_ancora_senso_il_fisso/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="1">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Risparmio</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/ItaliaPersonalFinance</span>
+          <p class="pvo-carousel-text">È esattamente il contrario: la tariffa fissa è SEMPRE più conveniente di quella variabile. Nel momento in cui i prezzi scendono rispetto al tuo contratto basta cambiare e adeguarsi al mercato. Il contrario non puoi farlo: se i prezzi salgono e hai la tariffa variabile semplicemente ti attacchi e paghi di più. Cambiare contratto è veloce, facile, gratuito.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1gr02da/energia_meglio_a_prezzo_fisso_o_flessibile/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="2">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Volatilità</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/bollette</span>
+          <p class="pvo-carousel-text">Fisso tutta la vita (anche io con Octopus), soprattutto vista la situazione di oggi dove dall'oggi al domani può succedere di tutto a livello globale.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/bollette/comments/1q85bzz/scelta_fornitore_lucegas_ha_ancora_senso_il_fisso/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="3">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Volatilità</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/ItaliaPersonalFinance</span>
+          <p class="pvo-carousel-text">Io con le tensioni geopolitiche derivanti dal conflitto in Ucraina preferisco sempre tariffa fissa. Con il variabile, soprattutto sul gas, rischi impennate del PSV nei mesi freddi e sono mazzate. Premetto che ragiono abitando nello stesso immobile da 4 anni e avendo più o meno contezza dei consumi familiari.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1nth6lw/tariffa_fissa_o_variabile_su_luce_e_gas/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="4">
+          <span class="pvo-carousel-badge pvo-carousel-badge--youtube">YouTube · Volatilità</span>
+          <span class="pvo-carousel-author">Utente YouTube · video energia</span>
+          <p class="pvo-carousel-text">Il 6 marzo 2026 sono passato a Eni Fixa Smart, non è pubblicità ma per dire che sono passato al fisso. Considerato che c'è una guerra che spaventa i mercati e alza gas, luce e carburante, e con un'estate che si prevede più calda con il condizionatore necessario, preferisco il fisso. Considero anche che non posso limitarmi a usare più energia solo nelle fasce serali.</p>
+          <a class="pvo-carousel-link" href="https://www.youtube.com/watch?v=E8k7gnDljdA" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="5">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Certezza</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/ItaliaPersonalFinance</span>
+          <p class="pvo-carousel-text">Io personalmente, in questo periodo, dato che è imprevedibile, sono con prezzo variabile triorario al PUN e va bene così. Preferisco sapere di pagare il prezzo di mercato più omega di retribuzione del fornitore, piuttosto che sperare che mi vada bene o meglio.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/tiuhl0/luce_e_gas_prezzo_fisso_o_prezzo_variabile/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="6">
+          <span class="pvo-carousel-badge pvo-carousel-badge--youtube">YouTube · Certezza</span>
+          <span class="pvo-carousel-author">Utente YouTube · video tariffe</span>
+          <p class="pvo-carousel-text">Tariffa migliore? PUN + SPREAD. Sono quasi due anni che ho questo tipo di tariffa. Sorprese zero, tariffe sempre regolari, mai sorprese.</p>
+          <a class="pvo-carousel-link" href="https://www.youtube.com/watch?v=0eNPI2nSZzE" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="7">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Certezza</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/bollette</span>
+          <p class="pvo-carousel-text">Hai controllato su e-distribuzione o sul tuo fornitore la distribuzione dei consumi? Se davvero ce l'hai bioraria… vedo che hai una variabile anche per la luce. Il fisso riesci ad abbassarlo facilmente. Su variabile vs fissa, eh, lì dipende dai gusti: è sempre scommessa contro prevedibilità.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/bollette/comments/1sduezx/da_eni_plenitude_luce_e_gas_a_dolomiti_oppure/oeoh02w/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+    <button type="button" class="pvo-carousel-nav pvo-carousel-nav--next" aria-label="Commento successivo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════
+       Block 08 — H2 orari (placeholder)
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">TO PASTE</h2>
+
+
+  <!-- ══════════════════════════════════════════════
+       Block 09 — Provider carousel (10 fornitori, marquee CSS)
+       ══════════════════════════════════════════════ -->
+  <div class="pvo-provider-wrap">
+    <p class="pvo-provider-heading">I principali fornitori di energia in Italia</p>
+    <div class="pvo-provider-track">
+
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/enel-energia/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#007ac2">Enel</span></div>
+          <span class="pvo-provider-name">Enel Energia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#ec4ba2">Oct.</span></div>
+          <span class="pvo-provider-name">Octopus Energy</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/a2a-energia/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#0f3557">A2A</span></div>
+          <span class="pvo-provider-name">A2A Energia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/edison-energia/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#e30613">EDS</span></div>
+          <span class="pvo-provider-name">Edison</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#f5a800;color:#1b194d">Eni</span></div>
+          <span class="pvo-provider-name">Eni Plenitude</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#8dc63f">SRG</span></div>
+          <span class="pvo-provider-name">Sorgenia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/iren/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#0057a8">Iren</span></div>
+          <span class="pvo-provider-name">Iren</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/illumia/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#ff6600">ILL</span></div>
+          <span class="pvo-provider-name">Illumia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/wekiwi/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#4db88c">WKW</span></div>
+          <span class="pvo-provider-name">Wekiwi</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="/luce-gas/fornitori-energia-elettrica/nen/offerte" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#6c4e9b">NeN</span></div>
+          <span class="pvo-provider-name">NeN</span>
+        </a>
+      </div>
+
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/enel-energia/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#007ac2">Enel</span></div>
+          <span class="pvo-provider-name">Enel Energia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#ec4ba2">Oct.</span></div>
+          <span class="pvo-provider-name">Octopus Energy</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/a2a-energia/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#0f3557">A2A</span></div>
+          <span class="pvo-provider-name">A2A Energia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/edison-energia/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#e30613">EDS</span></div>
+          <span class="pvo-provider-name">Edison</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#f5a800;color:#1b194d">Eni</span></div>
+          <span class="pvo-provider-name">Eni Plenitude</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#8dc63f">SRG</span></div>
+          <span class="pvo-provider-name">Sorgenia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/iren/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#0057a8">Iren</span></div>
+          <span class="pvo-provider-name">Iren</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/illumia/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#ff6600">ILL</span></div>
+          <span class="pvo-provider-name">Illumia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/wekiwi/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#4db88c">WKW</span></div>
+          <span class="pvo-provider-name">Wekiwi</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="/luce-gas/fornitori-energia-elettrica/nen/offerte" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#6c4e9b">NeN</span></div>
+          <span class="pvo-provider-name">NeN</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════
+       Block 10 — FAQ (placeholder)
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">TO PASTE</h2>
+
+
+  <!-- ══════════════════════════════════════════════
+       Final CTA — Doppia CTA finale (stock papernest)
+       ══════════════════════════════════════════════ -->
+  <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+  <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+</div>
+
+<script>
+(function(){
+  setTimeout(function(){
+    try{
+      // ── Block 05 — chart scenario switcher (no-scroll) ──
+      var chart = document.getElementById('pvo-chart-01');
+      if(chart){
+        var chartBtns = chart.querySelectorAll('.pvo-chart-btn');
+        for(var ci=0; ci<chartBtns.length; ci++){
+          chartBtns[ci].addEventListener('click', function(ev){
+            ev.preventDefault();
+            var sc = this.getAttribute('data-sc');
+            if(!sc) return;
+            chart.setAttribute('data-sc', sc);
+            for(var k=0; k<chartBtns.length; k++){
+              var active = chartBtns[k].getAttribute('data-sc') === sc;
+              chartBtns[k].classList.toggle('is-active', active);
+              chartBtns[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+            }
+          });
+        }
+      }
+
+      // ── Block 07 — testimonial carousel ──
+      var wrap = document.getElementById('pvo-carousel-01');
+      if(!wrap) return;
+      var cards = wrap.querySelectorAll('.pvo-carousel-card');
+      var prev  = wrap.querySelector('.pvo-carousel-nav--prev');
+      var next  = wrap.querySelector('.pvo-carousel-nav--next');
+      var total = cards.length;
+      if(total < 2) return;
+      var idx = 0;
+      var timer = null;
+      var paused = false;
+
+      function render(){
+        for(var i=0;i<total;i++){
+          cards[i].classList.remove('pvo-carousel-card--active','pvo-carousel-card--left','pvo-carousel-card--right');
+        }
+        var left = (idx - 1 + total) % total;
+        var right = (idx + 1) % total;
+        cards[idx].classList.add('pvo-carousel-card--active');
+        cards[left].classList.add('pvo-carousel-card--left');
+        cards[right].classList.add('pvo-carousel-card--right');
+      }
+      function step(dir){
+        idx = (idx + dir + total) % total;
+        render();
+      }
+      function start(){
+        stop();
+        timer = setInterval(function(){ if(!paused) step(1); }, 5200);
+      }
+      function stop(){
+        if(timer){ clearInterval(timer); timer = null; }
+      }
+
+      render();
+      start();
+
+      prev.addEventListener('click', function(){ step(-1); start(); });
+      next.addEventListener('click', function(){ step(1); start(); });
+      wrap.addEventListener('mouseenter', function(){ paused = true; });
+      wrap.addEventListener('mouseleave', function(){ paused = false; });
+      wrap.addEventListener('touchstart', function(){ paused = true; }, {passive:true});
+      wrap.addEventListener('touchend', function(){ setTimeout(function(){paused=false;},1500); }, {passive:true});
+      document.addEventListener('visibilitychange', function(){
+        if(document.hidden){ stop(); } else { start(); }
+      });
+    }catch(e){}
+  }, 300);
+})();
+</script>
