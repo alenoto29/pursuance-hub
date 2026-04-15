@@ -52,41 +52,46 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 
 ## Progetti — leggere SEMPRE l'entry point locale prima di operare
 
-| Progetto | Path | Entry point |
-|---|---|---|
-| scheda-offerta | `work/scheda-offerta/` | CLAUDE.md |
-| spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
-| sentiment_insta | `work/sentiment_insta/` | CLAUDE.md |
-| landing-risparmio | `work/landing-risparmio/` | CLAUDE.md |
-| lead-gen | `work/lead-gen/` | CLAUDE.md |
-| off-page | `work/off-page/` | CLAUDE.md |
-| design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
-| seo-audit | `work/skills/seo-audit/` | CLAUDE.md |
-| audit | `work/audit/` | CLAUDE.md |
-| outreach-publishers | `work/outreach-publishers/` | CLAUDE.md |
-| outreach-engine | `work/outreach-engine/` | CLAUDE.md |
-| arera | `work/arera/` | CLAUDE.md |
-| costanti | `work/costanti/` | CLAUDE.md |
-| x-or-y | `work/x or Y/` | CLAUDE.md |
-| papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
-| team-kit | `work/team-kit/` | CLAUDE.md |
-| cta-analysis | `work/cta-analysis/` | CLAUDE.md |
-| transcript | `work/transcript/` | CLAUDE.md |
-| cmo-onboarding | `work/cmo-onboarding/` | CLAUDE.md |
-| 29 | `personal/29/` | CLAUDE.md |
-| tools-brainstorming | `work/tools-brainstorming/` | README.md |
-| high-energy-funnel | `work/high-energy-funnel/` | SPEC.md + README.md |
-| ai-seo-course | `work/ai-seo-course/` | — (naviga la cartella) |
-| context | `work/context/` | — |
-| workflows | `work/workflows/` | — |
-| sentiment-energia | `work/sentiment-energia/` | CLAUDE.md |
-| pag-verticali-offerte | `work/pag-verticali-offerte/` | — (naviga la cartella) |
-| study/* | `study/` | PIANO.md nella root di ogni corso |
+| Progetto | Path | Entry point | Stato |
+|---|---|---|---|
+| scheda-offerta | `work/scheda-offerta/` | CLAUDE.md | active |
+| spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md | active |
+| off-page | `work/off-page/` | CLAUDE.md | active |
+| design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md | active |
+| outreach-publishers | `work/outreach-publishers/` | CLAUDE.md | active |
+| outreach-engine | `work/outreach-engine/` | CLAUDE.md | active |
+| arera | `work/arera/` | CLAUDE.md | active |
+| costanti | `work/costanti/` | CLAUDE.md | active |
+| x-or-y | `work/x or Y/` | CLAUDE.md | active |
+| seo-audit | `work/skills/seo-audit/` | CLAUDE.md | active |
+| audit | `work/audit/` | CLAUDE.md | active |
+| cta-analysis | `work/cta-analysis/` | CLAUDE.md | active |
+| sentiment-energia | `work/sentiment-energia/` | CLAUDE.md | active |
+| pag-verticali-offerte | `work/pag-verticali-offerte/` | — (naviga la cartella) | active |
+| papernest-blocks | `work/papernest-blocks/` | CLAUDE.md | active |
+| team-kit | `work/team-kit/` | CLAUDE.md | active |
+| high-energy-funnel | `work/high-energy-funnel/` | SPEC.md + README.md | active |
+| 29 | `personal/29/` | CLAUDE.md | active |
+| landing-risparmio | `work/landing-risparmio/` | CLAUDE.md | inactive |
+| lead-gen | `work/lead-gen/` | CLAUDE.md | inactive |
+| sentiment_insta | `work/sentiment_insta/` | CLAUDE.md | inactive |
+| cmo-onboarding | `work/cmo-onboarding/` | CLAUDE.md | inactive |
+| tools-brainstorming | `work/tools-brainstorming/` | README.md | inactive |
+| ai-seo-course | `work/ai-seo-course/` | — (naviga la cartella) | inactive |
+| context | `work/context/` | — | inactive |
+| workflows | `work/workflows/` | — | inactive |
+| transcript | `work/transcript/` | CLAUDE.md | inactive |
+| study/* | `study/` | PIANO.md nella root di ogni corso | active |
+
+> Stato `inactive` = non toccato di recente, non in pipeline corrente. Aggiornare quando un progetto torna attivo.
 
 ## Setup
 
 ```bash
-# Python 3.14+. Verifica dipendenze globali:
+# Python 3.14+. Verifica versione:
+python3 --version  # deve essere >= 3.14
+
+# Verifica dipendenze globali:
 python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"
 ```
 
@@ -141,7 +146,7 @@ Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, riesegu
 Alcuni progetti usano `config.yaml` per path, soglie e default (es. `work/costanti/config.yaml`). Usare questo formato per config strutturate — non creare `.env` per variabili non segrete.
 
 ### Pipeline script
-I tool Python in pipeline usano prefisso numerico per l'ordine di esecuzione (es. `00_demo.py` → `09_reflect.py` in `work/scheda-offerta/tools/`). Rispettare la numerazione quando si aggiungono step.
+I tool Python in pipeline usano prefisso numerico per l'ordine di esecuzione (es. `00_demo.py` → `09_reflect.py` in `work/scheda-offerta/tools/`). Rispettare la numerazione quando si aggiungono step. Padding minimo 2 cifre (`00_`, `01_`, ..., `10_`, `11_`) — nessun limite superiore.
 
 ### Subagent per pipeline lunghe
 Per pipeline > 5 step o task pesanti in contesto, usare subagent freschi (Agent tool) per i singoli step:
@@ -225,6 +230,7 @@ Quando devi capire codebase, docs o qualsiasi file di un progetto che ha un `gra
 2. Leggere file raw solo se Alessandro dice esplicitamente "leggi il file" / "guarda il file X"
 3. Se il grafo è stato costruito con `--wiki`, usa `graphify-out/wiki/index.md` come entrypoint per la navigazione strutturale
 4. Se `graphify-out/graph.json` non esiste nel progetto, ignora questa regola e procedi normalmente (non costruire il grafo da solo senza richiesta esplicita)
+5. Se `graphify-out/GRAPH_REPORT.md` esiste ma la data di build è > 30 giorni fa E Alessandro ha aggiunto file rilevanti nel frattempo → segnalare che il grafo potrebbe essere stale prima di usarlo, non usarlo silenziosamente
 
 ### Build del grafo per pursuance-hub — trigger "crea il grafo"
 
