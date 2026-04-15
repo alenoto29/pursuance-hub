@@ -1,0 +1,9 @@
+{
+  "_comment": "Min weeks between contacts before a journalist can be selected again. 'override_if_different_topic' relaxes the cooldown when the new topic is NOT in reports_sent for that journalist (lets us re-engage on fresh angle). null = no override. Soglie editabili dalla collega senza toccare codice.",
+  "exclusivity": { "min_weeks_since_contact": 8,  "override_if_different_topic": 4 },
+  "newsjacking": { "min_weeks_since_contact": 4,  "override_if_different_topic": 2 },
+  "discovery":   { "min_weeks_since_contact": 26, "override_if_different_topic": null },
+  "followup":    { "min_weeks_since_contact": 0,  "override_if_different_topic": null },
+  "escalation":  { "min_weeks_since_contact": 12, "override_if_different_topic": 6 },
+  "loyal-boost": { "min_weeks_since_contact": 6,  "override_if_different_topic": 3 }
+}

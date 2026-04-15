@@ -964,6 +964,30 @@
                 </select>
             </div>
             <div class="filter-group">
+                <label>Response Status</label>
+                <select id="filter-response-status">
+                    <option value="">Tutti</option>
+                    <option value="Loyal">⭐ Loyal</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Report Sent">Report Sent</option>
+                    <option value="Answered">Answered</option>
+                    <option value="Not answered">Not answered</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Old Contact">Old Contact</option>
+                    <option value="__never__">Mai contattati</option>
+                    <option value="__dormant__">Dormienti &gt;26w</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Publisher Scope</label>
+                <select id="filter-scope">
+                    <option value="">Tutti</option>
+                    <option value="national">National</option>
+                    <option value="european">European</option>
+                    <option value="global">Global</option>
+                </select>
+            </div>
+            <div class="filter-group">
                 <label>Cerca</label>
                 <input type="text" id="filter-search" placeholder="Publisher, giornalista, email...">
             </div>
@@ -1030,7 +1054,18 @@
                     <option value="dr-desc">DR (alto → basso)</option>
                     <option value="dr-asc">DR (basso → alto)</option>
                     <option value="journalists-desc">Giornalisti (più → meno)</option>
+                    <option value="gap-desc">Coverage gap (non contattati ↓)</option>
+                    <option value="response-desc">Response rate (alto → basso)</option>
                     <option value="name-asc">Nome (A → Z)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Scope</label>
+                <select id="pub-scope-filter">
+                    <option value="">Tutti</option>
+                    <option value="national">National</option>
+                    <option value="european">European</option>
+                    <option value="global">Global</option>
                 </select>
             </div>
         </div>
@@ -1454,6 +1489,8 @@
         const emailFilter = $("#filter-email-status").value;
         const reportsFilter = $("#filter-reports").value;
         const campaignFilter = $("#filter-campaign").value;
+        const responseFilter = $("#filter-response-status").value;
+        const scopeFilter = $("#filter-scope").value;
         const search = ($("#filter-search").value || "").toLowerCase().trim();
 
         return journalists.filter(j => {
@@ -1481,6 +1518,22 @@
             if (campaignFilter) {
                 const camps = j.campaigns || [];
                 if (!camps.includes(campaignFilter)) return false;
+            }
+
+            if (responseFilter) {
+                if (responseFilter === "__never__") {
+                    if (j.last_contacted) return false;
+                } else if (responseFilter === "__dormant__") {
+                    const w = j.weeks_since_contact || 0;
+                    if (!j.last_contacted || w < 26) return false;
+                } else {
+                    if ((j.response_status || "").toLowerCase() !== responseFilter.toLowerCase()) return false;
+                }
+            }
+
+            if (scopeFilter) {
+                const ps = (j.publisher_scope || "national").toLowerCase();
+                if (ps !== scopeFilter) return false;
             }
 
             if (search) {
@@ -1585,6 +1638,7 @@
                             <div class="detail-field"><strong>Testata:</strong> ${esc(j.publisher)}</div>
                             <div class="detail-field"><strong>Dominio:</strong> ${j.domain ? `<a href="https://${esc(j.domain)}" target="_blank">${esc(j.domain)}</a>` : "—"}</div>
                             <div class="detail-field"><strong>DR:</strong> ${j.dr || "—"}</div>
+                            <div class="detail-field"><strong>Scope:</strong> ${esc((j.publisher_scope || "national").toUpperCase())}</div>
                             ${j.media_group ? `<div class="detail-field"><strong>Gruppo:</strong> ${esc(j.media_group)}</div>` : ""}
                             ${j.media_type ? `<div class="detail-field"><strong>Tipo:</strong> ${esc(j.media_type)}</div>` : ""}
                             ${j.region ? `<div class="detail-field"><strong>Regione:</strong> ${esc(j.region)}</div>` : ""}
@@ -1595,7 +1649,8 @@
                             <div class="detail-field"><strong>Report inviati:</strong> ${j.reports_count}</div>
                             ${j.reports_sent.length ? `<div class="detail-reports">${j.reports_sent.map(r => `<span class="badge badge-report">${esc(r)}</span>`).join("")}</div>` : ""}
                             <div class="detail-field" style="margin-top:8px"><strong>Ultimo contatto:</strong> ${formatDate(j.last_contacted)}</div>
-                            ${j.response_status ? `<div class="detail-field"><strong>Risposta:</strong> ${esc(j.response_status)}</div>` : ""}
+                            ${j.weeks_since_contact ? `<div class="detail-field"><strong>Settimane da contatto:</strong> ${j.weeks_since_contact}</div>` : ""}
+                            ${j.response_status ? `<div class="detail-field"><strong>Risposta:</strong> ${(j.response_status || "").toLowerCase() === "loyal" ? "⭐ " : ""}${esc(j.response_status)}</div>` : ""}
                             ${j.contacted_by ? `<div class="detail-field"><strong>Contattato da:</strong> ${esc(j.contacted_by)}</div>` : ""}
                             ${j.notes ? `<div class="detail-field" style="margin-top:8px"><strong>Note:</strong> <em>${esc(j.notes)}</em></div>` : ""}
                             ${(j.campaigns || []).length ? `<div style="margin-top:8px"><strong style="font-size:11px;color:var(--text-muted)">CAMPAGNE</strong><div class="detail-topics">${j.campaigns.map(c => `<span class="badge badge-campaign">${esc(c)}</span>`).join("")}</div></div>` : ""}
@@ -1650,8 +1705,9 @@
         const search = ($("#pub-search").value || "").toLowerCase().trim();
         const drFilter = $("#pub-dr-filter").value;
         const sortBy = $("#pub-sort").value;
+        const scopeFilter = ($("#pub-scope-filter") && $("#pub-scope-filter").value) || "";
 
-        // Group journalists by publisher+market
+        // Group journalists by publisher+market — enriched with Mappa Redazioni metrics
         const pubMap = {};
         journalists.forEach(j => {
             if (pubMarketFilter && j.market !== pubMarketFilter) return;
@@ -1662,19 +1718,37 @@
                     publisher: j.publisher,
                     domain: j.domain,
                     dr: j.dr,
+                    scope: j.publisher_scope || "national",
                     journalists: [],
                     totalReports: 0,
                     topics: new Set(),
+                    contacted: 0,
+                    neverContacted: 0,
+                    answered: 0,
+                    loyalCount: 0,
                 };
             }
-            pubMap[key].journalists.push(j);
-            pubMap[key].totalReports += j.reports_count;
-            j.topics.forEach(t => pubMap[key].topics.add(t));
-            if (!pubMap[key].campaigns) pubMap[key].campaigns = new Set();
-            (j.campaigns || []).forEach(c => pubMap[key].campaigns.add(c));
+            const p = pubMap[key];
+            p.journalists.push(j);
+            p.totalReports += j.reports_count;
+            j.topics.forEach(t => p.topics.add(t));
+            if (!p.campaigns) p.campaigns = new Set();
+            (j.campaigns || []).forEach(c => p.campaigns.add(c));
+            if (j.last_contacted) p.contacted += 1;
+            else p.neverContacted += 1;
+            const rs = (j.response_status || "").toLowerCase();
+            if (rs === "answered" || rs === "report sent" || rs === "converted" || rs === "loyal") p.answered += 1;
+            if (rs === "loyal") p.loyalCount += 1;
+        });
+
+        // Derived metrics per publisher
+        Object.values(pubMap).forEach(p => {
+            p.coverageGap = p.journalists.length > 0 ? p.neverContacted / p.journalists.length : 0;
+            p.responseRate = p.contacted > 0 ? p.answered / p.contacted : 0;
         });
 
         let pubs = Object.values(pubMap);
+        if (scopeFilter) pubs = pubs.filter(p => (p.scope || "national") === scopeFilter);
 
         // Filter
         if (search) {
@@ -1699,6 +1773,8 @@
                 case "dr-desc": return b.dr - a.dr;
                 case "dr-asc": return a.dr - b.dr;
                 case "journalists-desc": return b.journalists.length - a.journalists.length;
+                case "gap-desc": return b.neverContacted - a.neverContacted;
+                case "response-desc": return b.responseRate - a.responseRate;
                 case "name-asc": return a.publisher.localeCompare(b.publisher);
                 default: return b.dr - a.dr;
             }
@@ -1717,15 +1793,30 @@
             ).join("");
             const moreCount = p.journalists.length > 5 ? p.journalists.length - 5 : 0;
 
+            // Mappa Redazioni: coverage + response rate color
+            const rrPct = Math.round(p.responseRate * 100);
+            let rrColor = "var(--text-subtle)";
+            if (p.contacted > 0) {
+                if (rrPct >= 40) rrColor = "var(--success)";
+                else if (rrPct >= 15) rrColor = "var(--warning)";
+                else rrColor = "var(--error)";
+            }
+            const scopeLabel = (p.scope || "national").toUpperCase();
+            const scopeBg = p.scope === "global" ? "#8b5cf6" : p.scope === "european" ? "#0ea5e9" : "#64748b";
+            const loyalBadge = p.loyalCount > 0
+                ? `<span style="display:inline-flex;align-items:center;gap:3px;background:rgba(251,191,36,0.15);color:#d97706;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;margin-left:6px">⭐ ${p.loyalCount} loyal</span>`
+                : "";
+
             html += `
             <div class="pub-card">
                 <div class="pub-card-header">
                     <div>
-                        <div class="pub-card-name">${esc(p.publisher)}</div>
+                        <div class="pub-card-name">${esc(p.publisher)} ${loyalBadge}</div>
                         <div class="pub-card-domain">${esc(p.domain)}</div>
                     </div>
-                    <div style="display:flex;align-items:center;gap:8px">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
                         ${marketPill(p.market)}
+                        <span style="display:inline-block;background:${scopeBg};color:#fff;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:0.03em">${scopeLabel}</span>
                         <div class="dr-cell">
                             <span class="dr-dot ${dc}"></span>
                             <span class="dr-num ${dc}">${p.dr || "—"}</span>
@@ -1738,16 +1829,16 @@
                         <div class="pub-card-stat-label">Giornalisti</div>
                     </div>
                     <div class="pub-card-stat">
+                        <div class="pub-card-stat-val" style="color:${p.neverContacted > 0 ? 'var(--warning)' : 'var(--text-subtle)'}">${p.neverContacted}</div>
+                        <div class="pub-card-stat-label">Mai contattati</div>
+                    </div>
+                    <div class="pub-card-stat">
+                        <div class="pub-card-stat-val" style="color:${rrColor}">${p.contacted > 0 ? rrPct + "%" : "—"}</div>
+                        <div class="pub-card-stat-label">Response rate</div>
+                    </div>
+                    <div class="pub-card-stat">
                         <div class="pub-card-stat-val">${p.totalReports}</div>
                         <div class="pub-card-stat-label">Report Inviati</div>
-                    </div>
-                    <div class="pub-card-stat">
-                        <div class="pub-card-stat-val">${p.topics.size}</div>
-                        <div class="pub-card-stat-label">Topics</div>
-                    </div>
-                    <div class="pub-card-stat">
-                        <div class="pub-card-stat-val">${p.campaigns.size}</div>
-                        <div class="pub-card-stat-label">Campagne</div>
                     </div>
                 </div>
                 <div class="pub-card-journalists">
@@ -1794,7 +1885,7 @@
     // ── Bind filter events ────────────────────────────────────────
     function bindFilters() {
         // Database filters
-        ["#filter-dr", "#filter-topic", "#filter-email-status", "#filter-reports", "#filter-campaign"].forEach(sel => {
+        ["#filter-dr", "#filter-topic", "#filter-email-status", "#filter-reports", "#filter-campaign", "#filter-response-status", "#filter-scope"].forEach(sel => {
             $(sel).addEventListener("change", renderTable);
         });
         $("#filter-search").addEventListener("input", renderTable);
@@ -1804,6 +1895,8 @@
             $("#filter-email-status").value = "";
             $("#filter-reports").value = "";
             $("#filter-campaign").value = "";
+            $("#filter-response-status").value = "";
+            $("#filter-scope").value = "";
             $("#filter-search").value = "";
             dbMarketFilter = "";
             renderMarketTabs();
@@ -1828,6 +1921,7 @@
         $("#pub-search").addEventListener("input", renderPublishers);
         $("#pub-dr-filter").addEventListener("change", renderPublishers);
         $("#pub-sort").addEventListener("change", renderPublishers);
+        if ($("#pub-scope-filter")) $("#pub-scope-filter").addEventListener("change", renderPublishers);
     }
 
     // Topic list for filter dropdown

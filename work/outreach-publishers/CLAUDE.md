@@ -146,13 +146,17 @@ python3 tools/build_knowledge_graph.py --connections "Nome"     # connessioni di
 ## Skill attiva: outreach-planner
 
 `skills/outreach-planner/SKILL.md` — applica il workflow decisionale off-page:
-1. Classifica il topic (hot/trendy/correlabile) → sceglie strategia (exclusivity/newsjacking)
-2. Seleziona batch giornalisti dimensionato per strategia e tier DR
-3. Genera email pitch 2-step personalizzate (chiede interesse, NON allega report)
+1. Classifica il topic (hot/trendy/correlabile) → sceglie strategia (exclusivity/newsjacking) + topic_scope
+2. Applica filtri hard: email reale, cooldown, publisher scope, loyal protection, uniqueness
+3. Seleziona batch giornalisti dimensionato per strategia e tier DR
+4. Genera email pitch 2-step personalizzate (chiede interesse, NON allega report)
+5. **QA gate obbligatorio** — `tools/validate_planner_output.py` valida ogni email contro `data.json` + cooldown + scope + loyal
 
-**3 modalità**: `primo` (default), `followup`, `escalation` (mid-tier)
-**Input**: `dashboard/data.json` + `dashboard/graph.json` + `references/workflow_offpage.md`
+**5 modalità**: `primo` (default), `followup`, `escalation` (mid-tier), `discovery` (mappa redazioni — privilegia mai/poco contattati), `loyal-boost` (chirurgico ≤3 per mantenere caldo il rapporto)
+
+**Input**: `dashboard/data.json` + `dashboard/graph.json` + `references/workflow_offpage.md` + `references/cooldown_policy.json` + `references/publisher_scope_overrides.json`
 **Output**: `dashboard/planner_results.js` + append a `outreach_history.js`
+**Gate**: `python3 tools/validate_planner_output.py --strategy <X> --topic-scope <Y>` — exit 0 obbligatorio prima del rilascio
 
 ## Tool legacy
 

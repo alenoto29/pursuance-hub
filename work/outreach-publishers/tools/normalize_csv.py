@@ -22,12 +22,55 @@ from datetime import datetime
 ROOT = Path(__file__).parent.parent
 INPUT_DIR = ROOT / "input"
 ENTITIES_DIR = ROOT / "entities"
+REFERENCES_DIR = ROOT / "references"
 OUTPUT_JS = ROOT / "dashboard" / "data.js"
 OUTPUT_JSON = ROOT / "dashboard" / "data.json"
 
 IT_CSV = INPUT_DIR / "DB Journalists - 🇮🇹 General DB.csv"
 ES_CSV = INPUT_DIR / "DB Journalists - 🇪🇸 General DB.csv"
 FR_CSV = INPUT_DIR / "DB Journalists - 🇫🇷 General DB (1).csv"
+
+SCOPE_OVERRIDES_FILE = REFERENCES_DIR / "publisher_scope_overrides.json"
+
+
+def load_scope_overrides() -> dict:
+    """Load european/global domain suffix overrides. Missing file → empty."""
+    if not SCOPE_OVERRIDES_FILE.exists():
+        return {"european": [], "global": []}
+    try:
+        data = json.loads(SCOPE_OVERRIDES_FILE.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return {"european": [], "global": []}
+    return {
+        "european": [d.lower().strip() for d in data.get("european", []) if d],
+        "global":   [d.lower().strip() for d in data.get("global", [])   if d],
+    }
+
+
+_SCOPE_OVERRIDES: dict | None = None
+
+
+def infer_scope(domain: str) -> str:
+    """Return 'global' | 'european' | 'national' based on domain suffix.
+
+    'global' wins over 'european' when both would match.
+    Domain match is suffix-based, so 'it.euronews.com' matches 'euronews.com'.
+    Empty/missing domain → 'national' (safe default).
+    """
+    global _SCOPE_OVERRIDES
+    if _SCOPE_OVERRIDES is None:
+        _SCOPE_OVERRIDES = load_scope_overrides()
+
+    if not domain:
+        return "national"
+    d = domain.lower().strip().lstrip("www.")
+    for suffix in _SCOPE_OVERRIDES["global"]:
+        if d == suffix or d.endswith("." + suffix):
+            return "global"
+    for suffix in _SCOPE_OVERRIDES["european"]:
+        if d == suffix or d.endswith("." + suffix):
+            return "european"
+    return "national"
 
 
 def clean(val: str) -> str:
@@ -116,6 +159,7 @@ def parse_it() -> list[dict]:
                 "publisher": last_pub["publisher"],
                 "domain": last_pub["domain"],
                 "dr": last_pub["dr"],
+                "publisher_scope": infer_scope(last_pub["domain"]),
                 "media_group": "",
                 "media_type": "",
                 "region": clean(row[21]) if len(row) > 21 else "",
@@ -186,6 +230,7 @@ def parse_es() -> list[dict]:
                 "publisher": last_pub["publisher"],
                 "domain": last_pub["domain"],
                 "dr": last_pub["dr"],
+                "publisher_scope": infer_scope(last_pub["domain"]),
                 "media_group": "",
                 "media_type": last_pub.get("media_type", ""),
                 "region": "",
@@ -260,6 +305,7 @@ def parse_fr() -> list[dict]:
                 "publisher": last_pub["publisher"],
                 "domain": last_pub["domain"],
                 "dr": last_pub["dr"],
+                "publisher_scope": infer_scope(last_pub["domain"]),
                 "media_group": last_pub.get("media_group", ""),
                 "media_type": "",
                 "region": last_pub.get("region", ""),
@@ -461,6 +507,7 @@ def parse_campaign_csv(filepath: Path) -> list[dict]:
                 "publisher": last_publisher,
                 "domain": last_domain,
                 "dr": last_dr,
+                "publisher_scope": infer_scope(last_domain),
                 "media_group": "",
                 "media_type": "",
                 "region": get("region") or get("ccaa"),

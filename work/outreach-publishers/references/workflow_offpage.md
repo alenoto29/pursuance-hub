@@ -206,3 +206,75 @@ Il team monitora **Google News ogni giorno** su:
 - **Target CMO**: notizia fresca → report pronto in 2h → distribuito al max numero di publisher
 - **Report writing**: da mezza giornata a una settimana (dipende da complessità dei calcoli e validazione dati)
 - **Stesso report** inviato a tutti i publisher selezionati (no personalizzazione contenuto per testata)
+
+---
+
+## 10. Cooldown Policy (feedback 2026-04-15)
+
+Soglie HARD su `weeks_since_contact` — il planner esclude chi è sotto soglia.
+Fonte autorevole: `references/cooldown_policy.json` (editabile senza toccare codice).
+
+| Modalità | Min settimane | Override topic diverso |
+|---|---|---|
+| exclusivity | 8 | 4 |
+| newsjacking | 4 | 2 |
+| discovery | 26 | — |
+| followup | 0 | — |
+| escalation | 12 | 6 |
+| loyal-boost | 6 | 3 |
+
+**Override**: se il nuovo topic NON è in `reports_sent` del giornalista, si può usare la soglia ridotta. Serve a non sprecare contatti caldi cambiando angolo.
+
+**Contesto**: con il report PUN/PSV di aprile 2026 Roberta Amoruso e Carlo Stagnaro sono stati proposti dal planner nonostante fossero stati contattati pochissime settimane prima. Il cooldown chiude quel buco.
+
+---
+
+## 11. Publisher Scope (geographic)
+
+Campo `publisher_scope` sul record giornalista, inferito automaticamente da `references/publisher_scope_overrides.json`:
+
+- **national** (default) — testata di un solo Paese. Esempio: Repubblica, El País, Le Monde
+- **european** — testata paneuropea. Esempio: Euronews, Politico Europe, Euractiv
+- **global** — testata mondiale. Esempio: BBC, Reuters, Bloomberg, FT
+
+Il report ha un `topic_scope` scelto in fase di classificazione. Compatibilità:
+
+| Topic scope | Publisher ammessi |
+|---|---|
+| national | solo national |
+| european | national + european |
+| global | tutti |
+
+**Contesto**: il report PUN/PSV era un topic italiano locale (`national`). Alessio Dell'Anna di Euronews non andava proposto perché il suo publisher è `european`. Ora il filtro lo esclude.
+
+**Come editare**: aprire `references/publisher_scope_overrides.json`, aggiungere il dominio sotto `european` o `global`. Al prossimo `normalize_csv.py` il campo `publisher_scope` di tutti i giornalisti di quel publisher si aggiorna.
+
+---
+
+## 12. Loyal Strategy (feedback 2026-04-15)
+
+Il tag `response_status="Loyal"` nel General DB identifica giornalisti con rapporto consolidato — quelli che se riscriviamo, "moooolto probabilmente ci rispondono/ripubblicano".
+
+**Regola di default**: i Loyal sono **esclusi** da tutte le modalità (`primo`/`followup`/`escalation`/`discovery`). Proteggerli dal sovra-contatto è più valore che includerli nel batch di massa.
+
+**Modalità `loyal-boost`**: batch chirurgico di max 3 loyal, da usare **solo** quando la collega vuole mantenere caldo il rapporto (es. dopo 6 settimane di silenzio su un loyal high-value). Il planner deve chiedere esplicitamente prima di attivare questa modalità.
+
+**Come marcare un giornalista Loyal**: nel CSV General DB, colonna `response_status` (IT = col 11, ES = col 10). Al prossimo `normalize_csv.py` il tag entra in `data.json` e la dashboard lo mostra nel detail panel con badge ⭐.
+
+**Contesto**: Fausta Chiesa, Erminia Voccia, Federico Formica sono nomi "caldi" del feedback. Nel batch PUN/PSV erano stati inclusi ma avevano già pubblicato di recente → la collega li avrebbe bruciati se avesse mandato l'email.
+
+---
+
+## 13. Email Integrity Rule (critica)
+
+**L'LLM non costruisce email. Mai.**
+
+Ogni email nel planner output deve essere letta **esattamente** dal campo `email` del record corrispondente in `data.json`. Se il campo è vuoto → il giornalista è escluso. Non provare a comporre `first.last@domain`, `first_initial.last@domain` o qualsiasi altro pattern — le email reali sono spesso non-standard:
+- Antonio Ruggiero @ Qual Energia → `a.ruggiero@qualenergia.it` (non `antonio.ruggiero@`)
+- Daniele Tempera @ Today → `temperadaniele@gmail.com` (non `daniele.tempera@citynews.it`)
+- Carlo Stagnaro @ Il Foglio → `stagnaro@ilfoglio.it` (non `carlo.stagnaro@`)
+- Fausta Chiesa @ Corriere → `fachiesa@rcs.it` (non `fausta.chiesa@`)
+
+**QA gate automatico**: `python3 tools/validate_planner_output.py --strategy X --topic-scope Y` deve restituire exit 0 prima che il batch venga rilasciato alla collega. Il validator controlla ogni email contro `data.json` e beccherà qualsiasi hallucination.
+
+**Debug fail**: se il validator segnala un'email inventata, recuperare l'email reale dal record della dashboard (detail panel giornalista) o via `jq '.journalists[] | select(.first_name=="X" and .last_name=="Y")' dashboard/data.json` e sostituirla nel planner_results prima di ritentare il gate.

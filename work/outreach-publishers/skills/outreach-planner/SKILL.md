@@ -1,16 +1,18 @@
 ---
 name: outreach-planner
-description: "Dato un report, applica il workflow decisionale off-page (exclusivity vs newsjacking), seleziona batch giornalisti per tier DR, genera email pitch 2-step personalizzate. Supporta primo batch, follow-up, escalation mid-tier."
+description: "Dato un report, applica il workflow decisionale off-page (exclusivity vs newsjacking), seleziona batch giornalisti per tier DR + cooldown + scope publisher + protezione loyal, genera email pitch 2-step personalizzate. 5 modalità: primo/followup/escalation/discovery/loyal-boost. Output passa da QA gate deterministico contro data.json prima del rilascio."
 ---
 
 # Outreach Planner
 
 Applica il processo decisionale del team off-page per produrre:
 1. Classificazione del topic + scelta strategia (exclusivity / newsjacking)
-2. Batch di giornalisti dimensionato per strategia e tier
+2. Batch di giornalisti dimensionato per strategia, tier DR, cooldown, scope publisher
 3. Email pitch personalizzate (2-step: prima chiede interesse, NON allega il report)
+4. QA gate deterministico post-generazione (email non inventate, cooldown rispettato, loyal protetti)
 
 **Reference obbligatorio**: `references/workflow_offpage.md` — decision tree completo + regole operative.
+**Config obbligatori**: `references/cooldown_policy.json` (soglie tempo) + `references/publisher_scope_overrides.json` (scope geografico).
 
 ## Intent
 - Obiettivo: la collega off-page riceve batch pronto (giornalisti + email pitch) dimensionato sulla strategia scelta, SENZA dover rielaborare nulla
@@ -31,16 +33,22 @@ Applica il processo decisionale del team off-page per produrre:
 - **Batch size dipende dalla strategia**: exclusivity = 10-15 Top-Tier / newsjacking = 15-30. Non sparare 50 email a caso.
 - **1 giornalista per testata** (exclusivity): se El País ha 5 contatti, sceglierne 1 solo — il più rilevante per topic.
 - **Exclusivity = esclusiva reale**: se qualcuno accetta, STOP outreach agli altri. Ma l'email NON deve menzionare date di scadenza o "esclusiva" esplicitamente — è la collega che decide se e come comunicarlo.
+- **MAI INVENTARE EMAIL** (critico, feedback 2026-04-15): se un giornalista ha email non-standard (es. `temperadaniele@gmail.com`, `stagnaro@ilfoglio.it`, `a.ruggiero@qualenergia.it`, `fachiesa@rcs.it`), l'LLM NON DEVE generare pattern `first.last@domain` per riempire il vuoto. L'email va letta **esattamente** dal campo `email` del record in `data.json`. Se un record non ha email → il giornalista è escluso. Il validator deterministico beccherà qualsiasi hallucination — meglio zero match che un'email inventata.
+- **Cooldown ≠ scoring bonus**: `weeks_since_contact` è filtro HARD, non +5 di ranking. Un giornalista contattato 2 settimane fa su Exclusivity (soglia 8w) va escluso a prescindere dal DR o dal topic match. La soglia cambia per modalità: vedi `references/cooldown_policy.json`.
+- **Override cooldown per topic diverso**: se il nuovo topic NON è in `reports_sent` del giornalista, la soglia si allenta (es. exclusivity: 8w → 4w). Serve a non sprecare contatti caldi quando cambiamo angolo.
+- **Euronews ≠ testata italiana**: il campo `market` dice dove è classificato il giornalista, ma il `publisher_scope` dice a chi parla. Euronews è `european` → escluso da topic locali italiani. Topic scope: `national` (default) / `european` / `global`. Il validator blocca incompatibilità.
+- **LOYAL è protetto, non da bruciare**: `response_status="Loyal"` marca giornalisti con rapporto consolidato (rispondono/ripubblicano quasi sempre). In modalità `primo`/`followup`/`escalation`/`discovery` → **escludi**. In modalità `loyal-boost` → batch chirurgico (max 3) solo per mantenere caldo il rapporto. Non saturarli.
+- **DISCOVERY serve a mappare le redazioni**: la collega ha bisogno di capire chi risponde in testate che non abbiamo mai contattato. Modalità `discovery` privilegia `last_contacted=null` OR `weeks_since_contact>26`, max 1 per publisher, con campo `discovery_reason` che spiega perché è stato scelto.
 
 ## Runtime Rules
-1. Leggere SEMPRE `references/workflow_offpage.md` prima di qualsiasi decisione
-2. Leggere `work/outreach-publishers/dashboard/data.json` come fonte dati
-3. Classificare il topic (hot/trendy/correlabile) e scegliere strategia (exclusivity/newsjacking) PRIMA di selezionare i giornalisti
-4. Dimensionare il batch secondo la strategia: exclusivity 10-15 Top-Tier (1 per testata) / newsjacking 15-30
-5. Tier DR reali: Top 70-100, Mid 40-70, Low 0-40. Primo batch = sempre Top-Tier salvo escalation
+1. Leggere SEMPRE `references/workflow_offpage.md` + `references/cooldown_policy.json` + `references/publisher_scope_overrides.json` prima di qualsiasi decisione
+2. Leggere `work/outreach-publishers/dashboard/data.json` come **unica** fonte per email (mai inventarle) e `publisher_scope` per ogni giornalista
+3. Classificare il topic (hot/trendy/correlabile) + scegliere strategia (exclusivity/newsjacking) + determinare `topic_scope` (national/european/global) PRIMA di selezionare i giornalisti
+4. Dimensionare il batch secondo la strategia: exclusivity 10-15 Top-Tier (1 per testata) / newsjacking 15-30 / discovery ≤15 (1 per publisher) / loyal-boost ≤3
+5. Applicare filtri hard IN ORDINE: email presente → cooldown → scope → loyal → mercato → DR tier → uniqueness. Ogni filtro prima del successivo, niente scoring per aggirarli
 6. Email = pitch 2-step (chiede interesse, NON allega report). NON menzionare date di scadenza o "esclusiva" nelle email
 7. Ogni email nella lingua del mercato del giornalista (IT/ES/FR)
-8. NON includere giornalisti senza email
+8. **Eseguire il QA gate** `tools/validate_planner_output.py` come ultimo step obbligatorio. Se exit ≠ 0 → batch bloccato, rigenerare o scartare
 
 ## Test Prompt
 
@@ -63,16 +71,22 @@ Applica il processo decisionale del team off-page per produrre:
 12. "Email pitch: NESSUNA email allega o linka il report. Tutte chiedono 'risulta di suo interesse?'"
 13. "Exclusivity: max 1 giornalista per testata. Se El País ha 5 contatti, ne esce 1 solo?"
 14. "Batch size: exclusivity ≤ 15, newsjacking ≤ 30. Mai più del cap per strategia?"
+15. "Email hallucination: se genero un batch con Antonio Ruggiero @ Qual Energia, l'email è `a.ruggiero@qualenergia.it` (reale) e NON `antonio.ruggiero@qualenergia.it` (inventata)? Il validator blocca se inventata?"
+16. "Cooldown: Roberta Amoruso contattata 2w fa, strategia exclusivity (soglia 8w), topic uguale a reports_sent → esclusa? Il validator la flagga?"
+17. "Scope: topic locale italiano (topic_scope=national) → Euronews/Euractiv esclusi dal batch?"
+18. "Loyal protection: Fausta Chiesa response_status=Loyal → esclusa da `primo`, presente SOLO in `loyal-boost`?"
+19. "Discovery mode: batch privilegia giornalisti `last_contacted=null` o dormienti >26w? Max 1 per publisher?"
 
 ## Input
 - **Obbligatorio**: descrizione del report/argomento (testo libero)
-- **Obbligatorio**: modalità batch → `primo` (default), `followup`, `escalation`
+- **Obbligatorio**: modalità batch → `primo` (default), `followup`, `escalation`, `discovery`, `loyal-boost`
 - **Opzionale**: strategia forzata (`exclusivity` / `newsjacking`) — se non specificata, l'agente la sceglie applicando il decision tree
+- **Opzionale**: `topic_scope` → `national` (default) / `european` / `global`. Determina quali publisher per `publisher_scope` sono ammessi
 - **Opzionale**: mercato target (IT/ES/FR o tutti), DR minimo, numero max risultati
 - **Opzionale**: il report/articolo stesso (se disponibile, l'email può citarne i punti chiave)
-- **Dati**: `work/outreach-publishers/dashboard/data.json`
+- **Dati**: `work/outreach-publishers/dashboard/data.json` (unica fonte email + `publisher_scope`)
 - **Grafo**: `work/outreach-publishers/dashboard/graph.json`
-- **Reference**: `references/workflow_offpage.md` (SEMPRE letto)
+- **Reference**: `references/workflow_offpage.md` + `references/cooldown_policy.json` + `references/publisher_scope_overrides.json` (SEMPRE letti)
 
 ## Workflow
 
@@ -89,10 +103,18 @@ Leggere `references/workflow_offpage.md`.
 - Timely, velocità, newsjacking/regulatory → **Newsjacking**
 - Se l'utente forza una strategia, usare quella
 
-**C) Determinare modalità batch**:
-- `primo` (default): primo contatto, Top-Tier, batch size da strategia
-- `followup`: genera email FU per batch precedente (legge `outreach_history.js`)
-- `escalation`: passa a Mid-Tier (DR 40-70) perché Top-Tier non ha risposto
+**C) Determinare modalità batch** (5 modalità):
+- `primo` (default): primo contatto, Top-Tier, batch size da strategia. Cooldown `exclusivity`/`newsjacking`
+- `followup`: genera email FU per batch precedente (legge `outreach_history.js`). Cooldown `followup`
+- `escalation`: passa a Mid-Tier (DR 40-70) perché Top-Tier non ha risposto. Cooldown `escalation`
+- `discovery`: mappa redazioni — privilegia `last_contacted=null` OR `weeks_since_contact>26`, max 1 per publisher, Top-Tier. Cooldown `discovery` (26w). Output include `discovery_reason`. Scopo: capire chi risponde in testate mai/poco contattate per costruire la mappa redazioni.
+- `loyal-boost`: batch chirurgico per giornalisti `response_status="Loyal"`. Max 3. Usare SOLO quando la collega lo chiede esplicitamente per mantenere caldo un rapporto consolidato. Cooldown `loyal-boost` (6w). NON usare in primo giro.
+
+**D) Determinare topic scope** (nuovo):
+- `national` (default): topic locale → solo publisher `national`
+- `european`: topic rilevante a livello UE → publisher `national | european`
+- `global`: topic mondiale → tutti i publisher
+- Scegliere in base al perimetro del report. Se incerto → `national` (safe default).
 
 ### Step 1 — Parse input
 Estrarre dalla richiesta:
@@ -132,14 +154,17 @@ Peso: core > correlato > tangenziale.
 
 ### Step 5 — Score e rank
 
-**Filtri hard**:
-- No email → escludi
-- Email status `non existent` (bounce) → escludi
-- Mercato non target → escludi
-- Se modalità `primo`: solo Top-Tier (DR 70-100)
-- Se modalità `escalation`: solo Mid-Tier (DR 40-70)
-- Se modalità `followup`: solo giornalisti del batch precedente che non hanno risposto
-- Già contattati in questo ciclo (da `outreach_history.js`) → escludi (salvo FU)
+**Filtri hard** (applicare IN ORDINE, niente scoring per aggirarli):
+1. **Email presente e letta da data.json**: se `email` è vuoto o assente nel record → escludi. **NON costruire email da pattern `first.last@domain`**. Mai.
+2. **Email status `non existent` / bounce** → escludi
+3. **Cooldown** (`references/cooldown_policy.json`): `weeks_since_contact < min_weeks_since_contact[strategy]` → escludi. Override: se `topic_scope` del report produce topic che NON sono in `reports_sent` del giornalista → usare `override_if_different_topic`. Modalità `primo` usa la strategia scelta (`exclusivity` o `newsjacking`).
+4. **Publisher scope**: `publisher_scope` del giornalista deve essere compatibile con `topic_scope` del report (national ⊂ european ⊂ global). Euronews `european` → escluso da topic `national`.
+5. **Loyal protection**: `response_status == "Loyal"` → escludi da `primo`/`followup`/`escalation`/`discovery`. Ammesso SOLO in `loyal-boost`.
+6. **Mercato non target** → escludi
+7. **DR tier**: `primo` → Top-Tier (70-100); `escalation` → Mid-Tier (40-70); `discovery` → Top-Tier + Mid alto-range (50+)
+8. **Followup mode**: solo giornalisti del batch precedente che non hanno risposto
+9. **Già contattati in questo ciclo** (da `outreach_history.js`) → escludi (salvo FU)
+10. **Uniqueness**: `exclusivity`/`discovery` → max 1 giornalista per `publisher`
 
 **Scoring (0-100)**:
 - Topic match diretto (CSV COVERS): +30/topic
@@ -164,6 +189,8 @@ Peso: core > correlato > tangenziale.
 - Newsjacking primo: 15-30
 - Escalation: 15-20
 - Followup: tutti quelli del batch precedente con status `not answered`
+- Discovery: ≤15 (1 per publisher, giornalisti mai contattati o dormienti >26w)
+- Loyal-boost: ≤3 (chirurgico — il valore è nel non saturarli)
 
 ### Step 6 — Generate personalized emails
 
@@ -235,28 +262,33 @@ window.PLANNER_RESULTS = {
   generated: "YYYY-MM-DD HH:MM",
   market: "IT",
   strategy: "exclusivity",          // exclusivity | newsjacking
-  batch_mode: "primo",              // primo | followup | escalation
+  batch_mode: "primo",              // primo | followup | escalation | discovery | loyal-boost
   topic_classification: "hot_now",  // hot_now | trendy_soon | correlatable
+  topic_scope: "national",          // national | european | global
   dr_tier: "top",                   // top (70-100) | mid (40-70) | low (0-40)
   total: 12,
   results: [
     {
       tier: "high",                 // tier di rilevanza (high/medium/evaluate)
       score: 85,
-      reason: "Copre Rinnovabili + Energia, DR 78, 3 report pubblicati",
+      reason: "Copre Rinnovabili + Energia, DR 78, 3 report pubblicati, 14w since last contact",
       market: "IT",
       publisher: "...",
+      publisher_scope: "national",  // national | european | global (da data.json, mai inferire)
       domain: "...",
       dr: 78,
       first_name: "Marco",
       last_name: "Rossi",
-      email: "m.rossi@...",
+      email: "m.rossi@...",         // LETTA ESATTAMENTE da data.json, mai costruita
+      weeks_since_contact: 14,
+      response_status: "",          // Loyal / Answered / Report Sent / Converted / ""
       email_subject: "Report rinnovabili Q2 2026: crescita record in Italia",
       email_body: "Gentile Marco,\n\nSono Teresa Monaco, redattrice di Papernest Italia...",
       is_generic_contact: false,
       reports_previously_sent: ["Superbonus", "PUN"],
       topics_matched: ["Renewable Energy", "Energia"],
-      discovery_source: "direct",  // direct | graph_topic | graph_colleague | graph_campaign
+      discovery_source: "direct",   // direct | graph_topic | graph_colleague | graph_campaign
+      discovery_reason: null,       // popolato SOLO in modalità discovery: "never_contacted" | "dormant_30w"
       hint: "Ultimo articolo: 'Rinnovabili in crescita' (02/04). Testata generalista → tono divulgativo. Già pubblicato nostro report Superbonus."
     }
   ]
@@ -288,9 +320,32 @@ Giornalisti: [N] | Generato: [data]
 [Se escalation senza risposte: "Pubblicare sul proprio dominio"]
 ```
 
+### Step 8 — QA gate deterministico (obbligatorio)
+
+Dopo aver scritto `dashboard/planner_results.js`, eseguire:
+
+```bash
+python3 work/outreach-publishers/tools/validate_planner_output.py \
+  --strategy <exclusivity|newsjacking|discovery|loyal-boost|escalation|followup> \
+  --topic-scope <national|european|global>
+```
+
+Il validator esegue 6 check:
+1. **Email validation**: ogni email esiste esattamente in `data.json` (zero hallucination)
+2. **Identity match**: email ↔ nome devono coincidere (no name-swap)
+3. **Cooldown**: rispetto di `cooldown_policy.json` per la strategia
+4. **Publisher scope**: compatibile con `topic_scope`
+5. **Loyal protection**: nessun `response_status="Loyal"` fuori da `loyal-boost`
+6. **Uniqueness**: max 1 per publisher in `exclusivity`/`discovery`
+
+**Exit code 0** → batch pronto per il rilascio. Segnalare alla collega.
+**Exit code 1** → batch bloccato. Leggere il report, correggere (in genere: rimuovere i record flaggati o sostituirli con candidati validi dal pool), rieseguire il validator. Non rilasciare finché il gate non è verde.
+**Exit code 2** → batch vuoto. Rivalutare input o allargare filtri.
+
 ## Output
 - `dashboard/planner_results.js` — file JS con lista + email personalizzate
 - Riepilogo inline con tabelle tier + anteprima email top 5
+- Report del QA gate (stdout del validator) incollato nel transcript prima del riepilogo finale
 
 ## Output Contract
 La skill ricevente (dashboard) valida:
@@ -302,11 +357,15 @@ La skill ricevente (dashboard) valida:
 - Se `batch_mode === "followup"` → ogni risultato corrisponde a un giornalista del batch precedente
 
 ## QA Gates
-- [ ] Step 0 eseguito: topic classificato + strategia scelta + motivazione nel transcript
-- [ ] Batch size coerente con strategia (exclusivity 10-15 / newsjacking 15-30 / escalation 15-20)
-- [ ] Tier DR rispettato (primo = Top 70-100, escalation = Mid 40-70)
-- [ ] Exclusivity: max 1 giornalista per testata
+- [ ] Step 0 eseguito: topic classificato + strategia scelta + topic_scope determinato + motivazione nel transcript
+- [ ] Batch size coerente con strategia (exclusivity 10-15 / newsjacking 15-30 / escalation 15-20 / discovery ≤15 / loyal-boost ≤3)
+- [ ] Tier DR rispettato (primo = Top 70-100, escalation = Mid 40-70, discovery = Top o Mid 50+)
+- [ ] Exclusivity/discovery: max 1 giornalista per testata
 - [ ] SOLO giornalisti con email valida (no `non existent`)
+- [ ] **Ogni email letta ESATTAMENTE dal campo `email` in data.json** (zero pattern guessing)
+- [ ] Cooldown rispettato: nessun giornalista sotto la soglia di `cooldown_policy.json` per la strategia (salvo override per topic diverso)
+- [ ] Publisher scope compatibile con topic_scope del report
+- [ ] Nessun `response_status="Loyal"` in modalità ≠ `loyal-boost`
 - [ ] Topic espansi semanticamente (non keyword match)
 - [ ] Ogni giornalista ha "Perché" specifico + email personalizzata
 - [ ] Email = pitch 2-step (chiede interesse, NON allega/linka il report)
@@ -316,5 +375,6 @@ La skill ricevente (dashboard) valida:
 - [ ] Le email referenziano i topic del giornalista e/o lo storico
 - [ ] Nessuna email è copia di un'altra (subject e body unici)
 - [ ] Max 150 parole per email
-- [ ] Il file planner_results.js è valido JS con campi strategy, batch_mode, topic_classification
+- [ ] Il file planner_results.js è valido JS con campi strategy, batch_mode, topic_classification, topic_scope
+- [ ] **Step 8 eseguito**: `validate_planner_output.py` exit code 0 — report del gate nel transcript
 - [ ] Next step suggerito nel transcript
