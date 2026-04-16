@@ -20,7 +20,10 @@ personal/       → skills/ (riutilizzabili), tools/ (es. memory-mcp), extra/ (P
                   Sanfilippo/ (transcript antirez YouTube), 29/ (progetto personale)
 study/          → formazione (Python, architettura) — ogni corso ha PIANO.md come entry point
 vault/          → output salvati (prompts/, workflows/, outputs/)
+graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi Context Navigation
 ```
+
+Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` sono scratch notes personali (non operativi). Non modificare senza richiesta esplicita.
 
 ## Architettura: spec-driven
 
@@ -58,7 +61,7 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 | spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
 | off-page | `work/off-page/` | CLAUDE.md |
 | design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
-| outreach-publishers | `work/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev) | CLAUDE.md |
+| outreach-publishers | `work/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend) | CLAUDE.md (root + `backend/README.md`) |
 | outreach-engine | `work/outreach-engine/` | CLAUDE.md |
 | arera | `work/arera/` | CLAUDE.md |
 | costanti | `work/costanti/` | CLAUDE.md |
@@ -79,12 +82,14 @@ Progetti inattivi → [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md)
 ## Setup
 
 ```bash
-# Python 3.14+. Verifica versione:
+# Python 3.14+ richiesto (verificato 3.14.2 su macchina corrente).
 python3 --version  # deve essere >= 3.14
 
 # Verifica dipendenze globali:
 python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"
 ```
+
+Python di sistema macOS richiede `--break-system-packages` per `pip install` globale (PEP 668). Preferire venv per-progetto quando possibile.
 
 Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
 `requirements.txt` nel repo: `work/sentiment_insta/requirements.txt`, `work/sentiment-energia/requirements.txt`.
@@ -203,15 +208,8 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 Per qualsiasi task su un progetto specifico → verificare prima che non sia in [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md), poi leggere il CLAUDE.md locale.
 
 Comandi da eseguire **solo se servono** (non preventivamente):
-
-```bash
-# Verifica dipendenze Python globali — solo se il task esegue script Python che le importano
-python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"
-
-# Contract check cross-progetto — solo se il task tocca uno di questi path:
-#   off-page/, spec_offerte_ready/, outreach-publishers/, outreach-engine/, personal/skills/ROUTING.md
-python3 work/skills/contract-checks/run_all.py
-```
+- Verifica dipendenze Python globali → solo se il task esegue script che le importano (snippet in § Setup)
+- Contract check cross-progetto → solo se il task tocca `off-page/`, `spec_offerte_ready/`, `outreach-publishers/`, `outreach-engine/`, `personal/skills/ROUTING.md` (comandi in § Testing & Contract Check)
 
 ## Context Navigation (knowledge graph)
 
