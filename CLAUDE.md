@@ -87,7 +87,7 @@ python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"
 ```
 
 Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
-Unico `requirements.txt` nel repo: `work/sentiment_insta/requirements.txt` (apify-client, python-dotenv, langdetect, pandas).
+`requirements.txt` nel repo: `work/sentiment_insta/requirements.txt`, `work/sentiment-energia/requirements.txt`.
 
 ## Dipendenze cross-progetto
 
