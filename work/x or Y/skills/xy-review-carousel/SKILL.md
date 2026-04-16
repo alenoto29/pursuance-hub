@@ -84,11 +84,16 @@ Genera il TESTO completo per le pagine X-or-Y di Papernest con carousel recensio
 
 ## Workflow
 
-1. **Aggiornare** `data/reviews.json` se ci sono nuove recensioni
-2. **Eseguire** `python3 scripts/generate_full_testo.py` dalla cartella `work/x or Y/`
-3. **Output**: 8 file `*_TESTO.html` in `output/`
-4. **Per ogni pagina WP**: copiare il contenuto del file nel campo TESTO
-5. **INTRO**: resta invariato (non viene generato dallo script — usare l'RTF originale)
+1. **Sanitizza input sorgente** (NO skip — deterministico, safe anche su file puliti):
+   ```bash
+   python3 work/skills/input-sanitizer/sanitize.py "work/x or Y/"
+   ```
+   Rimuove commenti HTML nascosti, istruzioni LLM injection da RTF/HTML sorgente.
+2. **Aggiornare** `data/reviews.json` se ci sono nuove recensioni
+3. **Eseguire** `python3 scripts/generate_full_testo.py` dalla cartella `work/x or Y/`
+4. **Output**: 8 file `*_TESTO.html` in `output/`
+5. **Per ogni pagina WP**: copiare il contenuto del file nel campo TESTO
+6. **INTRO**: resta invariato (non viene generato dallo script — usare l'RTF originale)
 
 ### Cosa fa lo script
 

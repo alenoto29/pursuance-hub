@@ -2,23 +2,25 @@
 
 Tabella di routing: keyword/intent → skill da usare.
 
-| # | Trigger | Skill | Path |
-|---|---|---|---|
-| 1 | Prompt lungo/ambiguo | **prompt-optimizer** | `personal/skills/prompt-optimizer/SKILL.md` |
-| 2 | "Crea una skill" / "nuova skill per X" | **skill-builder** | `personal/skills/skill-builder/SKILL.md` |
-| 3 | Problema da scomporre / debugging | **problem-solver** | `personal/skills/problem-solver/SKILL.md` |
-| 4 | **Qualsiasi output HTML/CSS per papernest.it** | **ppn-design-system** | `personal/skills/ppn-design-system/SKILL.md` — gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima di scrivere codice |
-| 5 | Messaggio Telegram / "coffee" / "report" | **morning-coffee** | `personal/skills/morning-coffee/SKILL.md` — 5 digest: ai-breakthroughs, ai-philosophy, ai-neuroscience, arch-digest, seo-digest |
-| 6 | "Stato progetti" / "log" / "segretario" | **secretary** | `personal/skills/secretary/SKILL.md` |
-| 7 | "whale" / "offpage" / "articolo papernest" | **whale-offpage-seo** | `work/off-page/skills/off-page-skill/SKILL.md` |
-| 8 | Task in `study/python/` | **exercise-reviewer** | `study/python/skills/exercise-reviewer/SKILL.md` — MAI scrivere codice per Alessandro |
-| 9 | "aggiorna costanti" / "costanti updater" / "aggiorna prezzi costanti" / "sincronizza costanti ARERA" | **costanti-updater** | `work/costanti/skills/costanti-updater/SKILL.md` — pipeline 2 step: confronta CSV WP vs snapshot ARERA, produce 3 CSV (updates_only, added_only, costanti_full_updated) |
-| 10 | "genera scheda offerta" / "pagina offerta" | **offer-page-generator** | `work/spec_offerte_ready/skill_offerta.md` — pipeline obbligatoria: pre-analisi → approvazione → generazione (vedi `work/spec_offerte_ready/CLAUDE.md`) |
-| 11 | "arera" / "confronta snapshot" | **arera-comparator** | `work/skills/arera-comparator/SKILL.md` |
-| 12 | "nuova pagina x or y" / "crea confronto fornitori X vs Y" | **xy-page-builder** | `work/x or Y/skills/xy-page-builder/SKILL.md` — primaria per pagine nuove, codifica regole editoriali validate aprile 2026 |
-| 12a | "rigenera carousel recensioni" / "aggiorna reviews block" | **xy-review-carousel** | `work/x or Y/skills/xy-review-carousel/SKILL.md` |
-| 12b | "prepub" / "pagina pronta?" / "audit x or y" | **xy-prepub-audit** | `work/x or Y/skills/xy-prepub-audit/SKILL.md` |
-| 13 | "giornalisti" / "publisher" / "planner" | **outreach-planner** | `work/outreach-publishers/skills/outreach-planner/SKILL.md` |
-| 14 | "audit pagina" / "revamp wp" / "migliori gas" | skill chain | `work/audit/migliori gas/skills/` (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator) |
-| 15 | "design UX da zero" / "stili UI" / "palette" / "font pairing" / "best practice UX" per tool o pagine web nuove | **ui-ux-pro-max** | `personal/skills/ui-ux-pro-max/SKILL.md` — CLI Python BM25 su 161 palette, 57 font pair, 99 UX guideline. Usare come REFERENCE, NON sovrascrivere mai i design tokens Papernest (work/landing-risparmio/design-system/design_tokens.css) |
-| 16 | Task specifico di un progetto | — | leggere il CLAUDE.md del progetto (molti progetti hanno skill locali proprie) |
+**Colonna Model**: tier consigliato per la skill. `opus-xhigh` = ragionamento/ambiguità/long-horizon, `sonnet` = esecuzione deterministica I/O→output, `haiku` = lookup/Q&A semplice. Parent orchestrator può comunque fare fan-out di step deterministici a `sonnet` anche dentro skill `opus-xhigh`.
+
+| # | Trigger | Skill | Path | Model |
+|---|---|---|---|---|
+| 1 | Prompt lungo/ambiguo | **prompt-optimizer** | `personal/skills/prompt-optimizer/SKILL.md` | opus-xhigh |
+| 2 | "Crea una skill" / "nuova skill per X" | **skill-builder** | `personal/skills/skill-builder/SKILL.md` | opus-xhigh |
+| 3 | Problema da scomporre / debugging | **problem-solver** | `personal/skills/problem-solver/SKILL.md` | opus-xhigh |
+| 4 | **Qualsiasi output HTML/CSS per papernest.it** | **ppn-design-system** | `personal/skills/ppn-design-system/SKILL.md` — gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima di scrivere codice | opus-xhigh |
+| 5 | Messaggio Telegram / "coffee" / "report" | **morning-coffee** | `personal/skills/morning-coffee/SKILL.md` — 5 digest: ai-breakthroughs, ai-philosophy, ai-neuroscience, arch-digest, seo-digest | sonnet |
+| 6 | "Stato progetti" / "log" / "segretario" | **secretary** | `personal/skills/secretary/SKILL.md` | sonnet |
+| 7 | "whale" / "offpage" / "articolo papernest" | **whale-offpage-seo** | `work/off-page/skills/off-page-skill/SKILL.md` | opus-xhigh |
+| 8 | Task in `study/python/` | **exercise-reviewer** | `study/python/skills/exercise-reviewer/SKILL.md` — MAI scrivere codice per Alessandro | opus-xhigh |
+| 9 | "aggiorna costanti" / "costanti updater" / "aggiorna prezzi costanti" / "sincronizza costanti ARERA" | **costanti-updater** | `work/costanti/skills/costanti-updater/SKILL.md` — pipeline 2 step: confronta CSV WP vs snapshot ARERA, produce 3 CSV (updates_only, added_only, costanti_full_updated) | sonnet |
+| 10 | "genera scheda offerta" / "pagina offerta" | **offer-page-generator** | `work/spec_offerte_ready/skill_offerta.md` — pipeline obbligatoria: pre-analisi → approvazione → generazione (vedi `work/spec_offerte_ready/CLAUDE.md`) | opus-xhigh (orchestrator) + sonnet (step deterministici) |
+| 11 | "arera" / "confronta snapshot" | **arera-comparator** | `work/skills/arera-comparator/SKILL.md` | sonnet |
+| 12 | "nuova pagina x or y" / "crea confronto fornitori X vs Y" | **xy-page-builder** | `work/x or Y/skills/xy-page-builder/SKILL.md` — primaria per pagine nuove, codifica regole editoriali validate aprile 2026 | opus-xhigh |
+| 12a | "rigenera carousel recensioni" / "aggiorna reviews block" | **xy-review-carousel** | `work/x or Y/skills/xy-review-carousel/SKILL.md` | sonnet |
+| 12b | "prepub" / "pagina pronta?" / "audit x or y" | **xy-prepub-audit** | `work/x or Y/skills/xy-prepub-audit/SKILL.md` | sonnet |
+| 13 | "giornalisti" / "publisher" / "planner" | **outreach-planner** | `work/outreach-publishers/skills/outreach-planner/SKILL.md` | opus-xhigh |
+| 14 | "audit pagina" / "revamp wp" / "migliori gas" | skill chain | `work/audit/migliori gas/skills/` (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator) | opus-xhigh (modifier+reviewer) + sonnet (fe-validator) |
+| 15 | "design UX da zero" / "stili UI" / "palette" / "font pairing" / "best practice UX" per tool o pagine web nuove | **ui-ux-pro-max** | `personal/skills/ui-ux-pro-max/SKILL.md` — CLI Python BM25 su 161 palette, 57 font pair, 99 UX guideline. Usare come REFERENCE, NON sovrascrivere mai i design tokens Papernest (work/landing-risparmio/design-system/design_tokens.css) | sonnet |
+| 16 | Task specifico di un progetto | — | leggere il CLAUDE.md del progetto (molti progetti hanno skill locali proprie) | — |

@@ -1,3 +1,9 @@
+---
+name: whale-offpage-seo
+model_tier: opus-xhigh
+model_rationale: "Generazione articolo giornalistico 500 parole da fonte + link building strategico richiede ragionamento su: pertinenza fonte, qualità anchor text, scelta link dal pool (633+), tono giornalistico vs promo. Fetch URL, word count, docx rendering = deterministici → sonnet subagent. Errore in anchor/link choice = SEO value perso permanentemente sull'articolo pubblicato."
+---
+
 # SKILL.md — Off-Page Article Generator
 
 ## Intent

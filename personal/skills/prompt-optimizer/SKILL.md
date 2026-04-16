@@ -1,6 +1,8 @@
 ---
 name: prompt-optimizer
 description: "Ottimizza prompt vaghi o complessi prima di passarli a una skill o a Claude Code. Attiva quando Alessandro scrive un prompt lungo, ambiguo, con piu obiettivi, o dice 'ottimizza questo prompt', 'passa questo a X', 'fammi una skill per Y' (prima di skill-builder). Attiva anche quando il prompt menziona transcript, contenuti esterni, o task multi-step. NON attivare per richieste brevi e chiare come 'committa', 'leggi file X', 'correggi il bug'."
+model_tier: opus-xhigh
+model_rationale: "Risoluzione ambiguità + ristrutturazione intento. Richiede capacità di inferire gap nel prompt utente e formulare domande mirate. 4.7 specificamente migliore su ambiguity handling (articolo). Errore qui cascata su tutta la skill downstream."
 ---
 
 # Prompt Optimizer

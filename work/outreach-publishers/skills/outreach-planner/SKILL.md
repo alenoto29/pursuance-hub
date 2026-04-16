@@ -1,6 +1,8 @@
 ---
 name: outreach-planner
 description: "Dato un report, applica il workflow decisionale off-page (exclusivity vs newsjacking), seleziona batch giornalisti per tier DR + cooldown + scope publisher + protezione loyal, genera email pitch 2-step personalizzate. 5 modalità: primo/followup/escalation/discovery/loyal-boost. Output passa da QA gate deterministico contro data.json prima del rilascio."
+model_tier: opus-xhigh
+model_rationale: "Classificazione topic + scelta strategia exclusivity/newsjacking + ragionamento su fit giornalista-topic + personalizzazione pitch richiede giudizio editoriale. Lookup/filtering su data.json (cooldown, scope, loyal), QA gate validate_planner_output.py, rendering email 2-step = deterministici, delegabili a sonnet. Errore di classificazione strategia = contatto sbagliato = credibility cost con publisher."
 ---
 
 # Outreach Planner

@@ -1,3 +1,9 @@
+---
+name: xy-page-builder
+model_tier: opus-xhigh
+model_rationale: "Orchestrator pagine nuove. Richiede ragionamento su pattern editoriali, scelta offerte reali, scoring competitor, validazione template-trap (>=3 elementi unici). Step deterministici (estrazione prezzi, calcolo stime mensili via formula, render template) delegabili a sonnet subagent dentro workflow."
+---
+
 # XY Page Builder
 
 Genera una pagina X-or-Y completa (INTRO + TESTO + WP_METADATA) per Papernest dal nome di due fornitori. Codifica TUTTI i pattern editoriali validati da Alessandro nel ciclo di pagine 2026.

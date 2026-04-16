@@ -1,6 +1,8 @@
 ---
 name: problem-solver
 description: "Analisi ontologica di qualsiasi problema. Acquisisce contesto al 97%, classifica il problema (tame/wicked/mess), applica il framework migliore (5 Whys, First Principles, TRIZ, MECE, Polya), individua la causa radice, produce report + piano d'azione. Attivare quando Alessandro presenta un problema, una decisione difficile, o una situazione da sbloccare."
+model_tier: opus-xhigh
+model_rationale: "Framework selection + root cause analysis + decomposition wicked problems. Ragionamento profondo per classificazione tame/wicked/mess e scelta framework. Caso d'uso tipico per cui 4.7 max-ragionamento offre lift reale. NO delega: è il task che giustifica il tier alto da solo."
 ---
 
 # Problem Solver

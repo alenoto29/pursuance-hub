@@ -1,6 +1,8 @@
 ---
 name: skill-builder
 description: "Meta-skill per creare e migliorare SKILL.md per Claude Code (+ prompt Gemini per immagini). Usare quando Alessandro chiede 'crea una skill', 'nuova skill per X', 'migliora questa skill', o fornisce contenuti (transcript, articoli, video) da analizzare."
+model_tier: opus-xhigh
+model_rationale: "Meta-skill. Produce spec che altre skill eseguiranno. Richiede ragionamento su Intent/Gotchas/Workflow + valutazione se una skill è effettivamente necessaria. Errore qui si propaga a tutte le skill generate."
 ---
 
 # Skill Builder

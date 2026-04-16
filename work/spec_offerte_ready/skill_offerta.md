@@ -1,6 +1,8 @@
 ---
 name: offer-page-generator
 description: "Generatore Level 4 di landing page scheda offerta energia per papernest.it. Input minimo: nome dell'offerta. La skill recupera autonomamente i dati (ARERA export, scraping prezzi competitor, PUN da GME), genera codice_intro.html + codice_testo.html + 7 FAQ + documentazione Yoast. Struttura identica al template Fixa Time di Plenitude. Safeguard Grigorev: mai inventare dati mancanti, changeset preview prima di generare, validazione obbligatoria. Usa questa skill quando l'utente menziona: offer-page-generator, genera scheda offerta, nuova landing offerta, crea pagina offerta energia, duplica template offerta, oppure chiede di produrre una landing page per un'offerta luce/gas/dual fuel."
+model_tier: opus-xhigh (orchestrator) + sonnet (step deterministici)
+model_rationale: "Pipeline 5 fasi. Orchestrator + Differentiation Report validation + changeset review = opus-xhigh (ragionamento su cannibalizzazione, scelta H2/FAQ, decisioni editoriali). Raccolta dati ARERA/PUN, sostituzione placeholder nel template, validazione HTML = sonnet subagent con contract preciso. Reflection finale di nuovo opus-xhigh. Split riduce costo senza perdere qualità sulle decisioni editoriali."
 ---
 
 # Offer Page Generator — Skill Level 4

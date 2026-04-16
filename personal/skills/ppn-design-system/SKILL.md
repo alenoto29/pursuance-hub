@@ -6,6 +6,8 @@ description: >
   e valida la conformità dell'output prima della consegna.
   Trigger: creazione HTML, CSS, landing page, scheda offerta, tool interattivo,
   qualsiasi contenuto visivo per papernest.
+model_tier: opus-xhigh
+model_rationale: "Gate con validazione cross-costraint (tokens, WP compat, responsive, accessibility). Errore qui = output non conforme in produzione papernest.it. Ragionamento su token mapping + edge case di WordPress giustifica tier alto. Step deterministici di validazione (regex su hex colors, check font whitelist) delegabili a sonnet via subagent."
 ---
 
 ## Intent
