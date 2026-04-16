@@ -622,3 +622,55 @@ else:
     write_page(PAGE1)
     write_page(PAGE2)
 print("DONE")
+
+# ==================== PAGE A2A O EDISON ====================
+PAGE_A2A_EDISON = {
+    "folder": "a2a-o-edison",
+    "name_a": "A2A Energia", "slug_a": "a2a",
+    "name_b": "Edison Energia", "slug_b": "edison",
+    "vals_a": [85, 62, 62, 68, 72],
+    "vals_b": [82, 64, 77, 85, 81],
+    "intro": "<strong>Meglio A2A Energia o Edison</strong>? In questa guida confrontiamo <strong>A2A Energia</strong> e <strong>Edison Energia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale &mdash; con dati ARERA e opinioni reali da YouTube e Reddit.",
+    "h2_main": "Meglio A2A Energia o Edison Energia? Confronto offerte luce e gas, recensioni e convenienza",
+    "p_intro_1": "Ad aprile 2026, <strong>Edison WEB conviene rispetto a A2A Click sulla luce</strong>, mentre <strong>A2A Click resta leggermente superiore sul gas</strong> grazie alla sua materia prima estremamente competitiva. Le due offerte si rivolgono a chi cerca gestione digitale e prezzi chiari, ma differiscono sul modello: Edison attacca con una componente di costi fissi (canone) molto scontata il primo anno, A2A preferisce mantenere un canone base piu' alto compensandolo pero' nel tempo con energia verde al 100%.",
+    "pro_a": '<li>&#9989; <strong>Energia 100% green</strong>: A2A Click Luce eroga energia da fonti rinnovabili a prezzo bloccato 12 mesi, con attivazione online.</li> <li>&#9989; <strong>Materia prima gas competitiva</strong>: prezzo /Smc tra i migliori del mercato per le offerte fisse ad aprile 2026.</li> <li>&#9989; <strong>Radici pubbliche in Lombardia</strong>: gruppo solido e partecipato dai Comuni di Milano e Brescia.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Canone fisso piu\' alto</strong> rispetto allo sconto primo anno di Edison (114 &euro;/anno contro i circa 80 &euro;/anno di Edison).</li> <li>&#9888;&#65039; <strong>Copertura territoriale asimmetrica</strong>: concentrata fortemente nel Nord Italia.</li> <li>&#9888;&#65039; <strong>Assistenza cliente online</strong> con recensioni polarizzate, talvolta difficile raggiungere tempestivamente un operatore.</li>',
+    "pro_b": '<li>&#9989; <strong>Costi fissi molto ridotti</strong> il primo anno (circa 6,67 &euro;/mese) sulle offerte Edison WEB.</li> <li>&#9989; <strong>Processo di attivazione efficace</strong> e molto chiaro per gli utenti, gestibile 100% online in pochi clic.</li> <li>&#9989; <strong>Spazio ed affidabilita\'</strong> storici nel mercato energetico italiano, con trasparenza contrattuale apprezzata nelle recensioni.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Materia prima gas piu\' cara</strong> rispetto all\'offerta aggressiva di A2A Click Gas (0,670 &euro;/Smc vs 0,490 &euro;/Smc).</li> <li>&#9888;&#65039; <strong>Sconto primo anno</strong>: il grosso del vantaggio economico di Edison WEB si perde dal dodicesimo mese quando scadono le promo sui costi fissi.</li> <li>&#9888;&#65039; <strong>Notorieta\' e fidelizzazione</strong>: minore impatto di fidelizzazione o programmi bonus a lungo termine rispetto ai competitor nazionali.</li>',
+    "h2_offerte": "Conviene di piu' A2A o Edison? Offerte luce e gas a confronto",
+    "p_offerte_1": "Sotto trovi le offerte flagship web di A2A Energia e Edison ad aprile 2026, con le stime mensili editoriali su profilo domestico standard. Edison vince sulla luce (23,50 &euro; vs 35,00 &euro; stima mensile) poiche\' i costi fissi abbattuti al primo anno sono determinanti su profili luce standard. Sul gas invece la forbice si inverte leggermente, premiando i 0,490 &euro;/Smc di A2A contro i 0,670 &euro;/Smc di Edison sulle stime ad alti volumi. Scegli a seconda dei tuoi consumi prevalenti.",
+    "h3_luce": "Offerte luce: A2A Click Luce vs Edison WEB Luce",
+    "luce_a_price": "35,00&#8364;",
+    "luce_a_title": "A2A Click Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,139 &#8364;/kWh monoraria fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Energia 100% green &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "23,50&#8364;",
+    "luce_b_title": "Edison WEB Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,168 &#8364;/kWh monoraria fisso 12 mesi &middot; Quota fissa 6,67 &#8364;/mese (1&deg; anno) &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li> <strong>Energia 100% green</strong> e zero compromessi ambientali per la tariffa luce fissa.</li> <li> <strong>Ottimo prezzo della commodity</strong> al kWh per tutelarsi e risparmiare nel tempo.</li> <li>&#9888;&#65039; Attenzione pero\' ai <strong>costi fissi pieni (114&euro;)</strong> che alzano la stima annua rispetto allo sconto Edison.</li>',
+    "note_luce_b": '<li>&#128176; <strong>Il costo annuo nel primo anno e\' tra i piu\' bassi</strong> grazie allo sconto sulla quota fissa (meno di 81&euro; all\'anno).</li> <li> Il contratto e\' semplice e chiaro fin dalle origini e si attiva in 10 minuti.</li> <li> Ricordati di valutare tra 12 mesi il rinnovo del contratto per non subire l\'aumento del canone post-promozione.</li>',
+    "h3_gas": "Offerte gas: A2A Energia o Edison per il gas",
+    "gas_a_price": "59,00&#8364;",
+    "gas_a_title": "A2A Click Gas",
+    "gas_a_sub": "Stima mensile &middot; 0,49 &#8364;/Smc fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "51,00&#8364;",
+    "gas_b_title": "Edison WEB Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,670 &#8364;/Smc fisso 12 mesi &middot; Quota fissa 6,67 &#8364;/mese (1&deg; anno) &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li>&#128176; <strong>Materia prima competitiva: 0,49 &euro;/Smc</strong>, eccellente per chi accende i termosifoni pesantemente nei mesi invernali.</li> <li> La trasparenza di un prezzo bloccato per 12 mesi con la forza operativa della municipalizzata lombarda.</li>',
+    "note_gas_b": '<li> Aderendo subito tieni giu\' le accise fisse, se hai <strong>profili d\'uso gas moderati</strong> (es. solo acqua calda o piani cottura).</li> <li>&#9888;&#65039; La materia prima a 0,670 &euro;/Smc si fa pesare decisamente se consumi pi&ugrave; dei classici 800 Smc annuali domestici medi.</li>',
+    "h3_reviews": "A2A Energia e Edison Energia: recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["a2a"],
+    "reviews_b": REVIEWS["edison"],
+    "expert_p": "Se stiamo analizzando le tariffe ad aprile 2026 per un uso domestico classico, <strong>Edison fa una mossa intelligente per i nuovi clienti abbassando al massimo le spese fisse al primo anno</strong>. Sulla bolletta luce questo vale tanto, tanto da rendere Edison WEB un\'ottima scelta per la comodita\' e la digitalizzazione rapida. Dal canto suo <strong>A2A Click e\' la tariffa rifugio per il gas</strong>, avendo sganciato una materia prima (0,49) difficilmente battibile. Consigliamo Edison a piccoli consumatori, e A2A a chi ha alti consumi (specialmente di riscaldamento) che spingono il beneficio per il prezzo materia prima piu\' basso.",
+    "expert_box1_title": "Se consumi molto gas in inverno",
+    "expert_box1_text": "Scegli <strong>A2A Click Gas</strong>: con il gas a 0,490 &euro;/Smc vai ad abbattere direttamente l\'impatto pesante degli SMS prelevati nei mesi invernali.",
+    "expert_box2_title": "Se vuoi costi fissi bassi fin da subito",
+    "expert_box2_text": "<strong>Edison WEB</strong> e\' la regina dell\'attivazione con bassi canoni d\'ingresso il primo anno. Molto conveniente se abiti in appartamento o consumi poco.",
+    "expert_box3_title": "Se vuoi attivazione veloce ed affidabile",
+    "expert_box3_text": "Entrambi hanno un flusso pienamente online. <strong>Edison</strong> spunta punteggi di trasparenza spesso superiori nelle fasi di on-boarding rapido.",
+    "expert_box4_title": "Se tieni all\'energia da rinnovabili",
+    "expert_box4_text": "<strong>A2A Click Luce</strong> arriva con energia 100% green a marchio garantito incluso, perfetto per dare una mano all\'ambiente senza incertezze.",
+}
+
+import sys
+if sys.argv[1] == "a2a-edison":
+    write_page(PAGE_A2A_EDISON)
