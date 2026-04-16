@@ -148,6 +148,8 @@ Prendere i commenti da `work/sentiment-energia/insights/commenti_selezionati.txt
 
 **Vincoli**: classi `.pvo-carousel-*`, responsive (su mobile mostrare 1 card alla volta con swipe), JS wrappato in setTimeout, pause on hover/touch. No librerie esterne.
 
+**Mobile (<768px)**: card `width:calc(100vw - 104px)` + `padding:16px 14px` — le frecce nav (40px, `left/right:4px`) non devono coprire il testo.
+
 ---
 
 ## Blocco 08 — H2 Orari (placeholder)

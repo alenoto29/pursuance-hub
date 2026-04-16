@@ -10,10 +10,8 @@
        - Accordion DOPO il podio (non prima)
        - JS badge injection: match per contenuto card (robusto a reordering del componente) -->
 
-<style>
-  /* ── Spacing compatto intro: ridurre whitespace tra blocchi ── */
+<style>  /* ── Spacing compatto intro: ridurre whitespace tra blocchi ── */
   .pvo-intro-wrap ppn-intro { display: block; margin: 0 0 4px; }
-
   /* ── ARERA update pill ── */
   .pvo-intro-arera {
     display: inline-flex;
@@ -36,12 +34,14 @@
     font-weight: 600;
     color: #5a52ff;
     letter-spacing: 0.1px;
-    font-family: 'Avenir', 'Inter', -apple-system, sans-serif;
+    font-family: inherit;
   }
-
   /* ── ppn-podium wrapper ── */
-  .pvo-intro-wrap ppn-podium { display: block; position: relative; }
-
+  .pvo-intro-wrap ppn-podium { display: block; position: relative; max-width: 100%; overflow: hidden; }
+  .pvo-intro-wrap img { max-width: 100%; height: auto; }
+  /* Ridurre padding eccessivo del podium server-rendered (Tailwind py-20 = 80px) */
+  .pvo-podio-outer section { padding-top: 12px !important; padding-bottom: 8px !important; }
+  .pvo-podio-outer section > div { gap: 16px !important; }
   /* Hide star rating + collassa lo spazio che occupavano (evita dead whitespace) */
   .pvo-intro-wrap ppn-podium [class*="rating"],
   .pvo-intro-wrap ppn-podium [class*="star"],
@@ -55,7 +55,6 @@
     padding: 0 !important;
     border: 0 !important;
   }
-
   /* Compatta il padding interno delle card + centra contenuto per armonia spaziale */
   .pvo-intro-wrap ppn-podium [class*="card"],
   .pvo-intro-wrap ppn-podium [class*="item"],
@@ -68,22 +67,11 @@
   .pvo-intro-wrap ppn-podium [class*="col"] * {
     text-align: center !important;
   }
-
-  /* NOTA Engie logo: il CSS da fuori ppn-podium NON può scalare un'img che sta
-     dentro lo shadow DOM del componente. Per ingrandire Engie bisogna cambiare
-     l'URL del logo nel podium-items JSON con una versione più grande. */
-
-  /* Badge: tutti gli stili critici sono inline sul markup per bypassare
-     eventuale sanitizzazione del <style> block in WP. Qui solo fallback. */
-
-  /* ── Mobile podium custom (ppn-podium nativo stacka a colonna su <768px,
-        i badge overlay absolute si piantano sulla prima card — rotto).
-        Su mobile mostriamo una versione custom: CVA full-width in alto,
-        Magis+Engie in flex row sotto. Badge inside ogni card con inline styles. ── */
+  /* ── Mobile podium custom ── */
   .pvo-podio-mobile { display: none; }
   @media (max-width: 767px) {
     .pvo-podio-outer { display: none !important; }
-    .pvo-podio-mobile { display: block; margin: 8px 0 12px; font-family: inherit; }
+    .pvo-podio-mobile { display: block !important; margin: 8px 0 12px; font-family: inherit; }
     .pvo-podio-m-card {
       position: relative;
       background: #ffffff;
@@ -164,13 +152,9 @@
       text-decoration: none;
       box-shadow: 0 2px 8px rgba(0,197,174,0.3);
     }
-  }
-</style>
+  }</style>
 
 <div class="pvo-intro-wrap">
-
-  <!-- 0. H1 visibile (SEO) -->
-  <h1 class="pvo-h1" style="font-family:inherit;font-size:28px;font-weight:800;line-height:1.2;color:#212430;margin:0 0 12px;">Migliori offerte luce a prezzo fisso di $italy_mese_anno$</h1>
 
   <!-- 1. Page intro -->
   <ppn-intro>Da quando è terminata la fase di tutela per le famiglie, scegliere tra le <strong>offerte luce a prezzo fisso</strong> sul mercato libero è il modo più semplice per proteggersi dai rincari del PUN. Abbiamo confrontato le tariffe attive a <strong>$italy_mese_anno$</strong>, incrociando i dati pubblicati da <strong>ARERA</strong> con i listini di oltre 20 fornitori: qui trovi le <strong>3 migliori offerte luce a prezzo fisso</strong> del momento, la tabella completa con stima mensile su 270 kWh e un confronto reale tra fisso e variabile. Così capisci in pochi minuti quale formula conviene davvero in bolletta, senza promesse vaghe e con i numeri alla mano.</ppn-intro>
@@ -181,10 +165,8 @@
     <span class="pvo-intro-arera-text">Aggiornato con dati GME e ARERA a: $IT_today_date$</span>
   </div>
 
-  <!-- 3. Podium (3 offerte) — badge overlay con inline styles (WP-safe).
-       TUNE: se i badge sono troppo alti/bassi, aggiusta il top: 75px su .pvo-badge-row.
-       Visual order: col1=Magis(partner), col2=CVA(non-partner, highlighted), col3=Engie(partner) -->
-  <div class="pvo-podio-outer" style="position: relative; margin-top: -14px;">
+  <!-- 3. Podium (3 offerte) -->
+  <div class="pvo-podio-outer" style="position:relative;margin-top:-14px;max-width:100%;overflow:hidden;">
     <ppn-podium podium-title="" podium-items="[ { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/cva.png&quot;, &quot;title&quot;: &quot;CVA 7&quot;, &quot;subtitle&quot;: &quot;25,16 €/mese&quot;, &quot;highlighted&quot;: true, &quot;cta_app_label&quot;: &quot;Ti richiamiamo!&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;02 94 75 68 03&quot;, &quot;cta_call_url&quot;: &quot;tel:0294756803&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: true }, { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png&quot;, &quot;title&quot;: &quot;MIA LUCE FIX WEB&quot;, &quot;subtitle&quot;: &quot;29,90 €/mese&quot;, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot; }, { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png&quot;, &quot;title&quot;: &quot;Energia PuntoFisso 12 mesi&quot;, &quot;subtitle&quot;: &quot;35,16 €/mese&quot;, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot; } ]"></ppn-podium>
 
     <div class="pvo-badge-row" style="position:absolute;top:75px;left:0;right:0;display:flex;pointer-events:none;z-index:9999;padding:0 8px;box-sizing:border-box;">
@@ -200,36 +182,33 @@
     </div>
   </div>
 
-  <!-- MOBILE-ONLY: custom podium (ppn-podium stock rotto su <768px). -->
-  <div class="pvo-podio-mobile" aria-hidden="false">
-    <!-- CVA (highlighted, non-partner) -->
+  <!-- MOBILE-ONLY: custom podium -->
+  <div class="pvo-podio-mobile">
     <article class="pvo-podio-m-card pvo-podio-m-card--highlight">
       <span style="position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:800;padding:0 9px;border-radius:9999px;line-height:1;white-space:nowrap;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);z-index:2;">Non partner di Papernest</span>
-      <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/cva.png" alt="CVA" class="pvo-podio-m-logo">
+      <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/cva.png" alt="CVA" class="pvo-podio-m-logo" width="120" height="44" style="max-height:44px;max-width:60%;width:auto;height:auto;">
       <h3 class="pvo-podio-m-title">CVA 7</h3>
       <p class="pvo-podio-m-price">25,16 €/mese</p>
       <a href="tel:0294756803" class="pvo-podio-m-cta">📞 02 94 75 68 03</a>
     </article>
-    <!-- Magis + Engie (partner) -->
     <div class="pvo-podio-m-row">
       <article class="pvo-podio-m-card">
         <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#fff;text-transform:uppercase;letter-spacing:0.3px;box-shadow:0 1px 4px rgba(90,82,255,0.3);z-index:2;">Partner</span>
-        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis" class="pvo-podio-m-logo-sm">
+        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis" class="pvo-podio-m-logo-sm" width="100" height="32" style="max-height:32px;max-width:78%;width:auto;height:auto;">
         <h4 class="pvo-podio-m-title-sm">MIA LUCE FIX WEB</h4>
         <p class="pvo-podio-m-price-sm">29,90 €/mese</p>
       </article>
       <article class="pvo-podio-m-card">
         <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#fff;text-transform:uppercase;letter-spacing:0.3px;box-shadow:0 1px 4px rgba(90,82,255,0.3);z-index:2;">Partner</span>
-        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie" class="pvo-podio-m-logo-sm">
+        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie" class="pvo-podio-m-logo-sm" width="100" height="32" style="max-height:32px;max-width:78%;width:auto;height:auto;">
         <h4 class="pvo-podio-m-title-sm">Energia PuntoFisso 12 mesi</h4>
         <p class="pvo-podio-m-price-sm">35,16 €/mese</p>
       </article>
     </div>
   </div>
 
-  <!-- 4. H2 visibile (SEO) + Accordion (moved AFTER podium) -->
-  <h2 class="pvo-h2" style="font-family:inherit;font-size:22px;font-weight:700;line-height:1.25;color:#212430;margin:16px 0 10px;">Come scegliamo le offerte migliori per te</h2>
-  <div style="margin-top: 4px; margin-bottom: 12px; max-width: 860px;">
+  <!-- 4. Accordion (no H2 above) -->
+  <div style="margin-top: -12px; margin-bottom: 12px; max-width: 860px; position:relative; z-index:10;">
     <ppn-accordion title="Criteri e pesi del nostro algoritmo" as="div">
       <p style="margin: 0 0 12px 0;">
         La classifica delle migliori offerte luce a prezzo fisso è determinata da un algoritmo proprietario basato su 5 parametri pesati, pensati per garantire trasparenza, confrontabilità e oggettività:
@@ -254,8 +233,3 @@
   <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
 
 </div>
-
-<!-- Niente JS: <ppn-podium> ha shadow DOM, injection dall'esterno impossibile.
-     I badge sono un overlay CSS absolute posizionato visualmente dentro le card
-     (calibrabile via variabili --pvo-badge-top / --pvo-badge-right nello <style> sopra). -->
-

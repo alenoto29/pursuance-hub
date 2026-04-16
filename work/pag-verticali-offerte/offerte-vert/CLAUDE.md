@@ -63,7 +63,7 @@ offerte-vert/
 | 03 | Tabella altre offerte | `03_tabella-offerte.html` | `codice_testo` | `data/{commodity}.json § tabella` |
 | 04 | 6 card cluster (3×2, 3 offerte/card) | `04_card-cluster.html` | `codice_testo` | `data/{commodity}.json § cluster` |
 | 05 | H2 "Fisso vs variabile" + descrizione | `05_h2-fisso-variabile.html` | `codice_testo` | `data/{commodity}.json § fisso_variabile` |
-| 06 | H3 Sentiment analysis (da scraping) | `06_sentiment.html` | `codice_testo` | `work/sentiment-energia/insights/` |
+| 06 | Sentiment: donut 150+ commenti fisso + accordion 4 temi + callout metodologia | `06_sentiment.html` | `codice_testo` | `work/sentiment-energia/insights/` |
 | 07 | Commenti YT/Reddit scrolling | `07_commenti-social.html` | `codice_testo` | `work/sentiment-energia/insights/` |
 | 08 | H2 "Monorarie / biorarie / multiorarie" | `08_h2-orari.html` | `codice_testo` | `data/{commodity}.json § orari` |
 | 09 | Card fornitori scrolling | `09_card-fornitori.html` | `codice_testo` | `../../generali/provider-carousel/` + `data/{commodity}.json § fornitori` |
@@ -181,15 +181,19 @@ In sviluppo. Presenti:
   - **Engie logo**: risolto cambiando URL nel `podium-items` JSON → `.../2022/01/engie-logo.png` (asset più grande/pieno). Nessun CSS transform usato.
   - Padding card compresso + rating hide tramite `<style>` block (funziona perché il CSS agisce sul tag `ppn-podium` host o classi light DOM, non sul contenuto shadow).
 - `components/03_tabella-offerte.html` (ex `tabella-offerte-luce.html`, base da rifinire)
+- Blocchi **03, 05, 06, 07, 09** implementati in `pages/luce_testo.html` (non ancora estratti in `components/` singoli)
+  - **Blocco 06** (2026-04-16): donut SVG 150+ commenti fisso (left) + accordion 4 temi con deep-dive + verbatim (right) + callout metodologia sotto. Layout mobile: donut 150px + legend affiancati in riga, accordion sotto.
+- Blocchi **04, 08, 10** ancora `TO PASTE` placeholder
 - Questo CLAUDE.md + `SPEC.md` (scaffolding)
-- Struttura cartelle vuota per i componenti 04-10
 - `skills/assemble-page/SKILL.md` — scheletro (non implementato)
 
-Prossimo step: blocco 03 (tabella). La skill `assemble-page` va scritta **dopo** aver validato almeno 3 componenti (evitare premature abstraction).
+Prossimo step: blocchi 04/08/10. La skill `assemble-page` va scritta **dopo** aver validato almeno 3 componenti (evitare premature abstraction).
 
 ## Lezioni apprese (blocchi macro `codice_testo` in WP)
 
-Validate su `pages/luce_testo.html` (2026-04-15):
+Validate su `pages/luce_testo.html` (2026-04-15 + 2026-04-16):
+
+0. **⚠️ CRITICO: zero righe vuote dentro `<style>` — wpautop inietta `<p>` nel CSS**. WP applica il filtro `wpautop` anche dentro i blocchi `<style>`. Ogni **riga vuota** (blank line) dentro `<style>` viene trasformata in `</p><p>` — il browser vede tag HTML invalidi dentro il CSS e smette di parsare le regole successive. Risultato: tutte le regole CSS dopo la prima riga vuota non si applicano. Sintomi: mobile podium invisibile, layout rotto, immagini enormi, accordion non styled. **Fix: nessuna riga vuota dentro `<style>`. Commenti CSS OK, blank lines NO.** Testato su `papernest.it/luce-gas/test-6/` il 2026-04-16 — curl della pagina live confermava `</p><p>` iniettati nel CSS.
 
 1. **Font: `inherit !important`, mai hardcoded**. Dentro `<div class="pvo-testo">` il tema WP applica il suo font con specificità alta sui `<h2>/<p>/<span>/<td>`. Dichiarare `font-family:'Avenir',...` sul wrapper **non basta** — WP override vince e il blocco `codice_testo` appare in font diverso da `codice_intro` (dove `ppn-intro` eredita dal root correttamente). Fix definitivo: `font-family:inherit !important` su tutti i tag testuali dentro `.pvo-testo`. Così entrambi i blocchi ereditano dallo stesso body WP e matchano. **Mai hardcodare `'Avenir'`**: accoppia il blocco al nome del font, si rompe se WP cambia.
 
@@ -204,6 +208,8 @@ Validate su `pages/luce_testo.html` (2026-04-15):
 6. **Mobile podium custom (< 768px)**. `<ppn-podium>` stock impila le 3 card in colonna verticale su mobile e i badge overlay absolute si pigiano sulla prima card → layout rotto. Soluzione: un **podium mobile-only** custom (`.pvo-podio-mobile`) emesso come sibling di `.pvo-podio-outer`, con la stessa data hardcoded. Media query hide/show tra i due. Layout: CVA highlighted full-width sopra, Magis+Engie in flex 50/50 sotto. Badge inside card con inline styles. Ogni volta che cambi il JSON `podium-items` desktop, **devi aggiornare a mano anche il markup mobile** — fino a quando `assemble-page` non automatizza il mirroring.
 
 4. **Tabella header: banner + th stesso viola, zero bordi**. Se la tabella ha un mini-banner sopra il thead (riga con `colspan="3"` + claim commodity), **il colore deve matchare** la riga dei `<th>` sottostanti. Mai `--pvo-primary-700` sui th e `--pvo-primary` sul banner — produrrebbe "header spezzato". Uniformare a `var(--pvo-primary)` (`#5a52ff`). Inoltre: **nessun `border` sulle th** — bordi interni bianchi tra le celle dell'header si vedono come righe verticali che spezzano visivamente il blocco viola. Usare `border:0` sulle th, font-size 17 per peso visivo, `text-align:center` su tutte le colonne (inclusa "Offerta").
+
+7. **Carousel commenti mobile: card troppo larga copre le frecce**. Su mobile (<768px) la card `min(88vw,520px)` centrata con `left:50%; transform:translate(-50%,-50%)` si estende sotto i nav arrows (40px, `left/right:4px`). Le frecce coprono il testo del commento. Fix: media query `width:calc(100vw - 104px)` + `padding:16px 14px` sulla card mobile. A 375px → card 271px, 8px di clearance per lato tra bordo card e bordo arrow.
 
 ## Lezioni apprese (componenti stock papernest in WP)
 

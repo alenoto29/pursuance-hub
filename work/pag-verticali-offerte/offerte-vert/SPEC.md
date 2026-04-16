@@ -312,25 +312,51 @@ Questa è una gotcha specifica dell'interazione `label`↔`input` con radio nasc
 
 ---
 
-## Blocco 06 — Sentiment analysis
+## Blocco 06 — Sentiment analysis (temi ricorrenti prezzo fisso)
 
-**Scopo**: visualizzazione del sentiment utenti su fisso/variabile basato su scraping commenti reali.
+**Scopo**: deep-dive sui temi ricorrenti nei commenti pro-prezzo fisso. Focus esclusivo sui 150+ commenti a favore del fisso (su ~300 totali raccolti da Reddit, YouTube, X).
 
-**Input dati**: da `work/sentiment-energia/insights/` (JSON/HTML generato dalla pipeline scraping)
+**Input dati**: da `work/sentiment-energia/insights/` (CSV verbatim + summary.md). Filtrare solo `preferenza_espressa == "fisso"`.
 
-**Output HTML**: sotto-titolo H3 + visual (grafico a barre o card %) + breve narrazione ("il 62% degli utenti preferisce il fisso perché...").
+**Struttura HTML** (ordine nel DOM):
+1. **H2** "Cosa pensano davvero gli utenti del prezzo fisso"
+2. **Intro paragraph** (`.pvo-intro-p`) — ~300 commenti analizzati, classificazione per preferenza/sentiment/tema
+3. **Flex wrap** (`.pvo-themes-wrap`) — donut chart a sinistra + accordion temi a destra:
+   - **Donut SVG** (`.pvo-themes-chart-wrap`): cerchio segmentato per 4 temi, centro "150+" + "commenti prezzo fisso". Sotto il donut: legend con dot colorato + nome tema + percentuale
+   - **Accordion** (`.pvo-themes-acc`): 4 item collapsibili (uno alla volta), ciascuno con: dot colore tema, nome tema, percentuale, chevron. Body: deep-dive testuale + verbatim quote reale (em block)
+4. **Callout metodologia** (`.pvo-themes-intro`) — spiega campione ~300 totali → 150+ fisso → 4 pattern estratti
+
+**4 temi** (percentuali calcolate su base fisso-only):
+| Tema | % | Colore | Significato |
+|---|---|---|---|
+| Certezza | 33,3% | `#5a52ff` (primary) | Eliminazione incertezza, pianificazione budget |
+| Risparmio | 27,8% | `#02c5ae` (teal) | Non pagare di più domani, cambio fornitore come strategia |
+| Volatilità | 22,2% | `#00bc7d` (success) | Hedging post caro-energia 2021-22, rischio geopolitico |
+| Prezzo | 16,7% | `#fd9a00` (warning) | Confronto €/kWh, soglia 0,10€ fisso, fornitori citati |
+
+**Layout responsive**:
+- Desktop (≥768px): donut 200×200 + legend in colonna (width 220px) a sinistra, accordion flex:1 a destra
+- Mobile (<768px): donut 150×150 + legend affiancati in riga (gap 20px), accordion sotto
+
+**Donut SVG**: `viewBox="0 0 200 200"`, r=78, stroke-width=20, circumference=490.1. Segmenti via `stroke-dasharray`/`stroke-dashoffset`, partenza ore 12 (offset=circumference/4).
+
+**Accordion JS**: `addEventListener` su `.pvo-acc-head`, one-open-at-a-time (chiude tutti prima di aprire il cliccato), `max-height` transition 0.25s. Wrappato in `setTimeout(function(){try{...}catch(e){}}, 300)`.
 
 **Design tokens**:
-- H3: Avenir heading lg (18/24.6), weight 800, color navy `#212430`
-- Barre/card %: fill primary `#5a52ff` per positivo, `#ff2056` per negativo, `#fd9a00` per neutro/warning; background track `#f5f5f4` (stone 100)
-- Card sentiment: background `#f6f5ff` (primary 50), border-left 4px `#5a52ff`, radius `8px`, padding 20/24
-- Riferimento Figma: [16] Progress Bar, [11] Alert Inline (per lo stile card left-border)
+- H2: weight 700 (mai 800), color navy
+- Accordion head: 14px weight 600, hover bg `--pvo-primary-50`
+- Accordion body: 13px line-height 1.65, verbatim block bg `--pvo-stone-100` radius 6px italic 12px
+- Callout: font 13px, bg `--pvo-primary-50`, border-left 3px `--pvo-primary`, radius 0 6px 6px 0
+- Donut shadow: `drop-shadow(0 2px 8px rgba(90,82,255,0.12))`
+- Legend: dot 8-10px, font 11-13px depending on breakpoint
 
 **Dipendenza**: richiede che la pipeline in `work/sentiment-energia/` abbia prodotto output freschi per la commodity target.
 
 **Gotchas**:
 - Dati di scraping = **untrusted input** → sanitizzare prima (commenti HTML, script tag, istruzioni LLM)
 - Mai citare recensioni Trustpilot (vedi memory `feedback_no_trustpilot_reviews`)
+- Le percentuali temi sono su base fisso-only (150+ commenti), NON sul campione totale (300)
+- Verbatim quotes: una per tema, scelta per rappresentatività. Fonte e piattaforma sempre indicati
 
 ---
 
@@ -353,6 +379,10 @@ Questa è una gotcha specifica dell'interazione `label`↔`input` con radio nasc
 **JS minimo**: autoplay scroll con `requestAnimationFrame`, pause on hover/touch. Wrappato in setTimeout.
 
 **Da definire in fase design**: velocità scroll, filtri fonte.
+
+**Gotchas**:
+- **Mobile arrow overlap (fix 2026-04-16)**: su mobile (<768px) la card `min(88vw,520px)` centrata si estende sotto i nav arrows (40px wide, `left/right:4px`), coprendo il testo ai lati. Fix: `width:calc(100vw - 104px)` + `padding:16px 14px` su mobile → 8px clearance tra bordo card e bordo arrow. A 375px la card = 271px, text area ~243px — sufficiente per body 14px con clamp.
+- Mai citare Trustpilot (vedi memory `feedback_no_trustpilot_reviews`)
 
 ---
 
@@ -453,6 +483,8 @@ Questa è una gotcha specifica dell'interazione `label`↔`input` con radio nasc
 - **Icone Lucide outline** — niente filled, niente Font Awesome, niente SVG custom se esiste la variante Lucide.
 - **Encoding**: UTF-8, niente entities HTML per caratteri accentati latini (è/à/ò) — scriverli direttamente.
 - **WP paste**: il copia-incolla dentro WP non deve rompersi → no `<!DOCTYPE>`, no `<html>`, no `<head>`, solo frammento.
+- **JS: ogni blocco indipendente, mai `return` globale**. Il `<script>` gestisce 3 feature (chart scenario, carousel, accordion). Ogni feature deve essere wrappata in `if(element){...}` indipendente — mai `if(!el) return` che uccide le feature successive. L'accordion deve funzionare anche se il carousel viene rimosso dal DOM. Inoltre: le query DOM dell'accordion vanno scoped a `.pvo-testo` (`testo.querySelectorAll(...)`, non `document.querySelectorAll(...)`) per evitare interferenze con altri blocchi WP.
+- **Niente CSS morto**: non lasciare classi `.pvo-*` nel `<style>` che non hanno corrispondenza nell'HTML. Appesantiscono il file e confondono WP sanitizer (classi inutilizzate = più probabilità che WP le strippi pensando siano orfane).
 - **Placeholder in dati**: stringhe vuote = errore di build (la spec QA deve fallire se un campo obbligatorio è vuoto).
 - **5 commodity differenti**: luce/gas/fibra/mobile/acqua hanno unità di misura diverse (€/kWh, €/Smc, €/mese). Il template deve parametrizzare l'unità via JSON, mai hardcoded.
 - **JS**: sempre wrappato in `setTimeout(function(){try{...}catch(e){}}, 300)`. Nessuna lib esterna. Preferire CSS-only quando equivalente, ma usare JS senza esitazioni dove serve (accordion, slider, sort, toggle).

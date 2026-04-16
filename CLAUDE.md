@@ -52,38 +52,29 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 
 ## Progetti — leggere SEMPRE l'entry point locale prima di operare
 
-| Progetto | Path | Entry point | Stato |
-|---|---|---|---|
-| scheda-offerta | `work/scheda-offerta/` | CLAUDE.md | active |
-| spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md | active |
-| off-page | `work/off-page/` | CLAUDE.md | active |
-| design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md | active |
-| outreach-publishers | `work/outreach-publishers/` | CLAUDE.md | active |
-| outreach-engine | `work/outreach-engine/` | CLAUDE.md | active |
-| arera | `work/arera/` | CLAUDE.md | active |
-| costanti | `work/costanti/` | CLAUDE.md | active |
-| x-or-y | `work/x or Y/` | CLAUDE.md | active |
-| seo-audit | `work/skills/seo-audit/` | CLAUDE.md | active |
-| audit | `work/audit/` | CLAUDE.md | active |
-| cta-analysis | `work/cta-analysis/` | CLAUDE.md | active |
-| sentiment-energia | `work/sentiment-energia/` | CLAUDE.md | active |
-| pag-verticali-offerte | `work/pag-verticali-offerte/` | — (naviga la cartella) | active |
-| papernest-blocks | `work/papernest-blocks/` | CLAUDE.md | active |
-| team-kit | `work/team-kit/` | CLAUDE.md | active |
-| high-energy-funnel | `work/high-energy-funnel/` | SPEC.md + README.md | active |
-| 29 | `personal/29/` | CLAUDE.md | active |
-| landing-risparmio | `work/landing-risparmio/` | CLAUDE.md | inactive |
-| lead-gen | `work/lead-gen/` | CLAUDE.md | inactive |
-| sentiment_insta | `work/sentiment_insta/` | CLAUDE.md | inactive |
-| cmo-onboarding | `work/cmo-onboarding/` | CLAUDE.md | inactive |
-| tools-brainstorming | `work/tools-brainstorming/` | README.md | inactive |
-| ai-seo-course | `work/ai-seo-course/` | — (naviga la cartella) | inactive |
-| context | `work/context/` | — | inactive |
-| workflows | `work/workflows/` | — | inactive |
-| transcript | `work/transcript/` | CLAUDE.md | inactive |
-| study/* | `study/` | PIANO.md nella root di ogni corso | active |
+| Progetto | Path | Entry point |
+|---|---|---|
+| scheda-offerta | `work/scheda-offerta/` | CLAUDE.md |
+| spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
+| off-page | `work/off-page/` | CLAUDE.md |
+| design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
+| outreach-publishers | `work/outreach-publishers/` | CLAUDE.md |
+| outreach-engine | `work/outreach-engine/` | CLAUDE.md |
+| arera | `work/arera/` | CLAUDE.md |
+| costanti | `work/costanti/` | CLAUDE.md |
+| x-or-y | `work/x or Y/` | CLAUDE.md |
+| seo-audit | `work/skills/seo-audit/` | CLAUDE.md |
+| audit | `work/audit/` | CLAUDE.md |
+| cta-analysis | `work/cta-analysis/` | CLAUDE.md |
+| sentiment-energia | `work/sentiment-energia/` | CLAUDE.md |
+| pag-verticali-offerte | `work/pag-verticali-offerte/` | — (naviga la cartella) |
+| papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
+| team-kit | `work/team-kit/` | CLAUDE.md |
+| high-energy-funnel | `work/high-energy-funnel/` | SPEC.md + README.md |
+| 29 | `personal/29/` | CLAUDE.md |
+| study/* | `study/` | PIANO.md nella root di ogni corso |
 
-> Stato `inactive` = non toccato di recente, non in pipeline corrente. Aggiornare quando un progetto torna attivo.
+Progetti inattivi → [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md)
 
 ## Setup
 
@@ -209,7 +200,7 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 ## Prima cosa a inizio sessione
 
-Per qualsiasi task su un progetto specifico → leggere il CLAUDE.md locale **prima** di operare.
+Per qualsiasi task su un progetto specifico → verificare prima che non sia in [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md), poi leggere il CLAUDE.md locale.
 
 Comandi da eseguire **solo se servono** (non preventivamente):
 
