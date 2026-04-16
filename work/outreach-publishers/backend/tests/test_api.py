@@ -1,0 +1,331 @@
+"""
+Black-box API tests. Run from backend/: python3 -m pytest tests/test_api.py -v
+"""
+import pytest
+
+TOKEN = "testtoken"
+HEADERS_ADMIN = {"X-User-Name": "admin_user"}
+HEADERS_EDITOR = {"X-User-Name": "editor_user"}
+
+
+def _get(client, path, headers=None, token=TOKEN):
+    headers = headers or HEADERS_ADMIN
+    sep = "&" if "?" in path else "?"
+    return client.get(f"{path}{sep}k={token}", headers=headers)
+
+
+def _post(client, path, data, headers=None, token=TOKEN):
+    headers = headers or HEADERS_ADMIN
+    sep = "&" if "?" in path else "?"
+    return client.post(f"{path}{sep}k={token}", json=data, headers=headers)
+
+
+def _patch(client, path, data, headers=None, token=TOKEN):
+    headers = headers or HEADERS_ADMIN
+    sep = "&" if "?" in path else "?"
+    return client.patch(f"{path}{sep}k={token}", json=data, headers=headers)
+
+
+def _delete(client, path, headers=None, token=TOKEN):
+    headers = headers or HEADERS_ADMIN
+    sep = "&" if "?" in path else "?"
+    return client.delete(f"{path}{sep}k={token}", headers=headers)
+
+
+# --- Auth ---
+
+def test_health_no_auth(client):
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    assert r.get_json()["status"] == "ok"
+
+
+def test_list_no_token(client):
+    r = client.get("/api/journalists", headers=HEADERS_ADMIN)
+    assert r.status_code == 401
+
+
+def test_list_wrong_token(client):
+    r = client.get("/api/journalists?k=wrong", headers=HEADERS_ADMIN)
+    assert r.status_code == 401
+
+
+def test_list_no_user(client):
+    r = client.get(f"/api/journalists?k={TOKEN}")
+    assert r.status_code == 401
+
+
+# --- Journalists ---
+
+def test_list_journalists(client):
+    r = _get(client, "/api/journalists")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert "journalists" in d
+    assert d["total"] >= 1
+
+
+def test_get_journalist(client):
+    r = _get(client, "/api/journalists/1")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert d["email"] == "j1@test.com"
+    assert "topics" in d
+    assert "campaigns" in d
+    assert "articles_count" in d
+
+
+def test_get_journalist_not_found(client):
+    r = _get(client, "/api/journalists/99999")
+    assert r.status_code == 404
+
+
+def test_create_journalist_missing_email(client):
+    r = _post(client, "/api/journalists", {"market": "IT"})
+    assert r.status_code == 400
+    assert r.get_json()["field"] == "email"
+
+
+def test_create_journalist_invalid_market(client):
+    r = _post(client, "/api/journalists", {"email": "mktbad@test.com", "market": "XX"})
+    assert r.status_code == 400
+    assert r.get_json()["field"] == "market"
+
+
+def test_create_journalist_ok(client):
+    r = _post(client, "/api/journalists", {
+        "email": "new_api@test.com",
+        "first_name": "Luigi",
+        "market": "IT",
+        "publisher_name": "TestPub",
+    })
+    assert r.status_code == 201
+    d = r.get_json()
+    assert d["email"] == "new_api@test.com"
+    assert d["first_name"] == "Luigi"
+
+
+def test_create_journalist_dupe(client):
+    _post(client, "/api/journalists", {"email": "dupe_api@test.com", "market": "IT"})
+    r = _post(client, "/api/journalists", {"email": "dupe_api@test.com", "market": "IT"})
+    assert r.status_code == 409
+
+
+def test_update_journalist(client):
+    r = _post(client, "/api/journalists", {"email": "upd_api@test.com", "market": "ES", "first_name": "Before"})
+    assert r.status_code == 201
+    jid = r.get_json()["id"]
+    r = _patch(client, f"/api/journalists/{jid}", {"first_name": "After", "notes": "updated"})
+    assert r.status_code == 200
+    d = r.get_json()
+    assert d["first_name"] == "After"
+    assert d["notes"] == "updated"
+
+
+def test_soft_delete_journalist(client):
+    r = _post(client, "/api/journalists", {"email": "del_api@test.com", "market": "FR"})
+    jid = r.get_json()["id"]
+    r = _delete(client, f"/api/journalists/{jid}")
+    assert r.status_code == 200
+    assert r.get_json()["hard"] is False
+
+    r = _get(client, "/api/journalists?market=FR")
+    emails = [j["email"] for j in r.get_json()["journalists"]]
+    assert "del_api@test.com" not in emails
+
+
+def test_hard_delete_requires_admin(client):
+    r = _post(client, "/api/journalists", {"email": "hd_api@test.com", "market": "IT"})
+    jid = r.get_json()["id"]
+    r = client.delete(f"/api/journalists/{jid}?k={TOKEN}&hard=1", headers=HEADERS_EDITOR)
+    assert r.status_code == 403
+
+
+def test_restore_journalist(client):
+    r = _post(client, "/api/journalists", {"email": "rst_api@test.com", "market": "IT"})
+    jid = r.get_json()["id"]
+    _delete(client, f"/api/journalists/{jid}")
+    r = _post(client, f"/api/journalists/{jid}/restore", {})
+    assert r.status_code == 200
+    r = _get(client, f"/api/journalists/{jid}")
+    assert r.get_json().get("deleted_at") is None
+
+
+def test_journalist_search(client):
+    r = _get(client, "/api/journalists?search=Mario")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert any(j["email"] == "j1@test.com" for j in d["journalists"])
+
+
+def test_journalist_filter_market(client):
+    r = _get(client, "/api/journalists?market=ES")
+    assert r.status_code == 200
+    for j in r.get_json()["journalists"]:
+        assert j["market"] == "ES"
+
+
+# --- Publishers ---
+
+def test_list_publishers(client):
+    r = _get(client, "/api/publishers")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert d["total"] >= 1
+    assert all("tier" in p for p in d["publishers"])
+
+
+def test_get_publisher(client):
+    r = _get(client, "/api/publishers/1")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert "journalists" in d
+    assert d["tier"] == "top"
+
+
+def test_create_publisher(client):
+    r = _post(client, "/api/publishers", {"name": "NewPub_api", "market": "ES", "dr": 55})
+    assert r.status_code == 201
+    d = r.get_json()
+    assert d["name"] == "NewPub_api"
+    assert d["tier"] == "mid"
+
+
+def test_publisher_tier_top(client):
+    r = _post(client, "/api/publishers", {"name": "TopPub_api", "market": "FR", "dr": 75})
+    assert r.get_json()["tier"] == "top"
+
+
+def test_publisher_tier_low(client):
+    r = _post(client, "/api/publishers", {"name": "LowPub_api", "market": "FR", "dr": 20})
+    assert r.get_json()["tier"] == "low"
+
+
+def test_update_publisher(client):
+    r = _post(client, "/api/publishers", {"name": "PatchPub", "market": "IT", "dr": 50})
+    pid = r.get_json()["id"]
+    r = _patch(client, f"/api/publishers/{pid}", {"dr": 80})
+    assert r.status_code == 200
+    assert r.get_json()["tier"] == "top"
+
+
+def test_delete_publisher(client):
+    r = _post(client, "/api/publishers", {"name": "DelPub", "market": "IT"})
+    pid = r.get_json()["id"]
+    r = _delete(client, f"/api/publishers/{pid}")
+    assert r.status_code == 200
+
+
+# --- Campaigns ---
+
+def test_list_campaigns(client):
+    r = _get(client, "/api/campaigns")
+    assert r.status_code == 200
+    assert "campaigns" in r.get_json()
+
+
+def test_get_campaign(client):
+    r = _get(client, "/api/campaigns/1")
+    assert r.status_code == 200
+    assert "journalists" in r.get_json()
+
+
+def test_create_campaign(client):
+    r = _post(client, "/api/campaigns", {"name": "NewCamp_api", "market": "IT", "date_start": "2026-05-01"})
+    assert r.status_code == 201
+    d = r.get_json()
+    assert d["name"] == "NewCamp_api"
+    assert d["date_start"] == "2026-05-01"
+
+
+def test_add_journalists_to_campaign(client):
+    r = _post(client, "/api/campaigns", {"name": "BulkCamp_api", "market": "IT"})
+    cid = r.get_json()["id"]
+    r = _post(client, f"/api/campaigns/{cid}/journalists", {"journalist_ids": [1]})
+    assert r.status_code == 200
+    assert "added" in r.get_json()
+
+
+# --- Articles ---
+
+def test_get_articles(client):
+    r = _get(client, "/api/journalists/1/articles")
+    assert r.status_code == 200
+    assert "articles" in r.get_json()
+
+
+# --- Outreach ---
+
+def test_log_outreach_send(client):
+    r = _post(client, "/api/outreach", {
+        "journalist_id": 1,
+        "sent_at": "2026-04-16T10:00:00Z",
+        "strategy": "exclusivity",
+    })
+    assert r.status_code == 201
+    d = r.get_json()
+    assert d["journalist_id"] == 1
+    assert d["strategy"] == "exclusivity"
+
+
+def test_list_outreach(client):
+    r = _get(client, "/api/outreach?journalist_id=1")
+    assert r.status_code == 200
+    assert r.get_json()["total"] >= 1
+
+
+def test_outreach_missing_journalist_id(client):
+    r = _post(client, "/api/outreach", {"sent_at": "2026-04-16T10:00:00Z"})
+    assert r.status_code == 400
+
+
+# --- Export ---
+
+def test_export_csv_journalists(client):
+    r = _get(client, "/api/export/csv?type=journalists")
+    assert r.status_code == 200
+    assert "text/csv" in r.content_type
+    assert b"email" in r.data
+
+
+def test_export_csv_publishers(client):
+    r = _get(client, "/api/export/csv?type=publishers")
+    assert r.status_code == 200
+    assert "text/csv" in r.content_type
+
+
+def test_export_csv_invalid_type(client):
+    r = _get(client, "/api/export/csv?type=invalid")
+    assert r.status_code == 400
+
+
+def test_export_json(client):
+    r = _get(client, "/api/export/json")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert "_meta" in d
+    assert "journalists" in d
+    j = d["journalists"][0]
+    assert "topics" in j
+    assert "campaigns" in j
+
+
+# --- Audit ---
+
+def test_audit_admin_only(client):
+    r = _get(client, "/api/audit", headers=HEADERS_EDITOR)
+    assert r.status_code == 403
+
+
+def test_audit_ok(client):
+    r = _get(client, "/api/audit")
+    assert r.status_code == 200
+    assert "entries" in r.get_json()
+
+
+def test_audit_filter(client):
+    r = _get(client, "/api/audit?entity_type=journalist")
+    assert r.status_code == 200
+    d = r.get_json()
+    for entry in d["entries"]:
+        assert entry["entity_type"] == "journalist"

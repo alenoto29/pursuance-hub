@@ -1,0 +1,118 @@
+import os
+from pathlib import Path
+from flask import Flask, jsonify, send_from_directory
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).parent / ".env")
+
+from db import query, now
+from routes import journalists, publishers, campaigns, articles, outreach, audit, import_export, graph
+
+DASHBOARD_DIR = (Path(__file__).parent / ".." / "dashboard").resolve()
+
+app = Flask(__name__, static_folder=None)
+app.config["JSON_SORT_KEYS"] = False
+
+
+@app.route("/")
+def root():
+    return send_from_directory(DASHBOARD_DIR, "index.html")
+
+
+@app.route("/<path:filename>")
+def dashboard_static(filename):
+    if filename.startswith("api/"):
+        return jsonify({"error": "not_found"}), 404
+    full = (DASHBOARD_DIR / filename).resolve()
+    if not str(full).startswith(str(DASHBOARD_DIR)):
+        return jsonify({"error": "not_found"}), 404
+    if not full.is_file():
+        return jsonify({"error": "not_found"}), 404
+    return send_from_directory(DASHBOARD_DIR, filename)
+
+app.register_blueprint(journalists.bp, url_prefix="/api")
+app.register_blueprint(publishers.bp, url_prefix="/api")
+app.register_blueprint(campaigns.bp, url_prefix="/api")
+app.register_blueprint(articles.bp, url_prefix="/api")
+app.register_blueprint(outreach.bp, url_prefix="/api")
+app.register_blueprint(audit.bp, url_prefix="/api")
+app.register_blueprint(import_export.bp, url_prefix="/api")
+app.register_blueprint(graph.bp, url_prefix="/api")
+
+
+@app.route("/api/health")
+def health():
+    try:
+        version = query("SELECT version, applied_at FROM schema_version ORDER BY version DESC LIMIT 1", one=True)
+        n_journalists = query("SELECT COUNT(*) as n FROM journalists WHERE deleted_at IS NULL", one=True)
+        n_publishers = query("SELECT COUNT(*) as n FROM publishers WHERE deleted_at IS NULL", one=True)
+        return jsonify({
+            "status": "ok",
+            "db": "ok",
+            "schema_version": version["version"] if version else None,
+            "journalists": n_journalists["n"] if n_journalists else 0,
+            "publishers": n_publishers["n"] if n_publishers else 0,
+            "ts": now(),
+        })
+    except Exception as e:
+        return jsonify({"status": "error", "db": "error", "message": str(e)}), 503
+
+
+@app.route("/api/meta")
+def meta():
+    from auth import require_auth
+    from flask import request
+    token = request.args.get("k", "")
+    access_token = os.getenv("ACCESS_TOKEN", "")
+    if not access_token or token != access_token:
+        return jsonify({"error": "unauthorized"}), 401
+
+    rows = {}
+    for market in ("IT", "ES", "FR"):
+        nj = query("SELECT COUNT(*) as n FROM journalists WHERE market=? AND deleted_at IS NULL", (market,), one=True)
+        np = query("SELECT COUNT(*) as n FROM publishers WHERE market=? AND deleted_at IS NULL", (market,), one=True)
+        nc = query(
+            """SELECT COUNT(DISTINCT jc.journalist_id) as n FROM journalist_campaigns jc
+               JOIN journalists j ON j.id=jc.journalist_id WHERE j.market=? AND j.response_status != 'not answered'""",
+            (market,), one=True
+        )
+        rows[market] = {
+            "journalists": nj["n"] if nj else 0,
+            "publishers": np["n"] if np else 0,
+            "contacted": nc["n"] if nc else 0,
+        }
+
+    total_j = query("SELECT COUNT(*) as n FROM journalists WHERE deleted_at IS NULL", one=True)
+    total_p = query("SELECT COUNT(*) as n FROM publishers WHERE deleted_at IS NULL", one=True)
+    total_a = query("SELECT COUNT(*) as n FROM articles", one=True)
+    total_c = query("SELECT COUNT(*) as n FROM campaigns WHERE deleted_at IS NULL", one=True)
+
+    return jsonify({
+        "total_journalists": total_j["n"] if total_j else 0,
+        "total_publishers": total_p["n"] if total_p else 0,
+        "total_articles": total_a["n"] if total_a else 0,
+        "total_campaigns": total_c["n"] if total_c else 0,
+        "per_market": rows,
+        "ts": now(),
+    })
+
+
+@app.errorhandler(404)
+def not_found(e):
+    return jsonify({"error": "not_found", "message": "endpoint not found"}), 404
+
+
+@app.errorhandler(405)
+def method_not_allowed(e):
+    return jsonify({"error": "method_not_allowed"}), 405
+
+
+@app.errorhandler(500)
+def internal_error(e):
+    return jsonify({"error": "internal", "message": str(e)}), 500
+
+
+if __name__ == "__main__":
+    port = int(os.getenv("PORT", 8080))
+    debug = os.getenv("FLASK_DEBUG", "0") == "1"
+    app.run(host="0.0.0.0", port=port, debug=debug)

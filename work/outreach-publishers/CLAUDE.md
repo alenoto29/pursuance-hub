@@ -1,26 +1,57 @@
 # CLAUDE.md — outreach-publishers
 
-Pipeline outreach per giornalisti energia: entity DB (2795 contatti, 1320 publisher, 3 mercati, 14 campagne) → enrichment articoli → knowledge graph → ranking → email personalizzate.
+Pipeline outreach per giornalisti energia: entity DB (2036 giornalisti unique, 1264 publisher, 3 mercati, 14 campagne) → enrichment articoli → knowledge graph → ranking → email personalizzate.
+
+**🌐 PROD LIVE (2026-04-17)**: https://papernest-outreach.fly.dev — 3 utenti concorrenti, Flask+SQLite backend su Fly.io, backup real-time Litestream→Cloudflare R2.
 
 ## Struttura
 
 ```
+backend/        → Flask REST API (deployato Fly.io) — vedi backend/CLAUDE.md nested
+                  - app.py, routes/, auth.py, db.py (SQLite canonical)
+                  - 58 tests (black-box + fuzz)
+                  - Dockerfile, fly.toml, litestream.yml in parent
 input/          → 18 CSV sorgente (3 General DB + 15 campagna per IT/ES/FR)
+                  [legacy seed, backend DB ora canonical]
 entities/       → JSON per publisher, arricchiti con articoli scrapati
                   IT: 94 file, 28 giornalisti enriched, 321 articoli
                   ES: 150 file, 126 giornalisti enriched, 1237 articoli
                   FR: 83 file, 8 giornalisti enriched, 52 articoli
 tools/          → pipeline Python (normalize → enrich → build_knowledge_graph)
+                  [legacy, da refactor Fase 5 per leggere da API invece di data.json]
 dashboard/      → single-page app con 6 tab (Home, Database, Publishers, Entità, Knowledge Graph, Storico)
-                  data.js          → database normalizzato (window.DASHBOARD_DATA)
-                  data.json        → stessi dati, formato JSON per skill/agent
+                  api.js           → bootstrap fetch /api/export/json + login modal + polling 30s
+                  forms.js         → modal CRUD giornalisti/publisher/campagne
+                  data.js          → LEGACY (non più caricato, sostituito da api.js)
+                  data.json        → LEGACY (generato da normalize_csv.py, non più fonte live)
                   graph.js         → grafo NetworkX serializzato (var GRAPH_DATA)
                   graph.json       → stessi dati grafo, formato JSON
                   planner_results.js → output skill outreach-planner
                   outreach_history.js → storico campagne outreach
+Dockerfile      → build container prod (parent-level, NON in backend/)
+fly.toml        → config Fly.io app `papernest-outreach`
+.dockerignore   → esclude tests/, entities/, input/, .env
 references/     → Brief.xlsx, workflow_library.xlsx, workflow_offpage.md (decision tree + regole operative)
 skills/         → outreach-planner (popolato)
 ```
+
+## Architettura attuale (post Fase 4)
+
+```
+[Dashboard browser]
+      ↓ fetch /api/export/json (polling 30s)
+      ↓
+[Flask REST API on Fly.io]  ← POST/PATCH/DELETE da UI forms.js
+      ↓
+[SQLite /data/db.sqlite]  (WAL mode, soft delete, audit_log)
+      ↓ replica continua
+[Litestream]
+      ↓ S3 API
+[Cloudflare R2 bucket `papernest-outreach-backup`]
+```
+
+**Accesso team**: token condiviso URL (`?k=<token>`) + header `X-User-Name` self-declared. 3 utenti concorrenti, polling 30s.
+**Ruoli**: `alessandro` = admin (da `ADMIN_NAMES` env var). Altri = editor. Hard delete + audit log solo admin.
 
 ## Pipeline completa
 
@@ -99,7 +130,29 @@ python3 tools/build_knowledge_graph.py --connections "Nome"     # connessioni di
 
 ## Dashboard
 
-`dashboard/index.html` — single-page app vanilla JS, zero backend, aprire nel browser.
+`dashboard/index.html` — single-page app vanilla JS. **Post Fase 3a-3c**: legge da API live, polling 30s, editabile da UI.
+
+**Accesso**: https://papernest-outreach.fly.dev
+- Modal login al primo accesso: nome utente + token condiviso
+- Token memorizzato in `localStorage` → login persistente
+- Banner rosso se backend offline
+- Logout da console: `PPN_API.logout()`
+
+**Ops comandi veloci**:
+```bash
+fly -a papernest-outreach status       # machine state + checks
+fly -a papernest-outreach logs         # live logs
+fly -a papernest-outreach ssh console  # shell nella VM
+fly -a papernest-outreach secrets list # nomi secrets (no valori)
+fly -a papernest-outreach ssh console -C "printenv ACCESS_TOKEN"  # recupera token corrente
+```
+
+**Local dev** (senza deploy):
+```bash
+cd backend && python3 app.py        # Flask su :8080, legge db.sqlite locale
+# apri http://localhost:8080
+# login con credenziali .env locale: alessandro / dev_token_local_only
+```
 
 **6 tab**:
 1. **Home** — 5 KPI (publisher, giornalisti, contattati, con report, campagne), breakdown mercato
@@ -207,6 +260,17 @@ pip3 install requests beautifulsoup4 lxml networkx pyvis
 
 ## Next step
 
+**Fase 5 — pipeline refactor (priorità)**: `tools/enrich_journalists.py` + `tools/build_knowledge_graph.py` + `outreach-planner` devono leggere/scrivere via API REST invece di `dashboard/data.json`. Serve prima di deprecare il vecchio flow normalize_csv.py.
+
+Dopo Fase 5:
+- Fase 6 cutover team (monitor 1 settimana, feedback utenti)
 - Test run completa del planner aggiornato (primo batch su report di prova)
-- Dashboard: aggiungere vista "batch corrente" con status tracking
+- Dashboard: vista "batch corrente" con status tracking
 - Eventuale batch-tracker skill per FU automatizzati
+
+## Riferimenti backend
+
+- Spec completa: [`backend/SPEC.md`](backend/SPEC.md)
+- Stato live: [`backend/CURRENT_STATE.md`](backend/CURRENT_STATE.md)
+- Deploy guide: [`backend/DEPLOY_CHECKLIST.md`](backend/DEPLOY_CHECKLIST.md)
+- Test: `cd backend && python3 -m pytest tests/`

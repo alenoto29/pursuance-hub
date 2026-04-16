@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Publisher Outreach — Papernest Off-Page</title>
-    <script src="data.js"></script>
+    <script src="api.js"></script>
+    <script src="forms.js"></script>
     <script src="planner_results.js" onerror="window.PLANNER_RESULTS=null"></script>
     <script src="outreach_history.js" onerror="window.OUTREACH_HISTORY=[]"></script>
     <script src="graph.js" onerror="window.GRAPH_DATA=null"></script>
@@ -1242,7 +1243,7 @@
 </div>
 
 <script>
-(function() {
+function __ppnStartDashboard() {
     "use strict";
 
     const D = window.DASHBOARD_DATA;
@@ -3078,7 +3079,9 @@
     initEntities();
     renderHistory();
 
-})();
+}
+if (window.DASHBOARD_DATA) __ppnStartDashboard();
+else window.addEventListener("dashboard:ready", __ppnStartDashboard, { once: true });
 </script>
 
 </body>

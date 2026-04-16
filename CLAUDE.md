@@ -58,7 +58,7 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 | spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
 | off-page | `work/off-page/` | CLAUDE.md |
 | design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
-| outreach-publishers | `work/outreach-publishers/` | CLAUDE.md |
+| outreach-publishers | `work/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev) | CLAUDE.md |
 | outreach-engine | `work/outreach-engine/` | CLAUDE.md |
 | arera | `work/arera/` | CLAUDE.md |
 | costanti | `work/costanti/` | CLAUDE.md |
@@ -99,7 +99,7 @@ Fonte autorevole del routing skill → **`personal/skills/ROUTING.md`** (16 rout
 - `work/team-kit/` contiene copia portabile di Design System e skill condivise
 - `work/skills/arera-comparator/` opera sui dati snapshot in `work/arera/`
 - `work/costanti/` legge gli snapshot ARERA da `work/arera/[date]/` per aggiornare il CSV WP costanti (fuori repo)
-- `work/outreach-publishers/` produce il database publisher → `work/outreach-engine/` lo usa per qualificazione e outreach
+- `work/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io (https://papernest-outreach.fly.dev). Team aggiunge/modifica giornalisti+publisher+campagne da dashboard via API. `work/outreach-engine/` usa database publisher per qualificazione + outreach (da refactor Fase 5: leggere via API invece di `data.json`)
 
 ## Testing & Contract Check
 
