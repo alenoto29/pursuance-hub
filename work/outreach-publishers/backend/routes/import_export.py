@@ -64,19 +64,27 @@ def export_json():
            WHERE j.deleted_at IS NULL"""
     )
 
+    topics_by_jid = {}
+    for r in query(
+        "SELECT jt.journalist_id AS jid, t.name FROM journalist_topics jt JOIN topics t ON t.id=jt.topic_id"
+    ):
+        topics_by_jid.setdefault(r["jid"], []).append(r["name"])
+
+    campaigns_by_jid = {}
+    for r in query(
+        "SELECT jc.journalist_id AS jid, c.name FROM journalist_campaigns jc JOIN campaigns c ON c.id=jc.campaign_id"
+    ):
+        campaigns_by_jid.setdefault(r["jid"], []).append(r["name"])
+
+    reports_by_jid = {}
+    for r in query("SELECT journalist_id AS jid, report_name FROM reports_sent"):
+        reports_by_jid.setdefault(r["jid"], []).append(r["report_name"])
+
     for j in journalists:
         jid = j["id"]
-        j["topics"] = [r["name"] for r in query(
-            "SELECT t.name FROM journalist_topics jt JOIN topics t ON t.id=jt.topic_id WHERE jt.journalist_id=?",
-            (jid,)
-        )]
-        j["campaigns"] = [r["name"] for r in query(
-            "SELECT c.name FROM journalist_campaigns jc JOIN campaigns c ON c.id=jc.campaign_id WHERE jc.journalist_id=?",
-            (jid,)
-        )]
-        j["reports_sent"] = [r["report_name"] for r in query(
-            "SELECT report_name FROM reports_sent WHERE journalist_id=?", (jid,)
-        )]
+        j["topics"] = topics_by_jid.get(jid, [])
+        j["campaigns"] = campaigns_by_jid.get(jid, [])
+        j["reports_sent"] = reports_by_jid.get(jid, [])
 
     per_market = {"IT": {"publishers": 0, "journalists": 0, "contacted": 0, "with_reports": 0, "enriched": 0},
                   "ES": {"publishers": 0, "journalists": 0, "contacted": 0, "with_reports": 0, "enriched": 0},
