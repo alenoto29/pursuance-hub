@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- **check_page_registry.py** (2 connections) — `work/skills/contract-checks/check_page_registry.py`
-- **check()** (1 connections) — `work/skills/contract-checks/check_page_registry.py`
-- **Contract check: page_registry.md — used by spec_offerte_ready to avoid cross-pag** (1 connections) — `work/skills/contract-checks/check_page_registry.py`
+- **check_page_registry.py** (2 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_page_registry.py`
+- **check()** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_page_registry.py`
+- **Contract check: page_registry.md — used by spec_offerte_ready to avoid cross-pag** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_page_registry.py`
 
 ## Relationships
 
@@ -14,7 +14,7 @@
 
 ## Source Files
 
-- `work/skills/contract-checks/check_page_registry.py`
+- `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_page_registry.py`
 
 ## Audit Trail
 

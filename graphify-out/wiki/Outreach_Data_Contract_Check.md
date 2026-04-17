@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- **check_outreach_data.py** (2 connections) — `work/skills/contract-checks/check_outreach_data.py`
-- **check()** (1 connections) — `work/skills/contract-checks/check_outreach_data.py`
-- **Contract check: outreach data.json — used by outreach-planner and outreach-engin** (1 connections) — `work/skills/contract-checks/check_outreach_data.py`
+- **check_outreach_data.py** (2 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_outreach_data.py`
+- **check()** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_outreach_data.py`
+- **Contract check: outreach data.json — used by outreach-planner and outreach-engin** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_outreach_data.py`
 
 ## Relationships
 
@@ -14,7 +14,7 @@
 
 ## Source Files
 
-- `work/skills/contract-checks/check_outreach_data.py`
+- `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_outreach_data.py`
 
 ## Audit Trail
 

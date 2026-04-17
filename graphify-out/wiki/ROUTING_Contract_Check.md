@@ -1,16 +1,16 @@
-# ROUTING Contract Check
+# Routing Contract Check
 
 > 7 nodes · cohesion 0.38
 
 ## Key Concepts
 
-- **check_routing.py** (4 connections) — `work/skills/contract-checks/check_routing.py`
-- **check()** (3 connections) — `work/skills/contract-checks/check_routing.py`
-- **parse_routes()** (3 connections) — `work/skills/contract-checks/check_routing.py`
-- **verify_path()** (3 connections) — `work/skills/contract-checks/check_routing.py`
-- **Contract check: personal/skills/ROUTING.md — skill routing table.  Parses the ro** (1 connections) — `work/skills/contract-checks/check_routing.py`
-- **Yield (route_id, primary_path, extra_paths) for each real row.      primary_path** (1 connections) — `work/skills/contract-checks/check_routing.py`
-- **Return None if OK, error message otherwise.** (1 connections) — `work/skills/contract-checks/check_routing.py`
+- **check_routing.py** (4 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_routing.py`
+- **check()** (3 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_routing.py`
+- **parse_routes()** (3 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_routing.py`
+- **verify_path()** (3 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_routing.py`
+- **Contract check: personal/skills/ROUTING.md — skill routing table.  Parses the ro** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_routing.py`
+- **Yield (route_id, primary_path, extra_paths) for each real row.      primary_path** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_routing.py`
+- **Return None if OK, error message otherwise.** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_routing.py`
 
 ## Relationships
 
@@ -18,7 +18,7 @@
 
 ## Source Files
 
-- `work/skills/contract-checks/check_routing.py`
+- `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_routing.py`
 
 ## Audit Trail
 

@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- **check_link_pool.py** (2 connections) — `work/skills/contract-checks/check_link_pool.py`
-- **check()** (1 connections) — `work/skills/contract-checks/check_link_pool.py`
-- **Contract check: link_pool.md — used by off-page, spec_offerte_ready. Run before** (1 connections) — `work/skills/contract-checks/check_link_pool.py`
+- **check_link_pool.py** (2 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_link_pool.py`
+- **check()** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_link_pool.py`
+- **Contract check: link_pool.md — used by off-page, spec_offerte_ready. Run before** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_link_pool.py`
 
 ## Relationships
 
@@ -14,7 +14,7 @@
 
 ## Source Files
 
-- `work/skills/contract-checks/check_link_pool.py`
+- `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/check_link_pool.py`
 
 ## Audit Trail
 

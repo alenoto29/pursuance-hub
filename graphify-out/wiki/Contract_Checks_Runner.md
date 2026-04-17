@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- **Run all contract checks. Exit 0 if all pass, exit 1 if any fail.** (1 connections) — `work/skills/contract-checks/run_all.py`
-- **run_all.py** (1 connections) — `work/skills/contract-checks/run_all.py`
+- **Run all contract checks. Exit 0 if all pass, exit 1 if any fail.** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/run_all.py`
+- **run_all.py** (1 connections) — `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/run_all.py`
 
 ## Relationships
 
@@ -13,7 +13,7 @@
 
 ## Source Files
 
-- `work/skills/contract-checks/run_all.py`
+- `/Users/alenoto29/Desktop/pursuance-hub/work/skills/contract-checks/run_all.py`
 
 ## Audit Trail
 
