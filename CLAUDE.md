@@ -23,7 +23,7 @@ vault/          → output salvati (prompts/, workflows/, outputs/)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi Context Navigation
 ```
 
-Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` sono scratch notes personali (non operativi). Non modificare senza richiesta esplicita.
+Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md` sono scratch notes personali (non operativi). Non modificare senza richiesta esplicita.
 
 ## Architettura: spec-driven
 
@@ -46,6 +46,8 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 ### Routing skill
 
 Tabella completa con 16 route: **`personal/skills/ROUTING.md`**
+
+Invocazione skill: `/skill-name` in chat, oppure tool `Skill` con nome esatto dalla routing table.
 
 Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consultare ROUTING.md):
 - HTML/CSS papernest → **ppn-design-system** (gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima)
@@ -87,6 +89,9 @@ python3 --version  # deve essere >= 3.14
 
 # Verifica dipendenze globali:
 python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"
+
+# Verifica graphify (usato per Context Navigation):
+python3 -c "import graphify" 2>/dev/null && echo "graphify OK" || echo "MISSING: pip install graphifyy"
 ```
 
 Python di sistema macOS richiede `--break-system-packages` per `pip install` globale (PEP 668). Preferire venv per-progetto quando possibile.
@@ -205,7 +210,7 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 ## Prima cosa a inizio sessione
 
-Per qualsiasi task su un progetto specifico → verificare prima che non sia in [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md), poi leggere il CLAUDE.md locale.
+Per qualsiasi task su un progetto specifico → verificare prima che non sia in [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md), poi leggere il CLAUDE.md locale. Per decidere quale skill invocare → consultare **[`personal/skills/ROUTING.md`](personal/skills/ROUTING.md)** (fonte autorevole, 16 route).
 
 Comandi da eseguire **solo se servono** (non preventivamente):
 - Verifica dipendenze Python globali → solo se il task esegue script che le importano (snippet in § Setup)
