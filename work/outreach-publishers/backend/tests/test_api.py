@@ -329,3 +329,88 @@ def test_audit_filter(client):
     d = r.get_json()
     for entry in d["entries"]:
         assert entry["entity_type"] == "journalist"
+
+
+# --- Regression: security hardening ---
+
+def test_limit_negative_clamped_to_min(client):
+    # H2 regression: ?limit=-1 must not bypass clamp (SQLite LIMIT -1 = no limit → full dump).
+    r = _get(client, "/api/journalists?limit=-1")
+    assert r.status_code == 200
+    assert len(r.get_json()["journalists"]) <= 1000
+
+
+def test_limit_garbage_falls_back_to_default(client):
+    r = _get(client, "/api/journalists?limit=abc")
+    assert r.status_code == 200
+
+
+def test_offset_negative_coerced(client):
+    r = _get(client, "/api/journalists?offset=-5")
+    assert r.status_code == 200
+
+
+def test_audit_limit_negative_clamped(client):
+    r = _get(client, "/api/audit?limit=-1")
+    assert r.status_code == 200
+    assert len(r.get_json()["entries"]) <= 1000
+
+
+def test_outreach_limit_negative_clamped(client):
+    r = _get(client, "/api/outreach?limit=-1")
+    assert r.status_code == 200
+
+
+def test_publishers_limit_negative_clamped(client):
+    r = _get(client, "/api/publishers?limit=-1")
+    assert r.status_code == 200
+    assert len(r.get_json()["publishers"]) <= 1000
+
+
+def test_contact_count_non_int_no_500(client):
+    # Non-int contact_count must not produce 500 (leaking traceback).
+    r = _post(client, "/api/journalists", {"email": "cnt_bad@test.com", "market": "IT", "contact_count": "abc"})
+    assert r.status_code in (201, 409)
+
+
+def test_path_traversal_dashboard_static(client):
+    # H1 regression: sibling-prefix attack must 404.
+    r = client.get("/../etc/passwd")
+    assert r.status_code in (308, 404)
+    r = client.get("/..%2fetc%2fpasswd")
+    assert r.status_code in (308, 400, 404)
+
+
+def test_security_headers_present(client):
+    r = client.get("/api/health")
+    assert r.headers.get("X-Content-Type-Options") == "nosniff"
+    assert r.headers.get("X-Frame-Options") == "DENY"
+    assert r.headers.get("Referrer-Policy") == "no-referrer"
+
+
+def test_500_no_traceback_leak(client):
+    # After H3 fix, 500 responses must NOT contain raw exception text.
+    # Trigger by hitting an endpoint with a route that raises — we use audit with malformed since.
+    # (Soft check: if no 500 occurs naturally, skip the assertion.)
+    r = _get(client, "/api/audit?entity_id=notanint")
+    # parse_int coerces → None, so this should 200 now. Just assert no leak ever.
+    if r.status_code == 500:
+        body = r.get_json() or {}
+        assert "Traceback" not in str(body)
+        assert "message" not in body or body.get("error") == "internal"
+
+
+def test_token_via_bearer_header(client):
+    # M2: support Authorization: Bearer alongside ?k= for scripts.
+    r = client.get("/api/journalists", headers={**HEADERS_ADMIN, "Authorization": f"Bearer {TOKEN}"})
+    assert r.status_code == 200
+
+
+def test_token_via_x_access_token_header(client):
+    r = client.get("/api/journalists", headers={**HEADERS_ADMIN, "X-Access-Token": TOKEN})
+    assert r.status_code == 200
+
+
+def test_token_bearer_wrong_rejected(client):
+    r = client.get("/api/journalists", headers={**HEADERS_ADMIN, "Authorization": "Bearer wrongtoken"})
+    assert r.status_code == 401

@@ -1,6 +1,7 @@
 import json
 import subprocess
 import threading
+from collections import OrderedDict
 from pathlib import Path
 from flask import Blueprint, request, jsonify, send_file
 from db import query
@@ -11,8 +12,17 @@ bp = Blueprint("graph", __name__)
 GRAPH_JSON = Path(__file__).resolve().parent.parent.parent / "dashboard" / "graph.json"
 BUILD_SCRIPT = Path(__file__).resolve().parent.parent.parent / "tools" / "build_knowledge_graph.py"
 
-_jobs = {}
+_MAX_JOBS = 50
+_jobs = OrderedDict()
 _lock = threading.Lock()
+
+
+def _put_job(job_id, payload):
+    with _lock:
+        _jobs[job_id] = payload
+        _jobs.move_to_end(job_id)
+        while len(_jobs) > _MAX_JOBS:
+            _jobs.popitem(last=False)
 
 
 @bp.route("/graph", methods=["GET"])
@@ -33,24 +43,20 @@ def rebuild_graph():
     job_id = uuid.uuid4().hex[:8]
 
     def _run(job_id):
-        with _lock:
-            _jobs[job_id] = {"status": "running", "output": "", "error": ""}
+        _put_job(job_id, {"status": "running", "output": "", "error": ""})
         try:
             result = subprocess.run(
                 ["python3", str(BUILD_SCRIPT)],
                 capture_output=True, text=True, timeout=300
             )
-            with _lock:
-                if result.returncode == 0:
-                    _jobs[job_id] = {"status": "done", "output": result.stdout[-2000:], "error": ""}
-                else:
-                    _jobs[job_id] = {"status": "failed", "output": result.stdout[-2000:], "error": result.stderr[-2000:]}
+            if result.returncode == 0:
+                _put_job(job_id, {"status": "done", "output": result.stdout[-2000:], "error": ""})
+            else:
+                _put_job(job_id, {"status": "failed", "output": result.stdout[-2000:], "error": result.stderr[-2000:]})
         except subprocess.TimeoutExpired:
-            with _lock:
-                _jobs[job_id] = {"status": "failed", "output": "", "error": "timeout after 300s"}
+            _put_job(job_id, {"status": "failed", "output": "", "error": "timeout after 300s"})
         except Exception as e:
-            with _lock:
-                _jobs[job_id] = {"status": "failed", "output": "", "error": str(e)}
+            _put_job(job_id, {"status": "failed", "output": "", "error": str(e)})
 
     t = threading.Thread(target=_run, args=(job_id,), daemon=True)
     t.start()

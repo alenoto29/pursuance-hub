@@ -1,4 +1,6 @@
+import logging
 import os
+import traceback
 from pathlib import Path
 from flask import Flask, jsonify, send_from_directory
 from dotenv import load_dotenv
@@ -10,8 +12,19 @@ from routes import journalists, publishers, campaigns, articles, outreach, audit
 
 DASHBOARD_DIR = (Path(__file__).parent / ".." / "dashboard").resolve()
 
+logger = logging.getLogger("outreach")
+
 app = Flask(__name__, static_folder=None)
 app.config["JSON_SORT_KEYS"] = False
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10MB cap on request body (CSV import, JSON payloads)
+
+
+@app.after_request
+def _security_headers(resp):
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resp.headers.setdefault("X-Frame-Options", "DENY")
+    resp.headers.setdefault("Referrer-Policy", "no-referrer")
+    return resp
 
 
 @app.route("/")
@@ -24,7 +37,9 @@ def dashboard_static(filename):
     if filename.startswith("api/"):
         return jsonify({"error": "not_found"}), 404
     full = (DASHBOARD_DIR / filename).resolve()
-    if not str(full).startswith(str(DASHBOARD_DIR)):
+    try:
+        full.relative_to(DASHBOARD_DIR)
+    except ValueError:
         return jsonify({"error": "not_found"}), 404
     if not full.is_file():
         return jsonify({"error": "not_found"}), 404
@@ -60,11 +75,8 @@ def health():
 
 @app.route("/api/meta")
 def meta():
-    from auth import require_auth
-    from flask import request
-    token = request.args.get("k", "")
-    access_token = os.getenv("ACCESS_TOKEN", "")
-    if not access_token or token != access_token:
+    from auth import _token_valid
+    if not _token_valid():
         return jsonify({"error": "unauthorized"}), 401
 
     rows = {}
@@ -107,9 +119,24 @@ def method_not_allowed(e):
     return jsonify({"error": "method_not_allowed"}), 405
 
 
+@app.errorhandler(413)
+def payload_too_large(e):
+    return jsonify({"error": "payload_too_large", "message": "request body exceeds 10MB limit"}), 413
+
+
 @app.errorhandler(500)
 def internal_error(e):
-    return jsonify({"error": "internal", "message": str(e)}), 500
+    logger.error("internal error: %s\n%s", e, traceback.format_exc())
+    return jsonify({"error": "internal"}), 500
+
+
+@app.errorhandler(Exception)
+def unhandled_exception(e):
+    from werkzeug.exceptions import HTTPException
+    if isinstance(e, HTTPException):
+        return e
+    logger.error("unhandled exception: %s\n%s", e, traceback.format_exc())
+    return jsonify({"error": "internal"}), 500
 
 
 if __name__ == "__main__":

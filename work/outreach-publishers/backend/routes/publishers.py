@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from db import query, execute, now
+from db import query, execute, now, parse_pagination
 from auth import require_auth, require_admin, get_user, get_role
 
 bp = Blueprint("publishers", __name__)
@@ -68,8 +68,7 @@ def list_publishers():
     tier = request.args.get("tier", "")
     search = request.args.get("search", "").strip()
     include_deleted = request.args.get("include_deleted") == "1"
-    limit = min(int(request.args.get("limit", 200)), 1000)
-    offset = int(request.args.get("offset", 0))
+    limit, offset = parse_pagination(request.args, default_limit=200, max_limit=1000)
 
     conditions = []
     params = []

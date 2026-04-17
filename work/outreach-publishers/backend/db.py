@@ -47,3 +47,28 @@ def executemany(sql, param_list):
 def now():
     from datetime import datetime, timezone
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_pagination(args, default_limit=200, max_limit=1000):
+    # Clamp limit to [1, max_limit]. Negative LIMIT in SQLite means "no limit"
+    # — must reject to prevent full-table dumps via ?limit=-1.
+    try:
+        limit = int(args.get("limit", default_limit))
+    except (ValueError, TypeError):
+        limit = default_limit
+    limit = max(1, min(limit, max_limit))
+    try:
+        offset = int(args.get("offset", 0))
+    except (ValueError, TypeError):
+        offset = 0
+    offset = max(0, offset)
+    return limit, offset
+
+
+def parse_int(value, default=None):
+    if value is None or value == "":
+        return default
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return default

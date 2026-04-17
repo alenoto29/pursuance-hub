@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from db import query
+from db import query, parse_pagination, parse_int
 from auth import require_admin
 
 bp = Blueprint("audit", __name__)
@@ -9,11 +9,10 @@ bp = Blueprint("audit", __name__)
 @require_admin
 def get_audit():
     entity_type = request.args.get("entity_type")
-    entity_id = request.args.get("entity_id")
+    entity_id = parse_int(request.args.get("entity_id"))
     user = request.args.get("user")
     since = request.args.get("since")
-    limit = min(int(request.args.get("limit", 100)), 1000)
-    offset = int(request.args.get("offset", 0))
+    limit, offset = parse_pagination(request.args, default_limit=100, max_limit=1000)
 
     conditions = []
     params = []
@@ -21,9 +20,9 @@ def get_audit():
     if entity_type:
         conditions.append("entity_type=?")
         params.append(entity_type)
-    if entity_id:
+    if entity_id is not None:
         conditions.append("entity_id=?")
-        params.append(int(entity_id))
+        params.append(entity_id)
     if user:
         conditions.append("user=?")
         params.append(user)

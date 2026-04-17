@@ -1,6 +1,6 @@
 import json
 from flask import Blueprint, request, jsonify
-from db import query, execute, executemany, now
+from db import query, execute, executemany, now, parse_pagination, parse_int
 from auth import require_auth, require_admin, get_user, get_role
 
 bp = Blueprint("journalists", __name__)
@@ -74,8 +74,7 @@ def list_journalists():
     status = request.args.get("status")
     campaign = request.args.get("campaign")
     search = request.args.get("search", "").strip()
-    limit = min(int(request.args.get("limit", 200)), 1000)
-    offset = int(request.args.get("offset", 0))
+    limit, offset = parse_pagination(request.args, default_limit=200, max_limit=1000)
     include_deleted = request.args.get("include_deleted") == "1"
 
     conditions = []
@@ -202,7 +201,7 @@ def create_journalist():
             (data.get("linkedin_status") or "").strip() or None,
             (data.get("contacted_by") or "").strip() or None,
             (data.get("linkedin_conversation") or "").strip() or None,
-            int(data.get("contact_count") or 0),
+            parse_int(data.get("contact_count"), default=0),
             (data.get("authority") or "").strip() or None,
             (data.get("last_contacted") or "").strip() or None,
             None,
