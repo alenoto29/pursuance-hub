@@ -45,7 +45,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 
 ### Routing skill
 
-Tabella completa con 16 route: **`personal/skills/ROUTING.md`**
+Tabella completa: **`personal/skills/ROUTING.md`**
 
 Invocazione skill: `/skill-name` in chat, oppure tool `Skill` con nome esatto dalla routing table.
 
@@ -63,7 +63,7 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 | spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
 | off-page | `work/off-page/` | CLAUDE.md |
 | design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
-| outreach-publishers | `work/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend) | CLAUDE.md (root + `backend/README.md`) |
+| outreach-publishers | `work/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend, `skills/outreach-planner/`) | CLAUDE.md (root + `backend/README.md`) |
 | outreach-engine | `work/outreach-engine/` | CLAUDE.md |
 | arera | `work/arera/` | CLAUDE.md |
 | costanti | `work/costanti/` | CLAUDE.md |
@@ -101,11 +101,10 @@ Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
 
 ## Dipendenze cross-progetto
 
-Fonte autorevole del routing skill → **`personal/skills/ROUTING.md`** (16 route, trigger keyword → skill + path). Consultare sempre prima di decidere "quale skill usare".
+Fonte autorevole del routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + path). Consultare sempre prima di decidere "quale skill usare".
 
 - `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni
 - `work/spec_offerte_ready/` produce il Differentiation Report per le schede offerta
-- `work/landing-risparmio/` riusa tool da `work/tools-brainstorming/` (06, 12, 14, 02)
 - `work/team-kit/` contiene copia portabile di Design System e skill condivise
 - `work/skills/arera-comparator/` opera sui dati snapshot in `work/arera/`
 - `work/costanti/` legge gli snapshot ARERA da `work/arera/[date]/` per aggiornare il CSV WP costanti (fuori repo)
@@ -210,7 +209,7 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 ## Prima cosa a inizio sessione
 
-Per qualsiasi task su un progetto specifico → verificare prima che non sia in [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md), poi leggere il CLAUDE.md locale. Per decidere quale skill invocare → consultare **[`personal/skills/ROUTING.md`](personal/skills/ROUTING.md)** (fonte autorevole, 16 route).
+Per qualsiasi task su un progetto specifico → verificare prima che non sia in [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md), poi leggere il CLAUDE.md locale. Per decidere quale skill invocare → consultare **[`personal/skills/ROUTING.md`](personal/skills/ROUTING.md)** (fonte autorevole).
 
 Comandi da eseguire **solo se servono** (non preventivamente):
 - Verifica dipendenze Python globali → solo se il task esegue script che le importano (snippet in § Setup)
