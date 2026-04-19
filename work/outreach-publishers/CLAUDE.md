@@ -211,6 +211,38 @@ cd backend && python3 app.py        # Flask su :8080, legge db.sqlite locale
 **Output**: `dashboard/planner_results.js` + append a `outreach_history.js`
 **Gate**: `python3 tools/validate_planner_output.py --strategy <X> --topic-scope <Y>` — exit 0 obbligatorio prima del rilascio
 
+### Step 4: Enrichment via Exa API (tools/enrich_exa.py)
+
+```bash
+# Primo setup
+pip3 install -r tools/requirements.txt
+echo "EXA_API_KEY=<your_key>" >> backend/.env
+
+# Primo run completo — 100 giornalisti/mercato + publisher deduplicati, ~$13, cap $12
+python3 tools/enrich_exa.py
+
+# Subset test
+python3 tools/enrich_exa.py --market IT --limit 5 --max-cost 1
+python3 tools/enrich_exa.py --market IT --limit 3 --dry-run
+
+# Refresh manuale ogni 15gg (tool skippa automaticamente i già freschi)
+python3 tools/enrich_exa.py
+
+# Re-enrichment forzato anche su dati recenti
+python3 tools/enrich_exa.py --force
+
+# Target backend locale invece di prod
+python3 tools/enrich_exa.py --api-base http://localhost:8080 --market IT --limit 5
+```
+
+- Selezione: top-100 per mercato by DR desc, con first_name+last_name+domain
+- Query Exa: 2 search per giornalista (profile + articles 6m) + 1 per publisher (dedup)
+- Campi scritti: `linkedin`, `twitter`, `enrichment_bio`, `years_exp`, `last_article_date`, `articles_count_6m`, `expertise_tags` (JSON), `enrichment_status="enriched"`, `enrichment_last_scraped`, `enrichment_source="exa"`; publisher: `editorial_team_url`, `twitter_handle`, `enrichment_last_scraped`, `enrichment_source`
+- Audit: PATCH chiamati con `X-User-Name: exa-enrichment` → tracciabile via `GET /api/audit?user=exa-enrichment` (admin)
+- Budget cap: `--max-cost` default $12, abort pulito al superamento
+- Idempotenza: salta giornalisti con `enrichment_last_scraped < 15gg` (override: `--force`)
+- Log: `tools/enrich_exa_log.json` (append-only per run)
+
 ## Tool legacy
 
 ```bash

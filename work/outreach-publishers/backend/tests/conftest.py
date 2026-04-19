@@ -10,7 +10,15 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 os.environ["ACCESS_TOKEN"] = "testtoken"
 os.environ["ADMIN_NAMES"] = "admin_user"
 
-SCHEMA_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "migrations", "001_initial.sql")
+MIGRATIONS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "migrations")
+SCHEMA_PATH = os.path.join(MIGRATIONS_DIR, "001_initial.sql")
+
+
+def _apply_sql_migrations(conn):
+    """Apply 001_initial + any later *.sql migrations in order (skips .py seeders)."""
+    files = sorted(f for f in os.listdir(MIGRATIONS_DIR) if f.endswith(".sql"))
+    for fname in files:
+        conn.executescript(open(os.path.join(MIGRATIONS_DIR, fname)).read())
 
 
 @pytest.fixture(scope="session")
@@ -20,7 +28,7 @@ def db_file():
     os.environ["DB_PATH"] = path
 
     conn = sqlite3.connect(path)
-    conn.executescript(open(SCHEMA_PATH).read())
+    _apply_sql_migrations(conn)
     conn.execute("INSERT INTO publishers (name, domain, dr, market) VALUES ('TestPub','test.com',80,'IT')")
     conn.execute("INSERT INTO publishers (name, domain, dr, market) VALUES ('TestPubES','es.com',75,'ES')")
     conn.execute("INSERT INTO journalists (email, first_name, last_name, publisher_id, market) VALUES ('j1@test.com','Mario','Rossi',1,'IT')")
@@ -52,7 +60,7 @@ def fuzz_db():
     os.environ["DB_PATH"] = fuzz_db_path
 
     conn = sqlite3.connect(fuzz_db_path)
-    conn.executescript(open(SCHEMA_PATH).read())
+    _apply_sql_migrations(conn)
     conn.execute("INSERT INTO publishers (name, domain, dr, market) VALUES ('FuzzPub','fuzz.com',60,'IT')")
     conn.execute("INSERT INTO journalists (email, first_name, market) VALUES ('fuzz@test.com','Fuzz','IT')")
     conn.commit()

@@ -247,6 +247,8 @@ def update_journalist(jid):
         "linkedin_conversation", "contact_count", "authority",
         "last_contacted", "weeks_since_contact", "reports_count",
         "enrichment_status", "enrichment_last_scraped", "enrichment_bio",
+        "years_exp", "last_article_date", "articles_count_6m",
+        "expertise_tags", "enrichment_source",
     ]
 
     changes = {}

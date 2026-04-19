@@ -2,6 +2,19 @@
 
 **Status**: ✅ Deploy completato 2026-04-17. https://papernest-outreach.fly.dev live.
 
+## Apply migration 003 (enrichment fields per pipeline Exa)
+
+Dopo deploy contenente `backend/migrations/003_add_enrichment_fields.sql`:
+
+```bash
+fly -a papernest-outreach ssh console -C "sqlite3 /data/db.sqlite < /app/backend/migrations/003_add_enrichment_fields.sql"
+fly -a papernest-outreach ssh console -C "sqlite3 /data/db.sqlite 'SELECT version, description FROM schema_version ORDER BY version;'"
+# atteso nell'output: 3 | add enrichment fields for exa pipeline
+```
+
+Rollback (se qualcosa va male): Litestream replica a R2 include backup automatico. Restore via `litestream restore` dal bucket R2 come da sezione "Disaster Recovery".
+
+
 Mantenuto come reference per:
 - Redeploy emergency (es. migrazione account, region change)
 - Setup secondo environment (staging, altro team)

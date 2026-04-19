@@ -58,10 +58,24 @@ def export_csv():
 @require_auth
 def export_json():
     journalists = query(
-        """SELECT j.*, p.name AS publisher, p.domain, p.dr AS dr
+        """SELECT j.*,
+                  p.name AS publisher, p.domain, p.dr AS dr,
+                  p.editorial_team_url AS publisher_editorial_team_url,
+                  p.twitter_handle AS publisher_twitter_handle,
+                  p.enrichment_last_scraped AS publisher_enrichment_last_scraped,
+                  p.enrichment_source AS publisher_enrichment_source
            FROM journalists j
            LEFT JOIN publishers p ON p.id=j.publisher_id
            WHERE j.deleted_at IS NULL"""
+    )
+
+    publishers = query(
+        """SELECT id, name, domain, dr, publisher_scope, media_group, media_type,
+                  market, region, editorial_team_url, twitter_handle,
+                  enrichment_last_scraped, enrichment_source,
+                  created_at, updated_at
+           FROM publishers
+           WHERE deleted_at IS NULL"""
     )
 
     topics_by_jid = {}
@@ -136,7 +150,7 @@ def export_json():
         "generated_at": now(),
     }
 
-    return jsonify({"_meta": meta, "journalists": journalists})
+    return jsonify({"_meta": meta, "journalists": journalists, "publishers": publishers})
 
 
 @bp.route("/import/csv", methods=["POST"])

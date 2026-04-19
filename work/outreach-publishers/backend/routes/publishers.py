@@ -169,7 +169,10 @@ def update_publisher(pid):
     user = get_user()
     role = get_role(user)
 
-    SCALAR_FIELDS = ["name", "domain", "dr", "publisher_scope", "media_group", "media_type", "market", "region"]
+    SCALAR_FIELDS = [
+        "name", "domain", "dr", "publisher_scope", "media_group", "media_type", "market", "region",
+        "editorial_team_url", "twitter_handle", "enrichment_last_scraped", "enrichment_source",
+    ]
     changes = {}
     sets = []
     params = []
