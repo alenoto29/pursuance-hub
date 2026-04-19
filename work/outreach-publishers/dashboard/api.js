@@ -5,6 +5,15 @@
     "use strict";
 
     const POLL_INTERVAL_MS = 30000;
+    let pollTimer = null;
+    function schedulePoll() {
+        if (pollTimer) clearTimeout(pollTimer);
+        if (document.hidden) return;
+        pollTimer = setTimeout(async () => { await loadData(false); schedulePoll(); }, POLL_INTERVAL_MS);
+    }
+    document.addEventListener && document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) schedulePoll();
+    });
     const LS_TOKEN = "ppn_token";
     const LS_USER = "ppn_user";
     const LS_API = "ppn_api_base";
@@ -226,9 +235,7 @@
         if (booted) return;
         booted = true;
         window.dispatchEvent(new CustomEvent("dashboard:ready"));
-        setInterval(async () => {
-            await loadData(false);
-        }, POLL_INTERVAL_MS);
+        schedulePoll();
     }
 
     function injectCSS() {

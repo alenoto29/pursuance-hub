@@ -1302,6 +1302,14 @@ function __ppnStartDashboard() {
         return `${j.first_name} ${j.last_name}`.trim() || "—";
     }
 
+    function debounce(fn, delay) {
+        let t = null;
+        return function(...args) {
+            if (t) clearTimeout(t);
+            t = setTimeout(() => fn.apply(this, args), delay);
+        };
+    }
+
     function formatRelative(ts) {
         if (!ts) return "—";
         const then = new Date(ts.replace(" ", "T"));
@@ -1698,6 +1706,10 @@ function __ppnStartDashboard() {
                             ${(j.campaigns || []).length ? `<div style="margin-top:8px"><strong style="font-size:11px;color:var(--text-muted)">CAMPAGNE</strong><div class="detail-topics">${j.campaigns.map(c => `<span class="badge badge-campaign">${esc(c)}</span>`).join("")}</div></div>` : ""}
                             ${j.topics.length ? `<div style="margin-top:8px"><strong style="font-size:11px;color:var(--text-muted)">TOPICS</strong><div class="detail-topics">${j.topics.map(t => `<span class="badge badge-topic">${esc(t)}</span>`).join("")}</div></div>` : ""}
                             ${renderEnrichmentBlock(j)}
+                            <div class="journalist-articles" data-jid="${j.id}" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border-muted)">
+                                <strong style="font-size:11px;color:var(--text-muted)">ARTICOLI RECENTI</strong>
+                                <div class="articles-list" style="margin-top:6px;font-size:12px;line-height:1.5;color:var(--text-subtle)">—</div>
+                            </div>
                         </div>
                     </div>
                 </td>
@@ -1738,9 +1750,46 @@ function __ppnStartDashboard() {
                     detailRow.classList.add("visible");
                     tr.classList.add("expanded");
                     expandedRow = idx;
+                    // Lazy-load articles for this journalist
+                    const artBlock = detailRow.querySelector(".journalist-articles");
+                    if (artBlock) loadJournalistArticles(artBlock);
                 }
             });
         });
+    }
+
+    // ── Articles lazy-fetch (cached per journalist) ───────────────
+    const articlesCache = new Map();
+    async function loadJournalistArticles(blockEl) {
+        const jid = blockEl.dataset.jid;
+        const listEl = blockEl.querySelector(".articles-list");
+        if (!jid || !listEl) return;
+        if (articlesCache.has(jid)) {
+            listEl.innerHTML = articlesCache.get(jid);
+            return;
+        }
+        listEl.innerHTML = '<em style="color:var(--text-subtle)">Caricamento…</em>';
+        try {
+            const r = await window.PPN_API.fetch(`/api/journalists/${jid}/articles`);
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            const data = await r.json();
+            const articles = data.articles || [];
+            let html;
+            if (articles.length === 0) {
+                html = '<em style="color:var(--text-subtle)">Nessun articolo salvato.</em>';
+            } else {
+                html = articles.slice(0, 20).map(a => {
+                    const d = a.date ? formatDate(a.date) : "";
+                    const dStr = d ? ` <span style="color:var(--text-subtle)">· ${d}</span>` : "";
+                    return `<div style="margin:3px 0"><a href="${esc(a.url)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none">${esc(a.title)}</a>${dStr}</div>`;
+                }).join("");
+                if (articles.length > 20) html += `<div style="margin-top:4px;color:var(--text-subtle);font-size:11px">+ ${articles.length - 20} altri</div>`;
+            }
+            articlesCache.set(jid, html);
+            listEl.innerHTML = html;
+        } catch (e) {
+            listEl.innerHTML = `<em style="color:var(--error)">Errore caricamento: ${esc(e.message)}</em>`;
+        }
     }
 
     // ── PUBLISHERS PAGE ───────────────────────────────────────────
@@ -1941,7 +1990,7 @@ function __ppnStartDashboard() {
         ["#filter-dr", "#filter-topic", "#filter-email-status", "#filter-reports", "#filter-campaign", "#filter-response-status", "#filter-scope"].forEach(sel => {
             $(sel).addEventListener("change", renderTable);
         });
-        $("#filter-search").addEventListener("input", renderTable);
+        $("#filter-search").addEventListener("input", debounce(renderTable, 180));
         $("#filter-clear").addEventListener("click", () => {
             $("#filter-dr").value = "";
             $("#filter-topic").value = "";
@@ -1971,7 +2020,7 @@ function __ppnStartDashboard() {
         });
 
         // Publisher filters
-        $("#pub-search").addEventListener("input", renderPublishers);
+        $("#pub-search").addEventListener("input", debounce(renderPublishers, 180));
         $("#pub-dr-filter").addEventListener("change", renderPublishers);
         $("#pub-sort").addEventListener("change", renderPublishers);
         if ($("#pub-scope-filter")) $("#pub-scope-filter").addEventListener("change", renderPublishers);
@@ -2179,56 +2228,55 @@ function __ppnStartDashboard() {
         const enrichFilter = $("#entity-enrichment-filter").value;
         const sortBy = $("#entity-sort").value;
 
+        function entityStatus(j) {
+            if (j.enrichment_status === "enriched") return "complete";
+            if (j.enrichment_bio || j.expertise_tags || j.years_exp) return "partial";
+            return "seed";
+        }
+
         let filtered = journalists.filter(j => {
             if (entityMarketFilter && j.market !== entityMarketFilter) return false;
-
-            const st = (j.enrichment || {}).status || "seed";
+            const st = entityStatus(j);
             if (enrichFilter && st !== enrichFilter) return false;
-
             if (search) {
+                const tags = parseExpertiseTags(j.expertise_tags);
                 const haystack = [
                     j.first_name, j.last_name, j.publisher, j.domain,
-                    j.email, (j.enrichment || {}).bio || "",
+                    j.email, j.enrichment_bio || "",
                     (j.topics || []).join(" "),
-                    ((j.enrichment || {}).inferred_topics || []).join(" ")
+                    tags.join(" "),
                 ].join(" ").toLowerCase();
                 if (!haystack.includes(search)) return false;
             }
             return true;
         });
 
-        // Sort
         filtered.sort((a, b) => {
-            const ea = a.enrichment || {};
-            const eb = b.enrichment || {};
             switch (sortBy) {
                 case "articles-desc":
-                    return (eb.recent_articles || []).length - (ea.recent_articles || []).length;
-                case "dr-desc": return b.dr - a.dr;
+                    return (b.articles_count_6m || 0) - (a.articles_count_6m || 0);
+                case "dr-desc": return (b.dr || 0) - (a.dr || 0);
                 case "name-asc": return fullName(a).localeCompare(fullName(b));
-                case "publisher-asc": return a.publisher.localeCompare(b.publisher);
+                case "publisher-asc": return (a.publisher || "").localeCompare(b.publisher || "");
                 default: return 0;
             }
         });
 
-        // Stats
-        const enriched = filtered.filter(j => (j.enrichment || {}).status === "complete" || (j.enrichment || {}).status === "partial").length;
-        const totalArts = filtered.reduce((s, j) => s + ((j.enrichment || {}).recent_articles || []).length, 0);
-        $("#entity-stats").innerHTML = `<strong>${filtered.length}</strong> giornalisti | <strong>${enriched}</strong> arricchiti | <strong>${totalArts}</strong> articoli totali`;
+        const enriched = filtered.filter(j => entityStatus(j) !== "seed").length;
+        const totalArts = filtered.reduce((s, j) => s + (j.articles_count_6m || 0), 0);
+        $("#entity-stats").innerHTML = `<strong>${filtered.length}</strong> giornalisti | <strong>${enriched}</strong> arricchiti | <strong>${totalArts}</strong> articoli totali (ultimi 6m)`;
 
-        // Render cards
         let html = "";
         filtered.forEach((j, idx) => {
-            const e = j.enrichment || {};
-            const st = e.status || "seed";
-            const articles = e.recent_articles || [];
-            const inferredTopics = e.inferred_topics || [];
-            const bio = e.bio || "";
+            const st = entityStatus(j);
+            const tags = parseExpertiseTags(j.expertise_tags);
+            const bio = j.enrichment_bio || "";
+            const articlesCount = j.articles_count_6m || 0;
             const initials = ((j.first_name || "?")[0] + (j.last_name || "?")[0]).toUpperCase();
             const dc = drClass(j.dr);
             const stLabel = st === "complete" ? "Arricchito" : st === "partial" ? "Parziale" : "Base";
 
-            html += `<div class="entity-card" data-eidx="${idx}">
+            html += `<div class="entity-card" data-eidx="${idx}" data-jid="${j.id}">
                 <div class="entity-card-header">
                     <div class="entity-card-left">
                         <div class="entity-avatar ${st === 'complete' || st === 'partial' ? 'enriched' : ''}">${initials}</div>
@@ -2238,7 +2286,8 @@ function __ppnStartDashboard() {
                                 ${marketPill(j.market)}
                                 <span>${esc(j.publisher)}</span>
                                 <span class="dr-cell" style="display:inline-flex"><span class="dr-dot ${dc}"></span><span class="dr-num ${dc}" style="font-size:12px">${j.dr || "—"}</span></span>
-                                ${articles.length > 0 ? `<span>${articles.length} articoli</span>` : ""}
+                                ${articlesCount > 0 ? `<span>${articlesCount} articoli (6m)</span>` : ""}
+                                ${j.years_exp ? `<span>${j.years_exp}a exp</span>` : ""}
                             </div>
                         </div>
                     </div>
@@ -2260,7 +2309,7 @@ function __ppnStartDashboard() {
                                 ${j.phone ? `<div class="entity-field"><strong>Telefono:</strong> ${esc(j.phone)}</div>` : ""}
                                 ${j.linkedin ? `<div class="entity-field"><strong>LinkedIn:</strong> <a href="${esc(j.linkedin)}" target="_blank">Profilo</a></div>` : ""}
                                 ${j.author_page ? `<div class="entity-field"><strong>Author page:</strong> <a href="${esc(j.author_page)}" target="_blank">Link</a></div>` : ""}
-                                ${j.twitter ? `<div class="entity-field"><strong>Twitter/X:</strong> <a href="${esc(j.twitter)}" target="_blank">Profilo</a></div>` : ""}
+                                ${j.twitter ? `<div class="entity-field"><strong>Twitter/X:</strong> ${/^https?:/i.test(j.twitter) ? `<a href="${esc(j.twitter)}" target="_blank">Profilo</a>` : `<a href="https://twitter.com/${esc(j.twitter)}" target="_blank">@${esc(j.twitter)}</a>`}</div>` : ""}
                             </div>
                             <div class="entity-section">
                                 <div class="entity-section-title">Outreach</div>
@@ -2268,6 +2317,13 @@ function __ppnStartDashboard() {
                                 ${j.reports_sent.length ? `<div class="detail-reports">${j.reports_sent.map(r => `<span class="badge badge-report">${esc(r)}</span>`).join("")}</div>` : ""}
                                 <div class="entity-field"><strong>Ultimo contatto:</strong> ${formatDate(j.last_contacted)}</div>
                                 ${j.notes ? `<div class="entity-field"><strong>Note:</strong> <em>${esc(j.notes)}</em></div>` : ""}
+                            </div>
+                            <div class="entity-section">
+                                <div class="entity-section-title">Metriche attività</div>
+                                ${j.articles_count_6m != null ? `<div class="entity-field"><strong>Articoli (6m):</strong> ${j.articles_count_6m}</div>` : ""}
+                                ${j.last_article_date ? `<div class="entity-field"><strong>Ultimo articolo:</strong> ${formatDate(j.last_article_date)}</div>` : ""}
+                                ${j.years_exp ? `<div class="entity-field"><strong>Esperienza:</strong> ${j.years_exp} anni</div>` : ""}
+                                ${j.enrichment_last_scraped ? `<div class="entity-field" style="font-size:11px;color:var(--text-subtle)">Arricchito ${formatRelative(j.enrichment_last_scraped)} via ${esc(j.enrichment_source || "exa")}</div>` : ""}
                             </div>
                             <div class="entity-section">
                                 <div class="entity-section-title">Topics (da CSV)</div>
@@ -2279,20 +2335,16 @@ function __ppnStartDashboard() {
                                 <div class="entity-section-title">Bio</div>
                                 <div class="entity-bio">${esc(bio)}</div>
                             </div>` : ""}
-                            ${inferredTopics.length ? `<div class="entity-section">
-                                <div class="entity-section-title">Topics inferiti (da articoli)</div>
-                                <div class="entity-topics-inferred">${inferredTopics.map(t => `<span class="badge badge-inferred">${esc(t)}</span>`).join("")}</div>
+                            ${tags.length ? `<div class="entity-section">
+                                <div class="entity-section-title">Expertise (inferiti)</div>
+                                <div class="entity-topics-inferred">${tags.map(t => `<span class="badge badge-inferred">${esc(t)}</span>`).join("")}</div>
                             </div>` : ""}
-                            ${articles.length ? `<div class="entity-section">
-                                <div class="entity-section-title">Articoli recenti (${articles.length})</div>
-                                <ul class="entity-articles">${articles.map(a => `<li>
-                                    <span class="art-title"><a href="${esc(a.url)}" target="_blank">${esc(a.title)}</a></span>
-                                    ${a.date ? `<span class="art-date">${esc(a.date)}</span>` : ""}
-                                </li>`).join("")}</ul>
-                            </div>` : `<div class="entity-section">
-                                <div class="entity-section-title">Articoli</div>
-                                <p style="font-size:13px;color:var(--text-subtle);font-style:italic">Nessun articolo trovato. ${!j.author_page ? "Nessuna author page disponibile." : "Lo scraping non ha trovato articoli."}</p>
-                            </div>`}
+                            <div class="entity-section entity-articles-section">
+                                <div class="entity-section-title">Articoli recenti</div>
+                                <div class="entity-articles-list" data-jid="${j.id}" style="font-size:13px;line-height:1.5">
+                                    ${st === "seed" ? '<p style="color:var(--text-subtle);font-style:italic">Giornalista non ancora arricchito.</p>' : '<em style="color:var(--text-subtle)">—</em>'}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2309,19 +2361,54 @@ function __ppnStartDashboard() {
 
         $("#entity-list").innerHTML = html;
 
-        // Bind card toggle
+        // Bind card toggle + lazy-load articles on first expand
         $$(".entity-card-header").forEach(header => {
             header.addEventListener("click", () => {
                 const card = header.closest(".entity-card");
                 card.classList.toggle("open");
+                if (card.classList.contains("open")) {
+                    const listEl = card.querySelector(".entity-articles-list");
+                    if (listEl && !listEl.dataset.loaded) {
+                        const jid = listEl.dataset.jid;
+                        listEl.dataset.loaded = "1";
+                        loadEntityArticles(listEl, jid);
+                    }
+                }
             });
         });
+    }
+
+    async function loadEntityArticles(listEl, jid) {
+        if (articlesCache.has(jid)) {
+            listEl.innerHTML = articlesCache.get(jid);
+            return;
+        }
+        listEl.innerHTML = '<em style="color:var(--text-subtle)">Caricamento…</em>';
+        try {
+            const r = await window.PPN_API.fetch(`/api/journalists/${jid}/articles`);
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            const data = await r.json();
+            const arts = data.articles || [];
+            let html;
+            if (arts.length === 0) {
+                html = '<em style="color:var(--text-subtle)">Nessun articolo salvato.</em>';
+            } else {
+                html = `<ul class="entity-articles">` + arts.map(a => `<li>
+                    <span class="art-title"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></span>
+                    ${a.date ? `<span class="art-date">${esc(a.date)}</span>` : ""}
+                </li>`).join("") + `</ul>`;
+            }
+            articlesCache.set(jid, html);
+            listEl.innerHTML = html;
+        } catch (e) {
+            listEl.innerHTML = `<em style="color:var(--error)">Errore: ${esc(e.message)}</em>`;
+        }
     }
 
     function initEntities() {
         renderEntityMarketTabs();
         renderEntities();
-        $("#entity-search").addEventListener("input", renderEntities);
+        $("#entity-search").addEventListener("input", debounce(renderEntities, 180));
         $("#entity-enrichment-filter").addEventListener("change", renderEntities);
         $("#entity-sort").addEventListener("change", renderEntities);
     }

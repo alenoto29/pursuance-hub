@@ -26,7 +26,7 @@ def get_articles(jid):
 
 
 @bp.route("/journalists/<int:jid>/articles", methods=["POST"])
-@require_admin
+@require_auth
 def add_articles(jid):
     j = query("SELECT id FROM journalists WHERE id=?", (jid,), one=True)
     if not j:
