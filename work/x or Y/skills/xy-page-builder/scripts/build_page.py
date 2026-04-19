@@ -672,5 +672,56 @@ PAGE_A2A_EDISON = {
 }
 
 import sys
-if sys.argv[1] == "a2a-edison":
+if len(sys.argv) > 1 and sys.argv[1] == "a2a-edison":
     write_page(PAGE_A2A_EDISON)
+
+# ==================== PAGE ENI PLENITUDE O EDISON ====================
+PAGE_ENI_EDISON = {
+    "folder": "eni-o-edison",
+    "name_a": "Eni Plenitude", "slug_a": "eni-plenitude",
+    "name_b": "Edison Energia", "slug_b": "edison",
+    "vals_a": [93, 62, 70, 51, 77],
+    "vals_b": [82, 64, 77, 85, 81],
+    "intro": "<strong>Meglio Eni Plenitude o Edison</strong>? In questa guida confrontiamo <strong>Eni Plenitude</strong> e <strong>Edison Energia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale &mdash; con dati ARERA e opinioni reali da YouTube e Reddit.",
+    "h2_main": "Meglio Eni Plenitude o Edison Energia? Confronto offerte luce e gas, recensioni e convenienza",
+    "p_intro_1": "Ad aprile 2026, <strong>Edison WEB risulta pi&ugrave; conveniente di Eni Plenitude Fixa Time Smart su entrambe le componenti</strong>, con un gap che si concentra sul gas grazie alla quota fissa abbattuta del primo anno e al costo materia prima luce contenuto. Eni Plenitude resta competitiva su notoriet&agrave; brand e copertura nazionale, ma paga uno scarto economico sensibile sulla bolletta stimata. La scelta si gioca tra <strong>risparmio immediato</strong> (Edison) e <strong>brand riconoscibile con ecosistema digitale maturo</strong> (Eni Plenitude), con due modelli tariffari diversi: Edison abbatte i costi fissi il primo anno, Eni Plenitude applica uno sconto canone pi&ugrave; contenuto ma mantiene coerenza di prezzo.",
+    "pro_a": '<li>&#9989; <strong>Brand tra i pi&ugrave; riconoscibili</strong> del mercato libero italiano, con copertura nazionale omogenea e reputazione consolidata su tutte le regioni.</li> <li>&#9989; <strong>Ecosistema digitale maturo</strong>: app Plenitude per autolettura, pagamento bollette, gestione contratto e monitoraggio consumi senza passare dal call center.</li> <li>&#9989; <strong>Sconto canone primo anno</strong> su Fixa Time Smart, con bonus aggiuntivo in buono spesa all&#39;attivazione e prezzo bloccato 12 mesi su entrambe le forniture.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Bolletta totale stimata pi&ugrave; alta</strong> di Edison WEB su profilo domestico standard, con gap sensibile sia su luce che su gas.</li> <li>&#9888;&#65039; <strong>Prezzo materia prima gas elevato</strong> rispetto ai competitor digitali: circa 0,705 &#8364;/Smc contro 0,670 &#8364;/Smc di Edison.</li> <li>&#9888;&#65039; <strong>Letture presunte in apertura contratto</strong>: alcuni utenti segnalano addebiti su consumi stimati elevati nei primi mesi non corrispondenti al consumo reale, verifica sempre il primo consuntivo.</li>',
+    "pro_b": '<li>&#9989; <strong>Quota fissa abbattuta il primo anno</strong>: costi fissi molto ridotti (circa 6,67 &#8364;/mese) su Edison WEB, determinanti sulla stima mensile luce.</li> <li>&#9989; <strong>Prezzo materia prima luce competitivo</strong>: 0,168 &#8364;/kWh fisso 12 mesi, inferiore all&#39;analogo prezzo bloccato Eni Plenitude.</li> <li>&#9989; <strong>Attivazione 100% online</strong>: flusso contrattuale gestibile in pochi minuti, trasparenza contrattuale apprezzata nelle recensioni.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Sconto quota fissa valido solo il primo anno</strong>: dal dodicesimo mese i costi fissi salgono al canone pieno, riducendo il vantaggio economico.</li> <li>&#9888;&#65039; <strong>Brand meno presente</strong> di Eni Plenitude sul mercato di massa: notoriet&agrave; percepita inferiore, minore impatto di fidelizzazione a lungo termine.</li> <li>&#9888;&#65039; <strong>Prezzo materia prima gas non aggressivo</strong>: 0,670 &#8364;/Smc &egrave; in linea con la media, senza vantaggio strutturale su profili di consumo gas elevati.</li>',
+    "h2_offerte": "Conviene di pi&ugrave; Eni Plenitude o Edison? Offerte luce e gas a confronto",
+    "p_offerte_1": "Sotto trovi le offerte flagship di Eni Plenitude e Edison ad aprile 2026 con le stime mensili editoriali su profilo domestico standard. Edison WEB batte Eni Plenitude Fixa Time Smart sia sulla luce che sul gas: la differenza pi&ugrave; ampia si registra sulla luce, dove la quota fissa abbattuta del primo anno di Edison (6,67 &#8364;/mese) &egrave; significativamente pi&ugrave; bassa del canone Eni scontato. Le stime sono editoriali e non sostituiscono un preventivo personalizzato &mdash; usa i link di scoperta per verificare le condizioni aggiornate sul sito di ciascun fornitore.",
+    "h3_luce": "Offerte luce: Eni Plenitude Fixa Time Smart vs Edison WEB Luce",
+    "luce_a_price": "39,00&#8364;",
+    "luce_a_title": "Eni Plenitude Fixa Time Smart Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,1881 &#8364;/kWh fisso 12 mesi &middot; Canone 90 &#8364;/anno (1&deg; anno scontato) &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "23,50&#8364;",
+    "luce_b_title": "Edison WEB Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,168 &#8364;/kWh monoraria fisso 12 mesi &middot; Quota fissa 6,67 &#8364;/mese (1&deg; anno) &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li> <strong>Sconto canone primo anno</strong>: quota fissa di commercializzazione ridotta di 54 &#8364; sui primi 12 mesi, con bonus aggiuntivo in buono spesa all&#39;attivazione.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PUN per tutta la durata promozionale.</li> <li>&#9888;&#65039; Alcuni utenti segnalano letture presunte elevate in apertura contratto &mdash; verifica il primo consuntivo prima di pagare a fiducia.</li>',
+    "note_luce_b": '<li>&#128176; <strong>Quota fissa molto ridotta il primo anno</strong>: i costi fissi scendono a circa 80 &#8364;/anno, vantaggio economico determinante sulla stima luce.</li> <li> <strong>Prezzo bloccato 12 mesi</strong> sulla materia prima a 0,168 &#8364;/kWh, protezione contro rialzi del PUN.</li> <li>&#9888;&#65039; Ricordati di valutare il rinnovo a 12 mesi: alla scadenza dello sconto la quota fissa sale al canone pieno.</li>',
+    "h3_gas": "Offerte gas: Eni Plenitude o Edison per il gas",
+    "gas_a_price": "76,00&#8364;",
+    "gas_a_title": "Eni Plenitude Fixa Time Smart Gas",
+    "gas_a_sub": "Stima mensile &middot; 0,7050 &#8364;/Smc fisso 12 mesi &middot; Canone 90 &#8364;/anno (1&deg; anno scontato) &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "51,00&#8364;",
+    "gas_b_title": "Edison WEB Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,670 &#8364;/Smc fisso 12 mesi &middot; Quota fissa 6,67 &#8364;/mese (1&deg; anno) &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li> <strong>Gestione centralizzata</strong>: per chi ha gi&agrave; la luce con Eni Plenitude, aggiungere il gas semplifica il monitoraggio da un&#39;unica area clienti con app Plenitude.</li> <li>&#9888;&#65039; <strong>Materia prima gas non competitiva</strong>: 0,7050 &#8364;/Smc &egrave; tra i pi&ugrave; alti sulle flagship digitali, gap che pesa a consumi elevati.</li>',
+    "note_gas_b": '<li>&#128176; <strong>Quota fissa abbattuta</strong> anche sul gas il primo anno, bolletta totale pi&ugrave; leggera di Eni Plenitude su profilo standard 800 Smc/anno.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PSV per tutta la durata promozionale.</li> <li>&#9888;&#65039; Il vantaggio viene meno dal secondo anno quando la quota fissa risale a canone pieno: valuta il rinnovo alla scadenza.</li>',
+    "h3_reviews": "Eni Plenitude e Edison Energia: recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["eni"],
+    "reviews_b": REVIEWS["edison"],
+    "expert_p": "Per un profilo domestico standard, ad aprile 2026 <strong>Edison WEB batte Eni Plenitude Fixa Time Smart sul totale annuo</strong> grazie alla quota fissa abbattuta del primo anno, che pesa in particolare sulla stima luce. Il vantaggio Edison &egrave; concreto ma circoscritto ai primi 12 mesi: alla scadenza dello sconto il canone torna pieno e la forbice si restringe. Eni Plenitude paga il gap economico con due elementi non trascurabili: <strong>brand riconoscibile</strong>, ecosistema digitale con app matura e catalogo ampio sul Portale Offerte ARERA. Il mio consiglio: se vuoi la bolletta pi&ugrave; leggera a partire dal primo mese scegli Edison, se ti pesano brand nazionale e continuit&agrave; di servizio scegli Eni Plenitude.",
+    "expert_box1_title": "Se vuoi la bolletta pi&ugrave; leggera il primo anno",
+    "expert_box1_text": "<strong>Edison WEB</strong> abbatte la quota fissa a 6,67 &#8364;/mese il primo anno: vantaggio economico determinante sulla stima luce, soprattutto su profili domestici standard.",
+    "expert_box2_title": "Se vuoi un brand consolidato",
+    "expert_box2_text": "<strong>Eni Plenitude</strong> &egrave; tra i marchi pi&ugrave; riconoscibili del mercato libero italiano con copertura nazionale omogenea e un ecosistema digitale con app matura.",
+    "expert_box3_title": "Se consumi poco e vuoi contratti semplici",
+    "expert_box3_text": "<strong>Edison WEB</strong> ha processo di attivazione 100% online rapido, trasparenza contrattuale e quota fissa bassa che premia profili di consumo contenuti.",
+    "expert_box4_title": "Se vuoi gestire tutto da app",
+    "expert_box4_text": "L&#39;app <strong>Plenitude</strong> di Eni permette autolettura, pagamento bollette, gestione contratto e monitoraggio consumi senza chiamare il call center.",
+}
+
+if len(sys.argv) > 1 and sys.argv[1] == "eni-plenitude-edison":
+    write_page(PAGE_ENI_EDISON)

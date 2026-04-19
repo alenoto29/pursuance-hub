@@ -52,6 +52,8 @@
   display:block;
   max-width:none !important;
 }
+.pvo-testo a.pvo-link,.pvo-testo a.pvo-link:visited{color:var(--pvo-primary);text-decoration:underline;text-underline-offset:2px;font-weight:inherit}
+.pvo-testo a.pvo-link:hover{color:var(--pvo-primary-700);text-decoration-thickness:2px}
 /* ─────────────── TYPO GLOBAL ─────────────── */
 .pvo-h2{
   font-size:26px;
@@ -196,6 +198,33 @@
   font-style:italic;
   padding:0 4px;
 }
+/* ── Tabella inline accordion ── */
+.pvo-tab-acc{margin:0 0 12px;position:relative;z-index:2}
+.pvo-tab-acc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;box-sizing:border-box;
+  background:var(--pvo-primary-100);
+  border:1px solid var(--pvo-stone-200);border-top:none;
+  border-radius:0 0 12px 12px;
+  padding:11px 18px;
+  font-family:inherit !important;font-size:13px;font-weight:700;
+  color:var(--pvo-primary);letter-spacing:.2px;
+  cursor:pointer;
+  transition:background .15s ease;
+  text-align:left;
+}
+.pvo-tab-acc-head:hover{background:#e8e6ff}
+.pvo-tab-acc-head:focus-visible{outline:2px solid var(--pvo-primary);outline-offset:-2px}
+.pvo-tab-acc[data-open="true"] .pvo-tab-acc-head{border-radius:0;border-bottom:1px solid var(--pvo-stone-200)}
+.pvo-tab-acc-arrow{
+  display:inline-block;flex-shrink:0;
+  width:18px;height:18px;line-height:1;
+  font-size:14px;font-weight:900;
+  transition:transform .2s ease;
+  color:var(--pvo-primary);
+}
+.pvo-tab-acc[data-open="true"] .pvo-tab-acc-arrow{transform:rotate(180deg)}
+.pvo-tab-acc-body[hidden]{display:none}
 /* ═════════════════════ BLOCK 05 — CHART PUN/PSV ═════════════════════ */
 .pvo-chart-wrap{
   position:relative;
@@ -655,10 +684,14 @@
     </table>
   </div>
 
-  <div style="margin-top:-16px; margin-bottom:16px; position:relative; z-index:2;">
-    <ppn-accordion title="Mostra altre offerte luce a prezzo fisso" as="div">
+  <div class="pvo-tab-acc" data-open="false">
+    <button type="button" class="pvo-tab-acc-head" aria-expanded="false" aria-controls="pvo-tab-acc-body-01">
+      <span class="pvo-tab-acc-label">Mostra altre offerte luce a prezzo fisso</span>
+      <span class="pvo-tab-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-tab-acc-body" id="pvo-tab-acc-body-01" hidden>
       <div class="pvo-tabella-wrap" style="margin:0; box-shadow:none; border-top-left-radius:0; border-top-right-radius:0;">
-        <table class="pvo-tabella" style="border-top-left-radius:0; border-top-right-radius:0; box-shadow:none; border:1px solid var(--pvo-stone-200); border-top:none;">
+        <table class="pvo-tabella" style="border-top-left-radius:0; border-top-right-radius:0; box-shadow:none; border:0; border-top:none;">
           <tbody>
             <tr>
               <td class="pvo-tabella-offerta">Prezzo Netto Fisso Luce</td>
@@ -688,7 +721,7 @@
           </tbody>
         </table>
       </div>
-    </ppn-accordion>
+    </div>
   </div>
 
   <span class="pvo-tabella-footnote"><em>Per le stime si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, che corrisponde a 270 kWh per l'energia elettrica.</em></span>
@@ -703,7 +736,7 @@
        ══════════════════════════════════════════════ -->
   <h2 class="pvo-h2">Prezzo fisso o variabile: quale conviene oggi per la luce?</h2>
   <p class="pvo-intro-p">
-    La scelta tra <strong>prezzo fisso</strong> e <strong>prezzo variabile</strong> è la prima decisione da prendere quando confronti le offerte luce sul mercato libero. Col fisso blocchi il costo per kWh per 12 o 24 mesi e sai in anticipo quanto spenderai: zero sorprese in bolletta. Col variabile, invece, il prezzo segue l'andamento del PUN (il riferimento del mercato all'ingrosso): risparmi se i prezzi scendono, ma sei esposto ai rincari se il mercato si surriscalda. Qui sotto trovi una guida rapida alle due formule e un grafico con lo storico reale dei prezzi.
+    La scelta tra <strong>prezzo fisso</strong> e <strong>prezzo variabile</strong> è la prima decisione da prendere quando confronti le offerte luce sul <a class="pvo-link" href="https://www.papernest.it/luce-gas/guida/differenza-mercato-libero-tutelato/">mercato libero</a>. Col fisso blocchi il costo per kWh per 12 o 24 mesi e sai in anticipo quanto spenderai: zero sorprese in bolletta. Col variabile, invece, il prezzo segue l'andamento del PUN (il riferimento del mercato all'ingrosso): risparmi se i prezzi scendono, ma sei esposto ai rincari se il mercato si surriscalda. Qui sotto trovi una guida rapida alle due formule e un grafico con lo storico reale dei prezzi.
   </p>
 
   <h3 class="pvo-h3">Cos'è il prezzo fisso per la luce</h3>
@@ -713,12 +746,12 @@
 
   <h3 class="pvo-h3">Cos'è il prezzo variabile (indicizzato al PUN)</h3>
   <p class="pvo-intro-p">
-    Un'offerta luce a <strong>prezzo variabile</strong> aggiorna il costo del kWh ogni mese seguendo un indice di mercato, quasi sempre il <strong>PUN</strong> (Prezzo Unico Nazionale). Il PUN è il prezzo medio di riferimento dell'energia scambiata sulla borsa elettrica gestita dal <strong>GME</strong> (Gestore dei Mercati Energetici), sotto la vigilanza di <strong>ARERA</strong>. Al valore del PUN il fornitore somma uno <strong>spread</strong> fisso (di solito tra 0,01 e 0,03 €/kWh) che rappresenta il suo margine. Ogni bolletta riflette quindi l'andamento reale del mercato: se il PUN scende, paghi meno; se sale, paghi di più.
+    Un'offerta luce a <strong>prezzo variabile</strong> aggiorna il costo del kWh ogni mese seguendo un indice di mercato, quasi sempre il <strong>PUN</strong> (Prezzo Unico Nazionale). Il PUN è il prezzo medio di riferimento dell'energia scambiata sulla <a class="pvo-link" href="https://www.papernest.it/luce-gas/mercato-energetico/">borsa elettrica gestita dal GME</a> (Gestore dei Mercati Energetici), sotto la vigilanza di <strong>ARERA</strong>. Al valore del PUN il fornitore somma uno <strong>spread</strong> fisso (di solito tra 0,01 e 0,03 €/kWh) che rappresenta il suo margine. Ogni bolletta riflette quindi l'andamento reale del mercato: se il PUN scende, paghi meno; se sale, paghi di più.
   </p>
 
   <h3 class="pvo-h3">Come si calcola il prezzo fisso in bolletta</h3>
   <p class="pvo-intro-p">
-    Il costo che leggi in bolletta si compone di tre voci principali: la <strong>spesa per la materia energia</strong> (il kWh vero e proprio, che con un'offerta a prezzo fisso resta bloccato), la <strong>spesa per il trasporto e la gestione del contatore</strong> (fissata da ARERA e uguale per tutti i fornitori) e gli <strong>oneri di sistema e le imposte</strong> (anch'essi regolati). Quando confronti due offerte a prezzo fisso, l'unico valore che cambia davvero è la spesa per la materia energia: è lì che si gioca il risparmio reale, e per questo nelle nostre tabelle la stima mensile viene calcolata proprio su quella voce.
+    Il costo che leggi in <a class="pvo-link" href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a> si compone di tre voci principali: la <strong>spesa per la materia energia</strong> (il kWh vero e proprio, che con un'offerta a prezzo fisso resta bloccato), la <strong>spesa per il trasporto e la gestione del contatore</strong> (fissata da ARERA e uguale per tutti i fornitori) e gli <strong>oneri di sistema e le imposte</strong> (anch'essi regolati). Quando confronti due offerte a prezzo fisso, l'unico valore che cambia davvero è la spesa per la materia energia: è lì che si gioca il risparmio reale, e per questo nelle nostre tabelle la stima mensile viene calcolata proprio su quella voce.
   </p>
 
   <h3 class="pvo-h3">Quando conviene il prezzo fisso</h3>
@@ -728,7 +761,7 @@
 
   <h3 class="pvo-h3">Quando conviene il prezzo variabile</h3>
   <p class="pvo-intro-p">
-    Il <strong>prezzo variabile</strong> ha senso quando il PUN è stabilmente basso e le previsioni di breve periodo indicano un mercato calmo, quando hai un consumo moderato e puoi assorbire eventuali picchi senza stress sul bilancio familiare, e quando vuoi approfittare dei mesi in cui la domanda è più bassa (in genere primavera e autunno). Chi sceglie il variabile accetta un rischio controllato in cambio della possibilità di pagare meno del prezzo fisso medio nei momenti di calo dei mercati: è la formula preferita da chi segue le dinamiche del PUN e non ha bisogno di bollette prevedibili al centesimo.
+    Il <strong>prezzo variabile</strong> ha senso quando il PUN è stabilmente basso e le previsioni di breve periodo indicano un mercato calmo, quando hai un consumo moderato e puoi assorbire eventuali picchi senza stress sul bilancio familiare, e quando vuoi approfittare dei mesi in cui la domanda è più bassa (in genere primavera e autunno). Chi sceglie il variabile accetta un rischio controllato in cambio della possibilità di pagare meno del prezzo fisso medio nei momenti di calo dei mercati: per orientarti tra le due formule, dai un'occhiata alla nostra guida <a class="pvo-link" href="https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/">prezzo fisso o indicizzato</a>.
   </p>
 
   <div class="pvo-chart-wrap" id="pvo-chart-01" data-sc="">
@@ -769,16 +802,20 @@
       </div>
 
       <svg class="pvo-chart-svg" viewBox="0 0 560 260" aria-hidden="true">
-        <!-- Grid lines (€0.08 / €0.10 / €0.12 / €0.14) -->
+        <!-- Grid lines (€0.08 / €0.10 / €0.12 / €0.14 / €0.16 / €0.18) -->
         <line x1="48" y1="175.8" x2="548" y2="175.8" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <line x1="48" y1="144.5" x2="548" y2="144.5" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <line x1="48" y1="113.1" x2="548" y2="113.1" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <line x1="48" y1="81.8"  x2="548" y2="81.8"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="50.4"  x2="548" y2="50.4"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="19.0"  x2="548" y2="19.0"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <!-- Y-axis labels -->
         <text text-anchor="end" dominant-baseline="middle" x="43" y="175.8" fill="#9196a8" font-size="10" font-family="inherit">€0,08</text>
         <text text-anchor="end" dominant-baseline="middle" x="43" y="144.5" fill="#9196a8" font-size="10" font-family="inherit">€0,10</text>
         <text text-anchor="end" dominant-baseline="middle" x="43" y="113.1" fill="#9196a8" font-size="10" font-family="inherit">€0,12</text>
         <text text-anchor="end" dominant-baseline="middle" x="43" y="81.8"  fill="#9196a8" font-size="10" font-family="inherit">€0,14</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="50.4"  fill="#9196a8" font-size="10" font-family="inherit">€0,16</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="19.0"  fill="#9196a8" font-size="10" font-family="inherit">€0,18</text>
         <!-- X-axis labels -->
         <text text-anchor="middle" dominant-baseline="hanging" x="48"    y="222" fill="#9196a8" font-size="9" font-family="inherit">Gen 24</text>
         <text text-anchor="middle" dominant-baseline="hanging" x="133.7" y="222" fill="#9196a8" font-size="9" font-family="inherit">Lug 24</text>
@@ -787,40 +824,40 @@
         <text text-anchor="middle" dominant-baseline="hanging" x="390.9" y="222" fill="#9196a8" font-size="9" font-family="inherit">Gen 26</text>
         <text text-anchor="middle" dominant-baseline="hanging" x="476.6" y="222" fill="#9196a8" font-size="9" font-family="inherit">Lug 26</text>
         <text text-anchor="middle" dominant-baseline="hanging" x="548"   y="222" fill="#9196a8" font-size="9" font-family="inherit">Dic 26</text>
-        <!-- Divider STORICO / PREVISIONE -->
-        <line x1="433.7" y1="28" x2="433.7" y2="218" stroke="rgba(90,82,255,.28)" stroke-width="1.5" stroke-dasharray="4,4"/>
-        <text text-anchor="end"   dominant-baseline="hanging" x="430.7" y="28" fill="rgba(90,82,255,.5)" font-size="8" font-weight="bold" font-family="inherit">STORICO</text>
-        <text text-anchor="start" dominant-baseline="hanging" x="436.7" y="28" fill="rgba(90,82,255,.5)" font-size="8" font-weight="bold" font-family="inherit">PREVISIONE</text>
-        <!-- Prezzo fisso (media offerte) — Gen 24 → Apr 26: da ~0.130 a ~0.118 €/kWh, calo graduale poi lieve risalita -->
+        <!-- Divider STORICO / PREVISIONE (labels moved above grid) -->
+        <line x1="433.7" y1="2" x2="433.7" y2="218" stroke="rgba(90,82,255,.28)" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <text text-anchor="end"   dominant-baseline="hanging" x="430.7" y="2" fill="rgba(90,82,255,.6)" font-size="8" font-weight="bold" font-family="inherit">STORICO</text>
+        <text text-anchor="start" dominant-baseline="hanging" x="436.7" y="2" fill="rgba(90,82,255,.6)" font-size="8" font-weight="bold" font-family="inherit">PREVISIONE</text>
+        <!-- Prezzo fisso (media offerte) — Gen 24 → Apr 26: da ~0.140 a ~0.140 €/kWh, stabile con calo graduale -->
         <polyline
           points="48.0,74.0 62.3,78.7 76.6,85.0 90.9,89.7 105.1,92.8 119.4,95.9 133.7,100.6 148.0,103.8 162.3,105.3 176.6,106.9 190.9,105.3 205.1,103.8 219.4,100.6 233.7,102.2 248.0,103.8 262.3,105.3 276.6,106.9 290.9,105.3 305.1,103.8 319.4,100.6 333.7,97.5 348.0,94.4 362.3,92.8 376.6,89.7 390.9,88.1 405.1,86.5 419.4,85.0 433.7,81.9"
           fill="none" stroke="#5a52ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-        <!-- Prezzo variabile (PUN + spread) — più volatile: spike estivi/invernali, range 0.088-0.128 -->
+        <!-- Prezzo variabile (PUN + spread GME) — dati reali mensili: 2024 Gen€0.107→Dic€0.130, 2025 Gen€0.138→Dic€0.125, 2026 Q1 Gen€0.142→Apr€0.110 -->
         <polyline
-          points="48.0,146.0 62.3,164.8 76.6,161.7 90.9,166.4 105.1,152.3 119.4,139.8 133.7,125.7 148.0,100.6 162.3,117.8 176.6,119.4 190.9,116.3 205.1,121.0 219.4,110.0 233.7,97.5 248.0,89.7 262.3,99.1 276.6,113.2 290.9,125.7 305.1,131.9 319.4,128.8 333.7,136.6 348.0,121.0 362.3,105.3 376.6,89.7 390.9,97.5 405.1,100.6 419.4,94.4 433.7,81.9"
+          points="48.0,133.5 62.3,168.0 76.6,163.3 90.9,158.6 105.2,147.6 119.4,136.6 133.7,125.6 148.0,119.4 162.3,131.9 176.6,119.4 190.9,113.1 205.1,97.4 219.4,84.9 233.7,102.1 248.0,133.5 262.3,120.9 276.6,131.9 290.9,141.3 305.1,136.6 319.4,131.9 333.7,144.5 348.0,128.8 362.3,116.3 376.6,105.3 390.9,78.6 405.2,74.0 419.4,113.1 433.7,128.8"
           fill="none" stroke="#02c5ae" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-        <!-- End-of-history dots -->
-        <circle cx="433.7" cy="81.9" r="5" fill="#5a52ff" stroke="#fff" stroke-width="2"/>
-        <circle cx="433.7" cy="81.9" r="5" fill="#02c5ae" stroke="#fff" stroke-width="2"/>
+        <!-- End-of-history dots (fisso €0.140, variabile €0.110) -->
+        <circle cx="433.7" cy="81.9"  r="5" fill="#5a52ff" stroke="#fff" stroke-width="2"/>
+        <circle cx="433.7" cy="128.8" r="5" fill="#02c5ae" stroke="#fff" stroke-width="2"/>
         <!-- Scenario: calm (prezzi scendono lentamente) -->
         <g class="pvo-chart-fc-calm">
-          <polyline points="433.7,81.9 448.0,85.0 462.3,88.1 476.6,90.2 490.9,93.3 505.1,96.4 519.4,99.5 533.7,101.6 548.0,104.7"
+          <polyline points="433.7,81.9 448.0,83.5 462.3,86.6 476.6,89.7 490.9,92.9 505.1,96.0 519.4,97.5 533.7,100.7 548.0,103.8"
             fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="433.7,81.9 448.0,89.0 462.3,95.2 476.6,102.4 490.9,108.6 505.1,113.8 519.4,118.0 533.7,123.2 548.0,126.3"
+          <polyline points="433.7,128.8 448.0,131.9 462.3,135.0 476.6,138.1 490.9,141.3 505.1,144.5 519.4,147.6 533.7,149.2 548.0,152.3"
             fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
         </g>
-        <!-- Scenario: escalation (risalita forte) -->
+        <!-- Scenario: escalation (risalita forte ma dentro asse Y €0,18 max) -->
         <g class="pvo-chart-fc-escalation">
-          <polyline points="433.7,81.9 448.0,72.5 462.3,60.0 476.6,47.4 490.9,35.0 505.1,23.5 519.4,15.1 533.7,10.0 548.0,5.8"
+          <polyline points="433.7,81.9 448.0,77.2 462.3,70.9 476.6,66.3 490.9,60.0 505.1,56.9 519.4,53.8 533.7,52.2 548.0,50.7"
             fill="none" stroke="rgba(255,75,75,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="433.7,81.9 448.0,66.2 462.3,47.4 476.6,26.5 490.9,16.0 505.1,10.3 519.4,5.8 533.7,3.6 548.0,2.1"
+          <polyline points="433.7,128.8 448.0,114.6 462.3,100.5 476.6,84.8 490.9,69.4 505.1,53.7 519.4,39.6 533.7,28.6 548.0,19.3"
             fill="none" stroke="rgba(255,140,60,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
         </g>
         <!-- Scenario: volatile (oscillazioni su e giù) -->
         <g class="pvo-chart-fc-volatile">
-          <polyline points="433.7,81.9 448.0,92.3 462.3,71.4 476.6,102.7 490.9,76.5 505.1,114.9 519.4,85.8 533.7,125.3 548.0,95.6"
+          <polyline points="433.7,81.9 448.0,74.0 462.3,89.7 476.6,69.3 490.9,91.3 505.1,75.6 519.4,94.4 533.7,78.7 548.0,88.1"
             fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="433.7,81.9 448.0,60.3 462.3,95.5 476.6,52.4 490.9,103.5 505.1,45.7 519.4,115.6 533.7,35.3 548.0,122.3"
+          <polyline points="433.7,128.8 448.0,113.1 462.3,144.5 476.6,105.3 490.9,147.6 505.1,100.5 519.4,152.3 533.7,109.9 548.0,144.5"
             fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
         </g>
       </svg>
@@ -1272,6 +1309,25 @@
         }
       }
 
+      // ── Block 03 — tabella inline accordion ──
+      var tabAccs = document.querySelectorAll('.pvo-tab-acc');
+      tabAccs.forEach(function(acc){
+        var head = acc.querySelector('.pvo-tab-acc-head');
+        var body = acc.querySelector('.pvo-tab-acc-body');
+        if(!head || !body) return;
+        head.addEventListener('click', function(){
+          var open = acc.getAttribute('data-open') === 'true';
+          if(open){
+            acc.setAttribute('data-open','false');
+            head.setAttribute('aria-expanded','false');
+            body.setAttribute('hidden','');
+          }else{
+            acc.setAttribute('data-open','true');
+            head.setAttribute('aria-expanded','true');
+            body.removeAttribute('hidden');
+          }
+        });
+      });
       // ── Block 06 — themes accordion (scoped to .pvo-testo) ──
       var testo = document.querySelector('.pvo-testo');
       if(testo){
