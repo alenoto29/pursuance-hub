@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from db import query, execute, now, parse_pagination
+from db import query, execute, executemany, now, parse_pagination
 from auth import require_auth, require_admin, get_user, get_role
 
 bp = Blueprint("publishers", __name__)
@@ -54,11 +54,17 @@ def _log_audit(entity_id, action, user, role, fields=None):
             (entity_id, action, user, role)
         )
         return
-    for field, (old, new) in fields.items():
-        execute(
-            "INSERT INTO audit_log (entity_type, entity_id, action, field, old_value, new_value, user, role) VALUES ('publisher',?,?,?,?,?,?,?)",
-            (entity_id, action, field, str(old) if old is not None else None, str(new) if new is not None else None, user, role)
-        )
+    rows = [
+        ("publisher", entity_id, action, field,
+         str(old) if old is not None else None,
+         str(new) if new is not None else None,
+         user, role)
+        for field, (old, new) in fields.items()
+    ]
+    executemany(
+        "INSERT INTO audit_log (entity_type, entity_id, action, field, old_value, new_value, user, role) VALUES (?,?,?,?,?,?,?,?)",
+        rows
+    )
 
 
 @bp.route("/publishers", methods=["GET"])

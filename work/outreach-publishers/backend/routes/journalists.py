@@ -60,11 +60,18 @@ def _log_audit(entity_id, action, user, role, fields=None):
             (entity_id, action, user, role)
         )
         return
-    for field, (old, new) in fields.items():
-        execute(
-            "INSERT INTO audit_log (entity_type, entity_id, action, field, old_value, new_value, user, role) VALUES ('journalist',?,?,?,?,?,?,?)",
-            (entity_id, action, field, str(old) if old is not None else None, str(new) if new is not None else None, user, role)
-        )
+    # Batch all field deltas into a single executemany (one transaction instead of N).
+    rows = [
+        ("journalist", entity_id, action, field,
+         str(old) if old is not None else None,
+         str(new) if new is not None else None,
+         user, role)
+        for field, (old, new) in fields.items()
+    ]
+    executemany(
+        "INSERT INTO audit_log (entity_type, entity_id, action, field, old_value, new_value, user, role) VALUES (?,?,?,?,?,?,?,?)",
+        rows
+    )
 
 
 @bp.route("/journalists", methods=["GET"])

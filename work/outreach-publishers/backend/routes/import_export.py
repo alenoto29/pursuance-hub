@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import io
 import json
 import re
@@ -54,9 +55,37 @@ def export_csv():
     )
 
 
+def _compute_export_etag():
+    # Signature changes ONLY on actual mutations — counts + max(updated_at) across mutable entities.
+    # Avoids 304 misses from meta timestamps while still invalidating on any add/edit/delete.
+    parts = query(
+        """SELECT
+            (SELECT COUNT(*) FROM journalists WHERE deleted_at IS NULL) AS nj,
+            (SELECT COUNT(*) FROM publishers WHERE deleted_at IS NULL) AS np,
+            (SELECT COUNT(*) FROM campaigns WHERE deleted_at IS NULL) AS nc,
+            (SELECT COUNT(*) FROM articles) AS na,
+            (SELECT MAX(updated_at) FROM journalists) AS uj,
+            (SELECT MAX(updated_at) FROM publishers) AS up,
+            (SELECT MAX(updated_at) FROM campaigns) AS ucamp,
+            (SELECT MAX(scraped_at) FROM articles) AS uart,
+            (SELECT MAX(ts) FROM audit_log) AS uaud""",
+        one=True
+    ) or {}
+    raw = "|".join(str(parts.get(k) or "") for k in ("nj","np","nc","na","uj","up","ucamp","uart","uaud"))
+    return 'W/"' + hashlib.md5(raw.encode("utf-8")).hexdigest() + '"'
+
+
 @bp.route("/export/json", methods=["GET"])
 @require_auth
 def export_json():
+    etag = _compute_export_etag()
+    inm = request.headers.get("If-None-Match", "")
+    if inm and inm == etag:
+        resp = Response(status=304)
+        resp.headers["ETag"] = etag
+        resp.headers["Cache-Control"] = "private, max-age=0, must-revalidate"
+        return resp
+
     journalists = query(
         """SELECT j.*,
                   p.name AS publisher, p.domain, p.dr AS dr,
@@ -150,7 +179,10 @@ def export_json():
         "generated_at": now(),
     }
 
-    return jsonify({"_meta": meta, "journalists": journalists, "publishers": publishers})
+    resp = jsonify({"_meta": meta, "journalists": journalists, "publishers": publishers})
+    resp.headers["ETag"] = etag
+    resp.headers["Cache-Control"] = "private, max-age=0, must-revalidate"
+    return resp
 
 
 @bp.route("/import/csv", methods=["POST"])

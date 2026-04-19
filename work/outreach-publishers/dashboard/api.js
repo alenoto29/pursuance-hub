@@ -191,19 +191,30 @@
     }
 
     let lastSignature = null;
+    let lastEtag = null;
 
     async function loadData(isLoginAttempt) {
         try {
-            const r = await apiFetch("/api/export/json");
+            const headers = {};
+            if (lastEtag && !isLoginAttempt) headers["If-None-Match"] = lastEtag;
+            const r = await apiFetch("/api/export/json", { headers });
             if (r.status === 401) {
                 if (!isLoginAttempt) clearCreds();
                 showLoginModal("Token o utente non valido.");
                 return false;
             }
+            if (r.status === 304) {
+                // Nothing changed — reuse last payload. Just mark fresh fetch.
+                window.DASHBOARD_LAST_FETCH = new Date();
+                setBanner("", "");
+                return true;
+            }
             if (!r.ok) {
                 setBanner("err", `Errore API: ${r.status}`);
                 return false;
             }
+            const newEtag = r.headers.get("ETag");
+            if (newEtag) lastEtag = newEtag;
             const data = await r.json();
             const newSig = computeSignature(data);
             const hadPrev = lastSignature !== null;

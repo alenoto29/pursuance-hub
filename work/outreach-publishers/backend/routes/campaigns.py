@@ -28,19 +28,21 @@ def list_campaigns():
         params.append(market)
 
     where = "WHERE " + " AND ".join(conditions)
-    rows = query(f"SELECT * FROM campaigns {where} ORDER BY market, name", params)
-
-    result = []
-    for r in rows:
-        cid = r["id"]
-        j_count = query("SELECT COUNT(*) as n FROM journalist_campaigns WHERE campaign_id=?", (cid,), one=True)
-        r["journalists_count"] = j_count["n"] if j_count else 0
-        result.append(r)
+    # Single query: LEFT JOIN + GROUP BY avoids N+1 (prev: 1 COUNT per campaign).
+    rows = query(
+        f"""SELECT c.*, COUNT(jc.journalist_id) AS journalists_count
+            FROM campaigns c
+            LEFT JOIN journalist_campaigns jc ON jc.campaign_id=c.id
+            {where.replace('deleted_at', 'c.deleted_at').replace('market=?', 'c.market=?')}
+            GROUP BY c.id
+            ORDER BY c.market, c.name""",
+        params
+    )
 
     if active == "1":
-        result = [r for r in result if r["journalists_count"] > 0]
+        rows = [r for r in rows if r["journalists_count"] > 0]
 
-    return jsonify({"campaigns": result})
+    return jsonify({"campaigns": rows})
 
 
 @bp.route("/campaigns/<int:cid>", methods=["GET"])

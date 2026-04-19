@@ -3,7 +3,20 @@ import os
 import traceback
 from pathlib import Path
 from flask import Flask, jsonify, send_from_directory
+from flask.json.provider import DefaultJSONProvider
 from dotenv import load_dotenv
+
+try:
+    import orjson
+    _HAS_ORJSON = True
+except ImportError:
+    _HAS_ORJSON = False
+
+try:
+    from flask_compress import Compress
+    _HAS_COMPRESS = True
+except ImportError:
+    _HAS_COMPRESS = False
 
 load_dotenv(Path(__file__).parent / ".env")
 
@@ -14,9 +27,27 @@ DASHBOARD_DIR = (Path(__file__).parent / ".." / "dashboard").resolve()
 
 logger = logging.getLogger("outreach")
 
+
+class OrjsonProvider(DefaultJSONProvider):
+    def dumps(self, obj, **kwargs):
+        return orjson.dumps(obj, option=orjson.OPT_NON_STR_KEYS).decode("utf-8")
+
+    def loads(self, s, **kwargs):
+        if isinstance(s, str):
+            s = s.encode("utf-8")
+        return orjson.loads(s)
+
+
 app = Flask(__name__, static_folder=None)
+if _HAS_ORJSON:
+    app.json = OrjsonProvider(app)
 app.config["JSON_SORT_KEYS"] = False
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10MB cap on request body (CSV import, JSON payloads)
+app.config["COMPRESS_MIMETYPES"] = ["application/json", "text/html", "text/css", "text/javascript", "application/javascript"]
+app.config["COMPRESS_LEVEL"] = 6
+app.config["COMPRESS_MIN_SIZE"] = 500
+if _HAS_COMPRESS:
+    Compress(app)
 
 
 @app.after_request
