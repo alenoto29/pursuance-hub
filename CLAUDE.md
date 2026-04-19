@@ -72,6 +72,7 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 | audit | `work/audit/` | CLAUDE.md |
 | cta-analysis | `work/cta-analysis/` | CLAUDE.md |
 | sentiment-energia | `work/sentiment-energia/` | CLAUDE.md |
+| recensioni-sentiment | `work/recensioni-sentiment/` | CLAUDE.md + SPEC.md |
 | pag-verticali-offerte | `work/pag-verticali-offerte/` | — (naviga la cartella) |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | team-kit | `work/team-kit/` | CLAUDE.md |

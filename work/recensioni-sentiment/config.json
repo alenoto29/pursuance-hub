@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "created": "2026-04-19",
+    "phase": 1,
+    "min_comments_per_supplier": 20,
+    "cutoff_date": "2024-04-19",
+    "lang": "it",
+    "lang_confidence_threshold": 0.9,
+    "min_comment_chars": 20,
+    "max_comment_chars": 2000,
+    "scope": "5 social platforms only (Reddit, YouTube, X, Facebook, Instagram). No Trustpilot / Google Reviews / forum."
+  },
+  "suppliers": {
+    "enel": {
+      "display_name": "Enel Energia",
+      "keywords_positive": [
+        "Enel Energia",
+        "bolletta Enel",
+        "offerta Enel luce",
+        "offerta Enel gas",
+        "recensione Enel",
+        "opinioni Enel",
+        "Enel mercato libero",
+        "Enel contratto luce",
+        "cambiare fornitore Enel",
+        "Enel assistenza clienti"
+      ],
+      "keywords_negative": [
+        "Enel X",
+        "Enel Green Power",
+        "Servizio Elettrico Nazionale",
+        "SEN"
+      ]
+    },
+    "plenitude": {
+      "display_name": "Eni Plenitude",
+      "keywords_positive": [
+        "Plenitude",
+        "Eni Plenitude",
+        "Eni gas e luce",
+        "bolletta Plenitude",
+        "offerta Plenitude",
+        "recensione Plenitude",
+        "opinioni Plenitude",
+        "Plenitude luce",
+        "Plenitude gas",
+        "Plenitude assistenza"
+      ],
+      "keywords_negative": [
+        "Plenitude stations",
+        "Plenitude mobility"
+      ]
+    },
+    "iren": {
+      "display_name": "Iren Mercato",
+      "keywords_positive": [
+        "Iren Mercato",
+        "Iren luce",
+        "Iren gas",
+        "bolletta Iren",
+        "offerta Iren",
+        "recensione Iren",
+        "opinioni Iren",
+        "Iren contratto",
+        "Iren assistenza",
+        "Iren Luce Gas e Servizi"
+      ],
+      "keywords_negative": [
+        "Iren Ambiente",
+        "Iren acqua",
+        "Iren teleriscaldamento"
+      ]
+    }
+  },
+  "platforms": {
+    "reddit": {
+      "enabled": true,
+      "subreddits": [
+        "r/italy",
+        "r/finanzapersonale",
+        "r/bollette",
+        "r/ItaliaCareerAdvice",
+        "r/italyinformatica"
+      ],
+      "max_posts_per_keyword": 30,
+      "max_comments_per_post": 50,
+      "time_filter": "year",
+      "sort": "relevance"
+    },
+    "youtube": {
+      "enabled": true,
+      "max_videos_per_keyword": 15,
+      "max_comments_per_video": 100,
+      "lang": "it"
+    },
+    "x": {
+      "enabled": true,
+      "max_results_per_keyword": 100,
+      "lang": "it"
+    },
+    "facebook": {
+      "enabled": true,
+      "max_posts_per_keyword": 20,
+      "max_comments_per_post": 50,
+      "_note": "Richiede Apify actor residential proxy, lento"
+    },
+    "instagram": {
+      "enabled": true,
+      "max_posts_per_keyword": 20,
+      "max_comments_per_post": 50,
+      "_note": "Richiede Apify actor residential proxy, lento"
+    }
+  },
+  "spam_patterns": {
+    "link_patterns": [
+      "bit\\.ly",
+      "t\\.me",
+      "onlyfans",
+      "whatsapp\\.com/channel"
+    ],
+    "min_unique_words_ratio": 0.4
+  },
+  "profanity_list_path": "references/profanity_it.txt"
+}
