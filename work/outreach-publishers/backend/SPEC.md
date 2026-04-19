@@ -114,6 +114,11 @@ CREATE TABLE publishers (
     media_type TEXT,
     market TEXT NOT NULL CHECK(market IN ('IT','ES','FR')),
     region TEXT,
+    -- Enrichment v3 (migration 003, Exa pipeline)
+    editorial_team_url TEXT,
+    twitter_handle TEXT,
+    enrichment_last_scraped TEXT,
+    enrichment_source TEXT,             -- 'exa' | 'manual' | 'scrape'
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
     updated_at TEXT,
     updated_by TEXT,
@@ -153,6 +158,12 @@ CREATE TABLE journalists (
     enrichment_status TEXT CHECK(enrichment_status IN ('pending','complete','failed','')),
     enrichment_last_scraped TEXT,
     enrichment_bio TEXT,
+    -- Enrichment v3 (migration 003, Exa pipeline)
+    years_exp INTEGER,
+    last_article_date TEXT,
+    articles_count_6m INTEGER,
+    expertise_tags TEXT,                -- JSON array di stringhe
+    enrichment_source TEXT,             -- 'exa' | 'manual' | 'scrape'
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
     updated_at TEXT,
     updated_by TEXT,
@@ -260,6 +271,7 @@ CREATE INDEX idx_audit_ts ON audit_log(ts);
 CREATE INDEX idx_audit_user ON audit_log(user);
 
 INSERT INTO schema_version (version, description) VALUES (1, 'initial schema');
+INSERT INTO schema_version (version, description) VALUES (3, 'add enrichment fields for exa pipeline');
 ```
 
 ## Endpoints REST

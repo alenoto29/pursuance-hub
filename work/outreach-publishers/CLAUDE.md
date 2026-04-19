@@ -216,16 +216,19 @@ cd backend && python3 app.py        # Flask su :8080, legge db.sqlite locale
 ```bash
 # Primo setup
 pip3 install -r tools/requirements.txt
-echo "EXA_API_KEY=<your_key>" >> backend/.env
+# EXA_API_KEY in backend/.env OPPURE work/outreach-publishers/.env (tool legge entrambi)
 
-# Primo run completo — 100 giornalisti/mercato + publisher deduplicati, ~$13, cap $12
+# Primo run completo — 100 giornalisti/mercato + publisher deduplicati + articoli, cap $12
 python3 tools/enrich_exa.py
+
+# Solo articoli (1 call/giornalista, retrofit per già enriched senza articoli salvati)
+python3 tools/enrich_exa.py --articles-only --max-cost 5
 
 # Subset test
 python3 tools/enrich_exa.py --market IT --limit 5 --max-cost 1
 python3 tools/enrich_exa.py --market IT --limit 3 --dry-run
 
-# Refresh manuale ogni 15gg (tool skippa automaticamente i già freschi)
+# Refresh manuale ogni 15gg (tool skippa giornalisti già freschi)
 python3 tools/enrich_exa.py
 
 # Re-enrichment forzato anche su dati recenti
@@ -233,15 +236,44 @@ python3 tools/enrich_exa.py --force
 
 # Target backend locale invece di prod
 python3 tools/enrich_exa.py --api-base http://localhost:8080 --market IT --limit 5
+
+# Run contro prod con token estratto da Fly.io (richiede shell access)
+fly -a papernest-outreach ssh console -C "printenv ACCESS_TOKEN"  # copia valore
+ACCESS_TOKEN=<incolla> python3 tools/enrich_exa.py --api-base https://papernest-outreach.fly.dev
 ```
 
-- Selezione: top-100 per mercato by DR desc, con first_name+last_name+domain
-- Query Exa: 2 search per giornalista (profile + articles 6m) + 1 per publisher (dedup)
-- Campi scritti: `linkedin`, `twitter`, `enrichment_bio`, `years_exp`, `last_article_date`, `articles_count_6m`, `expertise_tags` (JSON), `enrichment_status="enriched"`, `enrichment_last_scraped`, `enrichment_source="exa"`; publisher: `editorial_team_url`, `twitter_handle`, `enrichment_last_scraped`, `enrichment_source`
-- Audit: PATCH chiamati con `X-User-Name: exa-enrichment` → tracciabile via `GET /api/audit?user=exa-enrichment` (admin)
-- Budget cap: `--max-cost` default $12, abort pulito al superamento
-- Idempotenza: salta giornalisti con `enrichment_last_scraped < 15gg` (override: `--force`)
-- Log: `tools/enrich_exa_log.json` (append-only per run)
+**Pipeline data flow per giornalista**:
+1. `search_profile` (neural) → estrae `linkedin`, `twitter`, `enrichment_bio` (max 1500 char), `years_exp` (regex)
+2. `search_articles` (neural, include_domains=publisher, start_date=now-6m) → `last_article_date`, `articles_count_6m`, `expertise_tags` (keyword matching IT/ES/FR), lista articoli completa
+3. `PATCH /api/journalists/:id` con fields enrichment
+4. `POST /api/journalists/:id/articles` con lista articoli (dedup backend per URL)
+
+**Per publisher** (1 call/publisher unico):
+- `search_publisher` → `editorial_team_url` (matching `/redazione|/team|/staff|/about`), `twitter_handle`
+
+**Campi scritti** (migration 003):
+- Journalists: `linkedin`, `twitter`, `enrichment_bio`, `years_exp`, `last_article_date`, `articles_count_6m`, `expertise_tags` (JSON), `enrichment_status="enriched"`, `enrichment_last_scraped`, `enrichment_source="exa"`
+- Publishers: `editorial_team_url`, `twitter_handle`, `enrichment_last_scraped`, `enrichment_source`
+- Articles (tabella `articles`): `title`, `url`, `date`, linked a journalist_id, dedup URL unique
+
+**Costo tipico** (Exa ~$0.01/call):
+- Full run 300 journalists + ~70 publishers: ~$7-8
+- Articles-only 300 journalists: ~$4
+- Refresh 15gg su set completo: ~$7/run × 2/mo = $14/mo (dentro €20 budget)
+
+**Audit**: tutti PATCH/POST fatti con `X-User-Name: exa-enrichment` → `GET /api/audit?user=exa-enrichment&entity_type=journalist` (admin only).
+
+**Flag CLI**:
+- `--market IT|ES|FR` → solo mercato specifico
+- `--limit N` → top-N per mercato (default 100)
+- `--max-cost X` → hard cap USD, abort pulito al superamento (default 12)
+- `--dry-run` → nessuna call Exa, stampa plan + stima costo
+- `--force` → ignora staleness 15gg
+- `--articles-only` → salta profile+publisher search, solo articles (retrofit su già enriched)
+- `--api-base URL` → target backend (default prod)
+- `--user-name NAME` → audit user (default `exa-enrichment`)
+
+**Log**: `tools/enrich_exa_log.json` (append-only per run con `cost_total`, `journalists_enriched`, `publishers_enriched`, `articles_created`, `errors`).
 
 ## Tool legacy
 
