@@ -23,7 +23,7 @@ vault/          → output salvati (prompts/, workflows/, outputs/)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi Context Navigation
 ```
 
-Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md` sono scratch notes personali (non operativi). Non modificare senza richiesta esplicita.
+Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` sono scratch notes personali (non operativi). Non modificare senza richiesta esplicita.
 
 ## Architettura: spec-driven
 
@@ -98,7 +98,7 @@ python3 -c "import graphify" 2>/dev/null && echo "graphify OK" || echo "MISSING:
 Python di sistema macOS richiede `--break-system-packages` per `pip install` globale (PEP 668). Preferire venv per-progetto quando possibile.
 
 Dipendenze specifiche per progetto → vedi CLAUDE.md locale.
-`requirements.txt` nel repo: `work/sentiment_insta/requirements.txt`, `work/sentiment-energia/requirements.txt`.
+`requirements.txt` nel repo: `work/sentiment-energia/requirements.txt` (progetti attivi).
 
 ## Dipendenze cross-progetto
 

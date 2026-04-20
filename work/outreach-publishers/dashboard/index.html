@@ -1760,6 +1760,33 @@ function __ppnStartDashboard() {
 
     // ── Articles lazy-fetch (cached per journalist) ───────────────
     const articlesCache = new Map();
+
+    // Normalize URL for dedup: strip protocol, www., trailing slash, query, hash; lowercase.
+    // Exa/scraping può restituire varianti (canonical vs AMP, tracking params) della stessa URL.
+    function normalizeArticleKey(a) {
+        const url = (a && a.url || "").trim();
+        if (url) {
+            let k = url.toLowerCase();
+            k = k.replace(/^https?:\/\//, "").replace(/^www\./, "");
+            k = k.split("?")[0].split("#")[0];
+            if (k.endsWith("/")) k = k.slice(0, -1);
+            if (k) return "u:" + k;
+        }
+        const title = (a && a.title || "").trim().toLowerCase().replace(/\s+/g, " ");
+        return title ? "t:" + title : "";
+    }
+    function dedupArticles(arts) {
+        const seen = new Set();
+        const out = [];
+        for (const a of arts) {
+            const k = normalizeArticleKey(a);
+            if (!k || seen.has(k)) continue;
+            seen.add(k);
+            out.push(a);
+        }
+        return out;
+    }
+
     async function loadJournalistArticles(blockEl) {
         const jid = blockEl.dataset.jid;
         const listEl = blockEl.querySelector(".articles-list");
@@ -1773,7 +1800,7 @@ function __ppnStartDashboard() {
             const r = await window.PPN_API.fetch(`/api/journalists/${jid}/articles`);
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             const data = await r.json();
-            const articles = data.articles || [];
+            const articles = dedupArticles(data.articles || []);
             let html;
             if (articles.length === 0) {
                 html = '<em style="color:var(--text-subtle)">Nessun articolo salvato.</em>';
@@ -2388,7 +2415,7 @@ function __ppnStartDashboard() {
             const r = await window.PPN_API.fetch(`/api/journalists/${jid}/articles`);
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             const data = await r.json();
-            const arts = data.articles || [];
+            const arts = dedupArticles(data.articles || []);
             let html;
             if (arts.length === 0) {
                 html = '<em style="color:var(--text-subtle)">Nessun articolo salvato.</em>';
