@@ -7,33 +7,40 @@ Pipeline deterministica: input = lista fornitori + keyword → output = pagine W
 Fase 1 (attuale): **solo scraping + cleaning**. Fermata prima di clustering/sentiment.
 Fase 2: cluster + sentiment + render.
 
-## Decisioni chiave (2026-04-19)
+## Decisioni chiave (2026-04-19 / aggiornate 2026-04-20)
 
 | Decisione | Valore | Motivazione |
 |---|---|---|
 | Fornitori POC | Enel, Plenitude, Iren | Big 3 mercato italiano, volume commenti sufficiente atteso |
-| Piattaforme | **Solo 5 social**: Reddit, YouTube, X, Facebook, Instagram | Pagina focalizzata su recensioni social. NO Trustpilot/Google Reviews/forum (scelta Alessandro 2026-04-19) |
+| Piattaforme | Reddit + YouTube (primarie), Facebook parziale | X abbandonato (Cloudflare blocca twscrape anche da VPN). Facebook: solo Plenitude accessibile (10 commenti). |
 | Lingua | IT only | Target pagina italiana |
 | Finestra temporale | 2 anni (cutoff 2024-04-19) | Bilanciamento freschezza + volume |
 | Stack Reddit | **PRAW** (API ufficiale, GRATIS) | 100 req/min OAuth, no Apify |
 | Stack YouTube | **Google YouTube Data API v3** (GRATIS) | 10k unit/day, `commentThreads.list` = 1 unit → 10k commenti/day |
-| Stack X/IG/FB | **Apify free tier** ($5/mese, ~$2 stimati POC) | Attori dedicati, no API ufficiali accessibili gratis |
+| Stack X | **twscrape** (guest API, gratis) — **ABBANDONATO** | Cloudflare blocca IP Apify, VPN datacenter, e VPN IT. No soluzione senza proxy residenziale a pagamento. |
+| Stack Facebook | **Apify** `apify/facebook-comments-scraper` | EnelEnergia e irenmercato: "No public access". Solo eniplenitude funziona. |
 | Min commenti/fornitore | 20 (soft floor) | Se irraggiungibile → integrazione manuale Alessandro |
-| Clustering | LLM zero-shot (Claude) dopo scraping completo | Decisione confermata 2026-04-19, affinamento post-POC |
+| Clustering | Keyword-based (07_cluster.py) | Nessun costo token, deterministico, adeguato per Fase 1 |
 | Update cadenza | One-shot Fase 1 | Semplifica scope iniziale |
 | Render | WordPress Gutenberg ppn blocks | Stack standard Papernest |
 
-## Stack per piattaforma (definitivo)
+## Stack per piattaforma (definitivo post-POC)
 
-| Piattaforma | Stack | Costo | Credentials env |
+| Piattaforma | Stack | Costo | Stato |
 |---|---|---|---|
-| Reddit | `praw` Python lib + OAuth app | $0 | `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USER_AGENT` |
-| YouTube | `google-api-python-client` + API key | $0 (10k unit/day) | `YOUTUBE_API_KEY` |
-| X (Twitter) | Apify actor `apidojo/twitter-scraper-lite` o simile | ~$0.25/1000 tweet | `APIFY_TOKEN` |
-| Instagram | Apify actor `apify/instagram-comment-scraper` | ~$2/1000 commenti | `APIFY_TOKEN` |
-| Facebook | Apify actor `apify/facebook-comments-scraper` | ~$2/1000 commenti | `APIFY_TOKEN` |
+| Reddit | `praw` Python lib + OAuth app | $0 | ✅ Operativo |
+| YouTube | `google-api-python-client` + API key | $0 (10k unit/day) | ✅ Operativo |
+| X (Twitter) | `twscrape` (guest API) | $0 | ❌ Bloccato Cloudflare (IP datacenter + VPN) |
+| Instagram | Apify `apify/instagram-comment-scraper` | ~$2/1000 | ⏭ Non tentato Fase 1 |
+| Facebook | Apify `apify/facebook-comments-scraper` | ~$2/1000 | ⚠️ Solo Plenitude accessibile |
 
-Costo totale stimato POC (3 fornitori × ~500 commenti social totali): **< $2**. Dentro free tier Apify $5/mese.
+**Risultati run Fase 1 (2026-04-20)**:
+
+| Fornitore | Kept | Min 20? |
+|---|---|---|
+| Enel | 66 | ✅ |
+| Plenitude | 19 | ⚠️ (1 sotto soglia) |
+| Iren | 5 | ❌ |
 
 ## Gotchas
 
@@ -49,8 +56,9 @@ Costo totale stimato POC (3 fornitori × ~500 commenti social totali): **< $2**.
 | G8 | Fornitori piccoli con <20 commenti | Fase 1 solo big 3, strategia fornitori piccoli in Fase futura |
 | G9 | Reddit OAuth rate limit 100/min | PRAW gestisce auto sleep, ma batch di 20 thread max per keyword |
 | G10 | YouTube quota reset UTC midnight | Se exhaust quota, wait 24h. Batch 1000 commenti/keyword max |
-| G11 | X scraper Apify blocca `#` hashtag | Usare query testuali senza `#`, parsing post-scrape |
-| G12 | IG/FB commenti nested (reply a reply) | Scrapare solo top-level commenti Fase 1, reply in Fase 2 |
+| G11 | X scraping bloccato Cloudflare | twscrape fallisce su IP datacenter, VPN, e mobile hotspot. Unica soluzione: proxy residenziale (costo > beneficio Fase 1). X abbandonato. |
+| G12 | FB pagine "No public access" | Enel e Iren non accessibili da Apify. Solo Plenitude restituisce dati. Potrebbe cambiare se privacy settings FB vengono aggiornate. |
+| G13 | Filtro supplier solo testo (no ctx) | 06_clean.py step 7 ora controlla SOLO il testo del commento, non il titolo video/thread. Più preciso ma più restrittivo: molti commenti YouTube "sottintendono" il fornitore senza nominarlo. |
 
 ## Input per-step
 
@@ -80,29 +88,32 @@ Schema raw (platform-specific, normalizzato in step 06):
 **Actions**:
 1. Merge piattaforme per supplier
 2. Normalize schema
-3. Lang detect + filter IT
-4. Cutoff date check
-5. Length filter (20-2000 char)
-6. Dedup
-7. Flag profanity/spam
-8. Scrivi `processed_data/SUMMARY.md`
+3. Cutoff date check
+4. Length filter (20-2000 char)
+5. Spam link filter
+6. Lang detect + filter IT (confidence > 0.9)
+7. Energy keyword relevance (≥1 keyword)
+8. **Rimozione domande** (testo che finisce con `?` e ha più `?` che `.` + `!`)
+9. **Supplier mention nel solo testo** (non nel titolo/contesto sorgente)
+10. Dedup `(normalized_text[:120], author)`
+11. Flag profanity (non rimuove)
+12. Scrivi `processed_data/SUMMARY.md`
 
-## Ordine esecuzione Fase 1
+## Ordine esecuzione Fase 1 (aggiornato 2026-04-20)
 
 ```
 01_scrape_reddit.py      (PRAW, gratis)          → raw_data/{supplier}/reddit.json
 02_scrape_youtube.py     (YT API, gratis)        → raw_data/{supplier}/youtube.json
-─── Gate A: check SUMMARY parziale ───
-Se già >20 commenti/fornitore → skip Apify, procedi a 06_clean
-Se gap → continua con Apify:
-03_scrape_x.py           (Apify)                 → raw_data/{supplier}/x.json
-04_scrape_facebook.py    (Apify)                 → raw_data/{supplier}/facebook.json
-05_scrape_instagram.py   (Apify)                 → raw_data/{supplier}/instagram.json
-─── Gate B: check SUMMARY finale ───
+04_scrape_facebook.py    (Apify, parziale)       → raw_data/{supplier}/facebook.json
+                                                    [Enel+Iren: 0 commenti — pagine private]
+─── 03_scrape_x.py: ABBANDONATO (Cloudflare block) ───
+─── 05_scrape_instagram.py: non implementato Fase 1 ───
 06_clean.py              → processed_data/{supplier}/cleaned.json + SUMMARY.md
+07_cluster.py            → processed_data/{supplier}/clusters.json + clusters_SUMMARY.md
+─── Gate 1: revisione Excel (recensioni_review.xlsx) ───
 ```
 
-**Gate A** (opzionale, risparmia $ Apify): dopo Reddit+YouTube, se tutti i fornitori hanno già >20 commenti, fermati. Apify come backup se gap.
+**Status Fase 1**: COMPLETATA (2026-04-20). Dati in `processed_data/`. Risultati: Enel 66 ✅, Plenitude 19 ⚠️, Iren 5 ❌.
 
 ## Gap strategy (quando <20 commenti)
 
@@ -204,11 +215,15 @@ Copia da `work/sentiment-energia/.env` → stesso `APIFY_TOKEN` riusabile.
 - [ ] **Attribution commenti** — citare utente (username Reddit) o anonimizzare? Rischio privacy vs trasparenza SEO. Chiedere compliance.
 - [ ] **Template pagina** — Alessandro lavora su carta con colleghi in parallelo. Deliverable wireframe prima di step 09 (render).
 
-## Next action (quando Alessandro riprende)
+## Next action (Gate 1 → Fase 2)
 
-1. Setup credentials Reddit + YouTube (sezione sopra)
-2. Scrivere `scripts/01_scrape_reddit.py` (PRAW, ~80 righe — adattare pattern da `sentiment-energia` MA usando PRAW non Apify)
-3. Smoke test: `python3 scripts/01_scrape_reddit.py --supplier enel --limit 10`
-4. Se OK, scalare a 3 fornitori × keyword config
-5. Replicare per YouTube
-6. Gate A check → decidi se Apify serve
+**Gate 1**: Alessandro rivede `processed_data/recensioni_review.xlsx`.
+- Enel 66 ✅ — pronti per Fase 2
+- Plenitude 19 ⚠️ — 1 sotto soglia. Decisione: accettare come soft floor o integrare 1 commento manuale?
+- Iren 5 ❌ — volume insufficiente. Opzioni:
+  1. Estendere finestra temporale a 3 anni (script: cambia `cutoff_date` in config.json)
+  2. Rilassare filtro supplier: riammettere source_ctx (commenti YouTube su video Iren senza menzionare "Iren" nel testo)
+  3. Integrare a mano (JSON editor)
+  4. Escludere Iren da Fase 1 POC
+
+**Se Gate 1 OK**: procedere con Fase 2 (`08_sentiment.py` + `09_render_wp.py`).

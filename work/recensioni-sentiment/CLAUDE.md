@@ -21,28 +21,22 @@ Produrre **pagine-recensione SEO** per fornitori luce/gas italiani, ognuna con:
 
 **Output cadenza**: **one-shot** (no update ricorrente nella Fase 1).
 
-## Stack definitivo (decisione 2026-04-19)
+## Stack definitivo (aggiornato 2026-04-20)
 
-**Strategia due-tier per minimizzare costi**:
-
-| Piattaforma | Stack | Costo | Perché |
+| Piattaforma | Stack | Costo | Stato |
 |---|---|---|---|
-| **Reddit** | `praw` (API ufficiale) | **$0** | 100 req/min OAuth gratis, no Apify. Più affidabile. |
-| **YouTube** | `google-api-python-client` (YT Data API v3) | **$0** | 10k unit/day gratis, `commentThreads.list` = 1 unit → 10k commenti/day. |
-| **X** (Twitter) | Apify actor (es. `apidojo/twitter-scraper-lite`) | ~$0.75 POC | API X costa $100/mese, Apify è più economica. |
-| **Instagram** | Apify actor `apify/instagram-comment-scraper` | ~$0.60 POC | Login-walled, serve residential proxy (Apify ce l'ha built-in). |
-| **Facebook** | Apify actor `apify/facebook-comments-scraper` | ~$0.60 POC | Stesso motivo IG. |
+| **Reddit** | `praw` (API ufficiale) | **$0** | ✅ Operativo |
+| **YouTube** | `google-api-python-client` (YT Data API v3) | **$0** | ✅ Operativo |
+| **X** (Twitter) | `twscrape` (guest API) | **$0** | ❌ **Abbandonato** — Cloudflare blocca IP datacenter/VPN/IT. Serve proxy residenziale a pagamento. |
+| **Facebook** | Apify `apify/facebook-comments-scraper` | ~$0.60 POC | ⚠️ **Parziale** — solo Plenitude (eniplenitude) accessibile. Enel/Iren pagine private. |
+| **Instagram** | Apify `apify/instagram-comment-scraper` | ~$0.60 POC | ⏭ Non implementato Fase 1 |
 
-**Costo totale POC stimato**: ~$2 / $5 free tier Apify mensile. **Zero spesa reale Fase 1**.
-
-**Clean + sentiment riuso da sentiment-energia**:
-- Clean (`04_clean.py` → sarà `06_clean.py` qui): adattabile
-- Sentiment (`05_analyze.py`): riuso Fase 2 con LLM zero-shot
+**Risultati run Fase 1 (2026-04-20)**: Enel 66 ✅ | Plenitude 19 ⚠️ | Iren 5 ❌
 
 **Stack NON usato** (scartato):
 - **Firecrawl MCP** → NON attivo su questa macchina
 - **Exa** → scope escluso (no tier-3 fonti extra-social per decisione Alessandro 2026-04-19)
-- **Trustpilot / Google Reviews / forum** → scope escluso (pagina focalizzata su 5 social only)
+- **Trustpilot / Google Reviews / forum** → scope escluso (pagina focalizzata su social only)
 
 ## Pipeline
 
@@ -96,14 +90,16 @@ Dopo `06_clean.py`, ogni commento ha schema:
 
 ## Gotchas (aggiornare quando emergono)
 
-1. **Apify actor cost**: ogni actor consuma compute unit. Sentiment-energia ha piano gratuito OK per ~1000 commenti/mese. Se supera, Alessandro riceve mail da Apify.
-2. **IG/FB login-wall**: gli actor Apify usano proxy residential — funzionano, ma lenti e occasionalmente bloccati. Rate limit: max 100 commenti/richiesta.
-3. **Lingua mista**: YouTube/X hanno commenti in inglese anche su video/post IT. Filtrare con `langdetect` E threshold confidence > 0.9.
-4. **Dedup cross-platform**: stesso utente può postare stesso commento su Reddit + FB. Dedup per `(text_normalized, author)` — non solo `text`.
-5. **Spam filter**: commenti con `http`/`bit.ly`/`t.me` + < 50 char = spam tipico. Flaggare, non eliminare (utile per audit).
-6. **Profanità**: non eliminare preventivamente — flaggare. Decisione finale su censura in render WP.
-7. **Entità ambigua**: "Enel" può riferirsi a Enel Energia (mercato libero), Servizio Elettrico (tutela), Enel X (ricarica auto), Enel Green Power (B2B). Query deve disambiguare (es. `"Enel Energia" OR "bolletta Enel" -"Enel X"`).
-8. **Fornitori piccoli futuri** (es. Argos, NeN, Octopus): 20 commenti spesso irraggiungibili. Non in Fase 1 — riferirsi a SPEC.md § Gap strategy.
+1. **Apify actor cost**: ogni actor consuma compute unit. Piano gratuito OK per ~1000 commenti/mese. Se supera, Alessandro riceve mail da Apify.
+2. **FB pagine private**: `EnelEnergia` e `irenmercato` → "No public access" da Apify. Solo `eniplenitude` funziona (10 commenti). Non dipende dall'account Apify ma dalla privacy FB della pagina.
+3. **X Cloudflare block**: `twscrape` bloccato su qualsiasi IP non-residenziale (datacenter, VPN IT, VPN qualsiasi). `login_all()` fallisce con account `active=False`. Unica soluzione: proxy residenziale a pagamento — fuori scope Fase 1.
+4. **Lingua mista**: YouTube ha commenti in inglese anche su video IT. Filtrare con `langdetect` confidence > 0.9.
+5. **Dedup cross-platform**: stesso utente può postare su Reddit + FB. Dedup su `(text_normalized[:120], author)`.
+6. **Spam filter**: commenti con `http`/`bit.ly`/`t.me` = spam tipico. Scartare.
+7. **Profanità**: non eliminare — flaggare. Decisione censura in render WP.
+8. **Entità ambigua**: "Enel" = Energia / Servizio Elettrico / Enel X / Green Power. Query esclude `-"Enel X" -"Enel Green Power"`.
+9. **Filtro supplier solo testo**: `06_clean.py` controlla menzione fornitore SOLO nel testo commento, non nel titolo video/thread. Più preciso ma restrittivo: abbassa yield su YouTube (utenti commentano su video Enel senza scrivere "Enel" nel testo).
+10. **Iren volume bassissimo**: 5 commenti kept. Iren ha minor presenza social. Per Fase 2 valutare: rilassare filtro supplier, estendere finestra, o escludere dal POC.
 
 ## Guardrails (validation)
 
