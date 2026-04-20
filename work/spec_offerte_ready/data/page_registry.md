@@ -1,7 +1,7 @@
 # Page Registry — Offer Page Fleet
 
-Last updated: 2026-04-15
-Pages generated: 11
+Last updated: 2026-04-20
+Pages generated: 12
 
 ---
 
@@ -848,12 +848,205 @@ Semplicità chiara + 100% green + corrispettivo unico 9,5 €/mese: A2A Click po
 
 ---
 
-## 12-13. Da popolare
+## 12. Iren Web Self Luce Prezzo Fisso — Iren
+
+- **Status**: DRAFT (generato 2026-04-20, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/iren/offerte/web-self-luce/
+- **Tipo**: solo_luce (monoraria, prezzo fisso)
+- **Output**: `data/template/iren-web-self-luce-prezzo-fisso/codice_intro.html` + `codice_testo.html` + `yoast_meta.md`
+- **Differentiation Report**: `data/template/iren-web-self-luce-prezzo-fisso/differentiation_report.md`
+
+### H2 usati (mix pattern B/D/B/C/E/E/E/D/D — Self-service multiregionale)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | B | Iren Web Self Luce Prezzo Fisso: quanto costa, come funziona e come si attiva online |
+| 2 | D | Iren Web Self Luce: termini contrattuali, domiciliazione obbligatoria e gestione IrenYou |
+| 3 | B | Recensioni Iren Web Self Luce Prezzo Fisso: cosa dicono i clienti dell'offerta online |
+| 4 | C | Iren Mercato: tutte le offerte luce e gas oltre Web Self Prezzo Fisso nel 2026 |
+| 5 | E | Iren Web Self Luce Prezzo Fisso spiegata: prezzo bloccato 26 mesi, kWh monoraria e quota fissa |
+| 6 | E | Iren Web Self Luce a confronto: prezzi e vantaggi vs le migliori offerte luce fisse 2026 |
+| 7 | E | Iren Web Self Luce Prezzo Fisso: per quali famiglie conviene davvero (≤ 4.000 kWh/anno) |
+| 8 | D | Iren Web Self Luce: come attivarla in 4 step sul portale Iren Luce Gas e Servizi |
+| 9 | D | Iren Web Self Luce Prezzo Fisso: domande e risposte sull'offerta self-service |
+
+### H3 usati
+- Durata 26 mesi e scadenza 31 maggio 2028: come funziona il rinnovo automatico di Iren Web Self (SEZ.2)
+- Domiciliazione bancaria obbligatoria e Bolletta Facile via email: i due requisiti tecnici (SEZ.2)
+- Attivazione self-service online su irenlucegas.it: i vincoli anagrafici (età > 25 anni) e geografici (6 regioni) (SEZ.2)
+- Come funziona il prezzo monoraria 0,1498 €/kWh bloccato su Iren Web Self Luce (SEZ.5)
+- La quota fissa di commercializzazione CCOM 120 €/anno: cosa include e come viene fatturata (SEZ.5)
+- Esempio di spesa mensile con Iren Web Self Luce su 2.700 kWh annui: il calcolo completo (SEZ.5)
+- Iren No Stress Luce (SEZ.4 card title H3)
+- Iren Web Self Luce Verde Prezzo Fisso (SEZ.4 card title H3)
+- 7 FAQ (vedi sotto)
+
+### FAQ (7 totali: 4 PAA + 3 nicchia)
+1. In quali regioni italiane è disponibile l'Iren Web Self Luce Prezzo Fisso?
+2. Iren Web Self Luce è la stessa cosa di Iren Web Self Luce Verde Prezzo Fisso?
+3. Qual è il prezzo della luce con Iren Web Self Prezzo Fisso e fino a quando è bloccato?
+4. Chi può attivare Iren Web Self Luce? Quali sono i vincoli di età, potenza e consumo?
+5. Cosa succede al termine dei 26 mesi di blocco prezzo di Iren Web Self Luce il 31 maggio 2028?
+6. Come si calcola la spesa mensile di Iren Web Self Luce su un consumo di 2.400 kWh/anno?
+7. Cos'è il servizio Bolletta Facile obbligatorio di Iren Web Self e come si gestisce su IrenYou?
+
+### Content angle
+Self-service multiregionale + blocco prezzo 26 mesi: unica offerta del registry che combina (1) attivazione 100% self-service su irenlucegas.it, (2) blocco prezzo pluriennale 26 mesi fino al 31/05/2028 (durata più lunga del mercato libero luce a prezzo fisso nel 2026), (3) heritage multi-regione (Liguria, Piemonte, Emilia-Romagna, Lombardia, Veneto, Puglia), (4) obbligo di gestione digitale integrata (domiciliazione + Bolletta Facile + IrenYou), (5) soglia anagrafica (> 25 anni) e target basso-medio consumo (≤ 4.000 kWh/anno, potenza ≤ 10 kW).
+
+### Competitor in tabella (SEZ.6)
+- Plenitude (Fixa Time Luce) — 0,1452 €/kWh, 60 €/anno, 12m
+- Octopus Energy (Fissa 12M) — 0,132 €/kWh, 72 €/anno, 12m
+- Sorgenia (Next Energy Smart) — 0,148 €/kWh, 84 €/anno, 12m
+
+### Profile card titles (SEZ.7)
+- 👨 Single digital-first
+- 👫 Coppia con consumi medi
+- 🏡 Seconda casa sotto soglia
+
+### Step attivazione (SEZ.8)
+1. Verifica i requisiti di accesso (regioni, età, potenza, consumo)
+2. Prepara documenti, POD e IBAN
+3. Compila il modulo online su irenlucegas.it
+4. Conferma via email e attivazione in 3-5 settimane
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/iren/ | Iren Luce Gas e Servizi |
+| /luce-gas/fornitori-energia-elettrica/iren/offerte/ | catalogo offerte Iren aprile 2026 |
+| /luce-gas/fornitori-energia-elettrica/iren/offerte/luce/ | offerte luce Iren Mercato |
+| /luce-gas/fornitori-energia-elettrica/iren/offerte/no-stress-luce/ | Iren No Stress Luce |
+| /luce-gas/fornitori-energia-elettrica/iren/recensioni/ | recensioni generali dei clienti Iren |
+| /luce-gas/fornitori-energia-elettrica/iren/contatti/irenyou/ | portale IrenYou |
+| /luce-gas/fornitori-energia-elettrica/iren/contatti/area-clienti/ | area clienti Iren Mercato |
+| /luce-gas/fornitori-energia-elettrica/iren/bolletta/luce/ | bolletta luce Iren |
+| /luce-gas/fornitori-energia-elettrica/iren/bolletta/online/ | bolletta online Iren |
+| /luce-gas/fornitori-energia-elettrica/iren/mercato-libero/ | pagina di passaggio al mercato libero con Iren |
+| /luce-gas/compara/iren-o-a2a/ | meglio Iren o A2A per la luce |
+| /luce-gas/compara/enel-o-iren/ | confronto Enel o Iren |
+| /luce-gas/fornitori-energia-elettrica/iren/voltura/ | cambio fornitore con voltura Iren |
+| /luce-gas/fornitori-energia-elettrica/iren/subentro/ | subentro Iren per nuovi allacci |
+| /luce-gas/guida/meglio-prezzo-fisso-indicizzato/ | prezzo fisso vs indicizzato |
+
+### Bold opening sentences
+- SEZ.2: "Il contratto Iren Web Self Luce Prezzo Fisso è una formula self-service interamente digitale che vincola il cliente a due condizioni di pagamento e gestione, in cambio del blocco prezzo per 26 mesi fino al 31/05/2028."
+- SEZ.3: "Le opinioni di chi ha attivato l'Iren Web Self tramite papernest evidenziano la prevedibilità del prezzo 0,1498 €/kWh, la semplicità dell'attivazione 100% online e l'integrazione con IrenYou, con qualche nota sulle restrizioni regionali e sul vincolo Bolletta Facile."
+- SEZ.4: "Oltre alla Web Self, Iren Mercato propone un catalogo offerte Iren aprile 2026 con formule a prezzo fisso pluriennale, prezzo fisso con bonus in bolletta e indicizzate dual fuel, pensate per profili di consumo e canali di attivazione diversi."
+- SEZ.5: "L'Iren Web Self Luce Prezzo Fisso è l'offerta luce self-service di Iren Mercato con prezzo monoraria bloccato a 0,1498 €/kWh sulla componente energia per 26 mesi fino al 31/05/2028, una quota fissa CCOM di 120 €/anno e attivazione esclusivamente online su irenlucegas.it."
+- SEZ.6: "L'Iren Web Self Luce Prezzo Fisso si distingue per la durata blocco più lunga del mercato libero luce a prezzo fisso nel 2026 (26 mesi, fino al 31/05/2028) e la focalizzazione geografica su 6 regioni del nord-ovest/nord-est Italia e Puglia."
+- SEZ.7: "La Web Self è progettata per clienti con consumi contenuti (sotto i 4.000 kWh/anno), potenza impegnata fino a 10 kW e residenza in Liguria, Piemonte, Emilia-Romagna, Lombardia, Veneto o Puglia."
+- SEZ.8: "L'attivazione della Web Self è 100% self-service online su irenlucegas.it e richiede circa 10-15 minuti; nessun operatore, nessun passaggio in negozio."
+
+---
+
+## 13. Da popolare
 
 Le seguenti pagine verranno aggiunte al registry dopo la generazione:
 
 | # | Offerta | Fornitore | Stato |
 |---|---------|-----------|-------|
-| 12 | Iren Web Self Luce Prezzo Fisso | Iren | Da creare |
 | 13 | Sorgenia Next Energy Sunlight | Sorgenia | Da creare |
-| 14 | Edison Web Luce | Edison | Da creare |
+
+---
+
+## 14. Edison Web Luce — Edison Energia
+
+- **Status**: DRAFT (generato 2026-04-20, non ancora pubblicato)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/edison/offerte/web-luce/
+- **Tipo**: solo_luce (prezzo fisso 12 mesi)
+- **Output**: `data/template/edison-web-luce/codice_intro.html` + `codice_testo.html` + `faq.md` + `yoast_meta.md`
+- **Differentiation Report**: `data/template/edison-web-luce/differentiation_report.md`
+
+### H2 usati (Pattern J — Web-native Digital-first wording — nuovo)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | J | Edison Web Luce: l'offerta luce online a prezzo fisso 12 mesi di Edison Energia |
+| 2 | J | Contratto Edison Web Luce: Bolletta Web, domiciliazione e blocco prezzo energia 12 mesi |
+| 3 | J | Edison Web Luce recensioni: l'esperienza di chi ha attivato l'offerta 100% online |
+| 4 | J | Web Luce Edison a parte: le altre offerte Edison Energia luce e gas aprile 2026 |
+| 5 | J | Edison Luce Web spiegata: prezzo bloccato, energia rinnovabile e gestione smart con Edison CoCo |
+| 6 | J | Edison Web Luce nella classifica delle offerte luce fisse 12 mesi del 2026 |
+| 7 | J | Per quali consumatori Edison Web Luce è la scelta giusta nel 2026 |
+| 8 | J | Attivare Edison Web Luce in pochi click: la procedura online step-by-step |
+| 9 | J | Edison Web Luce e gas online: le domande più frequenti di chi sta valutando l'offerta |
+
+### H3 usati
+- 12 mesi di prezzo energia bloccato con attivazione online esclusiva (SEZ.2)
+- Bolletta Web e domiciliazione bancaria: le due condizioni obbligatorie di Edison Web Luce (SEZ.2)
+- Energia 100% rinnovabile certificata e servizi Risolve h24 inclusi nel contratto (SEZ.2)
+- Come funziona il prezzo fisso 12 mesi sulla componente energia di Edison Web Luce (SEZ.5)
+- Monoraria o bioraria con Edison Web Luce: quando scegliere l'una e quando l'altra (SEZ.5)
+- Esempio di spesa mensile con Edison Web Luce su 2.700 kWh/anno (monoraria) (SEZ.5)
+
+### FAQ
+1. Quanto costa attivare Edison Web Luce? (PAA)
+2. Perché Edison Web Luce si attiva solo online? (PAA)
+3. Il bonus 50 euro sulla prima bolletta di Edison Web Luce come viene erogato? (PAA)
+4. Edison Web Luce include il gas o è solo per l'elettricità? (PAA)
+5. Dopo i 12 mesi di prezzo bloccato Edison Web Luce, cosa cambia in bolletta? (niche — scadenza)
+6. Con 2.700 kWh/anno di consumo, qual è la spesa mensile stimata di Edison Web Luce in monoraria? (niche — calcolo bolletta)
+7. A cosa serve Edison CoCo e come si integra con Edison Web Luce? (niche — caratteristica unica)
+
+### Content angle
+100% digitale web-only + prezzo fisso componente energia 12m + sconto 20% commercializzazione primo anno + Edison CoCo + Risolve. Unica nel cluster Edison come: solo-luce + fissa + web-only. Differenziazione esplicita: Edison Dynamic (indicizzata PUN multicanale), Edison World Plus (indicizzata spread zero dual fuel web-only). Bonus 50€ prima bolletta citato con formulazione prudente in FAQ.3 perché non presente nell'export ARERA (solo nei materiali commerciali Edison).
+
+### Competitor in tabella (SEZ.6)
+- Eni Plenitude (Fixa Time) — 0,1452 €/kWh, 60 €/anno
+- Octopus Energy (Fissa 12M) — 0,132 €/kWh, 72 €/anno
+- Enel (Fix Web Luce) — 0,135 €/kWh, 144 €/anno
+
+### Profile card titles (SEZ.7)
+- 📱 Single digital-native
+- 👤 Famiglia con consumi serali
+- 🏠 Chi non ha bisogno del gas
+
+### Step attivazione (SEZ.8)
+1. Recupera il codice POD dalla tua bolletta luce attuale
+2. Prepara documento, codice fiscale e IBAN del titolare del contratto
+3. Completa la sottoscrizione online dal sito edisonenergia.it o tramite papernest
+4. Conferma del cambio fornitore in 2–4 giorni lavorativi, senza interruzioni
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/edison/ | Edison Energia S.p.A. |
+| /luce-gas/fornitori-energia-elettrica/edison/offerte/ | gamma offerte Edison Energia 2026 |
+| /luce-gas/fornitori-energia-elettrica/edison/recensioni/ | opinioni dettagliate su Edison Energia |
+| /luce-gas/fornitori-energia-elettrica/edison/numero-verde-contatti-assistenza/ | numero verde 800 141 414 Edison |
+| /luce-gas/fornitori-energia-elettrica/edison/area-clienti/ | area clienti MyEdison |
+| /luce-gas/fornitori-energia-elettrica/edison/bolletta/ | bolletta Edison e fatturazione elettronica |
+| /luce-gas/fornitori-energia-elettrica/edison/bolletta/quando-arriva/ | ogni quanto arriva la bolletta Edison |
+| /luce-gas/fornitori-energia-elettrica/edison/modulo/ | modulistica Edison per attivazione |
+| /luce-gas/fornitori-energia-elettrica/edison/spendi-riprendi/ | programma fedeltà Spendi&Riprendi Edison |
+| /luce-gas/fornitori-energia-elettrica/edison/offerte/dynamic-luce-gas/ | Edison Dynamic (variante indicizzata) |
+| /luce-gas/fornitori-energia-elettrica/edison/offerte/world-plus/ | Edison World Plus (variante spread zero) |
+| /luce-gas/guida/meglio-prezzo-fisso-indicizzato/ | conviene di più il prezzo fisso o indicizzato |
+| /luce-gas/compara/offerte-luce/ | confronto tra le migliori offerte luce aprile 2026 |
+| /luce-gas/compara/offerte-luce/biorarie/ | offerte luce bioraria a confronto |
+| /luce-gas/cambio-fornitore-luce-gas/ | guida al cambio fornitore luce e gas |
+| /luce-gas/offerte-luce-piu-convenienti-mercato-libero/ | offerte luce più convenienti del mercato libero |
+
+### Bold opening sentences
+- SEZ.2: "Il contratto Edison Web Luce è un'offerta luce-only con prezzo della componente energia bloccato 12 mesi, attivabile unicamente dal web, che richiede obbligatoriamente Bolletta Web e domiciliazione bancaria come condizioni contrattuali."
+- SEZ.3: "I clienti che hanno attivato Edison Web Luce tramite papernest apprezzano soprattutto la velocità della procedura digitale e la prevedibilità del prezzo bloccato, con qualche segnalazione sui tempi di risposta del servizio clienti nei primi giorni."
+- SEZ.4: "Oltre a Edison Web Luce, il fornitore propone due alternative dual fuel online — una indicizzata al PUN con servizi inclusi e una indicizzata con spread azzerato — più la variante Web Luce e Gas per chi vuole portare anche il gas su Edison."
+- SEZ.5: "Edison Web Luce è un'offerta luce-only a prezzo fisso 12 mesi, sottoscrivibile esclusivamente dal sito edisonenergia.it, con monoraria a 0,1480 €/kWh o bioraria F1/F91 a 0,1502/0,1470 €/kWh, quota fissa primo anno scontata a 80 €/anno grazie alla riduzione del 20% sui costi di commercializzazione."
+- SEZ.6: "Edison Web Luce si colloca nella fascia mediana delle offerte luce fisse 12 mesi monoraria di aprile 2026 — prezzo kWh competitivo, quota fissa primo anno tra le più basse grazie allo sconto 20%, canale esclusivamente web."
+- SEZ.7: "Edison Web Luce si rivolge a consumatori digital-first con consumi luce distribuiti o serali, che non hanno bisogno di gas abbinato e che vogliono un prezzo energia bloccato senza passare da negozi o call-center."
+- SEZ.8: "L'attivazione di Edison Web Luce avviene interamente dal web: la procedura guidata richiede codice POD, documento d'identità, codice fiscale e IBAN, e si completa in meno di 10 minuti senza oneri aggiuntivi."
+
+### Dati ARERA verificati
+- COD mono: 000190ESFML84XX1XSRKVVAX84XXXXX5
+- COD bio: 000190ESFFL84XX1XSRKVVAX84XXXXX5
+- Monoraria: 0,1480 €/kWh
+- Bioraria F1 / F91: 0,1502 / 0,1470 €/kWh
+- Quota fissa primo anno (scontata 20%): 80 €/anno
+- Quota fissa a regime: 100 €/anno
+- Validità: 17/03/2026 – 25/03/2026
+- Fonte: ARERA Portale Offerte (PO_Offerte_E_MLIBERO_20260319.xml)
+
+### Yoast meta
+- H1: Edison Web Luce: offerta luce fissa 12 mesi 100% online
+- Meta title: Edison Web Luce 2026: prezzi, condizioni e attivazione online (57 char)
+- Meta description: Edison Web Luce è l'offerta luce fissa 12 mesi attivabile solo online: 0,1480 €/kWh mono, quota fissa 80 €/anno primo anno. Scopri come attivarla. (155 char)
+- Slug: web-luce
+- Focus keyword: edison web luce

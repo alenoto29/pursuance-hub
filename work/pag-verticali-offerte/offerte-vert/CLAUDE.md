@@ -2,7 +2,55 @@
 
 Template e pipeline per le **pagine verticali offerte** Papernest (es. "migliori offerte luce a prezzo fisso", "migliori offerte gas a prezzo fisso", ecc.). Da questo template nasceranno **5 pagine**.
 
-## Status deploy (2026-04-15)
+## Status deploy (2026-04-20 update)
+
+**2026-04-20 — refinement round luce (batch 5, offer card template replaces KPI chips)**:
+- **Blocco 4.5 body redesign**: sostituito layout `.pvo-pv-offer` (h3 + 3 KPI chip + CTA) con template card Alessandro: card desktop 3-col (logo+rating+label / prezzi+vantaggi-box / stima-mensile big) + card mobile 2-col top (logo+info / stima) + prezzi-full bottom. Classi `.pvo-off-card-d`, `.pvo-off-card-m`, toggle via media query 767px con `!important` sugli inline display (template originale aveva inline `display:flex`/`display:none` che serviva override)
+- **1 offerta per accordion** (non più Enel raggruppata). Enel split in 3 accordion separati (Fix Luce e Gas, Fix Web Luce e Gas, Move Luce). Totale: 10 accordion
+- **Summary accordion semplificato**: solo offer-name + partner badge (se applicabile) + chevron. Rimossi logo in summary (spostati dentro card body), rimosso count-offerte badge (obsoleto con 1 offer per accordion)
+- **Valori reali** hardcoded su 8 card (Engie/Plenitude/Enel×3/A2A/Acea/Octopus): prezzo luce monoraria + quota fissa €/anno + stima mensile
+- **TBD** su Iren Web Self + Edison Web Luce (pagine non ancora create). Placeholder `XX,XXXX`, `XX,XX`, durata `XX mesi`, CTA primary `#TBD-*`
+- **Logo Plenitude**: `<img src="https://d11o8pt3cttu38.cloudfront.net/.../eni-plenitude-seeklogo.svg">` (URL fornita da Alessandro). Altri logo (Engie, Iren, Enel, A2A, Acea, Octopus, Edison): `.pvo-off-logo-text` fallback colored pill con brand color — **da richiedere URL SVG papernest CDN per sostituzione**
+- **Rating/voti**: tutti `—, — / 5 (— voti)` placeholder (eccetto Plenitude `4,3 / 5 (180 voti)` dal template Alessandro) — da completare con valori reali per offerta
+- **Vantaggi**: generici basati su naming offerta + marketing positioning conosciuto. Per Iren + Edison marcati `[Compilare vantaggi quando la pagina scheda offerta sarà creata]`
+- H2 `Simula ora il tuo potenziale risparmio` sopra `$IT_NRJ0_simulatore_bolletta_fullwidth$` invariato dalla batch 3
+
+**2026-04-20 — refinement round luce (batch 4, provider accordion — replaces batch 3 carousel)**:
+- **Blocco 4.5 nuovo — Principali offerte dei fornitori (accordion per fornitore)**, inserito **subito dopo blocco 04 cluster** (prima di blocco 05 fisso/variabile). Sostituisce completamente il batch 3 carosello orizzontale `.pvo-oc-*` (rimosso). Pattern: H2 "Le principali offerte dei fornitori a prezzo fisso" + intro + 8 `<details>` native (1 per fornitore), default primo aperto (Engie Partner, miglior prezzo 0,1147 €/kWh). Ordine: partner prima (Engie, Plenitude, Iren) poi brand-recognition (Enel, A2A, Acea, Octopus, Edison)
+- **Summary accordion** (pattern `.pvo-cl-m-cluster` mobile rielaborato): logo colorato brand + partner badge + count badge (n offerte) + chevron rotante. Bg `--pvo-primary-50`, hover `--pvo-primary-100`, `[open]` border `--pvo-primary`
+- **Body offerta** (design "scheda orizzontale"): card `.pvo-pv-offer` con h3 nome offerta + 3 chip KPI (Energia / Quota fissa / Stima mensile — stima in chip viola evidenziato) + 2 CTA affiancati flex wrap: primary viola "Scopri di più sull'offerta" (link scheda offerta) + secondary outline "Vedi tutte le offerte <Fornitore>" (link pagina fornitore)
+- **Enel unica con 3 offerte** (Fix / Fix Web / Move) stacked nello stesso accordion body. Tutte CTA secondary puntano a `/enel/offerte/`
+- **Rimozione** Edison World Plus (variabile PUN+0, non fisso). Resta solo Edison Web Luce (TBD link + TBD valori)
+- **Placeholder rimasti**: Iren Web Self + Edison Web Luce → link `#TBD-*` e valori `XX,XXXX`, da aggiornare quando pagine vengono create
+- **Loghi**: colored pill span `.pvo-pv-logo` con brand color approssimativo (#009de0 Engie, #ff5c27 Plenitude, #0066a0 Iren, #007ac2 Enel, #0f3557 A2A, #e1001a Acea, #ec4ba2 Octopus, #ed1c24 Edison) — sostituire con `<img>` CDN quando disponibili
+- **Min-height 44px su CTA** per touch target ux-pro-max compliance, flex-wrap:wrap per responsive (1 colonna mobile, 2 colonne desktop)
+- **H2 "Simula ora il tuo potenziale risparmio"** aggiunto sopra costante `$IT_NRJ0_simulatore_bolletta_fullwidth$` (blocco 08 prima del `<ppn-callout>` consigli pratici)
+
+**2026-04-20 — refinement round luce (batch 2, copy + linking)**:
+- Blocco 04 cluster cards: aggiunto `.pvo-cl-info-chip` (viola chiaro) + variante `--green` sui cluster "Offerte con prezzo bloccato per più tempo" (durata 7 anni / 12 mesi / 36 mesi) e "Energia sostenibile" (100% rinnovabile, chip verde). Chip renderizzati su mobile (dentro m-kpis o inline flat) e desktop (top-left rank-1 + inline rank-2/3)
+- Blocco 04 cluster CTA: sostituiti tutti i 6 link `https://www.papernest.it/luce-gas/compara/offerte-luce-gas/prezzo-fisso/` (pagina 4xx) con URL cluster-specifici: `offerte-luce/` (family + durata), `offerte-luce-placet-economiche/` (PLACET), `offerte-luce-gas/seconda-casa/`, `offerte-green/` (rinnovabili), `luce-gas/business/`
+- Blocco 05 chart scenario buttons: wording nuovo → `Ritorno alla normalità` (era "Si calma tutto"), `Escalation` (era "Torna l'escalation"), `Imprevedibilità` (era "Su e giù"). data-sc values (`calm`/`escalation`/`volatile`) invariati — solo label UI
+- Blocco 06 sentiment: intro riscritto (no più "Non cosa dicono in media le persone"), callout themes-intro riscritto con motivazioni esplicite (certezza / risparmio / volatilità / competitività), accordion "Prezzo" theme ampliato per chiarire le due soglie (0,10 €/kWh + 90 €/anno quota fissa)
+- Blocco 08 orari: link interno su `smart working` → `/luce-gas/compara/offerte-piu-convenienti-lavoratori/`, link su `bioraria` → `/luce-gas/compara/offerte-luce/biorarie/`. Costante WP `$IT_NRJ0_simulatore_bolletta_fullwidth$` iniettata tra H3 "Come passare da una tariffa all'altra?" e il `<ppn-callout>` consigli pratici (CTA simulatore JS)
+- Humanization pass: rimossi em-dash "—" stile ChatGPT dai paragrafi user-facing (sostituiti con virgole / due punti / parentesi). Em-dash conservati solo in commenti HTML/CSS/JS e nella H2 "Altre offerte luce a prezzo fisso selezionate da papernest — $italy_mese_anno$" (approvata precedentemente)
+
+**2026-04-20 — refinement round luce (batch 1)**:
+- Podio desktop: badge row `top:75px → 20px` + `padding-right:18px → 14px` (badges ora nel bordo top-right card, prima cadevano a metà sopra il logo)
+- Tabella accordion: sostituito `<ppn-accordion>` stock con markup custom `.pvo-tab-acc` — banda viola chiaro `#f1f0ff` che continua visivamente la tabella + freccia ▾ rotante 180° (shadow DOM closed di `ppn-accordion` non permetteva styling)
+- Chart fisso/variabile: Y-axis esteso 4→6 tier (€0,08 → €0,18) + STORICO/PREVISIONE labels a `y=2`. Escalation fisso cap a y=50 (€0,16), variabile a y=19 (€0,18). Dati variabile riscritti su PUN GME reale (2024-2026 Q1): end-dot variabile separato dal fisso (€0,110 vs €0,140)
+- Internal linking: 2 link in `codice_intro` (PUN + ARERA) + 8 link in `codice_testo` (mercato libero /guida/, GME, bolletta, guida fisso/indicizzato, seconda casa, offerte green/rinnovabili, fasce orarie ARERA, mercato libero /mercato-energetico/) → **10 totali**, target page-checker v2 raggiunto (2026-04-20) — sorgente [`work/internal-linking-database.md`](../../internal-linking-database.md)
+- Blocco 05 formula cards: tabelle fisso+variabile affiancate su desktop (`.pvo-formula-row` flex + `.pvo-formula-col`), impilate su mobile <767px — widget comparativo. Entrambe le card header in `--pvo-primary` (stesso viola = design confronto). Rimossi emoji dagli header. Shadow + `border-radius:12px` + `overflow:hidden` spostati su `.pvo-formula-col` → wrapper unifica card+accordion come unica unità visiva, elimina gap da shadow tra card e accordion button
+- **Blocco 05 right card bg bianco** (`.pvo-formula-card--var .pvo-formula-tbl th{background:#fff}`): override specifico sulla card variabile → `th` bianchi invece di `--pvo-primary-50`, amplifica contrast fisso (viola chiaro) vs variabile (bianco) come widget di confronto
+
+**2026-04-20 — block 04 card cluster + block 03 H2 wording**:
+- Blocco 04 card cluster desktop: header h3 cambiato da box-rounded a **flat table-style band** (full-width violet `--pvo-cl-violet`, no border, no radius, text bianco) — tecnica `margin:0 -14px` sul `.pvo-cl-card-top` + `overflow:hidden` sulla card per negative-margin trick che estende l'header oltre il padding laterale
+- Blocco 04 label F1/CCV → **Energia/Quota fissa** (linguaggio più chiaro user-facing; desktop `.pvo-cl-kpi-label` + mobile `.pvo-cl-m-chip` prefix)
+- Blocco 04 rank borders: 1px → **2px box-shadow** con colori più saturati (rank-1 `#c9a227` + shadow `rgba(212,175,55,.38)`, rank-2 `#a0afbc` + shadow `rgba(120,140,160,.30)`, rank-3 `#c08060` + shadow `rgba(184,115,51,.32)`) → più impatto visivo senza esagerare
+- Blocco 04 mobile: `.pvo-cl-subtitle{display:none}` via media query `<768px` → riduce ~3 righe di scroll cancellando il paragrafo viola descrittivo sopra i cluster
+- Blocco 04 header rinaming (entrambi desktop+mobile):
+  - "Migliori per consumo medio famiglia (2.700 kWh)" → **"Consumo medio famiglia"** (shorter, cleaner)
+  - "Lunga durata del prezzo bloccato" → **"Offerte con prezzo bloccato per più tempo"** (più parlante)
+- Blocco 03 H2: "Tutte le offerte luce a prezzo fisso di $italy_mese_anno$" → **"Altre offerte luce a prezzo fisso selezionate da papernest — $italy_mese_anno$"** + intro paragraph riscritto "Oltre al podio, queste sono le tariffe che riteniamo più interessanti sul mercato libero in questo momento" (non più claim "tutte", posizionato come curation editoriale post-podio)
 
 **Prima commodity in deploy**: luce → URL `/luce-gas/compara/offerte-luce-prezzo-fisso/` (**URL nuovo**, non in-place, non sostituisce la vecchia `/offerte-luce/`).
 
@@ -181,17 +229,27 @@ In sviluppo. Presenti:
   - **Engie logo**: risolto cambiando URL nel `podium-items` JSON → `.../2022/01/engie-logo.png` (asset più grande/pieno). Nessun CSS transform usato.
   - Padding card compresso + rating hide tramite `<style>` block (funziona perché il CSS agisce sul tag `ppn-podium` host o classi light DOM, non sul contenuto shadow).
 - `components/03_tabella-offerte.html` (ex `tabella-offerte-luce.html`, base da rifinire)
-- Blocchi **03, 05, 06, 07, 09** implementati in `pages/luce_testo.html` (non ancora estratti in `components/` singoli)
+- Blocchi **03, 04, 05, 06, 07, 08, 09** implementati in `pages/luce_testo.html` (non ancora estratti in `components/` singoli)
+  - **Blocco 03** (2026-04-20): tabella 3 col + accordion `.pvo-tab-acc` inline "Mostra altre offerte" + H2 wording `Altre offerte luce a prezzo fisso selezionate da papernest — $italy_mese_anno$` (curation editoriale post-podio, non "tutte").
+  - **Blocco 04** (2026-04-20): 6 card cluster (3×2 desktop slider, stack mobile `<details>`). Header h3 in flat table-style band `--pvo-cl-violet` (negative-margin + overflow:hidden trick). Label `Energia`/`Quota fissa` (non F1/CCV). Rank borders 2px box-shadow saturati (1=gold, 2=silver, 3=bronze). Mobile `.pvo-cl-subtitle{display:none}` per ridurre scroll. Header cluster text: "Consumo medio famiglia" + "Offerte con prezzo bloccato per più tempo" + 4 altri.
+  - **Blocco 05** (2026-04-20): tabelle confronto fisso+variabile in `.pvo-formula-row` (flex desktop, stack <767px). Shadow/radius/overflow:hidden su `.pvo-formula-col` (card+accordion = unica unità visiva). Entrambe le header `--pvo-primary`. Right card `th` bg bianco (`.pvo-formula-card--var .pvo-formula-tbl th{background:#fff}`). Accordion `.pvo-tab-acc` sotto ogni card per "quando conviene".
   - **Blocco 06** (2026-04-16): donut SVG 150+ commenti fisso (left) + accordion 4 temi con deep-dive + verbatim (right) + callout metodologia sotto. Layout mobile: donut 150px + legend affiancati in riga, accordion sotto.
-- Blocchi **04, 08, 10** ancora `TO PASTE` placeholder
+  - **Blocco 08** (2026-04-15): H2 orari + mini-tabella comparativa (monoraria/bioraria/multioraria).
+- Blocco **10 FAQ** ancora `TO PASTE` placeholder (unico rimasto)
 - Questo CLAUDE.md + `SPEC.md` (scaffolding)
 - `skills/assemble-page/SKILL.md` — scheletro (non implementato)
 
-Prossimo step: blocchi 04/08/10. La skill `assemble-page` va scritta **dopo** aver validato almeno 3 componenti (evitare premature abstraction).
+Prossimo step: blocco 10 FAQ (unico mancante) + ottimizzazione pagina WP (menu plugin viola mobile da nascondere — TBD). La skill `assemble-page` va scritta **dopo** aver validato almeno 3 componenti (evitare premature abstraction).
 
 ## Lezioni apprese (blocchi macro `codice_testo` in WP)
 
-Validate su `pages/luce_testo.html` (2026-04-15 + 2026-04-16):
+Validate su `pages/luce_testo.html` (2026-04-15 + 2026-04-16 + 2026-04-20):
+
+8. **Inline accordion NO `<ppn-accordion>` quando serve restyle** (2026-04-20). Shadow DOM closed del componente stock blocca qualsiasi customizzazione dell'header (banda viola chiaro, freccia, etc.). Custom markup `<div class="pvo-tab-acc"><button class="pvo-tab-acc-head">...<span class="pvo-tab-acc-arrow">&#9662;</span></button><div class="pvo-tab-acc-body" hidden>...</div></div>` + JS toggle `data-open`/`hidden`/`aria-expanded` = pieno controllo visuale, stesso UX. Usare `ppn-accordion` solo quando il default styling va bene (come nel blocco 01 "Come scegliamo").
+
+9. **Chart SVG Y-axis scaling deve anticipare lo scenario peggiore** (2026-04-20). Se un forecast proietta a y<0 (fuori viewBox), le polyline escono dall'area disegnabile e sovrascrivono label/divider. Regola: calcolare il punto massimo di TUTTI gli scenari forecast → scegliere Y-axis top tier in modo che quel punto abbia ≥20px di clearance dal top del viewBox. Per escalation variabile che cappa a €0,18, grid line a `y=19` e label STORICO/PREVISIONE a `y=2` (non `y=28` come default). Escalation polylines devono cappare esplicitamente dentro il range.
+
+10. **Dati PUN storici: usare valori GME reali, non random illustrativi** (2026-04-20). Previous data con mismatch >3 cent/kWh su mesi specifici (es. Mar 2025 €0,135 vs reale €0,107). La pagina verticale fa claim SEO forti ("dati aggiornati ARERA/GME") → dati sballati = trust erosion. Fix: polyline variabile ricompilata da PUN mensile reale GME, end-dot variabile separato dal fisso (in genere €0,020-0,030 più basso nei periodi di calma).
 
 0. **⚠️ CRITICO: zero righe vuote dentro `<style>` — wpautop inietta `<p>` nel CSS**. WP applica il filtro `wpautop` anche dentro i blocchi `<style>`. Ogni **riga vuota** (blank line) dentro `<style>` viene trasformata in `</p><p>` — il browser vede tag HTML invalidi dentro il CSS e smette di parsare le regole successive. Risultato: tutte le regole CSS dopo la prima riga vuota non si applicano. Sintomi: mobile podium invisibile, layout rotto, immagini enormi, accordion non styled. **Fix: nessuna riga vuota dentro `<style>`. Commenti CSS OK, blank lines NO.** Testato su `papernest.it/luce-gas/test-6/` il 2026-04-16 — curl della pagina live confermava `</p><p>` iniettati nel CSS.
 
@@ -210,6 +268,10 @@ Validate su `pages/luce_testo.html` (2026-04-15 + 2026-04-16):
 4. **Tabella header: banner + th stesso viola, zero bordi**. Se la tabella ha un mini-banner sopra il thead (riga con `colspan="3"` + claim commodity), **il colore deve matchare** la riga dei `<th>` sottostanti. Mai `--pvo-primary-700` sui th e `--pvo-primary` sul banner — produrrebbe "header spezzato". Uniformare a `var(--pvo-primary)` (`#5a52ff`). Inoltre: **nessun `border` sulle th** — bordi interni bianchi tra le celle dell'header si vedono come righe verticali che spezzano visivamente il blocco viola. Usare `border:0` sulle th, font-size 17 per peso visivo, `text-align:center` su tutte le colonne (inclusa "Offerta").
 
 7. **Carousel commenti mobile: card troppo larga copre le frecce**. Su mobile (<768px) la card `min(88vw,520px)` centrata con `left:50%; transform:translate(-50%,-50%)` si estende sotto i nav arrows (40px, `left/right:4px`). Le frecce coprono il testo del commento. Fix: media query `width:calc(100vw - 104px)` + `padding:16px 14px` sulla card mobile. A 375px → card 271px, 8px di clearance per lato tra bordo card e bordo arrow.
+
+12. **Full-width header su card con padding: negative-margin + overflow:hidden** (2026-04-20). Se la card ha `padding:0 14px 16px` (per il contenuto offerte) ma l'header h3 deve essere flat table-style edge-to-edge (violet band, no inset), NON restructurare HTML. Tecnica: `.pvo-cl-card-top{margin:0 -14px}` cancella il padding laterale, l'h3 va full-width a 100%. `.pvo-cl-card{overflow:hidden}` clippa l'h3 al border-radius della card (altrimenti l'h3 esce dai corner rounded). Zero modifiche al markup HTML, solo 2 proprietà CSS. Pattern riutilizzabile per qualsiasi componente "card con header a banda full-width".
+
+11. **Shadow card+accordion: `box-shadow` va sul wrapper, non sulla card** (2026-04-20). Se una card ha `box-shadow` e un accordion è attaccato sotto (margin-top:0), il shadow della card crea un gap visivo sopra l'accordion (l'area di blur è nel territorio del background dell'accordion). Fix: spostare `box-shadow` + `border-radius` + `overflow:hidden` dalla `.pvo-formula-card` al wrapper `.pvo-formula-col`. Il wrapper diventa l'unità visiva; la card non ha shadow/radius propri. I corner arrotondati vengono clippati dall'overflow:hidden del wrapper su tutti i figli (card + accordion). Aggiungere `.pvo-formula-col>p{display:none;height:0;margin:0}` per sopprimere `<p>` vuoti iniettati da wpautop tra card e accordion.
 
 ## Lezioni apprese (componenti stock papernest in WP)
 

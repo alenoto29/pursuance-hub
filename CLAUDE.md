@@ -41,6 +41,7 @@ Approccio **spec-driven**: le skill sono specifiche eseguibili, non prompt ambig
 - Di progetto → `{progetto}/skills/`
 - Riutilizzabili → `personal/skills/`
 - Condivise work → `work/skills/`
+- Globali (cross-repo) → `~/.claude/skills/` — skill disponibili ovunque, non versionate nel repo. Oggi: `graphify`, `offer-page-generator`, `whale-offpage-seo`, `prompt-optimizer`, `costanti-price-analyzer`
 - Per creare/migliorare → `personal/skills/skill-builder/SKILL.md`
 
 ### Routing skill
@@ -74,6 +75,7 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 | sentiment-energia | `work/sentiment-energia/` | CLAUDE.md |
 | recensioni-sentiment | `work/recensioni-sentiment/` | CLAUDE.md + SPEC.md |
 | pag-verticali-offerte | `work/pag-verticali-offerte/` | — (naviga la cartella) |
+| landing-risparmio | `work/landing-risparmio/` | CLAUDE.md + SPEC.md |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | team-kit | `work/team-kit/` | CLAUDE.md |
 | high-energy-funnel | `work/high-energy-funnel/` | SPEC.md + README.md |

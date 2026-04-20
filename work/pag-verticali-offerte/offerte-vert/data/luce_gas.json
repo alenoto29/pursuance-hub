@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "commodity": "luce_gas",
+    "variante": "dual_commodity",
+    "url_slug": "/luce-gas/compara/offerte-luce-gas-prezzo-fisso/",
+    "h1_pattern": "Migliori offerte luce e gas a prezzo fisso di {mese} {anno}",
+    "title_pattern": "Offerte luce e gas prezzo fisso {mese} {anno}: le migliori | papernest",
+    "kw_primaria": "offerte luce e gas prezzo fisso",
+    "kw_volume_mensile": 4800,
+    "kw_difficulty": null,
+    "unita_prezzo": "€/mese (dual fuel — somma stima luce + gas)",
+    "consumo_riferimento_mensile_luce": 270,
+    "consumo_riferimento_mensile_gas": 117,
+    "audit_seo": "TODO — lanciare seo-audit prima del deploy (head term cluster 4.800 vol)",
+    "status": "TO BUILD (cluster head term, deploy dopo luce_fisso validata)",
+    "note_template": "Dual commodity: podio mostra offerte bundle luce+gas, tabella ha 2 indici (€/kWh luce + €/Smc gas + bundle €/mese), chart ha 2 serie parallele (PUN luce + PSV gas)."
+  },
+  "podio": [
+    {"pos": 1, "logo_url": "", "nome_offerta": "", "fornitore": "", "prezzo_mese_bundle": "", "partner": false, "highlighted": true, "cta_call": {"label": "", "url": ""}, "cta_app": {"label": "", "url": ""}},
+    {"pos": 2, "logo_url": "", "nome_offerta": "", "fornitore": "", "prezzo_mese_bundle": "", "partner": false, "highlighted": false},
+    {"pos": 3, "logo_url": "", "nome_offerta": "", "fornitore": "", "prezzo_mese_bundle": "", "partner": false, "highlighted": false}
+  ],
+  "tabella": {
+    "banner": "⚡🔥 Luce e gas insieme: le offerte dual fuel più convenienti del mese",
+    "colonne": ["Offerta", "Fornitore", "Stima luce", "Stima gas", "Totale mensile"],
+    "righe_visibili": [],
+    "righe_accordion": []
+  },
+  "cluster": [],
+  "fisso_variabile": {
+    "h2": "Luce e gas a prezzo fisso o variabile: come sceglierli insieme",
+    "descrizione": "",
+    "chart_data_source": "PUN GME (serie luce) + PSV GME (serie gas) — 2 polyline parallele"
+  },
+  "orari": {
+    "h2": "Bundle luce+gas: vantaggi e limiti dell'offerta unica",
+    "descrizione": "",
+    "tabella_comparativa": []
+  },
+  "fornitori": [],
+  "faq": [],
+  "internal_links": {
+    "intro": [
+      {"anchor": "PUN", "url": "https://www.papernest.it/luce-gas/mercato-energetico/pun/"},
+      {"anchor": "ARERA", "url": "https://www.papernest.it/luce-gas/mercato-energetico/arera/"}
+    ],
+    "testo": [
+      {"anchor": "mercato libero", "url": "https://www.papernest.it/luce-gas/guida/differenza-mercato-libero-tutelato/"},
+      {"anchor": "PSV", "url": "https://www.papernest.it/luce-gas/mercato-energetico/psv/"},
+      {"anchor": "bolletta", "url": "https://www.papernest.it/luce-gas/bolletta/"},
+      {"anchor": "offerte luce e gas", "url": "https://www.papernest.it/luce-gas/compara/offerte-luce-gas/"}
+    ]
+  }
+}

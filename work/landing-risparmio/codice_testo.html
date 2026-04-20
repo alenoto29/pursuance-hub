@@ -147,11 +147,16 @@
 .ckq .ckq-loading .ckq-spinner{display:inline-block;width:28px;height:28px;border:3px solid #e8e7f0;border-top-color:#5A51FF;border-radius:50%;animation:ckq-spin .8s linear infinite}
 @keyframes ckq-spin{to{transform:rotate(360deg)}}
 .ckq .ckq-sr.ckq-loaded .ckq-loading{display:none}
-/* CSS fallback: auto-reveal results after 1.4s even without JS */
-@keyframes ckq-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ckq-spin-hide{0%{opacity:1;max-height:200px;padding:30px 20px}99%{opacity:0;max-height:200px}100%{opacity:0;max-height:0;overflow:hidden;padding:0}}
-/* JS drives reveal via .ckq-loaded class (added ~1s after quiz click by runCalc → _finishQuiz).
-   No CSS animation safety net — conflicts with .ckq-loaded transition. Triple try/catch in runCalc prevents throws. */
+/* CSS-only safety net: if JS dies (extension blocked, parse error, fetch hang in incognito), force reveal after 5s.
+   Triggered when user enters results step (#ck-gr:checked). Animation runs once, fill-mode forwards locks final state. */
+@keyframes ckq-force-reveal{to{opacity:1;transform:translateY(0)}}
+@keyframes ckq-force-hide{to{opacity:0;visibility:hidden;height:0;padding:0;margin:0;overflow:hidden}}
+.ckq #ck-gr:checked ~ .ckq-sr .ckq-res,
+.ckq #ck-gr:checked ~ .ckq-sr .ckq-offers{animation:ckq-force-reveal 0s ease 5s forwards}
+.ckq #ck-gr:checked ~ .ckq-sr .ckq-loading{animation:ckq-force-hide 0s ease 5s forwards}
+/* JS-driven reveal (.ckq-loaded) overrides the CSS timer — fires sooner if JS is healthy */
+.ckq .ckq-sr.ckq-loaded .ckq-res,.ckq .ckq-sr.ckq-loaded .ckq-offers{animation:none}
+.ckq .ckq-sr.ckq-loaded .ckq-loading{animation:none;display:none}
 
 /* ═══ TK — Content section styles ═══ */
 .tk *,.tk *::before,.tk *::after{box-sizing:border-box}
@@ -426,6 +431,7 @@
 
 <!-- SR: Results + Offers -->
 <div class="ckq-stp ckq-sr">
+<noscript><div style="background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:14px 16px;margin-bottom:14px;font-size:14px;color:#664d03">JavaScript &egrave; disattivato. Per vedere i risultati personalizzati e il confronto offerte, abilita JavaScript e ricarica la pagina.</div></noscript>
 <div class="ckq-loading"><div class="ckq-spinner"></div><p style="margin-top:10px;font-size:14px;color:#5A51FF;font-weight:600">Stiamo calcolando le offerte migliori per te...</p><p style="margin-top:4px;font-size:12px;color:#888">Analisi consumo &middot; confronto fornitori &middot; stima risparmio</p></div>
 <div class="ckq-res">
 <h3>Il tuo profilo energetico</h3>

@@ -1,214 +1,3082 @@
 <style>
-/* ═══ CKQ CTA — Quiz teaser (4 step) ═══ */
-.ckq *,.ckq *::before,.ckq *::after{box-sizing:border-box}
-.ckq{font-family:inherit;color:#2B2B2B;line-height:1.5;max-width:468px;margin:20px auto 0}
-.ckq input[type="radio"],.ckq input[type="checkbox"]{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+    /* ═══ CKQ — Quiz styles ═══ */
+    .ckq *,
+    .ckq *::before,
+    .ckq *::after {
+        box-sizing: border-box
+    }
 
-/* Widget */
-.ckq .ckq-w{background:#fff;border:2px solid #DDE2F7;border-radius:10px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)}
-.ckq .ckq-wh{background:linear-gradient(135deg,#5A51FF,#6C75F4);padding:16px 24px;color:#fff;display:flex;align-items:center;justify-content:space-between}
-.ckq .ckq-wh h3{font-size:17px;font-weight:700;margin:0;color:#fff}
-.ckq .ckq-wh .ckq-badge{background:rgba(255,255,255,.2);font-size:12px;padding:4px 10px;border-radius:6px}
-.ckq .ckq-wb{padding:24px}
+    .ckq {
+        font-family: inherit;
+        color: #2B2B2B;
+        line-height: 1.5;
+        max-width: 720px;
+        margin: 20px auto 0
+    }
 
-/* Steps */
-.ckq .ckq-stp{display:none}
-.ckq .ckq-prog{display:flex;gap:5px;margin-bottom:18px}
-.ckq .ckq-prog span{height:4px;flex:1;border-radius:2px;background:#e8e7f0}
-.ckq .ckq-q{font-size:16px;font-weight:700;margin-bottom:14px}
+    .ckq input[type="radio"],
+    .ckq input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        width: 0;
+        height: 0
+    }
 
-/* Option labels (cards) */
-.ckq .ckq-opts{display:flex;gap:10px;flex-wrap:wrap}
-.ckq .ckq-ol{flex:1;min-width:90px;border:2px solid #e8e7f0;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .15s;background:#fff;display:block}
-.ckq .ckq-ol:hover{border-color:#5A51FF;background:#fafaff}
-.ckq .ckq-ol .ckq-ic{font-size:26px;margin-bottom:2px}
-.ckq .ckq-ol .ckq-lb{font-size:13px;font-weight:700;display:block}
-.ckq .ckq-ol .ckq-su{font-size:11px;color:#999;margin-top:1px;display:block}
+    /* Widget */
+    .ckq .ckq-w {
+        background: #fff;
+        border: 2px solid #DDE2F7;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, .06)
+    }
 
-/* Checkbox labels (step 4) */
-.ckq .ckq-chks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ckq .ckq-cl{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid #e8e7f0;border-radius:10px;cursor:pointer;transition:all .15s}
-.ckq .ckq-cl:hover{border-color:#5A51FF;background:#fafaff}
-.ckq .ckq-cl .ckq-bx{width:20px;height:20px;border:2px solid #ccc;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
-.ckq input[type="checkbox"]:checked+.ckq-cl{border-color:#5A51FF;background:#f0eeff}
-.ckq input[type="checkbox"]:checked+.ckq-cl .ckq-bx{background:#5A51FF;border-color:#5A51FF}
-.ckq input[type="checkbox"]:checked+.ckq-cl .ckq-bx::after{content:'\2713';color:#fff;font-size:12px;font-weight:700}
+    .ckq .ckq-wh {
+        background: linear-gradient(135deg, #5A51FF, #6C75F4);
+        padding: 16px 24px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between
+    }
 
-/* uso-more toggle — CSS only */
-#ck-uso-more{display:none}
-.ckq-uso-toggle{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:10px 14px;border:1px solid #e8e7f0;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:#5A51FF;user-select:none}
-.ckq-uso-toggle .ckq-uarr::before{content:'＋';font-size:15px}
-.ckq-uso-panel{display:none;margin-top:8px}
-#ck-uso-more:checked~.ckq-uso-toggle .ckq-uarr::before{content:'－'}
-#ck-uso-more:checked~.ckq-uso-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .ckq .ckq-wh h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+        color: #fff
+    }
 
-/* Nav */
-.ckq .ckq-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.ckq .ckq-bk{font-size:14px;color:#999;cursor:pointer;background:none;border:none;padding:6px 0;text-decoration:none}
-.ckq .ckq-bk:hover{color:#5A51FF}
-.ckq .ckq-nx{display:inline-block;background:#5A51FF;color:#fff;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;border:none}
-.ckq .ckq-nx:hover{background:#4840e0}
+    .ckq .ckq-wh .ckq-badge {
+        background: rgba(255, 255, 255, .2);
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 6px
+    }
 
-/* Step 1 Avanti hidden until tipo selection */
-.ckq .ckq-s1 .ckq-nx{display:none}
-.ckq #ck-t-luce:checked ~ .ckq-s1 .ckq-nx,
-.ckq #ck-t-gas:checked ~ .ckq-s1 .ckq-nx,
-.ckq #ck-t-both:checked ~ .ckq-s1 .ckq-nx{display:inline-block}
+    .ckq .ckq-wb {
+        padding: 24px
+    }
 
-/* Tipo card highlight (sibling combinator — radios hoisted) */
-.ckq #ck-t-luce:checked ~ .ckq-s1 label[for="ck-t-luce"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
-.ckq #ck-t-gas:checked ~ .ckq-s1 label[for="ck-t-gas"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
-.ckq #ck-t-both:checked ~ .ckq-s1 label[for="ck-t-both"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+    /* All steps hidden */
+    .ckq .ckq-stp {
+        display: none
+    }
 
-/* Casa card highlight (sibling combinator — radios hoisted) */
-.ckq #ck-c-mono:checked ~ .ckq-s2 label[for="ck-c-mono"],
-.ckq #ck-c-app:checked ~ .ckq-s2 label[for="ck-c-app"],
-.ckq #ck-c-casa:checked ~ .ckq-s2 label[for="ck-c-casa"],
-.ckq #ck-c-villa:checked ~ .ckq-s2 label[for="ck-c-villa"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+    /* Progress */
+    .ckq .ckq-prog {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 18px
+    }
 
-/* Step 2 Avanti hidden until casa selection */
-.ckq .ckq-s2 .ckq-nx{display:none}
-.ckq #ck-c-mono:checked ~ .ckq-s2 .ckq-nx,
-.ckq #ck-c-app:checked ~ .ckq-s2 .ckq-nx,
-.ckq #ck-c-casa:checked ~ .ckq-s2 .ckq-nx,
-.ckq #ck-c-villa:checked ~ .ckq-s2 .ckq-nx{display:inline-block}
+    .ckq .ckq-prog span {
+        height: 4px;
+        flex: 1;
+        border-radius: 2px;
+        background: #e8e7f0
+    }
 
-/* Persone card highlight (sibling combinator — radios hoisted) */
-.ckq #ck-p-1:checked ~ .ckq-s3 label[for="ck-p-1"],
-.ckq #ck-p-23:checked ~ .ckq-s3 label[for="ck-p-23"],
-.ckq #ck-p-4:checked ~ .ckq-s3 label[for="ck-p-4"],
-.ckq #ck-p-5:checked ~ .ckq-s3 label[for="ck-p-5"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+    .ckq .ckq-q {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 14px
+    }
 
-/* Step 3 Avanti hidden until persone selection */
-.ckq .ckq-s3 .ckq-nx{display:none}
-.ckq #ck-p-1:checked ~ .ckq-s3 .ckq-nx,
-.ckq #ck-p-23:checked ~ .ckq-s3 .ckq-nx,
-.ckq #ck-p-4:checked ~ .ckq-s3 .ckq-nx,
-.ckq #ck-p-5:checked ~ .ckq-s3 .ckq-nx{display:inline-block}
+    /* Option labels */
+    .ckq .ckq-opts {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap
+    }
 
-/* ═══ RADIO GATE — 4 step ═══ */
-.ckq .ckq-s1{display:block}
-.ckq #ck-g2:checked ~ .ckq-s1{display:none}
-.ckq #ck-g2:checked ~ .ckq-s2{display:block}
+    .ckq .ckq-ol {
+        flex: 1;
+        min-width: 90px;
+        border: 2px solid #e8e7f0;
+        border-radius: 10px;
+        padding: 14px 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all .15s;
+        background: #fff;
+        display: block
+    }
 
-.ckq #ck-g3:checked ~ .ckq-s1,.ckq #ck-g3:checked ~ .ckq-s2{display:none}
-.ckq #ck-g3:checked ~ .ckq-s3{display:block}
+    .ckq .ckq-ol:hover {
+        border-color: #5A51FF;
+        background: #fafaff
+    }
 
-.ckq #ck-g4:checked ~ .ckq-s1,.ckq #ck-g4:checked ~ .ckq-s2,.ckq #ck-g4:checked ~ .ckq-s3{display:none}
-.ckq #ck-g4:checked ~ .ckq-s4{display:block}
+    .ckq .ckq-ol .ckq-ic {
+        font-size: 26px;
+        margin-bottom: 2px
+    }
 
-/* Progress dots */
-.ckq #ck-g1:checked ~ .ckq-s1 .ckq-prog span:nth-child(1){background:#5A51FF}
-.ckq #ck-g2:checked ~ .ckq-s2 .ckq-prog span:nth-child(-n+1){background:#00C5AF}
-.ckq #ck-g2:checked ~ .ckq-s2 .ckq-prog span:nth-child(2){background:#5A51FF}
-.ckq #ck-g3:checked ~ .ckq-s3 .ckq-prog span:nth-child(-n+2){background:#00C5AF}
-.ckq #ck-g3:checked ~ .ckq-s3 .ckq-prog span:nth-child(3){background:#5A51FF}
-.ckq #ck-g4:checked ~ .ckq-s4 .ckq-prog span:nth-child(-n+3){background:#00C5AF}
-.ckq #ck-g4:checked ~ .ckq-s4 .ckq-prog span:nth-child(4){background:#5A51FF}
+    .ckq .ckq-ol .ckq-lb {
+        font-size: 13px;
+        font-weight: 700;
+        display: block
+    }
 
-@media(max-width:500px){.ckq .ckq-chks{grid-template-columns:1fr}}
+    .ckq .ckq-ol .ckq-su {
+        font-size: 11px;
+        color: #999;
+        margin-top: 1px;
+        display: block
+    }
+
+    .ckq input[type="radio"]:checked+.ckq-ol {
+        border-color: #5A51FF;
+        background: #f0eeff;
+        box-shadow: 0 0 0 1px #5A51FF
+    }
+
+    /* Checkbox labels */
+    .ckq .ckq-chks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px
+    }
+
+    .ckq .ckq-cl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border: 2px solid #e8e7f0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all .15s
+    }
+
+    .ckq .ckq-cl:hover {
+        border-color: #5A51FF;
+        background: #fafaff
+    }
+
+    .ckq .ckq-cl .ckq-bx {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ccc;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all .15s
+    }
+
+    .ckq input[type="checkbox"]:checked+.ckq-cl {
+        border-color: #5A51FF;
+        background: #f0eeff
+    }
+
+    .ckq input[type="checkbox"]:checked+.ckq-cl .ckq-bx {
+        background: #5A51FF;
+        border-color: #5A51FF
+    }
+
+    .ckq input[type="checkbox"]:checked+.ckq-cl .ckq-bx::after {
+        content: '\2713';
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700
+    }
+
+    /* uso-more toggle — CSS only, WP-safe, no <details> */
+    #ck-uso-more {
+        display: none
+    }
+
+    .ckq-uso-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+        padding: 10px 14px;
+        border: 1px solid #e8e7f0;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        color: #5A51FF;
+        user-select: none
+    }
+
+    .ckq-uso-toggle .ckq-uarr::before {
+        content: '＋';
+        font-size: 15px
+    }
+
+    .ckq-uso-panel {
+        display: none;
+        margin-top: 8px
+    }
+
+    #ck-uso-more:checked~.ckq-uso-toggle .ckq-uarr::before {
+        content: '－'
+    }
+
+    #ck-uso-more:checked~.ckq-uso-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px
+    }
+
+    /* Nav */
+    .ckq .ckq-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 16px
+    }
+
+    .ckq .ckq-bk {
+        font-size: 14px;
+        color: #999;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 6px 0;
+        text-decoration: none
+    }
+
+    .ckq .ckq-bk:hover {
+        color: #5A51FF
+    }
+
+    .ckq .ckq-nx {
+        display: inline-block;
+        background: #5A51FF;
+        color: #fff;
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all .2s;
+        text-decoration: none;
+        border: none
+    }
+
+    .ckq .ckq-nx:hover {
+        background: #4840e0
+    }
+
+    /* Step 1 Avanti hidden until tipo selection */
+    .ckq .ckq-s1 .ckq-nx {
+        display: none
+    }
+
+    .ckq #ck-t-luce:checked~.ckq-s1 .ckq-nx,
+    .ckq #ck-t-gas:checked~.ckq-s1 .ckq-nx,
+    .ckq #ck-t-both:checked~.ckq-s1 .ckq-nx {
+        display: inline-block
+    }
+
+    /* Tipo card selection highlight (sibling combinator) */
+    .ckq #ck-t-luce:checked~.ckq-s1 label[for="ck-t-luce"] {
+        border-color: #5A51FF;
+        background: #f0eeff;
+        box-shadow: 0 0 0 1px #5A51FF
+    }
+
+    .ckq #ck-t-gas:checked~.ckq-s1 label[for="ck-t-gas"] {
+        border-color: #5A51FF;
+        background: #f0eeff;
+        box-shadow: 0 0 0 1px #5A51FF
+    }
+
+    .ckq #ck-t-both:checked~.ckq-s1 label[for="ck-t-both"] {
+        border-color: #5A51FF;
+        background: #f0eeff;
+        box-shadow: 0 0 0 1px #5A51FF
+    }
+
+    /* Fields */
+    .ckq .ckq-flds {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap
+    }
+
+    .ckq .ckq-fld {
+        flex: 1;
+        min-width: 180px
+    }
+
+    .ckq .ckq-fld label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #666;
+        margin-bottom: 6px
+    }
+
+    .ckq .ckq-fld input,
+    .ckq .ckq-fld select {
+        width: 100%;
+        padding: 11px 14px;
+        border: 2px solid #e8e7f0;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #2B2B2B;
+        background: #fff;
+        outline: none
+    }
+
+    .ckq .ckq-fld input:focus,
+    .ckq .ckq-fld select:focus {
+        border-color: #5A51FF
+    }
+
+    /* Results */
+    .ckq .ckq-res {
+        background: linear-gradient(135deg, #f0fdf4, #fff);
+        border-radius: 10px;
+        padding: 20px;
+        border: 2px solid #22c55e
+    }
+
+    .ckq .ckq-res h3 {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0 0 12px;
+        text-align: center
+    }
+
+    .ckq .ckq-rcards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 12px
+    }
+
+    .ckq .ckq-rc {
+        background: #fff;
+        border-radius: 8px;
+        padding: 12px;
+        text-align: center;
+        border: 1px solid #e2e8f0
+    }
+
+    .ckq .ckq-rc .ckq-v {
+        font-size: 18px;
+        font-weight: 800;
+        color: #1f2340
+    }
+
+    .ckq .ckq-rc .ckq-d {
+        font-size: 11px;
+        color: #94a3b8;
+        margin-top: 2px
+    }
+
+    /* Offers after results — 3 sets toggled by tipo choice */
+    .ckq .ckq-offers {
+        margin-top: 20px
+    }
+
+    .ckq .ckq-offers h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 12px;
+        color: #5A51FF
+    }
+
+    .ckq .ckq-off-luce,
+    .ckq .ckq-off-gas,
+    .ckq .ckq-off-both {
+        display: none
+    }
+
+    @media(max-width:500px) {
+        .ckq .ckq-chks {
+            grid-template-columns: 1fr
+        }
+
+        .ckq .ckq-rcards {
+            grid-template-columns: 1fr 1fr
+        }
+    }
+
+    /* ═══ QUIZ RESULT CARDS — normalize Sheet-injected cards ═══ */
+    /* Quiz offer containers: flex column ONLY when toggled visible by radio gate */
+    .ckq #ck-t-luce:checked~.ckq-sr .ckq-off-luce,
+    .ckq #ck-t-gas:checked~.ckq-sr .ckq-off-gas,
+    .ckq #ck-t-both:checked~.ckq-sr .ckq-off-both {
+        display: flex;
+        flex-direction: column;
+        gap: 8px
+    }
+
+    /* All direct-child divs = full-width */
+    .ckq .ckq-off-luce>div,
+    .ckq .ckq-off-gas>div,
+    .ckq .ckq-off-both>div {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important
+    }
+
+    /* Any card class from Sheet */
+    .ckq .desktop-card,
+    .ckq .pn-altre-desktop,
+    .ckq [class*="desktop"] {
+        width: 100% !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+        flex-wrap: nowrap !important;
+        margin: 0 !important
+    }
+
+    .ckq .desktop-card>div,
+    .ckq .pn-altre-desktop>div {
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+        max-width: none !important
+    }
+
+    .ckq .desktop-card p,
+    .ckq .pn-altre-desktop p {
+        margin: 0 0 3px !important;
+        line-height: 1.4 !important
+    }
+
+    .ckq a[href*="papernest"] {
+        color: #fff !important;
+        text-decoration: none !important
+    }
+
+    /* Accordion: constrain any sheet-injected cards to container width */
+    .tk .acc-offers>* {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box !important
+    }
+
+    .tk .acc-offers .pn-altre-desktop,
+    .tk .acc-offers [class*="desktop"] {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 0 8px !important;
+        font-size: 12px !important
+    }
+
+    /* ═══ RADIO GATE — step visibility ═══ */
+    /* Default: show S1 (no S0) */
+    .ckq .ckq-s1 {
+        display: block
+    }
+
+    /* When gate changes, hide current + show next */
+    .ckq #ck-g2:checked~.ckq-s1 {
+        display: none
+    }
+
+    .ckq #ck-g2:checked~.ckq-s2 {
+        display: block
+    }
+
+    .ckq #ck-g3:checked~.ckq-s1,
+    .ckq #ck-g3:checked~.ckq-s2 {
+        display: none
+    }
+
+    .ckq #ck-g3:checked~.ckq-s3 {
+        display: block
+    }
+
+    .ckq #ck-g4:checked~.ckq-s1,
+    .ckq #ck-g4:checked~.ckq-s2,
+    .ckq #ck-g4:checked~.ckq-s3 {
+        display: none
+    }
+
+    .ckq #ck-g4:checked~.ckq-s4 {
+        display: block
+    }
+
+    .ckq #ck-g5:checked~.ckq-s1,
+    .ckq #ck-g5:checked~.ckq-s2,
+    .ckq #ck-g5:checked~.ckq-s3,
+    .ckq #ck-g5:checked~.ckq-s4 {
+        display: none
+    }
+
+    .ckq #ck-g5:checked~.ckq-s5 {
+        display: block
+    }
+
+    .ckq #ck-gr:checked~.ckq-s1,
+    .ckq #ck-gr:checked~.ckq-s2,
+    .ckq #ck-gr:checked~.ckq-s3,
+    .ckq #ck-gr:checked~.ckq-s4,
+    .ckq #ck-gr:checked~.ckq-s5 {
+        display: none
+    }
+
+    .ckq #ck-gr:checked~.ckq-sr {
+        display: block
+    }
+
+    /* Progress dots */
+    .ckq #ck-g1:checked~.ckq-s1 .ckq-prog span:nth-child(1) {
+        background: #5A51FF
+    }
+
+    .ckq #ck-g2:checked~.ckq-s2 .ckq-prog span:nth-child(-n+1) {
+        background: #00C5AF
+    }
+
+    .ckq #ck-g2:checked~.ckq-s2 .ckq-prog span:nth-child(2) {
+        background: #5A51FF
+    }
+
+    .ckq #ck-g3:checked~.ckq-s3 .ckq-prog span:nth-child(-n+2) {
+        background: #00C5AF
+    }
+
+    .ckq #ck-g3:checked~.ckq-s3 .ckq-prog span:nth-child(3) {
+        background: #5A51FF
+    }
+
+    .ckq #ck-g4:checked~.ckq-s4 .ckq-prog span:nth-child(-n+3) {
+        background: #00C5AF
+    }
+
+    .ckq #ck-g4:checked~.ckq-s4 .ckq-prog span:nth-child(4) {
+        background: #5A51FF
+    }
+
+    .ckq #ck-g5:checked~.ckq-s5 .ckq-prog span:nth-child(-n+4) {
+        background: #00C5AF
+    }
+
+    .ckq #ck-g5:checked~.ckq-s5 .ckq-prog span:nth-child(5) {
+        background: #5A51FF
+    }
+
+    /* Offer set toggle — handled above in normalize section (display:flex) */
+
+    /* Results loading/delay animation */
+    .ckq .ckq-sr .ckq-res,
+    .ckq .ckq-sr .ckq-offers {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity .5s ease, transform .5s ease
+    }
+
+    .ckq .ckq-sr.ckq-loaded .ckq-res,
+    .ckq .ckq-sr.ckq-loaded .ckq-offers {
+        opacity: 1;
+        transform: translateY(0)
+    }
+
+    .ckq .ckq-loading {
+        text-align: center;
+        padding: 30px 20px
+    }
+
+    .ckq .ckq-loading .ckq-spinner {
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+        border: 3px solid #e8e7f0;
+        border-top-color: #5A51FF;
+        border-radius: 50%;
+        animation: ckq-spin .8s linear infinite
+    }
+
+    @keyframes ckq-spin {
+        to {
+            transform: rotate(360deg)
+        }
+    }
+
+    .ckq .ckq-sr.ckq-loaded .ckq-loading {
+        display: none
+    }
+
+    /* CSS fallback: auto-reveal results after 1.4s even without JS */
+    @keyframes ckq-appear {
+        from {
+            opacity: 0;
+            transform: translateY(10px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0)
+        }
+    }
+
+    @keyframes ckq-spin-hide {
+        0% {
+            opacity: 1;
+            max-height: 200px;
+            padding: 30px 20px
+        }
+
+        99% {
+            opacity: 0;
+            max-height: 200px
+        }
+
+        100% {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            padding: 0
+        }
+    }
+
+    .ckq #ck-gr:checked~.ckq-sr .ckq-res {
+        animation: ckq-appear .5s ease 1.4s both
+    }
+
+    .ckq #ck-gr:checked~.ckq-sr .ckq-offers {
+        animation: ckq-appear .5s ease 1.5s both
+    }
+
+    .ckq #ck-gr:checked~.ckq-sr .ckq-loading {
+        animation: ckq-spin-hide .1s linear 1.4s forwards
+    }
+
+    /* ═══ TK — Content section styles ═══ */
+    .tk *,
+    .tk *::before,
+    .tk *::after {
+        box-sizing: border-box
+    }
+
+    .tk {
+        font-family: inherit;
+        color: #2B2B2B;
+        line-height: 1.5
+    }
+
+    .tk h2 {
+        font-weight: 700;
+        font-size: 22px;
+        margin-bottom: 14px
+    }
+
+    .tk p {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #444;
+        margin-bottom: 10px
+    }
+
+    .tk strong {
+        color: #2B2B2B
+    }
+
+    .tk .sec {
+        margin-bottom: 40px
+    }
+
+    .tk .co {
+        background: #F8F9FF;
+        border: 1px solid #DDE2F7;
+        border-radius: 10px;
+        padding: 20px 24px;
+        margin: 28px 0;
+        border-left: 4px solid #5A51FF
+    }
+
+    .tk .co h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #5A51FF
+    }
+
+    .tk .co p {
+        margin: 0;
+        font-size: 14px
+    }
+
+    /* ═══ BAR CHART (pure CSS) ═══ */
+    .tk .bars {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: #fff;
+        border: 1px solid #DDE2F7;
+        border-radius: 10px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .04)
+    }
+
+    .tk .bars-hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+        gap: 8px
+    }
+
+    .tk .bars-hdr h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0
+    }
+
+    .tk .bars-hdr .avg {
+        background: rgba(90, 81, 255, .1);
+        border: 1px solid #5A51FF;
+        color: #5A51FF;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600
+    }
+
+    .tk .br {
+        display: flex;
+        align-items: center;
+        gap: 12px
+    }
+
+    .tk .bl {
+        width: 85px;
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+        text-align: right;
+        color: #444
+    }
+
+    .tk .bt {
+        flex: 1;
+        height: 36px;
+        background: #f0f0f5;
+        border-radius: 8px;
+        overflow: hidden
+    }
+
+    .tk .bf {
+        height: 100%;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 10px;
+        position: relative;
+        transition: width 1.8s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .tk .bf .am {
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        white-space: nowrap;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, .3)
+    }
+
+    .tk .bf .tag {
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 10px;
+        font-weight: 700;
+        background: rgba(0, 0, 0, .2);
+        color: #fff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        text-transform: uppercase
+    }
+
+    .tk .sstrip {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        padding: 16px;
+        background: rgba(0, 197, 175, .08);
+        border: 1px solid rgba(0, 197, 175, .2);
+        border-radius: 10px
+    }
+
+    .tk .sstrip .st {
+        text-align: center
+    }
+
+    .tk .sstrip .n {
+        font-size: 20px;
+        font-weight: 800;
+        color: #00C5AF
+    }
+
+    .tk .sstrip .l {
+        font-size: 11px;
+        color: #666;
+        text-transform: uppercase
+    }
+
+    .tk .disc {
+        font-size: 12px;
+        color: #888;
+        padding: 10px 14px;
+        background: #F8F9FF;
+        border: 1px solid #DDE2F7;
+        border-radius: 8px;
+        font-style: italic;
+        text-align: center;
+        margin-top: 12px
+    }
+
+    /* ═══ ACCORDION (native details/summary) ═══ */
+    .tk details {
+        border: 2px solid #e8e7f0;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        overflow: hidden;
+        transition: border-color .3s
+    }
+
+    .tk details[open] {
+        border-color: #5A51FF
+    }
+
+    .tk summary {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 20px;
+        cursor: pointer;
+        list-style: none;
+        font-family: inherit;
+        background: #fff
+    }
+
+    .tk summary::-webkit-details-marker {
+        display: none
+    }
+
+    .tk summary::marker {
+        display: none
+    }
+
+    .tk summary:hover {
+        background: #fafaff
+    }
+
+    .tk .alo {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 10px;
+        color: #fff;
+        flex-shrink: 0
+    }
+
+    .tk .alo-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid #e8e7f0;
+        flex-shrink: 0;
+        padding: 3px
+    }
+
+    .tk summary .nm {
+        flex: 1;
+        font-size: 17px;
+        font-weight: 700;
+        color: #2B2B2B
+    }
+
+    .tk summary .rt {
+        font-size: 14px;
+        font-weight: 700;
+        color: #5A51FF;
+        margin-right: 8px
+    }
+
+    .tk summary .chv {
+        font-size: 18px;
+        color: #999;
+        transition: transform .3s;
+        flex-shrink: 0
+    }
+
+    .tk details[open] summary .chv {
+        transform: rotate(180deg);
+        color: #5A51FF
+    }
+
+    .tk .acc-body {
+        padding: 8px 16px 20px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: nowrap;
+        align-items: stretch
+    }
+
+    .tk .acc-body .rv {
+        flex: 0 0 38%;
+        min-width: 0;
+        overflow: hidden
+    }
+
+    .tk .acc-offers {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px
+    }
+
+    .tk .acc-offers .desktop-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box
+    }
+
+    .tk .acc-offers .mobile-card {
+        display: none !important
+    }
+
+    @media(max-width:768px) {
+        .tk .acc-offers .desktop-card {
+            display: none !important
+        }
+
+        .tk .acc-offers .mobile-card {
+            display: flex !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            box-sizing: border-box
+        }
+    }
+
+    .tk .acc-offers .ofc {
+        flex: 1;
+        background: #fff;
+        border: 2px solid #e8e7f0;
+        border-radius: 8px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        transition: border-color .2s
+    }
+
+    .tk .acc-offers .ofc:hover {
+        border-color: #5A51FF
+    }
+
+    .tk .acc-offers .ofc h4 {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0
+    }
+
+    .tk .acc-offers .ofc .ofc-sub {
+        font-size: 10px;
+        color: #888
+    }
+
+    .tk .acc-offers .ofc .ofc-det {
+        font-size: 12px;
+        line-height: 1.4;
+        flex: 1;
+        min-width: 0
+    }
+
+    .tk .acc-offers .ofc .ofc-tag {
+        display: none
+    }
+
+    .tk .acc-offers .ofc .ofc-bot {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+        flex-shrink: 0
+    }
+
+    .tk .acc-offers .ofc .ofc-val {
+        font-size: 20px;
+        font-weight: 800;
+        color: #5A51FF
+    }
+
+    .tk .acc-offers .ofc .ofc-per {
+        font-size: 10px;
+        color: #888;
+        margin-left: 2px
+    }
+
+    .tk .acc-offers .ofc .ofc-cta {
+        display: inline-block;
+        background: #5A51FF;
+        color: #fff;
+        padding: 7px 12px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s
+    }
+
+    .tk .acc-offers .ofc .ofc-cta:hover {
+        background: #4840e0
+    }
+
+    @media(max-width:580px) {
+        .tk .acc-offers .ofc {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px
+        }
+    }
+
+    @media(max-width:580px) {
+        .tk .acc-body {
+            flex-direction: column;
+            flex-wrap: wrap
+        }
+
+        .tk .acc-body .rv,
+        .tk .acc-offers {
+            flex: 1 1 100% !important;
+            min-width: 0 !important
+        }
+    }
+
+    @media(max-width:580px) {
+        .tk .tk-ofc {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 14px;
+            gap: 8px
+        }
+
+        .tk .tk-ofc-bot {
+            justify-content: space-between;
+            width: 100%
+        }
+
+        .tk .tk-ofc-val {
+            font-size: 20px
+        }
+
+        .tk .tk-ofc-det {
+            word-break: break-word
+        }
+    }
+
+    /* Review card inside accordion */
+    .tk .rv {
+        background: #fff;
+        border-radius: 10px;
+        border: 1px solid #e8e7f0;
+        overflow: hidden;
+        margin-bottom: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .04)
+    }
+
+    .tk .rv-h {
+        padding: 14px 18px 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px
+    }
+
+    .tk .rv-h h4 {
+        font-size: 15px;
+        font-weight: 800;
+        margin: 0 0 2px
+    }
+
+    .tk .rv-h .su {
+        font-size: 11px;
+        color: #999
+    }
+
+    .tk .rv-rt {
+        display: none
+    }
+
+    .tk .rv-pl {
+        padding: 0 18px 6px;
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap
+    }
+
+    .tk .rv-pl span {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #fff
+    }
+
+    .tk .rv-pl .bt {
+        background: #00b67a
+    }
+
+    .tk .rv-pl .bg {
+        background: #4285f4
+    }
+
+    .tk .rv-pc {
+        padding: 8px 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        border-top: 1px solid #f0f0f0
+    }
+
+    .tk .rv-pc .lb {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        margin-bottom: 3px
+    }
+
+    .tk .rv-pc .plb {
+        color: #49C5AE
+    }
+
+    .tk .rv-pc .clb {
+        color: #ff6b6b
+    }
+
+    .tk .rv-pc ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 12px;
+        color: #666;
+        line-height: 1.5
+    }
+
+    .tk .rv-pc li {
+        padding-left: 1em;
+        position: relative;
+        margin-bottom: 2px
+    }
+
+    .tk .rv-pc .ps li::before {
+        content: '+';
+        position: absolute;
+        left: 0;
+        font-weight: 800;
+        color: #49C5AE
+    }
+
+    .tk .rv-pc .cs li::before {
+        content: '\2212';
+        position: absolute;
+        left: 0;
+        font-weight: 800;
+        color: #ff6b6b
+    }
+
+    .tk .rv-q {
+        padding: 10px 18px 14px;
+        border-top: 1px solid #f0f0f0;
+        font-size: 12px;
+        color: #666;
+        font-style: italic;
+        line-height: 1.5
+    }
+
+    .tk .rv-q .au {
+        font-style: normal;
+        font-weight: 700;
+        font-size: 11px;
+        color: #999;
+        margin-top: 3px
+    }
+
+    @media(max-width:600px) {
+        .tk .rv-pc {
+            grid-template-columns: 1fr
+        }
+    }
+
+    /* Accordion expandable comments */
+    .tk .rv-cmt {
+        margin-bottom: 6px;
+        position: relative
+    }
+
+    .tk .rv-plt {
+        display: inline-block;
+        font-size: 9px;
+        font-weight: 700;
+        color: #fff;
+        padding: 2px 5px;
+        border-radius: 3px;
+        margin-right: 4px;
+        vertical-align: middle
+    }
+
+    .tk .rv-more {
+        border: none;
+        margin: 0;
+        padding: 0
+    }
+
+    .tk .rv-more summary {
+        font-size: 11px;
+        color: #5A51FF;
+        cursor: pointer;
+        list-style: none;
+        font-weight: 600;
+        padding: 4px 0
+    }
+
+    .tk .rv-more summary::-webkit-details-marker {
+        display: none
+    }
+
+    .tk .rv-more summary::marker {
+        display: none
+    }
+
+    .tk .rv-expand {
+        border: none;
+        margin: 2px 0 0;
+        padding: 0;
+        font-style: italic
+    }
+
+    .tk .rv-expand summary {
+        font-size: 11px;
+        color: #5A51FF;
+        cursor: pointer;
+        list-style: none;
+        font-weight: 600;
+        padding: 2px 0;
+        font-style: normal
+    }
+
+    .tk .rv-expand summary::-webkit-details-marker {
+        display: none
+    }
+
+    .tk .rv-expand summary::marker {
+        display: none
+    }
+
+    .tk .rv-q .au a {
+        color: #5A51FF;
+        text-decoration: none;
+        font-weight: 600
+    }
+
+    .tk .rv-q .au a:hover {
+        text-decoration: underline
+    }
+
+    /* ═══ Partner filter + offer cards (v1.0) ═══ */
+    /* Non-partner accordion: slightly muted border */
+    .tk details[data-partner="false"] {
+        opacity: 0.92
+    }
+
+    .tk details[data-partner="false"][open] {
+        opacity: 1
+    }
+
+    /* Non-partner disclaimer badge */
+    .tk .tk-np-badge {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #f8f5f0;
+        border: 1px solid #e8e0d4;
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin-top: 10px;
+        font-size: 11px;
+        color: #888;
+        line-height: 1.4;
+        font-style: italic
+    }
+
+    .tk .tk-np-badge::before {
+        content: '\2139';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 13px;
+        color: #bbb;
+        flex-shrink: 0
+    }
+
+    .tk .tk-partner-badge {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #f0eeff;
+        border: 2px solid #5A51FF;
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin-top: 10px;
+        font-size: 11px;
+        color: #5A51FF;
+        line-height: 1.4;
+        font-weight: 600
+    }
+
+    .tk .tk-partner-badge::before {
+        content: '\2139';
+        font-weight: 700;
+        font-size: 13px;
+        flex-shrink: 0
+    }
+
+    /* Offer cards — sized to fill accordion space */
+    .tk .tk-ofc {
+        background: #fff;
+        border: 1.5px solid #DDE2F7;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        transition: border-color .2s;
+        flex: 1
+    }
+
+    .tk .acc-offers>.tk-ofc {
+        margin-bottom: 0
+    }
+
+    .tk .tk-ofc:hover {
+        border-color: #5A51FF
+    }
+
+    .tk .tk-ofc-tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 4px;
+        color: #fff
+    }
+
+    .tk .tk-ofc-tag.fisso {
+        background: #5A51FF
+    }
+
+    .tk .tk-ofc-tag.variabile {
+        background: #00C5AF
+    }
+
+    .tk .tk-ofc-det {
+        font-size: 12px;
+        color: #555;
+        margin-top: 4px;
+        line-height: 1.5
+    }
+
+    .tk .tk-ofc-bot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0
+    }
+
+    .tk .tk-ofc-val {
+        font-size: 22px;
+        font-weight: 800;
+        color: #5A51FF
+    }
+
+    .tk .tk-ofc-per {
+        font-size: 12px;
+        color: #888
+    }
+
+    .tk .tk-ofc-cta {
+        display: inline-block;
+        background: #5A51FF;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s;
+        white-space: nowrap
+    }
+
+    .tk .tk-ofc-cta:hover {
+        background: #4840e0
+    }
+
+    /* Legal disclaimer styling */
+    .ckq-disc summary::-webkit-details-marker {
+        display: none
+    }
+
+    .ckq-disc summary::marker {
+        display: none
+    }
+
+    .ckq-disc summary p {
+        margin: 0;
+        display: inline
+    }
+
+    /* ═══ MAP (CSS hover) ═══ */
+    .tk .mg {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 0;
+        border: 1px solid #DDE2F7;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff
+    }
+
+    @media(max-width:768px) {
+        .tk .mg {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .tk .mp {
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center
+    }
+
+    .tk .mw {
+        width: 100%;
+        max-width: 476px;
+        position: relative
+    }
+
+    .tk .mw svg {
+        width: 100%;
+        height: auto
+    }
+
+    .tk .rg {
+        cursor: pointer;
+        stroke: #fff;
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+        transition: all .3s
+    }
+
+    .tk .rg:hover {
+        filter: brightness(1.08);
+        stroke: #1f2340;
+        stroke-width: 2.5
+    }
+
+    .tk .rg-hl {
+        stroke: #5A51FF !important;
+        stroke-width: 3.5 !important;
+        filter: brightness(1.15) !important
+    }
+
+    .tk .sp {
+        background: #fff;
+        border-left: 1px solid #DDE2F7;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        overflow-x: auto
+    }
+
+    @media(max-width:768px) {
+        .tk .sp {
+            border-left: none;
+            border-top: 1px solid #DDE2F7
+        }
+    }
+
+    .tk .dt {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px
+    }
+
+    .tk .dt th {
+        text-align: left;
+        font-weight: 700;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #999;
+        padding: 8px;
+        border-bottom: 2px solid #eee
+    }
+
+    .tk .dt td {
+        padding: 8px;
+        border-bottom: 1px solid #f5f5f5
+    }
+
+    .tk .dt th,
+    .tk .dt td {
+        white-space: nowrap
+    }
+
+    .tk .dt tr:hover {
+        background: #fafafe
+    }
+
+    .tk .dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 5px;
+        vertical-align: middle
+    }
+
+    .tk .lg-i {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px
+    }
+
+    .tk .lg-i>div {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 600
+    }
+
+    .tk .src {
+        font-size: 10px;
+        color: #bbb;
+        margin-top: 6px;
+        font-style: italic
+    }
+
+    /* ═══ DONUT (static SVG + radio gate for info) ═══ */
+    .tk .dg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: start
+    }
+
+    @media(max-width:768px) {
+        .tk .dg {
+            grid-template-columns: 1fr;
+            gap: 18px
+        }
+    }
+
+    .tk .dcw {
+        display: flex;
+        flex-direction: column;
+        align-items: center
+    }
+
+    .tk .dc {
+        position: relative;
+        width: 100%;
+        max-width: 280px
+    }
+
+    .tk .dc svg {
+        width: 100%;
+        height: auto
+    }
+
+    .tk .dcc {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        pointer-events: none
+    }
+
+    .tk .dcc .dv {
+        font-size: 22px;
+        font-weight: 800;
+        color: #1f2340
+    }
+
+    .tk .dcc .ds {
+        font-size: 11px;
+        color: #999
+    }
+
+    .tk .dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        margin-top: 14px;
+        width: 100%;
+        max-width: 360px
+    }
+
+    .tk .dlr {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 8px;
+        font-size: 11px;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background .2s
+    }
+
+    .tk .dlr:hover {
+        background: #F8F9FF
+    }
+
+    .tk .dld {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0
+    }
+
+    .tk .dll {
+        font-weight: 600;
+        flex: 1
+    }
+
+    .tk .dlp {
+        font-weight: 700;
+        color: #5A51FF
+    }
+
+    .tk .ip {
+        background: #fff;
+        border-radius: 10px;
+        border: 1px solid #DDE2F7;
+        padding: 22px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, .04)
+    }
+
+    .tk .ip h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 10px
+    }
+
+    .tk .ip p {
+        font-size: 14px;
+        line-height: 1.7
+    }
+
+    .tk .tp {
+        background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+        border-radius: 8px;
+        padding: 12px 16px;
+        border-left: 4px solid #00C5AF;
+        margin-top: 14px
+    }
+
+    .tk .tp h4 {
+        font-size: 11px;
+        font-weight: 700;
+        color: #00C5AF;
+        text-transform: uppercase;
+        margin: 0 0 4px
+    }
+
+    .tk .tp p {
+        font-size: 13px;
+        color: #374151;
+        line-height: 1.6;
+        margin: 0
+    }
+
+    /* ═══ DONUT RADIO GATE ═══ */
+    .tk .dn-wrap input[name="tk-dn"] {
+        display: none
+    }
+
+    .tk .dn-def {
+        display: none
+    }
+
+    .tk .dn-wrap #tk-dn-1:checked~.dg .ip .dn-def-1 {
+        display: block
+    }
+
+    .tk .dn-wrap #tk-dn-2:checked~.dg .ip .dn-def-2 {
+        display: block
+    }
+
+    .tk .dn-wrap #tk-dn-3:checked~.dg .ip .dn-def-3 {
+        display: block
+    }
+
+    .tk .dn-wrap #tk-dn-4:checked~.dg .ip .dn-def-4 {
+        display: block
+    }
+
+    .tk .dn-wrap #tk-dn-5:checked~.dg .ip .dn-def-5 {
+        display: block
+    }
+
+    /* Donut click */
+    .tk .dc svg path {
+        cursor: pointer;
+        transition: filter .2s
+    }
+
+    .tk .dc svg path:hover {
+        filter: brightness(1.1)
+    }
 </style>
 
+
+
 <div class="ckq">
-<div class="ckq-w">
-<div class="ckq-wh"><h3>&#128269; Simula la tua bolletta luce e gas</h3><span class="ckq-badge">2 min</span></div>
-<div class="ckq-wb">
+    <div class="ckq-w">
+        <div class="ckq-wh">
+            <h3>&#128269; Simula la tua bolletta</h3><span class="ckq-badge">2 min</span>
+        </div>
+        <div class="ckq-wb">
 
-<!-- GATE RADIOS -->
-<input type="radio" name="ck-gate" id="ck-g1" checked><input type="radio" name="ck-gate" id="ck-g2"><input type="radio" name="ck-gate" id="ck-g3"><input type="radio" name="ck-gate" id="ck-g4">
-<!-- Tipo radios (hoisted for sibling combinator) -->
-<input type="radio" name="ck-tipo" id="ck-t-luce" value="luce"><input type="radio" name="ck-tipo" id="ck-t-gas" value="gas"><input type="radio" name="ck-tipo" id="ck-t-both" value="entrambi">
-<!-- Casa radios (hoisted) -->
-<input type="radio" name="ck-casa" id="ck-c-mono" value="monolocale"><input type="radio" name="ck-casa" id="ck-c-app" value="appartamento"><input type="radio" name="ck-casa" id="ck-c-casa" value="casa"><input type="radio" name="ck-casa" id="ck-c-villa" value="villa">
-<!-- Persone radios (hoisted) -->
-<input type="radio" name="ck-pers" id="ck-p-1" value="1"><input type="radio" name="ck-pers" id="ck-p-23" value="2-3"><input type="radio" name="ck-pers" id="ck-p-4" value="4+"><input type="radio" name="ck-pers" id="ck-p-5" value="5+">
+            <input type="radio" name="ck-gate" id="ck-g1" checked /><input type="radio" name="ck-gate"
+                id="ck-g2" /><input type="radio" name="ck-gate" id="ck-g3" /><input type="radio" name="ck-gate"
+                id="ck-g4" /><input type="radio" name="ck-gate" id="ck-g5" /><input type="radio" name="ck-gate"
+                id="ck-gr" />
+            <input type="radio" name="ck-tipo" id="ck-t-luce" value="luce" /><input type="radio" name="ck-tipo"
+                id="ck-t-gas" value="gas" /><input type="radio" name="ck-tipo" id="ck-t-both" value="entrambi" />
 
-<!-- S1: Luce / Gas / Entrambi -->
-<div class="ckq-stp ckq-s1">
-<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
-<div class="ckq-q">Cosa vuoi analizzare?</div>
-<div class="ckq-opts">
-<label for="ck-t-luce" class="ckq-ol"><div class="ckq-ic">&#9889;</div><span class="ckq-lb">Luce</span><span class="ckq-su">Energia elettrica</span></label>
-<label for="ck-t-gas" class="ckq-ol"><div class="ckq-ic">&#128293;</div><span class="ckq-lb">Gas</span><span class="ckq-su">Gas naturale</span></label>
-<label for="ck-t-both" class="ckq-ol"><div class="ckq-ic">&#9889;&#128293;</div><span class="ckq-lb">Entrambi</span><span class="ckq-su">Luce e gas</span></label>
-</div>
-<div class="ckq-nav"><span></span><label for="ck-g2" class="ckq-nx">Avanti &rarr;</label></div>
-</div>
+            <div class="ckq-stp ckq-s1">
+                <div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="ckq-q">Cosa vuoi analizzare?</div>
+                <div class="ckq-opts">
+                    <label for="ck-t-luce" class="ckq-ol">
+                        <div class="ckq-ic">&#9889;</div><span class="ckq-lb">Luce</span><span class="ckq-su">Energia
+                            elettrica</span>
+                    </label>
+                    <label for="ck-t-gas" class="ckq-ol">
+                        <div class="ckq-ic">&#128293;</div><span class="ckq-lb">Gas</span><span class="ckq-su">Gas
+                            naturale</span>
+                    </label>
+                    <label for="ck-t-both" class="ckq-ol">
+                        <div class="ckq-ic">&#9889;&#128293;</div><span class="ckq-lb">Entrambi</span><span
+                            class="ckq-su">Luce e gas</span>
+                    </label>
+                </div>
+                <div class="ckq-nav"><span></span><label for="ck-g2" class="ckq-nx">Avanti &rarr;</label></div>
+            </div>
 
-<!-- S2: Tipo casa -->
-<div class="ckq-stp ckq-s2">
-<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
-<div class="ckq-q">In che tipo di casa abiti?</div>
-<div class="ckq-opts">
-<label for="ck-c-mono" class="ckq-ol"><div class="ckq-ic">&#127970;</div><span class="ckq-lb">Monolocale</span><span class="ckq-su">&lt; 50 m&sup2;</span></label>
-<label for="ck-c-app" class="ckq-ol"><div class="ckq-ic">&#127970;</div><span class="ckq-lb">Appartamento</span><span class="ckq-su">50-100 m&sup2;</span></label>
-<label for="ck-c-casa" class="ckq-ol"><div class="ckq-ic">&#127968;</div><span class="ckq-lb">Casa</span><span class="ckq-su">100-150 m&sup2;</span></label>
-<label for="ck-c-villa" class="ckq-ol"><div class="ckq-ic">&#127969;</div><span class="ckq-lb">Villa</span><span class="ckq-su">&gt; 150 m&sup2;</span></label>
-</div>
-<div class="ckq-nav"><label for="ck-g1" class="ckq-bk">&larr; Indietro</label><label for="ck-g3" class="ckq-nx">Avanti &rarr;</label></div>
-</div>
+            <div class="ckq-stp ckq-s2">
+                <div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="ckq-q">In che tipo di casa abiti?</div>
+                <div class="ckq-opts">
+                    <input type="radio" name="ck-casa" id="ck-c-mono" value="monolocale" /><label for="ck-c-mono"
+                        class="ckq-ol">
+                        <div class="ckq-ic">&#127970;</div><span class="ckq-lb">Monolocale</span><span
+                            class="ckq-su">&lt; 50 m&sup2;</span>
+                    </label>
+                    <input type="radio" name="ck-casa" id="ck-c-app" value="appartamento" /><label for="ck-c-app"
+                        class="ckq-ol">
+                        <div class="ckq-ic">&#127970;</div><span class="ckq-lb">Appartamento</span><span
+                            class="ckq-su">50-100 m&sup2;</span>
+                    </label>
+                    <input type="radio" name="ck-casa" id="ck-c-casa" value="casa" /><label for="ck-c-casa"
+                        class="ckq-ol">
+                        <div class="ckq-ic">&#127968;</div><span class="ckq-lb">Casa</span><span class="ckq-su">100-150
+                            m&sup2;</span>
+                    </label>
+                    <input type="radio" name="ck-casa" id="ck-c-villa" value="villa" /><label for="ck-c-villa"
+                        class="ckq-ol">
+                        <div class="ckq-ic">&#127969;</div><span class="ckq-lb">Villa</span><span class="ckq-su">&gt;
+                            150 m&sup2;</span>
+                    </label>
+                </div>
+                <div class="ckq-nav"><label for="ck-g1" class="ckq-bk">&larr; Indietro</label><label for="ck-g3"
+                        class="ckq-nx">Avanti &rarr;</label></div>
+            </div>
 
-<!-- S3: Persone -->
-<div class="ckq-stp ckq-s3">
-<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
-<div class="ckq-q">Quante persone vivono in casa?</div>
-<div class="ckq-opts">
-<label for="ck-p-1" class="ckq-ol"><div class="ckq-ic">&#128100;</div><span class="ckq-lb">1</span><span class="ckq-su">Single</span></label>
-<label for="ck-p-23" class="ckq-ol"><div class="ckq-ic">&#128101;</div><span class="ckq-lb">2-3</span><span class="ckq-su">Coppia / piccola</span></label>
-<label for="ck-p-4" class="ckq-ol"><div class="ckq-ic">&#128106;</div><span class="ckq-lb">4+</span><span class="ckq-su">Famiglia</span></label>
-<label for="ck-p-5" class="ckq-ol"><div class="ckq-ic">&#128106;</div><span class="ckq-lb">5+</span><span class="ckq-su">Famiglia grande</span></label>
-</div>
-<div class="ckq-nav"><label for="ck-g2" class="ckq-bk">&larr; Indietro</label><label for="ck-g4" class="ckq-nx">Avanti &rarr;</label></div>
-</div>
+            <div class="ckq-stp ckq-s3">
+                <div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="ckq-q">Quante persone vivono in casa?</div>
+                <div class="ckq-opts">
+                    <input type="radio" name="ck-pers" id="ck-p-1" value="1" /><label for="ck-p-1" class="ckq-ol">
+                        <div class="ckq-ic">&#128100;</div><span class="ckq-lb">1</span><span
+                            class="ckq-su">Single</span>
+                    </label>
+                    <input type="radio" name="ck-pers" id="ck-p-23" value="2-3" /><label for="ck-p-23" class="ckq-ol">
+                        <div class="ckq-ic">&#128101;</div><span class="ckq-lb">2-3</span><span class="ckq-su">Coppia /
+                            piccola</span>
+                    </label>
+                    <input type="radio" name="ck-pers" id="ck-p-4" value="4+" /><label for="ck-p-4" class="ckq-ol">
+                        <div class="ckq-ic">&#128106;</div><span class="ckq-lb">4+</span><span
+                            class="ckq-su">Famiglia</span>
+                    </label>
+                    <input type="radio" name="ck-pers" id="ck-p-5" value="5+" /><label for="ck-p-5" class="ckq-ol">
+                        <div class="ckq-ic">&#128106;</div><span class="ckq-lb">5+</span><span class="ckq-su">Famiglia
+                            grande</span>
+                    </label>
+                </div>
+                <div class="ckq-nav"><label for="ck-g2" class="ckq-bk">&larr; Indietro</label><label for="ck-g4"
+                        class="ckq-nx">Avanti &rarr;</label></div>
+            </div>
 
-<!-- S4: Uso energia → redirect -->
-<div class="ckq-stp ckq-s4">
-<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
-<div class="ckq-q">Per cosa usi l'energia in casa?</div>
-<div class="ckq-chks">
-<input type="checkbox" id="ck-u1" name="ck-uso" value="cottura"><label for="ck-u1" class="ckq-cl"><div class="ckq-bx"></div><span>&#127859; Cottura</span></label>
-<input type="checkbox" id="ck-u2" name="ck-uso" value="acqua_calda"><label for="ck-u2" class="ckq-cl"><div class="ckq-bx"></div><span>&#128703; Acqua calda</span></label>
-<input type="checkbox" id="ck-u3" name="ck-uso" value="riscaldamento"><label for="ck-u3" class="ckq-cl"><div class="ckq-bx"></div><span>&#128293; Riscaldamento</span></label>
-<input type="checkbox" id="ck-u4" name="ck-uso" value="condizionatore"><label for="ck-u4" class="ckq-cl"><div class="ckq-bx"></div><span>&#10052;&#65039; Condizionatore</span></label>
-<input type="checkbox" id="ck-u5" name="ck-uso" value="asciugatrice"><label for="ck-u5" class="ckq-cl"><div class="ckq-bx"></div><span>&#127744; Asciugatrice</span></label>
-<input type="checkbox" id="ck-u6" name="ck-uso" value="piano_induzione"><label for="ck-u6" class="ckq-cl"><div class="ckq-bx"></div><span>&#9889; Piano induzione</span></label>
-</div>
-<input type="checkbox" id="ck-uso-more">
-<label for="ck-uso-more" class="ckq-uso-toggle"><span>Altri 5 che consumano energia</span><span class="ckq-uarr"></span></label>
-<div class="ckq-uso-panel">
-<input type="checkbox" id="ck-u7" name="ck-uso" value="auto_elettrica"><label for="ck-u7" class="ckq-cl"><div class="ckq-bx"></div><span>&#128268; Auto elettrica</span></label>
-<input type="checkbox" id="ck-u8" name="ck-uso" value="pompa_calore"><label for="ck-u8" class="ckq-cl"><div class="ckq-bx"></div><span>&#127777;&#65039; Pompa di calore</span></label>
-<input type="checkbox" id="ck-u9" name="ck-uso" value="forno_pizza"><label for="ck-u9" class="ckq-cl"><div class="ckq-bx"></div><span>&#127829; Forno / barbecue</span></label>
-<input type="checkbox" id="ck-u10" name="ck-uso" value="lavatrice"><label for="ck-u10" class="ckq-cl"><div class="ckq-bx"></div><span>&#129767; Lavatrice</span></label>
-<input type="checkbox" id="ck-u11" name="ck-uso" value="lavastoviglie"><label for="ck-u11" class="ckq-cl"><div class="ckq-bx"></div><span>&#127869;&#65039; Lavastoviglie</span></label>
-</div>
-<div class="ckq-nav"><label for="ck-g3" class="ckq-bk">&larr; Indietro</label><a href="https://www.papernest.it/luce-gas/compara/simulatore-bolletta-luce-gas/" class="ckq-nx" id="ckq-cta-go">Avanti &rarr;</a></div>
-</div>
+            <div class="ckq-stp ckq-s4">
+                <div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="ckq-q">Per cosa usi l'energia in casa?</div>
+                <div class="ckq-chks">
+                    <input type="checkbox" id="ck-u1" name="ck-uso" value="cottura" /><label for="ck-u1" class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#127859; Cottura</span>
+                    </label>
+                    <input type="checkbox" id="ck-u2" name="ck-uso" value="acqua_calda" /><label for="ck-u2"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#128703; Acqua calda</span>
+                    </label>
+                    <input type="checkbox" id="ck-u3" name="ck-uso" value="riscaldamento" /><label for="ck-u3"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#128293; Riscaldamento</span>
+                    </label>
+                    <input type="checkbox" id="ck-u4" name="ck-uso" value="condizionatore" /><label for="ck-u4"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#10052;&#65039; Condizionatore</span>
+                    </label>
+                    <input type="checkbox" id="ck-u5" name="ck-uso" value="asciugatrice" /><label for="ck-u5"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#127744; Asciugatrice</span>
+                    </label>
+                    <input type="checkbox" id="ck-u6" name="ck-uso" value="piano_induzione" /><label for="ck-u6"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#9889; Piano induzione</span>
+                    </label>
+                </div>
+                <input type="checkbox" id="ck-uso-more" />
+                <label for="ck-uso-more" class="ckq-uso-toggle"><span>Altri 5 che consumano energia</span><span
+                        class="ckq-uarr"></span></label>
+                <div class="ckq-uso-panel">
+                    <input type="checkbox" id="ck-u7" name="ck-uso" value="auto_elettrica" /><label for="ck-u7"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#128268; Auto elettrica</span>
+                    </label>
+                    <input type="checkbox" id="ck-u8" name="ck-uso" value="pompa_calore" /><label for="ck-u8"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#127777;&#65039; Pompa di calore</span>
+                    </label>
+                    <input type="checkbox" id="ck-u9" name="ck-uso" value="forno_pizza" /><label for="ck-u9"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#127829; Forno / barbecue</span>
+                    </label>
+                    <input type="checkbox" id="ck-u10" name="ck-uso" value="lavatrice" /><label for="ck-u10"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#129767; Lavatrice</span>
+                    </label>
+                    <input type="checkbox" id="ck-u11" name="ck-uso" value="lavastoviglie" /><label for="ck-u11"
+                        class="ckq-cl">
+                        <div class="ckq-bx"></div><span>&#127869;&#65039; Lavastoviglie</span>
+                    </label>
+                </div>
+                <div class="ckq-nav"><label for="ck-g3" class="ckq-bk">&larr; Indietro</label><label for="ck-g5"
+                        class="ckq-nx">Avanti &rarr;</label></div>
+            </div>
 
-</div>
-</div>
+            <div class="ckq-stp ckq-s5">
+                <div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="ckq-q">Ultimo step: quanto spendi e dove abiti?</div>
+                <div class="ckq-flds">
+                    <div class="ckq-fld"><label for="ck-spesa">Spesa mensile stimata (&euro;)</label><input
+                            type="number" id="ck-spesa" placeholder="es. 80" min="10" max="500" /></div>
+                    <div class="ckq-fld"><label for="ck-reg">Regione</label><select id="ck-reg">
+                            <option value="">Seleziona...</option>
+                            <option>Piemonte</option>
+                            <option>Valle d'Aosta</option>
+                            <option>Liguria</option>
+                            <option>Lombardia</option>
+                            <option>Veneto</option>
+                            <option>Friuli-Venezia Giulia</option>
+                            <option>Trentino-Alto Adige</option>
+                            <option>Emilia-Romagna</option>
+                            <option>Toscana</option>
+                            <option>Lazio</option>
+                            <option>Umbria</option>
+                            <option>Marche</option>
+                            <option>Abruzzo</option>
+                            <option>Campania</option>
+                            <option>Puglia</option>
+                            <option>Basilicata</option>
+                            <option>Calabria</option>
+                            <option>Molise</option>
+                            <option>Sicilia</option>
+                            <option>Sardegna</option>
+                        </select></div>
+                    <div class="ckq-fld"><label for="ck-forn">Fornitore attuale</label><select id="ck-forn">
+                            <option value="">Seleziona...</option>
+                            <option value="enel-energia">Enel Energia</option>
+                            <option value="iren">Iren</option>
+                            <option value="acea-energia">Acea Energia</option>
+                            <option value="eni-plenitude">Eni Plenitude</option>
+                            <option value="a2a-energia">A2A Energia</option>
+                            <option value="edison-energia">Edison Energia</option>
+                            <option value="sorgenia">Sorgenia</option>
+                            <option value="engie">Engie</option>
+                            <option value="magis">Magis (ex AGSM)</option>
+                            <option value="">Altro / Non lo so</option>
+                        </select></div>
+                </div>
+                <div class="ckq-nav"><label for="ck-g4" class="ckq-bk">&larr; Indietro</label><label for="ck-gr"
+                        class="ckq-nx" id="ck-calc-btn">Vedi i risultati &rarr;</label></div>
+            </div>
+
+            <div class="ckq-stp ckq-sr">
+                <div class="ckq-loading">
+                    <div class="ckq-spinner"></div>
+                    <p style="margin-top:10px;font-size:14px;color:#5A51FF;font-weight:600">Calcoliamo il tuo profilo...
+                    </p>
+                </div>
+                <div class="ckq-res">
+                    <h3>Il tuo profilo energetico</h3>
+                    <div id="ck-res-body">
+                        <div class="ckq-rcards">
+                            <div class="ckq-rc">
+                                <div class="ckq-v">~2.700 kWh</div>
+                                <div class="ckq-d">Consumo luce stimato/anno</div>
+                            </div>
+                            <div class="ckq-rc">
+                                <div class="ckq-v">~1.400 Smc</div>
+                                <div class="ckq-d">Consumo gas stimato/anno</div>
+                            </div>
+                        </div>
+                        <p
+                            style="text-align:center;font-size:13px;color:#15803d;background:#dcfce7;padding:8px;border-radius:6px;font-weight:600">
+                            Confronta le offerte per scoprire quanto puoi risparmiare</p>
+                    </div>
+                </div>
+
+                <div class="ckq-offers">
+                    <h3>&#9889; Le offerte consigliate per te</h3>
+
+                    <div class="ckq-off-luce"></div>
+
+                    <div class="ckq-off-gas"></div>
+
+                    <div class="ckq-off-both"></div>
+
+                </div>
+                <div style="margin-top:20px">
+                    <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#1f2340">&#128200; Confronto con
+                        il mercato</div>
+                    <div class="tk">
+                        <div class="bars" id="tk-bars">
+                            <div class="bars-hdr">
+                                <h3>Confronto Costo Annuale</h3>
+                                <div class="avg">Completa il quiz &darr;</div>
+                            </div>
+                            <div style="text-align:center;padding:10px 0 6px;color:#999;font-size:13px">Inserisci la
+                                spesa mensile nel quiz per vedere il confronto personalizzato</div>
+                            <div class="br">
+                                <div class="bl">Sorgenia</div>
+                                <div class="bt">
+                                    <div class="bf" data-w="0%"
+                                        style="width:0%;background:linear-gradient(90deg,#00a651,#40d970)"><span
+                                            class="am"></span></div>
+                                </div>
+                            </div>
+                            <div class="br">
+                                <div class="bl">Edison</div>
+                                <div class="bt">
+                                    <div class="bf" data-w="0%"
+                                        style="width:0%;background:linear-gradient(90deg,#e30613,#ff6b7a)"><span
+                                            class="am"></span></div>
+                                </div>
+                            </div>
+                            <div class="br">
+                                <div class="bl">A2A</div>
+                                <div class="bt">
+                                    <div class="bf" data-w="0%"
+                                        style="width:0%;background:linear-gradient(90deg,#e3001b,#ff4444)"><span
+                                            class="am"></span></div>
+                                </div>
+                            </div>
+                            <div class="br">
+                                <div class="bl">Iren</div>
+                                <div class="bt">
+                                    <div class="bf" data-w="0%"
+                                        style="width:0%;background:linear-gradient(90deg,#0072bc,#00a3e0)"><span
+                                            class="am"></span></div>
+                                </div>
+                            </div>
+                            <div class="br">
+                                <div class="bl">Eni</div>
+                                <div class="bt">
+                                    <div class="bf" data-w="0%"
+                                        style="width:0%;background:linear-gradient(90deg,#ff6b35,#ff8f65)"><span
+                                            class="am"></span></div>
+                                </div>
+                            </div>
+                            <div class="br">
+                                <div class="bl">Enel</div>
+                                <div class="bt">
+                                    <div class="bf" data-w="0%"
+                                        style="width:0%;background:linear-gradient(90deg,#5a51ff,#7b73ff)"><span
+                                            class="am"></span></div>
+                                </div>
+                            </div>
+                            <div class="br">
+                                <div class="bl">Acea</div>
+                                <div class="bt">
+                                    <div class="bf" data-w="0%"
+                                        style="width:0%;background:linear-gradient(90deg,#003da5,#0066cc)"><span
+                                            class="am"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="disc">Stime calcolate sul tuo consumo stimato. Prezzi da Portale Offerte Arera,
+                            aggiornati periodicamente. I costi reali dipendono dal contratto specifico.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
 </div>
 
 <script>
-setTimeout(function(){try{
-var goBtn=document.getElementById('ckq-cta-go');
-if(goBtn)goBtn.addEventListener('click',function(e){
-e.preventDefault();
-var tipo=document.querySelector('input[name="ck-tipo"]:checked');
-var casa=document.querySelector('input[name="ck-casa"]:checked');
-var pers=document.querySelector('input[name="ck-pers"]:checked');
-if(!tipo||!casa)return;
-var usoArr=[];document.querySelectorAll('input[name="ck-uso"]:checked').forEach(function(c){usoArr.push(c.value)});
-try{
-sessionStorage.setItem('ckq-tipo',tipo.value);
-sessionStorage.setItem('ckq-casa',casa.value);
-if(pers)sessionStorage.setItem('ckq-pers',pers.value);
-if(usoArr.length)sessionStorage.setItem('ckq-uso',JSON.stringify(usoArr));
-}catch(e){}
-var url='https://www.papernest.it/luce-gas/compara/simulatore-bolletta-luce-gas/?tipo='+encodeURIComponent(tipo.value)+'&casa='+encodeURIComponent(casa.value);
-if(pers)url+='&pers='+encodeURIComponent(pers.value);
-url+='&cta=4';
-window.location.href=url;
-});
-}catch(e){}},300);
+    // === SHEET DATA CONFIG ===
+    // Sostituisci con l'URL del tuo Apps Script Web App dopo il deploy
+    // Vedi: work/landing-risparmio/google-sheets-setup/sheet_structure.md
+    var LANDING_DATA_URL = 'https://script.google.com/macros/s/AKfycbyAqrM-pxKRZcV-djlXXNWCDRdxAKaLCsRaijjWMQOwVc24wQbN3nqqnL39Xsv5ZdY/exec';
+    var _landingData = null;
+    var _quizDone = false;
+    var _partners = [];          // fornitori con partner=true (populated by normalizeOffers)
+    var _partnerOffers = {};     // { "Edison": { luce: [off1, off2], gas: [off1, off2] } }
+    var _userKwh = 2600;         // updated by runCalc() with quiz-calculated consumption
+    var _userSmc = 1400;         // updated by runCalc() with quiz-calculated consumption
+    var _quizOffersRendered = false; // prevent double-render
+
+    // Static offers for non-partner suppliers (used by accordion dynamic render + affiliate merge)
+    var _nonPartnerOffers = {
+        'A2A Energia':{luce:[{offer_name:'A2A Start Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.139,CCV_mensile:10,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/',ordine:1},{offer_name:'Easy Luce',tipo:'luce',pricing_type:'variabile',prezzo_unitario:0,CCV_mensile:13,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/',ordine:2}],gas:[{offer_name:'A2A Start Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.540,CCV_mensile:10,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/',ordine:1},{offer_name:'Easy Gas',tipo:'gas',pricing_type:'variabile',prezzo_unitario:0,CCV_mensile:13,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/',ordine:2}]},
+        'Acea Energia':{luce:[{offer_name:'Acea Fix Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.159,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/',ordine:1},{offer_name:'Sprint Web Luce',tipo:'luce',pricing_type:'variabile',prezzo_unitario:0.005,CCV_mensile:8,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/',ordine:2}],gas:[{offer_name:'Acea Fix Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.590,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/',ordine:1},{offer_name:'Sprint Web Gas',tipo:'gas',pricing_type:'variabile',prezzo_unitario:0.020,CCV_mensile:8,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/',ordine:2}]},
+        'Edison':{luce:[{offer_name:'Edison Web Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.1502,CCV_mensile:7,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/',ordine:1},{offer_name:'Dynamic Luce',tipo:'luce',pricing_type:'variabile',prezzo_unitario:0.018,CCV_mensile:7,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/',ordine:2}],gas:[{offer_name:'Edison Web Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.57,CCV_mensile:7,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/',ordine:1},{offer_name:'Dynamic Gas',tipo:'gas',pricing_type:'variabile',prezzo_unitario:0.070,CCV_mensile:7,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/',ordine:2}]},
+        'Enel Energia':{luce:[{offer_name:'Fix Web Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.135,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/',ordine:1},{offer_name:'Flex Web Luce',tipo:'luce',pricing_type:'variabile',prezzo_unitario:0.022,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/',ordine:2}],gas:[{offer_name:'Fix Web Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.42,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/',ordine:1},{offer_name:'Flex Web Gas',tipo:'gas',pricing_type:'variabile',prezzo_unitario:0.110,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/',ordine:2}]},
+        'Eni Plenitude':{luce:[{offer_name:'Fixa Time Smart Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.1183,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-luce-gas/',ordine:1},{offer_name:'Trend Casa Luce',tipo:'luce',pricing_type:'variabile',prezzo_unitario:0.022,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/',ordine:2}],gas:[{offer_name:'Fixa Time Smart Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.54,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/',ordine:1},{offer_name:'Trend Casa Gas',tipo:'gas',pricing_type:'variabile',prezzo_unitario:0.150,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/',ordine:2}]},
+        'Sorgenia':{luce:[{offer_name:'Next Energy Smart Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.165,CCV_mensile:9,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/',ordine:1},{offer_name:'Next Energy Sunlight Luce',tipo:'luce',pricing_type:'variabile',prezzo_unitario:0.006,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/',ordine:2}],gas:[{offer_name:'Next Energy Smart Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.55,CCV_mensile:9,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/',ordine:1},{offer_name:'Next Energy Sunlight Gas',tipo:'gas',pricing_type:'variabile',prezzo_unitario:0.050,CCV_mensile:7,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/',ordine:2}]}
+    };
+
+    // Affiliate partners (Plenitude, Sorgenia) — displayed in quiz top ranking without partner badge
+    var _affiliatePartners = [
+        {nome:'Eni Plenitude',gradient:'linear-gradient(90deg,#ffd100,#ffaa00)',logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg',partner:false},
+        {nome:'Sorgenia',gradient:'linear-gradient(90deg,#00a651,#00cc66)',logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png',partner:false}
+    ];
+
+    // Hardcoded fallback data — used when Sheet fetch fails (mobile/incognito/iOS private).
+    // Keeps quiz offers + bars functional without external fetch.
+    var _fallbackConfig = {PUN: 0.1144, PSV: 0.3768};
+    var _fallbackPartnersList = [
+        {nome:'Iren', partner:true, gradient:'linear-gradient(90deg,#0072bc,#00a3e0)', logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg'},
+        {nome:'Engie', partner:true, gradient:'linear-gradient(90deg,#009de0,#00b4f0)', logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo-1.png'},
+        {nome:'Magis', partner:true, gradient:'linear-gradient(90deg,#e4002b,#ff3b5c)', logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png'}
+    ];
+    var _fallbackPartnerOffers = {
+        'Iren':{luce:[{fornitore:'Iren',offer_name:'Quick Web Luce Top',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.139,CCV_mensile:5,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/',ordine:1}],gas:[{fornitore:'Iren',offer_name:'Quick Web Gas Top',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.687,CCV_mensile:5,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/',ordine:1}]},
+        'Engie':{luce:[{fornitore:'Engie',offer_name:'Ok Punto Fisso Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.175,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/',ordine:1}],gas:[{fornitore:'Engie',offer_name:'Ok Punto Fisso Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.660,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/',ordine:1}]},
+        'Magis':{luce:[{fornitore:'Magis',offer_name:'Scudo Casa Smeraldo Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.188,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/',ordine:1}],gas:[{fornitore:'Magis',offer_name:'Mia Smeraldo Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.608,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/',ordine:1}]}
+    };
+
+    setTimeout(function () {
+        try {
+
+            // === 0. UTILITY FUNCTIONS (v1.0) ===
+
+            /**
+             * Normalize offerte_db array into lookup by fornitore + tipo.
+             * Also populate _partners from fornitori with partner=true.
+             */
+            function normalizeOffers(data) {
+                _partnerOffers = {};
+                _partners = [];
+                if (!data) return;
+                // Partners from fornitori tab
+                if (data.fornitori && data.fornitori.length) {
+                    for (var i = 0; i < data.fornitori.length; i++) {
+                        var f = data.fornitori[i];
+                        if (f.partner || f.rec) _partners.push(f);
+                    }
+                }
+                // Structured offers from Offerte_DB tab
+                var db = data.offerte_db;
+                if (!db || !db.length) {
+                    console.warn('[normalizeOffers] offerte_db vuoto o assente — fallback a formato legacy');
+                    return;
+                }
+                for (var i = 0; i < db.length; i++) {
+                    var o = db[i];
+                    if (!o.fornitore) continue;
+                    if (!_partnerOffers[o.fornitore]) _partnerOffers[o.fornitore] = { luce: [], gas: [] };
+                    var t = (o.tipo || 'luce').toLowerCase();
+                    if (t === 'luce') _partnerOffers[o.fornitore].luce.push(o);
+                    else if (t === 'gas') _partnerOffers[o.fornitore].gas.push(o);
+                }
+                // Sort each array by ordine for deterministic display
+                for (var k in _partnerOffers) {
+                    _partnerOffers[k].luce.sort(function (a, b) { return (a.ordine || 0) - (b.ordine || 0); });
+                    _partnerOffers[k].gas.sort(function (a, b) { return (a.ordine || 0) - (b.ordine || 0); });
+                }
+                
+                // Merge affiliate partners (Plenitude, Sorgenia) for quiz ranking
+                for (var ai = 0; ai < _affiliatePartners.length; ai++) {
+                    var ap = _affiliatePartners[ai];
+                    var exists = false;
+                    for (var pi = 0; pi < _partners.length; pi++) { if (_partners[pi].nome === ap.nome) { exists = true; break; } }
+                    if (!exists) _partners.push(ap);
+                    if (!_partnerOffers[ap.nome] && _nonPartnerOffers[ap.nome]) {
+                        _partnerOffers[ap.nome] = _nonPartnerOffers[ap.nome];
+                    }
+                }
+            }
+
+            /**
+             * Unified estimate formula — single source of truth.
+             * offer: { prezzo_unitario, pricing_type, tipo, CCV_mensile }
+             * consumoAnnuo: kWh (luce) or Smc (gas)
+             * cfg: { PUN, PSV } from _landingData.config
+             * Returns: { annuale, mensile, pu_eff }
+             */
+            function calcEstimate(offer, consumoAnnuo, cfg) {
+                var pu = offer.prezzo_unitario || 0;
+                if (offer.pricing_type === 'variabile') {
+                    pu += (offer.tipo === 'gas') ? (cfg.PSV || 0) : (cfg.PUN || 0);
+                }
+                var ann = pu * consumoAnnuo + ((offer.CCV_mensile || 0) * 12);
+                return { annuale: Math.round(ann), mensile: Math.round(ann / 12), pu_eff: pu };
+            }
+
+            /**
+             * Find the best (cheapest) offer for a partner for a given tipo.
+             * Returns the offer object, or null.
+             */
+            function bestOffer(fornitore, tipo, cfg) {
+                var offers = _partnerOffers[fornitore];
+                if (!offers) return null;
+                var arr = offers[tipo] || [];
+                if (!arr.length) return null;
+                var consumo = (tipo === 'gas') ? _userSmc : _userKwh;
+                var best = null, bestCost = Infinity;
+                for (var i = 0; i < arr.length; i++) {
+                    var est = calcEstimate(arr[i], consumo, cfg);
+                    if (est.mensile < bestCost) { bestCost = est.mensile; best = arr[i]; }
+                }
+                return best;
+            }
+
+            /**
+             * Render a compact offer card HTML for accordion.
+             * Uses .tk-ofc prefix to avoid WP theme conflicts.
+             */
+            function renderOfferCard(offer, consumoAnnuo, cfg) {
+                var est = calcEstimate(offer, consumoAnnuo, cfg);
+                var tagClass = offer.pricing_type === 'variabile' ? 'variabile' : 'fisso';
+                var tagLabel = offer.pricing_type === 'variabile' ? 'Variabile' : 'Fisso';
+                var tipoLabel = offer.tipo === 'gas' ? 'Gas' : 'Luce';
+                var puLabel;
+                if (offer.pricing_type === 'variabile') {
+                    var base = offer.tipo === 'gas' ? 'PSV' : 'PUN';
+                    puLabel = base + ' + ' + (offer.prezzo_unitario || 0).toFixed(4) + ' \u20AC/' + (offer.tipo === 'gas' ? 'Smc' : 'kWh');
+                } else {
+                    puLabel = (est.pu_eff || 0).toFixed(4) + ' \u20AC/' + (offer.tipo === 'gas' ? 'Smc' : 'kWh');
+                }
+                return '<div class="tk-ofc" data-tipo="' + offer.tipo + '" data-pricing="' + offer.pricing_type + '">'
+                    + '<div style="flex:1;min-width:0">'
+                    + '<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'
+                    + '<span class="tk-ofc-tag ' + tagClass + '">' + tagLabel + '</span>'
+                    + '<span class="tk-ofc-tag" style="background:#1f2340">' + tipoLabel + '</span>'
+                    + '<span style="font-size:14px;font-weight:700;color:#1f2340">' + offer.offer_name + '</span>'
+                    + '</div>'
+                    + '<div class="tk-ofc-det"><b>Prezzo:</b> ' + puLabel + ' &middot; <b>Quota fissa:</b> ' + (offer.CCV_mensile || 0).toFixed(0) + ' \u20AC/mese</div>'
+                    + '<div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima basata sul tuo consumo</div>'
+                    + '</div>'
+                    + '<div class="tk-ofc-bot">'
+                    + '<div><span class="tk-ofc-val">' + est.mensile + '\u20AC</span><span class="tk-ofc-per">/mese</span></div>'
+                    + (offer.cta_url ? '<a class="tk-ofc-cta" href="' + offer.cta_url + '" target="_blank" rel="noopener">Scopri &rarr;</a>' : '')
+                    + '</div>'
+                    + '</div>';
+            }
+
+            /**
+             * Filter accordion offer cards by energy type (JS-based, not CSS).
+             * Needed because accordion is outside .ckq-wb — CSS sibling selectors won't reach it.
+             */
+            function applyTipoFilter(tipo) {
+                var cards = document.querySelectorAll('.acc-offers .tk-ofc[data-tipo]');
+                for (var i = 0; i < cards.length; i++) {
+                    var ct = cards[i].getAttribute('data-tipo');
+                    cards[i].style.display = (tipo === 'entrambi' || ct === tipo) ? '' : 'none';
+                }
+            }
+
+            // === 1. QUIZ CALCULATION ===
+            function runCalc() {
+                setTimeout(function () {
+                    try {
+                        var CB = { luce: { monolocale: 1200, appartamento: 2200, casa: 3000, villa: 4500 }, gas: { monolocale: 400, appartamento: 800, casa: 1200, villa: 1800 } };
+                        var PM = { '1': 0.7, '2-3': 1.0, '4+': 1.3, '5+': 1.6 };
+                        var UB = { cottura: { l: 0, g: 100 }, acqua_calda: { l: 200, g: 250 }, riscaldamento: { l: 400, g: 500 }, condizionatore: { l: 500, g: 0 }, asciugatrice: { l: 350, g: 0 }, piano_induzione: { l: 600, g: -80 } };
+
+                        function gv(n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null }
+                        var tipo = gv('ck-tipo') || 'entrambi', casa = gv('ck-casa') || 'appartamento', pers = gv('ck-pers') || '2-3';
+                        var sp = parseFloat(document.getElementById('ck-spesa').value) || 80;
+                        var m = PM[pers] || 1, kwh = Math.round((CB.luce[casa] || 2200) * m), smc = Math.round((CB.gas[casa] || 800) * m);
+                        document.querySelectorAll('input[name="ck-uso"]:checked').forEach(function (c) { var u = c.value; if (UB[u]) { kwh += UB[u].l; smc += UB[u].g } });
+                        kwh = Math.max(kwh, 500); smc = Math.max(smc, 100);
+
+                        var h = '<div class="ckq-rcards">';
+                        if (tipo !== 'gas') h += '<div class="ckq-rc"><div class="ckq-v">' + kwh.toLocaleString('it') + ' kWh</div><div class="ckq-d">Consumo luce/anno</div></div>';
+                        if (tipo !== 'luce') h += '<div class="ckq-rc"><div class="ckq-v">' + smc.toLocaleString('it') + ' Smc</div><div class="ckq-d">Consumo gas/anno</div></div>';
+                        h += '<div class="ckq-rc"><div class="ckq-v">&euro;' + (sp * 12).toLocaleString('it') + '</div><div class="ckq-d">Spesa annua</div></div></div>';
+                        var ref = tipo === 'gas' ? smc : kwh, avg = tipo === 'gas' ? 1400 : 2700, diff = Math.round((ref - avg) / avg * 100);
+                        if (diff < -5) h += '<p style="text-align:center;font-size:13px;color:#15803d;background:#dcfce7;padding:8px;border-radius:6px;font-weight:600">Consumi il ' + Math.abs(diff) + '% in meno della media italiana</p>';
+                        else if (diff > 5) h += '<p style="text-align:center;font-size:13px;color:#e67e22;background:#fff3e0;padding:8px;border-radius:6px;font-weight:600">Consumi il ' + diff + '% in pi\u00F9 della media italiana</p>';
+                        else h += '<p style="text-align:center;font-size:13px;color:#5A51FF;background:#f5f4fa;padding:8px;border-radius:6px;font-weight:600">Consumi in linea con la media italiana</p>';
+                        var resBody = document.getElementById('ck-res-body');
+                        if (resBody) resBody.innerHTML = h;
+
+                        // Store consumption for use by buildQuizOffers/updateBars/buildAccordion
+                        _userKwh = kwh;
+                        _userSmc = smc;
+
+                        _quizDone = true;
+                        _quizOffersRendered = false; // allow re-render with user-specific estimates
+                        setTimeout(function () {
+                            var sr = document.querySelector('.ckq-sr');
+                            if (sr) sr.classList.add('ckq-loaded');
+                            // Build quiz offers with user's consumption (not ISTAT averages)
+                            if (_landingData) {
+                                buildQuizOffers(_landingData);
+                                buildAccordion(_landingData); // re-build with user consumption
+                            } else {
+                                // Sheet not loaded yet — retry when it arrives
+                                var retryCount = 0;
+                                var retry = setInterval(function () {
+                                    if (_landingData || retryCount++ > 15) {
+                                        clearInterval(retry);
+                                        if (_landingData) { buildQuizOffers(_landingData); buildAccordion(_landingData); }
+                                    }
+                                }, 200);
+                            }
+                            updateBars();
+                            applyTipoFilter(tipo);
+                            highlightRegion();
+                        }, 300);
+                    } catch (e) { }
+                }, 150);
+            }
+
+            // Attach to BOTH click on label AND change on radio (belt + suspenders)
+            var calcBtn = document.getElementById('ck-calc-btn');
+            if (calcBtn) calcBtn.addEventListener('click', runCalc);
+            var grRadio = document.getElementById('ck-gr');
+            if (grRadio) grRadio.addEventListener('change', runCalc);
+
+            // === 2. BAR CHART (v1.0 — partners only + "Tu") ===
+            function updateBars() {
+                var fornSel = document.getElementById('ck-forn');
+                var spesaEl = document.getElementById('ck-spesa');
+                if (!fornSel || !spesaEl) return;
+                var spesaVal = parseFloat(spesaEl.value);
+                if (!spesaVal || isNaN(spesaVal) || spesaVal < 1) return;
+                var fornVal = fornSel.value;
+                var annual = Math.round(spesaVal * 12);
+
+                var tipoEl = document.querySelector('input[name="ck-tipo"]:checked');
+                var tipoSel = tipoEl ? tipoEl.value : 'luce';
+
+                var fornitori = [];
+                var hasNewFormat = Object.keys(_partnerOffers).length > 0;
+                var cfg = (_landingData && _landingData.config) ? _landingData.config : {};
+
+                if (hasNewFormat && _partners.length) {
+                    // === v1.0: use offerte_db for partner costs ===
+                    for (var i = 0; i < _partners.length; i++) {
+                        var p = _partners[i];
+                        var pName = p.nome;
+                        var cost = 0;
+
+                        if (tipoSel === 'entrambi') {
+                            var bL = bestOffer(pName, 'luce', cfg);
+                            var bG = bestOffer(pName, 'gas', cfg);
+                            if (bL) cost += calcEstimate(bL, _userKwh, cfg).annuale;
+                            if (bG) cost += calcEstimate(bG, _userSmc, cfg).annuale;
+                        } else {
+                            var best = bestOffer(pName, tipoSel, cfg);
+                            if (best) {
+                                var consumo = (tipoSel === 'gas') ? _userSmc : _userKwh;
+                                cost = calcEstimate(best, consumo, cfg).annuale;
+                            }
+                        }
+                        if (cost < 1) continue;
+
+                        var slug = pName.toLowerCase().replace(/\s+/g, '-');
+                        fornitori.push({
+                            name: pName,
+                            slug: slug,
+                            grad: p.gradient || 'linear-gradient(90deg,#5a51ff,#7b73ff)',
+                            cost: cost,
+                            isUser: false
+                        });
+                    }
+                    // Mark user's current provider
+                    for (var i = 0; i < fornitori.length; i++) {
+                        if (fornVal && fornitori[i].slug === fornVal) {
+                            fornitori[i].cost = annual;
+                            fornitori[i].isUser = true;
+                        }
+                    }
+
+                } else if (_landingData && _landingData.fornitori && _landingData.fornitori.length) {
+                    // === Legacy: use avg_f0 from Fornitori tab (v0.9 compat) ===
+                    var isGas = (tipoSel === 'gas');
+                    var consumo = isGas ? (_userSmc || 1400) : (_userKwh || 2600);
+                    var sheetForn = _landingData.fornitori;
+                    for (var i = 0; i < sheetForn.length; i++) {
+                        var sf = sheetForn[i];
+                        if (!(sf.partner || sf.rec)) continue; // partners only
+                        var avg_f0 = isGas ? sf.avg_f0_gas : sf.avg_f0_luce;
+                        var avg_ccv = isGas ? sf.avg_CCV_gas : sf.avg_CCV_luce;
+                        if (avg_f0 === null || avg_f0 === undefined) continue;
+                        var isVar = isGas ? (sf.var_gas === true) : (sf.var_luce === true);
+                        var f0_eff = isVar ? (isGas ? ((cfg.PSV || 0) + avg_f0) : ((cfg.PUN || 0) + avg_f0)) : avg_f0;
+                        var estimated = Math.round(f0_eff * consumo + (avg_ccv || 0));
+                        if (estimated < 1) continue;
+                        fornitori.push({ name: sf.nome, slug: sf.nome.toLowerCase().replace(/\s+/g, '-'), grad: sf.gradient || 'linear-gradient(90deg,#5a51ff,#7b73ff)', cost: estimated, isUser: false });
+                    }
+                    for (var i = 0; i < fornitori.length; i++) {
+                        if (fornVal && fornitori[i].slug === fornVal) { fornitori[i].cost = annual; fornitori[i].isUser = true; }
+                    }
+
+                } else {
+                    // === Fallback statico (Sheet non disponibile) ===
+                    // Fallback annuali calcolati da prezzi reali (PUN 0.1144, PSV 0.3768, 2600 kWh, 1400 Smc)
+                    var _fbPartnerCosts = {
+                        'iren': { l: 421, g: 1021, b: 1442 },
+                        'engie': { l: 529, g: 982, b: 1511 },
+                        'magis': { l: 557, g: 911, b: 1468 },
+                        'eni-plenitude': { l: 452, g: 900, b: 1352 },
+                        'sorgenia': { l: 573, g: 878, b: 1451 }
+                    };
+                    var _fbPartners = [
+                        { name: 'Iren', slug: 'iren', grad: 'linear-gradient(90deg,#0072bc,#00a3e0)' },
+                        { name: 'Engie', slug: 'engie', grad: 'linear-gradient(90deg,#009de0,#00b4f0)' },
+                        { name: 'Magis', slug: 'magis', grad: 'linear-gradient(90deg,#e4002b,#ff3b5c)' },
+                        { name: 'Eni Plenitude', slug: 'eni-plenitude', grad: 'linear-gradient(90deg,#ffd100,#ffaa00)' },
+                        { name: 'Sorgenia', slug: 'sorgenia', grad: 'linear-gradient(90deg,#00a651,#00cc66)' }
+                    ];
+                    var _tk = (tipoSel === 'gas') ? 'g' : (tipoSel === 'entrambi' ? 'b' : 'l');
+                    for (var i = 0; i < _fbPartners.length; i++) {
+                        var f = _fbPartners[i];
+                        var fc = _fbPartnerCosts[f.slug];
+                        fornitori.push({ name: f.name, slug: f.slug, grad: f.grad, cost: fc ? fc[_tk] : Math.round(annual * 0.95), isUser: false });
+                        if (fornVal && f.slug === fornVal) { fornitori[fornitori.length - 1].cost = annual; fornitori[fornitori.length - 1].isUser = true; }
+                    }
+                }
+
+                // Always add "Tu" bar if not already a partner
+                var hasUser = fornitori.some(function (f) { return f.isUser; });
+                if (!hasUser && annual > 0) {
+                    fornitori.push({ name: 'Tu', slug: '_user', grad: 'linear-gradient(90deg,#1f2340,#3a3d6b)', cost: annual, isUser: true });
+                }
+
+                // Sort by cost ascending, tiebreaker: name
+                fornitori.sort(function (a, b) {
+                    if (a.cost !== b.cost) return a.cost - b.cost;
+                    return a.name.localeCompare(b.name);
+                });
+                if (!fornitori.length) return;
+                var maxCost = fornitori[fornitori.length - 1].cost;
+                var minCost = fornitori[0].cost;
+                var avgCost = Math.round(fornitori.reduce(function (s, f) { return s + f.cost }, 0) / fornitori.length);
+
+                var html = '<div class="bars-hdr"><h3>Confronto Costo Annuale</h3><div class="avg">Media: &euro;' + avgCost + '/anno</div></div>';
+                for (var i = 0; i < fornitori.length; i++) {
+                    var f = fornitori[i];
+                    var pct = Math.round((f.cost / maxCost) * 90) + 5;
+                    html += '<div class="br"><div class="bl">' + f.name + '</div><div class="bt"><div class="bf" data-w="' + pct + '%" style="width:0%;background:' + f.grad + '">';
+                    if (f.isUser) html += '<span class="tag">Tu</span>';
+                    else if (i === 0) html += '<span class="tag">Migliore</span>';
+                    html += '<span class="am">&euro;' + f.cost + '</span></div></div></div>';
+                }
+                html += '<div class="sstrip"><div class="st"><div class="n">' + fornitori[0].name + '</div><div class="l">Pi\u00F9 economico</div></div>';
+                html += '<div class="st"><div class="n">' + fornitori[fornitori.length - 1].name + '</div><div class="l">Pi\u00F9 costoso</div></div>';
+                html += '<div class="st"><div class="n">&euro;' + (maxCost - minCost) + '</div><div class="l">Differenza annuale</div></div></div>';
+
+                var barsEl = document.getElementById('tk-bars');
+                if (!barsEl) return;
+                barsEl.innerHTML = html;
+                function _applyBarWidths(){
+                    try{
+                        var bfs = barsEl.querySelectorAll('.bf[data-w]');
+                        for (var j = 0; j < bfs.length; j++) { bfs[j].style.width = bfs[j].getAttribute('data-w'); }
+                    }catch(e){console.warn('[bar widths]',e);}
+                }
+                // Double-rAF triggers CSS transition; setTimeout fallback ensures bars fill even if rAF broken (iOS private)
+                try{requestAnimationFrame(function(){requestAnimationFrame(_applyBarWidths);});}catch(e){}
+                setTimeout(_applyBarWidths,80);
+            }
+
+            // === ACCORDION OFFER INJECTION (v1.0 — template-based from offerte_db) ===
+
+            // URL map for non-partner CTA links
+            var _offerteUrl = {
+                'Enel Energia': 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/',
+                'Acea Energia': 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/',
+                'Eni Plenitude': 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/',
+                'A2A Energia': 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/',
+                'Edison': 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/',
+                'Sorgenia': 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/'
+            };
+
+            /**
+             * Build a card for non-partner suppliers using Fornitori tab avg_f0 data.
+             * Returns HTML string for 1-2 cards (luce + gas if tipo=entrambi).
+             */
+            function renderNonPartnerCard(sf, tipo, cfg) {
+                var html = '';
+                var url = _offerteUrl[sf.nome] || '#';
+                // Luce card
+                if (tipo !== 'gas' && sf.avg_f0_luce != null && sf.avg_f0_luce > 0) {
+                    var isVar = sf.var_luce === true;
+                    var pu = isVar ? ((cfg.PUN || 0) + sf.avg_f0_luce) : sf.avg_f0_luce;
+                    var ann = pu * _userKwh + (sf.avg_CCV_luce || 0);
+                    var men = Math.round(ann / 12);
+                    var puLabel = isVar ? ('PUN + ' + sf.avg_f0_luce.toFixed(4) + ' \u20AC/kWh') : (pu.toFixed(4) + ' \u20AC/kWh');
+                    var offerName = sf.offerta_luce || (sf.nome + ' Luce');
+                    html += '<div class="tk-ofc" data-tipo="luce" data-pricing="' + (isVar ? 'variabile' : 'fisso') + '">'
+                        + '<div style="flex:1;min-width:0">'
+                        + '<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'
+                        + '<span class="tk-ofc-tag ' + (isVar ? 'variabile' : 'fisso') + '">' + (isVar ? 'Variabile' : 'Fisso') + '</span>'
+                        + '<span class="tk-ofc-tag" style="background:#1f2340">Luce</span>'
+                        + '<span style="font-size:14px;font-weight:700;color:#1f2340">' + offerName + '</span>'
+                        + '</div>'
+                        + '<div class="tk-ofc-det"><b>Prezzo:</b> ' + puLabel + ' &middot; <b>Quota fissa:</b> ' + (sf.avg_CCV_luce || 0).toFixed(0) + ' \u20AC/mese</div>'
+                        + '<div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima basata sul tuo consumo</div>'
+                        + '</div>'
+                        + '<div class="tk-ofc-bot">'
+                        + '<div><span class="tk-ofc-val">' + men + '\u20AC</span><span class="tk-ofc-per">/mese</span></div>'
+                        + '<a class="tk-ofc-cta" href="' + url + '" target="_blank" rel="noopener">Scopri &rarr;</a>'
+                        + '</div>'
+                        + '</div>';
+                }
+                // Gas card
+                if (tipo !== 'luce' && sf.avg_f0_gas != null && sf.avg_f0_gas > 0) {
+                    var isVarG = sf.var_gas === true;
+                    var puG = isVarG ? ((cfg.PSV || 0) + sf.avg_f0_gas) : sf.avg_f0_gas;
+                    var annG = puG * _userSmc + (sf.avg_CCV_gas || 0);
+                    var menG = Math.round(annG / 12);
+                    var puLabelG = isVarG ? ('PSV + ' + sf.avg_f0_gas.toFixed(4) + ' \u20AC/Smc') : (puG.toFixed(4) + ' \u20AC/Smc');
+                    var offerNameG = sf.offerta_gas || (sf.nome + ' Gas');
+                    html += '<div class="tk-ofc" data-tipo="gas" data-pricing="' + (isVarG ? 'variabile' : 'fisso') + '">'
+                        + '<div style="flex:1;min-width:0">'
+                        + '<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'
+                        + '<span class="tk-ofc-tag ' + (isVarG ? 'variabile' : 'fisso') + '">' + (isVarG ? 'Variabile' : 'Fisso') + '</span>'
+                        + '<span class="tk-ofc-tag" style="background:#1f2340">Gas</span>'
+                        + '<span style="font-size:14px;font-weight:700;color:#1f2340">' + offerNameG + '</span>'
+                        + '</div>'
+                        + '<div class="tk-ofc-det"><b>Prezzo:</b> ' + puLabelG + ' &middot; <b>Quota fissa:</b> ' + (sf.avg_CCV_gas || 0).toFixed(0) + ' \u20AC/mese</div>'
+                        + '<div class="tk-ofc-det" style="color:#888;margin-top:2px">Stima basata sul tuo consumo</div>'
+                        + '</div>'
+                        + '<div class="tk-ofc-bot">'
+                        + '<div><span class="tk-ofc-val">' + menG + '\u20AC</span><span class="tk-ofc-per">/mese</span></div>'
+                        + '<a class="tk-ofc-cta" href="' + url + '" target="_blank" rel="noopener">Scopri &rarr;</a>'
+                        + '</div>'
+                        + '</div>';
+                }
+                return html;
+            }
+
+            function buildAccordion(data) {
+                try {
+                    if (!data) return;
+                    var cfg = data.config || {};
+                    var hasNewFormat = Object.keys(_partnerOffers).length > 0;
+                    var tipoEl = document.querySelector('input[name="ck-tipo"]:checked');
+                    var tipoSel = tipoEl ? tipoEl.value : 'entrambi';
+
+                    // Build fornitori lookup for non-partner cards
+                    var fornLookup = {};
+                    if (data.fornitori) {
+                        for (var f = 0; f < data.fornitori.length; f++) {
+                            fornLookup[data.fornitori[f].nome] = data.fornitori[f];
+                        }
+                    }
+
+                    var allDetails = document.querySelectorAll('details[data-partner]');
+                    for (var i = 0; i < allDetails.length; i++) {
+                        var el = allDetails[i];
+                        var nmEl = el.querySelector('.nm');
+                        if (!nmEl) continue;
+                        var nome = nmEl.textContent.trim();
+                        var offersEl = el.querySelector('.acc-offers');
+                        if (!offersEl) continue;
+                        var isPartner = el.getAttribute('data-partner') === 'true';
+
+                        if (isPartner && hasNewFormat && _partnerOffers[nome]) {
+                            // Partner: generate cards from offerte_db
+                            var offers = _partnerOffers[nome];
+                            var html = '';
+                            for (var k = 0; k < offers.luce.length; k++) {
+                                html += renderOfferCard(offers.luce[k], _userKwh, cfg);
+                            }
+                            for (var k = 0; k < offers.gas.length; k++) {
+                                html += renderOfferCard(offers.gas[k], _userSmc, cfg);
+                            }
+                            html += '<div class="tk-partner-badge">' + nome + ' \u00e8 partner di papernest</div>';
+                            if (html) offersEl.innerHTML = html;
+
+                        } else if (!isPartner) {
+                            // Non-partner: keep static HTML cards (2 per commodity with real offer names)
+                            // Only apply tipo filter — do NOT overwrite cards
+
+                        } else if (data.offerte && data.offerte[nome]) {
+                            // Legacy fallback: inject raw HTML from Sheet
+                            var sanitized = data.offerte[nome].replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<script[\s\S]*?<\/script>/gi, '');
+                            var tmp2 = document.createElement('div');
+                            tmp2.innerHTML = sanitized;
+                            var wideCards = tmp2.querySelectorAll('[class*="desktop"],[class*="card"],[class*="pn-"],[style*="max-width"]');
+                            for (var k = 0; k < wideCards.length; k++) {
+                                wideCards[k].style.maxWidth = '100%'; wideCards[k].style.width = '100%'; wideCards[k].style.boxSizing = 'border-box';
+                            }
+                            offersEl.innerHTML = tmp2.innerHTML;
+                        }
+                    }
+
+                    // Apply tipo filter after building all cards
+                    if (tipoEl) applyTipoFilter(tipoEl.value);
+
+                } catch (ex) { console.warn('[buildAccordion] Errore', ex); }
+            }
+
+            // === QUIZ OFFERS FROM SHEET (v1.0 — template-based from offerte_db) ===
+
+            var _brandBg = { 'Iren': '#0072bc', 'Engie': '#009de0', 'Magis': '#e4002b', 'Enel Energia': '#004b93', 'Acea Energia': '#003da5', 'Eni Plenitude': '#ffd100', 'A2A Energia': '#e3001b', 'Edison': '#e30613', 'Sorgenia': '#00a651' };
+
+            /**
+             * Build quiz result offer cards from structured offerte_db data.
+             * Shows top 3 partners ranked by cheapest monthly estimate.
+             * Falls back to legacy buildQuizOffersLegacy if offerte_db is empty.
+             */
+            function buildQuizOffers(data) {
+                try {
+                    if (!data || !data.fornitori) return;
+                    var cfg = data.config || {};
+
+                    // Check if new format available
+                    var hasNewFormat = Object.keys(_partnerOffers).length > 0;
+                    if (!hasNewFormat) {
+                        buildQuizOffersLegacy(data); return;
+                    }
+
+                    var BTN = 'display:inline-block;background:#5A51FF;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s;white-space:nowrap';
+
+                    // Build ranked cards for each tipo set
+                    var sets = { luce: 'luce', gas: 'gas', both: 'entrambi' };
+                    var targets = { luce: '.ckq-off-luce', gas: '.ckq-off-gas', both: '.ckq-off-both' };
+
+                    for (var setKey in sets) {
+                        var tipo = sets[setKey];
+                        var ranked = [];
+
+                        for (var pIdx = 0; pIdx < _partners.length; pIdx++) {
+                            var p = _partners[pIdx];
+                            var pName = p.nome;
+                            if (!_partnerOffers[pName]) continue;
+
+                            if (tipo === 'entrambi') {
+                                // Combined: need both luce AND gas offers
+                                var bL = bestOffer(pName, 'luce', cfg);
+                                var bG = bestOffer(pName, 'gas', cfg);
+                                if (!bL || !bG) continue; // skip partner without both types
+                                var estL = calcEstimate(bL, _userKwh, cfg);
+                                var estG = calcEstimate(bG, _userSmc, cfg);
+                                var combined = estL.mensile + estG.mensile;
+                                ranked.push({ partner: p, offerL: bL, offerG: bG, estL: estL, estG: estG, monthly: combined });
+                            } else {
+                                var best = bestOffer(pName, tipo, cfg);
+                                if (!best) continue;
+                                var consumo = (tipo === 'gas') ? _userSmc : _userKwh;
+                                var est = calcEstimate(best, consumo, cfg);
+                                ranked.push({ partner: p, offer: best, est: est, monthly: est.mensile });
+                            }
+                        }
+
+                        // Sort by monthly estimate ascending, tiebreaker: partner name
+                        ranked.sort(function (a, b) {
+                            if (a.monthly !== b.monthly) return a.monthly - b.monthly;
+                            return a.partner.nome.localeCompare(b.partner.nome);
+                        });
+
+                        // Take top 5
+                        var top = ranked.slice(0, 5);
+                        var cardsHtml = '';
+                        for (var t = 0; t < top.length; t++) {
+                            var r = top[t];
+                            var p = r.partner;
+                            // Logo
+                            var bg = _brandBg[p.nome] || '#5A51FF';
+                            var logoHtml;
+                            if (p.logo_url) {
+                                logoHtml = '<img src="' + p.logo_url + '" style="height:26px;max-width:58px;object-fit:contain;display:block;margin-bottom:4px" alt="' + p.nome + '">';
+                            } else {
+                                var fc2 = (p.nome === 'Eni Plenitude') ? '#1a1a2e' : '#fff';
+                                logoHtml = '<div style="width:32px;height:32px;background:' + bg + ';border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:' + fc2 + '">' + p.nome.charAt(0) + '</div>';
+                            }
+
+                            if (tipo === 'entrambi') {
+                                // Combined card: show both luce and gas prices
+                                var oL = r.offerL, oG = r.offerG;
+                                var puL = oL.pricing_type === 'variabile' ? ('PUN + ' + (oL.prezzo_unitario || 0).toFixed(4)) : (r.estL.pu_eff || 0).toFixed(4);
+                                var puG = oG.pricing_type === 'variabile' ? ('PSV + ' + (oG.prezzo_unitario || 0).toFixed(4)) : (r.estG.pu_eff || 0).toFixed(4);
+                                cardsHtml += '<div style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:14px 16px;box-shadow:0 0 12px rgba(0,0,0,.08);margin:8px 0;gap:12px;line-height:1.3;width:100%;box-sizing:border-box">'
+                                    + '<div style="flex-shrink:0;padding-top:2px">' + logoHtml + '</div>'
+                                    + '<div style="flex:1;min-width:0;overflow:hidden">'
+                                    + '<div style="font-size:15px;font-weight:700;color:#1f2340;margin-bottom:4px">' + p.nome + '</div>'
+                                    + '<div style="font-size:12px;color:#333;margin-bottom:1px"><b>Luce</b>: ' + puL + ' \u20AC/kWh <span style="font-size:10px;color:#888">(' + oL.offer_name + ')</span></div>'
+                                    + '<div style="font-size:12px;color:#333"><b>Gas</b>: ' + puG + ' \u20AC/Smc <span style="font-size:10px;color:#888">(' + oG.offer_name + ')</span></div>'
+                                    + '</div>'
+                                    + '<div style="flex-shrink:0;text-align:right;min-width:78px">'
+                                    + '<div style="font-size:10px;color:#888;margin-bottom:1px">Stima mensile L+G</div>'
+                                    + '<div style="font-size:20px;font-weight:800;color:#5A51FF;margin-bottom:6px">' + r.monthly + '\u20AC</div>'
+                                    + '<a href="' + (oL.cta_url || oG.cta_url || '#') + '" target="_blank" rel="noopener" style="' + BTN + '">Scopri &rarr;</a>'
+                                    + '</div>'
+                                    + '</div>';
+                            } else {
+                                // Single tipo card
+                                var o = r.offer, est = r.est;
+                                var tagLabel = o.pricing_type === 'variabile' ? 'Variabile' : 'Fisso';
+                                var tagColor = o.pricing_type === 'variabile' ? '#00C5AF' : '#5A51FF';
+                                var puLabel;
+                                if (o.pricing_type === 'variabile') {
+                                    var base = o.tipo === 'gas' ? 'PSV' : 'PUN';
+                                    puLabel = base + ' + ' + (o.prezzo_unitario || 0).toFixed(4) + ' \u20AC/' + (o.tipo === 'gas' ? 'Smc' : 'kWh');
+                                } else {
+                                    puLabel = (est.pu_eff || 0).toFixed(4) + ' \u20AC/' + (o.tipo === 'gas' ? 'Smc' : 'kWh');
+                                }
+                                cardsHtml += '<div style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:14px 16px;box-shadow:0 0 12px rgba(0,0,0,.08);margin:8px 0;gap:12px;line-height:1.3;width:100%;box-sizing:border-box">'
+                                    + '<div style="flex-shrink:0;padding-top:2px">' + logoHtml + '</div>'
+                                    + '<div style="flex:1;min-width:0;overflow:hidden">'
+                                    + '<div style="font-size:15px;font-weight:700;color:#1f2340;margin-bottom:2px">' + o.offer_name + '</div>'
+                                    + '<div style="margin-bottom:3px"><span style="display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;color:#fff;background:' + tagColor + '">' + tagLabel + '</span> <span style="font-size:11px;color:#888">' + p.nome + '</span></div>'
+                                    + '<div style="font-size:12px;color:#333"><b>Prezzo</b>: ' + puLabel + ' &middot; <b>Quota fissa</b>: ' + (o.CCV_mensile || 0).toFixed(0) + ' \u20AC/mese</div>'
+                                    + '</div>'
+                                    + '<div style="flex-shrink:0;text-align:right;min-width:78px">'
+                                    + '<div style="font-size:10px;color:#888;margin-bottom:1px">Stima mensile</div>'
+                                    + '<div style="font-size:20px;font-weight:800;color:#5A51FF;margin-bottom:6px">' + est.mensile + '\u20AC</div>'
+                                    + '<a href="' + (o.cta_url || '#') + '" target="_blank" rel="noopener" style="' + BTN + '">Scopri &rarr;</a>'
+                                    + '</div>'
+                                    + '</div>';
+                            }
+                        }
+
+                        // Partner disclosure note
+                        if (cardsHtml) {
+                            cardsHtml += '<div style="font-size:11px;color:#888;text-align:center;margin-top:8px;font-style:italic">Tutte le offerte mostrate sono di fornitori partner</div>';
+                        }
+
+                        var targetEl = document.querySelector(targets[setKey]);
+                        if (targetEl && cardsHtml) targetEl.innerHTML = cardsHtml;
+                    }
+                    _quizOffersRendered = true;
+                } catch (ex) { console.warn('[buildQuizOffers] Errore', ex); }
+            }
+
+            /**
+             * Legacy buildQuizOffers — used when offerte_db is not available.
+             * Uses old Sheet HTML parsing (v0.9 behavior).
+             */
+            function buildQuizOffersLegacy(data) {
+                try {
+                    if (!data || !data.offerte) return;
+                    var recForn = data.fornitori.filter(function (f) { return (f.rec || f.partner) && data.offerte[f.nome]; });
+                    if (!recForn.length) return;
+                    var cfg = data.config || {};
+                    var BTN = 'display:inline-block;background:#5A51FF;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;text-align:center;transition:background .2s;white-space:nowrap';
+                    var cards = [];
+                    for (var i = 0; i < recForn.length; i++) {
+                        var sf = recForn[i];
+                        var annEst = 0;
+                        var f0l = sf.avg_f0_luce || 0, f0g = sf.avg_f0_gas || 0;
+                        var ccvL = sf.avg_CCV_luce || 0, ccvG = sf.avg_CCV_gas || 0;
+                        if (f0l > 0) { var eL = sf.var_luce ? ((cfg.PUN || 0) + f0l) : f0l; annEst += eL * _userKwh + ccvL; }
+                        if (f0g > 0) { var eG = sf.var_gas ? ((cfg.PSV || 0) + f0g) : f0g; annEst += eG * _userSmc + ccvG; }
+                        var monthlyEst = Math.round(annEst / 12);
+                        var bg = _brandBg[sf.nome] || '#5A51FF';
+                        var fc2 = (sf.nome === 'Eni Plenitude') ? '#1a1a2e' : '#fff';
+                        var logoHtml = '<div style="width:32px;height:32px;background:' + bg + ';border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:' + fc2 + '">' + sf.nome.charAt(0) + '</div>';
+                        cards.push({
+                            nome: sf.nome, monthly: monthlyEst, html:
+                                '<div style="display:flex;align-items:flex-start;background:#fff;border:2px solid #5A51FF;border-radius:8px;padding:14px 16px;box-shadow:0 0 12px rgba(0,0,0,.08);margin:8px 0;gap:12px;line-height:1.3;width:100%;box-sizing:border-box">'
+                                + '<div style="flex-shrink:0;padding-top:2px">' + logoHtml + '</div>'
+                                + '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700;color:#1f2340">' + sf.nome + '</div></div>'
+                                + '<div style="flex-shrink:0;text-align:right"><div style="font-size:10px;color:#888">Stima mensile</div>'
+                                + '<div style="font-size:20px;font-weight:800;color:#5A51FF">' + monthlyEst + '\u20AC</div></div></div>'
+                        });
+                    }
+                    cards.sort(function (a, b) { return a.monthly - b.monthly; });
+                    var html = cards.slice(0, 3).map(function (c) { return c.html; }).join('');
+                    html += '<div style="font-size:11px;color:#888;text-align:center;margin-top:8px;font-style:italic">Tutte le offerte mostrate sono di fornitori partner</div>';
+                    var luceEl = document.querySelector('.ckq-off-luce');
+                    var gasEl = document.querySelector('.ckq-off-gas');
+                    var bothEl = document.querySelector('.ckq-off-both');
+                    if (luceEl) luceEl.innerHTML = html;
+                    if (gasEl) gasEl.innerHTML = html;
+                    if (bothEl) bothEl.innerHTML = html;
+                    _quizOffersRendered = true;
+                } catch (ex) { console.warn('[buildQuizOffersLegacy] Errore', ex); }
+            }
+
+            // === SHEET DATA FETCH ===
+            if (LANDING_DATA_URL) {
+                fetch(LANDING_DATA_URL)
+                    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                    .then(function (data) {
+                        _landingData = data;
+                        normalizeOffers(data); // MUST be before buildAccordion/buildQuizOffers
+                        buildAccordion(data);
+                        // Only build quiz offers from fetch if quiz hasn't rendered them yet
+                        if (!_quizOffersRendered) buildQuizOffers(data);
+                        if (_quizDone) { updateBars(); var _tc = document.querySelector('input[name="ck-tipo"]:checked'); applyTipoFilter(_tc ? _tc.value : 'luce'); }
+                    })
+                    .catch(function (err) { 
+                        console.warn('[LandingData] Fetch fallito, uso dati statici', err);
+                        if (!_landingData) {
+                            _landingData = { config: _fallbackConfig, fornitori: _fallbackPartnersList };
+                            _partners = [];
+                            for(var i=0; i<_fallbackPartnersList.length; i++) _partners.push(_fallbackPartnersList[i]);
+                            _partnerOffers = JSON.parse(JSON.stringify(_fallbackPartnerOffers));
+                            
+                            for (var ai = 0; ai < _affiliatePartners.length; ai++) {
+                                var ap = _affiliatePartners[ai];
+                                var exists = false;
+                                for (var pi = 0; pi < _partners.length; pi++) { if (_partners[pi].nome === ap.nome) { exists = true; break; } }
+                                if (!exists) _partners.push(ap);
+                                if (!_partnerOffers[ap.nome] && _nonPartnerOffers[ap.nome]) {
+                                    _partnerOffers[ap.nome] = _nonPartnerOffers[ap.nome];
+                                }
+                            }
+                            
+                            buildAccordion(_landingData);
+                            if (!_quizOffersRendered) buildQuizOffers(_landingData);
+                            if (_quizDone) { updateBars(); var _tc = document.querySelector('input[name="ck-tipo"]:checked'); applyTipoFilter(_tc ? _tc.value : 'luce'); }
+                        }
+                    });
+            }
+
+            // Listen to tipo radio changes to re-filter accordion in real-time
+            var tipoRadios = document.querySelectorAll('input[name="ck-tipo"]');
+            for (var tr = 0; tr < tipoRadios.length; tr++) {
+                tipoRadios[tr].addEventListener('change', function () {
+                    applyTipoFilter(this.value);
+                });
+            }
+
+            // === 3. MAP HIGHLIGHT ===
+            function highlightRegion() {
+                var regSel = document.getElementById('ck-reg');
+                if (!regSel || !regSel.value) return;
+                var areaMap = {
+                    'Piemonte': 'Nord-Ovest', 'Valle d\'Aosta': 'Nord-Ovest', 'Lombardia': 'Nord-Ovest', 'Liguria': 'Nord-Ovest',
+                    'Veneto': 'Nord-Est', 'Friuli-Venezia Giulia': 'Nord-Est', 'Trentino-Alto Adige': 'Nord-Est', 'Emilia-Romagna': 'Nord-Est',
+                    'Toscana': 'Centro', 'Umbria': 'Centro', 'Marche': 'Centro', 'Lazio': 'Centro',
+                    'Abruzzo': 'Sud', 'Molise': 'Sud', 'Campania': 'Sud', 'Puglia': 'Sud', 'Basilicata': 'Sud', 'Calabria': 'Sud',
+                    'Sicilia': 'Isole', 'Sardegna': 'Isole'
+                };
+                var area = areaMap[regSel.value];
+                if (!area) return;
+                var paths = document.querySelectorAll('.tk .rg');
+                for (var i = 0; i < paths.length; i++) {
+                    paths[i].classList.remove('rg-hl');
+                    if (paths[i].getAttribute('data-area') === area) paths[i].classList.add('rg-hl');
+                }
+            }
+
+            // === 4. 3D PIE CHART (Canvas) — Enhanced 3D ===
+            var PIE_SEGS = [
+                { pct: 0.44, color: '#5a51ff', dark: '#3d2ed4', mid: '#4c3fe6', idx: 1 },
+                { pct: 0.20, color: '#00c5af', dark: '#008f7e', mid: '#00a997', idx: 2 },
+                { pct: 0.19, color: '#d9f247', dark: '#a8bc20', mid: '#c0d734', idx: 3 },
+                { pct: 0.10, color: '#ff7a5c', dark: '#cc4a30', mid: '#e66246', idx: 4 },
+                { pct: 0.07, color: '#f59e0b', dark: '#b87208', mid: '#d88a0a', idx: 5 }
+            ];
+            var P_CX = 200, P_CY = 108, P_RX = 155, P_RY = 62, P_DEPTH = 44, P_GAP = 3;
+
+            function ptx(a) { return P_CX + P_RX * Math.cos(a); }
+            function pty(a) { return P_CY + P_RY * Math.sin(a); }
+            function segMid(s) { return (s.a1 + s.a2) / 2; }
+
+            function buildSegs() {
+                var start = -Math.PI / 2;
+                for (var i = 0; i < PIE_SEGS.length; i++) {
+                    PIE_SEGS[i].a1 = start;
+                    PIE_SEGS[i].a2 = start + PIE_SEGS[i].pct * 2 * Math.PI;
+                    start = PIE_SEGS[i].a2;
+                }
+            }
+            buildSegs();
+
+            function drawEllipticArc(ctx, a1, a2) {
+                var steps = Math.ceil(Math.abs(a2 - a1) / 0.04) + 2;
+                var step = (a2 - a1) / steps;
+                for (var t = a1; t <= a2 + 0.001; t += Math.abs(step)) { ctx.lineTo(ptx(t), pty(t)); }
+            }
+            function drawEllipticArcRev(ctx, a1, a2, dy) {
+                var steps = Math.ceil(Math.abs(a2 - a1) / 0.04) + 2;
+                var step = (a2 - a1) / steps;
+                for (var t = a2; t >= a1 - 0.001; t -= Math.abs(step)) { ctx.lineTo(ptx(t), pty(t) + dy); }
+            }
+
+            function drawPie3dFull(activeIdx) {
+                var c = document.getElementById('tk-pie3d');
+                if (!c || !c.getContext) return;
+                var ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, c.width, c.height);
+                var hasActive = typeof activeIdx === 'number';
+
+                // Drop shadow under pie
+                ctx.save();
+                ctx.beginPath();
+                ctx.ellipse(P_CX, P_CY + P_DEPTH + 6, P_RX + 4, P_RY + 4, 0, 0, 2 * Math.PI);
+                ctx.fillStyle = 'rgba(0,0,0,0.08)';
+                ctx.filter = 'blur(8px)';
+                ctx.fill();
+                ctx.restore();
+
+                // Side walls (back half first: sin < 0, then front: sin > 0)
+                // Back walls
+                for (var i = PIE_SEGS.length - 1; i >= 0; i--) {
+                    var s = PIE_SEGS[i];
+                    var mid = segMid(s);
+                    var gx = Math.cos(mid) * P_GAP, gy = Math.sin(mid) * P_GAP;
+                    var fa1 = Math.max(s.a1, -Math.PI), fa2 = Math.min(s.a2, 0);
+                    if (fa1 >= fa2) continue;
+                    ctx.save();
+                    ctx.translate(gx, gy);
+                    ctx.beginPath();
+                    ctx.moveTo(ptx(fa1), pty(fa1));
+                    drawEllipticArc(ctx, fa1, fa2);
+                    ctx.lineTo(ptx(fa2), pty(fa2) + P_DEPTH);
+                    drawEllipticArcRev(ctx, fa1, fa2, P_DEPTH);
+                    ctx.closePath();
+                    ctx.fillStyle = hasActive ? (s.idx === activeIdx ? s.dark : 'rgba(80,80,80,0.18)') : s.dark;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Front walls
+                for (var i = 0; i < PIE_SEGS.length; i++) {
+                    var s = PIE_SEGS[i];
+                    var mid = segMid(s);
+                    var gx = Math.cos(mid) * P_GAP, gy = Math.sin(mid) * P_GAP;
+                    var fa1 = Math.max(s.a1, 0), fa2 = Math.min(s.a2, Math.PI);
+                    if (fa1 >= fa2) continue;
+                    ctx.save();
+                    ctx.translate(gx, gy);
+
+                    // Gradient on side wall for more depth
+                    ctx.beginPath();
+                    ctx.moveTo(ptx(fa1), pty(fa1));
+                    drawEllipticArc(ctx, fa1, fa2);
+                    ctx.lineTo(ptx(fa2), pty(fa2) + P_DEPTH);
+                    drawEllipticArcRev(ctx, fa1, fa2, P_DEPTH);
+                    ctx.closePath();
+                    var wallGrad = ctx.createLinearGradient(P_CX, P_CY, P_CX, P_CY + P_DEPTH);
+                    var wColor = hasActive ? (s.idx === activeIdx ? s.dark : 'rgba(80,80,80,0.25)') : s.dark;
+                    var wColorB = hasActive ? (s.idx === activeIdx ? s.mid : 'rgba(60,60,60,0.18)') : s.mid;
+                    wallGrad.addColorStop(0, wColorB);
+                    wallGrad.addColorStop(1, wColor);
+                    ctx.fillStyle = wallGrad;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Top pie segments — each offset by P_GAP from center
+                for (var i = 0; i < PIE_SEGS.length; i++) {
+                    var s = PIE_SEGS[i];
+                    var isActive = hasActive && s.idx === activeIdx;
+                    var explode = isActive ? 10 : P_GAP;
+                    var mid = segMid(s);
+                    var gx = Math.cos(mid) * explode, gy = Math.sin(mid) * explode;
+
+                    ctx.save();
+                    ctx.translate(gx, gy);
+
+                    // Subtle shadow under each slice
+                    if (!hasActive || isActive) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(P_CX, P_CY + 3);
+                        drawEllipticArc(ctx, s.a1, s.a2);
+                        ctx.closePath();
+                        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    ctx.beginPath();
+                    ctx.moveTo(P_CX, P_CY);
+                    drawEllipticArc(ctx, s.a1, s.a2);
+                    ctx.closePath();
+
+                    // Radial-ish gradient on top for glossy 3D
+                    var topGrad = ctx.createLinearGradient(P_CX - P_RX, P_CY - P_RY, P_CX + P_RX * 0.3, P_CY + P_RY);
+                    if (hasActive && !isActive) {
+                        topGrad.addColorStop(0, s.color + '55');
+                        topGrad.addColorStop(1, s.color + '33');
+                    } else {
+                        topGrad.addColorStop(0, s.color);
+                        topGrad.addColorStop(0.6, s.color);
+                        topGrad.addColorStop(1, s.dark);
+                    }
+                    ctx.fillStyle = topGrad;
+                    ctx.fill();
+
+                    // Highlight arc on upper edge for gloss
+                    if (!hasActive || isActive) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(P_CX, P_CY);
+                        drawEllipticArc(ctx, s.a1, s.a2);
+                        ctx.closePath();
+                        ctx.clip();
+                        var glossGrad = ctx.createLinearGradient(P_CX, P_CY - P_RY - 10, P_CX, P_CY);
+                        glossGrad.addColorStop(0, 'rgba(255,255,255,0.25)');
+                        glossGrad.addColorStop(1, 'rgba(255,255,255,0)');
+                        ctx.fillStyle = glossGrad;
+                        ctx.fillRect(P_CX - P_RX - 20, P_CY - P_RY - 20, P_RX * 2 + 40, P_RY + 20);
+                        ctx.restore();
+                    }
+
+                    ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+                    ctx.lineWidth = isActive ? 2.5 : 1.5;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+            }
+
+            drawPie3dFull();
+
+            // Click detection on canvas
+            var pieCanvas = document.getElementById('tk-pie3d');
+            if (pieCanvas) {
+                pieCanvas.addEventListener('click', function (e) {
+                    try {
+                        var rect = pieCanvas.getBoundingClientRect();
+                        var scX = pieCanvas.width / rect.width, scY = pieCanvas.height / rect.height;
+                        var mx = (e.clientX - rect.left) * scX, my = (e.clientY - rect.top) * scY;
+                        var dx = (mx - P_CX) / P_RX, dy = (my - P_CY) / P_RY;
+                        if (dx * dx + dy * dy > 1.3) return;
+                        var angle = Math.atan2(dy, dx);
+                        for (var i = 0; i < PIE_SEGS.length; i++) {
+                            var s = PIE_SEGS[i];
+                            var a = angle;
+                            while (a < -Math.PI / 2) a += 2 * Math.PI;
+                            while (a > 3 * Math.PI / 2) a -= 2 * Math.PI;
+                            if (a >= s.a1 && a <= s.a2) {
+                                var r = document.getElementById('tk-dn-' + s.idx);
+                                if (r) { r.checked = true; }
+                                drawPie3dFull(s.idx);
+                                break;
+                            }
+                        }
+                    } catch (ex) { }
+                });
+            }
+
+            // Also redraw highlight when legend radio changes
+            var dRadios = document.querySelectorAll('input[name="tk-dn"]');
+            for (var i = 0; i < dRadios.length; i++) {
+                (function (r, idx) {
+                    r.addEventListener('change', function () { drawPie3dFull(idx); });
+                })(dRadios[i], i + 1);
+            }
+
+        } catch (e) { }
+    }, 300);
+
+    // === URL PARAM PRE-FILL (CTA → quiz handoff) ===
+    setTimeout(function () {
+        try {
+            var ps = new URLSearchParams(window.location.search);
+            var tipo = ps.get('tipo');
+            var casa = ps.get('casa');
+            var ctaMode = ps.get('cta') || ps.get('full');
+            // Fallback: sessionStorage (WP può strippare query params)
+            if (!tipo) { try { tipo = sessionStorage.getItem('ckq-tipo') } catch (e) { } }
+            if (!casa) { try { casa = sessionStorage.getItem('ckq-casa') } catch (e) { } }
+            if (!tipo) return;
+
+            var tipoMap = { luce: 'ck-t-luce', gas: 'ck-t-gas', entrambi: 'ck-t-both' };
+            var casaMap = { monolocale: 'ck-c-mono', appartamento: 'ck-c-app', casa: 'ck-c-casa', villa: 'ck-c-villa' };
+            var persMap = { '1': 'ck-p-1', '2-3': 'ck-p-23', '4+': 'ck-p-4', '5+': 'ck-p-5' };
+
+            // Pre-fill tipo
+            var tId = tipoMap[tipo];
+            var tr = tId ? document.getElementById(tId) : null;
+            if (tr) tr.checked = true;
+            // Pre-fill casa
+            if (casa) { var cId = casaMap[casa]; var cr = cId ? document.getElementById(cId) : null; if (cr) cr.checked = true }
+
+            if (ctaMode) {
+                // CTA handoff: pre-fill steps 1-4, land on step 5
+                var pers = ps.get('pers');
+                var uso;
+                try {
+                    if (!pers) pers = sessionStorage.getItem('ckq-pers');
+                    var usoRaw = sessionStorage.getItem('ckq-uso');
+                    if (usoRaw) uso = JSON.parse(usoRaw);
+                } catch (e) { }
+
+                // Pre-fill persone
+                if (pers) { var pId = persMap[pers]; var pr = pId ? document.getElementById(pId) : null; if (pr) pr.checked = true }
+                // Pre-fill uso checkboxes
+                if (uso && uso.length) { for (var i = 0; i < uso.length; i++) { var cb = document.querySelector('input[name="ck-uso"][value="' + uso[i] + '"]'); if (cb) cb.checked = true } }
+                // Pre-fill spesa if present (from old 5-step CTA)
+                var spesa = ps.get('spesa');
+                if (!spesa) { try { spesa = sessionStorage.getItem('ckq-spesa') } catch (e) { } }
+                if (spesa) { var spEl = document.getElementById('ck-spesa'); if (spEl) spEl.value = spesa }
+
+                // Jump to step 5 (spesa/regione/fornitore)
+                var g5 = document.getElementById('ck-g5');
+                if (g5) g5.checked = true;
+            } else {
+                // Legacy 2-step CTA: jump to step 3
+                if (casa) {
+                    var g3 = document.getElementById('ck-g3'); if (g3) g3.checked = true;
+                } else {
+                    var g2 = document.getElementById('ck-g2'); if (g2) g2.checked = true;
+                }
+            }
+
+            // Cleanup sessionStorage
+            try { ['ckq-tipo', 'ckq-casa', 'ckq-pers', 'ckq-uso', 'ckq-spesa'].forEach(function (k) { sessionStorage.removeItem(k) }) } catch (e) { }
+            var q = document.querySelector('.ckq');
+            if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (e) { }
+    }, 400);
 </script>

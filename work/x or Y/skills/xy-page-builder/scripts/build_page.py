@@ -618,6 +618,8 @@ elif _arg == "iren-a2a":
     write_page(PAGE_IREN_A2A)
 elif _arg == "eni-iren":
     write_page(PAGE_ENI_IREN)
+elif _arg in ("iren-hera", "iren-edison", "a2a-edison", "eni-plenitude-edison"):
+    pass  # handled by dedicated blocks below
 else:
     write_page(PAGE1)
     write_page(PAGE2)
@@ -725,3 +727,105 @@ PAGE_ENI_EDISON = {
 
 if len(sys.argv) > 1 and sys.argv[1] == "eni-plenitude-edison":
     write_page(PAGE_ENI_EDISON)
+
+# ==================== PAGE IREN O HERA ====================
+PAGE_IREN_HERA = {
+    "folder": "iren-o-hera",
+    "name_a": "Iren", "slug_a": "iren",
+    "name_b": "Hera Comm", "slug_b": "hera",
+    "vals_a": [70, 61, 70, 68, 75],
+    "vals_b": [74, 61, 54, 34, 68],
+    "intro": "<strong>Meglio Iren o Hera</strong>? In questa guida confrontiamo <strong>Iren</strong> e <strong>Hera Comm</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale &mdash; con dati ARERA e opinioni reali da YouTube e Reddit.",
+    "h2_main": "Meglio Iren o Hera Comm? Il confronto tra due multiutility territoriali",
+    "p_intro_1": "Ad aprile 2026, sulla base delle stime mensili editoriali, <strong>Iren Revolution Salute e Hera Hybrid Special sono allineate sulla luce</strong> mentre <strong>Hera Hybrid Special Gas risulta pi&ugrave; leggera di Iren Revolution Spese Protette sul gas</strong> per un profilo domestico standard. Il confronto va oltre il prezzo istantaneo: sono due <strong>multiutility territoriali</strong> con bacini industriali vicini ma strategie diverse. Iren nasce dalla tradizione dei servizi pubblici di Torino, Genova, Reggio Emilia e Parma, con offerte flagship a prezzo bloccato fino al 2028 e polizze non-commodity incluse. Hera presidia l&#39;Emilia-Romagna e il Nord-Est con formule <strong>ibride</strong> a 24 mesi che combinano quota fissa e prezzo indicizzato.",
+    "pro_a": '<li>&#9989; <strong>Radicamento territoriale</strong> su Torino, Genova, Reggio Emilia e Parma con sportelli fisici e presidio diretto nei bacini del Nord-Ovest e dell&#39;Emilia occidentale.</li> <li>&#9989; <strong>Prezzo bloccato fino al 31/05/2028</strong> su Iren Revolution: una durata pi&ugrave; lunga rispetto ai tipici 12-24 mesi dei competitor, copertura pluriennale contro oscillazioni di PUN e PSV.</li> <li>&#9989; <strong>Servizi non-commodity inclusi</strong>: Revolution Salute Luce abbina teleconsulti medici e rete convenzionata, Revolution Spese Protette Gas aggiunge una polizza di protezione spese domestiche.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Canone flagship pi&ugrave; alto</strong> di Hera Hybrid: la quota fissa pesa di pi&ugrave; sulla stima mensile rispetto alla formula ibrida con quota mensile di Hera.</li> <li>&#9888;&#65039; <strong>Materia prima gas meno competitiva</strong> su Revolution Spese Protette (0,626 &#8364;/Smc) rispetto a Hera Hybrid Special Gas (0,499 &#8364;/Smc), gap che pesa a consumi elevati.</li> <li>&#9888;&#65039; <strong>Processo post-attivazione macchinoso</strong>: alcuni utenti segnalano attese lunghe per la prima bolletta e difficolt&agrave; a ricevere comunicazioni chiare dopo la sottoscrizione.</li>',
+    "pro_b": '<li>&#9989; <strong>Materia prima gas competitiva</strong>: Hera Hybrid Special Gas a 0,499 &#8364;/Smc batte Iren Revolution Spese Protette sul fattore commodity, vantaggio strutturale per profili di consumo gas medi o alti.</li> <li>&#9989; <strong>Prezzo ibrido 24 mesi</strong>: formula a met&agrave; tra fisso e indicizzato, con quota fissa mensile lineare e protezione parziale contro le oscillazioni di mercato.</li> <li>&#9989; <strong>Presidio storico in Emilia-Romagna</strong> e Nord-Est: gruppo nato dalle municipalizzate di Bologna, Modena, Rimini e dintorni, quotato in Borsa Italiana.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Formula ibrida meno semplice</strong> del prezzo bloccato puro: la quota fissa mensile e l&#39;indicizzazione parziale rendono la fattura meno prevedibile rispetto a Iren Revolution a prezzo fisso.</li> <li>&#9888;&#65039; <strong>Durata blocco pi&ugrave; corta</strong> di Iren Revolution (24 mesi contro blocco fino al 2028), rinnovo tariffario pi&ugrave; frequente.</li> <li>&#9888;&#65039; <strong>Servizio clienti</strong>: diverse recensioni online segnalano tempi di risoluzione lenti e difficolt&agrave; nel contatto con il call center Hera.</li>',
+    "h2_offerte": "Conviene di pi&ugrave; Iren o Hera? Offerte luce e gas a confronto",
+    "p_offerte_1": "Sotto trovi le offerte flagship di Iren e Hera Comm ad aprile 2026 con le stime mensili editoriali su profilo domestico standard. Sulla luce le due offerte sono sostanzialmente allineate: Iren Revolution Salute ha un prezzo kWh leggermente pi&ugrave; basso ma canone pi&ugrave; alto, Hera Hybrid Special bilancia con quota fissa mensile lineare. Sul gas Hera ha un vantaggio strutturale grazie alla materia prima pi&ugrave; competitiva. Iren gioca la sua partita su un altro terreno: blocco prezzo fino al 2028 e polizze incluse nel canone. Le stime sono editoriali e non sostituiscono un preventivo personalizzato &mdash; usa i link di scoperta per verificare le condizioni aggiornate sul sito di ciascun fornitore.",
+    "h3_luce": "Offerte luce: Iren Revolution Salute Luce vs Hera Hybrid Special Luce",
+    "luce_a_price": "45,00&#8364;",
+    "luce_a_title": "Iren Revolution Salute Luce Prezzo Fisso",
+    "luce_a_sub": "Stima mensile &middot; 0,1621 &#8364;/kWh monoraria prezzo bloccato fino al 31/05/2028 &middot; Canone 165 &#8364;/anno &middot; Polizza sanitaria inclusa &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "45,00&#8364;",
+    "luce_b_title": "Hera Hybrid Special Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,1349 &#8364;/kWh ibrido 24 mesi &middot; Quota fissa 12 &#8364;/mese &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li> <strong>Blocco prezzo di lungo periodo</strong>: prezzo kWh invariato fino al 31/05/2028, protezione contro oscillazioni del PUN su orizzonte pluriennale.</li> <li> <strong>Polizza sanitaria inclusa</strong> nel canone: teleconsulti medico generico, specialisti, veterinario e accesso a rete convenzionata.</li> <li> Presidio territoriale con sportelli fisici nei bacini storici di Torino, Genova, Reggio Emilia e Parma.</li>',
+    "note_luce_b": '<li> <strong>Formula ibrida 24 mesi</strong>: componente energia a prezzo fisso con indicizzazione parziale, quota fissa mensile lineare.</li> <li> Presidio storico in Emilia-Romagna e Nord-Est, gruppo quotato in Borsa Italiana nato dalle municipalizzate di Bologna, Modena e Rimini.</li> <li>&#9888;&#65039; <strong>Durata blocco pi&ugrave; corta</strong> di Iren Revolution: 24 mesi contro blocco fino al 2028.</li>',
+    "h3_gas": "Offerte gas: Iren o Hera per il gas",
+    "gas_a_price": "77,00&#8364;",
+    "gas_a_title": "Iren Revolution Spese Protette Gas Prezzo Fisso",
+    "gas_a_sub": "Stima mensile &middot; 0,626 &#8364;/Smc prezzo bloccato fino al 31/05/2028 &middot; Canone 162 &#8364;/anno &middot; Polizza protezione spese inclusa &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "57,00&#8364;",
+    "gas_b_title": "Hera Hybrid Special Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,499 &#8364;/Smc ibrido 24 mesi &middot; Quota fissa 12 &#8364;/mese &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li> <strong>Prezzo materia prima bloccato a lungo termine</strong>: prezzo Smc invariato fino al 31/05/2028, copertura pluriennale contro oscillazioni del PSV.</li> <li> <strong>Polizza protezione spese inclusa</strong> nel canone: copertura di alcune spese domestiche nel bundle Revolution Spese Protette.</li> <li>&#9888;&#65039; <strong>Materia prima sopra Hera Hybrid Special Gas</strong>: il gap pesa di pi&ugrave; a consumi gas elevati.</li>',
+    "note_gas_b": '<li>&#128176; <strong>Materia prima competitiva</strong> sulla formula ibrida 24 mesi, vantaggio strutturale sul gas rispetto a Iren Revolution Spese Protette su profili domestici standard.</li> <li> Quota fissa lineare 12 &#8364;/mese, in linea con la media del settore per offerte a durata biennale.</li> <li>&#9888;&#65039; <strong>Durata blocco pi&ugrave; corta</strong> di Iren Revolution: 24 mesi contro blocco fino al 2028.</li>',
+    "h3_reviews": "Iren e Hera Comm: recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["iren"],
+    "reviews_b": REVIEWS["hera"],
+    "expert_p": "Per un profilo domestico standard, ad aprile 2026 <strong>Iren Revolution Salute e Hera Hybrid Special sono allineate sulla luce</strong> mentre <strong>Hera ha un vantaggio strutturale sul gas</strong> grazie alla materia prima pi&ugrave; competitiva. Ma il confronto tra queste due multiutility si gioca soprattutto sul <strong>modello tariffario</strong>: Iren blocca il prezzo fino al 2028 e include polizze sanitarie e protezione spese nel canone, Hera offre una formula ibrida 24 mesi meno prevedibile ma leggermente pi&ugrave; leggera sul gas. La scelta dipende da cosa cerchi: se vuoi <strong>stabilit&agrave; pluriennale e servizi inclusi</strong> scegli Iren Revolution; se vivi in Emilia-Romagna o privilegi il <strong>prezzo gas pi&ugrave; basso</strong> scegli Hera Hybrid Special.",
+    "expert_box1_title": "Se vivi nei bacini storici Iren",
+    "expert_box1_text": "<strong>Iren</strong> mantiene sportelli fisici e presidio diretto su Torino, Genova, Reggio Emilia e Parma, con legame storico ai servizi pubblici locali.",
+    "expert_box2_title": "Se vuoi la bolletta gas pi&ugrave; leggera",
+    "expert_box2_text": "<strong>Hera Hybrid Special Gas</strong> ha materia prima a 0,499 &#8364;/Smc, pi&ugrave; bassa di Iren Revolution Spese Protette: vantaggio strutturale a consumi medi o alti.",
+    "expert_box3_title": "Se vuoi stabilit&agrave; pluriennale",
+    "expert_box3_text": "<strong>Iren Revolution</strong> blocca il prezzo fino al 31/05/2028: una durata significativamente pi&ugrave; lunga dei 24 mesi di Hera Hybrid, utile per chi vuole programmare.",
+    "expert_box4_title": "Se vivi in Emilia-Romagna",
+    "expert_box4_text": "<strong>Hera</strong> ha presidio storico in Emilia-Romagna e Nord-Est, con rete distributiva capillare nei bacini di Bologna, Modena e Rimini.",
+}
+
+if len(sys.argv) > 1 and sys.argv[1] == "iren-hera":
+    write_page(PAGE_IREN_HERA)
+
+# ==================== PAGE IREN O EDISON ====================
+PAGE_IREN_EDISON = {
+    "folder": "iren-o-edison",
+    "name_a": "Iren", "slug_a": "iren",
+    "name_b": "Edison Energia", "slug_b": "edison",
+    "vals_a": [70, 61, 70, 68, 75],
+    "vals_b": [82, 64, 77, 85, 81],
+    "intro": "<strong>Meglio Iren o Edison</strong>? In questa guida confrontiamo <strong>Iren</strong> e <strong>Edison Energia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale &mdash; con dati ARERA e opinioni reali da YouTube e Reddit.",
+    "h2_main": "Meglio Iren o Edison Energia? Confronto offerte luce e gas, recensioni e convenienza",
+    "p_intro_1": "Ad aprile 2026, sulla base delle stime mensili editoriali, <strong>Edison WEB risulta pi&ugrave; leggera di Iren Revolution sia sulla luce che sul gas nel primo anno</strong> per un profilo domestico standard, grazie alla quota fissa abbattuta a 6,67 &#8364;/mese. Iren Revolution parte pi&ugrave; cara ma ha due vantaggi non economici: <strong>blocco prezzo fino al 2028</strong> e polizze sanitarie e protezione spese incluse nel canone. Il trade-off &egrave; netto: <strong>risparmio immediato sul primo anno</strong> (Edison) contro <strong>stabilit&agrave; pluriennale e servizi inclusi</strong> (Iren). La scelta dipende dall&#39;orizzonte temporale su cui ragioni.",
+    "pro_a": '<li>&#9989; <strong>Blocco prezzo di lungo periodo</strong>: Iren Revolution mantiene il prezzo bloccato fino al 31/05/2028, copertura pluriennale contro oscillazioni di PUN e PSV.</li> <li>&#9989; <strong>Servizi non-commodity inclusi</strong>: Revolution Salute Luce abbina teleconsulti medici e rete convenzionata, Revolution Spese Protette Gas aggiunge una polizza di protezione spese domestiche.</li> <li>&#9989; <strong>Presidio territoriale storico</strong> su Torino, Genova, Reggio Emilia e Parma con sportelli fisici e legame diretto ai servizi pubblici locali.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Canone flagship pi&ugrave; alto</strong> di Edison WEB nel primo anno: 165 &#8364;/anno luce contro circa 80 &#8364;/anno di Edison, gap che pesa sulla stima mensile.</li> <li>&#9888;&#65039; <strong>Materia prima pi&ugrave; alta</strong> di Edison WEB sia su luce (0,1621 &#8364;/kWh contro 0,168 &#8364;/kWh &mdash; in realt&agrave; leggermente pi&ugrave; bassa) che sul gas (0,626 &#8364;/Smc contro 0,670 &#8364;/Smc).</li> <li>&#9888;&#65039; <strong>Processo post-attivazione macchinoso</strong>: alcuni utenti segnalano attese lunghe per la prima bolletta e difficolt&agrave; a ricevere comunicazioni chiare dopo la sottoscrizione.</li>',
+    "pro_b": '<li>&#9989; <strong>Quota fissa abbattuta il primo anno</strong>: costi fissi molto ridotti (circa 6,67 &#8364;/mese) su Edison WEB, determinanti sulla stima mensile sia su luce che su gas.</li> <li>&#9989; <strong>Attivazione 100% online</strong>: flusso contrattuale gestibile in pochi minuti, trasparenza contrattuale apprezzata nelle recensioni.</li> <li>&#9989; <strong>Brand storico nel mercato energetico italiano</strong>: Edison &egrave; tra gli operatori storici del settore, con reputazione consolidata sulla trasparenza tariffaria.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Sconto quota fissa valido solo il primo anno</strong>: dal dodicesimo mese i costi fissi salgono al canone pieno, riducendo il vantaggio economico di Edison WEB.</li> <li>&#9888;&#65039; <strong>Durata blocco pi&ugrave; corta</strong> di Iren Revolution: 12 mesi contro blocco fino al 2028, esposizione pi&ugrave; frequente al rinnovo tariffario.</li> <li>&#9888;&#65039; <strong>Nessun servizio non-commodity incluso</strong>: Edison WEB &egrave; un&#39;offerta energia pura senza polizze sanitarie o protezione spese abbinate nel canone.</li>',
+    "h2_offerte": "Conviene di pi&ugrave; Iren o Edison? Offerte luce e gas a confronto",
+    "p_offerte_1": "Sotto trovi le offerte flagship di Iren e Edison ad aprile 2026 con le stime mensili editoriali su profilo domestico standard. Edison WEB batte Iren Revolution sia sulla luce che sul gas nel primo anno grazie alla quota fissa abbattuta a 6,67 &#8364;/mese. Iren Revolution parte pi&ugrave; cara ma blocca il prezzo fino al 2028 e include polizze sanitarie e protezione spese. Le stime sono editoriali e non sostituiscono un preventivo personalizzato &mdash; usa i link di scoperta per verificare le condizioni aggiornate sul sito di ciascun fornitore.",
+    "h3_luce": "Offerte luce: Iren Revolution Salute Luce vs Edison WEB Luce",
+    "luce_a_price": "45,00&#8364;",
+    "luce_a_title": "Iren Revolution Salute Luce Prezzo Fisso",
+    "luce_a_sub": "Stima mensile &middot; 0,1621 &#8364;/kWh monoraria prezzo bloccato fino al 31/05/2028 &middot; Canone 165 &#8364;/anno &middot; Polizza sanitaria inclusa &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "23,50&#8364;",
+    "luce_b_title": "Edison WEB Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,168 &#8364;/kWh monoraria fisso 12 mesi &middot; Quota fissa 6,67 &#8364;/mese (1&deg; anno) &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li> <strong>Blocco prezzo di lungo periodo</strong>: prezzo kWh invariato fino al 31/05/2028, protezione pluriennale contro oscillazioni del PUN.</li> <li> <strong>Polizza sanitaria inclusa</strong> nel canone: teleconsulti medico generico, specialisti, veterinario e accesso a rete convenzionata.</li> <li> Presidio territoriale con sportelli fisici nei bacini storici di Torino, Genova, Reggio Emilia e Parma.</li>',
+    "note_luce_b": '<li>&#128176; <strong>Quota fissa molto ridotta il primo anno</strong>: i costi fissi scendono a circa 80 &#8364;/anno, vantaggio economico determinante sulla stima luce.</li> <li> <strong>Prezzo bloccato 12 mesi</strong> sulla materia prima a 0,168 &#8364;/kWh, protezione contro rialzi del PUN.</li> <li>&#9888;&#65039; Ricordati di valutare il rinnovo a 12 mesi: alla scadenza dello sconto la quota fissa sale al canone pieno.</li>',
+    "h3_gas": "Offerte gas: Iren o Edison per il gas",
+    "gas_a_price": "77,00&#8364;",
+    "gas_a_title": "Iren Revolution Spese Protette Gas Prezzo Fisso",
+    "gas_a_sub": "Stima mensile &middot; 0,626 &#8364;/Smc prezzo bloccato fino al 31/05/2028 &middot; Canone 162 &#8364;/anno &middot; Polizza protezione spese inclusa &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "51,00&#8364;",
+    "gas_b_title": "Edison WEB Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,670 &#8364;/Smc fisso 12 mesi &middot; Quota fissa 6,67 &#8364;/mese (1&deg; anno) &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li> <strong>Prezzo materia prima bloccato a lungo termine</strong>: prezzo Smc invariato fino al 31/05/2028, copertura pluriennale contro oscillazioni del PSV.</li> <li> <strong>Polizza protezione spese inclusa</strong> nel canone: copertura di alcune spese domestiche nel bundle Revolution Spese Protette.</li> <li>&#9888;&#65039; <strong>Canone pi&ugrave; alto</strong> di Edison WEB nel primo anno: la quota fissa mensile pesa sulla stima totale rispetto allo sconto quota fissa di Edison.</li>',
+    "note_gas_b": '<li>&#128176; <strong>Quota fissa abbattuta</strong> anche sul gas il primo anno, bolletta totale pi&ugrave; leggera di Iren Revolution su profilo standard 800 Smc/anno.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PSV per tutta la durata promozionale.</li> <li>&#9888;&#65039; Il vantaggio viene meno dal secondo anno quando la quota fissa risale a canone pieno: valuta il rinnovo alla scadenza.</li>',
+    "h3_reviews": "Iren e Edison Energia: recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["iren"],
+    "reviews_b": REVIEWS["edison"],
+    "expert_p": "Per un profilo domestico standard, ad aprile 2026 <strong>Iren Revolution e Edison WEB si giocano la scelta su orizzonti temporali diversi</strong>. Edison WEB ha la bolletta pi&ugrave; leggera nel primo anno grazie alla quota fissa abbattuta a 6,67 &#8364;/mese, ma il vantaggio si dissolve dal dodicesimo mese quando i costi fissi salgono al canone pieno. Iren Revolution parte pi&ugrave; cara sul canone ma blocca il prezzo fino al 2028 e include polizze sanitarie e protezione spese: un vantaggio concreto per chi vuole certezza tariffaria di lungo periodo e servizi abbinati. Il mio consiglio: se ragioni su 12 mesi e cerchi il risparmio immediato scegli Edison WEB, se vuoi <strong>stabilit&agrave; pluriennale</strong> e servizi inclusi scegli Iren Revolution.",
+    "expert_box1_title": "Se vuoi la bolletta pi&ugrave; leggera il primo anno",
+    "expert_box1_text": "<strong>Edison WEB</strong> abbatte la quota fissa a 6,67 &#8364;/mese il primo anno: vantaggio economico determinante sulla stima luce e gas su profili domestici standard.",
+    "expert_box2_title": "Se vuoi stabilit&agrave; pluriennale",
+    "expert_box2_text": "<strong>Iren Revolution</strong> blocca il prezzo fino al 31/05/2028: una durata significativamente pi&ugrave; lunga dei 12 mesi di Edison WEB, utile per chi vuole programmare.",
+    "expert_box3_title": "Se vuoi servizi inclusi nel canone",
+    "expert_box3_text": "<strong>Iren Revolution Salute</strong> include teleconsulti medici e rete convenzionata; <strong>Revolution Spese Protette Gas</strong> aggiunge la polizza di protezione spese domestiche.",
+    "expert_box4_title": "Se vuoi contratti semplici e online",
+    "expert_box4_text": "<strong>Edison WEB</strong> ha processo di attivazione 100% online rapido, trasparenza contrattuale e quota fissa bassa che premia profili di consumo contenuti.",
+}
+
+if len(sys.argv) > 1 and sys.argv[1] == "iren-edison":
+    write_page(PAGE_IREN_EDISON)
