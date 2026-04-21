@@ -92,16 +92,40 @@ SPAM_PATTERNS = [
     ])
 ]
 
-# Profanità IT basilari (espandere con references/profanity_it.txt se disponibile)
+# Profanità IT — scartare commenti con queste parole (non postabili su landing)
 PROFANITY_IT = {
     "cazzo", "minchia", "vaffanculo", "fanculo", "stronzo", "stronza",
     "coglione", "coglioni", "idiota", "deficiente", "imbecille",
     "bastardo", "bastarda", "puttana", "troia", "merda",
+    "vaffa", "affanculo", "fottuto", "fottuta", "fancul",
+    "merdoso", "merdosa", "stronzi", "cogliona",
 }
 profanity_path = ROOT / config.get("profanity_list_path", "references/profanity_it.txt")
 if profanity_path.exists():
     extra = {w.strip().lower() for w in profanity_path.read_text().splitlines() if w.strip()}
     PROFANITY_IT |= extra
+
+# Attack/rant patterns — commenti aggressivi senza contenuto costruttivo
+ATTACK_PATTERNS = [
+    re.compile(p, re.IGNORECASE)
+    for p in [
+        r"\b(truffatori|truffatore|ladri|ladro|imbroglioni|imbroglione)\b",
+        r"\b(vi (fregate|fregano|hanno fregato|prendono per il culo))\b",
+        r"\b(siete (tutti )?una merda|peggior (azienda|fornitore|servizio))\b",
+        r"\b(vigliacchi|schifosi|parassiti)\b",
+        r"\b(vi (denuncio|denuncio|segnalo|denuncerò))\b",
+    ]
+]
+
+# Low-substance patterns — opinioni senza dettaglio utile per landing
+LOW_SUBSTANCE_PATTERNS = [
+    re.compile(p, re.IGNORECASE)
+    for p in [
+        r"^(brutto|pessimo|terribile|orribile|schifo|fa schifo|una schifezza|pessima|brutta)$",
+        r"^(non (funziona|va|si può|si può fare)|mai più|basta)$",
+        r"^(evitatelo|scappate|non iscrivetevi|fatevi i fatti vostri)$",
+    ]
+]
 
 
 def normalize_text(text: str) -> str:
@@ -147,6 +171,17 @@ def has_profanity(text: str) -> bool:
     return bool(words & PROFANITY_IT)
 
 
+def is_attack_rant(text: str) -> bool:
+    """True se commento è aggressivo/rant senza contenuto costruttivo."""
+    return any(p.search(text) for p in ATTACK_PATTERNS)
+
+
+def is_low_substance(text: str) -> bool:
+    """True se commento è opinione breve senza dettaglio utile per landing."""
+    stripped = text.strip().lower().rstrip("!.")
+    return any(p.match(stripped) for p in LOW_SUBSTANCE_PATTERNS)
+
+
 def parse_date(raw_date):
     if not raw_date:
         return None
@@ -190,8 +225,13 @@ for supplier_key, supplier_cfg in suppliers_to_run.items():
     supplier_aliases.append(supplier_key.lower())
 
     def mentions_supplier(text: str, context: str) -> bool:
-        combined = (text + " " + context).lower()
-        return any(alias in combined for alias in supplier_aliases)
+        """Check supplier mention in text OR source context (e.g. video title)."""
+        text_lower = text.lower()
+        if any(alias in text_lower for alias in supplier_aliases):
+            return True
+        # Also accept source context (video/thread title contains supplier)
+        context_lower = context.lower()
+        return any(alias in context_lower for alias in supplier_aliases)
 
     # Counters
     cnt = {
@@ -203,8 +243,10 @@ for supplier_key, supplier_cfg in suppliers_to_run.items():
         "skip_relevance": 0,
         "skip_question": 0,
         "skip_supplier": 0,
+        "skip_profanity": 0,
+        "skip_attack": 0,
+        "skip_low_substance": 0,
         "skip_dedup": 0,
-        "profanity_flagged": 0,
         "per_platform": {},
     }
 
@@ -253,22 +295,32 @@ for supplier_key, supplier_cfg in suppliers_to_run.items():
             cnt["skip_question"] += 1
             continue
 
-        # 7. Fornitore menzionato NEL TESTO (non nel titolo sorgente)
-        if not mentions_supplier(text, ""):
+        # 7. Fornitore menzionato nel testo O nel contesto sorgente
+        if not mentions_supplier(text, source_ctx):
             cnt["skip_supplier"] += 1
             continue
 
-        # 8. Dedup
+        # 8. Profanity: scartare (non postabile su landing)
+        if has_profanity(text):
+            cnt["skip_profanity"] += 1
+            continue
+
+        # 9. Attack/rant senza contenuto costruttivo
+        if is_attack_rant(text):
+            cnt["skip_attack"] += 1
+            continue
+
+        # 10. Low substance — opinione breve senza dettaglio
+        if is_low_substance(text):
+            cnt["skip_low_substance"] += 1
+            continue
+
+        # 11. Dedup
         key = (normalize_text(text)[:120], author.lower())
         if key in seen:
             cnt["skip_dedup"] += 1
             continue
         seen.add(key)
-
-        # 9. Profanity flag (non elimina)
-        prof_flag = has_profanity(text)
-        if prof_flag:
-            cnt["profanity_flagged"] += 1
 
         cleaned.append({
             "id": item.get("raw_id", ""),
@@ -281,7 +333,7 @@ for supplier_key, supplier_cfg in suppliers_to_run.items():
             "lang": "it",
             "length_chars": len(text),
             "has_external_link": False,
-            "profanity_flag": prof_flag,
+            "profanity_flag": False,
             "spam_flag": False,
             "source_context": source_ctx,
             "energy_score": score,
@@ -297,8 +349,10 @@ for supplier_key, supplier_cfg in suppliers_to_run.items():
     print(f"    non-rilevanti:      {cnt['skip_relevance']}")
     print(f"    domande:            {cnt['skip_question']}")
     print(f"    no mention fornitore: {cnt['skip_supplier']}")
+    print(f"    profanity (scartati): {cnt['skip_profanity']}")
+    print(f"    attack/rant:        {cnt['skip_attack']}")
+    print(f"    low substance:      {cnt['skip_low_substance']}")
     print(f"    duplicati:          {cnt['skip_dedup']}")
-    print(f"    profanity flagged:  {cnt['profanity_flagged']}")
     print(f"\n  ✅ Kept: {len(cleaned)}")
 
     # Ordina: energy_score desc, poi date desc
@@ -344,9 +398,11 @@ for field, label in [
     ("skip_lang", "Non-IT (langdetect)"),
     ("skip_relevance", "Non-rilevanti (no energy keyword)"),
     ("skip_question", "Domande rimosse"),
-    ("skip_supplier", "No mention fornitore (solo testo)"),
+    ("skip_supplier", "No mention fornitore"),
+    ("skip_profanity", "Profanity (scartati)"),
+    ("skip_attack", "Attack/rant (scartati)"),
+    ("skip_low_substance", "Low substance (scartati)"),
     ("skip_dedup", "Duplicati"),
-    ("profanity_flagged", "Profanity flaggati (non rimossi)"),
 ]:
     tot = sum(s["counts"][field] for s in stats.values())
     lines.append(f"- **{label}**: {tot}")
