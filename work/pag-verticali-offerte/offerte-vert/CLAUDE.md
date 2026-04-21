@@ -195,7 +195,7 @@ In sviluppo. Presenti:
 
 Prossimo step: blocchi 04/08. Blocco 10 rimosso dal codice_testo (decisione 2026-04-21) — FAQ vivono solo nel `metadata.json` prodotto da `generate-vertical-page`.
 
-## generate-vertical-page (v0.2 2026-04-21)
+## generate-vertical-page (v0.3 2026-04-21)
 
 Pipeline per **fotocopia fedele** della pagina live luce-fisso adattata alle 4 combo residue (luce-variabile, gas-fisso, gas-variabile, luce-gas-fisso). Template gold standard = `pages/luce_testo.html`.
 
@@ -203,7 +203,7 @@ Pipeline per **fotocopia fedele** della pagina live luce-fisso adattata alle 4 c
 
 1. `validate_input.py` → schema JSON + conteggi esatti (3 podio, 12 tabella, 6×3 cluster, ≥8 fornitori). Per tariffa=variabile: valida `pun_kwh`/`psv_smc` + `f1`+`ccv` per ogni offerta.
 2. `seo-audit` skill chiamata in pipeline → H1/title/meta/heading tree + 7 FAQ candidates.
-3. `assemble.py` → fotocopia 1:1 `pages/luce_testo.html`, swap dati (tabella/cluster/fornitori/podio), inject tabella comparativa fisso/var dentro Block 05, accordion fornitori tra Block 04 e 05, carousel marquee in Block 09, FAQ H2+H3+P al posto di Block 10 placeholder. **Block 05 preservato byte-identico** (testo simmetrico fisso/var).
+3. `assemble.py` → swap dati (tabella/cluster/fornitori/podio), cluster accordion-per-card, accordion fornitori tra Block 04 e 05, tabella comparativa fisso/var dentro Block 05 semplificato, simulatore shortcode dopo Block 08, carousel marquee Block 09 con placeholder testuali, FAQ H2+H3+P.
 4. `wording_guard`: banlist AI + italian-proofreader + umanizzazione — **🛑 gate umano**
 5. `run_gates.py`: page-checker 5 pilastri + WP hygiene (no blank lines in `<style>`/`<script>`) + palette whitelist + cluster/orari/accordion/FAQ presence check
 
@@ -213,17 +213,19 @@ Pipeline per **fotocopia fedele** della pagina live luce-fisso adattata alle 4 c
 
 Applicata a podio+tabella+cluster quando `tariffa=variabile`. F1=0 ammesso. Consumo default 2700 kWh/anno luce, 1400 Smc/anno gas.
 
-### Struttura output H2 (9 sezioni, ordine pagina live)
+### Breakdown strutturale (ordine finale pagina 2026-04-21 v0.3)
 
-1. Tutte le offerte {commodity} a prezzo {tariffa} di {mese} {anno} (Block 03 tabella)
-2. Offerte {commodity} a prezzo {tariffa}: stabilità e risparmio su misura per ogni esigenza (Block 04 cluster 6×3)
-3. Le principali offerte dei fornitori a prezzo {tariffa} (accordion fornitori)
-4. Prezzo fisso o variabile: quale conviene oggi per la {commodity}? (Block 05 preservato + tabella comparativa + chart)
-5. Cosa pensano davvero gli utenti del prezzo {tariffa} (Block 06 sentiment)
-6. Commenti reali da Reddit e YouTube (Block 07)
-7. Offerte {commodity} {tariffa}: monoraria, bioraria, multioraria (Block 08 — skip per gas)
-8. I principali fornitori di energia in Italia (Block 09 carousel marquee)
-9. Domande frequenti sulle offerte {commodity} a prezzo {tariffa} (Block 10 FAQ H2+H3+P, no accordion)
+1. **Block 03 tabella** — H2 "Tutte le offerte {commodity} a prezzo {tariffa} di {mese} {anno}"
+2. **Block 04 cluster (accordion-per-card)** — H2 "Offerte {commodity} a prezzo {tariffa}: stabilità e risparmio...". 6 card in grid (3/2/1 col), ogni card collapsable: head clickable (icon+H3+arrow) + body hidden (desc + 3 offerte). Default chiuso. Classi `.pvo-cluster-card[data-open]`, `.pvo-cluster-head`, `.pvo-cluster-body[hidden]`.
+3. **Fornitori accordion** — H2 "Le principali offerte dei fornitori a prezzo {tariffa}". 1 item per fornitore (head + body toggle) con offerte del JSON raggruppate per fornitore.
+4. **Block 05 fisso vs variabile (SEMPLIFICATO)** — H2 "Prezzo fisso o variabile: quale conviene oggi per la {commodity}?" + intro breve (1 paragrafo) + 2 tabelle compare (`.pvo-compare-wrap` fisso/var, 6 righe ciascuna). **NO chart SVG scenari**, **NO 5 H3 sotto-sezioni** (rimosse: Cos'è fisso, Cos'è variabile, Come si calcola fisso, Quando conviene fisso/variabile).
+5. **NUOVA H2** "Come si calcola il prezzo {tariffa} in bolletta" + paragrafo spiegazione formula bolletta.
+6. **Block 06 sentiment** — H2 "Cosa pensano davvero gli utenti del prezzo {tariffa}" + donut + accordion 4 temi.
+7. **Block 07 carousel commenti** — H2 "Commenti reali da Reddit e YouTube".
+8. **Block 08 orari** — H2 "Offerte {commodity} {tariffa}: monoraria, bioraria, multioraria" + 3 card. Skip per gas.
+9. **Simulatore shortcode** — `$IT_NRJ0_simulatore_bolletta_fullwidth$` in riga propria **dentro `.pvo-testo`** dopo chiusura `.pvo-orari-grid`, prima di Block 09. Nessun wrapper, è una costante WP che a render produce l'iframe del tool.
+10. **Block 09 carousel fornitori** — **NO H2**, solo `<p class="pvo-provider-heading">I principali fornitori di energia in Italia</p>` (stile small caps, uppercase). Card con **placeholder testuali colorati** (span con bg hex papernest + codice 3-4 lettere tipo "Enel"/"Oct."/"A2A"/"EDS"/"Eni"/"SRG"/"Iren"/"ILL"/"WKW"/"NeN"), **NO img loghi**. Marquee CSS infinite scroll (10 original + 10 `aria-hidden` duplicate).
+11. **Block 10 FAQ** — H2 "Domande frequenti..." + 7 H3+P (plain, no accordion).
 
 Output per pagina: `codice_intro.html` + `codice_testo.html` + `metadata.json` (incl. FAQ 7 Q/A 4+3).
 
@@ -231,7 +233,7 @@ Sentiment riuso cross-tariffa: luce-fisso↔gas-fisso (dataset A), luce-variabil
 
 Entry: `skills/generate-vertical-page/SKILL.md`.
 
-Prima pagina buildata: `skills/generate-vertical-page/output/luce_variabile/` (2026-04-21, ALL GREEN gates).
+Prima pagina buildata e validata: `skills/generate-vertical-page/output/luce_variabile/` (2026-04-21, v0.3 + audit 2026-04-21). Pronta per WP copy-paste. Vedi Lezioni apprese §8 per i bug trovati e fixati.
 
 ## Lezioni apprese (blocchi macro `codice_testo` in WP)
 
@@ -261,6 +263,10 @@ Validate su `pages/luce_testo.html` (2026-04-15 + 2026-04-16 + 2026-04-21):
 4. **Tabella header: banner + th stesso viola, zero bordi**. Se la tabella ha un mini-banner sopra il thead (riga con `colspan="3"` + claim commodity), **il colore deve matchare** la riga dei `<th>` sottostanti. Mai `--pvo-primary-700` sui th e `--pvo-primary` sul banner — produrrebbe "header spezzato". Uniformare a `var(--pvo-primary)` (`#5a52ff`). Inoltre: **nessun `border` sulle th** — bordi interni bianchi tra le celle dell'header si vedono come righe verticali che spezzano visivamente il blocco viola. Usare `border:0` sulle th, font-size 17 per peso visivo, `text-align:center` su tutte le colonne (inclusa "Offerta").
 
 7. **Carousel commenti mobile: card troppo larga copre le frecce**. Su mobile (<768px) la card `min(88vw,520px)` centrata con `left:50%; transform:translate(-50%,-50%)` si estende sotto i nav arrows (40px, `left/right:4px`). Le frecce coprono il testo del commento. Fix: media query `width:calc(100vw - 104px)` + `padding:16px 14px` sulla card mobile. A 375px → card 271px, 8px di clearance per lato tra bordo card e bordo arrow.
+
+8. **Fornitori accordion mobile: stima mensile rimane incollata al logo senza `space-between`**. Il layout mobile (≤680px) `.pvo-off-mtop` è `display:flex` senza `justify-content` → default `flex-start` → logo + stima affiancati a sinistra, spazio bianco vuoto a destra. Fix: aggiungere `justify-content:space-between` al breakpoint `@media(max-width:680px)` su `.pvo-off-mtop`. Validato su `luce_variabile` 2026-04-21.
+
+9. **Premature `</div>` chiude `.pvo-testo` in anticipo → tutti i token CSS --pvo-* non propagano**. Bug critico: se nel `codice_testo` il wrapper `<div class="pvo-testo">` viene chiuso prima dei Block 05-10 (es. un `</div>` extra post-Block 04), tutti i blocchi successivi sono fuori scope. Sintomi: colori sbagliati, font non ereditato, classi CSS `.pvo-*` prive di valori custom properties. Il `<style>` block scopa tutto verso `.pvo-testo` e i discendenti — se un blocco è fratello invece di figlio, non riceve nulla. Check post-build: contare aperture/chiusure di `.pvo-testo` nel file (deve essere esattamente 1+1) e verificare che tutti gli H2 siano dentro.
 
 ## Lezioni apprese (componenti stock papernest in WP)
 

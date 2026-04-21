@@ -8,7 +8,7 @@ Un template ri-assemblabile per 5 pagine verticali (luce, gas, fibra, mobile, ac
 
 ## Target SEO (pattern per tutte le 5 commodity)
 
-**Pattern URL**: `https://www.papernest.it/luce-gas/compara/offerte-{commodity}-prezzo-fisso/` — **URL nuovi**, non sostituiscono le pagine generiche `/offerte-{commodity}/` esistenti (che hanno traffico storico e vanno protette).
+**Pattern URL**: `https://www.papernest.it/luce-gas/compara/offerte-{commodity}/prezzo-fisso/` — **URL nuovi**, non sostituiscono le pagine generiche `/offerte-{commodity}/` esistenti (che hanno traffico storico e vanno protette).
 
 **Pattern H1**: `Migliori offerte {commodity} a prezzo fisso di {mese} {anno}` — freshness mensile obbligatoria (pattern Selectra vincente validato dall'audit 2026-04-15).
 
@@ -229,9 +229,11 @@ Footer: tooltip CSS-only `.pvo-tabella-info` ("Papernest è partner diretto di I
 
 ---
 
-## Blocco 04 — 6 card cluster
+## Blocco 04 — 6 card cluster (accordion-per-card, v0.3 2026-04-21)
 
-**Scopo**: 6 card disposte 3 per riga (2 righe). Ogni card rappresenta un **cluster tematico** (es. "offerte green", "offerte prezzo bloccato", "offerte per famiglie") e contiene **3 offerte** selezionate.
+**Scopo**: 6 card disposte 3 per riga (2 righe) in griglia responsiva. Ogni card = **accordion indipendente**: header cliccabile (icona + H3 titolo + chevron) sempre visibile, body (descrizione + lista 3 offerte) espandibile on-click. Default chiuso. Ogni card rappresenta un **cluster tematico** (es. "offerte green", "offerte PLACET", "offerte seconda casa", "offerte business", "offerte consumo alto", "offerte digital") e contiene **3 offerte** selezionate.
+
+**Pattern accordion-per-card** (cambio vs v0.2 flat grid): ogni card è indipendente, più card possono essere aperte contemporaneamente (diversamente dall'accordion themes di Block 06 che è one-open-at-a-time). Head = `<button type="button" class="pvo-cluster-head">` con icona+H3+arrow; body = `<div class="pvo-cluster-body" hidden>` toggle via `removeAttribute('hidden')` + `data-open="true|false"` sulla card per stato CSS (chevron ruota 180°, bg head viola chiaro, shadow card viola soft). JS in `setTimeout(...,300)` wrap.
 
 **Input dati** (`§ cluster`):
 ```json
@@ -253,62 +255,140 @@ Footer: tooltip CSS-only `.pvo-tabella-info` ("Papernest è partner diretto di I
 
 Esattamente **6 cluster**, esattamente **3 offerte per cluster**. Se meno, la spec fallisce la QA.
 
-**Output HTML**: grid 3×2 desktop, stack 1 colonna mobile (<768px). Card con header (titolo + icona + descrizione), lista 3 offerte compatte, CTA per offerta.
+**Output HTML** (template card):
+```html
+<div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+  <button type="button" class="pvo-cluster-head" aria-expanded="false">
+    <span class="pvo-cluster-head-icon">{{icon_svg}}</span>
+    <h3 class="pvo-h3">{{titolo}}</h3>
+    <span class="pvo-cluster-arrow" aria-hidden="true">&#9662;</span>
+  </button>
+  <div class="pvo-cluster-body" hidden>
+    <p class="pvo-cluster-desc">{{descrizione_breve}}</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li>{{offerta_row}}</li>...
+    </ul>
+  </div>
+</div>
+```
+
+Grid: `repeat(3,minmax(0,1fr))` desktop, `repeat(2,...)` ≤960px, `1fr` ≤600px. `align-items:start` (card non stirano altezza quando una apre).
 
 **Design tokens**:
-- Card: background `#ffffff`, border `1px solid #e7e5e4`, radius `8px`, shadow `0 2px 12px 1px rgba(127,131,152,0.20)`, padding 24
-- Gap grid: 24px
-- Header card: titolo weight 800 size lg (18), icona Lucide 24px primary `#5a52ff`, descrizione weight 400 size sm (14) color `#63697f`
-- Offerte interne: divider `1px solid #e7e5e4`, testo navy, CTA inline link `#5a52ff` underline hover
-- Hover card: shadow md `0 4px 6px rgba(0,0,0,0.10)`, transform translateY(-2px) — JS opzionale o CSS transition
-- Riferimento Figma: [07] Provider Card Grid, [21] Card semantica
+- Card wrap: riuso `.pvo-chart-card` (bg bianco, border `#e7e5e4`, radius 8px, shadow `0 2px 12px 1px rgba(127,131,152,0.20)`), override `padding:0` per permettere button head full-width.
+- Head button: padding 16/18, gap 10px, cursor pointer, hover bg `var(--pvo-primary-50)`. Open state: bg `var(--pvo-primary-50)` + border-bottom `1px solid var(--pvo-stone-200)`.
+- Icon badge: 32×32 rounded 8px, bg `var(--pvo-primary-50)`, color `var(--pvo-primary)`, SVG Lucide 18px outline.
+- Chevron: `font-size:14px`, color primary, `transform:rotate(180deg)` quando aperto (transition 0.2s).
+- Body: padding 14/18/18, desc size 13 muted, ul offers con divider `1px solid var(--pvo-stone-200)` tra righe.
+- Offer row: nome weight 700 navy 13px, prezzo weight 800 primary 13px nowrap, provider weight 500 muted 11px.
+- Open state card: shadow `0 6px 20px rgba(90,82,255,.18)` (leggero viola).
+- Riferimento Figma: [07] Provider Card Grid, [21] Card semantica, [10] Accordion.
+
+**Gotchas**:
+- `.pvo-cluster-card` **non può** avere padding/gap fissi — head button occupa full-width edge-to-edge. Padding vive dentro head + body.
+- `align-items:start` sulla grid: senza, cards non-aperte si stirano per matchare l'altezza della card aperta più alta.
+- Multi-open ammesso (diverso da themes accordion di Block 06 one-open-only).
+- Se user cambia cluster titoli → drift editoriale: skill `generate-vertical-page` enforce 6 titoli fissi (green/PLACET/seconda casa/business/consumo alto/digital — enum in `validate_input.py`).
 
 ---
 
-## Blocco 05 — H2 Fisso vs Variabile + grafico scenari PUN/PSV
+## Blocco 04-bis — Accordion fornitori (tra Block 04 e Block 05)
 
-**Scopo**: sezione introduttiva con H2 + paragrafo che spiega la differenza fisso vs variabile per la commodity specifica, seguita da un grafico interattivo SVG con 3 scenari forecast cliccabili.
+**Scopo**: accordion stack verticale (1 item per fornitore unique) che raccoglie le offerte del JSON raggruppate per fornitore. Va **dopo la cluster grid di Block 04**, **prima dell'H2 di Block 05**. H2 dedicato "Le principali offerte dei fornitori a prezzo {tariffa}".
 
-**Layout grafico — ordine + stati**:
-1. H3 titolo + subtitle
-2. Label "Cosa ti aspetti per i prossimi mesi?"
-3. **Button scenari** (3 cliccabili) — **PRIMA del grafico**, non dopo
-4. Chart card (SVG) — full-width desktop, no `max-width`
-5. Footer nota
+**Struttura HTML**:
+```html
+<h2 class="pvo-h2">Le principali offerte dei fornitori a prezzo {tariffa}</h2>
+<p class="pvo-intro-p">{{intro breve, 1-2 frasi}}</p>
+<div class="pvo-forn-acc-wrap">
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo">{{logo_or_placeholder}}</span>
+      <span class="pvo-forn-acc-name">{{fornitore}}</span>
+      <span class="pvo-forn-acc-count">{{N}} offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+      <div>{{offerta_row: nome + prezzo_spread}}</div>...
+    </div>
+  </div>
+  ...
+</div>
+```
 
-**Stato "base" iniziale**: al primo render NESSUN button è `.is-active` e il wrap ha `data-sc=""` (stringa vuota). Risultato: lo storico è visibile, MA nessuna proiezione forecast (`<g class="pvo-chart-fc-*">` tutti nascosti via CSS `display:none` default). Quando l'utente clicca un button, JS setta `data-sc="{scenario}"` sul wrap → il forecast corrispondente appare. Non c'è modo di tornare allo stato base dopo il primo click (design voluto — l'utente sta esplorando scenari, non è un toggle).
+**Logo placeholder** (fallback quando logo_url non disponibile): `<span class="pvo-provider-logo-placeholder" style="background:{{brand_color}};font-size:12px;min-width:56px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#fff;font-weight:800">{{3_letter_code}}</span>`.
 
-**Gotcha grafico scenari — NO scroll jump**:
-Il selettore degli scenari **NON deve** essere implementato con il pattern CSS-only `<input type="radio" class="pvo-chart-sc-input"> + <label for="...">`. Quando si clicca su una `<label for="...">`, il browser sposta focus sul radio input. Se il radio ha `position:absolute;width:0;height:0;opacity:0`, il browser fa `scrollIntoView` verso il radio per renderlo visibile — e siccome il radio è tecnicamente in cima al wrap, **la pagina salta sopra all'H2 di sezione** ogni volta che l'utente cambia scenario. UX rotta.
+**Pricing display per tariffa**:
+- Fisso: `€ XX,XX/mese` stima mensile calcolata.
+- Variabile: `PUN + X,XXX €/kWh [ · quota Y €/mese]` — formula trasparente invece di stima fissa (utente capisce che prezzo oscilla mese su mese).
 
-Soluzione obbligatoria: **button + JS**.
-- `<button type="button" class="pvo-chart-btn" data-sc="calm">…</button>` × 3
-- Default state sul wrap: `<div class="pvo-chart-wrap" data-sc="">` (stringa vuota = base)
-- JS (wrappato in `setTimeout(...,300)`): al click sul button, `ev.preventDefault()`, `chart.setAttribute('data-sc', sc)`, toggle classe `.is-active` sui button, `aria-pressed`.
-- CSS: `.pvo-chart-wrap[data-sc="calm"] .pvo-chart-fc-calm{display:inline}` e simili per gli altri scenari. Nessuna regola attiva quando `data-sc=""` → base state.
+**Design tokens**:
+- Wrap: bg white, border `1px solid var(--pvo-stone-200)`, radius 12, shadow card, overflow hidden.
+- Item: border-bottom stone-200 (last-child no border).
+- Head: flex row gap 16, padding 16/20, cursor pointer, hover bg primary-50. Open: bg primary-50 + arrow rotate 180°.
+- Logo: width 100 desktop, 60 mobile.
+- Name: flex:1, size 15 weight 700 navy.
+- Count: size 12 muted weight 500 nowrap.
+- Body: padding 0/20/16, offer rows flex space-between baseline, border-bottom stone-200 tra rows.
+- Mobile ≤600px: head padding 14/14, name size 14.
 
-Questa è una gotcha specifica dell'interazione `label`↔`input` con radio nascosti: qualsiasi label clicked scrolla al suo input. Vale anche se il wrap ha `position:relative` (Chrome/Safari ignorano e usano `scroll-margin` euristica diversa).
+**JS**: toggle indipendente per item (multi-open ammesso), stesso pattern del cluster accordion.
+
+**Gotchas**:
+- Stack verticale 1 colonna (non grid): accordion fornitori NON condivide spazio con cluster grid.
+- `data-open="true|false"` su item (non su head) per CSS state.
+- Logo-or-placeholder logic: se `logo_url` presente usa `<img>`, altrimenti placeholder con brand color + 3-letter code.
+- **Mobile stima a destra (≤680px)**: `.pvo-off-mtop` (flex row logo-sx + stima-dx) richiede `justify-content:space-between` — senza, stima rimane incollata al logo con spazio bianco vuoto a destra. Aggiungere nel breakpoint `@media(max-width:680px)`. Validato `luce_variabile` 2026-04-21.
 
 ---
+
+## Blocco 05 — H2 Fisso vs Variabile + 2 tabelle compare + H2 Come si calcola (v0.3 2026-04-21)
+
+**Scopo**: 2 H2 consecutive che coprono il confronto fisso/variabile e il breakdown in bolletta. Struttura asciutta: niente sotto-sezioni H3, niente grafico SVG scenari (rimossi in v0.3 per ridurre verbosità e alleggerire pagina).
+
+**Struttura HTML** (ordine fisso):
+1. **H2** "Prezzo fisso o variabile: quale conviene oggi per la {commodity}?"
+2. `<p class="pvo-intro-p">` — intro breve (2-3 frasi): col fisso blocchi 12/24 mesi, col variabile segui il PUN. Link interno opzionale a guide papernest (mercato libero, meglio prezzo fisso o indicizzato).
+3. **2 tabelle compare** (`.pvo-compare-wrap` grid 1fr 1fr desktop, stack mobile <800px):
+   - Col sinistra `.pvo-compare-col` con banner viola "Come funziona il prezzo fisso" + 6 rows label/value (Aggiornamento prezzo, Variazione mensile, Esposizione al PUN, A chi conviene, Flessibilità di uscita, Tipico €/kWh materia energia).
+   - Col destra idem per "Come funziona il prezzo variabile".
+4. **H2** "Come si calcola il prezzo {tariffa} in bolletta" (tariffa = `fisso` o `variabile`, depending on page).
+5. `<p class="pvo-intro-p">` — breakdown 3 voci bolletta (materia energia / trasporto+contatore / oneri+imposte), con focus sulla voce che varia tra offerte della stessa tariffa (spread+quota per variabile, €/kWh bloccato per fisso).
+
+**Cosa è stato rimosso vs v0.2**:
+- 5 sotto-sezioni H3 (Cos'è il prezzo fisso, Cos'è il prezzo variabile, Come si calcola il prezzo fisso, Quando conviene il prezzo fisso, Quando conviene il prezzo variabile).
+- Grafico SVG scenari PUN/PSV con 3 button scenario (calm/escalation/volatile), chart SVG 560×260, forecast dashed polylines. Il codice CSS `.pvo-chart-*` può restare nel `<style>` block per non rompere altri blocchi che riusano `.pvo-chart-card` (es. cluster card, orari card). Il JS handler per chart scenario è stato mantenuto via `if(chart){...}` safe-null — noop se chart-01 non esiste nel DOM.
+
+**Perché rimosso**: user decision 2026-04-21. La pagina era troppo lunga, il grafico aggiungeva carico cognitivo senza payoff chiaro, e lo stesso breakdown bolletta funziona meglio come H2 standalone che come H3 sotto-sezione.
 
 **Input dati** (`§ fisso_variabile`):
 ```json
 {
   "fisso_variabile": {
-    "h2": "Fisso o variabile: quale conviene?",
-    "descrizione": "",
+    "h2_intro": "Prezzo fisso o variabile: quale conviene oggi per la {commodity}?",
+    "descrizione_intro": "",
+    "h2_bolletta": "Come si calcola il prezzo {tariffa} in bolletta",
+    "descrizione_bolletta": "",
     "link_interno": ""
   }
 }
 ```
 
-**Output HTML**: H2 (font-weight **700**, mai 800) + paragrafo 3-5 righe + link interno opzionale.
+**Output HTML**: 2 H2 (weight **700**, mai 800) + 2 paragrafi + grid 2 colonne compare tables.
 
-**Design tokens**:
-- H2: Avenir, size 4xl (36/40), weight 700, color navy `#212430`
-- Paragrafo: body lg (16/24), weight 400, color `#383c4c`
-- Link interno: `#5a52ff`, underline on hover
-- Margin top sezione: 64px (tra sezioni principali)
+**Design tokens compare tables**:
+- Wrap: `grid-template-columns:1fr 1fr`, gap 16px, margin 16/0/28. Breakpoint stack `≤800px`.
+- Col: bg white, border `1px solid var(--pvo-stone-200)`, radius 12, overflow hidden, shadow card.
+- Banner: bg `var(--pvo-primary)` (#5a52ff), text white, padding 14/16, text-align center, size 15 weight 700.
+- Row: grid `1fr 1.3fr`, gap 12, padding 12/16, border-bottom stone-200. `nth-child(even)` bg `var(--pvo-primary-100)` (#f1f0ff).
+- Label: size 12 muted weight 700 uppercase letter-spacing .05em.
+- Value: size 13 color `--pvo-text` (#383c4c) line-height 1.5.
+- Mobile ≤400px: row grid `1fr` (label/value stack).
+
+**Gotchas**:
+- H2 "Come si calcola il prezzo {tariffa} in bolletta" — **H2 non H3**. Non riusare stili H3 (`.pvo-h3` size 19/21). Weight 700, size 26/32 responsivo.
+- `<p>` descrizione può contenere `<code>` inline per formula `PUN + spread` — style `<code>` da design system o fallback `font-family:monospace; font-size:0.9em`.
+- Entities escape: `&amp;` non `&`, `&euro;` accettabile ma UTF-8 `€` preferito.
 
 ---
 
@@ -413,30 +493,84 @@ Questa è una gotcha specifica dell'interazione `label`↔`input` con radio nasc
 
 ---
 
-## Blocco 09 — Card fornitori scrolling
+## Blocco 08-bis — Simulatore bolletta shortcode (v0.3 2026-04-21)
 
-**Scopo**: carosello orizzontale dei fornitori disponibili per la commodity (logo, nome, link a pagina fornitore).
+**Scopo**: iniezione della constant WP `$IT_NRJ0_simulatore_bolletta_fullwidth$` — shortcode Papernest che WP render-time sostituisce con simulatore bolletta fullwidth interattivo. Posizionato **dopo Block 08 orari grid** (dopo chiusura `.pvo-orari-grid</div>`), **prima del comment Block 09**.
+
+**Struttura HTML**:
+```html
+  </div>  <!-- close .pvo-orari-grid -->
+
+  $IT_NRJ0_simulatore_bolletta_fullwidth$
+
+<!-- ══════════════════════════════════════════════
+     Block 09 — Provider carousel
+     ══════════════════════════════════════════════ -->
+```
+
+**Scope**: dentro `.pvo-testo` wrapper (inside). User decision 2026-04-21 — se crea problemi di rendering WP, sposta fuori da `.pvo-testo` o in Gutenberg block separato.
+
+**Gotchas**:
+- Shortcode va su riga singola, **no wrap HTML, no styling custom**. WP lo processa solo se literal match.
+- Gas/fibra/mobile/acqua: shortcode può variare (es. `$IT_NRJ0_simulatore_gas_fullwidth$`). Parametrizzare tramite input JSON field `simulatore_shortcode` se serve.
+
+---
+
+## Blocco 09 — Card fornitori scrolling (v0.3 2026-04-21)
+
+**Scopo**: carosello orizzontale dei fornitori disponibili per la commodity (placeholder testuali colorati + nome, link a pagina fornitore). Marquee CSS infinite scroll (10 card original + 10 `aria-hidden` duplicate).
+
+**Logo = placeholder testuale, NON img** (cambio v0.3 vs v0.2 che usava `<img>` loghi). Allineamento a pagina live luce-fisso. Struttura:
+```html
+<div class="pvo-provider-card">
+  <a href="/luce-gas/fornitori-energia-elettrica/{{slug}}/offerte" class="pvo-provider-link" rel="noopener">
+    <div class="pvo-provider-logo-wrap">
+      <span class="pvo-provider-logo-placeholder" style="background:{{brand_color}}">{{3_letter_code}}</span>
+    </div>
+    <span class="pvo-provider-name">{{nome}}</span>
+  </a>
+</div>
+```
+
+**Heading**: `<p class="pvo-provider-heading">I principali fornitori di energia in Italia</p>` **dentro** `.pvo-provider-wrap`, **non** H2 esterno (stylizzato come caption uppercase 13px muted, non come heading). Allineato a pagina live.
+
+**Brand color + 3-letter codes** (fissi cross-commodity per luce):
+| Fornitore | Bg color | Code |
+|---|---|---|
+| Enel Energia | `#007ac2` | Enel |
+| Octopus Energy | `#ec4ba2` | Oct. |
+| A2A Energia | `#0f3557` | A2A |
+| Edison | `#e30613` | EDS |
+| Eni Plenitude | `#f5a800` (text `#1b194d`) | Eni |
+| Sorgenia | `#8dc63f` | SRG |
+| Iren | `#0057a8` | Iren |
+| Illumia | `#ff6600` | ILL |
+| Wekiwi | `#4db88c` | WKW |
+| NeN | `#6c4e9b` | NeN |
 
 **Input dati** (`§ fornitori`):
 ```json
 {
   "fornitori": [
-    {"nome": "", "logo_url": "", "url": ""}
+    {"nome": "", "slug": "", "brand_color": "#", "logo_code": "XXX", "url": ""}
   ]
 }
 ```
 
-**Componente condiviso**: usa `../../generali/provider-carousel/` (css + js già presenti). L'assemble-page deve copiare/inlinare il contenuto del carousel shared, sostituendo solo la lista fornitori.
-
-**Output HTML**: slider orizzontale responsive con JS vanilla (scroll + eventuali bottoni prev/next).
+**Componente condiviso**: riferimento `../../generali/provider-carousel/` per marquee CSS + JS. L'assemble-page inlina + swap lista fornitori.
 
 **Design tokens**:
-- Card fornitore: background `#ffffff`, border `1px solid #e7e5e4`, radius `8px`, padding 16/24, min-width 160px
-- Logo: max-height 48px, object-fit contain
-- Nome fornitore: weight 500, size sm 14, navy
-- Hover: shadow sm → md, transform scale(1.02) via CSS transition
-- Bottoni navigation (se presenti): icona Lucide chevron-left/right 24px, bg `#5a52ff`, circle 40px, shadow primary
-- Riferimento Figma: [07] Provider Card Grid
+- Card fornitore: background `#ffffff`, border `1px solid #e7e5e4`, radius `8px`, padding 16/24, min-width 160px.
+- Logo placeholder: size ~48px text, weight 800, color white (o `#1b194d` se bg chiaro), padding 6/10, radius 6, text-transform uppercase.
+- Nome fornitore: weight 500, size sm 14, navy.
+- Marquee track: 20 cards totali (10 visibili + 10 duplicate `aria-hidden="true"` con `tabindex="-1"`), animation CSS infinite.
+- Riferimento Figma: [07] Provider Card Grid.
+
+**Why placeholder e non img**: WP paste robustness. I loghi `<img>` richiedono URL assets papernest CDN sempre live, se un URL si rompe la card si vede vuota. Placeholder testuali sono self-contained, zero dipendenze esterne, stile coerente con pagina live.
+
+**Gotchas**:
+- Heading `<p>` non `<h2>`: non entra nel TOC H2 della pagina. Scelta SEO: H2 "I principali fornitori" non aggiunge valore keyword (le card linkano comunque alle pagine fornitore-specifiche già indicizzate).
+- Duplicate 10 card `aria-hidden="true"` + `tabindex="-1"` per marquee infinite scroll senza focus trap.
 
 ---
 

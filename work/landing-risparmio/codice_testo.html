@@ -147,11 +147,12 @@
 .ckq .ckq-loading .ckq-spinner{display:inline-block;width:28px;height:28px;border:3px solid #e8e7f0;border-top-color:#5A51FF;border-radius:50%;animation:ckq-spin .8s linear infinite}
 @keyframes ckq-spin{to{transform:rotate(360deg)}}
 .ckq .ckq-sr.ckq-loaded .ckq-loading{display:none}
-/* CSS fallback: auto-reveal results after 1.4s even without JS */
+/* CSS fallback: auto-reveal results at 1.8s if JS fails to add .ckq-loaded (cold-load safety net) */
 @keyframes ckq-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ckq-spin-hide{0%{opacity:1;max-height:200px;padding:30px 20px}99%{opacity:0;max-height:200px}100%{opacity:0;max-height:0;overflow:hidden;padding:0}}
-/* JS drives reveal via .ckq-loaded class (added ~1s after quiz click by runCalc → _finishQuiz).
-   No CSS animation safety net — conflicts with .ckq-loaded transition. Triple try/catch in runCalc prevents throws. */
+@keyframes ckq-spin-hide{0%,99%{opacity:1;max-height:200px;padding:30px 20px}100%{opacity:0;max-height:0;overflow:hidden;padding:0}}
+.ckq #ck-gr:checked ~ .ckq-sr:not(.ckq-loaded) .ckq-res,
+.ckq #ck-gr:checked ~ .ckq-sr:not(.ckq-loaded) .ckq-offers{animation:ckq-appear .5s ease 1.8s forwards}
+.ckq #ck-gr:checked ~ .ckq-sr:not(.ckq-loaded) .ckq-loading{animation:ckq-spin-hide .4s linear 1.8s forwards}
 
 /* ═══ TK — Content section styles ═══ */
 .tk *,.tk *::before,.tk *::after{box-sizing:border-box}
@@ -1221,7 +1222,7 @@ setTimeout(function(){try{
 
     var fornitori=[];
     var hasNewFormat=Object.keys(_partnerOffers).length>0;
-    var cfg=(_landingData&&_landingData.config)?_landingData.config:{};
+    var cfg=(_landingData&&_landingData.config)?_landingData.config:_fallbackConfig;
 
     if(hasNewFormat&&_partners.length>=3){
       // === v1.0: use offerte_db for partner costs (requires >=3 partners — otherwise use fallback) ===
@@ -1702,28 +1703,31 @@ setTimeout(function(){try{
       }
     }catch(ex){console.warn('[_applyLandingData]',ex);}
   }
-  if(LANDING_DATA_URL){
-    var _ldCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
-    var _ldTimeoutId=setTimeout(function(){
-      if(_ldCtrl){try{_ldCtrl.abort();}catch(e){}}
-    },4000);
-    var _ldOpts={cache:'no-store'};
-    if(_ldCtrl)_ldOpts.signal=_ldCtrl.signal;
-    var _ldUrl=LANDING_DATA_URL+(LANDING_DATA_URL.indexOf('?')>=0?'&':'?')+'t='+Date.now();
-    fetch(_ldUrl,_ldOpts)
-      .then(function(r){clearTimeout(_ldTimeoutId);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-      .then(function(data){_applyLandingData(data);})
-      .catch(function(err){
-        clearTimeout(_ldTimeoutId);
-        console.warn('[LandingData] Fetch fallito:',((err&&err.message)||String(err)));
-        // No action needed — runCalc renders optimistically using fallback bundle on its own
-      });
-  }
-
   // Init affiliate partners (Plenitude, Sorgenia) before Sheet arrives so accordion + quiz have data
   try{normalizeOffers({fornitori:[]});}catch(e){console.warn('[initNormalize]',e);}
   // Initial accordion render with _nonPartnerOffers (uses default _userKwh/_userSmc until quiz done)
-  try{buildAccordion({config:{}});}catch(e){console.warn('[initAccordion]',e);}
+  try{buildAccordion({config:_fallbackConfig});}catch(e){console.warn('[initAccordion]',e);}
+
+  // Fetch Sheet data (isolated try/catch — sync throws from fetch() must not break listener/pie setup below)
+  try{
+    if(LANDING_DATA_URL){
+      var _ldCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var _ldTimeoutId=setTimeout(function(){
+        if(_ldCtrl){try{_ldCtrl.abort();}catch(e){}}
+      },4000);
+      var _ldOpts={cache:'no-store'};
+      if(_ldCtrl)_ldOpts.signal=_ldCtrl.signal;
+      var _ldUrl=LANDING_DATA_URL+(LANDING_DATA_URL.indexOf('?')>=0?'&':'?')+'t='+Date.now();
+      fetch(_ldUrl,_ldOpts)
+        .then(function(r){clearTimeout(_ldTimeoutId);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+        .then(function(data){_applyLandingData(data);})
+        .catch(function(err){
+          clearTimeout(_ldTimeoutId);
+          console.warn('[LandingData] Fetch fallito:',((err&&err.message)||String(err)));
+          // No action needed — runCalc renders optimistically using fallback bundle on its own
+        });
+    }
+  }catch(_fetchSyncErr){console.warn('[LandingData sync]',_fetchSyncErr);}
 
   // Listen to tipo radio changes to re-filter accordion in real-time
   var tipoRadios=document.querySelectorAll('input[name="ck-tipo"]');

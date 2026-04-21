@@ -1,6 +1,6 @@
 ---
 name: generate-vertical-page
-description: "Pipeline end-to-end per generare una pagina verticale offerte papernest (luce/gas/luce-gas × fisso/variabile) a partire da input JSON (podio + tabella + cluster + fornitori). Produce codice_intro + codice_testo + metadata + audit. Trigger: 'genera pagina verticale', 'crea pagina offerte {commodity}', 'offerte-vert build {commodity}-{tariffa}'"
+description: "Pipeline end-to-end per generare una pagina verticale offerte papernest (luce/gas/luce-gas × fisso/variabile) a partire da input JSON (podio + tabella + cluster + fornitori). Produce codice_intro + codice_testo + metadata + audit. v0.3 2026-04-21: Block 04 cluster accordion-per-card, Block 05 semplificato (no chart), carousel placeholder testuali, simulatore shortcode post-Block 08. Trigger: 'genera pagina verticale', 'crea pagina offerte {commodity}', 'offerte-vert build {commodity}-{tariffa}'"
 ---
 
 # generate-vertical-page
@@ -23,28 +23,31 @@ description: "Pipeline end-to-end per generare una pagina verticale offerte pape
 | 4 | gas | variabile | `/luce-gas/compara/offerte-gas/prezzo-variabile/` | 03, 04, 05, 06, 07, 09, 10 (no 08) |
 | 5 | luce-gas (dual) | fisso | `/luce-gas/compara/offerte-luce-gas/prezzo-fisso/` | 03, 04, 05, 06, 07, 08, 09, 10 |
 
-## Filosofia — fotocopia fedele della pagina live luce-fisso
+## Filosofia — fotocopia fedele della pagina live + refinements v0.3
 
-Il template `pages/luce_testo.html` è **gold standard visuale** (copia della pagina live `papernest.it/luce-gas/compara/offerte-luce/prezzo-fisso/`). La skill produce **fotocopia 1:1 adattata** alla combo commodity+tariffa:
+Il template `pages/luce_testo.html` è **gold standard visuale** (pagina live luce-fisso). La skill produce **fotocopia adattata** con le evoluzioni v0.3 (2026-04-21):
 
-- **Block 05** (Prezzo fisso o variabile + chart + compare): **preservato byte-identico** — zero rewrites tariffa su testo. Il testo spiega ENTRAMBE le formule ed è simmetrico.
-- **Block 03/04/06/07/08/09/10**: swap dati + rewrites tariffa su H2/heading ma struttura identica.
-- **Tabella comparativa fisso vs variabile** (2 colonne): iniettata dentro Block 05 prima del chart.
-- **Accordion fornitori** ("Le principali offerte dei fornitori a prezzo {tariffa}"): appeso dentro Block 04 area (prima di Block 05), raggruppa TUTTE le offerte del JSON per fornitore unique.
-- **Carousel marquee** (Block 09): template-identico, H2 "I principali fornitori di energia in Italia", marquee CSS infinite scroll (10 original + 10 `aria-hidden` duplicate).
-- **FAQ** (Block 10): H2 + H3 domande + P risposte. NO accordion (design decisione 2026-04-21 allineata a pagina live). 7 Q/A (4 generali + 3 nicchia). Anche in metadata.json per schema JSON-LD.
+- **Block 04 cluster → accordion-per-card**: le 6 card cluster diventano accordion indipendenti (head clickable con icon+H3+arrow, body hidden con desc+3 offerte). Default chiuso. Multi-open ammesso. Classi `.pvo-cluster-card[data-open]`, `.pvo-cluster-head`, `.pvo-cluster-body[hidden]`, `.pvo-cluster-arrow`. JS handler in script globale.
+- **Block 05 semplificato** — **NON più preservato byte-identico**. Struttura ridotta: H2 "Prezzo fisso o variabile..." + 1 paragrafo intro + 2 tabelle `pvo-compare-wrap` fisso/variabile + **nuova H2** "Come si calcola il prezzo {tariffa} in bolletta" + paragrafo breakdown bolletta. Rimossi: 5 H3 sotto-sezioni + SVG chart scenari (calm/escalation/volatile). CSS `.pvo-chart-*` e JS chart handler restano (dead code safe, no side effect).
+- **Accordion fornitori** ("Le principali offerte dei fornitori a prezzo {tariffa}") tra Block 04 e Block 05. 1 item per fornitore unique con toggle indipendente. Pricing format: `PUN + X €/kWh [ · quota Y €/mese]` per variabile (trasparente) o `€ XX,XX/mese` per fisso.
+- **Simulatore shortcode** `$IT_NRJ0_simulatore_bolletta_fullwidth$` iniettato **dentro `.pvo-testo`** dopo chiusura `.pvo-orari-grid` (Block 08), prima del comment Block 09. Riga singola, no wrapper.
+- **Block 09 carousel**: placeholder testuali colorati (span con bg hex brand + codice 3-4 lettere) invece di `<img>` loghi. `<p class="pvo-provider-heading">` invece di H2 sopra il carousel. Marquee CSS infinite scroll (10 original + 10 `aria-hidden` duplicate).
+- **Block 10 FAQ**: H2 + 7×(H3+P), plain, no accordion. Metadata.json contiene FAQ strutturate per schema JSON-LD.
+- **Block 03/06/07/08**: swap dati + rewrites tariffa su H2/heading, struttura identica.
 
-### Ordine H2 finale (9 sezioni, stesso live)
+### Ordine finale (9 H2 + shortcode + heading 10, 2026-04-21 v0.3)
 
-1. Tutte le offerte {commodity} a prezzo {tariffa} di {mese} {anno} (Block 03 tabella)
-2. Offerte {commodity} a prezzo {tariffa}: stabilità e risparmio su misura per ogni esigenza (Block 04 cluster 6×3)
-3. Le principali offerte dei fornitori a prezzo {tariffa} (accordion fornitori)
-4. Prezzo fisso o variabile: quale conviene oggi per la {commodity}? (Block 05 preservato + comparativa + chart)
-5. Cosa pensano davvero gli utenti del prezzo {tariffa} (Block 06 sentiment donut + themes)
-6. Commenti reali da Reddit e YouTube (Block 07 carousel)
-7. Offerte {commodity} {tariffa}: monoraria, bioraria, multioraria (Block 08 — skip per gas)
-8. I principali fornitori di energia in Italia (Block 09 carousel marquee)
-9. Domande frequenti sulle offerte {commodity} a prezzo {tariffa} (Block 10 FAQ H2+H3+P)
+1. H2 "Tutte le offerte {commodity} a prezzo {tariffa} di {mese} {anno}" (Block 03 tabella)
+2. H2 "Offerte {commodity} a prezzo {tariffa}: stabilità e risparmio..." (Block 04 cluster accordion 6×3)
+3. H2 "Le principali offerte dei fornitori a prezzo {tariffa}" (fornitori accordion)
+4. H2 "Prezzo fisso o variabile: quale conviene oggi per la {commodity}?" (Block 05 semplificato + 2 tabelle)
+5. **H2 NUOVA** "Come si calcola il prezzo {tariffa} in bolletta" (+ p breakdown formula)
+6. H2 "Cosa pensano davvero gli utenti del prezzo {tariffa}" (Block 06 sentiment donut + themes)
+7. H2 "Commenti reali da Reddit e YouTube" (Block 07 carousel testimonial)
+8. H2 "Offerte {commodity} {tariffa}: monoraria, bioraria, multioraria" (Block 08 — skip per gas)
+   + `$IT_NRJ0_simulatore_bolletta_fullwidth$` shortcode (dopo Block 08)
+9. `<p class="pvo-provider-heading">` "I principali fornitori di energia in Italia" (Block 09 carousel marquee — **NO H2**)
+10. H2 "Domande frequenti sulle offerte {commodity} a prezzo {tariffa}" (Block 10 FAQ H2+H3+P)
 
 ## Dipendenze
 
@@ -335,3 +338,7 @@ FAQ: **7 Q/A totali** (4 generali cross-commodity + 3 nicchia specifiche commodi
 ---
 
 *v0.2 — 2026-04-21. Fotocopia fedele pagina live luce-fisso. Block 05 preservato byte-identico. Accordion fornitori + tabella comparativa fisso/var + carousel marquee + FAQ H2+H3+P allineati live. Variable pricing formula `((F1+PUN)×consumo+CCV)/12`. Consumo default 2700 kWh/anno luce.*
+
+*v0.3 — 2026-04-21. Refinements post-review user su luce-variabile: (1) Block 04 cluster accordion-per-card (6 card indipendenti toggle), (2) Block 05 semplificato — rimossi 5 H3 sotto-sezioni + chart SVG PUN/PSV, aggiunta nuova H2 "Come si calcola il prezzo {tariffa} in bolletta", (3) accordion fornitori riscritto con 1 item per fornitore + pricing formula trasparente (`PUN+X €/kWh · quota Y €/mese`), (4) shortcode `$IT_NRJ0_simulatore_bolletta_fullwidth$` iniettato dopo Block 08 dentro `.pvo-testo`, (5) Block 09 carousel loghi → placeholder testuali colorati (match fisso live). Block 05 NON più byte-identico cross-tariffa. Reference build: `output/luce_variabile/codice_testo.html` (1725 righe).*
+
+*v0.4 — 2026-04-21. Audit + fix `output/luce_variabile/codice_testo.html`: (1) rimosso `</div>` prematuro che chiudeva `.pvo-testo` prima di Block 05-10 — tutti i token CSS `--pvo-*` non propagavano ai blocchi 05-10; (2) rimosso chart SVG `#pvo-chart-01` residuo (non rimosso in v0.3); (3) riscritte 7 FAQ answers (erano tutte placeholder identiche); (4) rimosso H2 non-spec prima del shortcode simulatore; (5) fix mobile `.pvo-off-mtop`: `justify-content:space-between` per allineare stima a destra su ≤680px. Template `luce_variabile` validato — pronto WP. Gotchas documentati in `offerte-vert/CLAUDE.md §Lezioni apprese` §8-9.*
