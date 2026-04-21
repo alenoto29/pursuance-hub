@@ -1,0 +1,337 @@
+---
+name: generate-vertical-page
+description: "Pipeline end-to-end per generare una pagina verticale offerte papernest (luce/gas/luce-gas × fisso/variabile) a partire da input JSON (podio + tabella + cluster + fornitori). Produce codice_intro + codice_testo + metadata + audit. Trigger: 'genera pagina verticale', 'crea pagina offerte {commodity}', 'offerte-vert build {commodity}-{tariffa}'"
+---
+
+# generate-vertical-page
+
+## Intent
+
+- **Obiettivo**: da input JSON (podio 3 + tabella 12 + cluster 6×3 + fornitori) produrre 4 file per una pagina verticale offerte: `codice_intro.html` (blocco 01 WP), `codice_testo.html` (blocchi 03-09 WP), `metadata.json` (H1/title/meta/slug/schema JSON-LD incl. FAQPage) e `audit.md` (report page-checker).
+- **Ottimizza per**: (a) italiano eccellente umanizzato — pass italian-proofreader + anti-AI ban list, (b) accuratezza fattuale — tutti i dati visibili (prezzi, numeri, claim) derivano da input utente, mai generati; (c) freshness cross-page — 5 pagine stesso template ma testi varianti (copy library) + internal linking non sovrapposto (no-overlap cross-page); (d) WordPress compat — componenti stock ppn-* + gotchas wpautop/shadow DOM già validati sulla pagina luce-fisso.
+- **Sacrifica**: velocità one-shot (pipeline 5 step bloccanti con gate umano per wording) e varietà visiva (template fisso — differenziazione sta nei dati, non nel layout).
+- **Successo**: file build superano QA gates automatici (page-checker: 0 critici, ≤2 medi, Gulpease 55-70, score italiano ≥4/5, ≥10 internal link pertinenti) e user accetta wording dopo review.
+- **Fallimento**: inventare prezzi/numeri/offerte non presenti in input; produrre 2 pagine con blocco 05/08/10 testo identico (cannibalizzazione); superare pass AI detection < 20 su page_avg_ai; rompere WP con blank lines in `<style>`/`<script>`.
+
+## Commodity × Tariffa matrix (5 pagine totali)
+
+| # | Commodity | Tariffa | URL finale | Blocchi codice_testo |
+|---|---|---|---|---|
+| 1 | luce | fisso | `/luce-gas/compara/offerte-luce/prezzo-fisso/` | 03, 04, 05, 06, 07, 08, 09, 10 |
+| 2 | luce | variabile | `/luce-gas/compara/offerte-luce/prezzo-variabile/` | 03, 04, 05, 06, 07, 08, 09, 10 |
+| 3 | gas | fisso | `/luce-gas/compara/offerte-gas/prezzo-fisso/` | 03, 04, 05, 06, 07, 09, 10 (no 08) |
+| 4 | gas | variabile | `/luce-gas/compara/offerte-gas/prezzo-variabile/` | 03, 04, 05, 06, 07, 09, 10 (no 08) |
+| 5 | luce-gas (dual) | fisso | `/luce-gas/compara/offerte-luce-gas/prezzo-fisso/` | 03, 04, 05, 06, 07, 08, 09, 10 |
+
+## Filosofia — fotocopia fedele della pagina live luce-fisso
+
+Il template `pages/luce_testo.html` è **gold standard visuale** (copia della pagina live `papernest.it/luce-gas/compara/offerte-luce/prezzo-fisso/`). La skill produce **fotocopia 1:1 adattata** alla combo commodity+tariffa:
+
+- **Block 05** (Prezzo fisso o variabile + chart + compare): **preservato byte-identico** — zero rewrites tariffa su testo. Il testo spiega ENTRAMBE le formule ed è simmetrico.
+- **Block 03/04/06/07/08/09/10**: swap dati + rewrites tariffa su H2/heading ma struttura identica.
+- **Tabella comparativa fisso vs variabile** (2 colonne): iniettata dentro Block 05 prima del chart.
+- **Accordion fornitori** ("Le principali offerte dei fornitori a prezzo {tariffa}"): appeso dentro Block 04 area (prima di Block 05), raggruppa TUTTE le offerte del JSON per fornitore unique.
+- **Carousel marquee** (Block 09): template-identico, H2 "I principali fornitori di energia in Italia", marquee CSS infinite scroll (10 original + 10 `aria-hidden` duplicate).
+- **FAQ** (Block 10): H2 + H3 domande + P risposte. NO accordion (design decisione 2026-04-21 allineata a pagina live). 7 Q/A (4 generali + 3 nicchia). Anche in metadata.json per schema JSON-LD.
+
+### Ordine H2 finale (9 sezioni, stesso live)
+
+1. Tutte le offerte {commodity} a prezzo {tariffa} di {mese} {anno} (Block 03 tabella)
+2. Offerte {commodity} a prezzo {tariffa}: stabilità e risparmio su misura per ogni esigenza (Block 04 cluster 6×3)
+3. Le principali offerte dei fornitori a prezzo {tariffa} (accordion fornitori)
+4. Prezzo fisso o variabile: quale conviene oggi per la {commodity}? (Block 05 preservato + comparativa + chart)
+5. Cosa pensano davvero gli utenti del prezzo {tariffa} (Block 06 sentiment donut + themes)
+6. Commenti reali da Reddit e YouTube (Block 07 carousel)
+7. Offerte {commodity} {tariffa}: monoraria, bioraria, multioraria (Block 08 — skip per gas)
+8. I principali fornitori di energia in Italia (Block 09 carousel marquee)
+9. Domande frequenti sulle offerte {commodity} a prezzo {tariffa} (Block 10 FAQ H2+H3+P)
+
+## Dipendenze
+
+- **Template offerte-vert**: `work/pag-verticali-offerte/offerte-vert/components/` (HTML blocchi) + `SPEC.md` (contratto) + `pages/luce_testo.html` (reference build validato).
+- **Sentiment**: `work/sentiment-energia/insights/` (riusato cross-commodity stessa tariffa — vedi `references/sentiment-mapping.md`).
+- **Internal linking DB**: `work/internal-linking-database.md` (664 URL papernest, categorie + anchor consigliati).
+- **SEO frame**: chiamata in-pipeline a `work/skills/seo-audit/` per H1/title/meta e heading tree (1 audit per combo commodity+tariffa).
+- **QA gates**: `work/team-kit/skills/italian-proofreader/` + `work/team-kit/skills/page-checker/` (5 pilastri).
+- **Design system**: `work/design-system/CLAUDE.md` (gate HTML/CSS obbligatorio).
+
+## Gotchas
+
+1. **Input data hardcoded è errore**: nessun prezzo, numero, fornitore, claim va generato dalla skill. Tutto viene da `input.json`. Se un campo manca → `validate_input.py` fallisce, pipeline stop. Non improvvisare mai.
+2. **Sentiment cross-commodity stessa tariffa**: luce-fisso ↔ gas-fisso usano stessi commenti/donut/verbatim; luce-variabile ↔ gas-variabile idem. Variabile è **complementare** a fisso (angle opposto: hedging al rialzo vs. cogliere ribassi). Vedi `references/sentiment-mapping.md`. Mai re-scrapare.
+3. **wpautop trap (critico)**: zero righe vuote dentro `<style>` e `<script>`. Lo script `run_gates.py` esegue check awk obbligatorio post-build. Se trova blank line → fail. Root cause documentato in `offerte-vert/CLAUDE.md § Lezioni apprese`.
+4. **Cluster titoli fissi**: stessi 6 cross-commodity (green, prezzo bloccato, partita IVA, seconda casa, casa/famiglia, business). Cambiano le 3 offerte dentro, non i titoli. Se input porta titoli diversi → fail (prevenire drift editoriale).
+5. **Anti-overlap blocchi 05/08**: 5 pagine stesso template rischiano testo identico. Skill usa `references/copy-library.md` (≥3 varianti per blocco per commodity+tariffa) e **rotazione deterministica**: hash(commodity+tariffa) → indice variante. Stessa combo → stessa variante (idempotente). Diverse combo → varianti diverse.
+6. **Anti-AI wording**: ban list `references/anti-ai-banlist.md` contiene filler che avvelenano page_avg_ai del page-checker. Esempi: "nel mondo di oggi", "strumento utile", "guida completa", "soluzione efficace", "scegliere con consapevolezza", "esplora le migliori opzioni". Pre-check regex prima del gate.
+7. **Link internal no-overlap cross-page**: ogni pagina usa ≥10 internal link ma **subset diverso** dalle altre 4. Lo script `pick_internal_links.py` mantiene `state/links_used.json` (per pagina) + pool globale per commodity. Evita che luce-fisso e luce-variabile si linkino le stesse 10 URL.
+8. **Gas no blocco 08**: gas non ha monoraria/bioraria/multioraria. Skill salta blocco 08 quando `commodity==gas`. Non provare a reinterpretarlo come "fasce consumo" o simili — buttare.
+
+## Runtime Rules (max 8)
+
+1. **Input obbligatorio**: `input.json` validato contro `schemas/input.json`. 3 podio + 12 tabella + 6×3 cluster + N fornitori + commodity + tariffa. Campo mancante = stop.
+2. **Pipeline sequenziale 5 step**, checkpoint `.tmp/` tra ogni step. Fallimento → rilanciare dallo step fallito, non dall'inizio.
+3. **Gate umano obbligatorio dopo step 4** (wording). User deve accettare il draft testuale prima del freeze. Skill NON pubblica autonomamente.
+4. **Gate QA automatico step 5** (page-checker). Se critici>0 o medi>2 → build marcata `NEEDS_FIX`, non `READY`. User decide se forzare o iterare.
+5. **Idempotenza**: stesso input.json → stesso output byte-identico. Hash input nel metadata per traceability. Rebuild senza modifiche = no-op.
+6. **Zero inventi**: prezzo/numero/fornitore assente da input → NON rimpiazzare con placeholder né valore plausibile. Fail esplicito.
+7. **Font-family: inherit !important** su tutto il `.pvo-testo` (regola validata in WP). Mai hardcodare `'Avenir'`.
+8. **WP hygiene post-build**: awk check blank lines `<style>`/`<script>` + check inline style <500 char + check `addEventListener` (no `onclick`/`onchange`). Fail automatico.
+
+## Test Prompt
+
+**Test 1 — luce-variabile build completo**:
+Input: `examples/luce_variabile_input.json` valido.
+Atteso: 4 file in `output/luce_variabile/` (intro, testo, metadata, audit). Audit Gulpease 55-70, score IT ≥4/5, page_avg_ai <20, ≥10 link pertinenti. Testo blocco 05 variante #2 (hash luce+variabile), blocco 08 variante #2, nessuna frase dalla ban list. Sentiment donut riuso dati luce-variabile (complementare a luce-fisso).
+
+**Test 2 — gas-fisso senza blocco 08**:
+Input valido per gas-fisso.
+Atteso: codice_testo contiene blocchi 03-07 + 09 (niente blocco 08 nel DOM, niente heading "Monoraria/bioraria"). Sentiment donut riuso dati luce-fisso. URL metadata = `/luce-gas/compara/offerte-gas/prezzo-fisso/`.
+
+**Test 3 — input degenere**:
+Input con `cluster[2].offerte.length == 2` (invece di 3).
+Atteso: `validate_input.py` esce con code 1, messaggio chiaro, nessun file prodotto.
+
+**Test 4 — idempotenza**:
+Stesso input 2 volte → output byte-identico (diff = 0).
+
+**Test 5 — anti-overlap cross-page**:
+Build luce-fisso poi luce-variabile. Internal link list luce-variabile ha ≤30% overlap con luce-fisso. Testo blocco 05 luce-fisso ≠ luce-variabile (Levenshtein distance alta).
+
+## Input
+
+**Obbligatorio** (`input.json`, validato contro `schemas/input.json`):
+
+```json
+{
+  "commodity": "luce" | "gas" | "luce-gas",
+  "tariffa": "fisso" | "variabile",
+  "pun_kwh": "0,23000",   // obbligatorio se commodity=luce + tariffa=variabile
+  "psv_smc": "0,XX",       // obbligatorio se commodity=gas + tariffa=variabile
+  "podio": [
+    {
+      "pos": 1, "fornitore": "", "logo_url": "",
+      "nome_offerta": "",
+      "prezzo_mese": "25,16",   // obbligatorio per tariffa=fisso, calcolato per variabile
+      "f1_kwh": "0,042",          // obbligatorio per luce+variabile (può essere 0)
+      "ccv_anno": "48,00",        // obbligatorio per luce+variabile
+      "partner": false, "highlighted": true,
+      "cta_call": { "label": "", "url": "" },
+      "cta_app":  { "label": "", "url": "" }
+    }
+  ],
+  "tabella": {
+    "banner": "",
+    "visibili": [ { "offerta": "", "fornitore": "", "stima_mensile": "€ XX,XX" } ],
+    "accordion": [ { "offerta": "", "fornitore": "", "stima_mensile": "€ XX,XX" } ]
+  },
+  "cluster": [
+    {
+      "titolo": "Offerte green" | "Offerte prezzo bloccato" | "Offerte partita IVA" | "Offerte seconda casa" | "Offerte casa/famiglia" | "Offerte business" | "Offerte PLACET" | "Offerte consumo alto" | "Offerte digital",
+      "icona": "leaf|shield|home|briefcase|zap|monitor|users|lock|building",
+      "descrizione_breve": "",
+      "offerte": [
+        { "fornitore": "", "nome": "", "prezzo": "",
+          "f1_kwh": "0,042", "ccv_anno": "48,00",
+          "cta_url": "" }
+      ]
+    }
+  ],
+  "fornitori": [ { "nome": "", "logo_url": "", "url": "" } ],
+  "seed_consumi": {
+    "kwh_annui": 2700,       // preferred (famiglia 4 persone italiane)
+    "smc_annui": 1400,       // gas
+    "profilo": "famiglia 4 persone"
+  }
+}
+```
+
+**Formula pricing variabile** (applicata automaticamente per `tariffa=variabile`):
+
+```
+stima_mensile_eur = ((F1 + PUN/PSV) × consumo_annuo + CCV) / 12
+```
+
+Dove F1 può essere 0 (offerta solo-indice senza spread). Output inserito in `prezzo_mese` (podio), `stima_mensile` (tabella), `prezzo` (cluster).
+
+**Conteggi esatti** (enforcement in `validate_input.py`):
+- `podio.length == 3` (uno deve avere `highlighted: true`)
+- `tabella.visibili.length == 7` + `tabella.accordion.length == 5` → 12 totali
+- `cluster.length == 6`, ogni `cluster[i].offerte.length == 3`
+- `cluster[].titolo` ∈ 6 titoli fissi (no drift)
+- `fornitori.length >= 8`
+- `commodity`/`tariffa` dal dominio consentito (no `commodity=="gas" && tariffa=="X"` arbitrario)
+
+**Errore se manca**: qualsiasi campo obbligatorio o conteggio sbagliato → `validate_input.py` exit 1 con messaggio puntuale. Nessun fallback, nessun default per dati di prezzo/fornitore.
+
+## Workflow
+
+Pipeline 5 step, checkpoint in `.tmp/{commodity}_{tariffa}/`:
+
+### Step 1 — validate_input
+
+```bash
+python3 scripts/validate_input.py --input input.json
+```
+
+- Check schema + conteggi (sopra).
+- Check commodity/tariffa combo (`gas` → `tariffa` ∈ {fisso, variabile}; `luce-gas` → `tariffa` == `fisso` obbligatorio).
+- Check URL logo_url raggiungibili (HEAD request, timeout 3s, skip se offline).
+- Output: `.tmp/{c}_{t}/01_validated.json` (normalizzato, UTF-8, campi trimmed).
+
+### Step 2 — seo_frame
+
+Invocare skill `work/skills/seo-audit/` con query:
+- `offerte {commodity} prezzo {tariffa}` (es. `offerte gas prezzo variabile`)
+
+Output dell'audit → `.tmp/{c}_{t}/02_seo.json`:
+```json
+{
+  "h1": "Migliori offerte {commodity} a prezzo {tariffa} di {mese} {anno}",
+  "title": "Offerte {commodity} prezzo {tariffa} {mese} {anno}: le migliori | papernest",
+  "meta_description": "",
+  "heading_tree": [ { "level": 2, "text": "" } ],
+  "primary_keyword": "",
+  "secondary_keywords": [],
+  "faq_candidates": []
+}
+```
+
+> Se `seo-audit` output è stale (>30 giorni) o mancante → flag WARNING nel metadata finale ma non bloccare pipeline.
+
+### Step 3 — assemble
+
+Build draft HTML dei blocchi del codice_testo da `components/` + `02_seo.json` + `01_validated.json`.
+
+Per ogni blocco attivo secondo la matrix commodity×tariffa:
+- Leggere template `components/NN_*.html`
+- Sostituire placeholder: `{{H2}}`, `{{PODIO[N].*}}`, `{{TABELLA.*}}`, `{{CLUSTER[N].*}}`, `{{FORNITORI[N].*}}`, `{{ITALY_MESE_ANNO}}`, `{{IT_TODAY_DATE}}`, `{{CONSUMO_REF}}`.
+- Per blocco 05 (fisso vs variabile): pick variante da `references/copy-library.md § 05-{commodity}-{tariffa}` usando hash deterministico.
+- Per blocco 08 (orari): skip se `commodity == gas`; pick variante se `luce` o `luce-gas`.
+- Per blocchi 06/07 (sentiment): inject dati da `sentiment-energia/insights/` secondo mapping `references/sentiment-mapping.md`.
+
+Selezione internal link:
+```bash
+python3 scripts/pick_internal_links.py \
+  --commodity {c} --tariffa {t} \
+  --db work/internal-linking-database.md \
+  --state state/links_used.json \
+  --min 12 --out .tmp/{c}_{t}/03_links.json
+```
+
+Merge link selezionati nei blocchi (regex substitution di key testuali → `<a class="pvo-link" href="...">anchor</a>`, max 1 link per paragrafo).
+
+Output: `.tmp/{c}_{t}/03_codice_intro.html` + `03_codice_testo.html` (draft).
+
+### Step 4 — wording_guard
+
+Pass 1: **ban list anti-AI** (`references/anti-ai-banlist.md`).
+```bash
+python3 scripts/check_banlist.py --in .tmp/{c}_{t}/03_codice_testo.html
+```
+Fail → sostituzione automatica con alternativa dalla ban list (mapping in file), re-check.
+
+Pass 2: **italian-proofreader**.
+```bash
+python3 -m skill_runner italian-proofreader \
+  --file .tmp/{c}_{t}/03_codice_testo.html
+```
+Skill legge file + produce in-place correzioni accenti/grammatica/registro `tu`.
+
+Pass 3: **umanizzazione** — prompt LLM dedicato per variare sentence length (distribuzione Paisa-like: 27/28/25/19% S/M/L/VL), evitare monotonie connettori, mantenere registro `tu`. Output HTML finale.
+
+**🛑 GATE UMANO**: skill stampa summary delle modifiche (diff unificato) e chiede conferma. User ha 3 opzioni:
+- `accept` → prosegue step 5
+- `retry` → rilanciare step 4 con seed diverso
+- `manual` → user edita `.tmp/{c}_{t}/04_codice_testo.html` a mano, poi `accept`
+
+Output: `.tmp/{c}_{t}/04_codice_intro.html` + `04_codice_testo.html` (approvato).
+
+### Step 5 — audit_gate
+
+```bash
+python3 scripts/run_gates.py --dir .tmp/{c}_{t}/
+```
+
+Esegue:
+- WP hygiene: awk blank-lines check, inline style <500, no inline handler, `setTimeout(..., 300)` wrapper presente.
+- **page-checker 5 pilastri** su HTML assemblato (intro+testo uniti in preview temporaneo).
+- Verdetto automatico:
+  - `READY`: 0 critici, ≤2 medi, Gulpease 55-70, score IT ≥4, page_avg_ai <20, ≥10 link.
+  - `NEEDS_FIX`: violazione qualsiasi gate sopra.
+
+Output finale (solo se `READY` o user forza):
+- `output/{c}_{t}/codice_intro.html`
+- `output/{c}_{t}/codice_testo.html`
+- `output/{c}_{t}/metadata.json`
+- `output/{c}_{t}/audit.md`
+
+## Output
+
+**`codice_intro.html`** — blocco 01 da paste in campo WP `codice_intro`. Contenuto: `<ppn-intro>` + ARERA badge + `<ppn-podium>` + `<ppn-accordion>` + `<ppn-cta-block-double>` ×2. Vedi `offerte-vert/pages/01_intro.html` come reference validato WP.
+
+**`codice_testo.html`** — blocchi attivi (vedi matrix) da paste in campo WP `codice_testo`. Include `<style>` local scope `.pvo-testo`, markup blocchi, `<script>` con feature registrate indipendentemente (carousel + chart scenari + accordion blocchi specifici).
+
+**`metadata.json`**:
+```json
+{
+  "commodity": "luce",
+  "tariffa": "variabile",
+  "url": "/luce-gas/compara/offerte-luce/prezzo-variabile/",
+  "slug": "offerte-luce-prezzo-variabile",
+  "h1": "",
+  "title": "",
+  "meta_description": "",
+  "og_image": "",
+  "faq": [
+    { "domanda": "plain text", "risposta_html": "<p>...</p>" }
+  ],
+  "schema_jsonld": "{...@graph con Organization + WebSite + WebPage + Article + ItemList + FAQPage + BreadcrumbList...}",
+  "input_hash": "sha256:...",
+  "build_timestamp": "2026-04-21T...",
+  "copy_variant_block_05": "v2",
+  "copy_variant_block_08": "v1",
+  "internal_links_used": [ "https://www.papernest.it/..." ]
+}
+```
+
+FAQ: **7 Q/A totali** (4 generali cross-commodity + 3 nicchia specifiche commodity+tariffa). Formato: `domanda` plain text, `risposta_html` wrappata in `<p>` (permette markup link/strong).
+
+**`audit.md`** — report page-checker completo (5 pilastri + verdetto + fix prioritari).
+
+## QA Gates
+
+| # | Check | Pass condition | Script |
+|---|---|---|---|
+| 1 | Input valido | Schema + conteggi esatti | `validate_input.py` |
+| 2 | Commodity×tariffa combo consentita | Matrix sopra | `validate_input.py` |
+| 3 | Cluster titoli = 6 fissi | Nessun drift | `validate_input.py` |
+| 4 | Nessun campo dati inventato | Tutti i campi testuali visibili derivano da input | `audit_trace.py` |
+| 5 | Ban list AI assente | Zero match regex | `check_banlist.py` |
+| 6 | Italian-proofreader pass | Zero errori accenti/grammatica/registro | skill italian-proofreader |
+| 7 | page-checker verdict | `Pubblicabile` o user force | skill page-checker |
+| 8 | WP hygiene | No blank line in `<style>`/`<script>`, no inline handler, inline style <500 char | `run_gates.py` |
+| 9 | Sentiment mapping rispettato | luce-fisso↔gas-fisso, luce-var↔gas-var, fonte documentata | `sentiment-mapping.md` |
+| 10 | Internal link ≥10 + no-overlap cross-page | `links_used.json` overlap ≤30% con altre combo | `pick_internal_links.py` |
+| 11 | Copy variant deterministica | Hash(commodity+tariffa) → indice variante in metadata | `metadata.json` |
+| 12 | Idempotenza | Rebuild stesso input → output byte-identico | diff test |
+| 13 | FAQ 7 Q/A (4+3) solo in metadata | Nessun blocco 10 nel codice_testo | `run_gates.py` |
+| 14 | Design system tokens | No hex custom, H2 weight 700, Avenir via inherit | `ppn-design-system` (leggere work/design-system/CLAUDE.md prima) |
+| 15 | URL pattern | `/luce-gas/compara/offerte-{commodity}/prezzo-{tariffa}/` | `validate_input.py` |
+
+## File referenziati
+
+- `references/anti-ai-banlist.md` — filler da evitare + mapping sostituzioni
+- `references/copy-library.md` — varianti testo blocchi 05/08 (legacy, ora Block 05 preservato 1:1)
+- `references/sentiment-mapping.md` — regola riuso dati luce↔gas per tariffa
+- `schemas/input.json` — JSON schema validation
+- `scripts/validate_input.py` — step 1
+- `scripts/pick_internal_links.py` — step 3 link selection
+- `scripts/assemble.py` — step 3 main builder (fotocopia template + data swap + nuovi blocchi)
+- `scripts/check_banlist.py` — step 4 pass 1
+- `scripts/run_gates.py` — step 5 orchestrazione gate
+- `examples/luce_variabile_input.json` — reference input
+- `input/luce_variabile.json` — input reale prima pagina (replicabile per altre 3)
+
+---
+
+*v0.2 — 2026-04-21. Fotocopia fedele pagina live luce-fisso. Block 05 preservato byte-identico. Accordion fornitori + tabella comparativa fisso/var + carousel marquee + FAQ H2+H3+P allineati live. Variable pricing formula `((F1+PUN)×consumo+CCV)/12`. Consumo default 2700 kWh/anno luce.*

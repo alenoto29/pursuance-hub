@@ -1,0 +1,235 @@
+<!-- offerte-vert / block 01 — Intro (codice_intro WP field)
+     Include: ppn-intro + ARERA badge + ppn-podium + ppn-accordion + ppn-cta-block-double (x2)
+     Spec: ../SPEC.md § Blocco 01
+
+     Customizzazioni:
+       - No star rating (rating omesso + CSS fallback)
+       - Phone CTA nella prima card (CVA, highlighted)
+       - Badge "Partner di Papernest" (viola) INSIDE card top-right per partner
+       - Badge "Fornitore non partner di Papernest" (viola outline) INSIDE card bottom per non partner
+       - Accordion DOPO il podio (non prima)
+       - JS badge injection: match per contenuto card (robusto a reordering del componente) -->
+
+<style>  /* ── Spacing compatto intro: ridurre whitespace tra blocchi ── */
+  .pvo-intro-wrap ppn-intro { display: block; margin: 0 0 4px; }
+  /* ── ARERA update pill ── */
+  .pvo-intro-arera {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    background-color: #f0f3ff;
+    border: 1px solid #e0e7ff;
+    border-radius: 9999px;
+    margin: 4px 0 10px;
+  }
+  .pvo-intro-arera-dot {
+    width: 8px; height: 8px;
+    background-color: #5a52ff;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .pvo-intro-arera-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: #5a52ff;
+    letter-spacing: 0.1px;
+    font-family: inherit;
+  }
+  /* ── ppn-podium wrapper ── */
+  .pvo-intro-wrap ppn-podium { display: block; position: relative; max-width: 100%; overflow: hidden; }
+  .pvo-intro-wrap img { max-width: 100%; height: auto; }
+  /* Ridurre padding eccessivo del podium server-rendered (Tailwind py-20 = 80px) */
+  .pvo-podio-outer section { padding-top: 12px !important; padding-bottom: 8px !important; }
+  .pvo-podio-outer section > div { gap: 16px !important; }
+  /* Hide star rating + collassa lo spazio che occupavano (evita dead whitespace) */
+  .pvo-intro-wrap ppn-podium [class*="rating"],
+  .pvo-intro-wrap ppn-podium [class*="star"],
+  .pvo-intro-wrap ppn-podium [class*="Rating"],
+  .pvo-intro-wrap ppn-podium [class*="Star"],
+  .pvo-intro-wrap ppn-podium [class*="vote"] {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  /* Compatta il padding interno delle card + centra contenuto per armonia spaziale */
+  .pvo-intro-wrap ppn-podium [class*="card"],
+  .pvo-intro-wrap ppn-podium [class*="item"],
+  .pvo-intro-wrap ppn-podium [class*="col"] {
+    padding-bottom: 18px !important;
+    text-align: center !important;
+  }
+  .pvo-intro-wrap ppn-podium [class*="card"] *,
+  .pvo-intro-wrap ppn-podium [class*="item"] *,
+  .pvo-intro-wrap ppn-podium [class*="col"] * {
+    text-align: center !important;
+  }
+  /* ── Mobile podium custom ── */
+  .pvo-podio-mobile { display: none; }
+  @media (max-width: 767px) {
+    .pvo-podio-outer { display: none !important; }
+    .pvo-podio-mobile { display: block !important; margin: 8px 0 12px; font-family: inherit; }
+    .pvo-podio-m-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px 1px rgba(127,131,152,0.20);
+      padding: 20px 16px 16px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .pvo-podio-m-card--highlight {
+      border: 2px solid #5a52ff;
+      margin-bottom: 10px;
+    }
+    .pvo-podio-m-row {
+      display: flex;
+      gap: 10px;
+    }
+    .pvo-podio-m-row > .pvo-podio-m-card {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 30px 8px 12px;
+    }
+    .pvo-podio-m-logo {
+      max-height: 44px;
+      max-width: 60%;
+      width: auto;
+      margin: 4px auto 10px;
+      display: block;
+      object-fit: contain;
+    }
+    .pvo-podio-m-logo-sm {
+      max-height: 32px;
+      max-width: 78%;
+      width: auto;
+      margin: 4px auto 8px;
+      display: block;
+      object-fit: contain;
+    }
+    .pvo-podio-m-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #212430;
+      margin: 0 0 6px;
+      line-height: 1.2;
+    }
+    .pvo-podio-m-title-sm {
+      font-size: 11px;
+      font-weight: 800;
+      color: #212430;
+      margin: 0 0 4px;
+      line-height: 1.25;
+      min-height: 2.5em;
+    }
+    .pvo-podio-m-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #5a52ff;
+      margin: 0 0 12px;
+    }
+    .pvo-podio-m-price-sm {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5a52ff;
+      margin: 0;
+    }
+    .pvo-podio-m-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      background: #00c5ae;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0,197,174,0.3);
+    }
+  }</style>
+
+<div class="pvo-intro-wrap">
+
+  <!-- 1. Page intro -->
+  <ppn-intro>Da quando è terminata la fase di tutela per le famiglie, scegliere tra le <strong>offerte luce a prezzo variabile</strong> sul mercato libero è il modo più semplice per proteggersi dai rincari del <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/" style="color:#5a52ff;text-decoration:underline;text-underline-offset:2px;">PUN</a>. Abbiamo confrontato le tariffe attive a <strong>aprile 2026</strong>, incrociando i dati pubblicati da <strong><a href="https://www.papernest.it/luce-gas/mercato-energetico/arera/" style="color:#5a52ff;text-decoration:underline;text-underline-offset:2px;">ARERA</a></strong> con i listini di oltre 20 fornitori: qui trovi le <strong>3 migliori offerte luce a prezzo variabile</strong> del momento, la tabella completa con stima mensile su 270 kWh e un confronto reale tra fisso e variabile. Così capisci in pochi minuti quale formula conviene davvero in bolletta, senza promesse vaghe e con i numeri alla mano.</ppn-intro>
+
+  <!-- 2. ARERA update badge -->
+  <div class="pvo-intro-arera">
+    <span class="pvo-intro-arera-dot"></span>
+    <span class="pvo-intro-arera-text">Aggiornato con dati GME e ARERA a: 21 April 2026</span>
+  </div>
+
+  <!-- 3. Podium (3 offerte) -->
+  <div class="pvo-podio-outer" style="position:relative;margin-top:-14px;max-width:100%;overflow:hidden;">
+    <ppn-podium podium-title="" podium-items="[{&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/09/sevirenlogo80px.png&quot;, &quot;title&quot;: &quot;SEV Tutela Libera Luce&quot;, &quot;subtitle&quot;: &quot;57,56 €/mese&quot;, &quot;highlighted&quot;: true, &quot;cta_call_label&quot;: &quot;02 94 75 68 03&quot;, &quot;cta_call_url&quot;: &quot;tel:0294756803&quot;, &quot;cta_app_label&quot;: &quot;Ti richiamiamo!&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: true}, {&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/asm.png&quot;, &quot;title&quot;: &quot;Leggera Luce&quot;, &quot;subtitle&quot;: &quot;58,00 €/mese&quot;, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot;}, {&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png&quot;, &quot;title&quot;: &quot;Illumia Luce Flex&quot;, &quot;subtitle&quot;: &quot;58,75 €/mese&quot;, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot;}]"></ppn-podium>
+
+    <div class="pvo-badge-row" style="position:absolute;top:20px;left:0;right:0;display:flex;pointer-events:none;z-index:9999;padding:0 8px;box-sizing:border-box;">
+      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#5a52ff;color:#fff;text-transform:uppercase;letter-spacing:0.4px;box-shadow:0 2px 6px rgba(90,82,255,0.35);pointer-events:auto;">Partner di Papernest</span>
+      </div>
+      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);pointer-events:auto;">Non partner di Papernest</span>
+      </div>
+      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#5a52ff;color:#fff;text-transform:uppercase;letter-spacing:0.4px;box-shadow:0 2px 6px rgba(90,82,255,0.35);pointer-events:auto;">Partner di Papernest</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE-ONLY: custom podium -->
+  <div class="pvo-podio-mobile">
+    <article class="pvo-podio-m-card pvo-podio-m-card--highlight">
+      <span style="position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:800;padding:0 9px;border-radius:9999px;line-height:1;white-space:nowrap;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);z-index:2;">Non partner di Papernest</span>
+      <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/09/sevirenlogo80px.png" alt="SEV S.P.A." class="pvo-podio-m-logo" width="120" height="44" style="max-height:44px;max-width:60%;width:auto;height:auto;">
+      <h3 class="pvo-podio-m-title">SEV Tutela Libera Luce</h3>
+      <p class="pvo-podio-m-price">57,56 €/mese</p>
+      <a href="tel:0294756803" class="pvo-podio-m-cta">📞 02 94 75 68 03</a>
+    </article>
+    <div class="pvo-podio-m-row">
+      <article class="pvo-podio-m-card">
+        <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);z-index:2;">Non partner di Papernest</span>
+        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/asm.png" alt="Asm Energia S.p.A." class="pvo-podio-m-logo-sm" width="100" height="32" style="max-height:32px;max-width:78%;width:auto;height:auto;">
+        <h4 class="pvo-podio-m-title-sm">Leggera Luce</h4>
+        <p class="pvo-podio-m-price-sm">58,00 €/mese</p>
+      </article>
+      <article class="pvo-podio-m-card">
+        <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#fff;text-transform:uppercase;letter-spacing:0.3px;box-shadow:0 1px 4px rgba(90,82,255,0.3);z-index:2;">Partner</span>
+        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="ILLUMIA SpA" class="pvo-podio-m-logo-sm" width="100" height="32" style="max-height:32px;max-width:78%;width:auto;height:auto;">
+        <h4 class="pvo-podio-m-title-sm">Illumia Luce Flex</h4>
+        <p class="pvo-podio-m-price-sm">58,75 €/mese</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- 4. Accordion (no H2 above) -->
+  <div style="margin-top: -12px; margin-bottom: 12px; max-width: 860px; position:relative; z-index:10;">
+    <ppn-accordion title="Criteri e pesi del nostro algoritmo" as="div">
+      <p style="margin: 0 0 12px 0;">
+        La classifica delle migliori offerte luce a prezzo variabile è determinata da un algoritmo proprietario basato su 5 parametri pesati, pensati per garantire trasparenza, confrontabilità e oggettività:
+      </p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Convenienza economica (60%)</h3>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Costo annuo stimato su un consumo tipo di 270 kWh al mese, sommando quota fissa di commercializzazione e spesa per la materia energia in €/kWh.</p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">User sentiment (15%)</h3>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Rating aggregato da commenti verificati su Reddit, YouTube e forum dedicati all'energia, con esclusione di recensioni non tracciabili.</p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Service quality (15%)</h3>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">KPI di assistenza clienti, chiarezza della bolletta e tempi medi di gestione delle richieste di attivazione e voltura.</p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Varietà contrattuale (5%)</h3>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Flessibilità tra tariffe monorarie, biorarie e multiorarie e tra prezzo variabile e prezzo variabile indicizzato al PUN.</p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Brand reliability (5%)</h3>
+      <p style="margin:0 0 2px;font-size:13px;line-height:1.5;color:#383c4c;">Affidabilità del fornitore, anzianità sul mercato italiano e regolarità dei dati pubblicati sul portale ARERA.</p>
+    </ppn-accordion>
+  </div>
+
+  <!-- 5. CTA block double (show when call open) -->
+  <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+  <!-- 6. CTA block double (show when call closed) -->
+  <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+</div>

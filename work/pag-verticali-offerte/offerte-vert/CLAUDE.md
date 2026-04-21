@@ -49,8 +49,14 @@ offerte-vert/
 │   ├── gas.html
 │   └── ...
 └── skills/
-    └── assemble-page/         ← skill che prende components + data → produce pages/
-        └── SKILL.md
+    ├── assemble-page/         ← skill che prende components + data → produce pages/
+    │   └── SKILL.md
+    └── generate-vertical-page/ ← **pipeline end-to-end** (v0.1 2026-04-21) per le 4 pagine nuove (luce-var, gas-fisso, gas-var, dual-fisso)
+        ├── SKILL.md           ← contratto: Input JSON → codice_intro + codice_testo + metadata + audit
+        ├── references/        ← anti-AI banlist, copy-library varianti, sentiment mapping
+        ├── schemas/input.json ← JSON Schema Draft-07 validation
+        ├── scripts/           ← validate_input, pick_internal_links, check_banlist, run_gates
+        └── examples/          ← luce_variabile_input.json reference
 ```
 
 > **Gap al 02**: il blocco 02 (accordion standalone) è stato assorbito dentro `01_intro.html`. La numerazione 03-10 è conservata per minimizzare il refactor dei file esistenti; la gap è intenzionale.
@@ -187,13 +193,58 @@ In sviluppo. Presenti:
 - Questo CLAUDE.md + `SPEC.md` (scaffolding)
 - `skills/assemble-page/SKILL.md` — scheletro (non implementato)
 
-Prossimo step: blocchi 04/08/10. La skill `assemble-page` va scritta **dopo** aver validato almeno 3 componenti (evitare premature abstraction).
+Prossimo step: blocchi 04/08. Blocco 10 rimosso dal codice_testo (decisione 2026-04-21) — FAQ vivono solo nel `metadata.json` prodotto da `generate-vertical-page`.
+
+## generate-vertical-page (v0.2 2026-04-21)
+
+Pipeline per **fotocopia fedele** della pagina live luce-fisso adattata alle 4 combo residue (luce-variabile, gas-fisso, gas-variabile, luce-gas-fisso). Template gold standard = `pages/luce_testo.html`.
+
+5 step bloccanti con gate umano dopo wording:
+
+1. `validate_input.py` → schema JSON + conteggi esatti (3 podio, 12 tabella, 6×3 cluster, ≥8 fornitori). Per tariffa=variabile: valida `pun_kwh`/`psv_smc` + `f1`+`ccv` per ogni offerta.
+2. `seo-audit` skill chiamata in pipeline → H1/title/meta/heading tree + 7 FAQ candidates.
+3. `assemble.py` → fotocopia 1:1 `pages/luce_testo.html`, swap dati (tabella/cluster/fornitori/podio), inject tabella comparativa fisso/var dentro Block 05, accordion fornitori tra Block 04 e 05, carousel marquee in Block 09, FAQ H2+H3+P al posto di Block 10 placeholder. **Block 05 preservato byte-identico** (testo simmetrico fisso/var).
+4. `wording_guard`: banlist AI + italian-proofreader + umanizzazione — **🛑 gate umano**
+5. `run_gates.py`: page-checker 5 pilastri + WP hygiene (no blank lines in `<style>`/`<script>`) + palette whitelist + cluster/orari/accordion/FAQ presence check
+
+### Variable pricing formula
+
+`stima_mensile = ((F1 + PUN/PSV) × consumo_annuo + CCV) / 12`
+
+Applicata a podio+tabella+cluster quando `tariffa=variabile`. F1=0 ammesso. Consumo default 2700 kWh/anno luce, 1400 Smc/anno gas.
+
+### Struttura output H2 (9 sezioni, ordine pagina live)
+
+1. Tutte le offerte {commodity} a prezzo {tariffa} di {mese} {anno} (Block 03 tabella)
+2. Offerte {commodity} a prezzo {tariffa}: stabilità e risparmio su misura per ogni esigenza (Block 04 cluster 6×3)
+3. Le principali offerte dei fornitori a prezzo {tariffa} (accordion fornitori)
+4. Prezzo fisso o variabile: quale conviene oggi per la {commodity}? (Block 05 preservato + tabella comparativa + chart)
+5. Cosa pensano davvero gli utenti del prezzo {tariffa} (Block 06 sentiment)
+6. Commenti reali da Reddit e YouTube (Block 07)
+7. Offerte {commodity} {tariffa}: monoraria, bioraria, multioraria (Block 08 — skip per gas)
+8. I principali fornitori di energia in Italia (Block 09 carousel marquee)
+9. Domande frequenti sulle offerte {commodity} a prezzo {tariffa} (Block 10 FAQ H2+H3+P, no accordion)
+
+Output per pagina: `codice_intro.html` + `codice_testo.html` + `metadata.json` (incl. FAQ 7 Q/A 4+3).
+
+Sentiment riuso cross-tariffa: luce-fisso↔gas-fisso (dataset A), luce-variabile↔gas-variabile (dataset B). Vedi `skills/generate-vertical-page/references/sentiment-mapping.md`.
+
+Entry: `skills/generate-vertical-page/SKILL.md`.
+
+Prima pagina buildata: `skills/generate-vertical-page/output/luce_variabile/` (2026-04-21, ALL GREEN gates).
 
 ## Lezioni apprese (blocchi macro `codice_testo` in WP)
 
-Validate su `pages/luce_testo.html` (2026-04-15 + 2026-04-16):
+Validate su `pages/luce_testo.html` (2026-04-15 + 2026-04-16 + 2026-04-21):
 
-0. **⚠️ CRITICO: zero righe vuote dentro `<style>` — wpautop inietta `<p>` nel CSS**. WP applica il filtro `wpautop` anche dentro i blocchi `<style>`. Ogni **riga vuota** (blank line) dentro `<style>` viene trasformata in `</p><p>` — il browser vede tag HTML invalidi dentro il CSS e smette di parsare le regole successive. Risultato: tutte le regole CSS dopo la prima riga vuota non si applicano. Sintomi: mobile podium invisibile, layout rotto, immagini enormi, accordion non styled. **Fix: nessuna riga vuota dentro `<style>`. Commenti CSS OK, blank lines NO.** Testato su `papernest.it/luce-gas/test-6/` il 2026-04-16 — curl della pagina live confermava `</p><p>` iniettati nel CSS.
+0. **⚠️ CRITICO: zero righe vuote dentro `<style>` E `<script>` — wpautop inietta `<p>` nel CSS/JS**. WP applica il filtro `wpautop` anche dentro i blocchi `<style>` **e `<script>`**. Ogni **riga vuota** (blank line) dentro questi blocchi viene trasformata in `</p><p>`:
+   - Dentro `<style>`: il browser vede tag HTML invalidi nel CSS e smette di parsare le regole successive. Sintomi: mobile podium invisibile, layout rotto, immagini enormi, accordion non styled. Testato su `papernest.it/luce-gas/test-6/` il 2026-04-16 — curl della pagina live confermava `</p><p>` iniettati nel CSS.
+   - Dentro `<script>`: `</p><p>` produce **SyntaxError al parse time** → tutto lo script fallisce, nessun handler registrato (non solo quello vicino alla blank line). Sintomi: autoscroll carousel non parte, button chart scenario non reagiscono, accordion custom non si aprono — tutti silenziosi (il try/catch interno NON salva dagli errori di sintassi, che sono pre-esecuzione). Trovato su `luce_testo.html` il 2026-04-21: 5 blank lines nel `<script>` block rompevano carosello commenti blocco 07 + chart blocco 05 + accordion blocchi 03/06 in un colpo solo.
+   
+   **Fix: nessuna riga vuota dentro `<style>` e `<script>`. Commenti CSS/JS inline OK, blank lines NO.** Check automatico post-edit:
+   ```bash
+   awk '/<style>|<script>/{in=1} in && /^\s*$/{print "BLANK at "NR} /<\/style>|<\/script>/{in=0}' FILE.html
+   ```
 
 1. **Font: `inherit !important`, mai hardcoded**. Dentro `<div class="pvo-testo">` il tema WP applica il suo font con specificità alta sui `<h2>/<p>/<span>/<td>`. Dichiarare `font-family:'Avenir',...` sul wrapper **non basta** — WP override vince e il blocco `codice_testo` appare in font diverso da `codice_intro` (dove `ppn-intro` eredita dal root correttamente). Fix definitivo: `font-family:inherit !important` su tutti i tag testuali dentro `.pvo-testo`. Così entrambi i blocchi ereditano dallo stesso body WP e matchano. **Mai hardcodare `'Avenir'`**: accoppia il blocco al nome del font, si rompe se WP cambia.
 

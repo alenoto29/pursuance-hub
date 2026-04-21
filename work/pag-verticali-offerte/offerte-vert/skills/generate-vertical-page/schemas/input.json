@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "generate-vertical-page input",
+  "type": "object",
+  "required": ["commodity", "tariffa", "podio", "tabella", "cluster", "fornitori", "seed_consumi"],
+  "additionalProperties": false,
+  "properties": {
+    "commodity": {
+      "type": "string",
+      "enum": ["luce", "gas", "luce-gas"]
+    },
+    "tariffa": {
+      "type": "string",
+      "enum": ["fisso", "variabile"]
+    },
+    "pun_kwh": {
+      "type": "string",
+      "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$",
+      "description": "PUN mese corrente €/kWh (decimale con virgola o punto). Obbligatorio se commodity=luce e tariffa=variabile; ignorato altrimenti."
+    },
+    "psv_smc": {
+      "type": "string",
+      "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$",
+      "description": "PSV mese corrente €/Smc. Obbligatorio se commodity=gas e tariffa=variabile; ignorato altrimenti."
+    },
+    "podio": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["pos", "fornitore", "logo_url", "nome_offerta", "partner", "highlighted"],
+        "additionalProperties": false,
+        "properties": {
+          "pos": {"type": "integer", "enum": [1, 2, 3]},
+          "fornitore": {"type": "string", "minLength": 1},
+          "logo_url": {"type": "string", "format": "uri"},
+          "nome_offerta": {"type": "string", "minLength": 1},
+          "prezzo_mese": {"type": "string", "pattern": "^[0-9]{1,4}[,.][0-9]{2}$", "description": "Stima mensile. Obbligatorio per tariffa=fisso. Ignorato per tariffa=variabile (calcolato da f1/ccv/pun)."},
+          "f1_kwh": {"type": "string", "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$", "description": "Spread fornitore €/kWh (solo luce-variabile). Può essere 0."},
+          "ccv_anno": {"type": "string", "pattern": "^[0-9]{1,4}[,.][0-9]{2}$", "description": "CCV €/anno (solo luce-variabile)."},
+          "f1_smc": {"type": "string", "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$", "description": "Spread fornitore €/Smc (solo gas-variabile). Può essere 0."},
+          "ccv_anno_gas": {"type": "string", "pattern": "^[0-9]{1,4}[,.][0-9]{2}$", "description": "CCV €/anno (solo gas-variabile)."},
+          "partner": {"type": "boolean"},
+          "highlighted": {"type": "boolean"},
+          "cta_call": {
+            "type": "object",
+            "properties": {
+              "label": {"type": "string"},
+              "url": {"type": "string"}
+            }
+          },
+          "cta_app": {
+            "type": "object",
+            "properties": {
+              "label": {"type": "string"},
+              "url": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "tabella": {
+      "type": "object",
+      "required": ["banner", "visibili", "accordion"],
+      "additionalProperties": false,
+      "properties": {
+        "banner": {"type": "string", "minLength": 10},
+        "visibili": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {"$ref": "#/definitions/rigaTabella"}
+        },
+        "accordion": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {"$ref": "#/definitions/rigaTabella"}
+        }
+      }
+    },
+    "cluster": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["titolo", "icona", "descrizione_breve", "offerte"],
+        "additionalProperties": false,
+        "properties": {
+          "titolo": {
+            "type": "string",
+            "enum": [
+              "Offerte green",
+              "Offerte prezzo bloccato",
+              "Offerte partita IVA",
+              "Offerte seconda casa",
+              "Offerte casa/famiglia",
+              "Offerte business",
+              "Offerte PLACET",
+              "Offerte consumo alto",
+              "Offerte digital"
+            ]
+          },
+          "icona": {"type": "string"},
+          "descrizione_breve": {"type": "string", "minLength": 10},
+          "offerte": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["fornitore", "nome", "cta_url"],
+              "additionalProperties": false,
+              "properties": {
+                "fornitore": {"type": "string", "minLength": 1},
+                "nome": {"type": "string", "minLength": 1},
+                "prezzo": {"type": "string", "minLength": 1, "description": "Obbligatorio per tariffa=fisso. Ignorato per variabile (calcolato)."},
+                "f1_kwh": {"type": "string", "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$"},
+                "ccv_anno": {"type": "string", "pattern": "^[0-9]{1,4}[,.][0-9]{2}$"},
+                "f1_smc": {"type": "string", "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$"},
+                "ccv_anno_gas": {"type": "string", "pattern": "^[0-9]{1,4}[,.][0-9]{2}$"},
+                "cta_url": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "fornitori": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["nome", "logo_url", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "nome": {"type": "string", "minLength": 1},
+          "logo_url": {"type": "string", "format": "uri"},
+          "url": {"type": "string"}
+        }
+      }
+    },
+    "seed_consumi": {
+      "type": "object",
+      "required": ["profilo"],
+      "additionalProperties": false,
+      "properties": {
+        "kwh_annui": {"type": "integer", "minimum": 500, "maximum": 50000, "description": "Consumo annuo luce kWh (default 2700 per famiglia 4 persone)"},
+        "smc_annui": {"type": "integer", "minimum": 100, "maximum": 10000, "description": "Consumo annuo gas Smc (default 1400)"},
+        "kwh_mensili": {"type": "integer", "minimum": 50, "maximum": 5000, "description": "DEPRECATO — usare kwh_annui. Se presente, assemble userà kwh_mensili*12."},
+        "smc_mensili": {"type": "integer", "minimum": 10, "maximum": 1000, "description": "DEPRECATO — usare smc_annui."},
+        "profilo": {"type": "string", "minLength": 5}
+      }
+    }
+  },
+  "definitions": {
+    "rigaTabella": {
+      "type": "object",
+      "required": ["offerta", "fornitore"],
+      "additionalProperties": false,
+      "properties": {
+        "offerta": {"type": "string", "minLength": 1},
+        "fornitore": {"type": "string", "minLength": 1},
+        "stima_mensile": {"type": "string", "pattern": "^€\\s?[0-9]{1,4}[,.][0-9]{2}$", "description": "Obbligatorio per tariffa=fisso. Ignorato per variabile (calcolato)."},
+        "f1_kwh": {"type": "string", "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$"},
+        "ccv_anno": {"type": "string", "pattern": "^[0-9]{1,4}[,.][0-9]{2}$"},
+        "f1_smc": {"type": "string", "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$"},
+        "ccv_anno_gas": {"type": "string", "pattern": "^[0-9]{1,4}[,.][0-9]{2}$"}
+      }
+    }
+  }
+}

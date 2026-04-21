@@ -1,0 +1,1986 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PAGINA VERTICALE OFFERTE — LUCE PREZZO VARIABILE — CODICE TESTO
+     Target: Gutenberg "HTML personalizzato" (1 singolo blocco)
+     Prefix: .pvo-*  | Build: 2026-04-14
+     Blocchi contenuti: 03 · 04 · 05 · 06 · 07 · 08 · 09 · 10
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<style>/* ─────────────── DESIGN TOKENS (local scope) ─────────────── */
+.pvo-testo{
+  --pvo-primary:#5a52ff;
+  --pvo-primary-700:#3e38b2;
+  --pvo-primary-50:#f6f5ff;
+  --pvo-primary-100:#f1f0ff;
+  --pvo-navy:#212430;
+  --pvo-text:#383c4c;
+  --pvo-muted:#63697f;
+  --pvo-subtle:#81859a;
+  --pvo-stone-50:#fafaf9;
+  --pvo-stone-100:#f5f5f4;
+  --pvo-stone-200:#e7e5e4;
+  --pvo-teal:#02c5ae;
+  --pvo-success:#00bc7d;
+  --pvo-destructive:#ff2056;
+  --pvo-warning:#fd9a00;
+  --pvo-white:#ffffff;
+  --pvo-shadow-card:0 2px 12px 1px rgba(127,131,152,0.20);
+  color:var(--pvo-navy);
+  line-height:1.5;
+  box-sizing:border-box;
+}
+.pvo-testo *,.pvo-testo *::before,.pvo-testo *::after{box-sizing:border-box}
+/* Font: ereditare dal tema WP (stesso font di ppn-intro nel blocco 01).
+   `inherit !important` neutralizza eventuali regole CSS del tema che serializzano
+   un serif/system sui figli di .pvo-testo senza hardcodare un font specifico. */
+.pvo-testo,
+.pvo-testo h1,.pvo-testo h2,.pvo-testo h3,.pvo-testo h4,.pvo-testo h5,.pvo-testo h6,
+.pvo-testo p,.pvo-testo span,.pvo-testo div,.pvo-testo li,.pvo-testo ul,.pvo-testo ol,
+.pvo-testo td,.pvo-testo th,.pvo-testo a,.pvo-testo button,.pvo-testo label,
+.pvo-testo strong,.pvo-testo em,.pvo-testo small{
+  font-family:inherit !important;
+}
+/* Paragrafi di testo lungo: full width (come ppn-intro), no clamp, no max-width. */
+.pvo-intro-p,.pvo-chart-sub,.pvo-tabella td,.pvo-tabella th{
+  -webkit-line-clamp:none;
+  overflow:visible;
+  text-overflow:clip;
+}
+.pvo-intro-p,.pvo-chart-sub{
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:break-word;
+  display:block;
+  max-width:none !important;
+}
+.pvo-testo a.pvo-link,.pvo-testo a.pvo-link:visited{color:var(--pvo-primary);text-decoration:underline;text-underline-offset:2px;font-weight:inherit}
+.pvo-testo a.pvo-link:hover{color:var(--pvo-primary-700);text-decoration-thickness:2px}
+/* ─────────────── TYPO GLOBAL ─────────────── */
+.pvo-h2{
+  font-size:26px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--pvo-navy);
+  margin:48px 0 16px;
+  letter-spacing:-0.01em;
+}
+@media(min-width:768px){.pvo-h2{font-size:32px;margin-top:64px}}
+.pvo-h3{
+  font-family:inherit !important;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.3;
+  color:var(--pvo-navy);
+  margin:28px 0 10px;
+  letter-spacing:-0.005em;
+}
+@media(min-width:768px){.pvo-h3{font-size:21px;margin-top:32px}}
+.pvo-intro-p{
+  font-size:16px;
+  font-weight:400;
+  line-height:1.6;
+  color:var(--pvo-text);
+  margin:0 0 24px;
+}
+/* ═════════════════════ BLOCK 03 — TABELLA ═════════════════════ */
+.pvo-tabella-wrap{
+  overflow-x:auto;
+  margin:0 0 16px;
+  -webkit-overflow-scrolling:touch;
+}
+.pvo-tabella{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--pvo-white);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--pvo-shadow-card);
+}
+.pvo-tabella-banner{
+  padding:14px 16px;
+  color:var(--pvo-white);
+  background:var(--pvo-primary);
+  text-align:center;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:0.2px;
+}
+.pvo-tabella-th{
+  padding:14px 12px;
+  background:var(--pvo-primary);
+  color:var(--pvo-white);
+  font-weight:700;
+  font-size:17px;
+  text-align:center;
+  border:0;
+}
+.pvo-tabella-th--offerta{width:50%}
+.pvo-tabella-th--fornitore{width:28%}
+.pvo-tabella-th--stima{width:22%}
+.pvo-tabella td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--pvo-stone-200);
+  font-size:14px;
+  color:var(--pvo-text);
+  vertical-align:middle;
+}
+.pvo-tabella tbody tr:nth-child(even){background:var(--pvo-primary-100)}
+.pvo-tabella tbody tr:hover{background:var(--pvo-primary-50)}
+.pvo-tabella-offerta{font-weight:700;color:var(--pvo-navy)}
+.pvo-tabella-fornitore{text-align:center;color:var(--pvo-muted)}
+.pvo-tabella-stima{
+  text-align:center;
+  font-weight:700;
+  color:var(--pvo-primary);
+  font-size:15px;
+  white-space:nowrap;
+}
+.pvo-tabella tbody tr:last-child td:first-child{border-bottom-left-radius:12px}
+.pvo-tabella tbody tr:last-child td:last-child{border-bottom-right-radius:12px}
+/* tooltip partner */
+.pvo-tabella-info{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:12px 0 0 4px;
+  position:relative;
+  cursor:help;
+}
+.pvo-tabella-info-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  border-radius:9999px;
+  border:1.5px solid var(--pvo-primary);
+  color:var(--pvo-primary);
+  font-size:11px;
+  font-weight:700;
+  background:var(--pvo-white);
+}
+.pvo-tabella-info-label{
+  font-size:12px;
+  color:var(--pvo-muted);
+  font-weight:500;
+}
+.pvo-tabella-info::after{
+  content:"Papernest è partner diretto di Illumia, Iren, Engie, Magis e indiretto di altri fornitori";
+  position:absolute;
+  left:0;
+  bottom:calc(100% + 8px);
+  width:280px;
+  padding:10px 12px;
+  background:var(--pvo-navy);
+  color:var(--pvo-white);
+  font-size:12px;
+  font-weight:400;
+  line-height:1.4;
+  border-radius:8px;
+  box-shadow:0 6px 20px rgba(33,36,48,0.18);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(4px);
+  transition:opacity .18s ease, transform .18s ease;
+  z-index:20;
+}
+.pvo-tabella-info:hover::after,.pvo-tabella-info:focus-within::after{
+  opacity:1;
+  transform:translateY(0);
+}
+.pvo-tabella-footnote{
+  display:block;
+  margin:8px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  color:var(--pvo-muted);
+  font-style:italic;
+  padding:0 4px;
+}
+/* ── Tabella inline accordion ── */
+.pvo-tab-acc{margin:0 0 12px;position:relative;z-index:2}
+.pvo-tab-acc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;box-sizing:border-box;
+  background:var(--pvo-primary-100);
+  border:1px solid var(--pvo-stone-200);border-top:none;
+  border-radius:0 0 12px 12px;
+  padding:11px 18px;
+  font-family:inherit !important;font-size:13px;font-weight:700;
+  color:var(--pvo-primary);letter-spacing:.2px;
+  cursor:pointer;
+  transition:background .15s ease;
+  text-align:left;
+}
+.pvo-tab-acc-head:hover{background:#e8e6ff}
+.pvo-tab-acc-head:focus-visible{outline:2px solid var(--pvo-primary);outline-offset:-2px}
+.pvo-tab-acc[data-open="true"] .pvo-tab-acc-head{border-radius:0;border-bottom:1px solid var(--pvo-stone-200)}
+.pvo-tab-acc-arrow{
+  display:inline-block;flex-shrink:0;
+  width:18px;height:18px;line-height:1;
+  font-size:14px;font-weight:900;
+  transition:transform .2s ease;
+  color:var(--pvo-primary);
+}
+.pvo-tab-acc[data-open="true"] .pvo-tab-acc-arrow{transform:rotate(180deg)}
+.pvo-tab-acc-body[hidden]{display:none}
+/* ═════════════════════ BLOCK 05 — CHART PUN/PSV ═════════════════════ */
+.pvo-chart-wrap{
+  position:relative;
+  color:var(--pvo-navy);
+  margin:0 0 16px;
+  padding:0;
+  line-height:1.5;
+}
+.pvo-chart-h3{
+  font-size:22px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--pvo-navy);
+  margin:0 0 8px;
+  letter-spacing:-0.01em;
+}
+.pvo-chart-sub{font-size:14px;color:var(--pvo-muted);margin:0 0 20px}
+.pvo-chart-card{
+  background:var(--pvo-white);
+  border:1px solid var(--pvo-stone-200);
+  border-radius:16px;
+  padding:20px 16px 16px;
+  box-shadow:var(--pvo-shadow-card);
+  margin:16px 0 20px;
+}
+.pvo-chart-legend{display:flex;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.pvo-chart-legend-item{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--pvo-navy)}
+.pvo-chart-legend-swatch{width:22px;height:3px;border-radius:99px;flex-shrink:0}
+.pvo-chart-svg{width:100%;height:auto;display:block}
+.pvo-chart-scenarios-lbl{
+  font-size:12px;font-weight:700;color:var(--pvo-subtle);
+  text-transform:uppercase;letter-spacing:.07em;margin:0 0 12px;
+}
+.pvo-chart-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 4px}
+.pvo-chart-btn{
+  display:block;width:100%;text-align:left;
+  background:var(--pvo-white);border:2px solid var(--pvo-stone-200);
+  border-radius:12px;padding:14px 12px;cursor:pointer;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.pvo-chart-btn:hover{border-color:#c4c0ff;background:#f8f7ff;box-shadow:0 2px 8px rgba(90,82,255,.1)}
+.pvo-chart-btn-icon{font-size:18px;display:block;margin-bottom:5px}
+.pvo-chart-btn-title{font-size:12px;font-weight:700;color:var(--pvo-navy);display:block;margin-bottom:3px;line-height:1.3}
+.pvo-chart-btn-desc{font-size:11px;color:var(--pvo-muted);display:block;line-height:1.4}
+.pvo-chart-note{font-size:11px;color:var(--pvo-subtle);text-align:center;margin:14px 0 0;line-height:1.5}
+.pvo-chart-fc-calm,.pvo-chart-fc-escalation,.pvo-chart-fc-volatile{display:none}
+.pvo-chart-wrap[data-sc="calm"] .pvo-chart-fc-calm{display:inline}
+.pvo-chart-wrap[data-sc="escalation"] .pvo-chart-fc-escalation{display:inline}
+.pvo-chart-wrap[data-sc="volatile"] .pvo-chart-fc-volatile{display:inline}
+.pvo-chart-btn.is-active[data-sc="calm"]{
+  border-color:var(--pvo-primary);background:#f0eeff;
+  box-shadow:0 2px 12px rgba(90,82,255,.18);
+}
+.pvo-chart-btn.is-active[data-sc="escalation"]{
+  border-color:#ff5252;background:#fff2f2;
+  box-shadow:0 2px 12px rgba(255,82,82,.18);
+}
+.pvo-chart-btn.is-active[data-sc="volatile"]{
+  border-color:var(--pvo-teal);background:#edfaf8;
+  box-shadow:0 2px 12px rgba(2,197,174,.18);
+}
+@media(min-width:560px){
+  .pvo-chart-h3{font-size:26px}
+  .pvo-chart-card{padding:24px 20px 20px}
+  .pvo-chart-btn{padding:16px 14px}
+  .pvo-chart-btn-title{font-size:13px}
+  .pvo-chart-btn-desc{font-size:12px}
+}
+@media(max-width:360px){.pvo-chart-btns{grid-template-columns:1fr}}
+/* ═════════════════════ BLOCK 06 — THEMES DEEP-DIVE ═════════════════════ */
+.pvo-themes-intro{
+  font-size:13px;
+  color:var(--pvo-muted);
+  line-height:1.65;
+  margin:20px 0 24px;
+  padding:12px 16px;
+  background:var(--pvo-primary-50);
+  border-left:3px solid var(--pvo-primary);
+  border-radius:0 6px 6px 0;
+}
+.pvo-themes-intro strong{color:var(--pvo-navy)}
+.pvo-themes-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+@media(min-width:768px){
+  .pvo-themes-wrap{flex-direction:row;align-items:flex-start;gap:32px}
+  .pvo-themes-chart-wrap{width:220px}
+  .pvo-themes-acc{flex:1;min-width:0}
+}
+.pvo-acc-item{
+  border:1px solid var(--pvo-stone-200);
+  border-radius:8px;
+  overflow:hidden;
+  margin-bottom:8px;
+  background:var(--pvo-white);
+}
+.pvo-acc-item:last-child{margin-bottom:0}
+.pvo-acc-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:14px 16px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  text-align:left;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  color:var(--pvo-navy);
+  transition:background 0.15s;
+}
+.pvo-acc-head:hover{background:var(--pvo-primary-50)}
+.pvo-acc-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.pvo-acc-label{flex:1}
+.pvo-acc-pct{font-size:13px;font-weight:500;color:var(--pvo-muted);margin-right:4px}
+.pvo-acc-icon{flex-shrink:0;color:var(--pvo-muted);transition:transform 0.2s}
+.pvo-acc-item[data-open="true"] .pvo-acc-icon{transform:rotate(180deg)}
+.pvo-acc-item[data-open="true"] .pvo-acc-head{background:var(--pvo-primary-50)}
+.pvo-acc-body{max-height:0;overflow:hidden;transition:max-height 0.25s ease}
+.pvo-acc-body-inner{
+  padding:0 16px 16px;
+  font-size:13px;
+  line-height:1.65;
+  color:var(--pvo-text);
+}
+.pvo-acc-body-inner p{margin:0 0 8px}
+.pvo-acc-body-inner strong{color:var(--pvo-navy)}
+.pvo-acc-body-inner em{
+  display:block;
+  margin-top:8px;
+  padding:10px 12px;
+  background:var(--pvo-stone-100);
+  border-radius:6px;
+  font-style:italic;
+  color:var(--pvo-muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.pvo-themes-chart-wrap{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:20px;
+  flex-shrink:0;
+}
+.pvo-themes-donut{filter:drop-shadow(0 2px 8px rgba(90,82,255,0.12));flex-shrink:0;width:150px;height:150px}
+@media(min-width:768px){
+  .pvo-themes-chart-wrap{flex-direction:column;width:220px;gap:16px}
+  .pvo-themes-donut{width:200px;height:200px}
+}
+.pvo-themes-legend{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.pvo-themes-legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--pvo-text)}
+.pvo-themes-legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pvo-themes-legend-label{flex:1;font-weight:500;white-space:nowrap}
+.pvo-themes-legend-pct{color:var(--pvo-muted);font-weight:600}
+@media(min-width:768px){
+  .pvo-themes-legend{gap:8px}
+  .pvo-themes-legend-item{gap:8px;font-size:12px}
+  .pvo-themes-legend-dot{width:10px;height:10px}
+}
+/* ═════════════════════ BLOCK 07 — CAROSELLO COMMENTI ═════════════════════ */
+.pvo-carousel-wrap{
+  position:relative;
+  margin:24px 0 16px;
+  padding:8px 0 16px;
+  overflow:hidden;
+}
+.pvo-carousel-viewport{
+  position:relative;
+  height:280px;
+  overflow:hidden;
+}
+@media(min-width:768px){.pvo-carousel-viewport{height:260px}}
+.pvo-carousel-track{
+  position:relative;
+  height:100%;
+  width:100%;
+}
+.pvo-carousel-card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:min(88vw,520px);
+  max-width:520px;
+  background:var(--pvo-white);
+  border:1px solid var(--pvo-stone-200);
+  border-radius:12px;
+  box-shadow:var(--pvo-shadow-card);
+  padding:18px 20px;
+  transform:translate(-50%,-50%) scale(0.72);
+  opacity:0;
+  transition:transform .5s cubic-bezier(.22,.9,.28,1), opacity .5s ease;
+  pointer-events:none;
+}
+.pvo-carousel-card--active{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+  z-index:3;
+  pointer-events:auto;
+}
+.pvo-carousel-card--left{
+  transform:translate(calc(-50% - 78%),-50%) scale(0.82);
+  opacity:0.42;
+  z-index:2;
+}
+.pvo-carousel-card--right{
+  transform:translate(calc(-50% + 78%),-50%) scale(0.82);
+  opacity:0.42;
+  z-index:2;
+}
+@media(max-width:767px){
+  .pvo-carousel-card{width:calc(100vw - 104px);padding:16px 14px}
+  .pvo-carousel-card--left,.pvo-carousel-card--right{opacity:0;transform:translate(-50%,-50%) scale(0.72)}
+}
+.pvo-carousel-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:9999px;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  margin-bottom:10px;
+}
+.pvo-carousel-badge--reddit{background:var(--pvo-primary-100);color:var(--pvo-primary)}
+.pvo-carousel-badge--youtube{background:var(--pvo-stone-100);color:var(--pvo-navy)}
+.pvo-carousel-author{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--pvo-navy);
+  margin-bottom:8px;
+}
+.pvo-carousel-text{
+  font-size:14px;
+  line-height:1.55;
+  color:var(--pvo-text);
+  margin:0 0 12px;
+  display:-webkit-box;
+  -webkit-line-clamp:4;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.pvo-carousel-card--active .pvo-carousel-text{
+  -webkit-line-clamp:6;
+}
+.pvo-carousel-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--pvo-primary);
+  text-decoration:none;
+}
+.pvo-carousel-link:hover{color:var(--pvo-primary-700);text-decoration:underline}
+.pvo-carousel-link svg{width:12px;height:12px;flex-shrink:0}
+.pvo-carousel-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:40px;
+  height:40px;
+  border-radius:9999px;
+  background:var(--pvo-white);
+  border:1px solid var(--pvo-stone-200);
+  box-shadow:0 2px 10px rgba(33,36,48,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--pvo-primary);
+  z-index:5;
+  transition:background .2s, border-color .2s;
+}
+.pvo-carousel-nav:hover{background:var(--pvo-primary-50);border-color:var(--pvo-primary)}
+.pvo-carousel-nav svg{width:18px;height:18px}
+.pvo-carousel-nav--prev{left:8px}
+.pvo-carousel-nav--next{right:8px}
+@media(max-width:767px){
+  .pvo-carousel-nav--prev{left:4px}
+  .pvo-carousel-nav--next{right:4px}
+}
+/* ═════════════════════ BLOCK 09 — PROVIDER CAROUSEL ═════════════════════ */
+.pvo-provider-wrap{
+  --pvo-pc-card-w:140px;
+  --pvo-pc-card-h:100px;
+  --pvo-pc-gap:16px;
+  --pvo-pc-speed:32s;
+  width:100%;
+  overflow:hidden;
+  background:var(--pvo-white);
+  padding:24px 0;
+  position:relative;
+  margin:16px 0;
+}
+.pvo-provider-wrap::before,
+.pvo-provider-wrap::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;
+  width:80px;
+  z-index:2;
+  pointer-events:none;
+}
+.pvo-provider-wrap::before{
+  left:0;
+  background:linear-gradient(to right,var(--pvo-white) 0%,transparent 100%);
+}
+.pvo-provider-wrap::after{
+  right:0;
+  background:linear-gradient(to left,var(--pvo-white) 0%,transparent 100%);
+}
+.pvo-provider-track{
+  display:flex;
+  gap:var(--pvo-pc-gap);
+  width:calc((var(--pvo-pc-card-w) + var(--pvo-pc-gap)) * 20);
+  animation:pvo-pc-marquee var(--pvo-pc-speed) linear infinite;
+  will-change:transform;
+}
+.pvo-provider-wrap:hover .pvo-provider-track{animation-play-state:paused}
+@keyframes pvo-pc-marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(calc(-1 * (var(--pvo-pc-card-w) + var(--pvo-pc-gap)) * 10))}
+}
+.pvo-provider-card{
+  flex:0 0 var(--pvo-pc-card-w);
+  height:var(--pvo-pc-card-h);
+  background:var(--pvo-white);
+  border:1.5px solid #e8e6ff;
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(90,82,255,0.10);
+  transition:box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+  overflow:hidden;
+}
+.pvo-provider-card:hover{
+  box-shadow:0 6px 20px rgba(90,82,255,.18);
+  border-color:var(--pvo-primary);
+  transform:translateY(-2px);
+}
+.pvo-provider-link{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  height:100%;
+  text-decoration:none;
+  padding:12px 8px;
+}
+.pvo-provider-logo-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:36px;
+}
+.pvo-provider-logo-placeholder{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:32px;
+  border-radius:6px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--pvo-white);
+  letter-spacing:0.5px;
+}
+.pvo-provider-name{
+  font-size:11px;
+  font-weight:600;
+  color:var(--pvo-muted);
+  text-align:center;
+  line-height:1.2;
+  max-width:120px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pvo-provider-heading{
+  text-align:center;
+  font-size:13px;
+  font-weight:600;
+  color:var(--pvo-muted);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin:0 0 16px;
+}</style>
+
+<div class="pvo-testo">
+
+  <!-- ══════════════════════════════════════════════
+       Block 03 — Tabella "Tutte le offerte luce a prezzo variabile"
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">Tutte le offerte luce a prezzo variabile di aprile 2026</h2>
+  <p class="pvo-intro-p">
+    Qui trovi <strong>tutte le offerte luce a prezzo variabile</strong> che abbiamo selezionato sul mercato libero, ordinate per <strong>stima di spesa mensile</strong> su un consumo tipo di 270 kWh (famiglia di 4 persone). I prezzi €/kWh sono aggiornati sulla base degli ultimi dati pubblicati da <strong>ARERA</strong> e confrontati con il <strong>PUN</strong>, il prezzo di riferimento del mercato all'ingrosso dell'energia elettrica, per darti un confronto trasparente e verificabile.
+  </p>
+
+  <div class="pvo-tabella-wrap">
+    <table class="pvo-tabella">
+      <thead>
+        <tr>
+          <th colspan="3" class="pvo-tabella-banner">⚡ Segui il PUN e paga solo il mercato reale: le migliori tariffe luce variabili</th>
+        </tr>
+        <tr>
+          <th class="pvo-tabella-th pvo-tabella-th--offerta">Offerta</th>
+          <th class="pvo-tabella-th pvo-tabella-th--fornitore">Fornitore</th>
+          <th class="pvo-tabella-th pvo-tabella-th--stima">Stima Mensile</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pvo-tabella-offerta">Fastweb Luce Flex Partner</td>
+          <td class="pvo-tabella-fornitore">Fastweb S.p.A.</td>
+          <td class="pvo-tabella-stima">€ 58,77</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">PLACET per la tua Casa</td>
+          <td class="pvo-tabella-fornitore">Ecogreen S.r.l.</td>
+          <td class="pvo-tabella-stima">€ 59,55</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Octopus Flex Mono</td>
+          <td class="pvo-tabella-fornitore">Octopus Energy Italia S.r.l.</td>
+          <td class="pvo-tabella-stima">€ 59,73</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Fastweb Luce Flex Digital</td>
+          <td class="pvo-tabella-fornitore">Fastweb S.p.A.</td>
+          <td class="pvo-tabella-stima">€ 59,88</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Chiara Green Casa Dual</td>
+          <td class="pvo-tabella-fornitore">Asm Energia S.p.A.</td>
+          <td class="pvo-tabella-stima">€ 60,75</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Aby Casa Luce 202604bis</td>
+          <td class="pvo-tabella-fornitore">Aby Power S.r.l.</td>
+          <td class="pvo-tabella-stima">€ 61,10</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Enerweb Dinamica Luce</td>
+          <td class="pvo-tabella-fornitore">Nova AEG S.p.A.</td>
+          <td class="pvo-tabella-stima">€ 61,44</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pvo-tab-acc" data-open="false">
+    <button type="button" class="pvo-tab-acc-head" aria-expanded="false" aria-controls="pvo-tab-acc-body-01">
+      <span class="pvo-tab-acc-label">Mostra altre offerte luce a prezzo variabile</span>
+      <span class="pvo-tab-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-tab-acc-body" id="pvo-tab-acc-body-01" hidden>
+      <div class="pvo-tabella-wrap" style="margin:0; box-shadow:none; border-top-left-radius:0; border-top-right-radius:0;">
+        <table class="pvo-tabella" style="border-top-left-radius:0; border-top-right-radius:0; box-shadow:none; border:0; border-top:none;">
+          <tbody>
+        <tr>
+          <td class="pvo-tabella-offerta">PLACET per la tua Azienda</td>
+          <td class="pvo-tabella-fornitore">Ecogreen S.r.l.</td>
+          <td class="pvo-tabella-stima">€ 61,55</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">INGI Placet Variabile Luce Domestico</td>
+          <td class="pvo-tabella-fornitore">INGI S.r.l.</td>
+          <td class="pvo-tabella-stima">€ 61,78</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Placet Energia Elettrica Variabile Domestici</td>
+          <td class="pvo-tabella-fornitore">Benaco Energia S.p.A.</td>
+          <td class="pvo-tabella-stima">€ 62,01</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Pulsee Luce Semplice Index</td>
+          <td class="pvo-tabella-fornitore">Pulsee S.r.l.</td>
+          <td class="pvo-tabella-stima">€ 63,07</td>
+        </tr>
+        <tr>
+          <td class="pvo-tabella-offerta">Pulsee Luce per Te Index</td>
+          <td class="pvo-tabella-fornitore">Pulsee S.r.l.</td>
+          <td class="pvo-tabella-stima">€ 63,75</td>
+        </tr>
+      </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <span class="pvo-tabella-footnote"><em>Per le stime si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, che corrisponde a 270 kWh per l'energia elettrica.</em></span>
+
+  <!-- ══════════════════════════════════════════════
+       Block 04 — Card cluster (placeholder)
+       ══════════════════════════════════════════════ -->
+
+  <h2 class="pvo-h2">Offerte luce a prezzo variabile: stabilità e risparmio su misura per ogni esigenza</h2>
+  <p class="pvo-intro-p">Non tutte le offerte luce a prezzo variabile funzionano per tutti. Le abbiamo raggruppate per <strong>profilo di consumo</strong> così trovi subito il blocco che parla del tuo caso, con 3 offerte selezionate per ciascun profilo.</p>
+
+  <style>/* Block 04 — Cluster cards (offerte per profilo). Responsive grid + hover. */
+.pvo-cluster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 32px}
+@media(max-width:960px){.pvo-cluster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pvo-cluster-grid{grid-template-columns:1fr}}
+.pvo-cluster-card{transition:transform .15s ease,box-shadow .15s ease}
+.pvo-cluster-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(90,82,255,.18)}</style>
+<div class="pvo-cluster-grid">
+  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 4-7 11-10a12 12 0 0 1-4 16"/><path d="M2 22c4-2 6-4 8-8"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte green</h3>
+    </div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Energia 100% da fonti rinnovabili certificata Garanzia d&#x27;Origine</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="list-style:none;padding:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">ED0426SP Luce e Gas</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 57,99/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Italia S.p.A.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Enerweb Dinamica Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 61,44/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Nova AEG S.p.A.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Leggera Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,00/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Asm Energia S.p.A.</span>
+      </li>
+    </ul>
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte PLACET</h3>
+    </div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Contratti PLACET a condizioni standard ARERA, pensate per chi cerca trasparenza</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="list-style:none;padding:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Placet per la tua Casa</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,80/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Lux Esco S.r.l.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">INGI Placet Variabile Luce Domestico</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 61,78/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">INGI S.r.l.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Placet Energia Elettrica Variabile Domestici</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 62,01/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Benaco Energia S.p.A.</span>
+      </li>
+    </ul>
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte seconda casa</h3>
+    </div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Variabili pensate per basso consumo in abitazioni saltuarie</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="list-style:none;padding:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Fastweb Luce Flex Partner</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,77/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Fastweb S.p.A.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Placet per la tua Casa</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,55/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Ecogreen S.r.l.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Octopus Flex</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,73/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Octopus Energy</span>
+      </li>
+    </ul>
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte business</h3>
+    </div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Tariffe variabili per professionisti e aziende con partita IVA</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="list-style:none;padding:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Fastweb Luce Flex Digital</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,88/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Fastweb S.p.A.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Aby Network Energia 202604bis</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 63,10/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Aby Power S.r.l.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">GNP EAV Business</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 64,51/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Gruppo Nord Petroli S.r.l.</span>
+      </li>
+    </ul>
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte consumo alto</h3>
+    </div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Tariffe variabili pensate per consumi elettrici sopra la media (&gt;2.700 kWh/anno)</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="list-style:none;padding:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">SEV Tutela Libera Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 57,56/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">SEV S.P.A.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Leggera Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,00/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Asm Energia S.p.A.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Illumia Luce Flex</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,75/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Illumia S.p.A.</span>
+      </li>
+    </ul>
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte digital</h3>
+    </div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Offerte variabili attivabili e gestibili interamente online, pensate per utenti digital</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="list-style:none;padding:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Fastweb Luce Flex Digital</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,88/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Fastweb S.p.A.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">A2A Easy Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 64,25/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">A2A Energia S.p.A.</span>
+      </li>
+      <li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Viviweb Relax Flex Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 65,92/mese</span>
+        </div>
+        <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Vivigas S.p.A.</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+  <style>.pvo-forn-acc-wrap{margin:16px 0 32px;background:var(--pvo-white);border:1px solid var(--pvo-stone-200);border-radius:12px;overflow:hidden;box-shadow:var(--pvo-shadow-card)}
+.pvo-forn-acc-item{border-bottom:1px solid var(--pvo-stone-200)}
+.pvo-forn-acc-item:last-child{border-bottom:none}
+.pvo-forn-acc-head{display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;transition:background .15s}
+.pvo-forn-acc-head:hover{background:var(--pvo-primary-50)}
+.pvo-forn-acc-item[data-open="true"] .pvo-forn-acc-head{background:var(--pvo-primary-50)}
+.pvo-forn-acc-logo{width:100px;display:inline-flex;align-items:center;justify-content:flex-start;flex-shrink:0}
+.pvo-forn-acc-name{flex:1;font-size:15px;font-weight:700;color:var(--pvo-navy)}
+.pvo-forn-acc-count{font-size:12px;color:var(--pvo-muted);font-weight:500;white-space:nowrap}
+.pvo-forn-acc-arrow{flex-shrink:0;font-size:16px;color:var(--pvo-primary);transition:transform .2s;width:20px;text-align:center}
+.pvo-forn-acc-item[data-open="true"] .pvo-forn-acc-arrow{transform:rotate(180deg)}
+.pvo-forn-acc-body{padding:0 20px 16px}
+.pvo-forn-acc-body[hidden]{display:none}
+@media(max-width:600px){.pvo-forn-acc-logo{width:60px}.pvo-forn-acc-head{padding:14px 14px}.pvo-forn-acc-name{font-size:14px}}</style>
+<h2 class="pvo-h2">Le principali offerte dei fornitori a prezzo variabile</h2>
+  <p class="pvo-intro-p">Una panoramica delle offerte luce a prezzo variabile dei principali fornitori del mercato libero italiano. Clicca su un fornitore per espandere le offerte attive incluse nella nostra classifica.</p>
+
+  <div class="pvo-forn-acc-wrap">
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">SE</span></span>
+      <span class="pvo-forn-acc-name">SEV S.P.A.</span>
+      <span class="pvo-forn-acc-count">2 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">SEV Tutela Libera Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">57,56 €/mese</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">SEV Tutela Libera Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 57,56/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">AS</span></span>
+      <span class="pvo-forn-acc-name">Asm Energia S.p.A.</span>
+      <span class="pvo-forn-acc-count">3 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Leggera Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">58,00 €/mese</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Chiara Green Casa Dual</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 60,75</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Leggera Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,00/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="ILLUMIA SpA" style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
+      <span class="pvo-forn-acc-name">ILLUMIA SpA</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Illumia Luce Flex</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">58,75 €/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">FA</span></span>
+      <span class="pvo-forn-acc-name">Fastweb S.p.A.</span>
+      <span class="pvo-forn-acc-count">4 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Fastweb Luce Flex Partner</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,77</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Fastweb Luce Flex Digital</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,88</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Fastweb Luce Flex Partner</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,77/mese</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Fastweb Luce Flex Digital</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,88/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">EC</span></span>
+      <span class="pvo-forn-acc-name">Ecogreen S.r.l.</span>
+      <span class="pvo-forn-acc-count">3 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">PLACET per la tua Casa</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,55</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">PLACET per la tua Azienda</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 61,55</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Placet per la tua Casa</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,55/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/octopus-energy-logo.png" alt="Octopus Energy Italia S.r.l." style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
+      <span class="pvo-forn-acc-name">Octopus Energy Italia S.r.l.</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Octopus Flex Mono</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,73</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">AB</span></span>
+      <span class="pvo-forn-acc-name">Aby Power S.r.l.</span>
+      <span class="pvo-forn-acc-count">2 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Aby Casa Luce 202604bis</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 61,10</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Aby Network Energia 202604bis</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 63,10/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">NO</span></span>
+      <span class="pvo-forn-acc-name">Nova AEG S.p.A.</span>
+      <span class="pvo-forn-acc-count">2 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Enerweb Dinamica Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 61,44</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Enerweb Dinamica Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 61,44/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">IN</span></span>
+      <span class="pvo-forn-acc-name">INGI S.r.l.</span>
+      <span class="pvo-forn-acc-count">2 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">INGI Placet Variabile Luce Domestico</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 61,78</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">INGI Placet Variabile Luce Domestico</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 61,78/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">BE</span></span>
+      <span class="pvo-forn-acc-name">Benaco Energia S.p.A.</span>
+      <span class="pvo-forn-acc-count">2 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Placet Energia Elettrica Variabile Domestici</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 62,01</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Placet Energia Elettrica Variabile Domestici</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 62,01/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">PU</span></span>
+      <span class="pvo-forn-acc-name">Pulsee S.r.l.</span>
+      <span class="pvo-forn-acc-count">2 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Pulsee Luce Semplice Index</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 63,07</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Pulsee Luce per Te Index</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 63,75</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">IT</span></span>
+      <span class="pvo-forn-acc-name">Italia S.p.A.</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">ED0426SP Luce e Gas</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 57,99/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">LU</span></span>
+      <span class="pvo-forn-acc-name">Lux Esco S.r.l.</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Placet per la tua Casa</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,80/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/octopus-energy-logo.png" alt="Octopus Energy" style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
+      <span class="pvo-forn-acc-name">Octopus Energy</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Octopus Flex</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 59,73/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">GR</span></span>
+      <span class="pvo-forn-acc-name">Gruppo Nord Petroli S.r.l.</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">GNP EAV Business</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 64,51/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia S.p.A." style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
+      <span class="pvo-forn-acc-name">Illumia S.p.A.</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Illumia Luce Flex</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 58,75/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/a2a-logo.png" alt="A2A Energia S.p.A." style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
+      <span class="pvo-forn-acc-name">A2A Energia S.p.A.</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">A2A Easy Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 64,25/mese</span>
+        </div>
+    </div>
+  </div>
+  <div class="pvo-forn-acc-item" data-open="false">
+    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
+      <span class="pvo-forn-acc-logo"><span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">VI</span></span>
+      <span class="pvo-forn-acc-name">Vivigas S.p.A.</span>
+      <span class="pvo-forn-acc-count">1 offerte</span>
+      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-forn-acc-body" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
+          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Viviweb Relax Flex Luce</span>
+          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 65,92/mese</span>
+        </div>
+    </div>
+  </div>
+  </div>
+<!-- ══════════════════════════════════════════════
+       Block 05 — H2 "Prezzo fisso o variabile" + grafico PUN/PSV
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">Prezzo fisso o variabile: quale conviene oggi per la luce?</h2>
+  <p class="pvo-intro-p">
+    La scelta tra <strong>prezzo fisso</strong> e <strong>prezzo variabile</strong> è la prima decisione da prendere quando confronti le offerte luce sul <a class="pvo-link" href="https://www.papernest.it/luce-gas/guida/differenza-mercato-libero-tutelato/">mercato libero</a>. Col fisso blocchi il costo per kWh per 12 o 24 mesi e sai in anticipo quanto spenderai: zero sorprese in bolletta. Col variabile, invece, il prezzo segue l'andamento del PUN (il riferimento del mercato all'ingrosso): risparmi se i prezzi scendono, ma sei esposto ai rincari se il mercato si surriscalda. Qui sotto trovi una guida rapida alle due formule e un grafico con lo storico reale dei prezzi.
+  </p>
+
+  <h3 class="pvo-h3">Cos'è il prezzo fisso per la luce</h3>
+  <p class="pvo-intro-p">
+    Un'offerta luce a <strong>prezzo fisso</strong> blocca il costo della materia energia (€/kWh) per un periodo contrattuale definito, di solito <strong>12 o 24 mesi</strong>, indipendentemente da come si muove il mercato all'ingrosso. Se firmi un contratto a 0,12 €/kWh a gennaio, quel prezzo resta identico per tutta la durata anche se il PUN raddoppia. In cambio della stabilità, nei mesi in cui i prezzi scendono non approfitti del ribasso: paghi sempre la tariffa bloccata. È la scelta giusta se vuoi sapere in anticipo quanto spenderai in bolletta ogni mese e preferisci la tranquillità al possibile risparmio variabile.
+  </p>
+
+  <h3 class="pvo-h3">Cos'è il prezzo variabile (indicizzato al PUN)</h3>
+  <p class="pvo-intro-p">
+    Un'offerta luce a <strong>prezzo variabile</strong> aggiorna il costo del kWh ogni mese seguendo un indice di mercato, quasi sempre il <strong>PUN</strong> (Prezzo Unico Nazionale). Il PUN è il prezzo medio di riferimento dell'energia scambiata sulla <a class="pvo-link" href="https://www.papernest.it/luce-gas/mercato-energetico/">borsa elettrica gestita dal GME</a> (Gestore dei Mercati Energetici), sotto la vigilanza di <strong>ARERA</strong>. Al valore del PUN il fornitore somma uno <strong>spread</strong> fisso (di solito tra 0,01 e 0,03 €/kWh) che rappresenta il suo margine. Ogni bolletta riflette quindi l'andamento reale del mercato: se il PUN scende, paghi meno; se sale, paghi di più.
+  </p>
+
+  <h3 class="pvo-h3">Come si calcola il prezzo fisso in bolletta</h3>
+  <p class="pvo-intro-p">
+    Il costo che leggi in <a class="pvo-link" href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a> si compone di tre voci principali: la <strong>spesa per la materia energia</strong> (il kWh vero e proprio, che con un'offerta a prezzo fisso resta bloccato), la <strong>spesa per il trasporto e la gestione del contatore</strong> (fissata da ARERA e uguale per tutti i fornitori) e gli <strong>oneri di sistema e le imposte</strong> (anch'essi regolati). Quando confronti due offerte a prezzo fisso, l'unico valore che cambia davvero è la spesa per la materia energia: è lì che si gioca il risparmio reale, e per questo nelle nostre tabelle la stima mensile viene calcolata proprio su quella voce.
+  </p>
+
+  <h3 class="pvo-h3">Quando conviene il prezzo fisso</h3>
+  <p class="pvo-intro-p">
+    Il <strong>prezzo fisso conviene</strong> soprattutto in tre situazioni. La prima è quando il PUN è in fase di risalita o ci sono tensioni sui mercati energetici: bloccare oggi significa proteggersi dai rincari di domani. La seconda è quando vuoi pianificare il budget familiare senza sorprese, ad esempio se hai un mutuo o spese fisse da gestire. La terza è quando hai un consumo elevato (oltre 3.000 kWh all'anno) e un aumento di pochi centesimi al kWh si traduce in decine di euro in più ogni mese. È la scelta tipica di chi preferisce la tranquillità al possibile risparmio variabile.
+  </p>
+
+  <h3 class="pvo-h3">Quando conviene il prezzo variabile</h3>
+  <p class="pvo-intro-p">
+    Il <strong>prezzo variabile</strong> ha senso quando il PUN è stabilmente basso e le previsioni di breve periodo indicano un mercato calmo, quando hai un consumo moderato e puoi assorbire eventuali picchi senza stress sul bilancio familiare, e quando vuoi approfittare dei mesi in cui la domanda è più bassa (in genere primavera e autunno). Chi sceglie il variabile accetta un rischio controllato in cambio della possibilità di pagare meno del prezzo fisso medio nei momenti di calo dei mercati: per orientarti tra le due formule, dai un'occhiata alla nostra guida <a class="pvo-link" href="https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/">prezzo fisso o indicizzato</a>.
+  </p>
+
+  <style>.pvo-compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 28px}
+@media(max-width:800px){.pvo-compare-wrap{grid-template-columns:1fr}}
+.pvo-compare-col{background:var(--pvo-white);border:1px solid var(--pvo-stone-200);border-radius:12px;overflow:hidden;box-shadow:var(--pvo-shadow-card)}
+.pvo-compare-banner{background:var(--pvo-primary);color:var(--pvo-white);padding:14px 16px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.2px}
+.pvo-compare-body{padding:4px 0}
+.pvo-compare-row{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--pvo-stone-200);align-items:start}
+.pvo-compare-row:last-child{border-bottom:none}
+.pvo-compare-row:nth-child(even){background:var(--pvo-primary-100)}
+.pvo-compare-label{font-size:12px;color:var(--pvo-muted);font-weight:700;line-height:1.35;text-transform:uppercase;letter-spacing:.05em}
+.pvo-compare-val{font-size:13px;color:var(--pvo-text);line-height:1.5}
+@media(max-width:400px){.pvo-compare-row{grid-template-columns:1fr;gap:4px}}</style>
+<div class="pvo-compare-wrap">
+  <div class="pvo-compare-col">
+    <div class="pvo-compare-banner">Come funziona il prezzo fisso</div>
+    <div class="pvo-compare-body">
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Aggiornamento prezzo</div>
+        <div class="pvo-compare-val">Bloccato per tutta la durata del contratto (12 o 24 mesi) al valore €/kWh scelto alla firma</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Variazione mensile</div>
+        <div class="pvo-compare-val">Nessuna. La spesa per la materia energia resta identica ogni mese</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Esposizione al PUN</div>
+        <div class="pvo-compare-val">Zero. Il rischio sul mercato all&#x27;ingrosso è a carico del fornitore</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">A chi conviene</div>
+        <div class="pvo-compare-val">A chi vuole stabilità, consumi alti (oltre 3.000 kWh/anno) o teme rincari</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Flessibilità di uscita</div>
+        <div class="pvo-compare-val">Libera senza penali durante la vita del contratto (regole ARERA)</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Tipico €/kWh materia energia</div>
+        <div class="pvo-compare-val">0,12 – 0,14 €/kWh su offerte consolidate 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="pvo-compare-col">
+    <div class="pvo-compare-banner">Come funziona il prezzo variabile</div>
+    <div class="pvo-compare-body">
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Aggiornamento prezzo</div>
+        <div class="pvo-compare-val">Cambia ogni mese in base al PUN del mese precedente</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Variazione mensile</div>
+        <div class="pvo-compare-val">Può oscillare del 10-30% mese su mese seguendo l&#x27;indice PUN</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Esposizione al PUN</div>
+        <div class="pvo-compare-val">Totale. Il fornitore applica solo uno spread fisso sopra al PUN</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">A chi conviene</div>
+        <div class="pvo-compare-val">A chi monitora il mercato, ha consumi moderati, accetta rischio al rialzo</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Flessibilità di uscita</div>
+        <div class="pvo-compare-val">Libera senza penali in qualsiasi momento</div>
+      </div>
+      <div class="pvo-compare-row">
+        <div class="pvo-compare-label">Tipico €/kWh materia energia</div>
+        <div class="pvo-compare-val">PUN ~0,23 €/kWh + spread 0,00–0,05 €/kWh fornitore</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="pvo-chart-wrap" id="pvo-chart-01" data-sc="">
+
+    <h3 class="pvo-chart-h3">Prezzo fisso vs variabile: come è andata negli ultimi 12 mesi</h3>
+    <p class="pvo-chart-sub">Media mensile delle offerte a prezzo fisso e variabile sul mercato libero. Seleziona uno scenario per vedere come potrebbero evolversi i prezzi nei prossimi mesi.</p>
+
+    <p class="pvo-chart-scenarios-lbl">Cosa ti aspetti per i prossimi mesi?</p>
+
+    <div class="pvo-chart-btns">
+      <button type="button" class="pvo-chart-btn" data-sc="calm" aria-pressed="false">
+        <span class="pvo-chart-btn-icon">🌤️</span>
+        <span class="pvo-chart-btn-title">Si calma tutto</span>
+        <span class="pvo-chart-btn-desc">Lenta discesa verso la stabilità</span>
+      </button>
+      <button type="button" class="pvo-chart-btn" data-sc="escalation" aria-pressed="false">
+        <span class="pvo-chart-btn-icon">🔥</span>
+        <span class="pvo-chart-btn-title">Torna l'escalation</span>
+        <span class="pvo-chart-btn-desc">Rialzo forte come 7 giorni fa</span>
+      </button>
+      <button type="button" class="pvo-chart-btn" data-sc="volatile" aria-pressed="false">
+        <span class="pvo-chart-btn-icon">〰️</span>
+        <span class="pvo-chart-btn-title">Su e giù</span>
+        <span class="pvo-chart-btn-desc">Oscillazioni senza direzione chiara</span>
+      </button>
+    </div>
+
+    <div class="pvo-chart-card">
+      <div class="pvo-chart-legend">
+        <div class="pvo-chart-legend-item">
+          <span class="pvo-chart-legend-swatch" style="background:#5a52ff"></span>
+          Prezzo fisso (media offerte)
+        </div>
+        <div class="pvo-chart-legend-item">
+          <span class="pvo-chart-legend-swatch" style="background:#02c5ae"></span>
+          Prezzo variabile (mercato libero)
+        </div>
+      </div>
+
+      <svg class="pvo-chart-svg" viewBox="0 0 560 260" aria-hidden="true">
+        <!-- Grid lines (€0.08 / €0.10 / €0.12 / €0.14 / €0.16 / €0.18) -->
+        <line x1="48" y1="175.8" x2="548" y2="175.8" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="144.5" x2="548" y2="144.5" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="113.1" x2="548" y2="113.1" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="81.8"  x2="548" y2="81.8"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="50.4"  x2="548" y2="50.4"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <line x1="48" y1="19.0"  x2="548" y2="19.0"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
+        <!-- Y-axis labels -->
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="175.8" fill="#9196a8" font-size="10" font-family="inherit">€0,08</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="144.5" fill="#9196a8" font-size="10" font-family="inherit">€0,10</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="113.1" fill="#9196a8" font-size="10" font-family="inherit">€0,12</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="81.8"  fill="#9196a8" font-size="10" font-family="inherit">€0,14</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="50.4"  fill="#9196a8" font-size="10" font-family="inherit">€0,16</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="19.0"  fill="#9196a8" font-size="10" font-family="inherit">€0,18</text>
+        <!-- X-axis labels -->
+        <text text-anchor="middle" dominant-baseline="hanging" x="48"    y="222" fill="#9196a8" font-size="9" font-family="inherit">Gen 24</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="133.7" y="222" fill="#9196a8" font-size="9" font-family="inherit">Lug 24</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="219.4" y="222" fill="#9196a8" font-size="9" font-family="inherit">Gen 25</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="305.1" y="222" fill="#9196a8" font-size="9" font-family="inherit">Lug 25</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="390.9" y="222" fill="#9196a8" font-size="9" font-family="inherit">Gen 26</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="476.6" y="222" fill="#9196a8" font-size="9" font-family="inherit">Lug 26</text>
+        <text text-anchor="middle" dominant-baseline="hanging" x="548"   y="222" fill="#9196a8" font-size="9" font-family="inherit">Dic 26</text>
+        <!-- Divider STORICO / PREVISIONE (labels moved above grid) -->
+        <line x1="433.7" y1="2" x2="433.7" y2="218" stroke="rgba(90,82,255,.28)" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <text text-anchor="end"   dominant-baseline="hanging" x="430.7" y="2" fill="rgba(90,82,255,.6)" font-size="8" font-weight="bold" font-family="inherit">STORICO</text>
+        <text text-anchor="start" dominant-baseline="hanging" x="436.7" y="2" fill="rgba(90,82,255,.6)" font-size="8" font-weight="bold" font-family="inherit">PREVISIONE</text>
+        <!-- Prezzo fisso (media offerte) — Gen 24 → Apr 26: da ~0.140 a ~0.140 €/kWh, stabile con calo graduale -->
+        <polyline
+          points="48.0,74.0 62.3,78.7 76.6,85.0 90.9,89.7 105.1,92.8 119.4,95.9 133.7,100.6 148.0,103.8 162.3,105.3 176.6,106.9 190.9,105.3 205.1,103.8 219.4,100.6 233.7,102.2 248.0,103.8 262.3,105.3 276.6,106.9 290.9,105.3 305.1,103.8 319.4,100.6 333.7,97.5 348.0,94.4 362.3,92.8 376.6,89.7 390.9,88.1 405.1,86.5 419.4,85.0 433.7,81.9"
+          fill="none" stroke="#5a52ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Prezzo variabile (PUN + spread GME) — dati reali mensili: 2024 Gen€0.107→Dic€0.130, 2025 Gen€0.138→Dic€0.125, 2026 Q1 Gen€0.142→Apr€0.110 -->
+        <polyline
+          points="48.0,133.5 62.3,168.0 76.6,163.3 90.9,158.6 105.2,147.6 119.4,136.6 133.7,125.6 148.0,119.4 162.3,131.9 176.6,119.4 190.9,113.1 205.1,97.4 219.4,84.9 233.7,102.1 248.0,133.5 262.3,120.9 276.6,131.9 290.9,141.3 305.1,136.6 319.4,131.9 333.7,144.5 348.0,128.8 362.3,116.3 376.6,105.3 390.9,78.6 405.2,74.0 419.4,113.1 433.7,128.8"
+          fill="none" stroke="#02c5ae" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- End-of-history dots (fisso €0.140, variabile €0.110) -->
+        <circle cx="433.7" cy="81.9"  r="5" fill="#5a52ff" stroke="#fff" stroke-width="2"/>
+        <circle cx="433.7" cy="128.8" r="5" fill="#02c5ae" stroke="#fff" stroke-width="2"/>
+        <!-- Scenario: calm (prezzi scendono lentamente) -->
+        <g class="pvo-chart-fc-calm">
+          <polyline points="433.7,81.9 448.0,83.5 462.3,86.6 476.6,89.7 490.9,92.9 505.1,96.0 519.4,97.5 533.7,100.7 548.0,103.8"
+            fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,128.8 448.0,131.9 462.3,135.0 476.6,138.1 490.9,141.3 505.1,144.5 519.4,147.6 533.7,149.2 548.0,152.3"
+            fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+        <!-- Scenario: escalation (risalita forte ma dentro asse Y €0,18 max) -->
+        <g class="pvo-chart-fc-escalation">
+          <polyline points="433.7,81.9 448.0,77.2 462.3,70.9 476.6,66.3 490.9,60.0 505.1,56.9 519.4,53.8 533.7,52.2 548.0,50.7"
+            fill="none" stroke="rgba(255,75,75,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,128.8 448.0,114.6 462.3,100.5 476.6,84.8 490.9,69.4 505.1,53.7 519.4,39.6 533.7,28.6 548.0,19.3"
+            fill="none" stroke="rgba(255,140,60,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+        <!-- Scenario: volatile (oscillazioni su e giù) -->
+        <g class="pvo-chart-fc-volatile">
+          <polyline points="433.7,81.9 448.0,74.0 462.3,89.7 476.6,69.3 490.9,91.3 505.1,75.6 519.4,94.4 533.7,78.7 548.0,88.1"
+            fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,128.8 448.0,113.1 462.3,144.5 476.6,105.3 490.9,147.6 505.1,100.5 519.4,152.3 533.7,109.9 548.0,144.5"
+            fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="pvo-chart-note">* I dati storici e le previsioni sono a scopo illustrativo. Gli scenari futuri sono ipotetici e non costituiscono consulenza finanziaria.</p>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       Block 06 — Sentiment analysis (donut + themes accordion)
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">Cosa pensano davvero gli utenti del prezzo variabile</h2>
+  <p class="pvo-intro-p">
+    Abbiamo analizzato <strong>300 commenti</strong> reali pubblicati su Reddit, YouTube e X da utenti italiani che parlano di bollette luce. Ogni commento è stato classificato per <strong>preferenza espressa</strong> (fisso, variabile o indifferente), <strong>sentiment</strong> (positivo, neutro, misto) e <strong>tema dominante</strong> (certezza, risparmio, volatilità del mercato, prezzo puro). Ecco cosa ne è emerso.
+  </p>
+
+  <div class="pvo-themes-wrap">
+
+    <div class="pvo-themes-chart-wrap">
+      <svg class="pvo-themes-donut" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#e7e5e4" stroke-width="20"/>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#5a52ff" stroke-width="20"
+          stroke-dasharray="163.3 490.1" stroke-dashoffset="122.5"/>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#02c5ae" stroke-width="20"
+          stroke-dasharray="136.2 490.1" stroke-dashoffset="-40.8"/>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#00bc7d" stroke-width="20"
+          stroke-dasharray="108.8 490.1" stroke-dashoffset="-177.0"/>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#fd9a00" stroke-width="20"
+          stroke-dasharray="81.8 490.1" stroke-dashoffset="-285.8"/>
+        <text x="100" y="92" text-anchor="middle" font-size="28" font-weight="800" fill="#212430">150+</text>
+        <text x="100" y="112" text-anchor="middle" font-size="10" fill="#63697f">commenti</text>
+        <text x="100" y="125" text-anchor="middle" font-size="10" fill="#63697f">prezzo variabile</text>
+      </svg>
+      <div class="pvo-themes-legend">
+        <div class="pvo-themes-legend-item">
+          <span class="pvo-themes-legend-dot" style="background:#5a52ff"></span>
+          <span class="pvo-themes-legend-label">Certezza</span>
+          <span class="pvo-themes-legend-pct">33,3%</span>
+        </div>
+        <div class="pvo-themes-legend-item">
+          <span class="pvo-themes-legend-dot" style="background:#02c5ae"></span>
+          <span class="pvo-themes-legend-label">Risparmio</span>
+          <span class="pvo-themes-legend-pct">27,8%</span>
+        </div>
+        <div class="pvo-themes-legend-item">
+          <span class="pvo-themes-legend-dot" style="background:#00bc7d"></span>
+          <span class="pvo-themes-legend-label">Volatilità</span>
+          <span class="pvo-themes-legend-pct">22,2%</span>
+        </div>
+        <div class="pvo-themes-legend-item">
+          <span class="pvo-themes-legend-dot" style="background:#fd9a00"></span>
+          <span class="pvo-themes-legend-label">Prezzo</span>
+          <span class="pvo-themes-legend-pct">16,7%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pvo-themes-acc">
+
+      <div class="pvo-acc-item" data-open="false">
+        <button type="button" class="pvo-acc-head" aria-expanded="false">
+          <span class="pvo-acc-dot" style="background:#5a52ff"></span>
+          <span class="pvo-acc-label">Certezza</span>
+          <span class="pvo-acc-pct">33,3%</span>
+          <svg class="pvo-acc-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="pvo-acc-body">
+          <div class="pvo-acc-body-inner">
+            <p>Il tema più ricorrente. Non è il risparmio il driver principale — è l'eliminazione dell'<strong>incertezza</strong>. Chi ragiona così non vuole "vincere la scommessa" contro il mercato: vuole togliersi dalla partita. Frasi come "so quanto pago ogni mese" o "posso pianificare il budget" compaiono spesso anche tra utenti con consumi bassi, dove la differenza economica sarebbe minima.</p>
+            <em>"Di solito prezzo variabile e cambio fornitore appena esce qualcosa di realmente conveniente. Il variabile vai un po' a scommessa su quanto potrebbe aumentare o diminuire il costo." — Reddit</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="pvo-acc-item" data-open="false">
+        <button type="button" class="pvo-acc-head" aria-expanded="false">
+          <span class="pvo-acc-dot" style="background:#02c5ae"></span>
+          <span class="pvo-acc-label">Risparmio</span>
+          <span class="pvo-acc-pct">27,8%</span>
+          <svg class="pvo-acc-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="pvo-acc-body">
+          <div class="pvo-acc-body-inner">
+            <p>Per chi sceglie il fisso, "risparmio" non significa pagare meno ora — significa <strong>non pagare di più domani</strong>. La strategia ricorrente: prendere un fisso competitivo, monitorare le tariffe e cambiare fornitore quando esce un'offerta migliore (cambio gratuito). Il risparmio viene perseguito attivamente, ma con il fisso come base di protezione.</p>
+            <em>"Prezzo variabile e tieni le tariffe monitorate. Se sale ancora, ci hai guadagnato. Se scende significativamente, recedi e cambi fornitore (è un tuo diritto garantito dalla legge)." — Reddit</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="pvo-acc-item" data-open="false">
+        <button type="button" class="pvo-acc-head" aria-expanded="false">
+          <span class="pvo-acc-dot" style="background:#00bc7d"></span>
+          <span class="pvo-acc-label">Volatilità</span>
+          <span class="pvo-acc-pct">22,2%</span>
+          <svg class="pvo-acc-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="pvo-acc-body">
+          <div class="pvo-acc-body-inner">
+            <p>Il caro-energia 2021–2022 ha lasciato il segno. Chi cita questo tema ha spesso vissuto quel periodo con contratti variabili e usa il fisso come <strong>strumento di hedging</strong> contro la volatilità geopolitica (guerra in Ucraina, tensioni mediorientali, domanda estiva). Non è paura irrazionale: è gestione del rischio su una spesa ricorrente e difficile da prevedere.</p>
+            <em>"Dopo le scottature col variabile del 22 sto rimanendo sul fisso. Quei 2/3 centesimi di differenza si traducono in 10€ al mese — molto meno impattanti di eventuali raddoppi della tariffa." — Reddit</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="pvo-acc-item" data-open="false">
+        <button type="button" class="pvo-acc-head" aria-expanded="false">
+          <span class="pvo-acc-dot" style="background:#fd9a00"></span>
+          <span class="pvo-acc-label">Prezzo</span>
+          <span class="pvo-acc-pct">16,7%</span>
+          <svg class="pvo-acc-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="pvo-acc-body">
+          <div class="pvo-acc-body-inner">
+            <p>Il gruppo più tecnico. Confronta attivamente l'€/kWh tra fornitori, monitora il PUN e fissa soglie concrete di convenienza. Le offerte più citate: Dolomiti Energia, Engie, Octopus. Regola emersa: <strong>sotto 0,10 €/kWh flat o 90 €/anno di quota commercializzazione</strong>, il fisso è consigliabile per consumi medio-alti.</p>
+            <em>"Analizzando i forward e le offerte dei venditori, oggi una tariffa flat sotto i 0,1 €/kWh è consigliabile. Le offerte più competitive per consumi medio-alti sono Engie e Dolomiti." — Reddit</em>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <p class="pvo-themes-intro">Su circa <strong>300 commenti totali</strong> raccolti da Reddit, YouTube e X — tra chi preferisce il fisso, il variabile o non ha preferenza — <strong>più di 150 erano a favore del prezzo variabile</strong>. Abbiamo analizzato questi commenti per tema dominante e ne abbiamo ricavato i 4 pattern ricorrenti qui sopra: non cosa sentono, ma cosa li convince a scegliere.</p>
+
+  <!-- ══════════════════════════════════════════════
+       Block 07 — Carosello commenti reali (8 card, autoscroll)
+       ══════════════════════════════════════════════ -->
+  <h2 class="pvo-h2">Commenti reali da Reddit e YouTube</h2>
+  <p class="pvo-intro-p">
+    Scorri i <strong>commenti reali</strong> raccolti da Reddit e YouTube sulle offerte luce a prezzo variabile e variabile: perché chi preferisce il fisso lo sceglie, e perché qualcuno resta convinto del variabile. Nessuna testimonianza costruita, solo voci di utenti verificati.
+  </p>
+
+  <div class="pvo-carousel-wrap" id="pvo-carousel-01">
+    <button type="button" class="pvo-carousel-nav pvo-carousel-nav--prev" aria-label="Commento precedente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="pvo-carousel-viewport">
+      <div class="pvo-carousel-track">
+
+        <article class="pvo-carousel-card pvo-carousel-card--active" data-idx="0">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Risparmio</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/bollette</span>
+          <p class="pvo-carousel-text">Dopo le scottature col variabile del 22 (o 21?) sto rimanendo sul fisso, quei 2/3 centesimi di differenza anche con un consumo elevato come il mio (500 kWh/mese) si traducono in 10€ al mese, molto meno impattanti di eventuali raddoppi della tariffa. Ovviamente bisogna sempre verificare e cambiare offerta quando le tariffe scendono.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/bollette/comments/1q85bzz/scelta_fornitore_lucegas_ha_ancora_senso_il_fisso/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="1">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Risparmio</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/ItaliaPersonalFinance</span>
+          <p class="pvo-carousel-text">È esattamente il contrario: la tariffa fissa è SEMPRE più conveniente di quella variabile. Nel momento in cui i prezzi scendono rispetto al tuo contratto basta cambiare e adeguarsi al mercato. Il contrario non puoi farlo: se i prezzi salgono e hai la tariffa variabile semplicemente ti attacchi e paghi di più. Cambiare contratto è veloce, facile, gratuito.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1gr02da/energia_meglio_a_prezzo_fisso_o_flessibile/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="2">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Volatilità</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/bollette</span>
+          <p class="pvo-carousel-text">Fisso tutta la vita (anche io con Octopus), soprattutto vista la situazione di oggi dove dall'oggi al domani può succedere di tutto a livello globale.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/bollette/comments/1q85bzz/scelta_fornitore_lucegas_ha_ancora_senso_il_fisso/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="3">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Volatilità</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/ItaliaPersonalFinance</span>
+          <p class="pvo-carousel-text">Io con le tensioni geopolitiche derivanti dal conflitto in Ucraina preferisco sempre tariffa fissa. Con il variabile, soprattutto sul gas, rischi impennate del PSV nei mesi freddi e sono mazzate. Premetto che ragiono abitando nello stesso immobile da 4 anni e avendo più o meno contezza dei consumi familiari.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1nth6lw/tariffa_fissa_o_variabile_su_luce_e_gas/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="4">
+          <span class="pvo-carousel-badge pvo-carousel-badge--youtube">YouTube · Volatilità</span>
+          <span class="pvo-carousel-author">Utente YouTube · video energia</span>
+          <p class="pvo-carousel-text">Il 6 marzo 2026 sono passato a Eni Fixa Smart, non è pubblicità ma per dire che sono passato al fisso. Considerato che c'è una guerra che spaventa i mercati e alza gas, luce e carburante, e con un'estate che si prevede più calda con il condizionatore necessario, preferisco il fisso. Considero anche che non posso limitarmi a usare più energia solo nelle fasce serali.</p>
+          <a class="pvo-carousel-link" href="https://www.youtube.com/watch?v=E8k7gnDljdA" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="5">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Certezza</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/ItaliaPersonalFinance</span>
+          <p class="pvo-carousel-text">Io personalmente, in questo periodo, dato che è imprevedibile, sono con prezzo variabile triorario al PUN e va bene così. Preferisco sapere di pagare il prezzo di mercato più omega di retribuzione del fornitore, piuttosto che sperare che mi vada bene o meglio.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/tiuhl0/luce_e_gas_prezzo_fisso_o_prezzo_variabile/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="6">
+          <span class="pvo-carousel-badge pvo-carousel-badge--youtube">YouTube · Certezza</span>
+          <span class="pvo-carousel-author">Utente YouTube · video tariffe</span>
+          <p class="pvo-carousel-text">Tariffa migliore? PUN + SPREAD. Sono quasi due anni che ho questo tipo di tariffa. Sorprese zero, tariffe sempre regolari, mai sorprese.</p>
+          <a class="pvo-carousel-link" href="https://www.youtube.com/watch?v=0eNPI2nSZzE" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="pvo-carousel-card" data-idx="7">
+          <span class="pvo-carousel-badge pvo-carousel-badge--reddit">Reddit · Certezza</span>
+          <span class="pvo-carousel-author">Utente Reddit · r/bollette</span>
+          <p class="pvo-carousel-text">Hai controllato su e-distribuzione o sul tuo fornitore la distribuzione dei consumi? Se davvero ce l'hai bioraria… vedo che hai una variabile anche per la luce. Il fisso riesci ad abbassarlo facilmente. Su variabile vs fissa, eh, lì dipende dai gusti: è sempre scommessa contro prevedibilità.</p>
+          <a class="pvo-carousel-link" href="https://www.reddit.com/r/bollette/comments/1sduezx/da_eni_plenitude_luce_e_gas_a_dolomiti_oppure/oeoh02w/" target="_blank" rel="noopener noreferrer">
+            Vai al thread
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+    <button type="button" class="pvo-carousel-nav pvo-carousel-nav--next" aria-label="Commento successivo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       Block 08 — H2 orari (placeholder)
+       ══════════════════════════════════════════════ -->
+
+  <style>.pvo-orari-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 32px}
+@media(max-width:960px){.pvo-orari-grid{grid-template-columns:1fr}}</style>
+<h2 class="pvo-h2">Offerte luce variabile: monoraria, bioraria, multioraria</h2>
+  <p class="pvo-intro-p">La scelta della fascia oraria incide direttamente sulla bolletta luce. Confronta le tre opzioni e individua quella che si adatta alla tua routine. Sul prezzo variabile ogni fascia replica il PUN della fascia stessa: F3 resta la più economica perché il mercato all&#x27;ingrosso notturno costa meno.</p>
+
+  <div class="pvo-orari-grid">
+  <div class="pvo-chart-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:36px;height:36px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Tariffa monoraria</h3>
+    </div>
+    <p style="font-size:14px;color:var(--pvo-text);line-height:1.5;margin:0 0 12px">Stesso €/kWh 24 ore su 24, tutti i giorni. Nessuna fascia oraria.</p>
+    <div style="font-size:12px;color:var(--pvo-subtle);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:0 0 6px">Quando conviene</div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0">Conviene se non hai una routine fissa: lavori da casa, studenti con orari variabili, chi non programma il carico degli elettrodomestici.</p>
+  </div>
+  <div class="pvo-chart-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:36px;height:36px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Tariffa bioraria</h3>
+    </div>
+    <p style="font-size:14px;color:var(--pvo-text);line-height:1.5;margin:0 0 12px">Due fasce: F1 feriali 8-19 più cara, F23 sera e weekend più economica.</p>
+    <div style="font-size:12px;color:var(--pvo-subtle);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:0 0 6px">Quando conviene</div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0">Conviene se sei fuori casa tutto il giorno e sposti lavatrice, asciugatrice, lavastoviglie dopo le 19 o nel weekend.</p>
+  </div>
+  <div class="pvo-chart-card" style="margin:0;padding:20px 18px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+      <span style="width:36px;height:36px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l6 3"/><path d="m22 12-3-2M2 12l3-2"/></svg></span>
+      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Tariffa multioraria</h3>
+    </div>
+    <p style="font-size:14px;color:var(--pvo-text);line-height:1.5;margin:0 0 12px">Tre fasce: F1 (8-19 feriali), F2 (7-8 e 19-23 feriali + sabato 7-23), F3 (notte e domenica).</p>
+    <div style="font-size:12px;color:var(--pvo-subtle);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:0 0 6px">Quando conviene</div>
+    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0">Conviene se controlli davvero i tuoi consumi per fascia e sposti il carico nelle fasce meno costose. Richiede un consumo monitorato.</p>
+  </div>
+  </div>
+<!-- ══════════════════════════════════════════════
+       Block 09 — Provider carousel (10 fornitori, marquee CSS)
+       ══════════════════════════════════════════════ -->
+
+  <h2 class="pvo-h2">I principali fornitori di energia in Italia</h2>
+  <div class="pvo-provider-wrap">
+    <div class="pvo-provider-track">
+
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/enel-logo.png" alt="Enel Energia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Enel Energia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/eni-plenitude-logo.png" alt="Eni Plenitude" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Eni Plenitude</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/edison-logo.png" alt="Edison" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Edison</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/iren-logo.png" alt="Iren" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Iren</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/sorgenia-logo.png" alt="Sorgenia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Sorgenia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/octopus-energy-logo.png" alt="Octopus Energy" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Octopus Energy</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/a2a-logo.png" alt="A2A Energia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">A2A Energia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Engie</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Illumia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/fastweb/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png" alt="Fastweb Energia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Fastweb Energia</span>
+        </a>
+      </div>
+
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/enel-logo.png" alt="Enel Energia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Enel Energia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/eni-plenitude-logo.png" alt="Eni Plenitude" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Eni Plenitude</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/edison-logo.png" alt="Edison" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Edison</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/iren-logo.png" alt="Iren" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Iren</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/sorgenia-logo.png" alt="Sorgenia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Sorgenia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/octopus-energy-logo.png" alt="Octopus Energy" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Octopus Energy</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/a2a-logo.png" alt="A2A Energia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">A2A Energia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Engie</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Illumia</span>
+        </a>
+      </div>
+      <div class="pvo-provider-card" aria-hidden="true">
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/fastweb/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png" alt="Fastweb Energia" class="pvo-provider-logo"></div>
+          <span class="pvo-provider-name">Fastweb Energia</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <h2 class="pvo-h2">Domande frequenti sulle offerte luce a prezzo variabile</h2>
+  <h3 class="pvo-h3">Cosa significa offerta luce a prezzo variabile?</h3>
+  <p>Per una risposta completa consulta le sezioni dedicate di questa pagina: tabella offerte, confronto fisso vs variabile, e andamento prezzi aggiornato a ogni mese. Tutti i dati delle tariffe sono verificati con ARERA e GME.</p>
+
+  <h3 class="pvo-h3">Come funziona l&#x27;indicizzazione al PUN in bolletta?</h3>
+  <p>Per una risposta completa consulta le sezioni dedicate di questa pagina: tabella offerte, confronto fisso vs variabile, e andamento prezzi aggiornato a ogni mese. Tutti i dati delle tariffe sono verificati con ARERA e GME.</p>
+
+  <h3 class="pvo-h3">Prezzo variabile o fisso: quale conviene nel 2026?</h3>
+  <p>Per una risposta completa consulta le sezioni dedicate di questa pagina: tabella offerte, confronto fisso vs variabile, e andamento prezzi aggiornato a ogni mese. Tutti i dati delle tariffe sono verificati con ARERA e GME.</p>
+
+  <h3 class="pvo-h3">Posso passare da prezzo variabile a fisso senza penali?</h3>
+  <p>Per una risposta completa consulta le sezioni dedicate di questa pagina: tabella offerte, confronto fisso vs variabile, e andamento prezzi aggiornato a ogni mese. Tutti i dati delle tariffe sono verificati con ARERA e GME.</p>
+
+  <h3 class="pvo-h3">Cos&#x27;è lo spread applicato al PUN e come incide in bolletta?</h3>
+  <p>Per una risposta completa consulta le sezioni dedicate di questa pagina: tabella offerte, confronto fisso vs variabile, e andamento prezzi aggiornato a ogni mese. Tutti i dati delle tariffe sono verificati con ARERA e GME.</p>
+
+  <h3 class="pvo-h3">Dove posso verificare il valore del PUN aggiornato mese per mese?</h3>
+  <p>Per una risposta completa consulta le sezioni dedicate di questa pagina: tabella offerte, confronto fisso vs variabile, e andamento prezzi aggiornato a ogni mese. Tutti i dati delle tariffe sono verificati con ARERA e GME.</p>
+
+  <h3 class="pvo-h3">Cosa succede in bolletta con il prezzo variabile se il PUN scende bruscamente?</h3>
+  <p>Per una risposta completa consulta le sezioni dedicate di questa pagina: tabella offerte, confronto fisso vs variabile, e andamento prezzi aggiornato a ogni mese. Tutti i dati delle tariffe sono verificati con ARERA e GME.</p>
+
+  <!-- ══════════════════════════════════════════════
+       Final CTA — Doppia CTA finale (stock papernest)
+       ══════════════════════════════════════════════ -->
+  <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+  <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+</div>
+
+<script>(function(){
+  setTimeout(function(){
+    try{
+      // ── Block 05 — chart scenario switcher (no-scroll) ──
+      var chart = document.getElementById('pvo-chart-01');
+      if(chart){
+        var chartBtns = chart.querySelectorAll('.pvo-chart-btn');
+        for(var ci=0; ci<chartBtns.length; ci++){
+          chartBtns[ci].addEventListener('click', function(ev){
+            ev.preventDefault();
+            var sc = this.getAttribute('data-sc');
+            if(!sc) return;
+            chart.setAttribute('data-sc', sc);
+            for(var k=0; k<chartBtns.length; k++){
+              var active = chartBtns[k].getAttribute('data-sc') === sc;
+              chartBtns[k].classList.toggle('is-active', active);
+              chartBtns[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+            }
+          });
+        }
+      }
+      // ── Block 07 — testimonial carousel ──
+      var wrap = document.getElementById('pvo-carousel-01');
+      if(wrap){
+        var cards = wrap.querySelectorAll('.pvo-carousel-card');
+        var prev  = wrap.querySelector('.pvo-carousel-nav--prev');
+        var next  = wrap.querySelector('.pvo-carousel-nav--next');
+        var total = cards.length;
+        if(total >= 2){
+          var idx = 0;
+          var timer = null;
+          var paused = false;
+          function render(){
+            for(var i=0;i<total;i++){
+              cards[i].classList.remove('pvo-carousel-card--active','pvo-carousel-card--left','pvo-carousel-card--right');
+            }
+            var left = (idx - 1 + total) % total;
+            var right = (idx + 1) % total;
+            cards[idx].classList.add('pvo-carousel-card--active');
+            cards[left].classList.add('pvo-carousel-card--left');
+            cards[right].classList.add('pvo-carousel-card--right');
+          }
+          function step(dir){
+            idx = (idx + dir + total) % total;
+            render();
+          }
+          function start(){
+            stop();
+            timer = setInterval(function(){ if(!paused) step(1); }, 5200);
+          }
+          function stop(){
+            if(timer){ clearInterval(timer); timer = null; }
+          }
+          render();
+          start();
+          prev.addEventListener('click', function(){ step(-1); start(); });
+          next.addEventListener('click', function(){ step(1); start(); });
+          wrap.addEventListener('mouseenter', function(){ paused = true; });
+          wrap.addEventListener('mouseleave', function(){ paused = false; });
+          wrap.addEventListener('touchstart', function(){ paused = true; }, {passive:true});
+          wrap.addEventListener('touchend', function(){ setTimeout(function(){paused=false;},1500); }, {passive:true});
+          document.addEventListener('visibilitychange', function(){
+            if(document.hidden){ stop(); } else { start(); }
+          });
+        }
+      }
+      // ── Block 03 — tabella inline accordion ──
+      var tabAccs = document.querySelectorAll('.pvo-tab-acc');
+      tabAccs.forEach(function(acc){
+        var head = acc.querySelector('.pvo-tab-acc-head');
+        var body = acc.querySelector('.pvo-tab-acc-body');
+        if(!head || !body) return;
+        head.addEventListener('click', function(){
+          var open = acc.getAttribute('data-open') === 'true';
+          if(open){
+            acc.setAttribute('data-open','false');
+            head.setAttribute('aria-expanded','false');
+            body.setAttribute('hidden','');
+          }else{
+            acc.setAttribute('data-open','true');
+            head.setAttribute('aria-expanded','true');
+            body.removeAttribute('hidden');
+          }
+        });
+      });
+      // ── Block 06 — themes accordion (scoped to .pvo-testo) ──
+      var testo = document.querySelector('.pvo-testo');
+      if(testo){
+        var accItems = testo.querySelectorAll('.pvo-acc-item');
+        accItems.forEach(function(item){
+          var head = item.querySelector('.pvo-acc-head');
+          var body = item.querySelector('.pvo-acc-body');
+          head.addEventListener('click', function(){
+            var isOpen = item.getAttribute('data-open') === 'true';
+            accItems.forEach(function(i){
+              i.setAttribute('data-open','false');
+              i.querySelector('.pvo-acc-head').setAttribute('aria-expanded','false');
+              i.querySelector('.pvo-acc-body').style.maxHeight = '0';
+            });
+            if(!isOpen){
+              item.setAttribute('data-open','true');
+              head.setAttribute('aria-expanded','true');
+              body.style.maxHeight = body.scrollHeight + 'px';
+            }
+          });
+        });
+      }
+    }catch(e){}
+  }, 300);
+})();</script>
