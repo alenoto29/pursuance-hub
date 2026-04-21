@@ -1,5 +1,6 @@
 import logging
 import os
+import time
 import traceback
 from pathlib import Path
 from flask import Flask, jsonify, send_from_directory
@@ -55,6 +56,13 @@ def _security_headers(resp):
     resp.headers.setdefault("X-Content-Type-Options", "nosniff")
     resp.headers.setdefault("X-Frame-Options", "DENY")
     resp.headers.setdefault("Referrer-Policy", "no-referrer")
+    resp.headers.setdefault(
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+        "connect-src 'self'; font-src 'self' data:; "
+        "object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    )
     return resp
 
 
@@ -86,15 +94,43 @@ app.register_blueprint(import_export.bp, url_prefix="/api")
 app.register_blueprint(graph.bp, url_prefix="/api")
 
 
+def _litestream_age_seconds():
+    """Return seconds since newest Litestream artifact was touched, or None if replication dir missing."""
+    db_path = os.getenv("DB_PATH", "")
+    if not db_path:
+        return None
+    ls_dir = Path(db_path).parent / f".{Path(db_path).name}-litestream"
+    if not ls_dir.is_dir():
+        return None
+    newest = 0.0
+    try:
+        for p in ls_dir.rglob("*"):
+            if p.is_file():
+                m = p.stat().st_mtime
+                if m > newest:
+                    newest = m
+    except OSError:
+        return None
+    if newest == 0.0:
+        return None
+    return max(0.0, time.time() - newest)
+
+
 @app.route("/api/health")
 def health():
     try:
         version = query("SELECT version, applied_at FROM schema_version ORDER BY version DESC LIMIT 1", one=True)
         n_journalists = query("SELECT COUNT(*) as n FROM journalists WHERE deleted_at IS NULL", one=True)
         n_publishers = query("SELECT COUNT(*) as n FROM publishers WHERE deleted_at IS NULL", one=True)
+        replica_age = _litestream_age_seconds()
+        replica_status = "disabled"
+        if replica_age is not None:
+            replica_status = "stale" if replica_age > 300 else "ok"
         return jsonify({
-            "status": "ok",
+            "status": "ok" if replica_status != "stale" else "warning",
             "db": "ok",
+            "replica": replica_status,
+            "replica_age_s": int(replica_age) if replica_age is not None else None,
             "schema_version": version["version"] if version else None,
             "journalists": n_journalists["n"] if n_journalists else 0,
             "publishers": n_publishers["n"] if n_publishers else 0,

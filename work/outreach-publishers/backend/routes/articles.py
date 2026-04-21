@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from flask import Blueprint, request, jsonify
 from db import query, execute, now
 from auth import require_auth, require_admin, get_user, get_role
@@ -66,17 +67,24 @@ def add_articles(jid):
         url = (art.get("url") or "").strip()
         if not title or not url:
             continue
+        canon = _canonical_url(url)
         topics = art.get("topics_inferred") or art.get("topics") or []
         topics_json = json.dumps(topics) if topics else None
-        existing = query("SELECT id FROM articles WHERE url=?", (url,), one=True)
+        existing = query(
+            "SELECT id FROM articles WHERE url=? OR (url_canonical IS NOT NULL AND url_canonical=?)",
+            (url, canon), one=True,
+        )
         if existing:
             skipped += 1
             continue
-        execute(
-            "INSERT INTO articles (journalist_id, title, url, date, topics_inferred, scraped_at) VALUES (?,?,?,?,?,?)",
-            (jid, title, url, (art.get("date") or "").strip() or None, topics_json, ts)
-        )
-        created += 1
+        try:
+            execute(
+                "INSERT INTO articles (journalist_id, title, url, url_canonical, date, topics_inferred, scraped_at) VALUES (?,?,?,?,?,?,?)",
+                (jid, title, url, canon or None, (art.get("date") or "").strip() or None, topics_json, ts)
+            )
+            created += 1
+        except sqlite3.IntegrityError:
+            skipped += 1
 
     return jsonify({"created": created, "skipped_dupe": skipped})
 

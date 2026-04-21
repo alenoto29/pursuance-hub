@@ -1,3 +1,4 @@
+import sqlite3
 from flask import Blueprint, request, jsonify
 from db import query, execute, executemany, now, parse_pagination
 from auth import require_auth, require_admin, get_user, get_role
@@ -145,20 +146,23 @@ def create_publisher():
         dr = None
 
     ts = now()
-    pid, _ = execute(
-        "INSERT INTO publishers (name, domain, dr, publisher_scope, media_group, media_type, market, region, created_at, updated_at, updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-        (
-            name,
-            (data.get("domain") or "").strip() or None,
-            dr,
-            (data.get("publisher_scope") or "").strip() or None,
-            (data.get("media_group") or "").strip() or None,
-            (data.get("media_type") or "").strip() or None,
-            market,
-            (data.get("region") or "").strip() or None,
-            ts, ts, user,
+    try:
+        pid, _ = execute(
+            "INSERT INTO publishers (name, domain, dr, publisher_scope, media_group, media_type, market, region, created_at, updated_at, updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                name,
+                (data.get("domain") or "").strip() or None,
+                dr,
+                (data.get("publisher_scope") or "").strip() or None,
+                (data.get("media_group") or "").strip() or None,
+                (data.get("media_type") or "").strip() or None,
+                market,
+                (data.get("region") or "").strip() or None,
+                ts, ts, user,
+            )
         )
-    )
+    except sqlite3.IntegrityError:
+        return jsonify({"error": "conflict", "message": "publisher already exists"}), 409
     _log_audit(pid, "create", user, role)
     row = query("SELECT * FROM publishers WHERE id=?", (pid,), one=True)
     return jsonify(_build_publisher(row)), 201

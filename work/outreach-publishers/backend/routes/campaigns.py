@@ -1,3 +1,4 @@
+import sqlite3
 from flask import Blueprint, request, jsonify
 from db import query, execute, now
 from auth import require_auth, get_user, get_role
@@ -84,15 +85,18 @@ def create_campaign():
         return jsonify({"error": "conflict", "message": "campaign already exists"}), 409
 
     ts = now()
-    cid, _ = execute(
-        "INSERT INTO campaigns (name, market, date_start, date_end, created_at, updated_at, updated_by) VALUES (?,?,?,?,?,?,?)",
-        (
-            name, market,
-            (data.get("date_start") or "").strip() or None,
-            (data.get("date_end") or "").strip() or None,
-            ts, ts, user,
+    try:
+        cid, _ = execute(
+            "INSERT INTO campaigns (name, market, date_start, date_end, created_at, updated_at, updated_by) VALUES (?,?,?,?,?,?,?)",
+            (
+                name, market,
+                (data.get("date_start") or "").strip() or None,
+                (data.get("date_end") or "").strip() or None,
+                ts, ts, user,
+            )
         )
-    )
+    except sqlite3.IntegrityError:
+        return jsonify({"error": "conflict", "message": "campaign already exists"}), 409
     _log_audit(cid, "create", user, role)
     return jsonify(query("SELECT * FROM campaigns WHERE id=?", (cid,), one=True)), 201
 

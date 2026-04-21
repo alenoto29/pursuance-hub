@@ -1,5 +1,6 @@
 import sqlite3
 import os
+from contextlib import contextmanager
 from pathlib import Path
 
 DB_PATH = os.getenv("DB_PATH", str(Path(__file__).parent / "db.sqlite"))
@@ -11,37 +12,64 @@ def get_conn():
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     conn.execute("PRAGMA synchronous=NORMAL")
+    conn.execute("PRAGMA busy_timeout=5000")
     return conn
 
 
-def query(sql, params=(), one=False):
+@contextmanager
+def transaction():
+    """Single-connection transactional block. Commits on success, rolls back on exception."""
     conn = get_conn()
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def query(sql, params=(), one=False, conn=None):
+    own = conn is None
+    if own:
+        conn = get_conn()
     try:
         cur = conn.execute(sql, params)
         rows = cur.fetchall()
         return (dict(rows[0]) if rows else None) if one else [dict(r) for r in rows]
     finally:
-        conn.close()
+        if own:
+            conn.close()
 
 
-def execute(sql, params=()):
-    conn = get_conn()
+def execute(sql, params=(), conn=None):
+    own = conn is None
+    if own:
+        conn = get_conn()
     try:
         cur = conn.execute(sql, params)
-        conn.commit()
+        if own:
+            conn.commit()
         return cur.lastrowid, cur.rowcount
     finally:
-        conn.close()
+        if own:
+            conn.close()
 
 
-def executemany(sql, param_list):
-    conn = get_conn()
+def executemany(sql, param_list, conn=None):
+    own = conn is None
+    if own:
+        conn = get_conn()
     try:
         cur = conn.executemany(sql, param_list)
-        conn.commit()
+        if own:
+            conn.commit()
         return cur.rowcount
     finally:
-        conn.close()
+        if own:
+            conn.close()
 
 
 def now():

@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import re
+import sqlite3
 from flask import Blueprint, request, jsonify, Response
 from db import query, execute, now
 from auth import require_auth, require_admin, get_user, get_role
@@ -196,10 +197,11 @@ def import_csv():
         return jsonify({"error": "validation", "message": "file required"}), 400
 
     f = request.files["file"]
+    stream = f.read()
     try:
-        content = f.read().decode("utf-8-sig")
+        content = stream.decode("utf-8-sig")
     except UnicodeDecodeError:
-        content = f.read().decode("latin-1")
+        content = stream.decode("latin-1")
 
     reader = csv.DictReader(io.StringIO(content))
     rows = list(reader)
@@ -233,43 +235,69 @@ def import_csv():
             if p:
                 publisher_id = p["id"]
             else:
-                pid, _ = execute(
-                    "INSERT INTO publishers (name, domain, market, created_at, updated_at, updated_by) VALUES (?,?,?,?,?,?)",
-                    (name, pub_domain or None, market, ts, ts, user)
-                )
-                publisher_id = pid
+                try:
+                    pid, _ = execute(
+                        "INSERT INTO publishers (name, domain, market, created_at, updated_at, updated_by) VALUES (?,?,?,?,?,?)",
+                        (name, pub_domain or None, market, ts, ts, user)
+                    )
+                    publisher_id = pid
+                    execute(
+                        "INSERT INTO audit_log (entity_type, entity_id, action, user, role) VALUES ('publisher',?,'create',?,?)",
+                        (pid, user, role)
+                    )
+                except sqlite3.IntegrityError:
+                    p = query("SELECT id FROM publishers WHERE lower(name)=lower(?) AND market=?", (name, market), one=True)
+                    publisher_id = p["id"] if p else None
 
-        if existing:
-            execute(
-                """UPDATE journalists SET first_name=?, last_name=?, publisher_id=?,
-                   email_status=?, response_status=?, updated_at=?, updated_by=? WHERE email=?""",
-                (
-                    (row.get("first_name") or "").strip() or None,
-                    (row.get("last_name") or "").strip() or None,
-                    publisher_id,
-                    (row.get("email_status") or "").strip() or None,
-                    (row.get("response_status") or "").strip() or None,
-                    ts, user, email,
+        try:
+            if existing:
+                execute(
+                    """UPDATE journalists SET first_name=?, last_name=?, publisher_id=?,
+                       email_status=?, response_status=?, updated_at=?, updated_by=? WHERE email=?""",
+                    (
+                        (row.get("first_name") or "").strip() or None,
+                        (row.get("last_name") or "").strip() or None,
+                        publisher_id,
+                        (row.get("email_status") or "").strip() or None,
+                        (row.get("response_status") or "").strip() or None,
+                        ts, user, email,
+                    )
                 )
-            )
-            results["updated"] += 1
-        else:
-            execute(
-                """INSERT INTO journalists
-                   (email, first_name, last_name, publisher_id, market,
-                    email_status, response_status, created_at, updated_at, updated_by)
-                   VALUES (?,?,?,?,?,?,?,?,?,?)""",
-                (
-                    email,
-                    (row.get("first_name") or "").strip() or None,
-                    (row.get("last_name") or "").strip() or None,
-                    publisher_id, market,
-                    (row.get("email_status") or "").strip() or None,
-                    (row.get("response_status") or "").strip() or None,
-                    ts, ts, user,
+                execute(
+                    "INSERT INTO audit_log (entity_type, entity_id, action, user, role) VALUES ('journalist',?,'update',?,?)",
+                    (existing["id"], user, role)
                 )
-            )
-            results["created"] += 1
+                results["updated"] += 1
+            else:
+                jid, _ = execute(
+                    """INSERT INTO journalists
+                       (email, first_name, last_name, publisher_id, market,
+                        email_status, response_status, created_at, updated_at, updated_by)
+                       VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                    (
+                        email,
+                        (row.get("first_name") or "").strip() or None,
+                        (row.get("last_name") or "").strip() or None,
+                        publisher_id, market,
+                        (row.get("email_status") or "").strip() or None,
+                        (row.get("response_status") or "").strip() or None,
+                        ts, ts, user,
+                    )
+                )
+                execute(
+                    "INSERT INTO audit_log (entity_type, entity_id, action, user, role) VALUES ('journalist',?,'create',?,?)",
+                    (jid, user, role)
+                )
+                results["created"] += 1
+        except sqlite3.IntegrityError as e:
+            msg = str(e)
+            if "UNIQUE" in msg:
+                results["skipped"] += 1
+                results["errors"].append({"row": i + 2, "msg": "duplicate (case variant or race)"})
+            elif "CHECK" in msg:
+                results["errors"].append({"row": i + 2, "msg": "constraint failed"})
+            else:
+                raise
 
     if dry_run:
         results["dry_run"] = True

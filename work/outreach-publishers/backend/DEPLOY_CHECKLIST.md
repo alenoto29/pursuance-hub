@@ -14,6 +14,94 @@ fly -a papernest-outreach ssh console -C "sqlite3 /data/db.sqlite 'SELECT versio
 
 Rollback (se qualcosa va male): Litestream replica a R2 include backup automatico. Restore via `litestream restore` dal bucket R2 come da sezione "Disaster Recovery".
 
+## Deploy 2026-04-22 — security + race + audit fixes
+
+Cambiamenti:
+
+- **Migration 004** (`004_article_canonical_url.sql`) applicata automaticamente da `entrypoint.sh`. Aggiunge `articles.url_canonical` + partial unique index.
+- **Nuovo env var opzionale `USER_TOKENS`**: formato `alice:tok_alice,bob:tok_bob`. Se impostato, il ruolo è derivato dal token (admin se `user in ADMIN_NAMES`), `X-User-Name` header ignorato per autorizzazione. Se vuoto, comportamento legacy (shared `ACCESS_TOKEN` + `X-User-Name` self-declared).
+- **CSP header** aggiunto in `app.py:_security_headers`. Se la dashboard usa script/style inline, già coperto da `unsafe-inline`. Per tightening futuro: spostare inline → file esterni, rimuovere `unsafe-inline`.
+- **Gunicorn config** (`backend/gunicorn.conf.py`) strippa query string dall'access log. `?k=<token>` non finisce più nei Fly logs.
+- **Health endpoint** espone `replica` e `replica_age_s`: `ok` / `stale` (>5min) / `disabled` (dev).
+
+### Step 1: deploy immagine + migration 004 (auto)
+
+```bash
+cd work/outreach-publishers
+fly deploy
+# entrypoint.sh applica 004 idempotentemente al boot.
+```
+
+Verifica:
+```bash
+fly -a papernest-outreach ssh console -C "sqlite3 /data/db.sqlite 'SELECT version, description FROM schema_version ORDER BY version;'"
+# atteso: 1, 3, 4 con description "add url_canonical column + partial unique index"
+```
+
+### Step 2: backfill url_canonical articoli esistenti
+
+```bash
+# Dry-run per contare righe e duplicati:
+fly -a papernest-outreach ssh console -C "python3 /app/tools/backfill_article_canonical.py --dry-run"
+
+# Esecuzione:
+fly -a papernest-outreach ssh console -C "python3 /app/tools/backfill_article_canonical.py"
+```
+
+Righe duplicate canonicamente restano con `url_canonical=NULL`. Per merge manuale usa `POST /api/articles/dedup?dry_run=0` (admin).
+
+### Step 3: pre-check corruzione `expertise_tags`
+
+```bash
+fly -a papernest-outreach ssh console -C "sqlite3 /data/db.sqlite \"SELECT id, expertise_tags FROM journalists WHERE expertise_tags LIKE '[%' AND expertise_tags LIKE '%''%' LIMIT 10;\""
+```
+
+Se righe tornate hanno apici singoli (es. `['solar', 'wind']`), erano scritte da `enrich_exa.py` pre-fix. Backfill:
+
+```bash
+fly -a papernest-outreach ssh console
+# dentro VM:
+sqlite3 /data/db.sqlite
+UPDATE journalists
+SET expertise_tags = '["' || REPLACE(SUBSTR(expertise_tags, 3, LENGTH(expertise_tags)-4), "', '", '","') || '"]'
+WHERE expertise_tags LIKE '[%' AND expertise_tags LIKE '%''%';
+.quit
+exit
+```
+(Ripeti il SELECT di controllo — dovrebbe tornare 0 righe.)
+
+### Step 4 (opzionale, alto impatto sicurezza): migra a USER_TOKENS
+
+Elimina l'admin-bypass via header `X-User-Name`.
+
+```bash
+# Genera un token per ciascun membro del team:
+TOK_ALE=$(openssl rand -hex 32)
+TOK_MARIO=$(openssl rand -hex 32)
+TOK_GIULIA=$(openssl rand -hex 32)
+
+fly -a papernest-outreach secrets set USER_TOKENS="alessandro:$TOK_ALE,mario:$TOK_MARIO,giulia:$TOK_GIULIA"
+```
+
+Comunica il token personale a ciascun membro (NON via canali pubblici). Ciascuno ri-fa login dalla dashboard col proprio token. `X-User-Name` diventa ornamentale (ruolo derivato dal token).
+
+Rollback: `fly secrets unset USER_TOKENS` — torna al comportamento legacy.
+
+### Smoke test post-deploy
+
+```bash
+APP_URL="https://papernest-outreach.fly.dev"
+curl -s "$APP_URL/api/health" | jq '{status,replica,replica_age_s,schema_version}'
+# atteso: status=ok, replica=ok (o stale se R2 appena riconnesso), schema_version=4
+
+# Verifica CSP:
+curl -sI "$APP_URL/api/health" | grep -i content-security-policy
+
+# Verifica log NON contengono k=:
+fly -a papernest-outreach logs | grep -E 'GET|POST' | head -5
+# atteso: nessun "k=" nelle righe
+```
+
 
 Mantenuto come reference per:
 - Redeploy emergency (es. migrazione account, region change)

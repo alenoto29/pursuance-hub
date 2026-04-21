@@ -24,13 +24,25 @@ if [ ! -f "${DB_PATH}" ]; then
     sqlite3 "${DB_PATH}" "SELECT 1;" > /dev/null
 fi
 
-# 4. Apply schema if schema_version table missing (ignore litestream-internal tables).
+# 4. Apply migrations: if schema_version missing, apply all SQL migrations from scratch.
+#    If schema_version exists, apply any migrations not yet recorded (idempotent via IF NOT EXISTS guards).
 HAS_SCHEMA=$(sqlite3 "${DB_PATH}" "SELECT count(*) FROM sqlite_master WHERE type='table' AND name='schema_version';" 2>/dev/null || echo "0")
-if [ "${HAS_SCHEMA}" = "0" ]; then
-    echo "[entrypoint] No schema_version table. Applying 001_initial.sql..."
-    sqlite3 "${DB_PATH}" < /app/backend/migrations/001_initial.sql
-    echo "[entrypoint] Schema applied."
-fi
+MIGRATIONS_DIR="/app/backend/migrations"
+for sql_file in $(ls "${MIGRATIONS_DIR}"/*.sql 2>/dev/null | sort); do
+    fname=$(basename "$sql_file")
+    ver=$(echo "$fname" | sed 's/^\([0-9]*\)_.*/\1/')
+    if [ "${HAS_SCHEMA}" = "0" ]; then
+        echo "[entrypoint] Fresh DB — applying ${fname}..."
+        sqlite3 "${DB_PATH}" < "$sql_file"
+    else
+        APPLIED=$(sqlite3 "${DB_PATH}" "SELECT COUNT(*) FROM schema_version WHERE version=${ver};" 2>/dev/null || echo "0")
+        if [ "${APPLIED}" = "0" ]; then
+            echo "[entrypoint] Applying pending migration ${fname}..."
+            sqlite3 "${DB_PATH}" < "$sql_file"
+        fi
+    fi
+done
 
 # 5. Start litestream wrapping gunicorn.
-exec litestream replicate -config /etc/litestream.yml -exec "gunicorn -w 2 -b 0.0.0.0:${PORT} --access-logfile - --error-logfile - app:app"
+#    Access log format stripped of query string (see gunicorn.conf.py) to prevent ?k=<token> leak in Fly logs.
+exec litestream replicate -config /etc/litestream.yml -exec "gunicorn -c /app/backend/gunicorn.conf.py app:app"

@@ -1,6 +1,7 @@
 import json
+import sqlite3
 from flask import Blueprint, request, jsonify
-from db import query, execute, executemany, now, parse_pagination, parse_int
+from db import query, execute, executemany, now, parse_pagination, parse_int, transaction
 from auth import require_auth, require_admin, get_user, get_role
 
 bp = Blueprint("journalists", __name__)
@@ -53,14 +54,14 @@ def _build_journalist(row, with_relations=False):
     return j
 
 
-def _log_audit(entity_id, action, user, role, fields=None):
+def _log_audit(entity_id, action, user, role, fields=None, conn=None):
     if not fields:
         execute(
             "INSERT INTO audit_log (entity_type, entity_id, action, user, role) VALUES ('journalist',?,?,?,?)",
-            (entity_id, action, user, role)
+            (entity_id, action, user, role),
+            conn=conn,
         )
         return
-    # Batch all field deltas into a single executemany (one transaction instead of N).
     rows = [
         ("journalist", entity_id, action, field,
          str(old) if old is not None else None,
@@ -70,7 +71,8 @@ def _log_audit(entity_id, action, user, role, fields=None):
     ]
     executemany(
         "INSERT INTO audit_log (entity_type, entity_id, action, field, old_value, new_value, user, role) VALUES (?,?,?,?,?,?,?,?)",
-        rows
+        rows,
+        conn=conn,
     )
 
 
@@ -140,11 +142,13 @@ def list_journalists():
 @bp.route("/journalists/<int:jid>", methods=["GET"])
 @require_auth
 def get_journalist(jid):
+    include_deleted = request.args.get("include_deleted") == "1"
+    deleted_filter = "" if include_deleted else " AND j.deleted_at IS NULL"
     row = query(
-        """SELECT j.*, p.name AS publisher_name, p.domain AS publisher_domain, p.dr AS dr,
-                  p.market AS publisher_market
-           FROM journalists j LEFT JOIN publishers p ON p.id=j.publisher_id
-           WHERE j.id=?""",
+        f"""SELECT j.*, p.name AS publisher_name, p.domain AS publisher_domain, p.dr AS dr,
+                   p.market AS publisher_market
+            FROM journalists j LEFT JOIN publishers p ON p.id=j.publisher_id
+            WHERE j.id=?{deleted_filter}""",
         (jid,), one=True
     )
     if not row:
@@ -175,58 +179,60 @@ def create_journalist():
 
     publisher_id = _resolve_publisher(data, market)
 
-    import sqlite3 as _sqlite3
     ts = now()
+    insert_params = (
+        email,
+        (data.get("first_name") or "").strip() or None,
+        (data.get("last_name") or "").strip() or None,
+        (data.get("job_title") or "").strip() or None,
+        publisher_id,
+        market,
+        (data.get("email_type") or "").strip() or None,
+        (data.get("email_status") or "").strip() or None,
+        (data.get("response_status") or "").strip() or None,
+        (data.get("linkedin") or "").strip() or None,
+        (data.get("author_page") or "").strip() or None,
+        (data.get("twitter") or "").strip() or None,
+        (data.get("phone") or "").strip() or None,
+        (data.get("main_topic") or "").strip() or None,
+        (data.get("priority") or "").strip() or None,
+        (data.get("notes") or "").strip() or None,
+        (data.get("linkedin_status") or "").strip() or None,
+        (data.get("contacted_by") or "").strip() or None,
+        (data.get("linkedin_conversation") or "").strip() or None,
+        parse_int(data.get("contact_count"), default=0),
+        (data.get("authority") or "").strip() or None,
+        (data.get("last_contacted") or "").strip() or None,
+        None,
+        0,
+        ts, ts, user,
+    )
+
     try:
-      jid, _ = execute(
-        """INSERT INTO journalists
-           (email, first_name, last_name, job_title, publisher_id, market,
-            email_type, email_status, response_status,
-            linkedin, author_page, twitter, phone,
-            main_topic, priority, notes, linkedin_status, contacted_by,
-            linkedin_conversation, contact_count, authority,
-            last_contacted, weeks_since_contact, reports_count,
-            created_at, updated_at, updated_by)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-        (
-            email,
-            (data.get("first_name") or "").strip() or None,
-            (data.get("last_name") or "").strip() or None,
-            (data.get("job_title") or "").strip() or None,
-            publisher_id,
-            market,
-            (data.get("email_type") or "").strip() or None,
-            (data.get("email_status") or "").strip() or None,
-            (data.get("response_status") or "").strip() or None,
-            (data.get("linkedin") or "").strip() or None,
-            (data.get("author_page") or "").strip() or None,
-            (data.get("twitter") or "").strip() or None,
-            (data.get("phone") or "").strip() or None,
-            (data.get("main_topic") or "").strip() or None,
-            (data.get("priority") or "").strip() or None,
-            (data.get("notes") or "").strip() or None,
-            (data.get("linkedin_status") or "").strip() or None,
-            (data.get("contacted_by") or "").strip() or None,
-            (data.get("linkedin_conversation") or "").strip() or None,
-            parse_int(data.get("contact_count"), default=0),
-            (data.get("authority") or "").strip() or None,
-            (data.get("last_contacted") or "").strip() or None,
-            None,
-            0,
-            ts, ts, user,
-        )
-      )
-    except Exception as e:
+        with transaction() as conn:
+            jid, _ = execute(
+                """INSERT INTO journalists
+                   (email, first_name, last_name, job_title, publisher_id, market,
+                    email_type, email_status, response_status,
+                    linkedin, author_page, twitter, phone,
+                    main_topic, priority, notes, linkedin_status, contacted_by,
+                    linkedin_conversation, contact_count, authority,
+                    last_contacted, weeks_since_contact, reports_count,
+                    created_at, updated_at, updated_by)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                insert_params,
+                conn=conn,
+            )
+            _sync_topics(jid, data.get("topics") or [], user, conn=conn)
+            _sync_campaigns(jid, data.get("campaigns") or [], market, conn=conn)
+            _log_audit(jid, "create", user, role, conn=conn)
+    except sqlite3.IntegrityError as e:
         msg = str(e)
         if "UNIQUE" in msg:
             return jsonify({"error": "conflict", "message": "email already exists", "field": "email"}), 409
         if "CHECK" in msg:
-            return jsonify({"error": "validation", "message": f"constraint failed: {msg}", "field": "email"}), 400
+            return jsonify({"error": "validation", "message": "constraint failed", "field": "email"}), 400
         raise
-
-    _sync_topics(jid, data.get("topics") or [], user)
-    _sync_campaigns(jid, data.get("campaigns") or [], market)
-    _log_audit(jid, "create", user, role)
 
     row = query(
         "SELECT j.*, p.name AS publisher_name, p.domain AS publisher_domain, p.dr AS dr FROM journalists j LEFT JOIN publishers p ON p.id=j.publisher_id WHERE j.id=?",
@@ -266,6 +272,8 @@ def update_journalist(jid):
         if field not in data:
             continue
         new_val = data[field]
+        if field == "expertise_tags" and isinstance(new_val, (list, dict)):
+            new_val = json.dumps(new_val)
         if isinstance(new_val, str):
             new_val = new_val.strip() or None
         old_val = row[field]
@@ -281,19 +289,20 @@ def update_journalist(jid):
             sets.append("publisher_id=?")
             params.append(pub_id)
 
-    if sets:
-        ts = now()
-        sets += ["updated_at=?", "updated_by=?"]
-        params += [ts, user, jid]
-        execute(f"UPDATE journalists SET {', '.join(sets)} WHERE id=?", params)
+    with transaction() as conn:
+        if sets:
+            ts = now()
+            sets += ["updated_at=?", "updated_by=?"]
+            params += [ts, user, jid]
+            execute(f"UPDATE journalists SET {', '.join(sets)} WHERE id=?", params, conn=conn)
 
-    if "topics" in data:
-        _sync_topics(jid, data["topics"], user)
-    if "campaigns" in data:
-        _sync_campaigns(jid, data["campaigns"], row["market"])
+        if "topics" in data:
+            _sync_topics(jid, data["topics"], user, conn=conn)
+        if "campaigns" in data:
+            _sync_campaigns(jid, data["campaigns"], row["market"], conn=conn)
 
-    if changes:
-        _log_audit(jid, "update", user, role, changes)
+        if changes:
+            _log_audit(jid, "update", user, role, changes, conn=conn)
 
     row = query(
         "SELECT j.*, p.name AS publisher_name, p.domain AS publisher_domain, p.dr AS dr FROM journalists j LEFT JOIN publishers p ON p.id=j.publisher_id WHERE j.id=?",
@@ -344,14 +353,20 @@ def _resolve_publisher(data, market):
     if not pub_name and not pub_domain:
         return None
     name = pub_name or pub_domain
-    row = query("SELECT id FROM publishers WHERE name=? AND market=?", (name, market), one=True)
+    row = query("SELECT id FROM publishers WHERE lower(name)=lower(?) AND market=?", (name, market), one=True)
     if row:
         return row["id"]
     ts = now()
-    pid, _ = execute(
-        "INSERT INTO publishers (name, domain, market, created_at, updated_at, updated_by) VALUES (?,?,?,?,?,?)",
-        (name, pub_domain or None, market, ts, ts, "auto")
-    )
+    try:
+        pid, _ = execute(
+            "INSERT INTO publishers (name, domain, market, created_at, updated_at, updated_by) VALUES (?,?,?,?,?,?)",
+            (name, pub_domain or None, market, ts, ts, "auto")
+        )
+    except sqlite3.IntegrityError:
+        row = query("SELECT id FROM publishers WHERE lower(name)=lower(?) AND market=?", (name, market), one=True)
+        if row:
+            return row["id"]
+        raise
     execute(
         "INSERT INTO audit_log (entity_type, entity_id, action, user, role) VALUES ('publisher',?,'create','auto','auto')",
         (pid,)
@@ -359,40 +374,55 @@ def _resolve_publisher(data, market):
     return pid
 
 
-def _sync_topics(journalist_id, topics, user):
+def _sync_topics(journalist_id, topics, user, conn=None):
     for t in topics:
         t_name = (t if isinstance(t, str) else t.get("name", "")).strip()
         if not t_name:
             continue
         source = (t.get("source", "manual") if isinstance(t, dict) else "manual")
-        row = query("SELECT id FROM topics WHERE lower(name)=lower(?)", (t_name,), one=True)
+        row = query("SELECT id FROM topics WHERE lower(name)=lower(?)", (t_name,), one=True, conn=conn)
         if row:
             tid = row["id"]
         else:
-            tid, _ = execute("INSERT OR IGNORE INTO topics (name) VALUES (?)", (t_name,))
+            tid, _ = execute("INSERT OR IGNORE INTO topics (name) VALUES (?)", (t_name,), conn=conn)
             if not tid:
-                tid = query("SELECT id FROM topics WHERE lower(name)=lower(?)", (t_name,), one=True)["id"]
+                tid = query("SELECT id FROM topics WHERE lower(name)=lower(?)", (t_name,), one=True, conn=conn)["id"]
         execute(
             "INSERT OR IGNORE INTO journalist_topics (journalist_id, topic_id, source) VALUES (?,?,?)",
-            (journalist_id, tid, source)
+            (journalist_id, tid, source),
+            conn=conn,
         )
 
 
-def _sync_campaigns(journalist_id, campaigns, market):
+def _sync_campaigns(journalist_id, campaigns, market, conn=None):
     for c in campaigns:
         c_name = (c if isinstance(c, str) else c.get("name", "")).strip()
         if not c_name:
             continue
-        row = query("SELECT id FROM campaigns WHERE lower(name)=lower(?) AND market=?", (c_name, market), one=True)
+        row = query(
+            "SELECT id FROM campaigns WHERE lower(name)=lower(?) AND market=? AND deleted_at IS NULL",
+            (c_name, market), one=True, conn=conn,
+        )
         if row:
             cid = row["id"]
         else:
             ts = now()
-            cid, _ = execute(
-                "INSERT INTO campaigns (name, market, created_at, updated_at, updated_by) VALUES (?,?,?,?,?)",
-                (c_name, market, ts, ts, "auto")
-            )
+            try:
+                cid, _ = execute(
+                    "INSERT INTO campaigns (name, market, created_at, updated_at, updated_by) VALUES (?,?,?,?,?)",
+                    (c_name, market, ts, ts, "auto"),
+                    conn=conn,
+                )
+            except sqlite3.IntegrityError:
+                row = query(
+                    "SELECT id FROM campaigns WHERE lower(name)=lower(?) AND market=? AND deleted_at IS NULL",
+                    (c_name, market), one=True, conn=conn,
+                )
+                if not row:
+                    continue
+                cid = row["id"]
         execute(
             "INSERT OR IGNORE INTO journalist_campaigns (journalist_id, campaign_id) VALUES (?,?)",
-            (journalist_id, cid)
+            (journalist_id, cid),
+            conn=conn,
         )
