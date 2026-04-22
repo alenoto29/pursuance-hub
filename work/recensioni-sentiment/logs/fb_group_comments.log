@@ -1,0 +1,15 @@
+[IN] 69 post da raw_data/fb_groups/646911158703981_strict.json
+[URLS] 69 post URLs unici
+[RUN] facebook-comments-scraper su 69 post, max 50/post
+[RUN] runId=w8D4H778CGzCqjJRa
+[WAIT] t=0s status=RUNNING
+[WAIT] t=20s status=RUNNING
+[WAIT] t=40s status=RUNNING
+[WAIT] t=60s status=SUCCEEDED
+[OK] 398 commenti raw
+[OK] raw → /Users/alessandro.noto/Desktop/pursuance-hub/work/recensioni-sentiment/raw_data/fb_groups/646911158703981_comments_raw.json
+[OK] enel: 241 commenti → /Users/alessandro.noto/Desktop/pursuance-hub/work/recensioni-sentiment/raw_data/enel/facebook_group.json
+[OK] plenitude: 72 commenti → /Users/alessandro.noto/Desktop/pursuance-hub/work/recensioni-sentiment/raw_data/plenitude/facebook_group.json
+[OK] iren: 77 commenti → /Users/alessandro.noto/Desktop/pursuance-hub/work/recensioni-sentiment/raw_data/iren/facebook_group.json
+[COST] computeUnits=0.0624 (~$0.012)
+[DONE] Ora rilancia: python3 scripts/06_clean.py

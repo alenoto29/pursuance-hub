@@ -627,10 +627,8 @@
   <!-- ══════════════════════════════════════════════
        Block 03 — Tabella "Tutte le offerte gas a prezzo fisso"
        ══════════════════════════════════════════════ -->
-  <h2 class="pvo-h2">Tutte le offerte gas a prezzo fisso di aprile 2026</h2>
-  <p class="pvo-intro-p">
-    Qui trovi <strong>tutte le offerte gas a prezzo fisso</strong> che abbiamo selezionato sul mercato libero, ordinate per <strong>stima di spesa mensile</strong> su un consumo tipo di 270 Smc (famiglia di 4 persone). I prezzi €/Smc sono aggiornati sulla base degli ultimi dati pubblicati da <strong>ARERA</strong> e confrontati con il <strong>PSV</strong>, il prezzo di riferimento del mercato all'ingrosso dell'gas, per darti un confronto trasparente e verificabile.
-  </p>
+  <h2 class="pvo-h2">Le migliori offerte fisse per il gas</h2>
+  <p class="pvo-intro-p">Abbiamo messo a confronto 12 <strong>tariffe gas a prezzo fisso</strong> sul <a class="pvo-link" href="https://www.papernest.it/luce-gas/guida/differenza-mercato-libero-tutelato/">mercato libero</a> e le abbiamo ordinate per <strong>stima mensile</strong> calcolata su un <strong>profilo moderato di 80 Smc/mese</strong> (960 Smc/anno, casa con caldaia a metano per cottura e acqua calda, sotto la media ARERA di 1.400 Smc/anno del cliente tipo). Il dato €/Smc <a class="pvo-link" href="https://www.papernest.it/luce-gas/bolletta/gas/costo-medio/">materia gas</a> è verificato con gli ultimi aggiornamenti ARERA e confrontato con il <a class="pvo-link" href="https://www.papernest.it/luce-gas/mercato-energetico/">PSV</a> — il valore medio del gas scambiato sul mercato all&#x27;ingrosso, che il GME pubblica ogni fine mese — così puoi giudicare se il prezzo bloccato del fornitore è davvero un buon affare.</p>
 
   <div class="pvo-tabella-wrap">
     <table class="pvo-tabella">
@@ -724,29 +722,41 @@
     </div>
   </div>
 
-  <span class="pvo-tabella-footnote"><em>Per le stime si è preso come riferimento il consumo medio mensile di una famiglia composta da 4 persone, che corrisponde a 270 Smc per l'gas.</em></span>
+  <span class="pvo-tabella-footnote"><em>Per le stime abbiamo usato come riferimento un profilo di consumo moderato pari a 80 Smc/mese (960 Smc/anno): copre cottura e acqua calda di una casa con caldaia a metano. Il cliente tipo domestico definito da ARERA consuma circa 1.400 Smc/anno — se sei in quella fascia, la tua stima sarà più alta del ~45%.</em></span>
 
   <!-- ══════════════════════════════════════════════
        Block 04 — Card cluster (placeholder)
        ══════════════════════════════════════════════ -->
 
   <h2 class="pvo-h2">Offerte gas a prezzo fisso: stabilità e risparmio su misura per ogni esigenza</h2>
-  <p class="pvo-intro-p">Non tutte le offerte gas a prezzo fisso funzionano per tutti. Le abbiamo raggruppate per <strong>profilo di consumo</strong> così trovi subito il blocco che parla del tuo caso, con 3 offerte selezionate per ciascun profilo.</p>
+  <p class="pvo-intro-p">I profili di consumo del gas pesano sulla <a class="pvo-link" href="https://www.papernest.it/luce-gas/bolletta/gas/">bolletta</a> molto più che per la luce: una villa con riscaldamento autonomo chiuderà l&#x27;anno a 1.800 Smc, un bilocale urbano a 400. Per questo abbiamo spacchettato le offerte fisse in sei categorie — dai <strong>consumi alti</strong> alle <strong>seconde case</strong>, dai <strong><a class="pvo-link" href="https://www.papernest.it/luce-gas/compara/offerte-gas-placet-convenienti/">PLACET</a></strong> standard ARERA fino al <strong>business</strong> — ognuna con tre tariffe pensate davvero per quel caso.</p>
 
-  <style>/* Block 04 — Cluster cards (offerte per profilo). Responsive grid + hover. */
-.pvo-cluster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 32px}
+  <style>/* Block 04 — Cluster cards (accordion per card). Responsive grid. First card open, others closed. */
+.pvo-cluster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 32px;align-items:start}
 @media(max-width:960px){.pvo-cluster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pvo-cluster-grid{grid-template-columns:1fr}}
-.pvo-cluster-card{transition:transform .15s ease,box-shadow .15s ease}
-.pvo-cluster-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(90,82,255,.18)}</style>
+.pvo-cluster-card{transition:box-shadow .15s ease}
+.pvo-cluster-card[data-open="true"]{box-shadow:0 6px 20px rgba(90,82,255,.18)}
+.pvo-cluster-head{display:flex;align-items:center;gap:10px;width:100%;padding:16px 18px;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;transition:background .15s}
+.pvo-cluster-head:hover{background:var(--pvo-primary-50)}
+.pvo-cluster-card[data-open="true"] .pvo-cluster-head{background:var(--pvo-primary-50);border-bottom:1px solid var(--pvo-stone-200)}
+.pvo-cluster-head-icon{width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0}
+.pvo-cluster-head .pvo-h3{margin:0;font-size:17px;line-height:1.25;flex:1}
+.pvo-cluster-arrow{flex-shrink:0;font-size:14px;color:var(--pvo-primary);transition:transform .2s;width:16px;text-align:center}
+.pvo-cluster-card[data-open="true"] .pvo-cluster-arrow{transform:rotate(180deg)}
+.pvo-cluster-body{padding:14px 18px 18px}
+.pvo-cluster-body[hidden]{display:none}
+.pvo-cluster-desc{font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px}</style>
 <div class="pvo-cluster-grid">
-  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
-      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg></span>
-      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte consumo alto</h3>
-    </div>
-    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Tariffe gas a prezzo fisso con costo unitario basso, adatte a chi supera 1.000 Smc/anno</p>
-    <ul style="list-style:none;padding:0;margin:0">
+  <div class="pvo-chart-card pvo-cluster-card" data-open="true" style="margin:0;padding:0;overflow:hidden">
+    <button type="button" class="pvo-cluster-head" aria-expanded="true">
+      <span class="pvo-cluster-head-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg></span>
+      <h3 class="pvo-h3">Offerte consumo alto</h3>
+      <span class="pvo-cluster-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-cluster-body">
+      <p class="pvo-cluster-desc">Tariffe gas a prezzo fisso con costo unitario basso, adatte a chi supera 1.000 Smc/anno</p>
+      <ul style="list-style:none;padding:0;margin:0">
       <li style="list-style:none;padding:12px 0;">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
           <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Enel Fix Web Gas</span>
@@ -769,14 +779,17 @@
         <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Vivigas S.p.A.</span>
       </li>
     </ul>
-  </div>
-  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
-      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte PLACET</h3>
     </div>
-    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Contratti PLACET gas a condizioni standard ARERA, per chi vuole trasparenza e protezione regolamentata</p>
-    <ul style="list-style:none;padding:0;margin:0">
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+    <button type="button" class="pvo-cluster-head" aria-expanded="false">
+      <span class="pvo-cluster-head-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+      <h3 class="pvo-h3">Offerte PLACET</h3>
+      <span class="pvo-cluster-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-cluster-body" hidden>
+      <p class="pvo-cluster-desc">Contratti PLACET gas a condizioni standard ARERA, per chi vuole trasparenza e protezione regolamentata</p>
+      <ul style="list-style:none;padding:0;margin:0">
       <li style="list-style:none;padding:12px 0;">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
           <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Ingi PLACET Fisso gas domestico</span>
@@ -799,14 +812,17 @@
         <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Vivigas S.p.A.</span>
       </li>
     </ul>
-  </div>
-  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
-      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg></span>
-      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte seconda casa</h3>
     </div>
-    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Tariffe gas a prezzo fisso con quota fissa contenuta, pensate per abitazioni a uso stagionale</p>
-    <ul style="list-style:none;padding:0;margin:0">
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+    <button type="button" class="pvo-cluster-head" aria-expanded="false">
+      <span class="pvo-cluster-head-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg></span>
+      <h3 class="pvo-h3">Offerte seconda casa</h3>
+      <span class="pvo-cluster-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-cluster-body" hidden>
+      <p class="pvo-cluster-desc">Tariffe gas a prezzo fisso con quota fissa contenuta, pensate per abitazioni a uso stagionale</p>
+      <ul style="list-style:none;padding:0;margin:0">
       <li style="list-style:none;padding:12px 0;">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
           <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">MIA GAS FIX WEB</span>
@@ -829,14 +845,17 @@
         <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Octopus Energy Italia S.r.l.</span>
       </li>
     </ul>
-  </div>
-  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
-      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte business</h3>
     </div>
-    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Tariffe gas a prezzo fisso per professionisti e aziende con partita IVA</p>
-    <ul style="list-style:none;padding:0;margin:0">
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+    <button type="button" class="pvo-cluster-head" aria-expanded="false">
+      <span class="pvo-cluster-head-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+      <h3 class="pvo-h3">Offerte business</h3>
+      <span class="pvo-cluster-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-cluster-body" hidden>
+      <p class="pvo-cluster-desc">Tariffe gas a prezzo fisso per professionisti e aziende con partita IVA</p>
+      <ul style="list-style:none;padding:0;margin:0">
       <li style="list-style:none;padding:12px 0;">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
           <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Ingi PLACET Fisso gas usi diversi</span>
@@ -859,14 +878,17 @@
         <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Asm Energia S.p.A.</span>
       </li>
     </ul>
-  </div>
-  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
-      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 4-7 11-10a12 12 0 0 1-4 16"/><path d="M2 22c4-2 6-4 8-8"/></svg></span>
-      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte green</h3>
     </div>
-    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Gas naturale con compensazione CO₂ certificata o da fonti rinnovabili, per chi sceglie anche la sostenibilità</p>
-    <ul style="list-style:none;padding:0;margin:0">
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+    <button type="button" class="pvo-cluster-head" aria-expanded="false">
+      <span class="pvo-cluster-head-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 4-7 11-10a12 12 0 0 1-4 16"/><path d="M2 22c4-2 6-4 8-8"/></svg></span>
+      <h3 class="pvo-h3">Offerte green</h3>
+      <span class="pvo-cluster-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-cluster-body" hidden>
+      <p class="pvo-cluster-desc">Gas naturale con compensazione CO₂ certificata o da fonti rinnovabili, per chi sceglie anche la sostenibilità</p>
+      <ul style="list-style:none;padding:0;margin:0">
       <li style="list-style:none;padding:12px 0;">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
           <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">MITICA GAS 24 100% COMPENSA CO2</span>
@@ -889,14 +911,17 @@
         <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">ENERCOM</span>
       </li>
     </ul>
-  </div>
-  <div class="pvo-chart-card pvo-cluster-card" style="margin:0;padding:20px 18px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
-      <span style="width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-      <h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Offerte digital</h3>
     </div>
-    <p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px">Offerte gas a prezzo fisso attivabili e gestibili interamente online, senza passare per uno sportello</p>
-    <ul style="list-style:none;padding:0;margin:0">
+  </div>
+  <div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+    <button type="button" class="pvo-cluster-head" aria-expanded="false">
+      <span class="pvo-cluster-head-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+      <h3 class="pvo-h3">Offerte digital</h3>
+      <span class="pvo-cluster-arrow" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="pvo-cluster-body" hidden>
+      <p class="pvo-cluster-desc">Offerte gas a prezzo fisso attivabili e gestibili interamente online, senza passare per uno sportello</p>
+      <ul style="list-style:none;padding:0;margin:0">
       <li style="list-style:none;padding:12px 0;">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px">
           <span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">MIA GAS FIX WEB</span>
@@ -919,124 +944,253 @@
         <span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Bluenergy Group S.p.A.</span>
       </li>
     </ul>
+    </div>
   </div>
 </div>
 
-  <style>.pvo-forn-acc-wrap{margin:16px 0 32px;background:var(--pvo-white);border:1px solid var(--pvo-stone-200);border-radius:12px;overflow:hidden;box-shadow:var(--pvo-shadow-card)}
-.pvo-forn-acc-item{border-bottom:1px solid var(--pvo-stone-200)}
-.pvo-forn-acc-item:last-child{border-bottom:none}
-.pvo-forn-acc-head{display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;transition:background .15s}
-.pvo-forn-acc-head:hover{background:var(--pvo-primary-50)}
-.pvo-forn-acc-item[data-open="true"] .pvo-forn-acc-head{background:var(--pvo-primary-50)}
-.pvo-forn-acc-logo{width:100px;display:inline-flex;align-items:center;justify-content:flex-start;flex-shrink:0}
-.pvo-forn-acc-name{flex:1;font-size:15px;font-weight:700;color:var(--pvo-navy)}
-.pvo-forn-acc-count{font-size:12px;color:var(--pvo-muted);font-weight:500;white-space:nowrap}
-.pvo-forn-acc-arrow{flex-shrink:0;font-size:16px;color:var(--pvo-primary);transition:transform .2s;width:20px;text-align:center}
-.pvo-forn-acc-item[data-open="true"] .pvo-forn-acc-arrow{transform:rotate(180deg)}
-.pvo-forn-acc-body{padding:0 20px 16px}
-.pvo-forn-acc-body[hidden]{display:none}
-@media(max-width:600px){.pvo-forn-acc-logo{width:60px}.pvo-forn-acc-head{padding:14px 14px}.pvo-forn-acc-name{font-size:14px}}</style>
+  <style>.pvo-off-list{margin:16px 0 32px}.pvo-off-item{border:1px solid var(--pvo-stone-200);border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:var(--pvo-shadow-card)}.pvo-off-sum{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;list-style:none;background:var(--pvo-white);font-family:inherit}.pvo-off-sum::-webkit-details-marker{display:none}.pvo-off-sum-title{font-size:15px;font-weight:700;color:var(--pvo-navy)}.pvo-off-sum-meta{display:flex;align-items:center;gap:10px}.pvo-off-partner{font-size:10px;font-weight:800;padding:3px 9px;border-radius:9999px;background:#5a52ff;color:#fff;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}.pvo-off-nonpartner{font-size:10px;font-weight:700;padding:3px 9px;border-radius:9999px;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;white-space:nowrap}.pvo-off-arrow{font-size:16px;color:var(--pvo-primary);transition:transform .2s;display:inline-block}.pvo-off-item[open] .pvo-off-arrow{transform:rotate(180deg)}.pvo-off-item[open] .pvo-off-sum{background:var(--pvo-primary-50)}.pvo-off-body{padding:16px 20px;background:var(--pvo-white);border-top:1px solid var(--pvo-stone-200)}.pvo-off-card-d{display:grid;grid-template-columns:160px 1fr 130px;gap:16px;align-items:start}.pvo-off-card-m{display:none}.pvo-off-col-logo{display:flex;flex-direction:column;align-items:center;gap:10px}.pvo-off-logo{width:120px;height:56px;display:flex;align-items:center;justify-content:center}.pvo-off-logo img{max-width:110px;max-height:48px;width:auto;height:auto;object-fit:contain}.pvo-off-label{font-size:12px;font-weight:700;color:var(--pvo-navy);text-align:center;line-height:1.3}.pvo-off-col-prices p{margin:0 0 5px;font-size:13px;color:var(--pvo-text);line-height:1.5}.pvo-off-col-prices p:last-child{margin-bottom:0}.pvo-off-adv{margin-top:10px;font-size:12px;color:var(--pvo-muted);line-height:1.5;background:var(--pvo-primary-50);border-radius:8px;padding:10px 12px}.pvo-off-col-stima{text-align:center;background:var(--pvo-primary-50);border-radius:10px;padding:14px 10px}.pvo-off-stima-lbl{font-size:11px;color:var(--pvo-muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.pvo-off-stima-val{font-size:22px;font-weight:800;color:var(--pvo-primary);line-height:1}.pvo-off-stima-sub{font-size:11px;color:var(--pvo-muted);margin-top:4px}.pvo-off-cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--pvo-stone-200)}.pvo-off-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:9999px;font-weight:700;font-size:13px;text-decoration:none;transition:background .15s,color .15s}.pvo-off-cta--primary{background:var(--pvo-primary);color:#fff}.pvo-off-cta--primary:hover{background:#4840e0}.pvo-off-cta--secondary{background:transparent;color:var(--pvo-primary);border:1.5px solid var(--pvo-primary)}.pvo-off-cta--secondary:hover{background:var(--pvo-primary-50)}@media(max-width:680px){.pvo-off-card-d{display:none}.pvo-off-card-m{display:block}.pvo-off-mtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.pvo-off-mtop-l{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}.pvo-off-mtop-r{text-align:center;flex-shrink:0}.pvo-off-prices p{margin:0 0 5px;font-size:13px;color:var(--pvo-text);line-height:1.5}.pvo-off-cta-row{flex-direction:column}.pvo-off-cta{text-align:center}}</style>
 <h2 class="pvo-h2">Le principali offerte dei fornitori a prezzo fisso</h2>
-  <p class="pvo-intro-p">Una panoramica delle offerte gas a prezzo fisso dei principali fornitori del mercato libero italiano. Clicca su un fornitore per espandere le offerte attive incluse nella nostra classifica.</p>
-
-  <div class="pvo-forn-acc-wrap">
-  <div class="pvo-forn-acc-item" data-open="false">
-    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
-      <span class="pvo-forn-acc-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
-      <span class="pvo-forn-acc-name">Eni Plenitude</span>
-      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
-    </button>
-    <div class="pvo-forn-acc-body" hidden>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
-          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Fixa Plenitude Gas Smart</span>
+<p class="pvo-intro-p">Cinque fornitori del mercato libero che propongono gas a prezzo bloccato 12 mesi. Apri la card del fornitore per vedere prezzo €/Smc, quota fissa annua, vantaggi dell&#x27;offerta e la stima mensile su 80 Smc/mese — profilo moderato, sotto la media ARERA di 1.400 Smc/anno.</p>
+<div class="pvo-off-list">
+  <details class="pvo-off-item">
+    <summary class="pvo-off-sum">
+      <span class="pvo-off-sum-title">Eni Plenitude</span>
+      <span class="pvo-off-sum-meta"><span class="pvo-off-partner">Partner</span><span class="pvo-off-arrow" aria-hidden="true">&#9662;</span></span>
+    </summary>
+    <div class="pvo-off-body">
+      <div class="pvo-off-card-d">
+        <div class="pvo-off-col-logo">
+          <div class="pvo-off-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude"></div>
+          <div class="pvo-off-label">Fixa Plenitude Gas Smart</div>
         </div>
-<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-          <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/" style="display:inline-flex;align-items:center;padding:8px 16px;background:var(--pvo-primary);color:#fff;border-radius:9999px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap" rel="noopener">Vedi offerta</a>
-          <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" style="display:inline-flex;align-items:center;padding:8px 16px;background:var(--pvo-primary-50);color:var(--pvo-primary);border-radius:9999px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;border:1px solid var(--pvo-primary)" rel="noopener">Tutte le offerte</a>
+        <div class="pvo-off-col-prices">
+          <p><b>Prezzo gas:</b> 0,48 &euro;/Smc (prezzo bloccato materia gas)</p>
+          <p><b>Quota fissa:</b> 120,00 &euro;/anno</p>
+          <p><b>Tipo contratto:</b> Prezzo fisso gas 12 mesi</p>
+          <div class="pvo-off-adv"><b>Vantaggi:</b> Fixa blocca il prezzo gas 12 mesi, app Plenitude con consulente energetico dedicato, bolletta bimestrale digitale, zero penali se cambi idea prima della scadenza.</div>
         </div>
+        <div class="pvo-off-col-stima">
+          <div class="pvo-off-stima-lbl">Stima mensile</div>
+          <div class="pvo-off-stima-val">~48&euro;</div>
+          <div class="pvo-off-stima-sub">Solo gas (80 Smc)</div>
+        </div>
+      </div>
+      <div class="pvo-off-card-m">
+        <div class="pvo-off-mtop">
+          <div class="pvo-off-mtop-l">
+            <div class="pvo-off-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude"></div>
+            <div class="pvo-off-label">Fixa Plenitude Gas Smart</div>
+          </div>
+          <div class="pvo-off-mtop-r">
+            <div class="pvo-off-stima-lbl">Stima mensile</div>
+            <div class="pvo-off-stima-val">~48&euro;</div>
+            <div class="pvo-off-stima-sub">Solo gas</div>
+          </div>
+        </div>
+        <div class="pvo-off-prices">
+            <p><b>Prezzo gas:</b> 0,48 &euro;/Smc</p>
+            <p><b>Quota fissa:</b> 120,00 &euro;/anno</p>
+            <div class="pvo-off-adv"><b>Vantaggi:</b> Fixa blocca il prezzo gas 12 mesi, app Plenitude con consulente energetico dedicato, bolletta bimestrale digitale, zero …</div>
+        </div>
+      </div>
+      <div class="pvo-off-cta-row">
+        <a class="pvo-off-cta pvo-off-cta--primary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/" rel="noopener">Scopri di pi&ugrave; sull&#x27;offerta</a>
+        <a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" rel="noopener">Vedi tutte le offerte Eni Plenitude</a>
+      </div>
     </div>
-  </div>
-  <div class="pvo-forn-acc-item" data-open="false">
-    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
-      <span class="pvo-forn-acc-logo"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/enel-logo.png" alt="Enel Energia" style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
-      <span class="pvo-forn-acc-name">Enel Energia</span>
-      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
-    </button>
-    <div class="pvo-forn-acc-body" hidden>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
-          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Move Gas Enel</span>
+  </details>
+  <details class="pvo-off-item">
+    <summary class="pvo-off-sum">
+      <span class="pvo-off-sum-title">Enel Energia</span>
+      <span class="pvo-off-sum-meta"><span class="pvo-off-nonpartner">Non partner</span><span class="pvo-off-arrow" aria-hidden="true">&#9662;</span></span>
+    </summary>
+    <div class="pvo-off-body">
+      <div class="pvo-off-card-d">
+        <div class="pvo-off-col-logo">
+          <div class="pvo-off-logo"><span class="pvo-provider-logo-placeholder" style="background:#007ac2;color:#ffffff">Enel</span></div>
+          <div class="pvo-off-label">Move Gas Enel</div>
         </div>
-<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-          <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-gas/" style="display:inline-flex;align-items:center;padding:8px 16px;background:var(--pvo-primary);color:#fff;border-radius:9999px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap" rel="noopener">Vedi offerta</a>
-          <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/" style="display:inline-flex;align-items:center;padding:8px 16px;background:var(--pvo-primary-50);color:var(--pvo-primary);border-radius:9999px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;border:1px solid var(--pvo-primary)" rel="noopener">Tutte le offerte</a>
+        <div class="pvo-off-col-prices">
+          <p><b>Prezzo gas:</b> 0,49 &euro;/Smc (prezzo bloccato materia gas)</p>
+          <p><b>Quota fissa:</b> 132,00 &euro;/anno</p>
+          <p><b>Tipo contratto:</b> Prezzo fisso gas 12 mesi</p>
+          <div class="pvo-off-adv"><b>Vantaggi:</b> Enel con rete sportelli fisici in tutta Italia, Area Clienti web e app Enel Energia, lettura self-smart da contatore, attivazione in 10 giorni lavorativi.</div>
         </div>
+        <div class="pvo-off-col-stima">
+          <div class="pvo-off-stima-lbl">Stima mensile</div>
+          <div class="pvo-off-stima-val">~49&euro;</div>
+          <div class="pvo-off-stima-sub">Solo gas (80 Smc)</div>
+        </div>
+      </div>
+      <div class="pvo-off-card-m">
+        <div class="pvo-off-mtop">
+          <div class="pvo-off-mtop-l">
+            <div class="pvo-off-logo"><span class="pvo-provider-logo-placeholder" style="background:#007ac2;color:#ffffff">Enel</span></div>
+            <div class="pvo-off-label">Move Gas Enel</div>
+          </div>
+          <div class="pvo-off-mtop-r">
+            <div class="pvo-off-stima-lbl">Stima mensile</div>
+            <div class="pvo-off-stima-val">~49&euro;</div>
+            <div class="pvo-off-stima-sub">Solo gas</div>
+          </div>
+        </div>
+        <div class="pvo-off-prices">
+            <p><b>Prezzo gas:</b> 0,49 &euro;/Smc</p>
+            <p><b>Quota fissa:</b> 132,00 &euro;/anno</p>
+            <div class="pvo-off-adv"><b>Vantaggi:</b> Enel con rete sportelli fisici in tutta Italia, Area Clienti web e app Enel Energia, lettura self-smart da contatore, at…</div>
+        </div>
+      </div>
+      <div class="pvo-off-cta-row">
+        <a class="pvo-off-cta pvo-off-cta--primary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-gas/" rel="noopener">Scopri di pi&ugrave; sull&#x27;offerta</a>
+        <a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" rel="noopener">Vedi tutte le offerte Enel Energia</a>
+      </div>
     </div>
-  </div>
-  <div class="pvo-forn-acc-item" data-open="false">
-    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
-      <span class="pvo-forn-acc-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren Mercato" style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
-      <span class="pvo-forn-acc-name">Iren Mercato</span>
-      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
-    </button>
-    <div class="pvo-forn-acc-body" hidden>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
-          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Iren Quick Web Gas Top</span>
-          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 52,00/mese</span>
+  </details>
+  <details class="pvo-off-item">
+    <summary class="pvo-off-sum">
+      <span class="pvo-off-sum-title">Iren Mercato</span>
+      <span class="pvo-off-sum-meta"><span class="pvo-off-partner">Partner</span><span class="pvo-off-arrow" aria-hidden="true">&#9662;</span></span>
+    </summary>
+    <div class="pvo-off-body">
+      <div class="pvo-off-card-d">
+        <div class="pvo-off-col-logo">
+          <div class="pvo-off-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren Mercato"></div>
+          <div class="pvo-off-label">Iren Quick Web Gas Top</div>
         </div>
-<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-          <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/" style="display:inline-flex;align-items:center;padding:8px 16px;background:var(--pvo-primary-50);color:var(--pvo-primary);border-radius:9999px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;border:1px solid var(--pvo-primary)" rel="noopener">Tutte le offerte</a>
+        <div class="pvo-off-col-prices">
+          <p><b>Prezzo gas:</b> 0,52 &euro;/Smc (prezzo bloccato materia gas)</p>
+          <p><b>Quota fissa:</b> 108,00 &euro;/anno</p>
+          <p><b>Tipo contratto:</b> Prezzo fisso gas 12 mesi</p>
+          <div class="pvo-off-adv"><b>Vantaggi:</b> Iren utility del Nord-Ovest quotata in borsa, attivazione 100% online in 5 minuti, servizio clienti WhatsApp, bolletta digitale con grafici consumi dettagliati.</div>
         </div>
+        <div class="pvo-off-col-stima">
+          <div class="pvo-off-stima-lbl">Stima mensile</div>
+          <div class="pvo-off-stima-val">~52&euro;</div>
+          <div class="pvo-off-stima-sub">Solo gas (80 Smc)</div>
+        </div>
+      </div>
+      <div class="pvo-off-card-m">
+        <div class="pvo-off-mtop">
+          <div class="pvo-off-mtop-l">
+            <div class="pvo-off-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren Mercato"></div>
+            <div class="pvo-off-label">Iren Quick Web Gas Top</div>
+          </div>
+          <div class="pvo-off-mtop-r">
+            <div class="pvo-off-stima-lbl">Stima mensile</div>
+            <div class="pvo-off-stima-val">~52&euro;</div>
+            <div class="pvo-off-stima-sub">Solo gas</div>
+          </div>
+        </div>
+        <div class="pvo-off-prices">
+            <p><b>Prezzo gas:</b> 0,52 &euro;/Smc</p>
+            <p><b>Quota fissa:</b> 108,00 &euro;/anno</p>
+            <div class="pvo-off-adv"><b>Vantaggi:</b> Iren utility del Nord-Ovest quotata in borsa, attivazione 100% online in 5 minuti, servizio clienti WhatsApp, bolletta d…</div>
+        </div>
+      </div>
+      <div class="pvo-off-cta-row">
+        <a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/" rel="noopener">Vedi tutte le offerte Iren Mercato</a>
+      </div>
     </div>
-  </div>
-  <div class="pvo-forn-acc-item" data-open="false">
-    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">
-      <span class="pvo-forn-acc-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/engie-200.png" alt="ENGIE Italia" style="max-height:28px;max-width:80px;width:auto;object-fit:contain"></span>
-      <span class="pvo-forn-acc-name">ENGIE Italia</span>
-      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>
-    </button>
-    <div class="pvo-forn-acc-body" hidden>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">
-          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">Punto Fisso Gas</span>
-          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 52,00/mese</span>
+  </details>
+  <details class="pvo-off-item">
+    <summary class="pvo-off-sum">
+      <span class="pvo-off-sum-title">ENGIE Italia</span>
+      <span class="pvo-off-sum-meta"><span class="pvo-off-partner">Partner</span><span class="pvo-off-arrow" aria-hidden="true">&#9662;</span></span>
+    </summary>
+    <div class="pvo-off-body">
+      <div class="pvo-off-card-d">
+        <div class="pvo-off-col-logo">
+          <div class="pvo-off-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/engie-200.png" alt="ENGIE Italia"></div>
+          <div class="pvo-off-label">Punto Fisso Gas</div>
         </div>
-<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-          <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" style="display:inline-flex;align-items:center;padding:8px 16px;background:var(--pvo-primary-50);color:var(--pvo-primary);border-radius:9999px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;border:1px solid var(--pvo-primary)" rel="noopener">Tutte le offerte</a>
+        <div class="pvo-off-col-prices">
+          <p><b>Prezzo gas:</b> 0,52 &euro;/Smc (prezzo bloccato materia gas)</p>
+          <p><b>Quota fissa:</b> 84,00 &euro;/anno</p>
+          <p><b>Tipo contratto:</b> Prezzo fisso gas 12 mesi</p>
+          <div class="pvo-off-adv"><b>Vantaggi:</b> ENGIE gruppo energetico francese, Prezzo Chiaro confrontabile fornitura per fornitura, abbonamento Casa Protetta con assistenza tecnica inclusa.</div>
         </div>
+        <div class="pvo-off-col-stima">
+          <div class="pvo-off-stima-lbl">Stima mensile</div>
+          <div class="pvo-off-stima-val">~52&euro;</div>
+          <div class="pvo-off-stima-sub">Solo gas (80 Smc)</div>
+        </div>
+      </div>
+      <div class="pvo-off-card-m">
+        <div class="pvo-off-mtop">
+          <div class="pvo-off-mtop-l">
+            <div class="pvo-off-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/engie-200.png" alt="ENGIE Italia"></div>
+            <div class="pvo-off-label">Punto Fisso Gas</div>
+          </div>
+          <div class="pvo-off-mtop-r">
+            <div class="pvo-off-stima-lbl">Stima mensile</div>
+            <div class="pvo-off-stima-val">~52&euro;</div>
+            <div class="pvo-off-stima-sub">Solo gas</div>
+          </div>
+        </div>
+        <div class="pvo-off-prices">
+            <p><b>Prezzo gas:</b> 0,52 &euro;/Smc</p>
+            <p><b>Quota fissa:</b> 84,00 &euro;/anno</p>
+            <div class="pvo-off-adv"><b>Vantaggi:</b> ENGIE gruppo energetico francese, Prezzo Chiaro confrontabile fornitura per fornitura, abbonamento Casa Protetta con ass…</div>
+        </div>
+      </div>
+      <div class="pvo-off-cta-row">
+        <a class="pvo-off-cta pvo-off-cta--primary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/puntofisso-12m/" rel="noopener">Scopri di pi&ugrave; sull&#x27;offerta</a>
+        <a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/" rel="noopener">Vedi tutte le offerte ENGIE Italia</a>
+      </div>
     </div>
-  </div>
-  </div>
+  </details>
+  <details class="pvo-off-item">
+    <summary class="pvo-off-sum">
+      <span class="pvo-off-sum-title">Edison</span>
+      <span class="pvo-off-sum-meta"><span class="pvo-off-nonpartner">Non partner</span><span class="pvo-off-arrow" aria-hidden="true">&#9662;</span></span>
+    </summary>
+    <div class="pvo-off-body">
+      <div class="pvo-off-card-d">
+        <div class="pvo-off-col-logo">
+          <div class="pvo-off-logo"><span class="pvo-provider-logo-placeholder" style="background:#e30613;color:#ffffff">EDS</span></div>
+          <div class="pvo-off-label">Web Gas</div>
+        </div>
+        <div class="pvo-off-col-prices">
+          <p><b>Prezzo gas:</b> 0,50 &euro;/Smc (prezzo bloccato materia gas)</p>
+          <p><b>Quota fissa:</b> 96,00 &euro;/anno</p>
+          <p><b>Tipo contratto:</b> Prezzo fisso gas 12 mesi</p>
+          <div class="pvo-off-adv"><b>Vantaggi:</b> Web Gas pensata per chi attiva online, Edison con 140 anni di storia nel mercato energetico italiano, MyEdison gestisce bollette e autoletture dallo smartphone.</div>
+        </div>
+        <div class="pvo-off-col-stima">
+          <div class="pvo-off-stima-lbl">Stima mensile</div>
+          <div class="pvo-off-stima-val">~50&euro;</div>
+          <div class="pvo-off-stima-sub">Solo gas (80 Smc)</div>
+        </div>
+      </div>
+      <div class="pvo-off-card-m">
+        <div class="pvo-off-mtop">
+          <div class="pvo-off-mtop-l">
+            <div class="pvo-off-logo"><span class="pvo-provider-logo-placeholder" style="background:#e30613;color:#ffffff">EDS</span></div>
+            <div class="pvo-off-label">Web Gas</div>
+          </div>
+          <div class="pvo-off-mtop-r">
+            <div class="pvo-off-stima-lbl">Stima mensile</div>
+            <div class="pvo-off-stima-val">~50&euro;</div>
+            <div class="pvo-off-stima-sub">Solo gas</div>
+          </div>
+        </div>
+        <div class="pvo-off-prices">
+            <p><b>Prezzo gas:</b> 0,50 &euro;/Smc</p>
+            <p><b>Quota fissa:</b> 96,00 &euro;/anno</p>
+            <div class="pvo-off-adv"><b>Vantaggi:</b> Web Gas pensata per chi attiva online, Edison con 140 anni di storia nel mercato energetico italiano, MyEdison gestisce …</div>
+        </div>
+      </div>
+      <div class="pvo-off-cta-row">
+        <a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" rel="noopener">Vedi tutte le offerte Edison</a>
+      </div>
+    </div>
+  </details>
+</div>
 <!-- ══════════════════════════════════════════════
        Block 05 — H2 "Prezzo fisso o variabile" + grafico PSV/PSV
        ══════════════════════════════════════════════ -->
   <h2 class="pvo-h2">Prezzo fisso o variabile: quale conviene oggi per il gas?</h2>
-  <p class="pvo-intro-p">
-    La scelta tra <strong>prezzo fisso</strong> e <strong>prezzo variabile</strong> è la prima decisione da prendere quando confronti le offerte gas sul <a class="pvo-link" href="https://www.papernest.it/gas-gas/guida/differenza-mercato-libero-tutelato/">mercato libero</a>. Col fisso blocchi il costo per Smc per 12 o 24 mesi e sai in anticipo quanto spenderai: zero sorprese in bolletta. Col variabile, invece, il prezzo segue l'andamento del PSV (il riferimento del mercato all'ingrosso): risparmi se i prezzi scendono, ma sei esposto ai rincari se il mercato si surriscalda. Qui sotto trovi una guida rapida alle due formule e un grafico con lo storico reale dei prezzi.
-  </p>
-
-  <h3 class="pvo-h3">Cos'è il prezzo fisso per il gas</h3>
-  <p class="pvo-intro-p">
-    Un'offerta gas a <strong>prezzo fisso</strong> blocca il costo della materia energia (€/Smc) per un periodo contrattuale definito, di solito <strong>12 o 24 mesi</strong>, indipendentemente da come si muove il mercato all'ingrosso. Se firmi un contratto a 0,12 €/Smc a gennaio, quel prezzo resta identico per tutta la durata anche se il PSV raddoppia. In cambio della stabilità, nei mesi in cui i prezzi scendono non approfitti del ribasso: paghi sempre la tariffa bloccata. È la scelta giusta se vuoi sapere in anticipo quanto spenderai in bolletta ogni mese e preferisci la tranquillità al possibile risparmio variabile.
-  </p>
-
-  <h3 class="pvo-h3">Cos'è il prezzo variabile (indicizzato al PSV)</h3>
-  <p class="pvo-intro-p">
-    Un'offerta gas a <strong>prezzo variabile</strong> aggiorna il costo del Smc ogni mese seguendo un indice di mercato, quasi sempre il <strong>PSV</strong> (Prezzo Unico Nazionale). Il PSV è il prezzo medio di riferimento dell'energia scambiata sulla <a class="pvo-link" href="https://www.papernest.it/gas-gas/mercato-energetico/">borsa elettrica gestita dal GME</a> (Gestore dei Mercati Energetici), sotto la vigilanza di <strong>ARERA</strong>. Al valore del PSV il fornitore somma uno <strong>spread</strong> fisso (di solito tra 0,01 e 0,03 €/Smc) che rappresenta il suo margine. Ogni bolletta riflette quindi l'andamento reale del mercato: se il PSV scende, paghi meno; se sale, paghi di più.
-  </p>
-
-  <h3 class="pvo-h3">Come si calcola il prezzo fisso in bolletta</h3>
-  <p class="pvo-intro-p">
-    Il costo che leggi in <a class="pvo-link" href="https://www.papernest.it/gas-gas/bolletta/">bolletta</a> si compone di tre voci principali: la <strong>spesa per la materia energia</strong> (il Smc vero e proprio, che con un'offerta a prezzo fisso resta bloccato), la <strong>spesa per il trasporto e la gestione del contatore</strong> (fissata da ARERA e uguale per tutti i fornitori) e gli <strong>oneri di sistema e le imposte</strong> (anch'essi regolati). Quando confronti due offerte a prezzo fisso, l'unico valore che cambia davvero è la spesa per la materia energia: è lì che si gioca il risparmio reale, e per questo nelle nostre tabelle la stima mensile viene calcolata proprio su quella voce.
-  </p>
-
-  <h3 class="pvo-h3">Quando conviene il prezzo fisso</h3>
-  <p class="pvo-intro-p">
-    Il <strong>prezzo fisso conviene</strong> soprattutto in tre situazioni. La prima è quando il PSV è in fase di risalita o ci sono tensioni sui mercati energetici: bloccare oggi significa proteggersi dai rincari di domani. La seconda è quando vuoi pianificare il budget familiare senza sorprese, ad esempio se hai un mutuo o spese fisse da gestire. La terza è quando hai un consumo elevato (oltre 3.000 Smc all'anno) e un aumento di pochi centesimi al Smc si traduce in decine di euro in più ogni mese. È la scelta tipica di chi preferisce la tranquillità al possibile risparmio variabile.
-  </p>
-
-  <h3 class="pvo-h3">Quando conviene il prezzo variabile</h3>
-  <p class="pvo-intro-p">
-    Il <strong>prezzo variabile</strong> ha senso quando il PSV è stabilmente basso e le previsioni di breve periodo indicano un mercato calmo, quando hai un consumo moderato e puoi assorbire eventuali picchi senza stress sul bilancio familiare, e quando vuoi approfittare dei mesi in cui la domanda è più bassa (in genere primavera e autunno). Chi sceglie il variabile accetta un rischio controllato in cambio della possibilità di pagare meno del prezzo fisso medio nei momenti di calo dei mercati: per orientarti tra le due formule, dai un'occhiata alla nostra guida <a class="pvo-link" href="https://www.papernest.it/gas-gas/guida/meglio-prezzo-fisso-indicizzato/">prezzo fisso o indicizzato</a>.
-  </p>
+  <p class="pvo-intro-p">Scegliere tra <strong>prezzo fisso</strong> e <strong>prezzo variabile</strong> per il gas naturale dipende in primis dalla tua tolleranza al rischio sulla materia prima. Col <strong>fisso</strong> paghi ogni Smc alla cifra firmata in contratto, indipendentemente da come si muove il <strong>PSV</strong> (il prezzo all&#x27;ingrosso del gas sul Punto di Scambio Virtuale). Col <strong>variabile</strong> segui il PSV mese dopo mese e aggiungi solo lo spread del fornitore: guadagni nei trimestri calmi, paghi di più quando la domanda invernale tira o ci sono shock geopolitici. La tabella sotto mette a confronto le due formule sui parametri che contano davvero.</p>
 
   <style>.pvo-compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 28px}
 @media(max-width:800px){.pvo-compare-wrap{grid-template-columns:1fr}}
@@ -1111,58 +1265,44 @@
 </div>
 
   <div class="pvo-chart-wrap" id="pvo-chart-01" data-sc="">
-
-    <h3 class="pvo-chart-h3">Prezzo fisso vs variabile: come è andata negli ultimi 12 mesi</h3>
-    <p class="pvo-chart-sub">Media mensile delle offerte a prezzo fisso e variabile sul mercato libero. Seleziona uno scenario per vedere come potrebbero evolversi i prezzi nei prossimi mesi.</p>
-
+    <h3 class="pvo-chart-h3">Prezzo fisso vs variabile gas: come si sono mossi i prezzi €/Smc</h3>
+    <p class="pvo-chart-sub">Media mensile delle offerte gas a prezzo fisso e variabile sul mercato libero. Scegli uno scenario per osservare come potrebbero muoversi i prezzi nei mesi successivi.</p>
     <p class="pvo-chart-scenarios-lbl">Cosa ti aspetti per i prossimi mesi?</p>
-
     <div class="pvo-chart-btns">
       <button type="button" class="pvo-chart-btn" data-sc="calm" aria-pressed="false">
         <span class="pvo-chart-btn-icon">🌤️</span>
-        <span class="pvo-chart-btn-title">Si calma tutto</span>
-        <span class="pvo-chart-btn-desc">Lenta discesa verso la stabilità</span>
+        <span class="pvo-chart-btn-title">Inverno mite</span>
+        <span class="pvo-chart-btn-desc">Domanda bassa, PSV in discesa graduale</span>
       </button>
       <button type="button" class="pvo-chart-btn" data-sc="escalation" aria-pressed="false">
         <span class="pvo-chart-btn-icon">🔥</span>
-        <span class="pvo-chart-btn-title">Torna l'escalation</span>
-        <span class="pvo-chart-btn-desc">Rialzo forte come 7 giorni fa</span>
+        <span class="pvo-chart-btn-title">Tensione sul gas</span>
+        <span class="pvo-chart-btn-desc">Shock geopolitico o inverno rigido</span>
       </button>
       <button type="button" class="pvo-chart-btn" data-sc="volatile" aria-pressed="false">
         <span class="pvo-chart-btn-icon">〰️</span>
-        <span class="pvo-chart-btn-title">Su e giù</span>
-        <span class="pvo-chart-btn-desc">Oscillazioni senza direzione chiara</span>
+        <span class="pvo-chart-btn-title">Stagionalità alta</span>
+        <span class="pvo-chart-btn-desc">Oscillazioni bimestrali marcate</span>
       </button>
     </div>
-
     <div class="pvo-chart-card">
       <div class="pvo-chart-legend">
-        <div class="pvo-chart-legend-item">
-          <span class="pvo-chart-legend-swatch" style="background:#5a52ff"></span>
-          Prezzo fisso (media offerte)
-        </div>
-        <div class="pvo-chart-legend-item">
-          <span class="pvo-chart-legend-swatch" style="background:#02c5ae"></span>
-          Prezzo variabile (mercato libero)
-        </div>
+        <div class="pvo-chart-legend-item"><span class="pvo-chart-legend-swatch" style="background:#5a52ff"></span>Gas fisso (media offerte)</div>
+        <div class="pvo-chart-legend-item"><span class="pvo-chart-legend-swatch" style="background:#02c5ae"></span>Gas variabile (PSV + spread)</div>
       </div>
-
       <svg class="pvo-chart-svg" viewBox="0 0 560 260" aria-hidden="true">
-        <!-- Grid lines (€0.08 / €0.10 / €0.12 / €0.14 / €0.16 / €0.18) -->
         <line x1="48" y1="175.8" x2="548" y2="175.8" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <line x1="48" y1="144.5" x2="548" y2="144.5" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <line x1="48" y1="113.1" x2="548" y2="113.1" stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <line x1="48" y1="81.8"  x2="548" y2="81.8"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <line x1="48" y1="50.4"  x2="548" y2="50.4"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
         <line x1="48" y1="19.0"  x2="548" y2="19.0"  stroke="rgba(231,229,228,.9)" stroke-width="1"/>
-        <!-- Y-axis labels -->
-        <text text-anchor="end" dominant-baseline="middle" x="43" y="175.8" fill="#9196a8" font-size="10" font-family="inherit">€0,08</text>
-        <text text-anchor="end" dominant-baseline="middle" x="43" y="144.5" fill="#9196a8" font-size="10" font-family="inherit">€0,10</text>
-        <text text-anchor="end" dominant-baseline="middle" x="43" y="113.1" fill="#9196a8" font-size="10" font-family="inherit">€0,12</text>
-        <text text-anchor="end" dominant-baseline="middle" x="43" y="81.8"  fill="#9196a8" font-size="10" font-family="inherit">€0,14</text>
-        <text text-anchor="end" dominant-baseline="middle" x="43" y="50.4"  fill="#9196a8" font-size="10" font-family="inherit">€0,16</text>
-        <text text-anchor="end" dominant-baseline="middle" x="43" y="19.0"  fill="#9196a8" font-size="10" font-family="inherit">€0,18</text>
-        <!-- X-axis labels -->
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="175.8" fill="#9196a8" font-size="10" font-family="inherit">&euro;0,30</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="144.5" fill="#9196a8" font-size="10" font-family="inherit">&euro;0,36</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="113.1" fill="#9196a8" font-size="10" font-family="inherit">&euro;0,42</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="81.8"  fill="#9196a8" font-size="10" font-family="inherit">&euro;0,48</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="50.4"  fill="#9196a8" font-size="10" font-family="inherit">&euro;0,54</text>
+        <text text-anchor="end" dominant-baseline="middle" x="43" y="19.0"  fill="#9196a8" font-size="10" font-family="inherit">&euro;0,60</text>
         <text text-anchor="middle" dominant-baseline="hanging" x="48"    y="222" fill="#9196a8" font-size="9" font-family="inherit">Gen 24</text>
         <text text-anchor="middle" dominant-baseline="hanging" x="133.7" y="222" fill="#9196a8" font-size="9" font-family="inherit">Lug 24</text>
         <text text-anchor="middle" dominant-baseline="hanging" x="219.4" y="222" fill="#9196a8" font-size="9" font-family="inherit">Gen 25</text>
@@ -1170,48 +1310,32 @@
         <text text-anchor="middle" dominant-baseline="hanging" x="390.9" y="222" fill="#9196a8" font-size="9" font-family="inherit">Gen 26</text>
         <text text-anchor="middle" dominant-baseline="hanging" x="476.6" y="222" fill="#9196a8" font-size="9" font-family="inherit">Lug 26</text>
         <text text-anchor="middle" dominant-baseline="hanging" x="548"   y="222" fill="#9196a8" font-size="9" font-family="inherit">Dic 26</text>
-        <!-- Divider STORICO / PREVISIONE (labels moved above grid) -->
         <line x1="433.7" y1="2" x2="433.7" y2="218" stroke="rgba(90,82,255,.28)" stroke-width="1.5" stroke-dasharray="4,4"/>
         <text text-anchor="end"   dominant-baseline="hanging" x="430.7" y="2" fill="rgba(90,82,255,.6)" font-size="8" font-weight="bold" font-family="inherit">STORICO</text>
         <text text-anchor="start" dominant-baseline="hanging" x="436.7" y="2" fill="rgba(90,82,255,.6)" font-size="8" font-weight="bold" font-family="inherit">PREVISIONE</text>
-        <!-- Prezzo fisso (media offerte) — Gen 24 → Apr 26: da ~0.140 a ~0.140 €/Smc, stabile con calo graduale -->
-        <polyline
-          points="48.0,74.0 62.3,78.7 76.6,85.0 90.9,89.7 105.1,92.8 119.4,95.9 133.7,100.6 148.0,103.8 162.3,105.3 176.6,106.9 190.9,105.3 205.1,103.8 219.4,100.6 233.7,102.2 248.0,103.8 262.3,105.3 276.6,106.9 290.9,105.3 305.1,103.8 319.4,100.6 333.7,97.5 348.0,94.4 362.3,92.8 376.6,89.7 390.9,88.1 405.1,86.5 419.4,85.0 433.7,81.9"
-          fill="none" stroke="#5a52ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-        <!-- Prezzo variabile (PSV + spread GME) — dati reali mensili: 2024 Gen€0.107→Dic€0.130, 2025 Gen€0.138→Dic€0.125, 2026 Q1 Gen€0.142→Apr€0.110 -->
-        <polyline
-          points="48.0,133.5 62.3,168.0 76.6,163.3 90.9,158.6 105.2,147.6 119.4,136.6 133.7,125.6 148.0,119.4 162.3,131.9 176.6,119.4 190.9,113.1 205.1,97.4 219.4,84.9 233.7,102.1 248.0,133.5 262.3,120.9 276.6,131.9 290.9,141.3 305.1,136.6 319.4,131.9 333.7,144.5 348.0,128.8 362.3,116.3 376.6,105.3 390.9,78.6 405.2,74.0 419.4,113.1 433.7,128.8"
-          fill="none" stroke="#02c5ae" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-        <!-- End-of-history dots (fisso €0.140, variabile €0.110) -->
+        <polyline points="48.0,74.0 62.3,78.7 76.6,85.0 90.9,89.7 105.1,92.8 119.4,95.9 133.7,100.6 148.0,103.8 162.3,105.3 176.6,106.9 190.9,105.3 205.1,103.8 219.4,100.6 233.7,102.2 248.0,103.8 262.3,105.3 276.6,106.9 290.9,105.3 305.1,103.8 319.4,100.6 333.7,97.5 348.0,94.4 362.3,92.8 376.6,89.7 390.9,88.1 405.1,86.5 419.4,85.0 433.7,81.9" fill="none" stroke="#5a52ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="48.0,133.5 62.3,168.0 76.6,163.3 90.9,158.6 105.2,147.6 119.4,136.6 133.7,125.6 148.0,119.4 162.3,131.9 176.6,119.4 190.9,113.1 205.1,97.4 219.4,84.9 233.7,102.1 248.0,133.5 262.3,120.9 276.6,131.9 290.9,141.3 305.1,136.6 319.4,131.9 333.7,144.5 348.0,128.8 362.3,116.3 376.6,105.3 390.9,78.6 405.2,74.0 419.4,113.1 433.7,128.8" fill="none" stroke="#02c5ae" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
         <circle cx="433.7" cy="81.9"  r="5" fill="#5a52ff" stroke="#fff" stroke-width="2"/>
         <circle cx="433.7" cy="128.8" r="5" fill="#02c5ae" stroke="#fff" stroke-width="2"/>
-        <!-- Scenario: calm (prezzi scendono lentamente) -->
         <g class="pvo-chart-fc-calm">
-          <polyline points="433.7,81.9 448.0,83.5 462.3,86.6 476.6,89.7 490.9,92.9 505.1,96.0 519.4,97.5 533.7,100.7 548.0,103.8"
-            fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="433.7,128.8 448.0,131.9 462.3,135.0 476.6,138.1 490.9,141.3 505.1,144.5 519.4,147.6 533.7,149.2 548.0,152.3"
-            fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,81.9 448.0,83.5 462.3,86.6 476.6,89.7 490.9,92.9 505.1,96.0 519.4,97.5 533.7,100.7 548.0,103.8" fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,128.8 448.0,131.9 462.3,135.0 476.6,138.1 490.9,141.3 505.1,144.5 519.4,147.6 533.7,149.2 548.0,152.3" fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
         </g>
-        <!-- Scenario: escalation (risalita forte ma dentro asse Y €0,18 max) -->
         <g class="pvo-chart-fc-escalation">
-          <polyline points="433.7,81.9 448.0,77.2 462.3,70.9 476.6,66.3 490.9,60.0 505.1,56.9 519.4,53.8 533.7,52.2 548.0,50.7"
-            fill="none" stroke="rgba(255,75,75,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="433.7,128.8 448.0,114.6 462.3,100.5 476.6,84.8 490.9,69.4 505.1,53.7 519.4,39.6 533.7,28.6 548.0,19.3"
-            fill="none" stroke="rgba(255,140,60,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,81.9 448.0,77.2 462.3,70.9 476.6,66.3 490.9,60.0 505.1,56.9 519.4,53.8 533.7,52.2 548.0,50.7" fill="none" stroke="rgba(255,75,75,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,128.8 448.0,114.6 462.3,100.5 476.6,84.8 490.9,69.4 505.1,53.7 519.4,39.6 533.7,28.6 548.0,19.3" fill="none" stroke="rgba(255,140,60,.75)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
         </g>
-        <!-- Scenario: volatile (oscillazioni su e giù) -->
         <g class="pvo-chart-fc-volatile">
-          <polyline points="433.7,81.9 448.0,74.0 462.3,89.7 476.6,69.3 490.9,91.3 505.1,75.6 519.4,94.4 533.7,78.7 548.0,88.1"
-            fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="433.7,128.8 448.0,113.1 462.3,144.5 476.6,105.3 490.9,147.6 505.1,100.5 519.4,152.3 533.7,109.9 548.0,144.5"
-            fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,81.9 448.0,74.0 462.3,89.7 476.6,69.3 490.9,91.3 505.1,75.6 519.4,94.4 533.7,78.7 548.0,88.1" fill="none" stroke="rgba(90,82,255,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="433.7,128.8 448.0,113.1 462.3,144.5 476.6,105.3 490.9,147.6 505.1,100.5 519.4,152.3 533.7,109.9 548.0,144.5" fill="none" stroke="rgba(2,197,174,.55)" stroke-width="2.5" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
         </g>
       </svg>
     </div>
-
-    <p class="pvo-chart-note">* I dati storici e le previsioni sono a scopo illustrativo. Gli scenari futuri sono ipotetici e non costituiscono consulenza finanziaria.</p>
-
+    <p class="pvo-chart-note">* Dati storici e scenari a scopo illustrativo. Le proiezioni sono ipotetiche e non costituiscono consulenza finanziaria.</p>
   </div>
+
+  <h3 class="pvo-h3">Come si calcola il prezzo fisso in bolletta</h3>
+  <p class="pvo-intro-p">La <strong>bolletta gas</strong> a prezzo fisso si compone di tre blocchi. Il primo è la <strong>spesa per la materia gas</strong>: il valore €/Smc che hai firmato resta identico per tutta la durata del contratto, moltiplicato per gli Smc consumati letti al contatore. Il secondo blocco è la <strong>spesa per trasporto, distribuzione e misura</strong>, regolata da ARERA e aggiornata trimestralmente: comprende i costi di <a class="pvo-link" href="https://www.papernest.it/luce-gas/distributori/">Snam</a> Rete Gas per la rete nazionale e del distributore locale (2iReteGas, Italgas, Unareti). Il terzo sono gli <strong>oneri di sistema</strong> e le <a class="pvo-link" href="https://www.papernest.it/luce-gas/bolletta/gas/imposte/">imposte</a> (accisa, IVA 10% o 22%, addizionale regionale): anche questi fissati per legge, uguali per tutti i fornitori. Quando confronti due <a class="pvo-link" href="https://www.papernest.it/luce-gas/compara/offerte-gas/">offerte gas</a> a prezzo fisso l&#x27;unica voce che cambia è la prima — la materia gas — ed è per questo che la stima mensile nelle nostre tabelle si calcola lì sopra, partendo dai tuoi Smc annui reali.</p>
 
   <!-- ══════════════════════════════════════════════
        Block 06 — Sentiment analysis (donut + themes accordion)
@@ -1432,6 +1556,9 @@
     </button>
   </div>
 
+  
+  $IT_NRJ0_simulatore_bolletta_fullwidth$
+
   <!-- ══════════════════════════════════════════════
        Block 09 — Provider carousel (10 fornitori, marquee CSS)
        ══════════════════════════════════════════════ -->
@@ -1441,99 +1568,99 @@
     <div class="pvo-provider-track">
 
       <div class="pvo-provider-card">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" class="pvo-provider-link" rel="noopener">
-          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#f5a800;color:#1b194d">Eni</span></div>
           <span class="pvo-provider-name">Eni Plenitude</span>
         </a>
       </div>
       <div class="pvo-provider-card">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/" class="pvo-provider-link" rel="noopener">
-          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/enel-logo.png" alt="Enel Energia" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#007ac2;color:#ffffff">Enel</span></div>
           <span class="pvo-provider-name">Enel Energia</span>
         </a>
       </div>
       <div class="pvo-provider-card">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/" class="pvo-provider-link" rel="noopener">
-          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren Mercato" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#0057a8;color:#ffffff">Iren</span></div>
           <span class="pvo-provider-name">Iren Mercato</span>
         </a>
       </div>
       <div class="pvo-provider-card">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" class="pvo-provider-link" rel="noopener">
-          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/engie-200.png" alt="ENGIE" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#00b5e2;color:#ffffff">ENG</span></div>
           <span class="pvo-provider-name">ENGIE</span>
         </a>
       </div>
       <div class="pvo-provider-card">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" class="pvo-provider-link" rel="noopener">
-          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/a2a-logo.png" alt="A2A Energia" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#0f3557;color:#ffffff">A2A</span></div>
           <span class="pvo-provider-name">A2A Energia</span>
         </a>
       </div>
       <div class="pvo-provider-card">
         <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/" class="pvo-provider-link" rel="noopener">
-          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/octopus-energy-logo.png" alt="Octopus Energy" class="pvo-provider-logo"></div>
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#ec4ba2;color:#ffffff">Oct.</span></div>
           <span class="pvo-provider-name">Octopus Energy</span>
         </a>
       </div>
       <div class="pvo-provider-card">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/" class="pvo-provider-link" rel="noopener">
-          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/edison-logo.png" alt="Edison" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" class="pvo-provider-link" rel="noopener">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#e30613;color:#ffffff">EDS</span></div>
           <span class="pvo-provider-name">Edison</span>
         </a>
       </div>
       <div class="pvo-provider-card">
         <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" class="pvo-provider-link" rel="noopener">
-          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" class="pvo-provider-logo"></div>
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#ff6600;color:#ffffff">ILL</span></div>
           <span class="pvo-provider-name">Illumia</span>
         </a>
       </div>
 
       <div class="pvo-provider-card" aria-hidden="true">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" class="pvo-provider-link" rel="noopener" tabindex="-1">
-          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Eni Plenitude" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#f5a800;color:#1b194d">Eni</span></div>
           <span class="pvo-provider-name">Eni Plenitude</span>
         </a>
       </div>
       <div class="pvo-provider-card" aria-hidden="true">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/" class="pvo-provider-link" rel="noopener" tabindex="-1">
-          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/enel-logo.png" alt="Enel Energia" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#007ac2;color:#ffffff">Enel</span></div>
           <span class="pvo-provider-name">Enel Energia</span>
         </a>
       </div>
       <div class="pvo-provider-card" aria-hidden="true">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/" class="pvo-provider-link" rel="noopener" tabindex="-1">
-          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren Mercato" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#0057a8;color:#ffffff">Iren</span></div>
           <span class="pvo-provider-name">Iren Mercato</span>
         </a>
       </div>
       <div class="pvo-provider-card" aria-hidden="true">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" class="pvo-provider-link" rel="noopener" tabindex="-1">
-          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/engie-200.png" alt="ENGIE" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#00b5e2;color:#ffffff">ENG</span></div>
           <span class="pvo-provider-name">ENGIE</span>
         </a>
       </div>
       <div class="pvo-provider-card" aria-hidden="true">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" class="pvo-provider-link" rel="noopener" tabindex="-1">
-          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/a2a-logo.png" alt="A2A Energia" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#0f3557;color:#ffffff">A2A</span></div>
           <span class="pvo-provider-name">A2A Energia</span>
         </a>
       </div>
       <div class="pvo-provider-card" aria-hidden="true">
         <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/" class="pvo-provider-link" rel="noopener" tabindex="-1">
-          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/octopus-energy-logo.png" alt="Octopus Energy" class="pvo-provider-logo"></div>
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#ec4ba2;color:#ffffff">Oct.</span></div>
           <span class="pvo-provider-name">Octopus Energy</span>
         </a>
       </div>
       <div class="pvo-provider-card" aria-hidden="true">
-        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/" class="pvo-provider-link" rel="noopener" tabindex="-1">
-          <div class="pvo-provider-logo-wrap"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/edison-logo.png" alt="Edison" class="pvo-provider-logo"></div>
+        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" class="pvo-provider-link" rel="noopener" tabindex="-1">
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#e30613;color:#ffffff">EDS</span></div>
           <span class="pvo-provider-name">Edison</span>
         </a>
       </div>
       <div class="pvo-provider-card" aria-hidden="true">
         <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" class="pvo-provider-link" rel="noopener" tabindex="-1">
-          <div class="pvo-provider-logo-wrap"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" class="pvo-provider-logo"></div>
+          <div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:#ff6600;color:#ffffff">ILL</span></div>
           <span class="pvo-provider-name">Illumia</span>
         </a>
       </div>
@@ -1615,6 +1742,25 @@
           });
         }
       }
+      // ── Block 04 — cluster cards accordion (toggle per-card) ──
+      var clusterCards = document.querySelectorAll('.pvo-cluster-card');
+      clusterCards.forEach(function(card){
+        var head = card.querySelector('.pvo-cluster-head');
+        var body = card.querySelector('.pvo-cluster-body');
+        if(!head || !body) return;
+        head.addEventListener('click', function(){
+          var open = card.getAttribute('data-open') === 'true';
+          if(open){
+            card.setAttribute('data-open','false');
+            head.setAttribute('aria-expanded','false');
+            body.setAttribute('hidden','');
+          }else{
+            card.setAttribute('data-open','true');
+            head.setAttribute('aria-expanded','true');
+            body.removeAttribute('hidden');
+          }
+        });
+      });
       // ── Block 03 — tabella inline accordion ──
       var tabAccs = document.querySelectorAll('.pvo-tab-acc');
       tabAccs.forEach(function(acc){

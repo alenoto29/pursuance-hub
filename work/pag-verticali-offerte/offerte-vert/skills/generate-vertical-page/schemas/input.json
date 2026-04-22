@@ -137,11 +137,18 @@
         "additionalProperties": false,
         "properties": {
           "fornitore": {"type": "string", "minLength": 1},
-          "logo_url": {"type": "string", "description": "URL logo fornitore. Stringa vuota = fallback testo iniziali."},
+          "logo_url": {"type": "string", "description": "URL logo fornitore. Stringa vuota = fallback colored placeholder."},
           "offerta": {"type": "string", "minLength": 1},
-          "prezzo": {"type": "string", "description": "Stima mensile. Lasciare vuoto se non disponibile."},
+          "prezzo": {"type": "string", "description": "Stima mensile (es. '€ 48,90/mese'). Lasciare vuoto se non disponibile."},
           "url_offerta": {"type": "string", "description": "URL pagina offerta specifica su papernest. Se presente → 2 CTA (offerta + tutte)."},
-          "url_tutte_offerte": {"type": "string", "description": "URL pagina tutte le offerte del fornitore su papernest."}
+          "url_tutte_offerte": {"type": "string", "description": "URL pagina tutte le offerte del fornitore su papernest."},
+          "partner": {"type": "boolean", "description": "Partner Papernest → pill viola solido, altrimenti pill viola outline."},
+          "placeholder_bg": {"type": "string", "description": "Colore sfondo placeholder rettangolo quando logo_url è vuoto (hex)."},
+          "placeholder_fg": {"type": "string", "description": "Colore testo placeholder (hex). Default #ffffff."},
+          "placeholder_text": {"type": "string", "description": "Testo 2-4 lettere dentro il placeholder (es. 'Eni', 'Oct.', 'EDS')."},
+          "prezzo_smc": {"type": "string", "description": "Prezzo materia gas €/Smc (solo fisso)."},
+          "quota_fissa_anno": {"type": "string", "description": "Quota fissa €/anno fornitore."},
+          "vantaggi": {"type": "string", "description": "Breve descrizione vantaggi offerta (1-2 frasi)."}
         }
       }
     },

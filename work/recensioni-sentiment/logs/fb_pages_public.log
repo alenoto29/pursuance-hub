@@ -1,0 +1,45 @@
+
+=======================================================
+[ENEL]
+  [RUN] https://www.facebook.com/EnelEnergia (max 300, view=RANKED_THREADED)
+    t=0s status=RUNNING
+    t=15s status=SUCCEEDED
+    [OK] 1 commenti, CU=0.0048 (~$0.001)
+  [RUN] https://www.facebook.com/enel (max 300, view=RANKED_THREADED)
+    t=0s status=RUNNING
+    t=15s status=SUCCEEDED
+    [OK] 1 commenti, CU=0.0102 (~$0.002)
+  [RUN] https://www.facebook.com/EnelItalia (max 300, view=RANKED_THREADED)
+    t=0s status=RUNNING
+    t=30s status=RUNNING
+    t=60s status=SUCCEEDED
+    [OK] 1 commenti, CU=0.0593 (~$0.012)
+[OK] enel: 0 commenti → /Users/alessandro.noto/Desktop/pursuance-hub/work/recensioni-sentiment/raw_data/enel/facebook_pages.json
+
+=======================================================
+[PLENITUDE]
+  [RUN] https://www.facebook.com/eniplenitude (max 300, view=RANKED_THREADED)
+    t=0s status=RUNNING
+    t=107s status=SUCCEEDED
+    [OK] 300 commenti, CU=0.1107 (~$0.022)
+  [STOP] raggiunti 300 unici, basta
+[OK] plenitude: 298 commenti → /Users/alessandro.noto/Desktop/pursuance-hub/work/recensioni-sentiment/raw_data/plenitude/facebook_pages.json
+
+=======================================================
+[IREN]
+  [RUN] https://www.facebook.com/irenmercato (max 300, view=RANKED_THREADED)
+    t=0s status=RUNNING
+    t=15s status=SUCCEEDED
+    [OK] 1 commenti, CU=0.0041 (~$0.001)
+  [RUN] https://www.facebook.com/GruppoIren (max 300, view=RANKED_THREADED)
+    t=0s status=RUNNING
+    t=15s status=SUCCEEDED
+    [OK] 1 commenti, CU=0.0045 (~$0.001)
+  [RUN] https://www.facebook.com/irenluceegas (max 300, view=RANKED_THREADED)
+    t=0s status=RUNNING
+    t=15s status=SUCCEEDED
+    [OK] 1 commenti, CU=0.0043 (~$0.001)
+[OK] iren: 0 commenti → /Users/alessandro.noto/Desktop/pursuance-hub/work/recensioni-sentiment/raw_data/iren/facebook_pages.json
+
+[DONE] FB pages public scrape.
+Prossimo: python3 scripts/06_clean.py
