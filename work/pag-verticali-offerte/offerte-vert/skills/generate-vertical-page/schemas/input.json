@@ -29,12 +29,12 @@
       "maxItems": 3,
       "items": {
         "type": "object",
-        "required": ["pos", "fornitore", "logo_url", "nome_offerta", "partner", "highlighted"],
+        "required": ["pos", "fornitore", "nome_offerta", "partner", "highlighted"],
         "additionalProperties": false,
         "properties": {
           "pos": {"type": "integer", "enum": [1, 2, 3]},
           "fornitore": {"type": "string", "minLength": 1},
-          "logo_url": {"type": "string", "format": "uri"},
+          "logo_url": {"type": "string", "description": "URL logo fornitore. Stringa vuota per fornitori senza logo (es. Enel)."},
           "nome_offerta": {"type": "string", "minLength": 1},
           "prezzo_mese": {"type": "string", "pattern": "^[0-9]{1,4}[,.][0-9]{2}$", "description": "Stima mensile. Obbligatorio per tariffa=fisso. Ignorato per tariffa=variabile (calcolato da f1/ccv/pun)."},
           "f1_kwh": {"type": "string", "pattern": "^[0-9]{1,2}[,.][0-9]{2,5}$", "description": "Spread fornitore €/kWh (solo luce-variabile). Può essere 0."},
@@ -128,9 +128,27 @@
         }
       }
     },
+    "accordion_fornitori": {
+      "type": "array",
+      "description": "Override esplicito per l'accordion fornitori tra Block 04 e 05. Se presente, usa questa lista invece di aggregare da podio+tabella+cluster. Supporta CTA specifiche per offerta.",
+      "items": {
+        "type": "object",
+        "required": ["fornitore", "offerta"],
+        "additionalProperties": false,
+        "properties": {
+          "fornitore": {"type": "string", "minLength": 1},
+          "logo_url": {"type": "string", "description": "URL logo fornitore. Stringa vuota = fallback testo iniziali."},
+          "offerta": {"type": "string", "minLength": 1},
+          "prezzo": {"type": "string", "description": "Stima mensile. Lasciare vuoto se non disponibile."},
+          "url_offerta": {"type": "string", "description": "URL pagina offerta specifica su papernest. Se presente → 2 CTA (offerta + tutte)."},
+          "url_tutte_offerte": {"type": "string", "description": "URL pagina tutte le offerte del fornitore su papernest."}
+        }
+      }
+    },
     "fornitori": {
       "type": "array",
       "minItems": 8,
+      "description": "Fornitori per Block 09 carousel marquee.",
       "items": {
         "type": "object",
         "required": ["nome", "logo_url", "url"],

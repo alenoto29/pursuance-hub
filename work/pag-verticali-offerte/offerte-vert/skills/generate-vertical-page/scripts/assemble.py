@@ -57,6 +57,15 @@ COMMODITY_REWRITES = {
         (r"270 kWh", "110 Smc"),
         (r"energia elettrica", "gas"),
         (r"mercato all'ingrosso dell'energia elettrica", "mercato all'ingrosso del gas"),
+        (r"\bla luce\b", "il gas"),
+        (r"\bLa luce\b", "Il gas"),
+        (r"\bdella luce\b", "del gas"),
+        (r"\bnella luce\b", "nel gas"),
+        (r"\bper la luce\b", "per il gas"),
+        (r"\bper la gas\b", "per il gas"),
+        (r"\bla gas\b", "il gas"),
+        (r"\bLa gas\b", "Il gas"),
+        (r"\bdella gas\b", "del gas"),
     ],
     "luce-gas": [
         (r"offerte luce a prezzo fisso", "offerte luce e gas a prezzo fisso"),
@@ -242,6 +251,30 @@ COMPARE_DATA = {
             ],
         },
     },
+    "gas": {
+        "fisso": {
+            "banner": "Come funziona il prezzo fisso gas",
+            "rows": [
+                ("Aggiornamento prezzo", "Bloccato per tutta la durata del contratto (12 o 24 mesi) al valore €/Smc scelto alla firma"),
+                ("Variazione mensile", "Nessuna. La spesa per la materia gas resta identica ogni mese"),
+                ("Esposizione al PSV", "Zero. Il rischio sul mercato all'ingrosso è a carico del fornitore"),
+                ("A chi conviene", "A chi vuole prevedibilità, ha consumi invernali elevati o teme rincari stagionali"),
+                ("Flessibilità di uscita", "Libera senza penali durante la vita del contratto (regole ARERA)"),
+                ("Tipico €/Smc materia gas", "0,38 – 0,55 €/Smc su offerte consolidate aprile 2026"),
+            ],
+        },
+        "variabile": {
+            "banner": "Come funziona il prezzo variabile gas",
+            "rows": [
+                ("Aggiornamento prezzo", "Cambia ogni mese in base al PSV (Punto di Scambio Virtuale) del mese precedente"),
+                ("Variazione mensile", "Può oscillare del 15-40% mese su mese seguendo l'indice PSV"),
+                ("Esposizione al PSV", "Totale. Il fornitore applica solo uno spread fisso sopra al PSV"),
+                ("A chi conviene", "A chi ha consumi estivi bassi, accetta l'oscillazione e monitora il mercato gas"),
+                ("Flessibilità di uscita", "Libera senza penali in qualsiasi momento"),
+                ("Tipico €/Smc materia gas", "PSV variabile + spread 0,00–0,10 €/Smc fornitore"),
+            ],
+        },
+    },
 }
 
 
@@ -306,67 +339,133 @@ def inject_comparativa_in_block_05(html_text: str, commodity: str) -> str:
 
 
 def build_fornitori_accordion_markup(data: dict, tariffa: str) -> str:
-    """Accordion fornitori: raggruppa tutte le offerte per fornitore.
+    """Accordion fornitori: usa accordion_fornitori se presente, altrimenti aggrega da offerte.
 
-    Sources: podio + tabella.visibili + tabella.accordion + cluster.offerte.
-    Shows only fornitori with >=1 offerta unique.
+    Quando accordion_fornitori è presente nel JSON: usa quella lista (supporta CTA specifiche).
+    Fallback: aggrega da podio + tabella.visibili + tabella.accordion + cluster.offerte.
     """
-    offerte_per_fornitore: dict[str, list[dict]] = {}
-
-    def _add(forn: str, nome: str, prezzo: str):
-        if not forn or not nome:
-            return
-        key = forn.strip()
-        if key not in offerte_per_fornitore:
-            offerte_per_fornitore[key] = []
-        seen = {(o["nome"], o["prezzo"]) for o in offerte_per_fornitore[key]}
-        if (nome, prezzo) not in seen:
-            offerte_per_fornitore[key].append({"nome": nome, "prezzo": prezzo})
-
-    for p in data.get("podio", []):
-        _add(p["fornitore"], p["nome_offerta"], f"{p.get('prezzo_mese', '')} €/mese")
-    for row in data.get("tabella", {}).get("visibili", []):
-        _add(row["fornitore"], row["offerta"], row.get("stima_mensile", ""))
-    for row in data.get("tabella", {}).get("accordion", []):
-        _add(row["fornitore"], row["offerta"], row.get("stima_mensile", ""))
-    for cluster in data.get("cluster", []):
-        for o in cluster.get("offerte", []):
-            _add(o["fornitore"], o["nome"], o.get("prezzo", ""))
-
+    commodity_label = {"luce": "luce", "gas": "gas", "luce-gas": "luce e gas"}[data["commodity"]]
     forn_logos = {f["nome"]: f.get("logo_url", "") for f in data.get("fornitori", [])}
 
-    items = []
-    for i, (forn, offerte) in enumerate(offerte_per_fornitore.items()):
-        logo_url = forn_logos.get(forn, "")
+    def _logo_html(forn: str, logo_url: str) -> str:
+        if logo_url:
+            return (
+                f'<img src="{html.escape(logo_url)}" alt="{html.escape(forn)}" '
+                f'style="max-height:28px;max-width:80px;width:auto;object-fit:contain">'
+            )
+        initials = (forn[:2] or "—").upper()
+        return f'<span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">{html.escape(initials)}</span>'
+
+    def _resolve_logo(forn: str, explicit_url: str) -> str:
+        if explicit_url:
+            return explicit_url
+        if forn in forn_logos:
+            return forn_logos[forn]
         for fnome, lurl in forn_logos.items():
             if fnome.lower() in forn.lower() or forn.lower() in fnome.lower():
-                logo_url = lurl
-                break
-        logo_html = (
-            f'<img src="{html.escape(logo_url)}" alt="{html.escape(forn)}" style="max-height:28px;max-width:80px;width:auto;object-fit:contain">'
-            if logo_url else f'<span style="font-size:13px;font-weight:800;color:var(--pvo-primary)">{html.escape(forn[:2].upper())}</span>'
-        )
-        offerte_html = "\n".join(
-            f'        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">\n'
-            f'          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">{html.escape(o["nome"])}</span>\n'
-            f'          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">{html.escape(o["prezzo"])}</span>\n'
-            f'        </div>'
-            for o in offerte
-        )
-        items.append(
-            f'  <div class="pvo-forn-acc-item" data-open="false">\n'
-            f'    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">\n'
-            f'      <span class="pvo-forn-acc-logo">{logo_html}</span>\n'
-            f'      <span class="pvo-forn-acc-name">{html.escape(forn)}</span>\n'
-            f'      <span class="pvo-forn-acc-count">{len(offerte)} offerte</span>\n'
-            f'      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>\n'
-            f'    </button>\n'
-            f'    <div class="pvo-forn-acc-body" hidden>\n{offerte_html}\n    </div>\n'
-            f'  </div>'
-        )
+                return lurl
+        return ""
+
+    items = []
+
+    if data.get("accordion_fornitori"):
+        for entry in data["accordion_fornitori"]:
+            forn = entry["fornitore"]
+            logo_url = _resolve_logo(forn, entry.get("logo_url", ""))
+            offerta_nome = entry["offerta"]
+            prezzo = entry.get("prezzo", "")
+            url_offerta = entry.get("url_offerta", "")
+            url_tutte = entry.get("url_tutte_offerte", "")
+
+            offerta_row = (
+                f'        <div style="display:flex;justify-content:space-between;align-items:baseline;'
+                f'gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">\n'
+                f'          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">'
+                f'{html.escape(offerta_nome)}</span>\n'
+            )
+            if prezzo:
+                offerta_row += (
+                    f'          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);'
+                    f'white-space:nowrap">{html.escape(prezzo)}</span>\n'
+                )
+            offerta_row += '        </div>'
+
+            cta_html = '<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">'
+            if url_offerta:
+                cta_html += (
+                    f'\n          <a href="{html.escape(url_offerta)}" '
+                    f'style="display:inline-flex;align-items:center;padding:8px 16px;'
+                    f'background:var(--pvo-primary);color:#fff;border-radius:9999px;'
+                    f'font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap" '
+                    f'rel="noopener">Vedi offerta</a>'
+                )
+            if url_tutte:
+                cta_html += (
+                    f'\n          <a href="{html.escape(url_tutte)}" '
+                    f'style="display:inline-flex;align-items:center;padding:8px 16px;'
+                    f'background:var(--pvo-primary-50);color:var(--pvo-primary);border-radius:9999px;'
+                    f'font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;'
+                    f'border:1px solid var(--pvo-primary)" '
+                    f'rel="noopener">Tutte le offerte</a>'
+                )
+            cta_html += '\n        </div>'
+
+            body_html = f'{offerta_row}\n{cta_html}'
+            items.append(
+                f'  <div class="pvo-forn-acc-item" data-open="false">\n'
+                f'    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">\n'
+                f'      <span class="pvo-forn-acc-logo">{_logo_html(forn, logo_url)}</span>\n'
+                f'      <span class="pvo-forn-acc-name">{html.escape(forn)}</span>\n'
+                f'      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>\n'
+                f'    </button>\n'
+                f'    <div class="pvo-forn-acc-body" hidden>\n{body_html}\n    </div>\n'
+                f'  </div>'
+            )
+    else:
+        offerte_per_fornitore: dict[str, list[dict]] = {}
+
+        def _add(forn: str, nome: str, prezzo: str):
+            if not forn or not nome:
+                return
+            key = forn.strip()
+            if key not in offerte_per_fornitore:
+                offerte_per_fornitore[key] = []
+            seen = {(o["nome"], o["prezzo"]) for o in offerte_per_fornitore[key]}
+            if (nome, prezzo) not in seen:
+                offerte_per_fornitore[key].append({"nome": nome, "prezzo": prezzo})
+
+        for p in data.get("podio", []):
+            _add(p["fornitore"], p["nome_offerta"], f"{p.get('prezzo_mese', '')} €/mese")
+        for row in data.get("tabella", {}).get("visibili", []):
+            _add(row["fornitore"], row["offerta"], row.get("stima_mensile", ""))
+        for row in data.get("tabella", {}).get("accordion", []):
+            _add(row["fornitore"], row["offerta"], row.get("stima_mensile", ""))
+        for cluster in data.get("cluster", []):
+            for o in cluster.get("offerte", []):
+                _add(o["fornitore"], o["nome"], o.get("prezzo", ""))
+
+        for forn, offerte in offerte_per_fornitore.items():
+            logo_url = _resolve_logo(forn, "")
+            offerte_html = "\n".join(
+                f'        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--pvo-stone-200)">\n'
+                f'          <span style="font-size:14px;font-weight:700;color:var(--pvo-navy)">{html.escape(o["nome"])}</span>\n'
+                f'          <span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">{html.escape(o["prezzo"])}</span>\n'
+                f'        </div>'
+                for o in offerte
+            )
+            items.append(
+                f'  <div class="pvo-forn-acc-item" data-open="false">\n'
+                f'    <button type="button" class="pvo-forn-acc-head" aria-expanded="false">\n'
+                f'      <span class="pvo-forn-acc-logo">{_logo_html(forn, logo_url)}</span>\n'
+                f'      <span class="pvo-forn-acc-name">{html.escape(forn)}</span>\n'
+                f'      <span class="pvo-forn-acc-count">{len(offerte)} offerte</span>\n'
+                f'      <span class="pvo-forn-acc-arrow" aria-hidden="true">&#9662;</span>\n'
+                f'    </button>\n'
+                f'    <div class="pvo-forn-acc-body" hidden>\n{offerte_html}\n    </div>\n'
+                f'  </div>'
+            )
 
     items_html = "\n".join(items)
-    commodity_label = {"luce": "luce", "gas": "gas", "luce-gas": "luce e gas"}[data["commodity"]]
 
     return (
         '<style>\n'
@@ -991,6 +1090,24 @@ def build_mobile_podium(podio: list[dict]) -> str:
             style = base.format(top="8px", right="8px", h="18px", fs="8px", px="8px")
         return f'<span style="{style}">{label}</span>'
 
+    def _logo_markup(p: dict, lg: bool) -> str:
+        url = p.get("logo_url", "")
+        forn = p["fornitore"]
+        if url:
+            w, h, cls = ("120", "44", "pvo-podio-m-logo") if lg else ("100", "32", "pvo-podio-m-logo-sm")
+            mh = "44px" if lg else "32px"
+            mw = "60%" if lg else "78%"
+            return (
+                f'<img src="{html.escape(url)}" alt="{html.escape(forn)}" '
+                f'class="{cls}" width="{w}" height="{h}" '
+                f'style="max-height:{mh};max-width:{mw};width:auto;height:auto;">'
+            )
+        size = "18px" if lg else "15px"
+        return (
+            f'<span style="font-size:{size};font-weight:800;color:var(--pvo-primary);'
+            f'display:block;margin-bottom:4px">{html.escape(forn)}</span>'
+        )
+
     def _highlighted_card(p: dict) -> str:
         cta_href = p.get("cta_call", {}).get("url", "")
         cta_label = p.get("cta_call", {}).get("label", "")
@@ -1000,9 +1117,7 @@ def build_mobile_podium(podio: list[dict]) -> str:
         return (
             '    <article class="pvo-podio-m-card pvo-podio-m-card--highlight">\n'
             f'      {_badge(p["partner"], "lg")}\n'
-            f'      <img src="{html.escape(p["logo_url"])}" alt="{html.escape(p["fornitore"])}" '
-            f'class="pvo-podio-m-logo" width="120" height="44" '
-            f'style="max-height:44px;max-width:60%;width:auto;height:auto;">\n'
+            f'      {_logo_markup(p, lg=True)}\n'
             f'      <h3 class="pvo-podio-m-title">{html.escape(p["nome_offerta"])}</h3>\n'
             f'      <p class="pvo-podio-m-price">{html.escape(p["prezzo_mese"])} €/mese</p>'
             f'{cta}\n'
@@ -1013,9 +1128,7 @@ def build_mobile_podium(podio: list[dict]) -> str:
         return (
             '      <article class="pvo-podio-m-card">\n'
             f'        {_badge(p["partner"], "sm")}\n'
-            f'        <img src="{html.escape(p["logo_url"])}" alt="{html.escape(p["fornitore"])}" '
-            f'class="pvo-podio-m-logo-sm" width="100" height="32" '
-            f'style="max-height:32px;max-width:78%;width:auto;height:auto;">\n'
+            f'        {_logo_markup(p, lg=False)}\n'
             f'        <h4 class="pvo-podio-m-title-sm">{html.escape(p["nome_offerta"])}</h4>\n'
             f'        <p class="pvo-podio-m-price-sm">{html.escape(p["prezzo_mese"])} €/mese</p>\n'
             '      </article>'
