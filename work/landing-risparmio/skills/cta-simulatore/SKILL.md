@@ -1,78 +1,83 @@
 ---
 name: cta-simulatore
-description: "Genera e modifica la CTA quiz compatta (cta-simulatore.html) per la landing check-up bollette. Mini-quiz 4 step che raccoglie dati utente e rimanda alla landing page con pre-fill. Attivare quando Alessandro chiede: modifica CTA simulatore, aggiorna box quiz, cambia step CTA, aggiungi step, modifica redirect CTA, aggiorna handoff quiz."
+description: "Genera e modifica la CTA simulatore self-contained (cta-simulatore.html) per la landing check-up bollette. Quiz 5 step + risultati inline (profilo consumo + top 3 offerte partner) da incollare come costante WP in qualsiasi pagina. Nessun redirect: l'intero funnel si completa nella CTA. Attivare quando Alessandro chiede: modifica CTA simulatore, aggiorna box quiz, cambia step CTA, aggiungi step, modifica offerte CTA, aggiorna fallback CTA."
 ---
 
-# CTA Simulatore — Quiz compatto per redirect a landing
+# CTA Simulatore — Self-contained funnel
 
-Genera e modifica il box quiz compatto (`cta-simulatore.html`) usato come costante WP in altre pagine per rimandare traffico alla landing check-up bollette con dati pre-compilati.
+Genera e modifica il box simulatore compatto (`cta-simulatore.html`) usato come costante WP in altre pagine. Il funnel si completa interamente nella CTA: raccolta dati (5 step) + calcolo consumo + top 3 offerte partner + CTA `tel:` — niente redirect.
 
 ## Intent
-- Obiettivo: mantenere la CTA sincronizzata con il quiz principale, raccogliere i primi 4 step e fare handoff pulito alla landing per step 5
-- Ottimizza per: handoff senza perdita dati > compattezza (max 468px) > estetica
-- Sacrifica: completezza del quiz (step 5 resta sulla landing per dare tempo al Sheet di caricare)
-- Successo: l'utente compila 4 step nella CTA, arriva alla landing, vede step 5 pre-compilato con step 1-4, compila solo spesa/regione/fornitore
-- Fallimento: dati persi nel redirect, utente deve ricompilare, o vede lo step sbagliato sulla landing
+- Obiettivo: CTA che vive autonoma in qualsiasi pagina WP e produce risultati + offerte senza inviare l'utente altrove
+- Ottimizza per: conversione inline (chiamata fornitore) > compattezza (max 468px) > dati live dal Sheet
+- Sacrifica: ricchezza visiva (niente mappa/torta/grafico barre — restano sulla landing completa)
+- Successo: utente compila 5 step, vede profilo consumo + stima risparmio + top 3 offerte, clicca `tel:` per chiamare
+- Fallimento: fetch Sheet lento/fallisce → deve comunque mostrare offerte (fallback bundle); validazione step 5 rompe UX; classi `.ckq-*` collidono con quiz landing sulla stessa pagina
 
 ## Gotchas
 
-**Sibling combinator obbligatorio per radios**: i radio tipo, casa e persone sono "hoisted" a livello `.ckq-wb` (fuori dai div step) perché il CSS `~` funziona solo tra siblings diretti. Le label restano dentro i div step → serve un selettore esplicito per l'highlight: `#ck-p-1:checked ~ .ckq-s3 label[for="ck-p-1"]`. Dimenticare questo = card selezionata senza feedback visivo.
+**Sibling combinator obbligatorio per radios**: tipo, casa, persone sono hoisted a livello `.ckq-wb` (fuori dai div step) perché il CSS `~` funziona solo tra siblings diretti. Le label stanno dentro i div step → highlight richiede selettore esplicito: `#ck-p-1:checked ~ .ckq-s3 label[for="ck-p-1"]`.
 
-**Checkbox NON vanno hoisted**: step 4 (uso energia) usa checkbox con `input:checked + label` che funziona perché input e label sono adiacenti dentro `.ckq-s4`. Hoistarli romperebbe l'highlight.
+**Checkbox NON vanno hoisted**: step 4 (uso energia) usa `input:checked + label` che funziona solo se adiacenti dentro `.ckq-s4`. Hoistarli rompe l'highlight.
 
-**Stesse classi `.ckq-*` del quiz principale**: la CTA non va MAI nella stessa pagina del quiz completo. Conflitto CSS garantito.
+**Stesse classi `.ckq-*` del quiz landing**: la CTA **non va MAI** nella stessa pagina di `codice_testo.html`. Gli ID `ck-g1..ck-gr`, `ck-tipo`, `ck-casa`, `ck-pers`, `ck-spesa`, `ck-reg`, `ck-forn`, `ckq-restart`, `ckq-cta-calc` collidono. Il CSS gate salterebbe tra i due quiz.
 
-**WP può strippare query params**: il redirect usa sessionStorage come canale primario e URL params come fallback. Sempre salvare in entrambi.
+**Gate results via JS, non CSS**: il bottone "Vedi risultati" è `<span id="ckq-cta-calc">` + event listener, **non** `<label for="ck-gr">`. Motivo: la label checkerebbe `ck-gr` anche con input invalidi. Il JS valida prima, poi flippa `ck-gr.checked = true` + `runCalc()`.
 
-**Il flag URL distingue la versione CTA**: `cta=4` o `full=1` → il pre-fill in `codice_testo.html` salta a step 5. Senza flag → fallback legacy (step 3).
+**Fetch Sheet upgrade silenzioso**: `normalizeOffers(_getFallbackBundle())` gira subito al boot così `runCalc()` ha dati anche se Sheet è lento. Poi `fetch(...).then(normalizeOffers)` aggiorna `_partnerOffers` in place. Se l'utente arriva ai results prima del Sheet, vede prezzi fallback; non c'è re-render automatico dopo l'upgrade (accettabile per CTA).
 
-**Offerte flash non-partner**: quando il quiz mostra risultati, le card statiche HTML (non-partner) appaiono prima che il Sheet risponda con le card partner. Fix: `.ckq-offers` parte con `opacity:0`, diventa visibile solo dopo `buildQuizOffers`.
+**`cache:'no-store'` nel fetch**: Apps Script risponde con cache header aggressivi; senza no-store i prezzi restano vecchi per ore nel browser.
+
+**Affiliate partners (Plenitude, Sorgenia)**: `normalizeOffers` li aggiunge esplicitamente a `_partners` anche se il Sheet `fornitori` tab non li marca `partner=true`. Sono inclusi nel ranking top 3 ma senza badge "partner".
+
+**Min spinner 600ms**: `.ckq-loaded` si applica con `setTimeout(...,600)` per dare percezione di "calcolo in corso". Ridurre sotto 400ms fa sembrare finto.
 
 ## Runtime Rules
 1. Leggere `SPEC.md` e la sezione "CTA Simulatore" del `CLAUDE.md` progetto PRIMA di modificare
-2. ID e name dei radio DEVONO essere identici a quelli del quiz in `codice_testo.html` — sono il contratto di handoff
+2. CSS `.ckq-*` in cima al file, prima dell'HTML — vincolo WP (style tag prima del div)
 3. Radios (tipo, casa, persone) hoisted a livello `.ckq-wb`; checkbox dentro il div step
-4. JS wrappato in `setTimeout(fn, 300) + try/catch` — vincolo WP
-5. Dopo modifica alla CTA, verificare che il pre-fill in `codice_testo.html` (blocco "URL PARAM PRE-FILL") gestisca i nuovi dati
-6. Se aggiungi/rimuovi step: aggiornare gate radios, CSS gate rules, progress dots, e il bottone redirect
-7. Il bottone finale è `<span id="ckq-cta-go">` con JS event listener, non un `<label>` (perché fa redirect, non gate CSS)
+4. JS wrappato in `setTimeout(fn, 300) + try/catch` — vincolo WP. Ogni funzione critica wrappata in try/catch interno
+5. Se aggiungi/rimuovi step: aggiornare gate radios (`ck-g1..ck-g5`), CSS gate rules, progress dots (span count), e selettori di highlight
+6. Modifiche a formula consumo (`CB`, `PM`, `UB` in `runCalc()`) devono restare in sync con `codice_testo.html` — stessa formula o diverge il significato tra CTA e landing
+7. Gli ID form di Step 5 (`ck-spesa`, `ck-reg`, `ck-forn`) e il radio `ck-gr` **non rinominare** senza aggiornare il JS e la tabella ID in `CLAUDE.md`
+8. Fetch endpoint: `LANDING_DATA_URL` uguale a `codice_testo.html`. Non hardcodare copie divergenti
 
 ## Test Prompt
-1. **Happy path**: "Aggiungi un nuovo step 'Hai il fotovoltaico?' con radio sì/no tra step 3 e step 4" → la CTA deve avere 5 step, gate CSS per tutti, highlight funzionante, il nuovo dato in sessionStorage e URL, e il pre-fill aggiornato
-2. **Edge case**: "Togli step 3 (persone)" → la CTA passa a 3 step, i gate si rinumerano, il redirect non include `pers`, il pre-fill non cerca `pers`, nessun riferimento residuo a `ck-pers`
-3. **Sync check**: "Cambia le opzioni di tipo casa nel quiz principale" → la CTA deve essere aggiornata con le stesse opzioni, stessi ID, stessi valori
+1. **Happy path**: "Aggiungi un nuovo fornitore partner 'Tate' con offerta luce a 0.140 €/kWh fissa" → aggiornare `_fallbackPartners` + `_fallbackOffers`, verificare appare nel ranking top 3 se il prezzo è competitivo, logo caricato
+2. **Edge case**: "Togli step 3 (persone)" → gate si rinumera (`ck-g4 → ck-g3`), progress passa a 4 dots, `runCalc()` usa default `pers='2-3'`, nessun riferimento residuo a `ck-pers`
+3. **Sync check**: "Aggiorna la formula di consumo luce per appartamento a 2400 kWh" → modifica `CB.luce.appartamento` in `runCalc()` nel CTA E nel quiz landing (`codice_testo.html` line ~1132)
+4. **Fallback check**: "Se il Sheet è down, cosa vede l'utente?" → dovrebbe vedere comunque top 3 offerte da `_fallbackOffers` con config PUN/PSV da `_fallbackConfig`
 
 ## Input
-- Richiesta di modifica (aggiunta/rimozione step, cambio opzioni, fix layout)
-- Se aggiunta step: domanda da porre, opzioni con valori, se radio o checkbox
+- Richiesta di modifica (aggiunta/rimozione step, cambio opzioni, aggiornamento fallback, fix UI)
+- Se aggiunta step: domanda, opzioni con valori, se radio o checkbox
+- Se aggiornamento offerte fallback: nome fornitore, offer_name, tipo, pricing_type, prezzo_unitario, CCV_mensile, cta_url
 
 ## Workflow
-1. Leggere `cta-simulatore.html` e il blocco pre-fill in `codice_testo.html` (cercare "URL PARAM PRE-FILL")
-2. Applicare la modifica alla CTA (CSS gate + HTML + JS redirect)
-3. Aggiornare il pre-fill in `codice_testo.html` per gestire i nuovi/rimossi dati
-4. Verificare coerenza: gli ID radio/checkbox nella CTA matchano quelli nel quiz principale
-5. Aggiornare la sezione "CTA Simulatore" nel `CLAUDE.md` del progetto
+1. Leggere `cta-simulatore.html`
+2. Applicare la modifica (CSS gate + HTML + JS)
+3. Verificare coerenza: ID form, gate radios, progress dots count, formula consumo (se toccata)
+4. Se cambia la formula consumo o aggiungi un uso energia: propagare a `codice_testo.html` (`runCalc()` del quiz landing) per mantenere i due simulatori allineati
+5. Aggiornare la sezione "CTA Simulatore" nel `CLAUDE.md` del progetto se cambiano step/ID/endpoint/fallback
+6. Smoke test locale: aprire `cta-simulatore.html` in browser, completare i 5 step, vedere results popolati
 
 ## Output
 - `cta-simulatore.html` aggiornato
-- Blocco pre-fill in `codice_testo.html` aggiornato
-- Sezione CTA nel `CLAUDE.md` aggiornata
-
-## Output Contract (handoff CTA → landing)
-- **URL params**: `tipo`, `casa`, `pers` + flag `cta=4`
-- **sessionStorage keys**: `ckq-tipo`, `ckq-casa`, `ckq-pers`, `ckq-uso` (JSON array)
-- **Pre-fill behavior**: se `cta` o `full` presente → pre-check step 1-4, gate a `ck-g5`, scroll al quiz
-- **Cleanup**: tutte le chiavi sessionStorage rimosse dopo lettura
+- Eventuale aggiornamento `codice_testo.html` (solo se formula consumo o uso energia toccate)
+- Sezione "CTA Simulatore" + tabella ID in `CLAUDE.md` aggiornate
 
 ## QA Gates
-- [ ] Tutti gli step navigabili avanti/indietro in browser locale
+- [ ] Tutti gli step navigabili avanti/indietro
 - [ ] Card highlight visibile al click su ogni step
-- [ ] Progress dots corretti (N/5 per ogni step)
+- [ ] Progress dots corretti (N/5 per ogni step, tutti verdi in results)
 - [ ] Bottone "Avanti" nascosto finché selezione non fatta (step 1-3)
-- [ ] Redirect URL contiene tutti i params attesi
-- [ ] Pre-fill sulla landing salta allo step corretto
-- [ ] Nessun riferimento a ID/name inesistenti nel quiz principale
+- [ ] Step 5: bottone "Vedi risultati" `ckq-dis` finché spesa + regione + fornitore non compilati
+- [ ] Validazione step 5: campi vuoti → `.err` (border rosso) al click
+- [ ] Results: profilo consumo mostrato, top 3 offerte ranked, CTA `tel:` cliccabile
+- [ ] Fallback funziona con Sheet irraggiungibile (simula con `LANDING_DATA_URL='https://invalid.example.com'`)
+- [ ] Ricomincia resetta quiz correttamente
+- [ ] Nessun conflitto CSS/ID se incollato in pagina WP generica (diversa dalla landing simulatore)
 
 ---
 
-*v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si è rotto, cosa era ambiguo. Aggiornare solo con evidenze.*
+*v0.2 — Passaggio da CTA-redirect a CTA self-contained (2026-04-22). Aggiornare solo con evidenze da usi reali.*

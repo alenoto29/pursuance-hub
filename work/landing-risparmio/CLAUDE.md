@@ -111,23 +111,27 @@ skills/
 
 ## CTA Simulatore (`cta-simulatore.html`)
 
-Quiz in 4 step in formato compatto, da usare come costante WP (`$...$`) in altre pagine. L'utente compila tipo/casa/persone/elettrodomestici nella CTA, poi viene rimandato alla landing dove trova solo Step 5 (spesa/regione/fornitore) da completare. Così il Google Sheet ha tempo di caricare mentre l'utente compila l'ultimo step.
+Quiz 5 step **self-contained**, da usare come costante WP (`$...$`) in altre pagine. L'intero funnel (raccolta dati + stima consumo + top 3 offerte partner) si completa nella CTA — **nessun redirect**. Fetch live di `LANDING_DATA_URL` (Google Sheet) in background con fallback bundle hardcoded.
 
 | Aspetto | Dettaglio |
 |---------|-----------|
-| Step | 4: tipo energia → tipo casa → persone → uso energia |
-| Dimensione | `max-width:468px` (35% più compatto del quiz originale a 720px) |
-| Redirect | Al click "Avanti" su Step 4 → `simulatore-bolletta-luce-gas/?tipo={val}&casa={val}&pers={val}&cta=4` |
-| Persistenza scelte | `sessionStorage` (4 chiavi: `ckq-tipo`, `ckq-casa`, `ckq-pers`, `ckq-uso` JSON array) + URL params essenziali come fallback |
-| Flag `cta=4` | Distingue CTA 4-step da legacy 2-step. Con `cta=4` il pre-fill salta a Step 5 |
-| CSS | Stesse classi `.ckq-*` del quiz — non va MAI nella stessa pagina del quiz completo |
-| Radios hoisted | tipo, casa e persone a livello `ckq-wb` per sibling combinator CSS. Checkbox (step 4) dentro il div step |
-| Progress dots | 5 dots, avanzamento 1/5 → 4/5 |
-| ID JS redirect | `#ckq-cta-go` — `<span>` con event listener su Step 4 |
-| Handoff lato landing | `codice_testo.html` legge URL params + sessionStorage a `setTimeout(400)`. Se `cta=4`: pre-fill step 1-4, salta a Step 5 (`ck-g5`). Se no `cta`: fallback legacy (salta a Step 3) |
+| Step | 5: tipo → casa → persone → uso energia → spesa/regione/fornitore attuale |
+| Risultati inline | Profilo consumo (kWh/Smc stimati) + spesa attuale/anno + stima con migliore offerta partner + banner risparmio + top 3 offerte partner con CTA `tel:` |
+| Dimensione | `max-width:468px` — compact, no mappa/torta/grafico barre (stanno solo sulla landing) |
+| No redirect | Funnel completato inline. Bottone "Ricomincia" per reset |
+| CSS | Stesse classi `.ckq-*` del quiz landing — **mai sulla stessa pagina del quiz completo** (collisione ID) |
+| Radios hoisted | tipo, casa, persone a livello `.ckq-wb` per sibling combinator CSS. Checkbox (step 4) dentro div step |
+| Progress dots | 5 dots, avanzamento 1/5 → 5/5 → tutti verdi in results |
+| Gate risultati | `<span id="ckq-cta-calc">` con JS: valida spesa+regione+fornitore, se ok flip `ck-gr` checked + `runCalc()`. Se invalid aggiunge `.err` ai field mancanti |
+| Calcolo | `runCalc()` → consumo kWh/Smc (CB tipo_casa × PM persone + UB uso_energia), poi ranking partner con `calcEstimate()` + `bestOffer()` |
+| Fetch Sheet | `fetch(LANDING_DATA_URL+'?t='+Date.now(),{cache:'no-store'})` in background, upgrade silenzioso via `normalizeOffers(data)` |
+| Fallback bundle | `_fallbackConfig` + `_fallbackPartners` (5: Iren/Engie/Magis + affiliate Plenitude/Sorgenia) + `_fallbackOffers` inline — mantiene funnel funzionante senza Sheet |
+| Gate CSS | Gate radios `ck-g1..ck-g5`, `ck-gr` per results |
+| Spinner | Min 600ms visibile prima di rivelare `.ckq-loaded` (percezione "calcolo") |
 
 **Per modificare il CTA**: editare `cta-simulatore.html`, poi aggiornare la costante su WP.
-**Se cambi gli ID/name dei radio nel quiz**: aggiornare anche i mapping nel CTA e nel pre-fill JS in `codice_testo.html` (`tipoMap`, `casaMap`, `persMap`).
+**Aggiornamento prezzi**: vivono nel Google Sheet (`LANDING_DATA_URL`). Fallback `_fallbackOffers`/`_fallbackConfig` inline nel file vanno aggiornati solo se il Sheet cambia struttura o per allineare prezzi di emergenza.
+**CTA statica alternativa**: `cta-simulatore-statica.html` (link diretto alla landing, crawlabile, no JS) — per pagine dove serve SEO link anchor invece del funnel.
 
 ## Sezioni in codice_testo.html (ordine)
 
@@ -158,7 +162,7 @@ Quiz in 4 step in formato compatto, da usare come costante WP (`$...$`) in altre
 | `tk-pie3d` | Canvas | Pie chart 3D |
 | `data-partner` | Attr su `<details>` accordion | JS `applyTipoFilter()` + CSS filtering |
 | `data-tipo` | Attr su `.tk-ofc` cards | JS `applyTipoFilter()` — filtra luce/gas/fisso/variabile |
-| `ckq-cta-go` | Span in cta-simulatore.html Step 4 | JS redirect con step 1-4 verso landing |
-| `ckq-tipo` / `ckq-casa` / `ckq-pers` | sessionStorage keys | Handoff CTA → landing (radios) |
-| `ckq-uso` | sessionStorage key (JSON array) | Handoff CTA → landing (checkboxes uso energia) |
-| `cta` | URL param | Flag CTA 4-step: se `4`, pre-fill step 1-4 e salta a Step 5 |
+| `ckq-cta-calc` | Span in cta-simulatore.html Step 5 | JS validate + flip `ck-gr` + `runCalc()` inline |
+| `ckq-res-body` | Div in cta-simulatore.html SR | Target `innerHTML` per profilo consumo + stima |
+| `ckq-off-list` | Div in cta-simulatore.html SR | Target `innerHTML` per top 3 offerte partner |
+| `ckq-restart` | Button "Ricomincia" in SR | Reset radios/inputs + rimuove `.ckq-loaded` |

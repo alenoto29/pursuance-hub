@@ -1,5 +1,5 @@
 <style>
-/* ═══ CKQ CTA — Quiz teaser (4 step) ═══ */
+/* ═══ CKQ CTA — Self-contained funnel (5 step + results) ═══ */
 .ckq *,.ckq *::before,.ckq *::after{box-sizing:border-box}
 .ckq{font-family:inherit;color:#2B2B2B;line-height:1.5;max-width:468px;margin:20px auto 0}
 .ckq input[type="radio"],.ckq input[type="checkbox"]{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
@@ -48,6 +48,7 @@
 .ckq .ckq-bk:hover{color:#5A51FF}
 .ckq .ckq-nx{display:inline-block;background:#5A51FF;color:#fff;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;border:none}
 .ckq .ckq-nx:hover{background:#4840e0}
+.ckq .ckq-nx.ckq-dis{background:#c9c6e0;cursor:not-allowed;pointer-events:none}
 
 /* Step 1 Avanti hidden until tipo selection */
 .ckq .ckq-s1 .ckq-nx{display:none}
@@ -55,12 +56,12 @@
 .ckq #ck-t-gas:checked ~ .ckq-s1 .ckq-nx,
 .ckq #ck-t-both:checked ~ .ckq-s1 .ckq-nx{display:inline-block}
 
-/* Tipo card highlight (sibling combinator — radios hoisted) */
-.ckq #ck-t-luce:checked ~ .ckq-s1 label[for="ck-t-luce"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
-.ckq #ck-t-gas:checked ~ .ckq-s1 label[for="ck-t-gas"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
+/* Tipo card highlight */
+.ckq #ck-t-luce:checked ~ .ckq-s1 label[for="ck-t-luce"],
+.ckq #ck-t-gas:checked ~ .ckq-s1 label[for="ck-t-gas"],
 .ckq #ck-t-both:checked ~ .ckq-s1 label[for="ck-t-both"]{border-color:#5A51FF;background:#f0eeff;box-shadow:0 0 0 1px #5A51FF}
 
-/* Casa card highlight (sibling combinator — radios hoisted) */
+/* Casa card highlight */
 .ckq #ck-c-mono:checked ~ .ckq-s2 label[for="ck-c-mono"],
 .ckq #ck-c-app:checked ~ .ckq-s2 label[for="ck-c-app"],
 .ckq #ck-c-casa:checked ~ .ckq-s2 label[for="ck-c-casa"],
@@ -73,7 +74,7 @@
 .ckq #ck-c-casa:checked ~ .ckq-s2 .ckq-nx,
 .ckq #ck-c-villa:checked ~ .ckq-s2 .ckq-nx{display:inline-block}
 
-/* Persone card highlight (sibling combinator — radios hoisted) */
+/* Persone card highlight */
 .ckq #ck-p-1:checked ~ .ckq-s3 label[for="ck-p-1"],
 .ckq #ck-p-23:checked ~ .ckq-s3 label[for="ck-p-23"],
 .ckq #ck-p-4:checked ~ .ckq-s3 label[for="ck-p-4"],
@@ -86,7 +87,7 @@
 .ckq #ck-p-4:checked ~ .ckq-s3 .ckq-nx,
 .ckq #ck-p-5:checked ~ .ckq-s3 .ckq-nx{display:inline-block}
 
-/* ═══ RADIO GATE — 4 step ═══ */
+/* ═══ RADIO GATE — 5 step + results ═══ */
 .ckq .ckq-s1{display:block}
 .ckq #ck-g2:checked ~ .ckq-s1{display:none}
 .ckq #ck-g2:checked ~ .ckq-s2{display:block}
@@ -97,7 +98,13 @@
 .ckq #ck-g4:checked ~ .ckq-s1,.ckq #ck-g4:checked ~ .ckq-s2,.ckq #ck-g4:checked ~ .ckq-s3{display:none}
 .ckq #ck-g4:checked ~ .ckq-s4{display:block}
 
-/* Progress dots */
+.ckq #ck-g5:checked ~ .ckq-s1,.ckq #ck-g5:checked ~ .ckq-s2,.ckq #ck-g5:checked ~ .ckq-s3,.ckq #ck-g5:checked ~ .ckq-s4{display:none}
+.ckq #ck-g5:checked ~ .ckq-s5{display:block}
+
+.ckq #ck-gr:checked ~ .ckq-s1,.ckq #ck-gr:checked ~ .ckq-s2,.ckq #ck-gr:checked ~ .ckq-s3,.ckq #ck-gr:checked ~ .ckq-s4,.ckq #ck-gr:checked ~ .ckq-s5{display:none}
+.ckq #ck-gr:checked ~ .ckq-sr{display:block}
+
+/* Progress dots — 5 dots */
 .ckq #ck-g1:checked ~ .ckq-s1 .ckq-prog span:nth-child(1){background:#5A51FF}
 .ckq #ck-g2:checked ~ .ckq-s2 .ckq-prog span:nth-child(-n+1){background:#00C5AF}
 .ckq #ck-g2:checked ~ .ckq-s2 .ckq-prog span:nth-child(2){background:#5A51FF}
@@ -105,6 +112,63 @@
 .ckq #ck-g3:checked ~ .ckq-s3 .ckq-prog span:nth-child(3){background:#5A51FF}
 .ckq #ck-g4:checked ~ .ckq-s4 .ckq-prog span:nth-child(-n+3){background:#00C5AF}
 .ckq #ck-g4:checked ~ .ckq-s4 .ckq-prog span:nth-child(4){background:#5A51FF}
+.ckq #ck-g5:checked ~ .ckq-s5 .ckq-prog span:nth-child(-n+4){background:#00C5AF}
+.ckq #ck-g5:checked ~ .ckq-s5 .ckq-prog span:nth-child(5){background:#5A51FF}
+.ckq #ck-gr:checked ~ .ckq-sr .ckq-prog span{background:#00C5AF}
+
+/* Step 5 fields */
+.ckq .ckq-flds{display:flex;flex-direction:column;gap:12px}
+.ckq .ckq-fld label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#1f2340}
+.ckq .ckq-fld input,.ckq .ckq-fld select{width:100%;padding:10px 12px;border:1.5px solid #e8e7f0;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:#2B2B2B}
+.ckq .ckq-fld input:focus,.ckq .ckq-fld select:focus{border-color:#5A51FF;outline:none}
+.ckq .ckq-fld.err input,.ckq .ckq-fld.err select{border-color:#e74c3c;background:#fff5f5}
+
+/* Results */
+.ckq .ckq-sr{position:relative}
+.ckq .ckq-loading{text-align:center;padding:30px 10px}
+.ckq .ckq-spinner{width:36px;height:36px;border:3px solid #e8e7f0;border-top-color:#5A51FF;border-radius:50%;margin:0 auto 10px;animation:ckqspin 1s linear infinite}
+@keyframes ckqspin{to{transform:rotate(360deg)}}
+.ckq .ckq-res,.ckq .ckq-off-body{display:none}
+.ckq .ckq-loaded .ckq-loading{display:none}
+.ckq .ckq-loaded .ckq-res,.ckq .ckq-loaded .ckq-off-body{display:block}
+
+.ckq .ckq-rcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ckq .ckq-rcards.one{grid-template-columns:1fr}
+.ckq .ckq-rc{background:#F8F9FF;border:1px solid #DDE2F7;border-radius:8px;padding:10px;text-align:center}
+.ckq .ckq-rc .ckq-v{font-size:17px;font-weight:800;color:#5A51FF}
+.ckq .ckq-rc .ckq-d{font-size:11px;color:#666;margin-top:2px;line-height:1.3}
+.ckq .ckq-savings{background:linear-gradient(135deg,#dcfce7,#f0fdf4);border:2px solid #15803d;border-radius:10px;padding:10px 12px;margin:10px 0;text-align:center;font-size:13px;color:#14532d;font-weight:600}
+.ckq .ckq-savings b{font-size:18px;color:#15803d}
+.ckq .ckq-neutral{background:#f5f4fa;border:1px solid #DDE2F7;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#5A51FF;font-weight:600;margin:10px 0}
+
+.ckq .ckq-off{margin-top:14px}
+.ckq .ckq-off h4{font-size:15px;font-weight:700;margin:0 0 10px;color:#1f2340}
+.ckq .ckq-ocard{display:flex;align-items:flex-start;gap:10px;border:2px solid #5A51FF;border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.06);line-height:1.3}
+.ckq .ckq-ocard .ckq-ol0{flex-shrink:0;padding-top:2px}
+.ckq .ckq-ocard .ckq-ol0 img{height:24px;max-width:56px;object-fit:contain;display:block}
+.ckq .ckq-ocard .ckq-oi{flex:1;min-width:0;overflow:hidden}
+.ckq .ckq-ocard .ckq-on{font-size:14px;font-weight:700;color:#1f2340;margin-bottom:3px}
+.ckq .ckq-ocard .ckq-otag{display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;color:#fff;margin-right:4px}
+.ckq .ckq-ocard .ckq-otag.fi{background:#5A51FF}
+.ckq .ckq-ocard .ckq-otag.va{background:#00C5AF}
+.ckq .ckq-ocard .ckq-od{font-size:11px;color:#555;margin-top:2px}
+.ckq .ckq-ocard .ckq-om{flex-shrink:0;text-align:right;min-width:74px}
+.ckq .ckq-ocard .ckq-op{font-size:19px;font-weight:800;color:#5A51FF}
+.ckq .ckq-ocard .ckq-opu{font-size:10px;color:#888;margin-bottom:4px}
+.ckq .ckq-ocard .ckq-octa{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:#00C5AF;color:#fff;padding:6px 8px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ckq .ckq-ocard .ckq-octa:hover{background:#00a896}
+.ckq .ckq-disc-note{font-size:10px;color:#888;text-align:center;margin-top:8px;font-style:italic}
+
+.ckq .ckq-bars{margin-top:16px;padding:12px;background:#fafaff;border:1px solid #DDE2F7;border-radius:8px}
+.ckq .ckq-bars h4{font-size:14px;font-weight:700;margin:0 0 10px;color:#1f2340}
+.ckq .ckq-bar{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px}
+.ckq .ckq-bar.me{font-weight:700}
+.ckq .ckq-bar-name{flex-shrink:0;width:76px;color:#1f2340;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ckq .ckq-bar-track{flex:1;background:#e8e7f0;height:16px;border-radius:4px;overflow:hidden;position:relative}
+.ckq .ckq-bar-fill{height:100%;border-radius:4px;transition:width .5s ease}
+.ckq .ckq-bar-val{flex-shrink:0;width:60px;text-align:right;color:#1f2340;font-weight:700}
+.ckq .ckq-bars-note{font-size:10px;color:#888;margin-top:6px;font-style:italic;text-align:center}
+.ckq .ckq-restart{display:block;text-align:center;margin-top:14px;font-size:12px;color:#888;text-decoration:underline;cursor:pointer;background:none;border:none;padding:6px;width:100%}
 
 @media(max-width:500px){.ckq .ckq-chks{grid-template-columns:1fr}}
 </style>
@@ -115,7 +179,7 @@
 <div class="ckq-wb">
 
 <!-- GATE RADIOS -->
-<input type="radio" name="ck-gate" id="ck-g1" checked><input type="radio" name="ck-gate" id="ck-g2"><input type="radio" name="ck-gate" id="ck-g3"><input type="radio" name="ck-gate" id="ck-g4">
+<input type="radio" name="ck-gate" id="ck-g1" checked><input type="radio" name="ck-gate" id="ck-g2"><input type="radio" name="ck-gate" id="ck-g3"><input type="radio" name="ck-gate" id="ck-g4"><input type="radio" name="ck-gate" id="ck-g5"><input type="radio" name="ck-gate" id="ck-gr">
 <!-- Tipo radios (hoisted for sibling combinator) -->
 <input type="radio" name="ck-tipo" id="ck-t-luce" value="luce"><input type="radio" name="ck-tipo" id="ck-t-gas" value="gas"><input type="radio" name="ck-tipo" id="ck-t-both" value="entrambi">
 <!-- Casa radios (hoisted) -->
@@ -161,7 +225,7 @@
 <div class="ckq-nav"><label for="ck-g2" class="ckq-bk">&larr; Indietro</label><label for="ck-g4" class="ckq-nx">Avanti &rarr;</label></div>
 </div>
 
-<!-- S4: Uso energia → redirect -->
+<!-- S4: Uso energia -->
 <div class="ckq-stp ckq-s4">
 <div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
 <div class="ckq-q">Per cosa usi l'energia in casa?</div>
@@ -182,7 +246,42 @@
 <input type="checkbox" id="ck-u10" name="ck-uso" value="lavatrice"><label for="ck-u10" class="ckq-cl"><div class="ckq-bx"></div><span>&#129767; Lavatrice</span></label>
 <input type="checkbox" id="ck-u11" name="ck-uso" value="lavastoviglie"><label for="ck-u11" class="ckq-cl"><div class="ckq-bx"></div><span>&#127869;&#65039; Lavastoviglie</span></label>
 </div>
-<div class="ckq-nav"><label for="ck-g3" class="ckq-bk">&larr; Indietro</label><a href="https://www.papernest.it/luce-gas/compara/simulatore-bolletta-luce-gas/" class="ckq-nx" id="ckq-cta-go">Avanti &rarr;</a></div>
+<div class="ckq-nav"><label for="ck-g3" class="ckq-bk">&larr; Indietro</label><label for="ck-g5" class="ckq-nx">Avanti &rarr;</label></div>
+</div>
+
+<!-- S5: Spesa + Regione + Fornitore attuale -->
+<div class="ckq-stp ckq-s5">
+<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="ckq-q">Ultimo step: quanto spendi e dove abiti?</div>
+<div class="ckq-flds">
+<div class="ckq-fld"><label for="ck-spesa">Spesa mensile stimata (&euro;)</label><input type="number" id="ck-spesa" placeholder="es. 80" min="10" max="500"></div>
+<div class="ckq-fld"><label for="ck-reg">Regione</label><select id="ck-reg"><option value="">Seleziona...</option><option>Piemonte</option><option>Valle d'Aosta</option><option>Liguria</option><option>Lombardia</option><option>Veneto</option><option>Friuli-Venezia Giulia</option><option>Trentino-Alto Adige</option><option>Emilia-Romagna</option><option>Toscana</option><option>Lazio</option><option>Umbria</option><option>Marche</option><option>Abruzzo</option><option>Campania</option><option>Puglia</option><option>Basilicata</option><option>Calabria</option><option>Molise</option><option>Sicilia</option><option>Sardegna</option></select></div>
+<div class="ckq-fld"><label for="ck-forn">Fornitore attuale</label><select id="ck-forn"><option value="">Seleziona...</option><option value="enel-energia">Enel Energia</option><option value="iren">Iren</option><option value="acea-energia">Acea Energia</option><option value="eni-plenitude">Eni Plenitude</option><option value="a2a-energia">A2A Energia</option><option value="edison-energia">Edison Energia</option><option value="sorgenia">Sorgenia</option><option value="engie">Engie</option><option value="magis">Magis (ex AGSM)</option><option value="_altro">Altro / Non lo so</option></select></div>
+</div>
+<div class="ckq-nav"><label for="ck-g4" class="ckq-bk">&larr; Indietro</label><span class="ckq-nx ckq-dis" id="ckq-cta-calc">Vedi i risultati &rarr;</span></div>
+</div>
+
+<!-- SR: Results (stima + top offerte) -->
+<div class="ckq-stp ckq-sr">
+<div class="ckq-prog"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="ckq-loading"><div class="ckq-spinner"></div><p style="margin-top:10px;font-size:14px;color:#5A51FF;font-weight:600">Stiamo calcolando le offerte migliori per te...</p><p style="margin-top:4px;font-size:12px;color:#888">Analisi consumo &middot; confronto fornitori</p></div>
+<div class="ckq-res">
+<div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#1f2340">&#128200; Il tuo profilo energetico</div>
+<div id="ckq-res-body"></div>
+</div>
+<div class="ckq-off-body">
+<div class="ckq-off">
+<h4>&#9889; Le offerte consigliate per te</h4>
+<div id="ckq-off-list"></div>
+<div class="ckq-disc-note">Tutte le offerte mostrate sono di fornitori partner papernest</div>
+</div>
+<div class="ckq-bars">
+<h4>&#128200; Confronto costo annuale</h4>
+<div id="ckq-bars-list"></div>
+<div class="ckq-bars-note">Stima su consumo calcolato + prezzi partner. Tu = spesa dichiarata.</div>
+</div>
+<button type="button" class="ckq-restart" id="ckq-restart">&larr; Ricomincia il quiz</button>
+</div>
 </div>
 
 </div>
@@ -191,24 +290,341 @@
 
 <script>
 setTimeout(function(){try{
-var goBtn=document.getElementById('ckq-cta-go');
-if(goBtn)goBtn.addEventListener('click',function(e){
-e.preventDefault();
-var tipo=document.querySelector('input[name="ck-tipo"]:checked');
-var casa=document.querySelector('input[name="ck-casa"]:checked');
-var pers=document.querySelector('input[name="ck-pers"]:checked');
-if(!tipo||!casa)return;
-var usoArr=[];document.querySelectorAll('input[name="ck-uso"]:checked').forEach(function(c){usoArr.push(c.value)});
-try{
-sessionStorage.setItem('ckq-tipo',tipo.value);
-sessionStorage.setItem('ckq-casa',casa.value);
-if(pers)sessionStorage.setItem('ckq-pers',pers.value);
-if(usoArr.length)sessionStorage.setItem('ckq-uso',JSON.stringify(usoArr));
-}catch(e){}
-var url='https://www.papernest.it/luce-gas/compara/simulatore-bolletta-luce-gas/?tipo='+encodeURIComponent(tipo.value)+'&casa='+encodeURIComponent(casa.value);
-if(pers)url+='&pers='+encodeURIComponent(pers.value);
-url+='&cta=4';
-window.location.href=url;
-});
-}catch(e){}},300);
+  var LANDING_DATA_URL='https://script.google.com/macros/s/AKfycbyAqrM-pxKRZcV-djlXXNWCDRdxAKaLCsRaijjWMQOwVc24wQbN3nqqnL39Xsv5ZdY/exec';
+  var _landingData=null;
+  var _partners=[];
+  var _partnerOffers={};
+  var _userKwh=2600,_userSmc=1400;
+
+  // Fallback bundle (used until Sheet fetch resolves, or if it fails)
+  var _fallbackConfig={PUN:0.1144,PSV:0.3768};
+  var _fallbackPartners=[
+    {nome:'Iren',partner:true,logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg'},
+    {nome:'Engie',partner:true,logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo-1.png'},
+    {nome:'Magis',partner:true,logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png'},
+    {nome:'Eni Plenitude',partner:false,logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg'},
+    {nome:'Sorgenia',partner:false,logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png'}
+  ];
+  var _fallbackOffers={
+    'Iren':{luce:[{fornitore:'Iren',offer_name:'Quick Web Luce Top',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.139,CCV_mensile:5,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/'}],gas:[{fornitore:'Iren',offer_name:'Quick Web Gas Top',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.687,CCV_mensile:5,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/'}]},
+    'Engie':{luce:[{fornitore:'Engie',offer_name:'Ok Punto Fisso Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.175,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/'}],gas:[{fornitore:'Engie',offer_name:'Ok Punto Fisso Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.660,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/'}]},
+    'Magis':{luce:[{fornitore:'Magis',offer_name:'Scudo Casa Smeraldo Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.188,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/'}],gas:[{fornitore:'Magis',offer_name:'Mia Smeraldo Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.608,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/'}]},
+    'Eni Plenitude':{luce:[{fornitore:'Eni Plenitude',offer_name:'Fixa Time Smart Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.1183,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-luce-gas/'}],gas:[{fornitore:'Eni Plenitude',offer_name:'Fixa Time Smart Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.54,CCV_mensile:12,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/'}]},
+    'Sorgenia':{luce:[{fornitore:'Sorgenia',offer_name:'Next Energy Smart Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.165,CCV_mensile:9,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/'}],gas:[{fornitore:'Sorgenia',offer_name:'Next Energy Smart Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.55,CCV_mensile:9,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/'}]}
+  };
+
+  function _getFallbackBundle(){
+    var fb={config:_fallbackConfig,fornitori:_fallbackPartners.slice(),offerte_db:[]};
+    for(var fn in _fallbackOffers){
+      var fo=_fallbackOffers[fn];
+      for(var i=0;i<fo.luce.length;i++)fb.offerte_db.push(fo.luce[i]);
+      for(var i=0;i<fo.gas.length;i++)fb.offerte_db.push(fo.gas[i]);
+    }
+    return fb;
+  }
+
+  function normalizeOffers(data){
+    _partnerOffers={};
+    _partners=[];
+    if(!data)return;
+    if(data.fornitori&&data.fornitori.length){
+      for(var i=0;i<data.fornitori.length;i++){
+        var f=data.fornitori[i];
+        if(f.partner||f.rec||f.nome==='Eni Plenitude'||f.nome==='Sorgenia')_partners.push(f);
+      }
+    }
+    var db=data.offerte_db;
+    if(db&&db.length){
+      for(var i=0;i<db.length;i++){
+        var o=db[i];
+        if(!o.fornitore)continue;
+        if(!_partnerOffers[o.fornitore])_partnerOffers[o.fornitore]={luce:[],gas:[]};
+        var t=(o.tipo||'luce').toLowerCase();
+        if(t==='luce')_partnerOffers[o.fornitore].luce.push(o);
+        else if(t==='gas')_partnerOffers[o.fornitore].gas.push(o);
+      }
+    }
+    for(var k in _partnerOffers){
+      _partnerOffers[k].luce.sort(function(a,b){return(a.ordine||0)-(b.ordine||0);});
+      _partnerOffers[k].gas.sort(function(a,b){return(a.ordine||0)-(b.ordine||0);});
+    }
+    // Ensure affiliate partners exist in _partners even if fornitori tab missed them
+    var aff=[{nome:'Eni Plenitude',logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg'},{nome:'Sorgenia',logo_url:'https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png'}];
+    for(var ai=0;ai<aff.length;ai++){
+      var ap=aff[ai],exists=false;
+      for(var pi=0;pi<_partners.length;pi++){
+        if(_partners[pi].nome===ap.nome){exists=true;_partners[pi].logo_url=ap.logo_url;break;}
+      }
+      if(!exists)_partners.push(ap);
+      if(!_partnerOffers[ap.nome]&&_fallbackOffers[ap.nome])_partnerOffers[ap.nome]=_fallbackOffers[ap.nome];
+    }
+  }
+
+  function calcEstimate(offer,consumoAnnuo,cfg){
+    var pu=offer.prezzo_unitario||0;
+    if(offer.pricing_type==='variabile'){
+      pu+=(offer.tipo==='gas')?(cfg.PSV||0):(cfg.PUN||0);
+    }
+    var ann=pu*consumoAnnuo+((offer.CCV_mensile||0)*12);
+    return {annuale:Math.round(ann),mensile:Math.round(ann/12),pu_eff:pu};
+  }
+
+  function bestOffer(fornitore,tipo,cfg){
+    var off=_partnerOffers[fornitore];
+    if(!off)return null;
+    var arr=off[tipo]||[];
+    if(!arr.length)return null;
+    var consumo=(tipo==='gas')?_userSmc:_userKwh;
+    var best=null,bestCost=Infinity;
+    for(var i=0;i<arr.length;i++){
+      var est=calcEstimate(arr[i],consumo,cfg);
+      if(est.mensile<bestCost){bestCost=est.mensile;best=arr[i];}
+    }
+    return best;
+  }
+
+  function gv(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:null}
+
+  function runCalc(){
+    try{
+      var CB={luce:{monolocale:1200,appartamento:2200,casa:3000,villa:4500},gas:{monolocale:400,appartamento:800,casa:1200,villa:1800}};
+      var PM={'1':0.7,'2-3':1.0,'4+':1.3,'5+':1.6};
+      var UB={cottura:{l:0,g:100},acqua_calda:{l:200,g:250},riscaldamento:{l:400,g:500},condizionatore:{l:500,g:0},asciugatrice:{l:350,g:0},piano_induzione:{l:600,g:-80},auto_elettrica:{l:2200,g:0},pompa_calore:{l:1200,g:-200},forno_pizza:{l:150,g:50},lavatrice:{l:250,g:0},lavastoviglie:{l:300,g:0}};
+
+      var tipo=gv('ck-tipo')||'entrambi',casa=gv('ck-casa')||'appartamento',pers=gv('ck-pers')||'2-3';
+      var sp=parseFloat(document.getElementById('ck-spesa').value)||80;
+      var m=PM[pers]||1,kwh=Math.round((CB.luce[casa]||2200)*m),smc=Math.round((CB.gas[casa]||800)*m);
+      document.querySelectorAll('input[name="ck-uso"]:checked').forEach(function(c){var u=c.value;if(UB[u]){kwh+=UB[u].l;smc+=UB[u].g}});
+      kwh=Math.max(kwh,500);smc=Math.max(smc,100);
+      _userKwh=kwh;_userSmc=smc;
+
+      // Build profile cards
+      var h='<div class="ckq-rcards'+(tipo==='gas'||tipo==='luce'?' one':'')+'">';
+      if(tipo!=='gas')h+='<div class="ckq-rc"><div class="ckq-v">'+kwh.toLocaleString('it')+' kWh</div><div class="ckq-d">Consumo luce stimato/anno</div></div>';
+      if(tipo!=='luce')h+='<div class="ckq-rc"><div class="ckq-v">'+smc.toLocaleString('it')+' Smc</div><div class="ckq-d">Consumo gas stimato/anno</div></div>';
+      h+='</div>';
+      h+='<div class="ckq-rcards"><div class="ckq-rc"><div class="ckq-v">&euro;'+(sp*12).toLocaleString('it')+'</div><div class="ckq-d">Spesa attuale/anno</div></div>';
+
+      // Compute savings vs best partner offer
+      var cfg=(_landingData&&_landingData.config)?_landingData.config:_fallbackConfig;
+      var bestAnnualCost=Infinity,bestName='';
+      for(var i=0;i<_partners.length;i++){
+        var p=_partners[i],pName=p.nome,cost=0;
+        if(tipo==='entrambi'){
+          var bL=bestOffer(pName,'luce',cfg),bG=bestOffer(pName,'gas',cfg);
+          if(!bL||!bG)continue;
+          cost=calcEstimate(bL,_userKwh,cfg).annuale+calcEstimate(bG,_userSmc,cfg).annuale;
+        }else{
+          var b=bestOffer(pName,tipo,cfg);
+          if(!b)continue;
+          var consumo=(tipo==='gas')?_userSmc:_userKwh;
+          cost=calcEstimate(b,consumo,cfg).annuale;
+        }
+        if(cost>0&&cost<bestAnnualCost){bestAnnualCost=cost;bestName=pName;}
+      }
+      var spesaAnn=sp*12;
+      var saving=spesaAnn-bestAnnualCost;
+      if(bestAnnualCost!==Infinity){
+        h+='<div class="ckq-rc"><div class="ckq-v">&euro;'+bestAnnualCost.toLocaleString('it')+'</div><div class="ckq-d">Stima con migliore offerta partner</div></div>';
+      }
+      h+='</div>';
+      if(bestAnnualCost!==Infinity&&saving>50){
+        h+='<div class="ckq-savings">Potresti risparmiare fino a <b>&euro;'+Math.round(saving).toLocaleString('it')+'/anno</b> passando a '+bestName+'</div>';
+      }else if(bestAnnualCost!==Infinity&&saving<-50){
+        h+='<div class="ckq-neutral">La tua bolletta attuale è già competitiva. Confronta comunque le offerte qui sotto.</div>';
+      }else{
+        h+='<div class="ckq-neutral">Confronta le offerte qui sotto per scegliere la più adatta a te.</div>';
+      }
+
+      var resBody=document.getElementById('ckq-res-body');
+      if(resBody)resBody.innerHTML=h;
+
+      buildQuizOffers(tipo,cfg);
+      updateBars(tipo,cfg,sp);
+
+      // Reveal (min spinner 600ms)
+      var sr=document.querySelector('.ckq-sr');
+      setTimeout(function(){if(sr)sr.classList.add('ckq-loaded');},600);
+    }catch(e){console.warn('[ckq-runCalc]',e);
+      var sr=document.querySelector('.ckq-sr');if(sr)sr.classList.add('ckq-loaded');}
+  }
+
+  function updateBars(tipo,cfg,spesaMensile){
+    try{
+      var userCost=Math.round((spesaMensile||0)*12);
+      var fornVal=document.getElementById('ck-forn').value;
+      var items=[];
+      for(var i=0;i<_partners.length;i++){
+        var p=_partners[i],pName=p.nome,cost=0;
+        if(tipo==='entrambi'){
+          var bL=bestOffer(pName,'luce',cfg),bG=bestOffer(pName,'gas',cfg);
+          if(bL)cost+=calcEstimate(bL,_userKwh,cfg).annuale;
+          if(bG)cost+=calcEstimate(bG,_userSmc,cfg).annuale;
+        }else{
+          var b=bestOffer(pName,tipo,cfg);
+          if(!b)continue;
+          var consumo=(tipo==='gas')?_userSmc:_userKwh;
+          cost=calcEstimate(b,consumo,cfg).annuale;
+        }
+        if(cost<1)continue;
+        items.push({name:pName,cost:cost,isUser:false});
+      }
+      if(userCost>0){
+        var meLabel='Tu (attuale)';
+        if(fornVal&&fornVal!=='_altro'){
+          // Try map fornitore slug → nome
+          var slugMap={'enel-energia':'Enel Energia','iren':'Iren','acea-energia':'Acea Energia','eni-plenitude':'Eni Plenitude','a2a-energia':'A2A Energia','edison-energia':'Edison','sorgenia':'Sorgenia','engie':'Engie','magis':'Magis'};
+          var nm=slugMap[fornVal];
+          if(nm)meLabel='Tu ('+nm+')';
+        }
+        items.push({name:meLabel,cost:userCost,isUser:true});
+      }
+      items.sort(function(a,b){return a.cost-b.cost;});
+      var maxCost=0;
+      for(var j=0;j<items.length;j++){if(items[j].cost>maxCost)maxCost=items[j].cost;}
+      if(maxCost<1)maxCost=1;
+      var html='';
+      for(var k=0;k<items.length;k++){
+        var it=items[k];
+        var w=Math.max(6,Math.round(it.cost/maxCost*100));
+        var col=it.isUser?'linear-gradient(90deg,#e74c3c,#ff8a65)':'linear-gradient(90deg,#5A51FF,#7b73ff)';
+        var shortName=it.name.length>14?it.name.slice(0,13)+'…':it.name;
+        html+='<div class="ckq-bar'+(it.isUser?' me':'')+'" title="'+it.name+'"><span class="ckq-bar-name">'+shortName+'</span><div class="ckq-bar-track"><div class="ckq-bar-fill" style="width:'+w+'%;background:'+col+'"></div></div><span class="ckq-bar-val">&euro;'+it.cost.toLocaleString('it')+'</span></div>';
+      }
+      var el=document.getElementById('ckq-bars-list');
+      if(el)el.innerHTML=html||'<div style="text-align:center;padding:8px;color:#888;font-size:12px">Confronto non disponibile</div>';
+    }catch(e){console.warn('[ckq-updateBars]',e);}
+  }
+
+  function buildQuizOffers(tipo,cfg){
+    try{
+      var TEL='tel:0294756803';
+      var ranked=[];
+      for(var pIdx=0;pIdx<_partners.length;pIdx++){
+        var p=_partners[pIdx],pName=p.nome;
+        if(!_partnerOffers[pName])continue;
+        if(tipo==='entrambi'){
+          var bL=bestOffer(pName,'luce',cfg),bG=bestOffer(pName,'gas',cfg);
+          if(!bL||!bG)continue;
+          var estL=calcEstimate(bL,_userKwh,cfg),estG=calcEstimate(bG,_userSmc,cfg);
+          ranked.push({partner:p,offerL:bL,offerG:bG,estL:estL,estG:estG,monthly:estL.mensile+estG.mensile});
+        }else{
+          var b=bestOffer(pName,tipo,cfg);
+          if(!b)continue;
+          var consumo=(tipo==='gas')?_userSmc:_userKwh;
+          var est=calcEstimate(b,consumo,cfg);
+          ranked.push({partner:p,offer:b,est:est,monthly:est.mensile});
+        }
+      }
+      ranked.sort(function(a,b){return a.monthly!==b.monthly?a.monthly-b.monthly:a.partner.nome.localeCompare(b.partner.nome);});
+      var top=ranked.slice(0,5),html='';
+      for(var t=0;t<top.length;t++){
+        var r=top[t],p=r.partner;
+        var logoHtml=p.logo_url?('<img src="'+p.logo_url+'" alt="'+p.nome+'">'):('<div style="width:28px;height:28px;background:#5A51FF;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff">'+p.nome.charAt(0)+'</div>');
+        if(tipo==='entrambi'){
+          var oL=r.offerL,oG=r.offerG;
+          var puL=oL.pricing_type==='variabile'?('PUN + '+(oL.prezzo_unitario||0).toFixed(4)):(r.estL.pu_eff||0).toFixed(4);
+          var puG=oG.pricing_type==='variabile'?('PSV + '+(oG.prezzo_unitario||0).toFixed(4)):(r.estG.pu_eff||0).toFixed(4);
+          html+='<div class="ckq-ocard">'
+            +'<div class="ckq-ol0">'+logoHtml+'</div>'
+            +'<div class="ckq-oi">'
+              +'<div class="ckq-on">'+p.nome+'</div>'
+              +'<div class="ckq-od"><b>Luce</b>: '+puL+' &euro;/kWh</div>'
+              +'<div class="ckq-od"><b>Gas</b>: '+puG+' &euro;/Smc</div>'
+            +'</div>'
+            +'<div class="ckq-om">'
+              +'<div class="ckq-opu">Stima L+G</div>'
+              +'<div class="ckq-op">'+r.monthly+'&euro;</div>'
+              +'<div class="ckq-opu" style="margin-top:0">/mese</div>'
+              +'<a href="'+TEL+'" class="ckq-octa" aria-label="Chiama ora">&#128222; Chiama</a>'
+            +'</div>'
+          +'</div>';
+        }else{
+          var o=r.offer,est=r.est;
+          var tagLabel=o.pricing_type==='variabile'?'Variabile':'Fisso';
+          var tagClass=o.pricing_type==='variabile'?'va':'fi';
+          var puLabel;
+          if(o.pricing_type==='variabile'){
+            var base=o.tipo==='gas'?'PSV':'PUN';
+            puLabel=base+' + '+(o.prezzo_unitario||0).toFixed(4)+' &euro;/'+(o.tipo==='gas'?'Smc':'kWh');
+          }else{
+            puLabel=(est.pu_eff||0).toFixed(4)+' &euro;/'+(o.tipo==='gas'?'Smc':'kWh');
+          }
+          html+='<div class="ckq-ocard">'
+            +'<div class="ckq-ol0">'+logoHtml+'</div>'
+            +'<div class="ckq-oi">'
+              +'<div class="ckq-on">'+o.offer_name+'</div>'
+              +'<div><span class="ckq-otag '+tagClass+'">'+tagLabel+'</span><span style="font-size:11px;color:#888">'+p.nome+'</span></div>'
+              +'<div class="ckq-od">'+puLabel+' &middot; Quota fissa '+(o.CCV_mensile||0).toFixed(0)+'&euro;/mese</div>'
+            +'</div>'
+            +'<div class="ckq-om">'
+              +'<div class="ckq-opu">Stima</div>'
+              +'<div class="ckq-op">'+est.mensile+'&euro;</div>'
+              +'<div class="ckq-opu" style="margin-top:0">/mese</div>'
+              +'<a href="'+TEL+'" class="ckq-octa" aria-label="Chiama ora">&#128222; Chiama</a>'
+            +'</div>'
+          +'</div>';
+        }
+      }
+      var listEl=document.getElementById('ckq-off-list');
+      if(listEl)listEl.innerHTML=html||'<div style="text-align:center;padding:12px;color:#888;font-size:13px">Nessuna offerta disponibile per i criteri selezionati.</div>';
+    }catch(e){console.warn('[ckq-buildQuizOffers]',e);}
+  }
+
+  // === Step 5 validation wiring ===
+  var spesaEl=document.getElementById('ck-spesa');
+  var regEl=document.getElementById('ck-reg');
+  var fornEl=document.getElementById('ck-forn');
+  var calcBtn=document.getElementById('ckq-cta-calc');
+  function _refreshBtn(){
+    if(!calcBtn)return;
+    var sp=parseFloat(spesaEl&&spesaEl.value);
+    var ok=sp>0&&regEl&&regEl.value&&fornEl&&fornEl.value;
+    if(ok)calcBtn.classList.remove('ckq-dis');
+    else calcBtn.classList.add('ckq-dis');
+  }
+  function _wire(el){if(!el)return;el.addEventListener('input',function(){el.parentNode.classList.remove('err');_refreshBtn();});el.addEventListener('change',function(){el.parentNode.classList.remove('err');_refreshBtn();});}
+  _wire(spesaEl);_wire(regEl);_wire(fornEl);
+
+  if(calcBtn)calcBtn.addEventListener('click',function(){
+    var sp=parseFloat(spesaEl&&spesaEl.value);
+    var errs=[];
+    if(!(sp>0))errs.push(spesaEl);
+    if(!regEl.value)errs.push(regEl);
+    if(!fornEl.value)errs.push(fornEl);
+    if(errs.length){for(var i=0;i<errs.length;i++)errs[i].parentNode.classList.add('err');return;}
+    var gr=document.getElementById('ck-gr');
+    if(gr)gr.checked=true;
+    runCalc();
+  });
+
+  // Restart quiz
+  var restartBtn=document.getElementById('ckq-restart');
+  if(restartBtn)restartBtn.addEventListener('click',function(){
+    try{
+      var g1=document.getElementById('ck-g1');if(g1)g1.checked=true;
+      var ins=document.querySelectorAll('.ckq input[name="ck-tipo"],.ckq input[name="ck-casa"],.ckq input[name="ck-pers"],.ckq input[name="ck-uso"]');
+      for(var i=0;i<ins.length;i++)ins[i].checked=false;
+      if(spesaEl)spesaEl.value='';
+      if(regEl)regEl.value='';
+      if(fornEl)fornEl.value='';
+      var sr=document.querySelector('.ckq-sr');if(sr)sr.classList.remove('ckq-loaded');
+      _refreshBtn();
+    }catch(e){}
+  });
+
+  // Init: load fallback offers immediately (so runCalc has data even without Sheet)
+  try{normalizeOffers(_getFallbackBundle());}catch(e){console.warn('[ckq-initNormalize]',e);}
+
+  // Fetch live Sheet data in background (upgrade silently)
+  try{
+    if(typeof fetch==='function'){
+      var url=LANDING_DATA_URL+(LANDING_DATA_URL.indexOf('?')>=0?'&':'?')+'t='+Date.now();
+      fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+        if(d){_landingData=d;try{normalizeOffers(d);}catch(e){console.warn('[ckq-normalize-live]',e);}}
+      }).catch(function(){});
+    }
+  }catch(e){}
+
+}catch(e){console.warn('[ckq-init]',e);}},300);
 </script>
