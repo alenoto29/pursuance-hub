@@ -52,7 +52,7 @@ data/
 references/
   codice_intro_reference.html   # Template gold standard (Fixa Time Plenitude) — sezione intro
   codice_testo_reference.html   # Template gold standard (Fixa Time Plenitude) — sezione testo
-  link_pool.md                  # 633+ URL interni papernest.it per internal linking
+  (link_pool.md rimosso — usare work/internal-linking-database.md, 664 URL aggiornati al 17/04/2026)
 
 Agentic_Design_Patterns_Riassunto_IT 2.pdf  # Libro di riferimento (Antonio Gulli) sui pattern applicati
 contesto_iniziale.md            # Contesto su Alessandro e ruolo in Papernest

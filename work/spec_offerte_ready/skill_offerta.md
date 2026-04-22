@@ -22,7 +22,7 @@ Genera landing page per schede offerta energia (luce/gas/dual fuel) di papernest
 
 **Pagina gas: no `cambio-fornitore-luce/`** — Non esiste `/compara/cambio-fornitore-gas/`. Per pagine gas, usare `/luce-gas/cambio-fornitore-luce-gas/` che copre entrambe le commodity.
 
-**link_pool.md può contenere slug non più attivi** — Sempre preferire la verifica diretta dell'utente su questi slug `compara/migliori-offerte-*`. Il pool è aggiornato al 2024, alcune URL sono cambiate.
+**Database internal linking** — Usare `work/internal-linking-database.md` (664 URL, aggiornato 17/04/2026) come fonte autorevole per internal link. Il vecchio `references/link_pool.md` non esiste più.
 
 ---
 
@@ -105,7 +105,7 @@ La skill usa strumenti esterni per raccogliere dati autonomamente:
 | **File Read** (ARERA export) | Estrarre prezzi, codici, date validita | Fase 0.1 — Sempre |
 | **WebSearch** | Cercare PUN su GME, prezzi competitor, SERP/PAA | Fase 0.3, 0.4, 0.7 |
 | **WebFetch** | Scrapare pagina fornitore per PDF, pagina offerta | Fase 0.5 |
-| **File Read** (link_pool.md) | Pool link interni per diversificazione | Fase 3 |
+| **File Read** (internal-linking-database.md) | Pool link interni per diversificazione | Fase 3 |
 | **File Read** (template reference) | Struttura HTML gold standard | Fase 3 |
 
 **Tool selection logic:** La skill sceglie il tool appropriato per ogni tipo di dato. Non usa un solo tool per tutto. Se WebSearch fallisce per il PUN, prova WebFetch su mercatoelettrico.org. Se anche quello fallisce, STOP e chiedi all'utente.
@@ -490,7 +490,7 @@ Il file segue ESATTAMENTE la struttura del template Fixa Time (`references/codic
 - **Anchor text con keyword** quando naturale (es. "offerte luce biorarie" non "le biorarie")
 
 ### Pool link disponibili
-Consultare il file `references/link_pool.md` per l'elenco completo dei 633+ URL disponibili su papernest.it/luce-gas/.
+Consultare `work/internal-linking-database.md` (664 URL, 17 categorie, anchor text suggeriti per ogni URL). Il vecchio `references/link_pool.md` è deprecato.
 
 ### Priorita di linking (per ogni landing page)
 1. **Hub fornitore**: `/luce-gas/fornitori-energia-elettrica/[fornitore]/` (1 link)
@@ -675,7 +675,7 @@ Checklist con esito di ogni controllo:
 |---|---|
 | `references/codice_intro_reference.html` | Template Fixa Time intro (gold standard) — card interattiva pure CSS |
 | `references/codice_testo_reference.html` | Template Fixa Time testo (gold standard) — 8 sezioni editoriali |
-| `references/link_pool.md` | 633+ URL papernest.it categorizzati per internal linking |
+| `work/internal-linking-database.md` | 664 URL papernest.it con anchor text suggeriti (aggiornato 17/04/2026) |
 | `references/Agentic_Design_Patterns_Riassunto_IT 2.pdf` | 21 Agentic Design Pattern (Antonio Gulli) — fondamento architettonico |
 
 Questi file sono la verita di riferimento. In caso di dubbio su struttura/stile, consultare sempre i reference.

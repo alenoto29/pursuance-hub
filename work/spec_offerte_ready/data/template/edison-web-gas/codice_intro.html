@@ -1,0 +1,346 @@
+<style>
+.pn-offerta *,.pn-offerta *::before,.pn-offerta *::after{box-sizing:border-box}
+.pn-offerta{--pn-purple:#6C75F4;--pn-navy:#2B2B2B;--pn-teal:#00c5af;--pn-bg:#FAFBFF;--pn-card-bg:#FFFFFF;--pn-lilac:#F8F9FF;--pn-border:#DDE2F7;--pn-text:#2B2B2B;--pn-text-soft:#444;font-family:'Plus Jakarta Sans',sans-serif;color:var(--pn-text);line-height:1.5}
+.pn-offerta img,.pn-offerta svg{display:block;max-width:100%}
+.pn-toggle{position:fixed;opacity:0;pointer-events:none;width:0;height:0;top:-1px;left:-1px}
+
+/* Card */
+.pn-offerta .glass-orbit-card{background:var(--pn-card-bg);border:1px solid var(--pn-border);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06);padding:32px;margin:20px 0 28px}
+.pn-offerta .card-central{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:24px;align-items:center}
+.pn-offerta .card-central-left{flex:1 1 340px;min-width:0}
+.pn-offerta .card-central-right{flex:1 1 300px;min-width:0}
+
+/* Stima box */
+.pn-offerta .stima-box{display:flex;flex-direction:column;align-items:center;background:var(--pn-lilac);border:1px solid var(--pn-border);border-radius:10px;padding:24px 16px 20px;gap:0}
+.pn-offerta .stima-label{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--pn-text-soft);margin-bottom:16px}
+
+/* Orbital */
+.pn-offerta .orbital-box{position:relative;width:284px;height:284px;flex-shrink:0}
+.pn-offerta .orbital-rings{position:absolute;inset:0;width:100%;height:100%;animation:pnSpinSlow 40s linear infinite}
+@keyframes pnSpinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pn-offerta .orbital-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:178px;height:178px;background:linear-gradient(135deg,#5a51ff 0%,#6C75F4 60%,#00c5af 100%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 28px rgba(90,81,255,0.35)}
+.pn-offerta .stima-num{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+.pn-offerta .stima-num-value{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;color:#fff;line-height:1;letter-spacing:-0.02em}
+.pn-offerta .stima-num-unit{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.85);font-weight:700;margin-top:3px}
+.pn-offerta .stima-desc-wrap{margin-top:16px;min-height:38px;display:flex;align-items:center;justify-content:center}
+.pn-offerta .stima-desc{display:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--pn-text-soft);font-weight:600;line-height:1.45;text-align:center;max-width:200px}
+
+/* Selectors */
+.pn-offerta .selectors-area{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.pn-offerta .selector-box{background:var(--pn-lilac);border:1px solid var(--pn-border);border-radius:8px;padding:14px 16px}
+.pn-offerta .selector-box-label{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--pn-text-soft);margin-bottom:9px;display:block}
+
+/* Slider */
+.pn-offerta .slider-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pn-offerta .slider-cur-val{display:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:var(--pn-purple);line-height:1;white-space:nowrap}
+.pn-offerta .slider-dots{display:flex;align-items:center;gap:0;position:relative;padding:10px 0;margin:4px 0 0}
+.pn-offerta .slider-dots-track{position:absolute;top:50%;left:8px;right:8px;height:3px;background:var(--pn-border);border-radius:2px;transform:translateY(-50%);z-index:0}
+.pn-offerta .slider-dot{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px 0;min-height:44px;-webkit-tap-highlight-color:transparent}
+.pn-offerta .slider-dot::after{content:'';display:block;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--pn-border);transition:background 0.15s,border-color 0.15s,transform 0.15s,box-shadow 0.15s}
+.pn-offerta .slider-dot:hover::after{border-color:var(--pn-purple);transform:scale(1.2)}
+.pn-offerta .slider-range{display:flex;justify-content:space-between;margin-top:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:600;color:var(--pn-text-soft)}
+
+/* Card final */
+.pn-offerta .card-final{display:flex;flex-wrap:wrap;gap:20px;padding-top:22px;border-top:1px solid var(--pn-border)}
+.pn-offerta .prices-area{flex:1 1 400px;display:flex;flex-direction:column;gap:12px}
+.pn-offerta .prices-area-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--pn-text-soft)}
+.pn-offerta .price-view{display:flex;flex-wrap:wrap;gap:8px}
+.pn-offerta .data-item{background:var(--pn-lilac);border:1px solid var(--pn-border);border-radius:8px;padding:12px 14px;transition:border-color 0.15s;flex:1 1 140px;min-width:120px}
+.pn-offerta .data-item:hover{border-color:var(--pn-purple)}
+.pn-offerta .data-item-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:700;color:var(--pn-text-soft);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;display:block}
+.pn-offerta .data-item-value{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:var(--pn-text);line-height:1}
+.pn-offerta .data-item-value.accent{color:var(--pn-purple)}
+.pn-offerta .data-item-value.teal{color:var(--pn-teal)}
+.pn-offerta .data-item-unit{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:600;color:var(--pn-text-soft);margin-top:3px;display:block}
+.pn-offerta .price-disclaimer{font-size:11px;color:var(--pn-text-soft);font-style:italic;line-height:1.5}
+
+/* PDF box */
+.pn-offerta .pdf-box{flex:0 1 240px;background:var(--pn-lilac);border:1px solid var(--pn-border);border-radius:8px;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.pn-offerta .pdf-box-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--pn-text)}
+.pn-offerta .pdf-box-desc{font-size:12px;color:var(--pn-text-soft);line-height:1.55;font-weight:500}
+.pn-offerta .pdf-links{display:flex;flex-direction:column;gap:8px}
+.pn-offerta .pdf-link{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--pn-text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:8px 11px;background:#fff;border:1px solid var(--pn-border);border-radius:8px;transition:border-color 0.15s,color 0.15s}
+.pn-offerta .pdf-link:hover{border-color:var(--pn-purple);color:var(--pn-purple)}
+.pn-offerta .pdf-link-icon{width:26px;height:26px;background:var(--pn-purple);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;line-height:1}
+
+/* ═══════ STATE SELECTORS (solo gas — no fuel toggle) ═══════ */
+
+/* Slider dots active */
+#cons-1:checked ~ .pn-card-wrap .slider-dot.c1::after,
+#cons-2:checked ~ .pn-card-wrap .slider-dot.c2::after,
+#cons-3:checked ~ .pn-card-wrap .slider-dot.c3::after,
+#cons-4:checked ~ .pn-card-wrap .slider-dot.c4::after,
+#cons-5:checked ~ .pn-card-wrap .slider-dot.c5::after,
+#cons-6:checked ~ .pn-card-wrap .slider-dot.c6::after,
+#cons-7:checked ~ .pn-card-wrap .slider-dot.c7::after,
+#cons-8:checked ~ .pn-card-wrap .slider-dot.c8::after,
+#cons-9:checked ~ .pn-card-wrap .slider-dot.c9::after,
+#cons-10:checked ~ .pn-card-wrap .slider-dot.c10::after,
+#cons-11:checked ~ .pn-card-wrap .slider-dot.c11::after,
+#cons-12:checked ~ .pn-card-wrap .slider-dot.c12::after,
+#cons-13:checked ~ .pn-card-wrap .slider-dot.c13::after,
+#cons-14:checked ~ .pn-card-wrap .slider-dot.c14::after,
+#cons-15:checked ~ .pn-card-wrap .slider-dot.c15::after{background:var(--pn-purple);border-color:var(--pn-purple);transform:scale(1.35);box-shadow:0 0 0 3px rgba(108,117,244,0.18)}
+
+/* Current value badge */
+#cons-1:checked ~ .pn-card-wrap .slider-cur-val.c1,
+#cons-2:checked ~ .pn-card-wrap .slider-cur-val.c2,
+#cons-3:checked ~ .pn-card-wrap .slider-cur-val.c3,
+#cons-4:checked ~ .pn-card-wrap .slider-cur-val.c4,
+#cons-5:checked ~ .pn-card-wrap .slider-cur-val.c5,
+#cons-6:checked ~ .pn-card-wrap .slider-cur-val.c6,
+#cons-7:checked ~ .pn-card-wrap .slider-cur-val.c7,
+#cons-8:checked ~ .pn-card-wrap .slider-cur-val.c8,
+#cons-9:checked ~ .pn-card-wrap .slider-cur-val.c9,
+#cons-10:checked ~ .pn-card-wrap .slider-cur-val.c10,
+#cons-11:checked ~ .pn-card-wrap .slider-cur-val.c11,
+#cons-12:checked ~ .pn-card-wrap .slider-cur-val.c12,
+#cons-13:checked ~ .pn-card-wrap .slider-cur-val.c13,
+#cons-14:checked ~ .pn-card-wrap .slider-cur-val.c14,
+#cons-15:checked ~ .pn-card-wrap .slider-cur-val.c15{display:inline}
+
+/* Stima num */
+#cons-1:checked ~ .pn-card-wrap .stima-num.c1,
+#cons-2:checked ~ .pn-card-wrap .stima-num.c2,
+#cons-3:checked ~ .pn-card-wrap .stima-num.c3,
+#cons-4:checked ~ .pn-card-wrap .stima-num.c4,
+#cons-5:checked ~ .pn-card-wrap .stima-num.c5,
+#cons-6:checked ~ .pn-card-wrap .stima-num.c6,
+#cons-7:checked ~ .pn-card-wrap .stima-num.c7,
+#cons-8:checked ~ .pn-card-wrap .stima-num.c8,
+#cons-9:checked ~ .pn-card-wrap .stima-num.c9,
+#cons-10:checked ~ .pn-card-wrap .stima-num.c10,
+#cons-11:checked ~ .pn-card-wrap .stima-num.c11,
+#cons-12:checked ~ .pn-card-wrap .stima-num.c12,
+#cons-13:checked ~ .pn-card-wrap .stima-num.c13,
+#cons-14:checked ~ .pn-card-wrap .stima-num.c14,
+#cons-15:checked ~ .pn-card-wrap .stima-num.c15{display:flex}
+
+/* Stima desc */
+#cons-1:checked ~ .pn-card-wrap .stima-desc.c1,
+#cons-2:checked ~ .pn-card-wrap .stima-desc.c2,
+#cons-3:checked ~ .pn-card-wrap .stima-desc.c3,
+#cons-4:checked ~ .pn-card-wrap .stima-desc.c4,
+#cons-5:checked ~ .pn-card-wrap .stima-desc.c5,
+#cons-6:checked ~ .pn-card-wrap .stima-desc.c6,
+#cons-7:checked ~ .pn-card-wrap .stima-desc.c7,
+#cons-8:checked ~ .pn-card-wrap .stima-desc.c8,
+#cons-9:checked ~ .pn-card-wrap .stima-desc.c9,
+#cons-10:checked ~ .pn-card-wrap .stima-desc.c10,
+#cons-11:checked ~ .pn-card-wrap .stima-desc.c11,
+#cons-12:checked ~ .pn-card-wrap .stima-desc.c12,
+#cons-13:checked ~ .pn-card-wrap .stima-desc.c13,
+#cons-14:checked ~ .pn-card-wrap .stima-desc.c14,
+#cons-15:checked ~ .pn-card-wrap .stima-desc.c15{display:block}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width:1023px){
+  .pn-offerta .card-central{flex-direction:column;gap:18px}
+  .pn-offerta .stima-box{flex-direction:row;gap:20px;align-items:center;padding:16px 20px}
+  .pn-offerta .stima-label{margin-bottom:0;writing-mode:vertical-lr;transform:rotate(180deg);font-size:9px}
+  .pn-offerta .stima-desc-wrap{margin-top:0;text-align:left;flex:1;min-width:0}
+  .pn-offerta .card-final{flex-direction:column}
+}
+@media (max-width:767px){
+  .pn-offerta .stima-box{flex-direction:column;gap:14px;align-items:center}
+  .pn-offerta .stima-label{writing-mode:horizontal-tb;transform:none;margin-bottom:6px}
+  .pn-offerta .stima-desc-wrap{margin-top:0;text-align:center}
+  .pn-offerta .orbital-box{width:258px;height:258px}
+  .pn-offerta .orbital-core{width:160px;height:160px}
+  .pn-offerta .stima-num-value{font-size:28px}
+  .pn-offerta .price-view{flex-direction:column}
+}
+@media (max-width:640px){
+  .pn-offerta .glass-orbit-card{padding:20px 14px}
+}
+@media (max-width:420px){
+  .pn-offerta .orbital-box{width:225px;height:225px}
+  .pn-offerta .orbital-core{width:140px;height:140px}
+  .pn-offerta .stima-num-value{font-size:24px}
+  .pn-offerta .data-item-value{font-size:15px}
+  .pn-offerta .slider-cur-val{font-size:13px}
+}
+</style>
+
+<div class="pn-offerta">
+  <!-- Solo gas — no fuel/tariff radios -->
+  <!-- Consumption radios (15 levels, default = 7 ≈ 130 Smc/mese) -->
+  <input type="radio" id="cons-1" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 1">
+  <input type="radio" id="cons-2" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 2">
+  <input type="radio" id="cons-3" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 3">
+  <input type="radio" id="cons-4" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 4">
+  <input type="radio" id="cons-5" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 5">
+  <input type="radio" id="cons-6" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 6">
+  <input type="radio" id="cons-7" name="pn-cons" checked class="pn-toggle" aria-label="Consumo livello 7">
+  <input type="radio" id="cons-8" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 8">
+  <input type="radio" id="cons-9" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 9">
+  <input type="radio" id="cons-10" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 10">
+  <input type="radio" id="cons-11" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 11">
+  <input type="radio" id="cons-12" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 12">
+  <input type="radio" id="cons-13" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 13">
+  <input type="radio" id="cons-14" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 14">
+  <input type="radio" id="cons-15" name="pn-cons" class="pn-toggle" aria-label="Consumo livello 15">
+
+  <div class="pn-card-wrap">
+    <div class="glass-orbit-card">
+
+      <div class="card-central">
+        <div class="card-central-left">
+          <div class="stima-box">
+            <span class="stima-label">Stima mensile gas</span>
+            <div class="orbital-box">
+              <svg class="orbital-rings" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="110" cy="110" r="105" fill="none" stroke="#6C75F4" stroke-width="1.2" stroke-dasharray="6 10" opacity="0.2"/>
+                <circle cx="110" cy="110" r="90" fill="none" stroke="#6C75F4" stroke-width="1" stroke-dasharray="5 8" opacity="0.3"/>
+                <circle cx="110" cy="110" r="75" fill="none" stroke="#00c5af" stroke-width="1" stroke-dasharray="4 6" opacity="0.35"/>
+                <circle cx="110" cy="110" r="60" fill="none" stroke="#6C75F4" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.2"/>
+              </svg>
+              <div class="orbital-core">
+                <!-- Gas estimates: round(Smc × 0.535 + 100/12) — prezzo fisso 12 mesi -->
+                <div class="stima-num c1" aria-live="polite"><span class="stima-num-value">~24&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c2"><span class="stima-num-value">~35&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c3"><span class="stima-num-value">~46&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c4"><span class="stima-num-value">~56&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c5"><span class="stima-num-value">~65&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c6"><span class="stima-num-value">~71&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c7"><span class="stima-num-value">~78&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c8"><span class="stima-num-value">~83&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c9"><span class="stima-num-value">~91&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c10"><span class="stima-num-value">~99&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c11"><span class="stima-num-value">~110&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c12"><span class="stima-num-value">~121&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c13"><span class="stima-num-value">~137&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c14"><span class="stima-num-value">~153&euro;</span><span class="stima-num-unit">/mese</span></div>
+                <div class="stima-num c15"><span class="stima-num-value">~169&euro;</span><span class="stima-num-unit">/mese</span></div>
+              </div>
+            </div>
+            <div class="stima-desc-wrap">
+              <span class="stima-desc c1">Consumo medio annuo:<br><strong>360 Smc</strong></span>
+              <span class="stima-desc c2">Consumo medio annuo:<br><strong>600 Smc</strong></span>
+              <span class="stima-desc c3">Consumo medio annuo:<br><strong>840 Smc</strong></span>
+              <span class="stima-desc c4">Consumo medio annuo:<br><strong>1.080 Smc</strong></span>
+              <span class="stima-desc c5">Consumo medio annuo:<br><strong>1.260 Smc</strong></span>
+              <span class="stima-desc c6">Consumo medio annuo:<br><strong>1.400 Smc</strong></span>
+              <span class="stima-desc c7">Consumo medio annuo:<br><strong>1.560 Smc</strong></span>
+              <span class="stima-desc c8">Consumo medio annuo:<br><strong>1.680 Smc</strong></span>
+              <span class="stima-desc c9">Consumo medio annuo:<br><strong>1.860 Smc</strong></span>
+              <span class="stima-desc c10">Consumo medio annuo:<br><strong>2.040 Smc</strong></span>
+              <span class="stima-desc c11">Consumo medio annuo:<br><strong>2.280 Smc</strong></span>
+              <span class="stima-desc c12">Consumo medio annuo:<br><strong>2.520 Smc</strong></span>
+              <span class="stima-desc c13">Consumo medio annuo:<br><strong>2.880 Smc</strong></span>
+              <span class="stima-desc c14">Consumo medio annuo:<br><strong>3.240 Smc</strong></span>
+              <span class="stima-desc c15">Consumo medio annuo:<br><strong>3.600 Smc</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-central-right">
+          <div class="selectors-area" role="group" aria-label="Configurazione consumo">
+            <div class="selector-box" style="background:#EDE9FF;border-color:#C4B8FF;">
+              <span class="selector-box-label" style="color:#6C75F4;">&#128293; Solo gas — prezzo fisso 12 mesi</span>
+              <p style="font-size:13px;color:#444;margin:0;line-height:1.5;">Edison Web Gas è un&#8217;offerta esclusivamente gas a <strong>prezzo fisso 0,535&nbsp;€/Smc</strong> per 12 mesi, attivabile solo online.</p>
+            </div>
+            <!-- ── Slider consumo gas mensile (pure CSS, 15 step) ── -->
+            <div class="selector-box">
+              <div class="slider-header">
+                <span class="selector-box-label" id="lbl-consumo" style="margin-bottom:0">Consumo gas mensile stimato</span>
+                <span class="slider-cur-val c1">30 Smc/mese</span>
+                <span class="slider-cur-val c2">50 Smc/mese</span>
+                <span class="slider-cur-val c3">70 Smc/mese</span>
+                <span class="slider-cur-val c4">90 Smc/mese</span>
+                <span class="slider-cur-val c5">105 Smc/mese</span>
+                <span class="slider-cur-val c6">117 Smc/mese</span>
+                <span class="slider-cur-val c7">130 Smc/mese</span>
+                <span class="slider-cur-val c8">140 Smc/mese</span>
+                <span class="slider-cur-val c9">155 Smc/mese</span>
+                <span class="slider-cur-val c10">170 Smc/mese</span>
+                <span class="slider-cur-val c11">190 Smc/mese</span>
+                <span class="slider-cur-val c12">210 Smc/mese</span>
+                <span class="slider-cur-val c13">240 Smc/mese</span>
+                <span class="slider-cur-val c14">270 Smc/mese</span>
+                <span class="slider-cur-val c15">300 Smc/mese</span>
+              </div>
+              <div class="slider-dots" role="radiogroup" aria-labelledby="lbl-consumo">
+                <div class="slider-dots-track"></div>
+                <label for="cons-1" class="slider-dot c1" title="30 Smc/mese" aria-label="30 Smc al mese"></label>
+                <label for="cons-2" class="slider-dot c2" title="50 Smc/mese" aria-label="50 Smc al mese"></label>
+                <label for="cons-3" class="slider-dot c3" title="70 Smc/mese" aria-label="70 Smc al mese"></label>
+                <label for="cons-4" class="slider-dot c4" title="90 Smc/mese" aria-label="90 Smc al mese"></label>
+                <label for="cons-5" class="slider-dot c5" title="105 Smc/mese" aria-label="105 Smc al mese"></label>
+                <label for="cons-6" class="slider-dot c6" title="117 Smc/mese" aria-label="117 Smc al mese"></label>
+                <label for="cons-7" class="slider-dot c7" title="130 Smc/mese" aria-label="130 Smc al mese"></label>
+                <label for="cons-8" class="slider-dot c8" title="140 Smc/mese" aria-label="140 Smc al mese"></label>
+                <label for="cons-9" class="slider-dot c9" title="155 Smc/mese" aria-label="155 Smc al mese"></label>
+                <label for="cons-10" class="slider-dot c10" title="170 Smc/mese" aria-label="170 Smc al mese"></label>
+                <label for="cons-11" class="slider-dot c11" title="190 Smc/mese" aria-label="190 Smc al mese"></label>
+                <label for="cons-12" class="slider-dot c12" title="210 Smc/mese" aria-label="210 Smc al mese"></label>
+                <label for="cons-13" class="slider-dot c13" title="240 Smc/mese" aria-label="240 Smc al mese"></label>
+                <label for="cons-14" class="slider-dot c14" title="270 Smc/mese" aria-label="270 Smc al mese"></label>
+                <label for="cons-15" class="slider-dot c15" title="300 Smc/mese" aria-label="300 Smc al mese"></label>
+              </div>
+              <div class="slider-range">
+                <span>30 Smc</span>
+                <span>300 Smc</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-final">
+        <div class="prices-area">
+          <span class="prices-area-title">Dettagli tariffari</span>
+          <!-- Gas prezzo fisso — sempre visibile (no toggle) -->
+          <div class="price-view gas">
+            <div class="data-item">
+              <span class="data-item-label">Prezzo gas (fisso)</span>
+              <div class="data-item-value accent">0,535</div>
+              <span class="data-item-unit">&euro;/Smc &mdash; prezzo bloccato 12 mesi</span>
+            </div>
+            <div class="data-item">
+              <span class="data-item-label">Quota fissa annua</span>
+              <div class="data-item-value">100</div>
+              <span class="data-item-unit">&euro;/anno per fornitura (CCV)</span>
+            </div>
+            <div class="data-item">
+              <span class="data-item-label">Struttura</span>
+              <div class="data-item-value" style="font-size:13px;">Prezzo fisso</div>
+              <span class="data-item-unit">Durata 12 mesi dall&#8217;attivazione</span>
+            </div>
+            <div class="data-item">
+              <span class="data-item-label">Canale</span>
+              <div class="data-item-value" style="font-size:13px;">100% Web</div>
+              <span class="data-item-unit">Attivazione solo online</span>
+            </div>
+            <div class="data-item">
+              <span class="data-item-label">Prezzi validi</span>
+              <div class="data-item-value" style="font-size:13px;">22/04/2026</div>
+              <span class="data-item-unit">Fonte: ARERA 22/04/2026</span>
+            </div>
+            <div class="data-item">
+              <span class="data-item-label">ID offerta ARERA</span>
+              <div class="data-item-value" style="font-size:9px;line-height:1.4;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">000190GSFML38XX<br>1XBBPG9TX138XXXX5</div>
+              <span class="data-item-unit">Gas mercato libero</span>
+            </div>
+          </div>
+          <p class="price-disclaimer">&#9888; Verificare le condizioni aggiornate su ilportaleofferte.it prima dell&#8217;attivazione — i prezzi riportati si riferiscono all&#8217;ultima rilevazione ARERA disponibile. Stima al netto di trasporto, oneri di sistema e imposte.</p>
+        </div>
+        <div class="pdf-box">
+          <div class="pdf-box-title">Documentazione offerta</div>
+          <p class="pdf-box-desc">Consulta le condizioni economiche e la scheda sintetica ARERA dell&#8217;offerta Edison Web Gas.</p>
+          <div class="pdf-links">
+            <a href="https://www.ilportaleofferte.it/" target="_blank" rel="noopener" class="pdf-link">
+              <span class="pdf-link-icon">A</span>
+              <span>Opendata ARERA</span>
+            </a>
+            <a href="https://www.edisonenergia.it/edison/casa/gas/web-gas" target="_blank" rel="noopener" class="pdf-link">
+              <span class="pdf-link-icon">E</span>
+              <span>Sito Edison Energia</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

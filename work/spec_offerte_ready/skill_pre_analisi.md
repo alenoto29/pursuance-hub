@@ -45,7 +45,7 @@ Dopo la generazione del report (Fase 4), auto-critica su 5 criteri quantitativi.
 | **File Read** (page_registry.md) | Stato cross-pagina | Fase 2 |
 | **Grep** (pattern extraction) | Estrazione rapida heading/link da HTML | Fase 2 |
 | **WebSearch** | Analisi SERP, PAA, title tag competitor | Fase 3 |
-| **File Read** (link_pool.md) | Selezione link interni diversificati | Fase 4 |
+| **File Read** (internal-linking-database.md) | Selezione link interni diversificati | Fase 4 |
 
 ### 4. Parallelization (Cap.3) — Lettura simultanea
 
@@ -74,7 +74,7 @@ Automatico (recuperato dalla skill):
   5. data/template/*/codice_testo.html — tutte le pagine gia generate
   6. data/page_registry.md — registro cross-pagina
   7. references/codice_testo_reference.html — template Fixa Time
-  8. references/link_pool.md — pool 633+ link interni
+  8. work/internal-linking-database.md — 664 URL con anchor text (aggiornato 17/04/2026)
 ```
 
 ---
@@ -293,7 +293,7 @@ ALTERNATIVE SUGGERITE:
 
 #### 4.6 — Internal Links
 
-Selezionare 12-15 URL da `references/link_pool.md`, con queste priorita:
+Selezionare 12-15 URL da `work/internal-linking-database.md`, con queste priorita:
 1. **Link specifici del fornitore** (hub, offerte, recensioni, contatti) — 4-5 link
 2. **Guide tematiche** pertinenti all'offerta — 3-4 link
 3. **Pagine comparazione** — 2-3 link
@@ -573,4 +573,4 @@ Questo è il contratto tra `skill_pre_analisi.md` e `skill_offerta.md`. Il Diffe
 | `data/page_registry.md` | Registro cross-pagina (H2, H3, FAQ, link, angoli per ogni pagina generata) |
 | `data/template/*/codice_testo.html` | Pagine HTML gia generate |
 | `references/codice_testo_reference.html` | Template Fixa Time (gold standard) |
-| `references/link_pool.md` | 633+ URL papernest.it per internal linking |
+| `work/internal-linking-database.md` | 664 URL papernest.it con anchor text suggeriti (aggiornato 17/04/2026) |

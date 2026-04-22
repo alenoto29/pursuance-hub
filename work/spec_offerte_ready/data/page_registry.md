@@ -1,7 +1,7 @@
 # Page Registry — Offer Page Fleet
 
-Last updated: 2026-04-15
-Pages generated: 11
+Last updated: 2026-04-22
+Pages generated: 13
 
 ---
 
@@ -848,12 +848,117 @@ Semplicità chiara + 100% green + corrispettivo unico 9,5 €/mese: A2A Click po
 
 ---
 
-## 12-13. Da popolare
+## 12. Octopus Flex — Octopus Energy
 
-Le seguenti pagine verranno aggiunte al registry dopo la generazione:
+- **Status**: GENERATA (22/04/2026)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/octopus-flex/
+- **Tipo**: dual_fuel (luce PUN-indicizzata + gas PSV-indicizzato)
 
-| # | Offerta | Fornitore | Stato |
-|---|---------|-----------|-------|
-| 12 | Iren Web Self Luce Prezzo Fisso | Iren | Da creare |
-| 13 | Sorgenia Next Energy Sunlight | Sorgenia | Da creare |
-| 14 | Edison Web Luce | Edison | Da creare |
+### H2 usati
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | I | Octopus Flex: caratteristiche dell'offerta luce e gas indicizzata |
+| 2 | I | Contratto Octopus Flex: struttura, durata e recesso senza penali |
+| 3 | I | Chi ha già scelto Octopus Flex: esperienze reali dei clienti |
+| 4 | I | Altre offerte Octopus Energy per luce e gas nel 2026 |
+| 5 | I | Cos'è Octopus Flex e come funziona la formula PUN e PSV con spread |
+| 6 | I | Octopus Flex vs le migliori offerte indicizzate sul mercato libero |
+| 7 | I | Octopus Flex fa per te? Profili di consumo e stili d'uso |
+| 8 | I | Come passare a Octopus Flex: procedura e documenti in 4 step |
+| 9 | I | Domande frequenti su Octopus Flex: tutto quello che devi sapere |
+
+### H3 usati
+- Durata condizioni e diritto di recesso (SEZ.2)
+- Deposito cauzionale rimborsabile (SEZ.2)
+- Energia rinnovabile e trasparenza (SEZ.2)
+- Come funziona la formula PUN + spread fisso (SEZ.5)
+- Come funziona la formula PSV DA(m) + spread fisso gas (SEZ.5)
+- Esempio calcolo bolletta mensile luce e gas (SEZ.5)
+
+### FAQ
+1. Quanto pago al mese con Octopus Flex su 2.700 kWh/anno di luce?
+2. Come funziona la formula PUN + spread di Octopus Flex?
+3. Octopus Flex conviene rispetto a un prezzo fisso?
+4. Cos'è il PSV e come influisce sul prezzo gas di Octopus Flex?
+5. Si può recedere da Octopus Flex senza penali?
+6. Octopus Flex luce e gas si attivano separatamente o solo in abbinamento?
+7. Qual è la differenza tra Octopus Flex e Octopus Fissa 12M?
+
+### Content angle
+Indicizzata PUN+PSV con spread minimo (0,0088 luce / 0,060 gas) — posizionata per chi segue il mercato e vuole il prezzo all'ingrosso senza markup gonfiati. Si differenzia da Octopus Fissa 12M (#8, stesso fornitore ma fisso) per il meccanismo variabile, e da A2A Smart Casa (#9) per lo spread luce inferiore. Unica dual fuel indicizzata nel fleet.
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/mercato-energetico/pun/ | Valore PUN oggi |
+| /luce-gas/mercato-energetico/psv/ | PSV gas oggi |
+| /luce-gas/guida/meglio-prezzo-fisso-indicizzato/ | prezzo fisso o indicizzato |
+| /luce-gas/fornitori-energia-elettrica/octopus-energy/ | Octopus Energy |
+| /luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/ | Octopus Fissa 12M |
+| /luce-gas/fornitori-energia-elettrica/octopus-energy/recensioni/ | opinioni dei clienti Octopus Energy |
+| /luce-gas/compara/offerte-luce-gas/ | Offerte Luce e Gas |
+| /luce-gas/compara/offerte-dual-convenienti/ | offerte dual più convenienti |
+| /luce-gas/mercato-energetico/mercato-libero/ | mercato libero dell'energia |
+| /luce-gas/operazioni/cambio-fornitore-luce-gas/ | cambio fornitore luce e gas |
+| /luce-gas/compara/offerte-luce-piu-convenienti-mercato-libero/ | offerte luce più convenienti |
+| /luce-gas/compara/offerte-gas-mercato-libero-convenienti/ | offerte gas mercato libero |
+| /luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa/ | A2A Smart Casa |
+| /luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-luce-gas/ | Plenitude Trend Casa |
+
+---
+
+## 13. Edison Web Gas — Edison Energia
+
+- **Status**: GENERATA (22/04/2026)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/edison/offerte/edison-web-gas/
+- **Tipo**: solo_gas (prezzo fisso 12 mesi, 100% digitale)
+
+### H2 usati
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | I | Edison Web Gas: condizioni economiche e caratteristiche del contratto |
+| 2 | I | Contratto Edison Web Gas: durata, recesso e condizioni 100% digitali |
+| 3 | I | Clienti Edison Web Gas: esperienze con il contratto gas online |
+| 4 | I | Altre offerte gas Edison nel 2026: variabile e dual fuel |
+| 5 | I | Cos'è Edison Web Gas: prezzo fisso, canale digitale e durata 12 mesi |
+| 6 | I | Edison Web Gas vs migliori offerte gas a prezzo fisso del mercato |
+| 7 | I | Edison Web Gas fa per te? Profili di consumo e stili d'uso |
+| 8 | I | Come attivare Edison Web Gas online: procedura in 4 step |
+| 9 | I | Edison Web Gas: le domande più frequenti dei clienti |
+
+### H3 usati
+- Prezzo fisso, durata 12 mesi e rinnovo (SEZ.2)
+- Recesso e diritto di ripensamento (SEZ.2)
+- Gestione 100% digitale (SEZ.2)
+- Come funziona il prezzo fisso gas (SEZ.5)
+- Perché 'Web'? L'offerta 100% digitale (SEZ.5)
+- Esempio calcolo bolletta mensile (SEZ.5)
+
+### FAQ
+1. Quanto pago al mese con Edison Web Gas su 1.560 Smc/anno?
+2. Edison Web Gas si può abbinare a un'offerta luce Edison?
+3. Conviene bloccare il prezzo a 0,535 €/Smc o scegliere un variabile?
+4. Cosa succede al prezzo dopo i 12 mesi?
+5. È possibile recedere da Edison Web Gas prima dei 12 mesi?
+6. Edison Web Gas funziona anche per seconda casa o uso stagionale?
+7. Qual è la differenza tra Edison Web Gas ed Edison Dynamic Gas?
+
+### Content angle
+Prezzo fisso gas 12 mesi + canale 100% web — posizionata per chi vuole certezza sui costi del gas (riscaldamento autonomo, consumi medi-alti) e gestisce tutto digitalmente. Si differenzia da Edison Dynamic (#SEZ.4 card) per il blocco del prezzo, e da Octopus Fissa 12M Gas per il brand storico Edison (gruppo EDF) vs challenger UK.
+
+### Link interni usati
+| URL | Anchor text |
+|-----|-------------|
+| /luce-gas/fornitori-energia-elettrica/edison/ | Edison Energia |
+| /luce-gas/fornitori-energia-elettrica/edison/offerte/ | Offerte Edison |
+| /luce-gas/fornitori-energia-elettrica/edison/recensioni/ | recensioni clienti Edison |
+| /luce-gas/compara/offerte-gas/ | migliori offerte gas casa |
+| /luce-gas/compara/offerte-gas-mercato-libero-convenienti/ | offerte gas mercato libero |
+| /luce-gas/mercato-energetico/prezzo-gas-smc/ | prezzo del gas |
+| /luce-gas/guida/meglio-prezzo-fisso-indicizzato/ | prezzo fisso o indicizzato |
+| /luce-gas/operazioni/cambio-fornitore-luce-gas/gas/ | cambio fornitore gas |
+| /luce-gas/mercato-energetico/mercato-libero/ | mercato libero dell'energia |
+| /luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/ | Octopus Fissa 12M Gas |
+| /luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/ | Fixa Time Gas Smart |
+| /luce-gas/compara/enel-o-edison/ | Enel o Edison |
+| /luce-gas/fornitori-energia-elettrica/edison/offerte/dynamic-luce-gas/ | Edison Dynamic Gas |
