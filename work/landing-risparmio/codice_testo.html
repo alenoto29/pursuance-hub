@@ -1197,11 +1197,17 @@ setTimeout(function(){try{
     }catch(e){console.warn('[runCalc]',e);}},150);
   }
 
-  // Attach to BOTH click on label AND change on radio (belt + suspenders)
+  // Dedup: click on label fires both click + change on radio — guard against double-run
+  var _runCalcGuard=null;
+  function runCalcOnce(){
+    if(_runCalcGuard)return;
+    _runCalcGuard=setTimeout(function(){_runCalcGuard=null;},1200);
+    runCalc();
+  }
   var calcBtn=document.getElementById('ck-calc-btn');
-  if(calcBtn)calcBtn.addEventListener('click',runCalc);
+  if(calcBtn)calcBtn.addEventListener('click',runCalcOnce);
   var grRadio=document.getElementById('ck-gr');
-  if(grRadio)grRadio.addEventListener('change',runCalc);
+  if(grRadio)grRadio.addEventListener('change',runCalcOnce);
 
   // === 2. BAR CHART (v1.0 — partners only + "Tu") ===
   function updateBars(){
@@ -1209,13 +1215,9 @@ setTimeout(function(){try{
     var spesaEl=document.getElementById('ck-spesa');
     if(!fornSel||!spesaEl)return;
     var spesaVal=parseFloat(spesaEl.value);
-    if(!spesaVal||isNaN(spesaVal)||spesaVal<1){
-      var barsEl0=document.getElementById('tk-bars');
-      if(barsEl0)barsEl0.innerHTML='<div class="bars-hdr"><h3>Confronto Costo Annuale</h3><div class="avg">Inserisci la spesa nel quiz</div></div><div style="text-align:center;padding:14px 0;color:#999;font-size:13px">Completa il quiz con la spesa mensile per vedere il confronto personalizzato</div>';
-      return;
-    }
+    var hasSpesa=!!(spesaVal&&!isNaN(spesaVal)&&spesaVal>=1);
     var fornVal=fornSel.value;
-    var annual=Math.round(spesaVal*12);
+    var annual=hasSpesa?Math.round(spesaVal*12):0;
 
     var tipoEl=document.querySelector('input[name="ck-tipo"]:checked');
     var tipoSel=tipoEl?tipoEl.value:'luce';
@@ -1257,7 +1259,7 @@ setTimeout(function(){try{
       // Mark user's current provider
       for(var i=0;i<fornitori.length;i++){
         if(fornVal&&fornitori[i].slug===fornVal){
-          fornitori[i].cost=annual;
+          if(hasSpesa)fornitori[i].cost=annual;
           fornitori[i].isUser=true;
         }
       }
@@ -1280,7 +1282,7 @@ setTimeout(function(){try{
         fornitori.push({name:sf.nome,slug:sf.nome.toLowerCase().replace(/\s+/g,'-'),grad:sf.gradient||'linear-gradient(90deg,#5a51ff,#7b73ff)',cost:estimated,isUser:false});
       }
       for(var i=0;i<fornitori.length;i++){
-        if(fornVal&&fornitori[i].slug===fornVal){fornitori[i].cost=annual;fornitori[i].isUser=true;}
+        if(fornVal&&fornitori[i].slug===fornVal){if(hasSpesa)fornitori[i].cost=annual;fornitori[i].isUser=true;}
       }
 
     }else{
@@ -1304,8 +1306,8 @@ setTimeout(function(){try{
       for(var i=0;i<_fbPartners.length;i++){
         var f=_fbPartners[i];
         var fc=_fbPartnerCosts[f.slug];
-        fornitori.push({name:f.name,slug:f.slug,grad:f.grad,cost:fc?fc[_tk]:Math.round(annual*0.95),isUser:false});
-        if(fornVal&&f.slug===fornVal){fornitori[fornitori.length-1].cost=annual;fornitori[fornitori.length-1].isUser=true;}
+        fornitori.push({name:f.name,slug:f.slug,grad:f.grad,cost:fc?fc[_tk]:(hasSpesa?Math.round(annual*0.95):0),isUser:false});
+        if(fornVal&&f.slug===fornVal){if(hasSpesa)fornitori[fornitori.length-1].cost=annual;fornitori[fornitori.length-1].isUser=true;}
       }
     }
 
