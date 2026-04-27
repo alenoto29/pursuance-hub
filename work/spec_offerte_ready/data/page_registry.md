@@ -1,7 +1,7 @@
 # Page Registry — Offer Page Fleet
 
 Last updated: 2026-04-27
-Pages generated: 16
+Pages generated: 19
 
 ---
 
@@ -1116,3 +1116,151 @@ Pagine Enel ora nel registry: 8
 | 16 | Enel Fix Business Luce | luce business 24m | 250 | N |
 
 H2 patterns Enel usati: B, C, L, G, M, M-flex, N. Per future Enel pages, usare pattern non ancora utilizzati (es. O, P, Q custom).
+
+---
+
+## 17. Enel Flex Impresa PMI — Enel Energia
+
+- **Status**: TEST (generata 2026-04-27, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/enel/offerte/enel-flex-impresa-pmi/
+- **Tipo**: solo_luce (indicizzata PUN trioraria F1=F2=F3, target B2B PMI, NO cap)
+- **Output**: `data/template/enel-flex-impresa-pmi/codice_intro.html` + `codice_testo.html`
+- **Source dati**: ARERA snapshot 2026-04-27 + Ahrefs (vol 200/mo)
+
+### H2 usati (Pattern O — B2B-indicizzata custom, mai usato)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | O | Scheda Enel Flex Impresa PMI luce indicizzata |
+| 2 | O | Contratto Enel Flex Impresa PMI: clausole B2B |
+| 3 | O | Opinioni PMI su Enel Flex Impresa luce |
+| 4 | O | Altre tariffe Enel Business luce e gas 2026 |
+| 5 | O | Come funziona Enel Flex Impresa PMI |
+| 6 | O | Enel Flex Impresa vs indicizzate PMI 2026 |
+| 7 | O | A chi conviene Enel Flex Impresa PMI |
+| 8 | O | Attivare Enel Flex Impresa PMI: i 4 step |
+| 9 | O | FAQ Enel Flex Impresa PMI luce |
+
+### FAQ
+1. Spread fisso 12m PMI come funziona
+2. Fatturazione SDI con IVA 22%/10%
+3. PUN mensile da GME
+4. Scadenza 12m con preavviso 90gg
+5. Differenza Flex Impresa vs Fix Business
+6. Attivabile per regime forfettario
+7. Stima bolletta su 6.000 kWh PMI
+
+### Content angle
+Indicizzato PUN per PMI: trasparenza tariffaria + flessibilità per partite IVA con consumi medio-alti. Spread fisso α 0,0143 €/kWh (uniforme F1/F2/F3) + CCV 189€/anno, durata 12m. Differenziato vs Flex Box (consumer CCV 60), vs Fix Business (B2B fisso), vs Flex Control (consumer cap).
+
+### Yoast
+- H1: Enel Flex Impresa PMI: luce indicizzata PUN per partite IVA
+- Title: Enel Flex Impresa PMI 2026: spread 0,0143 e PUN trioraria | papernest
+- Meta: Enel Flex Impresa PMI: luce indicizzata PUN trioraria con spread fisso 0,0143 €/kWh per 12 mesi, CCV 189 €/anno. Riservata a partite IVA.
+
+---
+
+## 18. Enel Fix Business Start Luce — Enel Energia
+
+- **Status**: TEST (generata 2026-04-27, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/enel/offerte/enel-fix-business-start-luce/
+- **Tipo**: solo_luce (monoraria, prezzo fisso 24m, target nuove P.IVA / start-up / microimprese in fase di apertura)
+- **Output**: `data/template/enel-fix-business-start-luce/codice_intro.html` + `codice_testo.html`
+- **Source dati**: ARERA snapshot 2026-04-27 + Ahrefs (vol 150/mo)
+
+### H2 usati (Pattern P — Start/microPMI variant, custom)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | P | Dettagli Enel Fix Business Start Luce per nuove P.IVA |
+| 2 | P | Contratto Start: requisiti per neo P.IVA |
+| 3 | P | Recensioni microPMI su Start Luce |
+| 4 | P | Gamma Enel Business oltre a Start |
+| 5 | P | Cos'è Enel Fix Business Start Luce |
+| 6 | P | Start vs offerte luce nuove P.IVA 2026 |
+| 7 | P | A chi conviene la variante Start |
+| 8 | P | Attivare Start: i 4 step per neo P.IVA |
+| 9 | P | FAQ Enel Fix Business Start Luce |
+
+### FAQ (tutte Start-specific, zero overlap con Fix Business standard)
+1. Differenza Fix Business vs Fix Business Start
+2. Posso attivare Start appena aperta P.IVA
+3. Serve fatturato pregresso
+4. Transizione consumer→business
+5. Scadenza 24m Start
+6. Stima bolletta start-up al primo anno
+7. Passaggio a Fix Business standard dopo Start
+
+### Content angle
+Variante Start per nuove P.IVA: prezzo bloccato 24m con processo attivazione semplificato per microimprese in fase di apertura attività. Differenziato vs Fix Business standard (pattern N): 0,172 €/kWh + 180€/anno (più caro di Fix Business Luce 0,154 + 156), targetizzato esplicitamente su P.IVA neo-aperta + transizione consumer→business.
+
+### Yoast
+- H1: Enel Fix Business Start Luce: prezzo fisso 24 mesi per nuove P.IVA
+- Title: Enel Fix Business Start Luce 2026: 0,172 €/kWh nuove P.IVA
+- Meta: Enel Fix Business Start Luce: 0,172 €/kWh + 180€/anno bloccati 24 mesi per microimprese e P.IVA appena aperte. Attivazione papernest.
+
+---
+
+## 19. Enel Flash Gas — Enel Energia
+
+- **Status**: TEST (generata 2026-04-27, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/enel/offerte/enel-flash-gas/
+- **Tipo**: solo_gas (consumer, prezzo fisso 24m, attivazione 100% online/web-exclusive)
+- **Output**: `data/template/enel-flash-gas/codice_intro.html` + `codice_testo.html`
+- **Source dati**: ARERA snapshot 2026-04-27 + Ahrefs (vol 150/mo)
+
+### H2 usati (Pattern Q — digital-fast gas web-exclusive, custom)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | Q | Scheda Enel Flash Gas: dati offerta web 24 mesi |
+| 2 | Q | Contratto Enel Flash Gas a 24 mesi: clausole e garanzie |
+| 3 | Q | Opinioni clienti Enel Flash Gas: voci da chi l'ha attivata |
+| 4 | Q | Altre offerte Enel gas e luce nel 2026 |
+| 5 | Q | Cos'è Enel Flash Gas: prezzo bloccato 24m solo web |
+| 6 | Q | Enel Flash Gas vs altre offerte gas fisse 24 mesi |
+| 7 | Q | A chi conviene Enel Flash Gas: profili compatibili |
+| 8 | Q | Attivare Enel Flash Gas online in 4 step |
+| 9 | Q | FAQ Enel Flash Gas: dubbi frequenti dei clienti |
+
+### FAQ
+1. Costo mensile su 1.400 Smc
+2. Attivazione web/SPID come funziona
+3. Flash Gas vs Flex Control Gas
+4. Scadenza 24m
+5. Solo gas o include luce
+6. Solo web o anche telefono
+7. Passaggio da mercato tutelato a Flash
+
+### Content angle
+Gas a prezzo bloccato 24m attivabile 100% online: posizionamento digital-first per consumer gas-only senza call center. 0,42 €/Smc + CCV 144€/anno. Differenziato vs Enel Fix gas (parte di dual), vs Flex Control Gas (indicizzato PSV), vs Move Gas (dual con bonus).
+
+### Competitor in tabella (SEZ.6)
+- Edison Web Gas
+- Plenitude Fixa Time Gas
+- Octopus Fissa Gas
+
+### Yoast
+- H1: Enel Flash Gas: prezzo gas fisso 24 mesi attivabile online
+- Title: Enel Flash Gas 2026: prezzi, opinioni, attivazione web
+- Meta: Enel Flash Gas: 0,42 €/Smc bloccato 24 mesi, attivazione 100% online da enel.it. Stima mensile, recensioni e confronto offerte gas su papernest.
+
+---
+
+## Cluster Enel — riepilogo aggiornato (post 2026-04-27 batch 2)
+
+Pagine Enel ora nel registry: 11
+
+| # | Offerta | Tipo | Vol KW | Pattern H2 |
+|---|---------|------|--------|-----------|
+| 3 | Enel Fix | dual fisso 24m | 1200+800 | B |
+| 4 | Enel Fix Web | dual fisso 24m + bonus | 1000 | C |
+| 5 | Enel Flex Control Luce | mono indicizzata cap | 100 | L |
+| 6 | Enel Flex Control Gas | gas indicizzata cap | 100 | G |
+| 14 | Enel Move | dual fisso 24m + bonus dual | 1750 | M |
+| 15 | Enel Flex Box | luce indicizzata triorario no cap | 400 | M-flex |
+| 16 | Enel Fix Business Luce | luce B2B fisso 24m | 250 | N |
+| 17 | Enel Flex Impresa PMI | luce B2B indicizzata | 200 | O |
+| 18 | Enel Fix Business Start Luce | luce B2B fisso 24m nuove P.IVA | 150 | P |
+| 19 | Enel Flash Gas | gas fisso 24m web-exclusive | 150 | Q |
+
+Volume KW totale presidiato Enel cluster: ~6300/mo.
+
+H2 patterns Enel usati: B, C, L, G, M, M-flex, N, O, P, Q. Per future Enel pages, usare pattern non ancora utilizzati (es. R, S, T custom).
