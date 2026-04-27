@@ -150,6 +150,27 @@ python3 -m pytest tests/                                    # test suite (se pre
 - Commit in inglese, prefisso obbligatorio: `add | update | fix | refactor | remove | docs` seguito da `: description`. Esempi reali: `add: outreach-publishers knowledge graph`, `update: study materials`, `remove: TRANSCRIP.rtf`
 - `.tmp/`, `__pycache__/`, `.env`, `.claude/`, `.mcp.json`, `.DS_Store`, `*.zip` non vanno committati (vedi `.gitignore`)
 
+### Multi-PC sync (2 laptop via GitHub)
+Repo accessibile da 2 PC. Per evitare conflitti e perdite, **sempre commit + push prima di chiudere il laptop**. Mai lasciare lavoro non-pushato.
+
+**Checklist fine-sessione (obbligatoria):**
+```bash
+git status                              # vedere cosa c'è
+git add -A
+git commit -m "update: <cosa hai fatto>"
+git pull --rebase origin main           # sync con eventuali commit dall'altro PC
+git push origin main
+```
+
+**Inizio-sessione altro PC:**
+- Hook `SessionStart` esegue `git pull` automatico. Verifica `git status` dica "up to date".
+- Se hook fallisce: `git pull --rebase origin main` manuale.
+
+**Regole anti-disastro:**
+- Mai modificare stesso file da 2 PC senza push intermedio → conflitto al merge.
+- Work-in-progress lungo (>1 sessione) → branch dedicato: `git checkout -b feature/xxx` → push branch → checkout dall'altro PC.
+- Mai `git push --force` su `main`.
+
 ### Directory `.tmp/`
 Checkpoint tra step di pipeline. Non committata, cancellabile. Se manca, rieseguire lo step precedente.
 
