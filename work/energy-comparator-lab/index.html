@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papernest · Energy Comparator Lab · 10 mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pp:#5a52ff;--pp-d:#3e38b2;--pp-l:#8a85ff;--tl:#02c5ae;--tl-l:#5ee9b5;--fg:#f7f5ff;--mut:#a9a4d6;--bg:#0a0820;--card:#15123d;--line:rgba(255,255,255,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at top,#1e1a5c 0%,var(--bg) 60%);color:var(--fg);font-family:'Inter',-apple-system,system-ui,sans-serif;min-height:100vh;padding:64px 32px;font-size:15px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:36px;font-weight:800;font-size:1.3rem;letter-spacing:-.03em}
+.logo::before{content:'';display:inline-block;width:24px;height:24px;background:var(--pp);border-radius:7px;box-shadow:0 0 30px rgba(90,82,255,.6)}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;letter-spacing:-.04em;line-height:1.02;margin-bottom:14px}
+h1 span{background:linear-gradient(90deg,var(--pp-l) 0%,var(--tl) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:1.15rem;max-width:720px;margin-bottom:56px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:all .25s;text-decoration:none;color:inherit;display:block;position:relative;overflow:hidden}
+.card:hover{border-color:var(--pp);transform:translateY(-4px);box-shadow:0 20px 50px rgba(90,82,255,.15)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gr,linear-gradient(90deg,var(--pp),var(--tl)))}
+.card .num{font-size:.72rem;color:var(--mut);letter-spacing:.1em;font-weight:600;text-transform:uppercase}
+.card h3{font-size:1.2rem;font-weight:800;margin:8px 0 6px;letter-spacing:-.02em}
+.card .ref{font-size:.78rem;color:var(--tl);margin-bottom:14px;font-weight:600}
+.card p{color:var(--mut);font-size:.9rem;line-height:1.55}
+.card.mine{background:linear-gradient(180deg,#15123d 0%,#1e1856 100%);border-color:rgba(138,133,255,.3)}
+.card.mine .num{color:var(--pp-l)}
+.sect{margin-top:52px;padding-top:32px;border-top:1px solid var(--line)}
+.sect-t{font-size:.75rem;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin-bottom:24px;font-weight:700}
+.foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--mut);font-size:.86rem}
+.foot code{background:rgba(255,255,255,.05);padding:2px 6px;border-radius:4px;color:var(--tl-l);font-size:.82rem}
+.foot b{color:var(--fg)}
+.tag-set{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:.68rem;font-weight:700;letter-spacing:.04em}
+.tag-set span{background:rgba(255,255,255,.05);color:var(--mut);padding:3px 8px;border-radius:12px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo">papernest · Energy Lab</div>
+<h1>10 mockup per il futuro <span>comparatore energia</span> papernest IT</h1>
+<p class="sub">Tutti in brand papernest (viola <code>#5a52ff</code> + teal <code>#02c5ae</code>). 7 pattern UX ispirati dai leader europei (Selectra, Verivox, Check24, Choisir, Hello Watt, Switchplan/LAMB, OCU). 3 idee proprietarie basate sulle opportunità regolatorie IT 2025-2027 (Delibera ARERA 509/2024, switch 24h, fine STG).</p>
+
+<p class="sect-t">Pattern ispirati ai leader · 7</p>
+<div class="grid">
+
+<a class="card" href="01-selectra.html"><div class="num">01</div><h3>Confronta offerte · podio + filtri</h3><div class="ref">Pattern → Selectra (FR/ES/IT)</div><p>Podio 3 offerte, sidebar filtri live, call-center handoff. Layout pulito orientato alla conversione telefonica.</p></a>
+
+<a class="card" href="02-verivox.html"><div class="num">02</div><h3>Confronto dettagliato · tabella densa</h3><div class="ref">Pattern → Verivox (DE)</div><p>Tabella 8 colonne, slider consumo, tooltip, ranking bayesiano. Massima densità informativa.</p></a>
+
+<a class="card" href="03-check24.html"><div class="num">03</div><h3>Centro Contratti · multi-vertical vault</h3><div class="ref">Pattern → Check24 (DE)</div><p>Top nav multi-servizio + sidebar con tutti i tuoi contratti. Push su scadenze + risparmio potenziale aggregato.</p></a>
+
+<a class="card" href="04-choisir.html"><div class="num">04</div><h3>Simulatore bolletta inline</h3><div class="ref">Pattern → Choisir.com (FR)</div><p>Slider casa/persone/uso con risultato live che si aggiorna. 4 step, mai un redirect. Feel editoriale.</p></a>
+
+<a class="card" href="05-hellowatt.html"><div class="num">05</div><h3>Energy Coach · breakdown consumi</h3><div class="ref">Pattern → Hello Watt (FR)</div><p>Dashboard consumption coach. Donut per elettrodomestico (disaggregazione ML), peer benchmark, nudge switch inline.</p></a>
+
+<a class="card" href="06-switchplan.html"><div class="num">06</div><h3>Autoswitch · imposta una volta</h3><div class="ref">Pattern → Switchplan / LAMB (UK)</div><p>Landing single-page per auto-switch. Success-fee 20% del risparmio. Live dal 1 dic 2026 (switch 24h).</p></a>
+
+<a class="card" href="07-ocu.html"><div class="num">07</div><h3>Trust Report · editoriale istituzionale</h3><div class="ref">Pattern → OCU (ES) / Altroconsumo / Finanztip (DE)</div><p>Editoriale tipografico, serif, Trust Score 100 per ogni offerta. Metodologia pubblica, dati CC-BY, zero sponsored.</p></a>
+
+</div>
+
+<p class="sect-t" style="margin-top:56px">Idee proprietarie · 3</p>
+<div class="grid">
+
+<a class="card mine" href="08-sii-ingestor.html"><div class="num">08</div><h3>SII Connect · prezzo vero, non stima</h3><div class="ref">Idea #1 · Delibera ARERA 509/2024</div><p>SPID + consenso terza parte → pull POD 12 mesi dal SII → prezzo calcolato sul tuo consumo reale. Mai visto in IT. Finestra 2025-2026.</p><div class="tag-set"><span>SPID</span><span>SII</span><span>Delibera 509/2024</span></div></a>
+
+<a class="card mine" href="09-bolletta-whisperer.html"><div class="num">09</div><h3>Bolletta Whisperer · OCR su WhatsApp</h3><div class="ref">Idea #5 · chat + OCR bolletta</div><p>Mandi la bolletta su WhatsApp. OCR in 20s: anomalie vs scheda ARERA + 3 offerte + switch 1-tap. Counter-Switcho su UX live.</p><div class="tag-set"><span>WhatsApp API</span><span>OCR</span><span>Claude/GPT</span></div></a>
+
+<a class="card mine" href="10-tibber-it.html"><div class="num">10</div><h3>Live kWh · dashboard real-time</h3><div class="ref">Idea #7 · Chain2 dongle + PUN day-ahead</div><p>App real-time via Chain2 su Open Meter 2G. Potenza live, scheduler automatico EV/PDC/lavatrice sul PUN day-ahead. Tibber-IT.</p><div class="tag-set"><span>Chain2</span><span>PUN day-ahead</span><span>€40 dongle</span></div></a>
+
+</div>
+
+<div class="foot">
+<b>Brand</b>: tutti i 10 mockup usano identità papernest (logo lowercase, palette viola #5a52ff + teal #02c5ae + Inter). I "pattern" si riferiscono solo al layout/UX, non al branding.<br><br>
+<b>Dati offerte</b>: da <code>work/landing-risparmio/offerte_completo.csv</code> (16 offerte reali Iren/Engie/Magis/Illumia). Consumo tipo: 2.700 kWh + 1.400 Smc/anno. PUN riferimento 0,12 €/kWh, PSV 0,35 €/Smc.<br><br>
+<b>Scope</b>: showcase visivo. Non produzione. Ogni file è standalone (inline CSS, zero deps esterne oltre Google Fonts).<br><br>
+<b>Context</b>: opportunità guidate da 3 clock regolatori → Delibera ARERA 509/2024 (terze parti SII · dal 1 ott 2025) · switch 24h (dal 1 dic 2026) · deadline STG (31 mar 2027, 4M clienti inerti).
+</div>
+</div>
+</body></html>

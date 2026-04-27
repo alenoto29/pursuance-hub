@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papernest · Live kWh · dashboard real-time via Chain2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pp:#5a52ff;--pp-l:#8a85ff;--pp-d:#3e38b2;--tl:#02c5ae;--tl-l:#5ee9b5;--ink:#0a0820;--fg:#f7f5ff;--mut:#9c97c8;--line:rgba(255,255,255,.08);--bg:#0a0820;--card:#15123d;--ok:#00d492;--warn:#ff637e;--amb:#ffa500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at top right,#1e1a5c 0%,var(--bg) 60%);color:var(--fg);font-family:'Inter',system-ui,sans-serif;min-height:100vh;font-size:14.5px;line-height:1.5;overflow-x:hidden}
+.app{display:grid;grid-template-columns:72px 1fr;min-height:100vh}
+.rail{background:rgba(0,0,0,.3);backdrop-filter:blur(10px);border-right:1px solid var(--line);padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:4px;position:sticky;top:0;height:100vh}
+.logo{width:36px;height:36px;background:var(--pp);border-radius:10px;margin-bottom:20px;box-shadow:0 0 30px rgba(90,82,255,.6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem}
+.rail-i{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(--mut);cursor:pointer;transition:all .15s;position:relative}
+.rail-i:hover{background:rgba(255,255,255,.06);color:var(--fg)}
+.rail-i.on{background:linear-gradient(135deg,rgba(90,82,255,.3),rgba(2,197,174,.1));color:var(--fg)}
+.rail-i.on::before{content:'';position:absolute;left:-10px;top:8px;bottom:8px;width:3px;background:var(--pp);border-radius:3px;box-shadow:0 0 12px var(--pp)}
+.rail-spc{flex:1}
+
+.main{padding:22px 28px 40px;max-width:100%;overflow-x:hidden}
+.top-bar{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.top-bar h1{font-size:1.65rem;font-weight:800;letter-spacing:-.02em}
+.top-bar .ping{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,146,.12);color:var(--ok);padding:5px 10px;border-radius:20px;font-size:.74rem;font-weight:700;border:1px solid rgba(0,212,146,.3)}
+.top-bar .ping::before{content:'';width:7px;height:7px;background:var(--ok);border-radius:50%;box-shadow:0 0 10px var(--ok);animation:pulse 1.3s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.top-bar .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.chip{background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:10px;font-size:.78rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+.chip b{color:var(--fg)}
+.avat{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--pp),var(--tl));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+
+.hero-live{background:linear-gradient(135deg,#1a1656 0%,#0a0820 100%);border:1px solid var(--line);border-radius:24px;padding:32px;position:relative;overflow:hidden;margin-bottom:20px}
+.hero-live::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(90,82,255,.25),transparent 60%);pointer-events:none}
+.hero-live::after{content:'';position:absolute;bottom:-200px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(2,197,174,.15),transparent 60%);pointer-events:none}
+.hl-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;position:relative}
+.live-n{font-size:.72rem;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.live-n::before{content:'●';color:var(--tl);animation:pulse 1s infinite}
+.live-big{font-size:5.5rem;font-weight:900;letter-spacing:-.06em;line-height:.95;background:linear-gradient(135deg,var(--tl-l) 0%,var(--pp-l) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.live-big span{font-size:2rem;font-weight:700;color:var(--mut);-webkit-text-fill-color:var(--mut);margin-left:4px}
+.live-big em{font-style:normal}
+.live-sub{display:flex;gap:18px;color:var(--mut);font-size:.88rem;margin-top:4px}
+.live-sub b{color:var(--fg);font-weight:700}
+.live-now{display:inline-block;padding:4px 10px;background:rgba(255,165,0,.15);color:var(--amb);border-radius:6px;font-size:.76rem;font-weight:700;margin-top:14px;border:1px solid rgba(255,165,0,.3)}
+.spark{position:relative;height:140px;display:flex;align-items:flex-end;gap:3px}
+.spark .b{flex:1;background:linear-gradient(180deg,var(--tl-l),rgba(2,197,174,0));border-radius:3px 3px 0 0;min-width:0;animation:grow .5s ease-out}
+.spark .b.peak{background:linear-gradient(180deg,var(--amb),rgba(255,165,0,0))}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1)}}
+.spark-lbl{display:flex;justify-content:space-between;margin-top:6px;color:var(--mut);font-size:.7rem}
+
+.grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-bottom:20px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
+.c-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.c-h h3{font-size:.95rem;font-weight:700}
+.c-h small{color:var(--mut);font-size:.76rem}
+
+.pun-chart{position:relative;height:200px;margin-top:10px}
+.pun-chart svg{width:100%;height:100%}
+.pun-legend{display:flex;justify-content:space-around;margin-top:10px;font-size:.75rem;color:var(--mut);gap:10px}
+.pun-legend b{color:var(--fg);display:block}
+.pun-legend .cheap{color:var(--tl)}
+.pun-legend .peak{color:var(--warn)}
+.pun-now-ind{color:var(--pp)}
+
+.sch{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.sch-item{display:grid;grid-template-columns:28px 1fr 70px 80px;align-items:center;gap:12px;padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;font-size:.84rem;transition:all .2s}
+.sch-item:hover{border-color:var(--pp);transform:translateX(3px)}
+.sch-item.queued{background:linear-gradient(90deg,rgba(90,82,255,.1),transparent)}
+.sch-ic{font-size:1.1rem}
+.sch-name b{display:block;font-weight:600}
+.sch-name small{color:var(--mut);font-size:.72rem;display:block}
+.sch-time{color:var(--tl-l);font-weight:700;font-size:.76rem}
+.sch-save{color:var(--ok);font-weight:700;font-size:.78rem;text-align:right}
+.sch-item.now{border-color:var(--amb);background:linear-gradient(90deg,rgba(255,165,0,.15),transparent)}
+.sch-item.now .sch-time{color:var(--amb)}
+.sch-item.now .sch-save{color:var(--warn)}
+
+.btm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.stat-card .ic-h{width:40px;height:40px;background:linear-gradient(135deg,var(--pp),var(--pp-d));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px}
+.stat-card.green .ic-h{background:linear-gradient(135deg,var(--tl),var(--tl-l))}
+.stat-card.or .ic-h{background:linear-gradient(135deg,#ff9500,#ffa500)}
+.stat-card b{display:block;font-size:2rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+.stat-card small{color:var(--mut);font-size:.82rem;display:block;margin-top:2px}
+.stat-card .sv{color:var(--ok);font-weight:700;font-size:.84rem;margin-top:8px;display:flex;gap:4px;align-items:center}
+
+@media(max-width:900px){.app{grid-template-columns:1fr}.rail{display:none}.hl-grid{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.btm{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<aside class="rail">
+<div class="logo">p</div>
+<div class="rail-i on">⚡</div>
+<div class="rail-i">📊</div>
+<div class="rail-i">📅</div>
+<div class="rail-i">🏠</div>
+<div class="rail-i">💡</div>
+<div class="rail-spc"></div>
+<div class="rail-i">⚙️</div>
+</aside>
+
+<main class="main">
+
+<div class="top-bar">
+<h1>Consumo live</h1>
+<span class="ping">Chain2 connesso · 4s fa</span>
+<div class="right">
+<div class="chip">📡 POD <b>IT001E...456</b></div>
+<div class="chip">🏠 Milano <b>3 kW</b></div>
+<div class="avat">A</div>
+</div>
+</div>
+
+<div class="hero-live">
+<div class="hl-grid">
+<div>
+<div class="live-n">● Potenza istantanea · live</div>
+<div class="live-big">2<em>.</em>384<span>W</span></div>
+<div class="live-sub">
+<span><b>56%</b> della tua potenza contrattuale</span>
+<span>·</span>
+<span>consumo ora: <b>0,28 €/h</b></span>
+</div>
+<div class="live-now">⚠ Picco rilevato: forno acceso 18:42</div>
+</div>
+
+<div>
+<div class="live-n">Ultimi 60 minuti</div>
+<div class="spark">
+<div class="b" style="height:18%"></div>
+<div class="b" style="height:22%"></div>
+<div class="b" style="height:16%"></div>
+<div class="b" style="height:28%"></div>
+<div class="b" style="height:35%"></div>
+<div class="b" style="height:42%"></div>
+<div class="b" style="height:48%"></div>
+<div class="b" style="height:55%"></div>
+<div class="b" style="height:50%"></div>
+<div class="b" style="height:44%"></div>
+<div class="b" style="height:38%"></div>
+<div class="b" style="height:32%"></div>
+<div class="b peak" style="height:85%"></div>
+<div class="b peak" style="height:92%"></div>
+<div class="b peak" style="height:78%"></div>
+<div class="b" style="height:65%"></div>
+<div class="b" style="height:58%"></div>
+<div class="b" style="height:55%"></div>
+<div class="b" style="height:62%"></div>
+<div class="b" style="height:70%"></div>
+</div>
+<div class="spark-lbl"><span>17:42</span><span>ora</span></div>
+</div>
+</div>
+</div>
+
+<div class="grid-2">
+
+<div class="card">
+<div class="c-h"><h3>PUN day-ahead · prezzi di domani</h3><small>Fonte: GME · aggiornato 14:30</small></div>
+
+<div class="pun-chart">
+<svg viewBox="0 0 400 200">
+<defs>
+<linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#02c5ae" stop-opacity=".5"/>
+<stop offset="1" stop-color="#02c5ae" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M0,140 L16,132 L33,125 L50,118 L66,108 L83,95 L100,78 L116,62 L133,55 L150,58 L166,65 L183,72 L200,85 L216,95 L233,100 L250,90 L266,72 L283,55 L300,40 L316,32 L333,30 L350,35 L366,55 L383,80 L400,105 L400,200 L0,200 Z" fill="url(#g1)"/>
+<path d="M0,140 L16,132 L33,125 L50,118 L66,108 L83,95 L100,78 L116,62 L133,55 L150,58 L166,65 L183,72 L200,85 L216,95 L233,100 L250,90 L266,72 L283,55 L300,40 L316,32 L333,30 L350,35 L366,55 L383,80 L400,105" fill="none" stroke="#02c5ae" stroke-width="2"/>
+<line x1="133" y1="45" x2="133" y2="200" stroke="#ff637e" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+<line x1="333" y1="20" x2="333" y2="200" stroke="#5a52ff" stroke-width="2" opacity=".8"/>
+<circle cx="333" cy="30" r="5" fill="#5a52ff" stroke="#0a0820" stroke-width="2"/>
+<text x="333" y="18" text-anchor="middle" fill="#aca8ff" font-size="9" font-weight="700">più basso</text>
+<circle cx="133" cy="55" r="4" fill="#ff637e"/>
+<text x="133" y="43" text-anchor="middle" fill="#ff637e" font-size="8">picco</text>
+<text x="4" y="195" fill="#9c97c8" font-size="8">00</text>
+<text x="100" y="195" fill="#9c97c8" font-size="8">06</text>
+<text x="200" y="195" fill="#9c97c8" font-size="8">12</text>
+<text x="300" y="195" fill="#9c97c8" font-size="8">18</text>
+<text x="390" y="195" fill="#9c97c8" font-size="8">24</text>
+</svg>
+</div>
+<div class="pun-legend">
+<div><span class="peak">▼ Picco</span><b>08:00 · 0,212 €</b></div>
+<div><span class="pun-now-ind">▼ Finestra cheap</span><b>02-04 · 0,071 €</b></div>
+<div><span class="cheap">▼ Consigliato</span><b>14-16 · 0,091 €</b></div>
+</div>
+</div>
+
+<div class="card">
+<div class="c-h"><h3>Scheduler intelligente</h3><small>Ottimizzato sul PUN</small></div>
+<div class="sch">
+<div class="sch-item queued">
+<div class="sch-ic">🚗</div>
+<div class="sch-name"><b>Auto elettrica</b><small>Tesla Model Y · 45 kWh</small></div>
+<div class="sch-time">02:00 → 06:00</div>
+<div class="sch-save">-4,80 €</div>
+</div>
+<div class="sch-item queued">
+<div class="sch-ic">🌡️</div>
+<div class="sch-name"><b>Pompa di calore</b><small>Riscalda buffer</small></div>
+<div class="sch-time">03:00 → 05:30</div>
+<div class="sch-save">-2,40 €</div>
+</div>
+<div class="sch-item queued">
+<div class="sch-ic">🧺</div>
+<div class="sch-name"><b>Lavatrice</b><small>60°C · programma eco</small></div>
+<div class="sch-time">14:30</div>
+<div class="sch-save">-0,85 €</div>
+</div>
+<div class="sch-item now">
+<div class="sch-ic">🍳</div>
+<div class="sch-name"><b>Forno</b><small>In uso ora</small></div>
+<div class="sch-time">ora · F2</div>
+<div class="sch-save">+0,64 €</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="btm">
+
+<div class="stat-card">
+<div class="ic-h">⚡</div>
+<b>214 <span style="font-size:.95rem;color:var(--mut);font-weight:600">kWh</span></b>
+<small>Consumo mese in corso</small>
+<div class="sv">▼ 12% vs aprile scorso</div>
+</div>
+
+<div class="stat-card green">
+<div class="ic-h">💰</div>
+<b>-61 €</b>
+<small>Risparmio scheduler ultimo mese</small>
+<div class="sv">▲ via ottimizzazione PUN</div>
+</div>
+
+<div class="stat-card or">
+<div class="ic-h">🔌</div>
+<b>3 / 5</b>
+<small>Dispositivi connessi al dongle Chain2</small>
+<div class="sv">⚙️ Aggiungi Tesla + PDC</div>
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script>
+// fake live counter
+setInterval(()=>{
+  const el=document.querySelector('.live-big');
+  if(!el)return;
+  const cur=parseInt(el.textContent.replace(/[^0-9]/g,''));
+  const next=Math.max(1800,Math.min(2800,cur+Math.floor((Math.random()-.5)*60)));
+  el.innerHTML=next.toLocaleString('it').replace(/\./,'<em>.</em>')+'<span>W</span>';
+},1400);
+</script>
+
+</body></html>

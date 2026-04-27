@@ -115,7 +115,7 @@ def seed(conn, data, dry_run=False):
             stats["skipped_invalid_email"] += 1
             continue
         market = (r.get("market") or "").strip()
-        if market not in ("IT", "ES", "FR"):
+        if market not in ("IT", "ES", "FR", "UK", "PT"):
             stats["skipped_invalid_market"] += 1
             continue
         key = email.lower()
@@ -352,7 +352,7 @@ def verify(conn, data):
     log(f"topics:      {n_t}")
     log(f"reports_sent:{n_r}")
 
-    for m in ("IT", "ES", "FR"):
+    for m in ("IT", "ES", "FR", "UK", "PT"):
         nj = cur.execute(
             "SELECT COUNT(*) FROM journalists WHERE market=?", (m,)
         ).fetchone()[0]

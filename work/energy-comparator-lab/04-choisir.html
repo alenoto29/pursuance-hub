@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papernest · Simulatore bolletta inline</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pp:#5a52ff;--pp-d:#3e38b2;--pp-bg:#f6f5ff;--tl:#02c5ae;--tl-d:#018979;--ink:#110f32;--mut:#5a6678;--line:#e6e6ef;--bg:#fafafe;--ok:#00bc7d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
+.ctr{max-width:1080px;margin:0 auto;padding:0 20px}
+.hdr{background:#fff;padding:16px 0;border-bottom:1px solid var(--line)}
+.nv{display:flex;align-items:center;gap:36px;font-weight:700}
+.lg{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.lg::before{content:'';display:inline-block;width:22px;height:22px;background:var(--pp);border-radius:6px;margin-right:8px;vertical-align:-4px}
+.nv ul{list-style:none;display:flex;gap:22px;font-size:.92rem;font-weight:500}
+.nv ul a{color:var(--mut);text-decoration:none}
+.nv ul a:hover{color:var(--pp)}
+.nv ul a.on{color:var(--ink);font-weight:600}
+.nv .sgn{margin-left:auto;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:.88rem;text-decoration:none;font-weight:600}
+.hero{padding:48px 0 24px;text-align:center}
+.eye{display:inline-block;background:var(--pp-bg);color:var(--pp);font-weight:700;padding:6px 14px;border-radius:20px;font-size:.8rem;letter-spacing:.04em;margin-bottom:16px;border:1px solid #e0dcff}
+.eye::before{content:'★ '}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:14px;max-width:820px;margin-left:auto;margin-right:auto}
+.hero h1 em{background:linear-gradient(120deg,transparent 60%,rgba(90,82,255,.2) 60%);font-style:normal;padding:0 6px}
+.hero p{color:var(--mut);font-size:1.05rem;max-width:620px;margin:0 auto;margin-bottom:32px}
+.sim{background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px 40px 32px;box-shadow:0 12px 40px rgba(90,82,255,.06);margin-bottom:32px}
+.steps{display:flex;gap:10px;margin-bottom:24px}
+.step{flex:1;height:6px;background:var(--line);border-radius:3px}
+.step.active{background:var(--pp)}
+.step.done{background:var(--tl)}
+.stepn{font-size:.75rem;font-weight:700;color:var(--mut);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase}
+.stepn b{color:var(--pp)}
+.sim h2{font-size:1.55rem;font-weight:800;margin-bottom:20px;letter-spacing:-.02em}
+.optg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;transition:all .18s;user-select:none}
+.opt:hover{border-color:var(--pp);transform:translateY(-2px)}
+.opt.on{border-color:var(--pp);background:var(--pp-bg)}
+.opt .ic{font-size:1.8rem;display:block;margin-bottom:6px}
+.opt b{display:block;font-weight:700;font-size:.92rem}
+.opt small{color:var(--mut);font-size:.75rem}
+.slider-group{margin:24px 0}
+.sg-lbl{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600;font-size:.92rem}
+.sg-lbl b{color:var(--pp);font-size:1.1rem;font-weight:800}
+.rng{width:100%;-webkit-appearance:none;appearance:none;height:8px;background:linear-gradient(90deg,var(--pp) 0%,var(--pp) var(--p,50%),var(--line) var(--p,50%),var(--line) 100%);border-radius:4px;outline:none}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--pp);cursor:pointer;box-shadow:0 2px 8px rgba(90,82,255,.4)}
+.rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--pp);cursor:pointer}
+.live{background:var(--pp-bg);border-radius:14px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;border:1px solid #e0dcff}
+.live small{font-size:.72rem;font-weight:700;color:var(--pp-d);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+.live .big{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.live .big em{font-style:normal;font-size:.95rem;color:var(--mut);font-weight:600;margin-left:4px}
+.lvr{display:flex;gap:20px}
+.lvr .v{min-width:140px}
+.gobtn{background:var(--pp);color:#fff;padding:14px 26px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:.95rem;font-family:inherit;letter-spacing:.01em;transition:all .15s}
+.gobtn:hover{background:var(--pp-d);transform:translateY(-1px)}
+
+.results{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 40px;box-shadow:0 12px 40px rgba(90,82,255,.06)}
+.rt{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.rt em{color:var(--pp);font-style:normal}
+.rsub{color:var(--mut);margin-bottom:22px;font-size:.95rem}
+.off-list{display:grid;gap:12px}
+.ol-item{display:grid;grid-template-columns:40px 1fr 130px 130px;align-items:center;gap:18px;padding:16px;border:1px solid var(--line);border-radius:12px;transition:all .18s}
+.ol-item:hover{border-color:var(--pp);transform:translateX(4px)}
+.ol-item.top{border-color:var(--pp);background:linear-gradient(90deg,var(--pp-bg),#fff 30%)}
+.ol-num{background:var(--ink);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.88rem}
+.ol-item.top .ol-num{background:var(--pp)}
+.ol-body h4{font-weight:700;font-size:1rem;margin-bottom:2px}
+.ol-body small{color:var(--mut);font-size:.82rem}
+.ol-pri b{font-size:1.4rem;font-weight:800;color:var(--ink);display:block;line-height:1;letter-spacing:-.02em}
+.ol-pri small{font-size:.72rem;color:var(--mut);display:block}
+.ol-pri .sv{color:var(--ok);font-weight:700;font-size:.85rem;display:block;margin-top:2px}
+.ol-cta{background:var(--pp);color:#fff;padding:10px;text-align:center;border-radius:8px;font-weight:700;font-size:.85rem;text-decoration:none}
+.ol-cta:hover{background:var(--pp-d)}
+.bln{background:linear-gradient(135deg,var(--pp-bg) 0%,#eef0ff 100%);padding:20px;border-radius:14px;margin-top:20px;border:1px dashed var(--pp);display:flex;gap:16px;align-items:center}
+.bln .emo{font-size:2.4rem}
+.bln b{font-weight:700;display:block;margin-bottom:2px}
+.bln small{color:var(--mut);font-size:.9rem}
+.foot{padding:28px 0 64px;text-align:center;color:var(--mut);font-size:.88rem}
+.foot b{color:var(--ink)}
+@media(max-width:700px){.optg{grid-template-columns:1fr 1fr}.sim,.results{padding:22px}.ol-item{grid-template-columns:1fr;text-align:left}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+<div class="ctr nv">
+<a class="lg">papernest</a>
+<ul>
+<li><a class="on">Simulatore</a></li>
+<li><a>Luce</a></li>
+<li><a>Gas</a></li>
+<li><a>Dual fuel</a></li>
+<li><a>Guide</a></li>
+</ul>
+<a class="sgn">Login →</a>
+</div>
+</header>
+
+<main class="ctr">
+
+<section class="hero">
+<span class="eye">Simulatore 2026 · gratis e imparziale</span>
+<h1>Scopri quanto puoi <em>risparmiare</em> sulla tua bolletta luce in 60 secondi</h1>
+<p>4 domande semplici. Nessun dato personale richiesto fino al risultato. Confronto fra 34 fornitori mercato libero.</p>
+</section>
+
+<section class="sim">
+<div class="stepn">Step <b>3</b> di 4 · Le tue abitudini</div>
+<div class="steps"><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div></div>
+
+<h2>Che tipo di abitazione hai?</h2>
+<div class="optg">
+<div class="opt"><span class="ic">🏠</span><b>Villa</b><small>&gt; 120 m²</small></div>
+<div class="opt on"><span class="ic">🏢</span><b>Appartamento</b><small>60-100 m²</small></div>
+<div class="opt"><span class="ic">🛋️</span><b>Monolocale</b><small>&lt; 50 m²</small></div>
+<div class="opt"><span class="ic">🏘️</span><b>Seconda casa</b><small>Utilizzo saltuario</small></div>
+</div>
+
+<div class="slider-group">
+<div class="sg-lbl"><span>Persone che vivono in casa</span><b id="p1">3 persone</b></div>
+<input type="range" class="rng" id="r1" min="1" max="6" value="3" style="--p:40%">
+</div>
+
+<div class="slider-group">
+<div class="sg-lbl"><span>Consumo elettrico stimato</span><b id="p2">2.700 kWh/anno</b></div>
+<input type="range" class="rng" id="r2" min="1500" max="6000" value="2700" step="100" style="--p:27%">
+</div>
+
+<div class="slider-group">
+<div class="sg-lbl"><span>Ore di utilizzo giornaliero</span><b id="p3">Media · 4-8 h</b></div>
+<input type="range" class="rng" id="r3" min="1" max="5" value="3" style="--p:50%">
+</div>
+
+<div class="live">
+<div class="lvr">
+<div class="v"><small>Spesa stimata attuale</small><div class="big">512 <em>€/anno</em></div></div>
+<div class="v"><small>Possibile risparmio</small><div class="big" style="color:var(--ok)">-175 <em>€/anno</em></div></div>
+</div>
+<button class="gobtn">Vedi offerte →</button>
+</div>
+</section>
+
+<section class="results">
+<div class="rt">Le 3 offerte <em>cucite su di te</em></div>
+<p class="rsub">Calcolato sul tuo profilo · 2.700 kWh · 3 persone · Milano · Mercato Libero. Ricalcolo live a ogni slider.</p>
+
+<div class="off-list">
+
+<div class="ol-item top">
+<div class="ol-num">1</div>
+<div class="ol-body"><h4>Illumia · Luce Flex</h4><small>Variabile PUN · 24 mesi · 100% verde · Switch 14 gg</small></div>
+<div class="ol-pri"><b>331 €</b><small>/anno</small><span class="sv">-175 €/anno</span></div>
+<a class="ol-cta">Attiva →</a>
+</div>
+
+<div class="ol-item">
+<div class="ol-num">2</div>
+<div class="ol-body"><h4>Engie · Energia PuntoFisso 12M</h4><small>Fisso 0,1147 €/kWh · Verde · CCV 7 €/mese</small></div>
+<div class="ol-pri"><b>394 €</b><small>/anno</small><span class="sv">-112 €</span></div>
+<a class="ol-cta">Attiva →</a>
+</div>
+
+<div class="ol-item">
+<div class="ol-num">3</div>
+<div class="ol-body"><h4>Illumia · Energia Lunga Luce</h4><small>Fisso 0,119 €/kWh · 24 mesi · Verde</small></div>
+<div class="ol-pri"><b>405 €</b><small>/anno</small><span class="sv">-101 €</span></div>
+<a class="ol-cta">Attiva →</a>
+</div>
+
+</div>
+
+<div class="bln">
+<div class="emo">📄</div>
+<div>
+<b>Vuoi il confronto dettagliato via email?</b>
+<small>Ricevi PDF con scheda confrontabilità ARERA di ogni offerta + guida "come leggere la tua bolletta". Nessuno spam.</small>
+</div>
+<button class="gobtn" style="flex-shrink:0">Invia PDF</button>
+</div>
+</section>
+
+</main>
+
+<div class="foot">
+papernest è un servizio <b>gratuito e indipendente</b>. Ricalcoliamo i risultati in tempo reale mentre muovi gli slider. <br>
+Dati aggiornati giornalmente dal Portale Offerte ARERA. <b>0 costi nascosti · 0 fee cliente</b>.
+</div>
+
+<script>
+const r1=document.getElementById('r1'),p1=document.getElementById('p1');
+const r2=document.getElementById('r2'),p2=document.getElementById('p2');
+const r3=document.getElementById('r3'),p3=document.getElementById('p3');
+const livemap=['Poco · 1-4h','Basso · 2-4h','Media · 4-8h','Alta · 8-12h','Molto alta · 12+h'];
+function set(el,pct){el.style.setProperty('--p',pct+'%')}
+r1.oninput=e=>{p1.textContent=e.target.value+' person'+(e.target.value==1?'a':'e');set(r1,(e.target.value-1)/5*100)};
+r2.oninput=e=>{p2.textContent=parseInt(e.target.value).toLocaleString('it')+' kWh/anno';set(r2,(e.target.value-1500)/4500*100)};
+r3.oninput=e=>{p3.textContent=livemap[e.target.value-1];set(r3,(e.target.value-1)/4*100)};
+document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on')});
+</script>
+
+</body></html>

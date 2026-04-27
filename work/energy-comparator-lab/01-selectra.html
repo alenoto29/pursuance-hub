@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papernest · confronta offerte luce 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pp:#5a52ff;--pp-d:#3e38b2;--pp-bg:#f6f5ff;--tl:#02c5ae;--tl-d:#018979;--ink:#110f32;--mut:#5a6678;--line:#e6e6ef;--bg:#fafafe;--ok:#00bc7d;--warn:#ff2056}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5;font-size:15px}
+a{color:inherit;text-decoration:none}
+.hdr{background:#fff;border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.ctr{max-width:1200px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;gap:36px}
+.logo{font-weight:800;font-size:1.4rem;color:var(--ink);letter-spacing:-.03em}
+.logo::before{content:'';display:inline-block;width:20px;height:20px;background:var(--pp);border-radius:5px;margin-right:8px;vertical-align:-3px;position:relative}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:.92rem;font-weight:500;color:var(--mut)}
+.nav ul a:hover{color:var(--pp)}
+.nav ul a.on{color:var(--ink);font-weight:600}
+.phone{margin-left:auto;background:var(--pp);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;font-size:.88rem}
+.phone:hover{background:var(--pp-d)}
+.phone::before{content:'📞 '}
+.hero{background:linear-gradient(135deg,var(--pp-bg) 0%,#fff 80%);padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:2.4rem;font-weight:800;max-width:820px;margin-bottom:10px;letter-spacing:-.025em;line-height:1.1}
+.hero h1 em{color:var(--pp);font-style:normal}
+.hero p{color:var(--mut);font-size:1.05rem;max-width:680px;margin-bottom:20px}
+.bcrm{color:var(--mut);font-size:.82rem;margin-bottom:14px}
+.bcrm a{color:var(--pp)}
+.main{padding:36px 0 80px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:32px}
+.side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:88px;height:fit-content}
+.side h3{font-size:.95rem;font-weight:700;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.side h3::before{content:'⚙️';font-size:.9rem}
+.filter{margin-bottom:18px}
+.filter label{font-size:.78rem;font-weight:600;display:block;margin-bottom:8px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.sld{width:100%;appearance:none;-webkit-appearance:none;background:var(--line);height:4px;border-radius:2px;outline:none}
+.sld::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--pp);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 6px rgba(90,82,255,.4)}
+.chk{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.88rem;cursor:pointer;color:var(--mut)}
+.chk input{accent-color:var(--pp)}
+.chk:hover{color:var(--ink)}
+.val{font-weight:700;color:var(--pp);font-size:.88rem}
+.podi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:28px}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px 20px;position:relative;transition:all .2s;text-align:center}
+.p-card:hover{border-color:var(--pp);box-shadow:0 10px 30px rgba(90,82,255,.12);transform:translateY(-2px)}
+.p-card .rank{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--pp);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.p-card.winner{border-color:var(--pp);border-width:2px;background:linear-gradient(180deg,var(--pp-bg) 0%,#fff 40%)}
+.p-card.winner .rank{background:var(--tl);color:#fff}
+.p-card .bdg{background:var(--tl);color:#fff;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase}
+.p-card .bdg.alt{background:var(--pp-bg);color:var(--pp)}
+.p-card .forn{font-weight:600;font-size:.85rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.p-card .off{font-weight:700;font-size:1.05rem;margin:4px 0 14px;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.p-card .price{font-size:2.4rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.p-card .price small{font-size:.82rem;color:var(--mut);font-weight:500}
+.p-card .sav{background:#ecfdf5;color:var(--ok);font-weight:700;padding:6px;border-radius:6px;margin:12px 0;font-size:.82rem}
+.p-card ul{list-style:none;font-size:.82rem;color:var(--mut);margin:12px 0;text-align:left}
+.p-card ul li{padding:5px 0;display:flex;gap:8px;border-bottom:1px dashed var(--line)}
+.p-card ul li::before{content:'✓';color:var(--tl);font-weight:700}
+.btn{display:block;background:var(--pp);color:#fff;padding:12px;border-radius:8px;font-weight:600;margin-top:10px;transition:all .15s;text-align:center}
+.btn:hover{background:var(--pp-d)}
+.btn.out{background:#fff;color:var(--pp);border:2px solid var(--pp)}
+.btn.out:hover{background:var(--pp);color:#fff}
+.list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.list-head h2{font-size:1.25rem;font-weight:700}
+.sort{font-size:.88rem;color:var(--mut)}
+.sort select{margin-left:8px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-family:inherit;background:#fff;color:var(--ink)}
+.row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:10px;display:grid;grid-template-columns:70px 1fr 150px 130px;gap:18px;align-items:center;transition:border-color .2s}
+.row:hover{border-color:var(--pp)}
+.row-logo{width:56px;height:56px;background:var(--pp-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--pp);font-size:.88rem;border:1px solid var(--line)}
+.row-body{min-width:0}
+.row-body h4{font-weight:600;font-size:1rem;margin-bottom:4px}
+.row-body .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--pp-bg);color:var(--pp);font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:4px}
+.tag.gr{background:#ecfdf5;color:var(--ok)}
+.tag.tl{background:#f2fcfb;color:var(--tl-d)}
+.row-price{text-align:right}
+.row-price b{font-size:1.3rem;font-weight:800;color:var(--ink);display:block;letter-spacing:-.02em}
+.row-price small{font-size:.75rem;color:var(--mut)}
+.row-price .sv{color:var(--ok);font-weight:700;font-size:.8rem}
+.row .btn{margin:0;padding:10px 14px;font-size:.88rem}
+.trust{margin-top:36px;padding:24px 28px;background:var(--pp-bg);border-radius:14px;display:flex;gap:20px;align-items:center;border:1px solid #e0dcff}
+.trust-icon{font-size:2.2rem}
+.trust h3{font-weight:600;font-size:1rem;margin-bottom:2px}
+.trust p{color:var(--mut);font-size:.88rem}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.podi{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+<div class="ctr nav">
+<a class="logo">papernest</a>
+<ul><li><a class="on">Luce &amp; Gas</a></li><li><a>Internet</a></li><li><a>Trasloco</a></li><li><a>Assicurazioni</a></li><li><a>Guide</a></li></ul>
+<a class="phone">02 620 2921</a>
+</div>
+</header>
+
+<section class="hero">
+<div class="ctr">
+<div class="bcrm"><a>Home</a> › <a>Energia</a> › <strong>Confronta offerte luce</strong></div>
+<h1>Confronta le offerte luce 2026 — <em>risparmia fino a 175 €/anno</em></h1>
+<p>Un consulente papernest ti richiama gratis entro 3 minuti. Confronto fra 34 fornitori mercato libero, scheda di confrontabilità ARERA inclusa. Nessun costo per te.</p>
+</div>
+</section>
+
+<section class="main">
+<div class="ctr layout">
+
+<aside class="side">
+<h3>Filtra offerte</h3>
+<div class="filter">
+<label>Consumo annuo</label>
+<input type="range" class="sld" min="1500" max="6000" value="2700">
+<div class="val">2.700 kWh/anno</div>
+</div>
+<div class="filter">
+<label>Tipo prezzo</label>
+<label class="chk"><input type="checkbox" checked> Fisso</label>
+<label class="chk"><input type="checkbox" checked> Variabile (indicizzato PUN)</label>
+<label class="chk"><input type="checkbox"> PLACET</label>
+</div>
+<div class="filter">
+<label>Caratteristiche</label>
+<label class="chk"><input type="checkbox"> 100% rinnovabile</label>
+<label class="chk"><input type="checkbox"> No deposito cauzionale</label>
+<label class="chk"><input type="checkbox" checked> Solo online</label>
+<label class="chk"><input type="checkbox"> Attivabile in 24h</label>
+</div>
+<div class="filter">
+<label>Fornitore</label>
+<label class="chk"><input type="checkbox" checked> Engie</label>
+<label class="chk"><input type="checkbox" checked> Illumia</label>
+<label class="chk"><input type="checkbox" checked> Iren</label>
+<label class="chk"><input type="checkbox" checked> Magis</label>
+</div>
+</aside>
+
+<div>
+
+<div class="podi">
+<div class="p-card">
+<span class="rank">2</span>
+<div class="bdg alt">Miglior fisso</div>
+<div class="forn">Engie</div>
+<div class="off">Energia PuntoFisso 12 Mesi</div>
+<div class="price">394<small> €/anno</small></div>
+<div class="sav">Risparmi 112 €/anno</div>
+<ul><li>Prezzo bloccato 12 mesi</li><li>0,1147 €/kWh</li><li>Energia verde certificata</li></ul>
+<a class="btn out">Scopri offerta</a>
+</div>
+
+<div class="p-card winner">
+<span class="rank">1</span>
+<div class="bdg">Scelta papernest</div>
+<div class="forn">Illumia</div>
+<div class="off">Luce Flex Variabile</div>
+<div class="price">331<small> €/anno</small></div>
+<div class="sav">Risparmi 175 €/anno</div>
+<ul><li>Prezzo indicizzato PUN</li><li>Zero spread su kWh</li><li>Attivabile in 24h</li></ul>
+<a class="btn">Richiamami gratis</a>
+</div>
+
+<div class="p-card">
+<span class="rank">3</span>
+<div class="bdg alt">Green</div>
+<div class="forn">Illumia</div>
+<div class="off">Energia Lunga Luce</div>
+<div class="price">405<small> €/anno</small></div>
+<div class="sav">Risparmi 101 €/anno</div>
+<ul><li>Fisso 24 mesi</li><li>0,119 €/kWh</li><li>Origine 100% rinnovabile</li></ul>
+<a class="btn out">Scopri offerta</a>
+</div>
+</div>
+
+<div class="list-head">
+<h2>Tutte le offerte <span style="color:var(--mut);font-weight:500;font-size:.95rem">(8)</span></h2>
+<div class="sort">Ordina: <select><option>Prezzo crescente</option><option>Risparmio annuo</option><option>Valutazione</option></select></div>
+</div>
+
+<div class="row">
+<div class="row-logo">Magis</div>
+<div class="row-body"><h4>Mia Luce Fix</h4><div class="tags"><span class="tag">FISSO 12M</span><span class="tag tl">0,1215 €/kWh</span><span class="tag">CCV 8 €/mese</span></div></div>
+<div class="row-price"><b>424 €</b><small>/anno</small><div class="sv">Risparmi 82 €</div></div>
+<a class="btn out">Confronta</a>
+</div>
+
+<div class="row">
+<div class="row-logo">Engie</div>
+<div class="row-body"><h4>Energia VedoChiaro Luce</h4><div class="tags"><span class="tag">VARIABILE PUN</span><span class="tag tl">+0,008 €/kWh</span><span class="tag">CCV 7 €/mese</span></div></div>
+<div class="row-price"><b>430 €</b><small>/anno</small><div class="sv">Risparmi 76 €</div></div>
+<a class="btn out">Confronta</a>
+</div>
+
+<div class="row">
+<div class="row-logo">Magis</div>
+<div class="row-body"><h4>Mia Luce Variabile</h4><div class="tags"><span class="tag">INDICIZZATA</span><span class="tag tl">PUN +0,01664 €/kWh</span><span class="tag">CCV 10 €/mese</span></div></div>
+<div class="row-price"><b>489 €</b><small>/anno</small><div class="sv">Risparmi 17 €</div></div>
+<a class="btn out">Confronta</a>
+</div>
+
+<div class="row">
+<div class="row-logo">Iren</div>
+<div class="row-body"><h4>Web Self Luce Prezzo Fisso</h4><div class="tags"><span class="tag">FISSO 12M</span><span class="tag tl">0,143 €/kWh</span><span class="tag">CCV 10 €/mese</span></div></div>
+<div class="row-price"><b>506 €</b><small>/anno</small></div>
+<a class="btn out">Confronta</a>
+</div>
+
+<div class="row">
+<div class="row-logo">Iren</div>
+<div class="row-body"><h4>10x3 Luce Variabile Verde</h4><div class="tags"><span class="tag gr">GREEN</span><span class="tag tl">PUN +0,0332 €/kWh</span><span class="tag">CCV 13 €/mese</span></div></div>
+<div class="row-price"><b>570 €</b><small>/anno</small></div>
+<a class="btn out">Confronta</a>
+</div>
+
+<div class="trust">
+<div class="trust-icon">🛡️</div>
+<div>
+<h3>papernest è un servizio gratuito e imparziale</h3>
+<p>Il ranking si ricalcola sul tuo profilo di consumo a ogni filtro. Scheda di confrontabilità ARERA consultabile per ciascuna offerta. Commissione ricevuta dai fornitori partner: sempre pubblica, non influenza il ranking.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<script>
+document.querySelector('.sld').addEventListener('input',e=>{
+  document.querySelector('.val').textContent=parseInt(e.target.value).toLocaleString('it')+' kWh/anno';
+});
+</script>
+</body></html>

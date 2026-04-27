@@ -112,7 +112,7 @@ CREATE TABLE publishers (
     publisher_scope TEXT CHECK(publisher_scope IN ('national','regional','local','trade','')),
     media_group TEXT,
     media_type TEXT,
-    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR')),
+    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR','UK','PT')),
     region TEXT,
     -- Enrichment v3 (migration 003, Exa pipeline)
     editorial_team_url TEXT,
@@ -135,7 +135,7 @@ CREATE TABLE journalists (
     last_name TEXT,
     job_title TEXT,
     publisher_id INTEGER REFERENCES publishers(id),
-    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR')),
+    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR','UK','PT')),
     email_type TEXT CHECK(email_type IN ('Personal','General','')),
     response_status TEXT CHECK(response_status IN (
         'not answered','answered','report sent','converted','non existent',''
@@ -194,7 +194,7 @@ CREATE INDEX idx_jt_topic ON journalist_topics(topic_id);
 CREATE TABLE campaigns (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
-    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR')),
+    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR','UK','PT')),
     date_start TEXT,
     date_end TEXT,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,

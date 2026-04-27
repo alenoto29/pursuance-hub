@@ -410,6 +410,10 @@ def _detect_market(filename: str) -> str:
         return "ES"
     if "🇫🇷" in filename:
         return "FR"
+    if "🇬🇧" in filename:
+        return "UK"
+    if "🇵🇹" in filename:
+        return "PT"
     return ""
 
 
@@ -418,7 +422,7 @@ def _extract_campaign(filename: str) -> str:
 
     'DB Journalists - 🇪🇸 Regional DB bono social.csv' → 'Regional DB bono social'
     """
-    for flag in ("🇮🇹 ", "🇪🇸 ", "🇫🇷 "):
+    for flag in ("🇮🇹 ", "🇪🇸 ", "🇫🇷 ", "🇬🇧 ", "🇵🇹 "):
         if flag in filename:
             return filename.split(flag, 1)[1].replace(".csv", "").strip()
     return filename.replace("DB Journalists - ", "").replace(".csv", "").strip()
@@ -648,7 +652,7 @@ def merge_enrichment(journalists: list[dict]) -> int:
 
 def compute_stats(journalists: list[dict]) -> dict:
     """Compute dashboard KPI stats from journalist list."""
-    markets = {"IT": [], "ES": [], "FR": []}
+    markets = {"IT": [], "ES": [], "FR": [], "UK": [], "PT": []}
     for j in journalists:
         markets[j["market"]].append(j)
 

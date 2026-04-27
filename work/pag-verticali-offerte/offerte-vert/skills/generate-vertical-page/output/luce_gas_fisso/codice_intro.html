@@ -1,0 +1,235 @@
+<!-- offerte-vert / block 01 — Intro (codice_intro WP field) — DUAL FISSO
+     Include: ppn-intro + ARERA badge + ppn-podium + ppn-accordion + ppn-cta-block-double (x2)
+     Spec: ../SPEC.md § Blocco 01
+     Customizzazioni:
+       - No star rating (rating omesso + CSS fallback)
+       - Phone CTA nella prima card (Magis MIA FIX WEB, highlighted, partner)
+       - Badge "Partner di Papernest" (viola pieno) per Magis + Iren
+       - Badge "Non partner di Papernest" (viola outline) per Octopus
+       - Accordion DOPO il podio (non prima)
+       - JS badge injection: match per contenuto card (robusto a reordering del componente) -->
+
+<style>  /* ── Spacing compatto intro: ridurre whitespace tra blocchi ── */
+  .pvo-intro-wrap ppn-intro { display: block; margin: 0 0 4px; }
+  /* ── ARERA update pill ── */
+  .pvo-intro-arera {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    background-color: #f0f3ff;
+    border: 1px solid #e0e7ff;
+    border-radius: 9999px;
+    margin: 4px 0 10px;
+  }
+  .pvo-intro-arera-dot {
+    width: 8px; height: 8px;
+    background-color: #5a52ff;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .pvo-intro-arera-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: #5a52ff;
+    letter-spacing: 0.1px;
+    font-family: inherit;
+  }
+  /* ── ppn-podium wrapper ── */
+  .pvo-intro-wrap ppn-podium { display: block; position: relative; max-width: 100%; overflow: hidden; }
+  .pvo-intro-wrap img { max-width: 100%; height: auto; }
+  /* Ridurre padding eccessivo del podium server-rendered (Tailwind py-20 = 80px) */
+  .pvo-podio-outer section { padding-top: 12px !important; padding-bottom: 8px !important; }
+  .pvo-podio-outer section > div { gap: 16px !important; }
+  /* Hide star rating + collassa lo spazio che occupavano (evita dead whitespace) */
+  .pvo-intro-wrap ppn-podium [class*="rating"],
+  .pvo-intro-wrap ppn-podium [class*="star"],
+  .pvo-intro-wrap ppn-podium [class*="Rating"],
+  .pvo-intro-wrap ppn-podium [class*="Star"],
+  .pvo-intro-wrap ppn-podium [class*="vote"] {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  /* Compatta il padding interno delle card + centra contenuto per armonia spaziale */
+  .pvo-intro-wrap ppn-podium [class*="card"],
+  .pvo-intro-wrap ppn-podium [class*="item"],
+  .pvo-intro-wrap ppn-podium [class*="col"] {
+    padding-bottom: 18px !important;
+    text-align: center !important;
+  }
+  .pvo-intro-wrap ppn-podium [class*="card"] *,
+  .pvo-intro-wrap ppn-podium [class*="item"] *,
+  .pvo-intro-wrap ppn-podium [class*="col"] * {
+    text-align: center !important;
+  }
+  /* ── Mobile podium custom ── */
+  .pvo-podio-mobile { display: none; }
+  @media (max-width: 767px) {
+    .pvo-podio-outer { display: none !important; }
+    .pvo-podio-mobile { display: block !important; margin: 8px 0 12px; font-family: inherit; }
+    .pvo-podio-m-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px 1px rgba(127,131,152,0.20);
+      padding: 20px 16px 16px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .pvo-podio-m-card--highlight {
+      border: 2px solid #5a52ff;
+      margin-bottom: 10px;
+    }
+    .pvo-podio-m-row {
+      display: flex;
+      gap: 10px;
+    }
+    .pvo-podio-m-row > .pvo-podio-m-card {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 30px 8px 12px;
+    }
+    .pvo-podio-m-logo {
+      max-height: 44px;
+      max-width: 60%;
+      width: auto;
+      margin: 4px auto 10px;
+      display: block;
+      object-fit: contain;
+    }
+    .pvo-podio-m-logo-sm {
+      max-height: 32px;
+      max-width: 78%;
+      width: auto;
+      margin: 4px auto 8px;
+      display: block;
+      object-fit: contain;
+    }
+    .pvo-podio-m-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #212430;
+      margin: 0 0 6px;
+      line-height: 1.2;
+    }
+    .pvo-podio-m-title-sm {
+      font-size: 11px;
+      font-weight: 800;
+      color: #212430;
+      margin: 0 0 4px;
+      line-height: 1.25;
+      min-height: 2.5em;
+    }
+    .pvo-podio-m-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #5a52ff;
+      margin: 0 0 12px;
+    }
+    .pvo-podio-m-price-sm {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5a52ff;
+      margin: 0;
+    }
+    .pvo-podio-m-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 10px 18px;
+      background: #5a52ff;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(90,82,255,0.3);
+    }
+  }</style>
+
+<div class="pvo-intro-wrap">
+
+  <!-- 1. Page intro -->
+  <ppn-intro>Firmare una sola offerta <strong>luce e gas a prezzo fisso</strong> è il modo più diretto per congelare in un colpo solo PUN e PSV, senza dover gestire due fornitori distinti per le due materie. Abbiamo passato al setaccio le combinazioni dual attive ad <strong>aprile 2026</strong> sul <a href="https://www.papernest.it/report/guerra-bollette-aumento-prezzi-luce-gas-marzo-2026/" style="color:inherit;text-decoration:none;font-weight:700;">mercato libero</a>, intersecando i bollettini <a href="https://www.papernest.it/luce-gas/mercato-energetico/arera/" style="color:inherit;text-decoration:none;font-weight:700;">ARERA</a> con i listini di oltre 20 brand: trovi qui le <strong>3 migliori combo luce + gas a prezzo fisso</strong> del momento, la tabella completa con stima mensile calcolata su 2.700 kWh e 1.400 Smc all&#x27;anno (famiglia tipo da 4 persone) e un confronto reale tra fisso e variabile.</ppn-intro>
+
+  <!-- 2. ARERA update badge -->
+  <div class="pvo-intro-arera">
+    <span class="pvo-intro-arera-dot"></span>
+    <span class="pvo-intro-arera-text">Aggiornato con dati GME e ARERA a: $IT_today_date$</span>
+  </div>
+
+  <!-- 3. Podium (3 offerte) -->
+  <div class="pvo-podio-outer" style="position:relative;margin-top:-14px;max-width:100%;overflow:hidden;">
+    <ppn-podium podium-title="" podium-items="[{&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png&quot;, &quot;title&quot;: &quot;MIA FIX WEB Luce e Gas&quot;, &quot;subtitle&quot;: &quot;91,86 &euro;/mese&quot;, &quot;highlighted&quot;: true, &quot;cta_call_label&quot;: &quot;02 94 75 68 03&quot;, &quot;cta_call_url&quot;: &quot;tel:0294756803&quot;, &quot;cta_app_label&quot;: &quot;Ti richiamiamo!&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: true}, {&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg&quot;, &quot;title&quot;: &quot;IREN Web Self Luce e Gas Prezzo Fisso&quot;, &quot;subtitle&quot;: &quot;93,68 &euro;/mese&quot;, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot;}, {&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png&quot;, &quot;title&quot;: &quot;Octopus Fissa 12M&quot;, &quot;subtitle&quot;: &quot;96,14 &euro;/mese&quot;, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot;}]"></ppn-podium>
+
+    <div class="pvo-badge-row" style="position:absolute;top:20px;left:0;right:0;display:flex;pointer-events:none;z-index:9999;padding:0 8px;box-sizing:border-box;">
+      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);pointer-events:auto;">Partner di Papernest</span>
+      </div>
+      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);pointer-events:auto;">Partner di Papernest</span>
+      </div>
+      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);pointer-events:auto;">Non partner di Papernest</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE-ONLY: custom podium -->
+  <div class="pvo-podio-mobile">
+    <article class="pvo-podio-m-card pvo-podio-m-card--highlight">
+      <span style="position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:800;padding:0 9px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);z-index:2;">Partner di Papernest</span>
+      <span style="font-size:18px;font-weight:800;color:var(--pvo-primary);display:block;margin-bottom:4px">Magis Energia</span>
+      <h3 class="pvo-podio-m-title">MIA FIX WEB Luce e Gas</h3>
+      <p class="pvo-podio-m-price">91,86 &euro;/mese</p>
+      <a href="tel:0294756803" class="pvo-podio-m-cta">&#128222; 02 94 75 68 03</a>
+    </article>
+    <div class="pvo-podio-m-row">
+      <article class="pvo-podio-m-card">
+        <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);z-index:2;">Partner</span>
+        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren Mercato" class="pvo-podio-m-logo-sm" width="100" height="32" style="max-height:32px;max-width:78%;width:auto;height:auto;">
+        <h4 class="pvo-podio-m-title-sm">IREN Web Self Luce e Gas Prezzo Fisso</h4>
+        <p class="pvo-podio-m-price-sm">93,68 &euro;/mese</p>
+      </article>
+      <article class="pvo-podio-m-card">
+        <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);z-index:2;">Non partner di Papernest</span>
+        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy Italia" class="pvo-podio-m-logo-sm" width="100" height="32" style="max-height:32px;max-width:78%;width:auto;height:auto;">
+        <h4 class="pvo-podio-m-title-sm">Octopus Fissa 12M</h4>
+        <p class="pvo-podio-m-price-sm">96,14 &euro;/mese</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- 4. Accordion (no H2 above) -->
+  <div style="margin-top: -12px; margin-bottom: 12px; max-width: 860px; position:relative; z-index:10;">
+    <ppn-accordion title="Criteri e pesi del nostro algoritmo" as="div">
+      <p style="margin: 0 0 12px 0;">
+        La classifica delle migliori offerte luce e gas a prezzo fisso esce da un algoritmo proprietario su 5 parametri pesati, scelti per garantire trasparenza, confrontabilità e oggettività cross-vettore:
+      </p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Convenienza economica (60%)</h3>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Stima mensile su famiglia tipo da 2.700 kWh + 1.400 Smc/anno, sommando spesa materia luce, materia gas e quote fisse di commercializzazione su entrambi i contratti.</p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">User sentiment (15%)</h3>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Rating aggregato dai commenti verificati su Reddit, YouTube e forum dedicati a luce e gas, scartando recensioni non tracciabili o sponsorizzate.</p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Service quality (15%)</h3>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">KPI di assistenza clienti, chiarezza della bolletta unica luce + gas e tempi medi di gestione per attivazione, voltura e cessazione su entrambe le forniture.</p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Variet&agrave; contrattuale (5%)</h3>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Flessibilit&agrave; tra tariffe luce monorarie, biorarie e multiorarie e tra prezzo fisso e variabile indicizzato a PUN o PSV, per consentire mix sul ramo elettrico e su quello gas.</p>
+      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Brand reliability (5%)</h3>
+      <p style="margin:0 0 2px;font-size:13px;line-height:1.5;color:#383c4c;">Affidabilit&agrave; del fornitore, anzianit&agrave; sul mercato italiano e regolarit&agrave; dei dati pubblicati sul portale ARERA per entrambi i vettori energetici.</p>
+    </ppn-accordion>
+  </div>
+
+  <!-- 5. CTA block double (show when call open) -->
+  <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore combo luce e gas a prezzo fisso del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+  <!-- 6. CTA block double (show when call closed) -->
+  <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore combo luce e gas a prezzo fisso del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+</div>

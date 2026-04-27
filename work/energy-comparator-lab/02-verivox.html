@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papernest · confronto dettagliato luce</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pp:#5a52ff;--pp-d:#3e38b2;--pp-bg:#f6f5ff;--tl:#02c5ae;--tl-d:#018979;--ink:#110f32;--mut:#5a6678;--line:#e6e6ef;--bg:#fafafe;--ok:#00bc7d;--warn:#ff2056;--amb:#ffa500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);font-size:14.5px;line-height:1.5}
+a{color:var(--pp);text-decoration:none}
+.topb{background:var(--ink);color:#aeb3c9;padding:7px 0;font-size:12px}
+.topb .ctr{display:flex;gap:16px;justify-content:flex-end}
+.hdr{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}
+.ctr{max-width:1320px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;gap:36px}
+.logo{font-weight:800;font-size:1.4rem;color:var(--ink);letter-spacing:-.03em}
+.logo::before{content:'';display:inline-block;width:20px;height:20px;background:var(--pp);border-radius:5px;margin-right:8px;vertical-align:-3px}
+.nav ul{display:flex;gap:22px;list-style:none;margin-left:auto;font-size:.9rem}
+.nav ul a{padding:9px 0;font-weight:500;color:var(--mut)}
+.nav ul a.on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--pp);padding-bottom:7px}
+.hero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:28px 0;border-bottom:1px solid var(--line)}
+.hero h1{font-size:1.85rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.hero p{color:var(--mut);margin-bottom:16px}
+.inputs{display:grid;grid-template-columns:160px 200px 200px 200px 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.inputs>div{background:#fff;padding:14px 18px}
+.inputs label{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+.inputs input,.inputs select{border:0;font:inherit;outline:none;width:100%;font-size:1rem;font-weight:600;color:var(--ink);background:transparent}
+.inputs .btn{background:var(--pp);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.inputs .btn:hover{background:var(--pp-d)}
+.hint{font-size:12.5px;color:var(--mut);margin-top:10px}
+.hint b{color:var(--ink)}
+.main{padding:24px 0 64px}
+.subnav{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin-bottom:16px;display:flex;gap:16px;align-items:center;font-size:13px;flex-wrap:wrap}
+.subnav b{color:var(--ink);font-weight:600}
+.subnav label{display:flex;gap:6px;align-items:center;cursor:pointer;padding:4px 8px;border-radius:4px;color:var(--mut)}
+.subnav label:hover{background:var(--pp-bg);color:var(--ink)}
+.subnav label input{accent-color:var(--pp)}
+.subnav .sep{width:1px;height:18px;background:var(--line)}
+.result-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.result-top h2{font-size:1.15rem;font-weight:700}
+.result-top h2 span{color:var(--mut);font-weight:400;margin-left:6px}
+.switcher{display:flex;gap:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.switcher button{border:0;background:none;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;border-right:1px solid var(--line);color:var(--mut)}
+.switcher button:last-child{border-right:0}
+.switcher button.on{background:var(--pp);color:#fff}
+table{width:100%;background:#fff;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+thead{background:var(--pp-bg)}
+thead th{padding:14px 12px;font-weight:700;color:var(--pp-d);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th .qs{color:var(--mut);margin-left:4px;cursor:help;font-size:11px}
+tbody tr{border-bottom:1px solid var(--line);transition:background .12s}
+tbody tr:hover{background:#fafbfc}
+tbody tr.top{background:linear-gradient(90deg,#f8f6ff 0%,#fff 30%);border-left:3px solid var(--pp)}
+tbody td{padding:16px 12px;vertical-align:middle}
+.logo-c{display:flex;align-items:center;gap:10px}
+.logo-c .chip{width:38px;height:38px;border-radius:8px;background:var(--pp-bg);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pp);font-size:13px;border:1px solid var(--line)}
+.logo-c b{font-weight:600}
+.logo-c small{color:var(--mut);font-size:11.5px;display:block}
+.rating{display:flex;align-items:center;gap:5px}
+.stars{color:var(--amb);letter-spacing:-1px;font-size:13px}
+.rating small{font-size:11px;color:var(--mut)}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}
+.badge{padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.bd-green{background:#dcfce7;color:#166534}
+.bd-pp{background:var(--pp-bg);color:var(--pp)}
+.bd-tl{background:#e0f8f6;color:var(--tl-d)}
+.bd-gold{background:#fff4d1;color:#8a6200}
+.bd-gray{background:#eef1f4;color:#556878}
+.price-c b{font-size:1.35rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;display:block}
+.price-c small{font-size:11.5px;color:var(--mut)}
+.save{color:var(--ok);font-weight:700;font-size:13px}
+.save::before{content:'▼ ';font-size:10px}
+.neg{color:var(--warn);font-weight:600;font-size:13px}
+td .actbtn{background:var(--pp);color:#fff;padding:8px 14px;border-radius:6px;font-weight:700;display:inline-block;font-size:12.5px}
+td .actbtn:hover{background:var(--pp-d)}
+td .dti{font-size:11.5px;color:var(--mut);display:block;margin-top:4px}
+td .dti a{color:var(--pp)}
+.meta{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;font-size:13px}
+.meta .it{border-right:1px solid var(--line);padding-right:16px}
+.meta .it:last-child{border-right:0}
+.meta b{display:block;font-size:22px;color:var(--pp);font-weight:800;margin-bottom:2px;letter-spacing:-.02em}
+.meta small{color:var(--mut);display:block}
+.leg{margin-top:24px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--mut);line-height:1.6}
+.leg b{color:var(--ink);font-weight:700}
+@media(max-width:900px){.inputs{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<div class="topb"><div class="ctr"><span>🇮🇹 IT · Italiano</span><a>Assistenza</a><a>Blog</a><a>Metodologia</a></div></div>
+
+<header class="hdr">
+<div class="ctr nav">
+<a class="logo">papernest</a>
+<ul>
+<li><a class="on">Luce</a></li>
+<li><a>Gas</a></li>
+<li><a>Dual Fuel</a></li>
+<li><a>Internet</a></li>
+<li><a>Trasloco</a></li>
+<li><a>Market Data</a></li>
+</ul>
+</div>
+</header>
+
+<section class="hero">
+<div class="ctr">
+<h1>Confronto dettagliato offerte luce · 34 fornitori</h1>
+<p>Scheda di confrontabilità ARERA precompilata. Ranking bayesiano (prezzo × reclami SII × velocità switching × certificazione verde). Zero sponsorizzazioni.</p>
+<div class="inputs">
+<div><label>CAP</label><input value="20121 Milano"></div>
+<div><label>Consumo annuo</label><input value="2.700 kWh"></div>
+<div><label>Residente</label><input value="Sì — domestico"></div>
+<div><label>Potenza</label><select><option>3 kW standard</option><option>4,5 kW</option><option>6 kW</option></select></div>
+<a class="btn">Confronta ora →</a>
+</div>
+<div class="hint">Media zona Milano domestico: <b>487 €/anno</b> · STG Enel vulnerabili: <b>512 €/anno</b> · Potenziale risparmio massimo filtrato: <b>fino a 181 €/anno</b></div>
+</div>
+</section>
+
+<section class="main">
+<div class="ctr">
+
+<div class="subnav">
+<b>Filtri rapidi:</b>
+<label><input type="checkbox" checked> Solo fisso</label>
+<label><input type="checkbox" checked> Solo variabile</label>
+<label><input type="checkbox"> 100% Verde</label>
+<label><input type="checkbox"> No cauzione</label>
+<label><input type="checkbox"> Zero costi nascosti</label>
+<span class="sep"></span>
+<label><input type="checkbox"> Vincolo max 12m</label>
+<label><input type="checkbox"> Bonus benvenuto</label>
+<label><input type="checkbox" checked> Senza chiamata</label>
+<span class="sep"></span>
+<a>Tutti i filtri (23) →</a>
+</div>
+
+<div class="result-top">
+<h2>Risultati <span>· 8 offerte · aggiornato 2 minuti fa</span></h2>
+<div class="switcher"><button class="on">Tabella</button><button>Card</button><button>Grafico</button></div>
+</div>
+
+<table>
+<thead><tr>
+<th>Fornitore</th>
+<th>Offerta</th>
+<th>Tipo<span class="qs">?</span></th>
+<th>Prezzo kWh<span class="qs">?</span></th>
+<th>Quota fissa<span class="qs">?</span></th>
+<th>Durata</th>
+<th>Rating</th>
+<th>Costo annuo</th>
+<th>Risparmio</th>
+<th></th>
+</tr></thead>
+<tbody>
+
+<tr class="top">
+<td><div class="logo-c"><div class="chip">IL</div><div><b>Illumia</b><small>P.IVA 02953920377</small></div></div></td>
+<td><div class="badges"><span class="badge bd-pp">★ TOP PICK</span></div><b>Luce Flex</b><small style="color:var(--mut);font-size:11.5px">Indicizzato PUN</small></td>
+<td><span class="badge bd-tl">VARIABILE</span></td>
+<td>PUN + 0,00 €/kWh</td>
+<td>7,00 €/anno</td>
+<td>24 mesi</td>
+<td class="rating"><span class="stars">★★★★★</span><small>4,6 · 1.247</small></td>
+<td class="price-c"><b>331 €</b><small>27,58 €/mese</small></td>
+<td><span class="save">-175 €</span></td>
+<td><a class="actbtn">Attiva</a><span class="dti"><a>Scheda ARERA →</a></span></td>
+</tr>
+
+<tr>
+<td><div class="logo-c"><div class="chip">EG</div><div><b>Engie</b><small>P.IVA 10416011000</small></div></div></td>
+<td><div class="badges"><span class="badge bd-green">100% VERDE</span></div><b>Energia PuntoFisso 12M</b><small style="color:var(--mut);font-size:11.5px">Prezzo bloccato</small></td>
+<td><span class="badge bd-gray">FISSO</span></td>
+<td>0,1147 €/kWh</td>
+<td>84,00 €/anno</td>
+<td>12 mesi</td>
+<td class="rating"><span class="stars">★★★★</span><small>4,2 · 892</small></td>
+<td class="price-c"><b>394 €</b><small>32,83 €/mese</small></td>
+<td><span class="save">-112 €</span></td>
+<td><a class="actbtn">Attiva</a><span class="dti"><a>Scheda ARERA →</a></span></td>
+</tr>
+
+<tr>
+<td><div class="logo-c"><div class="chip">IL</div><div><b>Illumia</b><small>P.IVA 02953920377</small></div></div></td>
+<td><div class="badges"><span class="badge bd-green">VERDE</span></div><b>Energia Lunga Luce</b><small style="color:var(--mut);font-size:11.5px">Fisso 24m</small></td>
+<td><span class="badge bd-gray">FISSO</span></td>
+<td>0,1190 €/kWh</td>
+<td>7,00 €/anno</td>
+<td>24 mesi</td>
+<td class="rating"><span class="stars">★★★★★</span><small>4,6 · 1.247</small></td>
+<td class="price-c"><b>405 €</b><small>33,75 €/mese</small></td>
+<td><span class="save">-101 €</span></td>
+<td><a class="actbtn">Attiva</a><span class="dti"><a>Scheda ARERA →</a></span></td>
+</tr>
+
+<tr>
+<td><div class="logo-c"><div class="chip">MG</div><div><b>Magis</b><small>AGSM Energia</small></div></div></td>
+<td><div class="badges"><span class="badge bd-pp">ONLINE</span></div><b>Mia Luce Fix</b></td>
+<td><span class="badge bd-gray">FISSO</span></td>
+<td>0,1215 €/kWh</td>
+<td>96,00 €/anno</td>
+<td>12 mesi</td>
+<td class="rating"><span class="stars">★★★★</span><small>4,1 · 634</small></td>
+<td class="price-c"><b>424 €</b><small>35,33 €/mese</small></td>
+<td><span class="save">-82 €</span></td>
+<td><a class="actbtn">Attiva</a><span class="dti"><a>Scheda ARERA →</a></span></td>
+</tr>
+
+<tr>
+<td><div class="logo-c"><div class="chip">EG</div><div><b>Engie</b><small>P.IVA 10416011000</small></div></div></td>
+<td><b>Energia VedoChiaro</b><small style="color:var(--mut);font-size:11.5px">Indicizzato PUN</small></td>
+<td><span class="badge bd-tl">VARIABILE</span></td>
+<td>PUN + 0,008 €/kWh</td>
+<td>84,00 €/anno</td>
+<td>Illimitata</td>
+<td class="rating"><span class="stars">★★★★</span><small>4,2 · 892</small></td>
+<td class="price-c"><b>430 €</b><small>35,83 €/mese</small></td>
+<td><span class="save">-76 €</span></td>
+<td><a class="actbtn">Attiva</a><span class="dti"><a>Scheda ARERA →</a></span></td>
+</tr>
+
+<tr>
+<td><div class="logo-c"><div class="chip">MG</div><div><b>Magis</b><small>AGSM Energia</small></div></div></td>
+<td><b>Mia Luce Variabile</b></td>
+<td><span class="badge bd-tl">VARIABILE</span></td>
+<td>PUN + 0,01664 €/kWh</td>
+<td>120,00 €/anno</td>
+<td>Illimitata</td>
+<td class="rating"><span class="stars">★★★★</span><small>4,1 · 634</small></td>
+<td class="price-c"><b>489 €</b><small>40,75 €/mese</small></td>
+<td><span class="save">-17 €</span></td>
+<td><a class="actbtn">Attiva</a><span class="dti"><a>Scheda ARERA →</a></span></td>
+</tr>
+
+<tr>
+<td><div class="logo-c"><div class="chip">IR</div><div><b>Iren</b><small>Mercato Libero</small></div></div></td>
+<td><b>Web Self Luce Prezzo Fisso</b></td>
+<td><span class="badge bd-gray">FISSO</span></td>
+<td>0,1430 €/kWh</td>
+<td>120,00 €/anno</td>
+<td>12 mesi</td>
+<td class="rating"><span class="stars">★★★★</span><small>3,9 · 512</small></td>
+<td class="price-c"><b>506 €</b><small>42,17 €/mese</small></td>
+<td><span class="neg">+0 €</span></td>
+<td><a class="actbtn">Attiva</a><span class="dti"><a>Scheda ARERA →</a></span></td>
+</tr>
+
+<tr>
+<td><div class="logo-c"><div class="chip">IR</div><div><b>Iren</b><small>Mercato Libero</small></div></div></td>
+<td><b>10x3 Luce Variabile Verde</b></td>
+<td><span class="badge bd-tl">VARIABILE</span></td>
+<td>PUN + 0,0332 €/kWh</td>
+<td>156,00 €/anno</td>
+<td>Illimitata</td>
+<td class="rating"><span class="stars">★★★★</span><small>3,9 · 512</small></td>
+<td class="price-c"><b>570 €</b><small>47,50 €/mese</small></td>
+<td><span class="neg">+64 €</span></td>
+<td><a class="actbtn">Attiva</a><span class="dti"><a>Scheda ARERA →</a></span></td>
+</tr>
+
+</tbody>
+</table>
+
+<div class="meta">
+<div class="it"><b>-34%</b><small>Risparmio medio vs STG Enel</small></div>
+<div class="it"><b>14 gg</b><small>Tempo medio switching</small></div>
+<div class="it"><b>94%</b><small>Switch completati senza telefono</small></div>
+<div><b>0 €</b><small>Costo del servizio papernest</small></div>
+</div>
+
+<div class="leg">
+<b>Metodologia · papernest</b>. Costo annuo calcolato su consumo 2.700 kWh e scheda di confrontabilità ARERA ex Del. 104/2020/R/com. Ranking: prezzo effettivo (60%), tasso reclami SII (25%), velocità switching (10%), rinnovabilità certificata GO (5%). Nessun fornitore paga per posizionamento. Commissione media partner: 3–5% valore contratto anno 1. Trasparenza completa: <a>/trasparenza</a>.
+</div>
+
+</div>
+</section>
+
+</body></html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papernest · Energy Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pp:#5a52ff;--pp-d:#3e38b2;--pp-bg:#f6f5ff;--tl:#02c5ae;--tl-d:#018979;--ink:#110f32;--fg:#f0eefc;--mut:#8c8aa8;--line:#2a2858;--card:#1b194d;--bg:#110f32;--ok:#00d492;--warn:#ff637e;--amb:#ffa500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at top,#1f1c64 0%,var(--bg) 60%);color:var(--fg);font-family:'Inter',system-ui,sans-serif;min-height:100vh;font-size:15px;line-height:1.5}
+.app{max-width:1400px;margin:0 auto;padding:24px;display:grid;grid-template-columns:240px 1fr;gap:24px}
+.side{background:var(--card);border-radius:20px;padding:22px;height:fit-content;position:sticky;top:24px;border:1px solid var(--line)}
+.lg{font-weight:800;font-size:1.3rem;letter-spacing:-.03em;margin-bottom:2px}
+.lg::before{content:'';display:inline-block;width:20px;height:20px;background:var(--pp);border-radius:5px;margin-right:8px;vertical-align:-3px;box-shadow:0 0 20px rgba(90,82,255,.6)}
+.s-sub{color:var(--mut);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+.menu{list-style:none;display:flex;flex-direction:column;gap:4px}
+.menu a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--mut);font-size:.92rem;font-weight:500;text-decoration:none;cursor:pointer}
+.menu a:hover{background:var(--pp-bg);background:rgba(90,82,255,.1);color:var(--fg)}
+.menu a.on{background:linear-gradient(90deg,rgba(90,82,255,.25),transparent);color:var(--pp);font-weight:600;box-shadow:inset 3px 0 0 var(--pp)}
+.menu a em{font-style:normal;font-size:1.05rem;width:20px;text-align:center}
+.upgr{margin-top:20px;background:linear-gradient(135deg,rgba(90,82,255,.15),rgba(2,197,174,.05));border:1px solid rgba(90,82,255,.3);border-radius:14px;padding:14px;font-size:.8rem}
+.upgr b{color:var(--pp);display:block;margin-bottom:4px;font-weight:700}
+.upgr small{color:var(--mut);line-height:1.4}
+.main{display:flex;flex-direction:column;gap:20px}
+.hdr{display:flex;align-items:center;justify-content:space-between}
+.hdr h1{font-size:1.9rem;font-weight:800;letter-spacing:-.03em}
+.hdr h1 em{font-style:normal;color:var(--tl)}
+.hdr .ugr{display:flex;gap:10px;align-items:center}
+.chip{background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:10px;font-size:.8rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+.chip b{color:var(--fg)}
+.avat{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pp),var(--tl));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.card-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.card-t h3{font-size:.95rem;font-weight:600}
+.card-t small{color:var(--mut);font-size:.76rem}
+.big-n{font-size:3.2rem;font-weight:800;letter-spacing:-.035em;line-height:1;margin-bottom:8px}
+.big-n span{font-size:1.05rem;color:var(--mut);margin-left:4px;font-weight:500}
+.big-n em{font-style:normal;background:linear-gradient(90deg,var(--pp),var(--tl));-webkit-background-clip:text;background-clip:text;color:transparent}
+.delta{display:inline-flex;gap:4px;padding:4px 10px;border-radius:20px;font-size:.78rem;font-weight:700;align-items:center}
+.delta.up{background:rgba(255,99,126,.15);color:var(--warn)}
+.delta.dn{background:rgba(0,212,146,.15);color:var(--ok)}
+.donut{position:relative;width:200px;height:200px;margin:8px auto}
+.leg{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.8rem}
+.leg li{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.leg .d{width:8px;height:8px;border-radius:50%}
+.leg b{font-weight:700;color:var(--fg);margin-left:auto}
+.bar-chart{display:flex;align-items:flex-end;height:180px;gap:6px;margin-top:8px}
+.bar{flex:1;border-radius:6px 6px 0 0;position:relative;transition:all .2s;cursor:pointer;min-width:0}
+.bar:hover{transform:scaleY(1.02);filter:brightness(1.2)}
+.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:.68rem;color:var(--mut)}
+.bar-c{display:flex;justify-content:space-between;margin-top:36px;font-size:.78rem;color:var(--mut);padding:12px;background:rgba(255,255,255,.03);border-radius:10px}
+.bar-c b{color:var(--pp)}
+.peer{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.peer-card{background:rgba(255,255,255,.03);padding:14px;border-radius:12px;font-size:.78rem}
+.peer-card .lbl{color:var(--mut);font-size:.7rem;margin-bottom:4px;display:flex;justify-content:space-between}
+.peer-card b{font-size:1.3rem;display:block;font-weight:800;letter-spacing:-.02em}
+.peer-bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px;position:relative}
+.peer-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--pp),var(--tl))}
+.peer-bar .tu{position:absolute;top:-3px;height:11px;width:3px;background:var(--amb)}
+.advice{display:flex;gap:14px;align-items:flex-start;padding:14px;background:linear-gradient(135deg,rgba(90,82,255,.08),rgba(2,197,174,.04));border-left:3px solid var(--tl);border-radius:12px;margin-top:14px}
+.advice .em{font-size:1.4rem;flex-shrink:0}
+.advice h4{font-weight:700;font-size:.92rem;margin-bottom:3px}
+.advice p{color:var(--mut);font-size:.82rem;line-height:1.5}
+.advice p b{color:var(--tl)}
+
+.sw-wrap{background:linear-gradient(135deg,#1b194d 0%,#110f32 100%);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.sw-wrap::before{content:'';position:absolute;top:-50%;right:-20%;width:60%;height:200%;background:radial-gradient(ellipse,rgba(90,82,255,.2),transparent 70%);pointer-events:none}
+.sw-wrap h3{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;position:relative}
+.sw-wrap h3 em{color:var(--tl);font-style:normal}
+.sw-wrap .sub{color:var(--mut);margin-bottom:20px;position:relative;font-size:.9rem}
+.sw-off{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.sw-card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:18px;transition:all .2s}
+.sw-card:hover{border-color:var(--pp);transform:translateY(-4px)}
+.sw-card.top{border-color:var(--tl);background:linear-gradient(180deg,rgba(2,197,174,.1) 0%,transparent 60%)}
+.sw-card small{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.sw-card h4{font-weight:700;font-size:1rem;margin:4px 0}
+.sw-card .pr{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 4px}
+.sw-card .pr em{font-style:normal;color:var(--tl);font-size:.8rem;font-weight:500}
+.sw-card .sv{color:var(--tl);font-weight:700;font-size:.8rem;margin-bottom:12px}
+.sw-card .btn{background:var(--fg);color:var(--bg);padding:10px;border-radius:8px;text-align:center;font-weight:700;font-size:.85rem;text-decoration:none;display:block}
+.sw-card.top .btn{background:var(--tl);color:#fff}
+.sw-card.top .btn::before{content:'⚡ '}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:1fr}.sw-off{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<aside class="side">
+<div class="lg">papernest</div>
+<div class="s-sub">Energy Coach · Beta</div>
+<ul class="menu">
+<li><a class="on"><em>📊</em> Dashboard</a></li>
+<li><a><em>📈</em> Consumi live</a></li>
+<li><a><em>🏠</em> Elettrodomestici</a></li>
+<li><a><em>☀️</em> Solare &amp; CER</a></li>
+<li><a><em>🔄</em> Cambio tariffa</a></li>
+<li><a><em>📄</em> Contratti</a></li>
+<li><a><em>⚙️</em> Impostazioni</a></li>
+</ul>
+<div class="upgr">
+<b>🎯 POD connesso</b>
+<small>Dati aggiornati ogni 15 min via SII + Chain2. Ultimo fetch: 4 min fa.</small>
+</div>
+</aside>
+
+<div class="main">
+
+<div class="hdr">
+<h1>Ciao Alessandro, consumi <em>sotto media</em> questo mese ✨</h1>
+<div class="ugr">
+<div class="chip">🏠 Milano · <b>20121</b></div>
+<div class="chip">⚡ POD <b>IT001E...456</b></div>
+<div class="avat">A</div>
+</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="card-t"><h3>Consumo · ultimi 30 giorni</h3><small>Aggiornato ora</small></div>
+<div class="big-n">214<span>kWh</span></div>
+<span class="delta dn">▼ 12% vs mese scorso</span>
+<div class="bar-chart">
+<div class="bar" style="height:32%;background:linear-gradient(180deg,var(--pp),transparent)"><span>L</span></div>
+<div class="bar" style="height:48%;background:linear-gradient(180deg,var(--pp),transparent)"><span>M</span></div>
+<div class="bar" style="height:65%;background:linear-gradient(180deg,var(--pp),transparent)"><span>M</span></div>
+<div class="bar" style="height:55%;background:linear-gradient(180deg,var(--pp),transparent)"><span>G</span></div>
+<div class="bar" style="height:72%;background:linear-gradient(180deg,var(--amb),transparent)"><span>V</span></div>
+<div class="bar" style="height:88%;background:linear-gradient(180deg,var(--warn),transparent)"><span>S</span></div>
+<div class="bar" style="height:45%;background:linear-gradient(180deg,var(--pp),transparent)"><span>D</span></div>
+</div>
+<div class="bar-c">Picco sabato 15-17h · <b>+34% vs media</b> · probabile lavatrice + asciugatrice</div>
+</div>
+
+<div class="card">
+<div class="card-t"><h3>Mix consumi</h3><small>Disaggregazione ML</small></div>
+<svg class="donut" viewBox="0 0 42 42">
+<circle cx="21" cy="21" r="15.9" fill="none" stroke="#2a2858" stroke-width="5"/>
+<circle cx="21" cy="21" r="15.9" fill="none" stroke="#5a52ff" stroke-width="5" stroke-dasharray="32 100" stroke-dashoffset="25" stroke-linecap="round"/>
+<circle cx="21" cy="21" r="15.9" fill="none" stroke="#02c5ae" stroke-width="5" stroke-dasharray="24 100" stroke-dashoffset="-7" stroke-linecap="round"/>
+<circle cx="21" cy="21" r="15.9" fill="none" stroke="#ffa500" stroke-width="5" stroke-dasharray="18 100" stroke-dashoffset="-31" stroke-linecap="round"/>
+<circle cx="21" cy="21" r="15.9" fill="none" stroke="#ff637e" stroke-width="5" stroke-dasharray="14 100" stroke-dashoffset="-49" stroke-linecap="round"/>
+<circle cx="21" cy="21" r="15.9" fill="none" stroke="#aca8ff" stroke-width="5" stroke-dasharray="12 100" stroke-dashoffset="-63" stroke-linecap="round"/>
+<text x="21" y="22" text-anchor="middle" fill="#f0eefc" font-size="4" font-weight="800">€68</text>
+<text x="21" y="27" text-anchor="middle" fill="#8c8aa8" font-size="2.5">mese</text>
+</svg>
+<ul class="leg">
+<li><span class="d" style="background:#5a52ff"></span>Riscaldamento PDC <b>32%</b></li>
+<li><span class="d" style="background:#02c5ae"></span>Elettrodomestici <b>24%</b></li>
+<li><span class="d" style="background:#ffa500"></span>Illuminazione <b>18%</b></li>
+<li><span class="d" style="background:#ff637e"></span>Cottura <b>14%</b></li>
+<li><span class="d" style="background:#aca8ff"></span>Standby/altro <b>12%</b></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-t"><h3>Tu vs vicini simili</h3><small>Milano · 3 persone</small></div>
+<div class="peer">
+<div class="peer-card">
+<div class="lbl"><span>Tu</span><span>▼</span></div>
+<b>214 kWh</b>
+<div class="peer-bar"><div class="fill" style="width:62%"></div><div class="tu" style="left:62%"></div></div>
+</div>
+<div class="peer-card">
+<div class="lbl"><span>Media zona</span><span>=</span></div>
+<b>267 kWh</b>
+<div class="peer-bar"><div class="fill" style="width:78%"></div></div>
+</div>
+</div>
+<div class="advice">
+<div class="em">🏆</div>
+<div>
+<h4>Sei nel top 20% più efficienti</h4>
+<p>Consumi <b>-19% rispetto a famiglie simili</b> a Milano. Driver principale: uso PDC solo in fasce F3.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sw-wrap">
+<h3>Sul tuo consumo reale puoi <em>risparmiare 175 €/anno</em></h3>
+<p class="sub">Ricalcolato sui tuoi 2.700 kWh annui. Proiettato su PUN medio ultimo trimestre. 3 offerte migliori ora:</p>
+
+<div class="sw-off">
+<div class="sw-card top">
+<small>🥇 Top match</small>
+<h4>Illumia Luce Flex</h4>
+<div class="pr">331 <em>€/anno</em></div>
+<div class="sv">-175 € · attivabile in 24h</div>
+<a class="btn">Cambia con 1 tap</a>
+</div>
+<div class="sw-card">
+<small>🥈 Alternativa fissa</small>
+<h4>Engie PuntoFisso 12M</h4>
+<div class="pr">394 <em>€/anno</em></div>
+<div class="sv">-112 € · bloccato</div>
+<a class="btn">Vedi dettaglio</a>
+</div>
+<div class="sw-card">
+<small>🥉 Verde certificato</small>
+<h4>Illumia Energia Lunga</h4>
+<div class="pr">405 <em>€/anno</em></div>
+<div class="sv">-101 € · 100% rinnovabile</div>
+<a class="btn">Vedi dettaglio</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+</body></html>

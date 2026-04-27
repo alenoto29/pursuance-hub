@@ -68,6 +68,7 @@ contesto_iniziale.md            # Contesto su Alessandro e ruolo in Papernest
 - **MAI includere Schema JSON-LD** (rimosso per decisione del manager)
 - **MAI usare `<ppn-cta>`** nelle card (usare `<a class="pn-btn-cta">`)
 - **MAI riusare H2 identici o quasi-identici a pagine già generate** — ogni pagina deve avere H2 con wording originale per evitare effetto copia-incolla; consultare sempre `data/page_registry.md` e il Pattern Registry prima di scegliere. L'ottimizzazione keyword e SEO va mantenuta, ma con formulazioni diverse.
+- **MAI H2 spammy o troppo lunghi** (direttiva manager 2026-04-24) — gli H2 del template Fixa Time ("X: tutte le informazioni sull'offerta", "Condizioni contrattuali e garanzie della [Fornitore] [Nome]", "[Nome] vs migliori offerte luce a prezzo fisso [Anno]") sono da evitare. Regole: max 60 caratteri, max 1 keyword + brand/nome offerta, no colon-stuffing ("X: guida/informazioni/tutto"), no catene "migliori + prezzo + [anno]"
 - **MAI includere `<link>` Google Fonts**
 - Se dato obbligatorio manca: STOP immediato con lista dei mancanti
 

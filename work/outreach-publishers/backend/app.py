@@ -147,7 +147,7 @@ def meta():
         return jsonify({"error": "unauthorized"}), 401
 
     rows = {}
-    for market in ("IT", "ES", "FR"):
+    for market in ("IT", "ES", "FR", "UK", "PT"):
         nj = query("SELECT COUNT(*) as n FROM journalists WHERE market=? AND deleted_at IS NULL", (market,), one=True)
         np = query("SELECT COUNT(*) as n FROM publishers WHERE market=? AND deleted_at IS NULL", (market,), one=True)
         nc = query(

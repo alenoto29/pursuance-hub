@@ -11,7 +11,7 @@ from auth import require_auth, require_admin, get_user, get_role
 bp = Blueprint("import_export", __name__)
 
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+$")
-VALID_MARKETS = {"IT", "ES", "FR"}
+VALID_MARKETS = {"IT", "ES", "FR", "UK", "PT"}
 
 
 @bp.route("/export/csv", methods=["GET"])

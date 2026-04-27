@@ -24,6 +24,8 @@ Genera landing page per schede offerta energia (luce/gas/dual fuel) di papernest
 
 **Database internal linking** — Usare `work/internal-linking-database.md` (664 URL, aggiornato 17/04/2026) come fonte autorevole per internal link. Il vecchio `references/link_pool.md` non esiste più.
 
+**Direttive manager 2026-04-24** — (1) CTA iniziale da mobile troppo in basso: inserire `$IT_NRJ_CTA_fullwidth_general_nrj0$` in wrapper `.pn-cta-mid-mobile` (mobile-only) tra slider consumo e `card-final` del codice_intro. (2) Dopo tabellona SEZ.1 del codice_testo: sempre `$IT_NRJ0_simulatore_bolletta_fullwidth$`. (3) Fine codice_intro: sempre `$IT_NRJ0_no_foto_menu_mobile$` (hide sommario) + `$IT_AI_disclaimer$`. (4) H2 spammy/lunghi come Fixa Time NON sono più tollerati: max 60 char, no colon-stuffing, no keyword-chain. Costanti WP: usare ESATTAMENTE gli slug forniti dal manager, mai inventare varianti.
+
 ---
 
 ## Agentic Design Patterns applicati
@@ -77,8 +79,10 @@ Le guardrails prevengono i due rischi principali: **inventare dati** e **rompere
 - MAI modificare la struttura HTML/CSS del template — solo sostituzione dati
 - MAI sovrascrivere file esistenti senza conferma esplicita
 - MAI includere Schema JSON-LD (rimosso per decisione del manager)
-- MAI usare `<ppn-cta>` nelle card (solo `<a class="pn-btn-cta">`)
+- MAI usare `<ppn-cta>` nelle card "Altre offerte" (solo `<a class="pn-btn-cta">`)
 - MAI includere `<link>` Google Fonts
+- MAI H2 spammy o troppo lunghi (direttiva manager 2026-04-24): max 60 char, max 1 keyword + brand/nome, no colon-stuffing tipo "X: tutte le informazioni", no catene "migliori + prezzo + anno". Riferimenti da NON imitare: gli H2 del reference Fixa Time sono intenzionalmente long-form per legacy — NON copiare quella lunghezza.
+- SEMPRE includere costanti WP: `$IT_NRJ_CTA_fullwidth_general_nrj0$` (intro, mobile-only, tra slider consumo e card-final), `$IT_NRJ0_simulatore_bolletta_fullwidth$` (testo, dopo SEZ.1), `$IT_NRJ0_no_foto_menu_mobile$` + `$IT_AI_disclaimer$` (fine intro)
 
 **Action Guardrails:**
 - Nessuna azione distruttiva senza conferma (principio Grigorev)
@@ -332,6 +336,18 @@ Checklist automatica (dettagli nella sezione dedicata).
 - [ ] Il content angle e applicato coerentemente nelle sezioni editoriali
 - [ ] Aggiornare `data/page_registry.md` con i dati della nuova pagina generata
 
+**Check wording H2 (obbligatori — direttiva manager 2026-04-24):**
+- [ ] Ogni H2 ≤ 60 caratteri (spazi inclusi)
+- [ ] Nessun H2 usa colon-stuffing ("X: tutte le informazioni", "X: guida completa")
+- [ ] Nessun H2 concatena "migliori + prezzo fisso/variabile + [anno]"
+- [ ] Nessun H2 ha > 1 keyword oltre al brand/nome offerta
+
+**Check costanti WP (obbligatori):**
+- [ ] `codice_intro.html` contiene `$IT_NRJ_CTA_fullwidth_general_nrj0$` tra slider consumo e `card-final`, dentro wrapper `.pn-cta-mid-mobile` mobile-only
+- [ ] `codice_intro.html` termina con `$IT_NRJ0_no_foto_menu_mobile$` + `$IT_AI_disclaimer$` (in quest'ordine, fuori dal wrapper `.pn-offerta`)
+- [ ] `codice_testo.html` contiene `$IT_NRJ0_simulatore_bolletta_fullwidth$` dopo `</section>` di SEZ.1
+- [ ] `codice_testo.html` contiene `$IT_NRJ0_MLluce_fullwidth_convenienti$` tra SEZ.4 e SEZ.5
+
 ---
 
 ## Regole di generazione
@@ -394,20 +410,20 @@ Il file segue ESATTAMENTE la struttura del template Fixa Time (`references/codic
 2. **`<div class="pn-testo">`** — Container principale
 
 3. **SEZ.1 — Tabella informativa** (`editorial-section`)
-   - H2: "[Nome Offerta]: tutte le informazioni sull'offerta"
+   - H2 (max 60 char, no colon-stuffing): es. "Dettagli [Nome Offerta]", "Caratteristiche [Nome Offerta]" — NON "[Nome]: tutte le informazioni sull'offerta"
    - Tabella 2 colonne (Voce/Dettaglio) con righe alternate #f8f9ff / #eef0ff
    - Righe standard: tipo offerta, mercato, commodity, prezzi (tutte le fasce), quota fissa, durata, energia rinnovabile, gestione contratto, fornitore, fonte prezzi
    - Se l'offerta ha caratteristiche extra (es. servizio incluso, sconto progressivo): aggiungere righe DOPO "Gestione contratto"
 
 4. **SEZ.2 — Condizioni contrattuali** (`landing-section`)
-   - H2: "Condizioni contrattuali e garanzie della/dell' [Nome Offerta]"
+   - H2 (max 60 char): es. "Condizioni [Nome Offerta]", "Contratto e garanzie [Nome Offerta]" — NON concatenare "contrattuali e garanzie della/dell'[Fornitore] [Nome]"
    - Paragrafo intro bold con link a recensioni fornitore (se esistono)
    - H3 fissi: "Durata, rinnovo e diritto di recesso" + "Energia rinnovabile e compensazione CO2"
    - H3 extra: se l'offerta ha caratteristiche uniche (sconto primo anno, servizio incluso, etc.), aggiungere H3 dedicati DOPO quelli standard
    - Link interni: a recensioni fornitore, assistenza/contatti fornitore
 
 5. **SEZ.3 — Opinioni clienti** (`landing-section`)
-   - H2: "Opinioni clienti sulla/sull' [Nome Offerta]"
+   - H2 (max 60 char): es. "Recensioni [Nome Offerta]", "Opinioni [Nome Offerta]"
    - 5 recensioni fittizie MA coerenti con l'offerta:
      - Mix stelle: 5, 4, 4, 3, 4 (stessa distribuzione del template)
      - Nomi italiani realistici (nome + iniziale cognome)
@@ -418,7 +434,7 @@ Il file segue ESATTAMENTE la struttura del template Fixa Time (`references/codic
    - Struttura HTML: identica al template (card con border, shadow, flex layout)
 
 6. **SEZ.4 — Altre offerte fornitore** (`landing-section`)
-   - H2: "Altre offerte [Fornitore] luce e gas [Anno]"
+   - H2 (max 60 char): es. "Altre offerte [Fornitore] [Anno]", "Offerte [Fornitore]" — evitare catene "luce e gas [Anno]"
    - Paragrafo intro con link a pagina offerte fornitore
    - Card desktop (`.pn-altre-desktop`) + card mobile (`.pn-altre-mobile`) per ogni offerta
    - **Bottone CTA**: usare `<a class="pn-btn-cta">` (NON `<ppn-cta>`), link a pagina offerte fornitore su papernest
@@ -430,7 +446,7 @@ Il file segue ESATTAMENTE la struttura del template Fixa Time (`references/codic
    - Riapertura `<div class="pn-testo">`
 
 8. **SEZ.5 — Cos'e la tariffa** (`landing-section`)
-   - H2: "Cos'e la tariffa/l'offerta [Nome Offerta]?"
+   - H2 (max 60 char): es. "Cos'e [Nome Offerta]", "Come funziona [Nome Offerta]"
    - Paragrafo intro con dati chiave bold, link a pagina fornitore
    - H3: "Come funziona il prezzo fisso/variabile nell'energia" con link a mercato libero e guida prezzo fisso vs indicizzato
    - H3: "Bioraria vs monoraria: qual e la differenza?" (solo per offerte luce con entrambe le opzioni) con link a offerte biorarie e monorarie
@@ -438,7 +454,7 @@ Il file segue ESATTAMENTE la struttura del template Fixa Time (`references/codic
    - Disclaimer ARERA in div.disclaimer
 
 9. **SEZ.6 — Confronto competitor** (`landing-section`)
-   - H2: "[Nome Offerta] vs migliori offerte luce a prezzo fisso [Anno]"
+   - H2 (max 60 char): es. "[Nome Offerta] vs competitor", "Confronto offerte [Anno]" — NON concatenare "migliori + prezzo fisso + [anno]"
    - Tabella `.pn-confronto-table` con 4 righe: offerta in evidenza (`.pn-highlight-row`) + 3 competitor
    - Colonne: Fornitore, Offerta, €/kWh mono, Quota fissa, Stima annua, Vantaggi
    - Stima annua calcolata su 2.700 kWh (standard)
@@ -446,18 +462,18 @@ Il file segue ESATTAMENTE la struttura del template Fixa Time (`references/codic
    - Disclaimer con note su stima e fonti
 
 10. **SEZ.7 — Per chi e adatta** (`landing-section`)
-    - H2: "Per chi e adatta la/l' [Nome Offerta]?"
+    - H2 (max 60 char): es. "A chi conviene [Nome Offerta]", "Profili ideali [Nome Offerta]"
     - 3 profili card (`.pn-profile-cards` > `.pn-profile-card`)
     - Profili adattati all'offerta (es. per offerta digitale: "Digital-first"; per offerta con servizio incluso: "Chi cerca assistenza")
     - Ogni card con emoji, titolo in .pn-profile-card-title, paragrafo con consiglio tariffario
 
 11. **SEZ.8 — Come attivare** (`landing-section`)
-    - H2: "Come attivare la/l' [Nome Offerta]"
+    - H2 (max 60 char): es. "Attivare [Nome Offerta]", "Come sottoscrivere [Nome Offerta]"
     - 4 step con `.pn-step-list` > `.pn-step-item` (identici nella struttura al template)
     - Step adattati al canale di attivazione dell'offerta (online, telefono, negozio)
 
 12. **SEZ.9 — FAQ** (NUOVA SEZIONE)
-    - H2: "Domande frequenti sulla/sull' [Nome Offerta]"
+    - H2 (max 60 char): es. "FAQ [Nome Offerta]", "Domande frequenti [Nome Offerta]"
     - 7 FAQ totali:
       - **4 FAQ da People Also Ask**: domande che rispecchiano le PAA reali delle SERP per le keyword dell'offerta
       - **3 FAQ di nicchia**: domande specifiche e tecniche sull'offerta (es. "Cosa succede alla scadenza dei 12 mesi?", "Come si calcola la stima in bolletta?", "L'offerta include il gas?")
@@ -517,8 +533,23 @@ Consultare `work/internal-linking-database.md` (664 URL, 17 categorie, anchor te
 2. **Zero JavaScript** — Solo HTML e CSS pure. L'interattivita del codice_intro e ottenuta con radio button CSS (`:checked` + general sibling combinator `~`)
 3. **NO Google Fonts `<link>`** — Il font Plus Jakarta Sans e caricato dal tema WordPress
 4. **Componenti ppn-* non modificabili** — `<ppn-cta-block-double>` e placeholder `$...$` si copiano identici dal template Fixa Time
-5. **Bottoni CTA nelle card**: sempre `<a class="pn-btn-cta">` (stile Fixa Time), MAI `<ppn-cta>`
-6. **Shortcode fullwidth**: sempre `$IT_NRJ0_MLluce_fullwidth_convenienti$`, posizionato dopo SEZ.4 (Altre offerte fornitore)
+5. **Bottoni CTA nelle card "Altre offerte" (SEZ.4)**: sempre `<a class="pn-btn-cta">` (stile Fixa Time), MAI `<ppn-cta>`
+6. **Shortcode fullwidth mid-page**: sempre `$IT_NRJ0_MLluce_fullwidth_convenienti$`, posizionato dopo SEZ.4 (Altre offerte fornitore)
+
+### Costanti WP obbligatorie (aggiornato 2026-04-24, direttiva manager)
+
+Queste costanti vanno SEMPRE incluse nell'output generato. Alessandro poi verifica il rendering finale in WordPress.
+
+| Costante | Dove | Scopo |
+|---|---|---|
+| `$IT_NRJ_CTA_fullwidth_general_nrj0$` | `codice_intro.html` — dentro `.glass-orbit-card`, tra chiusura slider consumo (`</div></div></div>` della `card-central-right`) e `<div class="card-final">` | CTA compatta con numero papernest, **visibile solo mobile** (wrapper `.pn-cta-mid-mobile` con `display:none` default, override `display:block` in `@media (max-width:767px)`). Risolve CTA iniziale troppo in basso su mobile. |
+| `$IT_NRJ0_simulatore_bolletta_fullwidth$` | `codice_testo.html` — subito dopo `</section>` di SEZ.1 (Tabella informativa "tutti i dettagli"), prima di SEZ.2 | CTA JS simulatore bolletta fullwidth |
+| `$IT_NRJ0_MLluce_fullwidth_convenienti$` | `codice_testo.html` — tra SEZ.4 e SEZ.5 (già presente) | Mid-page shortcode convenienti |
+| `$IT_NRJ0_no_foto_menu_mobile$` | `codice_intro.html` — fine file, prima di `$IT_AI_disclaimer$` | Nasconde sommario/menu foto mobile WP |
+| `$IT_AI_disclaimer$` | `codice_intro.html` — fine file (ultima riga utile) | Disclaimer AI a fine intro |
+| `$IT_NRJ_BOX_Orari_Apertura$`, `$IT_CTA_Stars$`, `$IT_CTA_Info_Hover_Text$`, `$IT_CTA_Testo$`, `$IT_today_date$` | già nei `ppn-cta-block-double` e badge aggiornamento | Non modificare |
+
+**CTA con numero dentro la scheda offerta**: garantita da `$IT_NRJ_CTA_fullwidth_general_nrj0$` (mobile) + `ppn-cta-block-double` in fondo (entrambi i breakpoint). Desktop: la CTA con numero vive nel `ppn-cta-block-double` sotto la card orbital — NON aggiungere CTA custom inline.
 
 ### Brand colors (non modificare)
 - Purple primario: `#5A51FF`
@@ -654,6 +685,8 @@ Checklist con esito di ogni controllo:
 - Disclaimer ARERA presente
 - FAQ: 7 totali (4 PAA + 3 nicchia)
 - Stime mensili calcolate correttamente
+- H2 wording ≤ 60 char, no colon-stuffing, no keyword-chain
+- Costanti WP presenti: `$IT_NRJ_CTA_fullwidth_general_nrj0$` (intro mobile), `$IT_NRJ0_simulatore_bolletta_fullwidth$` (testo post-SEZ.1), `$IT_NRJ0_no_foto_menu_mobile$` + `$IT_AI_disclaimer$` (fine intro)
 
 ---
 

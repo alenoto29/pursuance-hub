@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papernest · Centro Contratti</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pp:#5a52ff;--pp-d:#3e38b2;--pp-bg:#f6f5ff;--tl:#02c5ae;--tl-d:#018979;--ink:#110f32;--mut:#5a6678;--line:#e6e6ef;--bg:#fafafe;--ok:#00bc7d;--warn:#ff2056;--amb:#ff9500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.top{background:var(--ink);color:#fff;padding:14px 0}
+.ctr{max-width:1280px;margin:0 auto;padding:0 20px}
+.trow{display:flex;align-items:center;gap:28px}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
+.logo::before{content:'';display:inline-block;width:20px;height:20px;background:var(--pp);border-radius:5px;margin-right:8px;vertical-align:-3px;box-shadow:0 0 0 2px rgba(255,255,255,.1)}
+.login{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:.88rem}
+.login a{padding:8px 14px;border-radius:8px;font-weight:600;color:#cbd2e0}
+.login a:hover{background:rgba(255,255,255,.08);color:#fff}
+.login .me{background:var(--pp);color:#fff}
+.login .me::before{content:'👤 '}
+.verts{background:#fff;border-bottom:1px solid var(--line);padding:0;position:sticky;top:0;z-index:9;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.vrow{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.vrow::-webkit-scrollbar{display:none}
+.vrow a{padding:16px 20px;display:flex;align-items:center;gap:7px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;font-size:.88rem;color:var(--mut)}
+.vrow a:hover{color:var(--ink)}
+.vrow a.on{color:var(--pp);border-color:var(--pp)}
+.vrow a em{font-style:normal;font-size:1.1rem}
+.hero{background:#fff;padding:28px 0 0;border-bottom:1px solid var(--line)}
+.hero h1{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.hero .sub{color:var(--mut);margin-bottom:18px;font-size:1rem}
+.hero .sub em{color:var(--ok);font-style:normal;font-weight:700}
+.sf{background:var(--pp-bg);padding:16px;border:1px solid #ddd9ff;border-radius:10px 10px 0 0;display:grid;grid-template-columns:150px 160px 160px 160px 180px auto;gap:12px;align-items:end;margin-top:16px}
+.sf label{font-size:.72rem;font-weight:700;color:var(--pp-d);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.sf input,.sf select{width:100%;border:1px solid #ddd9ff;padding:10px;border-radius:6px;font:inherit;font-weight:600;color:var(--ink);background:#fff;outline:none}
+.sf input:focus,.sf select:focus{border-color:var(--pp)}
+.sf .go{background:var(--pp);color:#fff;padding:12px 24px;border-radius:6px;font-weight:700;cursor:pointer;border:0;font-size:.95rem;font-family:inherit}
+.sf .go:hover{background:var(--pp-d)}
+.main{padding:28px 0 48px}
+.layout{display:grid;grid-template-columns:1fr 380px;gap:24px}
+.list h2{font-size:1.2rem;font-weight:700;margin-bottom:2px}
+.list p{color:var(--mut);font-size:.88rem;margin-bottom:16px}
+.oc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:60px 1fr 130px 130px;gap:18px;align-items:center;position:relative;transition:all .15s}
+.oc:hover{border-color:var(--pp);box-shadow:0 6px 20px rgba(90,82,255,.08)}
+.oc.top{border-left:4px solid var(--pp);background:linear-gradient(90deg,var(--pp-bg) 0%,#fff 8%)}
+.oc .log{width:56px;height:56px;background:var(--pp-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pp);font-size:.95rem;border:1px solid var(--line)}
+.oc h3{font-weight:700;font-size:1rem;margin-bottom:2px}
+.oc .sml{color:var(--mut);font-size:.82rem;margin-bottom:8px}
+.oc .chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--pp-bg);color:var(--pp);font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.04em}
+.chip.gr{background:#ecfdf5;color:var(--ok)}
+.chip.pp{background:var(--pp);color:#fff}
+.chip.tl{background:#e0f8f6;color:var(--tl-d)}
+.price{text-align:right}
+.price b{font-size:1.7rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;display:block;line-height:1}
+.price small{color:var(--mut);font-size:.72rem;display:block;margin-top:2px}
+.price .sv{color:var(--ok);font-weight:700;font-size:.82rem;margin-top:4px}
+.cta{background:var(--pp);color:#fff;padding:10px 14px;border-radius:6px;font-weight:700;text-align:center;font-size:.85rem;transition:all .15s}
+.cta:hover{background:var(--pp-d)}
+.pushn{background:var(--pp-bg);border-left:3px solid var(--pp);padding:10px 14px;border-radius:4px;font-size:.8rem;color:var(--pp-d);margin-top:10px;font-weight:500}
+.pushn::before{content:'🔔 '}
+
+.hhc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:72px;height:fit-content}
+.hhc-t{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.hhc-t .ic{width:38px;height:38px;background:linear-gradient(135deg,var(--pp),var(--pp-d));color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.hhc-t b{font-weight:700;font-size:1rem}
+.hhc-t small{color:var(--mut);display:block;font-size:.75rem;margin-top:1px}
+.hh-nt{background:#fef4e6;border:1px solid #fac67a;border-radius:8px;padding:12px;margin-bottom:14px;font-size:.85rem;line-height:1.5}
+.hh-nt b{color:#7d4d00}
+.hh-nt::before{content:'⚠️ ';margin-right:4px}
+.hh-sub{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:14px 0 8px}
+.contr{display:flex;gap:10px;padding:10px;border-radius:8px;transition:background .15s;align-items:center;cursor:pointer}
+.contr:hover{background:var(--bg)}
+.contr .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.contr b{font-weight:600;font-size:.88rem;display:block;margin-bottom:1px}
+.contr small{color:var(--mut);font-size:.74rem}
+.contr .rg{margin-left:auto;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.04em}
+.rg.warn{background:#ffe3ea;color:#a50036}
+.rg.ok{background:#dcfce7;color:#166534}
+.rg.new{background:var(--pp);color:#fff}
+.savewidget{background:linear-gradient(135deg,var(--pp) 0%,#7a6dff 100%);color:#fff;border-radius:12px;padding:18px;margin-top:14px;position:relative;overflow:hidden}
+.savewidget::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%)}
+.savewidget b{font-size:.76rem;font-weight:600;opacity:.9;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+.savewidget .big{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:4px 0}
+.savewidget .big span{color:#7cffb2}
+.savewidget p{font-size:.82rem;opacity:.9;margin-top:4px}
+.savewidget a{display:block;background:#fff;color:var(--pp);text-align:center;padding:10px;border-radius:6px;margin-top:12px;font-weight:700;font-size:.88rem}
+.app-promo{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:14px;margin-top:16px;text-align:center;font-size:.82rem;color:var(--mut)}
+.app-promo b{color:var(--ink);display:block;margin-bottom:4px;font-weight:700;font-size:.9rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.hhc{position:static}.sf{grid-template-columns:1fr 1fr}.oc{grid-template-columns:1fr;text-align:center}.price{text-align:center}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="ctr trow">
+<a class="logo">papernest</a>
+<span style="font-size:.85rem;opacity:.7">Il tuo centro contratti · energia, internet, assicurazioni</span>
+<div class="login">
+<a>Assistenza</a>
+<a class="me">Alessandro N.</a>
+</div>
+</div>
+</header>
+
+<nav class="verts">
+<div class="ctr vrow">
+<a class="on"><em>⚡</em> Luce &amp; Gas</a>
+<a><em>📶</em> Internet Fibra</a>
+<a><em>📱</em> Mobile</a>
+<a><em>📦</em> Trasloco</a>
+<a><em>🛡️</em> Assicurazioni</a>
+<a><em>💳</em> Conti &amp; Carte</a>
+<a><em>🏠</em> Centro Contratti</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="ctr">
+<h1>Confronta luce · risparmia in media <em>fino a 187 €/anno</em></h1>
+<p class="sub">Con il tuo account papernest ricalcoliamo le offerte ogni 30 giorni. Ti avvertiamo via push quando puoi risparmiare. Un login, tutti i contratti.</p>
+<form class="sf">
+<div><label>CAP</label><input value="20121"></div>
+<div><label>Consumo</label><input value="2.700 kWh"></div>
+<div><label>Casa</label><select><option>Appartamento 80 m²</option></select></div>
+<div><label>Abitanti</label><select><option>3 persone</option></select></div>
+<div><label>Fornitore attuale</label><select><option>STG Enel (tutelato)</option></select></div>
+<button class="go">Confronta ora</button>
+</form>
+</div>
+</section>
+
+<section class="main">
+<div class="ctr layout">
+
+<div class="list">
+<h2>8 offerte · ordinate per costo annuo</h2>
+<p>Prezzi basati su scheda di confrontabilità ARERA. Con account papernest: switch 24h attivo dal 1 dic 2026.</p>
+
+<div class="oc top">
+<div class="log">IL</div>
+<div><h3>Illumia · Luce Flex</h3><div class="sml">Variabile · PUN + 0 €/kWh · Illimitata</div><div class="chips"><span class="chip pp">★ TOP</span><span class="chip gr">100% GREEN</span><span class="chip">SWITCH 24H</span></div></div>
+<div class="price"><b>331 €</b><small>/anno</small><div class="sv">-175 € vs STG</div></div>
+<a class="cta">Attiva ora</a>
+</div>
+
+<div class="oc">
+<div class="log">EG</div>
+<div><h3>Engie · Energia PuntoFisso 12M</h3><div class="sml">Fisso · 0,1147 €/kWh · 12 mesi</div><div class="chips"><span class="chip gr">VERDE</span><span class="chip">NO COSTI NASCOSTI</span></div></div>
+<div class="price"><b>394 €</b><small>/anno</small><div class="sv">-112 €</div></div>
+<a class="cta">Attiva</a>
+</div>
+
+<div class="oc">
+<div class="log">IL</div>
+<div><h3>Illumia · Energia Lunga Luce</h3><div class="sml">Fisso · 0,119 €/kWh · 24 mesi</div><div class="chips"><span class="chip gr">VERDE</span><span class="chip">BLOCCO 24M</span></div></div>
+<div class="price"><b>405 €</b><small>/anno</small><div class="sv">-101 €</div></div>
+<a class="cta">Attiva</a>
+</div>
+
+<div class="oc">
+<div class="log">MG</div>
+<div><h3>Magis · Mia Luce Fix</h3><div class="sml">Fisso · 0,1215 €/kWh · 12 mesi</div><div class="chips"><span class="chip">ONLINE ONLY</span></div></div>
+<div class="price"><b>424 €</b><small>/anno</small><div class="sv">-82 €</div></div>
+<a class="cta">Attiva</a>
+</div>
+
+<div class="oc">
+<div class="log">EG</div>
+<div><h3>Engie · Energia VedoChiaro</h3><div class="sml">Variabile · PUN + 0,008 €/kWh</div><div class="chips"><span class="chip">TRASPARENTE</span></div></div>
+<div class="price"><b>430 €</b><small>/anno</small><div class="sv">-76 €</div></div>
+<a class="cta">Attiva</a>
+</div>
+
+<div class="oc">
+<div class="log">MG</div>
+<div><h3>Magis · Mia Luce Variabile</h3><div class="sml">Variabile · PUN + 0,01664 €/kWh</div><div class="chips"><span class="chip">ONLINE ONLY</span></div></div>
+<div class="price"><b>489 €</b><small>/anno</small><div class="sv">-17 €</div></div>
+<a class="cta">Attiva</a>
+</div>
+
+<div class="pushn">Account papernest: ti avvertiamo via push se uno di questi fornitori lancia un'offerta più bassa della tua attuale.</div>
+
+</div>
+
+<aside class="hhc">
+<div class="hhc-t">
+<div class="ic">🏠</div>
+<div><b>Centro Contratti</b><small>I tuoi contratti, in un posto solo</small></div>
+</div>
+
+<div class="hh-nt"><b>Luce STG Enel scade tra 11 mesi</b><br>Ti conviene anticipare il cambio: risparmio stimato 175 €/anno.</div>
+
+<div class="hh-sub">I tuoi contratti attivi · 6</div>
+
+<div class="contr">
+<div class="dot" style="background:var(--warn)"></div>
+<div><b>Luce · STG Enel</b><small>512 €/anno · scade 31 mar 2027</small></div>
+<div class="rg warn">CARO</div>
+</div>
+
+<div class="contr">
+<div class="dot" style="background:var(--amb)"></div>
+<div><b>Gas · Eni Plenitude Trend</b><small>742 €/anno · rinnovo 12 mag</small></div>
+<div class="rg warn">SCADE</div>
+</div>
+
+<div class="contr">
+<div class="dot" style="background:var(--ok)"></div>
+<div><b>Internet · Vodafone Fibra</b><small>28,99 €/mese · 18 mesi rimanenti</small></div>
+<div class="rg ok">OK</div>
+</div>
+
+<div class="contr">
+<div class="dot" style="background:var(--ok)"></div>
+<div><b>Mobile · Kena 6,99</b><small>Senza scadenza</small></div>
+<div class="rg ok">OK</div>
+</div>
+
+<div class="contr">
+<div class="dot" style="background:var(--pp)"></div>
+<div><b>RC Auto · Genialloyd</b><small>412 €/anno · rinnovo 8 giu</small></div>
+<div class="rg new">OFFERTA</div>
+</div>
+
+<div class="contr">
+<div class="dot" style="background:var(--ok)"></div>
+<div><b>Conto corrente · Hype</b><small>Gratis</small></div>
+<div class="rg ok">OK</div>
+</div>
+
+<div class="savewidget">
+<b>Risparmio potenziale annuo</b>
+<div class="big">+ <span>451 €</span></div>
+<p>Se attivi le 3 offerte consigliate (Luce, Gas, RC Auto).</p>
+<a>Vedi dettaglio →</a>
+</div>
+
+<div class="app-promo">
+<b>📱 Scarica l'app papernest</b>
+Notifiche push su scadenze contratti e cali di prezzo.
+</div>
+</aside>
+
+</div>
+</section>
+
+</body></html>

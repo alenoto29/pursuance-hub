@@ -1,7 +1,7 @@
 # Page Registry — Offer Page Fleet
 
-Last updated: 2026-04-22
-Pages generated: 13
+Last updated: 2026-04-27
+Pages generated: 16
 
 ---
 
@@ -962,3 +962,157 @@ Prezzo fisso gas 12 mesi + canale 100% web — posizionata per chi vuole certezz
 | /luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/ | Fixa Time Gas Smart |
 | /luce-gas/compara/enel-o-edison/ | Enel o Edison |
 | /luce-gas/fornitori-energia-elettrica/edison/offerte/dynamic-luce-gas/ | Edison Dynamic Gas |
+
+---
+
+## 14. Enel Move Luce e Gas — Enel Energia
+
+- **Status**: TEST (generata 2026-04-27, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/enel/offerte/enel-move/
+- **Tipo**: dual_fuel (luce monoraria + gas, prezzo fisso 24m)
+- **Output**: `data/template/enel-move/codice_intro.html` + `codice_testo.html`
+- **Source dati**: ARERA snapshot 2026-04-27 + Ahrefs export 2026-04-27 (vol 1750/mo combinato)
+
+### H2 usati (Pattern M — Mobility/Bonus Dual angle, custom)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | M | Scheda offerta Enel Move Luce e Gas dual fuel |
+| 2 | M | Contratto Enel Move dual fuel: clausole e Bonus Dual |
+| 3 | M | Opinioni clienti su Enel Move e Bonus Dual |
+| 4 | M | Altre offerte Enel Energia luce e gas 2026 |
+| 5 | M | Cos'è Enel Move e perché si chiama "Move" |
+| 6 | M | Enel Move a confronto con altre fisse dual 2026 |
+| 7 | M | A chi conviene Enel Move dual fuel |
+| 8 | M | Attivare Enel Move Luce e Gas in 4 passaggi |
+| 9 | M | Domande e risposte su Enel Move |
+
+### FAQ
+1. Come funziona il Bonus Dual da 60 € di Enel Move?
+2. Quanto si paga al mese con Enel Move su un consumo dual medio?
+3. Enel Move conviene rispetto a Enel Fix Web?
+4. Posso attivare solo Enel Move Luce o solo Enel Move Gas?
+5. Cosa succede alla scadenza dei 24 mesi di Enel Move?
+6. Come si calcola la bolletta mensile con Enel Move?
+7. Enel Move ha penali in caso di cambio fornitore?
+
+### Content angle
+Bonus Dual cross-commodity (60€ x2 forniture = 120€ totali in 4 rate) + brand "Move" associato a mobility/EV (Enel X). Posizionamento dual-fuel orientato a famiglie che vogliono incentivo cross-commodity. Unico nel registry.
+
+### Competitor in tabella (SEZ.6)
+- Edison World Luce
+- Plenitude Fixa Time
+- Octopus Fissa 12M
+
+### Yoast
+- H1: Enel Move Luce e Gas: dual fuel 24 mesi con Bonus Dual 120€
+- Title: Enel Move Luce e Gas: prezzi e Bonus Dual 2026
+- Meta: Enel Move dual fuel: 0,169 €/kWh luce, 0,52 €/Smc gas, blocco 24 mesi e Bonus Dual 60€×2 forniture. Attivala con papernest.
+
+---
+
+## 15. Enel Flex Box — Enel Energia
+
+- **Status**: TEST (generata 2026-04-27, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/enel/offerte/enel-flex-box/
+- **Tipo**: solo_luce (indicizzata PUN trioraria F1/F2/F3, NO cap)
+- **Output**: `data/template/enel-flex-box/codice_intro.html` + `codice_testo.html`
+- **Source dati**: ARERA snapshot 2026-04-27 + Ahrefs (vol 400/mo)
+
+### H2 usati (Pattern M — Triorario senza cap angle, custom)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | M | Enel Flex Box: dettagli e prezzi dell'offerta |
+| 2 | M | Contratto Enel Flex Box: durata, garanzie e recesso |
+| 3 | M | Opinioni clienti Enel Flex Box: cosa dicono |
+| 4 | M | Altre offerte luce e gas di Enel Energia 2026 |
+| 5 | M | Cos'è Enel Flex Box e come funziona |
+| 6 | M | Enel Flex Box vs altre indicizzate luce |
+| 7 | M | A chi conviene Enel Flex Box |
+| 8 | M | Come attivare Enel Flex Box |
+| 9 | M | Domande frequenti su Enel Flex Box |
+
+### FAQ
+1. Quanto costa Enel Flex Box al mese?
+2. Come funziona lo spread fisso α 0,041 €/kWh?
+3. Cosa succede se il PUN sale (no cap)?
+4. Differenza Enel Flex Box vs Enel Flex Control?
+5. Enel Flex Box è attivabile per seconda casa?
+6. Cosa succede alla scadenza dei 12 mesi?
+7. Enel Flex Box include il gas?
+
+### Content angle
+Triorario senza cap — flessibilità pura per consumi spostabili (EV/notte F3, smart-home, market-watcher). Differenziazione esplicita vs Enel Flex Control (che ha cap a 0,174 €/kWh ed è monoraria): Flex Box offre F1/F2/F3 con spread uniforme ma esposizione totale al PUN.
+
+### Competitor in tabella (SEZ.6)
+- Edison Dynamic Luce (indicizzata, no cap)
+- Octopus Flex Multioraria (indicizzata, no cap)
+- Enel Flex Control Luce (indicizzata, con cap — competitor interno)
+
+### Yoast
+- H1: Enel Flex Box: prezzo PUN trioraria, spread fisso e opinioni 2026
+- Title: Enel Flex Box 2026: prezzo PUN, spread 0,041 e opinioni | papernest
+- Meta: Enel Flex Box: luce indicizzata PUN trioraria F1/F2/F3 con spread fisso 0,041 €/kWh, quota 60 €/anno, no cap. Opinioni, costi e attivazione.
+
+---
+
+## 16. Enel Fix Business Luce — Enel Energia
+
+- **Status**: TEST (generata 2026-04-27, non online)
+- **Slug**: /luce-gas/fornitori-energia-elettrica/enel/offerte/enel-fix-business-luce/
+- **Tipo**: solo_luce (monoraria, prezzo fisso 24m, target B2B/P.IVA)
+- **Output**: `data/template/enel-fix-business-luce/codice_intro.html` + `codice_testo.html`
+- **Source dati**: ARERA snapshot 2026-04-27 + Ahrefs (vol 250/mo)
+
+### H2 usati (Pattern N — B2B/P.IVA wording, custom)
+| SEZ | Pattern | Testo esatto |
+|-----|---------|-------------|
+| 1 | N | Scheda Enel Fix Business Luce per partite IVA |
+| 2 | N | Contratto Enel Fix Business per P.IVA |
+| 3 | N | Opinioni P.IVA su Enel Fix Business Luce |
+| 4 | N | Altre offerte Enel Business 2026 |
+| 5 | N | Come funziona Enel Fix Business Luce |
+| 6 | N | Enel Fix Business vs offerte luce P.IVA 2026 |
+| 7 | N | Profili P.IVA adatti a Enel Fix Business |
+| 8 | N | Attivare Enel Fix Business: i 4 step |
+| 9 | N | FAQ Enel Fix Business Luce per P.IVA |
+
+### FAQ (tutte B2B-specific)
+1. Posso attivare Enel Fix Business Luce con partita IVA in regime forfettario?
+2. Come si fattura l'IVA con Enel Fix Business?
+3. L'offerta è valida per microimprese e studi professionali?
+4. Cosa succede alla scadenza dei 24 mesi di Enel Fix Business?
+5. Quanto risparmio passando a Enel Fix Business da una variabile?
+6. Posso attivare Enel Fix Business per una seconda sede o un nuovo capannone?
+7. Come si calcola la bolletta business con Enel Fix Business Luce?
+
+### Content angle
+Prezzo bloccato 24 mesi per partite IVA: stabilità per chi pianifica costi aziendali. Target esplicito P.IVA (microimprese, studi professionali, e-commerce, BT max 15kW <1GWh). Differenziazione vs Enel Fix consumer (0,154 vs 0,139 €/kWh, 156 vs 144 €/anno). Profili B2B nelle card SEZ.7 (microimprese, studi, e-commerce).
+
+### Competitor in tabella (SEZ.6)
+- Edison Business
+- A2A Business
+- Iren Business
+
+### Yoast
+- H1: Enel Fix Business Luce: prezzo fisso 24 mesi per P.IVA
+- Title: Enel Fix Business Luce 2026: prezzo fisso 24 mesi P.IVA
+- Meta: Enel Fix Business Luce: 0,154 €/kWh fissi per 24 mesi, riservata a P.IVA e microimprese. Stima e dettagli su papernest.
+
+---
+
+## Cluster Enel — riepilogo (post 2026-04-27)
+
+Pagine Enel ora nel registry: 8
+
+| # | Offerta | Tipo | Vol KW | Pattern H2 |
+|---|---------|------|--------|-----------|
+| 3 | Enel Fix | dual fisso 24m | 1200+800 | B |
+| 4 | Enel Fix Web | dual fisso 24m + bonus | 1000 | C |
+| 5 | Enel Flex Control Luce | mono indicizzata cap | 100 | L |
+| 6 | Enel Flex Control Gas | gas indicizzata cap | 100 | G |
+| - | Enel Flex Web (esistente) | luce/gas | - | - |
+| 14 | Enel Move | dual fisso 24m + bonus | 1750 | M |
+| 15 | Enel Flex Box | luce indicizzata triorario no cap | 400 | M-flex |
+| 16 | Enel Fix Business Luce | luce business 24m | 250 | N |
+
+H2 patterns Enel usati: B, C, L, G, M, M-flex, N. Per future Enel pages, usare pattern non ancora utilizzati (es. O, P, Q custom).

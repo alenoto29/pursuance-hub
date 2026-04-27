@@ -5,7 +5,7 @@ from auth import require_auth, get_user, get_role
 
 bp = Blueprint("campaigns", __name__)
 
-VALID_MARKETS = {"IT", "ES", "FR"}
+VALID_MARKETS = {"IT", "ES", "FR", "UK", "PT"}
 
 
 def _log_audit(entity_id, action, user, role):

@@ -20,7 +20,7 @@ CREATE TABLE publishers (
     publisher_scope TEXT,
     media_group TEXT,
     media_type TEXT,
-    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR')),
+    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR','UK','PT')),
     region TEXT,
     -- Enrichment fields (added v3)
     editorial_team_url TEXT,
@@ -45,7 +45,7 @@ CREATE TABLE journalists (
     last_name TEXT,
     job_title TEXT,
     publisher_id INTEGER REFERENCES publishers(id),
-    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR')),
+    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR','UK','PT')),
     email_type TEXT,
     email_status TEXT,
     response_status TEXT,
@@ -104,7 +104,7 @@ CREATE INDEX idx_jt_topic ON journalist_topics(topic_id);
 CREATE TABLE campaigns (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
-    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR')),
+    market TEXT NOT NULL CHECK(market IN ('IT','ES','FR','UK','PT')),
     date_start TEXT,
     date_end TEXT,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,

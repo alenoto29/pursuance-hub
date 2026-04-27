@@ -5,7 +5,7 @@ from auth import require_auth, require_admin, get_user, get_role
 
 bp = Blueprint("publishers", __name__)
 
-VALID_MARKETS = {"IT", "ES", "FR"}
+VALID_MARKETS = {"IT", "ES", "FR", "UK", "PT"}
 TIER_MAP = [(70, "top"), (40, "mid"), (0, "low")]
 
 

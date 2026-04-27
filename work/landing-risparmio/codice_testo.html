@@ -910,7 +910,7 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
 <div class="dg">
 <div class="dcw">
 <div class="dc" style="max-width:320px">
-<canvas id="tk-pie3d" width="400" height="280" style="width:100%;display:block;cursor:pointer"></canvas>
+<canvas id="tk-pie3d" width="400" height="280" style="width:100%;display:block;cursor:pointer" role="img" aria-label="Grafico 3D composizione bolletta: clicca le voci per evidenziare energia, trasporto, oneri di sistema, imposte, canone RAI"></canvas>
 </div>
 <div class="dl">
 <label for="tk-dn-1" class="dlr"><span class="dld" style="background:#5a51ff"></span><span class="dll">Materia energia</span><span class="dlp">44%</span></label>
@@ -996,7 +996,9 @@ var _fallbackPartnerOffers = {
   'Magis':{luce:[{fornitore:'Magis',offer_name:'Scudo Casa Smeraldo Luce',tipo:'luce',pricing_type:'fisso',prezzo_unitario:0.188,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/',ordine:1}],gas:[{fornitore:'Magis',offer_name:'Mia Smeraldo Gas',tipo:'gas',pricing_type:'fisso',prezzo_unitario:0.608,CCV_mensile:6,cta_url:'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/offerte/',ordine:1}]}
 };
 
-setTimeout(function(){try{
+// Boot guard: wait for window.load (= SSR + hydration React done) + 800ms buffer.
+// Prevents race with Next.js hydration that nukes DOM mutations on first load.
+(function(){var _ckqBoot=function(){setTimeout(function(){try{
 
   // === 0. UTILITY FUNCTIONS (v1.0) ===
 
@@ -1705,8 +1707,8 @@ setTimeout(function(){try{
       }
     }catch(ex){console.warn('[_applyLandingData]',ex);}
   }
-  // Init affiliate partners (Plenitude, Sorgenia) before Sheet arrives so accordion + quiz have data
-  try{normalizeOffers({fornitori:[]});}catch(e){console.warn('[initNormalize]',e);}
+  // Init with fallback bundle so _partnerOffers is pre-populated before Sheet fetch — prevents empty-render race in fresh sessions (incognito, no cache)
+  try{normalizeOffers(_getFallbackBundle());}catch(e){console.warn('[initNormalize]',e);}
   // Initial accordion render with _nonPartnerOffers (uses default _userKwh/_userSmc until quiz done)
   try{buildAccordion({config:_fallbackConfig});}catch(e){console.warn('[initAccordion]',e);}
 
@@ -1716,7 +1718,7 @@ setTimeout(function(){try{
       var _ldCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
       var _ldTimeoutId=setTimeout(function(){
         if(_ldCtrl){try{_ldCtrl.abort();}catch(e){}}
-      },4000);
+      },10000);
       var _ldOpts={cache:'no-store'};
       if(_ldCtrl)_ldOpts.signal=_ldCtrl.signal;
       var _ldUrl=LANDING_DATA_URL+(LANDING_DATA_URL.indexOf('?')>=0?'&':'?')+'t='+Date.now();
@@ -1726,7 +1728,7 @@ setTimeout(function(){try{
         .catch(function(err){
           clearTimeout(_ldTimeoutId);
           console.warn('[LandingData] Fetch fallito:',((err&&err.message)||String(err)));
-          // No action needed — runCalc renders optimistically using fallback bundle on its own
+          try{_applyLandingData(_getFallbackBundle());}catch(e){console.warn('[fallback apply]',e);}
         });
     }
   }catch(_fetchSyncErr){console.warn('[LandingData sync]',_fetchSyncErr);}
@@ -1970,10 +1972,12 @@ setTimeout(function(){try{
     })(dRadios[i],i+1);
   }
 
-}catch(e){console.warn('[ckq-setup]',e);}},300);
+}catch(e){console.warn('[ckq-setup]',e);}},0);};
+if(document.readyState==='complete'){setTimeout(_ckqBoot,800);}
+else{window.addEventListener('load',function(){setTimeout(_ckqBoot,800);});}})();
 
 // === URL PARAM PRE-FILL (CTA → quiz handoff) ===
-setTimeout(function(){try{
+(function(){var _ckqPrefill=function(){setTimeout(function(){try{
   var ps=new URLSearchParams(window.location.search);
   var tipo=ps.get('tipo');
   var casa=ps.get('casa');
@@ -2029,7 +2033,9 @@ setTimeout(function(){try{
   try{['ckq-tipo','ckq-casa','ckq-pers','ckq-uso','ckq-spesa'].forEach(function(k){sessionStorage.removeItem(k)})}catch(e){}
   var q=document.querySelector('.ckq');
   if(q)q.scrollIntoView({behavior:'smooth',block:'start'});
-}catch(e){console.warn('[ckq-handoff]',e);}},400);
+}catch(e){console.warn('[ckq-handoff]',e);}},0);};
+if(document.readyState==='complete'){setTimeout(_ckqPrefill,900);}
+else{window.addEventListener('load',function(){setTimeout(_ckqPrefill,900);});}})();
 </script>
 
 <!-- CTA -->

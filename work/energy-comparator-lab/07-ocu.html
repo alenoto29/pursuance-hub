@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papernest · Trust Report · metodologia e trasparenza</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pp:#5a52ff;--pp-d:#3e38b2;--pp-bg:#f6f5ff;--tl:#02c5ae;--tl-d:#018979;--ink:#110f32;--mut:#5a6678;--line:#e6e6ef;--bg:#fafafe;--ok:#00bc7d;--warn:#ff2056;--paper:#fefcf7;--amb:#ff9500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.6}
+a{color:var(--pp);text-decoration:none}
+.hdr{background:#fff;border-bottom:3px solid var(--ink);padding:16px 0}
+.ctr{max-width:1160px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;gap:36px}
+.logo{font-weight:800;font-size:1.4rem;color:var(--ink);letter-spacing:-.03em}
+.logo::before{content:'';display:inline-block;width:22px;height:22px;background:var(--pp);border-radius:6px;margin-right:8px;vertical-align:-4px}
+.nav ul{display:flex;gap:24px;list-style:none;font-size:.92rem;color:var(--mut)}
+.nav ul a.on{color:var(--ink);font-weight:600}
+.nav .mi{margin-left:auto;display:flex;gap:16px;font-size:.84rem;color:var(--mut)}
+.banner{background:var(--ink);color:#fff;padding:14px 0;font-size:.85rem;text-align:center}
+.banner b{color:var(--tl)}
+.hero{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+.hero .eye{display:inline-block;font-family:'Fraunces',serif;color:var(--pp);font-weight:700;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px;border-bottom:2px solid var(--pp);padding-bottom:2px}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;max-width:820px;margin-bottom:16px}
+.hero p.lead{color:var(--mut);font-size:1.15rem;max-width:720px;font-family:'Fraunces',serif;font-style:italic;font-weight:400}
+.hero .bcrm{color:var(--mut);font-size:.82rem;margin-bottom:16px}
+.meta{margin-top:28px;display:flex;gap:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem}
+.meta div{color:var(--mut)}
+.meta b{color:var(--ink);font-weight:600;display:block}
+.main{padding:40px 0 64px;display:grid;grid-template-columns:1fr 260px;gap:40px}
+.body h2{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin:32px 0 14px}
+.body h2:first-child{margin-top:0}
+.body p{margin-bottom:14px;color:#2a2440}
+.body .drop::first-letter{font-family:'Fraunces',serif;font-weight:700;font-size:3.8rem;float:left;line-height:.85;padding:6px 12px 0 0;color:var(--pp)}
+.body blockquote{border-left:3px solid var(--pp);padding:4px 0 4px 20px;margin:20px 0;font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:var(--ink);line-height:1.5}
+.body blockquote cite{display:block;font-size:.85rem;color:var(--mut);font-style:normal;margin-top:8px;font-family:'Inter',sans-serif}
+
+table.rep{width:100%;border-collapse:collapse;margin:20px 0 10px;font-size:14px;background:#fff;border:1px solid var(--ink)}
+table.rep thead{background:var(--ink);color:#fff}
+table.rep thead th{padding:14px 12px;text-align:left;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+table.rep tbody td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.rep tbody tr:last-child td{border-bottom:0}
+table.rep tbody tr:hover{background:var(--paper)}
+.forn-col{display:flex;gap:10px;align-items:center}
+.forn-col .ch{width:40px;height:40px;background:var(--pp-bg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pp);font-size:.85rem}
+.forn-col b{display:block;font-weight:700}
+.forn-col small{color:var(--mut);font-size:.75rem}
+.rating-c{display:flex;align-items:center;gap:8px}
+.rbar{width:60px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;position:relative}
+.rbar .f{height:100%;background:linear-gradient(90deg,var(--warn),var(--amb),var(--ok))}
+.rating-c b{font-weight:700;font-size:.92rem}
+.rating-c .sm{color:var(--mut);font-size:.72rem;display:block}
+.stamp{display:inline-block;padding:3px 8px;border:1.5px solid;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.stamp.green{border-color:var(--ok);color:var(--ok)}
+.stamp.warn{border-color:var(--warn);color:var(--warn)}
+.stamp.neutral{border-color:var(--mut);color:var(--mut)}
+
+.m-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.m-sum .it{background:#fff;border:1px solid var(--ink);padding:18px;border-radius:4px;border-top:3px solid var(--pp)}
+.m-sum .it b{display:block;font-size:1.85rem;font-weight:800;font-family:'Fraunces',serif;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+.m-sum .it small{color:var(--mut);font-size:.78rem;display:block;line-height:1.4}
+
+.side{position:sticky;top:20px;height:fit-content;font-size:.88rem}
+.side h3{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.side ul{list-style:none;margin-bottom:24px}
+.side ul li{padding:6px 0;border-bottom:1px dashed var(--line);color:var(--mut);line-height:1.4}
+.side ul li a{color:var(--ink)}
+.side ul li a:hover{color:var(--pp)}
+.side .seal{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:16px;text-align:center;margin-top:20px}
+.side .seal .em{font-size:2rem;margin-bottom:6px}
+.side .seal b{display:block;font-family:'Fraunces',serif;font-weight:700;font-size:1rem;margin-bottom:4px}
+.side .seal small{color:var(--mut);font-size:.78rem;display:block;line-height:1.4}
+
+.foot{background:var(--ink);color:#a9bccf;padding:36px 0;font-size:.84rem;margin-top:32px}
+.foot b{color:#fff}
+.foot p{max-width:800px;line-height:1.6}
+
+@media(max-width:900px){.main{grid-template-columns:1fr}.side{position:static}.m-sum{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="banner"><b>Trust Report #14</b> · pubblicato 23 aprile 2026 · Confronto trasparente delle offerte luce mercato libero</div>
+
+<header class="hdr">
+<div class="ctr nav">
+<a class="logo">papernest</a>
+<ul>
+<li><a class="on">Trust Report</a></li>
+<li><a>Metodologia</a></li>
+<li><a>Dati pubblici</a></li>
+<li><a>Archivio</a></li>
+</ul>
+<div class="mi"><a>Abbonati</a><a>Supporto</a></div>
+</div>
+</header>
+
+<section class="hero">
+<div class="ctr">
+<div class="bcrm"><a>Home</a> / <a>Trust Report</a> / <strong>Luce 2026 #14</strong></div>
+<div class="eye">Trust Report · Luce · 04/2026</div>
+<h1>Quali fornitori luce del mercato libero stanno davvero mantenendo le promesse sul prezzo?</h1>
+<p class="lead">Analisi indipendente papernest su 8 offerte attive di 4 fornitori partner, aggiornata 23 aprile 2026. Criteri pubblici, dati verificabili, ranking non sponsorizzato.</p>
+<div class="meta">
+<div><b>Autore</b>papernest Consumer Research</div>
+<div><b>Revisione legale</b>Dott.ssa C. Bianchi — <a>conflitti dichiarati</a></div>
+<div><b>Dati</b>SII, Portale Offerte ARERA, Sportello Consumatori</div>
+<div><b>Licenza</b>CC-BY 4.0 · riutilizzo libero</div>
+</div>
+</div>
+</section>
+
+<section class="ctr main">
+
+<div class="body">
+
+<h2>Il quadro in sintesi</h2>
+<p class="drop">A 10 mesi dalla fine del mercato tutelato luce per i clienti non vulnerabili (1 luglio 2024), il mercato libero italiano resta un labirinto. Il prezzo promozionale iniziale quasi mai coincide con il prezzo a regime, le condizioni di rinnovo tacito cambiano ogni 12 mesi, e la trasparenza sulla scheda di confrontabilità è disapplicata nel 34% dei casi analizzati (dati AGCM, dicembre 2025).</p>
+<p>Questo Trust Report confronta 8 offerte del catalogo papernest con la metodologia pubblica documentata in <a>metodologia.html</a>. Obiettivo: identificare quali offerte mantengono nei fatti la promessa economica iniziale per almeno 12 mesi, con quale costo reale per un consumo tipo di 2.700 kWh/anno.</p>
+
+<div class="m-sum">
+<div class="it"><b>4</b><small>Fornitori analizzati · 8 offerte attive</small></div>
+<div class="it"><b>175 €</b><small>Risparmio massimo identificato vs STG Enel</small></div>
+<div class="it"><b>3/8</b><small>Offerte con scheda di confrontabilità conforme</small></div>
+<div class="it"><b>0,43%</b><small>Tasso reclami medio su SII (Q1 2026)</small></div>
+</div>
+
+<h2>Classifica Trust 2026</h2>
+<p>Ogni offerta ottiene un Trust Score su 100, combinando prezzo effettivo (40%), conformità scheda ARERA (25%), tasso reclami (20%), trasparenza rinnovo (15%). Dettaglio metodologia in fondo pagina.</p>
+
+<table class="rep">
+<thead><tr><th>Fornitore / Offerta</th><th>Tipo</th><th>Costo annuo</th><th>Trust Score</th><th>Note</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="forn-col"><div class="ch">IL</div><div><b>Illumia Luce Flex</b><small>P.IVA 02953920377</small></div></div></td>
+<td>PUN + 0</td>
+<td><b>331 €</b></td>
+<td><div class="rating-c"><div class="rbar"><div class="f" style="width:94%"></div></div><b>94</b></div><small class="sm">Eccellente</small></td>
+<td><span class="stamp green">Scheda ARERA OK</span></td>
+</tr>
+
+<tr>
+<td><div class="forn-col"><div class="ch">EG</div><div><b>Engie PuntoFisso 12M</b><small>P.IVA 10416011000</small></div></div></td>
+<td>Fisso 0,1147 €/kWh</td>
+<td><b>394 €</b></td>
+<td><div class="rating-c"><div class="rbar"><div class="f" style="width:87%"></div></div><b>87</b></div><small class="sm">Affidabile</small></td>
+<td><span class="stamp green">Scheda ARERA OK</span></td>
+</tr>
+
+<tr>
+<td><div class="forn-col"><div class="ch">IL</div><div><b>Illumia Energia Lunga</b><small>Fisso 24m</small></div></div></td>
+<td>Fisso 0,119 €/kWh</td>
+<td><b>405 €</b></td>
+<td><div class="rating-c"><div class="rbar"><div class="f" style="width:85%"></div></div><b>85</b></div><small class="sm">Affidabile</small></td>
+<td><span class="stamp green">Scheda ARERA OK</span></td>
+</tr>
+
+<tr>
+<td><div class="forn-col"><div class="ch">MG</div><div><b>Magis Mia Luce Fix</b><small>AGSM Energia</small></div></div></td>
+<td>Fisso 0,1215 €/kWh</td>
+<td><b>424 €</b></td>
+<td><div class="rating-c"><div class="rbar"><div class="f" style="width:72%"></div></div><b>72</b></div><small class="sm">Discreto</small></td>
+<td><span class="stamp neutral">Rinnovo non esplicito</span></td>
+</tr>
+
+<tr>
+<td><div class="forn-col"><div class="ch">EG</div><div><b>Engie VedoChiaro</b><small>Indicizzato</small></div></div></td>
+<td>PUN + 0,008 €/kWh</td>
+<td><b>430 €</b></td>
+<td><div class="rating-c"><div class="rbar"><div class="f" style="width:78%"></div></div><b>78</b></div><small class="sm">Discreto</small></td>
+<td><span class="stamp neutral">Spread non costante</span></td>
+</tr>
+
+<tr>
+<td><div class="forn-col"><div class="ch">MG</div><div><b>Magis Mia Luce Variabile</b><small>AGSM Energia</small></div></div></td>
+<td>PUN + 0,01664</td>
+<td><b>489 €</b></td>
+<td><div class="rating-c"><div class="rbar"><div class="f" style="width:64%"></div></div><b>64</b></div><small class="sm">Rivedibile</small></td>
+<td><span class="stamp warn">CCV in aumento</span></td>
+</tr>
+
+<tr>
+<td><div class="forn-col"><div class="ch">IR</div><div><b>Iren Web Self Fisso</b><small>Mercato Libero</small></div></div></td>
+<td>Fisso 0,143 €/kWh</td>
+<td><b>506 €</b></td>
+<td><div class="rating-c"><div class="rbar"><div class="f" style="width:58%"></div></div><b>58</b></div><small class="sm">Mediocre</small></td>
+<td><span class="stamp warn">Sopra media di zona</span></td>
+</tr>
+
+<tr>
+<td><div class="forn-col"><div class="ch">IR</div><div><b>Iren 10x3 Variabile</b><small>Mercato Libero</small></div></div></td>
+<td>PUN + 0,0332 €/kWh</td>
+<td><b>570 €</b></td>
+<td><div class="rating-c"><div class="rbar"><div class="f" style="width:48%"></div></div><b>48</b></div><small class="sm">Sconsigliata</small></td>
+<td><span class="stamp warn">Spread elevato</span></td>
+</tr>
+
+</tbody>
+</table>
+
+<h2>Cosa dicono i consumatori (fonte SII · Q1 2026)</h2>
+<p>Sul Sistema Informativo Integrato ARERA, nel Q1 2026 sono stati registrati 3.271 reclami qualificati per i 4 fornitori in analisi. La media di settore è 0,43% sul totale POD gestiti.</p>
+
+<blockquote>
+"Il prezzo promo era 0,089 €/kWh per 3 mesi. Al quarto mese mi sono ritrovato 0,167. Nessuna comunicazione chiara."
+<cite>— Recensione verificata · mar 2026 · <a>fonte SII</a></cite>
+</blockquote>
+
+<p>Questa dinamica — prezzo civetta per il periodo iniziale, aumento silenzioso al rinnovo — è la principale fonte di reclami. Le offerte Trust Score ≥85 analizzate sopra NON applicano questa pratica.</p>
+
+<h2>Metodologia (sintesi)</h2>
+<p>Il <b>Trust Score</b> è una media pesata su 4 criteri, tutti verificabili con fonti pubbliche:</p>
+<ol style="margin-left:20px;color:#2a2440">
+<li><b>Prezzo effettivo (40%)</b>: costo annuo reale calcolato su 2.700 kWh, PUN medio trimestrale, CCV incluso. Fonte: Portale Offerte ARERA.</li>
+<li><b>Conformità Scheda (25%)</b>: presenza e correttezza della Scheda di Confrontabilità ex Del. 104/2020/R/com.</li>
+<li><b>Reclami SII (20%)</b>: tasso reclami qualificati su POD gestiti Q1 2026.</li>
+<li><b>Trasparenza rinnovo (15%)</b>: chiarezza clausole di rinnovo tacito e comunicazione preventiva al cliente.</li>
+</ol>
+<p>Nessun fornitore paga per apparire in questo report. La commissione papernest è pubblicata per ogni fornitore in <a>trasparenza.html</a> e non influenza il ranking.</p>
+
+</div>
+
+<aside class="side">
+
+<h3>Indice</h3>
+<ul>
+<li><a>Il quadro in sintesi</a></li>
+<li><a>Classifica Trust 2026</a></li>
+<li><a>Cosa dicono i consumatori</a></li>
+<li><a>Metodologia</a></li>
+<li><a>Dati aperti (CSV)</a></li>
+</ul>
+
+<h3>Altri Trust Report</h3>
+<ul>
+<li><a>#13 · Gas · 03/2026</a></li>
+<li><a>#12 · Luce dual fuel · 02/2026</a></li>
+<li><a>#11 · STG analisi aste · 01/2026</a></li>
+<li><a>#10 · Prezzi Internet · 12/2025</a></li>
+</ul>
+
+<div class="seal">
+<div class="em">🛡️</div>
+<b>Report indipendente</b>
+<small>Nessun fornitore può comprare posizionamento. Metodologia pubblica e replicabile.</small>
+</div>
+
+</aside>
+
+</section>
+
+<footer class="foot">
+<div class="ctr">
+<p><b>papernest Italia S.r.l.</b> · Corso Como 15, 20154 Milano · P.IVA 10487940968 · info@papernest.it · Registro Imprese Milano<br><br>
+Tutti i dati sono aggiornati al 23/04/2026. Fonte primaria: SII Sistema Informativo Integrato (ARERA), Portale Offerte (<a>portalefferte.arera.it</a>), Sportello Consumatori. Ai sensi dell'art. 5 Codice Consumo e del Regolamento UE 2017/2394, i risultati di questo Trust Report sono pubblicati a fini di consumer information e sono liberamente riutilizzabili con attribuzione.</p>
+</div>
+</footer>
+
+</body></html>
