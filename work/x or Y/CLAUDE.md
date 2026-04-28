@@ -50,3 +50,38 @@ enel-o-edison, enel-o-hera, enel-o-estra, acea-o-enel, enel-o-iren, enel-o-dolom
 - No inline JS handler — wrap in `setTimeout` + `try/catch`
 - Design System CAT obbligatorio → `work/design-system/CLAUDE.md`
 - CTA dedicate: componenti CTA (stile simulatore) creati per embedding cross-page in altre pagine papernest.it
+
+## Internal linking — fonte autorevole
+
+**Database canonico**: [`work/internal-linking-database.md`](../internal-linking-database.md) (664 pagine papernest.it, aggiornato 17 aprile 2026).
+
+Per ogni link interno nel TESTO, consultare il database. NON inventare URL, NON hardcodare nuovi link senza verifica nel database. Anchor text scegliere dalle 6 alternative suggerite per pagina (varia cross-page per evitare anchor stuffing).
+
+Target minimo **6 link interni** in-body distribuiti su categorie diverse (mercato, operazioni, trasloco, contatore).
+
+## Pre-pub workflow obbligatorio (post 2026-04-28)
+
+Ogni pagina nuova X-or-Y deve passare 4 check prima di consegnare:
+
+1. **xy-page-builder** genera INTRO + TESTO + WP_METADATA
+2. **score_headings.py** su H1+H2 → page_verdict GREEN, page_avg_ai < 20
+   ```bash
+   echo '{"h1":"...","h2s":["..."],"primary_keyword":"a o b"}' | python3 work/team-kit/skills/page-checker/scripts/score_headings.py
+   ```
+3. **compute_gulpease.py** su 3+ paragrafi corposi → media in 55-70
+4. **italian-proofreader** scan: registro tu, accenti, no doppi spazi, frasi < 25 parole
+5. **xy-prepub-audit** → score >= 80, 0 CRITICAL
+
+Se uno fallisce → fix nel config, rebuild, ri-verifica.
+
+### Pattern H2/H3 canonico
+
+| Heading | Pattern | Esempio |
+|---|---|---|
+| H2 #1 | `{A} o {B}: il verdetto` | "A2A o Sorgenia: il verdetto" |
+| H2 #2 | `Le offerte luce e gas a confronto` | (fisso) |
+| H3 luce | `Luce: {offerta A} vs {offerta B}` | "Luce: A2A Click vs Sorgenia Next Energy Smart" |
+| H3 gas | `Gas: {offerta A} vs {offerta B}` | "Gas: A2A Click vs Sorgenia Next Energy Smart" |
+| H3 reviews | `Recensioni e opinioni reali dei clienti` | (fisso) |
+
+VIETATO: "Confronto offerte luce e gas, recensioni e convenienza" (spam_score alto), "Conviene di pi&ugrave; X o Y? Offerte luce e gas a confronto", vague intensifier nei heading.

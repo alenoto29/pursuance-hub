@@ -125,6 +125,62 @@ Skill complementare a:
 
 22. **Citazioni recensioni testuali NON modificare** — i `<p class="ppn-review-text">` contengono citazioni letterali da `reviews.json`. Anche se citano "Eni" senza "Plenitude" o usano forme grammaticali strane, vanno lasciate intatte.
 
+### Internal linking (post 2026-04-28)
+
+**Fonte autorevole**: [`work/internal-linking-database.md`](../../../internal-linking-database.md) — 664 pagine papernest.it indicizzate con anchor text suggeriti per categoria (Bolletta, Business, Compara, Contatore, Distributori, Fornitori, Mercato, Operazioni, Trasloco). Aggiornato 17 aprile 2026.
+
+**Regole**:
+1. **PRIMA di scegliere link interni** consultare `internal-linking-database.md` — non hardcodare URL nuovi
+2. Per ogni paragrafo di link interni nel testo X-or-Y, scegliere 3 link da categorie pertinenti (es. mercato-energetico, operazioni, trasloco)
+3. Anchor text dalla lista del database (variare tra le 6 alternative suggerite per evitare anchor stuffing cross-pagina)
+4. Target minimo 6 link interni nel TESTO (3 + 3 nei due paragrafi link), distribuiti su categorie diverse
+5. Link FAQ aggiuntivi (se presenti) attingere dalla stessa fonte
+
+**Link canonici X-or-Y attuali** (gia' in `build_page.py`, verificare validita' contro database):
+- `/luce-gas/mercato-energetico/mercato-libero/`
+- `/luce-gas/mercato-energetico/costo-kwh/`
+- `/luce-gas/mercato-energetico/prezzo-gas-smc/`
+- `/luce-gas/operazioni/cambio-fornitore-luce-gas/`
+- `/luce-gas/trasloco/voltura-contatore/`
+- `/luce-gas/trasloco/subentro-contatore/`
+
+Se uno di questi 404 nel database, sostituire con alternativa coerente.
+
+### H2/H3 anti-spam (post 2026-04-28)
+
+23. **H2 corti e non spammy** — pattern canonico:
+    - H2 verdetto: `"{A} o {B}: il verdetto"` (max 6 parole)
+    - H2 offerte: `"Le offerte luce e gas a confronto"` (max 7 parole)
+    - VIETATO: "Confronto offerte luce e gas, recensioni e convenienza" / "Conviene di pi&ugrave; X o Y? Offerte luce e gas a confronto" — page-checker classifica spam_score alto
+    - VIETATO vague intensifier nei heading: "davvero", "veramente", "tantissimo" → ai_score alto
+    Verifica con `score_headings.py`: target page_avg_ai < 20, page_verdict GREEN
+
+24. **H3 corti e descriptive** — pattern:
+    - H3 luce: `"Luce: {offerta A} vs {offerta B}"`
+    - H3 gas: `"Gas: {offerta A} vs {offerta B}"`
+    - H3 reviews: `"Recensioni e opinioni reali dei clienti"` (no nomi fornitori)
+
+### Radar visibility (post 2026-04-28)
+
+25. **Numerini radar 20px font-weight 800 + FUORI dal polygon** — i 12px erano illeggibili, e dentro al polygon si confondono col fill. Format obbligatorio:
+    ```
+    font-size="20" font-weight="800" stroke="#fff" stroke-width="0.6" paint-order="stroke fill"
+    ```
+    Posizionamento radial-outward: distanza dal centro = `R*v/100 + 22` lungo l'asse del vertice. OGNI numero al proprio vertice, FUORI dall'area colorata, leggibile su sfondo bianco. Vedi `radar_svg()` in `scripts/build_page.py`.
+
+### Italiano e leggibilità (post 2026-04-28)
+
+26. **Registro "tu" obbligatorio** — VIETATO "puo' consultare", "Lei può", forme impersonali. Usare `puoi`, `trovi`, `usa`, `scegli`. italian-proofreader fallisce su registro misto.
+
+27. **Frasi < 25 parole** — Gulpease target 55-70 (band easy/standard). Frasi > 25 parole → band hard, splittare con punto fermo. Verifica con `compute_gulpease.py` su 3+ paragrafi corposi.
+
+28. **Pre-pub checks OBBLIGATORI** prima di consegnare:
+    1. `score_headings.py` H1+H2 → page_verdict GREEN, page_avg_ai < 20
+    2. `compute_gulpease.py` 3+ paragrafi → media 55-70
+    3. italian-proofreader scan: registro tu, accenti, no doppi spazi
+    4. xy-prepub-audit (opzionale ma consigliato) → score >= 80
+    Se uno fallisce → fix nel config, rebuild, ri-verifica. Vedi Workflow Step 8.
+
 ## Runtime Rules
 
 1. **Leggere PRIMA di iniziare**: [CLAUDE.md root](../../../../CLAUDE.md), [CLAUDE.md x or Y](../../CLAUDE.md), [SKILL.md xy-review-carousel](../xy-review-carousel/SKILL.md), [reviews.json](../xy-review-carousel/data/reviews.json) per i fornitori coinvolti
@@ -135,8 +191,12 @@ Skill complementare a:
 6. **Riempire** il config Python (vedi `examples/`) con tutti i campi richiesti
 7. **Eseguire** `python3 scripts/build_page.py` per generare i 3 file
 8. **Validare** struttura: 2 H2, 5 H3, $IT_* preservati, deal links corretti, no SEO-internal data
-9. **Audit** opzionale con [xy-prepub-audit](../xy-prepub-audit/SKILL.md)
-10. **Non aggiungere** sezioni extra (FAQ, calc box, identity block, score nel testo) anche se sembrano utili
+9. **Pre-pub checks OBBLIGATORI** (vedi Gotcha #28):
+   - `score_headings.py` su H1+H2 → page_verdict GREEN, page_avg_ai < 20, page_avg_spam < 20
+   - `compute_gulpease.py` su 3+ paragrafi (>30 parole) → media in 55-70
+   - italian-proofreader scan (registro tu, accenti, doppi spazi, frasi lunghe)
+10. **Audit** con [xy-prepub-audit](../xy-prepub-audit/SKILL.md) → score >= 80, 0 CRITICAL
+11. **Non aggiungere** sezioni extra (FAQ, calc box, identity block, score nel testo) anche se sembrano utili
 
 ## Test Prompt
 
@@ -266,6 +326,11 @@ for f in [intro_path, testo_path]:
 - [ ] No inline JS handlers (solo addEventListener), script in setTimeout + try/catch
 - [ ] WP_METADATA.md generato con H1, title, meta, focus keyword
 - [ ] Div balanciati, HTML valido
+- [ ] **H2/H3 anti-spam**: pattern corto canonico, no suffisso "Confronto offerte luce e gas, recensioni e convenienza", no vague intensifier
+- [ ] **score_headings.py GREEN**: page_avg_ai < 20, page_avg_spam < 20, page_verdict GREEN
+- [ ] **Gulpease 55-70** medio su 3+ paragrafi corposi
+- [ ] **Registro tu**: nessun "puo'", "Lei", forma impersonale
+- [ ] **Radar numerini**: font-size 20, font-weight 800, stroke #fff (10 numerini totali, dentro polygon)
 
 ## Lessons learned (perché esistono questi vincoli)
 
@@ -283,3 +348,7 @@ for f in [intro_path, testo_path]:
 | Eni → Eni Plenitude ovunque | Aprile 2026 — Alessandro: "eni deve diventare eni plenitude dappertutto" |
 | Tono comparativo neutrale | Gotcha #9 di xy-review-carousel — pre-esistente |
 | Niente claim factual non verificati | Aprile 2026 — Alessandro: "(controllato dal Comune di Roma e dal Gruppo Suez)" Suez non è azionista |
+| H2/H3 corti non spammy | 2026-04-28 — Alessandro: "h2 non troppo spammy" su a2a-o-sorgenia. page-checker spam_score alto su pattern lungo |
+| Numerini radar 20px font-weight 800 | 2026-04-28 — Alessandro: "numeri piu grandi in modo che si vedano bene" (12px illeggibili) |
+| Registro tu obbligatorio | 2026-04-28 — page-checker italiano: "puo' consultare" → "puoi consultare" |
+| Pre-pub checks mandatory (heading scoring + Gulpease + proofreader) | 2026-04-28 — Alessandro: "fai passare il codice sempre dalle skill page-checker e italian-proofreader" |

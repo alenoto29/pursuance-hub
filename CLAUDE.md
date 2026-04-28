@@ -105,6 +105,7 @@ Python di sistema macOS richiede `--break-system-packages` per `pip install` glo
 
 Fonte autorevole del routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + path). Consultare sempre prima di decidere "quale skill usare".
 
+- **Internal linking papernest.it** → fonte autorevole [`work/internal-linking-database.md`](work/internal-linking-database.md) (664 pagine indicizzate, anchor text suggeriti per categoria, aggiornato 17 aprile 2026). Da consultare PRIMA di scegliere link interni in qualsiasi skill che genera contenuti papernest.it (off-page, x-or-y, content-revamp, ecc.)
 - `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per i link interni
 - `work/spec_offerte_ready/` produce il Differentiation Report per le schede offerta
 - `work/team-kit/` contiene copia portabile di Design System e skill condivise

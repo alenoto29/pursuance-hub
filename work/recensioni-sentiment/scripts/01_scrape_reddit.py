@@ -83,6 +83,27 @@ def scrape_keyword(query, max_posts):
     return items
 
 
+MIN_SCORE = REDDIT_CFG.get("min_score", 0)
+MIN_BODY = REDDIT_CFG.get("min_body_chars", 0)
+EXPERIENCE_PATTERNS = re.compile(
+    r"\b(ho\s+\w+|sono\s+(cliente|passato|stato|con)|mi\s+trovo|da\s+\d+\s+(mesi|anni|settimane)|"
+    r"bolletta|tariffa|contratto|assistenza|app|fornitore|fornitura|voltura|attivazione|"
+    r"contatore|kwh|smc|disservizio|reclamo|rimborso|disdetta|cambiato|cambiare|switch|consigliato)\b",
+    re.IGNORECASE,
+)
+
+
+def has_experience_signal(text: str) -> bool:
+    return bool(EXPERIENCE_PATTERNS.search(text))
+
+
+def is_pure_question(text: str) -> bool:
+    t = text.strip()
+    if not t.endswith("?"):
+        return False
+    return t.count("?") > t.count(".") + t.count("!")
+
+
 def normalize(item, supplier_key, query_label, neg_keywords):
     text = (item.get("body") or item.get("title") or "").strip()
     if not text:
@@ -97,6 +118,20 @@ def normalize(item, supplier_key, query_label, neg_keywords):
 
     title = item.get("title", "")
     if contains_negative(title, neg_keywords):
+        return None
+
+    score = item.get("score")
+    if MIN_SCORE and score is not None and score < MIN_SCORE:
+        return None
+
+    body_only = (item.get("body") or "").strip()
+    if MIN_BODY and len(body_only) < MIN_BODY and item.get("dataType") != "post":
+        return None
+
+    if is_pure_question(text):
+        return None
+
+    if not has_experience_signal(text):
         return None
 
     return {

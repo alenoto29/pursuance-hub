@@ -2,16 +2,29 @@
 
 ## Intent
 
-Pipeline deterministica: input = lista fornitori + keyword → output = pagine WP SEO con 20+ commenti reali + cluster H2 + sentiment.
+Pipeline deterministica: input = lista fornitori + keyword → output = recensioni QA-passed accumulate in **`MAIN SCRAPING RECENSIONI.xlsx`** (gold standard), poi cluster + sentiment + pagine WP SEO.
 
-Fase 1 (attuale): **solo scraping + cleaning**. Fermata prima di clustering/sentiment.
-Fase 2: cluster + sentiment + render.
+**Fase 1** (CHIUSA — 2026-04-22): scraping + cleaning per Enel/Plenitude/Iren. Risultati già consolidati in MAIN (127/127/25).
+**Fase 2** (ATTIVA — 2026-04-28): scraping + cleaning + **append a MAIN** per 9 nuovi fornitori (Sorgenia, Edison, Acea, A2A, Hera, Estra, Illumia, Dolomiti, Octopus).
+**Fase 3** (futura): cluster H2 + sentiment per-fornitore + render WP.
 
-## Decisioni chiave (2026-04-19 / aggiornate 2026-04-20)
+## Gold standard — MAIN xlsx
+
+Path: `work/recensioni-sentiment/MAIN SCRAPING RECENSIONI.xlsx`. Vedi CLAUDE.md § "Gold standard" per struttura completa.
+
+**Regole inviolabili**:
+- Append-only. Mai sovrascrivere righe esistenti.
+- Mai rompere formule (`OVERVIEW!B{n}` → `={SHEET}!F{n}`, `{SHEET}!F{n}` → `=SUM(E2:E...)`).
+- Niente in MAIN senza QA umana (Gate QA dopo step 10).
+
+## Decisioni chiave (2026-04-19 / aggiornate 2026-04-28)
 
 | Decisione | Valore | Motivazione |
 |---|---|---|
-| Fornitori POC | Enel, Plenitude, Iren | Big 3 mercato italiano, volume commenti sufficiente atteso |
+| Fornitori POC Fase 1 | Enel, Plenitude, Iren | Big 3 mercato italiano, volume commenti sufficiente atteso |
+| Fornitori Fase 2 | Sorgenia, Edison, Acea, A2A, Hera, Estra, Illumia, Dolomiti, Octopus | Coverage tier-2 mercato libero italiano + Octopus emergente |
+| Output canonico | `MAIN SCRAPING RECENSIONI.xlsx` (append-only, formule preservate) | Unico posto verificato; Alessandro condivide con team via file |
+| Ingresso in MAIN | Solo via Gate QA umana (post-step 10) | Quality > volume; nessuno fidarsi di pipeline 100% |
 | Piattaforme | Reddit + YouTube (primarie), Facebook parziale | X abbandonato (Cloudflare blocca twscrape anche da VPN). Facebook: solo Plenitude accessibile (10 commenti). |
 | Lingua | IT only | Target pagina italiana |
 | Finestra temporale | 2 anni (cutoff 2024-04-19) | Bilanciamento freschezza + volume |
@@ -99,21 +112,28 @@ Schema raw (platform-specific, normalizzato in step 06):
 11. Flag profanity (non rimuove)
 12. Scrivi `processed_data/SUMMARY.md`
 
-## Ordine esecuzione Fase 1 (aggiornato 2026-04-20)
+## Ordine esecuzione Fase 2 (aggiornato 2026-04-28)
 
 ```
-01_scrape_reddit.py      (PRAW, gratis)          → raw_data/{supplier}/reddit.json
-02_scrape_youtube.py     (YT API, gratis)        → raw_data/{supplier}/youtube.json
-04_scrape_facebook.py    (Apify, parziale)       → raw_data/{supplier}/facebook.json
-                                                    [Enel+Iren: 0 commenti — pagine private]
+01_scrape_reddit.py        (PRAW, gratis)          → raw_data/{supplier}/reddit.json
+02_scrape_youtube.py       (YT API, gratis)        → raw_data/{supplier}/youtube.json
+04_scrape_facebook.py      (Apify, parziale)       → raw_data/{supplier}/facebook.json
+                                                      [verifica caso-per-caso pagine pubbliche]
 ─── 03_scrape_x.py: ABBANDONATO (Cloudflare block) ───
-─── 05_scrape_instagram.py: non implementato Fase 1 ───
-06_clean.py              → processed_data/{supplier}/cleaned.json + SUMMARY.md
-07_cluster.py            → processed_data/{supplier}/clusters.json + clusters_SUMMARY.md
-─── Gate 1: revisione Excel (recensioni_review.xlsx) ───
+─── 05_scrape_instagram.py: skip default Fase 2 (attivare solo se gap >5 commenti) ───
+06_clean.py                → processed_data/{supplier}/cleaned.json + SUMMARY.md
+─── Gate 1: revisione SUMMARY.md (volume + distribuzione) ───
+10_build_candidate.py      → processed_data/{supplier}/to_append.xlsx (formato MAIN)
+─── Gate QA: Alessandro rivede riga-per-riga ───
+11_append_to_master.py     → MAIN SCRAPING RECENSIONI.xlsx (append, dedup vs MAIN esistente)
+─── Gate 3 (post-MAIN, Fase 3): cluster + sentiment + render WP ───
+07_cluster.py              → processed_data/{supplier}/clusters.json
+08_sentiment.py            → processed_data/{supplier}/sentiment.json
+09_render_wp.py            → pages/{supplier}.html
 ```
 
-**Status Fase 1**: COMPLETATA (2026-04-20). Dati in `processed_data/`. Risultati: Enel 66 ✅, Plenitude 19 ⚠️, Iren 5 ❌.
+**Status Fase 1**: COMPLETATA (2026-04-22). Risultati in MAIN: Enel 127, Plenitude 127, Iren 25.
+**Status Fase 2**: AVVIATA (2026-04-28). Target 9 nuovi fornitori, ≥20 recensioni QA-passed ciascuno in MAIN.
 
 ## Gap strategy (quando <20 commenti)
 
@@ -178,9 +198,10 @@ Formato markdown, generato da step 06:
 ## QA Gates
 
 **Gate A** (dopo 01+02): se già >20/fornitore, skip Apify. Risparmia budget.
-**Gate 1** (dopo step 06): Alessandro rivede `SUMMARY.md`, decide se procedere con Fase 2 o ripetere scraping.
-**Gate 2** (prima di Fase 2): conferma esplicita per cluster + sentiment (tocca API Claude, costo token reale).
-**Gate 3** (prima di render WP): review HTML generato (skill `ppn-design-system`).
+**Gate 1** (dopo step 06): Alessandro rivede `SUMMARY.md`, decide se procedere o ripetere scraping con keyword estese.
+**Gate QA** (dopo step 10, **OBBLIGATORIO prima di MAIN**): Alessandro apre `to_append.xlsx`, controlla riga-per-riga (testo, autore, URL, rilevanza al fornitore). Marca righe non valide → script 11 le salta. Mai append senza pass umano.
+**Gate 2** (Fase 3, prima di cluster + sentiment): conferma esplicita per Claude API call (costo token reale).
+**Gate 3** (Fase 3, prima di render WP): review HTML generato (skill `ppn-design-system`).
 
 ## Credentials setup (prima volta)
 
@@ -215,15 +236,15 @@ Copia da `work/sentiment-energia/.env` → stesso `APIFY_TOKEN` riusabile.
 - [ ] **Attribution commenti** — citare utente (username Reddit) o anonimizzare? Rischio privacy vs trasparenza SEO. Chiedere compliance.
 - [ ] **Template pagina** — Alessandro lavora su carta con colleghi in parallelo. Deliverable wireframe prima di step 09 (render).
 
-## Next action (Gate 1 → Fase 2)
+## Next action (Fase 2 — 2026-04-28)
 
-**Gate 1**: Alessandro rivede `processed_data/recensioni_review.xlsx`.
-- Enel 66 ✅ — pronti per Fase 2
-- Plenitude 19 ⚠️ — 1 sotto soglia. Decisione: accettare come soft floor o integrare 1 commento manuale?
-- Iren 5 ❌ — volume insufficiente. Opzioni:
-  1. Estendere finestra temporale a 3 anni (script: cambia `cutoff_date` in config.json)
-  2. Rilassare filtro supplier: riammettere source_ctx (commenti YouTube su video Iren senza menzionare "Iren" nel testo)
-  3. Integrare a mano (JSON editor)
-  4. Escludere Iren da Fase 1 POC
+1. Aggiornare `config.json` con i 9 nuovi fornitori (keyword positive/negative, FB page se pubblica).
+2. Run `01_scrape_reddit.py` + `02_scrape_youtube.py` per ogni fornitore.
+3. Gate A → check parziale; se gap → `04_scrape_facebook.py` (solo se pagina FB pubblica accessibile via Apify).
+4. `06_clean.py` → SUMMARY per fornitore.
+5. Gate 1 → Alessandro decide se serve retry con keyword estese.
+6. `10_build_candidate.py` → `to_append.xlsx` per ogni fornitore.
+7. Gate QA → Alessandro approva righe.
+8. `11_append_to_master.py` → MAIN aggiornato.
 
-**Se Gate 1 OK**: procedere con Fase 2 (`08_sentiment.py` + `09_render_wp.py`).
+**Output finale Fase 2**: MAIN xlsx con ≥20 recensioni QA-passed per ognuno dei 9 fornitori.

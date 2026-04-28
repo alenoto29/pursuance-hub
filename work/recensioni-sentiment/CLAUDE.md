@@ -8,18 +8,48 @@ Produrre **pagine-recensione SEO** per fornitori luce/gas italiani, ognuna con:
 - **Sentiment score per-fornitore** (globale) + **per-cluster** (granulare)
 - Render finale su **WordPress Papernest** (blocchi Gutenberg standard)
 
-## Scope Fase 1
+## Gold standard — `MAIN SCRAPING RECENSIONI.xlsx`
 
-**Fornitori target** (POC — 3):
-1. **Enel** (Enel Energia, mercato libero)
-2. **Plenitude** (Eni Plenitude)
-3. **Iren** (Iren Mercato / Iren Luce Gas e Servizi)
+Output canonico finale del progetto. Tutte le recensioni QA-passed finiscono qui. Mai sostituire il file: **append-only** (preserva formule + righe esistenti).
+
+**Path**: `work/recensioni-sentiment/MAIN SCRAPING RECENSIONI.xlsx`
+
+**Struttura**:
+- Sheet `OVERVIEW` (A=FORNITORE, B=N° RECENSIONI). Righe Enel/Eni/Iren hardcoded (Fase 1 chiusa). Altre righe = formula `={SHEET}!F{n}`.
+- Sheet per fornitore (header riga 1: `TEXT | AUTHOR | PLATFORM | SOURCE_URL | N`). Cella `F{maxrow}` contiene `=SUM(E2:E...)` — non toccare.
+- Riga commento: `N=1` sempre.
+
+**Sheet già esistenti**: `OCTOPUS, DOLOMITI, ILLUMIA, ESTRA, HERA, A2A, ACEA, SORGENIA, EDISON`. Enel/Eni/Iren chiusi su OVERVIEW (già 127/127/25), no sheet dedicato.
+
+**Regola d'oro**: nulla entra in MAIN finché non passa QA umana (Gate). Pipeline produce `to_append.xlsx` candidato → review → append manuale o script con conferma.
+
+## Scope Fase 1 (chiusa)
+
+**Fornitori POC**:
+1. **Enel** (Enel Energia) — 127 in MAIN ✅
+2. **Plenitude** (Eni Plenitude) — 127 in MAIN ✅
+3. **Iren** (Iren Mercato) — 25 in MAIN ✅
+
+## Scope Fase 2 (attiva — 2026-04-28)
+
+**Fornitori target** (9 nuovi):
+4. **Sorgenia**
+5. **Edison**
+6. **Acea** (Acea Energia)
+7. **A2A** (A2A Energia)
+8. **Hera** (Hera Comm)
+9. **Estra**
+10. **Illumia**
+11. **Dolomiti** (Dolomiti Energia)
+12. **Octopus** (Octopus Energy Italia)
+
+**Goal per-fornitore**: ≥20 recensioni QA-passed in MAIN. Sotto soglia → integrazione manuale o decisione caso-per-caso.
 
 **Lingua**: SOLO italiano (scarta altre lingue via `langdetect`).
 
 **Cutoff temporale**: max **2 anni** (commenti < 2024-04).
 
-**Output cadenza**: **one-shot** (no update ricorrente nella Fase 1).
+**Output cadenza**: **one-shot** per fornitore (no update ricorrente).
 
 ## Stack definitivo (aggiornato 2026-04-20)
 
@@ -50,30 +80,40 @@ scripts/02_scrape_youtube.py    (YT API — gratis) → raw_data/{supplier}/yout
 Se già >20/fornitore da Reddit+YouTube → skip Apify, vai a 06_clean
 Se gap → continua con Apify:
     ↓
-scripts/03_scrape_x.py          (Apify) → raw_data/{supplier}/x.json
+scripts/03_scrape_x.py          (Apify) → raw_data/{supplier}/x.json    [ABBANDONATO — vedi gotcha]
 scripts/04_scrape_facebook.py   (Apify) → raw_data/{supplier}/facebook.json
 scripts/05_scrape_instagram.py  (Apify) → raw_data/{supplier}/instagram.json
     ↓
 scripts/06_clean.py             → processed_data/{supplier}/cleaned.json + SUMMARY.md
-    ↓ (Fase 2 — dopo conferma Alessandro)
+    ↓
+── Gate QA (umana, obbligatorio prima di MAIN) ──
+scripts/10_build_candidate.py   → processed_data/{supplier}/to_append.xlsx (formato MAIN)
+Alessandro rivede → conferma riga-per-riga
+    ↓
+scripts/11_append_to_master.py  → MAIN SCRAPING RECENSIONI.xlsx (append, mai sostituire)
+    ↓ (Fase 2 cluster/sentiment — opzionale post-MAIN)
 scripts/07_cluster.py           → processed_data/{supplier}/clusters.json
 scripts/08_sentiment.py         → processed_data/{supplier}/sentiment.json
 scripts/09_render_wp.py         → pages/{supplier}.html
 ```
 
-**Checkpoint fine Fase 1**: dopo step 06, fornire report `processed_data/SUMMARY.md` con:
+**Checkpoint dopo step 06**: report `processed_data/SUMMARY.md` con:
 - N commenti totali raccolti per fornitore
 - Distribuzione per piattaforma
 - Gap verso soglia 20/fornitore (indica se mancano → Alessandro integra a mano o si cambia strategia)
 
-## Output contract — commento normalizzato
+**Checkpoint dopo step 10**: `to_append.xlsx` candidato — Alessandro rivede manualmente. Solo righe approvate passano a step 11.
+
+**Checkpoint dopo step 11**: verifica MAIN aperto con LibreOffice/Excel — formule `=SUM(...)` ricalcolate, OVERVIEW aggiornato.
+
+## Output contract — commento normalizzato (cleaned.json)
 
 Dopo `06_clean.py`, ogni commento ha schema:
 
 ```json
 {
   "id": "reddit_abc123",
-  "supplier": "enel|plenitude|iren",
+  "supplier": "enel|plenitude|iren|sorgenia|edison|acea|a2a|hera|estra|illumia|dolomiti|octopus",
   "platform": "reddit|youtube|x|facebook|instagram",
   "text": "commento pulito",
   "author": "username",
@@ -88,6 +128,24 @@ Dopo `06_clean.py`, ogni commento ha schema:
 }
 ```
 
+## Output contract — riga MAIN xlsx (append target)
+
+Dopo Gate QA, ogni recensione approvata diventa riga in `MAIN SCRAPING RECENSIONI.xlsx`, sheet del fornitore:
+
+| Col | Header | Valore |
+|---|---|---|
+| A | TEXT | `text` (no troncamento, raw italiano) |
+| B | AUTHOR | `author` (username originale, niente anonimizzazione qui) |
+| C | PLATFORM | `reddit | youtube | x | facebook | instagram` (lowercase) |
+| D | SOURCE_URL | `url` (URL diretto al commento/post — vuoto solo se non disponibile) |
+| E | N | `1` (sempre — usato per la `SUM` in F) |
+
+**Vincoli append**:
+- Mai sovrascrivere righe esistenti
+- Mai toccare cella `F{maxrow}` (formula SUM)
+- Inserire nuove righe sopra la riga della formula (o estendere il range della SUM se necessario)
+- Mantenere ordine cronologico decrescente per data quando possibile (best-effort)
+
 ## Gotchas (aggiornare quando emergono)
 
 1. **Apify actor cost**: ogni actor consuma compute unit. Piano gratuito OK per ~1000 commenti/mese. Se supera, Alessandro riceve mail da Apify.
@@ -100,6 +158,9 @@ Dopo `06_clean.py`, ogni commento ha schema:
 8. **Entità ambigua**: "Enel" = Energia / Servizio Elettrico / Enel X / Green Power. Query esclude `-"Enel X" -"Enel Green Power"`.
 9. **Filtro supplier solo testo**: `06_clean.py` controlla menzione fornitore SOLO nel testo commento, non nel titolo video/thread. Più preciso ma restrittivo: abbassa yield su YouTube (utenti commentano su video Enel senza scrivere "Enel" nel testo).
 10. **Iren volume bassissimo**: 5 commenti kept. Iren ha minor presenza social. Per Fase 2 valutare: rilassare filtro supplier, estendere finestra, o escludere dal POC.
+11. **MAIN xlsx formule**: cella `F{n}` di ogni sheet contiene `=SUM(E2:E{n-1})`. Append script DEVE espandere il range o inserire righe sopra la formula. Sostituire il file con `wb.save()` rigenerato cancella le formule → SEMPRE caricare con `openpyxl.load_workbook(keep_vba=False)` e modificare in-place.
+12. **Append-only contract**: pipeline non riscrive righe esistenti in MAIN. Se serve correzione retroattiva → operazione manuale con backup. Hash di dedup `(text_normalized[:120], author, platform)` confronta nuovi candidati contro MAIN PRIMA di append.
+13. **Fornitori ambigui in keyword**: "Acea" può apparire come "Acea Ato" (servizio idrico Roma) — escludere. "A2A" come "A2A Ambiente" — escludere. "Hera" come "Hera Bologna ambiente" — escludere. Vedi `keywords_negative` per ogni fornitore in config.json.
 
 ## Guardrails (validation)
 

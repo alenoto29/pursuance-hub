@@ -21,7 +21,7 @@ L'agente riceve un link a una pagina web (notizia, report, comunicato) e produce
 - **Trigger**: Alessandro passa un URL di una pagina web
 - **Input**: URL della notizia fonte
 - **Output**: file DOCX formattato pronto per invio outreach
-- **Link interni**: pescati da `work/spec_offerte_ready/references/link_pool.md` — 1 ogni ~100 parole, anchor text descrittivo, pertinenti al topic
+- **Link interni**: pescati da `skills/off-page-skill/references/whitelist_links.md` (29 URL papernest.it autorizzati) — 7 link per articolo, anchor text descrittivo, pertinenti al topic
 
 ---
 
@@ -46,7 +46,7 @@ Il documento finale segue questo ordine esatto:
 - **MAI inserire immagini**
 - **MAI inventare dati, cifre o date** — tutto deve provenire dalla fonte
 - **Nome fisso**: Teresa Monaco, redattrice di Papernest
-- **Link interni**: solo da `link_pool.md`, mai link esterni tranne la fonte
+- **Link interni**: solo da `whitelist_links.md`, mai link esterni tranne la fonte
 - **Anchor text**: descrittivo, mai "clicca qui"
 - Se la fonte non ha abbastanza contenuto per 500 parole: STOP e chiedere ad Alessandro
 
@@ -54,7 +54,7 @@ Il documento finale segue questo ordine esatto:
 
 ## File di riferimento
 
-- `references/link_pool.md` → pool 633+ URL interni papernest.it (in `work/spec_offerte_ready/references/`). Formato: una riga per link con URL + descrizione
+- `skills/off-page-skill/references/whitelist_links.md` → whitelist 29 URL papernest.it autorizzati per off-page. Formato: una riga per URL
 - Articolo esempio: "Prezzi gasolio" DOCX (struttura e tono di riferimento)
 - TIPS scrittura: regole formattazione e checklist
 

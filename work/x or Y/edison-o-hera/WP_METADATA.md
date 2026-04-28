@@ -1,13 +1,13 @@
 # WordPress Metadata — Edison Energia o Hera Comm
 
 ## H1
-Meglio Edison Energia o Hera Comm? Confronto offerte, prezzi e recensioni 2026
+Meglio Edison o Hera? Confronto offerte, prezzi e recensioni 2026
 
 ## Titolo SEO (title tag)
-Meglio Edison Energia o Hera Comm? Confronto prezzi e offerte | papernest
+Meglio Edison o Hera? Prezzi e offerte | papernest
 
 ## Meta Description
-Meglio Edison Energia o Hera Comm ad aprile 2026? Confronto offerte luce e gas, prezzi reali, pro e contro con dati ARERA e recensioni verificate. Scopri chi conviene.
+Meglio Edison o Hera ad aprile 2026? Confronto offerte luce e gas, prezzi, pro e contro e recensioni reali.
 
 ## Frase Chiave (focus keyword)
-meglio edison o hera
+edison o hera

@@ -72,21 +72,21 @@ def radar_svg(vals, color, grad_id, name):
     pts = radar_points(vals)
     cx, cy, R = 200, 200, 160
     angles_deg = [90, 18, -54, -126, 162]
-    label_offsets = [(0,-10,'middle'),(12,-2,'start'),(8,19,'start'),(-10,14,'end'),(-12,-2,'end')]
+    OUT = 22
     numerini = []
-    for v, ad, (dx, dy, anchor) in zip(vals, angles_deg, label_offsets):
+    for v, ad in zip(vals, angles_deg):
         r = R * v / 100
         ar = math.radians(ad)
-        x = cx + r * math.cos(ar) + dx
-        y = cy - r * math.sin(ar) + dy
-        numerini.append(f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}">{v}</text>')
+        x = cx + (r + OUT) * math.cos(ar)
+        y = cy - (r + OUT) * math.sin(ar) + 6
+        numerini.append(f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="middle">{v}</text>')
     numerini_block = '\n        '.join(numerini)
-    return f'''<svg viewBox="-60 -30 520 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico radar {name}"> <defs> <linearGradient id="{grad_id}" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="{color}" stop-opacity=".30"/> <stop offset="100%" stop-color="{color}" stop-opacity=".10"/> </linearGradient> </defs> <g fill="none" stroke="#000" stroke-linejoin="round"> <polygon points="200,168 230.43,190.11 218.81,225.89 181.19,225.89 169.57,190.11" stroke-width="0.7" opacity=".18"/> <polygon points="200,136 260.87,180.22 237.62,251.78 162.38,251.78 139.13,180.22" stroke-width="0.9" opacity=".22"/> <polygon points="200,104 291.3,170.33 256.43,277.67 143.57,277.67 108.7,170.33" stroke-width="1.1" opacity=".28"/> <polygon points="200,72 321.74,160.45 275.24,303.55 124.76,303.55 78.26,160.45" stroke-width="1.4" opacity=".35"/> <polygon points="200,40 352.17,150.56 294.05,329.44 105.95,329.44 47.83,150.56" stroke-width="1.8" opacity=".50"/> </g> <g stroke="#000" stroke-width="1.2" opacity=".30"> <line x1="200" y1="200" x2="200" y2="40"/> <line x1="200" y1="200" x2="352.17" y2="150.56"/> <line x1="200" y1="200" x2="294.05" y2="329.44"/> <line x1="200" y1="200" x2="105.95" y2="329.44"/> <line x1="200" y1="200" x2="47.83" y2="150.56"/> </g> <polygon points="{pts}" fill="url(#{grad_id})" stroke="{color}" stroke-width="2.8" stroke-linejoin="round"/> <g font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="{color}">
+    return f'''<svg viewBox="-60 -30 520 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico radar {name}"> <defs> <linearGradient id="{grad_id}" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="{color}" stop-opacity=".30"/> <stop offset="100%" stop-color="{color}" stop-opacity=".10"/> </linearGradient> </defs> <g fill="none" stroke="#000" stroke-linejoin="round"> <polygon points="200,168 230.43,190.11 218.81,225.89 181.19,225.89 169.57,190.11" stroke-width="0.7" opacity=".18"/> <polygon points="200,136 260.87,180.22 237.62,251.78 162.38,251.78 139.13,180.22" stroke-width="0.9" opacity=".22"/> <polygon points="200,104 291.3,170.33 256.43,277.67 143.57,277.67 108.7,170.33" stroke-width="1.1" opacity=".28"/> <polygon points="200,72 321.74,160.45 275.24,303.55 124.76,303.55 78.26,160.45" stroke-width="1.4" opacity=".35"/> <polygon points="200,40 352.17,150.56 294.05,329.44 105.95,329.44 47.83,150.56" stroke-width="1.8" opacity=".50"/> </g> <g stroke="#000" stroke-width="1.2" opacity=".30"> <line x1="200" y1="200" x2="200" y2="40"/> <line x1="200" y1="200" x2="352.17" y2="150.56"/> <line x1="200" y1="200" x2="294.05" y2="329.44"/> <line x1="200" y1="200" x2="105.95" y2="329.44"/> <line x1="200" y1="200" x2="47.83" y2="150.56"/> </g> <polygon points="{pts}" fill="url(#{grad_id})" stroke="{color}" stroke-width="2.8" stroke-linejoin="round"/> <g font-family="Inter, sans-serif" font-size="20" font-weight="800" fill="{color}" stroke="#fff" stroke-width="0.6" paint-order="stroke fill">
         {numerini_block}
       </g> <g font-family="Inter, sans-serif" fill="#212431" font-weight="700"> <text x="200" y="0" text-anchor="middle" font-size="12">NOTORIET&Agrave; BRAND</text> <text x="376" y="149" font-size="12">SERVIZIO</text> <text x="376" y="164" font-size="12">CLIENTI</text> <text x="304" y="348" font-size="12">PROFONDIT&Agrave;</text> <text x="304" y="363" font-size="12">OFFERTE LUCE</text> <text x="96" y="348" text-anchor="end" font-size="12">PROFONDIT&Agrave;</text> <text x="96" y="363" text-anchor="end" font-size="12">OFFERTE GAS</text> <text x="24" y="149" text-anchor="end" font-size="12">RANKING</text> <text x="24" y="164" text-anchor="end" font-size="12">FORNITORE</text> </g> </svg>'''
 
 METHODOLOGY_BLOCK = '''<div class="ppn-methodology"> <details class="ppn-methodology__accordion"> <summary>&#128202; Metodologia dei valori</summary> <div class="ppn-methodology__content"> <p class="ppn-methodology__legal"> I valori mostrati hanno finalit&agrave; informativa/editoriale, sono costruiti su fonti pubbliche e indicatori comparativi e possono variare nel tempo in base agli aggiornamenti delle fonti stesse. Il processo di scoring utilizzato e&#39; proprietario e multifattoriale: combina segnali quantitativi, verifica la coerenza tra fonti e normalizza i risultati su scala comparabile. Ogni indicatore viene aggiornato quando cambiano i dataset o le evidenze pubbliche disponibili. </p> <p class="ppn-methodology__legal">Le stime di prezzo nelle card offerta sono elaborate su un profilo tipo di consumo domestico e su simulazioni editoriali basate su informazioni pubbliche, incluse le rilevazioni del Portale Offerte ARERA alla data di analisi. Il calcolo considera componente energia, quota fissa e principali parametri contrattuali disponibili, con finalita&#39; di confronto e non di preventivo personalizzato. Le condizioni economiche reali possono cambiare in funzione di area geografica, profilo d&#39;uso e aggiornamenti commerciali del fornitore.</p> <div class="ppn-methodology__grid"> <article class="ppn-methodology__item"> <h4>Offerte luce e gas</h4>
-      <p>La profondit&agrave; offerte luce e la profondit&agrave; offerte gas sono calcolate separatamente partendo dal numero di offerte <strong>destinate a clienti domestici</strong> rilevate negli open data del <a href="https://www.ilportaleofferte.it/portaleOfferte/it/open-data.page">Portale Offerte ARERA</a> alla data di analisi. Sono state escluse le offerte business e condominio. I volumi vengono normalizzati su scala 0-100 per rendere confrontabili operatori con cataloghi diversi.</p> </article>
+      <p>La profondit&agrave; offerte luce e gas viene calcolata separatamente. Il conteggio parte dalle offerte <strong>destinate a clienti domestici</strong> negli open data del <a href="https://www.ilportaleofferte.it/portaleOfferte/it/open-data.page">Portale Offerte ARERA</a>. Sono escluse le offerte business e condominio. I volumi vengono normalizzati su scala 0-100.</p> </article>
 <article class="ppn-methodology__item">
   <h4>Notoriet&agrave; brand</h4>
   <p>Derivata dal volume di recensioni Trustpilot e da indicatori quantitativi disponibili nei dataset pubblici ARERA. I segnali vengono aggregati con una logica pesata per distinguere notoriet&agrave; percepita e presenza effettiva nel mercato. Il risultato finale e&#39; espresso su scala comparativa per consentire una lettura omogenea del confronto.</p>
@@ -222,7 +222,7 @@ def build_testo(cfg):
 
 <p>{cfg["p_intro_1"]}</p>
 
-<p>Per approfondire il contesto puoi leggere le guide su <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/"><strong>mercato libero</strong></a>, <a href="https://www.papernest.it/luce-gas/mercato-energetico/costo-kwh/"><strong>costo kWh</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/"><strong>prezzo gas Smc</strong></a>.</p>
+<p>Per approfondire il contesto puoi leggere le guide su <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/"><strong>mercato libero dell&rsquo;energia</strong></a>, <a href="https://www.papernest.it/luce-gas/guida/calcolo-costo-luce/"><strong>quanto paghi ogni kWh</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/"><strong>prezzo del gas in €/Smc</strong></a>.</p>
 
 <div class="ppn-table-wrap"> <table class="ppn-pros-cons-table"> <thead> <tr> <th>Fornitore</th> <th>&#10003; Pro</th> <th>&#10007; Contro</th> </tr> </thead> <tbody> <tr> <td><span class="ppn-supplier">{a}</span></td> <td> <ul class="ppn-list-clean">{cfg["pro_a"]}</ul> </td> <td> <ul class="ppn-list-clean">{cfg["con_a"]}</ul> </td> </tr> <tr> <td><span class="ppn-supplier">{b}</span></td> <td> <ul class="ppn-list-clean">{cfg["pro_b"]}</ul> </td> <td> <ul class="ppn-list-clean">{cfg["con_b"]}</ul> </td> </tr> </tbody> </table> </div>
 
@@ -230,7 +230,7 @@ def build_testo(cfg):
 
 <p>{cfg["p_offerte_1"]}</p>
 
-<p>Per supporto operativo su come cambiare fornitore trovi le guide su <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/"><strong>cambio fornitore luce e gas</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura contatore</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro contatore</strong></a>.</p>
+<p>Per supporto operativo trovi le guide su <a href="https://www.papernest.it/?post_type=nrj-0&p=15395"><strong>tempi per il cambio fornitore luce</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura luce e gas</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro</strong></a>.</p>
 
 <h3>{cfg["h3_luce"]}</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="{cfg["luce_a_price"]}" img-src="" title-main="{cfg["luce_a_title"]}" subtitle="{cfg["luce_a_sub"]}" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_a}/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="{cfg["luce_b_price"]}" img-src="" title-main="{cfg["luce_b_title"]}" subtitle="{cfg["luce_b_sub"]}" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_b}/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Quando scegliere {a} per la luce</strong></h4> <ul class="ppn-list-clean">{cfg["note_luce_a"]}</ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Quando conviene {b} per la luce</strong></h4> <ul class="ppn-list-clean">{cfg["note_luce_b"]}</ul> </div> </div>
 
@@ -247,7 +247,7 @@ $IT_NRJ0_MLluce_fullwidth_convenienti$
 
 {CAROUSEL_SCRIPT}
 
-<div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">{a} o {b}: il verdetto del nostro esperto</div> <div class="expert-subtitle">L&#39;opinione di Daniele Pjetri, esperto in energia</div> </div> </div> <div class="review-content"><p>{cfg["expert_p"]}</p> <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>{cfg["expert_box1_title"]}</strong> <span>{cfg["expert_box1_text"]}</span></div> <div class="expert-item expert-item--eni"><strong>{cfg["expert_box2_title"]}</strong> <span>{cfg["expert_box2_text"]}</span></div> <div class="expert-item expert-item--enel"><strong>{cfg["expert_box3_title"]}</strong> <span>{cfg["expert_box3_text"]}</span></div> <div class="expert-item expert-item--eni"><strong>{cfg["expert_box4_title"]}</strong> <span>{cfg["expert_box4_text"]}</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div> <p style="font-size: 12px; color: #666; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili nel mercato puo&#39; consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p> {cta_block(a, b)} </div>'''
+<div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">{a} o {b}: il verdetto del nostro esperto</div> <div class="expert-subtitle">L&#39;opinione di Daniele Pjetri, esperto in energia</div> </div> </div> <div class="review-content"><p>{cfg["expert_p"]}</p> <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>{cfg["expert_box1_title"]}</strong> <span>{cfg["expert_box1_text"]}</span></div> <div class="expert-item expert-item--eni"><strong>{cfg["expert_box2_title"]}</strong> <span>{cfg["expert_box2_text"]}</span></div> <div class="expert-item expert-item--enel"><strong>{cfg["expert_box3_title"]}</strong> <span>{cfg["expert_box3_text"]}</span></div> <div class="expert-item expert-item--eni"><strong>{cfg["expert_box4_title"]}</strong> <span>{cfg["expert_box4_text"]}</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div> <p style="font-size: 12px; color: #666; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili sul mercato puoi consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p> {cta_block(a, b)} </div>'''
 
 # ---- LOAD REVIEWS ----
 with open(os.path.join(BASE, "skills/xy-review-carousel/data/reviews.json")) as f:
@@ -589,6 +589,58 @@ PAGE_ENI_IREN = {
     "expert_box4_text": "<strong>Iren Revolution Salute</strong> include teleconsulti medici e rete convenzionata; <strong>Revolution Spese Protette Gas</strong> aggiunge la polizza di protezione spese domestiche.",
 }
 
+# ==================== PAGE EDISON O SORGENIA ====================
+PAGE_EDISON_SORGENIA = {
+    "folder": "edison-o-sorgenia",
+    "name_a": "Edison Energia", "slug_a": "edison",
+    "name_b": "Sorgenia", "slug_b": "sorgenia",
+    "focus_keyword": "edison o sorgenia",
+    "h1": "Meglio Edison o Sorgenia? Confronto offerte, prezzi e recensioni 2026",
+    "title_tag": "Meglio Edison o Sorgenia? Prezzi e offerte | papernest",
+    "meta_description": "Meglio Edison o Sorgenia ad aprile 2026? Confronto offerte luce e gas, prezzi, pro e contro, gestione digitale e recensioni reali.",
+    "vals_a": [82, 64, 77, 85, 81],
+    "vals_b": [88, 73, 15, 17, 85],
+    "intro": "<strong>Meglio Edison o Sorgenia</strong>? Confrontiamo <strong>Edison Energia</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Guardiamo <strong>PUN</strong>, <strong>PSV</strong>, canoni e gestione digitale. Il confronto usa dati pubblici ARERA, pagine ufficiali e opinioni reali da YouTube, Reddit e X.",
+    "h2_main": "Edison o Sorgenia: il verdetto",
+    "p_intro_1": "Ad aprile 2026, <strong>Edison Web Luce e Gas parte pi&ugrave; bassa nelle stime editoriali</strong>. La luce Edison usa 0,114 &#8364;/kWh e 100 &#8364;/anno. Il gas Edison usa 0,47 &#8364;/Smc e 100 &#8364;/anno. Sorgenia Next Energy Smart punta su esperienza digitale, prezzo fisso per 12 mesi e bollette senza deposito cauzionale. Se vuoi il prezzo puro, Edison parte avanti. Se vuoi app, attivazione online e percorso digitale, Sorgenia resta coerente.",
+    "pro_a": '<li>&#9989; <strong>Luce a 0,114 &#8364;/kWh</strong> con prezzo bloccato 12 mesi e canone 100 &#8364;/anno.</li> <li>&#9989; <strong>Gas a 0,47 &#8364;/Smc</strong>: la stima editoriale resta pi&ugrave; leggera di Sorgenia.</li> <li>&#9989; Energia luce da fonti rinnovabili e servizi Edison Risolve inclusi nella proposta web.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Offerta web con scadenza ravvicinata</strong>: controlla sempre la validit&agrave; prima di attivare.</li> <li>&#9888;&#65039; Alcuni utenti segnalano criticit&agrave; su bollette, conguagli e assistenza post-attivazione.</li> <li>&#9888;&#65039; I servizi aggiuntivi sono utili, ma non sostituiscono il confronto sul prezzo energia.</li>',
+    "pro_b": '<li>&#9989; <strong>Gestione full digital</strong>: preventivo, contratto, bollette e consumi passano da area clienti e app.</li> <li>&#9989; <strong>Energia luce 100% rinnovabile</strong> certificata con Garanzie d&rsquo;Origine.</li> <li>&#9989; Nessun costo di cauzione o attivazione indicato nella pagina ufficiale dell&rsquo;offerta.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Prezzo finale da verificare nel preventivo</strong>: la pagina pubblica non mostra sempre tutti i valori puntuali.</li> <li>&#9888;&#65039; Alcune recensioni citano criticit&agrave; su contatore, importi e tempi di risposta.</li> <li>&#9888;&#65039; Non hai sportelli fisici: l&rsquo;assistenza resta soprattutto digitale o telefonica.</li>',
+    "h2_offerte": "Le offerte luce e gas a confronto",
+    "p_offerte_1": "Le card usano una stima editoriale su 1.200 kWh e 800 Smc, quindi servono per confrontare ordini di grandezza. Edison pubblica prezzi puntuali nella pagina Edison Web. Sorgenia mostra vantaggi, durata e vincoli principali. Il prezzo finale passa dal preventivo: verifica sempre il riepilogo prima della firma.",
+    "h3_luce": "Luce: Edison Web vs Sorgenia Next Energy Smart",
+    "luce_a_price": "30,00&#8364;",
+    "luce_a_title": "Edison Web Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,114 &#8364;/kWh fisso 12 mesi &middot; Canone 100 &#8364;/anno &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "39,00&#8364;",
+    "luce_b_title": "Sorgenia Next Energy Smart Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,159 &#8364;/kWh fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li>&#128176; <strong>Materia prima a 0,114 &#8364;/kWh</strong>: stima mensile pi&ugrave; leggera sul profilo standard.</li> <li>Prezzo bloccato per 12 mesi e canone annuo pubblicato in modo chiaro.</li> <li>&#127793; Energia elettrica certificata da fonti rinnovabili nella proposta web.</li>',
+    "note_luce_b": '<li>&#127793; Energia elettrica da fonti rinnovabili certificate con Garanzie d&rsquo;Origine.</li> <li>App e area clienti aiutano a seguire bollette, consumi e pratiche senza carta.</li> <li>&#9888;&#65039; Prima di firmare, controlla il prezzo nel preventivo personalizzato.</li>',
+    "h3_gas": "Gas: Edison Web vs Sorgenia Next Energy Smart",
+    "gas_a_price": "56,00&#8364;",
+    "gas_a_title": "Edison Web Gas",
+    "gas_a_sub": "Stima mensile &middot; 0,47 &#8364;/Smc fisso 12 mesi &middot; Canone 100 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "89,00&#8364;",
+    "gas_b_title": "Sorgenia Next Energy Smart Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,80 &#8364;/Smc fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li>&#128176; <strong>Materia prima a 0,47 &#8364;/Smc</strong>: vantaggio chiaro nei mesi con consumi gas alti.</li> <li>Stesso canone della luce Edison Web, utile se vuoi una gestione dual fuel unica.</li> <li>&#9888;&#65039; Controlla area geografica e documenti economici prima della firma.</li>',
+    "note_gas_b": '<li>La gestione digitale resta il punto forte se vuoi ridurre telefonate e documenti cartacei.</li> <li>Prezzo fisso per 12 mesi, con pagamento automatico e bollette digitali.</li> <li>&#9888;&#65039; La stima gas pesa pi&ugrave; di Edison sul profilo domestico standard.</li>',
+    "h3_reviews": "Recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["edison"],
+    "reviews_b": REVIEWS["sorgenia"],
+    "expert_p": "Su un profilo domestico standard, <strong>Edison Web Luce e Gas risulta pi&ugrave; leggera nelle stime editoriali di aprile 2026</strong>. Il vantaggio &egrave; netto sul gas e visibile anche sulla luce. Sorgenia resta interessante se dai priorit&agrave; a gestione digitale, app e bollette online. Il mio consiglio: scegli Edison se vuoi ridurre la spesa stimata. Scegli Sorgenia se vuoi un percorso digitale semplice e accetti di verificare il preventivo prima della firma.",
+    "expert_box1_title": "Se guardi il prezzo",
+    "expert_box1_text": "<strong>Edison Web</strong> parte avanti nelle stime editoriali su luce e gas, grazie a materia prima e canone pi&ugrave; leggeri.",
+    "expert_box2_title": "Se vuoi tutto online",
+    "expert_box2_text": "<strong>Sorgenia</strong> concentra attivazione, bollette e monitoraggio consumi in un percorso digitale senza passaggi cartacei.",
+    "expert_box3_title": "Se consumi molto gas",
+    "expert_box3_text": "<strong>Edison Web Gas</strong> pesa meno sul profilo da 800 Smc, soprattutto nei mesi invernali.",
+    "expert_box4_title": "Se vuoi energia green",
+    "expert_box4_text": "Entrambi i fornitori comunicano energia luce rinnovabile. Controlla sempre certificazioni e condizioni economiche aggiornate.",
+}
+
 def write_page(page):
     folder = os.path.join(BASE, page["folder"])
     os.makedirs(folder, exist_ok=True)
@@ -601,12 +653,36 @@ def write_page(page):
         f.write(intro)
     with open(testo_path, "w") as f:
         f.write(testo)
+    meta_path = os.path.join(folder, "WP_METADATA.md")
+    h1 = page.get("h1", f"Meglio {page['name_a']} o {page['name_b']}? Confronto offerte, prezzi e recensioni 2026")
+    title = page.get("title_tag", f"Meglio {page['name_a']} o {page['name_b']}? Confronto prezzi e offerte | papernest")
+    desc = page.get("meta_description", f"Meglio {page['name_a']} o {page['name_b']} ad aprile 2026? Confronto offerte luce e gas, prezzi reali, pro e contro e recensioni verificate.")
+    focus = page.get("focus_keyword", f"{page['name_a']} o {page['name_b']}".lower())
+    metadata = f"""# WordPress Metadata — {page['name_a']} o {page['name_b']}
+
+## H1
+{h1}
+
+## Titolo SEO (title tag)
+{title}
+
+## Meta Description
+{desc}
+
+## Frase Chiave (focus keyword)
+{focus}
+"""
+    with open(meta_path, "w") as f:
+        f.write(metadata)
     print(f"Wrote {intro_path} ({len(intro)} bytes)")
     print(f"Wrote {testo_path} ({len(testo)} bytes)")
+    print(f"Wrote {meta_path} ({len(metadata)} bytes)")
 
 import sys
 _arg = sys.argv[1] if len(sys.argv) > 1 else ""
-if _arg == "enel-sorgenia":
+if _arg == "edison-sorgenia":
+    write_page(PAGE_EDISON_SORGENIA)
+elif _arg == "enel-sorgenia":
     write_page(PAGE3)
 elif _arg == "eni-acea":
     write_page(PAGE1)
@@ -618,7 +694,7 @@ elif _arg == "iren-a2a":
     write_page(PAGE_IREN_A2A)
 elif _arg == "eni-iren":
     write_page(PAGE_ENI_IREN)
-else:
+elif _arg == "":
     write_page(PAGE1)
     write_page(PAGE2)
 print("DONE")
@@ -931,3 +1007,217 @@ if len(sys.argv) > 1 and sys.argv[1] == "a2a-dolomiti-only":
     write_page(PAGE_A2A_DOLOMITI)
 if len(sys.argv) > 1 and sys.argv[1] == "a2a-estra":
     write_page(PAGE_A2A_ESTRA)
+
+# ==================== PAGE A2A O SORGENIA ====================
+PAGE_A2A_SORGENIA = {
+    "folder": "a2a-o-sorgenia",
+    "name_a": "A2A Energia", "slug_a": "a2a",
+    "name_b": "Sorgenia", "slug_b": "sorgenia",
+    "vals_a": [85, 62, 62, 68, 72],
+    "vals_b": [88, 73, 15, 17, 85],
+    "intro": "<strong>Meglio A2A o Sorgenia</strong>? In questa guida confrontiamo <strong>A2A Energia</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale &mdash; con dati ARERA e opinioni reali da YouTube, Reddit e X.",
+    "h2_main": "A2A o Sorgenia: il verdetto",
+    "p_intro_1": "La differenza pi&ugrave; visibile &egrave; sul gas. <strong>A2A Click costa circa 30 &#8364;/mese in meno di Sorgenia Next Energy Smart</strong> ad aprile 2026, su profilo domestico standard. La materia prima A2A &egrave; 0,49 &#8364;/Smc, quella Sorgenia 0,80 &#8364;/Smc. Sulla luce il gap si stringe: circa 4 &#8364;/mese, sempre a favore di A2A. Entrambe usano fonti rinnovabili certificate e bloccano il prezzo per 12 mesi. Il trade-off vero non &egrave; il prezzo. A2A Energia ha radici pubbliche in Lombardia, partecipata dai Comuni di Milano e Brescia, con presidio multiutility sul territorio. Sorgenia &egrave; un operatore digital-first: gestione completamente online dal preventivo alla bolletta, attiva senza vincoli regionali.",
+    "pro_a": '<li>&#9989; <strong>Gas a 0,49 &#8364;/Smc</strong> fisso 12 mesi: tra i prezzi pi&ugrave; competitivi del mercato libero ad aprile 2026, gap di 0,31 &#8364;/Smc sotto Sorgenia.</li> <li>&#9989; <strong>Multiutility quotata in Borsa</strong>: gruppo partecipato dai Comuni di Milano e Brescia, perimetro che copre energia, acqua e teleriscaldamento.</li> <li>&#9989; <strong>Luce da fonti rinnovabili certificate</strong> con Garanzie d&#39;Origine, prezzo bloccato 12 mesi, attivazione online senza costi aggiuntivi.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Presidio territoriale concentrato in Lombardia</strong>: rete commerciale meno capillare nel Centro-Sud rispetto ai brand nazionali.</li> <li>&#9888;&#65039; Alcuni utenti segnalano chiamate ripetute da call center esterni nei giorni successivi alla disdetta del contratto.</li> <li>&#9888;&#65039; <strong>Canone pieno fin dal primo mese</strong>: 114 &#8364;/anno senza sconto benvenuto sulla quota fissa, mentre Sorgenia parte da 120 &#8364;/anno con sconto online.</li>',
+    "pro_b": '<li>&#9989; <strong>Dual fuel rinnovabile</strong>: Next Energy Smart certifica origine green sia su luce che su gas con Garanzie d&#39;Origine, prezzo bloccato 12 mesi su entrambe.</li> <li>&#9989; Operatore nato online: preventivo, attivazione, fatturazione e supporto avvengono in app senza passaggi cartacei.</li> <li>&#9989; <strong>Sconto benvenuto online</strong> sulla quota fissa, copertura nazionale uniforme senza vincoli regionali.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Gas a 0,80 &#8364;/Smc</strong>: gap di circa 30 &#8364;/mese su profilo domestico standard rispetto ad A2A Click, peso maggiore nei mesi invernali.</li> <li>&#9888;&#65039; <strong>Nessun punto fisico</strong>: assistenza solo online o telefonica, niente sportelli sul territorio.</li> <li>&#9888;&#65039; Alcuni utenti segnalano criticit&agrave; nei tempi di risposta su contenziosi specifici e nella gestione delle pratiche di subentro.</li>',
+    "h2_offerte": "Le offerte luce e gas a confronto",
+    "p_offerte_1": "Le offerte flagship di aprile 2026: A2A Click contro Sorgenia Next Energy Smart. Stime mensili editoriali, profilo domestico standard. Sulla luce il gap &egrave; contenuto, circa 4 &#8364;/mese. Sul gas si allarga a 30 &#8364;/mese a favore di A2A, grazie a una materia prima pi&ugrave; bassa. Le stime non sostituiscono un preventivo personalizzato. Usa i link qui sotto per verificare le condizioni aggiornate sul sito di ciascun fornitore.",
+    "h3_luce": "Luce: A2A Click vs Sorgenia Next Energy Smart",
+    "luce_a_price": "35,00&#8364;",
+    "luce_a_title": "A2A Click Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,139 &#8364;/kWh monoraria fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Fonti rinnovabili certificate &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "39,00&#8364;",
+    "luce_b_title": "Sorgenia Next Energy Smart Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,159 &#8364;/kWh fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Garanzie d&#39;Origine &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li>&#128176; <strong>Materia prima a 0,139 &#8364;/kWh</strong> fisso 12 mesi, gap di 0,02 &#8364;/kWh sotto Sorgenia.</li> <li>&#127793; Fonti rinnovabili con Garanzie d&#39;Origine, attivazione online.</li> <li> Protezione contro oscillazioni del PUN per tutta la durata promozionale.</li>',
+    "note_luce_b": '<li>&#127793; Origine rinnovabile certificata, sconto benvenuto online sul canone.</li> <li> Gestione full digital dal preventivo alla fatturazione, copertura nazionale.</li> <li>&#9888;&#65039; <strong>Componente energia +0,02 &#8364;/kWh</strong> rispetto ad A2A Click: circa 24 &#8364;/anno in pi&ugrave; sulla bolletta luce.</li>',
+    "h3_gas": "Gas: A2A Click vs Sorgenia Next Energy Smart",
+    "gas_a_price": "59,00&#8364;",
+    "gas_a_title": "A2A Click Gas",
+    "gas_a_sub": "Stima mensile &middot; 0,49 &#8364;/Smc fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "89,00&#8364;",
+    "gas_b_title": "Sorgenia Next Energy Smart Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,80 &#8364;/Smc fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li>&#128176; <strong>Materia prima gas tra le pi&ugrave; basse del mercato</strong>: 0,49 &#8364;/Smc fisso 12 mesi, vantaggio strutturale per chi accende i termosifoni nei mesi invernali.</li> <li> Stesso canone di A2A Click Luce (114 &#8364;/anno): contratto semplificato se attivi anche la luce.</li>',
+    "note_gas_b": '<li>&#127793; Gas dual fuel con la componente luce da fonti rinnovabili certificate.</li> <li>&#9888;&#65039; <strong>Materia prima a 0,80 &#8364;/Smc</strong>: circa 30 &#8364;/mese in pi&ugrave; di A2A Click Gas su profilo domestico standard.</li> <li> Canone 120 &#8364;/anno e gestione digitale, ma la parte fissa non compensa il gap materia prima.</li>',
+    "h3_reviews": "Recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["a2a"],
+    "reviews_b": REVIEWS["sorgenia"],
+    "expert_p": "Per un profilo domestico standard, ad aprile 2026 <strong>A2A Click risulta pi&ugrave; conveniente di Sorgenia Next Energy Smart su entrambe le componenti</strong> secondo le stime mensili editoriali, con il gap pi&ugrave; ampio concentrato sul gas dove la materia prima A2A &egrave; significativamente pi&ugrave; bassa. Entrambe le offerte erogano energia certificata 100% green sulla luce e bloccano il prezzo per 12 mesi, quindi sul fattore sostenibilit&agrave; non c&#39;&egrave; vincitore. Il mio consiglio: scegli A2A Click se il criterio prevalente &egrave; il risparmio in bolletta e vivi in Lombardia o nel bacino A2A; scegli Sorgenia Next Energy Smart se valorizzi la gestione completamente digitale, l&#39;offerta dual fuel 100% green e l&#39;attivazione full online senza vincoli territoriali.",
+    "expert_box1_title": "Se vuoi la bolletta pi&ugrave; leggera",
+    "expert_box1_text": "<strong>A2A Click</strong> ha bolletta totale stimata pi&ugrave; leggera di Sorgenia Next Energy Smart su entrambe le componenti, con il gap pi&ugrave; ampio concentrato sul gas (~30 &#8364;/mese).",
+    "expert_box2_title": "Se vuoi gestione full digital",
+    "expert_box2_text": "<strong>Sorgenia</strong> &egrave; nata come operatore online: preventivo, attivazione, bollette e gestione contratto avvengono sul sito o in app senza passaggi cartacei.",
+    "expert_box3_title": "Se consumi molto gas in inverno",
+    "expert_box3_text": "<strong>A2A Click Gas</strong> a 0,49 &#8364;/Smc fisso 12 mesi: con il gas cos&igrave; basso abbatti direttamente l&#39;impatto pesante del riscaldamento invernale su un profilo standard.",
+    "expert_box4_title": "Se vuoi dual fuel 100% green",
+    "expert_box4_text": "<strong>Sorgenia Next Energy Smart</strong> eroga energia da fonti rinnovabili certificate sia su luce che su gas, con prezzo bloccato 12 mesi e gestione unificata in app.",
+}
+
+if len(sys.argv) > 1 and sys.argv[1] == "a2a-sorgenia":
+    write_page(PAGE_A2A_SORGENIA)
+
+# ==================== PAGE ESTRA O SORGENIA ====================
+PAGE_ESTRA_SORGENIA = {
+    "folder": "estra-o-sorgenia",
+    "name_a": "Estra", "slug_a": "estra",
+    "name_b": "Sorgenia", "slug_b": "sorgenia",
+    "focus_keyword": "estra o sorgenia",
+    "h1": "Meglio Estra o Sorgenia? Confronto offerte, prezzi e recensioni 2026",
+    "title_tag": "Meglio Estra o Sorgenia? Prezzi e offerte | papernest",
+    "meta_description": "Meglio Estra o Sorgenia ad aprile 2026? Confronto offerte luce e gas, prezzi, pro e contro, gestione digitale e recensioni reali.",
+    "vals_a": [52, 68, 77, 85, 61],
+    "vals_b": [88, 73, 15, 17, 85],
+    "intro": "<strong>Meglio Estra o Sorgenia</strong>? Confrontiamo <strong>Estra</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Guardiamo <strong>PUN</strong>, <strong>PSV</strong>, canoni, durata prezzo e gestione del contratto. Il confronto usa dati pubblici ARERA, pagine ufficiali e opinioni reali da YouTube, Reddit e Facebook.",
+    "h2_main": "Estra o Sorgenia: il verdetto",
+    "p_intro_1": "Ad aprile 2026, <strong>Estra conviene se cerchi presidio territoriale e offerte con assistenza casa inclusa</strong>. Unica Fix Assicura Luce blocca il prezzo per 12 mesi e abbina una polizza per piccoli imprevisti domestici. Sul gas, Estra Unica Flex segue il PSV con spread bloccato. Sorgenia risponde con Next Energy Smart, un percorso pi&ugrave; digitale e uniforme: prezzo fisso 12 mesi, bollette online, app e nessun deposito cauzionale con addebito automatico. La scelta dipende da cosa pesi di pi&ugrave;: presenza locale e servizi inclusi oppure gestione full digital.",
+    "pro_a": '<li>&#9989; <strong>Presidio nel Centro Italia</strong>: Estra &egrave; radicata in Toscana, Umbria, Marche e Abruzzo, con store e sportelli fisici.</li> <li>&#9989; <strong>Assistenza casa inclusa</strong>: Unica Fix Assicura include una copertura per piccoli guasti domestici.</li> <li>&#9989; <strong>Catalogo ampio</strong>: offerte fisse, indicizzate e green, con canali online, telefono e sportello.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Copertura meno omogenea</strong> fuori dal bacino storico del Centro Italia.</li> <li>&#9888;&#65039; Le offerte indicizzate cambiano con PUN o PSV: il prezzo pu&ograve; oscillare mese per mese.</li> <li>&#9888;&#65039; L&rsquo;esperienza digitale &egrave; utile, ma meno centrale rispetto al posizionamento di Sorgenia.</li>',
+    "pro_b": '<li>&#9989; <strong>Gestione full digital</strong>: preventivo, contratto, bollette e consumi passano da sito e app.</li> <li>&#9989; <strong>Energia luce 100% rinnovabile</strong> certificata con Garanzie d&rsquo;Origine.</li> <li>&#9989; Nessun costo di cauzione o attivazione indicato nella pagina ufficiale dell&rsquo;offerta.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Nessuno sportello fisico</strong>: l&rsquo;assistenza resta online o telefonica.</li> <li>&#9888;&#65039; La pagina pubblica rimanda spesso al preventivo per il prezzo finale personalizzato.</li> <li>&#9888;&#65039; Alcune recensioni citano criticit&agrave; su tempi di risposta e pratiche tecniche.</li>',
+    "h2_offerte": "Le offerte luce e gas a confronto",
+    "p_offerte_1": "Le card usano stime editoriali su 1.200 kWh e 800 Smc. Estra ha offerte con canoni e servizi diversi tra prezzo fisso e prezzo variabile. Sorgenia punta sulla semplicit&agrave; del prezzo fisso 12 mesi e su gestione digitale. Le stime servono per confrontare ordini di grandezza e non sostituiscono il preventivo personalizzato.",
+    "h3_luce": "Luce: Estra Unica Fix Assicura vs Sorgenia Next Energy Smart",
+    "luce_a_price": "36,00&#8364;",
+    "luce_a_title": "Estra Unica Fix Assicura Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,1595 &#8364;/kWh fisso 12 mesi &middot; Canone 60 &#8364;/anno &middot; Assistenza casa inclusa &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "39,00&#8364;",
+    "luce_b_title": "Sorgenia Next Energy Smart Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,159 &#8364;/kWh fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Garanzie d&#39;Origine &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li>&#128176; <strong>Canone luce contenuto</strong>: 60 &#8364;/anno, pari a 5 &#8364;/mese, con prezzo bloccato 12 mesi.</li> <li>La polizza Assistenza Casa aggiunge valore se hai una casa di propriet&agrave;.</li> <li>Attivazione online, al telefono o in sportello, utile se vuoi un canale fisico.</li>',
+    "note_luce_b": '<li>&#127793; Energia elettrica da fonti rinnovabili certificate con Garanzie d&rsquo;Origine.</li> <li>App e area clienti aiutano a seguire bollette, consumi e pratiche senza carta.</li> <li>&#9888;&#65039; Prima della firma, controlla il prezzo nel preventivo personalizzato.</li>',
+    "h3_gas": "Gas: Estra Unica Flex vs Sorgenia Next Energy Smart",
+    "gas_a_price": "70,00&#8364;",
+    "gas_a_title": "Estra Unica Flex Gas",
+    "gas_a_sub": "Stima mensile &middot; PSV + 0,12 &#8364;/Smc &middot; Canone 132 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "89,00&#8364;",
+    "gas_b_title": "Sorgenia Next Energy Smart Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,80 &#8364;/Smc fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li><strong>Prezzo indicizzato al PSV</strong>: segue il mercato e mantiene uno spread contrattuale bloccato.</li> <li>Pu&ograve; risultare pi&ugrave; leggero quando il PSV resta basso, soprattutto su consumi medi.</li> <li>&#9888;&#65039; Non &egrave; una tariffa fissa: valuta la tolleranza alle oscillazioni.</li>',
+    "note_gas_b": '<li>Prezzo fisso per 12 mesi, con pagamento automatico e bollette digitali.</li> <li>Gestione digitale coerente se vuoi luce e gas nello stesso flusso online.</li> <li>&#9888;&#65039; La stima gas pesa pi&ugrave; di Estra sul profilo domestico standard.</li>',
+    "h3_reviews": "Recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["estra"],
+    "reviews_b": REVIEWS["sorgenia"],
+    "expert_p": "Su un profilo domestico standard, <strong>Estra parte meglio se valorizzi canale fisico, presidio territoriale e servizi inclusi</strong>. La luce Unica Fix Assicura ha canone basso e polizza casa; il gas Unica Flex pu&ograve; essere competitivo, ma resta indicizzato. Sorgenia &egrave; pi&ugrave; lineare se vuoi una gestione digitale unica e prezzo fisso 12 mesi. Il mio consiglio: Estra se vivi nel Centro Italia o vuoi assistenza casa; Sorgenia se vuoi un percorso online semplice e senza sportelli.",
+    "expert_box1_title": "Se vuoi sportelli fisici",
+    "expert_box1_text": "<strong>Estra</strong> ha un presidio territoriale pi&ugrave; forte, soprattutto nel Centro Italia.",
+    "expert_box2_title": "Se vuoi tutto online",
+    "expert_box2_text": "<strong>Sorgenia</strong> concentra preventivo, firma, bollette e consumi in app e area clienti.",
+    "expert_box3_title": "Se vuoi servizi inclusi",
+    "expert_box3_text": "<strong>Estra Unica Fix Assicura</strong> include Assistenza Casa, un plus concreto se hai casa di propriet&agrave;.",
+    "expert_box4_title": "Se vuoi prezzo stabile",
+    "expert_box4_text": "<strong>Sorgenia Next Energy Smart</strong> blocca il prezzo per 12 mesi su luce e gas, mentre Estra sul gas lavora anche con formule indicizzate.",
+}
+
+# ==================== PAGE HERA O SORGENIA ====================
+PAGE_HERA_SORGENIA = {
+    "folder": "hera-o-sorgenia",
+    "name_a": "Hera Comm", "slug_a": "hera",
+    "name_b": "Sorgenia", "slug_b": "sorgenia",
+    "focus_keyword": "hera o sorgenia",
+    "h1": "Meglio Hera o Sorgenia? Confronto offerte, prezzi e recensioni 2026",
+    "title_tag": "Meglio Hera o Sorgenia? Prezzi e offerte | papernest",
+    "meta_description": "Meglio Hera o Sorgenia ad aprile 2026? Confronto offerte luce e gas, prezzi, pro e contro, gestione digitale e recensioni reali.",
+    "vals_a": [74, 61, 54, 34, 68],
+    "vals_b": [88, 73, 15, 17, 85],
+    "intro": "<strong>Meglio Hera o Sorgenia</strong>? Confrontiamo <strong>Hera Comm</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Guardiamo prezzi, canoni, soglie, gestione digitale e presenza territoriale. Il confronto usa dati pubblici ARERA, pagine ufficiali e opinioni reali da YouTube, Reddit e X.",
+    "h2_main": "Hera o Sorgenia: il verdetto",
+    "p_intro_1": "Ad aprile 2026, <strong>Hera Hybrid Special &egrave; pi&ugrave; forte sul gas</strong>: la quota entro soglia a 0,499 &#8364;/Smc rende la stima pi&ugrave; leggera rispetto a Sorgenia Next Energy Smart. Sulla luce il confronto &egrave; pi&ugrave; vicino: Hera usa una formula ibrida con soglia fissa e prezzo variabile oltre soglia, mentre Sorgenia propone un percorso pi&ugrave; semplice e digitale a prezzo fisso 12 mesi. Hera conviene se vivi nei territori serviti dal gruppo e vuoi un interlocutore multiutility. Sorgenia &egrave; pi&ugrave; adatta se vuoi app, attivazione online e gestione senza sportelli.",
+    "pro_a": '<li>&#9989; <strong>Gas competitivo</strong>: 0,499 &#8364;/Smc entro soglia, con durata 24 mesi.</li> <li>&#9989; <strong>Multiutility territoriale</strong>: energia, acqua, ambiente e teleriscaldamento nello stesso ecosistema.</li> <li>&#9989; Formula ibrida: quota a prezzo fisso e quota indicizzata oltre soglia.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Canone alto</strong>: commercializzazione intorno a 144 &#8364;/anno su luce e gas.</li> <li>&#9888;&#65039; La formula a soglie richiede pi&ugrave; attenzione rispetto a un prezzo fisso semplice.</li> <li>&#9888;&#65039; Presidio pi&ugrave; forte in Emilia-Romagna e aree limitrofe che nel resto d&rsquo;Italia.</li>',
+    "pro_b": '<li>&#9989; <strong>Gestione full digital</strong>: attivazione, bollette e monitoraggio consumi da sito e app.</li> <li>&#9989; <strong>Energia luce 100% rinnovabile</strong> certificata con Garanzie d&rsquo;Origine.</li> <li>&#9989; Nessun costo di cauzione o attivazione indicato nella pagina ufficiale dell&rsquo;offerta.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Gas meno competitivo</strong> nella stima editoriale rispetto a Hera Hybrid Special.</li> <li>&#9888;&#65039; Nessuno sportello fisico: assistenza soprattutto digitale o telefonica.</li> <li>&#9888;&#65039; Prezzo finale da verificare nel preventivo personalizzato prima della firma.</li>',
+    "h2_offerte": "Le offerte luce e gas a confronto",
+    "p_offerte_1": "Le card confrontano Hera Hybrid Special e Sorgenia Next Energy Smart su un profilo domestico standard. Hera ha durata 24 mesi e una struttura ibrida; Sorgenia punta su prezzo fisso 12 mesi e semplicit&agrave; digitale. Per chi consuma molto gas, il vantaggio Hera diventa pi&ugrave; visibile. Per chi vuole una gestione tutta online, Sorgenia resta pi&ugrave; immediata.",
+    "h3_luce": "Luce: Hera Hybrid Special vs Sorgenia Next Energy Smart",
+    "luce_a_price": "45,00&#8364;",
+    "luce_a_title": "Hera Hybrid Special Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,1349 &#8364;/kWh entro soglia &middot; Canone 144 &#8364;/anno &middot; Durata 24 mesi &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "39,00&#8364;",
+    "luce_b_title": "Sorgenia Next Energy Smart Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,159 &#8364;/kWh fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Garanzie d&#39;Origine &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li><strong>Prezzo entro soglia competitivo</strong>: 0,1349 &#8364;/kWh sulla quota coperta da prezzo fisso.</li> <li>Durata 24 mesi, pi&ugrave; lunga rispetto ai classici 12 mesi.</li> <li>&#9888;&#65039; Oltre soglia entra il prezzo variabile PUN con contributo sui consumi.</li>',
+    "note_luce_b": '<li>&#127793; Energia elettrica da fonti rinnovabili certificate con Garanzie d&rsquo;Origine.</li> <li>Canone pi&ugrave; leggero di Hera e percorso digitale pi&ugrave; semplice.</li> <li>&#9888;&#65039; Prima della firma, verifica prezzo e sconti nel preventivo personalizzato.</li>',
+    "h3_gas": "Gas: Hera Hybrid Special vs Sorgenia Next Energy Smart",
+    "gas_a_price": "57,00&#8364;",
+    "gas_a_title": "Hera Hybrid Special Gas",
+    "gas_a_sub": "Stima mensile &middot; 0,499 &#8364;/Smc entro soglia &middot; Canone 144 &#8364;/anno &middot; Durata 24 mesi &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "89,00&#8364;",
+    "gas_b_title": "Sorgenia Next Energy Smart Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,80 &#8364;/Smc fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li>&#128176; <strong>Gas a 0,499 &#8364;/Smc entro soglia</strong>: vantaggio netto su consumi medi e alti.</li> <li>Durata 24 mesi e bonus digitale per nuovi clienti secondo pagina ufficiale.</li> <li>&#9888;&#65039; Oltre soglia il prezzo segue il PSV con contributo sui consumi.</li>',
+    "note_gas_b": '<li>Prezzo fisso per 12 mesi, con pagamento automatico e bollette digitali.</li> <li>Gestione unificata luce e gas da app e area clienti.</li> <li>&#9888;&#65039; La stima gas &egrave; pi&ugrave; alta di Hera sul profilo da 800 Smc.</li>',
+    "h3_reviews": "Recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["hera"],
+    "reviews_b": REVIEWS["sorgenia"],
+    "expert_p": "Per un profilo domestico standard, <strong>Hera Hybrid Special &egrave; pi&ugrave; convincente sul gas</strong>, dove il prezzo entro soglia a 0,499 &#8364;/Smc pesa molto. Sorgenia recupera sulla semplicit&agrave;: prezzo fisso 12 mesi, app e attivazione online sono pi&ugrave; immediati da capire. Il mio consiglio: Hera se vivi nei territori del gruppo o consumi molto gas; Sorgenia se vuoi un fornitore digitale senza formule a soglie.",
+    "expert_box1_title": "Se consumi molto gas",
+    "expert_box1_text": "<strong>Hera Hybrid Special Gas</strong> ha una stima pi&ugrave; leggera grazie al prezzo entro soglia di 0,499 &#8364;/Smc.",
+    "expert_box2_title": "Se vuoi semplicit&agrave;",
+    "expert_box2_text": "<strong>Sorgenia</strong> &egrave; pi&ugrave; lineare: prezzo fisso 12 mesi e gestione digitale unica.",
+    "expert_box3_title": "Se sei gi&agrave; cliente Hera",
+    "expert_box3_text": "<strong>Hera Comm</strong> pu&ograve; semplificare la gestione se hai gi&agrave; altri servizi del gruppo.",
+    "expert_box4_title": "Se vuoi tutto in app",
+    "expert_box4_text": "<strong>Sorgenia</strong> resta pi&ugrave; coerente per chi preferisce evitare sportelli e carta.",
+}
+
+# ==================== PAGE IREN O SORGENIA ====================
+PAGE_IREN_SORGENIA = {
+    "folder": "iren-o-sorgenia",
+    "name_a": "Iren", "slug_a": "iren",
+    "name_b": "Sorgenia", "slug_b": "sorgenia",
+    "focus_keyword": "iren o sorgenia",
+    "h1": "Meglio Iren o Sorgenia? Confronto offerte, prezzi e recensioni 2026",
+    "title_tag": "Meglio Iren o Sorgenia? Prezzi e offerte | papernest",
+    "meta_description": "Meglio Iren o Sorgenia ad aprile 2026? Confronto offerte luce e gas, prezzi, pro e contro, gestione digitale e recensioni reali.",
+    "vals_a": [70, 61, 70, 68, 75],
+    "vals_b": [88, 73, 15, 17, 85],
+    "intro": "<strong>Meglio Iren o Sorgenia</strong>? Confrontiamo <strong>Iren</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Guardiamo prezzo bloccato, canoni, servizi inclusi, app e presenza territoriale. Il confronto usa dati pubblici ARERA, pagine ufficiali e opinioni reali da YouTube, Reddit e X.",
+    "h2_main": "Iren o Sorgenia: il verdetto",
+    "p_intro_1": "Ad aprile 2026, <strong>Iren conviene se vuoi stabilit&agrave; lunga e servizi inclusi nel canone</strong>. Revolution Salute Luce blocca il prezzo fino al 31/05/2028 e include assistenza sanitaria. Revolution Spese Protette Gas blocca il prezzo gas fino alla stessa data e aggiunge una copertura per imprevisti sulle utenze. Sorgenia Next Energy Smart &egrave; pi&ugrave; semplice: prezzo fisso 12 mesi, energia luce rinnovabile, app e gestione tutta digitale. Iren ha pi&ugrave; struttura territoriale; Sorgenia ha pi&ugrave; immediatezza digitale.",
+    "pro_a": '<li>&#9989; <strong>Prezzo bloccato fino al 31/05/2028</strong> su Revolution luce e gas.</li> <li>&#9989; <strong>Servizi inclusi</strong>: assistenza sanitaria sulla luce e protezione spese sul gas.</li> <li>&#9989; <strong>Presidio storico nel Nord Italia</strong>, con sportelli e radicamento multiutility.</li>',
+    "con_a": '<li>&#9888;&#65039; <strong>Canone alto</strong>: la quota mensile pesa sulla stima per profili di consumo bassi.</li> <li>&#9888;&#65039; Copertura fisica pi&ugrave; concentrata nei bacini storici del Nord.</li> <li>&#9888;&#65039; Alcune recensioni segnalano tempi di risposta non sempre rapidi su pratiche complesse.</li>',
+    "pro_b": '<li>&#9989; <strong>Gestione full digital</strong>: preventivo, contratto, bollette e consumi passano da sito e app.</li> <li>&#9989; <strong>Energia luce 100% rinnovabile</strong> certificata con Garanzie d&rsquo;Origine.</li> <li>&#9989; Nessun costo di cauzione o attivazione indicato nella pagina ufficiale dell&rsquo;offerta.</li>',
+    "con_b": '<li>&#9888;&#65039; <strong>Blocco pi&ugrave; corto</strong>: 12 mesi, contro l&rsquo;orizzonte fino al 2028 di Iren.</li> <li>&#9888;&#65039; Nessuno sportello fisico: assistenza soprattutto digitale o telefonica.</li> <li>&#9888;&#65039; Prezzo finale da verificare nel preventivo personalizzato prima della firma.</li>',
+    "h2_offerte": "Le offerte luce e gas a confronto",
+    "p_offerte_1": "Le card confrontano Iren Revolution e Sorgenia Next Energy Smart su un profilo domestico standard. Iren ha canoni pi&ugrave; alti, ma blocco prezzo lungo e servizi inclusi. Sorgenia &egrave; pi&ugrave; essenziale e digitale, con prezzo fisso 12 mesi e una struttura commerciale pi&ugrave; semplice da leggere. Il confronto va letto insieme al tuo orizzonte temporale: 12 mesi oppure stabilit&agrave; fino al 2028.",
+    "h3_luce": "Luce: Iren Revolution Salute vs Sorgenia Next Energy Smart",
+    "luce_a_price": "45,00&#8364;",
+    "luce_a_title": "Iren Revolution Salute Luce",
+    "luce_a_sub": "Stima mensile &middot; 0,1621 &#8364;/kWh fisso fino al 31/05/2028 &middot; Canone 165 &#8364;/anno &middot; Polizza sanitaria inclusa &middot; Profilo 1.200 kWh/anno",
+    "luce_b_price": "39,00&#8364;",
+    "luce_b_title": "Sorgenia Next Energy Smart Luce",
+    "luce_b_sub": "Stima mensile &middot; 0,159 &#8364;/kWh fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Garanzie d&#39;Origine &middot; Profilo 1.200 kWh/anno",
+    "note_luce_a": '<li><strong>Blocco lungo</strong>: prezzo kWh invariato fino al 31/05/2028, utile se vuoi programmare.</li> <li>Assistenza sanitaria inclusa nel canone, con teleconsulti e rete convenzionata.</li> <li>&#9888;&#65039; Canone pi&ugrave; alto di Sorgenia sulla stima luce.</li>',
+    "note_luce_b": '<li>&#127793; Energia elettrica da fonti rinnovabili certificate con Garanzie d&rsquo;Origine.</li> <li>Canone pi&ugrave; leggero e gestione digitale pi&ugrave; snella.</li> <li>&#9888;&#65039; Blocco prezzo di 12 mesi, pi&ugrave; corto rispetto a Iren Revolution.</li>',
+    "h3_gas": "Gas: Iren Revolution Spese Protette vs Sorgenia Next Energy Smart",
+    "gas_a_price": "77,00&#8364;",
+    "gas_a_title": "Iren Revolution Spese Protette Gas",
+    "gas_a_sub": "Stima mensile &middot; 0,626 &#8364;/Smc fisso fino al 31/05/2028 &middot; Canone 162 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "gas_b_price": "89,00&#8364;",
+    "gas_b_title": "Sorgenia Next Energy Smart Gas",
+    "gas_b_sub": "Stima mensile &middot; 0,80 &#8364;/Smc fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Profilo 800 Smc/anno",
+    "note_gas_a": '<li>&#128176; <strong>Gas a 0,626 &#8364;/Smc</strong> con blocco fino al 31/05/2028.</li> <li>La polizza protezione spese pu&ograve; essere utile se vuoi copertura su imprevisti domestici.</li> <li>&#9888;&#65039; Il canone resta alto rispetto alle offerte digitali pure.</li>',
+    "note_gas_b": '<li>Prezzo fisso per 12 mesi, con pagamento automatico e bollette digitali.</li> <li>Gestione unificata luce e gas da app e area clienti.</li> <li>&#9888;&#65039; La stima gas &egrave; pi&ugrave; alta di Iren sul profilo da 800 Smc.</li>',
+    "h3_reviews": "Recensioni e opinioni reali dei clienti",
+    "reviews_a": REVIEWS["iren"],
+    "reviews_b": REVIEWS["sorgenia"],
+    "expert_p": "Per un profilo domestico standard, <strong>Iren &egrave; pi&ugrave; adatta a chi vuole bloccare il prezzo a lungo</strong> e apprezza servizi inclusi nel canone. Sorgenia &egrave; pi&ugrave; adatta a chi vuole un contratto digitale semplice, senza sportelli e con prezzo fisso 12 mesi. Il mio consiglio: Iren se vivi nei suoi bacini storici o vuoi stabilit&agrave; fino al 2028; Sorgenia se vuoi onboarding veloce, app e gestione online senza complessit&agrave;.",
+    "expert_box1_title": "Se vuoi stabilit&agrave; lunga",
+    "expert_box1_text": "<strong>Iren Revolution</strong> blocca luce e gas fino al 31/05/2028.",
+    "expert_box2_title": "Se vuoi tutto online",
+    "expert_box2_text": "<strong>Sorgenia</strong> &egrave; pi&ugrave; semplice per preventivo, attivazione e gestione in app.",
+    "expert_box3_title": "Se vuoi servizi inclusi",
+    "expert_box3_text": "<strong>Iren</strong> abbina assistenza sanitaria e protezione spese alle offerte Revolution.",
+    "expert_box4_title": "Se vuoi canone pi&ugrave; leggero",
+    "expert_box4_text": "<strong>Sorgenia</strong> pesa meno sulla quota fissa, soprattutto sulla luce.",
+}
+
+if len(sys.argv) > 1 and sys.argv[1] == "estra-sorgenia":
+    write_page(PAGE_ESTRA_SORGENIA)
+if len(sys.argv) > 1 and sys.argv[1] == "hera-sorgenia":
+    write_page(PAGE_HERA_SORGENIA)
+if len(sys.argv) > 1 and sys.argv[1] == "iren-sorgenia":
+    write_page(PAGE_IREN_SORGENIA)
