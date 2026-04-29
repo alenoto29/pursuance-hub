@@ -4,8 +4,8 @@
 
 Pipeline deterministica: input = lista fornitori + keyword → output = recensioni QA-passed accumulate in **`MAIN SCRAPING RECENSIONI.xlsx`** (gold standard), poi cluster + sentiment + pagine WP SEO.
 
-**Fase 1** (CHIUSA — 2026-04-22): scraping + cleaning per Enel/Plenitude/Iren. Risultati già consolidati in MAIN (127/127/25).
-**Fase 2** (ATTIVA — 2026-04-28): scraping + cleaning + **append a MAIN** per 9 nuovi fornitori (Sorgenia, Edison, Acea, A2A, Hera, Estra, Illumia, Dolomiti, Octopus).
+**Fase 1** (cleaning chiuso 2026-04-22, **QA + append in corso** 2026-04-29): Enel/Plenitude/Iren. cleaned.json prodotti (154/234/37). Sheet MAIN ENEL/ENI/IREN da creare post-QA umana (counts attualmente hardcoded 127/127/25 = numeri pre-pulizia).
+**Fase 2** (CHIUSA — 2026-04-29): 9 fornitori nuovi (Sorgenia, Edison, Acea, A2A, Hera, Estra, Illumia, Dolomiti, Octopus) scraperati + QA-passed + appended a MAIN. Risultato post-QA: 33 nuove righe (su 257 candidate, ~13% pass rate).
 **Fase 3** (futura): cluster H2 + sentiment per-fornitore + render WP.
 
 ## Gold standard — MAIN xlsx
@@ -37,15 +37,21 @@ Path: `work/recensioni-sentiment/MAIN SCRAPING RECENSIONI.xlsx`. Vedi CLAUDE.md 
 | Update cadenza | One-shot Fase 1 | Semplifica scope iniziale |
 | Render | WordPress Gutenberg ppn blocks | Stack standard Papernest |
 
-## Stack per piattaforma (definitivo post-POC)
+## Stack per piattaforma (definitivo post-Fase-2)
 
-| Piattaforma | Stack | Costo | Stato |
+| Piattaforma | Stack | Costo reale | Stato |
 |---|---|---|---|
-| Reddit | `praw` Python lib + OAuth app | $0 | ✅ Operativo |
-| YouTube | `google-api-python-client` + API key | $0 (10k unit/day) | ✅ Operativo |
-| X (Twitter) | `twscrape` (guest API) | $0 | ❌ Bloccato Cloudflare (IP datacenter + VPN) |
-| Instagram | Apify `apify/instagram-comment-scraper` | ~$2/1000 | ⏭ Non tentato Fase 1 |
+| Reddit (search) | Apify `trudax/reddit-scraper-lite` (search-based) | ~$0.40/1000 items | ✅ Operativo |
+| Reddit (URL diretto) | Apify `trudax/reddit-scraper-lite` (startUrls) via `12_scrape_curated_urls.py` | ~$0.30/1000 | ✅ Operativo (skip search engine = ~30% risparmio) |
+| YouTube (search) | YT Data API + `02_scrape_youtube.py` | $0 (quota 10k/day) | ✅ Operativo |
+| YouTube (URL diretto) | `yt-dlp` via `12_scrape_curated_urls.py` | $0 | ✅ Operativo |
+| X (Twitter) | — | — | ❌ ABBANDONATO (Cloudflare) |
+| Instagram | Apify `apify/instagram-comment-scraper` | ~$2/1000 | ⏭ Non implementato |
 | Facebook | Apify `apify/facebook-comments-scraper` | ~$2/1000 | ⚠️ Solo Plenitude accessibile |
+| Curation URL via LLM | Kimi/DeepSeek WebSearch | $0 + tempo LLM | ⚠️ DeepSeek 200+ URL OK, Kimi flop |
+| LLM scraping commenti diretto | — | — | ❌ ABBANDONATO (mislabel 67-96%) |
+
+**Budget reale Apify Fase 2**: ~$3-4 spesi su 2 chiavi $5 ciascuna (consumo non cumulativo, monthly hard limit reach veloce).
 
 **Risultati run Fase 1 (2026-04-20)**:
 
@@ -112,28 +118,31 @@ Schema raw (platform-specific, normalizzato in step 06):
 11. Flag profanity (non rimuove)
 12. Scrivi `processed_data/SUMMARY.md`
 
-## Ordine esecuzione Fase 2 (aggiornato 2026-04-28)
+## Ordine esecuzione (definitivo 2026-04-29)
 
 ```
-01_scrape_reddit.py        (PRAW, gratis)          → raw_data/{supplier}/reddit.json
-02_scrape_youtube.py       (YT API, gratis)        → raw_data/{supplier}/youtube.json
+01_scrape_reddit.py        (Apify search)          → raw_data/{supplier}/reddit.json
+02_scrape_youtube.py       (YT API + yt-dlp)       → raw_data/{supplier}/youtube.json
 04_scrape_facebook.py      (Apify, parziale)       → raw_data/{supplier}/facebook.json
                                                       [verifica caso-per-caso pagine pubbliche]
 ─── 03_scrape_x.py: ABBANDONATO (Cloudflare block) ───
-─── 05_scrape_instagram.py: skip default Fase 2 (attivare solo se gap >5 commenti) ───
+─── 05_scrape_instagram.py: skip default ───
+12_scrape_curated_urls.py  (Apify startUrls + yt-dlp da CSV URL curation)
+                          → raw_data/{supplier}/{reddit,youtube}_urls.json
 06_clean.py                → processed_data/{supplier}/cleaned.json + SUMMARY.md
 ─── Gate 1: revisione SUMMARY.md (volume + distribuzione) ───
-10_build_candidate.py      → processed_data/{supplier}/to_append.xlsx (formato MAIN)
-─── Gate QA: Alessandro rivede riga-per-riga ───
-11_append_to_master.py     → MAIN SCRAPING RECENSIONI.xlsx (append, dedup vs MAIN esistente)
+13_build_candidate_xlsx.py → processed_data/{supplier}/to_append.xlsx + processed_data/TO_APPEND_ALL.xlsx
+─── Gate QA: Alessandro apre TO_APPEND_ALL.xlsx (Numbers/Excel), QA riga-per-riga, salva ───
+14_append_to_master.py     → MAIN SCRAPING RECENSIONI.xlsx (backup auto, dedup vs MAIN, fix formule)
 ─── Gate 3 (post-MAIN, Fase 3): cluster + sentiment + render WP ───
 07_cluster.py              → processed_data/{supplier}/clusters.json
 08_sentiment.py            → processed_data/{supplier}/sentiment.json
 09_render_wp.py            → pages/{supplier}.html
 ```
 
-**Status Fase 1**: COMPLETATA (2026-04-22). Risultati in MAIN: Enel 127, Plenitude 127, Iren 25.
-**Status Fase 2**: AVVIATA (2026-04-28). Target 9 nuovi fornitori, ≥20 recensioni QA-passed ciascuno in MAIN.
+**Status Fase 1**: cleaning OK (2026-04-22), QA + append in corso (2026-04-29). cleaned.json: Enel 154, Plenitude 234, Iren 37. Sheet MAIN ENEL/ENI/IREN da creare post-QA.
+**Status Fase 2**: COMPLETATA (2026-04-29). 33 nuove righe in MAIN su 257 candidate (~13% pass rate).
+**MAIN snapshot 2026-04-29**: Enel 127*, Eni 127*, Iren 25*, Sorgenia 9, Edison 9, Acea 9, A2A 15, Hera 6, Estra 2, Illumia 3, Dolomiti 6, Octopus 15. Totale 353 (* = numeri hardcoded pre-pulizia, da sostituire post-QA Fase 1).
 
 ## Gap strategy (quando <20 commenti)
 
