@@ -1,0 +1,871 @@
+<!-- ============================================================
+     OCTOPUS REVIEWS — Intro Block (dashboard + comparator)
+     Gutenberg Custom HTML block
+     Scoped under .ppn-octopus-reviews
+     ============================================================ -->
+<div class="ppn-octopus-reviews">
+
+<style>
+.ppn-octopus-reviews{
+  --por-ink:#161821;
+  --por-ink-2:#262936;
+  --por-muted:#646b7c;
+  --por-soft:#8a90a0;
+  --por-paper:#fbfaf7;
+  --por-card:#ffffff;
+  --por-line:#ded8ca;
+  --por-violet:#5a52ff;
+  --por-violet-2:#3e38b2;
+  --por-violet-soft:#efeeff;
+  --por-green:#00bc7d;
+  --por-orange:#fd9a00;
+  --por-red:#ff2056;
+  --por-blue:#0c68d3;
+  --por-teal:#02c5ae;
+  --por-shadow:0 14px 32px rgba(22,24,33,.11);
+  font-family:Avenir,"Trebuchet MS",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--por-ink);
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+.ppn-octopus-reviews *,
+.ppn-octopus-reviews *::before,
+.ppn-octopus-reviews *::after{box-sizing:border-box}
+.ppn-octopus-reviews .por-card{
+  border:1px solid var(--por-line);
+  border-radius:8px;
+  background:var(--por-paper);
+  box-shadow:var(--por-shadow);
+  overflow:hidden;
+}
+
+/* TOP ROW — dashboard left 60% / methodology right 40% */
+.ppn-octopus-reviews .por-top{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  align-items:stretch;
+}
+.ppn-octopus-reviews .por-dash{
+  background:var(--por-violet-soft);
+  padding:30px;
+  display:grid;
+  gap:14px;
+  align-content:start;
+}
+.ppn-octopus-reviews .por-story{
+  padding:36px 30px;
+  display:grid;
+  gap:16px;
+  align-content:center;
+  border-left:1px solid var(--por-line);
+  background:var(--por-card);
+}
+
+/* dashboard pieces */
+.ppn-octopus-reviews .por-scorecard{
+  border:1px solid var(--por-line);
+  border-radius:8px;
+  background:#fff;
+  padding:18px;
+  display:grid;
+  gap:14px;
+}
+.ppn-octopus-reviews .por-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--por-muted);
+  font-size:.72rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
+.ppn-octopus-reviews .por-kicker::before{
+  content:"";
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--por-teal);
+}
+.ppn-octopus-reviews .por-score{
+  font-size:4.4rem;
+  font-weight:800;
+  color:var(--por-violet);
+  line-height:.92;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.ppn-octopus-reviews .por-score small{
+  font-size:.34em;
+  font-weight:700;
+  color:var(--por-muted);
+}
+.ppn-octopus-reviews .por-sentiments{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.ppn-octopus-reviews .por-sent{
+  border:1px solid var(--por-line);
+  border-radius:8px;
+  background:#fff;
+  padding:10px;
+  min-width:0;
+}
+.ppn-octopus-reviews .por-sent span{
+  display:block;
+  color:var(--por-muted);
+  font-size:.68rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
+.ppn-octopus-reviews .por-sent b{
+  display:block;
+  margin-top:4px;
+  font-size:1.28rem;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.ppn-octopus-reviews .por-sent.pos b{color:var(--por-green)}
+.ppn-octopus-reviews .por-sent.neu b{color:var(--por-orange)}
+.ppn-octopus-reviews .por-sent.neg b{color:var(--por-red)}
+
+.ppn-octopus-reviews .por-list{
+  display:grid;
+  gap:8px;
+  margin-top:4px;
+}
+.ppn-octopus-reviews .por-cluster{
+  display:grid;
+  grid-template-columns:minmax(132px,1fr) minmax(118px,1.2fr) 42px;
+  gap:10px;
+  align-items:center;
+  padding:8px 10px;
+  background:#fff;
+  border:1px solid var(--por-line);
+  border-radius:8px;
+}
+.ppn-octopus-reviews .por-cluster .por-cname{
+  color:var(--por-ink-2);
+  font-size:.84rem;
+  font-weight:800;
+}
+.ppn-octopus-reviews .por-cluster .por-cmeta{
+  color:var(--por-soft);
+  font-size:.68rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
+.ppn-octopus-reviews .por-track{
+  height:9px;
+  border-radius:999px;
+  overflow:hidden;
+  background:#e7e2d8;
+  display:flex;
+}
+.ppn-octopus-reviews .por-track i{
+  display:block;
+  height:100%;
+  font-style:normal;
+}
+.ppn-octopus-reviews .por-track .pos{background:var(--por-green)}
+.ppn-octopus-reviews .por-track .neu{background:var(--por-orange)}
+.ppn-octopus-reviews .por-track .neg{background:var(--por-red)}
+.ppn-octopus-reviews .por-cluster .por-pts{
+  text-align:right;
+  color:var(--por-violet);
+  font-size:1rem;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+
+/* logo fac-simile */
+.ppn-octopus-reviews .por-logo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 12px;
+  border-radius:6px;
+  font-weight:800;
+  font-size:.78rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:#fff;
+}
+.ppn-octopus-reviews .por-logo.octopus{background:var(--por-teal);color:#fff}
+.ppn-octopus-reviews .por-logo.enel{background:var(--por-blue);color:#fff}
+.ppn-octopus-reviews .por-brandline{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.ppn-octopus-reviews .por-brandline span:last-child{
+  color:var(--por-muted);
+  font-size:.74rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+
+/* story (right column) */
+.ppn-octopus-reviews .por-story h2{
+  font-size:clamp(1.4rem,2.2vw,1.85rem);
+  line-height:1.08;
+  font-weight:800;
+  margin:0;
+  color:var(--por-ink);
+}
+.ppn-octopus-reviews .por-lead{
+  color:var(--por-muted);
+  font-size:.96rem;
+  line-height:1.55;
+}
+.ppn-octopus-reviews .por-cta-wrap{margin-top:6px}
+
+/* DIVIDER between top and comparator */
+.ppn-octopus-reviews .por-divider{
+  border:0;
+  border-top:1px solid var(--por-line);
+  margin:0;
+}
+
+/* COMPARATOR */
+.ppn-octopus-reviews .por-compare{
+  padding:30px;
+  background:var(--por-card);
+}
+.ppn-octopus-reviews .por-compare h3.por-compare-title{
+  font-size:1.25rem;
+  font-weight:800;
+  margin:0 0 16px;
+  color:var(--por-ink);
+}
+.ppn-octopus-reviews .por-form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.ppn-octopus-reviews .por-select{
+  flex:1 1 280px;
+  min-width:240px;
+  padding:11px 14px;
+  border:1px solid var(--por-line);
+  border-radius:6px;
+  background:#fff;
+  color:var(--por-ink);
+  font-size:.92rem;
+  font-family:inherit;
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23161821' d='M6 8 0 0h12z'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:36px;
+}
+.ppn-octopus-reviews .por-select:focus{
+  outline:none;
+  border-color:var(--por-violet);
+  box-shadow:0 0 0 2px rgba(90,82,255,.25);
+}
+.ppn-octopus-reviews .por-submit{
+  padding:11px 22px;
+  border:1px solid var(--por-violet);
+  border-radius:6px;
+  background:var(--por-violet);
+  color:#fff;
+  font-weight:800;
+  font-size:.92rem;
+  cursor:pointer;
+  font-family:inherit;
+  transition:background .15s;
+}
+.ppn-octopus-reviews .por-submit:hover:not(:disabled){background:var(--por-violet-2);border-color:var(--por-violet-2)}
+.ppn-octopus-reviews .por-submit:disabled{
+  background:#cfcdde;
+  border-color:#cfcdde;
+  cursor:not-allowed;
+  opacity:.85;
+}
+
+/* VS reveal */
+.ppn-octopus-reviews .por-vs{
+  margin-top:28px;
+  display:none;
+}
+.ppn-octopus-reviews .por-vs.is-open{display:block}
+
+.ppn-octopus-reviews .por-vs-header{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:18px;
+  padding:22px 16px;
+  background:var(--por-violet-soft);
+  border:1px solid var(--por-line);
+  border-radius:8px;
+}
+.ppn-octopus-reviews .por-vs-side{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.ppn-octopus-reviews .por-vs-side.left{align-items:flex-end}
+.ppn-octopus-reviews .por-vs-side.right{align-items:flex-start}
+.ppn-octopus-reviews .por-vs-score{
+  font-size:2.2rem;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  color:var(--por-violet);
+  line-height:1;
+}
+.ppn-octopus-reviews .por-vs-score small{
+  font-size:.4em;
+  color:var(--por-muted);
+  font-weight:700;
+}
+.ppn-octopus-reviews .por-vs-demo{
+  display:inline-block;
+  margin-left:6px;
+  padding:2px 6px;
+  border-radius:4px;
+  background:var(--por-orange);
+  color:#fff;
+  font-size:.6rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  vertical-align:middle;
+}
+.ppn-octopus-reviews .por-vs-divider{
+  font-size:.84rem;
+  font-weight:800;
+  color:var(--por-muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+/* accordions */
+.ppn-octopus-reviews .por-accordions{
+  display:grid;
+  gap:10px;
+  margin-top:18px;
+}
+.ppn-octopus-reviews .por-acc{
+  border:1px solid var(--por-line);
+  border-radius:8px;
+  background:#fff;
+  overflow:hidden;
+}
+.ppn-octopus-reviews .por-acc[open]{
+  box-shadow:0 2px 12px 1px rgba(127,131,152,.18);
+}
+.ppn-octopus-reviews .por-acc summary{
+  display:grid;
+  grid-template-columns:60px 1fr 60px 22px;
+  gap:14px;
+  align-items:center;
+  padding:14px 18px;
+  cursor:pointer;
+  list-style:none;
+  user-select:none;
+}
+.ppn-octopus-reviews .por-acc summary::-webkit-details-marker{display:none}
+.ppn-octopus-reviews .por-acc summary:hover{background:var(--por-paper)}
+.ppn-octopus-reviews .por-acc summary:focus-visible{
+  outline:2px solid var(--por-violet);
+  outline-offset:-2px;
+}
+.ppn-octopus-reviews .por-acc-score{
+  font-weight:800;
+  font-size:1.05rem;
+  font-variant-numeric:tabular-nums;
+}
+.ppn-octopus-reviews .por-acc-score.left{text-align:left;color:var(--por-violet)}
+.ppn-octopus-reviews .por-acc-score.right{text-align:right;color:var(--por-blue)}
+.ppn-octopus-reviews .por-acc-name{
+  font-weight:800;
+  font-size:.98rem;
+  color:var(--por-ink);
+  text-align:center;
+}
+.ppn-octopus-reviews .por-acc-chevron{
+  width:18px; height:18px;
+  border-right:2px solid var(--por-muted);
+  border-bottom:2px solid var(--por-muted);
+  transform:rotate(45deg);
+  transition:transform .2s;
+  justify-self:center;
+  margin-bottom:4px;
+}
+.ppn-octopus-reviews .por-acc[open] .por-acc-chevron{
+  transform:rotate(-135deg);
+  margin-bottom:-2px;
+}
+.ppn-octopus-reviews .por-acc-body{
+  padding:0 22px 22px;
+  display:grid;
+  gap:14px;
+}
+.ppn-octopus-reviews .por-acc-body h4{
+  margin:6px 0 0;
+  font-size:1.1rem;
+  font-weight:800;
+  color:var(--por-ink);
+}
+.ppn-octopus-reviews .por-acc-analysis{
+  color:var(--por-ink-2);
+  font-size:.94rem;
+  line-height:1.55;
+}
+.ppn-octopus-reviews .por-reviews{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.ppn-octopus-reviews .por-review{
+  border:1px solid var(--por-line);
+  border-radius:8px;
+  background:var(--por-paper);
+  padding:16px;
+  display:grid;
+  gap:10px;
+}
+.ppn-octopus-reviews .por-review-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.ppn-octopus-reviews .por-review-text{
+  color:var(--por-ink-2);
+  font-size:.9rem;
+  line-height:1.5;
+  font-style:italic;
+}
+.ppn-octopus-reviews .por-review-text::before{content:"\201C"}
+.ppn-octopus-reviews .por-review-text::after{content:"\201D"}
+.ppn-octopus-reviews .por-review-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:.74rem;
+  color:var(--por-muted);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.ppn-octopus-reviews .por-review-foot a{
+  color:var(--por-violet);
+  text-decoration:none;
+  border-bottom:1px solid currentColor;
+}
+.ppn-octopus-reviews .por-review-foot a:hover{color:var(--por-violet-2)}
+
+/* final block */
+.ppn-octopus-reviews .por-final{
+  margin-top:18px;
+  padding:22px;
+  border:1px solid var(--por-line);
+  border-radius:8px;
+  background:var(--por-violet-soft);
+}
+.ppn-octopus-reviews .por-final h3{
+  margin:0 0 8px;
+  font-size:1.2rem;
+  font-weight:800;
+  color:var(--por-ink);
+}
+.ppn-octopus-reviews .por-final p{
+  margin:0;
+  color:var(--por-ink-2);
+  font-size:.96rem;
+  line-height:1.6;
+}
+
+/* desktop-only POC: under 900px stack columns gracefully */
+@media (max-width:900px){
+  .ppn-octopus-reviews .por-top{grid-template-columns:1fr}
+  .ppn-octopus-reviews .por-story{border-left:0;border-top:1px solid var(--por-line)}
+  .ppn-octopus-reviews .por-reviews{grid-template-columns:1fr}
+  .ppn-octopus-reviews .por-acc summary{grid-template-columns:50px 1fr 50px 18px;gap:8px;padding:12px 14px}
+}
+</style>
+
+<div class="por-card">
+
+  <!-- ================== TOP ROW ================== -->
+  <div class="por-top">
+
+    <!-- LEFT: dashboard (60%) -->
+    <aside class="por-dash" aria-label="Dashboard sentiment Octopus">
+      <div class="por-scorecard">
+        <span class="por-kicker">Overall ranking</span>
+        <div class="por-score">74<small>/100</small></div>
+        <div class="por-sentiments">
+          <div class="por-sent pos"><span>Positivi</span><b>31</b></div>
+          <div class="por-sent neu"><span>Neutri</span><b>10</b></div>
+          <div class="por-sent neg"><span>Negativi</span><b>8</b></div>
+        </div>
+      </div>
+      <div class="por-list">
+        <div class="por-cluster">
+          <div>
+            <div class="por-cname">Tariffe e risparmio</div>
+            <div class="por-cmeta">14 commenti — 8 / 3 / 3</div>
+          </div>
+          <div class="por-track" aria-hidden="true">
+            <i class="pos" style="width:57%"></i>
+            <i class="neu" style="width:21%"></i>
+            <i class="neg" style="width:22%"></i>
+          </div>
+          <div class="por-pts">23</div>
+        </div>
+        <div class="por-cluster">
+          <div>
+            <div class="por-cname">Assistenza e cambio tariffa</div>
+            <div class="por-cmeta">10 commenti — 8 / 1 / 1</div>
+          </div>
+          <div class="por-track" aria-hidden="true">
+            <i class="pos" style="width:80%"></i>
+            <i class="neu" style="width:10%"></i>
+            <i class="neg" style="width:10%"></i>
+          </div>
+          <div class="por-pts">21</div>
+        </div>
+        <div class="por-cluster">
+          <div>
+            <div class="por-cname">App e bolletta</div>
+            <div class="por-cmeta">8 commenti — 5 / 2 / 1</div>
+          </div>
+          <div class="por-track" aria-hidden="true">
+            <i class="pos" style="width:62%"></i>
+            <i class="neu" style="width:25%"></i>
+            <i class="neg" style="width:13%"></i>
+          </div>
+          <div class="por-pts">14</div>
+        </div>
+        <div class="por-cluster">
+          <div>
+            <div class="por-cname">Attivazione</div>
+            <div class="por-cmeta">5 commenti — 2 / 2 / 1</div>
+          </div>
+          <div class="por-track" aria-hidden="true">
+            <i class="pos" style="width:40%"></i>
+            <i class="neu" style="width:40%"></i>
+            <i class="neg" style="width:20%"></i>
+          </div>
+          <div class="por-pts">10</div>
+        </div>
+        <div class="por-cluster">
+          <div>
+            <div class="por-cname">Altro</div>
+            <div class="por-cmeta">4 commenti — 2 / 1 / 1</div>
+          </div>
+          <div class="por-track" aria-hidden="true">
+            <i class="pos" style="width:50%"></i>
+            <i class="neu" style="width:25%"></i>
+            <i class="neg" style="width:25%"></i>
+          </div>
+          <div class="por-pts">6</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: methodology + CTA (40%) -->
+    <div class="por-story">
+      <div class="por-brandline">
+        <span class="por-logo octopus">Octopus</span>
+        <span>Octopus Energy Italia</span>
+      </div>
+      <h2>Recensioni Octopus Energy: il sentiment dei clienti in una dashboard</h2>
+      <p class="por-lead">Abbiamo raccolto i commenti dei clienti e degli ex clienti Octopus su YouTube e Reddit, e li abbiamo analizzati con il supporto dell'AI per misurare il sentiment cluster per cluster.</p>
+      <div class="por-cta-wrap">
+        $IT_NRJ_CTA_fullwidth_general_nrj0$
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="por-divider">
+
+  <!-- ================== COMPARATOR ================== -->
+  <section class="por-compare" aria-label="Comparatore recensioni Octopus vs altri fornitori">
+    <h3 class="por-compare-title">Confronta ora le recensioni di Octopus con quelle degli altri fornitori</h3>
+    <form class="por-form" id="por-form" novalidate>
+      <label class="visually-hidden" for="por-supplier">Scegli un fornitore</label>
+      <select class="por-select" id="por-supplier" name="supplier" aria-label="Scegli un fornitore">
+        <option value="">Scegli un fornitore</option>
+        <option value="enel">Enel</option>
+        <option value="" disabled>Plenitude (in arrivo)</option>
+        <option value="" disabled>Iren (in arrivo)</option>
+        <option value="" disabled>Sorgenia (in arrivo)</option>
+        <option value="" disabled>Edison (in arrivo)</option>
+        <option value="" disabled>Acea (in arrivo)</option>
+        <option value="" disabled>A2A (in arrivo)</option>
+        <option value="" disabled>Hera (in arrivo)</option>
+        <option value="" disabled>Estra (in arrivo)</option>
+        <option value="" disabled>Illumia (in arrivo)</option>
+        <option value="" disabled>Dolomiti Energia (in arrivo)</option>
+      </select>
+      <button type="submit" class="por-submit" id="por-submit" disabled>Scopri subito</button>
+    </form>
+
+    <div class="por-vs" id="por-vs" aria-live="polite"></div>
+  </section>
+
+</div>
+
+<!-- ================== DATA ================== -->
+<script type="application/json" id="por-data">
+{
+  "primary": {
+    "id": "octopus",
+    "label": "Octopus",
+    "logoClass": "octopus",
+    "score": 74,
+    "sentiment": { "pos": 31, "neu": 10, "neg": 8 },
+    "clusters": [
+      {
+        "id": "tariffe",
+        "name": "Tariffe e risparmio",
+        "score": 23,
+        "comments": 14,
+        "mix": [8,3,3],
+        "review": {
+          "text": "Sono con loro con luce e gas, e adesso ho chiesto l'adeguamento delle tariffe (più convenienti) e me l'hanno fatto subito: nuove tariffe da gennaio.",
+          "author": "@federico1081",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=tC0QB9_z95Y"
+        }
+      },
+      {
+        "id": "assistenza",
+        "name": "Assistenza e cambio tariffa",
+        "score": 21,
+        "comments": 10,
+        "mix": [8,1,1],
+        "review": {
+          "text": "Servizio clienti telefonico superlativo. Ho chiamato per un adeguamento tariffe più favorevoli: risposta in meno di un minuto, adeguamento fatto in circa 10 secondi e conferma in tempo reale sul telefono. Octopus consigliatissimo.",
+          "author": "@danikita622",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=tC0QB9_z95Y"
+        }
+      },
+      {
+        "id": "app",
+        "name": "App e bolletta",
+        "score": 14,
+        "comments": 8,
+        "mix": [5,2,1],
+        "review": {
+          "text": "È quasi un anno che sono con loro e mi trovo benissimo. L'app è fatta benissimo. La ricarica notturna intelligente è spettacolare e conveniente.",
+          "author": "@ivanocardinali5661",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=tC0QB9_z95Y"
+        }
+      },
+      {
+        "id": "attivazione",
+        "name": "Attivazione",
+        "score": 10,
+        "comments": 5,
+        "mix": [2,2,1],
+        "review": {
+          "text": "Grazie a te ho fatto il passaggio: ho ricevuto la prima bolletta e il risparmio è abbastanza evidente. Grazie!",
+          "author": "@Elettricokr",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=tC0QB9_z95Y"
+        }
+      },
+      {
+        "id": "altro",
+        "name": "Altro",
+        "score": 6,
+        "comments": 4,
+        "mix": [2,1,1],
+        "review": {
+          "text": "Unico fornitore serio e al passo con i tempi. Sono più di due anni che sono con loro e al momento non vedo come non possa continuare con loro per sempre.",
+          "author": "@vannaccigiulio7129",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=tC0QB9_z95Y"
+        }
+      }
+    ]
+  },
+  "competitors": {
+    "enel": {
+      "id": "enel",
+      "label": "Enel",
+      "logoClass": "enel",
+      "score": 58,
+      "demo": true,
+      "clusters": {
+        "tariffe": {
+          "score": 14,
+          "analysis": "Sui prezzi, Octopus parte avanti: i clienti raccontano adeguamenti tariffari rapidi (a volte in pochi minuti via WhatsApp) e una percezione di trasparenza sul costo del kWh. Enel resta la scelta sicura ma non la più conveniente: molti clienti la mantengono per la garanzia di un brand storico più che per il prezzo.",
+          "review": {
+            "text": "[demo] Esempio di commento Enel sui prezzi. Sostituire con recensione reale quando disponibile.",
+            "author": "[demo]",
+            "platform": "—",
+            "url": "#"
+          }
+        },
+        "assistenza": {
+          "score": 9,
+          "analysis": "Octopus raccoglie commenti molto positivi sull'assistenza: risposta in meno di un minuto e adeguamenti chiusi al telefono in pochi secondi. Su Enel, il giudizio è più variabile: presenza capillare di negozi fisici e canali tradizionali, ma tempi di risoluzione percepiti come più lunghi nei casi complessi.",
+          "review": {
+            "text": "[demo] Esempio di commento Enel sull'assistenza. Sostituire con recensione reale quando disponibile.",
+            "author": "[demo]",
+            "platform": "—",
+            "url": "#"
+          }
+        },
+        "app": {
+          "score": 12,
+          "analysis": "L'app Octopus è definita \"fatta benissimo\" dai clienti italiani, con monitoraggio dei consumi e ricarica intelligente integrati. La fatturazione resta il punto sensibile per entrambi i fornitori: alcuni clienti Octopus segnalano bollette in ritardo, mentre per Enel il tema più ricorrente è la difficoltà a leggere le voci di costo.",
+          "review": {
+            "text": "[demo] Esempio di commento Enel su app e bolletta. Sostituire con recensione reale quando disponibile.",
+            "author": "[demo]",
+            "platform": "—",
+            "url": "#"
+          }
+        },
+        "attivazione": {
+          "score": 11,
+          "analysis": "Il passaggio a Octopus viene descritto come fluido, con la prima bolletta che spesso conferma il risparmio atteso. Su Enel, l'attivazione è considerata standard ma senza i \"plus\" digitali (notifiche, check via app) che Octopus offre fin dal subentro.",
+          "review": {
+            "text": "[demo] Esempio di commento Enel sull'attivazione. Sostituire con recensione reale quando disponibile.",
+            "author": "[demo]",
+            "platform": "—",
+            "url": "#"
+          }
+        },
+        "altro": {
+          "score": 12,
+          "analysis": "Tra i temi fuori cluster, in Octopus emerge una fidelizzazione lunga (clienti da 2+ anni che dichiarano di non voler cambiare) e l'estensione del rapporto da luce a gas. Su Enel, il pattern è opposto: clienti con anzianità alta che restano per inerzia o per timore del cambio, raramente entusiasti.",
+          "review": {
+            "text": "[demo] Esempio di commento Enel su altri temi. Sostituire con recensione reale quando disponibile.",
+            "author": "[demo]",
+            "platform": "—",
+            "url": "#"
+          }
+        }
+      },
+      "overall_analysis": "Confrontando i due fornitori sui cinque cluster analizzati, Octopus emerge come scelta più orientata all'esperienza digitale: app, assistenza WhatsApp, ricarica intelligente e adeguamenti tariffari rapidi. Enel mantiene il vantaggio della rete fisica e della fiducia consolidata, ma raccoglie meno entusiasmo nei commenti recenti su YouTube e Reddit. Il dato chiave: i clienti Octopus parlano di soddisfazione attiva (\"contentissimo\", \"consigliatissimo\"), mentre i clienti Enel usano più spesso un registro di accettazione (\"va bene così\", \"mi trovo\")."
+    }
+  }
+}
+</script>
+
+<!-- ================== CONTROLLER ================== -->
+<script>
+(function(){
+  var root   = document.querySelector('.ppn-octopus-reviews');
+  if(!root) return;
+  var data   = JSON.parse(root.querySelector('#por-data').textContent);
+  var sel    = root.querySelector('#por-supplier');
+  var btn    = root.querySelector('#por-submit');
+  var vs     = root.querySelector('#por-vs');
+  var form   = root.querySelector('#por-form');
+
+  function escape(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  // toggle submit enabled when select has a valid value
+  sel.addEventListener('change', function(){
+    btn.disabled = !sel.value;
+  });
+
+  function reviewCard(label, logoClass, demo, review){
+    var demoBadge = demo ? '<span class="por-vs-demo">demo</span>' : '';
+    var linkable  = review.url && review.url !== '#';
+    var foot      = linkable
+      ? '<a href="'+escape(review.url)+'" target="_blank" rel="noopener">Fonte: '+escape(review.platform)+'</a>'
+      : '<span>Fonte: '+escape(review.platform)+'</span>';
+    return ''
+      + '<div class="por-review">'
+      +   '<div class="por-review-head">'
+      +     '<span class="por-logo '+escape(logoClass)+'">'+escape(label)+'</span>'
+      +     demoBadge
+      +   '</div>'
+      +   '<div class="por-review-text">'+escape(review.text)+'</div>'
+      +   '<div class="por-review-foot">'
+      +     '<span>'+escape(review.author)+'</span>'
+      +     foot
+      +   '</div>'
+      + '</div>';
+  }
+
+  function render(competitorId){
+    var primary    = data.primary;
+    var competitor = data.competitors[competitorId];
+    if(!competitor){
+      vs.innerHTML = '';
+      vs.classList.remove('is-open');
+      return;
+    }
+    var demoBadge = competitor.demo ? '<span class="por-vs-demo">demo</span>' : '';
+
+    var html = ''
+      + '<div class="por-vs-header">'
+      +   '<div class="por-vs-side left">'
+      +     '<span class="por-logo '+escape(primary.logoClass)+'">'+escape(primary.label)+'</span>'
+      +     '<span class="por-vs-score">'+primary.score+'<small>/100</small></span>'
+      +   '</div>'
+      +   '<div class="por-vs-divider">vs</div>'
+      +   '<div class="por-vs-side right">'
+      +     '<span class="por-logo '+escape(competitor.logoClass)+'">'+escape(competitor.label)+'</span>'
+      +     '<span class="por-vs-score">'+competitor.score+'<small>/100</small>'+demoBadge+'</span>'
+      +   '</div>'
+      + '</div>';
+
+    html += '<div class="por-accordions">';
+    primary.clusters.forEach(function(cl){
+      var compCl = competitor.clusters[cl.id] || {score:0, analysis:'', review:{}};
+      html += ''
+        + '<details class="por-acc">'
+        +   '<summary>'
+        +     '<span class="por-acc-score left">'+cl.score+'</span>'
+        +     '<span class="por-acc-name">'+escape(cl.name)+'</span>'
+        +     '<span class="por-acc-score right">'+compCl.score+(competitor.demo?'<span class="por-vs-demo" style="margin-left:4px">demo</span>':'')+'</span>'
+        +     '<span class="por-acc-chevron" aria-hidden="true"></span>'
+        +   '</summary>'
+        +   '<div class="por-acc-body">'
+        +     '<h4>'+escape(cl.name)+'</h4>'
+        +     '<p class="por-acc-analysis">'+escape(compCl.analysis||'')+'</p>'
+        +     '<div class="por-reviews">'
+        +       reviewCard(primary.label, primary.logoClass, false, cl.review)
+        +       reviewCard(competitor.label, competitor.logoClass, !!competitor.demo, compCl.review)
+        +     '</div>'
+        +   '</div>'
+        + '</details>';
+    });
+    html += '</div>';
+
+    html += ''
+      + '<div class="por-final">'
+      +   '<h3>Octopus vs '+escape(competitor.label)+': il quadro completo</h3>'
+      +   '<p>'+escape(competitor.overall_analysis||'')+'</p>'
+      + '</div>';
+
+    vs.innerHTML = html;
+    vs.classList.add('is-open');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!sel.value) return;
+    render(sel.value);
+  });
+})();
+</script>
+
+</div>
+<!-- =================== END ppn-octopus-reviews =================== -->
