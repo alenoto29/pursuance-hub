@@ -118,6 +118,37 @@ Quando Alessandro fornisce contenuti esterni (transcript, articoli, thread):
 - Proporre l'alternativa
 - Se insiste, crearla ma segnalare i rischi
 
+## Struttura cartella skill
+
+```
+skill-name/
+├── SKILL.md              # spec eseguibile (obbligatorio)
+├── references/           # docs estese, tabelle, decision tree (caricati on-demand)
+│   └── *.md
+├── scripts/              # tool Python deterministici (validatori, formatter)
+│   └── *.py
+├── examples/             # few-shot output reali approvati (frontmatter validated:)
+│   └── *.md
+├── assets/               # template, immagini, file statici
+└── data/                 # dataset, snapshot, lookup table
+```
+
+Solo `SKILL.md` obbligatoria. Resto on-demand. Progressive disclosure: SKILL.md dice cosa c'è nelle sottocartelle, l'agente legge quando serve.
+
+## Quando aggiungere `scripts/`
+
+Aggiungere script Python quando:
+- Operazione deterministica (validazione schema, formatter CSV/JSON, parsing regex fisso)
+- Stesso codice verrebbe rigenerato ogni invocazione (spreco token + drift)
+- Errori richiedono handling esplicito (exit code, retry, log strutturato)
+
+NON aggiungere script per:
+- Ragionamento o decision-making (compito dell'agente)
+- One-shot trasformazioni che cambiano ogni volta
+- Cose che Claude fa già bene inline (markdown formatting basilare)
+
+Script salvano token e aumentano affidabilità vs codice generato al volo.
+
 ## Anatomia SKILL.md
 
 L'ordine delle sezioni e intenzionale: prima l'intent (perche), poi i test (come misuri), poi il workflow (come fai).
@@ -131,6 +162,11 @@ description: "Cosa fa, quando attivarla, keyword trigger. Max 300 char. Questa N
 # Nome Skill
 
 Frase singola: cosa fa questa skill.
+
+## Quick start (opzionale, per skill complesse)
+- Esempio minimo funzionante in 3-5 righe
+- Input concreto → comando/invocazione → output atteso
+- Lettore deve capire cosa fa la skill SENZA leggere workflow completo
 
 ## Intent
 - Obiettivo: [misurabile — es. "produrre keyword clusters azionabili in <10 min"]
@@ -179,11 +215,36 @@ Frase singola: cosa fa questa skill.
 - Criteri pass/fail misurabili
 ```
 
+### Description: good vs bad
+
+La `description` nel frontmatter è il TRIGGER, non un riassunto. È l'unica cosa che l'agente vede quando decide quale skill caricare.
+
+**Bad** (generico, niente trigger):
+```yaml
+description: "Aiuta con i documenti."
+```
+→ Agente non sa quando attivarla. Si confonde con altre skill documenti.
+
+**Good** (capability + trigger keyword):
+```yaml
+description: "Estrae testo e tabelle da PDF, compila form, fa merge documenti. Usare quando l'utente lavora con file PDF o menziona 'PDF', 'form', 'estrazione documento'."
+```
+→ Capability chiara + keyword esplicite + contesto d'uso.
+
+Format: prima frase = cosa fa. Seconda frase = "Usare quando [trigger specifici]". Max 1024 char, terza persona.
+
 ## Guideline lunghezza
 - Semplice: 30-50 righe (es. analizzatore keyword base)
 - Media: 50-100 righe (es. content brief generator)
 - Complessa: 100-150 righe (es. SEO audit completo con pipeline)
 - Oltre 150: split in skill + file companion
+
+### Split anche per dominio (non solo lunghezza)
+
+Anche sotto soglia righe, splittare se la skill copre domini distinti che non si attivano insieme:
+- Es. skill 80 righe con sezioni "schema fattura luce" + "schema fattura gas" → meglio 2 file referenziati (`references/schema_luce.md`, `references/schema_gas.md`)
+- Trigger: l'agente carica solo il dominio rilevante per il task, risparmia context window
+- Regola: se 2 sezioni della stessa skill non vengono MAI lette nello stesso task, candidate al split
 
 ## Knowledge Base
 
