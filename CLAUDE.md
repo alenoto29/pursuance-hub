@@ -21,6 +21,7 @@ personal/       → skills/ (riutilizzabili), tools/ (es. memory-mcp), extra/ (P
 study/          → formazione (Python, architettura) — ogni corso ha PIANO.md come entry point
 vault/          → output salvati (prompts/, workflows/, outputs/)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi Context Navigation
+pursuance/      → scratch output esplorazioni LLM esterni (kimi, deepseek). Non operativi.
 ```
 
 Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` sono scratch notes personali (non operativi). Non modificare senza richiesta esplicita.
@@ -87,7 +88,7 @@ Progetti inattivi → [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md)
 ## Setup
 
 ```bash
-# Python 3.9+ (macchina corrente 3.9.6). Progetti Flask/scraping testati su 3.9.
+# Python 3.9+ (macchina corrente 3.14.3). Progetti Flask/scraping testati su 3.9, compatibili con 3.14.
 python3 --version
 
 # Verifica dipendenze globali (solo se lo script le importa):
