@@ -1,0 +1,110 @@
+---
+name: generate-supplier-page
+description: "Pipeline end-to-end per generare una pagina verticale fornitore-centric papernest (luce/gas/prezzo-fisso/prezzo-variabile) a partire da fornitori-master.json + ARERA snap + reviews + SERP audit + LLM citations. Produce codice_intro + codice_testo + metadata + audit. v0.1 2026-05-06: 2 template (commodity-axis A + tariffa-axis B), pipeline 2 fasi (P1-P4 pre-page + B1-B6 build), 13-check P2b validate_research, schema variants A/B user-pick, 20 gotchas. Trigger: 'genera pagina fornitore', 'crea pagina {fornitore} offerte', 'fornitori-vert build {fornitore}-{axis}'"
+---
+
+# generate-supplier-page
+
+## Intent
+
+- **Obiettivo**: da `fornitori-master.json` + `arera/price_history_by_fornitore.html` + `recensioni-sentiment/MAIN.xlsx` + DeepSeek SERP audit + llm-query citations + schema variant scelta produrre 4 file per una pagina verticale fornitore: `codice_intro.html`, `codice_testo.html`, `metadata.json`, `audit.md`.
+- **Ottimizza per**: (a) intent branded hub puro — utente cerca "{fornitore} offerte luce" trova pagina centrata sul fornitore; (b) Google bot first — intro plain HTML semantico per LCP <100ms; (c) AEO entity coverage — schema Organization + Service + Offer×N + ItemList + FAQPage + BreadcrumbList; (d) AEO gaps integrati — topics da `aeo_gaps.md` (P2b output) presenti in body o FAQ.
+- **Sacrifica**: velocità one-shot (pipeline 2 fasi con gate umani) e WP injection automatica (manual paste-back).
+- **Successo**: 4 pagine A2A + 4 pagine Eni in produzione, page-checker pass, schema entity rich, zero `tel:` link, ≥10 internal link da whitelist.
+- **Fallimento**: inventare prezzi/numeri/offerte non in input, schema FAQPage senza Organization+Offer (entity coverage debole), AEO gaps non integrati nei contenuti, `tel:` link presenti.
+
+## Templates × axis matrix
+
+| Axis | Template | Source filter | Top pick intro | H2 #2 |
+|---|---|---|---|---|
+| `luce` | A (commodity) | `commodity == "luce"` | best fisso + best variabile | Fisso vs variabile compare |
+| `gas` | A (commodity) | `commodity == "gas"` | best fisso + best variabile | Fisso vs variabile compare |
+| `prezzo-fisso` | B (tariffa) | `tipo == "fisso"` | top 3 podio | Spiegazione prezzo fisso |
+| `prezzo-variabile` | B (tariffa) | `tipo == "variabile"` | top 3 podio | Spiegazione prezzo variabile |
+
+## Filosofia — branded hub puro + Google-first
+
+Skeleton custom (NON è offerte-vert generic). Vedi mockup v4 in `.superpowers/brainstorm/*/content/skeleton-v4.html`.
+
+10 sezioni:
+1. **Intro leggera** plain HTML (H1 + 3 paragrafi + ARERA pill + anchor links) + top pick bullets
+2. **CTA `<ppn-cta-block-double>`** (mode call + mode app)
+3. **H2 #1 Dashboard accordion** offerte (`<details>/<summary>` server-rendered)
+4. **Simulator shortcode** `$IT_NRJ0_simulatore_bolletta_fullwidth$`
+5. **H2 #2 Fisso vs variabile** (Template A) o **Spiegazione tariffa** (Template B)
+6. **CTA general fullwidth** mid-page
+7. **H2 #3 Timeline cambio fornitore** (6 step)
+8. **H2 #4 Voltura/Subentro/Allaccio** (3 card)
+9. **H2 #5 Numeri verde** papernest clean (6 card grid)
+10. **H2 #6 Carousel commenti** (5-10 card Reddit/YouTube/X)
+11. **CTA papernest fine testo**
+12. **NO DOM FAQ** — solo `metadata.json`
+
+## Dipendenze
+
+- `_data/fornitori-master.json` — fornitore corporate data (master)
+- `_data/partner-list.json` — flag partner Papernest
+- `work/arera/price_history_by_fornitore.html` — offerte ARERA snap (2026-05-04)
+- `work/recensioni-sentiment/MAIN.xlsx` — reviews
+- `work/internal-linking-database.md` — 664 URL whitelist
+- `work/skills/seo-audit/` — SEO frame H2 + FAQ candidates
+- `work/team-kit/skills/italian-proofreader/` — wording_guard pass
+- `work/team-kit/skills/page-checker/` — audit gate 5 pilastri
+- `work/skills/input-sanitizer/` — anti-injection P2b
+- `work/design-system/CLAUDE.md` — gate token CSS
+
+## Gotchas (20 — vedi spec sezione 9)
+
+8 hard rules + 12 soft rules. Hard: input data hardcoded = errore, wpautop trap (no blank lines `<style>`/`<script>`), zero `tel:` link, no outbound competitor (eccezione fornitore protagonista), URL whitelist `internal-linking-database.md`, classi prefisso `.pvf-*`, font `inherit !important`, `<details>` HTML5 nativo. Soft: reviews 5-10 max, anti-overlap cross-axis ≤30%, top pick intro plain HTML, NO FAQ DOM, numero verde info-only, partner vs non-partner CTA logic, AEO gaps integrati, schema variant deterministica, no axis drift, anti-poisoning P2b, outbound A2A.it solo per A2A page, WP shadow DOM closed.
+
+## Runtime Rules (max 8)
+
+1. **Input obbligatorio**: `--fornitore` (slug ∈ master) + `--axis` (∈ luce/gas/prezzo-fisso/prezzo-variabile) + `--schema-variant` (A o B). Manca uno → exit 1.
+2. **Pipeline sequenziale** B1→B6. Checkpoint `.tmp/{fornitore}_{axis}/`. Failure → restart from failed step.
+3. **3 gate umani**: P2b (post-validate research), P4 (schema variant pick), B4 (wording).
+4. **Idempotenza**: stesso input + variant → output byte-identico.
+5. **Zero inventi**: prezzi/numeri/nomi solo da input. Mancante → fail esplicito.
+6. **Font: `inherit !important`** su `.pvf-testo` (mai hardcode 'Avenir').
+7. **WP hygiene post-build**: awk check blank lines `<style>`/`<script>`, inline style <500, no inline handler, no `tel:`.
+8. **AEO gaps integration**: ogni topic in `aeo_gaps.md` ⊆ topics nel body/FAQ. Audit_trace check.
+
+## Test Prompts
+
+(7 test in spec sezione 11)
+
+## Input
+
+```bash
+python3 generate-supplier-page \
+  --fornitore a2a \
+  --axis luce \
+  --schema-variant A \
+  --master ../_data/fornitori-master.json \
+  --arera ../../arera/price_history_by_fornitore.html \
+  --reviews ../../recensioni-sentiment/MAIN.xlsx \
+  --validation a2a/.validation/
+```
+
+## Workflow
+
+(Pipeline 2 fasi — vedi spec sezione 4 + 5)
+
+## Output
+
+(`metadata.json` schema in spec sezione 7)
+
+## QA Gates (16 check — vedi spec sezione 10)
+
+## File referenziati
+
+- `references/anti-ai-banlist.md`
+- `references/copy-library.md`
+- `references/url-injection-rules.md`
+- `references/partner-cta-rules.md`
+- `schemas/input.json`
+- `scripts/*.py` (12 script)
+- `examples/{a2a,eni}_luce_input.json`
+
+---
+
+*v0.1 — 2026-05-06. Initial scaffolding. Pilot scope: A2A + Eni `/luce/`. Spec design: `docs/superpowers/specs/2026-05-06-fornitori-vert-template-design.md`. Mockup v4: companion server.*
