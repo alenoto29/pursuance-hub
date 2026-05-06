@@ -24,7 +24,7 @@ graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) —
 pursuance/      → scratch output esplorazioni LLM esterni (kimi, deepseek). Non operativi.
 ```
 
-Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` sono scratch notes personali (non operativi). Non modificare senza richiesta esplicita.
+Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` sono scratch notes personali (non operativi). Cartelle root `octopus/` e `test-results/` sono scratch/output (non operativi). Non modificare senza richiesta esplicita.
 
 ## Prima cosa a inizio sessione
 
@@ -45,6 +45,8 @@ Skill = SPEC eseguibile (markdown struttura fissa: `Intent → Gotchas → Runti
 ### Dove vivono le skill
 
 Di progetto → `{progetto}/skills/`. Riutilizzabili → `personal/skills/`. Condivise work → `work/skills/`. Per creare/migliorare → `personal/skills/skill-builder/SKILL.md`.
+
+Lista canonica skill = `personal/skills/ROUTING.md`. Niente duplicati qui.
 
 ### Routing skill
 
@@ -76,7 +78,9 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 | cta-analysis | `work/cta-analysis/` | CLAUDE.md |
 | sentiment-energia | `work/sentiment-energia/` | CLAUDE.md |
 | recensioni-sentiment | `work/recensioni-sentiment/` | CLAUDE.md + SPEC.md |
-| pag-verticali-offerte | `work/pag-verticali-offerte/` | — (naviga la cartella) |
+| pag-verticali-offerte | `work/pag-verticali-offerte/` | CLAUDE.md (root + `offerte-vert/CLAUDE.md` + `fornitori-vert/CLAUDE.md` quando creato) |
+| fornitori-vert (NEW skill) | `work/pag-verticali-offerte/fornitori-vert/` | spec `docs/superpowers/specs/2026-05-06-fornitori-vert-template-design.md` + plan `docs/superpowers/plans/2026-05-06-generate-supplier-page.md` (NOT YET IMPLEMENTED, pilot A2A+Eni `/luce/`) |
+| compara_podi | `work/compara_podi/` | — (9 subdir podi offerte: luce/gas/condominio/giovani/..., naviga la cartella) |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | team-kit | `work/team-kit/` | CLAUDE.md |
 | high-energy-funnel | `work/high-energy-funnel/` | SPEC.md + README.md |
@@ -148,7 +152,7 @@ python3 -m pytest tests/                                    # test suite (se pre
 ## Convenzioni
 
 ### Git
-- `git pull` è automatico via hook `SessionStart` (`.claude/settings.json`) — non rieseguirlo manualmente
+- `git pull` è automatico via hook `SessionStart` (user-global `~/.claude/settings.json`) — non rieseguirlo manualmente
 - Commit in inglese, prefisso obbligatorio: `add | update | fix | refactor | remove | docs` seguito da `: description`. Esempi reali: `add: outreach-publishers knowledge graph`, `update: study materials`, `remove: TRANSCRIP.rtf`
 - `.tmp/`, `__pycache__/`, `.env`, `.claude/`, `.mcp.json`, `.DS_Store`, `*.zip` non vanno committati (vedi `.gitignore`)
 
