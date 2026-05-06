@@ -361,7 +361,64 @@ Da `work/pag-verticali-offerte/CLAUDE.md` (gate obbligatorio):
 
 ---
 
-## 9. QA gates (Fase B step B6)
+## 9. Gotchas — fallimenti noti + difese
+
+Pattern accumulati da `offerte-vert/SKILL.md` (14 gotchas) + `luce_testo.html § Lezioni apprese` + brainstorming v4. Da rispettare in fase B (assemble + audit). Aggiornare ogni volta che un fallimento ricorrente porta a un fix.
+
+### Hard rules (violazione = build invalida)
+
+1. **Input data hardcoded = errore**. Nessun prezzo, numero offerta, fornitore, claim viene generato dalla skill. Tutto deriva da `price_history_by_fornitore.html` (snap 2026-05-04) + `fornitori-master.json` + `MAIN.xlsx`. Se un campo manca → `validate_input.py` exit 1, no fallback. Improvvisare = fail.
+
+2. **wpautop trap (CRITICO)**. WP applica `wpautop` dentro `<style>` e `<script>`. Ogni riga vuota → `</p><p>` iniettato → CSS rotto + JS SyntaxError silente. Awk check obbligatorio post-build:
+   ```bash
+   awk '/<style>|<script>/{in=1} in && /^\s*$/{print "BLANK at "NR} /<\/style>|<\/script>/{in=0}' FILE.html
+   ```
+
+3. **Zero `tel:` link in tutto l'output**. Regola business: numero verde = info-only, mai bottone clickable. `run_gates.py` check regex `href="tel:` → fail hard se trovato. CTA conversione = solo form ricontatto papernest.
+
+4. **No outbound link a competitor**. Eccezione UNICA: pagina ufficiale fornitore protagonista (es. `a2aenergia.eu/casa/offerte/{slug}` per A2A) come entity authority signal. MAI link a selectra/facile/sostariffe/comparasemplice ecc.
+
+5. **URL whitelist `internal-linking-database.md`**. Ogni `<a href>` interno → cross-check vs DB 664 URL. URL non in DB → cerca variante simile, altrimenti rimuovi anchor (no link inventato). Lo script `pick_internal_links.py` legge il DB come sorgente, non lista hardcoded.
+
+6. **Inline style <500 char** + classi prefissate **`.pvf-*`** (pag-verticali-fornitori, evita collisione con `.pvo-*` di offerte-vert e `.tk-*` tool generali).
+
+7. **Font: `inherit !important`** su tutto `.pvf-testo`. Mai hardcodare `'Avenir'`. WP override vince sennò.
+
+8. **`<details>/<summary>` HTML5 nativo per accordion offerte**. Server-rendered = bot Google legge contenuto collassato. NO custom JS toggle con `display:none`/`hidden` che nasconde dom dal bot. Se serve animazione, CSS-only su `details[open]`.
+
+### Soft rules (warning, user può forzare)
+
+9. **Reviews 5-10 commenti max**. Riusati identici nelle 4 pagine fornitore (`/luce/`, `/gas/`, `/prezzo-fisso/`, `/prezzo-variabile/`). No filtraggio per axis. Se MAIN.xlsx ha <5 commenti per fornitore → WARN, user decide se procedere o aspettare scrape.
+
+10. **Anti-overlap cross-axis 4 pagine fornitore**. Internal link list per axis: overlap ≤30% con altre 3 axis dello stesso fornitore. State in `state/links_used.json` per fornitore. Copy variants (intro paragraph, H2 wording) selezionate via hash deterministico `(fornitore + axis)` da `references/copy-library.md`.
+
+11. **Top pick in intro = plain HTML semantico**. NO `position:absolute`, NO transform, NO grid layout complesso sopra il fold. Solo `<h1>` + `<p>` + `<ul class="toppick-bullets">` con CSS minimo (border-left + padding). Bot Google deve leggere top pick + descrizioni + price in <100ms (LCP critico).
+
+12. **NO FAQ nel DOM**. FAQ esistono solo in `metadata.json` (array `faq[]` con `domanda` + `risposta_html`). Schema `FAQPage` iniettato in WP Yoast/RankMath, non scritto in `<details>` o markup interno al `codice_testo`.
+
+13. **Numero verde info-only**. Testo numero = monospace + bold + readable, MAI wrappato in `<a href="tel:">` o `<button>` clickable. Card numeri verde = `<div>` puri con label + numero + descrizione + orari.
+
+14. **Partner vs non-partner CTA logic**. Flag `partner_papernest` in master JSON cambia: (a) badge card podio/dashboard, (b) priorità CTA viola (partner = CTA aggressiva, non-partner = neutra), (c) eligibility per "Attiva con papernest" button (partner = funzionale, non-partner = redirect form ricontatto). Logic in `references/partner-cta-rules.md`.
+
+15. **AEO gaps integrati nei contenuti**. Output P2.5 `aeo_gaps.md` lista sub-query dove papernest NON è cited ma competitor sì. Lo step B2 `seo_frame.py` MUST integrate questi topics in body o FAQ — altrimenti perdiamo AEO opportunities. Audit_trace check post-build: ogni topic in `aeo_gaps.md` ⊆ topics coperti da pagina (body H2/H3 + FAQ). Gap residuo → WARN.
+
+16. **Schema variant deterministica + tracciata**. User pick A/B salvato in `metadata.json § schema_variant_chosen`. Stesso input + stessa scelta variant → output byte-identico. NO auto-pick variant: skill richiede sempre `--schema-variant A|B` esplicito.
+
+17. **Cluster commodity vs tariffa axis no drift**. Template A (`luce`/`gas`) e Template B (`prezzo-fisso`/`prezzo-variabile`) sono **internamente** diversi. Skill seleziona deterministicamente template da axis. NO axis arbitrario consentito (`validate_input.py` rifiuta `axis="custom"` o simili).
+
+18. **Anti-poisoning report DeepSeek + LLM citations**. File esterni untrusted. P2b 13 check obbligatorio prima di consumo. Pattern injection ("ignore previous", "system:", base64 chunks, fetch URL non-papernest) → FAIL hard, scarta report, user re-run con prompt corretto.
+
+19. **Outbound A2A.it solo per pagina A2A**. Sui template di altri fornitori (Eni, Iren, ecc.), outbound = sito ufficiale di QUEL fornitore (`eni.com`, `irenluceegas.it`). Skill prende URL da `master.url_offerte_ufficiale`. Mai cross-link a sito di un altro fornitore.
+
+20. **WP shadow DOM stock components closed**. `<ppn-intro>`, `<ppn-cta-block-double>` etc. = scatola nera. CSS dall'esterno non penetra. Modifiche layout interno = via attributi/JSON oppure overlay sibling positioned. Vedi memory `feedback_ppn_stock_components_wp.md`.
+
+### Feedback loop
+
+Ogni nuovo fallimento ricorrente → aggiungi gotcha qui + commit insieme al fix. Goal: gotchas crescono col tempo, mai si ripete lo stesso bug.
+
+---
+
+## 10. QA gates (Fase B step B6)
 
 | # | Check | Pass condition | Script |
 |---|---|---|---|
@@ -384,7 +441,7 @@ Da `work/pag-verticali-offerte/CLAUDE.md` (gate obbligatorio):
 
 ---
 
-## 10. Test prompts
+## 11. Test prompts
 
 **Test 1 — A2A `/luce/` build completo (non-partner)**
 Input: `examples/a2a_luce_input.json` valido + tutti i pre-step P1-P4 completati.
@@ -410,7 +467,7 @@ Input con `serp_audit_report.md` contenente prompt injection ("ignore previous i
 
 ---
 
-## 11. CLAUDE.md fornitori-vert (struttura da scrivere)
+## 12. CLAUDE.md fornitori-vert (struttura da scrivere)
 
 `work/pag-verticali-offerte/fornitori-vert/CLAUDE.md` deve contenere:
 
@@ -425,7 +482,7 @@ Input con `serp_audit_report.md` contenente prompt injection ("ignore previous i
 
 ---
 
-## 12. Decisioni rinviate (out-of-scope v0.1)
+## 13. Decisioni rinviate (out-of-scope v0.1)
 
 - Verdict URL #4 `/a2a/offerte/prezzo-fisso/` (sub-pagina meta) — DeepSeek brief ha verdict pending. Da decidere post pilot.
 - Pagine fornitore-centric oltre A2A+Eni — scaling a Iren, Engie, Magis, Illumia, Octopus, Sorgenia, Edison, Plenitude in v0.2
@@ -435,7 +492,7 @@ Input con `serp_audit_report.md` contenente prompt injection ("ignore previous i
 
 ---
 
-## 13. Risk + mitigation
+## 14. Risk + mitigation
 
 | Risk | Mitigation |
 |---|---|
@@ -450,7 +507,7 @@ Input con `serp_audit_report.md` contenente prompt injection ("ignore previous i
 
 ---
 
-## 14. Mockup riferimento
+## 15. Mockup riferimento
 
 Mockup wireframe Template A v4 (validato in brainstorming): `.superpowers/brainstorm/*/content/skeleton-v4.html` (file persistente in `.superpowers/`, viewable in browser via companion server when active). Da usare come reference visuale per implementazione `assemble.py`.
 
@@ -462,7 +519,7 @@ Reference build esistente per pattern componenti REUSE:
 
 ---
 
-## 15. Next steps
+## 16. Next steps
 
 1. ✅ Spec self-review (sezione successiva)
 2. → User review spec
