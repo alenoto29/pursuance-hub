@@ -1,0 +1,55 @@
+<ppn-intro>Abbiamo analizzato il mercato libero per selezionare le <strong>3 migliori offerte luce</strong> di $italy_mese_anno$ ordinate per stima mensile: <strong>CVA 7</strong> di CVA Energie, <strong>MIA LUCE FIX WEB</strong> di Magis Energia ed <strong>Energia PuntoFisso 12 mesi</strong> di Engie Italia. In questa pagina confronti anche le migliori <strong>offerte luce a prezzo fisso</strong> e le <strong>offerte luce a prezzo variabile</strong>, con focus su prezzo energia, quota fissa e convenienza reale in bolletta.</ppn-intro>
+
+<style>
+  a.ppn-pill-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 40px !important;
+    padding: 0 15px !important;
+    border-radius: 5px !important;
+    border: 1px solid #6c75f4 !important;
+    background-color: #ffffff !important;
+    color: #6c75f4 !important;
+    font-size: 16px !important;
+    text-decoration: none !important;
+    margin-right: 10px !important;
+    margin-bottom: 10px !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: background-color 0.3s ease;
+  }
+  a.ppn-pill-button:hover {
+    background-color: #DFF7FF !important;
+  }
+</style>
+
+ <div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px; margin-bottom: 24px;">
+        <span style="height: 5px; width: 8px; background-color: #5a52ff; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+        <span style="font-size: 11px; font-weight: 600; color: #5a52ff;">
+            Aggiornato con dati GME e ARERA a: $IT_today_date$
+        </span>
+    </div>
+
+
+<div style="margin-top: 8px; margin-bottom: 6px; max-width: 860px;">
+  <ppn-accordion title="Come scegliamo le offerte migliori" as="div">
+    <p style="margin: 0 0 8px 0;">
+      La classifica delle migliori offerte luce in questa pagina è ordinata per <strong>stima mensile</strong>, così ogni offerta viene confrontata sullo stesso profilo di consumo:
+    </p>
+    <ul style="margin: 0; padding-left: 18px; line-height: 1.5;">
+      <li><strong>Consumo tipo</strong>: 2.700 kWh/anno, pari a 225 kWh/mese.</li>
+      <li><strong>Offerte fisse</strong>: prezzo F1 per 225 kWh più quota fissa commerciale mensile.</li>
+      <li><strong>Offerte variabili</strong>: PUN di aprile 2026 più spread dell'offerta, moltiplicato per 225 kWh, più quota fissa commerciale mensile.</li>
+      <li><strong>Controllo editoriale</strong>: condizioni, durata del prezzo, area di disponibilità e affidabilità del fornitore sono usate per spiegare pro e contro.</li>
+    </ul>
+  </ppn-accordion>
+</div>
+
+<div style="margin-top: -20px;">
+  <ppn-podium podium-title="" podium-items="[ { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/cva.png&quot;, &quot;title&quot;: &quot;CVA 7&quot;, &quot;subtitle&quot;: &quot;Stima 25,21 €/mese | F1 0,0987 €/kWh&quot;, &quot;rating&quot;: 5, &quot;highlighted&quot;: true, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot; }, { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png&quot;, &quot;title&quot;: &quot;MIA LUCE FIX WEB&quot;, &quot;subtitle&quot;: &quot;Stima 29,38 €/mese | F1 0,095 €/kWh&quot;, &quot;rating&quot;: 4.5, &quot;cta_app_label&quot;: &quot;Ti richiamiamo!&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;02 94 75 68 03&quot;, &quot;cta_call_url&quot;: &quot;tel:0294756803&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: true }, { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png&quot;, &quot;title&quot;: &quot;Energia PuntoFisso 12 mesi&quot;, &quot;subtitle&quot;: &quot;Stima 32,15 €/mese | F1 0,1162 €/kWh&quot;, &quot;rating&quot;: 4.0, &quot;cta_app_label&quot;: &quot;Ti richiamiamo!&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;02 94 75 68 03&quot;, &quot;cta_call_url&quot;: &quot;tel:0294756803&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: true } ]"></ppn-podium>
+</div>
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>

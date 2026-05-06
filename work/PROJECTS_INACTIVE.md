@@ -14,3 +14,4 @@ Non in pipeline corrente. Quando un progetto torna attivo, spostare la riga da q
 | workflows | `work/workflows/` | — |
 | transcript | `work/transcript/` | CLAUDE.md |
 | energy-comparator-lab | `work/energy-comparator-lab/` | — (10 HTML competitor analysis, no entry point) |
+| a2a-seo-audit | `work/a2a-seo-audit/` | — (SERP audit output: keywords CSV + report + top10 JSON) |

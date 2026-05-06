@@ -92,12 +92,12 @@ Skill complementare a:
     2. p_verdetto (tradeoff qualitativo)
     3. p link interni (mercato libero, costo kWh, prezzo gas Smc)
     4. Tabella pros/cons (3 bullet × supplier × pro/contro = 12 bullet totali)
-    5. H2 confronto offerte
-    6. p_offerte (intro alle card)
-    7. p link interni (cambio fornitore, voltura, subentro)
-    8. H3 luce: deal cards + offer notes
-    9. H3 gas: deal cards + offer notes
-    10. `$IT_NRJ0_MLluce_fullwidth_convenienti$` (CTA papernest)
+    5. `$IT_NRJ_CTA_fullwidth_general_nrj0$` (CTA papernest — DOPO tabella, PRIMA H2 confronto offerte)
+    6. H2 confronto offerte
+    7. p_offerte (intro alle card)
+    8. p link interni (cambio fornitore, voltura, subentro)
+    9. H3 luce: deal cards + offer notes
+    10. H3 gas: deal cards + offer notes
     11. H3 reviews + carousel
     12. Script setTimeout carousel
     13. Expert card Daniele Pjetri (verdict + 4 box)
@@ -115,13 +115,22 @@ Skill complementare a:
 
 ### Sicurezza e compliance
 
-18. **Placeholder `$IT_*` intatti** — `$IT_NRJ_BOX_Orari_Apertura$`, `$IT_CTA_Info_Hover_Text$`, `$IT_CTA_Testo$`, `$IT_today_date$`, `$IT_NRJ0_MLluce_fullwidth_convenienti$` MAI modificare.
+18. **Placeholder `$IT_*` intatti** — `$IT_NRJ_BOX_Orari_Apertura$`, `$IT_CTA_Info_Hover_Text$`, `$IT_CTA_Testo$`, `$IT_today_date$`, `$IT_NRJ_CTA_fullwidth_general_nrj0$` MAI modificare.
 
 19. **CTA info-text obbligatorio** — `Annuncio: Papernest non e' partner di {Supplier A} ne' di {Supplier B}. 4,8/5 su Trustpilot ⭐⭐⭐⭐⭐` (formato canonico).
 
 20. **No inline JS handlers** — solo `addEventListener`, wrap script in `setTimeout(fn, 300) + try/catch`.
 
 21. **Link deal cards** — sempre `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug}/offerte/` (slug del fornitore senza spazi, lowercase).
+
+21b. **Doppia CTA card offerte** — ogni `<ppn-deal>` deve avere 2 CTA:
+   - **cta-left**: "Scopri l'offerta" → URL fornitore (`cta-left-color="secondary-reverse"`)
+   - **cta-right**: "Chiama per trovare l'offerta più adatta a te" → `tel:0282953724` (`cta-right-color="primary"` viola, `is-cta-right-displayed=""` obbligatorio)
+   Pattern attributi:
+   ```
+   cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta" cta-left-href="..."
+   is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"
+   ```
 
 22. **Citazioni recensioni testuali NON modificare** — i `<p class="ppn-review-text">` contengono citazioni letterali da `reviews.json`. Anche se citano "Eni" senza "Plenitude" o usano forme grammaticali strane, vanno lasciate intatte.
 
@@ -318,8 +327,10 @@ for f in [intro_path, testo_path]:
 - [ ] Radar values canonici dalle pagine esistenti
 - [ ] Numerini sul radar (10 per pagina) presenti e dentro il grafico
 - [ ] Tono comparativo neutrale: nessun "tra i più", "uno dei", "praticamente imbattuto"
-- [ ] $IT_* placeholder intatti (6 INTRO + 8 TESTO = 14)
+- [ ] $IT_* placeholder intatti (6 INTRO + 8 TESTO = 14), nuovo nome `$IT_NRJ_CTA_fullwidth_general_nrj0$` (non più `_MLluce_fullwidth_convenienti`)
+- [ ] Costante `$IT_NRJ_CTA_fullwidth_general_nrj0$` posizionata DOPO tabella pros/cons, PRIMA H2 confronto offerte
 - [ ] Deal links: `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
+- [ ] **Doppia CTA su ogni ppn-deal**: cta-left "Scopri l'offerta" + cta-right "Chiama per trovare l'offerta più adatta a te" (tel:0282953724, color primary)
 - [ ] Carousel: prima slide con `--active`, recensioni letterali da reviews.json
 - [ ] Expert card Daniele Pjetri con 4 box qualitativi
 - [ ] CTA finale con info-text non-partnership corretto
@@ -339,7 +350,9 @@ for f in [intro_path, testo_path]:
 | Niente "Ahrefs" nel body | Aprile 2026 — Alessandro: "hai scritto di volumi in pagina" |
 | Niente FAQ block | Aprile 2026 — Alessandro: "leva tutte le faq" |
 | Niente "score nel testo" | Aprile 2026 — Alessandro: "leva tutte queste 'Score 89/100 nel nostro indice'" |
-| Subtitle senza Fonte | Aprile 2026 — Alessandro: "leva la fonte" |
+| Subtitle senza Fonte | Aprile 2026 — Alessandro: "leva la fonte" + 2026-05-04: "leva robe tipo Fonte: enel.it aprile 2026" |
+| Costante `$IT_NRJ_CTA_fullwidth_general_nrj0$` | 2026-05-04 — Alessandro: nuovo placeholder CTA fullwidth, sostituisce `$IT_NRJ0_MLluce_fullwidth_convenienti$`. Posizione: dopo tabella pros/cons, prima H2 confronto offerte |
+| Doppia CTA card offerte (cta-right Chiama tel:0282953724) | 2026-05-04 — Alessandro: ogni card deve avere bottone viola "Chiama per trovare l'offerta più adatta a te" oltre a Scopri l'offerta |
 | Pochi numeri nel body | Aprile 2026 — Alessandro: "leva tutte queste stime numeriche, lasciane poche" |
 | Citazioni utenti solo nel carousel | Aprile 2026 — Alessandro: "la citazione del commento id youtube nella tabella, sistemale bene" |
 | Numerini DENTRO il radar | Aprile 2026 — Alessandro: "i numerini li hai messi dentro il grafico?" |

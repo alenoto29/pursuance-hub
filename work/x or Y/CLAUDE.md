@@ -45,8 +45,10 @@ enel-o-edison, enel-o-hera, enel-o-estra, acea-o-enel, enel-o-iren, enel-o-dolom
 
 - **Template trap**: 8 pagine condividono struttura → Google filtra pattern ripetitivi. Ogni pagina DEVE avere >= 3 elementi unici
 - Recensioni da `reviews.json` — **mai inventare recensioni**
-- Placeholder `$IT_*$` preservati (variabili CMS)
+- Placeholder `$IT_*$` preservati (variabili CMS). Costante CTA fullwidth canonica: `$IT_NRJ_CTA_fullwidth_general_nrj0$` (sostituisce vecchia `$IT_NRJ0_MLluce_fullwidth_convenienti$` dal 2026-05-04). Posizione: dopo tabella pros/cons, prima H2 confronto offerte
 - Link deal: `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
+- **Doppia CTA card offerte** (post 2026-05-04): ogni `<ppn-deal>` deve avere `cta-left` "Scopri l'offerta" (`secondary-reverse`) + `cta-right` "Chiama per trovare l'offerta più adatta a te" → `tel:0282953724` (`color="primary"` viola, `is-cta-right-displayed=""` obbligatorio)
+- Subtitle card senza "Fonte: ..." (rimosso dal pattern canonico)
 - No inline JS handler — wrap in `setTimeout` + `try/catch`
 - Design System CAT obbligatorio → `work/design-system/CLAUDE.md`
 - CTA dedicate: componenti CTA (stile simulatore) creati per embedding cross-page in altre pagine papernest.it

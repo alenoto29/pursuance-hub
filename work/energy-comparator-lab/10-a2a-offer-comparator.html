@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo comparatore offerte A2A</title>
+<style>
+:root {
+  --cat-primary-50: #f6f5ff;
+  --cat-primary-100: #f1f0ff;
+  --cat-primary-200: #ceccff;
+  --cat-primary-400: #8a85ff;
+  --cat-primary-500: #5a52ff;
+  --cat-primary-700: #3e38b2;
+  --cat-primary-800: #2d297f;
+  --cat-primary-950: #110f32;
+  --cat-secondary-50: #f2fcfb;
+  --cat-secondary-100: #e0f8f6;
+  --cat-secondary-500: #02c5ae;
+  --cat-secondary-700: #018979;
+  --cat-success-50: #ecfdf5;
+  --cat-success-500: #00bc7d;
+  --cat-warning-50: #fffbeb;
+  --cat-warning-500: #fd9a00;
+  --cat-destructive-50: #fff1f2;
+  --cat-destructive-500: #ff2056;
+  --cat-stone-50: #fafaf9;
+  --cat-stone-100: #f5f5f4;
+  --cat-stone-200: #e7e5e4;
+  --cat-stone-500: #79716b;
+  --cat-navy: #212430;
+  --cat-text-secondary: #383c4c;
+  --cat-text-muted: #63697f;
+  --cat-text-subtle: #81859a;
+  --cat-white: #ffffff;
+  --cat-radius-md: 6px;
+  --cat-radius-base: 8px;
+  --cat-radius-full: 9999px;
+  --cat-shadow-card: 0 2px 12px 1px rgba(127, 131, 152, .20);
+  --cat-shadow-primary: 0 2px 8px rgba(90, 82, 255, .40);
+  --cat-ring-primary: 0 0 0 2px rgba(90, 82, 255, .25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cat-stone-50);
+  color: var(--cat-navy);
+  font-family: Avenir, "Avenir Next", Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+.demo-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 44px;
+}
+
+.tool {
+  border: 1px solid var(--cat-stone-200);
+  border-radius: var(--cat-radius-base);
+  background: var(--cat-white);
+  box-shadow: var(--cat-shadow-card);
+  overflow: hidden;
+}
+
+.tool:not(.is-active) .tool-top {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.tool:not(.is-active) .tool-top > div:first-child {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.tool:not(.is-active) .eyebrow {
+  margin: 0;
+  padding: 5px 9px;
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+
+.tool:not(.is-active) h1 {
+  max-width: none;
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tool:not(.is-active) .top-copy,
+.tool:not(.is-active) .cta-title,
+.tool:not(.is-active) .cta-help,
+.tool:not(.is-active) .source-note {
+  display: none;
+}
+
+.tool:not(.is-active) .cta-panel {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+.tool:not(.is-active) .cta-panel .field {
+  margin: 0;
+}
+
+.tool:not(.is-active) .cta-panel label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.tool:not(.is-active) select {
+  min-height: 40px;
+  padding: 9px 12px;
+}
+
+.tool-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--cat-stone-200);
+  background: linear-gradient(135deg, var(--cat-primary-50) 0%, var(--cat-white) 58%, var(--cat-secondary-50) 100%);
+}
+
+.eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  border: 1px solid var(--cat-primary-200);
+  background: var(--cat-white);
+  color: var(--cat-primary-700);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cat-secondary-500);
+}
+
+h1 {
+  margin: 0;
+  max-width: 680px;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.02;
+  letter-spacing: 0;
+  color: var(--cat-navy);
+  font-weight: 800;
+}
+
+.top-copy {
+  margin: 12px 0 0;
+  max-width: 780px;
+  color: var(--cat-text-secondary);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.cta-panel {
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--cat-stone-200);
+  border-radius: var(--cat-radius-base);
+  background: var(--cat-white);
+  padding: 16px;
+  box-shadow: var(--cat-shadow-card);
+}
+
+.cta-title {
+  color: var(--cat-primary-950);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cta-help {
+  margin: 0;
+  color: var(--cat-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.source-note {
+  border-top: 1px solid var(--cat-stone-200);
+  padding-top: 10px;
+  color: var(--cat-text-subtle);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.restart-btn {
+  display: none;
+  width: 100%;
+  border: 1px solid var(--cat-primary-200);
+  border-radius: var(--cat-radius-md);
+  background: var(--cat-primary-50);
+  color: var(--cat-primary-700);
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.restart-btn:hover {
+  border-color: var(--cat-primary-400);
+  background: var(--cat-primary-100);
+  transform: translateY(-1px);
+}
+
+.restart-btn.is-visible {
+  display: block;
+}
+
+.loading-panel {
+  margin: 0;
+  border-bottom: 1px solid var(--cat-stone-200);
+  background:
+    linear-gradient(90deg, var(--cat-white), var(--cat-primary-50) 48%, var(--cat-secondary-50)),
+    var(--cat-white);
+  padding: 22px 24px;
+  animation: reveal .22s ease both;
+}
+
+.loading-panel[hidden] {
+  display: none;
+}
+
+.loading-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  max-width: 720px;
+}
+
+.loader-mark {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--cat-primary-500);
+  box-shadow: var(--cat-shadow-primary);
+}
+
+.loader-mark::before,
+.loader-mark::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(255, 255, 255, .86);
+  border-left-color: transparent;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+.loader-mark::after {
+  inset: 15px;
+  border-color: rgba(255, 255, 255, .52);
+  border-right-color: transparent;
+  animation-duration: 1.2s;
+  animation-direction: reverse;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-title {
+  color: var(--cat-primary-950);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.loading-copy {
+  margin-top: 4px;
+  color: var(--cat-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.loading-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.loading-step {
+  border-radius: var(--cat-radius-full);
+  background: var(--cat-white);
+  color: var(--cat-text-muted);
+  border: 1px solid var(--cat-stone-200);
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.loading-step.is-active {
+  border-color: var(--cat-secondary-500);
+  background: var(--cat-secondary-100);
+  color: var(--cat-secondary-700);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 0;
+  min-height: 520px;
+  animation: reveal .26s ease both;
+}
+
+.controls[hidden] {
+  display: none;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sidebar {
+  border-right: 1px solid var(--cat-stone-200);
+  background: var(--cat-stone-50);
+  padding: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.field label,
+.panel-title,
+.selector-title {
+  color: #314038;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+select {
+  width: 100%;
+  border: 1px solid var(--cat-stone-200);
+  border-radius: var(--cat-radius-md);
+  background: var(--cat-white);
+  color: var(--cat-navy);
+  padding: 12px 11px;
+  outline: none;
+}
+
+select:focus,
+input[type="range"]:focus {
+  outline: none;
+  box-shadow: var(--cat-ring-primary);
+  outline-offset: 2px;
+}
+
+.range-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.range-row strong {
+  color: var(--cat-primary-700);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--cat-navy);
+}
+
+.base-panel {
+  border: 1px solid var(--cat-stone-200);
+  border-radius: var(--cat-radius-base);
+  background: var(--cat-white);
+  padding: 16px;
+}
+
+.base-name {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--cat-navy);
+}
+
+.base-provider {
+  margin-top: 7px;
+  color: var(--cat-text-muted);
+  font-size: 13px;
+}
+
+.base-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stat-box {
+  border: 1px solid var(--cat-stone-200);
+  border-radius: var(--cat-radius-md);
+  background: var(--cat-stone-50);
+  padding: 10px;
+}
+
+.stat-box span {
+  display: block;
+  color: var(--cat-text-muted);
+  font-size: 11px;
+}
+
+.stat-box b {
+  display: block;
+  margin-top: 3px;
+  color: var(--cat-navy);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  min-width: 0;
+  padding: 20px;
+}
+
+.selector-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.counter {
+  border: 1px solid var(--cat-primary-200);
+  border-radius: var(--cat-radius-full);
+  background: var(--cat-primary-50);
+  color: var(--cat-primary-700);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.counter.limit {
+  border-color: var(--cat-destructive-500);
+  background: var(--cat-destructive-50);
+  color: var(--cat-destructive-500);
+}
+
+.competitor-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pick {
+  position: relative;
+  min-height: 130px;
+  cursor: pointer;
+}
+
+.pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pick-card {
+  display: block;
+  height: 100%;
+  border: 1px solid var(--cat-stone-200);
+  border-radius: var(--cat-radius-base);
+  background: var(--cat-white);
+  padding: 13px;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.pick-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cat-primary-400);
+  box-shadow: var(--cat-shadow-card);
+}
+
+.pick input:checked + .pick-card {
+  border-color: var(--cat-primary-500);
+  background: linear-gradient(180deg, var(--cat-white) 0%, var(--cat-primary-50) 100%);
+  box-shadow: inset 0 0 0 2px rgba(90, 82, 255, .12);
+}
+
+.pick input:checked + .pick-card::after {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cat-primary-500);
+  color: var(--cat-white);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.supplier {
+  display: block;
+  color: var(--cat-text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.pick-name {
+  display: block;
+  min-height: 34px;
+  margin-top: 7px;
+  padding-right: 22px;
+  color: var(--cat-navy);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.pick-price {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 13px;
+  color: var(--cat-navy);
+  font-size: 12px;
+}
+
+.pick-price b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  margin-top: 18px;
+  border: 1px solid var(--cat-primary-200);
+  border-radius: var(--cat-radius-base);
+  background: linear-gradient(135deg, var(--cat-primary-50), var(--cat-white));
+  padding: 18px;
+}
+
+.analysis p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.verdict {
+  min-width: 168px;
+  border-left: 3px solid var(--cat-secondary-500);
+  padding-left: 14px;
+}
+
+.verdict span {
+  display: block;
+  color: var(--cat-text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.verdict b {
+  display: block;
+  margin-top: 5px;
+  color: var(--cat-primary-700);
+  font-size: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.offer-card {
+  position: relative;
+  min-height: 250px;
+  border: 1px solid var(--cat-stone-200);
+  border-radius: var(--cat-radius-base);
+  background: var(--cat-white);
+  padding: 16px;
+}
+
+.offer-card.base {
+  border-color: var(--cat-primary-500);
+  background: linear-gradient(180deg, var(--cat-white) 0%, var(--cat-primary-50) 100%);
+}
+
+.offer-card.best {
+  border-color: var(--cat-secondary-500);
+  box-shadow: inset 0 4px 0 var(--cat-secondary-500);
+}
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: var(--cat-stone-100);
+  color: var(--cat-text-secondary);
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.offer-card.base .card-tag {
+  background: var(--cat-primary-100);
+  color: var(--cat-primary-700);
+}
+
+.offer-title {
+  margin-top: 12px;
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--cat-navy);
+}
+
+.cost {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cat-stone-200);
+}
+
+.cost span {
+  color: var(--cat-text-muted);
+  font-size: 12px;
+}
+
+.cost b {
+  display: block;
+  margin-top: 2px;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta {
+  margin-top: 10px;
+  color: var(--cat-text-muted);
+  font-size: 13px;
+}
+
+.delta.good {
+  color: var(--cat-success-500);
+  font-weight: 800;
+}
+
+.delta.bad {
+  color: var(--cat-destructive-500);
+  font-weight: 800;
+}
+
+.feature-list {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.feature-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dashed var(--cat-stone-200);
+  padding-bottom: 6px;
+}
+
+.feature-list b {
+  font-variant-numeric: tabular-nums;
+}
+
+.match {
+  margin-top: 14px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--cat-stone-100);
+  overflow: hidden;
+}
+
+.match > span {
+  display: block;
+  height: 100%;
+  width: var(--score, 0%);
+  background: linear-gradient(90deg, var(--cat-secondary-500), var(--cat-primary-500));
+}
+
+.matrix-wrap {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--cat-stone-200);
+  border-radius: var(--cat-radius-base);
+  background: var(--cat-white);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+  font-size: 13px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--cat-stone-200);
+  padding: 11px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: var(--cat-primary-950);
+  color: var(--cat-white);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+td strong {
+  color: var(--cat-navy);
+}
+
+.pill {
+  display: inline-flex;
+  border-radius: var(--cat-radius-full);
+  padding: 4px 8px;
+  background: var(--cat-stone-100);
+  color: var(--cat-text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.pill.ok {
+  background: var(--cat-success-50);
+  color: var(--cat-success-500);
+}
+
+.pill.warn {
+  background: var(--cat-warning-50);
+  color: var(--cat-warning-500);
+}
+
+.empty-state {
+  display: none;
+  margin-top: 18px;
+  border: 1px dashed var(--cat-stone-200);
+  background: var(--cat-stone-50);
+  padding: 24px;
+  color: var(--cat-text-muted);
+  text-align: center;
+}
+
+.empty-state.show {
+  display: block;
+}
+
+.footnote {
+  margin-top: 16px;
+  color: var(--cat-text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1040px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--cat-stone-200);
+  }
+
+  .competitor-grid,
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .demo-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 10px;
+  }
+
+  .tool-top,
+  .analysis {
+    grid-template-columns: 1fr;
+  }
+
+  .tool:not(.is-active) .tool-top {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .tool:not(.is-active) .tool-top > div:first-child {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tool:not(.is-active) h1 {
+    white-space: normal;
+  }
+
+  .source-note {
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--cat-stone-200);
+  }
+
+  .competitor-grid,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .selector-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+<main class="demo-shell">
+  <section class="tool" id="toolRoot" aria-label="Comparatore offerte A2A">
+    <header class="tool-top">
+      <div>
+        <div class="eyebrow">Demo box scheda offerta</div>
+        <h1>Confronta questa offerta A2A</h1>
+        <p class="top-copy">Scegli l'offerta da usare come base: il confronto con fornitori simili compare subito sotto, con analisi live e massimo tre alternative selezionabili.</p>
+      </div>
+      <aside class="cta-panel">
+        <div class="cta-title">Avvia confronto offerte</div>
+        <div class="field">
+          <label for="a2aOffer">Offerta A2A di partenza</label>
+          <select id="a2aOffer"></select>
+        </div>
+        <p class="cta-help">Dopo la scelta vengono mostrate le alternative comparabili e l'analisi automatica.</p>
+        <button class="restart-btn" id="restartBtn" type="button">Ricomincia da zero</button>
+        <div class="source-note">
+          Dati demo da <strong>price_history_by_fornitore.html</strong>, snapshot 2026-05-04. Stima: quota energia + CCV annuo.
+        </div>
+      </aside>
+    </header>
+
+    <div class="loading-panel" id="loadingPanel" hidden aria-live="polite">
+      <div class="loading-inner">
+        <div class="loader-mark" aria-hidden="true"></div>
+        <div>
+          <div class="loading-title">Analisi comparativa in corso</div>
+          <div class="loading-copy" id="loadingCopy">Sto allineando prezzo energia, CCV annuo, durata e struttura tariffaria prima di mostrare le alternative.</div>
+          <div class="loading-steps" aria-hidden="true">
+            <span class="loading-step is-active">Prezzo energia</span>
+            <span class="loading-step">CCV annuo</span>
+            <span class="loading-step">Match tariffa</span>
+            <span class="loading-step">Analisi finale</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" id="comparisonArea" hidden>
+      <aside class="sidebar">
+        <div class="field">
+          <label for="consumption">Consumo annuo stimato</label>
+          <div class="range-row">
+            <input id="consumption" type="range" min="1500" max="5000" step="100" value="2700">
+            <strong id="consumptionValue">2700 kWh</strong>
+          </div>
+        </div>
+
+        <div class="base-panel">
+          <div class="panel-title">Base confronto</div>
+          <div class="base-name" id="baseName"></div>
+          <div class="base-provider" id="baseProvider"></div>
+          <div class="base-stats">
+            <div class="stat-box"><span>Prezzo energia</span><b id="baseEnergy"></b></div>
+            <div class="stat-box"><span>CCV annuo</span><b id="baseCcv"></b></div>
+            <div class="stat-box"><span>Durata</span><b id="baseDuration"></b></div>
+            <div class="stat-box"><span>Scadenza</span><b id="baseDeadline"></b></div>
+          </div>
+        </div>
+
+        <p class="footnote">In produzione questo blocco potrebbe leggere gli stessi campi gia' usati per la scheda offerta WordPress e cambiare dataset in base a luce/gas, fisso/variabile e fornitore della pagina.</p>
+      </aside>
+
+      <section class="main">
+        <div class="selector-head">
+          <div class="selector-title">Seleziona fino a 3 alternative</div>
+          <div class="counter" id="selectionCounter">0/3 selezionate</div>
+        </div>
+
+        <div class="competitor-grid" id="competitorGrid"></div>
+
+        <section class="analysis" aria-live="polite">
+          <p id="analysisText"></p>
+          <div class="verdict">
+            <span>Migliore sul profilo</span>
+            <b id="winnerName"></b>
+          </div>
+        </section>
+
+        <div class="empty-state" id="emptyState">Seleziona almeno un'offerta concorrente per attivare il confronto.</div>
+        <div class="cards" id="cards"></div>
+        <div class="matrix-wrap" id="matrixWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Offerta</th>
+                <th>Fornitore</th>
+                <th>Tipo</th>
+                <th>Tariffa</th>
+                <th>Costo mensile stimato</th>
+                <th>Energia</th>
+                <th>CCV annuo</th>
+                <th>Match</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script>
+const a2aOffers = [
+  {
+    id: "a2a-click-luce",
+    supplier: "A2A",
+    name: "A2A Click Luce",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.134,
+    priceDisplay: "0,1340 euro/kWh",
+    ccvAnnual: 102,
+    duration: 12,
+    deadline: "05/05/2026",
+    sourceDate: "2026-05-04"
+  },
+  {
+    id: "a2a-full-luce",
+    supplier: "A2A",
+    name: "A2A Full Luce",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.1464,
+    priceDisplay: "0,1464 euro/kWh",
+    ccvAnnual: 135,
+    duration: 24,
+    deadline: "05/05/2026",
+    sourceDate: "2026-05-04"
+  },
+  {
+    id: "a2a-ready-12-luce",
+    supplier: "A2A",
+    name: "A2A Ready 12 Luce",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.15819,
+    priceDisplay: "0,15819 euro/kWh",
+    ccvAnnual: 102,
+    duration: 12,
+    deadline: "05/05/2026",
+    sourceDate: "2026-05-04"
+  },
+  {
+    id: "a2a-start-luce",
+    supplier: "A2A",
+    name: "A2A Start Luce",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.144,
+    priceDisplay: "0,1440 euro/kWh",
+    ccvAnnual: 114,
+    duration: 24,
+    deadline: "05/05/2026",
+    sourceDate: "2026-05-04"
+  },
+  {
+    id: "esclusiva2a-luce",
+    supplier: "A2A",
+    name: "EsclusivA2A Luce",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.154,
+    priceDisplay: "0,1540 euro/kWh",
+    ccvAnnual: 114,
+    duration: 12,
+    deadline: "05/05/2026",
+    sourceDate: "2026-05-04"
+  }
+];
+
+const competitorOffers = [
+  {
+    id: "enel-digital-luce",
+    supplier: "Enel",
+    name: "Enel Digital Luce",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.108,
+    priceDisplay: "0,1080 euro/kWh",
+    ccvAnnual: 144,
+    duration: 24,
+    deadline: "13/05/2026",
+    sourceDate: "2026-05-04"
+  },
+  {
+    id: "edison-web-luce",
+    supplier: "Edison",
+    name: "Edison Web Luce",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.115,
+    priceDisplay: "0,1150 euro/kWh",
+    ccvAnnual: 100,
+    duration: 12,
+    deadline: "06/05/2026",
+    sourceDate: "2026-05-04"
+  },
+  {
+    id: "octopus-fissa-12m",
+    supplier: "Octopus Energy",
+    name: "Octopus Fissa 12M",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.1298,
+    priceDisplay: "0,1298 euro/kWh",
+    ccvAnnual: 72,
+    duration: 12,
+    deadline: "06/05/2026",
+    sourceDate: "2026-05-04"
+  },
+  {
+    id: "illumia-energia-lunga-luce",
+    supplier: "Illumia",
+    name: "Energia Lunga Luce",
+    type: "fissa",
+    tariff: "fasce",
+    energyPrice: weightedPrice(0.125, 0.145, 0.111),
+    priceDisplay: "F1 0,1250 / F2 0,1450 / F3 0,1110",
+    ccvAnnual: 72,
+    duration: 36,
+    deadline: "10/05/2026",
+    sourceDate: "2026-05-04"
+  },
+  {
+    id: "acea-energia-fix-casa",
+    supplier: "Acea",
+    name: "Acea Energia Fix Casa",
+    type: "fissa",
+    tariff: "monoraria",
+    energyPrice: 0.153,
+    priceDisplay: "0,1530 euro/kWh",
+    ccvAnnual: 132,
+    duration: 12,
+    deadline: "04/05/2026",
+    sourceDate: "2026-05-04"
+  }
+];
+
+const maxSelections = 3;
+const defaultSelected = ["enel-digital-luce", "edison-web-luce", "octopus-fissa-12m"];
+let selected = new Set(defaultSelected);
+
+const a2aSelect = document.getElementById("a2aOffer");
+const toolRoot = document.getElementById("toolRoot");
+const comparisonArea = document.getElementById("comparisonArea");
+const loadingPanel = document.getElementById("loadingPanel");
+const restartBtn = document.getElementById("restartBtn");
+const competitorGrid = document.getElementById("competitorGrid");
+const consumptionInput = document.getElementById("consumption");
+const consumptionValue = document.getElementById("consumptionValue");
+const counter = document.getElementById("selectionCounter");
+const cards = document.getElementById("cards");
+const matrixBody = document.getElementById("matrixBody");
+const matrixWrap = document.getElementById("matrixWrap");
+const emptyState = document.getElementById("emptyState");
+let loadingTimer = null;
+let loadingStepTimer = null;
+
+const loadingMessages = [
+  "Sto leggendo prezzo energia e quota fissa dell'offerta A2A selezionata.",
+  "Confronto le alternative con la stessa categoria luce e prezzo fisso.",
+  "Calcolo il match su tariffa, durata, CCV annuo e costo stimato.",
+  "Preparo il riassunto comparativo e ordino le offerte piu' rilevanti."
+];
+
+function weightedPrice(f1, f2, f3) {
+  return (f1 * .38) + (f2 * .32) + (f3 * .30);
+}
+
+function euro(value, digits = 2) {
+  return value.toLocaleString("it-IT", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  });
+}
+
+function decimal(value) {
+  return value.toLocaleString("it-IT", {
+    minimumFractionDigits: 4,
+    maximumFractionDigits: 5
+  });
+}
+
+function monthlyCost(offer) {
+  const annualKwh = Number(consumptionInput.value);
+  return ((offer.energyPrice * annualKwh) + offer.ccvAnnual) / 12;
+}
+
+function annualCost(offer) {
+  return monthlyCost(offer) * 12;
+}
+
+function currentBase() {
+  return a2aOffers.find(offer => offer.id === a2aSelect.value) || null;
+}
+
+function matchScore(base, offer) {
+  let score = 35;
+  if (offer.type === base.type) score += 20;
+  if (offer.tariff === base.tariff) score += 15;
+  if (offer.duration === base.duration) score += 10;
+  if (offer.ccvAnnual <= base.ccvAnnual) score += 10;
+  if (annualCost(offer) <= annualCost(base)) score += 10;
+  return Math.min(score, 100);
+}
+
+function selectedOffers() {
+  return competitorOffers.filter(offer => selected.has(offer.id));
+}
+
+function init() {
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Scegli un'offerta A2A";
+  placeholder.disabled = true;
+  placeholder.selected = true;
+  a2aSelect.appendChild(placeholder);
+
+  a2aOffers.forEach(offer => {
+    const option = document.createElement("option");
+    option.value = offer.id;
+    option.textContent = offer.name;
+    a2aSelect.appendChild(option);
+  });
+
+  competitorOffers.forEach(offer => {
+    const label = document.createElement("label");
+    label.className = "pick";
+    label.innerHTML = `
+      <input type="checkbox" value="${offer.id}" ${selected.has(offer.id) ? "checked" : ""}>
+      <span class="pick-card">
+        <span class="supplier">${offer.supplier}</span>
+        <span class="pick-name">${offer.name}</span>
+        <span class="pick-price"><span>${offer.tariff}</span><b>${decimal(offer.energyPrice)}</b></span>
+      </span>
+    `;
+    competitorGrid.appendChild(label);
+  });
+
+  a2aSelect.addEventListener("change", startComparison);
+  restartBtn.addEventListener("click", resetTool);
+  consumptionInput.addEventListener("input", render);
+  competitorGrid.addEventListener("change", handleSelection);
+  render();
+}
+
+function startComparison() {
+  const base = currentBase();
+  window.clearTimeout(loadingTimer);
+  window.clearInterval(loadingStepTimer);
+
+  if (!base) {
+    resetTool();
+    return;
+  }
+
+  toolRoot.classList.add("is-active");
+  comparisonArea.hidden = true;
+  loadingPanel.hidden = false;
+  restartBtn.classList.add("is-visible");
+  setLoadingStep(0);
+
+  let stepIndex = 0;
+  loadingStepTimer = window.setInterval(() => {
+    stepIndex = Math.min(stepIndex + 1, loadingMessages.length - 1);
+    setLoadingStep(stepIndex);
+    if (stepIndex === loadingMessages.length - 1) {
+      window.clearInterval(loadingStepTimer);
+    }
+  }, 650);
+
+  loadingTimer = window.setTimeout(() => {
+    window.clearInterval(loadingStepTimer);
+    loadingPanel.hidden = true;
+    render();
+  }, 2700);
+}
+
+function resetTool() {
+  window.clearTimeout(loadingTimer);
+  window.clearInterval(loadingStepTimer);
+  a2aSelect.value = "";
+  consumptionInput.value = "2700";
+  selected = new Set(defaultSelected);
+  syncCompetitorCheckboxes();
+  consumptionValue.textContent = "2700 kWh";
+  toolRoot.classList.remove("is-active");
+  comparisonArea.hidden = true;
+  loadingPanel.hidden = true;
+  restartBtn.classList.remove("is-visible");
+  cards.innerHTML = "";
+  matrixBody.innerHTML = "";
+  document.getElementById("analysisText").textContent = "";
+  document.getElementById("winnerName").textContent = "";
+  renderCounter();
+  setLoadingStep(0);
+}
+
+function syncCompetitorCheckboxes() {
+  competitorGrid.querySelectorAll("input[type='checkbox']").forEach(input => {
+    input.checked = selected.has(input.value);
+  });
+}
+
+function setLoadingStep(index) {
+  document.getElementById("loadingCopy").textContent = loadingMessages[index];
+  document.querySelectorAll(".loading-step").forEach((step, stepIndex) => {
+    step.classList.toggle("is-active", stepIndex <= index);
+  });
+}
+
+function handleSelection(event) {
+  const input = event.target;
+  if (!input.matches("input[type='checkbox']")) return;
+
+  if (input.checked && selected.size >= maxSelections) {
+    input.checked = false;
+    counter.classList.add("limit");
+    counter.textContent = "Massimo 3 alternative";
+    window.setTimeout(renderCounter, 900);
+    return;
+  }
+
+  if (input.checked) {
+    selected.add(input.value);
+  } else {
+    selected.delete(input.value);
+  }
+
+  render();
+}
+
+function renderCounter() {
+  counter.classList.remove("limit");
+  counter.textContent = `${selected.size}/${maxSelections} selezionate`;
+}
+
+function renderBase(base) {
+  document.getElementById("baseName").textContent = base.name;
+  document.getElementById("baseProvider").textContent = `${base.supplier} - ${base.type}, ${base.tariff}`;
+  document.getElementById("baseEnergy").textContent = base.priceDisplay;
+  document.getElementById("baseCcv").textContent = euro(base.ccvAnnual, 0);
+  document.getElementById("baseDuration").textContent = `${base.duration} mesi`;
+  document.getElementById("baseDeadline").textContent = base.deadline;
+}
+
+function analysisCopy(base, offers) {
+  if (!offers.length) {
+    return {
+      text: `Hai selezionato ${base.name}. Scegli fino a tre alternative per generare il confronto live su prezzo energia, CCV, durata e struttura tariffaria.`,
+      winner: base.name
+    };
+  }
+
+  const ranking = [base, ...offers].sort((a, b) => monthlyCost(a) - monthlyCost(b));
+  const best = ranking[0];
+  const closest = offers
+    .slice()
+    .sort((a, b) => matchScore(base, b) - matchScore(base, a))[0];
+  const baseMonthly = monthlyCost(base);
+  const bestMonthly = monthlyCost(best);
+  const delta = Math.abs(baseMonthly - bestMonthly);
+  const cheaperCompetitors = offers.filter(offer => monthlyCost(offer) < baseMonthly);
+  const sameTariff = offers.filter(offer => offer.tariff === base.tariff).length;
+
+  let priceSentence;
+  if (best.id === base.id) {
+    priceSentence = `${base.name} resta la piu' conveniente nel set selezionato sul profilo da ${Number(consumptionInput.value).toLocaleString("it-IT")} kWh annui.`;
+  } else {
+    priceSentence = `${best.name} e' la piu' conveniente nel set selezionato, con circa ${euro(delta)} al mese in meno rispetto a ${base.name}.`;
+  }
+
+  const matchSentence = `${closest.name} e' l'alternativa piu' simile per caratteristiche: ${sameTariff} offerte su ${offers.length} mantengono la stessa struttura tariffaria ${base.tariff}.`;
+  const riskSentence = cheaperCompetitors.length
+    ? `Le alternative piu' economiche vanno lette insieme al CCV: un prezzo energia basso puo' essere compensato da una quota fissa annua piu' alta.`
+    : `In questo confronto A2A non perde sul prezzo stimato, quindi il focus passa su durata, CCV e semplicità della tariffa.`;
+
+  return {
+    text: `${priceSentence} ${matchSentence} ${riskSentence}`,
+    winner: best.supplier
+  };
+}
+
+function renderCards(base, offers) {
+  const all = [base, ...offers];
+  const cheapest = all.slice().sort((a, b) => monthlyCost(a) - monthlyCost(b))[0];
+  const baseMonthly = monthlyCost(base);
+
+  cards.innerHTML = all.map(offer => {
+    const monthly = monthlyCost(offer);
+    const delta = monthly - baseMonthly;
+    const isBase = offer.id === base.id;
+    const score = isBase ? 100 : matchScore(base, offer);
+    const deltaText = isBase
+      ? "Offerta di partenza"
+      : `${delta < 0 ? "-" : "+"}${euro(Math.abs(delta))}/mese vs A2A`;
+    const deltaClass = isBase ? "" : (delta < 0 ? "good" : "bad");
+
+    return `
+      <article class="offer-card ${isBase ? "base" : ""} ${offer.id === cheapest.id ? "best" : ""}">
+        <span class="card-tag">${offer.supplier}</span>
+        <div class="offer-title">${offer.name}</div>
+        <div class="cost">
+          <span>Costo mensile stimato</span>
+          <b>${euro(monthly)}</b>
+        </div>
+        <div class="delta ${deltaClass}">${deltaText}</div>
+        <ul class="feature-list">
+          <li><span>Energia</span><b>${offer.priceDisplay}</b></li>
+          <li><span>CCV annuo</span><b>${euro(offer.ccvAnnual, 0)}</b></li>
+          <li><span>Durata</span><b>${offer.duration} mesi</b></li>
+        </ul>
+        <div class="match" aria-label="Match ${score}%"><span style="--score:${score}%"></span></div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderMatrix(base, offers) {
+  const all = [base, ...offers];
+  matrixBody.innerHTML = all.map(offer => {
+    const isBase = offer.id === base.id;
+    const score = isBase ? 100 : matchScore(base, offer);
+    const matchClass = score >= 85 ? "ok" : "warn";
+    return `
+      <tr>
+        <td><strong>${offer.name}</strong></td>
+        <td>${offer.supplier}</td>
+        <td><span class="pill ok">${offer.type}</span></td>
+        <td><span class="pill ${offer.tariff === base.tariff ? "ok" : "warn"}">${offer.tariff}</span></td>
+        <td>${euro(monthlyCost(offer))}</td>
+        <td>${offer.priceDisplay}</td>
+        <td>${euro(offer.ccvAnnual, 0)}</td>
+        <td><span class="pill ${matchClass}">${score}%</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function render() {
+  const base = currentBase();
+  comparisonArea.hidden = !base;
+  if (!base) return;
+
+  const offers = selectedOffers();
+  consumptionValue.textContent = `${Number(consumptionInput.value).toLocaleString("it-IT")} kWh`;
+  renderCounter();
+  renderBase(base);
+
+  const analysis = analysisCopy(base, offers);
+  document.getElementById("analysisText").textContent = analysis.text;
+  document.getElementById("winnerName").textContent = analysis.winner;
+
+  emptyState.classList.toggle("show", offers.length === 0);
+  matrixWrap.style.display = offers.length ? "" : "none";
+  renderCards(base, offers);
+  renderMatrix(base, offers);
+}
+
+init();
+</script>
+</body>
+</html>

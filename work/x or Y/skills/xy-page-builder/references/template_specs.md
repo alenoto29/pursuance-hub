@@ -72,6 +72,8 @@ Riferimento canonico per la struttura delle pagine X-or-Y. Basato su [enel-o-edi
     </table>
   </div>
 
+  $IT_NRJ_CTA_fullwidth_general_nrj0$
+
   <h2>{H2 confronto offerte — pattern canonico: "Le offerte luce e gas a confronto" (max 7 parole, no "Conviene di pi&ugrave; X o Y?")}</h2>
 
   <p>{intro qualitativo alle offerte sotto}</p>
@@ -84,10 +86,15 @@ Riferimento canonico per la struttura delle pagine X-or-Y. Basato su [enel-o-edi
       <ppn-deal price="{stima €}€" title-main="{nome offerta A luce}"
         subtitle="Stima mensile · {prezzo €/kWh} fisso 12 mesi · Canone {N} €/anno · Profilo 1.200 kWh/anno"
         cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_a}/offerte/"
-        cta-left-text="Scopri l'offerta"></ppn-deal>
+        cta-left-color="secondary-reverse"
+        cta-left-text="Scopri l'offerta"
+        is-cta-right-displayed=""
+        cta-right-color="primary"
+        cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te"
+        cta-right-href="tel:0282953724"></ppn-deal>
     </ppn-deals-list>
     <ppn-deals-list>
-      <ppn-deal price="{stima €}€" title-main="{nome offerta B luce}" subtitle="..." cta-left-href="..."></ppn-deal>
+      <ppn-deal price="{stima €}€" title-main="{nome offerta B luce}" subtitle="..." cta-left-href="..." cta-left-text="Scopri l'offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal>
     </ppn-deals-list>
   </div>
 
@@ -104,8 +111,6 @@ Riferimento canonico per la struttura delle pagine X-or-Y. Basato su [enel-o-edi
 
   <h3>{H3 gas: "Gas: {nome offerta A} vs {nome offerta B}"}</h3>
   {stesso pattern di luce con card + offer notes}
-
-  $IT_NRJ0_MLluce_fullwidth_convenienti$
 
   <h3>{H3 reviews: "Recensioni e opinioni reali dei clienti" — niente nomi fornitori (gia' nei carousel sotto)}</h3>
   <div class="ppn-reviews-carousel-grid">

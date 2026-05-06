@@ -1,0 +1,230 @@
+<div class="ppn-custom-section-wrapper" style="font-family: 'Inter', sans-serif; width: 100%; margin: 20px 0 40px 0; overflow: visible;">
+<style>
+ /* =========================================
+ 1. STILI DISCLAIMER
+ ========================================= */
+ .ppn-disclaimer-wrapper {
+ position: relative;
+ display: block;
+ font-style: italic;
+ color: #666;
+ line-height: 1.4;
+ margin: 10px 0;
+ border-left: 1px solid #e0e0e0;
+ border-right: 1px solid #e0e0e0;
+ padding-left: 8px;
+ padding-right: 8px;
+ padding-top: 5px;
+ padding-bottom: 5px;
+ }
+ @media (max-width: 768px) {
+ .ppn-disclaimer-wrapper {
+ text-align: left !important;
+ padding-left: 5px !important;
+ font-size: 10px !important;
+ }
+ }
+ @media (min-width: 769px) {
+ .ppn-disclaimer-wrapper {
+ text-align: right !important;
+ padding-right: 10px !important;
+ font-size: 11px !important;
+ max-width: 380px !important;
+ margin-left: auto !important;
+ }
+ }
+ /* =========================================
+ 2. STILI INTRO TEXT
+ ========================================= */
+ .ppn-v2-intro-text {
+ color: #4a4a4a;
+ line-height: 1.7;
+ font-size: 16px;
+ margin-bottom: 35px;
+ text-align: left;
+ width: 100%;
+ }
+ /* =========================================
+ 3. STILI PODIUM CONTAINER
+ ========================================= */
+ .ppn-v2-podium-container {
+ display: flex !important;
+ flex-direction: row !important;
+ align-items: flex-end !important;
+ justify-content: center !important;
+ gap: 15px !important;
+ width: 100% !important;
+ max-width: 1000px !important;
+ margin: 0 auto !important;
+ padding: 40px 10px !important;
+ box-sizing: border-box !important;
+ }
+ .ppn-v2-col {
+ display: flex !important;
+ flex-direction: column !important;
+ align-items: center !important;
+ flex: 1 !important;
+ max-width: 300px !important;
+ position: relative !important;
+ }
+ /* LOGICA DESKTOP: Oro sinistra (alto), Argento centro, Bronzo destra */
+ .ppn-v2-gold { order: 1 !important; transform: translateY(-30px); }
+ .ppn-v2-silver { order: 2 !important; transform: translateY(-15px); }
+ .ppn-v2-bronze { order: 3 !important; transform: translateY(0); }
+ /* =========================================
+ 4. STILI MEDAGLIA
+ ========================================= */
+ .ppn-v2-medal-wrap {
+ position: relative;
+ width: 110px;
+ height: 100px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ z-index: 10;
+ margin-bottom: -30px !important;
+ }
+ .ppn-v2-hexagon {
+ width: 100%;
+ height: 100%;
+ clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ }
+ .ppn-v2-hex-inner {
+ width: 88%;
+ height: 88%;
+ background: #fff;
+ clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ }
+ .ppn-v2-hex-inner img {
+ width: 90%;
+ height: auto;
+ object-fit: contain;
+ }
+ /* =========================================
+ 5. STILI CARD
+ ========================================= */
+ .ppn-v2-card {
+ width: 100%;
+ background: #fffbf2;
+ border: 1px solid #F2EBDD;
+ border-radius: 12px;
+ padding: 45px 15px 20px;
+ text-align: center;
+ box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+ min-height: 160px;
+ position: relative;
+ z-index: 5;
+ }
+ .ppn-v2-offer-name {
+ font-size: 11px;
+ font-weight: 700;
+ color: #666;
+ text-transform: uppercase;
+ margin-bottom: 10px;
+ min-height: 35px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+ .ppn-v2-price {
+ font-size: 26px;
+ font-weight: 800;
+ color: #1e1e1e;
+ line-height: 1;
+ }
+ .ppn-v2-label {
+ font-size: 10px;
+ color: #999;
+ margin-top: 5px;
+ }
+ /* =========================================
+ 6. CSS MOBILE
+ ========================================= */
+ @media (max-width: 768px) {
+ .ppn-v2-podium-container {
+ flex-wrap: wrap !important;
+ gap: 15px !important;
+ }
+ .ppn-v2-gold {
+ flex: 1 1 100% !important;
+ max-width: 300px !important;
+ order: 1 !important;
+ margin-bottom: 25px !important;
+ transform: translateY(0);
+ }
+ .ppn-v2-silver {
+ flex: 1 1 46% !important;
+ order: 2 !important;
+ transform: translateY(0);
+ }
+ .ppn-v2-bronze {
+ flex: 1 1 46% !important;
+ order: 3 !important;
+ transform: translateY(0);
+ }
+ }
+</style>
+<p class="ppn-v2-intro-text">Abbiamo analizzato approfonditamente le dinamiche del <strong>Mercato Libero</strong> per identificare le soluzioni energetiche più vantaggiose attualmente disponibili. In questa sezione trovi la nostra selezione aggiornata delle <strong>migliori offerte gas</strong> di <strong>$italy_mese_anno$</strong>, valutate attentamente per offrire il massimo risparmio in bolletta unito a condizioni contrattuali trasparenti e affidabili per la tua fornitura domestica.</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 10px 0;">
+ <div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px;">
+ <span style="height: 8px; width: 8px; background-color: #5a52ff; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+ <span style="font-size: 11px; font-weight: 600; color: #5a52ff;">
+ Aggiornato con dati GME e ARERA a: $IT_today_date$
+ </span>
+ </div>
+ <div class="ppn-disclaimer-wrapper" style="margin: 0;">Papernest è un intermediario indipendente remunerato dai partner. Il servizio telefonico è riservato alle sole offerte partner.</div>
+</div>
+<div class="ppn-v2-podium-container">
+<!-- 1° POSTO - MAGISENERGIA (ORO) -->
+<div class="ppn-v2-col ppn-v2-gold" style="display: flex; flex-direction: column; align-items: center;">
+<div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;">
+<div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #FFD700; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="MagisEnergia" style="width: 90%; height: auto; object-fit: contain;" />
+</div>
+</div>
+</div>
+<div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #FFD700; min-height: 160px; position: relative; z-index: 5;">
+<div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;">MIA GAS FIX WEB</div>
+<div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;">35,24 €</div>
+<div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;">stima mensile</div>
+</div>
+</div>
+<!-- 2° POSTO - ENGIE (ARGENTO) -->
+<div class="ppn-v2-col ppn-v2-silver" style="display: flex; flex-direction: column; align-items: center;">
+<div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;">
+<div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #C0C0C0; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo.png" alt="Engie" style="width: 90%; height: auto; object-fit: contain;" />
+</div>
+</div>
+</div>
+<div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #C0C0C0; min-height: 160px; position: relative; z-index: 5;">
+<div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;">Energia PuntoFisso - 12 mesi</div>
+<div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;">35,29 €</div>
+<div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;">stima mensile</div>
+</div>
+</div>
+<!-- 3° POSTO - A2A ENERGIA (BRONZO) -->
+<div class="ppn-v2-col ppn-v2-bronze" style="display: flex; flex-direction: column; align-items: center;">
+<div class="ppn-v2-medal-wrap" style="position: relative; width: 110px; height: 100px; display: flex; justify-content: center; align-items: center; z-index: 10; margin-bottom: -30px;">
+<div class="ppn-v2-hexagon" style="width: 100%; height: 100%; background: #CD7F32; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-v2-hex-inner" style="width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/a2a-energia-logo.svg" alt="A2A Energia" style="width: 90%; height: auto; object-fit: contain;" />
+</div>
+</div>
+</div>
+<div class="ppn-v2-card" style="width: 100%; background: #fffbf2; border: 1px solid #F2EBDD; border-radius: 12px; padding: 45px 15px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #CD7F32; min-height: 160px; position: relative; z-index: 5;">
+<div class="ppn-v2-offer-name" style="font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 10px; min-height: 35px; display: flex; align-items: center; justify-content: center;">A2A Click - GAS</div>
+<div class="ppn-v2-price" style="font-size: 26px; font-weight: 800; color: #1e1e1e; line-height: 1;">36,42 €</div>
+<div class="ppn-v2-label" style="font-size: 10px; color: #999; margin-top: 5px;">stima mensile</div>
+</div>
+</div>
+</div>
+</div>
