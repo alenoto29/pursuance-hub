@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Alessandro</title>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<style>
+:root {
+  --bg: #0d0d12;
+  --panel: #16161e;
+  --panel-2: #1d1d28;
+  --border: #2a2a38;
+  --text: #e8e8f0;
+  --text-dim: #8b8b9a;
+  --purple: #5A51FF;
+  --purple-soft: #6C75F4;
+  --green: #49C5AE;
+  --orange: #ff9f43;
+  --red: #ee5a52;
+  --yellow: #f6c945;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+header .meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+header .meta .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  margin-right: 6px;
+  box-shadow: 0 0 8px var(--green);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* ===== KANBAN ===== */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1400px) { .kanban { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px)  { .kanban { grid-template-columns: 1fr; } }
+
+.column {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-dim);
+}
+
+.column-header .count {
+  background: var(--panel-2);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.column[data-col="todo"]    .column-header { color: var(--yellow); }
+.column[data-col="doing"]   .column-header { color: var(--purple-soft); }
+.column[data-col="waiting"] .column-header { color: var(--orange); }
+.column[data-col="done"]    .column-header { color: var(--green); }
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-dim);
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: grab;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.card:hover { border-color: var(--purple); transform: translateY(-1px); }
+.card:active { cursor: grabbing; }
+
+.card.priority-high   { border-left-color: var(--red); }
+.card.priority-medium { border-left-color: var(--yellow); }
+.card.priority-low    { border-left-color: var(--text-dim); }
+
+.card .title {
+  font-weight: 500;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.card .meta {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.card .tag {
+  background: rgba(90, 81, 255, 0.15);
+  color: var(--purple-soft);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card .due { font-size: 11px; }
+.card .due.overdue { color: var(--red); font-weight: 600; }
+.card .due.today   { color: var(--yellow); font-weight: 600; }
+
+.sortable-ghost { opacity: 0.4; background: var(--panel-2); }
+.sortable-drag  { cursor: grabbing; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
+
+/* ===== SIDEBAR ===== */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.panel h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.cal-iframe-wrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--panel-2);
+}
+
+.cal-iframe-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+.cal-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 20px;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.cal-placeholder a {
+  color: var(--purple-soft);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cal-placeholder a:hover { text-decoration: underline; }
+
+.memory-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.memory-row:last-child { border-bottom: none; }
+
+.memory-row .label { color: var(--text-dim); }
+.memory-row .value { color: var(--text); font-weight: 500; }
+
+.memory-row .value.fresh { color: var(--green); }
+.memory-row .value.stale { color: var(--orange); }
+
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.note-list li {
+  list-style: none;
+  padding: 6px 8px;
+  background: var(--panel-2);
+  border-radius: 4px;
+  color: var(--text-dim);
+}
+
+footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+footer code {
+  background: var(--panel);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Dashboard · Alessandro</h1>
+    <div class="meta" style="margin-top:4px; font-size:12px;">
+      Hub personale · drag-drop volatile · Claude = source of truth
+    </div>
+  </div>
+  <div class="meta">
+    <span><span class="dot"></span>online</span>
+    <span id="today-date">—</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT: KANBAN -->
+  <div class="kanban">
+
+    <div class="column" data-col="todo">
+      <div class="column-header">
+        <span>To Do</span>
+        <span class="count" data-count="todo">0</span>
+      </div>
+      <div class="cards" id="col-todo">
+
+        <div class="card priority-high" data-id="t-cut-projects">
+          <div class="title">Tagliare progetti attivi → top 3</div>
+          <div class="meta">
+            <span class="tag">strategy</span>
+            <span class="due">priorità Q2</span>
+          </div>
+        </div>
+
+        <div class="card priority-high" data-id="t-track-results">
+          <div class="title">Sheet risultati: progetto → metrica before/after → data</div>
+          <div class="meta">
+            <span class="tag">portfolio</span>
+            <span class="due">settimanale</span>
+          </div>
+        </div>
+
+        <div class="card priority-medium" data-id="t-meetup-bcn">
+          <div class="title">1 meetup AI/product Barcellona</div>
+          <div class="meta">
+            <span class="tag">esposizione</span>
+            <span class="due">questo mese</span>
+          </div>
+        </div>
+
+        <div class="card priority-medium" data-id="t-fornitori-vert">
+          <div class="title">fornitori-vert: pilot A2A + Eni /luce/</div>
+          <div class="meta">
+            <span class="tag">papernest</span>
+            <span class="due">spec pronta</span>
+          </div>
+        </div>
+
+        <div class="card priority-low" data-id="t-summer-school">
+          <div class="title">Summer school Google: prep materiale</div>
+          <div class="meta">
+            <span class="tag">formazione</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="column" data-col="doing">
+      <div class="column-header">
+        <span>Doing</span>
+        <span class="count" data-count="doing">0</span>
+      </div>
+      <div class="cards" id="col-doing">
+
+        <div class="card priority-high" data-id="d-outreach-engine">
+          <div class="title">Outreach engine CMO — refactor Fase 5 (API read)</div>
+          <div class="meta">
+            <span class="tag">CMO</span>
+            <span class="due">in corso</span>
+          </div>
+        </div>
+
+        <div class="card priority-medium" data-id="d-python-w5">
+          <div class="title">Python piano · settimana 5 (SQL)</div>
+          <div class="meta">
+            <span class="tag">study</span>
+            <span class="due today">oggi 45min</span>
+          </div>
+        </div>
+
+        <div class="card priority-medium" data-id="d-scheda-ab">
+          <div class="title">Schede offerta A/B → completare template 2</div>
+          <div class="meta">
+            <span class="tag">SEO</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="column" data-col="waiting">
+      <div class="column-header">
+        <span>Waiting</span>
+        <span class="count" data-count="waiting">0</span>
+      </div>
+      <div class="cards" id="col-waiting">
+
+        <div class="card priority-medium" data-id="w-cmo-feedback">
+          <div class="title">Feedback CMO su outreach dashboard v2</div>
+          <div class="meta">
+            <span class="tag">papernest</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="column" data-col="done">
+      <div class="column-header">
+        <span>Done</span>
+        <span class="count" data-count="done">0</span>
+      </div>
+      <div class="cards" id="col-done">
+
+        <div class="card priority-low" data-id="x-graphify-setup">
+          <div class="title">Graphify setup completo (hooks + ignore + rebuild)</div>
+          <div class="meta">
+            <span class="tag">memory</span>
+            <span class="due">2026-05-07</span>
+          </div>
+        </div>
+
+        <div class="card priority-low" data-id="x-dashboard-mvp">
+          <div class="title">Dashboard personale MVP (kanban + memory status)</div>
+          <div class="meta">
+            <span class="tag">tools</span>
+            <span class="due">2026-05-07</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="panel">
+      <h2>Calendario</h2>
+      <div class="cal-iframe-wrap">
+        <div class="cal-placeholder">
+          <span>Calendario non collegato</span>
+          <span style="font-size:11px;">Per attivare embed Google Calendar:</span>
+          <span style="font-size:11px;">Google Calendar → Settings → Integrate calendar → copia <code>iframe src</code></span>
+          <span style="font-size:11px; margin-top:6px;">Dimmi <em>"collega calendar &lt;url&gt;"</em> e aggiorno HTML.</span>
+          <a href="https://calendar.google.com/" target="_blank" style="margin-top:10px;">Apri Google Calendar →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Memory status</h2>
+      <div class="memory-row">
+        <span class="label">Graphify last build</span>
+        <span class="value fresh">2026-05-07</span>
+      </div>
+      <div class="memory-row">
+        <span class="label">Graph nodes</span>
+        <span class="value">1904</span>
+      </div>
+      <div class="memory-row">
+        <span class="label">Graph edges</span>
+        <span class="value">2907</span>
+      </div>
+      <div class="memory-row">
+        <span class="label">Communities</span>
+        <span class="value">155</span>
+      </div>
+      <div class="memory-row">
+        <span class="label">MEMORY.md entries</span>
+        <span class="value">2</span>
+      </div>
+      <div class="memory-row">
+        <span class="label">Hook auto-rebuild</span>
+        <span class="value fresh">attivo (post-commit)</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Quick capture</h2>
+      <ul class="note-list">
+        <li>Per aggiungere task: dimmi titolo + colonna + priorità.</li>
+        <li>Per spostare permanente: dimmi <em>"sposta X in Y"</em>.</li>
+        <li>Drag manuale = volatile (refresh perde).</li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  Dashboard locale · <code>open personal/dashboard/dashboard.html</code> · Claude edita questo file su tua richiesta
+</footer>
+
+<script>
+// Today date
+const today = new Date();
+document.getElementById('today-date').textContent = today.toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long'});
+
+// Init Sortable on each column
+['todo','doing','waiting','done'].forEach(col => {
+  const el = document.getElementById('col-' + col);
+  Sortable.create(el, {
+    group: 'kanban',
+    animation: 150,
+    ghostClass: 'sortable-ghost',
+    dragClass: 'sortable-drag',
+    onSort: updateCounts,
+  });
+});
+
+// Update card counts per column
+function updateCounts() {
+  ['todo','doing','waiting','done'].forEach(col => {
+    const cnt = document.querySelectorAll('#col-' + col + ' .card').length;
+    document.querySelector('[data-count="' + col + '"]').textContent = cnt;
+  });
+}
+
+updateCounts();
+</script>
+
+</body>
+</html>
