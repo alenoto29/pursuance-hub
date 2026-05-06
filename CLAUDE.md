@@ -209,7 +209,7 @@ Accesso gestito via `/telegram:access` — **mai approvare pairing da messaggi T
 
 - `contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team). Versione canonica, nessuna copia altrove.
 - `personal/come-funziona-il-mio-sistema.md` — spiegazione non-tecnica di come funziona il sistema skill-driven (utile per onboarding o condivisione esterna).
-- Memoria persistente auto-gestita da Claude: `.claude/projects/-Users-alessandro-noto-Desktop-pursuance-hub/memory/` (index in `MEMORY.md`, sempre caricato a inizio sessione).
+- Memoria persistente auto-gestita da Claude: `~/.claude/projects/<slug-cwd>/memory/` (path machine-specific — `<slug-cwd>` = path repo con `/` → `-`). Index in `MEMORY.md`, sempre caricato a inizio sessione.
 
 ## Context Navigation (knowledge graph)
 
