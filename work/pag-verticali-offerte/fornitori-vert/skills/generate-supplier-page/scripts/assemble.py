@@ -117,22 +117,104 @@ def filter_offerte(offerte_data, axis):
     return []
 
 
-def _stima_mensile_eur(o, axis):
-    """Quick price estimate per mese basato su consumo riferimento."""
-    f1 = o.get("F1")
-    ccv = o.get("CCV")
+# Stima formula constants (xlsx /Users/alessandro.noto/Downloads/calcolo stima .xlsx)
+# Updated 2026-05-07 to match papernest authoritative sheet.
+PUN_AVG_EUR_KWH = 0.098         # current PUN average (luce variabile baseline)
+PSV_AVG_EUR_SMC = 0.450         # current PSV average (gas variabile baseline)
+LUCE_PERDITE_RETE = 1.102        # 10.2% materia loss factor
+LUCE_TIT_FIXED = 1.92            # ARERA TIT t1 fixed €/mese
+LUCE_TIT_POWER = 1.96            # ARERA TIT t2 €/kW/mese
+LUCE_TIT_ENERGY = 0.0119         # ARERA TIT t3 €/kWh
+LUCE_ONERI_CENT_KWH = 0.1638 + 2.8657  # ASOS+ARIM in cent/kWh
+LUCE_ACCISE_KWH = 0.0227         # accisa per kWh oltre 150 esenti residente
+LUCE_KWH_ESENTI = 150            # kWh/mese esenti per residente
+LUCE_KW_DEFAULT = 3              # potenza standard
+LUCE_KWH_M = 225                 # 2.700 kWh/anno
+GAS_SMC_M = 117                  # ~1.400 Smc/anno (papernest standard)
+GAS_QUOTA_TRASP_FIXED = 5.52     # ARERA fixed €/mese
+GAS_QUOTA_TRASP_VAR = 0.1807     # €/Smc
+GAS_ONERI_VAR = 0.0405           # €/Smc
+
+
+def _f(v, default=None):
     try:
-        f1f = float(str(f1).replace(",", ".")) if f1 and f1 != "—" else None
-        ccvf = float(str(ccv).replace(",", ".")) if ccv and ccv != "—" else 100.0
+        if v is None or v == "—":
+            return default
+        return float(str(v).replace(",", "."))
     except (ValueError, TypeError):
+        return default
+
+
+def _gas_imposte_smc_m(smc):
+    """Accise gas a scaglioni (monthly equivalent of yearly tiers /12).
+    Yearly: 120/480/1560 → /12 = 10/40/130 Smc/mese."""
+    if smc <= 10:
+        return smc * 0.044
+    if smc <= 40:
+        return 10 * 0.044 + (smc - 10) * 0.175
+    if smc <= 130:
+        return 10 * 0.044 + 30 * 0.175 + (smc - 40) * 0.170
+    return 10 * 0.044 + 30 * 0.175 + 90 * 0.170 + (smc - 130) * 0.155
+
+
+def _sconto_monthly_eur(o):
+    """Convert una-tantum sconto (UM=01 €) to monthly equivalent (/12).
+    Returns 0 if no sconto applicable to monthly bill."""
+    sconti = o.get("sconti") or []
+    total = 0.0
+    for s in sconti:
+        for p in s.get("prezzi", []):
+            prezzo = _f(p.get("prezzo"))
+            if prezzo is None:
+                continue
+            um = p.get("unita_misura")
+            if um == "01":
+                total += prezzo / 12  # spread over year
+            elif um == "02":
+                total += prezzo / 12  # €/anno → monthly
+    return total
+
+
+def _stima_mensile_eur(o, axis):
+    """Stima mensile bolletta per consumo standard papernest.
+    Formula full ARERA da xlsx. Comprende materia + trasporto + oneri +
+    imposte + sconto + IVA. Per variabili: f1 = spread (su PUN/PSV)."""
+    f1 = _f(o.get("F1"))
+    ccv = _f(o.get("CCV"), default=0.0)
+    if f1 is None:
         return None
-    if f1f is None:
-        return None
-    consumo_anno = 2700 if axis == "luce" else 1400
-    consumo_mese = consumo_anno / 12
-    energia = consumo_mese * f1f
-    quota_fissa = ccvf / 12
-    return round(energia + quota_fissa, 2)
+    tipo = (o.get("tipo") or "").lower()
+    is_var = tipo in {"variabile", "variabile_indicizzato"}
+    sconto_m = _sconto_monthly_eur(o)
+    if axis == "luce":
+        kwh = LUCE_KWH_M
+        kw = LUCE_KW_DEFAULT
+        prezzo_eff = (PUN_AVG_EUR_KWH + f1) if is_var else f1
+        quota_fissa = ccv / 12
+        materia = quota_fissa + prezzo_eff * kwh * LUCE_PERDITE_RETE
+        trasporto = LUCE_TIT_FIXED + LUCE_TIT_POWER * kw + kwh * LUCE_TIT_ENERGY
+        oneri = kwh * LUCE_ONERI_CENT_KWH / 100
+        imposte = max(0, kwh - LUCE_KWH_ESENTI) * LUCE_ACCISE_KWH
+        sub = materia + trasporto + oneri + imposte - sconto_m
+        iva = sub * 0.10
+        return round(sub + iva, 2)
+    if axis == "gas":
+        smc = GAS_SMC_M
+        prezzo_eff = (PSV_AVG_EUR_SMC + f1) if is_var else f1
+        quota_fissa = ccv / 12
+        materia = quota_fissa + prezzo_eff * smc
+        trasporto = GAS_QUOTA_TRASP_FIXED + GAS_QUOTA_TRASP_VAR * smc
+        oneri = GAS_ONERI_VAR * smc
+        imposte = _gas_imposte_smc_m(smc)
+        cons_part = (prezzo_eff * smc) + GAS_QUOTA_TRASP_VAR * smc + oneri + imposte
+        iva_fisso = (quota_fissa + GAS_QUOTA_TRASP_FIXED - sconto_m) * 0.22
+        iva_cons_10 = (min(smc, 40) / smc) * cons_part * 0.10
+        iva_cons_22 = (max(0, smc - 40) / smc) * cons_part * 0.22
+        iva = iva_fisso + iva_cons_10 + iva_cons_22
+        sub = materia + trasporto + oneri + imposte - sconto_m
+        return round(sub + iva, 2)
+    # tariffa-axis fallback: use luce formula
+    return _stima_mensile_eur({**o, "tipo": tipo or "fisso"}, "luce")
 
 
 def pick_top(offerte, axis):
@@ -190,6 +272,15 @@ def render_offer_card(o, axis, master, idx, is_open=False):
     )
     domain = master["sito_web"].replace("https://", "").replace("http://", "").replace("www.", "")
     hub_offerte_url = master["url_papernest_brand_hub"].rstrip("/") + "/offerte/"
+    sconti = o.get("sconti") or []
+    sconto_block = render_sconto_block(sconti)
+    is_partner = bool(master.get("partner_papernest"))
+    if is_partner:
+        partner_note = " — siamo intermediario autorizzato e ti aiutiamo gratis nell'attivazione"
+        non_partner_label = f"papernest è partner autorizzato di {master['nome_brand']}"
+    else:
+        partner_note = " — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore"
+        non_partner_label = f"papernest non è partner di {master['nome_brand']}"
     vars_card = {
         "TIPO_DATA": tipo_data,
         "TIPO_VAR_FLAG": tipo_var_flag,
@@ -200,12 +291,47 @@ def render_offer_card(o, axis, master, idx, is_open=False):
         "OFFERTA_PRICE": price_str,
         "CONSUMO_RIF": CONSUMO_RIF.get(axis, "consumo medio"),
         "SPECS_ROWS": specs_rows,
+        "SCONTO_BLOCK": sconto_block,
         "CONDIZIONI_TXT": cond,
         "URL_OFFERTA_UFFICIALE": master["url_offerte_ufficiale"],
         "FORNITORE_DOMAIN": domain,
         "HUB_OFFERTE_URL": hub_offerte_url,
+        "FORNITORE_BRAND": master["nome_brand"],
+        "PARTNER_NOTE": partner_note,
     }
-    return substitute(sub, vars_card)
+    out = substitute(sub, vars_card)
+    # Override the non-partner sentence (partner-aware)
+    out = out.replace(f"papernest non è partner di {master['nome_brand']}", non_partner_label)
+    return out
+
+
+def render_sconto_block(sconti):
+    """Render sconti list as HTML block. Empty string if no sconti."""
+    if not sconti:
+        return ""
+    rows = []
+    for s in sconti:
+        nome = s.get("nome") or "Sconto"
+        descr = s.get("descrizione") or ""
+        prezzi = s.get("prezzi") or []
+        amounts = []
+        for p in prezzi:
+            pz = _f(p.get("prezzo"))
+            um = p.get("unita_label") or p.get("unita_misura") or ""
+            if pz is not None:
+                pz_str = f"{pz:.2f}".replace(".", ",")
+                amounts.append(f"{pz_str} {um}".strip())
+        amount_str = " · ".join(amounts) if amounts else "—"
+        if nome and descr and nome.strip().lower() != descr.strip().lower():
+            label = f"<strong>{nome}</strong> — {descr}"
+        else:
+            label = f"<strong>{nome}</strong>"
+        rows.append(f"<li>{label}: <span class='pvf-sconto-amt'>{amount_str}</span></li>")
+    return (
+        '<div class="pvf-sconto"><h4>Sconto applicato</h4><ul>'
+        + "".join(rows)
+        + "</ul></div>"
+    )
 
 
 def render_review_card(rev):
@@ -227,13 +353,24 @@ def render_review_card(rev):
 
 
 def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
-    """Intro descrittivo: cosa contiene la pagina (sezioni, ARERA fonte). Niente
-    numeri/prezzi nel testo (li trovi nelle card sotto). H1 NON emesso — WP
-    inietta dal titolo pagina, evita duplicati."""
+    """Intro: paragrafo descrittivo (cosa contiene pagina) + 2 bullet top pick
+    (plain easy) + accordion 'Come calcoliamo le stime'. NO H1 (WP inietta).
+    Tail: $IT_NRJ0_no_foto_menu_mobile$."""
     brand = master["nome_brand"]
     axis_label = AXIS_LABEL_MAP[axis]
     brand_hub_path = master["url_papernest_brand_hub"]
     brand_hub = "https://www.papernest.it" + brand_hub_path
+    index_label = INDEX_LABEL_MAP.get(axis, "PUN")
+    tf = top.get("top_fisso") or {}
+    tv = top.get("top_var") or {}
+    tf_price = top.get("top_fisso_price")
+    tv_price = top.get("top_var_price")
+    tf_price_str = f"{tf_price:.2f}".replace(".", ",") if tf_price else "—"
+    tv_price_str = f"{tv_price:.2f}".replace(".", ",") if tv_price else "—"
+    tf_nome = (tf.get("nome") or "—").title()
+    tv_nome = (tv.get("nome") or "—").title()
+    tf_durata = tf.get("durata_mesi") or "12"
+    tv_durata = tv.get("durata_mesi") or "12"
 
     if axis in ("luce", "gas"):
         para1 = (
@@ -241,14 +378,13 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
             f"<a href=\"{brand_hub}\" rel=\"noopener\">{brand}</a> attive sul mercato libero, "
             f"confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. "
             f"Sotto vedi i due top pick del mese, la dashboard di tutte le altre, la differenza tra prezzo fisso e variabile, "
-            f"la timeline per cambiare fornitore, voltura/subentro/allaccio, i numeri verde {brand} e i commenti reali degli utenti."
+            f"la timeline per cambiare fornitore, voltura/subentro/allaccio, i numeri verde e i commenti reali degli utenti. "
+            f"Per il confronto incrociato col mercato usa il <a href=\"https://www.papernest.it/luce-gas/compara/\">comparatore</a> papernest."
         )
-        para2 = (
-            f"Le stime mensili in bolletta sono calcolate per un consumo medio italiano. "
-            f"I dati arrivano dal portale ARERA aggiornato a {italy_my}: ogni card ha link diretto al sito ufficiale {brand} "
-            f"per condizioni complete e attivazione. Per il confronto incrociato col mercato usa il "
-            f"<a href=\"https://www.papernest.it/luce-gas/compara/\">comparatore</a> papernest."
-        )
+        top_label_1 = "fisso"
+        top_label_2 = "variabile"
+        tf_blurb = f"prezzo bloccato {tf_durata} mesi"
+        tv_blurb = f"indicizzato {index_label}, durata {tv_durata} mesi"
     else:
         tipo_word = "fisso" if axis == "prezzo-fisso" else "variabile"
         contro_anchor = "prezzo-variabile" if axis == "prezzo-fisso" else "prezzo-fisso"
@@ -258,16 +394,25 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
             f"<a href=\"{brand_hub}\" rel=\"noopener\">{brand}</a> a prezzo {tipo_word} (luce + gas) attive sul mercato libero, "
             f"confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. "
             f"Sotto trovi i due top pick del mese, la dashboard completa, la spiegazione di come funziona il prezzo {tipo_word}, "
-            f"la timeline cambio fornitore, voltura/subentro/allaccio, i numeri verde {brand} e i commenti reali."
-        )
-        para2 = (
-            f"I dati arrivano dal portale ARERA aggiornato a {italy_my}. Per il confronto con l'altra metà del mercato vedi le offerte a "
+            f"la timeline cambio fornitore, voltura/subentro/allaccio, i numeri verde e i commenti reali. "
+            f"Per il confronto con l'altra metà del mercato vedi le offerte a "
             f"<a href=\"https://www.papernest.it/luce-gas/compara/offerte-luce/{contro_anchor}/\">prezzo {contro_word}</a>."
         )
+        top_label_1 = "1ª scelta"
+        top_label_2 = "2ª scelta"
+        tf_blurb = f"durata {tf_durata} mesi"
+        tv_blurb = f"durata {tv_durata} mesi"
 
     intro = substitute(load("01_intro.html"), {
         "INTRO_PARA_1": para1,
-        "INTRO_PARA_2": para2,
+        "TOP_LABEL_1": top_label_1,
+        "TOP_LABEL_2": top_label_2,
+        "TOPPICK_FISSO_NOME": tf_nome,
+        "TOPPICK_FISSO_PRICE": tf_price_str,
+        "TOPPICK_FISSO_BLURB": tf_blurb,
+        "TOPPICK_VAR_NOME": tv_nome,
+        "TOPPICK_VAR_PRICE": tv_price_str,
+        "TOPPICK_VAR_BLURB": tv_blurb,
         "ARERA_DATE": "4 maggio 2026",
         "CTA_INTRO": render_ppn_cta(axis),
     })
@@ -401,6 +546,7 @@ def main():
         vsa_html,
         nv_html,
         carousel_html,
+        "$IT_AI_disclaimer$",
     ])
 
     out = Path(args.out_dir)

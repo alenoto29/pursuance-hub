@@ -1,6 +1,26 @@
 <div class="pvf-wrap">
 <p>{{INTRO_PARA_1}}</p>
-<p>{{INTRO_PARA_2}}</p>
+<ul class="pvf-toppick-list">
+<li><strong>Top {{TOP_LABEL_1}}</strong> — {{TOPPICK_FISSO_NOME}} a circa <strong>{{TOPPICK_FISSO_PRICE}} €/mese</strong> ({{TOPPICK_FISSO_BLURB}})</li>
+<li><strong>Top {{TOP_LABEL_2}}</strong> — {{TOPPICK_VAR_NOME}} a circa <strong>{{TOPPICK_VAR_PRICE}} €/mese</strong> ({{TOPPICK_VAR_BLURB}})</li>
+</ul>
+<details class="pvf-stima-acc">
+<summary>Come calcoliamo le stime in bolletta</summary>
+<div class="pvf-stima-body">
+<p>Le stime mensili partono da un <strong>consumo medio italiano</strong>: 2.700 kWh/anno per la luce (225 kWh/mese, potenza 3 kW) e 1.400 Smc/anno per il gas (~117 Smc/mese), in regime <em>domestico residente</em>.</p>
+<p>Includiamo tutte le voci che compongono la bolletta secondo le formule ARERA:</p>
+<ul>
+<li><strong>Materia energia</strong>: prezzo €/kWh o €/Smc dell'offerta × consumo + quota fissa annua del fornitore (CCV/12). Per la luce applichiamo il fattore di perdita di rete (1,102). Per offerte variabili, usiamo il PUN o il PSV medio + lo spread del fornitore.</li>
+<li><strong>Trasporto e gestione contatore</strong>: TIT t1 (fissa) + TIT t2 (potenza × kW) + TIT t3 (variabile × kWh) per la luce; quota fissa + quota variabile per il gas.</li>
+<li><strong>Oneri di sistema</strong>: ASOS + ARIM × consumo per la luce; GS+RS+UG1+RE+UG2 × Smc per il gas.</li>
+<li><strong>Imposte</strong>: accise sul consumo oltre la soglia esente residente (luce) o a scaglioni (gas).</li>
+<li><strong>Sconti</strong>: bonus una-tantum del fornitore distribuiti sull'anno (se presenti).</li>
+<li><strong>IVA</strong>: 10% sul totale per la luce; 22% sulle quote fisse + 10/22% sul consumo per il gas (in base alla soglia 480 Smc/anno).</li>
+</ul>
+<p>I prezzi €/kWh ed €/Smc nelle card vengono dal portale ARERA aggiornato al {{ARERA_DATE}}. Il valore in bolletta che paghi può variare in base a fascia oraria, residenza, sconti specifici e variazioni del PUN/PSV nei mesi futuri.</p>
+</div>
+</details>
 <p><span class="pvf-arera-pill">Dati ARERA aggiornati al {{ARERA_DATE}}</span></p>
 </div>
 {{CTA_INTRO}}
+$IT_NRJ0_no_foto_menu_mobile$

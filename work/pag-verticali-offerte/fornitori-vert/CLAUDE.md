@@ -57,20 +57,21 @@ Stessi di `pag-verticali-offerte/CLAUDE.md` (gate obbligatorio):
 ## Workflow standard per nuovo fornitore
 
 1. Aggiungi entry in `_data/fornitori-master.json` (corporate + numeri + partner status)
-2. Crea cartella `{fornitore}/` con sub-dir
-3. Esegui Phase A pre-page:
-   - `python3 scripts/extract_offers.py --fornitore {f}` (P1)
-   - `python3 scripts/generate_research.py --fornitore {f}` (P2a)
-   - User esegue DeepSeek + llm-query → paste back report
-   - `python3 scripts/validate_research.py --fornitore {f}` (P2b 13 check, gate manuale)
-   - `python3 scripts/pick_reviews.py --fornitore {f}` (P3)
-   - `python3 scripts/propose_schemas.py --fornitore {f} --axis {a}` (P4)
-   - User pick variant A/B per ogni axis
-4. Esegui Phase B build per ogni axis:
-   - `python3 generate-supplier-page --fornitore {f} --axis {a} --schema-variant {v}`
-   - Gate umano dopo wording_guard
-   - Audit gate finale → READY o NEEDS_FIX
-5. WP paste-back manuale: `codice_intro` + `codice_testo` + schema in Yoast/RankMath
+2. Crea cartella `{fornitore}/` con sub-dir (`input/`, `prompts/`, `schemas/`, `.validation/`, `builds/`)
+3. **Phase A pre-page** (one-time):
+   - `python3 scripts/extract_offers.py --fornitore {f}` (P1: parse ARERA price history HTML → offerte_extracted.json)
+   - **`python3 scripts/enrich_sconti.py --offerte {f}/input/offerte_extracted.json --xml-luce work/arera/{date}/PO_Offerte_E_MLIBERO_{date}.xml --xml-gas work/arera/{date}/PO_Offerte_G_MLIBERO_{date}.xml`** (NEW: aggiunge `sconti` field a ogni offerta da ARERA XML, match per COD_OFFERTA)
+   - `python3 scripts/generate_research.py --fornitore {f}` (P2a: prompt DeepSeek)
+   - User esegue DeepSeek + llm-query esternamente → paste back
+   - `python3 scripts/validate_research.py --fornitore {f}` (P2b 13 check — BLOCKED, può usare stub)
+   - `python3 scripts/pick_reviews.py --fornitore {f}` (P3: 5 review da MAIN.xlsx, balance per platform)
+   - `python3 scripts/propose_schemas.py --fornitore {f} --axis {a}` (P4: schema A/B per axis)
+   - Crea seo_frame_{axis}.json stub in `.validation/` (manuale, finché P2b unblocked)
+4. **Phase B build** per ogni axis (4× per fornitore):
+   - `python3 scripts/assemble.py --fornitore {f} --axis {a} --master ../../_data/fornitori-master.json --offerte ../../{f}/input/offerte_extracted.json --reviews ../../{f}/input/reviews.json --seo ../../{f}/.validation/seo_frame_{a}.json --out-dir ../../{f}/builds/{a} --italy-mese-anno "maggio 2026"`
+   - `python3 scripts/schema_inject.py --build-dir ../../{f}/builds/{a} --schema-variant A --schemas-dir ../../{f}/schemas --axis {a} --offerte ../../{f}/input/offerte_extracted.json --master ../../_data/fornitori-master.json --fornitore {f}`
+   - `python3 scripts/run_gates.py --build-dir ../../{f}/builds/{a} --master ../../_data/fornitori-master.json --fornitore {f}` → READY 16/16
+5. WP paste-back manuale: campo `codice_intro` + `codice_testo`. Schema JSON-LD già inline in `codice_testo`. H1 NON emesso (WP inietta da page title).
 
 ## Riferimenti
 
@@ -87,6 +88,16 @@ Stessi di `pag-verticali-offerte/CLAUDE.md` (gate obbligatorio):
 - **2026-05-06 (extract_offers.py / P1)**: il file ARERA reale `price_history_by_fornitore.html` ha tabelle a colonne variabili (8 / 6 / 3 celle a seconda di mercato libero multi-fascia, mono-fascia o PLACET incompleto). Il parser deve costruire una mappa `<th>` → field invece di assumere indici fissi. Plan iniziale aveva `len(cells) < 8: continue` che filtrava 18/35 offerte A2A. Aggiunto anche `tipo` normalization (`fissa`/`prezzo fisso` → `fisso`) e `data-supplier` con suffisso `societabenefit` (Eni Plenitude). Risultato post-fix: A2A 26 offerte (14 luce + 12 gas), Eni 26 (15 luce + 11 gas) al snap 2026-05-04.
 
 - **2026-05-07 (pick_reviews.py / P3)**: schema reale MAIN.xlsx ≠ plan. Plan presumeva singola sheet con colonna `sentiment`. Realtà: `work/recensioni-sentiment/MAIN SCRAPING RECENSIONI.xlsx` è multi-sheet (RIEPILOGO + 1 sheet per fornitore: A2A, ENEL, ENI, ...) con cols `TEXT/AUTHOR/PLATFORM/SOURCE_URL/N` — **niente sentiment column**. Adattato: balance per platform invece (quota reddit=4 / youtube=3 / x=2 / facebook=2). Source canonical = `MAIN SCRAPING RECENSIONI.xlsx` (10 review A2A) e NON `processed_data/fornitori_recensioni.xlsx` che è subset filtrato (4 review A2A, solo xy-carousel origin). Trustpilot escluso by rule (memory `feedback_no_trustpilot_reviews`).
+
+- **2026-05-07 round 3 (stima formula + sconto extraction + offer card double-CTA)**: aggiornamenti tecnici importanti per next fornitori:
+  - **Stima formula completa ARERA**: `_stima_mensile_eur` ora calcola materia + trasporto + oneri + imposte + sconto + IVA secondo le formule del foglio canonical Papernest (`/Users/alessandro.noto/Downloads/calcolo stima .xlsx`). Constanti versionate in `assemble.py` (`PUN_AVG_EUR_KWH`, `PSV_AVG_EUR_SMC`, `LUCE_PERDITE_RETE`, TIT t1/t2/t3, accise, oneri sistema). Per offerte variabili: prezzo effettivo = PUN/PSV medio + spread offerta. Stime A2A passano da ~38€/mese (solo materia, errato) a ~70€/mese (full bill, realistico).
+  - **Sconto extraction**: nuovo script `enrich_sconti.py` legge ARERA XML (`PO_Offerte_E_MLIBERO_*.xml` + `PO_Offerte_G_MLIBERO_*.xml`), match per `COD_OFFERTA`, aggiunge campo `sconti` a `offerte_extracted.json`. Codici ARERA: TIPOLOGIA 01=sconto prezzo / 02=sconto totale / 03=bonus una tantum; UNITA_MISURA 01=€ / 02=€/anno / 03=€/kWh / 04=€/Smc / 05=%. Sconti UM 01/02 vengono distribuiti sull'anno (/12) per la stima monthly.
+  - **Offer card refactor**: card ora include sezione `Sconto applicato` (se presente), double CTA "Scopri di più" + "📞 02 94 75 68 03" (`tel:` consentito), disclaimer partner-aware "papernest non è partner di {brand}" (o "è partner autorizzato" se `partner_papernest:true` in master). Il numero papernest hardcoded nel template è il single source of truth — cambiarlo solo lì.
+  - **Intro accordion stima**: spiegazione metodologia computazione stima dentro `<details class="pvf-stima-acc">`. Top pick non più descritti con parametri tecnici (CCV, F1) ma come 2 bullet plain easy con prezzo+durata. La spiegazione tecnica resta accessibile ma non "pesa" l'intro.
+  - **Tail constants WP**: `$IT_NRJ0_no_foto_menu_mobile$` a fine `codice_intro` + `$IT_AI_disclaimer$` a fine `codice_testo`. Plain text, fuori da `.pvf-wrap`. WP inietta i contenuti.
+  - **Gate `tel:` reversed**: prima `n==0` (zero tel: link). Ora `n<=30` (allow user-mandated CTAs). Original policy "no tel:" obsoleta dopo che user ha richiesto CTA chiamata diretta nelle card.
+  - **Mobile improvements**: card summary 3-col grid (no arrow su mobile), nv-table stack come "card list" verticale con header viola brand. cta-row offer card stack vertical + full-width buttons da <720px.
+  - **Anti-spam H2**: dropped `{brand}` dai H2 dove era stuffing ("Numeri verde: chi chiamare", "Cosa dicono gli utenti: commenti reali", "Voltura, subentro e allaccio {axis}", "Prezzo fisso o variabile: cosa scegliere"). Mantenere brand SOLO in "Come passare a {brand}" (action-oriented).
 
 - **2026-05-07 (UX refactor pilot post-build)**: il primo build A2A `/luce/` aveva troppi vezzi visuali (formula box neri, gradient CTA viola, chip filter non funzionanti, accordion `<details>` su tutte le offerte, simulator dentro yellow box). Alessandro ha richiesto refactor UX completo:
   - **Top picks discorsivi nel paragrafo intro**, NO bullet box colorati (lascia colore default WP)
