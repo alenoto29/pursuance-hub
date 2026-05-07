@@ -1,0 +1,1 @@
+../../../../offerte-vert/skills/generate-vertical-page/references/url-injection-rules.md
