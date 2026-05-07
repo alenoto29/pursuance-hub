@@ -1,9 +1,10 @@
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="{{TIPO_DATA}}">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo{{TIPO_VAR_FLAG}}">{{TIPO_LABEL}}</span><span class="pvf-badge-dur">{{DURATA_LABEL}}</span></div>
 <div class="pvf-sum-name"><h3>{{OFFERTA_NOME}}</h3><span class="sub">{{OFFERTA_SUB}}</span></div>
 <div class="pvf-sum-price"><div class="p">~ {{OFFERTA_PRICE}} €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per {{CONSUMO_RIF}} · IVA inclusa</p>
 <table class="specs">
@@ -15,4 +16,4 @@
 <a class="btn-primary" href="{{HUB_OFFERTE_URL}}">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>

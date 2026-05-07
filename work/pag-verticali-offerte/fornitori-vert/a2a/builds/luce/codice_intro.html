@@ -1,23 +1,31 @@
 <style>
 :root{--pvf-primary:#5a52ff;--pvf-primary-700:#3e38b2;--pvf-primary-50:#f6f5ff;--pvf-primary-100:#f1f0ff;--pvf-navy:#212430;--pvf-text:#383c4c;--pvf-muted:#63697f;--pvf-subtle:#81859a;--pvf-border:#e7e5e4;--pvf-bg-soft:#fafaf9;--pvf-success:#00bc7d;--pvf-warning:#fd9a00;--pvf-shadow:0 2px 12px 1px rgba(127,131,152,0.20)}
 .pvf-wrap{font-family:inherit !important;line-height:1.55}
-.pvf-wrap h1{font-weight:800;line-height:1.2;margin:8px 0 12px}
 .pvf-wrap h2{font-weight:700;line-height:1.3;margin:32px 0 12px}
 .pvf-wrap h3{font-weight:700;line-height:1.3;margin:8px 0 4px}
 .pvf-wrap h4{font-weight:700;margin:8px 0 4px}
 .pvf-wrap p{margin:8px 0}
-.pvf-wrap a{color:var(--pvf-primary);font-weight:600}
 .pvf-arera-pill{display:inline-block;background:#f0f3ff;color:var(--pvf-primary);padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;margin:8px 0}
-.pvf-list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow)}
-.pvf-card-head{padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--pvf-bg-soft);border-bottom:1px solid var(--pvf-border)}
+.pvf-dash{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.pvf-chip{background:#fff;border:1px solid var(--pvf-border);padding:6px 14px;border-radius:9999px;font-size:13px;cursor:pointer;color:var(--pvf-text);user-select:none;transition:all .15s}
+.pvf-chip:hover{border-color:var(--pvf-primary)}
+.pvf-chip.pvf-chip-active{background:var(--pvf-primary);color:#fff;border-color:var(--pvf-primary)}
+.pvf-list{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+details.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow);transition:box-shadow .2s}
+details.pvf-card[open]{border-color:var(--pvf-primary-100)}
+details.pvf-card summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;background:var(--pvf-bg-soft)}
+details.pvf-card[open] summary{border-bottom:1px solid var(--pvf-border)}
+details.pvf-card summary::-webkit-details-marker{display:none}
+details.pvf-card summary::marker{display:none}
 .pvf-sum-badges{display:flex;gap:4px;flex-wrap:wrap;flex-direction:column}
 .pvf-sum-name{display:flex;flex-direction:column;gap:2px}
 .pvf-sum-name h3{font-size:16px;margin:0;font-weight:800;color:var(--pvf-navy)}
 .pvf-sum-name .sub{font-size:12px;color:var(--pvf-muted)}
 .pvf-sum-price{text-align:right}
-.pvf-sum-price .p{font-size:22px;font-weight:800;color:var(--pvf-primary);line-height:1}
+.pvf-sum-price .p{font-size:20px;font-weight:800;color:var(--pvf-primary);line-height:1}
 .pvf-sum-price .p small{font-size:11px;font-weight:400;color:var(--pvf-muted)}
+.pvf-sum-arrow{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--pvf-border);color:var(--pvf-primary);display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s}
+details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 .pvf-badge-tipo{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;display:inline-block}
 .pvf-badge-tipo.var{background:#fef9c3;color:#713f12}
 .pvf-badge-dur{background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;display:inline-block}
@@ -29,7 +37,7 @@
 .pvf-body .specs td{padding:8px 4px;color:var(--pvf-text);font-weight:500}
 .pvf-body .conditions{font-size:12px;color:var(--pvf-text);margin:12px 0;line-height:1.55;background:var(--pvf-bg-soft);padding:12px;border-radius:6px;border-left:3px solid var(--pvf-primary)}
 .pvf-body .conditions strong{color:var(--pvf-navy)}
-.pvf-body .ext-link{display:inline-block;font-size:12px;color:var(--pvf-primary);font-weight:600;margin:6px 0;text-decoration:none}
+.pvf-body .ext-link{display:inline-block;font-size:12px;font-weight:600;margin:6px 0;text-decoration:none}
 .pvf-body .ext-link:hover{text-decoration:underline}
 .pvf-body .cta-row{display:flex;margin-top:12px}
 .pvf-body .btn-primary{flex:0 0 auto;background:var(--pvf-primary);color:#fff;border:0;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
@@ -60,11 +68,11 @@
 .pvf-tl-step ul{margin:4px 0;padding-left:20px}
 .pvf-tl-step ul li{margin:3px 0}
 .pvf-vsa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
-.pvf-vsa-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:18px}
+.pvf-vsa-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:16px}
 .pvf-vsa-card h3{color:var(--pvf-primary);margin-top:0;margin-bottom:6px}
-.pvf-vsa-card p{margin:8px 0}
-.pvf-vsa-card ul{margin:8px 0 0;padding-left:18px}
-.pvf-vsa-card ul li{margin:4px 0}
+.pvf-vsa-card p{font-size:13px;margin:8px 0;line-height:1.5}
+.pvf-vsa-card ul{font-size:13px;margin:6px 0;padding-left:18px}
+.pvf-vsa-card ul li{margin:3px 0}
 .pvf-vsa-card .meta-foot{font-size:12px;color:var(--pvf-subtle);text-transform:uppercase;letter-spacing:.5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--pvf-border)}
 .pvf-vsa-card .meta-foot strong{color:var(--pvf-navy)}
 .pvf-nv-table{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
@@ -72,7 +80,7 @@
 .pvf-nv-table td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);vertical-align:top}
 .pvf-nv-table tr:last-child td{border-bottom:0}
 .pvf-nv-table td.servizio{font-weight:600;color:var(--pvf-navy);width:28%;background:var(--pvf-bg-soft)}
-.pvf-nv-table td.numero{font-family:monospace;font-weight:800;color:var(--pvf-navy);font-size:15px;width:22%}
+.pvf-nv-table td.numero{font-weight:700;color:var(--pvf-navy);width:22%}
 .pvf-nv-table td.orari{font-size:12px;color:var(--pvf-muted);width:24%}
 .pvf-nv-table td.note{font-size:12px;color:var(--pvf-text);line-height:1.5}
 .pvf-carousel{position:relative;background:var(--pvf-bg-soft);padding:20px;border-radius:12px;margin:16px 0;overflow:hidden}
@@ -86,18 +94,17 @@
 .pvf-carousel-src.fb{background:#1877f2}
 .pvf-carousel-author{font-size:11px;color:var(--pvf-muted);font-weight:600}
 .pvf-carousel-card blockquote{font-size:13px;color:var(--pvf-text);font-style:italic;line-height:1.5;margin:8px 0;flex:1}
-.pvf-carousel-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--pvf-primary);font-weight:600;text-decoration:none;margin-top:8px}
+.pvf-carousel-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;margin-top:8px}
 .pvf-carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:#fff;border:1px solid var(--pvf-border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:var(--pvf-shadow);color:var(--pvf-navy)}
 .pvf-carousel-nav.prev{left:6px}
 .pvf-carousel-nav.next{right:6px}
-@media(max-width:720px){.pvf-vsa,.pvf-painlist{grid-template-columns:1fr}.pvf-card-head{grid-template-columns:1fr;gap:8px}.pvf-sum-price{text-align:left}.pvf-nv-table,.pvf-nv-table tbody,.pvf-nv-table tr,.pvf-nv-table td{display:block;width:100%}.pvf-nv-table thead{display:none}.pvf-nv-table tr{margin-bottom:8px;border:1px solid var(--pvf-border);border-radius:6px}.pvf-nv-table td{border-bottom:1px solid var(--pvf-border)}.pvf-nv-table td:last-child{border-bottom:0}}
+@media(max-width:720px){.pvf-vsa,.pvf-painlist{grid-template-columns:1fr}details.pvf-card summary{grid-template-columns:1fr auto;gap:8px}.pvf-sum-badges{flex-direction:row}.pvf-sum-price{text-align:left}.pvf-nv-table,.pvf-nv-table tbody,.pvf-nv-table tr,.pvf-nv-table td{display:block;width:100%}.pvf-nv-table thead{display:none}.pvf-nv-table tr{margin-bottom:8px;border:1px solid var(--pvf-border);border-radius:6px}.pvf-nv-table td{border-bottom:1px solid var(--pvf-border)}.pvf-nv-table td:last-child{border-bottom:0}}
 </style>
 
 <div class="pvf-wrap">
-<h1>Migliori offerte luce A2A di maggio 2026</h1>
-<p>A maggio 2026, <a href="/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> ha 14 offerte luce sul mercato libero: 8 a prezzo fisso e 6 a prezzo variabile. I prezzi che leggi qui sotto vengono dal portale ARERA, stimati per un consumo medio di 2.700 kWh/anno (famiglia 4 persone).</p>
-<p>Tra tutte, due si distinguono. Il <strong>top pick fisso</strong> è <strong>A2A Click Luce</strong> a circa <strong>38,65 € al mese</strong>: prezzo bloccato 12 mesi a 0.13400 €/kWh, CCV 102.00000 €/anno. Se preferisci inseguire il <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">PUN</a>, il <strong>top pick variabile</strong> è <strong>A2A Easy Luce</strong> a circa <strong>12,50 € al mese</strong>: indicizzata con spread 0.00000 €/kWh, durata 12 mesi.</p>
+<p>Su questa pagina trovi tutte le offerte luce di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> attive sul mercato libero, confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. Sotto vedi i due top pick del mese, la dashboard di tutte le altre, la differenza tra prezzo fisso e variabile, la timeline per cambiare fornitore, voltura/subentro/allaccio, i numeri verde A2A e i commenti reali degli utenti.</p>
+<p>Le stime mensili in bolletta sono calcolate per un consumo medio italiano. I dati arrivano dal portale ARERA aggiornato a maggio 2026: ogni card ha link diretto al sito ufficiale A2A per condizioni complete e attivazione. Per il confronto incrociato col mercato usa il <a href="https://www.papernest.it/luce-gas/compara/">comparatore</a> papernest.</p>
 <p><span class="pvf-arera-pill">Dati ARERA aggiornati al 4 maggio 2026</span></p>
 </div>
-<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
-<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>

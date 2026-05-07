@@ -60,17 +60,24 @@ AXIS_TEXT_TITLE = {
 }
 
 # Stock ppn-cta-block-double pair (call-opened + call-closed). User-mandated markup.
+# Note: --first-cta-text-color + --cta-custom-text-color CSS vars + first-cta-custom-color-text
+# attribute = belt+suspenders to force white text on the teal custom-color button (shadow DOM
+# closed: only attributes/CSS vars pass through, the consuming variant we hit will work).
+_CTA_STYLE = (
+    '--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; '
+    '--cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;'
+)
 PPN_CTA_DOUBLE_TPL = (
-    '<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" '
+    f'<ppn-cta-block-double class="show-call-opened" style="{_CTA_STYLE}" type="default" picture-url="" first-cta-active-mode="call" '
     'text-title="Chiama Papernest e attiva la migliore offerta {AXIS_TEXT} del momento per risparmiare in bolletta!" '
     'compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" '
-    'first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" '
+    'first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" '
     'second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" '
     'info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>\n'
-    '<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" '
+    f'<ppn-cta-block-double class="show-call-closed" style="{_CTA_STYLE}" type="default" picture-url="" '
     'text-title="Chiama Papernest e attiva la migliore offerta {AXIS_TEXT} del momento per risparmiare in bolletta!" '
     'compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" '
-    'first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" '
+    'first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" '
     'second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" '
     'info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>'
 )
@@ -156,8 +163,10 @@ def pick_top(offerte, axis):
 def render_offer_card(o, axis, master, idx, is_open=False):
     sub = load("_offer_card.html")
     tipo_norm = (o.get("tipo") or "").lower()
-    tipo_label = "Variabile" if tipo_norm in {"variabile", "variabile_indicizzato"} else "Fisso"
-    tipo_var_flag = " var" if tipo_norm in {"variabile", "variabile_indicizzato"} else ""
+    is_var = tipo_norm in {"variabile", "variabile_indicizzato"}
+    tipo_label = "Variabile" if is_var else "Fisso"
+    tipo_var_flag = " var" if is_var else ""
+    tipo_data = "variabile" if is_var else "fisso"
     durata = o.get("durata_mesi") or "—"
     durata_label = f"{durata}m" if str(durata).isdigit() else str(durata)
     nome = (o.get("nome") or "").title()
@@ -182,6 +191,7 @@ def render_offer_card(o, axis, master, idx, is_open=False):
     domain = master["sito_web"].replace("https://", "").replace("http://", "").replace("www.", "")
     hub_offerte_url = master["url_papernest_brand_hub"].rstrip("/") + "/offerte/"
     vars_card = {
+        "TIPO_DATA": tipo_data,
         "TIPO_VAR_FLAG": tipo_var_flag,
         "TIPO_LABEL": tipo_label,
         "DURATA_LABEL": durata_label,
@@ -217,66 +227,45 @@ def render_review_card(rev):
 
 
 def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
-    h1 = seo["h1"].replace("{ITALY_MESE_ANNO}", italy_my)
-    n_fisso = sum(1 for o in offerte_filtered if (o.get("tipo") or "").lower() == "fisso")
-    n_var = len(offerte_filtered) - n_fisso
-    total = len(offerte_filtered)
+    """Intro descrittivo: cosa contiene la pagina (sezioni, ARERA fonte). Niente
+    numeri/prezzi nel testo (li trovi nelle card sotto). H1 NON emesso — WP
+    inietta dal titolo pagina, evita duplicati."""
     brand = master["nome_brand"]
     axis_label = AXIS_LABEL_MAP[axis]
-    consumo_rif = CONSUMO_RIF_FULL.get(axis, "consumo medio annuale")
-    price_unit = PRICE_UNIT_MAP.get(axis, "€/kWh")
-    index_label = INDEX_LABEL_MAP.get(axis, "PUN")
-    index_slug = INDEX_SLUG_MAP.get(axis, "pun")
-    brand_hub = master["url_papernest_brand_hub"]
-    tf = top.get("top_fisso") or {}
-    tv = top.get("top_var") or {}
-    tf_price = top.get("top_fisso_price")
-    tv_price = top.get("top_var_price")
-    tf_price_str = f"{tf_price:.2f}".replace(".", ",") if tf_price else "—"
-    tv_price_str = f"{tv_price:.2f}".replace(".", ",") if tv_price else "—"
-    tf_nome = (tf.get("nome") or "—").title()
-    tv_nome = (tv.get("nome") or "—").title()
-    tf_durata = tf.get("durata_mesi") or "12"
-    tv_durata = tv.get("durata_mesi") or "12"
-    tf_f1 = str(tf.get("F1", "—"))
-    tv_f1 = str(tv.get("F1", "—"))
-    tf_ccv = str(tf.get("CCV", "—"))
+    brand_hub_path = master["url_papernest_brand_hub"]
+    brand_hub = "https://www.papernest.it" + brand_hub_path
 
     if axis in ("luce", "gas"):
         para1 = (
-            f"A {italy_my}, <a href=\"{brand_hub}\" rel=\"noopener\">{brand}</a> ha {total} offerte {axis_label} "
-            f"sul mercato libero: {n_fisso} a prezzo fisso e {n_var} a prezzo variabile. "
-            f"I prezzi che leggi qui sotto vengono dal portale ARERA, stimati per un consumo medio di {consumo_rif}."
+            f"Su questa pagina trovi tutte le offerte {axis_label} di "
+            f"<a href=\"{brand_hub}\" rel=\"noopener\">{brand}</a> attive sul mercato libero, "
+            f"confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. "
+            f"Sotto vedi i due top pick del mese, la dashboard di tutte le altre, la differenza tra prezzo fisso e variabile, "
+            f"la timeline per cambiare fornitore, voltura/subentro/allaccio, i numeri verde {brand} e i commenti reali degli utenti."
         )
         para2 = (
-            f"Tra tutte, due si distinguono. Il <strong>top pick fisso</strong> è <strong>{tf_nome}</strong> a circa "
-            f"<strong>{tf_price_str} € al mese</strong>: prezzo bloccato {tf_durata} mesi a {tf_f1} {price_unit}, "
-            f"CCV {tf_ccv} €/anno. Se preferisci inseguire il "
-            f"<a href=\"https://www.papernest.it/luce-gas/mercato-energetico/{index_slug}/\">{index_label}</a>, il "
-            f"<strong>top pick variabile</strong> è <strong>{tv_nome}</strong> a circa "
-            f"<strong>{tv_price_str} € al mese</strong>: indicizzata con spread {tv_f1} {price_unit}, "
-            f"durata {tv_durata} mesi."
+            f"Le stime mensili in bolletta sono calcolate per un consumo medio italiano. "
+            f"I dati arrivano dal portale ARERA aggiornato a {italy_my}: ogni card ha link diretto al sito ufficiale {brand} "
+            f"per condizioni complete e attivazione. Per il confronto incrociato col mercato usa il "
+            f"<a href=\"https://www.papernest.it/luce-gas/compara/\">comparatore</a> papernest."
         )
     else:
-        # tariffa-axis
         tipo_word = "fisso" if axis == "prezzo-fisso" else "variabile"
         contro_anchor = "prezzo-variabile" if axis == "prezzo-fisso" else "prezzo-fisso"
         contro_word = "variabile" if axis == "prezzo-fisso" else "fisso"
         para1 = (
-            f"A {italy_my}, <a href=\"{brand_hub}\" rel=\"noopener\">{brand}</a> ha {total} offerte a prezzo {tipo_word} "
-            f"sul mercato libero (luce + gas). I prezzi qui sotto vengono dal portale ARERA, stimati per un consumo medio di "
-            f"{CONSUMO_RIF_FULL['luce']} per la luce e {CONSUMO_RIF_FULL['gas']} per il gas."
+            f"Su questa pagina trovi tutte le offerte di "
+            f"<a href=\"{brand_hub}\" rel=\"noopener\">{brand}</a> a prezzo {tipo_word} (luce + gas) attive sul mercato libero, "
+            f"confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. "
+            f"Sotto trovi i due top pick del mese, la dashboard completa, la spiegazione di come funziona il prezzo {tipo_word}, "
+            f"la timeline cambio fornitore, voltura/subentro/allaccio, i numeri verde {brand} e i commenti reali."
         )
         para2 = (
-            f"Tra tutte, le due più convenienti per consumi medi sono <strong>{tf_nome}</strong> a circa "
-            f"<strong>{tf_price_str} € al mese</strong> ({tf_f1} {price_unit}, durata {tf_durata} mesi) e "
-            f"<strong>{tv_nome}</strong> a circa <strong>{tv_price_str} € al mese</strong> ({tv_f1} {price_unit}, "
-            f"durata {tv_durata} mesi). Se ti interessa l'altra metà del mercato, vedi le offerte a "
+            f"I dati arrivano dal portale ARERA aggiornato a {italy_my}. Per il confronto con l'altra metà del mercato vedi le offerte a "
             f"<a href=\"https://www.papernest.it/luce-gas/compara/offerte-luce/{contro_anchor}/\">prezzo {contro_word}</a>."
         )
 
     intro = substitute(load("01_intro.html"), {
-        "H1": h1,
         "INTRO_PARA_1": para1,
         "INTRO_PARA_2": para2,
         "ARERA_DATE": "4 maggio 2026",
@@ -287,11 +276,15 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
 
 def build_dashboard(master, offerte_remaining, axis):
     total_rem = len(offerte_remaining)
+    n_fisso_rem = sum(1 for o in offerte_remaining if (o.get("tipo") or "").lower() == "fisso")
+    n_var_rem = total_rem - n_fisso_rem
     cards = [render_offer_card(o, axis, master, i, is_open=False) for i, o in enumerate(offerte_remaining)]
     return substitute(load("03_dashboard_accordion.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
         "AXIS_LABEL": AXIS_LABEL_MAP[axis],
         "TOTAL_OFFERTE_REMAINING": str(total_rem),
+        "N_FISSO_REMAINING": str(n_fisso_rem),
+        "N_VAR_REMAINING": str(n_var_rem),
         "PRICE_UNIT_LABEL": PRICE_UNIT_MAP.get(axis, "€/kWh"),
         "CONSUMO_RIF_FULL": CONSUMO_RIF_FULL.get(axis, "consumo medio annuale"),
         "OFFER_CARDS_LOOP": "\n".join(cards),

@@ -1,7 +1,26 @@
 <div class="pvf-wrap">
-<h2 id="tutte-offerte">Tutte le altre offerte {{AXIS_LABEL}} {{FORNITORE_BRAND}} a confronto</h2>
-<p>Sotto trovi il <strong>confronto completo</strong> delle {{TOTAL_OFFERTE_REMAINING}} offerte {{AXIS_LABEL}} {{FORNITORE_BRAND}} (escluse le 2 top pick già viste in intro). Ogni card mostra prezzo {{PRICE_UNIT_LABEL}}, durata, codice ARERA, condizioni e link al sito ufficiale {{FORNITORE_BRAND}}. Tutti i prezzi sono <strong>stime mensili calcolate per un consumo medio di {{CONSUMO_RIF_FULL}}</strong>.</p>
-<div class="pvf-list">
+<h2 id="tutte-offerte">Tutte le altre offerte {{AXIS_LABEL}} a confronto</h2>
+<p>Sotto trovi il <strong>confronto completo</strong> delle {{TOTAL_OFFERTE_REMAINING}} offerte {{AXIS_LABEL}} (escluse le 2 top pick già viste in intro). Ogni card mostra prezzo {{PRICE_UNIT_LABEL}}, durata e stima mensile in chiusura. <strong>Clicca</strong> per espandere e leggere codice ARERA, condizioni complete e link al sito ufficiale {{FORNITORE_BRAND}}. Stime calcolate per un consumo medio di <strong>{{CONSUMO_RIF_FULL}}</strong>.</p>
+<div class="pvf-dash">
+<span class="pvf-chip pvf-chip-active" data-filter="all">Tutte ({{TOTAL_OFFERTE_REMAINING}})</span>
+<span class="pvf-chip" data-filter="fisso">Prezzo fisso ({{N_FISSO_REMAINING}})</span>
+<span class="pvf-chip" data-filter="variabile">Prezzo variabile ({{N_VAR_REMAINING}})</span>
+</div>
+<div class="pvf-list" data-pvf-list>
 {{OFFER_CARDS_LOOP}}
 </div>
+<script>setTimeout(function(){try{
+var chips=document.querySelectorAll('.pvf-dash .pvf-chip[data-filter]');
+var list=document.querySelector('[data-pvf-list]');
+if(!list||!chips.length)return;
+chips.forEach(function(c){c.addEventListener('click',function(){
+chips.forEach(function(x){x.classList.remove('pvf-chip-active');});
+c.classList.add('pvf-chip-active');
+var f=c.getAttribute('data-filter');
+list.querySelectorAll('.pvf-card[data-tipo]').forEach(function(card){
+var t=card.getAttribute('data-tipo');
+card.style.display=(f==='all'||t===f)?'':'none';
+});
+});});
+}catch(e){}},300);</script>
 </div>

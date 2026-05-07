@@ -5,23 +5,31 @@
 <style>
 :root{--pvf-primary:#5a52ff;--pvf-primary-700:#3e38b2;--pvf-primary-50:#f6f5ff;--pvf-primary-100:#f1f0ff;--pvf-navy:#212430;--pvf-text:#383c4c;--pvf-muted:#63697f;--pvf-subtle:#81859a;--pvf-border:#e7e5e4;--pvf-bg-soft:#fafaf9;--pvf-success:#00bc7d;--pvf-warning:#fd9a00;--pvf-shadow:0 2px 12px 1px rgba(127,131,152,0.20)}
 .pvf-wrap{font-family:inherit !important;line-height:1.55}
-.pvf-wrap h1{font-weight:800;line-height:1.2;margin:8px 0 12px}
 .pvf-wrap h2{font-weight:700;line-height:1.3;margin:32px 0 12px}
 .pvf-wrap h3{font-weight:700;line-height:1.3;margin:8px 0 4px}
 .pvf-wrap h4{font-weight:700;margin:8px 0 4px}
 .pvf-wrap p{margin:8px 0}
-.pvf-wrap a{color:var(--pvf-primary);font-weight:600}
 .pvf-arera-pill{display:inline-block;background:#f0f3ff;color:var(--pvf-primary);padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;margin:8px 0}
-.pvf-list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow)}
-.pvf-card-head{padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--pvf-bg-soft);border-bottom:1px solid var(--pvf-border)}
+.pvf-dash{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.pvf-chip{background:#fff;border:1px solid var(--pvf-border);padding:6px 14px;border-radius:9999px;font-size:13px;cursor:pointer;color:var(--pvf-text);user-select:none;transition:all .15s}
+.pvf-chip:hover{border-color:var(--pvf-primary)}
+.pvf-chip.pvf-chip-active{background:var(--pvf-primary);color:#fff;border-color:var(--pvf-primary)}
+.pvf-list{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+details.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow);transition:box-shadow .2s}
+details.pvf-card[open]{border-color:var(--pvf-primary-100)}
+details.pvf-card summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;background:var(--pvf-bg-soft)}
+details.pvf-card[open] summary{border-bottom:1px solid var(--pvf-border)}
+details.pvf-card summary::-webkit-details-marker{display:none}
+details.pvf-card summary::marker{display:none}
 .pvf-sum-badges{display:flex;gap:4px;flex-wrap:wrap;flex-direction:column}
 .pvf-sum-name{display:flex;flex-direction:column;gap:2px}
 .pvf-sum-name h3{font-size:16px;margin:0;font-weight:800;color:var(--pvf-navy)}
 .pvf-sum-name .sub{font-size:12px;color:var(--pvf-muted)}
 .pvf-sum-price{text-align:right}
-.pvf-sum-price .p{font-size:22px;font-weight:800;color:var(--pvf-primary);line-height:1}
+.pvf-sum-price .p{font-size:20px;font-weight:800;color:var(--pvf-primary);line-height:1}
 .pvf-sum-price .p small{font-size:11px;font-weight:400;color:var(--pvf-muted)}
+.pvf-sum-arrow{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--pvf-border);color:var(--pvf-primary);display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s}
+details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 .pvf-badge-tipo{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;display:inline-block}
 .pvf-badge-tipo.var{background:#fef9c3;color:#713f12}
 .pvf-badge-dur{background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;display:inline-block}
@@ -33,7 +41,7 @@
 .pvf-body .specs td{padding:8px 4px;color:var(--pvf-text);font-weight:500}
 .pvf-body .conditions{font-size:12px;color:var(--pvf-text);margin:12px 0;line-height:1.55;background:var(--pvf-bg-soft);padding:12px;border-radius:6px;border-left:3px solid var(--pvf-primary)}
 .pvf-body .conditions strong{color:var(--pvf-navy)}
-.pvf-body .ext-link{display:inline-block;font-size:12px;color:var(--pvf-primary);font-weight:600;margin:6px 0;text-decoration:none}
+.pvf-body .ext-link{display:inline-block;font-size:12px;font-weight:600;margin:6px 0;text-decoration:none}
 .pvf-body .ext-link:hover{text-decoration:underline}
 .pvf-body .cta-row{display:flex;margin-top:12px}
 .pvf-body .btn-primary{flex:0 0 auto;background:var(--pvf-primary);color:#fff;border:0;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
@@ -64,11 +72,11 @@
 .pvf-tl-step ul{margin:4px 0;padding-left:20px}
 .pvf-tl-step ul li{margin:3px 0}
 .pvf-vsa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
-.pvf-vsa-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:18px}
+.pvf-vsa-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:16px}
 .pvf-vsa-card h3{color:var(--pvf-primary);margin-top:0;margin-bottom:6px}
-.pvf-vsa-card p{margin:8px 0}
-.pvf-vsa-card ul{margin:8px 0 0;padding-left:18px}
-.pvf-vsa-card ul li{margin:4px 0}
+.pvf-vsa-card p{font-size:13px;margin:8px 0;line-height:1.5}
+.pvf-vsa-card ul{font-size:13px;margin:6px 0;padding-left:18px}
+.pvf-vsa-card ul li{margin:3px 0}
 .pvf-vsa-card .meta-foot{font-size:12px;color:var(--pvf-subtle);text-transform:uppercase;letter-spacing:.5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--pvf-border)}
 .pvf-vsa-card .meta-foot strong{color:var(--pvf-navy)}
 .pvf-nv-table{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
@@ -76,7 +84,7 @@
 .pvf-nv-table td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);vertical-align:top}
 .pvf-nv-table tr:last-child td{border-bottom:0}
 .pvf-nv-table td.servizio{font-weight:600;color:var(--pvf-navy);width:28%;background:var(--pvf-bg-soft)}
-.pvf-nv-table td.numero{font-family:monospace;font-weight:800;color:var(--pvf-navy);font-size:15px;width:22%}
+.pvf-nv-table td.numero{font-weight:700;color:var(--pvf-navy);width:22%}
 .pvf-nv-table td.orari{font-size:12px;color:var(--pvf-muted);width:24%}
 .pvf-nv-table td.note{font-size:12px;color:var(--pvf-text);line-height:1.5}
 .pvf-carousel{position:relative;background:var(--pvf-bg-soft);padding:20px;border-radius:12px;margin:16px 0;overflow:hidden}
@@ -90,32 +98,37 @@
 .pvf-carousel-src.fb{background:#1877f2}
 .pvf-carousel-author{font-size:11px;color:var(--pvf-muted);font-weight:600}
 .pvf-carousel-card blockquote{font-size:13px;color:var(--pvf-text);font-style:italic;line-height:1.5;margin:8px 0;flex:1}
-.pvf-carousel-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--pvf-primary);font-weight:600;text-decoration:none;margin-top:8px}
+.pvf-carousel-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;margin-top:8px}
 .pvf-carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:#fff;border:1px solid var(--pvf-border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:var(--pvf-shadow);color:var(--pvf-navy)}
 .pvf-carousel-nav.prev{left:6px}
 .pvf-carousel-nav.next{right:6px}
-@media(max-width:720px){.pvf-vsa,.pvf-painlist{grid-template-columns:1fr}.pvf-card-head{grid-template-columns:1fr;gap:8px}.pvf-sum-price{text-align:left}.pvf-nv-table,.pvf-nv-table tbody,.pvf-nv-table tr,.pvf-nv-table td{display:block;width:100%}.pvf-nv-table thead{display:none}.pvf-nv-table tr{margin-bottom:8px;border:1px solid var(--pvf-border);border-radius:6px}.pvf-nv-table td{border-bottom:1px solid var(--pvf-border)}.pvf-nv-table td:last-child{border-bottom:0}}
+@media(max-width:720px){.pvf-vsa,.pvf-painlist{grid-template-columns:1fr}details.pvf-card summary{grid-template-columns:1fr auto;gap:8px}.pvf-sum-badges{flex-direction:row}.pvf-sum-price{text-align:left}.pvf-nv-table,.pvf-nv-table tbody,.pvf-nv-table tr,.pvf-nv-table td{display:block;width:100%}.pvf-nv-table thead{display:none}.pvf-nv-table tr{margin-bottom:8px;border:1px solid var(--pvf-border);border-radius:6px}.pvf-nv-table td{border-bottom:1px solid var(--pvf-border)}.pvf-nv-table td:last-child{border-bottom:0}}
 </style>
 
 <div class="pvf-wrap">
-<h1>Migliori offerte gas A2A di maggio 2026</h1>
-<p>A maggio 2026, <a href="/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> ha 12 offerte gas sul mercato libero: 6 a prezzo fisso e 6 a prezzo variabile. I prezzi che leggi qui sotto vengono dal portale ARERA, stimati per un consumo medio di 1.400 Smc/anno (famiglia 4 persone).</p>
-<p>Tra tutte, due si distinguono. Il <strong>top pick fisso</strong> è <strong>—</strong> a circa <strong>— € al mese</strong>: prezzo bloccato 12 mesi a — €/Smc, CCV — €/anno. Se preferisci inseguire il <a href="https://www.papernest.it/luce-gas/mercato-energetico/psv/">PSV</a>, il <strong>top pick variabile</strong> è <strong>—</strong> a circa <strong>— € al mese</strong>: indicizzata con spread — €/Smc, durata 12 mesi.</p>
+<p>Su questa pagina trovi tutte le offerte gas di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> attive sul mercato libero, confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. Sotto vedi i due top pick del mese, la dashboard di tutte le altre, la differenza tra prezzo fisso e variabile, la timeline per cambiare fornitore, voltura/subentro/allaccio, i numeri verde A2A e i commenti reali degli utenti.</p>
+<p>Le stime mensili in bolletta sono calcolate per un consumo medio italiano. I dati arrivano dal portale ARERA aggiornato a maggio 2026: ogni card ha link diretto al sito ufficiale A2A per condizioni complete e attivazione. Per il confronto incrociato col mercato usa il <a href="https://www.papernest.it/luce-gas/compara/">comparatore</a> papernest.</p>
 <p><span class="pvf-arera-pill">Dati ARERA aggiornati al 4 maggio 2026</span></p>
 </div>
-<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta gas del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
-<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta gas del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta gas del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta gas del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
 
 <div class="pvf-wrap">
-<h2 id="tutte-offerte">Tutte le altre offerte gas A2A a confronto</h2>
-<p>Sotto trovi il <strong>confronto completo</strong> delle 12 offerte gas A2A (escluse le 2 top pick già viste in intro). Ogni card mostra prezzo €/Smc, durata, codice ARERA, condizioni e link al sito ufficiale A2A. Tutti i prezzi sono <strong>stime mensili calcolate per un consumo medio di 1.400 Smc/anno (famiglia 4 persone)</strong>.</p>
-<div class="pvf-list">
-<article class="pvf-card">
-<div class="pvf-card-head">
+<h2 id="tutte-offerte">Tutte le altre offerte gas a confronto</h2>
+<p>Sotto trovi il <strong>confronto completo</strong> delle 12 offerte gas (escluse le 2 top pick già viste in intro). Ogni card mostra prezzo €/Smc, durata e stima mensile in chiusura. <strong>Clicca</strong> per espandere e leggere codice ARERA, condizioni complete e link al sito ufficiale A2A. Stime calcolate per un consumo medio di <strong>1.400 Smc/anno (famiglia 4 persone)</strong>.</p>
+<div class="pvf-dash">
+<span class="pvf-chip pvf-chip-active" data-filter="all">Tutte (12)</span>
+<span class="pvf-chip" data-filter="fisso">Prezzo fisso (6)</span>
+<span class="pvf-chip" data-filter="variabile">Prezzo variabile (6)</span>
+</div>
+<div class="pvf-list" data-pvf-list>
+<details class="pvf-card" data-tipo="fisso">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>A2A Click - Gas</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -127,14 +140,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="variabile">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>A2A Easy Gas</h3><span class="sub">Indicizzata PSV</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -146,14 +160,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">24m</span></div>
 <div class="pvf-sum-name"><h3>A2A Full Gas</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -165,14 +180,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>A2A Ready 12 Gas</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -184,14 +200,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">24m</span></div>
 <div class="pvf-sum-name"><h3>A2A Start Gas</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -203,14 +220,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>Esclusiva2A - Gas</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -222,14 +240,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="variabile">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>Smart Business - Gas</h3><span class="sub">Indicizzata PSV</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -241,14 +260,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="variabile">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>Smart Business+ Gas</h3><span class="sub">Indicizzata PSV</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -260,14 +280,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="variabile">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>Smart Casa Gas</h3><span class="sub">Indicizzata PSV</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -279,14 +300,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="variabile">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>Smart Casa+ Gas</h3><span class="sub">Indicizzata PSV</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -298,14 +320,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">—</span></div>
 <div class="pvf-sum-name"><h3>A2A Placet Fissa Gas Condominio</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -317,14 +340,15 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
-<article class="pvf-card">
-<div class="pvf-card-head">
+<details class="pvf-card" data-tipo="variabile">
+<summary>
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">—</span></div>
 <div class="pvf-sum-name"><h3>A2A Placet Variabile Gas Condominio</h3><span class="sub">Indicizzata PSV</span></div>
 <div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
-</div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
 <table class="specs">
@@ -336,16 +360,30 @@
 <a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</article>
+</details>
 
 </div>
+<script>setTimeout(function(){try{
+var chips=document.querySelectorAll('.pvf-dash .pvf-chip[data-filter]');
+var list=document.querySelector('[data-pvf-list]');
+if(!list||!chips.length)return;
+chips.forEach(function(c){c.addEventListener('click',function(){
+chips.forEach(function(x){x.classList.remove('pvf-chip-active');});
+c.classList.add('pvf-chip-active');
+var f=c.getAttribute('data-filter');
+list.querySelectorAll('.pvf-card[data-tipo]').forEach(function(card){
+var t=card.getAttribute('data-tipo');
+card.style.display=(f==='all'||t===f)?'':'none';
+});
+});});
+}catch(e){}},300);</script>
 </div>
 
 $IT_NRJ0_simulatore_bolletta_fullwidth$
 <div class="pvf-wrap">
-<h2 id="fisso-variabile">Prezzo fisso o variabile A2A: cosa scegliere</h2>
+<h2 id="fisso-variabile">Prezzo fisso o variabile: cosa scegliere</h2>
 <div class="pvf-fv">
-<p>Tra le offerte A2A la differenza vera non sta nel prezzo nominale ma in <strong>come quel prezzo reagisce nel tempo</strong>. Con il <strong>prezzo fisso</strong> blocchi il valore €/Smc per 12 o 24 mesi: la bolletta resta uguale anche se il mercato si muove. Con il <strong>prezzo variabile</strong> il costo segue il <a href="https://www.papernest.it/luce-gas/mercato-energetico/psv/">PSV</a>: paghi meno se i prezzi all'ingrosso scendono, di più se salgono.</p>
+<p>La differenza vera non sta nel prezzo nominale ma in <strong>come quel prezzo reagisce nel tempo</strong>. Con il <strong>prezzo fisso</strong> blocchi il valore €/Smc per 12 o 24 mesi: la bolletta resta uguale anche se il mercato si muove. Con il <strong>prezzo variabile</strong> il costo segue il <a href="https://www.papernest.it/luce-gas/mercato-energetico/psv/">PSV</a>: paghi meno se i prezzi all'ingrosso scendono, di più se salgono.</p>
 <p>Quale conviene dipende da te: vuoi prevedibilità o flessibilità? Sei disposto a guardare l'andamento mensile o vuoi dimenticare la bolletta per un anno?</p>
 <div class="pvf-painlist">
 <div>
@@ -365,10 +403,10 @@ $IT_NRJ0_simulatore_bolletta_fullwidth$
 </ul>
 </div>
 </div>
-<h3>Confronto pro e contro: fisso vs variabile A2A</h3>
+<h3>Confronto pro e contro: fisso vs variabile</h3>
 <p>Sintesi comparativa per aspetto. Verde = vantaggio, rosso = svantaggio, grigio = neutrale.</p>
 <table class="pvf-procon">
-<thead><tr><th>Aspetto</th><th>Fisso A2A</th><th>Variabile A2A</th></tr></thead>
+<thead><tr><th>Aspetto</th><th>Fisso</th><th>Variabile</th></tr></thead>
 <tbody>
 <tr><td class="aspetto">Prevedibilità</td><td class="pro">Bolletta uguale 12-24 mesi, zero sorprese</td><td class="contro">Bolletta cambia ogni mese</td></tr>
 <tr><td class="aspetto">Reazione a shock</td><td class="pro">Hedging contro rincari geopolitici</td><td class="contro">Esposto a rincari (anche +25%)</td></tr>
@@ -380,7 +418,6 @@ $IT_NRJ0_simulatore_bolletta_fullwidth$
 <tr><td class="aspetto">Verdetto</td><td class="pro">Tranquillità a 12-24 mesi</td><td class="pro">Flessibilità su orizzonte breve</td></tr>
 </tbody>
 </table>
-<p>Per benchmark contro altri fornitori, vedi <a href="https://www.papernest.it/luce-gas/compara/offerte-gas/prezzo-fisso/">prezzo fisso</a> e <a href="https://www.papernest.it/luce-gas/compara/offerte-gas/prezzo-variabile/">prezzo variabile</a> sul comparatore.</p>
 </div>
 </div>
 
@@ -439,71 +476,53 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
 </div>
 
 <div class="pvf-wrap">
-<h2 id="vsa">Voltura, subentro e allaccio gas con A2A</h2>
-<p>Cambiare fornitore non è l'unica operazione possibile su un contatore gas. <strong>Voltura, subentro e allaccio</strong> sono procedure diverse, ognuna con tempi e costi specifici. Capire quale ti serve evita di pagare costi inutili o rallentare l'attivazione.</p>
+<h2 id="vsa">Voltura, subentro e allaccio gas</h2>
+<p>Tre operazioni diverse, tempi e costi specifici. Capire quale ti serve evita costi inutili.</p>
 <div class="pvf-vsa">
 <div class="pvf-vsa-card">
 <h3>Voltura gas</h3>
-<p>Trasferimento del contratto gas esistente al tuo nome <strong>senza interrompere la fornitura</strong>. Si usa quando subentri in un contratto attivo (nuovo inquilino, eredità, separazione coniugi).</p>
-<h4>Quando ti serve</h4>
+<p>Trasferimento del contratto al tuo nome <strong>senza interrompere</strong> la fornitura. Per nuovo inquilino, eredità o cambio intestatario.</p>
+<h4>Documenti</h4>
 <ul>
-<li>Subentri in casa con contratto attivo del vecchio inquilino</li>
-<li>Eredita una utenza domestica</li>
-<li>Cambio intestatario per separazione/divorzio</li>
-</ul>
-<h4>Cosa preparare</h4>
-<ul>
-<li>Codice PDR del contatore</li>
+<li>Codice PDR</li>
 <li>Documento + CF nuovo intestatario</li>
-<li>Letture contatore al momento del passaggio</li>
-<li>Atto di compravendita o contratto affitto</li>
+<li>Letture contatore al passaggio</li>
+<li>Atto compravendita o affitto</li>
 </ul>
-<p class="meta-foot"><strong>Tempi</strong>: 7-14 giorni · <strong>Costo</strong>: ~25€</p>
+<p class="meta-foot"><strong>Tempi</strong>: 7-14 gg · <strong>Costo</strong>: ~25€</p>
 <p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/voltura/">voltura</a></p>
 </div>
 <div class="pvf-vsa-card">
 <h3>Subentro gas</h3>
-<p>Riattivazione della gas in un'abitazione con <strong>contatore disattivato</strong>. Si usa quando la casa è vuota da più di 6 mesi e l'ex inquilino ha disdetto. Richiede sopralluogo del distributore.</p>
-<h4>Quando ti serve</h4>
+<p>Riattivazione su <strong>contatore disattivato</strong>. Quando la casa è vuota da oltre 6 mesi e l'ex inquilino ha disdetto.</p>
+<h4>Documenti</h4>
 <ul>
-<li>Casa vuota con contatore staccato</li>
-<li>Riapertura immobile dopo lunga inutilizzazione</li>
-<li>Acquisto immobile non abitato da tempo</li>
-</ul>
-<h4>Cosa preparare</h4>
-<ul>
-<li>Codice PDR (se ancora visibile)</li>
-<li>Tipologia contatore (mono/bioraria/multioraria)</li>
-<li>Atto di proprietà o contratto affitto</li>
+<li>Codice PDR se visibile</li>
+<li>Tipologia contatore</li>
+<li>Atto proprietà o affitto</li>
 <li>Documento + CF</li>
 </ul>
-<p class="meta-foot"><strong>Tempi</strong>: 5-7 giorni · <strong>Costo</strong>: ~50€ + eventuale deposito</p>
+<p class="meta-foot"><strong>Tempi</strong>: 5-7 gg · <strong>Costo</strong>: ~50€</p>
 <p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/subentro/">subentro</a></p>
 </div>
 <div class="pvf-vsa-card">
 <h3>Allaccio nuovo</h3>
-<p><strong>Nuovo contatore</strong> in immobile mai allacciato alla rete. Tipico delle nuove costruzioni o di immobili rurali. Richiede sopralluogo del distributore + lavori di posa.</p>
-<h4>Quando ti serve</h4>
+<p><strong>Nuovo contatore</strong> in immobile mai allacciato. Nuove costruzioni o rurali. Richiede sopralluogo + lavori.</p>
+<h4>Documenti</h4>
 <ul>
-<li>Casa nuova mai allacciata</li>
-<li>Immobile rurale senza contatore</li>
-<li>Nuova attività commerciale in struttura grezza</li>
-</ul>
-<h4>Cosa preparare</h4>
-<ul>
-<li>Visura catastale immobile</li>
-<li>Permesso di costruire o agibilità</li>
-<li>Potenza richiesta (3 kW domestico standard)</li>
+<li>Visura catastale</li>
+<li>Permesso costruire o agibilità</li>
+<li>Potenza richiesta (3 kW)</li>
 <li>Documento + CF</li>
 </ul>
-<p class="meta-foot"><strong>Tempi</strong>: 30-60 giorni · <strong>Costo</strong>: 200-500€</p>
+<p class="meta-foot"><strong>Tempi</strong>: 30-60 gg · <strong>Costo</strong>: 200-500€</p>
 <p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/allaccio/">allaccio</a></p>
 </div>
 </div>
 </div>
 
 <div class="pvf-wrap">
-<h2 id="numero-verde">Numeri verde A2A: chi chiamare in base alla situazione</h2>
+<h2 id="numero-verde">Numeri verde: chi chiamare</h2>
 <p>A2A Energia S.p.A. ha numeri verde dedicati a seconda del motivo del contatto. Chiamare il numero giusto evita attese e ti porta direttamente all'operatore competente.</p>
 <table class="pvf-nv-table">
 <thead><tr><th>Servizio</th><th>Numero</th><th>Orari</th><th>Note</th></tr></thead>
@@ -537,7 +556,7 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
 </div>
 
 <div class="pvf-wrap">
-<h2>Cosa dicono gli utenti su A2A: commenti reali</h2>
+<h2>Cosa dicono gli utenti: commenti reali</h2>
 <p>Abbiamo raccolto <strong>commenti reali</strong> pubblicati su Reddit, YouTube e X da utenti italiani che parlano della loro esperienza con A2A Energia S.p.A.. Scorri sotto per leggere cosa pensano del servizio clienti, dell'app, dei prezzi e del passaggio di fornitore.</p>
 <div class="pvf-carousel">
 <button class="pvf-carousel-nav prev" aria-label="Precedente">‹</button>
@@ -576,8 +595,8 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
 </div>
 </div>
 <p style="font-size:12px;color:var(--pvf-muted);margin-top:8px">5 commenti raccolti tra Reddit, YouTube e X · selezionati per rappresentatività</p>
-<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta gas del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
-<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta gas del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta gas del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta gas del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
 </div>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.a2aenergia.eu#org","name":"A2A Energia S.p.A.","url":"https://www.a2aenergia.eu","address":{"@type":"PostalAddress","addressLocality":"Milano"}},{"@type":"WebSite","@id":"https://www.papernest.it#website","url":"https://www.papernest.it","name":"Papernest Italia"},{"@type":"WebPage","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#webpage","url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/","name":"Migliori offerte gas A2A di maggio 2026","isPartOf":{"@id":"https://www.papernest.it#website"},"description":"Confronta le offerte gas A2A Energia di maggio 2026: tariffe fisse e variabili indicizzate PSV. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.","datePublished":"2026-05-07"},{"@type":"Article","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#article","headline":"Migliori offerte gas A2A di maggio 2026","mainEntityOfPage":{"@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#webpage"},"about":{"@id":"https://www.a2aenergia.eu#org"},"datePublished":"2026-05-07","dateModified":"2026-05-07","author":{"@type":"Organization","name":"papernest"}},{"@type":"ItemList","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#itemlist","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Offer","name":"A2A CLICK - GAS","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":2,"item":{"@type":"Offer","name":"A2A EASY GAS","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":3,"item":{"@type":"Offer","name":"A2A FULL GAS","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":4,"item":{"@type":"Offer","name":"A2A READY 12 GAS","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":5,"item":{"@type":"Offer","name":"A2A START GAS","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":6,"item":{"@type":"Offer","name":"ESCLUSIVA2A - GAS","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":7,"item":{"@type":"Offer","name":"SMART BUSINESS - GAS","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":8,"item":{"@type":"Offer","name":"SMART BUSINESS+ GAS","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":9,"item":{"@type":"Offer","name":"SMART CASA GAS","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":10,"item":{"@type":"Offer","name":"SMART CASA+ GAS","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":11,"item":{"@type":"Offer","name":"A2A PLACET FISSA GAS CONDOMINIO","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":12,"item":{"@type":"Offer","name":"A2A PLACET VARIABILE GAS CONDOMINIO","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}}],"numberOfItems":12},{"@type":"AggregateOffer","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#aggoffer","offerCount":"12","lowPrice":"PLACEHOLDER","highPrice":"PLACEHOLDER","priceCurrency":"EUR","seller":{"@id":"https://www.a2aenergia.eu#org"}},{"@type":"Service","@id":"https://www.a2aenergia.eu#service-gas","serviceType":"Fornitura energia","provider":{"@id":"https://www.a2aenergia.eu#org"}},{"@type":"FAQPage","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#faq","mainEntity":[{"@type":"Question","name":"Quanto costa il gas con A2A Energia nel 2026?","acceptedAnswer":{"@type":"Answer","text":"Il costo dipende dall'offerta scelta. A2A propone tariffe a prezzo fisso (€/Smc bloccato 12-24 mesi) e variabili (PSV + spread). Per 1.400 Smc/anno la stima va da circa 30 a 50 €/mese a seconda della tariffa."}},{"@type":"Question","name":"Conviene scegliere A2A invece di Eni o Enel sul gas?","acceptedAnswer":{"@type":"Answer","text":"Dipende dal profilo: A2A è competitiva sul Nord Italia (Brescia, Milano), con app evoluta MyA2A e numeri verde dedicati. Sui prezzi è in linea con Eni Plenitude e leggermente sotto Enel sul variabile. Vedi la dashboard sopra per il confronto offerta per offerta."}},{"@type":"Question","name":"Posso passare al gas A2A solo se abito a Milano?","acceptedAnswer":{"@type":"Answer","text":"No. A2A Energia opera su tutto il territorio nazionale. La sede storica resta a Milano ma i servizi sono erogati ovunque tramite distributori locali (Italgas, Unareti, ecc.)."}},{"@type":"Question","name":"Come si calcola la prima bolletta gas A2A?","acceptedAnswer":{"@type":"Answer","text":"La prima bolletta arriva 60-90 giorni dopo lo switch. Quota energia = €/Smc × Smc consumati. Quota fissa = CCV / 12. Più oneri sistema (RC/RE/QT) e imposte (accise + IVA), tutti regolati ARERA."}},{"@type":"Question","name":"Quanto tempo serve per passare al gas A2A?","acceptedAnswer":{"@type":"Answer","text":"Lo switch tecnico richiede 30-60 giorni totali: firma contratto giorno 0-2, diritto di recesso 14 giorni, switch automatico col distributore entro 30 giorni dalla richiesta, attivazione effettiva il 1° del mese successivo. Nessuna interruzione di fornitura."}},{"@type":"Question","name":"Quali documenti servono per attivare A2A gas?","acceptedAnswer":{"@type":"Answer","text":"Codice PDR (14 caratteri sulla bolletta), documento d'identità + codice fiscale, IBAN per domiciliazione (richiesta su molte offerte), indirizzo fornitura completo. Per voltura serve in più la lettura contatore al passaggio."}},{"@type":"Question","name":"Cosa succede se cambio idea dopo aver firmato il contratto gas A2A?","acceptedAnswer":{"@type":"Answer","text":"Hai 14 giorni di diritto di ripensamento (D.Lgs 206/2005 art. 52) — puoi annullare senza penali. Modalità: raccomandata A/R o PEC al servizio clienti A2A. Dopo 14 giorni il contratto diventa vincolante."}}]},{"@type":"BreadcrumbList","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.papernest.it/"},{"@type":"ListItem","position":2,"name":"Luce e gas","item":"https://www.papernest.it/luce-gas/"},{"@type":"ListItem","position":3,"name":"Fornitori energia","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"},{"@type":"ListItem","position":4,"name":"A2A","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/"},{"@type":"ListItem","position":5,"name":"Migliori offerte gas A2A di maggio 2026","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/"}]}],"_meta":{"variant":"A","axis":"gas","fornitore":"a2a","entities_used":["A2A Calore e Servizi","PSV","ARERA"],"description":"Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"}}</script>
 </body></html>

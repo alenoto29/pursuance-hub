@@ -99,8 +99,10 @@ def gate_inline_style_max(intro, testo):
 
 
 def gate_h1_count(intro):
+    """No embedded H1: WP injects H1 from page title automatically — emitting one
+    from the build creates a duplicate H1 on the rendered page."""
     n = len(re.findall(r"<h1[^>]*>", intro))
-    return _check(f"h1_count_one (n={n})", n == 1)
+    return _check(f"h1_count_zero (n={n})", n == 0)
 
 
 def gate_h2_count(testo, min_n=5):
