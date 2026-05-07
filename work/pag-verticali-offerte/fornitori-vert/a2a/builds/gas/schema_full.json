@@ -1,0 +1,593 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.a2aenergia.eu#org",
+      "name": "A2A Energia S.p.A.",
+      "url": "https://www.a2aenergia.eu",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      },
+      "legalName": "A2A Energia S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/a2a-logo.png"
+      },
+      "foundingDate": "2008",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800199955",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800048048",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/",
+      "name": "Migliori offerte gas A2A di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte gas A2A Energia di maggio 2026: tariffe fisse e variabili indicizzate PSV. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
+      "datePublished": "2026-05-07",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#article",
+      "headline": "Migliori offerte gas A2A di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#webpage"
+      },
+      "about": {
+        "@id": "https://www.a2aenergia.eu#org"
+      },
+      "datePublished": "2026-05-07",
+      "dateModified": "2026-05-07",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "A2A Click - Gas",
+            "description": "Prezzo fisso bloccato 12 mesi a — €/Smc. CCV 108.00 €/anno. Codice ARERA 000294GSFML01XXA2AClick260431571.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSFML01XXA2AClick260431571",
+            "validFrom": "2026-05-07",
+            "validThrough": "2027-05-07"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "A2A Easy Gas",
+            "description": "Tariffa indicizzata PSV con spread — €/Smc. CCV 150.00 €/anno. Codice ARERA 000294GSVML01XXA2AEasyG260431609.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSVML01XXA2AEasyG260431609",
+            "validFrom": "2026-05-07",
+            "validThrough": "2027-05-07"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "A2A Full Gas",
+            "description": "Prezzo fisso bloccato 24 mesi a — €/Smc. CCV 135.00 €/anno. Codice ARERA 000294GSFML01XXA2AFullD260431619.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSFML01XXA2AFullD260431619",
+            "validFrom": "2026-05-07",
+            "validThrough": "2028-05-07",
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-37.50",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus One Shot"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "A2A Ready 12 Gas",
+            "description": "Prezzo fisso bloccato 12 mesi a — €/Smc. CCV 108.00 €/anno. Codice ARERA 000294GSFML01XXA2AReady260431587.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSFML01XXA2AReady260431587",
+            "validFrom": "2026-05-07",
+            "validThrough": "2027-05-07"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "A2A Start Gas",
+            "description": "Prezzo fisso bloccato 24 mesi a — €/Smc. CCV 114.00 €/anno. Codice ARERA 000294GSFML01XXA2AStart260431617.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSFML01XXA2AStart260431617",
+            "validFrom": "2026-05-07",
+            "validThrough": "2028-05-07",
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-37.50",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus One Shot"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Offer",
+            "name": "Esclusiva2A - Gas",
+            "description": "Prezzo fisso bloccato 12 mesi a — €/Smc. CCV 114.00 €/anno. Codice ARERA 000294GSFML01XXEsclDomG260431568.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSFML01XXEsclDomG260431568",
+            "validFrom": "2026-05-07",
+            "validThrough": "2027-05-07"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Offer",
+            "name": "Smart Business - Gas",
+            "description": "Tariffa indicizzata PSV con spread — €/Smc. CCV 180.00 €/anno. Codice ARERA 000294GSVML01XXSmartBus260431593.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSVML01XXSmartBus260431593",
+            "validFrom": "2026-05-07",
+            "validThrough": "2027-05-07"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Offer",
+            "name": "Smart Business+ Gas",
+            "description": "Tariffa indicizzata PSV con spread — €/Smc. CCV 216.00 €/anno. Codice ARERA 000294GSVML01XXSmartBuP260431595.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSVML01XXSmartBuP260431595",
+            "validFrom": "2026-05-07",
+            "validThrough": "2027-05-07"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Offer",
+            "name": "Smart Casa Gas",
+            "description": "Tariffa indicizzata PSV con spread — €/Smc. CCV 114.00 €/anno. Codice ARERA 000294GSVML01XXSmartCas260431613.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSVML01XXSmartCas260431613",
+            "validFrom": "2026-05-07",
+            "validThrough": "2027-05-07",
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-30.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus One Shot"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Offer",
+            "name": "Smart Casa+ Gas",
+            "description": "Tariffa indicizzata PSV con spread — €/Smc. CCV 135.00 €/anno. Codice ARERA 000294GSVML01XXSmartCas260431615.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSVML01XXSmartCas260431615",
+            "validFrom": "2026-05-07",
+            "validThrough": "2027-05-07",
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-30.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus One Shot"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Offer",
+            "name": "A2A Placet Fissa Gas Condominio",
+            "description": "Prezzo fisso bloccato — mesi a — €/Smc. CCV 144.00 €/anno. Codice ARERA 000294GSFMP01XXPlacetFC260431558.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSFMP01XXPlacetFC260431558",
+            "validFrom": "2026-05-07"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Offer",
+            "name": "A2A Placet Variabile Gas Condominio",
+            "description": "Tariffa indicizzata PSV con spread — €/Smc. Codice ARERA 000294GSVMP01XXPlacetVC260431563.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.a2aenergia.eu#org"
+            },
+            "url": "https://www.a2aenergia.eu/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.a2aenergia.eu#service-gas"
+            },
+            "sku": "000294GSVMP01XXPlacetVC260431563",
+            "validFrom": "2026-05-07"
+          }
+        }
+      ],
+      "numberOfItems": 12,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#aggoffer",
+      "offerCount": "12",
+      "lowPrice": "PLACEHOLDER",
+      "highPrice": "PLACEHOLDER",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.a2aenergia.eu#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-07",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.a2aenergia.eu#service-gas"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "MTQ",
+        "minPrice": "0",
+        "maxPrice": "0"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.a2aenergia.eu#service-gas",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.a2aenergia.eu#org"
+      },
+      "name": "Fornitura gas A2A",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte gas A2A Energia di maggio 2026: tariffe fisse e variabili indicizzate PSV. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
+      "category": "Gas naturale",
+      "brand": {
+        "@id": "https://www.a2aenergia.eu#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto costa il gas con A2A Energia nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il costo dipende dall'offerta scelta. A2A propone tariffe a prezzo fisso (€/Smc bloccato 12-24 mesi) e variabili (PSV + spread). Per 1.400 Smc/anno la stima va da circa 30 a 50 €/mese a seconda della tariffa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conviene scegliere A2A invece di Eni o Enel sul gas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dipende dal profilo: A2A è competitiva sul Nord Italia (Brescia, Milano), con app evoluta MyA2A e numeri verde dedicati. Sui prezzi è in linea con Eni Plenitude e leggermente sotto Enel sul variabile. Vedi la dashboard sopra per il confronto offerta per offerta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso passare al gas A2A solo se abito a Milano?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A2A Energia opera su tutto il territorio nazionale. La sede storica resta a Milano ma i servizi sono erogati ovunque tramite distributori locali (Italgas, Unareti, ecc.)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si calcola la prima bolletta gas A2A?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La prima bolletta arriva 60-90 giorni dopo lo switch. Quota energia = €/Smc × Smc consumati. Quota fissa = CCV / 12. Più oneri sistema (RC/RE/QT) e imposte (accise + IVA), tutti regolati ARERA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto tempo serve per passare al gas A2A?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo switch tecnico richiede 30-60 giorni totali: firma contratto giorno 0-2, diritto di recesso 14 giorni, switch automatico col distributore entro 30 giorni dalla richiesta, attivazione effettiva il 1° del mese successivo. Nessuna interruzione di fornitura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali documenti servono per attivare A2A gas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Codice PDR (14 caratteri sulla bolletta), documento d'identità + codice fiscale, IBAN per domiciliazione (richiesta su molte offerte), indirizzo fornitura completo. Per voltura serve in più la lettura contatore al passaggio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede se cambio idea dopo aver firmato il contratto gas A2A?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hai 14 giorni di diritto di ripensamento (D.Lgs 206/2005 art. 52) — puoi annullare senza penali. Modalità: raccomandata A/R o PEC al servizio clienti A2A. Dopo 14 giorni il contratto diventa vincolante."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "A2A",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Migliori offerte gas A2A di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "gas",
+    "fornitore": "a2a",
+    "entities_used": [
+      "A2A Calore e Servizi",
+      "PSV",
+      "ARERA"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}
