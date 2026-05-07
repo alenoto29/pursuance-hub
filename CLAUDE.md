@@ -78,8 +78,8 @@ Route ad alto vincolo (dove sbagliare costa di più — per tutte le altre consu
 | cta-analysis | `work/cta-analysis/` | CLAUDE.md |
 | sentiment-energia | `work/sentiment-energia/` | CLAUDE.md |
 | recensioni-sentiment | `work/recensioni-sentiment/` | CLAUDE.md + SPEC.md |
-| pag-verticali-offerte | `work/pag-verticali-offerte/` | CLAUDE.md (root + `offerte-vert/CLAUDE.md` + `fornitori-vert/CLAUDE.md` quando creato) |
-| fornitori-vert (NEW skill) | `work/pag-verticali-offerte/fornitori-vert/` | spec `docs/superpowers/specs/2026-05-06-fornitori-vert-template-design.md` + plan `docs/superpowers/plans/2026-05-06-generate-supplier-page.md` (NOT YET IMPLEMENTED, pilot A2A+Eni `/luce/`) |
+| pag-verticali-offerte | `work/pag-verticali-offerte/` | CLAUDE.md (root + `offerte-vert/CLAUDE.md` + `fornitori-vert/CLAUDE.md`) |
+| fornitori-vert | `work/pag-verticali-offerte/fornitori-vert/` | CLAUDE.md + skill `skills/generate-supplier-page/` (Phase A+B+C+D done, pilot A2A 4 sibling 16/16 PASS, Eni next). Spec `docs/superpowers/specs/2026-05-06-fornitori-vert-template-design.md`, plan `docs/superpowers/plans/2026-05-06-generate-supplier-page.md` |
 | compara_podi | `work/compara_podi/` | — (9 subdir podi offerte: luce/gas/condominio/giovani/..., naviga la cartella) |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | team-kit | `work/team-kit/` | CLAUDE.md |

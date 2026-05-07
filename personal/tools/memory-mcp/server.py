@@ -6,10 +6,14 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
-MEMORY_DIR = Path(os.environ.get(
-    "MEMORY_DIR",
-    os.path.expanduser("~/.claude/projects/-Users-alenoto29-Desktop-git/memory"),
-))
+def _default_memory_dir() -> Path:
+    """Infer the Claude Code project memory folder for this repo."""
+    repo_root = Path(__file__).resolve().parents[3]
+    project_slug = re.sub(r"[^A-Za-z0-9_-]", "-", str(repo_root))
+    return Path.home() / ".claude" / "projects" / project_slug / "memory"
+
+
+MEMORY_DIR = Path(os.environ.get("MEMORY_DIR", _default_memory_dir()))
 
 mcp = FastMCP("memory")
 
