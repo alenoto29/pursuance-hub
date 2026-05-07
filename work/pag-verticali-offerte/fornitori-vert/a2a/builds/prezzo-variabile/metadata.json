@@ -60,6 +60,39 @@
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Milano"
+        },
+        "legalName": "A2A Energia S.p.A.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/a2a-logo.png"
+        },
+        "foundingDate": "2008",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+39800199955",
+            "contactType": "customer service",
+            "availableLanguage": "Italian",
+            "areaServed": "IT"
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+39800048048",
+            "contactType": "sales",
+            "availableLanguage": "Italian",
+            "areaServed": "IT"
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+39803500",
+            "contactType": "technical support",
+            "availableLanguage": "Italian",
+            "areaServed": "IT"
+          }
+        ],
+        "areaServed": {
+          "@type": "Country",
+          "name": "Italia"
         }
       },
       {
@@ -77,7 +110,8 @@
           "@id": "https://www.papernest.it#website"
         },
         "description": "Confronta le offerte A2A Energia a prezzo variabile di maggio 2026: tariffe luce indicizzate PUN e gas indicizzate PSV con spread fisso. ARERA aggiornato, recensioni reali.",
-        "datePublished": "2026-05-07"
+        "datePublished": "2026-05-07",
+        "inLanguage": "it-IT"
       },
       {
         "@type": "Article",
@@ -91,9 +125,15 @@
         },
         "datePublished": "2026-05-07",
         "dateModified": "2026-05-07",
+        "inLanguage": "it-IT",
         "author": {
           "@type": "Organization",
           "name": "papernest"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Papernest Italia",
+          "url": "https://www.papernest.it"
         }
       },
       {
@@ -105,11 +145,36 @@
             "position": 1,
             "item": {
               "@type": "Offer",
-              "name": "A2A EASY LUCE",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "A2A Easy Luce",
+              "description": "Tariffa indicizzata PUN con spread 0.0 €/kWh. CCV 150.00 €/anno. Codice ARERA 000294ESVFL01XXA2AEasyL260431608.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294ESVFL01XXA2AEasyL260431608",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07",
+              "price": "0.0000",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "0.0000",
+                "priceCurrency": "EUR",
+                "unitCode": "KWH",
+                "referenceQuantity": {
+                  "@type": "QuantitativeValue",
+                  "value": "1",
+                  "unitCode": "KWH"
+                }
               }
             }
           },
@@ -118,11 +183,36 @@
             "position": 2,
             "item": {
               "@type": "Offer",
-              "name": "SMART BUSINESS - LUCE",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "Smart Business - Luce",
+              "description": "Tariffa indicizzata PUN con spread 0.02 €/kWh. CCV 180.00 €/anno. Codice ARERA 000294ESVFL01XXSmartBus260431592.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294ESVFL01XXSmartBus260431592",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07",
+              "price": "0.0200",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "0.0200",
+                "priceCurrency": "EUR",
+                "unitCode": "KWH",
+                "referenceQuantity": {
+                  "@type": "QuantitativeValue",
+                  "value": "1",
+                  "unitCode": "KWH"
+                }
               }
             }
           },
@@ -131,11 +221,36 @@
             "position": 3,
             "item": {
               "@type": "Offer",
-              "name": "SMART BUSINESS+ LUCE",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "Smart Business+ Luce",
+              "description": "Tariffa indicizzata PUN con spread 0.02 €/kWh. CCV 216.00 €/anno. Codice ARERA 000294ESVML01XXSmartBuP260431594.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294ESVML01XXSmartBuP260431594",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07",
+              "price": "0.0200",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "0.0200",
+                "priceCurrency": "EUR",
+                "unitCode": "KWH",
+                "referenceQuantity": {
+                  "@type": "QuantitativeValue",
+                  "value": "1",
+                  "unitCode": "KWH"
+                }
               }
             }
           },
@@ -144,11 +259,36 @@
             "position": 4,
             "item": {
               "@type": "Offer",
-              "name": "SMART CASA LUCE",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "Smart Casa Luce",
+              "description": "Tariffa indicizzata PUN con spread 0.025 €/kWh. CCV 114.00 €/anno. Codice ARERA 000294ESVFL01XXSmartCas260431598.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294ESVFL01XXSmartCas260431598",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07",
+              "price": "0.0250",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "0.0250",
+                "priceCurrency": "EUR",
+                "unitCode": "KWH",
+                "referenceQuantity": {
+                  "@type": "QuantitativeValue",
+                  "value": "1",
+                  "unitCode": "KWH"
+                }
               }
             }
           },
@@ -157,12 +297,45 @@
             "position": 5,
             "item": {
               "@type": "Offer",
-              "name": "SMART CASA+ LUCE",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "Smart Casa+ Luce",
+              "description": "Tariffa indicizzata PUN con spread 0.025 €/kWh. CCV 135.00 €/anno. Codice ARERA 000294ESVFL01XXSmartCas260431614.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
-              }
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294ESVFL01XXSmartCas260431614",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07",
+              "price": "0.0250",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "0.0250",
+                "priceCurrency": "EUR",
+                "unitCode": "KWH",
+                "referenceQuantity": {
+                  "@type": "QuantitativeValue",
+                  "value": "1",
+                  "unitCode": "KWH"
+                }
+              },
+              "addOn": [
+                {
+                  "@type": "PriceSpecification",
+                  "price": "-23.00",
+                  "priceCurrency": "EUR",
+                  "description": "Sconto: Bonus One Shot"
+                }
+              ]
             }
           },
           {
@@ -170,12 +343,24 @@
             "position": 6,
             "item": {
               "@type": "Offer",
-              "name": "A2A PLACET VARIABILE LUCE BUSINESS",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "A2A Placet Variabile Luce Business",
+              "description": "Tariffa indicizzata PUN con spread — €/kWh. Codice ARERA 000294ESVFP01XXPlacetVB260431564.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
-              }
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294ESVFP01XXPlacetVB260431564",
+              "validFrom": "2026-05-07"
             }
           },
           {
@@ -183,12 +368,25 @@
             "position": 7,
             "item": {
               "@type": "Offer",
-              "name": "A2A EASY GAS",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "A2A Easy Gas",
+              "description": "Tariffa indicizzata PUN con spread — €/kWh. CCV 150.00 €/anno. Codice ARERA 000294GSVML01XXA2AEasyG260431609.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
-              }
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294GSVML01XXA2AEasyG260431609",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07"
             }
           },
           {
@@ -196,12 +394,25 @@
             "position": 8,
             "item": {
               "@type": "Offer",
-              "name": "SMART BUSINESS - GAS",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "Smart Business - Gas",
+              "description": "Tariffa indicizzata PUN con spread — €/kWh. CCV 180.00 €/anno. Codice ARERA 000294GSVML01XXSmartBus260431593.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
-              }
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294GSVML01XXSmartBus260431593",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07"
             }
           },
           {
@@ -209,12 +420,25 @@
             "position": 9,
             "item": {
               "@type": "Offer",
-              "name": "SMART BUSINESS+ GAS",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "Smart Business+ Gas",
+              "description": "Tariffa indicizzata PUN con spread — €/kWh. CCV 216.00 €/anno. Codice ARERA 000294GSVML01XXSmartBuP260431595.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
-              }
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294GSVML01XXSmartBuP260431595",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07"
             }
           },
           {
@@ -222,12 +446,33 @@
             "position": 10,
             "item": {
               "@type": "Offer",
-              "name": "SMART CASA GAS",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "Smart Casa Gas",
+              "description": "Tariffa indicizzata PUN con spread — €/kWh. CCV 114.00 €/anno. Codice ARERA 000294GSVML01XXSmartCas260431613.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
-              }
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294GSVML01XXSmartCas260431613",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07",
+              "addOn": [
+                {
+                  "@type": "PriceSpecification",
+                  "price": "-30.00",
+                  "priceCurrency": "EUR",
+                  "description": "Sconto: Bonus One Shot"
+                }
+              ]
             }
           },
           {
@@ -235,12 +480,33 @@
             "position": 11,
             "item": {
               "@type": "Offer",
-              "name": "SMART CASA+ GAS",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "Smart Casa+ Gas",
+              "description": "Tariffa indicizzata PUN con spread — €/kWh. CCV 135.00 €/anno. Codice ARERA 000294GSVML01XXSmartCas260431615.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
-              }
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294GSVML01XXSmartCas260431615",
+              "validFrom": "2026-05-07",
+              "validThrough": "2027-05-07",
+              "addOn": [
+                {
+                  "@type": "PriceSpecification",
+                  "price": "-30.00",
+                  "priceCurrency": "EUR",
+                  "description": "Sconto: Bonus One Shot"
+                }
+              ]
             }
           },
           {
@@ -248,16 +514,29 @@
             "position": 12,
             "item": {
               "@type": "Offer",
-              "name": "A2A PLACET VARIABILE GAS CONDOMINIO",
-              "category": "variabile",
-              "areaServed": "IT",
+              "name": "A2A Placet Variabile Gas Condominio",
+              "description": "Tariffa indicizzata PUN con spread — €/kWh. Codice ARERA 000294GSVMP01XXPlacetVC260431563.",
+              "category": "Tariffa variabile indicizzata PUN",
+              "priceCurrency": "EUR",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "availability": "https://schema.org/InStock",
               "seller": {
                 "@id": "https://www.a2aenergia.eu#org"
-              }
+              },
+              "url": "https://www.a2aenergia.eu/casa/offerte",
+              "itemOffered": {
+                "@id": "https://www.a2aenergia.eu#service-luce"
+              },
+              "sku": "000294GSVMP01XXPlacetVC260431563",
+              "validFrom": "2026-05-07"
             }
           }
         ],
-        "numberOfItems": 12
+        "numberOfItems": 12,
+        "itemListOrder": "https://schema.org/ItemListOrderAscending"
       },
       {
         "@type": "AggregateOffer",
@@ -268,6 +547,22 @@
         "priceCurrency": "EUR",
         "seller": {
           "@id": "https://www.a2aenergia.eu#org"
+        },
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-05-07",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Italia"
+        },
+        "itemOffered": {
+          "@id": "https://www.a2aenergia.eu#service-luce"
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "EUR",
+          "unitCode": "KWH",
+          "minPrice": "0.0000",
+          "maxPrice": "0.0250"
         }
       },
       {
@@ -275,6 +570,16 @@
         "@id": "https://www.a2aenergia.eu#service-prezzo-variabile",
         "serviceType": "Fornitura energia",
         "provider": {
+          "@id": "https://www.a2aenergia.eu#org"
+        },
+        "name": "Fornitura energia A2A",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Italia"
+        },
+        "description": "Confronta le offerte A2A Energia a prezzo variabile di maggio 2026: tariffe luce indicizzate PUN e gas indicizzate PSV con spread fisso. ARERA aggiornato, recensioni reali.",
+        "category": "Energia elettrica",
+        "brand": {
           "@id": "https://www.a2aenergia.eu#org"
         }
       },
@@ -450,7 +755,7 @@
     },
     {
       "status": "PASS",
-      "check": "wp_codice_split (intro_chars=16525, testo_chars=38964)"
+      "check": "wp_codice_split (intro_chars=16525, testo_chars=47176)"
     },
     {
       "status": "PASS",
