@@ -1,52 +1,20 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Preview · A2A /luce/ · papernest</title>
-<style>body{max-width:1100px;margin:0 auto;padding:20px;font-family:'Avenir',-apple-system,sans-serif;background:#fafaf9}.preview-header{padding:14px 18px;background:#212430;color:#fff;border-radius:8px;margin-bottom:24px}.preview-header h1{margin:0;font-size:18px}.preview-header p{margin:4px 0 0;font-size:12px;color:#a5a3ff}.preview-block{margin-bottom:32px;padding:20px;background:#fff;border-radius:8px;border:1px solid #e7e5e4}.preview-label{font-size:11px;font-weight:700;text-transform:uppercase;color:#5a52ff;letter-spacing:.5px;margin-bottom:8px}</style>
-</head>
-<body>
-<div class="preview-header"><h1>Preview · A2A /luce/ · papernest</h1><p>Build pipeline B.3 + B.5 + B.6 · 16/16 QA gates PASS · pilot pre-P2b stub</p></div>
-<div class="preview-block"><div class="preview-label">codice_intro (campo WP intro)</div>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A2A /luce/ preview</title>
+<style>body{max-width:1100px;margin:32px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#212430}</style>
+</head><body>
 <style>
 :root{--pvf-primary:#5a52ff;--pvf-primary-700:#3e38b2;--pvf-primary-50:#f6f5ff;--pvf-primary-100:#f1f0ff;--pvf-navy:#212430;--pvf-text:#383c4c;--pvf-muted:#63697f;--pvf-subtle:#81859a;--pvf-border:#e7e5e4;--pvf-bg-soft:#fafaf9;--pvf-success:#00bc7d;--pvf-warning:#fd9a00;--pvf-shadow:0 2px 12px 1px rgba(127,131,152,0.20)}
-.pvf-wrap{font-family:inherit !important;color:var(--pvf-navy);font-size:14px;line-height:1.55}
-.pvf-wrap h1{font-size:30px;font-weight:800;line-height:1.2;margin:8px 0 12px}
-.pvf-wrap h2{font-size:22px;font-weight:700;line-height:1.3;margin:32px 0 12px;color:var(--pvf-navy)}
-.pvf-wrap h3{font-size:16px;font-weight:700;line-height:1.3;margin:8px 0 4px}
-.pvf-wrap h4{font-size:14px;font-weight:700;margin:8px 0 4px}
+.pvf-wrap{font-family:inherit !important;line-height:1.55}
+.pvf-wrap h1{font-weight:800;line-height:1.2;margin:8px 0 12px}
+.pvf-wrap h2{font-weight:700;line-height:1.3;margin:32px 0 12px}
+.pvf-wrap h3{font-weight:700;line-height:1.3;margin:8px 0 4px}
+.pvf-wrap h4{font-weight:700;margin:8px 0 4px}
 .pvf-wrap p{margin:8px 0}
 .pvf-wrap a{color:var(--pvf-primary);font-weight:600}
-.pvf-intro p{font-size:15px;color:var(--pvf-text);margin:10px 0}
 .pvf-arera-pill{display:inline-block;background:#f0f3ff;color:var(--pvf-primary);padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;margin:8px 0}
-.pvf-toppick{margin:14px 0 8px;padding:0;list-style:none}
-.pvf-toppick li{padding:14px 16px;background:var(--pvf-primary-50);border-left:4px solid var(--pvf-primary);border-radius:6px;margin-bottom:8px}
-.pvf-toppick li.var{border-left-color:var(--pvf-warning);background:#fffbf0}
-.pvf-toppick .label{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--pvf-primary);letter-spacing:.5px;margin-bottom:4px}
-.pvf-toppick li.var .label{color:var(--pvf-warning)}
-.pvf-toppick h3{display:inline;font-size:16px;font-weight:700}
-.pvf-toppick .price-inline{font-weight:800;color:var(--pvf-navy)}
-.pvf-toppick .desc{font-size:13px;color:var(--pvf-text);margin-top:6px;line-height:1.5}
-.pvf-cta{background:linear-gradient(135deg,#8a85ff,var(--pvf-primary),var(--pvf-primary-700));color:#fff;padding:20px;border-radius:12px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin:24px 0}
-.pvf-cta h3{color:#fff;font-size:18px;margin:0 0 4px}
-.pvf-cta p{color:#e0deff;margin:0;font-size:13px}
-.pvf-cta button{background:#fff;color:var(--pvf-primary);padding:10px 20px;border:0;border-radius:6px;font-weight:700;cursor:pointer}
-.pvf-shortcode{background:#fef9c3;border:2px dashed #facc15;color:#713f12;padding:12px;text-align:center;border-radius:8px;font-family:monospace;font-size:12px;margin:12px 0}
-.pvf-dash{background:var(--pvf-bg-soft);border:1px solid var(--pvf-border);border-radius:8px;padding:14px;margin:16px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.pvf-dash label{font-size:12px;font-weight:600;color:var(--pvf-text)}
-.pvf-chips{display:flex;gap:6px;flex-wrap:wrap}
-.pvf-chip{background:#fff;border:1px solid var(--pvf-border);padding:6px 12px;border-radius:9999px;font-size:12px;cursor:pointer;color:var(--pvf-text)}
-.pvf-chip.active{background:var(--pvf-primary);color:#fff;border-color:var(--pvf-primary)}
-.pvf-dash select,.pvf-dash input{border:1px solid var(--pvf-border);border-radius:6px;padding:6px 10px;font-size:12px;background:#fff}
-.pvf-dash input{width:160px}
-.pvf-dash-meta{font-size:12px;color:var(--pvf-muted);margin-left:auto}
-.pvf-list{display:flex;flex-direction:column;gap:8px;margin:8px 0}
-details.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;transition:box-shadow .2s}
-details.pvf-card[open]{box-shadow:var(--pvf-shadow);border-color:var(--pvf-primary-100)}
-details.pvf-card summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center}
-details.pvf-card summary::-webkit-details-marker{display:none}
-details.pvf-card summary::marker{display:none}
+.pvf-list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow)}
+.pvf-card-head{padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--pvf-bg-soft);border-bottom:1px solid var(--pvf-border)}
 .pvf-sum-badges{display:flex;gap:4px;flex-wrap:wrap;flex-direction:column}
 .pvf-sum-name{display:flex;flex-direction:column;gap:2px}
 .pvf-sum-name h3{font-size:16px;margin:0;font-weight:800;color:var(--pvf-navy)}
@@ -54,32 +22,32 @@ details.pvf-card summary::marker{display:none}
 .pvf-sum-price{text-align:right}
 .pvf-sum-price .p{font-size:22px;font-weight:800;color:var(--pvf-primary);line-height:1}
 .pvf-sum-price .p small{font-size:11px;font-weight:400;color:var(--pvf-muted)}
-.pvf-sum-arrow{width:32px;height:32px;border-radius:50%;background:var(--pvf-primary-50);color:var(--pvf-primary);display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s}
-details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 .pvf-badge-tipo{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;display:inline-block}
 .pvf-badge-tipo.var{background:#fef9c3;color:#713f12}
 .pvf-badge-dur{background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;display:inline-block}
-.pvf-body{padding:0 18px 18px;border-top:1px solid var(--pvf-border)}
-.pvf-body .disclaimer{font-size:11px;color:var(--pvf-subtle);margin:10px 0 14px;font-style:italic}
-.pvf-body .specs{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.pvf-body{padding:14px 18px}
+.pvf-body .disclaimer{font-size:11px;color:var(--pvf-subtle);margin:0 0 10px;font-style:italic}
+.pvf-body .specs{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
 .pvf-body .specs tr{border-bottom:1px solid var(--pvf-border)}
 .pvf-body .specs th{text-align:left;padding:8px 4px;font-weight:600;color:var(--pvf-muted);width:40%}
 .pvf-body .specs td{padding:8px 4px;color:var(--pvf-text);font-weight:500}
-.pvf-body .conditions{font-size:12px;color:var(--pvf-text);margin:14px 0;line-height:1.55;background:var(--pvf-bg-soft);padding:12px;border-radius:6px;border-left:3px solid var(--pvf-primary)}
+.pvf-body .conditions{font-size:12px;color:var(--pvf-text);margin:12px 0;line-height:1.55;background:var(--pvf-bg-soft);padding:12px;border-radius:6px;border-left:3px solid var(--pvf-primary)}
 .pvf-body .conditions strong{color:var(--pvf-navy)}
-.pvf-body .ext-link{display:inline-block;font-size:12px;color:var(--pvf-primary);font-weight:600;margin:8px 0;text-decoration:none}
+.pvf-body .ext-link{display:inline-block;font-size:12px;color:var(--pvf-primary);font-weight:600;margin:6px 0;text-decoration:none}
 .pvf-body .ext-link:hover{text-decoration:underline}
-.pvf-body .cta-row{display:flex;gap:8px;margin-top:14px}
-.pvf-body .btn-primary{flex:1;background:var(--pvf-primary);color:#fff;border:0;padding:10px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
-.pvf-body .btn-secondary{background:#fff;color:var(--pvf-primary);border:1px solid var(--pvf-primary);padding:10px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
-.pvf-fv p{font-size:14px;color:var(--pvf-text);margin:10px 0}
-.pvf-formula{background:var(--pvf-navy);color:#fff;padding:14px 18px;border-radius:8px;font-family:monospace;font-size:13px;margin:12px 0}
-.pvf-formula .l{margin:4px 0}
-.pvf-formula .label-form{color:#a5a3ff}
+.pvf-body .cta-row{display:flex;margin-top:12px}
+.pvf-body .btn-primary{flex:0 0 auto;background:var(--pvf-primary);color:#fff;border:0;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
+.pvf-body .btn-primary:hover{background:var(--pvf-primary-700);color:#fff}
+.pvf-fv p{margin:10px 0}
+.pvf-painlist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pvf-painlist > div{background:var(--pvf-bg-soft);border:1px solid var(--pvf-border);border-radius:8px;padding:14px 16px}
+.pvf-painlist h3{font-size:15px;margin:0 0 8px}
+.pvf-painlist h3.fisso-h{color:var(--pvf-primary)}
+.pvf-painlist h3.var-h{color:var(--pvf-warning)}
+.pvf-painlist ul{margin:6px 0 0;padding-left:18px}
+.pvf-painlist li{font-size:13px;margin:5px 0;line-height:1.5}
 .pvf-procon{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
-.pvf-procon th{background:var(--pvf-primary-50);color:var(--pvf-navy);padding:12px 14px;text-align:left;font-weight:700;font-size:13px;border-bottom:2px solid var(--pvf-primary-100)}
-.pvf-procon th.fisso-col{color:var(--pvf-primary)}
-.pvf-procon th.var-col{color:var(--pvf-warning)}
+.pvf-procon th{background:var(--pvf-primary);color:#fff;padding:12px 14px;text-align:left;font-weight:700;font-size:13px}
 .pvf-procon td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);color:var(--pvf-text);vertical-align:top}
 .pvf-procon tr:last-child td{border-bottom:0}
 .pvf-procon .aspetto{font-weight:600;color:var(--pvf-navy);background:var(--pvf-bg-soft);width:24%}
@@ -90,30 +58,27 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 .pvf-tl:before{content:"";position:absolute;left:30px;top:0;bottom:0;width:3px;background:var(--pvf-primary-100)}
 .pvf-tl-step{position:relative;padding:0 0 28px 80px;min-height:80px}
 .pvf-tl-step .num{position:absolute;left:14px;top:0;background:var(--pvf-primary);color:#fff;width:34px;height:34px;border-radius:50%;line-height:34px;text-align:center;font-weight:700;z-index:1;font-size:14px}
-.pvf-tl-step h4{font-size:15px;margin:6px 0 4px}
-.pvf-tl-step p{font-size:13px;color:var(--pvf-text);margin:4px 0}
+.pvf-tl-step h4{margin:6px 0 4px}
+.pvf-tl-step p{margin:4px 0}
 .pvf-tl-step .meta{font-size:11px;color:var(--pvf-subtle);font-style:italic}
-.pvf-tl-step ul{font-size:13px;color:var(--pvf-text);margin:4px 0;padding-left:20px}
+.pvf-tl-step ul{margin:4px 0;padding-left:20px}
 .pvf-tl-step ul li{margin:3px 0}
 .pvf-vsa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
 .pvf-vsa-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:18px}
-.pvf-vsa-card h3{font-size:16px;color:var(--pvf-primary);margin-top:0;margin-bottom:6px}
-.pvf-vsa-card p{font-size:13px;color:var(--pvf-text);margin:8px 0}
-.pvf-vsa-card ul{font-size:12px;color:var(--pvf-text);margin:8px 0 0;padding-left:18px}
+.pvf-vsa-card h3{color:var(--pvf-primary);margin-top:0;margin-bottom:6px}
+.pvf-vsa-card p{margin:8px 0}
+.pvf-vsa-card ul{margin:8px 0 0;padding-left:18px}
 .pvf-vsa-card ul li{margin:4px 0}
-.pvf-vsa-card .meta-foot{font-size:11px;color:var(--pvf-subtle);text-transform:uppercase;letter-spacing:.5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--pvf-border)}
-.pvf-vsa-card .meta-foot strong{color:var(--pvf-navy);font-size:12px}
-.pvf-nv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
-.pvf-nv-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;transition:border-color .2s}
-.pvf-nv-card:hover{border-color:var(--pvf-primary-100)}
-.pvf-nv-card .icon{width:44px;height:44px;border-radius:8px;background:var(--pvf-primary-50);color:var(--pvf-primary);display:flex;align-items:center;justify-content:center;font-size:20px}
-.pvf-nv-card .content{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pvf-nv-card .num{font-size:18px;font-weight:800;color:var(--pvf-navy);font-family:monospace;letter-spacing:.5px}
-.pvf-nv-card .label{font-size:13px;font-weight:700;color:var(--pvf-navy)}
-.pvf-nv-card .desc{font-size:12px;color:var(--pvf-muted);line-height:1.4}
-.pvf-nv-card .hours{font-size:11px;color:var(--pvf-subtle);margin-top:4px;font-style:italic}
-.pvf-nv-card.warn{border-color:var(--pvf-warning);background:#fffbf0}
-.pvf-nv-card.warn .icon{background:#fef3c7;color:var(--pvf-warning)}
+.pvf-vsa-card .meta-foot{font-size:12px;color:var(--pvf-subtle);text-transform:uppercase;letter-spacing:.5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--pvf-border)}
+.pvf-vsa-card .meta-foot strong{color:var(--pvf-navy)}
+.pvf-nv-table{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
+.pvf-nv-table th{background:var(--pvf-primary);color:#fff;padding:12px 14px;text-align:left;font-weight:700}
+.pvf-nv-table td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);vertical-align:top}
+.pvf-nv-table tr:last-child td{border-bottom:0}
+.pvf-nv-table td.servizio{font-weight:600;color:var(--pvf-navy);width:28%;background:var(--pvf-bg-soft)}
+.pvf-nv-table td.numero{font-family:monospace;font-weight:800;color:var(--pvf-navy);font-size:15px;width:22%}
+.pvf-nv-table td.orari{font-size:12px;color:var(--pvf-muted);width:24%}
+.pvf-nv-table td.note{font-size:12px;color:var(--pvf-text);line-height:1.5}
 .pvf-carousel{position:relative;background:var(--pvf-bg-soft);padding:20px;border-radius:12px;margin:16px 0;overflow:hidden}
 .pvf-carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
 .pvf-carousel-card{flex:0 0 320px;background:#fff;border:1px solid var(--pvf-border);border-radius:10px;padding:18px;scroll-snap-align:start;display:flex;flex-direction:column}
@@ -129,190 +94,297 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 .pvf-carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:#fff;border:1px solid var(--pvf-border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:var(--pvf-shadow);color:var(--pvf-navy)}
 .pvf-carousel-nav.prev{left:6px}
 .pvf-carousel-nav.next{right:6px}
-@media(max-width:720px){.pvf-vsa{grid-template-columns:1fr}.pvf-nv{grid-template-columns:1fr}.pvf-cta{grid-template-columns:1fr}}
+@media(max-width:720px){.pvf-vsa,.pvf-painlist{grid-template-columns:1fr}.pvf-card-head{grid-template-columns:1fr;gap:8px}.pvf-sum-price{text-align:left}.pvf-nv-table,.pvf-nv-table tbody,.pvf-nv-table tr,.pvf-nv-table td{display:block;width:100%}.pvf-nv-table thead{display:none}.pvf-nv-table tr{margin-bottom:8px;border:1px solid var(--pvf-border);border-radius:6px}.pvf-nv-table td{border-bottom:1px solid var(--pvf-border)}.pvf-nv-table td:last-child{border-bottom:0}}
 </style>
 
 <div class="pvf-wrap">
 <h1>Migliori offerte luce A2A di maggio 2026</h1>
-<div class="pvf-intro">
-<p>A maggio 2026, <a href="/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> propone <strong>14 offerte luce</strong> sul mercato libero: 8 a prezzo fisso e 6 a prezzo variabile. Le abbiamo confrontate tutte usando i dati ARERA aggiornati e selezionato i due <strong>top pick</strong>: uno per chi cerca stabilità (fisso) e uno per chi vuole giocarsi il PUN (variabile).</p>
+<p>A maggio 2026, <a href="/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> ha 14 offerte luce sul mercato libero: 8 a prezzo fisso e 6 a prezzo variabile. I prezzi che leggi qui sotto vengono dal portale ARERA, stimati per un consumo medio di 2.700 kWh/anno (famiglia 4 persone).</p>
+<p>Tra tutte, due si distinguono. Il <strong>top pick fisso</strong> è <strong>A2A Click Luce</strong> a circa <strong>38,65 € al mese</strong>: prezzo bloccato 12 mesi a 0.13400 €/kWh, CCV 102.00000 €/anno. Se preferisci inseguire il <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">PUN</a>, il <strong>top pick variabile</strong> è <strong>A2A Easy Luce</strong> a circa <strong>12,50 € al mese</strong>: indicizzata con spread 0.00000 €/kWh, durata 12 mesi.</p>
 <p><span class="pvf-arera-pill">Dati ARERA aggiornati al 4 maggio 2026</span></p>
-<p>Trovi sotto i due top pick A2A. Più giù il <a href="#tutte-offerte">confronto completo delle 14 offerte luce A2A</a>, la differenza tra <a href="#fisso-variabile">prezzo fisso e variabile</a>, la <a href="#cambio-fornitore">timeline di cambio fornitore</a> e i <a href="#numero-verde">numeri verdi A2A</a>.</p>
-<ul class="pvf-toppick">
-<li>
-<span class="label">Top pick fisso A2A</span>
-<h3>A2A Click Luce</h3> <span class="price-inline">~ 38,65 € al mese</span>
-<p class="desc">Tariffa <strong>monoraria fissa 12 mesi</strong> a 0.13400 €/kWh, CCV 102.00000 €/anno. Ideale se vuoi protezione contro shock geopolitici sul PUN. <a href="https://www.a2aenergia.eu/casa/offerte" rel="noopener">Vedi condizioni complete →</a></p>
-</li>
-<li class="var">
-<span class="label">Top pick variabile A2A</span>
-<h3>A2A Easy Luce</h3> <span class="price-inline">~ 12,50 € al mese</span>
-<p class="desc">Indicizzata PUN con spread 0.00000 €/kWh, CCV 150.00000 €/anno, durata 12 mesi. Conviene se ti aspetti che il prezzo all'ingrosso scenda. <a href="#tutte-offerte">Vedi le altre 12 offerte luce A2A nel dashboard sotto</a>.</p>
-</li>
-</ul>
+</div>
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
 
-</div>
-<div class="pvf-cta">
-<div><h3>Vuoi consigli su misura?</h3><p>Un esperto papernest ti richiama gratis e ti aiuta a scegliere l'offerta giusta.</p></div>
-<button>Ricontatto gratis →</button>
-</div>
-</div>
-</div>
-<div class="preview-block"><div class="preview-label">codice_testo (campo WP testo)</div>
 <div class="pvf-wrap">
 <h2 id="tutte-offerte">Tutte le altre offerte luce A2A a confronto</h2>
-<p>Sotto trovi il <strong>confronto completo</strong> delle 12 offerte luce A2A (escluse le 2 top pick già viste in intro). Clicca su una offerta per espandere i dettagli completi: prezzo €/kWh, fasce orarie, codice ARERA, condizioni e link all'offerta sul sito ufficiale A2A. Tutti i prezzi sono <strong>stime mensili calcolate per un consumo medio di 2.700 kWh/anno (famiglia 4 persone)</strong>.</p>
-<div class="pvf-dash">
-<label>Tipo:</label>
-<div class="pvf-chips">
-<span class="pvf-chip active">Tutte (12)</span>
-<span class="pvf-chip">Prezzo fisso (7)</span>
-<span class="pvf-chip">Prezzo variabile (5)</span>
-</div>
-<label style="margin-left:12px">Durata:</label>
-<select><option>Qualsiasi</option><option>12 mesi</option><option>24 mesi</option></select>
-<label style="margin-left:12px">Ordina:</label>
-<select><option>Prezzo crescente</option><option>Prezzo decrescente</option><option>Più recenti</option></select>
-<input type="text" placeholder="Cerca offerta…">
-<span class="pvf-dash-meta">12 risultati</span>
-</div>
+<p>Sotto trovi il <strong>confronto completo</strong> delle 12 offerte luce A2A (escluse le 2 top pick già viste in intro). Ogni card mostra prezzo €/kWh, durata, codice ARERA, condizioni e link al sito ufficiale A2A. Tutti i prezzi sono <strong>stime mensili calcolate per un consumo medio di 2.700 kWh/anno (famiglia 4 persone)</strong>.</p>
 <div class="pvf-list">
-<details class="pvf-card">
-<summary>
+<article class="pvf-card">
+<div class="pvf-card-head">
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">24m</span></div>
 <div class="pvf-sum-name"><h3>A2A Full Luce</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ 44,19 €<small>/mese</small></div></div>
-<div class="pvf-sum-arrow">▾</div>
-</summary>
+</div>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
 <table class="specs">
 <tr><th>Prezzo €/kWh</th><td>0.14640 €/kWh (fisso 24m)</td></tr><tr><th>CCV (quota fissa)</th><td>135.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>24m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESFFL01XXA2AFullD260431578</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
 </table>
 <p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 24m, no indicizzazione.</p>
-<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Vedi pagina ufficiale offerta su a2aenergia.eu</a>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
 <div class="cta-row">
-<a class="btn-primary" href="#">Attiva con papernest</a>
-<a class="btn-secondary" href="#">Ricontatto gratis</a>
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</details>
+</article>
 
-<details class="pvf-card" open>
-<summary>
+<article class="pvf-card">
+<div class="pvf-card-head">
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">24m</span></div>
 <div class="pvf-sum-name"><h3>A2A Full Luce Business</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ 52,89 €<small>/mese</small></div></div>
-<div class="pvf-sum-arrow">▾</div>
-</summary>
+</div>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
 <table class="specs">
 <tr><th>Prezzo €/kWh</th><td>0.15360 €/kWh (fisso 24m)</td></tr><tr><th>CCV (quota fissa)</th><td>220.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>24m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESFFL01XXA2AFullB260431582</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
 </table>
 <p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 24m, no indicizzazione.</p>
-<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Vedi pagina ufficiale offerta su a2aenergia.eu</a>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
 <div class="cta-row">
-<a class="btn-primary" href="#">Attiva con papernest</a>
-<a class="btn-secondary" href="#">Ricontatto gratis</a>
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</details>
+</article>
 
-<details class="pvf-card">
-<summary>
+<article class="pvf-card">
+<div class="pvf-card-head">
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
 <div class="pvf-sum-name"><h3>A2A Ready 12 Luce</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ 44,09 €<small>/mese</small></div></div>
-<div class="pvf-sum-arrow">▾</div>
-</summary>
+</div>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
 <table class="specs">
 <tr><th>Prezzo €/kWh</th><td>0.15819 €/kWh (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>102.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESFFL01XXA2AReady260431586</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
 </table>
 <p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 12m, no indicizzazione.</p>
-<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Vedi pagina ufficiale offerta su a2aenergia.eu</a>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
 <div class="cta-row">
-<a class="btn-primary" href="#">Attiva con papernest</a>
-<a class="btn-secondary" href="#">Ricontatto gratis</a>
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</details>
+</article>
 
-<details class="pvf-card">
-<summary>
+<article class="pvf-card">
+<div class="pvf-card-head">
 <div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">24m</span></div>
 <div class="pvf-sum-name"><h3>A2A Start Luce</h3><span class="sub">Tariffa fissa</span></div>
 <div class="pvf-sum-price"><div class="p">~ 41,90 €<small>/mese</small></div></div>
-<div class="pvf-sum-arrow">▾</div>
-</summary>
+</div>
 <div class="pvf-body">
 <p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
 <table class="specs">
 <tr><th>Prezzo €/kWh</th><td>0.14400 €/kWh (fisso 24m)</td></tr><tr><th>CCV (quota fissa)</th><td>114.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>24m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESFML01XXA2AStart260431616</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
 </table>
 <p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 24m, no indicizzazione.</p>
-<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Vedi pagina ufficiale offerta su a2aenergia.eu</a>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
 <div class="cta-row">
-<a class="btn-primary" href="#">Attiva con papernest</a>
-<a class="btn-secondary" href="#">Ricontatto gratis</a>
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
 </div>
 </div>
-</details>
+</article>
+
+<article class="pvf-card">
+<div class="pvf-card-head">
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Esclusiva2A Luce</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 44,15 €<small>/mese</small></div></div>
+</div>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.15400 €/kWh (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>114.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESFML01XXEsclDomE260431569</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
+</div>
+</div>
+</article>
+
+<article class="pvf-card">
+<div class="pvf-card-head">
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Esclusiva2A Luce Business</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 50,55 €<small>/mese</small></div></div>
+</div>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.15800 €/kWh (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>180.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESFML01XXEsclBusL260431572</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
+</div>
+</div>
+</article>
+
+<article class="pvf-card">
+<div class="pvf-card-head">
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">24m</span></div>
+<div class="pvf-sum-name"><h3>Prezzo Sicuro Verde Business</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 49,20 €<small>/mese</small></div></div>
+</div>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.15200 €/kWh (fisso 24m)</td></tr><tr><th>CCV (quota fissa)</th><td>180.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>24m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESFML01XXPSicuroB260431576</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 24m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
+</div>
+</div>
+</article>
+
+<article class="pvf-card">
+<div class="pvf-card-head">
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Smart Business - Luce</h3><span class="sub">Indicizzata PUN</span></div>
+<div class="pvf-sum-price"><div class="p">~ 19,50 €<small>/mese</small></div></div>
+</div>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.02000 €/kWh (variabile 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>180.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESVFL01XXSmartBus260431592</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+<p class="conditions"><strong>Condizioni</strong>: prezzo legato a PUN mensile + spread fisso. Indicizzazione automatica.</p>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
+</div>
+</div>
+</article>
+
+<article class="pvf-card">
+<div class="pvf-card-head">
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Smart Business+ Luce</h3><span class="sub">Indicizzata PUN</span></div>
+<div class="pvf-sum-price"><div class="p">~ 22,50 €<small>/mese</small></div></div>
+</div>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.02000 €/kWh (variabile 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>216.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESVML01XXSmartBuP260431594</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+<p class="conditions"><strong>Condizioni</strong>: prezzo legato a PUN mensile + spread fisso. Indicizzazione automatica.</p>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
+</div>
+</div>
+</article>
+
+<article class="pvf-card">
+<div class="pvf-card-head">
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Smart Casa Luce</h3><span class="sub">Indicizzata PUN</span></div>
+<div class="pvf-sum-price"><div class="p">~ 15,12 €<small>/mese</small></div></div>
+</div>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.02500 €/kWh (variabile 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>114.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESVFL01XXSmartCas260431598</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+<p class="conditions"><strong>Condizioni</strong>: prezzo legato a PUN mensile + spread fisso. Indicizzazione automatica.</p>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
+</div>
+</div>
+</article>
+
+<article class="pvf-card">
+<div class="pvf-card-head">
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Smart Casa+ Luce</h3><span class="sub">Indicizzata PUN</span></div>
+<div class="pvf-sum-price"><div class="p">~ 16,88 €<small>/mese</small></div></div>
+</div>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.02500 €/kWh (variabile 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>135.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESVFL01XXSmartCas260431614</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+<p class="conditions"><strong>Condizioni</strong>: prezzo legato a PUN mensile + spread fisso. Indicizzazione automatica.</p>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
+</div>
+</div>
+</article>
+
+<article class="pvf-card">
+<div class="pvf-card-head">
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo var">Variabile</span><span class="pvf-badge-dur">—</span></div>
+<div class="pvf-sum-name"><h3>A2A Placet Variabile Luce Business</h3><span class="sub">Indicizzata PUN</span></div>
+<div class="pvf-sum-price"><div class="p">~ — €<small>/mese</small></div></div>
+</div>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>— €/kWh (variabile —)</td></tr><tr><th>CCV (quota fissa)</th><td>— €/anno</td></tr><tr><th>Durata blocco</th><td>—</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000294ESVFP01XXPlacetVB260431564</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+<p class="conditions"><strong>Condizioni</strong>: prezzo legato a PUN mensile + spread fisso. Indicizzazione automatica.</p>
+<a class="ext-link" href="https://www.a2aenergia.eu/casa/offerte" rel="noopener" target="_blank">↗ Pagina ufficiale su a2aenergia.eu</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/a2a/offerte/">Scopri di più</a>
+</div>
+</div>
+</article>
 
 </div>
-<p style="text-align:center;font-size:13px;color:var(--pvf-muted);margin:16px 0">↓ <strong>+ 8 offerte</strong> luce A2A (lazy render in scroll · tutte renderizzate server-side per Google)</p>
 </div>
 
+$IT_NRJ0_simulatore_bolletta_fullwidth$
 <div class="pvf-wrap">
-<div class="pvf-shortcode">$IT_NRJ0_simulatore_bolletta_fullwidth$</div>
-<h2 id="fisso-variabile">Prezzo fisso o variabile A2A: cosa scegliere e perché</h2>
+<h2 id="fisso-variabile">Prezzo fisso o variabile A2A: cosa scegliere</h2>
 <div class="pvf-fv">
-<p>La differenza più importante tra le offerte A2A non è il prezzo nominale, ma <strong>come quel prezzo viene calcolato in bolletta</strong>. A2A propone due strutture tariffarie completamente diverse: prezzo fisso (€/kWh bloccato) e prezzo variabile (€/kWh = PUN + spread fisso). Capire quale conviene dipende da tre fattori: la tua tolleranza al rischio, l'orizzonte temporale del contratto e le aspettative sul mercato all'ingrosso italiano.</p>
-<h3>Come si calcola il prezzo fisso A2A in bolletta</h3>
-<p>Le 8 offerte fisse A2A bloccano il valore €/kWh per <strong>12 o 24 mesi</strong>. Indipendentemente da come si muove il <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">PUN</a>, paghi sempre lo stesso prezzo. La quota energia è prevedibile, mentre <a href="https://www.papernest.it/luce-gas/bolletta/imposte/">imposte e oneri</a> restano variabili.</p>
-<div class="pvf-formula">
-<div class="l"><span class="label-form"># Bolletta luce con offerta fissa A2A:</span></div>
-<div class="l">  Quota energia = €/kWh_bloccato × kWh_consumati</div>
-<div class="l">  Quota fissa   = CCV / 12 mesi</div>
-<div class="l">  + oneri sistema (TRAS/DIS/ASOS) + imposte (accise+IVA) → ARERA</div>
-<div class="l"><span class="label-form"># Esempio A2A Click Luce, 225 kWh/mese:</span></div>
-<div class="l">  225 × 0,13400 + 8,5 = <strong style="color:#fff">38,65 €/mese</strong></div>
+<p>Tra le offerte A2A la differenza vera non sta nel prezzo nominale ma in <strong>come quel prezzo reagisce nel tempo</strong>. Con il <strong>prezzo fisso</strong> blocchi il valore €/kWh per 12 o 24 mesi: la bolletta resta uguale anche se il mercato si muove. Con il <strong>prezzo variabile</strong> il costo segue il <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">PUN</a>: paghi meno se i prezzi all'ingrosso scendono, di più se salgono.</p>
+<p>Quale conviene dipende da te: vuoi prevedibilità o flessibilità? Sei disposto a guardare l'andamento mensile o vuoi dimenticare la bolletta per un anno?</p>
+<div class="pvf-painlist">
+<div>
+<h3 class="fisso-h">Quando il prezzo fisso ti fa male</h3>
+<ul>
+<li>Il mercato scende e tu paghi sopra il prezzo medio</li>
+<li>Cambi casa prima della scadenza e paghi penali di recesso</li>
+<li>Bloccato a un valore alto firmato in pieno shock geopolitico</li>
+</ul>
 </div>
-<h3>Come si calcola il prezzo variabile A2A in bolletta</h3>
-<p>Le 6 offerte variabili A2A si basano sul <strong>PUN orario</strong> più uno spread fisso. Se il PUN scende, paghi meno. Se sale (shock geopolitico, inverno freddo), paghi di più.</p>
-<div class="pvf-formula">
-<div class="l"><span class="label-form"># Bolletta luce variabile A2A (spread su PUN):</span></div>
-<div class="l">  Quota energia = (PUN_medio + spread) × kWh_consumati</div>
-<div class="l"><span class="label-form"># Esempio A2A Easy Luce, 225 kWh/mese:</span></div>
-<div class="l">  225 × (0,098 + 0,00000) + 12,5 = <strong style="color:#fff">12,50 €/mese</strong></div>
-<div class="l"><span class="label-form"># Stesso consumo se PUN sale a 0,140:</span></div>
-<div class="l">  225 × (0,140 + 0,00000) + 12,5 = <strong style="color:#fff">44,00 €/mese (+25%)</strong></div>
+<div>
+<h3 class="var-h">Quando il prezzo variabile ti fa male</h3>
+<ul>
+<li>Il PUN schizza in alto e la bolletta raddoppia in un mese</li>
+<li>Inverno freddo o crisi internazionale: spread fisso ma indice fuori controllo</li>
+<li>Budget rigido e stipendio fisso, ma costi che cambiano ogni mese</li>
+</ul>
 </div>
-<h3>Tabella confronto pro/contro: fisso vs variabile A2A</h3>
+</div>
+<h3>Confronto pro e contro: fisso vs variabile A2A</h3>
 <p>Sintesi comparativa per aspetto. Verde = vantaggio, rosso = svantaggio, grigio = neutrale.</p>
 <table class="pvf-procon">
-<thead><tr><th>Aspetto</th><th class="fisso-col">Fisso A2A</th><th class="var-col">Variabile A2A</th></tr></thead>
+<thead><tr><th>Aspetto</th><th>Fisso A2A</th><th>Variabile A2A</th></tr></thead>
 <tbody>
-<tr><td class="aspetto">Prevedibilità bolletta</td><td class="pro">Bolletta uguale 12-24 mesi, zero sorprese</td><td class="contro">Bolletta cambia ogni mese col PUN</td></tr>
-<tr><td class="aspetto">Reazione a shock di mercato</td><td class="pro">Hedging contro rincari (geopolitica, inverno freddo)</td><td class="contro">Esposto a rincari (es. +25% se PUN sale)</td></tr>
-<tr><td class="aspetto">Reazione a ribassi PUN</td><td class="contro">Se PUN scende, paghi più del mercato</td><td class="pro">Cogli automaticamente i ribassi</td></tr>
-<tr><td class="aspetto">Costo €/kWh medio</td><td class="contro">+12% rispetto al variabile (premio per stabilità)</td><td class="pro">Più basso in periodi di PUN calmo</td></tr>
-<tr><td class="aspetto">Numero di offerte A2A disponibili</td><td class="pro">8 offerte fisse</td><td class="pro">6 offerte variabili</td></tr>
-<tr><td class="aspetto">Penali recesso anticipato</td><td class="contro">~25€ + costi rivendita energia</td><td class="pro">Recesso senza penali dopo 12 mesi</td></tr>
-<tr><td class="aspetto">Indicato per</td><td class="neutral">Famiglie con budget rigido, avversi al rischio</td><td class="neutral">Chi monitora il mercato, accetta volatilità</td></tr>
-<tr><td class="aspetto">Verdict A2A</td><td class="pro">Sceglilo se vuoi tranquillità 12-24 mesi</td><td class="pro">Sceglilo se ti aspetti PUN bearish o sai cambiare</td></tr>
+<tr><td class="aspetto">Prevedibilità</td><td class="pro">Bolletta uguale 12-24 mesi, zero sorprese</td><td class="contro">Bolletta cambia ogni mese</td></tr>
+<tr><td class="aspetto">Reazione a shock</td><td class="pro">Hedging contro rincari geopolitici</td><td class="contro">Esposto a rincari (anche +25%)</td></tr>
+<tr><td class="aspetto">Reazione a ribassi</td><td class="contro">Se il PUN scende, paghi più del mercato</td><td class="pro">Cogli i ribassi automaticamente</td></tr>
+<tr><td class="aspetto">Costo medio</td><td class="contro">+12% di premio per la stabilità</td><td class="pro">Più basso in periodi di PUN calmo</td></tr>
+<tr><td class="aspetto">Offerte disponibili</td><td class="pro">8 offerte fisse</td><td class="pro">6 offerte variabili</td></tr>
+<tr><td class="aspetto">Recesso anticipato</td><td class="contro">Costi rivendita energia</td><td class="pro">Senza penali dopo 12 mesi</td></tr>
+<tr><td class="aspetto">Indicato per</td><td class="neutral">Famiglie con budget rigido</td><td class="neutral">Chi monitora il mercato</td></tr>
+<tr><td class="aspetto">Verdetto</td><td class="pro">Tranquillità a 12-24 mesi</td><td class="pro">Flessibilità su orizzonte breve</td></tr>
 </tbody>
 </table>
-<p>Se vuoi confrontare A2A con altri fornitori del mercato libero, il <a href="https://www.papernest.it/luce-gas/compara/offerte-luce/prezzo-fisso/">comparatore offerte fisse</a> e quello <a href="https://www.papernest.it/luce-gas/compara/offerte-luce/prezzo-variabile/">delle variabili</a> ti danno il benchmark di mercato.</p>
-</div>
-<div class="pvf-cta">
-<div><h3>Confronta gratis tutti i fornitori luce</h3><p>Inserisci consumi e ti mostriamo le offerte più convenienti.</p></div>
-<button>Confronta ora →</button>
+<p>Per benchmark contro altri fornitori, vedi <a href="https://www.papernest.it/luce-gas/compara/offerte-luce/prezzo-fisso/">prezzo fisso</a> e <a href="https://www.papernest.it/luce-gas/compara/offerte-luce/prezzo-variabile/">prezzo variabile</a> sul comparatore.</p>
 </div>
 </div>
 
+$IT_NRJ_CTA_fullwidth_general_nrj0$
 <div class="pvf-wrap">
 <h2 id="cambio-fornitore">Come passare a A2A: timeline e documenti necessari</h2>
 <p>Cambiare fornitore luce a A2A è gratuito e richiede 30-60 giorni totali. Non c'è interruzione della fornitura: la procedura di switch è gestita interamente da A2A col tuo distributore locale. Ecco la timeline dettagliata con i documenti da preparare.</p>
@@ -320,7 +392,7 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 <div class="pvf-tl-step">
 <div class="num">1</div>
 <h4>Scegli l'offerta A2A · giorno 0</h4>
-<p>Confronta nelle card sopra, leggi condizioni, fasce orarie e penali recesso. Decidi tra fisso (— opzioni) o variabile (—). Se non sai quale scegliere, usa il <a href="https://www.papernest.it/luce-gas/compara/">comparatore</a> papernest per benchmark contro altri fornitori.</p>
+<p>Confronta nelle card sopra, leggi condizioni, fasce orarie e penali. Decidi tra fisso (— opzioni) o variabile (—). Se non sai quale scegliere, usa il <a href="https://www.papernest.it/luce-gas/compara/">comparatore</a> papernest.</p>
 <p class="meta">Tempo: 10-15 minuti di analisi</p>
 </div>
 <div class="pvf-tl-step">
@@ -328,7 +400,7 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 <h4>Prepara i documenti · giorno 0-1</h4>
 <p>Per firmare contratto A2A serve:</p>
 <ul>
-<li><strong>Codice POD</strong> luce (14 caratteri, su <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta vecchia</a>)</li>
+<li><strong>Codice POD</strong> (14 caratteri, sulla <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a>)</li>
 <li>Documento d'identità + codice fiscale</li>
 <li>IBAN per domiciliazione (obbligatoria su molte offerte)</li>
 <li>Indirizzo fornitura completo</li>
@@ -341,37 +413,37 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 <p>Tre canali disponibili:</p>
 <ul>
 <li><strong>Online</strong>: form su a2aenergia.eu (10 min con SPID/CIE)</li>
-<li><strong>Telefono</strong>: numero verde 800 048 048 (consulente segue tutto)</li>
+<li><strong>Telefono</strong>: numero verde 800 048 048</li>
 <li><strong>App MyA2A</strong>: via SPID, attivazione veloce</li>
 </ul>
-<p>A2A ti manda contratto via email per firma digitale. Conserva il PDF: serve per eventuali contestazioni.</p>
+<p>A2A ti manda contratto via email per firma digitale. Conserva il PDF.</p>
 <p class="meta">Costo: gratuito (cambio fornitore non ha costi). 25-50€ per voltura/subentro</p>
 </div>
 <div class="pvf-tl-step">
 <div class="num">4</div>
 <h4>Diritto di recesso · giorno 3-16</h4>
-<p>Hai <strong>14 giorni</strong> di diritto di ripensamento (D.Lgs 206/2005, art. 52). Puoi annullare il contratto senza penali e senza dover motivare. Modalità: raccomandata A/R o PEC al servizio clienti A2A. Se non recedi entro 14 giorni, il contratto diventa vincolante.</p>
+<p>Hai <strong>14 giorni</strong> di diritto di ripensamento (D.Lgs 206/2005, art. 52). Puoi annullare il contratto senza penali. Modalità: raccomandata A/R o PEC al servizio clienti A2A.</p>
 </div>
 <div class="pvf-tl-step">
 <div class="num">5</div>
 <h4>Switch automatico · giorno 30-60</h4>
-<p>A2A invia richiesta switch al distributore locale (E-Distribuzione). Il vecchio fornitore riceve notifica e cessa il contratto entro <strong>30 giorni dalla richiesta</strong> (Delibera ARERA 487/2015). Il switch effettivo avviene il <strong>1° del mese successivo</strong>. Nessun blackout: la luce non si stacca, cambia solo chi te la fattura.</p>
-<p class="meta">Casi speciali: morosità non sanate del vecchio fornitore possono bloccare lo switch</p>
+<p>A2A invia richiesta switch al distributore locale (E-Distribuzione). Il vecchio fornitore cessa il contratto entro <strong>30 giorni</strong> (Delibera ARERA 487/2015). Lo switch effettivo avviene il <strong>1° del mese successivo</strong>. Nessun blackout.</p>
+<p class="meta">Casi speciali: morosità non sanate possono bloccare lo switch</p>
 </div>
 <div class="pvf-tl-step">
 <div class="num">6</div>
 <h4>Prima bolletta A2A · giorno 60-90</h4>
-<p>Ricevi prima bolletta A2A con la nuova tariffa. Il vecchio fornitore ti manda <a href="https://www.papernest.it/luce-gas/bolletta/conguaglio/">bolletta di conguaglio finale</a> con eventuali partite chiuse. Se trovi anomalie (doppia fatturazione, consumi sbagliati), contatta A2A entro 30 giorni.</p>
+<p>Ricevi prima bolletta A2A con la nuova tariffa. Il vecchio fornitore manda <a href="https://www.papernest.it/luce-gas/bolletta/conguaglio/">conguaglio</a> finale. Se trovi anomalie, contatta A2A entro 30 giorni.</p>
 </div>
 </div>
 </div>
 
 <div class="pvf-wrap">
 <h2 id="vsa">Voltura, subentro e allaccio luce con A2A</h2>
-<p>Cambiare fornitore non è l'unica operazione possibile su un contatore luce. <strong>Voltura, subentro e allaccio</strong> sono procedure diverse, ognuna con tempi e costi specifici. Capire quale ti serve evita di pagare costi inutili o rallentare l'attivazione della luce in casa.</p>
+<p>Cambiare fornitore non è l'unica operazione possibile su un contatore luce. <strong>Voltura, subentro e allaccio</strong> sono procedure diverse, ognuna con tempi e costi specifici. Capire quale ti serve evita di pagare costi inutili o rallentare l'attivazione.</p>
 <div class="pvf-vsa">
 <div class="pvf-vsa-card">
-<h3>Voltura luce A2A</h3>
+<h3>Voltura luce</h3>
 <p>Trasferimento del contratto luce esistente al tuo nome <strong>senza interrompere la fornitura</strong>. Si usa quando subentri in un contratto attivo (nuovo inquilino, eredità, separazione coniugi).</p>
 <h4>Quando ti serve</h4>
 <ul>
@@ -386,12 +458,12 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 <li>Letture contatore al momento del passaggio</li>
 <li>Atto di compravendita o contratto affitto</li>
 </ul>
-<p class="meta-foot"><strong>Tempi</strong>: 7-14 giorni · <strong>Costo</strong>: ~25€ una tantum</p>
-<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/voltura/">Guida completa voltura luce</a></p>
+<p class="meta-foot"><strong>Tempi</strong>: 7-14 giorni · <strong>Costo</strong>: ~25€</p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/voltura/">voltura</a></p>
 </div>
 <div class="pvf-vsa-card">
-<h3>Subentro luce A2A</h3>
-<p>Riattivazione della luce in un'abitazione con <strong>contatore disattivato</strong> (utenza chiusa). Si usa quando la casa è vuota da più di 6 mesi e l'ex inquilino ha disdetto. Richiede sopralluogo del distributore.</p>
+<h3>Subentro luce</h3>
+<p>Riattivazione della luce in un'abitazione con <strong>contatore disattivato</strong>. Si usa quando la casa è vuota da più di 6 mesi e l'ex inquilino ha disdetto. Richiede sopralluogo del distributore.</p>
 <h4>Quando ti serve</h4>
 <ul>
 <li>Casa vuota con contatore staccato</li>
@@ -400,16 +472,16 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 </ul>
 <h4>Cosa preparare</h4>
 <ul>
-<li>Codice POD (se ancora visibile sul contatore)</li>
+<li>Codice POD (se ancora visibile)</li>
 <li>Tipologia contatore (mono/bioraria/multioraria)</li>
 <li>Atto di proprietà o contratto affitto</li>
 <li>Documento + CF</li>
 </ul>
-<p class="meta-foot"><strong>Tempi</strong>: 5-7 giorni lavorativi · <strong>Costo</strong>: ~50€ + eventuale deposito cauzionale</p>
-<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/subentro/">Guida completa subentro</a></p>
+<p class="meta-foot"><strong>Tempi</strong>: 5-7 giorni · <strong>Costo</strong>: ~50€ + eventuale deposito</p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/subentro/">subentro</a></p>
 </div>
 <div class="pvf-vsa-card">
-<h3>Allaccio nuovo A2A</h3>
+<h3>Allaccio nuovo</h3>
 <p><strong>Nuovo contatore</strong> in immobile mai allacciato alla rete. Tipico delle nuove costruzioni o di immobili rurali. Richiede sopralluogo del distributore + lavori di posa.</p>
 <h4>Quando ti serve</h4>
 <ul>
@@ -425,70 +497,43 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 <li>Documento + CF</li>
 </ul>
 <p class="meta-foot"><strong>Tempi</strong>: 30-60 giorni · <strong>Costo</strong>: 200-500€</p>
-<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/allaccio/">Guida completa allaccio luce</a></p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/operazioni/allaccio/">allaccio</a></p>
 </div>
 </div>
 </div>
 
 <div class="pvf-wrap">
 <h2 id="numero-verde">Numeri verde A2A: chi chiamare in base alla situazione</h2>
-<p>A2A Energia S.p.A. ha numeri verde dedicati a seconda del motivo del contatto. Chiamare il numero giusto evita attese e ti porta direttamente all'operatore competente. Ecco l'elenco completo con orari di disponibilità.</p>
-<div class="pvf-nv">
-<div class="pvf-nv-card">
-<div class="icon">👥</div>
-<div class="content">
-<span class="label">Servizio clienti</span>
-<span class="num">800 199 955</span>
-<span class="desc">Bolletta, contratto, modifiche, conguagli per clienti già attivi A2A</span>
-<span class="hours">Lun-Ven 8-22 · Sab 8-18 · gratuito da fisso e mobile</span>
-</div>
-</div>
-<div class="pvf-nv-card">
-<div class="icon">🆕</div>
-<div class="content">
-<span class="label">Nuovi clienti</span>
-<span class="num">800 048 048</span>
-<span class="desc">Sottoscrizione offerte, info commerciali, attivazione contratto</span>
-<span class="hours">Lun-Ven 8-21 · Sab 9-18 · gratuito</span>
-</div>
-</div>
-<div class="pvf-nv-card warn">
-<div class="icon">⚠️</div>
-<div class="content">
-<span class="label">Guasti rete luce</span>
-<span class="num">803 500</span>
-<span class="desc">Black-out, interruzioni, rottura contatore. <strong>Numero del distributore locale</strong> (E-Distribuzione), non di A2A direttamente</span>
-<span class="hours">24/7 · sempre attivo</span>
-</div>
-</div>
-<div class="pvf-nv-card">
-<div class="icon">📝</div>
-<div class="content">
-<span class="label">Disservizi e reclami</span>
-<span class="num">800 199 955</span>
-<span class="desc">Bolletta sbagliata, doppia fatturazione, attivazione mancata. PEC: <code style="font-size:11px">serviziclienti@pec.a2aenergia.eu</code></span>
-<span class="hours">Lun-Ven 8-20 · richiesta scritta consigliata</span>
-</div>
-</div>
-<div class="pvf-nv-card">
-<div class="icon">🎯</div>
-<div class="content">
-<span class="label">Bonus sociale luce</span>
-<span class="num">800 199 955</span>
-<span class="desc">Verifica <a href="https://www.papernest.it/luce-gas/bolletta/bonus-sociale/">bonus sociale</a>, ISEE, agevolazioni · interno 4</span>
-<span class="hours">Lun-Ven 9-18</span>
-</div>
-</div>
-<div class="pvf-nv-card">
-<div class="icon">💼</div>
-<div class="content">
-<span class="label">Business / partita IVA</span>
-<span class="num">800 199 977</span>
-<span class="desc">Offerte aziendali, condomini, multi-utenza · linea dedicata</span>
-<span class="hours">Lun-Ven 9-19</span>
-</div>
-</div>
-</div>
+<p>A2A Energia S.p.A. ha numeri verde dedicati a seconda del motivo del contatto. Chiamare il numero giusto evita attese e ti porta direttamente all'operatore competente.</p>
+<table class="pvf-nv-table">
+<thead><tr><th>Servizio</th><th>Numero</th><th>Orari</th><th>Note</th></tr></thead>
+<tbody>
+<tr>
+<td class="servizio">Servizio clienti</td>
+<td class="numero">800 199 955</td>
+<td class="orari">Lun-Ven 8-22 · Sab 8-18</td>
+<td class="note">Bolletta, contratto, modifiche, conguagli per clienti già attivi A2A. Gratuito da fisso e mobile.</td>
+</tr>
+<tr>
+<td class="servizio">Nuovi clienti</td>
+<td class="numero">800 048 048</td>
+<td class="orari">Lun-Ven 8-21 · Sab 9-18</td>
+<td class="note">Sottoscrizione offerte, info commerciali, attivazione contratto.</td>
+</tr>
+<tr>
+<td class="servizio">Disservizi e reclami</td>
+<td class="numero">800 199 955</td>
+<td class="orari">Lun-Ven 8-20</td>
+<td class="note">Bolletta sbagliata, doppia fatturazione, attivazione mancata. PEC: <code>serviziclienti@pec.a2aenergia.eu</code> · richiesta scritta consigliata.</td>
+</tr>
+<tr>
+<td class="servizio">Business / partita IVA</td>
+<td class="numero">800 199 977</td>
+<td class="orari">Lun-Ven 9-19</td>
+<td class="note">Offerte aziendali, condomini, multi-utenza · linea dedicata.</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 <div class="pvf-wrap">
@@ -499,73 +544,40 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 <button class="pvf-carousel-nav next" aria-label="Successivo">›</button>
 <div class="pvf-carousel-track">
 <article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author">Ok_Gold_2107</span></div>
-<blockquote>"A2A mi ha venduto il numero di telefono a marketing selvaggio. Incredibile ho disdetto a2a e pochi giorni dopo ricevo 3 chiamate al giorno da spam. Maledetto a me quando gli ho dato il numero. Come so che sono loro? Semplicemente ero sereno da anni perché evitavo appositamente di dare il numero a qualunque azienda. Però visto che pensavo che una grande azienda seria non lo facesse gli avevo dato il mio numero. E il bello è che hanno la faccia tosta di dire che non sono stati loro."</blockquote>
-<a class="pvf-carousel-link" href="https://www.reddit.com/r/sfoghi/comments/1oxvj50/a2a_mi_ha_v" rel="noopener">Vai al thread →</a>
-</article>
-
-<article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author">Antonio</span></div>
-<blockquote>"Sono incompetenti: mi hanno cambiato un contratto in fascia tutelata con uno a mercato libero senza dirmelo."</blockquote>
-<a class="pvf-carousel-link" href="#" rel="noopener">Vai al thread →</a>
-</article>
-
-<article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author"></span></div>
-<blockquote>"Ciao! allora adesso si vede una bolletta + bassa perchè da quest'anno hanno il fotovoltaico senza accumulo. di solito 4500kWh annui per circa 1500€ annui."</blockquote>
-<a class="pvf-carousel-link" href="https://www.reddit.com/r/bollette/comments/1o7hgbr/bolletta_a2a/njofcvv/" rel="noopener">Vai al thread →</a>
-</article>
-
-<article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author"></span></div>
-<blockquote>"Ad inizio novembre ho attivato l’utenza A2A per l’elettricità. Adesso, considerato che vivo in un monolocale e sono da solo, è possibile che debba pagare 80€ al mese? Mi sembra molto di più di quanto pagavo in case più grandi con altre persone che magari erano sempre a casa e quindi consumavano di più…"</blockquote>
-<a class="pvf-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1pwydih/quanto_spendete_di_luce_al_mese/" rel="noopener">Vai al thread →</a>
-</article>
-
-<article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@badguy601</span></div>
-<blockquote>"Ma A2A prezzo bloccato per un anno, e poi? Aumentano tutto?"</blockquote>
-<a class="pvf-carousel-link" href="https://youtube.com/watch?v=0N2V2e6e9iE" rel="noopener">Vai al thread →</a>
-</article>
-
-<article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@mihishow</span></div>
-<blockquote>"Ciao. Mi sono scaricato a2a e mi chiede subito di fare un contratto come benvenuto. Dopodiché per completare l'opera mi chiede la carta di credito. Ma è possibile che io non riesca a vedere la mappa senza aver completato tutti i dati? Vorrei anche vedere il prodotto prima di acquistarlo😅"</blockquote>
-<a class="pvf-carousel-link" href="https://www.youtube.com/watch?v=iIWkBAQczWc&lc=UgztPflo5zbkk08Zwdd4AaABAg" rel="noopener">Vai al thread →</a>
-</article>
-
-<article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@LucaPacchiarotti</span></div>
-<blockquote>"A2A ha prezzi al kwh troppo alti per diventare competitiva. Appena scende sotto i 0.45€/kwh allora sì che sfonda il mercato. Altrimenti meglio Electrip."</blockquote>
-<a class="pvf-carousel-link" href="https://www.youtube.com/watch?v=oLlu-MlJEWc" rel="noopener">Vai al thread →</a>
-</article>
-
-<article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src x">X (Twitter)</span><span class="pvf-carousel-author">Fabrizio</span></div>
-<blockquote>"Prima bolletta del gas dopo il subentro: 156 euro, peraltro con il riscaldamento spento."</blockquote>
-<a class="pvf-carousel-link" href="#" rel="noopener">Vai al thread →</a>
-</article>
-
-<article class="pvf-carousel-card">
 <div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@silviobressani4825</span></div>
 <blockquote>"Tutto bellissimo, comodo e tecnologico, ma se il prezzo al kWh è folle non si và mai cosi lontano ( PS da un sondaggio di piu di 1500 persone piu del 60% hanno detto che il prezzo al kWh è troppo alto)"</blockquote>
 <a class="pvf-carousel-link" href="https://www.youtube.com/watch?v=oLlu-MlJEWc" rel="noopener">Vai al thread →</a>
 </article>
 
 <article class="pvf-carousel-card">
-<div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@MrMarlon7130</span></div>
-<blockquote>"Questa società mandano bollette da pagare senza aver stipulato regolare contratto non sono seri per niente"</blockquote>
-<a class="pvf-carousel-link" href="https://www.youtube.com/watch?v=eOd7DQuObKY" rel="noopener">Vai al thread →</a>
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@daxbaldazzi</span></div>
+<blockquote>"Ho anche a2a a casa e il 5/8 ho fatto l'abbonamento da 200kwh a 85 euro, tutto ok già utilizzata sulle fast senza problemi, x gli alti non so anche se dalla mail non è proprio chiara questa clausola."</blockquote>
+<a class="pvf-carousel-link" href="https://www.youtube.com/watch?v=n8hoqz9MFLM&lc=Ugx1Du6flpeaE-Ld5g14AaABAg" rel="noopener">Vai al thread →</a>
+</article>
+
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@Roberto-yh5sv</span></div>
+<blockquote>"A2A deve migliorare MOLTO l'applicazione!!! Funziona malino!"</blockquote>
+<a class="pvf-carousel-link" href="https://www.youtube.com/watch?v=iIWkBAQczWc&lc=UgxbKnLkETxZAabHvpV4AaABAg" rel="noopener">Vai al thread →</a>
+</article>
+
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author"></span></div>
+<blockquote>"Ad inizio novembre ho attivato l'utenza A2A per l'elettricità. Adesso, considerato che vivo in un monolocale e sono da solo, è possibile che debba pagare 80€ al mese? Mi sembra molto di più di quanto pagavo in case più grandi con altre persone che magari erano sempre a casa e quindi consumavano di più…"</blockquote>
+<a class="pvf-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1pwydih/quanto_spendete_di_luce_al_mese/" rel="noopener">Vai al thread →</a>
+</article>
+
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author"></span></div>
+<blockquote>"Anche io passato a a2a business lunedì e ho incollato un codice amico che mi ha ridotto il costo di commercializzazione , l'ho cercato tramite google primo risultato un utente su un altro forum e funzionava."</blockquote>
+<a class="pvf-carousel-link" href="https://www.reddit.com/r/bollette/comments/1rlz0lk/a2a_offerta_gas_business_sconto_costo/o8z27k7/" rel="noopener">Vai al thread →</a>
 </article>
 
 </div>
 </div>
-<p style="font-size:12px;color:var(--pvf-muted);margin-top:8px">10 commenti raccolti tra Reddit, YouTube e X · selezionati per rappresentatività</p>
-<div class="pvf-cta">
-<div><h3>Hai dubbi sull'offerta giusta?</h3><p>Parla con un consulente papernest e attiva la luce in 5 minuti.</p></div>
-<button>Chiamami subito →</button>
-</div>
+<p style="font-size:12px;color:var(--pvf-muted);margin-top:8px">5 commenti raccolti tra Reddit, YouTube e X · selezionati per rappresentatività</p>
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
 </div>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.a2aenergia.eu#org","name":"A2A Energia S.p.A.","url":"https://www.a2aenergia.eu","address":{"@type":"PostalAddress","addressLocality":"Milano"}},{"@type":"WebSite","@id":"https://www.papernest.it#website","url":"https://www.papernest.it","name":"Papernest Italia"},{"@type":"WebPage","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/#webpage","url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/","name":"Migliori offerte luce A2A di maggio 2026","isPartOf":{"@id":"https://www.papernest.it#website"},"description":"Confronta le 14 offerte luce A2A Energia di maggio 2026: 8 a prezzo fisso e 6 variabili. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.","datePublished":"2026-05-07"},{"@type":"Article","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/#article","headline":"Migliori offerte luce A2A di maggio 2026","mainEntityOfPage":{"@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/#webpage"},"about":{"@id":"https://www.a2aenergia.eu#org"},"datePublished":"2026-05-07","dateModified":"2026-05-07","author":{"@type":"Organization","name":"papernest"}},{"@type":"ItemList","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/#itemlist","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Offer","name":"A2A CLICK LUCE","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":2,"item":{"@type":"Offer","name":"A2A EASY LUCE","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":3,"item":{"@type":"Offer","name":"A2A FULL LUCE","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":4,"item":{"@type":"Offer","name":"A2A FULL LUCE BUSINESS","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":5,"item":{"@type":"Offer","name":"A2A READY 12 LUCE","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":6,"item":{"@type":"Offer","name":"A2A START LUCE","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":7,"item":{"@type":"Offer","name":"ESCLUSIVA2A LUCE","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":8,"item":{"@type":"Offer","name":"ESCLUSIVA2A LUCE BUSINESS","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":9,"item":{"@type":"Offer","name":"PREZZO SICURO VERDE BUSINESS","category":"fisso","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":10,"item":{"@type":"Offer","name":"SMART BUSINESS - LUCE","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":11,"item":{"@type":"Offer","name":"SMART BUSINESS+ LUCE","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":12,"item":{"@type":"Offer","name":"SMART CASA LUCE","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":13,"item":{"@type":"Offer","name":"SMART CASA+ LUCE","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}},{"@type":"ListItem","position":14,"item":{"@type":"Offer","name":"A2A PLACET VARIABILE LUCE BUSINESS","category":"variabile","areaServed":"IT","seller":{"@id":"https://www.a2aenergia.eu#org"}}}],"numberOfItems":14},{"@type":"AggregateOffer","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/#aggoffer","offerCount":"14","lowPrice":"0.0000","highPrice":"0.1582","priceCurrency":"EUR","seller":{"@id":"https://www.a2aenergia.eu#org"}},{"@type":"Service","@id":"https://www.a2aenergia.eu#service-luce","serviceType":"Fornitura energia","provider":{"@id":"https://www.a2aenergia.eu#org"}},{"@type":"FAQPage","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/#faq","mainEntity":[{"@type":"Question","name":"Quanto costa la luce con A2A Energia nel 2026?","acceptedAnswer":{"@type":"Answer","text":"Il costo dipende dall'offerta: A2A propone 8 offerte a prezzo fisso (da 0,134 €/kWh a 0,1464 €/kWh, blocco 12-24 mesi) e 6 a prezzo variabile (PUN + spread da 0,000 a 0,025 €/kWh). Per 2.700 kWh/anno la stima va da 35 €/mese (più economica variabile) a 44 €/mese (premium fissa)."}},{"@type":"Question","name":"Conviene scegliere A2A invece di Enel o Edison?","acceptedAnswer":{"@type":"Answer","text":"Dipende dal profilo: A2A è competitiva sul Nord Italia (Brescia, Milano), con app evoluta MyA2A e numeri verde dedicati per zona. Sui prezzi è in linea con Edison e leggermente sotto Enel sul variabile. Vedi <a href=\"#tutte-offerte\">dashboard sopra</a> per il confronto offerta per offerta."}},{"@type":"Question","name":"Posso passare ad A2A solo se abito a Milano o nel Nord Italia?","acceptedAnswer":{"@type":"Answer","text":"No. A2A Energia opera su tutto il territorio nazionale con copertura unificata dal 2018. La sede storica resta a Milano ma i servizi sono erogati ovunque tramite distributori locali (E-Distribuzione, Areti, ecc.)."}},{"@type":"Question","name":"Come si calcola la prima bolletta A2A dopo il passaggio?","acceptedAnswer":{"@type":"Answer","text":"La prima bolletta arriva 60-90 giorni dopo lo switch e copre il primo periodo di consumo con la nuova tariffa. Quota energia = €/kWh × kWh consumati (da letture E-Distribuzione). Quota fissa = CCV / 12. Più oneri sistema (TRAS/DIS/ASOS) e imposte (accise + IVA), tutti regolati ARERA."}},{"@type":"Question","name":"Quanto tempo serve per cambiare fornitore e passare ad A2A?","acceptedAnswer":{"@type":"Answer","text":"Lo switch tecnico richiede 30-60 giorni totali: firma contratto giorno 0-2, diritto di recesso 14 giorni, switch automatico col distributore entro 30 giorni dalla richiesta, attivazione effettiva il 1° del mese successivo. Nessuna interruzione di fornitura."}},{"@type":"Question","name":"Quali documenti servono per attivare A2A luce?","acceptedAnswer":{"@type":"Answer","text":"Codice POD (14 caratteri sulla bolletta vecchia), documento d'identità + codice fiscale, IBAN per domiciliazione (richiesta su molte offerte), indirizzo fornitura completo. Per voltura serve in più la lettura contatore al passaggio."}},{"@type":"Question","name":"Cosa succede se cambio idea dopo aver firmato il contratto A2A?","acceptedAnswer":{"@type":"Answer","text":"Hai 14 giorni di diritto di ripensamento (D.Lgs 206/2005 art. 52) — puoi annullare senza penali e senza dover motivare. Modalità: raccomandata A/R o PEC al servizio clienti A2A. Dopo 14 giorni il contratto diventa vincolante e il recesso anticipato comporta penali ~25€ + costi rivendita energia."}}]},{"@type":"BreadcrumbList","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.papernest.it/"},{"@type":"ListItem","position":2,"name":"Luce e gas","item":"https://www.papernest.it/luce-gas/"},{"@type":"ListItem","position":3,"name":"Fornitori energia","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"},{"@type":"ListItem","position":4,"name":"A2A","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/"},{"@type":"ListItem","position":5,"name":"Migliori offerte luce A2A di maggio 2026","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/"}]}],"_meta":{"variant":"A","axis":"luce","fornitore":"a2a","entities_used":["A2A Energia","PUN GME","ARERA","PLACET","Mercato Tutelato"],"description":"Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"}}</script>
-</div>
 </body></html>
