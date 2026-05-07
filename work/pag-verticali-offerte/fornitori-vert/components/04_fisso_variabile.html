@@ -1,44 +1,41 @@
 <div class="pvf-wrap">
-<div class="pvf-shortcode">$IT_NRJ0_simulatore_bolletta_fullwidth$</div>
-<h2 id="fisso-variabile">Prezzo fisso o variabile {{FORNITORE_BRAND}}: cosa scegliere e perché</h2>
+<h2 id="fisso-variabile">Prezzo fisso o variabile {{FORNITORE_BRAND}}: cosa scegliere</h2>
 <div class="pvf-fv">
-<p>{{FV_INTRO_VARIANT}}</p>
-<h3>Come si calcola il prezzo fisso {{FORNITORE_BRAND}} in bolletta</h3>
-<p>Le {{N_FISSO}} offerte fisse {{FORNITORE_BRAND}} bloccano il valore {{PRICE_UNIT_LABEL}} per <strong>12 o 24 mesi</strong>. Indipendentemente da come si muove il <a href="https://www.papernest.it/luce-gas/mercato-energetico/{{INDEX_SLUG}}/">{{INDEX_LABEL}}</a>, paghi sempre lo stesso prezzo. La quota energia è prevedibile, mentre <a href="https://www.papernest.it/luce-gas/bolletta/imposte/">imposte e oneri</a> restano variabili.</p>
-<div class="pvf-formula">
-<div class="l"><span class="label-form"># Bolletta {{AXIS_LABEL}} con offerta fissa {{FORNITORE_BRAND}}:</span></div>
-<div class="l">  Quota energia = {{PRICE_UNIT_LABEL}}_bloccato × {{UNIT_CONSUMO}}_consumati</div>
-<div class="l">  Quota fissa   = CCV / 12 mesi</div>
-<div class="l">  + oneri sistema (TRAS/DIS/ASOS) + imposte (accise+IVA) → ARERA</div>
-<div class="l"><span class="label-form"># Esempio {{TOPPICK_FISSO_NOME}}, {{ESEMPIO_CONSUMO_MESE}}:</span></div>
-<div class="l">  {{ESEMPIO_FORMULA_FISSO}} = <strong style="color:#fff">{{TOPPICK_FISSO_PRICE}} €/mese</strong></div>
+<p>Tra le offerte {{FORNITORE_BRAND}} la differenza vera non sta nel prezzo nominale ma in <strong>come quel prezzo reagisce nel tempo</strong>. Con il <strong>prezzo fisso</strong> blocchi il valore {{PRICE_UNIT_LABEL}} per 12 o 24 mesi: la bolletta resta uguale anche se il mercato si muove. Con il <strong>prezzo variabile</strong> il costo segue il <a href="https://www.papernest.it/luce-gas/mercato-energetico/{{INDEX_SLUG}}/">{{INDEX_LABEL}}</a>: paghi meno se i prezzi all'ingrosso scendono, di più se salgono.</p>
+<p>Quale conviene dipende da te: vuoi prevedibilità o flessibilità? Sei disposto a guardare l'andamento mensile o vuoi dimenticare la bolletta per un anno?</p>
+<div class="pvf-painlist">
+<div>
+<h3 class="fisso-h">Quando il prezzo fisso ti fa male</h3>
+<ul>
+<li>Il mercato scende e tu paghi sopra il prezzo medio</li>
+<li>Cambi casa prima della scadenza e paghi penali di recesso</li>
+<li>Bloccato a un valore alto firmato in pieno shock geopolitico</li>
+</ul>
 </div>
-<h3>Come si calcola il prezzo variabile {{FORNITORE_BRAND}} in bolletta</h3>
-<p>Le {{N_VAR}} offerte variabili {{FORNITORE_BRAND}} si basano sul <strong>{{INDEX_LABEL}} orario</strong> più uno spread fisso. Se il {{INDEX_LABEL}} scende, paghi meno. Se sale (shock geopolitico, inverno freddo), paghi di più.</p>
-<div class="pvf-formula">
-<div class="l"><span class="label-form"># Bolletta {{AXIS_LABEL}} variabile {{FORNITORE_BRAND}} (spread su {{INDEX_LABEL}}):</span></div>
-<div class="l">  Quota energia = ({{INDEX_LABEL}}_medio + spread) × {{UNIT_CONSUMO}}_consumati</div>
-<div class="l"><span class="label-form"># Esempio {{TOPPICK_VAR_NOME}}, {{ESEMPIO_CONSUMO_MESE}}:</span></div>
-<div class="l">  {{ESEMPIO_FORMULA_VAR}} = <strong style="color:#fff">{{TOPPICK_VAR_PRICE}} €/mese</strong></div>
-<div class="l"><span class="label-form"># Stesso consumo se {{INDEX_LABEL}} sale a {{INDEX_HIGH}}:</span></div>
-<div class="l">  {{ESEMPIO_FORMULA_VAR_HIGH}} = <strong style="color:#fff">{{ESEMPIO_VAR_HIGH_PRICE}} €/mese (+25%)</strong></div>
+<div>
+<h3 class="var-h">Quando il prezzo variabile ti fa male</h3>
+<ul>
+<li>Il {{INDEX_LABEL}} schizza in alto e la bolletta raddoppia in un mese</li>
+<li>Inverno freddo o crisi internazionale: spread fisso ma indice fuori controllo</li>
+<li>Budget rigido e stipendio fisso, ma costi che cambiano ogni mese</li>
+</ul>
 </div>
-<h3>Tabella confronto pro/contro: fisso vs variabile {{FORNITORE_BRAND}}</h3>
+</div>
+<h3>Confronto pro e contro: fisso vs variabile {{FORNITORE_BRAND}}</h3>
 <p>Sintesi comparativa per aspetto. Verde = vantaggio, rosso = svantaggio, grigio = neutrale.</p>
 <table class="pvf-procon">
-<thead><tr><th>Aspetto</th><th class="fisso-col">Fisso {{FORNITORE_BRAND}}</th><th class="var-col">Variabile {{FORNITORE_BRAND}}</th></tr></thead>
+<thead><tr><th>Aspetto</th><th>Fisso {{FORNITORE_BRAND}}</th><th>Variabile {{FORNITORE_BRAND}}</th></tr></thead>
 <tbody>
-<tr><td class="aspetto">Prevedibilità bolletta</td><td class="pro">Bolletta uguale 12-24 mesi, zero sorprese</td><td class="contro">Bolletta cambia ogni mese col {{INDEX_LABEL}}</td></tr>
-<tr><td class="aspetto">Reazione a shock di mercato</td><td class="pro">Hedging contro rincari (geopolitica, inverno freddo)</td><td class="contro">Esposto a rincari (es. +25% se {{INDEX_LABEL}} sale)</td></tr>
-<tr><td class="aspetto">Reazione a ribassi {{INDEX_LABEL}}</td><td class="contro">Se {{INDEX_LABEL}} scende, paghi più del mercato</td><td class="pro">Cogli automaticamente i ribassi</td></tr>
-<tr><td class="aspetto">Costo {{PRICE_UNIT_LABEL}} medio</td><td class="contro">+12% rispetto al variabile (premio per stabilità)</td><td class="pro">Più basso in periodi di {{INDEX_LABEL}} calmo</td></tr>
-<tr><td class="aspetto">Numero di offerte {{FORNITORE_BRAND}} disponibili</td><td class="pro">{{N_FISSO}} offerte fisse</td><td class="pro">{{N_VAR}} offerte variabili</td></tr>
-<tr><td class="aspetto">Penali recesso anticipato</td><td class="contro">~25€ + costi rivendita energia</td><td class="pro">Recesso senza penali dopo 12 mesi</td></tr>
-<tr><td class="aspetto">Indicato per</td><td class="neutral">Famiglie con budget rigido, avversi al rischio</td><td class="neutral">Chi monitora il mercato, accetta volatilità</td></tr>
-<tr><td class="aspetto">Verdict {{FORNITORE_BRAND}}</td><td class="pro">Sceglilo se vuoi tranquillità 12-24 mesi</td><td class="pro">Sceglilo se ti aspetti {{INDEX_LABEL}} bearish o sai cambiare</td></tr>
+<tr><td class="aspetto">Prevedibilità</td><td class="pro">Bolletta uguale 12-24 mesi, zero sorprese</td><td class="contro">Bolletta cambia ogni mese</td></tr>
+<tr><td class="aspetto">Reazione a shock</td><td class="pro">Hedging contro rincari geopolitici</td><td class="contro">Esposto a rincari (anche +25%)</td></tr>
+<tr><td class="aspetto">Reazione a ribassi</td><td class="contro">Se il {{INDEX_LABEL}} scende, paghi più del mercato</td><td class="pro">Cogli i ribassi automaticamente</td></tr>
+<tr><td class="aspetto">Costo medio</td><td class="contro">+12% di premio per la stabilità</td><td class="pro">Più basso in periodi di {{INDEX_LABEL}} calmo</td></tr>
+<tr><td class="aspetto">Offerte disponibili</td><td class="pro">{{N_FISSO}} offerte fisse</td><td class="pro">{{N_VAR}} offerte variabili</td></tr>
+<tr><td class="aspetto">Recesso anticipato</td><td class="contro">Costi rivendita energia</td><td class="pro">Senza penali dopo 12 mesi</td></tr>
+<tr><td class="aspetto">Indicato per</td><td class="neutral">Famiglie con budget rigido</td><td class="neutral">Chi monitora il mercato</td></tr>
+<tr><td class="aspetto">Verdetto</td><td class="pro">Tranquillità a 12-24 mesi</td><td class="pro">Flessibilità su orizzonte breve</td></tr>
 </tbody>
 </table>
-<p>Se vuoi confrontare {{FORNITORE_BRAND}} con altri fornitori del mercato libero, il <a href="https://www.papernest.it/luce-gas/compara/offerte-{{AXIS_LABEL}}/prezzo-fisso/">comparatore offerte fisse</a> e quello <a href="https://www.papernest.it/luce-gas/compara/offerte-{{AXIS_LABEL}}/prezzo-variabile/">delle variabili</a> ti danno il benchmark di mercato.</p>
+<p>Per benchmark contro altri fornitori, vedi <a href="https://www.papernest.it/luce-gas/compara/offerte-{{AXIS_LABEL}}/prezzo-fisso/">prezzo fisso</a> e <a href="https://www.papernest.it/luce-gas/compara/offerte-{{AXIS_LABEL}}/prezzo-variabile/">prezzo variabile</a> sul comparatore.</p>
 </div>
-{{CTA_FV}}
 </div>

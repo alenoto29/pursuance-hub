@@ -35,8 +35,12 @@ def _check(msg, ok):
 
 
 def gate_tel_links(intro, testo):
-    n = intro.count("tel:") + testo.count("tel:")
-    return _check(f"zero_tel_links (count={n})", n == 0)
+    """Forbid `tel:` only inside <a href> anchors. Stock papernest web components
+    (e.g. ppn-cta-block-double) carry tel: via custom attributes (first-cta-href)
+    on shadow-DOM-closed components — those are user-mandated and allowed."""
+    pat = re.compile(r'<a\s[^>]*href="tel:[^"]*"', re.IGNORECASE)
+    n = len(pat.findall(intro)) + len(pat.findall(testo))
+    return _check(f"zero_tel_links (anchor_tel_count={n})", n == 0)
 
 
 def gate_blank_in_style_script(intro, testo):
