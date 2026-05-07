@@ -387,7 +387,6 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
         tv_blurb = f"indicizzato {index_label}, durata {tv_durata} mesi"
     else:
         tipo_word = "fisso" if axis == "prezzo-fisso" else "variabile"
-        contro_anchor = "prezzo-variabile" if axis == "prezzo-fisso" else "prezzo-fisso"
         contro_word = "variabile" if axis == "prezzo-fisso" else "fisso"
         para1 = (
             f"Su questa pagina trovi tutte le offerte di "
@@ -395,8 +394,8 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
             f"confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. "
             f"Sotto trovi i due top pick del mese, la dashboard completa, la spiegazione di come funziona il prezzo {tipo_word}, "
             f"la timeline cambio fornitore, voltura/subentro/allaccio, i numeri verde e i commenti reali. "
-            f"Per il confronto con l'altra metà del mercato vedi le offerte a "
-            f"<a href=\"https://www.papernest.it/luce-gas/compara/offerte-luce/{contro_anchor}/\">prezzo {contro_word}</a>."
+            f"Per capire quando conviene il prezzo {contro_word} leggi la guida "
+            f"<a href=\"https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/\">prezzo fisso o indicizzato</a>."
         )
         top_label_1 = "1ª scelta"
         top_label_2 = "2ª scelta"
@@ -413,7 +412,7 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
         "TOPPICK_VAR_NOME": tv_nome,
         "TOPPICK_VAR_PRICE": tv_price_str,
         "TOPPICK_VAR_BLURB": tv_blurb,
-        "ARERA_DATE": "4 maggio 2026",
+        "ARERA_DATE": "$IT_today_date$",
         "CTA_INTRO": render_ppn_cta(axis),
     })
     return intro
@@ -450,12 +449,19 @@ def build_fv(master, offerte_filtered, top, axis):
     })
 
 
+def _slug_hub(master):
+    """Last URL segment of brand_hub_path: 'a2a', 'eni-plenitude', etc.
+    Used for URL build like /fornitori-energia-elettrica/{slug_hub}/voltura/."""
+    return master["url_papernest_brand_hub"].strip("/").rsplit("/", 1)[-1]
+
+
 def build_timeline(master, axis):
     distrib = "E-Distribuzione" if axis == "luce" else "Italgas"
     app_name = "MyA2A" if master["slug"] == "a2a" else f"My{master['nome_brand']}"
     domain = master["sito_web"].replace("https://", "").replace("http://", "").replace("www.", "")
     return substitute(load("05_timeline_cambio.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
+        "FORNITORE_SLUG_HUB": _slug_hub(master),
         "AXIS_LABEL": AXIS_LABEL_MAP[axis],
         "N_FISSO": "—",
         "N_VAR": "—",
@@ -471,6 +477,7 @@ def build_timeline(master, axis):
 def build_vsa(master, axis):
     return substitute(load("06_vsa.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
+        "FORNITORE_SLUG_HUB": _slug_hub(master),
         "AXIS_LABEL": AXIS_LABEL_MAP[axis],
         "POD_LABEL": POD_LABEL_MAP.get(axis, "POD"),
         "POTENZA_DEFAULT": POTENZA_DEFAULT,

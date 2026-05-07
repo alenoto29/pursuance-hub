@@ -389,5 +389,72 @@
       "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
     }
   },
-  "schema_variant_picked": "A"
+  "schema_variant_picked": "A",
+  "qa_gates_verdict": "READY",
+  "qa_gates_results": [
+    {
+      "status": "PASS",
+      "check": "tel_links_bounded (count=12, max=30)"
+    },
+    {
+      "status": "PASS",
+      "check": "zero_blank_in_style_script (bad=[])"
+    },
+    {
+      "status": "PASS",
+      "check": "simulator_shortcode (count=1)"
+    },
+    {
+      "status": "PASS",
+      "check": "single_outbound_brand_domain (bad=[])"
+    },
+    {
+      "status": "PASS",
+      "check": "internal_links_min (n=10, min=10)"
+    },
+    {
+      "status": "PASS",
+      "check": "inline_style_max_500_chars (bad=[])"
+    },
+    {
+      "status": "PASS",
+      "check": "h1_count_zero (n=0)"
+    },
+    {
+      "status": "PASS",
+      "check": "h2_count_min (n=6, min=5)"
+    },
+    {
+      "status": "PASS",
+      "check": "ppn_classes_pvf_only (pvo-* leaked=[])"
+    },
+    {
+      "status": "PASS",
+      "check": "faq_in_metadata (count=7)"
+    },
+    {
+      "status": "PASS",
+      "check": "schema_jsonld_present (script=True, graph=True)"
+    },
+    {
+      "status": "PASS",
+      "check": "schema_offer_count (target=12, schema=12)"
+    },
+    {
+      "status": "PASS",
+      "check": "brand_hub_url_anchor (/luce-gas/fornitori-energia-elettrica/a2a/)"
+    },
+    {
+      "status": "PASS",
+      "check": "arera_pill_present"
+    },
+    {
+      "status": "PASS",
+      "check": "wp_codice_split (intro_chars=16525, testo_chars=38964)"
+    },
+    {
+      "status": "PASS",
+      "check": "metadata_schema_pointer (variant=A)"
+    }
+  ]
 }
