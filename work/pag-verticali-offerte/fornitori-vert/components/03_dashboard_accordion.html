@@ -1,0 +1,22 @@
+<div class="pvf-wrap">
+<h2 id="tutte-offerte">Tutte le altre offerte {{AXIS_LABEL}} {{FORNITORE_BRAND}} a confronto</h2>
+<p>Sotto trovi il <strong>confronto completo</strong> delle {{TOTAL_OFFERTE_REMAINING}} offerte {{AXIS_LABEL}} {{FORNITORE_BRAND}} (escluse le 2 top pick già viste in intro). Clicca su una offerta per espandere i dettagli completi: prezzo {{PRICE_UNIT_LABEL}}, fasce orarie, codice ARERA, condizioni e link all'offerta sul sito ufficiale {{FORNITORE_BRAND}}. Tutti i prezzi sono <strong>stime mensili calcolate per un consumo medio di {{CONSUMO_RIF_FULL}}</strong>.</p>
+<div class="pvf-dash">
+<label>Tipo:</label>
+<div class="pvf-chips">
+<span class="pvf-chip active">Tutte ({{TOTAL_OFFERTE_REMAINING}})</span>
+<span class="pvf-chip">Prezzo fisso ({{N_FISSO_REMAINING}})</span>
+<span class="pvf-chip">Prezzo variabile ({{N_VAR_REMAINING}})</span>
+</div>
+<label style="margin-left:12px">Durata:</label>
+<select><option>Qualsiasi</option><option>12 mesi</option><option>24 mesi</option></select>
+<label style="margin-left:12px">Ordina:</label>
+<select><option>Prezzo crescente</option><option>Prezzo decrescente</option><option>Più recenti</option></select>
+<input type="text" placeholder="Cerca offerta…">
+<span class="pvf-dash-meta">{{TOTAL_OFFERTE_REMAINING}} risultati</span>
+</div>
+<div class="pvf-list">
+{{OFFER_CARDS_LOOP}}
+</div>
+<p style="text-align:center;font-size:13px;color:var(--pvf-muted);margin:16px 0">↓ <strong>+ {{N_HIDDEN}} offerte</strong> {{AXIS_LABEL}} {{FORNITORE_BRAND}} (lazy render in scroll · tutte renderizzate server-side per Google)</p>
+</div>

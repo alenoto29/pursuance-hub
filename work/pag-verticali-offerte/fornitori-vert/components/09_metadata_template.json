@@ -1,0 +1,42 @@
+{
+  "page": {
+    "fornitore": "{{FORNITORE_SLUG}}",
+    "axis": "{{AXIS}}",
+    "url": "{{PAGE_URL}}",
+    "h1": "{{H1}}",
+    "title": "{{META_TITLE}}",
+    "meta_description": "{{META_DESCRIPTION}}",
+    "build_date": "{{BUILD_DATE}}",
+    "data_arera_snapshot": "{{ARERA_SNAPSHOT_DATE}}"
+  },
+  "schema_jsonld": "{{SCHEMA_VARIANT_PICKED_PATH}}",
+  "internal_links_used": [
+    "{{INTERNAL_LINK_1}}",
+    "{{INTERNAL_LINK_2}}",
+    "{{INTERNAL_LINK_3}}"
+  ],
+  "outbound_link_only": "{{FORNITORE_OFFICIAL_URL}}",
+  "faq": [
+    {
+      "q": "{{FAQ_1_Q}}",
+      "a": "{{FAQ_1_A}}"
+    },
+    {
+      "q": "{{FAQ_2_Q}}",
+      "a": "{{FAQ_2_A}}"
+    },
+    {
+      "q": "{{FAQ_3_Q}}",
+      "a": "{{FAQ_3_A}}"
+    },
+    {
+      "q": "{{FAQ_4_Q}}",
+      "a": "{{FAQ_4_A}}"
+    },
+    {
+      "q": "{{FAQ_5_Q}}",
+      "a": "{{FAQ_5_A}}"
+    }
+  ],
+  "_note": "FAQ rendered ONLY in JSON metadata (no DOM accordion). Used by FAQPage schema in JSON-LD via schema_inject.py."
+}
