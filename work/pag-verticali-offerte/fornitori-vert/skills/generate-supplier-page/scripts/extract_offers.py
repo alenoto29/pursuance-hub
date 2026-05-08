@@ -39,13 +39,38 @@ HEADER_MAP = {
 OFFER_FIELDS = ["F1", "F2", "F3", "CCV", "scadenza", "durata_mesi", "cod_offerta"]
 
 
+SUPPLIER_SLUG_RULES = [
+    ("a2a", ["a2a"]),
+    ("eni", ["eni", "plenitude"]),
+    ("enel", ["enel"]),
+    ("edison", ["edison"]),
+    ("iren", ["iren"]),
+    ("hera", ["hera"]),
+    ("acea", ["acea"]),
+    ("sorgenia", ["sorgenia"]),
+    ("octopus", ["octopus"]),
+    ("wekiwi", ["wekiwi"]),
+    ("illumia", ["illumia"]),
+    ("e.on", ["eon", "e.on"]),
+    ("engie", ["engie"]),
+    ("dolomiti", ["dolomiti"]),
+    ("agsm", ["agsm"]),
+    ("nextenergy", ["nextenergy", "next-energy"]),
+    ("greennetwork", ["greennetwork", "green-network"]),
+]
+
+
 def normalize_supplier_slug(s):
-    """a2aenergiaspa -> a2a, eniplenitudespa -> eni"""
-    s = s.lower().replace("spa", "").replace("srl", "").replace("societabenefit", "").strip()
-    if s.startswith("a2a"):
-        return "a2a"
-    if s.startswith("eni") or s.startswith("plenitude"):
-        return "eni"
+    """ARERA data-supplier blob (lowercase, no spaces, suffix-stripped) → canonical fornitore slug.
+    Heuristic: strip corporate suffixes (spa/srl/societabenefit/inbreve/...) then prefix-match against SUPPLIER_SLUG_RULES.
+    Fallback: return cleaned string (so unmapped suppliers still extract — adjust SUPPLIER_SLUG_RULES if needed)."""
+    s = s.lower()
+    for noise in ("spa", "srl", "societabenefit", "inbreve", "energiaegasitaliaspa", "energia"):
+        s = s.replace(noise, "")
+    s = s.replace("-", "").replace(".", "").replace(" ", "").strip()
+    for canonical, prefixes in SUPPLIER_SLUG_RULES:
+        if any(s.startswith(p.replace("-", "").replace(".", "")) for p in prefixes):
+            return canonical
     return s
 
 
