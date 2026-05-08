@@ -1,0 +1,135 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "purpose": "Cross-page wording deduplication. Each section has N variants. Picker selects by deterministic hash of (fornitore, axis, section_id). Concepts identical, surface wording differs. Active axes: luce, gas.",
+    "placeholders": {
+      "{BRAND}": "nome_brand from master",
+      "{BRAND_LEGAL}": "nome_legale from master",
+      "{AXIS}": "luce | gas",
+      "{INDEX}": "PUN | PSV",
+      "{INDEX_SLUG}": "pun | psv",
+      "{ITALY_MY}": "es. 'maggio 2026'"
+    }
+  },
+
+  "intro_paragraph": [
+    "Su questa pagina trovi tutte le offerte {AXIS} di {BRAND_LINK} attive sul mercato libero, confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. Sotto vedi i due top pick del mese, la dashboard di tutte le altre, la differenza tra prezzo fisso e variabile, la timeline per cambiare fornitore, voltura/subentro/allaccio, i numeri verde e i commenti reali degli utenti. Per il confronto incrociato col mercato usa il {COMPARATOR_LINK} papernest.",
+    "In questa guida raccogliamo l'intero listino offerte {AXIS} di {BRAND_LINK} ancora attivo sul mercato libero a {ITALY_MY}. Per ogni tariffa trovi prezzo €/{UNIT}, durata, codice ARERA e link diretto al sito del fornitore. Procediamo dai due top pick del mese, scendiamo nella dashboard completa, spieghiamo fisso vs variabile, illustriamo la procedura di switch, voltura/subentro/allaccio, raccogliamo i numeri verde e chiudiamo con i commenti veri degli utenti. Per affiancare {BRAND} agli altri operatori c'è il {COMPARATOR_LINK} di papernest.",
+    "Qui abbiamo riunito ogni offerta {AXIS} {BRAND_LINK} disponibile nel mercato libero italiano: tariffa per tariffa, con prezzo, durata del blocco, codice ARERA e link al portale ufficiale del fornitore. La pagina ti accompagna dai due top pick del mese alla dashboard di tutte le altre offerte, attraversa la differenza tra prezzo fisso e variabile, ricostruisce passo passo come si cambia fornitore, distingue voltura, subentro e allaccio, riporta i numeri verde dedicati e infine i commenti raccolti dagli utenti. Per confrontare {BRAND} con altri brand del mercato usa il {COMPARATOR_LINK} papernest.",
+    "Cerchi un'offerta {AXIS} {BRAND}? In questa pagina elenchiamo tutte le tariffe {AXIS} {BRAND_LINK} ancora vendibili nel mercato libero, con prezzo €/{UNIT}, durata, codice ARERA e link al sito del fornitore. Trovi la sezione top pick del mese, la dashboard completa di tutte le offerte, la guida fisso vs variabile, la timeline per cambiare gestore, voltura/subentro/allaccio in 3 schede, i numeri verde e i commenti reali. Vuoi mettere {BRAND} contro altri operatori? Apri il {COMPARATOR_LINK} papernest.",
+    "Listino offerte {AXIS} {BRAND_LINK} aggiornato a {ITALY_MY}: ogni tariffa attiva sul mercato libero, scheda per scheda, con prezzo €/{UNIT}, durata, codice ARERA e link al sito ufficiale. La pagina parte dai top pick e si apre nella dashboard completa, poi differenza fisso/variabile con tabella pro-contro, timeline switch in 6 step, voltura/subentro/allaccio con costi e tempi reali, numeri verde tematici e una rassegna dei commenti raccolti online. Per il match diretto con altri fornitori il {COMPARATOR_LINK} papernest fa il lavoro.",
+    "Tutte le offerte {AXIS} {BRAND_LINK} attive a {ITALY_MY} le trovi qui, una per una, con il prezzo in bolletta, la durata del blocco, il codice ARERA e il link diretto al sito ufficiale. La struttura della pagina: prima i top pick del mese, poi la dashboard di tutte le altre, la sezione che spiega cosa cambia tra prezzo fisso e variabile, la timeline per fare switch, le 3 carte voltura/subentro/allaccio, i numeri verde e i commenti reali degli utenti. Per confronti a 360° tra {BRAND} e gli altri c'è il {COMPARATOR_LINK} papernest.",
+    "Hai bisogno di un quadro completo delle offerte {AXIS} {BRAND}? In questa pagina mappiamo tutto il listino {BRAND_LINK} attivo nel mercato libero italiano: prezzo, durata, codice ARERA, link al sito del fornitore — niente nascosto. Si parte dai due top pick del mese, si scende nella dashboard di ogni altra tariffa, si fa chiarezza su prezzo fisso vs variabile, si ricostruisce la procedura di cambio fornitore, si distinguono voltura, subentro e allaccio, si elencano i numeri verde dedicati e infine raccogliamo i commenti reali. Per il match con altri brand c'è il {COMPARATOR_LINK} papernest.",
+    "Pagina dedicata alle offerte {AXIS} di {BRAND_LINK}: a {ITALY_MY} qui sotto ogni tariffa attiva sul mercato libero, con prezzo €/{UNIT}, durata, codice ARERA e link al portale ufficiale. Iniziamo dai top pick del mese (uno fisso e uno variabile), scendiamo nella dashboard completa di tutte le altre offerte, separiamo i due regimi di prezzo con esempi reali, illustriamo la timeline di cambio fornitore in 6 tappe, distinguiamo voltura, subentro e allaccio, raccogliamo i numeri verde e i commenti della community. Vuoi {BRAND} a confronto con la concorrenza? Apri il {COMPARATOR_LINK} papernest."
+  ],
+
+  "h2_dashboard": [
+    "Tutte le altre offerte {AXIS} a confronto",
+    "Catalogo offerte {AXIS} {BRAND}: prezzi e condizioni",
+    "Le offerte {AXIS} {BRAND} attive sul mercato libero",
+    "{BRAND} {AXIS}: l'elenco completo delle tariffe",
+    "Listino offerte {AXIS} {BRAND}: dashboard interattiva",
+    "Offerte {AXIS} {BRAND}: confronto card per card",
+    "Quali tariffe {AXIS} {BRAND} a {ITALY_MY}",
+    "Dashboard offerte {AXIS} {BRAND}: tutto il listino"
+  ],
+
+  "h2_fv": [
+    "Prezzo fisso o variabile: cosa scegliere",
+    "Tariffa fissa o indicizzata: cosa conviene",
+    "Bloccare il prezzo o seguire l'indice: confronto",
+    "Fisso contro variabile: differenze e quando preferire",
+    "Prezzo bloccato vs prezzo indicizzato: la guida",
+    "Stabilità o flessibilità: come scegliere il prezzo",
+    "Fisso o variabile: criteri pratici di scelta",
+    "Bolletta prevedibile o dinamica: il dilemma fisso/variabile"
+  ],
+
+  "h2_timeline": [
+    "Come passare a {BRAND}: timeline e documenti necessari",
+    "Cambiare fornitore e attivare {BRAND}: la procedura",
+    "Switch verso {BRAND}: tempi, documenti e costi reali",
+    "Da fornitore attuale a {BRAND}: guida step-by-step",
+    "Attivare {BRAND}: timeline completa con documenti",
+    "Procedura di cambio fornitore verso {BRAND}",
+    "Come si attiva un'offerta {BRAND}: timeline pratica",
+    "Da X a {BRAND}: cosa serve e quanto dura il passaggio"
+  ],
+
+  "h2_vsa": [
+    "Voltura, subentro e allaccio {AXIS}",
+    "Voltura, subentro o allaccio: quale operazione ti serve",
+    "Cambio intestatario, riattivazione e nuovo allaccio {AXIS}",
+    "{AXIS}: voltura vs subentro vs allaccio",
+    "Operazioni sul contatore {AXIS}: voltura, subentro, allaccio",
+    "Voltura, subentro, allaccio {AXIS}: differenze pratiche",
+    "Cosa fare al contatore {AXIS}: 3 operazioni a confronto",
+    "Voltura/subentro/allaccio {AXIS}: tempi, costi e documenti"
+  ],
+
+  "h2_numero_verde": [
+    "Numeri verde: chi chiamare",
+    "Contatti {BRAND}: numeri verde dedicati",
+    "Numeri verde {BRAND}: a chi rivolgersi",
+    "Assistenza {BRAND}: i numeri da chiamare",
+    "I numeri verde di {BRAND}: assistenza e nuove attivazioni",
+    "Customer care {BRAND}: numeri e orari",
+    "Numeri verde {BRAND}: clienti, nuovi e business",
+    "Contattare {BRAND}: numeri verde e canali ufficiali"
+  ],
+
+  "h2_carousel": [
+    "Cosa dicono gli utenti: commenti reali",
+    "Recensioni e commenti {BRAND}: voci dalla community",
+    "Esperienze reali con {BRAND}: cosa dicono gli utenti",
+    "{BRAND} secondo gli utenti: commenti raccolti online",
+    "I commenti dei clienti {BRAND}: cosa funziona, cosa no",
+    "Voci dalla rete: utenti {BRAND} si raccontano",
+    "Feedback reali su {BRAND}: la community parla",
+    "{BRAND} agli occhi degli utenti: commenti veri"
+  ],
+
+  "intro_paragraph_carousel": [
+    "Abbiamo raccolto <strong>commenti reali</strong> pubblicati su Reddit, YouTube e X da utenti italiani che parlano della loro esperienza con {BRAND_LEGAL}. Scorri sotto per leggere cosa pensano del servizio clienti, dell'app, dei prezzi e del passaggio di fornitore.",
+    "Sotto trovi una selezione di <strong>commenti pubblicati online</strong> da utenti reali — Reddit, YouTube e X — che hanno {BRAND_LEGAL} come fornitore. Scorri per leggere il loro punto di vista su tariffe, app, customer care e processo di switch.",
+    "Per capire come si vive davvero un contratto con {BRAND_LEGAL} abbiamo raccolto <strong>opinioni autentiche</strong> da Reddit, YouTube e X. Sono utenti italiani che raccontano in prima persona prezzi, app, assistenza, attivazione e bolletta.",
+    "{BRAND_LEGAL} fa o non fa? Per non limitarci alla brochure abbiamo raccolto <strong>commenti reali</strong> da Reddit, YouTube e X: utenti italiani che descrivono prezzi praticati, app, qualità del customer care e procedure di cambio.",
+    "Qui non parla il marketing ma <strong>chi ha {BRAND_LEGAL} in casa</strong>. I commenti che vedi sotto vengono da Reddit, YouTube e X: discussioni pubbliche su prezzi, app mobile, servizio clienti e cambio fornitore. Scorri per farti un'idea concreta.",
+    "Per orientarti oltre il sito ufficiale abbiamo raccolto <strong>voci reali</strong> da Reddit, YouTube e X: clienti {BRAND_LEGAL} che raccontano la loro esperienza. App, prezzi, assistenza, switch — niente filtro marketing.",
+    "Non basta leggere il listino: contano le esperienze reali. Sotto trovi <strong>commenti autentici</strong> da utenti {BRAND_LEGAL} pescati su Reddit, YouTube e X. Tariffe, app, customer service, attivazione: scorri e leggi il loro racconto.",
+    "Cosa ne pensa chi ha già {BRAND_LEGAL}? Abbiamo selezionato <strong>commenti pubblicati su Reddit, YouTube e X</strong> da utenti italiani: prezzi praticati, qualità app, gestione customer care, switch riuscito o problematico. Tutto in una scorrellata."
+  ],
+
+  "intro_paragraph_timeline": [
+    "Cambiare fornitore {AXIS} a {BRAND} è gratuito e richiede 30-60 giorni totali. Non c'è interruzione della fornitura: la procedura di switch è gestita interamente da {BRAND} col tuo distributore locale. Ecco la timeline dettagliata con i documenti da preparare.",
+    "Passare a {BRAND} per la fornitura {AXIS} non costa nulla e si chiude in 30-60 giorni. La continuità della fornitura è garantita: lo switch viene orchestrato da {BRAND} con il tuo distributore di rete locale. Sotto la timeline tappa per tappa con i documenti utili.",
+    "Lo switch verso {BRAND} sul {AXIS} è gratis, dura 30-60 giorni e non interrompe la fornitura. Tutto il processo lo gestisce {BRAND} con il distributore locale. Qui la timeline operativa con documenti necessari per ogni step.",
+    "Attivare un'offerta {AXIS} {BRAND} via cambio fornitore non comporta costi e impiega 30-60 giorni. Nessun blackout: la fornitura prosegue mentre {BRAND} dialoga col distributore locale. Sotto la procedura completa con documenti richiesti tappa per tappa.",
+    "Cambio fornitore {AXIS} verso {BRAND}: zero costi, 30-60 giorni dall'inizio alla prima bolletta, fornitura sempre attiva. La regia è di {BRAND} che si interfaccia con il distributore locale. Documenti e tempi step-by-step qui sotto.",
+    "Passaggio a {BRAND} per la {AXIS} = procedura standard ARERA: gratuita, 30-60 giorni, nessuna interruzione di fornitura. {BRAND} si occupa dello switch col distributore locale. Documenti e tempi dettagliati nelle 6 tappe della timeline.",
+    "Switch fornitore {AXIS} → {BRAND}: niente costi, 30-60 giorni di attesa media, continuità garantita. La pratica viene aperta e chiusa da {BRAND} col distributore locale. Documenti, tempi e dettagli in 6 step qui sotto.",
+    "Passare a {BRAND} sul {AXIS} significa una procedura gratuita di 30-60 giorni con fornitura continuativa. Il dialogo col distributore locale lo cura {BRAND}. Sotto trovi la timeline operativa con documenti, tempi e costi per ogni passaggio."
+  ],
+
+  "intro_paragraph_vsa": [
+    "Tre operazioni diverse, tempi e costi specifici. Capire quale ti serve evita costi inutili.",
+    "Voltura, subentro e allaccio sono procedure distinte: tempi, costi e documenti cambiano. Inquadrare quella giusta evita richieste sbagliate.",
+    "Le tre operazioni sul contatore — voltura, subentro, allaccio — non sono intercambiabili. Capire quale serve fa risparmiare tempo e soldi.",
+    "Cambio intestatario, riattivazione, nuovo allaccio: tre interventi diversi con tempi e costi propri. Identificare il giusto evita pratiche inutili.",
+    "Voltura, subentro o allaccio? La differenza non è formale: cambia tempo, costo e documenti. Sotto i criteri per riconoscere il caso tuo.",
+    "Tre procedure, tre situazioni diverse, tre listini di costo. Sotto le distinzioni chiare per non sbagliare richiesta a {BRAND}.",
+    "Le 3 operazioni che impattano il contatore — voltura, subentro, allaccio — hanno costi e tempi diversi. Sotto la guida pratica per scegliere quella giusta.",
+    "Voltura ≠ subentro ≠ allaccio. Capire quale ti serve in base alla situazione (nuovo intestatario, contatore staccato, immobile non allacciato) evita costi inutili."
+  ],
+
+  "intro_paragraph_numero_verde": [
+    "{BRAND_LEGAL} ha numeri verde dedicati a seconda del motivo del contatto. Chiamare il numero giusto evita attese e ti porta direttamente all'operatore competente.",
+    "I numeri verde {BRAND_LEGAL} non sono uno solo: ce ne sono di dedicati per clienti già attivi, nuove sottoscrizioni e business. Chiamare il numero giusto fa risparmiare attesa.",
+    "{BRAND_LEGAL} smista le richieste su più numeri verde tematici. Sapere quale comporre porta dritto all'operatore competente, evitando il giro per i centralini.",
+    "L'assistenza {BRAND_LEGAL} è organizzata per canali: cliente già attivo, nuova attivazione, partita IVA, disservizi. A ogni esigenza il suo numero verde dedicato.",
+    "Customer care {BRAND_LEGAL}: ogni motivo di contatto ha un numero verde diverso. Sotto la mappa per non perdere tempo in attesa al telefono sbagliato.",
+    "I numeri verde {BRAND_LEGAL} sono pensati per indirizzare la tua richiesta al reparto giusto al primo squillo. Sotto la lista con orari e tipologia di assistenza.",
+    "{BRAND_LEGAL} segmenta l'assistenza su numeri verde dedicati: clienti, nuove sottoscrizioni, partita IVA, reclami. Sotto la tabella per scegliere il numero corretto.",
+    "Per parlare con {BRAND_LEGAL} senza rimbalzi tra centralini conta chiamare il numero giusto. Sotto i numeri verde divisi per servizio con orari di apertura."
+  ]
+}

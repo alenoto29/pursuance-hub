@@ -105,6 +105,44 @@ python3 generate-supplier-page \
 - `scripts/*.py` (12 script)
 - `examples/{a2a,eni}_luce_input.json`
 
+## End-to-end pipeline (one-shot rebuild per fornitore)
+
+**Default mode = luce + gas only**. prezzo-fisso/prezzo-variabile codice rimane attivo ma dormant (no orchestrator, run manuale se serve).
+
+### Scope luce+gas (orchestrator)
+
+```bash
+# Single command: extract → enrich_sconti → assemble × {luce,gas} → schema_inject → run_gates
+./scripts/build_fornitore.sh <slug> <YYYY-MM-DD> [italy-mese-anno]
+
+# Example A2A:
+./scripts/build_fornitore.sh a2a 2026-05-04 "maggio 2026"
+```
+
+Expected: 2/2 axes `Verdict: READY` con 16/16 PASS, output 4 file per axis (codice_intro/testo/metadata/schema_full).
+
+### Wording dedup cross-page
+
+- Library: `references/wording_variants.json` — 8 sezioni × 8 varianti (intro_paragraph, h2_*, intro_paragraph_*).
+- Picker: `scripts/wording_picker.py:WordingPicker` deterministico SHA1(fornitore, axis, section) → idx.
+- State: `state/wording_assignments.json` registra ogni assegnazione + preview.
+- Concept invariante, wording differente cross (fornitore × axis).
+
+### Bootstrap nuovo fornitore (manual prep, automation TBD v0.4)
+
+1. Aggiungi entry `_data/fornitori-master.json` (corporate + numeri + partner)
+2. `mkdir -p {f}/{input,prompts,schemas,.validation,builds}`
+3. Copy schema variants da A2A: `cp a2a/schemas/{luce,gas}_option_*.json {f}/schemas/` + sed brand
+4. `seo_frame_{luce,gas}.json` stub in `.validation/` (h1/title/meta + 7 FAQ candidates) — Claude può generarlo
+5. `reviews.json` in `input/` (extracted da `recensioni-sentiment/MAIN.xlsx` via `pick_reviews.py`)
+6. Run orchestrator `./scripts/build_fornitore.sh {f} {snap-date} "{italy-my}"`
+
+## Template gold
+
+A2A `/luce/` è il template canonico (post-2026-05-08). Tutti gli altri axis (gas, prezzo-fisso, prezzo-variabile) e tutti i futuri fornitori (Eni, Iren, Enel...) ereditano lo stesso wording dai `components/*.html` e da `assemble.py`. Modifiche a un componente impattano tutti i build futuri.
+
 ---
 
-*v0.1 — 2026-05-06. Initial scaffolding. Pilot scope: A2A + Eni `/luce/`. Spec design: `docs/superpowers/specs/2026-05-06-fornitori-vert-template-design.md`. Mockup v4: companion server.*
+*v0.2 — 2026-05-08. End-to-end pipeline funzionante per A2A 4/4 axis. Source fixes: gas MONO column, comparator URL, wording softening, redundant captions removed. Spec design: `docs/superpowers/specs/2026-05-06-fornitori-vert-template-design.md`.*
+
+*v0.1 — 2026-05-06. Initial scaffolding. Pilot scope: A2A + Eni `/luce/`. Mockup v4: companion server.*

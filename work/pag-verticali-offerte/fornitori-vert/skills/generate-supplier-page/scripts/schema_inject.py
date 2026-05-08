@@ -270,9 +270,13 @@ def main():
 
     offerte_filtered = [
         o for o in offerte_data.get("offerte", [])
-        if (args.axis in ("luce", "gas") and (o.get("commodity") or "").lower() == args.axis)
-        or (args.axis == "prezzo-fisso" and (o.get("tipo") or "").lower() == "fisso")
-        or (args.axis == "prezzo-variabile" and (o.get("tipo") or "").lower() in {"variabile", "variabile_indicizzato"})
+        if "PLACET" not in (o.get("categoria") or "").upper()
+        and (o.get("F1") or "—") not in ("—", "", None)
+        and (
+            (args.axis in ("luce", "gas") and (o.get("commodity") or "").lower() == args.axis)
+            or (args.axis == "prezzo-fisso" and (o.get("tipo") or "").lower() == "fisso")
+            or (args.axis == "prezzo-variabile" and (o.get("tipo") or "").lower() in {"variabile", "variabile_indicizzato"})
+        )
     ]
     populated = populate_schema(schema, metadata, offerte_filtered, master, metadata.get("italy_mese_anno", "—"), args.axis)
 

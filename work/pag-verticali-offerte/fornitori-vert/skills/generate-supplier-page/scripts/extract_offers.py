@@ -26,6 +26,7 @@ HEADER_MAP = {
     "F1": "F1",
     "F2": "F2",
     "F3": "F3",
+    "MONO": "F1",
     "CCV": "CCV",
     "Scadenza offerta": "scadenza",
     "Scadenza": "scadenza",

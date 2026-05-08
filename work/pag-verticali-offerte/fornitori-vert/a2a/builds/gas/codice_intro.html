@@ -1,10 +1,11 @@
 <style>
 :root{--pvf-primary:#5a52ff;--pvf-primary-700:#3e38b2;--pvf-primary-50:#f6f5ff;--pvf-primary-100:#f1f0ff;--pvf-navy:#212430;--pvf-text:#383c4c;--pvf-muted:#63697f;--pvf-subtle:#81859a;--pvf-border:#e7e5e4;--pvf-bg-soft:#fafaf9;--pvf-success:#00bc7d;--pvf-warning:#fd9a00;--pvf-teal:#00c5af;--pvf-shadow:0 2px 12px 1px rgba(127,131,152,0.20)}
-.pvf-wrap{font-family:inherit !important;line-height:1.55}
-.pvf-wrap h2{font-weight:700;line-height:1.3;margin:32px 0 12px}
-.pvf-wrap h3{font-weight:700;line-height:1.3;margin:8px 0 4px}
-.pvf-wrap h4{font-weight:700;margin:8px 0 4px}
+.pvf-wrap{font-family:inherit !important;line-height:1.55;color:var(--pvf-text)}
+.pvf-h2{font-family:inherit !important;font-size:26px !important;font-weight:700 !important;line-height:1.25 !important;color:var(--pvf-navy) !important;margin:48px 0 16px !important;letter-spacing:-0.01em}
+.pvf-h3{font-family:inherit !important;font-size:19px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:20px 0 8px !important}
+.pvf-h4{font-family:inherit !important;font-size:16px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:12px 0 6px !important}
 .pvf-wrap p{margin:8px 0}
+@media(min-width:768px){.pvf-h2{font-size:32px !important;margin-top:64px !important}}
 .pvf-arera-pill{display:inline-block;background:#f0f3ff;color:var(--pvf-primary);padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;margin:8px 0}
 .pvf-toppick-list{margin:14px 0;padding-left:22px}
 .pvf-toppick-list li{margin:8px 0;font-size:15px;line-height:1.55}
@@ -48,6 +49,7 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 .pvf-body .specs td{padding:8px 4px;color:var(--pvf-text);font-weight:500}
 .pvf-sconto{margin:12px 0;background:#ecfeff;border:1px solid #a5f3fc;border-radius:6px;padding:10px 14px}
 .pvf-sconto h4{font-size:13px;color:#0e7490;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.pvf-sconto .pvf-sconto-narr{font-size:12px;color:#0e7490;margin:0 0 8px;line-height:1.5;font-style:italic}
 .pvf-sconto ul{margin:0;padding-left:18px;font-size:13px}
 .pvf-sconto li{margin:3px 0;color:var(--pvf-text)}
 .pvf-sconto-amt{font-weight:800;color:#0e7490}
@@ -139,10 +141,10 @@ details.pvf-card summary .pvf-sum-arrow{display:none}
 </style>
 
 <div class="pvf-wrap">
-<p>Su questa pagina trovi tutte le offerte gas di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> attive sul mercato libero, confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. Sotto vedi i due top pick del mese, la dashboard di tutte le altre, la differenza tra prezzo fisso e variabile, la timeline per cambiare fornitore, voltura/subentro/allaccio, i numeri verde e i commenti reali degli utenti. Per il confronto incrociato col mercato usa il <a href="https://www.papernest.it/luce-gas/compara/">comparatore</a> papernest.</p>
+<p>Hai bisogno di un quadro completo delle offerte gas A2A? In questa pagina mappiamo tutto il listino <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> attivo nel mercato libero italiano: prezzo, durata, codice ARERA, link al sito del fornitore — niente nascosto. Si parte dai due top pick del mese, si scende nella dashboard di ogni altra tariffa, si fa chiarezza su prezzo fisso vs variabile, si ricostruisce la procedura di cambio fornitore, si distinguono voltura, subentro e allaccio, si elencano i numeri verde dedicati e infine raccogliamo i commenti reali. Per il match con altri brand c'è il <a href="https://www.papernest.it/luce-gas/risultati-preventivo/">comparatore</a> papernest.</p>
 <ul class="pvf-toppick-list">
-<li><strong>Top fisso</strong> — — a circa <strong>— €/mese</strong> (prezzo bloccato 12 mesi)</li>
-<li><strong>Top variabile</strong> — — a circa <strong>— €/mese</strong> (indicizzato PSV, durata 12 mesi)</li>
+<li><strong>Top fisso</strong> — A2A Click - Gas a circa <strong>135,20 €/mese</strong> (prezzo bloccato 12 mesi)</li>
+<li><strong>Top variabile</strong> — A2A Easy Gas a circa <strong>136,71 €/mese</strong> (indicizzato PSV, durata 12 mesi)</li>
 </ul>
 <details class="pvf-stima-acc">
 <summary>Come calcoliamo le stime in bolletta</summary>

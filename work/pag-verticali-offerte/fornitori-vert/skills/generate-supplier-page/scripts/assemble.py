@@ -24,6 +24,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPONENTS = ROOT.parent.parent / "components"
+WORDING_LIB = ROOT / "references" / "wording_variants.json"
+WORDING_STATE = ROOT / "state" / "wording_assignments.json"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wording_picker import WordingPicker  # noqa: E402
 
 ITALY_MESI = {
     1: "gennaio", 2: "febbraio", 3: "marzo", 4: "aprile",
@@ -108,6 +113,9 @@ def substitute(text, vars_dict):
 
 def filter_offerte(offerte_data, axis):
     rows = offerte_data.get("offerte", [])
+    # Mercato libero only: drop PLACET (regulated tier, incomplete data, off-topic)
+    rows = [o for o in rows if "PLACET" not in (o.get("categoria") or "").upper()]
+    rows = [o for o in rows if (o.get("F1") or "—") not in ("—", "", None)]
     if axis in ("luce", "gas"):
         return [o for o in rows if (o.get("commodity") or "").lower() == axis]
     if axis == "prezzo-fisso":
@@ -305,11 +313,19 @@ def render_offer_card(o, axis, master, idx, is_open=False):
     return out
 
 
+SCONTO_TIPO_NARRATIVE = {
+    "01": "Sconto applicato direttamente sul prezzo €/kWh o €/Smc dell'offerta. Riduce il costo della componente materia in bolletta.",
+    "02": "Sconto applicato sul totale fattura. Riduce l'importo finale della bolletta dopo IVA.",
+    "03": "Credito una tantum erogato in bolletta. Si applica una sola volta come bonus di benvenuto o promozionale.",
+}
+
+
 def render_sconto_block(sconti):
-    """Render sconti list as HTML block. Empty string if no sconti."""
+    """Render sconti list as HTML block with narrative context. Empty string if no sconti."""
     if not sconti:
         return ""
     rows = []
+    tipologie_seen = set()
     for s in sconti:
         nome = s.get("nome") or "Sconto"
         descr = s.get("descrizione") or ""
@@ -318,6 +334,9 @@ def render_sconto_block(sconti):
         for p in prezzi:
             pz = _f(p.get("prezzo"))
             um = p.get("unita_label") or p.get("unita_misura") or ""
+            tip = p.get("tipologia") or ""
+            if tip:
+                tipologie_seen.add(tip)
             if pz is not None:
                 pz_str = f"{pz:.2f}".replace(".", ",")
                 amounts.append(f"{pz_str} {um}".strip())
@@ -327,8 +346,18 @@ def render_sconto_block(sconti):
         else:
             label = f"<strong>{nome}</strong>"
         rows.append(f"<li>{label}: <span class='pvf-sconto-amt'>{amount_str}</span></li>")
+    # Narrative: pick first matching tipologia, or fallback generic.
+    narrative = ""
+    for tip in ("01", "02", "03"):
+        if tip in tipologie_seen:
+            narrative = SCONTO_TIPO_NARRATIVE[tip]
+            break
+    if not narrative:
+        narrative = "Bonus o sconto promozionale legato all'offerta. Applicabile alle condizioni indicate dal fornitore."
     return (
-        '<div class="pvf-sconto"><h4>Sconto applicato</h4><ul>'
+        '<div class="pvf-sconto"><h4>Sconto applicato</h4>'
+        f'<p class="pvf-sconto-narr">{narrative}</p>'
+        '<ul>'
         + "".join(rows)
         + "</ul></div>"
     )
@@ -352,7 +381,7 @@ def render_review_card(rev):
     })
 
 
-def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
+def build_intro(master, offerte_filtered, top, axis, seo, italy_my, picker):
     """Intro: paragrafo descrittivo (cosa contiene pagina) + 2 bullet top pick
     (plain easy) + accordion 'Come calcoliamo le stime'. NO H1 (WP inietta).
     Tail: $IT_NRJ0_no_foto_menu_mobile$."""
@@ -361,6 +390,7 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
     brand_hub_path = master["url_papernest_brand_hub"]
     brand_hub = "https://www.papernest.it" + brand_hub_path
     index_label = INDEX_LABEL_MAP.get(axis, "PUN")
+    unit = UNIT_CONSUMO_MAP.get(axis, "kWh")
     tf = top.get("top_fisso") or {}
     tv = top.get("top_var") or {}
     tf_price = top.get("top_fisso_price")
@@ -373,14 +403,17 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
     tv_durata = tv.get("durata_mesi") or "12"
 
     if axis in ("luce", "gas"):
-        para1 = (
-            f"Su questa pagina trovi tutte le offerte {axis_label} di "
-            f"<a href=\"{brand_hub}\" rel=\"noopener\">{brand}</a> attive sul mercato libero, "
-            f"confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. "
-            f"Sotto vedi i due top pick del mese, la dashboard di tutte le altre, la differenza tra prezzo fisso e variabile, "
-            f"la timeline per cambiare fornitore, voltura/subentro/allaccio, i numeri verde e i commenti reali degli utenti. "
-            f"Per il confronto incrociato col mercato usa il <a href=\"https://www.papernest.it/luce-gas/compara/\">comparatore</a> papernest."
-        )
+        brand_link = f"<a href=\"{brand_hub}\" rel=\"noopener\">{brand}</a>"
+        comparator_link = "<a href=\"https://www.papernest.it/luce-gas/risultati-preventivo/\">comparatore</a>"
+        para1 = picker.pick("intro_paragraph", placeholders={
+            "AXIS": axis_label,
+            "BRAND": brand,
+            "BRAND_LEGAL": master["nome_legale"],
+            "BRAND_LINK": brand_link,
+            "COMPARATOR_LINK": comparator_link,
+            "ITALY_MY": italy_my,
+            "UNIT": unit,
+        })
         top_label_1 = "fisso"
         top_label_2 = "variabile"
         tf_blurb = f"prezzo bloccato {tf_durata} mesi"
@@ -418,11 +451,16 @@ def build_intro(master, offerte_filtered, top, axis, seo, italy_my):
     return intro
 
 
-def build_dashboard(master, offerte_remaining, axis):
+def build_dashboard(master, offerte_remaining, axis, picker, italy_my):
     total_rem = len(offerte_remaining)
     n_fisso_rem = sum(1 for o in offerte_remaining if (o.get("tipo") or "").lower() == "fisso")
     n_var_rem = total_rem - n_fisso_rem
     cards = [render_offer_card(o, axis, master, i, is_open=False) for i, o in enumerate(offerte_remaining)]
+    h2 = picker.pick("h2_dashboard", placeholders={
+        "AXIS": AXIS_LABEL_MAP[axis],
+        "BRAND": master["nome_brand"],
+        "ITALY_MY": italy_my,
+    })
     return substitute(load("03_dashboard_accordion.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
         "AXIS_LABEL": AXIS_LABEL_MAP[axis],
@@ -432,12 +470,17 @@ def build_dashboard(master, offerte_remaining, axis):
         "PRICE_UNIT_LABEL": PRICE_UNIT_MAP.get(axis, "€/kWh"),
         "CONSUMO_RIF_FULL": CONSUMO_RIF_FULL.get(axis, "consumo medio annuale"),
         "OFFER_CARDS_LOOP": "\n".join(cards),
+        "H2_DASHBOARD": h2,
     })
 
 
-def build_fv(master, offerte_filtered, top, axis):
+def build_fv(master, offerte_filtered, top, axis, picker):
     n_fisso = sum(1 for o in offerte_filtered if (o.get("tipo") or "").lower() == "fisso")
     n_var = len(offerte_filtered) - n_fisso
+    h2 = picker.pick("h2_fv", placeholders={
+        "AXIS": AXIS_LABEL_MAP[axis],
+        "BRAND": master["nome_brand"],
+    })
     return substitute(load("04_fisso_variabile.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
         "AXIS_LABEL": AXIS_LABEL_MAP[axis],
@@ -446,6 +489,7 @@ def build_fv(master, offerte_filtered, top, axis):
         "INDEX_SLUG": INDEX_SLUG_MAP.get(axis, "pun"),
         "N_FISSO": str(n_fisso),
         "N_VAR": str(n_var),
+        "H2_FV": h2,
     })
 
 
@@ -455,10 +499,18 @@ def _slug_hub(master):
     return master["url_papernest_brand_hub"].strip("/").rsplit("/", 1)[-1]
 
 
-def build_timeline(master, axis):
+def build_timeline(master, axis, picker):
     distrib = "E-Distribuzione" if axis == "luce" else "Italgas"
     app_name = "MyA2A" if master["slug"] == "a2a" else f"My{master['nome_brand']}"
     domain = master["sito_web"].replace("https://", "").replace("http://", "").replace("www.", "")
+    h2 = picker.pick("h2_timeline", placeholders={
+        "BRAND": master["nome_brand"],
+        "AXIS": AXIS_LABEL_MAP[axis],
+    })
+    intro = picker.pick("intro_paragraph_timeline", placeholders={
+        "BRAND": master["nome_brand"],
+        "AXIS": AXIS_LABEL_MAP[axis],
+    })
     return substitute(load("05_timeline_cambio.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
         "FORNITORE_SLUG_HUB": _slug_hub(master),
@@ -471,21 +523,40 @@ def build_timeline(master, axis):
         "NUMERO_VERDE_NUOVI": master.get("numero_verde_nuovi", "—"),
         "APP_NAME": app_name,
         "DISTRIBUTORE_ESEMPIO": distrib,
+        "H2_TIMELINE": h2,
+        "INTRO_TIMELINE": intro,
     })
 
 
-def build_vsa(master, axis):
+def build_vsa(master, axis, picker):
+    h2 = picker.pick("h2_vsa", placeholders={
+        "AXIS": AXIS_LABEL_MAP[axis],
+        "BRAND": master["nome_brand"],
+    })
+    intro = picker.pick("intro_paragraph_vsa", placeholders={
+        "AXIS": AXIS_LABEL_MAP[axis],
+        "BRAND": master["nome_brand"],
+    })
     return substitute(load("06_vsa.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
         "FORNITORE_SLUG_HUB": _slug_hub(master),
         "AXIS_LABEL": AXIS_LABEL_MAP[axis],
         "POD_LABEL": POD_LABEL_MAP.get(axis, "POD"),
         "POTENZA_DEFAULT": POTENZA_DEFAULT,
+        "H2_VSA": h2,
+        "INTRO_VSA": intro,
     })
 
 
-def build_nv(master, axis):
+def build_nv(master, axis, picker):
     distrib = "E-Distribuzione" if axis == "luce" else "Italgas"
+    h2 = picker.pick("h2_numero_verde", placeholders={
+        "BRAND": master["nome_brand"],
+    })
+    intro = picker.pick("intro_paragraph_numero_verde", placeholders={
+        "BRAND": master["nome_brand"],
+        "BRAND_LEGAL": master["nome_legale"],
+    })
     return substitute(load("07_numero_verde.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
         "FORNITORE_LEGALE": master["nome_legale"],
@@ -496,24 +567,36 @@ def build_nv(master, axis):
         "NUMERO_GUASTI": master.get("numero_guasti", "—"),
         "PEC_FORNITORE": master.get("pec", "—"),
         "DISTRIBUTORE_ESEMPIO": distrib,
+        "H2_NV": h2,
+        "INTRO_NV": intro,
     })
 
 
-def build_carousel(master, reviews, axis):
+def build_carousel(master, reviews, axis, picker):
     cards = [render_review_card(r) for r in reviews.get("reviews", [])]
+    h2 = picker.pick("h2_carousel", placeholders={
+        "BRAND": master["nome_brand"],
+    })
+    intro = picker.pick("intro_paragraph_carousel", placeholders={
+        "BRAND": master["nome_brand"],
+        "BRAND_LEGAL": master["nome_legale"],
+    })
     return substitute(load("08_carousel_commenti.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
         "FORNITORE_LEGALE": master["nome_legale"],
         "REVIEW_CARDS_LOOP": "\n".join(cards) if cards else "<!-- no reviews -->",
         "REVIEW_COUNT": str(len(cards)),
         "CTA_END": render_ppn_cta(axis),
+        "H2_CAROUSEL": h2,
+        "INTRO_CAROUSEL": intro,
     })
 
 
 def main():
     ap = argparse.ArgumentParser(description="B3 assemble — main builder")
     ap.add_argument("--fornitore", required=True)
-    ap.add_argument("--axis", required=True, choices=["luce", "gas", "prezzo-fisso", "prezzo-variabile"])
+    ap.add_argument("--axis", required=True, choices=["luce", "gas", "prezzo-fisso", "prezzo-variabile"],
+                    help="luce/gas active. prezzo-fisso/prezzo-variabile dormant (kept for future use).")
     ap.add_argument("--master", required=True)
     ap.add_argument("--offerte", required=True)
     ap.add_argument("--reviews", required=True)
@@ -534,13 +617,15 @@ def main():
         sys.exit(1)
     top, remaining = pick_top(offerte_filtered, args.axis)
 
-    intro_html = build_intro(master, offerte_filtered, top, args.axis, seo, italy_my)
-    dashboard_html = build_dashboard(master, remaining, args.axis)
-    fv_html = build_fv(master, offerte_filtered, top, args.axis)
-    timeline_html = build_timeline(master, args.axis)
-    vsa_html = build_vsa(master, args.axis)
-    nv_html = build_nv(master, args.axis)
-    carousel_html = build_carousel(master, reviews, args.axis)
+    picker = WordingPicker(WORDING_LIB, WORDING_STATE, args.fornitore, args.axis)
+
+    intro_html = build_intro(master, offerte_filtered, top, args.axis, seo, italy_my, picker)
+    dashboard_html = build_dashboard(master, remaining, args.axis, picker, italy_my)
+    fv_html = build_fv(master, offerte_filtered, top, args.axis, picker)
+    timeline_html = build_timeline(master, args.axis, picker)
+    vsa_html = build_vsa(master, args.axis, picker)
+    nv_html = build_nv(master, args.axis, picker)
+    carousel_html = build_carousel(master, reviews, args.axis, picker)
 
     master_styles = load("00_master_styles.html")
     codice_intro = master_styles + "\n" + intro_html
