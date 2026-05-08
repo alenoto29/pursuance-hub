@@ -3,9 +3,9 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.TBD-sorgenia.it#org",
-      "name": "A2A Energia S.p.A.",
-      "url": "https://www.TBD-sorgenia.it",
+      "@id": "https://www.sorgenia.it#org",
+      "name": "Sorgenia S.p.A.",
+      "url": "https://www.sorgenia.it",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Milano"
@@ -21,7 +21,7 @@
       "@type": "WebPage",
       "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#webpage",
       "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/",
-      "name": "Migliori offerte luce A2A",
+      "name": "Migliori offerte luce Sorgenia",
       "isPartOf": {
         "@id": "https://www.papernest.it#website"
       }
@@ -29,12 +29,12 @@
     {
       "@type": "Article",
       "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#article",
-      "headline": "Migliori offerte luce A2A",
+      "headline": "Migliori offerte luce Sorgenia",
       "mainEntityOfPage": {
         "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#webpage"
       },
       "about": {
-        "@id": "https://www.TBD-sorgenia.it#org"
+        "@id": "https://www.sorgenia.it#org"
       }
     },
     {
@@ -50,15 +50,15 @@
       "highPrice": "PLACEHOLDER",
       "priceCurrency": "EUR",
       "seller": {
-        "@id": "https://www.TBD-sorgenia.it#org"
+        "@id": "https://www.sorgenia.it#org"
       }
     },
     {
       "@type": "Service",
-      "@id": "https://www.TBD-sorgenia.it#service-luce",
+      "@id": "https://www.sorgenia.it#service-luce",
       "serviceType": "Fornitura energia",
       "provider": {
-        "@id": "https://www.TBD-sorgenia.it#org"
+        "@id": "https://www.sorgenia.it#org"
       }
     },
     {
@@ -75,9 +75,9 @@
   "_meta": {
     "variant": "A",
     "axis": "luce",
-    "fornitore": "a2a",
+    "fornitore": "sorgenia",
     "entities_used": [
-      "A2A Energia",
+      "Sorgenia",
       "PUN GME",
       "ARERA",
       "PLACET",
