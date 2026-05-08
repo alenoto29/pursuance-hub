@@ -1,0 +1,283 @@
+<div id="ppn-podium-root">
+<style>
+    /* =========================================
+       1. STILI DISCLAIMER
+       ========================================= */
+    .ppn-disclaimer-wrapper {
+        position: relative;
+        display: block;
+        font-style: italic;
+        color: #666;
+        line-height: 1.4;
+        margin: 10px 0;
+        border-left: 1px solid #e0e0e0;
+        border-right: 1px solid #e0e0e0;
+        padding-left: 8px;
+        padding-right: 8px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+    @media (max-width: 768px) {
+        .ppn-disclaimer-wrapper {
+            text-align: left !important;
+            padding-left: 5px !important;
+            font-size: 10px !important;
+        }
+    }
+    @media (min-width: 769px) {
+        .ppn-disclaimer-wrapper {
+            text-align: right !important;
+            padding-right: 10px !important;
+            font-size: 11px !important;
+            max-width: 380px !important;
+            margin-left: auto !important;
+        }
+    }
+    /* =========================================
+       2. STILI ISOLATI ROOT
+       ========================================= */
+    #ppn-podium-root {
+        font-family: 'Inter', sans-serif !important;
+        color: #4a4a4a !important;
+        width: 100% !important;
+        max-width: 1000px !important;
+        margin: 0 auto !important;
+    }
+    #ppn-podium-root * {
+        box-sizing: border-box !important;
+    }
+    #ppn-podium-root p {
+        margin-bottom: 15px !important;
+        line-height: 1.6 !important;
+    }
+    /* =========================================
+       3. STILI INTRO TEXT
+       ========================================= */
+    .ppn-intro-text {
+        color: #4a4a4a;
+        line-height: 1.7;
+        font-size: 16px;
+        margin-bottom: 20px;
+        text-align: left;
+        width: 100%;
+    }
+    /* =========================================
+       4. LAYOUT FLEX PODIUM
+       ========================================= */
+    #ppn-podium-root .ppn-podium-wrapper {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        gap: 15px !important;
+        padding-top: 20px !important;
+        padding-bottom: 40px !important;
+        margin-top: 20px !important;
+    }
+    /* =========================================
+       5. COLONNE
+       ========================================= */
+    #ppn-podium-root .ppn-col {
+        flex: 0 0 32% !important;
+        max-width: 300px !important;
+        min-width: 200px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        position: relative !important;
+    }
+    /* Margini Desktop */
+    #ppn-podium-root .ppn-gold { margin-top: 0px !important; z-index: 10 !important; }
+    #ppn-podium-root .ppn-silver { margin-top: 50px !important; z-index: 5 !important; }
+    #ppn-podium-root .ppn-bronze { margin-top: 100px !important; z-index: 1 !important; }
+    /* =========================================
+       6. ESAGONI MEDAGLIA
+       ========================================= */
+    #ppn-podium-root .ppn-medal-wrap {
+        position: relative !important;
+        width: 130px !important;
+        height: 115px !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        margin-bottom: -40px !important;
+        z-index: 20 !important;
+    }
+    #ppn-podium-root .ppn-hexagon {
+        width: 130px !important;
+        height: 115px !important;
+        -webkit-clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%) !important;
+        clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%) !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    #ppn-podium-root .ppn-hexagon-inner {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 88% !important;
+        height: 88% !important;
+        background: #fff !important;
+        -webkit-clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%) !important;
+        clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%) !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        z-index: 22 !important;
+    }
+    #ppn-podium-root .ppn-hexagon-inner img {
+        width: 70px !important;
+        height: 40px !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        max-width: unset !important;
+        background: transparent !important;
+    }
+    /* =========================================
+       7. CARD
+       ========================================= */
+    #ppn-podium-root .ppn-card-box {
+        width: 100% !important;
+        background-color: #fffbf2 !important;
+        border-radius: 12px 12px 8px 8px !important;
+        padding: 50px 10px 20px 10px !important;
+        text-align: center !important;
+        border: 1px solid #e0e0e0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        min-height: 160px !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+        position: relative !important;
+        z-index: 1 !important;
+        flex-grow: 1 !important;
+    }
+    #ppn-podium-root .ppn-offer-name {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        color: #555 !important;
+        text-transform: uppercase !important;
+        margin-bottom: 10px !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0.5px !important;
+    }
+    #ppn-podium-root .ppn-price {
+        font-size: 24px !important;
+        font-weight: 800 !important;
+        color: #1e1e1e !important;
+        margin: 0 0 5px 0 !important;
+    }
+    #ppn-podium-root .ppn-subtext {
+        font-size: 11px !important;
+        color: #888 !important;
+        margin: 0 !important;
+    }
+    /* =========================================
+       8. CSS MOBILE
+       ========================================= */
+    @media (max-width: 768px) {
+        #ppn-podium-root .ppn-podium-wrapper {
+            flex-wrap: wrap !important;
+            gap: 15px 10px !important;
+            padding-top: 10px !important;
+            align-items: stretch !important;
+        }
+        #ppn-podium-root .ppn-col {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        #ppn-podium-root .ppn-col.ppn-gold {
+            order: 1 !important;
+            flex: 0 0 95% !important;
+            max-width: 320px !important;
+            margin-top: 0 !important;
+            margin-bottom: 15px !important;
+        }
+        #ppn-podium-root .ppn-col.ppn-silver {
+            order: 2 !important;
+            flex: 0 0 47% !important;
+            min-width: 0 !important;
+            margin-top: 0 !important;
+        }
+        #ppn-podium-root .ppn-col.ppn-bronze {
+            order: 3 !important;
+            flex: 0 0 47% !important;
+            min-width: 0 !important;
+            margin-top: 0 !important;
+        }
+        #ppn-podium-root .ppn-medal-wrap { transform: scale(0.85); margin-bottom: -40px !important; }
+        #ppn-podium-root .ppn-card-box { min-height: 130px !important; padding-top: 40px !important; height: auto !important; }
+        #ppn-podium-root .ppn-price { font-size: 18px !important; }
+    }
+</style>
+<p class="ppn-intro-text">Vuoi risparmiare sulla bolletta con un contatore potenziato? Abbiamo selezionato le <strong>migliori offerte luce 6 kW di $italy_mese_anno$</strong>, ideali per chi ha consumi elevati, auto elettriche o pompe di calore. Confronta subito le tre tariffe a prezzo fisso più convenienti del mercato libero — <strong>CVA 7</strong>, <strong>MIA LUCE FIX WEB</strong> di Magis Energia ed <strong>Energia PuntoFisso 12 mesi</strong> di Engie — calcolate su un profilo 6 kW da 4.500 kWh/anno.</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 10px 0;">
+    <div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px;">
+        <span style="height: 8px; width: 8px; background-color: #5a52ff; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+        <span style="font-size: 11px; font-weight: 600; color: #5a52ff;">
+            Aggiornato con dati GME e ARERA a: $IT_today_date$
+        </span>
+    </div>
+    <div class="ppn-disclaimer-wrapper" style="margin: 0;">Papernest è un intermediario indipendente remunerato dai partner. Il servizio telefonico è riservato alle sole offerte partner.</div>
+</div>
+<div class="ppn-podium-wrapper">
+<!-- 1° POSTO - CVA ENERGIE (ORO) -->
+<div class="ppn-col ppn-gold" style="display: flex; flex-direction: column; align-items: center; position: relative;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; margin-bottom: -40px; z-index: 20;">
+<div class="ppn-hexagon" style="width: 130px; height: 115px; background-color: #ffd700; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-hexagon-inner" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 22;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/cva.png" alt="CVA Energie" style="width: 70px; height: 40px; object-fit: contain;" />
+</div>
+</div>
+</div>
+<div class="ppn-card-box" style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 8px 8px; padding: 50px 10px 20px 10px; text-align: center; border: 1px solid #e0e0e0; border-top: 6px solid #FFD700; min-height: 160px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative; z-index: 1;">
+<div class="ppn-offer-name" style="font-size: 11px; font-weight: 700; color: #555; text-transform: uppercase; margin-bottom: 10px;">CVA 7</div>
+<div class="ppn-card-bottom">
+<div class="ppn-price" style="font-size: 24px; font-weight: 800; color: #1e1e1e; margin: 0 0 5px 0;">40,00 €</div>
+<div class="ppn-subtext" style="font-size: 11px; color: #888; margin: 0;">stima mensile 6 kW</div>
+</div>
+</div>
+</div>
+<!-- 2° POSTO - MAGIS ENERGIA (ARGENTO) -->
+<div class="ppn-col ppn-silver" style="display: flex; flex-direction: column; align-items: center; position: relative;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; margin-bottom: -40px; z-index: 20;">
+<div class="ppn-hexagon" style="width: 130px; height: 115px; background-color: #c0c0c0; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-hexagon-inner" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 22;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis Energia" style="width: 70px; height: 40px; object-fit: contain;" />
+</div>
+</div>
+</div>
+<div class="ppn-card-box" style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 8px 8px; padding: 50px 10px 20px 10px; text-align: center; border: 1px solid #e0e0e0; border-top: 6px solid #C0C0C0; min-height: 160px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative; z-index: 1;">
+<div class="ppn-offer-name" style="font-size: 11px; font-weight: 700; color: #555; text-transform: uppercase; margin-bottom: 10px;">Mia Luce Fix Web</div>
+<div class="ppn-card-bottom">
+<div class="ppn-price" style="font-size: 24px; font-weight: 800; color: #1e1e1e; margin: 0 0 5px 0;">43,60 €</div>
+<div class="ppn-subtext" style="font-size: 11px; color: #888; margin: 0;">stima mensile 6 kW</div>
+</div>
+</div>
+</div>
+<!-- 3° POSTO - ENGIE (BRONZO) -->
+<div class="ppn-col ppn-bronze" style="display: flex; flex-direction: column; align-items: center; position: relative;">
+<div class="ppn-medal-wrap" style="position: relative; width: 130px; height: 115px; display: flex; justify-content: center; align-items: center; margin-bottom: -40px; z-index: 20;">
+<div class="ppn-hexagon" style="width: 130px; height: 115px; background-color: #cd7f32; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
+<div class="ppn-hexagon-inner" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 88%; height: 88%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center; z-index: 22;">
+<img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie" style="width: 70px; height: 40px; object-fit: contain;" />
+</div>
+</div>
+</div>
+<div class="ppn-card-box" style="width: 100%; background-color: #fffbf2; border-radius: 12px 12px 8px 8px; padding: 50px 10px 20px 10px; text-align: center; border: 1px solid #e0e0e0; border-top: 6px solid #CD7F32; min-height: 160px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative; z-index: 1;">
+<div class="ppn-offer-name" style="font-size: 11px; font-weight: 700; color: #555; text-transform: uppercase; margin-bottom: 10px;">Energia PuntoFisso 12 mesi</div>
+<div class="ppn-card-bottom">
+<div class="ppn-price" style="font-size: 24px; font-weight: 800; color: #1e1e1e; margin: 0 0 5px 0;">49,60 €</div>
+<div class="ppn-subtext" style="font-size: 11px; color: #888; margin: 0;">stima mensile 6 kW</div>
+</div>
+</div>
+</div>
+</div>
+</div>
