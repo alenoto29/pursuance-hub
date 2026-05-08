@@ -1,0 +1,717 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.edison.it#org",
+      "name": "Edison Energia S.p.A.",
+      "url": "https://www.edison.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      },
+      "legalName": "Edison Energia S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/edison-logo.png"
+      },
+      "foundingDate": "1884",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800031141",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800130335",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/",
+      "name": "Migliori offerte luce Edison di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte luce Edison Energia di maggio 2026: tariffe a prezzo fisso e variabile (PUN). Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
+      "datePublished": "2026-05-08",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/#article",
+      "headline": "Migliori offerte luce Edison di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/#webpage"
+      },
+      "about": {
+        "@id": "https://www.edison.it#org"
+      },
+      "datePublished": "2026-05-08",
+      "dateModified": "2026-05-08",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Dynamic Business Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.055 €/kWh. CCV 171.00 €/anno. Codice ARERA 000190ESVFL13XXLESPEX002X13XXXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVFL13XXLESPEX002X13XXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.0550",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0550",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Dynamic Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.052 €/kWh. CCV 99.00 €/anno. Codice ARERA 000190ESVFL15XXLESPEX001X15XXXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVFL15XXLESPEX001X15XXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.0520",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0520",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Dynamic Plus Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.04 €/kWh. CCV 99.00 €/anno. Codice ARERA 000190ESVFL11XXLESPEPX001X11XXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVFL11XXLESPEPX001X11XXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.0400",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0400",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Easyfix Luce",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.1546 €/kWh. CCV 120.00 €/anno. Codice ARERA 000190ESFFL23XXLEEAFX001X23XXXX5.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESFFL23XXLEEAFX001X23XXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.1546",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1546",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Flex Business Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.024 €/kWh. CCV 216.00 €/anno. Codice ARERA 000190ESVFL12XXLEFLXX002X12XXXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVFL12XXLEFLXX002X12XXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.0240",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0240",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Luce Fix12",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.115 €/kWh. CCV 100.00 €/anno. Codice ARERA 000190ESFFL62XXLEMWXPFX62XXXXXX5.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESFFL62XXLEMWXPFX62XXXXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.1150",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1150",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Superflex Business Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.0265 €/kWh. CCV 246.00 €/anno. Codice ARERA 000190ESVFL07XXLEESPX002X7XXXXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVFL07XXLEESPX002X7XXXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2029-05-08",
+            "price": "0.0265",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0265",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Superflex Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.022 €/kWh. CCV 144.00 €/anno. Codice ARERA 000190ESVFL09XXLEESPX001X9XXXXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVFL09XXLEESPX001X9XXXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2029-05-08",
+            "price": "0.0220",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0220",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison Web Luce",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.115 €/kWh. CCV 100.00 €/anno. Codice ARERA 000190ESFFL88XX1XSRKVVAX88XXXXX5.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESFFL88XX1XSRKVVAX88XXXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.1150",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1150",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison World Business Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.003 €/kWh. CCV 298.80 €/anno. Codice ARERA 000190ESVFL19XXLEWD1X002X19XXXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVFL19XXLEWD1X002X19XXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.0030",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0030",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-50.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison World Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.0 €/kWh. CCV 240.00 €/anno. Codice ARERA 000190ESVML18XXLEWD1X001X18XXXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVML18XXLEWD1X001X18XXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.0000",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0000",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Offer",
+            "name": "Edison World Luce Plus",
+            "description": "Tariffa indicizzata PUN con spread 0.0 €/kWh. CCV 120.00 €/anno. Codice ARERA 000190ESVML23XXLEWD2X001X23XXXX5.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.edison.it#org"
+            },
+            "url": "https://www.edison.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.edison.it#service-luce"
+            },
+            "sku": "000190ESVML23XXLEWD2X001X23XXXX5",
+            "validFrom": "2026-05-08",
+            "validThrough": "2027-05-08",
+            "price": "0.0000",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0000",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        }
+      ],
+      "numberOfItems": 12,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/#aggoffer",
+      "offerCount": "12",
+      "lowPrice": "0.0000",
+      "highPrice": "0.1546",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.edison.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-08",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.edison.it#service-luce"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "KWH",
+        "minPrice": "0.0000",
+        "maxPrice": "0.1546"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.edison.it#service-luce",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.edison.it#org"
+      },
+      "name": "Fornitura luce Edison",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte luce Edison Energia di maggio 2026: tariffe a prezzo fisso e variabile (PUN). Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
+      "category": "Energia elettrica",
+      "brand": {
+        "@id": "https://www.edison.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto costa la luce con Edison Energia nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il costo dipende dall'offerta scelta. Edison propone tariffe a prezzo fisso (€/kWh bloccato 12-24 mesi) e variabili indicizzate al PUN GME con spread fisso. Per 2.700 kWh/anno la stima va da circa 35 €/mese (variabile più conveniente) a 50 €/mese (fissa premium con servizi inclusi). La <a href=\"#tutte-offerte\">dashboard sopra</a> mostra il confronto offerta per offerta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conviene scegliere Edison invece di Enel o Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Edison è uno dei fornitori più storici d'Italia (fondata nel 1884) con copertura nazionale e focus crescente sulle rinnovabili. Sui prezzi è in linea con Enel e leggermente sotto Eni Plenitude sul fisso, mentre sul variabile lo spread sul PUN è competitivo. Vedi <a href=\"#tutte-offerte\">dashboard sopra</a> per il confronto offerta per offerta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Edison copre tutto il territorio italiano o solo alcune regioni?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Edison Energia opera su tutto il territorio nazionale, dal Nord alle isole. La distribuzione fisica resta in capo ai distributori locali (E-Distribuzione, Areti, Unareti, ecc.) ma la fornitura commerciale Edison è disponibile ovunque, con servizio clienti unificato e app Edison World per gestire bolletta, consumi e pratiche."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si calcola la prima bolletta Edison dopo il passaggio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La prima bolletta arriva 60-90 giorni dopo lo switch e copre il primo periodo di consumo con la nuova tariffa. Quota energia = €/kWh × kWh consumati (da letture distributore). Quota fissa = CCV / 12. Più oneri sistema (TRAS/DIS/ASOS) e imposte (accise + IVA), tutti regolati ARERA. Il <a href=\"https://www.papernest.it/luce-gas/conguaglio/\">conguaglio</a> arriva quando si passa da letture stimate a effettive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto tempo serve per cambiare fornitore e passare a Edison?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo switch tecnico richiede 30-60 giorni totali: firma contratto giorno 0-2, diritto di recesso 14 giorni, switch automatico col distributore entro 30 giorni dalla richiesta, attivazione effettiva il 1° del mese successivo. Nessuna interruzione di fornitura — il contatore continua a funzionare normalmente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali documenti servono per attivare Edison luce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Codice POD (14 caratteri sulla bolletta vecchia, inizia con IT001E), documento d'identità + codice fiscale, IBAN per domiciliazione (richiesta su molte offerte), indirizzo fornitura completo. Per <a href=\"https://www.papernest.it/luce-gas/voltura/\">voltura</a> serve in più la lettura contatore al passaggio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede se cambio idea dopo aver firmato il contratto Edison?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hai 14 giorni di diritto di ripensamento (D.Lgs 206/2005 art. 52) — puoi annullare senza penali e senza dover motivare. Modalità: raccomandata A/R o PEC al servizio clienti Edison. Dopo 14 giorni il contratto diventa vincolante: il recesso anticipato è sempre possibile ma può comportare costi di gestione e indennizzi se previsti contrattualmente sui contratti a prezzo fisso."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Edison",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Migliori offerte luce Edison di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/luce/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "luce",
+    "fornitore": "edison",
+    "entities_used": [
+      "Edison Energia",
+      "PUN GME",
+      "ARERA",
+      "PLACET",
+      "Mercato Tutelato"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}
