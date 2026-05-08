@@ -1,0 +1,86 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.TBD-sorgenia.it#org",
+      "name": "A2A Energia S.p.A.",
+      "url": "https://www.TBD-sorgenia.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/",
+      "name": "Migliori offerte gas A2A",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#article",
+      "headline": "Migliori offerte gas A2A",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#webpage"
+      },
+      "about": {
+        "@id": "https://www.TBD-sorgenia.it#org"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#itemlist",
+      "itemListElement": []
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#aggoffer",
+      "offerCount": "PLACEHOLDER",
+      "lowPrice": "PLACEHOLDER",
+      "highPrice": "PLACEHOLDER",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.TBD-sorgenia.it#org"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.TBD-sorgenia.it#service-gas",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.TBD-sorgenia.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#faq",
+      "mainEntity": []
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#breadcrumb",
+      "itemListElement": []
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "gas",
+    "fornitore": "a2a",
+    "entities_used": [
+      "A2A Calore e Servizi",
+      "PSV",
+      "ARERA"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}
