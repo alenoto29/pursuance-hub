@@ -18,7 +18,7 @@ Briefing giornaliero completo in 2 parti. Si attiva quando Alessandro chiede il 
 Da popolare dopo 3-5 usi reali.
 
 - **Rischio newsletter**: il report diventa formulaico e prevedibile dopo 1 settimana → variare struttura, tono, focus per ogni sezione
-- **Fonti vecchie**: articolo di 3 settimane fa spacciato per "update del momento" → verificare SEMPRE la data di pubblicazione, includere solo contenuti degli ultimi 3-7 giorni
+- **Fonti vecchie**: articolo di 2 settimane fa spacciato per "update del momento" → verificare SEMPRE la data di pubblicazione, includere SOLO contenuti degli ultimi 7 giorni (finestra rigida, non negoziabile)
 - **Superficialità da volume**: 7 sezioni tentano di riempire tutto → meglio 1 insight profondo per sezione che 5 bullet generici
 - **Sezioni scollegate**: ogni sezione vive isolata → cercare connessioni cross-sezione (es. paper neuroscienza che impatta come strutturare le skill)
 - **Report lavoro ovvio**: dirgli cose che sa già → focus su pattern emergenti, connessioni tra progetti, cose dimenticate
@@ -28,7 +28,7 @@ Da popolare dopo 3-5 usi reali.
 ## Runtime Rules
 1. **Context scan obbligatorio**: `git log --oneline -30` + file modificati di recente per il report lavoro
 2. **2 minuti per sezione**: ~300-400 parole per sezione. Non sforare, non tagliare sotto le 250
-3. **Fonti con data**: ogni news/paper/articolo citato deve avere la data di pubblicazione tra parentesi. Se non trovi la data, non includerlo
+3. **Finestra 7 giorni — regola assoluta**: ogni news/paper/articolo citato deve essere pubblicato negli ultimi 7 giorni (rispetto alla data odierna). La data va sempre indicata tra parentesi. Se non trovi la data o è > 7 giorni → scartare. Le sub-skill devono rispettare la stessa finestra; se una restituisce contenuti più vecchi, non includerli
 4. **Delivery in 2 parti**: output diretto in Claude Code. Parte 1 (sezioni 1-2-3), poi chiedere "continuo?" e Parte 2 (sezioni 4-5-6-7)
 5. **Ricerca parallela**: lanciare le WebSearch per le sezioni 3-6 in parallelo per velocità
    - **Hacker News** (`news.ycombinator.com/newest`) come fonte trasversale: controllare sempre per segnali rilevanti su architettura, AI, e trend tech
@@ -139,7 +139,7 @@ Buongiorno! ☀️
 
 ## QA Gates
 - [ ] Ogni sezione rispetta il range 250-400 parole (sezione 7: 150-200)
-- [ ] Ogni fonte ha data di pubblicazione verificata (ultimi 7-14 giorni)
+- [ ] Ogni fonte ha data di pubblicazione verificata negli ultimi 7 giorni (finestra rigida — niente eccezioni)
 - [ ] Report lavoro basato su git log reale, non ipotesi
 - [ ] Sezioni 2-6 hanno almeno 1 fonte autorevole ciascuna con URL
 - [ ] Nessuna notizia riciclata dal giorno precedente (se memoria disponibile)

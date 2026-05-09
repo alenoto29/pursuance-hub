@@ -23,7 +23,7 @@ Da popolare dopo 3-5 usi reali.
 - **Hype "brain-inspired"**: ogni startup dice di essere "brain-inspired" → privilegiare ricerca peer-reviewed, non marketing
 
 ## Runtime Rules
-1. **Query mirate**: cercare ultimi 14 giorni su AI-neuroscience intersection, brain-inspired computing, cognitive architecture
+1. **Query mirate**: cercare contenuti degli ultimi 7 giorni su AI-neuroscience intersection, brain-inspired computing, cognitive architecture. Finestra rigida: scartare contenuti pubblicati > 7 giorni fa
 2. **Fonti prioritarie**: Nature Neuroscience, Nature Machine Intelligence, Neuron, arXiv (q-bio.NC, cs.AI, cs.NE), DeepMind research blog, MIT BCS (Brain and Cognitive Sciences), Numenta research
 3. **Traduzione per non-specialisti**: ogni concetto neuroscientifico spiegato in termini che un developer capisce
 4. **Bridge to design**: quando possibile, collegare il risultato a come progettiamo agenti, skill, o sistemi di orchestrazione
@@ -33,9 +33,9 @@ Da popolare dopo 3-5 usi reali.
 
 ### 1. Ricerca
 WebSearch in parallelo (2-3 query):
-- `AI neuroscience "brain-inspired" OR "neural computation" OR "cognitive architecture" research 2026` (ultimi 14 giorni)
-- `"large language model" brain OR neuroscience OR cognition comparison study` (ultimi 14 giorni)
-- `site:nature.com OR site:deepmind.google OR site:arxiv.org neuroscience artificial intelligence` (ultimi 14 giorni)
+- `AI neuroscience "brain-inspired" OR "neural computation" OR "cognitive architecture" research 2026` (ultimi 7 giorni)
+- `"large language model" brain OR neuroscience OR cognition comparison study` (ultimi 7 giorni)
+- `site:nature.com OR site:deepmind.google OR site:arxiv.org neuroscience artificial intelligence` (ultimi 7 giorni)
 
 ### 2. Filtro e Selezione
 - Scartare: marketing "brain-inspired" senza sostanza, paper puramente neuroscientifici senza connessione AI, vecchi risultati riciclati
@@ -71,7 +71,7 @@ Consumato da: `morning-coffee` (sezione 5, Parte 2)
 - **Validazione**: ogni punto ha "Bridge:" con collegamento a design sistemi AI
 
 ## QA Gates
-- [ ] Ogni fonte ha data (ultimi 14 giorni)
+- [ ] Ogni fonte ha data (ultimi 7 giorni)
 - [ ] Ogni concetto neuroscientifico spiegato in termini accessibili
 - [ ] Bridge esplicito verso design AI/agenti per ogni punto
 - [ ] Range 250-400 parole
