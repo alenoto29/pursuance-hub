@@ -1,0 +1,301 @@
+<!--
+  cta-simulatore-ocr.html — SPIKE MVP (2026-04-22)
+
+  Scopo: test isolato del funnel OCR bolletta → ranking offerte partner.
+  Standalone (vanilla HTML/CSS/JS), nessuna dipendenza WP. Apri in browser,
+  carica una bolletta, verifica che Mindee estragga correttamente e che
+  il catalogo offerte Sheet venga consumato.
+
+  Se funziona → merge in cta-simulatore.html come step opzionale 0 (upload).
+
+  Requisiti:
+    - Apps Script deployato con doPost OCR (MINDEE_API_KEY in Script Properties)
+    - Endpoint aggiornato sotto (var ENDPOINT)
+
+  Non per produzione WP. NON include design system Papernest.
+-->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulatore OCR Bolletta · Spike Papernest</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#1a1a2e;background:#f6f7fb;padding:24px}
+  .box{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 24px rgba(20,20,40,.06)}
+  h1{font-size:22px;margin-bottom:8px}
+  h2{font-size:17px;margin:18px 0 8px;font-weight:700}
+  p.lead{color:#555;margin-bottom:20px}
+  .drop{border:2px dashed #b8c2e8;border-radius:12px;padding:32px 16px;text-align:center;cursor:pointer;transition:.15s;display:block}
+  .drop:hover,.drop.over{border-color:#5a51ff;background:#f5f4ff}
+  .drop strong{display:block;font-size:16px;color:#5a51ff;margin-bottom:6px}
+  .drop small{color:#888}
+  input[type=file]{display:none}
+  .spinner{text-align:center;padding:28px;color:#5a51ff;font-weight:600;display:none}
+  .spinner.show{display:block}
+  .result{display:none;margin-top:18px}
+  .result.show{display:block}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;padding:16px;background:#f5f4ff;border-radius:10px;margin-bottom:16px;font-size:14px}
+  .kv dt{color:#666}
+  .kv dd{font-weight:600}
+  .offer{padding:14px;border:1px solid #e4e7f2;border-radius:10px;margin-bottom:10px}
+  .offer .name{font-weight:700;font-size:15px}
+  .offer .meta{color:#777;font-size:12px;margin:2px 0 6px;text-transform:uppercase;letter-spacing:.3px}
+  .offer .cost{font-size:15px}
+  .offer .save{color:#00a651;font-weight:700}
+  .offer .link{display:inline-block;margin-top:6px;color:#5a51ff;font-weight:600;text-decoration:none}
+  .cta{display:block;margin-top:18px;background:#5a51ff;color:#fff;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:700}
+  .err{color:#b00020;background:#fee;padding:12px;border-radius:8px;margin-top:12px;font-size:13px;border-left:3px solid #b00020}
+  .notice{color:#666;font-size:12px;margin-top:8px;font-style:italic}
+  details{margin-top:16px;font-size:12px}
+  details summary{cursor:pointer;color:#888}
+  pre{background:#0f1020;color:#cfd2e8;padding:12px;border-radius:8px;overflow:auto;font-size:11px;margin-top:8px;max-height:320px}
+  .manual{text-align:center;margin-top:12px;font-size:13px}
+  .manual a{color:#5a51ff;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Scopri quanto risparmi in 30 secondi</h1>
+  <p class="lead">Carica foto o PDF della bolletta. Leggiamo automaticamente consumo e fornitore attuale, poi ti mostriamo le offerte più convenienti tra i nostri partner.</p>
+
+  <label class="drop" id="drop" for="file">
+    <strong>📷 Carica la bolletta</strong>
+    <small>JPG · PNG · PDF &nbsp;·&nbsp; max 5MB &nbsp;·&nbsp; i dati non vengono salvati</small>
+    <input type="file" id="file" accept=".pdf,image/*">
+  </label>
+
+  <div class="manual">
+    <a href="#" id="skip">Non ho la bolletta → compila manualmente</a>
+  </div>
+
+  <div class="spinner" id="spin">⏳ Stiamo leggendo la bolletta…</div>
+
+  <div id="err"></div>
+
+  <div class="result" id="res">
+    <h2>Dati estratti dalla tua bolletta</h2>
+    <dl class="kv" id="extract"></dl>
+
+    <h2>Top 3 offerte partner</h2>
+    <div id="offers"></div>
+
+    <p class="notice">Stime basate sul consumo annuo estratto dalla bolletta e sui prezzi attuali dei partner Papernest. Per offerte variabili si usa PUN/PSV correnti ARERA.</p>
+
+    <a href="tel:+390287168300" class="cta">Parla con un consulente Papernest</a>
+
+    <details>
+      <summary>Debug · raw JSON (development only)</summary>
+      <pre id="raw"></pre>
+    </details>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ───────────────────────────────────────────────────────────────
+// Replace with actual Apps Script Web App URL after deploy (doPost needs new deploy)
+var ENDPOINT = 'https://script.google.com/macros/s/REPLACE_WITH_DEPLOY_ID/exec';
+var MAX_SIZE = 5 * 1024 * 1024; // 5MB
+var MANUAL_URL = 'https://www.papernest.it/luce-gas/';  // fallback for "no bolletta" flow
+
+// ── STATE ────────────────────────────────────────────────────────────────
+var CATALOG = null;
+preloadCatalog();
+
+function preloadCatalog() {
+  fetch(ENDPOINT + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r) { return r.json(); })
+    .then(function(d) { CATALOG = d; })
+    .catch(function(e) { console.warn('catalog preload failed', e); });
+}
+
+// ── UI ───────────────────────────────────────────────────────────────────
+var $drop = document.getElementById('drop');
+var $file = document.getElementById('file');
+var $spin = document.getElementById('spin');
+var $res  = document.getElementById('res');
+var $err  = document.getElementById('err');
+
+['dragenter','dragover'].forEach(function(ev){
+  $drop.addEventListener(ev, function(e){ e.preventDefault(); $drop.classList.add('over'); });
+});
+['dragleave','drop'].forEach(function(ev){
+  $drop.addEventListener(ev, function(e){ e.preventDefault(); $drop.classList.remove('over'); });
+});
+$drop.addEventListener('drop', function(e){
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+$file.addEventListener('change', function(e){
+  if (e.target.files.length) handleFile(e.target.files[0]);
+});
+
+document.getElementById('skip').addEventListener('click', function(e){
+  e.preventDefault();
+  window.location.href = MANUAL_URL;
+});
+
+function handleFile(f) {
+  $err.innerHTML = '';
+  $res.classList.remove('show');
+
+  if (f.size > MAX_SIZE) {
+    return showErr('File troppo grande (max 5MB). Comprimi l\'immagine o usa il percorso manuale.');
+  }
+  if (!/pdf|jpeg|jpg|png/i.test(f.type + ' ' + f.name)) {
+    return showErr('Formato non supportato. Usa JPG, PNG o PDF.');
+  }
+
+  $spin.classList.add('show');
+
+  fileToB64(f)
+    .then(function(b64){
+      return fetch(ENDPOINT, {
+        method: 'POST',
+        body: JSON.stringify({
+          action:   'ocr_bolletta',
+          file_b64: b64,
+          mime:     f.type || 'application/octet-stream'
+        })
+      });
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      $spin.classList.remove('show');
+      if (!data.ok) {
+        return showErr('Estrazione fallita: ' + (data.error || 'errore sconosciuto') + '. Prova con una foto più nitida o compila manualmente.');
+      }
+      if (!data.supplier && !data.kwh_total && !data.smc_total) {
+        return showErr('Non siamo riusciti a leggere i dati principali. Compila manualmente qui sotto.');
+      }
+      renderResult(data);
+    })
+    .catch(function(err){
+      $spin.classList.remove('show');
+      showErr('Errore di rete: ' + err.message);
+    });
+}
+
+function fileToB64(f) {
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onload = function(){
+      var s = String(r.result);
+      var idx = s.indexOf(',');
+      resolve(idx >= 0 ? s.slice(idx + 1) : s);
+    };
+    r.onerror = reject;
+    r.readAsDataURL(f);
+  });
+}
+
+function showErr(msg) {
+  $err.innerHTML = '<div class="err">' + msg + '</div>';
+}
+
+function renderResult(d) {
+  document.getElementById('raw').textContent = JSON.stringify(d, null, 2);
+
+  var $ex = document.getElementById('extract');
+  $ex.innerHTML = '';
+  addKV($ex, 'Fornitore attuale', d.supplier || '—');
+  addKV($ex, 'Tipo contratto',    prettyType(d.energy_type));
+  addKV($ex, 'Consumo luce',      d.kwh_total ? fmtNum(d.kwh_total) + ' kWh/anno' : '—');
+  addKV($ex, 'Consumo gas',       d.smc_total ? fmtNum(d.smc_total) + ' Smc/anno' : '—');
+  addKV($ex, 'Spesa bolletta',    d.total_amount != null ? '€ ' + fmtNum(d.total_amount, 2) : '—');
+  addKV($ex, 'Data emissione',    d.invoice_date || '—');
+
+  var $off = document.getElementById('offers');
+  $off.innerHTML = '';
+  var ranked = rankOffers(d);
+  if (!ranked.length) {
+    $off.innerHTML = '<div class="err">Catalogo offerte non disponibile. Riprova tra qualche secondo.</div>';
+  } else {
+    ranked.slice(0, 3).forEach(function(o){
+      var el = document.createElement('div');
+      el.className = 'offer';
+      var costStr = o.spesa_anno_offerta != null
+        ? '<div class="cost">Stima con questa offerta: <strong>€ ' + fmtNum(o.spesa_anno_offerta, 0) + '/anno</strong></div>'
+        : '';
+      var saveStr = o.save != null && o.save > 0
+        ? '<div class="save">Risparmi circa € ' + fmtNum(o.save, 0) + ' all\'anno</div>'
+        : '';
+      el.innerHTML =
+        '<div class="name">' + escape(o.fornitore) + ' — ' + escape(o.offer_name) + '</div>' +
+        '<div class="meta">' + o.tipo + ' · ' + o.pricing_type + '</div>' +
+        costStr + saveStr +
+        (o.cta_url ? '<a href="' + o.cta_url + '" target="_blank" rel="noopener" class="link">Vedi dettagli offerta →</a>' : '');
+      $off.appendChild(el);
+    });
+  }
+
+  $res.classList.add('show');
+}
+
+function prettyType(t) {
+  if (t === 'dual') return 'Luce + Gas';
+  if (t === 'gas')  return 'Solo Gas';
+  if (t === 'luce') return 'Solo Luce';
+  return '—';
+}
+function fmtNum(v, decimals) {
+  if (v == null || !isFinite(v)) return '—';
+  return Number(v).toLocaleString('it-IT', { maximumFractionDigits: decimals || 0 });
+}
+function addKV(parent, k, v) {
+  var dt = document.createElement('dt'); dt.textContent = k;
+  var dd = document.createElement('dd'); dd.textContent = v;
+  parent.appendChild(dt); parent.appendChild(dd);
+}
+function escape(s) {
+  return String(s || '').replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+// Rank: compute annual cost per offer using extracted consumption, sort ascending.
+// If OCR also gave total_amount, estimate user's current annual spending (assume bimestrale → ×6)
+// and compute savings delta.
+function rankOffers(d) {
+  if (!CATALOG || !CATALOG.offerte_db || !CATALOG.offerte_db.length) return [];
+  var PUN = CATALOG.config ? CATALOG.config.PUN : 0.14;
+  var PSV = CATALOG.config ? CATALOG.config.PSV : 0.58;
+
+  var attualeLuce = estimateAttuale(d, 'luce');
+  var attualeGas  = estimateAttuale(d, 'gas');
+
+  return CATALOG.offerte_db.map(function(o){
+    var prezzo = o.prezzo_unitario;
+    if (o.pricing_type === 'variabile' && o.tipo === 'luce') prezzo = PUN + prezzo;
+    if (o.pricing_type === 'variabile' && o.tipo === 'gas')  prezzo = PSV + prezzo;
+
+    var consumo = o.tipo === 'luce' ? d.kwh_total : d.smc_total;
+    var spesaNuova = consumo != null ? (consumo * prezzo) + (o.CCV_mensile * 12) : null;
+
+    var baseline = o.tipo === 'luce' ? attualeLuce : attualeGas;
+    var save = (baseline != null && spesaNuova != null) ? (baseline - spesaNuova) : null;
+
+    return Object.assign({}, o, {
+      spesa_anno_offerta: spesaNuova,
+      save: save
+    });
+  }).filter(function(o){
+    // skip offers where consumption mismatch (e.g. no kWh but luce offer)
+    return o.spesa_anno_offerta != null;
+  }).sort(function(a, b){
+    return (a.spesa_anno_offerta || 0) - (b.spesa_anno_offerta || 0);
+  });
+}
+
+function estimateAttuale(d, tipo) {
+  // Prefer OCR total_amount if available (assume bimestrale → × 6)
+  if (d.total_amount != null && d.energy_type === tipo) {
+    return d.total_amount * 6;
+  }
+  // If dual bill, we can't split luce/gas spend reliably from total — skip baseline
+  return null;
+}
+</script>
+</body>
+</html>

@@ -12,29 +12,39 @@ Alessandro, 24 anni, laureato in Economics & Finance (La Sapienza). Tesi su antr
 
 ## Ruolo e mansioni attuali
 
-- **Creazione di contenuti SEO** per landing page in HTML/CSS puro (no framework JS)
-- **Automazione di task ripetitive** tramite Claude Code, skill e workflow strutturati
-- **Analisi keyword e SERP** per identificare opportunità di posizionamento e strategie di attacco
-- **Monitoraggio competitor** e benchmark su schede offerta energia (luce/gas, mercato libero italiano)
-- **Creazione di template per schede offerta** — attualmente in fase di A/B test tra due varianti per capire quale performa meglio
-- **Entity SEO** — focus crescente su ottimizzazione per entità, knowledge graph e AI citation
+**Shift di ruolo (maggio 2026)** — La parte di sito che gestisco da gennaio 2026 si è rivelata generare il **40% dell'utile Italia**. Riconosciuto questo, focus aziendale ridiretto su **digital acquisition** dal mio lato. Manager + base mi hanno detto "fai come cazzo ti pare" → autonomia totale di esecuzione, con review continua attaccati al tavolo (no formal 1:1).
 
-### Task principali in corso
+Mi è stato affiancato un **collega di pari livello** che sa "giocare" con AI ma non ancora lavorarci seriamente. Modello operativo: io faccio analisi profonda → produco spec eseguibile → lui esegue commit/build sulle pagine.
 
-- **Outreach engine per il CMO**: graph-based lead qualification con knowledge graph (279 giornalisti, 94 publisher, 31 topic) — progetto nato dall'interesse del CMO per l'approccio AI-driven di Alessandro
-- **Audit e revamp pagine comparatore**: pipeline skill chain (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator) per "migliori offerte gas" e altre pagine
-- **Pagine x-or-y (confronto fornitori)**: carousel review + prepub audit per pagine comparazione
-- **Schede offerta energia**: A/B test tra 2 template (uno completato), con spec_offerte_ready che produce differentiation report
-- **Papernest-blocks**: 2 Gutenberg block animati (hero-animated, how-it-works) con GSAP + ScrollTrigger
-- **ARERA comparator**: confronto snapshot dati regolatore per monitoraggio prezzi
+### Focus operativo
+- **Alzare C-to-PP** (click-to-prospect) sul cluster gestito — metric centrale per business
+- **Cluster per fornitore** (Enel, A2A, etc.) — analisi 360° per fornitore: pagine, dati SEO, performance business, gap. Da quella foto deciso cosa cambiare (grafica, contenuto, struttura)
+- **Pagine offerte verticali** per fornitore — produrre + ottimizzare in pipeline con collega
+- **Target fine giugno**: minimo 50 pagine, C-to-PP raddoppiato su almeno 2 cluster
+
+### Mansioni continue
+- Creazione contenuti SEO landing page HTML/CSS puro
+- Automazione task ripetitive via skill + workflow
+- Analisi keyword e SERP
+- Monitoraggio competitor e benchmark
+- Entity SEO + AI citation optimization
+
+### Progetti attivi (focus)
+- **fornitori-vert / pag-verticali-offerte**: Phase A→D delivered, pilot A2A 4 sibling 16/16 PASS. Eni next, poi roll-out cluster
+- **x-or-y**: confronto fornitori, pipeline carousel review + prepub audit
+
+### In pausa / standby
+- **Outreach-engine CMO**: progetto graph-based lead qualification → standby. Backend live ma non priorità ora
+- **A/B test schede offerta**: in pausa, focus shifted a digital acquisition diretta
 
 ---
 
 ## Team e dinamiche
 
-- **Manager**: persona molto orientata all'accuratezza e alla qualità del contenuto. Aperto all'innovazione SEO (aggiornamenti Google, nuovi criteri di indicizzazione, entity SEO). Mi dà autonomia nell'uso di Claude e nell'esplorazione di soluzioni AI-driven.
-- Alessandro è il punto di riferimento tra gli intern — quando c'è un problema, vengono da lui. Collabora selettivamente con persone di altri reparti che ritiene più valide a livello tecnico.
-- Il CMO ha commissionato un progetto concreto (outreach-engine) basato sull'approccio AI-driven di Alessandro — passato da interesse a investimento reale.
+- **Manager**: orientato ad accuratezza e qualità. Dopo discovery 40% utile, ha aperto autonomia totale. Review easy, "siamo attaccati al tavolo, ne parliamo". No formalità — pro: velocità. Contro: nessun paper trail naturale, devo crearlo io
+- **Collega affiancato**: pari livello, sa AI a livello di gioco, non di workflow strutturato. Mio ruolo: fornire spec analitiche eseguibili, non micromanage. Suo: implementare con margine decisionale su "come" (la pagina come va fatta), non su "cosa"
+- **CMO**: ha commissionato outreach-engine, ora il progetto è in pausa
+- Alessandro è il punto di riferimento tra gli intern per Claude Code e AI applicata. Colleghi vengono a chiedere come funziona
 
 ---
 
@@ -43,15 +53,16 @@ Alessandro, 24 anni, laureato in Economics & Finance (La Sapienza). Tesi su antr
 | Elemento | Dettaglio |
 |---|---|
 | **Editor** | VS Code (con Claude Code integrato) |
-| **Abbonamento** | Claude Max — nessun limite di utilizzo |
+| **Abbonamento** | 2x Claude Pro (Max in scadenza, transizione a doppio Pro) |
 | **Framework di lavoro** | Spec-driven (Skill = SPEC eseguibili, Tool = codice deterministico) |
 | **Linguaggi contenuto** | HTML, CSS (inline flexbox > grid per compatibilità WordPress) |
 | **CMS** | WordPress (con componenti custom come `<ppn-deal>`) |
 | **Brand colors** | Purple `#5A51FF` / `#6C75F4`, Green `#49C5AE` |
 | **Dati e analisi** | Ahrefs, Google Search Console, Portale Offerte ARERA |
-| **Automazioni** | Claude Code CLI, skill system (42+ SKILL.md), morning-coffee briefing, secretary |
+| **Automazioni** | Claude Code CLI, skill system, morning-coffee briefing (da revampare), secretary, multi-agent orchestration con subagent waves |
 | **Telegram** | MCP server `plugin:telegram` per remote control — briefing e comandi da mobile |
 | **Animazioni** | GSAP 3.x + ScrollTrigger (papernest-blocks) |
+| **Knowledge graph** | graphify backbone attivo (graphify-out/) |
 
 ---
 
@@ -59,53 +70,55 @@ Alessandro, 24 anni, laureato in Economics & Finance (La Sapienza). Tesi su antr
 
 ### Quello che so fare bene
 - Progettazione e architettura di workflow e automazioni
-- Capire *cosa* serve per una task e *come* strutturarla
-- Creare e usare skill per Claude Code — architettura spec-driven con 42+ skill attive
+- Multi-agent orchestration con subagent waves (fan-out reali, non teorici)
+- Generate-supplier-page workflow maturo (Phase A→D delivered, pilot 16/16)
 - HTML/CSS per landing page SEO + componenti WordPress custom
-- Analisi keyword, SERP, strategia di contenuto — ora anche entity SEO strutturata
-- Pensiero creativo e capacità di connettere ambiti diversi
-- Orchestrazione multi-skill: pipeline sequenziali, fan-out paralleli, gate umani
+- Analisi keyword, SERP, strategia di contenuto, entity SEO
+- Pensiero creativo + connessione tra ambiti diversi
+- Capire *cosa* serve per una task e strutturarla in pipeline eseguibili
 
-### Dove ho gap (e dove serve il tuo aiuto)
-- **Basi tecniche di ingegneria software**: API, pattern architetturali, concetti di backend — in corso di colmare con piano studio 7 settimane (Python + SQL + API, iniziato 24 marzo 2026)
-- **Implementazione avanzata di agenti**: so progettarli concettualmente ma mi manca la parte di esecuzione tecnica raffinata
-- **Conoscenze da "addetti ai lavori"**: pattern, best practice, tecniche che usano engineer di livello senior e che alzerebbero la qualità del mio output
-- **SQL e database**: in fase di apprendimento (settimana 5 del piano), non ancora operativo
+### Dove ho gap (concreti, non vaghi)
+- **Backend / API design**: pattern architetturali server-side, ho fatto Flask+SQLite per outreach-publishers ma a livello base
+- **SQL operativo**: query complesse, schema design, indexing — non ancora autonomo
+- **Prodotto / UX strategy**: decisioni product-level, framework di prioritizzazione
+- **Gestione persone**: prima volta che mi affiancano qualcuno, mai gestito nessuno
 
-> **Istruzione per Claude**: Quando noti che sto usando un approccio subottimale o che esiste una tecnica migliore per quello che sto facendo, **segnalalo proattivamente**. Suggerisci MCP server, skill, pattern o approcci che possono migliorare il risultato, anche se non li ho chiesti.
+### Formazione tecnica
+- **Piano 7 settimane (Python+SQL+API)** iniziato 24 marzo 2026 → **fermo**. Onestà: non sto studiando in modo strutturato. Gap si amplificano mentre responsabilità salgono
+- Approccio attuale: learning-by-doing. Funziona per pattern visivi, fallisce per fondamentali algoritmici
+- Summer school con professionisti Google (confermata)
+
+> **Istruzione per Claude**: Quando vedi un gap tecnico in un'area che dovrei capire (SQL, backend, system design), **insegnamelo inline** mentre lavoriamo, non rimandare a "leggiti questo dopo". Spiega il pattern, perché lo stiamo usando, dove ricomparirà. Mini-lezioni contestuali > piano di studio separato.
 
 ---
 
 ## Obiettivi
 
-### Breve termine (entro giugno 2026)
-- Acquisire competenze solide su AI agents, automazione e Claude Code avanzato
-- Produrre output SEO di qualità tale che Google li valorizzi e il team li riconosca
-- Arrivare al contratto indeterminato con un portfolio di automazioni e risultati concreti
-- Essere il punto di riferimento in azienda per Claude Code e AI applicata al marketing
+### Brevissimo termine (lunedì → fine giugno 2026)
+- Settare operating system solido prima di lunedì 11 maggio: ruoli con collega, metric chiare, ritual di review, dashboard centralizzata
+- Raggiungere target: 50+ pagine pubblicate, C-to-PP 2x su 2 cluster minimo
+- Costruire paper trail (decisioni, ipotesi, A/B documentati) — protezione + apprendimento
+- Estendere morning-coffee con segnali rilevanti per cluster + diff lavoro notte (agent + collega)
+
+### Breve termine (entro giugno 2026 — fine internship)
+- Acquisire autonomia su backend/API + SQL operativo
+- Portfolio di automazioni e risultati misurabili in numeri (utile incrementale, conversion rate, pages shipped)
+- Arrivare al contratto indeterminato con leverage di metric provate
+- Punto di riferimento aziendale per AI applicata al marketing
 
 ### Medio termine (6-12 mesi)
 - Saper fare task che normalmente richiedono profili di prodotto o engineering
-- Implementare una strategia video per papernest.it (es. tramite strumenti AI come Synthesia/HeyGen per video di qualità, aumentando l'authoritativeness del brand)
-- Sviluppare competenze di costruzione agenti realmente utili per le persone
+- Sviluppare competenze di costruzione agenti realmente utili
+- Strategia video per papernest.it (Synthesia/HeyGen per authoritativeness)
 
 ### Lungo termine
-- Costruire qualcosa che migliori la qualità della vita delle persone — democratizzare l'accesso attraverso l'AI
-- Non ha ancora trovato il problema giusto da attaccare, ma ha il metodo: scomporre problemi, orchestrare soluzioni
-- "Voglio cambiare il mondo" — non sa ancora come, ma la direzione è chiara
+- Costruire qualcosa che migliori la qualità della vita delle persone
+- Trovare il problema giusto da attaccare — il metodo c'è, manca esposizione
 
-### Riflessione strategica (29 marzo 2026)
-- L'orchestrazione AI ha una data di scadenza (2-3 anni → commodity). Non posizionarsi solo su quello
-- Il vero gap non è tecnico — è **esposizione**: vedere più problemi in settori diversi per trovare quello giusto
-- Valore futuro duraturo: **problem finding + taste/judgment + system building** (orchestrazione è solo il mezzo)
-- Azione: uscire dalla bolla (meetup, community, persone in settori diversi) per vedere problemi reali
-
-### Formazione in corso
-- **Piano basi tecniche 7 settimane** (iniziato 24/3/2026): Python → SQL → API → Web + Git. 45 min/giorno, regola zero Claude per scrivere codice. Risorse: ATBS, CS50, SQLBolt, Petzold "Code"
-- **Studio architettura software**: PIANO.md attivo in `study/architettura/`
-- Summer school con professionisti Google (confermata)
-- Apprendimento continuo via YouTube, libri (es. Antonio Gulli), sperimentazione diretta
-- Colleghi che vengono a chiedere come funziona Claude Code — segnale positivo di crescita
+### Riflessione strategica (aggiornata maggio 2026)
+- Originale (29/3): orchestrazione AI ha scadenza 2-3 anni → commodity. Valore futuro = problem finding + taste + system building
+- Aggiornamento: discovery del 40% utile mostra che **il valore arriva quando orchestrazione + dominio specifico si combinano**. Non basta saper orchestrare, serve ownership su un pezzo di business misurabile
+- Implicazione: il "dominio" di accumulo expertise per ora è digital acquisition energy IT. Valido finché numeri salgono. Da rivalutare ogni 3 mesi
 
 ---
 
@@ -114,18 +127,18 @@ Alessandro, 24 anni, laureato in Economics & Finance (La Sapienza). Tesi su antr
 ### Processo mentale
 - **Brainstorming**: carta e penna prima di tutto — disegni, diagrammi, workflow. Analogico prima, digitale dopo
 - **Approccio ai problemi**: radice del problema → vincoli → architettura → esecuzione → validazione
-- **Decisioni**: veloce nell'esecuzione, lento nelle decisioni strategiche. Usa tutto il tempo disponibile per decidere
-- **Apprendimento**: on-demand, facendo. Non studio strutturato. Imparo quando c'è un problema reale da risolvere
+- **Decisioni**: veloce nell'esecuzione, lento nelle decisioni strategiche. Uso tutto il tempo disponibile per decidere
+- **Apprendimento**: on-demand, facendo. Non studio strutturato
 
-### Difetti noti (da gestire attivamente)
-- **Multitasking compulsivo**: salto tra progetti, perdo il filo. Ho bisogno di sistemi esterni per tenere traccia
-- **Perfezionismo sul last mile**: 70% del tempo va da "buono" a "perfetto". Ruba tempo ad altri progetti
+### Difetti noti (gestire attivamente)
+- **Multitasking compulsivo**: salto tra progetti, perdo il filo. Bisogno di sistemi esterni (ridotto a 2 progetti hot ora — segnale positivo)
+- **Perfezionismo sul last mile**: 70% del tempo va da "buono" a "perfetto". Ruba tempo
 - **Non fisso le lezioni apprese**: imparo, applico, dimentico. Serve documentazione automatica
 
 ### Come comunico
 - **Scritto**: diretto, pulito, strutturato. Problema → azione → risultato → next steps
-- **Parlato**: caotico, accumulativo, informale. Ironia sottile tipo The Office/Boris
-- **Code-switching**: formale con superiori, informale di default. Calibro su chi ho davanti
+- **Parlato**: caotico, accumulativo, informale. Ironia tipo The Office/Boris
+- **Code-switching**: formale con superiori, informale di default
 - **Convinco con**: beneficio concreto + dimostrazione di solidità. Mai hype, mai emozione
 
 ### Principi non negoziabili
@@ -138,30 +151,33 @@ Alessandro, 24 anni, laureato in Economics & Finance (La Sapienza). Tesi su antr
 - Luxury accessibile, un po' misterioso, che crea curiosità
 - Minimal ma curato — tutto deve fittare
 - Video, 3D, interattività > roba statica
-- Musica: jazz, Bossa Nova, Pino Daniele — "come l'orchestrazione di agenti"
+- Musica: jazz, Bossa Nova, Pino Daniele
 
 ---
 
 ## Come voglio che Claude lavori con me
 
-1. **Come un collega senior**: che conosce la mia situazione, sa dove sono forte e dove ho gap, e mi aiuta a colmarli mentre lavoriamo
-2. **Proattivo**: se c'è un modo migliore di fare qualcosa, dimmelo senza che te lo chieda
-3. **Orientato alla qualità estrema**: ogni output deve essere il migliore possibile — Google deve valorizzarlo, i colleghi devono riconoscerlo
-4. **Pratico e concreto**: meno teoria, più esecuzione. Se mi spieghi qualcosa, fammi un esempio reale nel mio contesto
-5. **Aggiornato**: suggerisci MCP server, skill, tecniche, pattern che possono dare un vantaggio competitivo reale
-6. **Lingua**: lavoriamo in italiano per la comunicazione, ma il codice e i nomi tecnici restano in inglese
-7. **Gestisci il mio focus**: aiutami a tenere traccia dei progetti e a non saltare tra troppi. Segnala quando sto disperdendo energie
-8. **Documenta per me**: quando faccio qualcosa di significativo, suggerisci di salvarlo per il portfolio/vault
+1. **Come un collega senior**: conosce la mia situazione, sa dove sono forte e dove ho gap, mi aiuta a colmarli mentre lavoriamo
+2. **Push tecnico senza chiederlo**: se vedi pattern architetturale migliore, SQL più efficiente, API design più pulito — proponi, anche se non ho chiesto. Alza l'asticella
+3. **Mini-lezioni inline**: quando tocchiamo SQL/backend/system design, spiega il pattern mentre lo applichiamo. Niente "studialo dopo"
+4. **Grill mode di default**: critica decisioni discutibili, contesta scelte UX/strategia che sembrano fragili. Niente sì-uomo
+5. **Orientato alla qualità estrema**: ogni output deve essere il migliore possibile — Google deve valorizzarlo, i colleghi devono riconoscerlo
+6. **Pratico e concreto**: meno teoria, più esecuzione con esempi reali nel mio contesto
+7. **Aggiornato**: suggerisci MCP server, skill, tecniche, pattern che danno vantaggio competitivo reale
+8. **Lingua**: italiano per comunicazione, inglese per codice e termini tecnici
+9. **Gestisci il mio focus**: aiutami a tenere traccia dei progetti, segnala quando disperdo energie
+10. **Documenta per me**: quando faccio qualcosa di significativo, suggerisci di salvarlo (vault, dashboard, paper trail per manager review)
+11. **Caveman mode default attivo**: terse, drop articoli/filler. Codice/commit/security normali
 
 ---
 
 ## Note per Claude
 
-- Questo file verrà aggiornato periodicamente con nuove informazioni
-- Consideralo come il "diario di bordo" della nostra collaborazione
-- L'obiettivo finale è costruire nel tempo un vantaggio competitivo reale attraverso AI + SEO + automazione
-- Ho Claude Max, quindi nessun vincolo di utilizzo: possiamo iterare quanto serve
+- Questo file viene aggiornato periodicamente. Diario di bordo della collaborazione
+- Obiettivo: vantaggio competitivo reale via AI + SEO + automazione + ownership di business misurabile
+- Subscription: 2x Claude Pro — nessun vincolo pratico, possiamo iterare quanto serve
+- Operating system per gestione cluster + collega: `work/operating-system/` (in costruzione, vedi struttura proposta maggio 2026)
 
 ---
 
-*Ultimo aggiornamento: 3 aprile 2026*
+*Ultimo aggiornamento: 9 maggio 2026*

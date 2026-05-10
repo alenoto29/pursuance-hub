@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'Edizione — Comparatore Bollette / SS26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* Papernest core */
+  --pp-purple:#5a52ff;
+  --pp-purple-deep:#2d297f;
+  --pp-purple-night:#110f32;
+  --pp-purple-50:#f6f5ff;
+  --pp-teal:#02c5ae;
+  --pp-teal-light:#4dd5c5;
+  --pp-warning:#fd9a00;
+  --pp-success:#00bc7d;
+  --pp-destructive:#ff2056;
+  --pp-yellow:#ffd230;
+
+  /* Editorial accents */
+  --cream:#f3eee5;
+  --bone:#ebe6dc;
+  --ink:#0e0c1a;
+  --ink-soft:#2a2540;
+  --paper:#fdfcf9;
+
+  /* Type */
+  --serif:'Playfair Display', serif;
+  --sans:'Inter', sans-serif;
+  --mono:'Space Mono', monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+body{cursor:default}
+
+::selection{background:var(--pp-purple);color:#fff}
+
+/* ─────────── MARQUEE STRIP TOP ─────────── */
+.marquee{
+  background:var(--ink);color:var(--cream);
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:10px 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--ink);
+}
+.marquee-track{display:inline-block;animation:scroll 40s linear infinite;padding-left:100%}
+.marquee-track span{margin:0 32px;opacity:.85}
+.marquee-track .dot{color:var(--pp-purple)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+/* ─────────── HEADER ─────────── */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 48px;border-bottom:1px solid var(--ink);background:var(--paper);
+  position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%);
+}
+.brand{font-family:var(--serif);font-style:italic;font-weight:900;font-size:28px;letter-spacing:-.02em;line-height:.9}
+.brand sup{font-family:var(--mono);font-size:9px;font-style:normal;font-weight:400;letter-spacing:.2em;vertical-align:top;margin-left:4px;color:var(--pp-purple)}
+.nav{display:flex;gap:32px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:.2s}
+.nav a:hover{border-bottom:1px solid var(--pp-purple);color:var(--pp-purple)}
+.issue{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+
+/* ─────────── HERO RUNWAY ─────────── */
+.hero{
+  display:grid;grid-template-columns:1.4fr .9fr;gap:48px;
+  padding:64px 48px 32px;align-items:end;position:relative;
+}
+.hero-meta{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:24px;display:flex;gap:18px;align-items:center}
+.hero-meta .pill{background:var(--ink);color:var(--cream);padding:5px 12px;border-radius:999px}
+.hero-title{
+  font-family:var(--serif);font-weight:900;font-size:clamp(64px,11vw,168px);
+  line-height:.86;letter-spacing:-.04em;color:var(--ink);
+}
+.hero-title .it{font-style:italic;font-weight:400;color:var(--pp-purple)}
+.hero-title .stroke{
+  -webkit-text-stroke:2px var(--ink);color:transparent;
+}
+.hero-side{padding-bottom:18px}
+.hero-side p{font-size:15px;line-height:1.55;color:var(--ink-soft);max-width:42ch;margin-bottom:22px}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--cream);
+  padding:18px 26px;border-radius:0;font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;cursor:pointer;border:none;transition:.25s;
+}
+.hero-cta:hover{background:var(--pp-purple);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.hero-cta .arrow{display:inline-block;transition:.25s}
+.hero-cta:hover .arrow{transform:translateX(6px)}
+
+/* ─────────── RUNWAY STRIP — collezioni ─────────── */
+.collection-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  margin:48px 0 0;
+}
+.collection-strip .col{
+  padding:28px 32px;border-right:1px solid var(--ink);
+}
+.collection-strip .col:last-child{border-right:none}
+.col-num{font-family:var(--mono);font-size:11px;color:var(--pp-purple);letter-spacing:.2em}
+.col-title{font-family:var(--serif);font-style:italic;font-weight:700;font-size:26px;margin:8px 0 6px;letter-spacing:-.01em}
+.col-desc{font-size:12px;color:var(--ink-soft);line-height:1.5}
+
+/* ─────────── ATELIER (FILTRI) ─────────── */
+.atelier{
+  background:var(--cream);padding:56px 48px;border-bottom:1px solid var(--ink);
+  position:relative;
+}
+.atelier::before{
+  content:"ATELIER / 01";position:absolute;top:18px;right:48px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-soft);
+}
+.atelier-h{
+  font-family:var(--serif);font-weight:900;font-size:clamp(40px,6vw,76px);line-height:.9;
+  letter-spacing:-.03em;margin-bottom:8px;
+}
+.atelier-h em{font-style:italic;font-weight:400;color:var(--pp-purple)}
+.atelier-sub{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:36px}
+
+.filters{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.f-block{grid-column:span 3;display:flex;flex-direction:column;gap:10px}
+.f-block.wide{grid-column:span 6}
+.f-label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.f-value{font-family:var(--serif);font-weight:700;font-size:36px;line-height:1;letter-spacing:-.02em}
+.f-value .unit{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:6px}
+
+/* slider */
+.slider-wrap{position:relative;height:36px;display:flex;align-items:center}
+.slider{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--ink);outline:none;
+}
+.slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--pp-purple);border:2px solid var(--ink);cursor:grab;transition:.15s;
+}
+.slider::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--pp-purple);border:2px solid var(--ink);cursor:grab}
+
+/* chip groups */
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  padding:9px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  cursor:pointer;transition:.2s;border-radius:0;
+}
+.chip:hover{background:var(--ink);color:var(--cream)}
+.chip.active{background:var(--pp-purple);color:#fff;border-color:var(--pp-purple);box-shadow:3px 3px 0 var(--ink)}
+
+/* sort row */
+.sort-row{
+  display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:24px;
+  border-top:1px solid var(--ink);
+}
+.results-count{font-family:var(--serif);font-style:italic;font-size:22px}
+.results-count strong{font-style:normal;font-weight:900;color:var(--pp-purple);font-size:32px;margin-right:6px}
+.sort-pills{display:flex;gap:10px;align-items:center}
+.sort-pills .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-right:6px}
+
+/* ─────────── PASSERELLA (CARDS) ─────────── */
+.passerella{padding:64px 48px;background:var(--paper)}
+.passerella-h{
+  display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;
+  border-bottom:2px solid var(--ink);padding-bottom:24px;
+}
+.passerella-h h2{font-family:var(--serif);font-weight:900;font-size:clamp(40px,6vw,72px);letter-spacing:-.03em;line-height:.9}
+.passerella-h h2 em{font-style:italic;color:var(--pp-purple);font-weight:400}
+.passerella-h .meta{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);text-align:right}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+
+/* card variants — asymmetric */
+.look{
+  position:relative;background:var(--paper);border:1px solid var(--ink);
+  display:flex;flex-direction:column;overflow:hidden;cursor:pointer;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+}
+.look:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.look.featured{grid-column:span 6}
+.look.standard{grid-column:span 4}
+.look.wide{grid-column:span 6}
+.look.editor{
+  grid-column:span 4;background:var(--ink);color:var(--cream);
+}
+.look.editor .price-now{color:var(--pp-teal-light)}
+.look.editor .look-name,.look.editor .look-meta{color:var(--cream)}
+.look.editor .row-mini{border-top-color:rgba(255,255,255,.18)}
+.look.editor .tag{background:var(--pp-purple);color:#fff;border-color:var(--pp-purple)}
+.look.editor .reveal-cta{background:var(--cream);color:var(--ink)}
+.look.editor .reveal-cta:hover{background:var(--pp-teal);color:var(--ink)}
+
+/* card head */
+.look-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:18px 22px;border-bottom:1px solid currentColor;border-color:rgba(0,0,0,.12);
+}
+.look.editor .look-head{border-color:rgba(255,255,255,.18)}
+.look-num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:.7}
+.look-tags{display:flex;gap:6px}
+.tag{
+  font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  padding:4px 9px;background:transparent;color:var(--ink);border:1px solid var(--ink);
+}
+.tag.hot{background:var(--pp-destructive);color:#fff;border-color:var(--pp-destructive)}
+.tag.eco{background:var(--pp-success);color:#fff;border-color:var(--pp-success)}
+.tag.fix{background:var(--pp-warning);color:var(--ink);border-color:var(--pp-warning)}
+.tag.var{background:var(--pp-purple);color:#fff;border-color:var(--pp-purple)}
+
+/* card body */
+.look-body{padding:28px 22px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+.look-name{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1;letter-spacing:-.02em}
+.look-meta{font-size:12px;color:var(--ink-soft);font-family:var(--mono);letter-spacing:.06em}
+
+.price-block{
+  display:flex;align-items:baseline;gap:14px;margin-top:6px;padding-top:12px;border-top:1px dashed currentColor;border-color:rgba(0,0,0,.18);
+}
+.look.editor .price-block{border-color:rgba(255,255,255,.25)}
+.price-now{
+  font-family:var(--serif);font-weight:900;font-size:54px;line-height:.9;letter-spacing:-.03em;color:var(--pp-purple);
+}
+.price-now .small{font-size:18px;font-weight:400;font-style:italic;color:inherit;opacity:.7}
+.price-old{font-family:var(--mono);font-size:13px;text-decoration:line-through;opacity:.55}
+.savings{
+  margin-left:auto;background:var(--pp-yellow);color:var(--ink);
+  padding:6px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+}
+
+/* mini stats */
+.row-mini{
+  display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(0,0,0,.12);
+  margin-top:10px;
+}
+.row-mini > div{padding:12px 0}
+.row-mini > div + div{border-left:1px solid rgba(0,0,0,.12)}
+.look.editor .row-mini > div + div{border-left-color:rgba(255,255,255,.18)}
+.row-mini .k{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:4px}
+.row-mini .v{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:-.01em}
+
+/* expand */
+.detail{
+  max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1);
+}
+.look.open .detail{max-height:500px}
+.detail-inner{padding:18px 22px 22px;border-top:1px solid rgba(0,0,0,.12);font-size:13px;line-height:1.6}
+.look.editor .detail-inner{border-top-color:rgba(255,255,255,.18)}
+.detail-inner ul{list-style:none;margin-top:8px}
+.detail-inner li{padding:6px 0;display:flex;gap:10px;align-items:flex-start}
+.detail-inner li::before{content:"—";color:var(--pp-purple);font-weight:700}
+.look.editor .detail-inner li::before{color:var(--pp-teal-light)}
+
+.reveal-cta{
+  margin:0 22px 22px;padding:14px;background:var(--ink);color:var(--cream);
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  border:none;cursor:pointer;text-align:center;display:flex;justify-content:space-between;align-items:center;
+  transition:.25s;
+}
+.reveal-cta:hover{background:var(--pp-purple);color:#fff}
+.reveal-cta .arr{transition:.25s}
+.reveal-cta:hover .arr{transform:translateX(4px)}
+
+/* skeleton when filter results in 0 */
+.empty{
+  grid-column:span 12;text-align:center;padding:80px 20px;
+  font-family:var(--serif);font-style:italic;font-size:32px;color:var(--ink-soft);
+}
+.empty span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:14px;color:var(--pp-purple);font-style:normal}
+
+/* ─────────── COMPARE BAR (sticky bottom) ─────────── */
+.compare-bar{
+  position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:var(--cream);
+  padding:18px 48px;display:flex;justify-content:space-between;align-items:center;
+  transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:100;
+  border-top:2px solid var(--pp-purple);
+}
+.compare-bar.show{transform:translateY(0)}
+.compare-bar .left{display:flex;gap:24px;align-items:center}
+.compare-bar .count{
+  font-family:var(--serif);font-style:italic;font-weight:900;font-size:36px;color:var(--pp-teal-light);line-height:1;
+}
+.compare-bar .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.compare-bar .picks{display:flex;gap:8px}
+.compare-bar .pick{
+  background:transparent;border:1px solid var(--cream);color:var(--cream);padding:8px 14px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;cursor:pointer;
+}
+.compare-bar .pick:hover{background:var(--pp-destructive);border-color:var(--pp-destructive)}
+.compare-bar .go{
+  background:var(--pp-purple);color:#fff;padding:14px 28px;border:none;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;
+  transition:.2s;
+}
+.compare-bar .go:hover{background:var(--pp-teal);color:var(--ink)}
+
+/* footer */
+footer{
+  background:var(--ink);color:var(--cream);padding:64px 48px 32px;margin-top:96px;
+}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:48px}
+.foot-grid .credo{font-family:var(--serif);font-style:italic;font-weight:400;font-size:42px;line-height:1.05;letter-spacing:-.02em}
+.foot-grid .credo em{font-weight:900;color:var(--pp-teal-light)}
+.foot-col h4{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;color:var(--pp-teal-light)}
+.foot-col a{display:block;color:var(--cream);text-decoration:none;font-size:13px;padding:5px 0;opacity:.85}
+.foot-col a:hover{color:var(--pp-teal-light);opacity:1}
+.foot-bot{display:flex;justify-content:space-between;padding-top:24px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+
+/* responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding:48px 24px}
+  header{padding:18px 24px;flex-wrap:wrap;gap:12px}
+  .nav{order:3;width:100%;justify-content:space-between;gap:12px;font-size:10px}
+  .atelier,.passerella{padding:40px 24px}
+  .filters{grid-template-columns:1fr 1fr;gap:18px}
+  .f-block,.f-block.wide{grid-column:span 1}
+  .f-block.wide{grid-column:span 2}
+  .grid{grid-template-columns:1fr}
+  .look.featured,.look.standard,.look.wide,.look.editor{grid-column:span 1}
+  .collection-strip{grid-template-columns:1fr 1fr}
+  .collection-strip .col:nth-child(2){border-right:none}
+  .collection-strip .col:nth-child(1),.collection-strip .col:nth-child(2){border-bottom:1px solid var(--ink)}
+  .collection-strip .col:nth-child(3){border-right:1px solid var(--ink)}
+  .compare-bar{flex-direction:column;gap:14px;padding:18px 24px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .foot-grid .credo{grid-column:span 2;font-size:32px}
+  .sort-row{flex-direction:column;align-items:flex-start;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Edizione SS26</span><span class="dot">●</span>
+    <span>Spread Energia ai minimi storici</span><span class="dot">●</span>
+    <span>23 maison in passerella</span><span class="dot">●</span>
+    <span>Indice PUN aprile · 0,138 €/kWh</span><span class="dot">●</span>
+    <span>Powered by Papernest</span><span class="dot">●</span>
+    <span>Edizione SS26</span><span class="dot">●</span>
+    <span>Spread Energia ai minimi storici</span><span class="dot">●</span>
+    <span>23 maison in passerella</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">L'Edizione<sup>SS26</sup></div>
+  <nav class="nav">
+    <a href="#atelier">Atelier</a>
+    <a href="#passerella">Passerella</a>
+    <a href="#">Backstage</a>
+    <a href="#">Press kit</a>
+  </nav>
+  <div class="issue">№ 04 / Aprile 2026</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-meta">
+      <span class="pill">Cover Story</span>
+      <span>Comparatore bollette · Couture Edition</span>
+    </div>
+    <h1 class="hero-title">
+      Le tue<br>
+      <span class="it">bollette</span><br>
+      <span class="stroke">in</span> passerella.
+    </h1>
+  </div>
+  <aside class="hero-side">
+    <p>Ventitré offerte luce e gas selezionate, sfilate, valutate. Una collezione editoriale per scegliere senza mediazione, senza cravatta, senza fregature. Filtri come sarti, prezzi come listini stampati a mano.</p>
+    <button class="hero-cta" onclick="document.getElementById('atelier').scrollIntoView({behavior:'smooth'})">
+      Entra in atelier <span class="arrow">→</span>
+    </button>
+  </aside>
+</section>
+
+<!-- COLLECTION STRIP -->
+<div class="collection-strip">
+  <div class="col">
+    <div class="col-num">№ 01</div>
+    <div class="col-title">Prêt-à-porter</div>
+    <div class="col-desc">Offerte fisse 12-24 mesi. Nessuna sorpresa, prezzo cucito su misura.</div>
+  </div>
+  <div class="col">
+    <div class="col-num">№ 02</div>
+    <div class="col-title">Couture Variabile</div>
+    <div class="col-desc">Indicizzate al PUN. Spread minimo, scelta da connoisseur.</div>
+  </div>
+  <div class="col">
+    <div class="col-num">№ 03</div>
+    <div class="col-title">Eco / Green</div>
+    <div class="col-desc">Energia 100% rinnovabile certificata. Gusto sostenibile.</div>
+  </div>
+  <div class="col">
+    <div class="col-num">№ 04</div>
+    <div class="col-title">Dual Fuel</div>
+    <div class="col-desc">Luce + gas in un'unica fattura. Coordinato totale.</div>
+  </div>
+</div>
+
+<!-- ATELIER (FILTRI) -->
+<section class="atelier" id="atelier">
+  <div class="atelier-sub">SEZIONE / Personalizza il tuo profilo</div>
+  <h2 class="atelier-h">Atelier <em>su misura</em></h2>
+
+  <div class="filters">
+    <div class="f-block">
+      <span class="f-label">Tipologia</span>
+      <div class="chip-row" data-group="tipo">
+        <button class="chip active" data-val="luce">Luce</button>
+        <button class="chip" data-val="gas">Gas</button>
+        <button class="chip" data-val="dual">Dual</button>
+      </div>
+    </div>
+
+    <div class="f-block">
+      <span class="f-label">Prezzo</span>
+      <div class="chip-row" data-group="prezzo">
+        <button class="chip active" data-val="all">Tutto</button>
+        <button class="chip" data-val="fisso">Fisso</button>
+        <button class="chip" data-val="variabile">Variabile</button>
+      </div>
+    </div>
+
+    <div class="f-block">
+      <span class="f-label">Filosofia</span>
+      <div class="chip-row" data-group="green">
+        <button class="chip active" data-val="all">Tutto</button>
+        <button class="chip" data-val="green">Green</button>
+        <button class="chip" data-val="standard">Standard</button>
+      </div>
+    </div>
+
+    <div class="f-block">
+      <span class="f-label">Servizio digitale</span>
+      <div class="chip-row" data-group="digital">
+        <button class="chip active" data-val="all">Tutto</button>
+        <button class="chip" data-val="app">App</button>
+        <button class="chip" data-val="web">Web only</button>
+      </div>
+    </div>
+
+    <div class="f-block wide">
+      <span class="f-label">Consumo annuo stimato</span>
+      <div class="f-value"><span id="consumoVal">2700</span><span class="unit">kWh / anno</span></div>
+      <div class="slider-wrap">
+        <input type="range" min="800" max="6000" step="100" value="2700" class="slider" id="consumoSlider">
+      </div>
+    </div>
+
+    <div class="f-block wide">
+      <span class="f-label">Prezzo target massimo</span>
+      <div class="f-value">€ <span id="targetVal">800</span><span class="unit">spesa annua</span></div>
+      <div class="slider-wrap">
+        <input type="range" min="300" max="2000" step="20" value="800" class="slider" id="targetSlider">
+      </div>
+    </div>
+  </div>
+
+  <div class="sort-row">
+    <div class="results-count"><strong id="count">9</strong>collezioni in vetrina</div>
+    <div class="sort-pills">
+      <span class="lbl">Ordina per</span>
+      <button class="chip active" data-sort="prezzo">Prezzo ↑</button>
+      <button class="chip" data-sort="risparmio">Risparmio ↓</button>
+      <button class="chip" data-sort="rating">Rating ↓</button>
+      <button class="chip" data-sort="brand">A-Z</button>
+    </div>
+  </div>
+</section>
+
+<!-- PASSERELLA -->
+<section class="passerella" id="passerella">
+  <div class="passerella-h">
+    <h2>La <em>passerella</em><br>delle offerte.</h2>
+    <div class="meta">
+      Spring/Summer 2026<br>
+      Live dal 15 marzo
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- COMPARE BAR -->
+<div class="compare-bar" id="compareBar">
+  <div class="left">
+    <div>
+      <span class="count" id="compareCount">0</span>
+      <span class="lbl">Look in confronto</span>
+    </div>
+    <div class="picks" id="comparePicks"></div>
+  </div>
+  <button class="go" onclick="alert('Confronto avviato — feature demo')">Confronta side-by-side →</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="credo">
+      Crediamo che<br>
+      una <em>bolletta</em><br>
+      possa essere<br>
+      <em>elegante.</em>
+    </div>
+    <div class="foot-col">
+      <h4>Collezioni</h4>
+      <a href="#">Luce SS26</a>
+      <a href="#">Gas SS26</a>
+      <a href="#">Dual Edition</a>
+      <a href="#">Archivio FW25</a>
+    </div>
+    <div class="foot-col">
+      <h4>Atelier</h4>
+      <a href="#">Su misura</a>
+      <a href="#">Couture</a>
+      <a href="#">Prêt-à-porter</a>
+    </div>
+    <div class="foot-col">
+      <h4>Contatti</h4>
+      <a href="#">Press kit</a>
+      <a href="#">Showroom</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 L'Edizione · Powered by Papernest</span>
+    <span>Made in Milano · Stagione SS26</span>
+  </div>
+</footer>
+
+<script>
+/* ───────────── DATA ───────────── */
+const offers = [
+  { id:1, brand:"Enel Energia", look:"Flex Pure", tipo:"luce", prezzo:"fisso",     green:"green",    digital:"app",  rating:4.6, kwh:0.142, fee:9.90,  badge:["fix","eco"], featured:true,
+    perks:["Prezzo bloccato 24 mesi","100% energia rinnovabile certificata","App con monitoraggio real-time","Nessun deposito cauzionale"] },
+  { id:2, brand:"Eni Plenitude", look:"Trend Casa", tipo:"luce", prezzo:"variabile", green:"green",   digital:"app",  rating:4.4, kwh:0.135, fee:7.90,  badge:["var","eco"],
+    perks:["Indicizzato PUN + 0,012 €/kWh","Energia 100% green","Sconto 30€ benvenuto","Switch online in 5 minuti"] },
+  { id:3, brand:"A2A",            look:"Click Solar",tipo:"luce", prezzo:"fisso",   green:"green",    digital:"web",  rating:4.5, kwh:0.139, fee:8.50,  badge:["fix","eco","hot"],
+    perks:["Prezzo fisso 12 mesi","Pannelli solari opzionali","Sconto fedeltà dal 13° mese"] },
+  { id:4, brand:"Sorgenia",       look:"Next Gen",   tipo:"dual", prezzo:"variabile", green:"standard", digital:"app", rating:4.7, kwh:0.137, fee:11.20, badge:["var"], editor:true,
+    perks:["Luce + Gas in fattura unica","App con AI consumi","Greenleaves loyalty program","Cashback bolletta"] },
+  { id:5, brand:"Iren",           look:"Luce Local", tipo:"luce", prezzo:"fisso",    green:"standard", digital:"web", rating:4.2, kwh:0.149, fee:6.50,  badge:["fix"],
+    perks:["Tariffa monoraria fissa","Gestione 100% online","Bolletta digitale"] },
+  { id:6, brand:"Hera Comm",      look:"Smart Edge", tipo:"dual", prezzo:"fisso",    green:"green",    digital:"app", rating:4.5, kwh:0.144, fee:9.20,  badge:["fix","eco"],
+    perks:["Dual fuel garantito","100% rinnovabile","App con previsione bolletta","Servizio clienti H24"] },
+  { id:7, brand:"Acea Energia",   look:"Capitale",   tipo:"gas",  prezzo:"variabile",green:"standard", digital:"web", rating:4.1, kwh:0.41,  fee:8.00,  badge:["var"], wide:true,
+    perks:["Indicizzato PSV + 0,08 €/Smc","Gestione web semplice","Sconto annuo 24€"] },
+  { id:8, brand:"Wekiwi",         look:"DIY Energy", tipo:"luce", prezzo:"fisso",   green:"green",    digital:"web", rating:4.3, kwh:0.131, fee:0,     badge:["fix","eco","hot"],
+    perks:["Cap mensile self-set","Zero costi commerciali","Bonus 50€ amico","100% verde"] },
+  { id:9, brand:"Edison Energia", look:"World Class",tipo:"dual", prezzo:"fisso",   green:"standard", digital:"app", rating:4.4, kwh:0.146, fee:10.40, badge:["fix"],
+    perks:["Garanzia prezzo 36 mesi","Assistenza dedicata","Edison Park bonus EV"] },
+];
+
+let state = {
+  tipo:"luce", prezzo:"all", green:"all", digital:"all",
+  consumo:2700, target:800, sort:"prezzo", compare:[]
+};
+
+/* ───────────── RENDER ───────────── */
+const grid = document.getElementById('grid');
+
+function annua(o){
+  return Math.round(o.kwh * state.consumo + o.fee*12);
+}
+function vsMercato(spesa){ // mercato medio fittizio
+  return Math.round(spesa * 1.18);
+}
+
+function variant(o,i){
+  if(o.editor) return "editor";
+  if(o.featured) return "featured";
+  if(o.wide) return "wide";
+  return "standard";
+}
+
+function render(){
+  const filtered = offers.filter(o=>{
+    if(state.tipo==="luce" && o.tipo!=="luce" && o.tipo!=="dual") return false;
+    if(state.tipo==="gas"  && o.tipo!=="gas"  && o.tipo!=="dual") return false;
+    if(state.tipo==="dual" && o.tipo!=="dual") return false;
+    if(state.prezzo!=="all" && o.prezzo!==state.prezzo) return false;
+    if(state.green!=="all"  && o.green!==state.green) return false;
+    if(state.digital!=="all" && o.digital!==state.digital) return false;
+    if(annua(o) > state.target) return false;
+    return true;
+  });
+
+  filtered.sort((a,b)=>{
+    if(state.sort==="prezzo") return annua(a)-annua(b);
+    if(state.sort==="risparmio") return (vsMercato(annua(b))-annua(b)) - (vsMercato(annua(a))-annua(a));
+    if(state.sort==="rating") return b.rating-a.rating;
+    if(state.sort==="brand") return a.brand.localeCompare(b.brand);
+  });
+
+  document.getElementById('count').textContent = String(filtered.length).padStart(2,'0');
+
+  if(filtered.length===0){
+    grid.innerHTML = `<div class="empty">Nessun look passa il vaglio.<span>Prova ad allargare i filtri</span></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((o,i)=>{
+    const spesa = annua(o);
+    const old = vsMercato(spesa);
+    const save = old - spesa;
+    const isCompare = state.compare.includes(o.id);
+    return `
+      <article class="look ${variant(o,i)} ${isCompare?'is-compare':''}" data-id="${o.id}">
+        <div class="look-head">
+          <span class="look-num">LOOK · ${String(i+1).padStart(2,'0')} / ${String(filtered.length).padStart(2,'0')}</span>
+          <div class="look-tags">
+            ${o.badge.map(b=>{
+              const lbl = {hot:'HOT',eco:'GREEN',fix:'FISSO',var:'VARIABILE'}[b];
+              return `<span class="tag ${b}">${lbl}</span>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="look-body">
+          <div>
+            <div class="look-name">${o.brand}<br><em style="font-style:italic;font-weight:400;opacity:.65">${o.look}</em></div>
+            <div class="look-meta">${o.tipo.toUpperCase()} · ${o.prezzo} · rating ${o.rating}/5 ★</div>
+          </div>
+          <div class="price-block">
+            <div class="price-now">€${spesa}<span class="small">/anno</span></div>
+            <div class="price-old">€${old}</div>
+            <div class="savings">−€${save}</div>
+          </div>
+          <div class="row-mini">
+            <div><span class="k">€/kWh</span><span class="v">${o.kwh.toFixed(3)}</span></div>
+            <div><span class="k">Quota fissa</span><span class="v">€${o.fee.toFixed(2)}/m</span></div>
+            <div><span class="k">Risparmio</span><span class="v">${Math.round(save/old*100)}%</span></div>
+          </div>
+        </div>
+        <div class="detail">
+          <div class="detail-inner">
+            <strong style="font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6">Atelier note</strong>
+            <ul>${o.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <button class="reveal-cta" data-action="compare">
+          <span>${isCompare?'Rimuovi dal confronto':'Aggiungi al confronto'}</span>
+          <span class="arr">→</span>
+        </button>
+      </article>
+    `;
+  }).join('');
+
+  // wire interactions
+  grid.querySelectorAll('.look').forEach(el=>{
+    el.addEventListener('click', e=>{
+      if(e.target.closest('.reveal-cta')) return;
+      el.classList.toggle('open');
+    });
+    el.querySelector('.reveal-cta').addEventListener('click', e=>{
+      e.stopPropagation();
+      const id = +el.dataset.id;
+      if(state.compare.includes(id)){
+        state.compare = state.compare.filter(x=>x!==id);
+      } else {
+        if(state.compare.length>=3){ alert('Massimo 3 look in confronto'); return; }
+        state.compare.push(id);
+      }
+      render();
+      renderCompareBar();
+    });
+  });
+}
+
+/* ───────────── COMPARE BAR ───────────── */
+function renderCompareBar(){
+  const bar = document.getElementById('compareBar');
+  const picks = document.getElementById('comparePicks');
+  const cnt = document.getElementById('compareCount');
+  cnt.textContent = String(state.compare.length).padStart(2,'0');
+  if(state.compare.length>0){
+    bar.classList.add('show');
+  } else {
+    bar.classList.remove('show');
+  }
+  picks.innerHTML = state.compare.map(id=>{
+    const o = offers.find(x=>x.id===id);
+    return `<button class="pick" data-id="${id}">${o.brand} ✕</button>`;
+  }).join('');
+  picks.querySelectorAll('.pick').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      state.compare = state.compare.filter(x=>x!==+b.dataset.id);
+      render();
+      renderCompareBar();
+    });
+  });
+}
+
+/* ───────────── FILTER WIRING ───────────── */
+document.querySelectorAll('.chip-row').forEach(row=>{
+  const group = row.dataset.group;
+  row.querySelectorAll('.chip').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      row.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      state[group] = c.dataset.val;
+      render();
+    });
+  });
+});
+
+document.querySelectorAll('.sort-pills .chip').forEach(c=>{
+  c.addEventListener('click', ()=>{
+    document.querySelectorAll('.sort-pills .chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    state.sort = c.dataset.sort;
+    render();
+  });
+});
+
+const cs = document.getElementById('consumoSlider');
+const cv = document.getElementById('consumoVal');
+cs.addEventListener('input', e=>{ state.consumo = +e.target.value; cv.textContent = state.consumo; render(); });
+
+const ts = document.getElementById('targetSlider');
+const tv = document.getElementById('targetVal');
+ts.addEventListener('input', e=>{ state.target = +e.target.value; tv.textContent = state.target; render(); });
+
+/* ───────────── INIT ───────────── */
+render();
+renderCompareBar();
+</script>
+</body>
+</html>

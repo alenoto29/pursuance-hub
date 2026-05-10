@@ -315,6 +315,117 @@ function setupOfferteDB(ss) {
 }
 
 
+// ─── OCR PROXY (Mindee Energy Bill) ──────────────────────────────────────────
+//
+// Frontend → doPost({ action: 'ocr_bolletta', file_b64, mime })
+//         → Apps Script forwards to Mindee API
+//         → returns normalized extraction
+//
+// SETUP:
+//   1. Register at https://platform.mindee.com (free tier = 250 pages/month)
+//   2. Grab API key from Settings → API Keys
+//   3. In Apps Script: Project Settings → Script Properties → add
+//        MINDEE_API_KEY = <your_key>
+//   4. Redeploy Web App (POST needs new deployment)
+
+var MINDEE_URL = 'https://api.mindee.net/v1/products/mindee/energy_bill/v1/predict';
+
+function doPost(e) {
+  try {
+    var body = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
+    if (body.action !== 'ocr_bolletta') {
+      return jsonOut({ ok: false, error: 'unknown action' });
+    }
+    var apiKey = PropertiesService.getScriptProperties().getProperty('MINDEE_API_KEY');
+    if (!apiKey) {
+      return jsonOut({ ok: false, error: 'MINDEE_API_KEY not configured in Script Properties' });
+    }
+    if (!body.file_b64) {
+      return jsonOut({ ok: false, error: 'file_b64 missing' });
+    }
+
+    var bytes = Utilities.base64Decode(body.file_b64);
+    var blob  = Utilities.newBlob(bytes, body.mime || 'application/pdf', 'bolletta');
+
+    var res = UrlFetchApp.fetch(MINDEE_URL, {
+      method: 'post',
+      headers: { 'Authorization': 'Token ' + apiKey },
+      payload: { document: blob },
+      muteHttpExceptions: true
+    });
+    var code = res.getResponseCode();
+    if (code < 200 || code >= 300) {
+      return jsonOut({
+        ok: false,
+        error: 'mindee http ' + code,
+        body: res.getContentText().slice(0, 500)
+      });
+    }
+
+    var parsed = JSON.parse(res.getContentText());
+    var pred = (parsed.document &&
+                parsed.document.inference &&
+                parsed.document.inference.prediction) || {};
+
+    return jsonOut({
+      ok:            true,
+      supplier:      pickValue(pred.supplier_name),
+      invoice_date:  pickValue(pred.invoice_date),
+      total_amount:  pickValue(pred.total_amount || pred.total_net),
+      energy_type:   guessEnergyType(pred),
+      kwh_total:     sumConsumption(pred, ['kWh']),
+      smc_total:     sumConsumption(pred, ['Smc', 'm3', 'Nm3']),
+      raw:           pred
+    });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  }
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function pickValue(f) {
+  if (!f) return null;
+  return f.value != null ? f.value : null;
+}
+
+function guessEnergyType(pred) {
+  var hits = { luce: 0, gas: 0 };
+  var candidates = [].concat(
+    pred.line_items     || [],
+    pred.subscription   || [],
+    pred.consumption    || [],
+    pred.energy_consumer|| []
+  );
+  candidates.forEach(function(c) {
+    var txt = String(c.description || c.label || c.service || '').toLowerCase();
+    if (txt.indexOf('gas') >= 0 || txt.indexOf('metano') >= 0) hits.gas++;
+    if (txt.indexOf('elettric') >= 0 || txt.indexOf('luce') >= 0 || txt.indexOf('energia elettr') >= 0) hits.luce++;
+  });
+  if (hits.gas && hits.luce) return 'dual';
+  if (hits.gas)  return 'gas';
+  if (hits.luce) return 'luce';
+  return null;
+}
+
+function sumConsumption(pred, units) {
+  var arr = pred.energy_consumer || pred.consumption || [];
+  if (!arr.length) return null;
+  var total = null;
+  arr.forEach(function(c) {
+    var u = String(c.unit || '').trim();
+    if (units.indexOf(u) < 0) return;
+    var v = parseFloat(c.total_consumption || c.quantity || c.value);
+    if (isFinite(v)) total = (total || 0) + v;
+  });
+  return total;
+}
+
+
 // ─── HELPERS ────────────────────────────────────────────────────────────────
 
 function getOrCreateSheet(ss, name) {

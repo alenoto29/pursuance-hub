@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Bollette - Comparatore luce e gas</title>
+<meta name="description" content="Comparatore interattivo luce e gas in stile Milano Fashion Week: filtri, stime, ranking e confronto offerte.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;letter-spacing:0}
+:root{
+  --ink:#15151a;
+  --ink-2:#24242c;
+  --muted:#646977;
+  --subtle:#8a8f9d;
+  --paper:#faf8f2;
+  --paper-2:#f1efe8;
+  --surface:#ffffff;
+  --silver:#ddd9cf;
+  --line:#d8d4ca;
+  --purple:#5a52ff;
+  --purple-dark:#332bb8;
+  --teal:#02c5ae;
+  --lime:#d9f247;
+  --yellow:#ffd230;
+  --rose:#ff2056;
+  --sky:#20a8df;
+  --shadow:0 18px 42px rgba(21,21,26,.12);
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:Avenir,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(90deg,rgba(21,21,26,.035) 0 1px,transparent 1px 68px),
+    linear-gradient(180deg,#fcfbf7 0%,#f4f1ea 52%,#ece8df 100%);
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.app{
+  width:min(1560px,100%);
+  margin:0 auto;
+  padding:18px;
+}
+.topbar{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) auto;
+  gap:16px;
+  align-items:center;
+  padding:10px 0 18px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.brand > div:last-child{min-width:0}
+.brand-mark{
+  width:46px;
+  height:46px;
+  border:1px solid var(--ink);
+  border-radius:8px;
+  background:var(--ink);
+  color:var(--lime);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:.88rem;
+  line-height:1;
+}
+.brand h1{
+  font-size:clamp(1.28rem,2vw,2.2rem);
+  line-height:1.05;
+  font-weight:900;
+}
+.brand p{
+  color:var(--muted);
+  font-size:.86rem;
+  margin-top:3px;
+  overflow-wrap:anywhere;
+}
+.top-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  min-width:0;
+}
+.status-pill{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.72);
+  border-radius:8px;
+  padding:9px 11px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--ink-2);
+  font-size:.82rem;
+  font-weight:800;
+  min-width:0;
+}
+.status-pill span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pulse{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 0 6px rgba(2,197,174,.16);
+}
+.layout{
+  display:grid;
+  grid-template-columns:310px minmax(0,1fr) 340px;
+  gap:14px;
+  align-items:start;
+  width:100%;
+  min-width:0;
+}
+.panel,.stage,.side-panel{
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset;
+  min-width:0;
+}
+.panel{
+  position:sticky;
+  top:14px;
+  padding:14px;
+}
+.panel-title,.side-title,.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.eyebrow{
+  text-transform:uppercase;
+  color:var(--muted);
+  font-size:.72rem;
+  font-weight:900;
+}
+.panel-title strong,.side-title strong,.section-title strong{
+  font-size:1rem;
+  line-height:1.1;
+}
+.visual-card{
+  overflow:hidden;
+  border-radius:8px;
+  border:1px solid var(--ink);
+  background:var(--ink);
+  margin-bottom:14px;
+  position:relative;
+}
+.visual-card img{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  opacity:.9;
+}
+.visual-ribbon{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+  color:#fff;
+  font-weight:900;
+  font-size:.76rem;
+  text-transform:uppercase;
+}
+.visual-ribbon span{
+  background:rgba(21,21,26,.78);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:6px;
+  padding:6px 8px;
+}
+.control-group{
+  padding:12px 0;
+  border-top:1px solid var(--line);
+}
+.control-group:first-of-type{border-top:0;padding-top:0}
+.control-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:9px;
+}
+.control-head label,.control-head span{
+  font-size:.78rem;
+  color:var(--muted);
+  font-weight:900;
+  text-transform:uppercase;
+}
+.segment{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4px;
+  min-width:0;
+}
+.segment.compact{grid-template-columns:repeat(2,1fr)}
+.segment.market{grid-template-columns:repeat(3,1fr)}
+.seg-btn{
+  min-height:36px;
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--surface);
+  color:var(--ink-2);
+  font-size:.82rem;
+  font-weight:900;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,color .18s ease;
+}
+.seg-btn:hover{transform:translateY(-1px);border-color:var(--purple)}
+.seg-btn.active{
+  color:#fff;
+  background:var(--ink);
+  border-color:var(--ink);
+}
+.seg-btn[data-value="fisso"].active{background:var(--purple);border-color:var(--purple)}
+.seg-btn[data-value="variabile"].active{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+.range-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  align-items:center;
+  margin:10px 0 0;
+}
+.range-row output{
+  min-width:78px;
+  text-align:right;
+  color:var(--ink);
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+}
+input[type=range]{
+  width:100%;
+  accent-color:var(--purple);
+}
+.switches{
+  display:grid;
+  gap:7px;
+}
+.switch{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:10px;
+  padding:9px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:rgba(255,255,255,.72);
+  font-size:.86rem;
+  font-weight:800;
+  color:var(--ink-2);
+}
+.switch input{
+  width:18px;
+  height:18px;
+  accent-color:var(--purple);
+}
+.switch small{color:var(--muted);font-weight:700}
+.search{
+  width:100%;
+  height:42px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:0 12px;
+  background:var(--surface);
+  color:var(--ink);
+  outline:none;
+}
+.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(90,82,255,.12)}
+.select{
+  width:100%;
+  height:40px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:0 10px;
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:800;
+}
+.stage{
+  padding:14px;
+  min-width:0;
+}
+.headline-strip{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);
+  gap:12px;
+  align-items:stretch;
+  margin-bottom:14px;
+}
+.lead-board{
+  background:var(--ink);
+  color:#fff;
+  border-radius:8px;
+  padding:16px;
+  position:relative;
+  overflow:hidden;
+  min-height:184px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.lead-board::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,transparent 0 18%,rgba(90,82,255,.28) 18% 20%,transparent 20% 42%,rgba(2,197,174,.22) 42% 44%,transparent 44% 100%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 30px);
+  pointer-events:none;
+}
+.lead-board > *{position:relative}
+.lead-board h2{
+  font-size:clamp(1.28rem,2.4vw,2.6rem);
+  line-height:1.02;
+  max-width:650px;
+  font-weight:950;
+}
+.lead-board p{
+  color:#d7d8df;
+  max-width:640px;
+  margin-top:8px;
+  font-size:.93rem;
+}
+.lead-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:18px;
+}
+.metric{
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);
+  border-radius:6px;
+  padding:10px;
+}
+.metric span{
+  display:block;
+  color:#bfc2cd;
+  font-size:.72rem;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.metric strong{
+  display:block;
+  margin-top:4px;
+  font-size:1.1rem;
+  font-variant-numeric:tabular-nums;
+}
+.runway-chart{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:14px;
+  min-height:184px;
+}
+.chart-list{
+  display:grid;
+  gap:9px;
+  margin-top:10px;
+}
+.chart-row{
+  display:grid;
+  grid-template-columns:92px 1fr 62px;
+  gap:9px;
+  align-items:center;
+  font-size:.78rem;
+  font-weight:900;
+}
+.chart-track{
+  height:22px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  overflow:hidden;
+}
+.chart-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--purple),var(--teal));
+  transition:width .55s ease;
+}
+.chart-row:first-child .chart-fill{background:linear-gradient(90deg,var(--lime),var(--teal))}
+.tool-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  align-items:center;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-bottom:14px;
+}
+.result-copy strong{
+  display:block;
+  font-size:1.05rem;
+}
+.result-copy span{
+  color:var(--muted);
+  font-size:.86rem;
+}
+.view-tools{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.icon-btn,.text-btn{
+  min-height:38px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:900;
+  padding:0 11px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.icon-btn{
+  width:38px;
+  padding:0;
+  justify-content:center;
+}
+.text-btn.primary{
+  background:var(--purple);
+  border-color:var(--purple);
+  color:#fff;
+}
+.text-btn.ink{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#fff;
+}
+.offer-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.offer-card{
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:8px;
+  min-height:348px;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  overflow:hidden;
+  position:relative;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.offer-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow);
+  border-color:var(--ink);
+}
+.offer-card.selected{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(90,82,255,.14),var(--shadow);
+}
+.offer-head{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:10px;
+  align-items:start;
+  padding:14px;
+  border-bottom:1px solid var(--line);
+}
+.rank{
+  width:40px;
+  height:40px;
+  border-radius:8px;
+  background:var(--ink);
+  color:var(--lime);
+  display:grid;
+  place-items:center;
+  font-weight:950;
+}
+.provider-line{
+  min-width:0;
+}
+.provider-line strong{
+  display:block;
+  font-size:1rem;
+  line-height:1.08;
+}
+.provider-line span{
+  display:block;
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:3px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  padding:0 8px;
+  font-size:.72rem;
+  font-weight:950;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.badge.fixed{background:#f1f0ff;color:var(--purple-dark);border-color:#ceccff}
+.badge.variable{background:#e0f8f6;color:#016559;border-color:#82e2d7}
+.badge.editor{background:var(--ink);color:#fff;border-color:var(--ink)}
+.offer-body{
+  padding:14px;
+  display:grid;
+  gap:12px;
+}
+.price-line{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:10px;
+}
+.price-line .price{
+  font-size:clamp(1.8rem,3vw,2.65rem);
+  line-height:.9;
+  font-weight:950;
+  font-variant-numeric:tabular-nums;
+}
+.price-line small{
+  color:var(--muted);
+  font-weight:800;
+}
+.savings{
+  text-align:right;
+  min-width:108px;
+}
+.savings strong{
+  display:block;
+  color:var(--teal);
+  font-size:1rem;
+  font-variant-numeric:tabular-nums;
+}
+.savings.negative strong{color:var(--rose)}
+.mini-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+.mini{
+  border-top:1px solid var(--line);
+  padding-top:8px;
+  min-width:0;
+}
+.mini span{
+  display:block;
+  color:var(--muted);
+  font-size:.72rem;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.mini strong{
+  display:block;
+  margin-top:3px;
+  font-size:.9rem;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.score-wrap{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:8px;
+  align-items:center;
+  font-size:.78rem;
+  font-weight:950;
+}
+.score-bar{
+  height:8px;
+  border-radius:6px;
+  background:var(--paper-2);
+  overflow:hidden;
+}
+.score-bar span{
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:6px;
+  background:linear-gradient(90deg,var(--rose),var(--yellow),var(--teal));
+  transition:width .5s ease;
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.tag{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:5px 7px;
+  color:var(--ink-2);
+  font-size:.72rem;
+  font-weight:850;
+}
+.offer-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:12px 14px 14px;
+  border-top:1px solid var(--line);
+}
+.offer-actions button{
+  min-height:39px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:950;
+}
+.offer-actions .compare.active{
+  background:var(--ink);
+  color:#fff;
+  border-color:var(--ink);
+}
+.offer-actions .detail{
+  background:var(--purple);
+  color:#fff;
+  border-color:var(--purple);
+}
+.empty{
+  border:1px dashed var(--line);
+  border-radius:8px;
+  padding:28px;
+  text-align:center;
+  background:rgba(255,255,255,.72);
+  grid-column:1/-1;
+}
+.empty strong{display:block;font-size:1.1rem}
+.empty span{display:block;margin-top:6px;color:var(--muted)}
+.side-panel{
+  position:sticky;
+  top:14px;
+  padding:14px;
+}
+.spotlight{
+  border:1px solid var(--ink);
+  border-radius:8px;
+  background:var(--ink);
+  color:#fff;
+  padding:14px;
+  margin-bottom:12px;
+}
+.spotlight .badge{border-color:rgba(255,255,255,.24)}
+.spotlight h3{
+  font-size:1.25rem;
+  line-height:1.05;
+  margin-top:10px;
+}
+.spotlight p{
+  color:#d7d8df;
+  margin-top:8px;
+  font-size:.86rem;
+}
+.spotlight-price{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:12px;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.18);
+}
+.spotlight-price strong{
+  font-size:2rem;
+  line-height:.9;
+}
+.compare-box{
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  margin-top:12px;
+}
+.compare-list{
+  display:grid;
+  gap:8px;
+}
+.compare-item{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--surface);
+  padding:9px;
+}
+.compare-item strong{
+  display:block;
+  font-size:.86rem;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.compare-item span{
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:800;
+}
+.compare-item button{
+  width:30px;
+  height:30px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  font-weight:950;
+}
+.compare-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  font-size:.78rem;
+}
+.compare-table th,.compare-table td{
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  padding:8px 4px;
+  vertical-align:top;
+}
+.compare-table th{color:var(--muted);font-weight:950;text-transform:uppercase}
+.atelier-note{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:.78rem;
+}
+dialog{
+  width:min(760px,calc(100vw - 28px));
+  border:0;
+  border-radius:8px;
+  padding:0;
+  box-shadow:0 30px 90px rgba(0,0,0,.32);
+}
+dialog::backdrop{background:rgba(21,21,26,.5)}
+.dialog-inner{background:var(--surface);border-radius:8px;overflow:hidden}
+.dialog-head{
+  background:var(--ink);
+  color:#fff;
+  padding:18px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+}
+.dialog-head h3{font-size:1.45rem;line-height:1.05}
+.dialog-head p{color:#d7d8df;margin-top:6px}
+.close{
+  width:38px;
+  height:38px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  font-size:1.2rem;
+}
+.dialog-body{
+  padding:18px;
+  display:grid;
+  gap:14px;
+}
+.breakdown{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.break{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px;
+}
+.break span{
+  color:var(--muted);
+  text-transform:uppercase;
+  font-size:.72rem;
+  font-weight:950;
+}
+.break strong{
+  display:block;
+  margin-top:5px;
+  font-size:1.2rem;
+  font-variant-numeric:tabular-nums;
+}
+.detail-columns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.detail-block{
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+.detail-block h4{
+  font-size:.86rem;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+.detail-block ul{
+  list-style:none;
+  display:grid;
+  gap:6px;
+}
+.detail-block li{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:8px;
+  font-size:.9rem;
+}
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--purple);
+  margin-top:7px;
+}
+.footnote{
+  margin-top:14px;
+  color:var(--muted);
+  font-size:.76rem;
+}
+@media(max-width:1240px){
+  .layout{grid-template-columns:290px minmax(0,1fr)}
+  .side-panel{grid-column:1/-1;position:static}
+  .headline-strip{grid-template-columns:1fr}
+}
+@media(max-width:880px){
+  .app{padding:12px}
+  .topbar{grid-template-columns:1fr}
+  .top-actions{justify-content:flex-start}
+  .layout{grid-template-columns:1fr}
+  .panel{position:static}
+  .visual-card{display:none}
+  .offer-grid{grid-template-columns:1fr}
+  .lead-metrics{grid-template-columns:1fr}
+  .tool-row{grid-template-columns:1fr}
+  .view-tools{justify-content:flex-start}
+}
+@media(max-width:560px){
+  .top-actions,.view-tools{display:grid;grid-template-columns:1fr;width:100%}
+  .status-pill,.text-btn{justify-content:center;width:100%}
+  .headline-strip{gap:10px}
+  .lead-board{min-height:0}
+  .mini-grid,.breakdown,.detail-columns{grid-template-columns:1fr}
+  .chart-row{grid-template-columns:72px 1fr 54px}
+  .offer-head{grid-template-columns:auto 1fr}
+  .offer-head .badge{grid-column:1/-1;justify-self:start}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AB</div>
+      <div>
+        <h1>Atelier Bollette</h1>
+        <p>Comparatore luce e gas con fitting dei consumi, ranking e carte offerta.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="status-pill"><span class="pulse"></span><span id="status-count">0 offerte in passerella</span></div>
+      <button class="text-btn ink" id="resetBtn" type="button">Reset look</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel" aria-label="Filtri comparatore">
+      <div class="visual-card">
+        <img src="../assets/bollette-runway-editorial.png" alt="Moodboard editoriale con bollette e carte tariffa in stile runway">
+        <div class="visual-ribbon"><span>Milano utility week</span><span>Live fitting</span></div>
+      </div>
+
+      <div class="panel-title">
+        <div>
+          <div class="eyebrow">Fitting room</div>
+          <strong>Profilo bolletta</strong>
+        </div>
+      </div>
+
+      <section class="control-group" aria-label="Tipo fornitura">
+        <div class="control-head"><span>Fornitura</span></div>
+        <div class="segment" data-filter="category">
+          <button class="seg-btn active" type="button" data-value="dual">Dual</button>
+          <button class="seg-btn" type="button" data-value="luce">Luce</button>
+          <button class="seg-btn" type="button" data-value="gas">Gas</button>
+        </div>
+      </section>
+
+      <section class="control-group" aria-label="Consumi">
+        <div class="control-head"><label for="kwh">Luce annuale</label><span>kWh</span></div>
+        <div class="range-row">
+          <input id="kwh" type="range" min="1200" max="5200" value="2700" step="100">
+          <output id="kwhOut">2700</output>
+        </div>
+        <div class="control-head" style="margin-top:12px"><label for="smc">Gas annuale</label><span>Smc</span></div>
+        <div class="range-row">
+          <input id="smc" type="range" min="250" max="1800" value="900" step="50">
+          <output id="smcOut">900</output>
+        </div>
+        <div class="control-head" style="margin-top:12px"><label for="currentBill">Spesa attuale</label><span>&euro;/mese</span></div>
+        <div class="range-row">
+          <input id="currentBill" type="range" min="55" max="260" value="138" step="1">
+          <output id="currentOut">&euro;138</output>
+        </div>
+      </section>
+
+      <section class="control-group" aria-label="Tipo prezzo">
+        <div class="control-head"><span>Prezzo</span></div>
+        <div class="segment" data-filter="contract">
+          <button class="seg-btn active" type="button" data-value="all">Tutti</button>
+          <button class="seg-btn" type="button" data-value="fisso">Fisso</button>
+          <button class="seg-btn" type="button" data-value="variabile">Variabile</button>
+        </div>
+      </section>
+
+      <section class="control-group" aria-label="Scenario mercato">
+        <div class="control-head"><span>Scenario mercato</span></div>
+        <div class="segment market" data-filter="market">
+          <button class="seg-btn" type="button" data-value="soft">Soft</button>
+          <button class="seg-btn active" type="button" data-value="base">Base</button>
+          <button class="seg-btn" type="button" data-value="stress">Stress</button>
+        </div>
+      </section>
+
+      <section class="control-group" aria-label="Preferenze">
+        <div class="switches">
+          <label class="switch"><input id="greenOnly" type="checkbox"><span>Energia green</span><small>70%+</small></label>
+          <label class="switch"><input id="onlineOnly" type="checkbox"><span>Solo online</span><small>fast</small></label>
+          <label class="switch"><input id="noExitOnly" type="checkbox"><span>Senza vincoli</span><small>free</small></label>
+        </div>
+      </section>
+
+      <section class="control-group" aria-label="Ricerca e ordinamento">
+        <div class="control-head"><label for="search">Cerca brand</label></div>
+        <input class="search" id="search" type="search" placeholder="Enel, Iren, Engie...">
+        <div class="control-head" style="margin-top:12px"><label for="sort">Ordina</label></div>
+        <select class="select" id="sort">
+          <option value="score">Miglior fit</option>
+          <option value="monthly">Prezzo piu basso</option>
+          <option value="saving">Risparmio stimato</option>
+          <option value="rating">Rating servizio</option>
+          <option value="green">Quota green</option>
+        </select>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="Risultati offerte">
+      <div class="headline-strip">
+        <div class="lead-board">
+          <div>
+            <div class="eyebrow" style="color:#d9f247">Runway comparatore</div>
+            <h2>Le offerte sfilano in base alla tua bolletta, non al caso.</h2>
+            <p>Stime dinamiche su consumi, scenario PUN/PSV demo, canone commerciale e filtri. I valori sono prototipali e vanno verificati prima dell'attivazione.</p>
+          </div>
+          <div class="lead-metrics">
+            <div class="metric"><span>Miglior mese</span><strong id="bestMonthly">&euro;0</strong></div>
+            <div class="metric"><span>Risparmio top</span><strong id="bestSaving">&euro;0</strong></div>
+            <div class="metric"><span>Scenario</span><strong id="marketLabel">Base</strong></div>
+          </div>
+        </div>
+        <div class="runway-chart">
+          <div class="section-title">
+            <div>
+              <div class="eyebrow">Top ranking</div>
+              <strong>Costo mensile stimato</strong>
+            </div>
+          </div>
+          <div class="chart-list" id="chartList"></div>
+        </div>
+      </div>
+
+      <div class="tool-row">
+        <div class="result-copy">
+          <strong id="resultTitle">Offerte consigliate</strong>
+          <span id="resultSubtitle">Ranking aggiornato in tempo reale.</span>
+        </div>
+        <div class="view-tools">
+          <button class="text-btn primary" id="bestBtn" type="button">Mostra best fit</button>
+          <button class="text-btn" id="clearCompareBtn" type="button">Svuota confronto</button>
+        </div>
+      </div>
+
+      <div class="offer-grid" id="offerGrid"></div>
+      <p class="footnote">Nota: demo UI con prezzi e condizioni rappresentative. PUN/PSV, imposte, oneri, quote fisse e disponibilita commerciale possono cambiare.</p>
+    </section>
+
+    <aside class="side-panel" aria-label="Confronto offerte">
+      <div class="side-title">
+        <div>
+          <div class="eyebrow">Backstage</div>
+          <strong>Selezione couture</strong>
+        </div>
+      </div>
+
+      <div class="spotlight" id="spotlight"></div>
+
+      <div class="compare-box">
+        <div class="section-title">
+          <div>
+            <div class="eyebrow">Lookbook</div>
+            <strong>Confronto rapido</strong>
+          </div>
+          <span class="badge editor" id="compareCount">0/3</span>
+        </div>
+        <div class="compare-list" id="compareList"></div>
+        <table class="compare-table" id="compareTable" aria-label="Tabella confronto"></table>
+      </div>
+      <p class="atelier-note">Suggerimento: seleziona fino a tre carte offerta e cambia scenario mercato per vedere come si muovono le variabili.</p>
+    </aside>
+  </div>
+</main>
+
+<dialog id="detailDialog">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow" style="color:#d9f247">Scheda offerta</div>
+        <h3 id="dialogTitle">Offerta</h3>
+        <p id="dialogSubtitle">Dettaglio stimato</p>
+      </div>
+      <button class="close" id="dialogClose" type="button" aria-label="Chiudi dettaglio">&times;</button>
+    </div>
+    <div class="dialog-body" id="dialogBody"></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var marketScenarios={
+    soft:{label:"Soft",pun:0.103,psv:0.339,note:"Mercato piu calmo"},
+    base:{label:"Base",pun:0.114,psv:0.377,note:"Scenario demo bilanciato"},
+    stress:{label:"Stress",pun:0.128,psv:0.424,note:"Mercato piu teso"}
+  };
+
+  var offers=[
+    {id:"illumia-flex-dual",provider:"Illumia",name:"Luce Flex + Gas Flex",coverage:["luce","gas"],contract:"variabile",lightSpread:0,gasSpread:.05,fixedMonthly:2.34,rating:4.4,green:82,online:true,noExit:true,activation:"Online",promo:"Sconto primo anno",tagline:"La silhouette piu leggera se vuoi seguire il mercato senza zavorra.",style:"Minimal tech",source:"CSV locale Papernest-like"},
+    {id:"engie-vedochiaro-dual",provider:"Engie",name:"Energia VedoChiaro Dual",coverage:["luce","gas"],contract:"variabile",lightSpread:.008,gasSpread:.03,fixedMonthly:14,rating:4.5,green:76,online:true,noExit:true,activation:"Digitale",promo:"Prezzo trasparente",tagline:"Look variabile pulito, adatto a chi vuole leggere bene ogni voce.",style:"Tailoring pulito",source:"CSV locale Papernest-like"},
+    {id:"engie-puntofisso-dual",provider:"Engie",name:"PuntoFisso 12 Mesi Dual",coverage:["luce","gas"],contract:"fisso",lightPrice:.1147,gasPrice:.4475,fixedMonthly:15,rating:4.3,green:68,online:true,noExit:false,activation:"Web + call",promo:"Prezzo bloccato",tagline:"Un completo ordinato: meno sorpresa, piu controllo mensile.",style:"Classic utility",source:"CSV locale Papernest-like"},
+    {id:"magis-mia-dual",provider:"Magis",name:"Mia Luce + Mia Gas",coverage:["luce","gas"],contract:"variabile",lightSpread:.01664,gasSpread:.055,fixedMonthly:10.8,rating:4.1,green:64,online:false,noExit:true,activation:"Assistenza guidata",promo:"Profilo flessibile",tagline:"Buon taglio per chi vuole flessibilita e assistenza piu presente.",style:"Soft runway",source:"CSV locale Papernest-like"},
+    {id:"magis-fix-dual",provider:"Magis",name:"Mia Fix Dual",coverage:["luce","gas"],contract:"fisso",lightPrice:.1215,gasPrice:.633,fixedMonthly:16,rating:4.0,green:58,online:false,noExit:false,activation:"Assistenza guidata",promo:"Prezzo stabile",tagline:"Fisso deciso, piu indicato quando il gas pesa meno nel look finale.",style:"Structured",source:"CSV locale Papernest-like"},
+    {id:"iren-web-self-dual",provider:"Iren",name:"Web Self Fisso Dual",coverage:["luce","gas"],contract:"fisso",lightPrice:.143,gasPrice:.57,fixedMonthly:20,rating:4.0,green:62,online:true,noExit:false,activation:"Self service",promo:"Prezzo bloccato",tagline:"Stabile e ordinato, con canone piu presente e impostazione self.",style:"Urban utility",source:"CSV locale Papernest-like"},
+    {id:"iren-10x3-dual",provider:"Iren",name:"10x3 Variabile Dual",coverage:["luce","gas"],contract:"variabile",lightSpread:.0332,gasSpread:.23,fixedMonthly:26,rating:4.2,green:80,online:true,noExit:true,activation:"Self service",promo:"Energia verde",tagline:"Piu audace: segue il mercato, ma richiede attenzione ai dettagli.",style:"Statement",source:"CSV locale Papernest-like"},
+    {id:"enel-flex-dual",provider:"Enel Energia",name:"Flex Luce e Gas",coverage:["luce","gas"],contract:"variabile",lightSpread:.022,gasSpread:.11,fixedMonthly:18,rating:4.4,green:70,online:true,noExit:true,activation:"Online",promo:"Nessun deposito",tagline:"Una passerella familiare, variabile ma con esperienza molto riconoscibile.",style:"Iconic mainstream",source:"Archivio demo locale"},
+    {id:"sorgenia-sunlight-dual",provider:"Sorgenia",name:"Next Energy Sunlight",coverage:["luce","gas"],contract:"variabile",lightSpread:.006,gasSpread:.15,fixedMonthly:12,rating:4.7,green:100,online:true,noExit:true,activation:"App + web",promo:"Bonus green",tagline:"Il look verde piu deciso, pensato per chi vuole digitale e sostenibilita.",style:"Eco editorial",source:"Archivio demo locale"},
+    {id:"sorgenia-hybrid-dual",provider:"Sorgenia",name:"Next Energy Hybrid",coverage:["luce","gas"],contract:"fisso",lightPrice:.165,gasPrice:.55,fixedMonthly:12,rating:4.7,green:100,online:true,noExit:false,activation:"App + web",promo:"Bonus fibra",tagline:"Premium digitale e green, piu costoso ma molto rifinito sul servizio.",style:"Digital premium",source:"Archivio demo locale"},
+    {id:"illumia-lunga-luce",provider:"Illumia",name:"Energia Lunga Luce",coverage:["luce"],contract:"fisso",lightPrice:.119,fixedMonthly:.58,rating:4.2,green:74,online:true,noExit:false,activation:"Online",promo:"Canone leggero",tagline:"Carta luce pulita, utile se vuoi isolare solo l'elettricita.",style:"Light only",source:"CSV locale Papernest-like"},
+    {id:"engie-puntofisso-gas",provider:"Engie",name:"PuntoFisso 12 Mesi Gas",coverage:["gas"],contract:"fisso",gasPrice:.4475,fixedMonthly:8,rating:4.3,green:36,online:true,noExit:false,activation:"Digitale",promo:"Gas stabile",tagline:"Fisso gas preciso, senza troppe coreografie.",style:"Gas only",source:"CSV locale Papernest-like"}
+  ];
+
+  var state={
+    category:"dual",
+    contract:"all",
+    market:"base",
+    kwh:2700,
+    smc:900,
+    currentMonthly:138,
+    greenOnly:false,
+    onlineOnly:false,
+    noExitOnly:false,
+    search:"",
+    sort:"score",
+    selected:[],
+    spotlight:null
+  };
+
+  var el={
+    grid:document.getElementById("offerGrid"),
+    chart:document.getElementById("chartList"),
+    status:document.getElementById("status-count"),
+    bestMonthly:document.getElementById("bestMonthly"),
+    bestSaving:document.getElementById("bestSaving"),
+    marketLabel:document.getElementById("marketLabel"),
+    resultTitle:document.getElementById("resultTitle"),
+    resultSubtitle:document.getElementById("resultSubtitle"),
+    compareList:document.getElementById("compareList"),
+    compareTable:document.getElementById("compareTable"),
+    compareCount:document.getElementById("compareCount"),
+    spotlight:document.getElementById("spotlight"),
+    dialog:document.getElementById("detailDialog"),
+    dialogTitle:document.getElementById("dialogTitle"),
+    dialogSubtitle:document.getElementById("dialogSubtitle"),
+    dialogBody:document.getElementById("dialogBody")
+  };
+
+  function euro(value){
+    return value.toLocaleString("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+  }
+  function euroDec(value){
+    return value.toLocaleString("it-IT",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function number(value){
+    return value.toLocaleString("it-IT");
+  }
+  function clamp(value,min,max){
+    return Math.max(min,Math.min(max,value));
+  }
+  function escapeHtml(value){
+    return String(value).replace(/[&<>"']/g,function(char){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[char];
+    });
+  }
+  function activeNeeds(){
+    if(state.category==="luce"){return {luce:true,gas:false};}
+    if(state.category==="gas"){return {luce:false,gas:true};}
+    return {luce:true,gas:true};
+  }
+  function priceFor(offer,type){
+    var market=marketScenarios[state.market];
+    if(type==="luce"){
+      if(!offer.coverage.includes("luce")){return null;}
+      return offer.contract==="variabile" ? market.pun+(offer.lightSpread||0) : offer.lightPrice;
+    }
+    if(!offer.coverage.includes("gas")){return null;}
+    return offer.contract==="variabile" ? market.psv+(offer.gasSpread||0) : offer.gasPrice;
+  }
+  function priceLabel(offer,type){
+    if(!offer.coverage.includes(type)){return "Non inclusa";}
+    if(offer.contract==="variabile"){
+      if(type==="luce"){
+        return (offer.lightSpread||0)===0 ? "PUN puro" : "PUN + "+(offer.lightSpread||0).toFixed(3).replace(".",",");
+      }
+      return (offer.gasSpread||0)===0 ? "PSV puro" : "PSV + "+(offer.gasSpread||0).toFixed(3).replace(".",",");
+    }
+    return type==="luce" ? euroDec(offer.lightPrice)+"/kWh" : euroDec(offer.gasPrice)+"/Smc";
+  }
+  function estimate(offer){
+    var needs=activeNeeds();
+    var lightCost=0;
+    var gasCost=0;
+    if(needs.luce){
+      var lp=priceFor(offer,"luce");
+      if(lp===null){return null;}
+      lightCost=state.kwh*lp;
+    }
+    if(needs.gas){
+      var gp=priceFor(offer,"gas");
+      if(gp===null){return null;}
+      gasCost=state.smc*gp;
+    }
+    var network=(needs.luce?188:0)+(needs.gas?236:0);
+    var fixed=offer.fixedMonthly*12;
+    var annual=lightCost+gasCost+fixed+network;
+    var monthly=annual/12;
+    var currentAnnual=state.currentMonthly*12;
+    var saving=currentAnnual-annual;
+    return {
+      lightCost:lightCost,
+      gasCost:gasCost,
+      fixed:fixed,
+      network:network,
+      annual:annual,
+      monthly:monthly,
+      saving:saving
+    };
+  }
+  function scoreOffer(offer,est,allEstimates){
+    var prices=allEstimates.map(function(item){return item.est.monthly;});
+    var min=Math.min.apply(null,prices);
+    var max=Math.max.apply(null,prices);
+    var priceScore=max===min ? 100 : 100-((est.monthly-min)/(max-min))*100;
+    var ratingScore=(offer.rating/5)*100;
+    var greenScore=offer.green;
+    var digitalScore=(offer.online?8:0)+(offer.noExit?8:0);
+    var stabilityScore=offer.contract==="fisso" && state.market==="stress" ? 8 : 0;
+    return Math.round(clamp(priceScore*.54+ratingScore*.2+greenScore*.16+digitalScore+stabilityScore,0,100));
+  }
+  function baseFiltered(){
+    var search=state.search.trim().toLowerCase();
+    return offers.filter(function(offer){
+      if(state.contract!=="all" && offer.contract!==state.contract){return false;}
+      if(state.greenOnly && offer.green<70){return false;}
+      if(state.onlineOnly && !offer.online){return false;}
+      if(state.noExitOnly && !offer.noExit){return false;}
+      if(search && (offer.provider+" "+offer.name+" "+offer.style).toLowerCase().indexOf(search)===-1){return false;}
+      return estimate(offer)!==null;
+    });
+  }
+  function getRanked(){
+    var filtered=baseFiltered().map(function(offer){
+      return {offer:offer,est:estimate(offer)};
+    });
+    filtered.forEach(function(item){
+      item.score=scoreOffer(item.offer,item.est,filtered.length?filtered:[item]);
+    });
+    filtered.sort(function(a,b){
+      if(state.sort==="monthly"){return a.est.monthly-b.est.monthly;}
+      if(state.sort==="saving"){return b.est.saving-a.est.saving;}
+      if(state.sort==="rating"){return b.offer.rating-a.offer.rating;}
+      if(state.sort==="green"){return b.offer.green-a.offer.green;}
+      return b.score-a.score || a.est.monthly-b.est.monthly;
+    });
+    return filtered;
+  }
+  function tagsFor(offer){
+    var tags=[offer.contract==="fisso"?"Prezzo fisso":"Variabile",offer.activation,offer.promo];
+    if(offer.green>=90){tags.push("Green forte");}
+    if(offer.noExit){tags.push("Senza vincoli");}
+    if(offer.online){tags.push("Online");}
+    return tags.slice(0,5);
+  }
+  function renderCards(ranked){
+    if(!ranked.length){
+      el.grid.innerHTML='<div class="empty"><strong>Nessuna offerta in passerella</strong><span>Allarga i filtri o cambia fornitura per riaprire il casting.</span></div>';
+      return;
+    }
+    el.grid.innerHTML=ranked.map(function(item,index){
+      var offer=item.offer;
+      var est=item.est;
+      var isSelected=state.selected.indexOf(offer.id)>-1;
+      var savingClass=est.saving<0 ? "savings negative" : "savings";
+      return [
+        '<article class="offer-card '+(isSelected?'selected':'')+'" data-id="'+offer.id+'">',
+          '<div class="offer-head">',
+            '<div class="rank">'+String(index+1).padStart(2,"0")+'</div>',
+            '<div class="provider-line"><strong>'+escapeHtml(offer.provider)+'</strong><span>'+escapeHtml(offer.name)+'</span></div>',
+            '<span class="badge '+(offer.contract==="fisso"?'fixed':'variable')+'">'+(offer.contract==="fisso"?'Fisso':'Variabile')+'</span>',
+          '</div>',
+          '<div class="offer-body">',
+            '<div class="price-line">',
+              '<div><div class="price">'+euro(est.monthly)+'</div><small>stima mensile</small></div>',
+              '<div class="'+savingClass+'"><small>vs attuale</small><strong>'+euro(est.saving)+'</strong></div>',
+            '</div>',
+            '<div class="mini-grid">',
+              '<div class="mini"><span>Luce</span><strong>'+escapeHtml(priceLabel(offer,"luce"))+'</strong></div>',
+              '<div class="mini"><span>Gas</span><strong>'+escapeHtml(priceLabel(offer,"gas"))+'</strong></div>',
+              '<div class="mini"><span>Canone</span><strong>'+euroDec(offer.fixedMonthly)+'/mese</strong></div>',
+              '<div class="mini"><span>Rating</span><strong>'+offer.rating.toFixed(1).replace(".",",")+'/5 - '+offer.green+'% green</strong></div>',
+            '</div>',
+            '<div class="score-wrap"><span>Fit</span><div class="score-bar"><span style="width:'+item.score+'%"></span></div><span>'+item.score+'</span></div>',
+            '<div class="tags">'+tagsFor(offer).map(function(tag){return '<span class="tag">'+escapeHtml(tag)+'</span>';}).join("")+'</div>',
+          '</div>',
+          '<div class="offer-actions">',
+            '<button class="compare '+(isSelected?'active':'')+'" type="button" data-action="compare">'+(isSelected?'Nel lookbook':'Confronta')+'</button>',
+            '<button class="detail" type="button" data-action="detail">Apri scheda</button>',
+          '</div>',
+        '</article>'
+      ].join("");
+    }).join("");
+  }
+  function renderChart(ranked){
+    var top=ranked.slice(0,5);
+    if(!top.length){
+      el.chart.innerHTML='<div class="empty" style="padding:16px"><strong>Nessun dato</strong><span>Modifica i filtri.</span></div>';
+      return;
+    }
+    var max=Math.max.apply(null,top.map(function(item){return item.est.monthly;}));
+    el.chart.innerHTML=top.map(function(item){
+      var width=Math.max(14,100-(item.est.monthly/max)*70);
+      return '<div class="chart-row"><span>'+escapeHtml(item.offer.provider)+'</span><div class="chart-track"><div class="chart-fill" style="width:'+width+'%"></div></div><strong>'+euro(item.est.monthly)+'</strong></div>';
+    }).join("");
+  }
+  function renderLead(ranked){
+    var count=ranked.length;
+    el.status.textContent=count+" "+(count===1?"offerta":"offerte")+" in passerella";
+    el.marketLabel.textContent=marketScenarios[state.market].label;
+    if(!count){
+      el.bestMonthly.innerHTML="&euro;0";
+      el.bestSaving.innerHTML="&euro;0";
+      el.resultTitle.textContent="Nessuna offerta trovata";
+      el.resultSubtitle.textContent="Prova a togliere qualche filtro.";
+      return;
+    }
+    var cheapest=ranked.slice().sort(function(a,b){return a.est.monthly-b.est.monthly;})[0];
+    var bestSaving=ranked.slice().sort(function(a,b){return b.est.saving-a.est.saving;})[0];
+    el.bestMonthly.textContent=euro(cheapest.est.monthly);
+    el.bestSaving.textContent=euro(bestSaving.est.saving);
+    el.resultTitle.textContent=count+" offerte consigliate";
+    el.resultSubtitle.textContent="Consumi: "+number(state.kwh)+" kWh, "+number(state.smc)+" Smc. "+marketScenarios[state.market].note+".";
+  }
+  function renderSpotlight(ranked){
+    var active=ranked.find(function(item){return item.offer.id===state.spotlight;}) || ranked[0];
+    if(!active){
+      el.spotlight.innerHTML='<span class="badge editor">Atelier vuoto</span><h3>Riapri il casting</h3><p>Quando ci sono offerte, qui compare la scheda piu interessante.</p>';
+      return;
+    }
+    state.spotlight=active.offer.id;
+    el.spotlight.innerHTML=[
+      '<span class="badge editor">'+escapeHtml(active.offer.style)+'</span>',
+      '<h3>'+escapeHtml(active.offer.provider)+'<br>'+escapeHtml(active.offer.name)+'</h3>',
+      '<p>'+escapeHtml(active.offer.tagline)+'</p>',
+      '<div class="spotlight-price"><div><span class="eyebrow" style="color:#d7d8df">Stima annuale</span><strong>'+euro(active.est.annual)+'</strong></div><div><span class="eyebrow" style="color:#d7d8df">Fit</span><strong>'+active.score+'</strong></div></div>'
+    ].join("");
+  }
+  function selectedItems(){
+    var ranked=getRanked();
+    return state.selected.map(function(id){
+      return ranked.find(function(item){return item.offer.id===id;}) || offers.map(function(offer){return {offer:offer,est:estimate(offer)};}).find(function(item){return item.offer.id===id && item.est;});
+    }).filter(Boolean);
+  }
+  function renderCompare(){
+    var items=selectedItems();
+    el.compareCount.textContent=items.length+"/3";
+    if(!items.length){
+      el.compareList.innerHTML='<div class="compare-item"><div><strong>Nessuna carta selezionata</strong><span>Usa Confronta sulle offerte.</span></div></div>';
+      el.compareTable.innerHTML="";
+      return;
+    }
+    el.compareList.innerHTML=items.map(function(item){
+      return '<div class="compare-item"><div><strong>'+escapeHtml(item.offer.provider)+'</strong><span>'+escapeHtml(item.offer.name)+' - '+euro(item.est.monthly)+'/mese</span></div><button type="button" data-remove="'+item.offer.id+'" aria-label="Rimuovi '+escapeHtml(item.offer.provider)+'">&times;</button></div>';
+    }).join("");
+    var rows=[
+      ["Mensile",function(item){return euro(item.est.monthly);}],
+      ["Annuale",function(item){return euro(item.est.annual);}],
+      ["Risparmio",function(item){return euro(item.est.saving);}],
+      ["Contratto",function(item){return item.offer.contract;}],
+      ["Green",function(item){return item.offer.green+"%";}]
+    ];
+    el.compareTable.innerHTML='<thead><tr><th>Voce</th>'+items.map(function(item){return '<th>'+escapeHtml(item.offer.provider)+'</th>';}).join("")+'</tr></thead><tbody>'+rows.map(function(row){
+      return '<tr><th>'+row[0]+'</th>'+items.map(function(item){return '<td>'+escapeHtml(row[1](item))+'</td>';}).join("")+'</tr>';
+    }).join("")+'</tbody>';
+  }
+  function render(){
+    document.getElementById("kwhOut").textContent=number(state.kwh);
+    document.getElementById("smcOut").textContent=number(state.smc);
+    document.getElementById("currentOut").textContent=euro(state.currentMonthly);
+    var ranked=getRanked();
+    renderLead(ranked);
+    renderChart(ranked);
+    renderCards(ranked);
+    renderSpotlight(ranked);
+    renderCompare();
+  }
+  function toggleCompare(id){
+    var idx=state.selected.indexOf(id);
+    if(idx>-1){
+      state.selected.splice(idx,1);
+    }else{
+      if(state.selected.length>=3){state.selected.shift();}
+      state.selected.push(id);
+    }
+    state.spotlight=id;
+    render();
+  }
+  function openDetail(id){
+    var ranked=getRanked();
+    var item=ranked.find(function(entry){return entry.offer.id===id;});
+    if(!item){
+      var offer=offers.find(function(entry){return entry.id===id;});
+      if(!offer){return;}
+      item={offer:offer,est:estimate(offer),score:0};
+    }
+    state.spotlight=id;
+    var offer=item.offer;
+    var est=item.est;
+    el.dialogTitle.textContent=offer.provider+" - "+offer.name;
+    el.dialogSubtitle.textContent=offer.tagline;
+    el.dialogBody.innerHTML=[
+      '<div class="breakdown">',
+        '<div class="break"><span>Mensile</span><strong>'+euro(est.monthly)+'</strong></div>',
+        '<div class="break"><span>Annuale</span><strong>'+euro(est.annual)+'</strong></div>',
+        '<div class="break"><span>Risparmio</span><strong>'+euro(est.saving)+'</strong></div>',
+        '<div class="break"><span>Fit score</span><strong>'+item.score+'/100</strong></div>',
+      '</div>',
+      '<div class="detail-columns">',
+        '<div class="detail-block"><h4>Breakdown stima</h4><ul>',
+          '<li><span class="dot"></span><span>Luce: '+euro(est.lightCost)+' su '+number(state.kwh)+' kWh/anno</span></li>',
+          '<li><span class="dot"></span><span>Gas: '+euro(est.gasCost)+' su '+number(state.smc)+' Smc/anno</span></li>',
+          '<li><span class="dot"></span><span>Canone commerciale: '+euro(est.fixed)+'/anno</span></li>',
+          '<li><span class="dot"></span><span>Oneri e quota rete demo: '+euro(est.network)+'/anno</span></li>',
+        '</ul></div>',
+        '<div class="detail-block"><h4>Dettagli carta</h4><ul>',
+          '<li><span class="dot"></span><span>Luce: '+escapeHtml(priceLabel(offer,"luce"))+'</span></li>',
+          '<li><span class="dot"></span><span>Gas: '+escapeHtml(priceLabel(offer,"gas"))+'</span></li>',
+          '<li><span class="dot"></span><span>Attivazione: '+escapeHtml(offer.activation)+'</span></li>',
+          '<li><span class="dot"></span><span>Fonte prototipo: '+escapeHtml(offer.source)+'</span></li>',
+        '</ul></div>',
+      '</div>',
+      '<button class="text-btn primary" type="button" id="dialogCompare">'+(state.selected.indexOf(id)>-1?'Rimuovi dal confronto':'Aggiungi al confronto')+'</button>'
+    ].join("");
+    if(typeof el.dialog.showModal==="function"){el.dialog.showModal();}
+    document.getElementById("dialogCompare").addEventListener("click",function(){
+      toggleCompare(id);
+      if(el.dialog.open){el.dialog.close();}
+    });
+    render();
+  }
+  function setSegment(group,value){
+    state[group]=value;
+    document.querySelectorAll('[data-filter="'+group+'"] .seg-btn').forEach(function(btn){
+      btn.classList.toggle("active",btn.dataset.value===value);
+    });
+    render();
+  }
+  document.querySelectorAll("[data-filter]").forEach(function(segment){
+    segment.addEventListener("click",function(event){
+      var btn=event.target.closest(".seg-btn");
+      if(!btn){return;}
+      setSegment(segment.dataset.filter,btn.dataset.value);
+    });
+  });
+  document.getElementById("kwh").addEventListener("input",function(event){state.kwh=parseInt(event.target.value,10);render();});
+  document.getElementById("smc").addEventListener("input",function(event){state.smc=parseInt(event.target.value,10);render();});
+  document.getElementById("currentBill").addEventListener("input",function(event){state.currentMonthly=parseInt(event.target.value,10);render();});
+  document.getElementById("greenOnly").addEventListener("change",function(event){state.greenOnly=event.target.checked;render();});
+  document.getElementById("onlineOnly").addEventListener("change",function(event){state.onlineOnly=event.target.checked;render();});
+  document.getElementById("noExitOnly").addEventListener("change",function(event){state.noExitOnly=event.target.checked;render();});
+  document.getElementById("search").addEventListener("input",function(event){state.search=event.target.value;render();});
+  document.getElementById("sort").addEventListener("change",function(event){state.sort=event.target.value;render();});
+  el.grid.addEventListener("click",function(event){
+    var card=event.target.closest(".offer-card");
+    var action=event.target.dataset.action;
+    if(!card || !action){return;}
+    if(action==="compare"){toggleCompare(card.dataset.id);}
+    if(action==="detail"){openDetail(card.dataset.id);}
+  });
+  el.compareList.addEventListener("click",function(event){
+    var id=event.target.dataset.remove;
+    if(!id){return;}
+    state.selected=state.selected.filter(function(item){return item!==id;});
+    render();
+  });
+  document.getElementById("clearCompareBtn").addEventListener("click",function(){
+    state.selected=[];
+    render();
+  });
+  document.getElementById("bestBtn").addEventListener("click",function(){
+    var best=getRanked()[0];
+    if(best){
+      state.spotlight=best.offer.id;
+      openDetail(best.offer.id);
+    }
+  });
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    state.category="dual";
+    state.contract="all";
+    state.market="base";
+    state.kwh=2700;
+    state.smc=900;
+    state.currentMonthly=138;
+    state.greenOnly=false;
+    state.onlineOnly=false;
+    state.noExitOnly=false;
+    state.search="";
+    state.sort="score";
+    state.selected=[];
+    state.spotlight=null;
+    document.getElementById("kwh").value=state.kwh;
+    document.getElementById("smc").value=state.smc;
+    document.getElementById("currentBill").value=state.currentMonthly;
+    document.getElementById("greenOnly").checked=false;
+    document.getElementById("onlineOnly").checked=false;
+    document.getElementById("noExitOnly").checked=false;
+    document.getElementById("search").value="";
+    document.getElementById("sort").value="score";
+    ["category","contract","market"].forEach(function(group){
+      document.querySelectorAll('[data-filter="'+group+'"] .seg-btn').forEach(function(btn){
+        btn.classList.toggle("active",btn.dataset.value===state[group]);
+      });
+    });
+    render();
+  });
+  document.getElementById("dialogClose").addEventListener("click",function(){
+    if(el.dialog.open){el.dialog.close();}
+  });
+  el.dialog.addEventListener("click",function(event){
+    if(event.target===el.dialog){el.dialog.close();}
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
