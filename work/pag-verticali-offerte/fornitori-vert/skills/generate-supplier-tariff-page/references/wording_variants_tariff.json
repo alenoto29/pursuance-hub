@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "version": "0.1",
+    "purpose": "Wording library specific to Skill B (tariff axis pages: prezzo-fisso, prezzo-variabile). Sections not present here fall back to Skill A's wording_variants.json.",
+    "placeholders": {
+      "{BRAND}": "nome_brand from master",
+      "{BRAND_LEGAL}": "nome_legale from master",
+      "{TARIFF}": "prezzo fisso | prezzo variabile",
+      "{TARIFF_LABEL}": "fisso | variabile (short form)",
+      "{TARIFF_OPPOSITE}": "variabile | fisso (the other one)",
+      "{INDEX}": "PUN per luce, PSV per gas",
+      "{ITALY_MY}": "es. 'maggio 2026'",
+      "{N_LUCE}": "count luce offerte del fornitore",
+      "{N_GAS}": "count gas offerte del fornitore"
+    }
+  },
+
+  "intro_paragraph_tariff": [
+    "In questa pagina raccogliamo tutte le offerte {BRAND_LINK} a {TARIFF} ancora attive sul mercato libero, sia per la luce sia per il gas. Sotto trovi due podio: la migliore offerta luce e la migliore offerta gas, entrambe a {TARIFF}. Più in basso dividiamo il listino in due sezioni — prima tutte le luce {TARIFF}, poi tutte le gas {TARIFF} — e per ciascuna un grafico interattivo mostra come si è mossa la migliore offerta {TARIFF} contro l'andamento dell'indice {INDEX} e contro la migliore offerta {TARIFF_OPPOSITE} negli ultimi mesi. Per capire quando conviene il {TARIFF_OPPOSITE} apri la guida <a href=\"https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/\">prezzo fisso o indicizzato</a>.",
+    "Stai valutando un'offerta {BRAND_LINK} a {TARIFF}? Qui sotto trovi l'intero listino — luce e gas — ancora vendibile sul mercato libero a {ITALY_MY}. Apriamo con due card podio (la migliore luce {TARIFF} e la migliore gas {TARIFF}), poi sotto suddividiamo il catalogo in due blocchi distinti: prima le offerte luce {TARIFF}, poi le offerte gas {TARIFF}, e per ognuno un grafico mostra come si è mossa la tariffa più conveniente contro {INDEX} e contro l'opzione {TARIFF_OPPOSITE}. Se vuoi sapere quando il {TARIFF_OPPOSITE} ha più senso, leggi la guida <a href=\"https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/\">fisso o indicizzato</a>.",
+    "Pagina dedicata alle offerte {BRAND_LINK} a {TARIFF}: a {ITALY_MY} qui sotto trovi tutte le tariffe luce e tutte le tariffe gas {TARIFF} attive sul mercato libero. Ti presentiamo prima i due podio (best luce {TARIFF} + best gas {TARIFF}), poi due dashboard separate — luce e gas — con sotto a ciascuna un grafico interattivo che confronta l'andamento della migliore offerta {TARIFF} con l'indice {INDEX} e con la migliore offerta {TARIFF_OPPOSITE}. Per il confronto fisso vs variabile in profondità c'è la guida <a href=\"https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/\">prezzo fisso o indicizzato</a>.",
+    "Listino offerte {BRAND_LINK} a {TARIFF} aggiornato a {ITALY_MY}: in questa pagina trovi sia il versante luce sia il versante gas. Apriamo con due card podio (una luce, una gas, entrambe {TARIFF}), poi due sezioni di dashboard distinte — luce {TARIFF} e gas {TARIFF} — ciascuna corredata da un grafico che confronta la migliore offerta {TARIFF} con {INDEX} e con la migliore alternativa {TARIFF_OPPOSITE} negli ultimi mesi. Vuoi capire quando si passa a {TARIFF_OPPOSITE}? Apri la guida <a href=\"https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/\">prezzo fisso o indicizzato</a>."
+  ],
+
+  "h2_dashboard_luce": [
+    "Tutte le offerte luce a {TARIFF}",
+    "Le tariffe luce a {TARIFF} attive a {ITALY_MY}",
+    "Catalogo luce a {TARIFF}, una per una",
+    "Ogni offerta luce a {TARIFF} aggiornata a {ITALY_MY}",
+    "L'elenco delle offerte luce a {TARIFF}",
+    "Listino luce a {TARIFF} aggiornato",
+    "Le offerte luce a {TARIFF} disponibili a {ITALY_MY}",
+    "Tutto il listino luce a {TARIFF} a {ITALY_MY}"
+  ],
+
+  "h2_dashboard_gas": [
+    "Tutte le offerte gas a {TARIFF}",
+    "Le tariffe gas a {TARIFF} attive a {ITALY_MY}",
+    "Catalogo gas a {TARIFF}, una per una",
+    "Ogni offerta gas a {TARIFF} aggiornata a {ITALY_MY}",
+    "L'elenco delle offerte gas a {TARIFF}",
+    "Listino gas a {TARIFF} aggiornato",
+    "Le offerte gas a {TARIFF} disponibili a {ITALY_MY}",
+    "Tutto il listino gas a {TARIFF} a {ITALY_MY}"
+  ],
+
+  "intro_dashboard_luce": [
+    "Sotto trovi tutte le {N_LUCE} offerte luce {BRAND} a {TARIFF} ancora vendibili sul mercato libero. Ogni card riporta prezzo €/kWh, durata, codice ARERA e stima mensile su consumi medi italiani.",
+    "Le {N_LUCE} tariffe luce {BRAND} {TARIFF} sono qui in dashboard, una sotto l'altra. Vedi €/kWh effettivo, durata del blocco, codice ARERA e una stima della bolletta su 225 kWh/mese.",
+    "Ecco l'elenco completo: {N_LUCE} offerte luce {BRAND} a {TARIFF}, ciascuna con prezzo €/kWh, durata, codice ARERA e simulazione mensile basata sui consumi medi italiani.",
+    "Il versante luce di {BRAND} a {TARIFF} comprende {N_LUCE} offerte attive. Scorri sotto per €/kWh, durata, codice ARERA e stima della bolletta su consumi standard."
+  ],
+
+  "intro_dashboard_gas": [
+    "Sotto trovi tutte le {N_GAS} offerte gas {BRAND} a {TARIFF} ancora vendibili sul mercato libero. Ogni card riporta prezzo €/Smc, durata, codice ARERA e stima mensile su consumi medi italiani.",
+    "Le {N_GAS} tariffe gas {BRAND} {TARIFF} sono qui in dashboard, una sotto l'altra. Vedi €/Smc effettivo, durata del blocco, codice ARERA e una stima della bolletta su 117 Smc/mese.",
+    "Ecco l'elenco completo: {N_GAS} offerte gas {BRAND} a {TARIFF}, ciascuna con prezzo €/Smc, durata, codice ARERA e simulazione mensile basata sui consumi medi italiani.",
+    "Il versante gas di {BRAND} a {TARIFF} comprende {N_GAS} offerte attive. Scorri sotto per €/Smc, durata, codice ARERA e stima della bolletta su consumi standard."
+  ],
+
+  "chart_summary_luce": [
+    "Confronta la luce {BRAND} {TARIFF} con il {INDEX} e con il {TARIFF_OPPOSITE}",
+    "Apri il grafico: luce {BRAND} {TARIFF} vs {INDEX} vs {TARIFF_OPPOSITE}",
+    "Andamento ultimi mesi della migliore luce {BRAND} {TARIFF}",
+    "Vedi come si è mossa la luce {BRAND} {TARIFF} contro {INDEX}"
+  ],
+
+  "chart_summary_gas": [
+    "Confronta il gas {BRAND} {TARIFF} con il {INDEX} e con il {TARIFF_OPPOSITE}",
+    "Apri il grafico: gas {BRAND} {TARIFF} vs {INDEX} vs {TARIFF_OPPOSITE}",
+    "Andamento ultimi mesi della migliore gas {BRAND} {TARIFF}",
+    "Vedi come si è mosso il gas {BRAND} {TARIFF} contro {INDEX}"
+  ],
+
+  "chart_intro_para_luce": [
+    "Il grafico sotto mette a confronto tre serie negli ultimi mesi: la <strong>migliore offerta luce {BRAND} a {TARIFF}</strong> ({BEST_FISSO_NAME}), l'<strong>indice {INDEX}</strong> (il prezzo all'ingrosso dell'energia) e la <strong>migliore offerta luce {BRAND} a {TARIFF_OPPOSITE}</strong> ({BEST_VAR_NAME}). L'obiettivo è far vedere quanto pesa la scelta tra bloccare il prezzo (linea {TARIFF}) o seguire l'indice (linea {TARIFF_OPPOSITE}).",
+    "Sotto trovi il confronto visivo degli ultimi mesi tra la <strong>luce {BRAND} {TARIFF}</strong> ({BEST_FISSO_NAME}), l'<strong>indice {INDEX}</strong> e la <strong>luce {BRAND} {TARIFF_OPPOSITE}</strong> ({BEST_VAR_NAME}). Tre linee per capire come si comportano un prezzo bloccato e uno indicizzato quando il mercato si muove."
+  ],
+
+  "chart_intro_para_gas": [
+    "Il grafico sotto mette a confronto tre serie negli ultimi mesi: la <strong>migliore offerta gas {BRAND} a {TARIFF}</strong> ({BEST_FISSO_NAME}), l'<strong>indice {INDEX}</strong> (il prezzo all'ingrosso del gas) e la <strong>migliore offerta gas {BRAND} a {TARIFF_OPPOSITE}</strong> ({BEST_VAR_NAME}). Serve a vedere quanto pesa la scelta tra bloccare il prezzo (linea {TARIFF}) o seguire l'indice (linea {TARIFF_OPPOSITE}).",
+    "Sotto trovi il confronto visivo degli ultimi mesi tra il <strong>gas {BRAND} {TARIFF}</strong> ({BEST_FISSO_NAME}), l'<strong>indice {INDEX}</strong> e il <strong>gas {BRAND} {TARIFF_OPPOSITE}</strong> ({BEST_VAR_NAME}). Tre linee per capire come si comportano un prezzo bloccato e uno indicizzato quando il mercato si muove."
+  ]
+}

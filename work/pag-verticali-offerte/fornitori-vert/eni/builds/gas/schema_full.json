@@ -1,0 +1,485 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.TBD-eni.it#org",
+      "name": "A2A Energia S.p.A.",
+      "url": "https://www.eniplenitude.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      },
+      "legalName": "Eni Plenitude S.p.A. Società Benefit",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/eni-plenitude-logo.png"
+      },
+      "foundingDate": "1953",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800900700",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800900800",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/",
+      "name": "Migliori offerte gas Eni Plenitude di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte gas Eni Plenitude di maggio 2026: tariffe a prezzo fisso e variabile (PSV). Top pick, dashboard ARERA, voltura, recensioni reali.",
+      "datePublished": "2026-05-12",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/#article",
+      "headline": "Migliori offerte gas Eni Plenitude di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/#webpage"
+      },
+      "about": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "datePublished": "2026-05-12",
+      "dateModified": "2026-05-12",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Fixa Time Gas",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.65 €/Smc. CCV 144.00 €/anno. Codice ARERA 026160GSFML46XX0GFIXATIBAS290426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-gas"
+            },
+            "sku": "026160GSFML46XX0GFIXATIBAS290426",
+            "validFrom": "2026-05-12",
+            "validThrough": "2027-05-12",
+            "price": "0.6500",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.6500",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-20.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto 20% Gas"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Fixa Time Gas Smart",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.605 €/Smc. CCV 144.00 €/anno. Codice ARERA 026160GSFML46XX0GFIXATISMA290426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-gas"
+            },
+            "sku": "026160GSFML46XX0GFIXATISMA290426",
+            "validFrom": "2026-05-12",
+            "validThrough": "2027-05-12",
+            "price": "0.6050",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.6050",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-54.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto commercializzazione"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Business Gas",
+            "description": "Tariffa indicizzata PSV con spread 0.115 €/Smc. CCV 192.00 €/anno. Codice ARERA 026160GSVML41XX0000TNDGBAS160426.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-gas"
+            },
+            "sku": "026160GSVML41XX0000TNDGBAS160426",
+            "validFrom": "2026-05-12",
+            "validThrough": "2028-05-12",
+            "price": "0.1150",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1150",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Casa Gas",
+            "description": "Tariffa indicizzata PSV con spread 0.15 €/Smc. CCV 144.00 €/anno. Codice ARERA 026160GSVML45XX00GTCASABAS160426.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-gas"
+            },
+            "sku": "026160GSVML45XX00GTCASABAS160426",
+            "validFrom": "2026-05-12",
+            "validThrough": "2028-05-12",
+            "price": "0.1500",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1500",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-12.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Casa Nopensieri Gas",
+            "description": "Tariffa indicizzata PSV con spread 0.15 €/Smc. CCV 120.00 €/anno. Codice ARERA 026160GSVML45XX00GTCASANOP160426.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-gas"
+            },
+            "sku": "026160GSVML45XX00GTCASANOP160426",
+            "validFrom": "2026-05-12",
+            "validThrough": "2028-05-12",
+            "price": "0.1500",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1500",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-12.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              }
+            ]
+          }
+        }
+      ],
+      "numberOfItems": 5,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/#aggoffer",
+      "offerCount": "5",
+      "lowPrice": "0.1150",
+      "highPrice": "0.6500",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-12",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.eniplenitude.com#service-gas"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "MTQ",
+        "minPrice": "0.1150",
+        "maxPrice": "0.6500"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.TBD-eni.it#service-gas",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "name": "Fornitura gas Eni Plenitude",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte gas Eni Plenitude di maggio 2026: tariffe a prezzo fisso e variabile (PSV). Top pick, dashboard ARERA, voltura, recensioni reali.",
+      "category": "Gas naturale",
+      "brand": {
+        "@id": "https://www.eniplenitude.com#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto costa il gas con Eni Plenitude nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per consumo medio 1.400 Smc/anno la stima va da circa 95 a 140 euro/mese in base all'offerta scelta (fisso eur/Smc bloccato vs variabile indicizzato PSV). La <a href=\"#tutte-offerte\">dashboard sopra</a> mostra il dettaglio offerta per offerta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Eni Plenitude gas conviene rispetto a Enel o Edison?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eni ha heritage forte sul gas (storica integrazione produzione + distribuzione + vendita). Sui prezzi gas Plenitude e competitiva sul fisso, leggermente sopra Enel sul variabile. Il bundle luce+gas con sconto dedicato e il principale vantaggio. Vedi <a href=\"#tutte-offerte\">dashboard sopra</a>."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Eni Plenitude gas copre tutta Italia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si, fornitura disponibile su tutto il territorio nazionale. La distribuzione fisica resta agli operatori locali (Italgas, 2i Rete Gas, ecc.) ma il contratto commerciale Plenitude e attivo ovunque."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si calcola la prima bolletta gas Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quota energia = eur/Smc per Smc consumati (da letture distributore). Quota fissa = CCV/12. Piu oneri sistema (QT/QVD/QS/RE) e imposte (accise gas + IVA al 5% per consumi domestici fino a 480 Smc/anno, poi 10% o 22%). Il <a href=\"https://www.papernest.it/luce-gas/conguaglio/\">conguaglio</a> arriva quando si passa da stime a letture reali."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto tempo serve per passare a Eni Plenitude gas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "30-60 giorni totali: firma contratto, 14 giorni di diritto di recesso, switch automatico col distributore entro 30 giorni, attivazione il 1 del mese successivo. Nessuna interruzione di fornitura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali documenti servono per attivare Eni Plenitude gas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Codice PDR (14 caratteri sulla bolletta gas), documento d'identita + codice fiscale, IBAN, indirizzo fornitura. Per <a href=\"https://www.papernest.it/luce-gas/voltura/\">voltura gas</a> serve in piu la lettura contatore al passaggio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede se cambio idea dopo aver firmato Eni Plenitude gas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "14 giorni di diritto di ripensamento via raccomandata A/R o PEC. Dopo, recesso possibile ma con eventuali costi su contratti a prezzo fisso."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Eni Plenitude",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Migliori offerte gas Eni Plenitude di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/gas/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "gas",
+    "fornitore": "a2a",
+    "entities_used": [
+      "A2A Calore e Servizi",
+      "PSV",
+      "ARERA"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

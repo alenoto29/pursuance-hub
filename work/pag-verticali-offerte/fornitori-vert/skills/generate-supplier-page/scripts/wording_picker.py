@@ -49,19 +49,38 @@ class WordingPicker:
         variants = self.library.get(section)
         if not variants or not isinstance(variants, list):
             raise KeyError(f"No variants for section '{section}' in library")
-        idx = self._hash_idx(section, len(variants))
+        n = len(variants)
+        page_key = f"{self.fornitore}|{self.axis}"
+        existing = self.state["assignments"].get(page_key, {}).get(section)
+        if isinstance(existing, dict) and "variant_idx" in existing:
+            idx = existing["variant_idx"]
+        else:
+            used = set()
+            for pk, secs in self.state["assignments"].items():
+                if pk == page_key:
+                    continue
+                pf, pa = pk.split("|", 1)
+                if pa != self.axis:
+                    continue
+                info = secs.get(section)
+                if isinstance(info, dict) and "variant_idx" in info:
+                    used.add(info["variant_idx"])
+            start = self._hash_idx(section, n)
+            idx = start
+            for step in range(n):
+                cand = (start + step) % n
+                if cand not in used:
+                    idx = cand
+                    break
         variant = variants[idx]
-        # Substitute placeholders {NAME}
         if placeholders:
             for k, v in placeholders.items():
                 variant = variant.replace("{" + k + "}", str(v))
-        # Record assignment
-        page_key = f"{self.fornitore}|{self.axis}"
         if page_key not in self.state["assignments"]:
             self.state["assignments"][page_key] = {}
         self.state["assignments"][page_key][section] = {
             "variant_idx": idx,
-            "n_variants": len(variants),
+            "n_variants": n,
             "preview": (variant[:80] + "…") if len(variant) > 80 else variant,
         }
         self._save_state()

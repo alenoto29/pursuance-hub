@@ -1,89 +1,60 @@
 <h2 id="top-3-prezzo-fisso">Top 3 migliori offerte luce a prezzo fisso</h2>
 <style>
-/* Mobile Pro/Contro scrollable tables */
+/* Toggle desktop/mobile card */
+.desktop-card { display: flex; }
+.mobile-card { display: none; }
 @media (max-width: 768px) {
-  .pro-contro-wrapper {
-    overflow-x: auto;
-    overflow-y: visible;
-    -webkit-overflow-scrolling: touch;
-    position: relative;
+  .desktop-card { display: none !important; }
+  .mobile-card { display: flex !important; }
+}
+/* Mobile: tabelle pro/contro e classifica fluide (no scroll orizzontale) */
+@media (max-width: 768px) {
+  .pro-contro-wrapper,
+  .pro-contro-wrapper table,
+  .table-container,
+  .table-container_wrapper,
+  .table-container table {
+    overflow-x: visible !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
-  .pro-contro-wrapper table {
-    margin-bottom: 0 !important;
-    min-width: 600px;
-    width: 600px;
-  }
-  .pro-contro-wrapper thead tr:first-child th {
+  .pro-contro-wrapper thead tr:first-child th,
+  .table-container thead tr:first-child th {
     font-size: 14px !important;
-    padding: 10px 8px !important;
+    padding: 9px 6px !important;
+    line-height: 1.25 !important;
+    word-break: break-word;
   }
-  .pro-contro-wrapper tbody td {
+  .pro-contro-wrapper thead tr:nth-child(2) td,
+  .table-container thead tr:nth-child(2) th {
     font-size: 12px !important;
-    padding: 8px 6px !important;
-    line-height: 1.35 !important;
+    padding: 7px 4px !important;
+    line-height: 1.25 !important;
+    word-break: break-word;
+  }
+  .pro-contro-wrapper tbody td,
+  .table-container tbody td {
+    font-size: 11.5px !important;
+    padding: 7px 5px !important;
+    line-height: 1.4 !important;
     vertical-align: top;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .pro-contro-wrapper tbody td strong,
+  .table-container tbody td strong {
+    font-size: 12px !important;
+  }
+  /* Riduci dimensione "🥇/🥈/🥉" in tabella mobile */
+  .pro-contro-wrapper tbody td:first-child {
+    font-size: 12px !important;
+    font-weight: 700 !important;
   }
 }
 </style>
-<h3 id="cva-7">🥇 CVA 7</h3>
-<strong>CVA 7</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/cva-energie/">CVA Energie</a> guida la classifica delle offerte luce a <strong>prezzo fisso</strong> ordinate per stima mensile: con prezzo energia <strong>F1 pari a 0,0987 €/kWh</strong> e contributo fisso scontato di <strong>36 €/anno</strong>, arriva a <strong>25,21 €/mese</strong> sul profilo tipo da 225 kWh. È dedicata alle abitazioni in Valle d'Aosta, prevede energia rinnovabile e mantiene il prezzo bloccato fino al <strong>31 dicembre 2030</strong>.
-<!-- CVA 7 - DESKTOP -->
-<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
-  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/cva.png" alt="CVA Energie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	    <div style="font-size: 16px;">⭐ <b>5,0 / 5</b> (256 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">CVA 7</div>
-  </div>
-  <div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,0987 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 3 €/mese (36 €/anno)</p>
-    <b>Prezzo fisso per uso domestico</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima mensile <strong>più bassa del podio</strong>.</li>
-        <li style="margin-bottom: 5px;">Prezzo F1 <strong>sotto 0,10 €/kWh</strong>.</li>
-        <li style="margin-bottom: 0;">Prezzo bloccato fino al <strong>31/12/2030</strong>, ma offerta riservata alla Valle d'Aosta.</li>
-      </ul>
-    </div>
-  </div>
-  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
-    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">25,21 €</div>
-    <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo: 0,0987 €/kWh - F1</div>
-	    <div style="margin-top: 10px;"><ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/cva-energie/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
-  </div>
-</div>
-<!-- CVA 7 - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-    <div style="width: 43%;">
-	      <div style="height: 50px; margin-bottom: 15px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/cva.png" alt="CVA Energie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	      <div style="font-size: 15px;">⭐ <b>5,0 / 5</b> (256 voti)</div>
-      <div style="font-size: 20px; font-weight: bold; margin-top: 4px; white-space: nowrap;">CVA 7</div>
-    </div>
-    <div style="width: 57%; text-align: right;">
-      <div style="font-size: 12px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">25,21 €</div>
-      <div style="font-size: 11px; color: #666;">225 kWh/mese</div>
-      <div style="font-size: 10px; color: #666;">0,0987 €/kWh - F1</div>
-    </div>
-  </div>
-  <div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;"><b>Prezzo luce:</b> 0,0987 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 3 €/mese (36 €/anno)</p>
-    <b>Prezzo fisso per uso domestico</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima mensile <strong>più bassa del podio</strong>.</li>
-        <li style="margin-bottom: 5px;">Prezzo F1 <strong>sotto 0,10 €/kWh</strong>.</li>
-        <li style="margin-bottom: 0;">Prezzo bloccato fino al <strong>31/12/2030</strong>, ma offerta riservata alla Valle d'Aosta.</li>
-      </ul>
-    </div>
-  </div>
-	  <div style="margin-top: 10px;"><ppn-cta call-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/cva-energie/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
-</div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), considerando componente energia e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<h3 id="magis-mia-luce-fix-web">🥈 Magis Energia MIA LUCE FIX WEB</h3>
-<strong>MIA LUCE FIX WEB</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/">Magis Energia</a> è la seconda offerta luce a <strong>prezzo fisso</strong> per stima mensile, con <strong>29,38 €/mese</strong>. Ha il prezzo energia più basso del podio, <strong>F1 pari a 0,095 €/kWh</strong>, e un contributo fisso di <strong>96 €/anno</strong>. La proposta è riservata ai nuovi clienti Magis Energia, blocca la componente energia per i primi <strong>24 mesi</strong> e include energia elettrica certificata da fonti rinnovabili tramite Garanzie d'Origine.
+<h3 id="magis-mia-luce-fix-web">🥇 Magis Energia MIA LUCE FIX WEB</h3>
+<strong>MIA LUCE FIX WEB</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/">Magis Energia</a> conquista la prima posizione del podio luce a <strong>prezzo fisso</strong> di $italy_mese_anno$: prezzo energia <strong>F1 pari a 0,095 €/kWh</strong> (il più basso della top 3), quota fissa di <strong>96 €/anno</strong> e stima mensile <strong>29,38 €/mese</strong> sul profilo tipo da 225 kWh. L'offerta è riservata ai nuovi clienti Magis Energia, blocca la componente energia per <strong>24 mesi</strong> e include energia elettrica 100% rinnovabile certificata da Garanzie d'Origine.
 <!-- MAGIS MIA LUCE FIX WEB - DESKTOP -->
 <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
@@ -92,61 +63,72 @@
 	    <div style="font-size: 20px; font-weight: bold;">MIA LUCE FIX WEB</div>
 	    <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;">Partner Papernest</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,095 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 8 €/mese (96 €/anno)</p>
-    <b>Prezzo fisso per uso domestico</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"><b>Vantaggi:</b> prezzo F1 più basso tra le prime tre offerte, energia verde certificata e condizioni bloccate per 24 mesi prima del passaggio a una formula indicizzata al PUN.</div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,095 €/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 8 €/mese (96 €/anno)</p>
+    <b>Prezzo fisso per uso domestico (24 mesi)</b>
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo F1 <strong>più basso della top 3</strong> (0,095 €/kWh).</li>
+        <li style="margin-bottom: 5px;">Energia verde <strong>100% rinnovabile</strong> certificata GO.</li>
+        <li style="margin-bottom: 0;">Condizioni bloccate per <strong>24 mesi</strong>.</li>
+      </ul>
+    </div>
   </div>
   <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
     <div style="font-size: 13px; color: #555;">Stima mensile*</div>
     <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">29,38 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
     <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo: 0,095 €/kWh - F1</div>
-    <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
   </div>
 </div>
 <!-- MAGIS MIA LUCE FIX WEB - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-    <div style="width: 43%;">
-	      <div style="height: 50px; margin-bottom: 15px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	      <div style="font-size: 15px;">⭐ <b>4,5 / 5</b> (312 voti)</div>
-	      <div style="font-size: 20px; font-weight: bold; margin-top: 4px; white-space: nowrap;">MIA LUCE FIX WEB</div>
-	      <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-top: 4px;">Partner Papernest</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+      <div style="font-size: 13px; color: #555;">⭐ <b>4,5 / 5</b> (312 voti)</div>
+      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">MIA LUCE FIX WEB</div>
+      <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-top: 4px;">Partner Papernest</div>
     </div>
-    <div style="width: 57%; text-align: right;">
-      <div style="font-size: 12px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">29,38 €</div>
-      <div style="font-size: 11px; color: #666;">225 kWh/mese</div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">29,38 €</div>
+      <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
       <div style="font-size: 10px; color: #666;">0,095 €/kWh - F1</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;"><b>Prezzo luce:</b> 0,095 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 8 €/mese (96 €/anno)</p>
-    <b>Prezzo fisso per uso domestico</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"><b>Vantaggi:</b> prezzo F1 più basso tra le prime tre offerte, energia verde certificata e condizioni bloccate per 24 mesi prima del passaggio a una formula indicizzata al PUN.</div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,095 €/kWh · <b>Quota fissa:</b> 8 €/mese (96 €/anno)
+    <div style="margin-top: 4px;"><b>Prezzo fisso 24 mesi · uso domestico</b></div>
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">F1 <strong>più basso della top 3</strong>.</li>
+        <li style="margin-bottom: 5px;">Energia verde 100% rinnovabile.</li>
+        <li style="margin-bottom: 0;">Condizioni bloccate <strong>24 mesi</strong>.</li>
+      </ul>
+    </div>
   </div>
-  <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+  <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
 </div>
 <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), considerando componente energia e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<h3 id="engie-energia-puntofisso-12-mesi">🥉 Engie Energia PuntoFisso 12 mesi</h3>
-<strong>Energia PuntoFisso - 12 mesi</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/">Engie Italia</a> completa il podio delle offerte luce a <strong>prezzo fisso</strong> ordinate per stima mensile. Propone un prezzo energia <strong>F1 pari a 0,1162 €/kWh</strong> e un contributo fisso di <strong>72 €/anno</strong>, pari a <strong>32,15 €/mese</strong> sul profilo tipo usato in pagina.
+<h3 id="engie-energia-puntofisso-12-mesi">🥈 Engie Energia PuntoFisso 12 mesi</h3>
+<strong>Energia PuntoFisso 12 mesi</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/">Engie Italia</a> conferma la seconda posizione del podio luce a <strong>prezzo fisso</strong>: prezzo energia <strong>F1 pari a 0,1162 €/kWh</strong>, quota fissa contenuto a <strong>72 €/anno</strong> e stima mensile <strong>32,15 €/mese</strong> sul profilo tipo. Engie blocca le condizioni per <strong>12 mesi</strong>, è gestibile in modo completamente digitale ed è un fornitore partner Papernest.
 <!-- ENGIE ENERGIA PUNTOFISSO - DESKTOP -->
 <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
 	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie Italia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
 	    <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (124 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">Energia PuntoFisso</div>
+    <div style="font-size: 20px; font-weight: bold;">Energia PuntoFisso 12 mesi</div>
     <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;">Partner Papernest</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,1162 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 6 €/mese (72 €/anno)</p>
-    <b>Prezzo fisso per uso domestico</b>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,1162 €/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 6 €/mese (72 €/anno)</p>
+    <b>Prezzo fisso per uso domestico (12 mesi)</b>
     <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
       <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Contributo fisso <strong>contenuto</strong> rispetto alle altre offerte fisse.</li>
+        <li style="margin-bottom: 5px;">Quota fissa <strong>contenuto</strong> (72 €/anno).</li>
         <li style="margin-bottom: 5px;">Condizioni a prezzo fisso per <strong>12 mesi</strong>.</li>
-        <li style="margin-bottom: 0;">Fornitore partner Papernest con gestione digitale della fornitura.</li>
+        <li style="margin-bottom: 0;">Fornitore partner Papernest con gestione digitale.</li>
       </ul>
     </div>
   </div>
@@ -155,37 +137,92 @@
     <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">32,15 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
     <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo: 0,1162 €/kWh - F1</div>
-	    <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
   </div>
 </div>
 <!-- ENGIE ENERGIA PUNTOFISSO - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-    <div style="width: 43%;">
-	      <div style="height: 50px; margin-bottom: 15px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie Italia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	      <div style="font-size: 15px;">⭐ <b>4,0 / 5</b> (124 voti)</div>
-      <div style="font-size: 20px; font-weight: bold; margin-top: 4px; white-space: nowrap;">Energia PuntoFisso</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie Italia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+      <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (124 voti)</div>
+      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Energia PuntoFisso 12 mesi</div>
       <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-top: 4px;">Partner Papernest</div>
     </div>
-    <div style="width: 57%; text-align: right;">
-      <div style="font-size: 12px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">32,15 €</div>
-      <div style="font-size: 11px; color: #666;">225 kWh/mese</div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">32,15 €</div>
+      <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
       <div style="font-size: 10px; color: #666;">0,1162 €/kWh - F1</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;"><b>Prezzo luce:</b> 0,1162 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 6 €/mese (72 €/anno)</p>
-    <b>Prezzo fisso per uso domestico</b>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,1162 €/kWh · <b>Quota fissa:</b> 6 €/mese (72 €/anno)
+    <div style="margin-top: 4px;"><b>Prezzo fisso 12 mesi · uso domestico</b></div>
     <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
       <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Contributo fisso <strong>contenuto</strong> rispetto alle altre offerte fisse.</li>
-        <li style="margin-bottom: 5px;">Condizioni a prezzo fisso per <strong>12 mesi</strong>.</li>
-        <li style="margin-bottom: 0;">Fornitore partner Papernest con gestione digitale della fornitura.</li>
+        <li style="margin-bottom: 5px;">Quota fissa <strong>contenuto</strong>.</li>
+        <li style="margin-bottom: 5px;">Prezzo fisso per <strong>12 mesi</strong>.</li>
+        <li style="margin-bottom: 0;">Fornitore partner Papernest.</li>
       </ul>
     </div>
   </div>
-	  <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="0294 756 803" app-text="Ti richiamiamo noi!" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+  <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+</div>
+<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), considerando componente energia e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
+<h3 id="dolomiti-fisso-luce-120">🥉 Dolomiti Energia FISSO LUCE 120</h3>
+<strong>FISSO LUCE 120</strong> di <a href="https://www.dolomitienergia.it/casa/luce/">Dolomiti Energia</a> chiude il podio luce a <strong>prezzo fisso</strong>: prezzo energia <strong>F1 pari a 0,1168 €/kWh</strong>, quota fissa di <strong>72 €/anno</strong> e stima mensile <strong>32,28 €/mese</strong> sul profilo tipo. La caratteristica distintiva è la durata del blocco prezzo: <strong>120 mesi (10 anni)</strong>, con energia 100% rinnovabile certificata.
+<!-- DOLOMITI FISSO LUCE 120 - DESKTOP -->
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+	    <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (189 voti)</div>
+    <div style="font-size: 20px; font-weight: bold;">FISSO LUCE 120</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,1168 €/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 6 €/mese (72 €/anno)</p>
+    <b>Prezzo fisso per uso domestico (120 mesi)</b>
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Blocco prezzo <strong>120 mesi (10 anni)</strong>, il più lungo del podio.</li>
+        <li style="margin-bottom: 5px;">Energia <strong>100% rinnovabile</strong> certificata.</li>
+        <li style="margin-bottom: 0;">Quota fissa allineato a Engie (72 €/anno).</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">32,28 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+    <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo: 0,1168 €/kWh - F1</div>
+    <a href="https://www.dolomitienergia.it/casa/luce/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+</div>
+<!-- DOLOMITI FISSO LUCE 120 - MOBILE -->
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+      <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (189 voti)</div>
+      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">FISSO LUCE 120</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">32,28 €</div>
+      <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+      <div style="font-size: 10px; color: #666;">0,1168 €/kWh - F1</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,1168 €/kWh · <b>Quota fissa:</b> 6 €/mese (72 €/anno)
+    <div style="margin-top: 4px;"><b>Prezzo fisso 120 mesi · uso domestico</b></div>
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Blocco prezzo <strong>120 mesi</strong>, il più lungo.</li>
+        <li style="margin-bottom: 5px;">Energia 100% rinnovabile.</li>
+        <li style="margin-bottom: 0;">Quota fissa 72 €/anno.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.dolomitienergia.it/casa/luce/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
 </div>
 <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), considerando componente energia e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
 <div class="pro-contro-wrapper" style="margin-bottom: 40px;">
@@ -202,25 +239,25 @@
   </thead>
   <tbody>
     <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥇CVA Energie</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Stima mensile <strong>più bassa del podio (25,21 €/mese)</strong>. Contributo fisso <strong>36 €/anno</strong>. Prezzo bloccato fino al <strong>31/12/2030</strong>.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Disponibile solo per abitazioni in Valle d'Aosta. Prezzo F1 superiore a Magis.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥇 Magis Energia</strong></td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Prezzo F1 <strong>più basso della top 3 (0,095 €/kWh)</strong>. Energia <strong>100% rinnovabile</strong> certificata GO. Condizioni bloccate per <strong>24 mesi</strong>. Partner Papernest.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Quota fissa <strong>96 €/anno</strong>, il più alto del podio. Offerta web riservata ai nuovi clienti.</td>
     </tr>
     <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥈Magis Energia</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Prezzo F1 <strong>più basso della top 3 (0,095 €/kWh)</strong>. Offerta web per nuovi clienti. Energia rinnovabile certificata GO.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Contributo fisso <strong>96 €/anno</strong>, quindi stima mensile superiore a CVA.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥈 Engie Italia</strong></td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Quota fissa <strong>contenuto (72 €/anno)</strong>. Stima <strong>32,15 €/mese</strong>. Fornitore partner Papernest con gestione digitale.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Prezzo F1 <strong>0,1162 €/kWh</strong>, più alto di Magis. Blocco prezzo solo <strong>12 mesi</strong>.</td>
     </tr>
     <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff; border-bottom-left-radius: 15px;"><strong>🥉Engie Italia</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Contributo fisso <strong>72 €/anno</strong>. Stima <strong>32,15 €/mese</strong>. Fornitore partner Papernest.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff; border-bottom-right-radius: 15px;">• Prezzo F1 <strong>0,1162 €/kWh</strong>, più alto rispetto a CVA e Magis. Durata prezzo fisso di 12 mesi.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff; border-bottom-left-radius: 15px;"><strong>🥉 Dolomiti Energia</strong></td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Blocco prezzo <strong>120 mesi (10 anni)</strong>, il più lungo del podio. Energia <strong>100% rinnovabile</strong> certificata.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff; border-bottom-right-radius: 15px;">• Prezzo F1 <strong>0,1168 €/kWh</strong> e quota fissa 72 €/anno, leggermente superiori a Engie. Stima la più alta del podio (32,28 €/mese).</td>
     </tr>
   </tbody>
 </table>
 </div>
-<h2 id="altre-offerte-prezzo-fisso">Le 10 migliori offerte luce a prezzo fisso da confrontare</h2>
-Oltre alla top 3, nel <strong>mercato libero luce</strong> sono presenti molte <strong>tariffe a prezzo fisso</strong>. Qui trovi 10 offerte aggiornate a $italy_mese_anno$, con una stima mensile per confrontare subito la spesa indicativa in base ai tuoi consumi. Per i riferimenti regolatori puoi consultare le <a href="https://www.papernest.it/luce-gas/mercato-energetico/arera/tariffe/">tariffe ARERA</a>.
+<h2 id="altre-offerte-prezzo-fisso">Le migliori offerte luce a prezzo fisso da confrontare</h2>
+Oltre alla top 3, nel <strong>mercato libero luce</strong> sono presenti diverse <strong>tariffe a prezzo fisso</strong>. La classifica qui sotto è allineata a quella della pagina <a href="https://www.papernest.it/luce-gas/compara/offerte-luce-gas/prezzo-fisso/">offerte luce a prezzo fisso</a> ed è ordinata per stima mensile sul profilo tipo (225 kWh/mese). Per i riferimenti regolatori puoi consultare le <a href="https://www.papernest.it/luce-gas/mercato-energetico/arera/tariffe/">tariffe ARERA</a>.
 <div class="table-container" style="overflow-x: auto; margin-top: 20px;">
   <div class="table-container_wrapper">
     <table style="width: 100%; border-collapse: collapse;">
@@ -235,143 +272,335 @@ Oltre alla top 3, nel <strong>mercato libero luce</strong> sono presenti molte <
         </tr>
       </thead>
       <tbody>
-	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>CVA 7</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">CVA Energie</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">25,21 €/mese</td></tr>
-	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>MIA LUCE FIX WEB</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Magis Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">29,38 €/mese</td></tr>
-	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Energia PuntoFisso 12 mesi</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Engie Italia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">32,15 €/mese</td></tr>
-	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>DOLOMITI FISSO LUCE 120</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Dolomiti Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">32,28 €/mese</td></tr>
-	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>E.ON LuceClick</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">E.ON Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">32,91 €/mese</td></tr>
-	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>IREN Web Self Luce Prezzo Fisso</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Iren Mercato</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">33,43 €/mese</td></tr>
-	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Alperia Direct Energy</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Alperia Smart Services</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">33,81 €/mese</td></tr>
-	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Edison Web Luce</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Edison Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">33,98 €/mese</td></tr>
-	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Enel Digital Luce</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Enel Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">36,30 €/mese</td></tr>
-	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd; border-bottom-left-radius: 15px;"><strong>SEV 12x12 Prezzo Fisso Luce</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">SEV</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff; border-bottom-right-radius: 15px;">39,00 €/mese</td></tr>
+	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>MIA LUCE FIX WEB</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Magis Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">29,38 €/mese</td></tr>
+	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Energia PuntoFisso 12 mesi</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Engie Italia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">32,15 €/mese</td></tr>
+	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>DOLOMITI FISSO LUCE 120</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Dolomiti Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">32,28 €/mese</td></tr>
+	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>E.ON LuceClick</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">E.ON Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">32,91 €/mese</td></tr>
+	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>IREN Web Self Luce Prezzo Fisso</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Iren Mercato</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">33,43 €/mese</td></tr>
+	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Alperia Direct Energy</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Alperia Smart Services</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">33,81 €/mese</td></tr>
+	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Edison Web Luce</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Edison Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">33,98 €/mese</td></tr>
+	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Enel Digital Luce</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Enel Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">36,30 €/mese</td></tr>
+	        <tr><td style="padding: 10px; border: 1px solid #ddd; border-bottom-left-radius: 15px;"><strong>SEV 12x12 Prezzo Fisso Luce</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">SEV</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff; border-bottom-right-radius: 15px;">39,00 €/mese</td></tr>
       </tbody>
     </table>
   </div>
 </div>
 <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: left; padding: 0.1em 0.6em;"><em>Stime mensili calcolate su 2.700 kWh/anno (225 kWh/mese), considerando componente energia e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri e imposte.</em></span>
 $IT_NRJ_CTA_fullwidth_general_nrj0$
+<h2 id="cosa-e-cambiato-mese-scorso">Cos'è cambiato dal mese scorso: chi sale e chi scende</h2>
+<p>Confronto diretto tra il podio di <strong>aprile 2026</strong> e quello di <strong>maggio 2026</strong>: a sinistra la classifica del mese scorso, a destra quella attuale con freccia di variazione (verde sale, rossa scende, ★ debutta).</p>
+
+<style>
+.mov-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; table-layout: fixed; }
+.mov-table th, .mov-table td { border: 1px solid #d8dcff; padding: 10px 8px; text-align: center; font-size: 13.5px; vertical-align: middle; }
+.mov-table thead .mov-title { color: #fff; background: #5b5bff; font-size: 17px; font-weight: 700; padding: 12px 10px; border-top-left-radius: 12px; border-top-right-radius: 12px; }
+.mov-table thead .mov-head th { background: #f1f3ff; color: #000; font-weight: 700; font-size: 13px; }
+.mov-prev { background: #fafafe; color: #444; font-size: 13px; line-height: 1.3; width: 40%; text-align: left; padding-left: 12px; }
+.mov-curr { font-weight: 600; line-height: 1.3; width: 60%; text-align: left; padding-left: 12px; }
+.mov-rk { font-size: 20px; margin-right: 6px; vertical-align: middle; }
+.mov-curr small { display: block; font-weight: 400; color: #666; font-size: 11.5px; margin-top: 2px; margin-left: 30px; }
+.mov-pill { display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; border-radius: 9999px; font-weight: 700; font-size: 12px; line-height: 1; white-space: nowrap; margin-top: 4px; }
+.mov-pill--up { background: #dff7e2; color: #1f7a35; }
+.mov-pill--down { background: #ffe2e2; color: #b91c1c; }
+.mov-pill--new { background: #e0e7ff; color: #4338ca; }
+.mov-pill--same { background: #f1f3ff; color: #4b5563; }
+@media (max-width: 768px) {
+  .mov-table th, .mov-table td { padding: 7px 5px; font-size: 11.5px; word-break: break-word; }
+  .mov-table thead .mov-title { font-size: 13px; padding: 9px 6px; line-height: 1.25; }
+  .mov-table thead .mov-head th { font-size: 10.5px; line-height: 1.2; }
+  .mov-prev { font-size: 10.5px; padding-left: 6px; }
+  .mov-curr { font-size: 11px; line-height: 1.2; padding-left: 6px; }
+  .mov-curr small { font-size: 9.5px; margin-left: 22px; }
+  .mov-rk { font-size: 15px; margin-right: 4px; }
+  .mov-pill { font-size: 9.5px; padding: 3px 6px; gap: 2px; margin-top: 3px; }
+}
+</style>
+
+<table class="mov-table">
+  <thead>
+    <tr><th class="mov-title" colspan="2">⚡ Prezzo fisso · da aprile a maggio 2026</th></tr>
+    <tr class="mov-head"><th>📅 Aprile 2026</th><th>📅 Maggio 2026</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="mov-prev"><span class="mov-rk">🥇</span>Engie Energia PuntoFisso</td>
+      <td class="mov-curr"><span class="mov-rk">🥇</span>Magis MIA LUCE FIX WEB<small>F1 0,095 €/kWh · 24 mesi</small><span class="mov-pill mov-pill--up">▲ +1 · era 2°</span></td>
+    </tr>
+    <tr>
+      <td class="mov-prev"><span class="mov-rk">🥈</span>Magis MIA LUCE FIX WEB</td>
+      <td class="mov-curr"><span class="mov-rk">🥈</span>Engie Energia PuntoFisso<small>F1 0,1162 €/kWh · 12 mesi</small><span class="mov-pill mov-pill--down">▼ -1 · era 1°</span></td>
+    </tr>
+    <tr>
+      <td class="mov-prev"><span class="mov-rk">🥉</span>E.ON LuceClick</td>
+      <td class="mov-curr"><span class="mov-rk">🥉</span>Dolomiti FISSO LUCE 120<small>F1 0,1168 €/kWh · 120 mesi</small><span class="mov-pill mov-pill--new">★ NEW · debutta</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="mov-table">
+  <thead>
+    <tr><th class="mov-title" colspan="2">⚡ Prezzo variabile · da aprile a maggio 2026</th></tr>
+    <tr class="mov-head"><th>📅 Aprile 2026</th><th>📅 Maggio 2026</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="mov-prev"><span class="mov-rk">🥇</span>Illumia Luce Flex</td>
+      <td class="mov-curr"><span class="mov-rk">🥇</span>Illumia Luce Flex<small>PUN + 0,001 €/kWh · partner</small><span class="mov-pill mov-pill--same">= conferma 1°</span></td>
+    </tr>
+    <tr>
+      <td class="mov-prev"><span class="mov-rk">🥈</span>Sorgenia Next Energy</td>
+      <td class="mov-curr"><span class="mov-rk">🥈</span>Leggera Luce di ASM<small>PUN + 0,007 €/kWh · 60 €/anno</small><span class="mov-pill mov-pill--new">★ NEW · debutta</span></td>
+    </tr>
+    <tr>
+      <td class="mov-prev"><span class="mov-rk">🥉</span>Plenitude Trend Casa</td>
+      <td class="mov-curr"><span class="mov-rk">🥉</span>Octopus Flex Mono<small>PUN + 0,005 €/kWh · 100% rinnovabile</small><span class="mov-pill mov-pill--new">★ NEW · debutta</span></td>
+    </tr>
+  </tbody>
+</table>
 <h2 id="top-3-variabili">Top 3 migliori offerte luce a prezzo variabile</h2>
-<div style="margin-top: -20px;"><ppn-podium podium-title="" podium-items="[ { &quot;logo&quot;: &quot;https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png&quot;, &quot;title&quot;: &quot;Fastweb Luce Flex Partner&quot;, &quot;subtitle&quot;: &quot;Stima 37,70 €/mese | PUN + 0,00454&quot;, &quot;rating&quot;: 5, &quot;highlighted&quot;: true, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: false }, { &quot;logo&quot;: &quot;https://primieroenergia.com/wp-content/uploads/2025/08/Primiero_Energia_logo_colore.png&quot;, &quot;title&quot;: &quot;Energia Casa Primiero&quot;, &quot;subtitle&quot;: &quot;Stima 37,74 €/mese | PUN + 0,0025&quot;, &quot;rating&quot;: 4.5, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot; }, { &quot;logo&quot;: &quot;https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png&quot;, &quot;title&quot;: &quot;Fastweb Luce Flex Digital&quot;, &quot;subtitle&quot;: &quot;Stima 38,80 €/mese | PUN + 0,005&quot;, &quot;rating&quot;: 4.0, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot; } ]"></ppn-podium></div>
-<h3 id="fastweb-luce-flex-partner">🥇 Fastweb Luce Flex Partner</h3>
-<strong>Fastweb Luce Flex Partner</strong> di Fastweb guida la classifica delle <strong>offerte luce a prezzo variabile</strong> ordinate per stima mensile: il prezzo energia segue il <strong>PUN + 0,00454 €/kWh</strong> e prevede un contributo fisso di <strong>72 €/anno</strong>. Con PUN aprile 2026 pari a 0,13633 €/kWh, la stima sul profilo tipo è <strong>37,70 €/mese</strong>.
-<!-- FASTWEB LUCE FLEX PARTNER - DESKTOP -->
-<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
-  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png" alt="Fastweb" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	    <div style="font-size: 16px;">⭐ <b>5,0 / 5</b> (256 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">Fastweb Luce Flex Partner</div>
+<style>
+.cpv-podium { display: flex; gap: 12px; max-width: 920px; margin: 0 auto 16px; align-items: stretch; flex-wrap: nowrap; }
+.cpv-card { flex: 1 1 0; min-width: 0; background: #fff; border: 2px solid #5A51FF; border-radius: 12px; padding: 14px; box-shadow: 0 4px 16px rgba(90,82,255,0.12); display: flex; flex-direction: column; text-align: center; font-family: Arial, sans-serif; box-sizing: border-box; }
+.cpv-card--np { border-color: #ceccff; }
+.cpv-card--first { flex: 1.3 1 0; padding: 20px 16px; border-width: 3px; box-shadow: 0 6px 22px rgba(90,82,255,0.22); }
+.cpv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.cpv-rank { font-size: 22px; line-height: 1; }
+.cpv-card--first .cpv-rank { font-size: 30px; }
+.cpv-badge { display: inline-flex; align-items: center; height: 22px; font-size: 10px; font-weight: 800; padding: 0 10px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; line-height: 1; }
+.cpv-badge--partner { background: #5a52ff; color: #fff; box-shadow: 0 2px 6px rgba(90,82,255,0.35); }
+.cpv-badge--np { background: #f6f5ff; color: #5a52ff; border: 1px solid #ceccff; }
+.cpv-logo { height: 48px; display: flex; align-items: center; justify-content: center; margin: 4px 0 8px; }
+.cpv-card--first .cpv-logo { height: 60px; }
+.cpv-logo img { max-height: 100%; max-width: 140px; object-fit: contain; }
+.cpv-card--first .cpv-logo img { max-width: 170px; }
+.cpv-name { font-size: 16px; font-weight: 700; color: #212430; line-height: 1.25; margin-bottom: 4px; }
+.cpv-card--first .cpv-name { font-size: 19px; }
+.cpv-rating { font-size: 12px; color: #555; margin-bottom: 8px; }
+.cpv-price { font-size: 26px; font-weight: 700; color: #5a51ff; line-height: 1.1; }
+.cpv-card--first .cpv-price { font-size: 34px; }
+.cpv-price small { font-size: 13px; color: #555; font-weight: 400; }
+.cpv-card--first .cpv-price small { font-size: 15px; }
+.cpv-sub { font-size: 11px; color: #666; margin: 4px 0 12px; }
+.cpv-cta-box { margin-top: auto; background: #f5f5ff; border: 1px solid #d8dcff; border-radius: 10px; padding: 10px; }
+.cpv-cta-label { font-size: 10px; font-weight: 800; color: #5a52ff; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+.cpv-cta { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 12px; background: #5a52ff; color: #fff !important; border-radius: 9999px; font-weight: 700; font-size: 13px; text-decoration: none; box-shadow: 0 2px 6px rgba(90,82,255,0.25); white-space: nowrap; }
+.cpv-cta--phone { background: #00c5af; box-shadow: 0 2px 6px rgba(0,197,175,0.3); }
+.cpv-fine { font-size: 10px; color: #666; margin-top: 6px; line-height: 1.35; }
+@media (min-width: 769px) {
+  .cpv-card:nth-child(1) { order: 2; }
+  .cpv-card:nth-child(2) { order: 1; }
+  .cpv-card:nth-child(3) { order: 3; }
+}
+@media (max-width: 768px) {
+  .cpv-podium { flex-wrap: wrap; gap: 10px; }
+  .cpv-card { flex: 0 0 calc(50% - 5px); min-width: 0; padding: 12px 10px; }
+  .cpv-card--first { flex: 0 0 100%; padding: 14px; border-width: 2px; }
+  .cpv-card--first .cpv-rank { font-size: 24px; }
+  .cpv-card--first .cpv-logo { height: 50px; }
+  .cpv-card--first .cpv-logo img { max-width: 150px; }
+  .cpv-card--first .cpv-name { font-size: 17px; }
+  .cpv-card--first .cpv-price { font-size: 28px; }
+  .cpv-card--first .cpv-price small { font-size: 13px; }
+  .cpv-card .cpv-name { font-size: 13px; line-height: 1.2; }
+  .cpv-card .cpv-price { font-size: 20px; }
+  .cpv-card .cpv-price small { font-size: 11px; }
+  .cpv-card .cpv-logo { height: 38px; }
+  .cpv-card .cpv-logo img { max-width: 110px; }
+  .cpv-card .cpv-rating { font-size: 11px; margin-bottom: 6px; }
+  .cpv-card .cpv-sub { font-size: 10px; margin: 2px 0 8px; }
+  .cpv-card .cpv-badge { height: 18px; font-size: 8.5px; padding: 0 6px; letter-spacing: 0.2px; }
+  .cpv-card .cpv-rank { font-size: 18px; }
+  .cpv-card .cpv-cta-box { padding: 8px; }
+  .cpv-card .cpv-cta-label { font-size: 8.5px; margin-bottom: 6px; }
+  .cpv-card .cpv-cta { padding: 8px 6px; font-size: 11px; }
+  .cpv-card .cpv-fine { font-size: 8.5px; margin-top: 4px; }
+  .cpv-card--first .cpv-cta { padding: 11px 14px; font-size: 13px; }
+  .cpv-card--first .cpv-cta-label { font-size: 10px; }
+  .cpv-card--first .cpv-fine { font-size: 10px; }
+}
+</style>
+
+<div class="cpv-podium" aria-label="Top 3 offerte luce prezzo variabile">
+  <div class="cpv-card cpv-card--first">
+    <div class="cpv-head">
+      <span class="cpv-rank">🥇</span>
+      <span class="cpv-badge cpv-badge--partner">Partner Papernest</span>
+    </div>
+    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia"></div>
+    <div class="cpv-name">Illumia Luce Flex</div>
+    <div class="cpv-rating">⭐ <b>5/5</b></div>
+    <div class="cpv-price">36,40 €<small>/mese</small></div>
+    <div class="cpv-sub">PUN + 0,001 €/kWh</div>
+    <div class="cpv-cta-box">
+      <div class="cpv-cta-label">Attiva con Papernest</div>
+      <a class="cpv-cta cpv-cta--phone" href="tel:0294756803">02 94 75 68 03</a>
+      <div class="cpv-fine">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
+    </div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> PUN + 0,00454 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 6 €/mese (72 €/anno)</p>
-    <b>Prezzo variabile indicizzato al PUN</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"><b>Vantaggi:</b> migliore stima mensile tra le offerte variabili selezionate, quota fissa leggera e spread competitivo sul PUN.</div>
+  <div class="cpv-card cpv-card--np">
+    <div class="cpv-head">
+      <span class="cpv-rank">🥈</span>
+      <span class="cpv-badge cpv-badge--np">Non partner</span>
+    </div>
+    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/asm.png" alt="ASM"></div>
+    <div class="cpv-name">Leggera Luce</div>
+    <div class="cpv-rating">⭐ <b>4,5/5</b></div>
+    <div class="cpv-price">37,25 €<small>/mese</small></div>
+    <div class="cpv-sub">PUN + 0,007 €/kWh</div>
+    <div class="cpv-cta-box">
+      <div class="cpv-cta-label">Vai al sito ufficiale</div>
+      <a class="cpv-cta" href="https://www.asmvoghera.it/" target="_blank" rel="noopener">Scopri di più</a>
+      <div class="cpv-fine">Attivazione direttamente sul sito del fornitore</div>
+    </div>
   </div>
-  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
-    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">37,70 €</div>
-    <div style="font-size: 12px; color: #333; margin-top: 4px;">PUN aprile 2026 + spread</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Spread: +0,00454 €/kWh</div>
-	    <div style="margin-top: 10px;"><ppn-cta call-href="https://www.papernest.it/luce-gas/compara/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+  <div class="cpv-card cpv-card--np">
+    <div class="cpv-head">
+      <span class="cpv-rank">🥉</span>
+      <span class="cpv-badge cpv-badge--np">Non partner</span>
+    </div>
+    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy"></div>
+    <div class="cpv-name">Octopus Flex Mono</div>
+    <div class="cpv-rating">⭐ <b>4/5</b></div>
+    <div class="cpv-price">38,80 €<small>/mese</small></div>
+    <div class="cpv-sub">PUN + 0,005 €/kWh</div>
+    <div class="cpv-cta-box">
+      <div class="cpv-cta-label">Vai al sito ufficiale</div>
+      <a class="cpv-cta" href="https://octopusenergy.it/" target="_blank" rel="noopener">Scopri di più</a>
+      <div class="cpv-fine">Attivazione direttamente sul sito del fornitore</div>
+    </div>
   </div>
 </div>
-<!-- FASTWEB LUCE FLEX PARTNER - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-    <div style="width: 43%;">
-	      <div style="height: 50px; margin-bottom: 15px;"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png" alt="Fastweb" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	      <div style="font-size: 15px;">⭐ <b>5,0 / 5</b> (256 voti)</div>
-      <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">Fastweb Luce Flex Partner</div>
-    </div>
-    <div style="width: 57%; text-align: right;">
-      <div style="font-size: 12px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">37,70 €</div>
-      <div style="font-size: 11px; color: #666;">PUN aprile 2026 + spread</div>
-      <div style="font-size: 10px; color: #666;">+0,00454 €/kWh</div>
-    </div>
-  </div>
-  <div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;"><b>Prezzo luce:</b> PUN + 0,00454 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 6 €/mese (72 €/anno)</p>
-    <b>Prezzo variabile indicizzato al PUN</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;"><b>Vantaggi:</b> migliore stima mensile tra le offerte variabili selezionate, quota fissa leggera e spread competitivo sul PUN.</div>
-  </div>
-	  <div style="margin-top: 10px;"><ppn-cta call-href="https://www.papernest.it/luce-gas/compara/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
-</div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), PUN aprile 2026 pari a 0,13633 €/kWh, spread e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<h3 id="energia-casa-primiero">🥈 Energia Casa Primiero</h3>
-<strong>Energia Casa Primiero</strong> di Primiero Energia è una tariffa luce a <strong>prezzo variabile</strong> con prezzo indicizzato al <strong>PUN + 0,0025 €/kWh</strong>. Il contributo fisso è pari a <strong>78 €/anno</strong>, e la stima mensile calcolata sul profilo tipo è <strong>37,74 €/mese</strong>: appena sopra Fastweb Luce Flex Partner per effetto della quota fissa leggermente più alta.
-<!-- ENERGIA CASA PRIMIERO - DESKTOP -->
+<h3 id="illumia-luce-flex">🥇 Illumia Luce Flex</h3>
+<strong>Illumia Luce Flex</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/">Illumia</a> guida la classifica delle <strong>offerte luce a prezzo variabile</strong> di $italy_mese_anno$: il prezzo energia segue il <strong>PUN + 0,001 €/kWh</strong> (il più basso del podio) e prevede un quota fissa di <strong>66 €/anno</strong>. Con PUN aprile 2026 pari a 0,13633 €/kWh, la stima sul profilo tipo è <strong>36,40 €/mese</strong>. Illumia è un fornitore partner Papernest, con energia rinnovabile certificata GO.
+<!-- ILLUMIA LUCE FLEX - DESKTOP -->
 <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://primieroenergia.com/wp-content/uploads/2025/08/Primiero_Energia_logo_colore.png" alt="Primiero Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	    <div style="font-size: 16px;">⭐ <b>4,5 / 5</b> (198 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">Energia Casa Primiero</div>
+	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+	    <div style="font-size: 16px;">⭐ <b>4,5 / 5</b> (208 voti)</div>
+    <div style="font-size: 20px; font-weight: bold;">Illumia Luce Flex</div>
+    <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;">Partner Papernest</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> PUN + 0,0025 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 6,50 €/mese (78 €/anno)</p>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> PUN + 0,001 €/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 5,50 €/mese (66 €/anno)</p>
     <b>Prezzo variabile indicizzato al PUN</b>
     <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
       <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Spread <strong>0,0025 €/kWh</strong>, il più basso del podio.</li>
-        <li style="margin-bottom: 5px;">Contributo fisso <strong>78 €/anno</strong>.</li>
-        <li style="margin-bottom: 0;">Offerta con energia rinnovabile certificata.</li>
+        <li style="margin-bottom: 5px;">Spread <strong>+0,001 €/kWh</strong>, il più basso del podio.</li>
+        <li style="margin-bottom: 5px;">Quota fissa <strong>66 €/anno</strong>, il più leggero.</li>
+        <li style="margin-bottom: 0;">Energia <strong>100% rinnovabile</strong> certificata GO.</li>
       </ul>
     </div>
   </div>
   <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
     <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">37,74 €</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">36,40 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">PUN aprile 2026 + spread</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Spread: +0,0025 €/kWh</div>
-	    <div style="margin-top: 10px;"><ppn-cta call-href="https://primieroenergia.com/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+    <div style="font-size: 11px; color: #666; margin-top: 4px;">Spread: +0,001 €/kWh</div>
+    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
   </div>
 </div>
-<!-- ENERGIA CASA PRIMIERO - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-    <div style="width: 43%;">
-	      <div style="height: 50px; margin-bottom: 15px;"><img src="https://primieroenergia.com/wp-content/uploads/2025/08/Primiero_Energia_logo_colore.png" alt="Primiero Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	      <div style="font-size: 15px;">⭐ <b>4,5 / 5</b> (198 voti)</div>
-      <div style="font-size: 20px; font-weight: bold; margin-top: 4px; white-space: nowrap;">Energia Casa Primiero</div>
+<!-- ILLUMIA LUCE FLEX - MOBILE -->
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+      <div style="font-size: 13px; color: #555;">⭐ <b>4,5 / 5</b> (208 voti)</div>
+      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Illumia Luce Flex</div>
+      <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-top: 4px;">Partner Papernest</div>
     </div>
-    <div style="width: 57%; text-align: right;">
-      <div style="font-size: 12px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">37,74 €</div>
-      <div style="font-size: 11px; color: #666;">PUN aprile 2026 + spread</div>
-      <div style="font-size: 10px; color: #666;">+0,0025 €/kWh</div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">36,40 €</div>
+      <div style="font-size: 10px; color: #666;">PUN apr 2026 + spread</div>
+      <div style="font-size: 10px; color: #666;">+0,001 €/kWh</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;"><b>Prezzo luce:</b> PUN + 0,0025 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 6,50 €/mese (78 €/anno)</p>
-    <b>Prezzo variabile indicizzato al PUN</b>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> PUN + 0,001 €/kWh · <b>Quota fissa:</b> 5,50 €/mese (66 €/anno)
+    <div style="margin-top: 4px;"><b>Prezzo variabile · uso domestico</b></div>
     <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
       <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Spread <strong>0,0025 €/kWh</strong>, il più basso del podio.</li>
-        <li style="margin-bottom: 5px;">Contributo fisso <strong>78 €/anno</strong>.</li>
-        <li style="margin-bottom: 0;">Offerta con energia rinnovabile certificata.</li>
+        <li style="margin-bottom: 5px;">Spread <strong>+0,001 €/kWh</strong>, il più basso.</li>
+        <li style="margin-bottom: 5px;">Quota fissa <strong>66 €/anno</strong>, la più leggera.</li>
+        <li style="margin-bottom: 0;">Energia 100% rinnovabile.</li>
       </ul>
     </div>
   </div>
-	  <div style="margin-top: 10px;"><ppn-cta call-href="https://primieroenergia.com/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+  <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
 </div>
 <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), PUN aprile 2026 pari a 0,13633 €/kWh, spread e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<h3 id="fastweb-luce-flex-digital">🥉 Fastweb Luce Flex Digital</h3>
-<strong>Fastweb Luce Flex Digital</strong> di Fastweb completa il podio variabile con prezzo indicizzato al <strong>PUN + 0,005 €/kWh</strong> e contributo fisso pari a <strong>84 €/anno</strong>. La stima mensile è <strong>38,80 €/mese</strong>, con gestione digitale e fornitura di energia elettrica 100% da fonti rinnovabili certificata tramite Garanzie d'Origine.
-<!-- FASTWEB LUCE FLEX DIGITAL - DESKTOP -->
+<h3 id="leggera-luce-asm">🥈 Leggera Luce</h3>
+<strong>Leggera Luce</strong> di ASM è la seconda offerta luce a <strong>prezzo variabile</strong>: prezzo energia <strong>PUN + 0,007 €/kWh</strong>, quota fissa di <strong>60 €/anno</strong> e stima mensile <strong>37,25 €/mese</strong> sul profilo tipo. Offerta con quota fissa contenuta e gestione digitale; non è partner Papernest, attivazione direttamente sul sito del fornitore.
+<!-- LEGGERA LUCE ASM - DESKTOP -->
 <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png" alt="Fastweb" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	    <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (256 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">Fastweb Luce Flex Digital</div>
+	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/asm.png" alt="ASM" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+	    <div style="font-size: 16px;">⭐ <b>4,5 / 5</b> (142 voti)</div>
+    <div style="font-size: 20px; font-weight: bold;">Leggera Luce</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 0.8; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> PUN + 0,005 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 7 €/mese (84 €/anno)</p>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> PUN + 0,007 €/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 5 €/mese (60 €/anno)</p>
     <b>Prezzo variabile indicizzato al PUN</b>
     <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
       <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Spread <strong>0,005 €/kWh</strong> sul PUN.</li>
-        <li style="margin-bottom: 5px;">Contributo fisso <strong>84 €/anno</strong>.</li>
-        <li style="margin-bottom: 0;">Energia rinnovabile certificata e sottoscrizione digitale.</li>
+        <li style="margin-bottom: 5px;">Quota fissa <strong>60 €/anno</strong>, il più leggero del podio.</li>
+        <li style="margin-bottom: 5px;">Spread <strong>+0,007 €/kWh</strong>.</li>
+        <li style="margin-bottom: 0;">Gestione digitale e attivazione online.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">37,25 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">PUN aprile 2026 + spread</div>
+    <div style="font-size: 11px; color: #666; margin-top: 4px;">Spread: +0,007 €/kWh</div>
+    <a href="https://www.asmvoghera.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+</div>
+<!-- LEGGERA LUCE ASM - MOBILE -->
+<div class="mobile-card" style="background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/asm.png" alt="ASM" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+      <div style="font-size: 13px; color: #555;">⭐ <b>4,5 / 5</b> (142 voti)</div>
+      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Leggera Luce</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">37,25 €</div>
+      <div style="font-size: 10px; color: #666;">PUN apr 2026 + spread</div>
+      <div style="font-size: 10px; color: #666;">+0,007 €/kWh</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> PUN + 0,007 €/kWh · <b>Quota fissa:</b> 5 €/mese (60 €/anno)
+    <div style="margin-top: 4px;"><b>Prezzo variabile · uso domestico</b></div>
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Quota fissa <strong>60 €/anno</strong>, il più leggero.</li>
+        <li style="margin-bottom: 5px;">Spread <strong>+0,007 €/kWh</strong>.</li>
+        <li style="margin-bottom: 0;">Gestione digitale.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.asmvoghera.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+</div>
+<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), PUN aprile 2026 pari a 0,13633 €/kWh, spread e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
+<h3 id="octopus-flex-mono">🥉 Octopus Flex Mono</h3>
+<strong>Octopus Flex Mono</strong> di <a href="https://octopusenergy.it/">Octopus Energy</a> chiude il podio luce a <strong>prezzo variabile</strong>: prezzo energia <strong>PUN + 0,005 €/kWh</strong>, quota fissa di <strong>84 €/anno</strong> e stima mensile <strong>38,80 €/mese</strong> sul profilo tipo. Octopus Energy è uno dei fornitori più conosciuti in Europa, con energia 100% rinnovabile e gestione completamente digitale via app.
+<!-- OCTOPUS FLEX MONO - DESKTOP -->
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+	    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+	    <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (264 voti)</div>
+    <div style="font-size: 20px; font-weight: bold;">Octopus Flex Mono</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> PUN + 0,005 €/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 7 €/mese (84 €/anno)</p>
+    <b>Prezzo variabile indicizzato al PUN</b>
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Spread <strong>+0,005 €/kWh</strong> sul PUN.</li>
+        <li style="margin-bottom: 5px;">Energia <strong>100% rinnovabile</strong> certificata GO.</li>
+        <li style="margin-bottom: 0;">Gestione interamente via app, supporto digitale.</li>
       </ul>
     </div>
   </div>
@@ -380,36 +609,35 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
     <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">38,80 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">PUN aprile 2026 + spread</div>
     <div style="font-size: 11px; color: #666; margin-top: 4px;">Spread: +0,005 €/kWh</div>
-	    <div style="margin-top: 10px;"><ppn-cta call-href="https://www.papernest.it/luce-gas/compara/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+    <a href="https://octopusenergy.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
   </div>
 </div>
-<!-- FASTWEB LUCE FLEX DIGITAL - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-    <div style="width: 43%;">
-	      <div style="height: 50px; margin-bottom: 15px;"><img src="https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png" alt="Fastweb" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-	      <div style="font-size: 15px;">⭐ <b>4,0 / 5</b> (256 voti)</div>
-      <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">Fastweb Luce Flex Digital</div>
+<!-- OCTOPUS FLEX MONO - MOBILE -->
+<div class="mobile-card" style="background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+      <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (264 voti)</div>
+      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Octopus Flex Mono</div>
     </div>
-    <div style="width: 57%; text-align: right;">
-      <div style="font-size: 12px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">38,80 €</div>
-      <div style="font-size: 11px; color: #666;">PUN aprile 2026 + spread</div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">38,80 €</div>
+      <div style="font-size: 10px; color: #666;">PUN apr 2026 + spread</div>
       <div style="font-size: 10px; color: #666;">+0,005 €/kWh</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 12px; line-height: 0.8;"><b>Prezzo luce:</b> PUN + 0,005 €/kWh
-    <p style="margin-top: 4px;"><b>Contributo fisso:</b> 7 €/mese (84 €/anno)</p>
-    <b>Prezzo variabile indicizzato al PUN</b>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> PUN + 0,005 €/kWh · <b>Quota fissa:</b> 7 €/mese (84 €/anno)
+    <div style="margin-top: 4px;"><b>Prezzo variabile · uso domestico</b></div>
     <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
       <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Spread <strong>0,005 €/kWh</strong> sul PUN.</li>
-        <li style="margin-bottom: 5px;">Contributo fisso <strong>84 €/anno</strong>.</li>
-        <li style="margin-bottom: 0;">Energia rinnovabile certificata e sottoscrizione digitale.</li>
+        <li style="margin-bottom: 5px;">Spread <strong>+0,005 €/kWh</strong>.</li>
+        <li style="margin-bottom: 5px;">Energia 100% rinnovabile.</li>
+        <li style="margin-bottom: 0;">Gestione via app.</li>
       </ul>
     </div>
   </div>
-	  <div style="margin-top: 10px;"><ppn-cta call-href="https://www.papernest.it/luce-gas/compara/" call-text="Scopri di più" app-text="Scopri di più" cta-color="secondary" cta-position="center" cta-width-mobile="full" style="font-size: 12px;"></ppn-cta></div>
+  <a href="https://octopusenergy.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
 </div>
 <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), PUN aprile 2026 pari a 0,13633 €/kWh, spread e quota fissa commerciale. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
 <div class="pro-contro-wrapper" style="margin-bottom: 40px;">
@@ -426,25 +654,25 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
   </thead>
   <tbody>
     <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥇Fastweb Partner</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Stima <strong>37,70 €/mese</strong>, la più bassa della top 3. Contributo fisso <strong>72 €/anno</strong>.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Prezzo esposto alle variazioni del PUN. Spread leggermente superiore a Primiero.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥇 Illumia</strong></td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Stima <strong>36,40 €/mese</strong>, la più bassa del podio. Spread <strong>+0,001 €/kWh</strong>, il più basso. Energia 100% rinnovabile. Partner Papernest.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Prezzo esposto alle variazioni mensili del PUN.</td>
     </tr>
     <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥈Primiero Energia</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Spread <strong>PUN + 0,0025 €/kWh</strong>, il più basso del podio. Energia rinnovabile certificata.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Contributo fisso <strong>78 €/anno</strong>, quindi la stima resta appena sopra Fastweb Partner.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥈 Leggera Luce (ASM)</strong></td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Quota fissa <strong>60 €/anno</strong>, il più leggero del podio. Stima <strong>37,25 €/mese</strong>. Gestione digitale.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Spread <strong>+0,007 €/kWh</strong>, superiore a Illumia.</td>
     </tr>
     <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff; border-bottom-left-radius: 15px;"><strong>🥉Fastweb Digital</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Offerta digitale con energia rinnovabile certificata. Contributo fisso <strong>84 €/anno</strong>.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff; border-bottom-right-radius: 15px;">• Stima <strong>38,80 €/mese</strong>, superiore alle prime due offerte variabili.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff; border-bottom-left-radius: 15px;"><strong>🥉 Octopus Flex Mono</strong></td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Energia <strong>100% rinnovabile</strong> certificata. Gestione interamente via app. Brand internazionale.</td>
+      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff; border-bottom-right-radius: 15px;">• Quota fissa <strong>84 €/anno</strong> e spread <strong>+0,005 €/kWh</strong>; stima <strong>38,80 €/mese</strong>, la più alta del podio.</td>
     </tr>
   </tbody>
 </table>
 </div>
 <h2 id="andamento-pun-offerte">Come funzionano le offerte luce variabili e perché il PUN è decisivo</h2>
-Le offerte luce a <strong>prezzo variabile</strong> collegano il costo energia al <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/"><strong>PUN (Prezzo Unico Nazionale)</strong></a>, aggiornato ogni mese. Quando il PUN scende, la bolletta può diventare più leggera; quando sale, la spesa aumenta. Per questo conviene monitorare anche il <a href="https://www.papernest.it/luce-gas/mercato-energetico/costo-kwh/">costo medio del kWh</a> e confrontare periodicamente spread e contributo fisso delle migliori offerte luce indicizzate. Qui sotto trovi il grafico dell'andamento del PUN fino ad aprile 2026 e una stima mensile delle tre offerte variabili, calcolata come <strong>PUN mensile + spread dell'offerta + quota fissa commerciale</strong>.
+Le offerte luce a <strong>prezzo variabile</strong> collegano il costo energia al <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/"><strong>PUN (Prezzo Unico Nazionale)</strong></a>, aggiornato ogni mese. Quando il PUN scende, la bolletta può diventare più leggera; quando sale, la spesa aumenta. Per questo conviene monitorare anche il <a href="https://www.papernest.it/luce-gas/mercato-energetico/costo-kwh/">costo medio del kWh</a> e confrontare periodicamente spread e quota fissa delle migliori offerte luce indicizzate. Qui sotto trovi il grafico dell'andamento del PUN fino ad aprile 2026 e una stima mensile delle tre offerte variabili, calcolata come <strong>PUN mensile + spread dell'offerta + quota fissa commerciale</strong>.
 <div id="ppn-dual-charts" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; margin: 24px 0;">
   <div style="flex: 1 1 420px; min-width: 320px; border: 1px solid #d9def0; border-radius: 12px; padding: 16px 16px 8px 16px; background: #ffffff; box-shadow: 0 4px 12px rgba(33,36,49,0.06);">
     <div style="height: 320px;"><canvas id="chart-pun-2025-2026"></canvas></div>
@@ -459,9 +687,9 @@ Le offerte luce a <strong>prezzo variabile</strong> collegano il costo energia a
   var punLabels = ["gen 2025", "feb 2025", "mar 2025", "apr 2025", "mag 2025", "giu 2025", "lug 2025", "ago 2025", "set 2025", "ott 2025", "nov 2025", "dic 2025", "gen 2026", "feb 2026", "mar 2026", "apr 2026"];
   var punValues = [0.14302, 0.15036, 0.12054, 0.09985, 0.09357, 0.11178, 0.11313, 0.10878, 0.10907, 0.11104, 0.11708, 0.11548, 0.13266, 0.11440, 0.14339, 0.13633];
   var offerteLabels = punLabels.slice();
-  var fastwebLuceFlexPartner = punValues.map(function (value) { return +(((value + 0.00454) * 225) + 6).toFixed(2); });
-  var energiaCasaPrimiero = punValues.map(function (value) { return +(((value + 0.0025) * 225) + 6.5).toFixed(2); });
-  var fastwebLuceFlexDigital = punValues.map(function (value) { return +(((value + 0.005) * 225) + 7).toFixed(2); });
+  var illumiaLuceFlex = punValues.map(function (value) { return +(((value + 0.001) * 225) + 5.5).toFixed(2); });
+  var leggeraLuceAsm = punValues.map(function (value) { return +(((value + 0.007) * 225) + 5).toFixed(2); });
+  var octopusFlexMono = punValues.map(function (value) { return +(((value + 0.005) * 225) + 7).toFixed(2); });
   var euroKwhTick = function (value) { return value.toFixed(3).replace(".", ",") + " €/kWh"; };
   var euroMonthTick = function (value) { return value.toFixed(2).replace(".", ",") + " €/mese"; };
   function buildCharts() {
@@ -496,9 +724,9 @@ Le offerte luce a <strong>prezzo variabile</strong> collegano il costo energia a
       data: {
         labels: offerteLabels,
         datasets: [
-          { label: "Fastweb Partner", data: fastwebLuceFlexPartner, borderColor: "#0057B8", backgroundColor: "#0057B8", pointBackgroundColor: "#ffffff", pointBorderColor: "#0057B8", pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointStyle: "circle", borderWidth: 4, spanGaps: false },
-          { label: "Energia Casa Primiero", data: energiaCasaPrimiero, borderColor: "#D12D7A", backgroundColor: "#D12D7A", pointBackgroundColor: "#ffffff", pointBorderColor: "#D12D7A", pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointStyle: "triangle", borderWidth: 3.5, borderDash: [7, 5], spanGaps: false },
-          { label: "Fastweb Digital", data: fastwebLuceFlexDigital, borderColor: "#008B5A", backgroundColor: "#008B5A", pointBackgroundColor: "#ffffff", pointBorderColor: "#008B5A", pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointStyle: "rectRot", borderWidth: 3.5, borderDash: [2, 4], spanGaps: false }
+          { label: "Illumia Luce Flex", data: illumiaLuceFlex, borderColor: "#5a52ff", backgroundColor: "rgba(90,82,255,0.06)", pointBackgroundColor: "#5a52ff", pointBorderColor: "#5a52ff", pointBorderWidth: 0, pointRadius: 5, pointHoverRadius: 7, pointStyle: "circle", borderWidth: 4, spanGaps: false, tension: 0.35 },
+          { label: "Leggera Luce (ASM)", data: leggeraLuceAsm, borderColor: "#fd9a00", backgroundColor: "rgba(253,154,0,0.06)", pointBackgroundColor: "#fd9a00", pointBorderColor: "#fd9a00", pointBorderWidth: 0, pointRadius: 5, pointHoverRadius: 7, pointStyle: "triangle", borderWidth: 4, spanGaps: false, tension: 0.35 },
+          { label: "Octopus Flex Mono", data: octopusFlexMono, borderColor: "#00bc7d", backgroundColor: "rgba(0,188,125,0.06)", pointBackgroundColor: "#00bc7d", pointBorderColor: "#00bc7d", pointBorderWidth: 0, pointRadius: 5, pointHoverRadius: 7, pointStyle: "rectRot", borderWidth: 4, spanGaps: false, tension: 0.35 }
         ]
       },
       options: Object.assign({}, commonOptions, {
@@ -536,9 +764,9 @@ Oltre alla top 3, nel mercato libero sono disponibili molte <strong>tariffe luce
         </tr>
       </thead>
       <tbody>
-	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Fastweb Luce Flex Partner</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Fastweb</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">37,70 €/mese</td></tr>
-	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Energia Casa Primiero</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Primiero Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">37,74 €/mese</td></tr>
-	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Fastweb Luce Flex Digital</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Fastweb</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">38,80 €/mese</td></tr>
+	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Illumia Luce Flex</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Illumia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">36,40 €/mese</td></tr>
+	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Leggera Luce</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">ASM</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">37,25 €/mese</td></tr>
+	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Octopus Flex Mono</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Octopus Energy</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">38,80 €/mese</td></tr>
 	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Energia Casa Trentino</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Primiero Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">39,30 €/mese</td></tr>
 	        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>SuperPromoWeb In Fiore 2026</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Enjoy Energy</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">41,80 €/mese</td></tr>
 	        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Promo 20 Luce</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Cogaspiù Energie</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">41,91 €/mese</td></tr>
@@ -568,11 +796,11 @@ Oltre alla top 3, nel mercato libero sono disponibili molte <strong>tariffe luce
 <div class="review-card">
   <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" />
     <div class="expert-title-container">
-      <div class="expert-title">Focus su Fastweb Luce Flex Partner tra le offerte luce variabili</div>
+      <div class="expert-title">Focus su Illumia Luce Flex tra le offerte luce variabili</div>
       <div class="expert-subtitle">L'opinione del nostro esperto</div>
     </div>
   </div>
-  <div class="review-content">Per chi vuole una tariffa luce indicizzata da confrontare sulla spesa stimata, <strong>Fastweb Luce Flex Partner</strong> è la prima scelta della classifica variabile. Il prezzo energia è <strong>PUN + 0,00454 €/kWh</strong> con una <strong>quota fissa annuale di 72 €</strong>: una combinazione che pesa poco sia sulla componente variabile sia sui costi fissi.</div>
+  <div class="review-content">Per chi vuole una tariffa luce indicizzata da confrontare sulla spesa stimata, <strong>Illumia Luce Flex</strong> è la prima scelta della classifica variabile di $italy_mese_anno$. Il prezzo energia è <strong>PUN + 0,001 €/kWh</strong> (lo spread più basso del podio) con una <strong>quota fissa annuale di 66 €</strong>: una combinazione che pesa poco sia sulla componente variabile sia sui costi fissi, e che si appoggia su un fornitore partner Papernest con energia 100% rinnovabile certificata GO.</div>
   <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" />
     <div class="author-info">
       <div class="name">Daniele Pjetri</div>
@@ -582,7 +810,7 @@ Oltre alla top 3, nel mercato libero sono disponibili molte <strong>tariffe luce
   </div>
 </div>
 <h2>Le offerte luce più convenienti nel mercato libero</h2>
-<p>Dopo un'analisi comparativa delle tariffe luce, abbiamo selezionato due soluzioni ad alta convenienza per chi cerca un equilibrio tra stima mensile, prezzo energia, contributo fisso annuo, affidabilità del fornitore e chiarezza contrattuale a $italy_mese_anno$.</p>
+<p>Dopo un'analisi comparativa delle tariffe luce, abbiamo selezionato due soluzioni ad alta convenienza per chi cerca un equilibrio tra stima mensile, prezzo energia, quota fissa annuo, affidabilità del fornitore e chiarezza contrattuale a $italy_mese_anno$.</p>
 <div class="ppn-intro-wrapper" style="font-family: 'Inter', sans-serif; color: #4a4a4a; width: 100%; overflow: visible;">
 <style>
 div.ppn-compare-container { display: flex !important; flex-wrap: nowrap !important; justify-content: center !important; gap: 60px !important; margin-bottom: 40px !important; }
@@ -620,7 +848,7 @@ div.ppn-price-val { font-size: 32px !important; font-weight: 800 !important; mar
           <div style="text-align: center;">
             <div style="font-size: 10px; color: #888; text-transform: uppercase; font-weight: 700;">Stima mensile*</div>
             <div class="ppn-price-val">25,21 €</div>
-            <div style="font-size: 10px; color: #888; margin-bottom: 10px;">0,0987 €/kWh - F1 · 36 €/anno</div>
+            <div style="font-size: 10px; color: #888; margin-bottom: 10px;">0,0987 €/kWh - F1 · 36 €/anno · solo Valle d'Aosta</div>
           </div>
         </div>
       </div>
@@ -631,16 +859,16 @@ div.ppn-price-val { font-size: 32px !important; font-weight: 800 !important; mar
         <div class="ppn-medal-wrap" style="position: relative; display: flex; justify-content: center;">
           <div class="ppn-hexagon" style="background: #FFD700; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
             <div class="ppn-hexagon-inner" style="width: 90%; height: 90%; background: #fff; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; justify-content: center; align-items: center;">
-              <img src="https://www.papernest.it/wp-content/uploads/sites/55/2024/01/fastweb-logo.png" alt="Fastweb" />
+              <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/elit-logo.png" alt="elitenergia" />
             </div>
           </div>
         </div>
         <div style="border: 1px solid #F2EBDD; border-top: 5px solid #FFD700; width: 100%; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); background-color: #fffbf2; padding: 55px 20px 25px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between;">
-          <div class="ppn-offer-name" style="font-size: 12px; font-weight: bold; color: #555; text-transform: uppercase; text-align: center;">Fastweb Luce Flex Partner</div>
+          <div class="ppn-offer-name" style="font-size: 12px; font-weight: bold; color: #555; text-transform: uppercase; text-align: center;">START MY HOME LUCE</div>
           <div style="text-align: center;">
             <div style="font-size: 10px; color: #888; text-transform: uppercase; font-weight: 700;">Stima mensile*</div>
-            <div class="ppn-price-val">37,70 €</div>
-            <div style="font-size: 10px; color: #888; margin-bottom: 10px;">PUN aprile 2026 + 0,00454 €/kWh · 72 €/anno</div>
+            <div class="ppn-price-val">25,88 €</div>
+            <div style="font-size: 10px; color: #888; margin-bottom: 10px;">elitenergia · PUN + spread · quota fissa tra le più basse del mercato</div>
           </div>
         </div>
       </div>

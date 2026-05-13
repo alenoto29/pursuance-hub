@@ -2,7 +2,7 @@
   "_note": "STUB pre-P2b — replace after validate_research.py runs on DeepSeek output. Mirrors luce frame for /gas/.",
   "fornitore": "a2a",
   "axis": "gas",
-  "h1": "Migliori offerte gas A2A di {ITALY_MESE_ANNO}",
+  "h1": "Offerte gas A2A di {ITALY_MESE_ANNO}",
   "title": "Offerte gas A2A {ITALY_MESE_ANNO}: confronto tariffe fisse e variabili | papernest",
   "meta_description": "Confronta le offerte gas A2A Energia di maggio 2026: tariffe fisse e variabili indicizzate PSV. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
   "primary_keyword": "a2a offerte gas",
@@ -15,22 +15,71 @@
     "a2a psv"
   ],
   "heading_tree": [
-    {"level": 1, "text": "Migliori offerte gas A2A"},
-    {"level": 2, "text": "Tutte le altre offerte gas A2A a confronto"},
-    {"level": 2, "text": "Prezzo fisso o variabile A2A: cosa scegliere"},
-    {"level": 2, "text": "Come passare ad A2A: timeline e documenti necessari"},
-    {"level": 2, "text": "Voltura, subentro e allaccio gas con A2A"},
-    {"level": 2, "text": "Numeri verde A2A: chi chiamare in base alla situazione"},
-    {"level": 2, "text": "Cosa dicono gli utenti su A2A: commenti reali"}
+    {
+      "level": 1,
+      "text": "Migliori offerte gas A2A"
+    },
+    {
+      "level": 2,
+      "text": "Tutte le altre offerte gas A2A a confronto"
+    },
+    {
+      "level": 2,
+      "text": "Prezzo fisso o variabile A2A: cosa scegliere"
+    },
+    {
+      "level": 2,
+      "text": "Come passare ad A2A: timeline e documenti necessari"
+    },
+    {
+      "level": 2,
+      "text": "Voltura, subentro e allaccio gas con A2A"
+    },
+    {
+      "level": 2,
+      "text": "Numeri verde A2A: chi chiamare in base alla situazione"
+    },
+    {
+      "level": 2,
+      "text": "Cosa dicono gli utenti su A2A: commenti reali"
+    }
   ],
   "faq_candidates": [
-    {"domanda": "Quanto costa il gas con A2A Energia nel 2026?", "risposta_html": "<p>Il costo dipende dall'offerta scelta. A2A propone tariffe a prezzo fisso (€/Smc bloccato 12-24 mesi) e variabili (PSV + spread). Per 1.400 Smc/anno la stima va da circa 30 a 50 €/mese a seconda della tariffa.</p>"},
-    {"domanda": "Conviene scegliere A2A invece di Eni o Enel sul gas?", "risposta_html": "<p>Dipende dal profilo: A2A è competitiva sul Nord Italia (Brescia, Milano), con app evoluta MyA2A e numeri verde dedicati. Sui prezzi è in linea con Eni Plenitude e leggermente sotto Enel sul variabile. Vedi la dashboard sopra per il confronto offerta per offerta.</p>"},
-    {"domanda": "Posso passare al gas A2A solo se abito a Milano?", "risposta_html": "<p>No. A2A Energia opera su tutto il territorio nazionale. La sede storica resta a Milano ma i servizi sono erogati ovunque tramite distributori locali (Italgas, Unareti, ecc.).</p>"},
-    {"domanda": "Come si calcola la prima bolletta gas A2A?", "risposta_html": "<p>La prima bolletta arriva 60-90 giorni dopo lo switch. Quota energia = €/Smc × Smc consumati. Quota fissa = CCV / 12. Più oneri sistema (RC/RE/QT) e imposte (accise + IVA), tutti regolati ARERA.</p>"},
-    {"domanda": "Quanto tempo serve per passare al gas A2A?", "risposta_html": "<p>Lo switch tecnico richiede 30-60 giorni totali: firma contratto giorno 0-2, diritto di recesso 14 giorni, switch automatico col distributore entro 30 giorni dalla richiesta, attivazione effettiva il 1° del mese successivo. Nessuna interruzione di fornitura.</p>"},
-    {"domanda": "Quali documenti servono per attivare A2A gas?", "risposta_html": "<p>Codice PDR (14 caratteri sulla bolletta), documento d'identità + codice fiscale, IBAN per domiciliazione (richiesta su molte offerte), indirizzo fornitura completo. Per voltura serve in più la lettura contatore al passaggio.</p>"},
-    {"domanda": "Cosa succede se cambio idea dopo aver firmato il contratto gas A2A?", "risposta_html": "<p>Hai 14 giorni di diritto di ripensamento (D.Lgs 206/2005 art. 52) — puoi annullare senza penali. Modalità: raccomandata A/R o PEC al servizio clienti A2A. Dopo 14 giorni il contratto diventa vincolante.</p>"}
+    {
+      "domanda": "Quanto costa il gas con A2A Energia nel 2026?",
+      "risposta_html": "<p>Il costo dipende dall'offerta scelta. A2A propone tariffe a prezzo fisso (€/Smc bloccato 12-24 mesi) e variabili (PSV + spread). Per 1.400 Smc/anno la stima va da circa 30 a 50 €/mese a seconda della tariffa.</p>"
+    },
+    {
+      "domanda": "Conviene scegliere A2A invece di Eni o Enel sul gas?",
+      "risposta_html": "<p>Dipende dal profilo: A2A è competitiva sul Nord Italia (Brescia, Milano), con app evoluta MyA2A e numeri verde dedicati. Sui prezzi è in linea con Eni Plenitude e leggermente sotto Enel sul variabile. Vedi la dashboard sopra per il confronto offerta per offerta.</p>"
+    },
+    {
+      "domanda": "Posso passare al gas A2A solo se abito a Milano?",
+      "risposta_html": "<p>No. A2A Energia opera su tutto il territorio nazionale. La sede storica resta a Milano ma i servizi sono erogati ovunque tramite distributori locali (Italgas, Unareti, ecc.).</p>"
+    },
+    {
+      "domanda": "Come si calcola la prima bolletta gas A2A?",
+      "risposta_html": "<p>La prima bolletta arriva 60-90 giorni dopo lo switch. Quota energia = €/Smc × Smc consumati. Quota fissa = CCV / 12. Più oneri sistema (RC/RE/QT) e imposte (accise + IVA), tutti regolati ARERA.</p>"
+    },
+    {
+      "domanda": "Quanto tempo serve per passare al gas A2A?",
+      "risposta_html": "<p>Lo switch tecnico richiede 30-60 giorni totali: firma contratto giorno 0-2, diritto di recesso 14 giorni, switch automatico col distributore entro 30 giorni dalla richiesta, attivazione effettiva il 1° del mese successivo. Nessuna interruzione di fornitura.</p>"
+    },
+    {
+      "domanda": "Quali documenti servono per attivare A2A gas?",
+      "risposta_html": "<p>Codice PDR (14 caratteri sulla bolletta), documento d'identità + codice fiscale, IBAN per domiciliazione (richiesta su molte offerte), indirizzo fornitura completo. Per voltura serve in più la lettura contatore al passaggio.</p>"
+    },
+    {
+      "domanda": "Cosa succede se cambio idea dopo aver firmato il contratto gas A2A?",
+      "risposta_html": "<p>Hai 14 giorni di diritto di ripensamento (D.Lgs 206/2005 art. 52) — puoi annullare senza penali. Modalità: raccomandata A/R o PEC al servizio clienti A2A. Dopo 14 giorni il contratto diventa vincolante.</p>"
+    }
   ],
-  "aeo_topics_to_cover": ["PSV come indice variabile", "ARERA delibera 487/2015 switch", "PLACET tariffa standard", "Bonus sociale gas ISEE", "MyA2A app", "Distributore locale Italgas/Unareti"]
+  "aeo_topics_to_cover": [
+    "PSV come indice variabile",
+    "ARERA delibera 487/2015 switch",
+    "PLACET tariffa standard",
+    "Bonus sociale gas ISEE",
+    "MyA2A app",
+    "Distributore locale Italgas/Unareti"
+  ]
 }

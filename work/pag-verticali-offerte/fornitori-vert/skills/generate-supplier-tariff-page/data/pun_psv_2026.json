@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "version": "0.2",
+    "last_updated": "2026-05-11",
+    "source": "GME (Gestore Mercati Energetici) — mercatoelettrico.org, aggregate da fonti pubbliche (energiachiara.it, comparasemplice.it, selectra.net, luce-gas.it)",
+    "verification_required": false,
+    "verification_note": "Valori PUN/PSV reali da fonti pubbliche GME consolidate (gennaio→aprile 2026). Maggio 2026 è valore parziale aggiornato al 9-10 maggio. Aggiornare a fine mese.",
+    "unit_luce": "€/kWh (PUN monthly avg, base monoraria)",
+    "unit_gas": "€/Smc (PSV monthly avg, conversione da €/MWh tramite PCS gas 0.01058 m³/kWh)",
+    "refresh_command": "python3 scripts/refresh_pun.py (TBD: scrape GME diretto)"
+  },
+  "pun_monthly": [
+    {"month": "2026-01", "date_label": "Gennaio 2026", "value": 0.1327, "value_mwh": 132.66, "source": "energiachiara.it citing GME"},
+    {"month": "2026-02", "date_label": "Febbraio 2026", "value": 0.1144, "value_mwh": 114.41, "source": "energiachiara.it citing GME"},
+    {"month": "2026-03", "date_label": "Marzo 2026", "value": 0.1434, "value_mwh": 143.36, "source": "energiachiara.it citing GME"},
+    {"month": "2026-04", "date_label": "Aprile 2026", "value": 0.1270, "value_mwh": 127.00, "source": "energiachiara.it citing GME"},
+    {"month": "2026-05", "date_label": "Maggio 2026 (parziale)", "value": 0.1213, "value_mwh": 121.27, "source": "selectra.net 9 maggio 2026, parziale fino al 10 maggio"}
+  ],
+  "psv_monthly": [
+    {"month": "2026-01", "date_label": "Gennaio 2026", "value": 0.404, "value_mwh": 37.75, "source": "energiachiara.it / GME"},
+    {"month": "2026-02", "date_label": "Febbraio 2026", "value": 0.374, "value_mwh": 34.94, "source": "energiachiara.it / GME"},
+    {"month": "2026-03", "date_label": "Marzo 2026", "value": 0.558, "value_mwh": 52.71, "source": "energiachiara.it / GME"},
+    {"month": "2026-04", "date_label": "Aprile 2026", "value": 0.492, "value_mwh": 46.50, "source": "luce-gas.it / GME"},
+    {"month": "2026-05", "date_label": "Maggio 2026 (parziale)", "value": 0.486, "value_mwh": 45.94, "source": "selectra.net 9 maggio 2026, parziale fino al 10 maggio"}
+  ]
+}

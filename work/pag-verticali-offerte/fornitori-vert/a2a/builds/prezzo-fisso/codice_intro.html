@@ -1,10 +1,11 @@
 <style>
 :root{--pvf-primary:#5a52ff;--pvf-primary-700:#3e38b2;--pvf-primary-50:#f6f5ff;--pvf-primary-100:#f1f0ff;--pvf-navy:#212430;--pvf-text:#383c4c;--pvf-muted:#63697f;--pvf-subtle:#81859a;--pvf-border:#e7e5e4;--pvf-bg-soft:#fafaf9;--pvf-success:#00bc7d;--pvf-warning:#fd9a00;--pvf-teal:#00c5af;--pvf-shadow:0 2px 12px 1px rgba(127,131,152,0.20)}
-.pvf-wrap{font-family:inherit !important;line-height:1.55}
-.pvf-wrap h2{font-weight:700;line-height:1.3;margin:32px 0 12px}
-.pvf-wrap h3{font-weight:700;line-height:1.3;margin:8px 0 4px}
-.pvf-wrap h4{font-weight:700;margin:8px 0 4px}
+.pvf-wrap{font-family:inherit !important;line-height:1.55;color:var(--pvf-text)}
+.pvf-h2{font-family:inherit !important;font-size:26px !important;font-weight:700 !important;line-height:1.25 !important;color:var(--pvf-navy) !important;margin:48px 0 16px !important;letter-spacing:-0.01em}
+.pvf-h3{font-family:inherit !important;font-size:19px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:20px 0 8px !important}
+.pvf-h4{font-family:inherit !important;font-size:16px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:12px 0 6px !important}
 .pvf-wrap p{margin:8px 0}
+@media(min-width:768px){.pvf-h2{font-size:32px !important;margin-top:64px !important}}
 .pvf-arera-pill{display:inline-block;background:#f0f3ff;color:var(--pvf-primary);padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;margin:8px 0}
 .pvf-toppick-list{margin:14px 0;padding-left:22px}
 .pvf-toppick-list li{margin:8px 0;font-size:15px;line-height:1.55}
@@ -48,6 +49,7 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 .pvf-body .specs td{padding:8px 4px;color:var(--pvf-text);font-weight:500}
 .pvf-sconto{margin:12px 0;background:#ecfeff;border:1px solid #a5f3fc;border-radius:6px;padding:10px 14px}
 .pvf-sconto h4{font-size:13px;color:#0e7490;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.pvf-sconto .pvf-sconto-narr{font-size:12px;color:#0e7490;margin:0 0 8px;line-height:1.5;font-style:italic}
 .pvf-sconto ul{margin:0;padding-left:18px;font-size:13px}
 .pvf-sconto li{margin:3px 0;color:var(--pvf-text)}
 .pvf-sconto-amt{font-weight:800;color:#0e7490}
@@ -138,12 +140,81 @@ details.pvf-card summary .pvf-sum-arrow{display:none}
 }
 </style>
 
+<style>
+.pvf-chart-acc{margin:18px 0;background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow)}
+.pvf-chart-acc[open]{border-color:var(--pvf-primary-100)}
+.pvf-chart-acc summary.pvf-chart-summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:14px;color:var(--pvf-primary);background:var(--pvf-primary-50);user-select:none;display:flex;align-items:center;gap:8px;font-family:inherit}
+.pvf-chart-acc summary.pvf-chart-summary::-webkit-details-marker{display:none}
+.pvf-chart-acc summary.pvf-chart-summary::marker{display:none}
+.pvf-chart-acc summary.pvf-chart-summary:after{content:" ▾";margin-left:auto;font-size:11px}
+.pvf-chart-acc[open] summary.pvf-chart-summary:after{content:" ▴"}
+.pvf-chart-icon{font-size:16px}
+.pvf-chart-body{padding:18px 20px;background:var(--pvf-bg-soft)}
+.pvf-chart-svg-wrap{background:#fff;border:1px solid var(--pvf-border);border-radius:6px;padding:12px;overflow-x:auto}
+.pvf-chart-svg{display:block;width:100%;height:auto;max-width:100%;font-family:inherit}
+.pvf-chart-svg .ax-line{stroke:#cbd5e1;stroke-width:1}
+.pvf-chart-svg .ax-tick{stroke:#cbd5e1;stroke-width:1}
+.pvf-chart-svg .ax-grid{stroke:#f1f5f9;stroke-width:1;stroke-dasharray:3 3}
+.pvf-chart-svg .ax-label{font-size:11px;fill:var(--pvf-muted)}
+.pvf-chart-svg .ax-title{font-size:11px;fill:var(--pvf-muted);font-weight:600}
+.pvf-chart-svg .line-pun{stroke:#64748b;stroke-width:2.2;fill:none}
+.pvf-chart-svg .line-fisso{stroke:var(--pvf-success);stroke-width:2.6;fill:none}
+.pvf-chart-svg .line-var{stroke:var(--pvf-warning);stroke-width:2.4;fill:none;stroke-dasharray:5 4}
+.pvf-chart-svg .pt-pun{fill:#64748b}
+.pvf-chart-svg .pt-fisso{fill:var(--pvf-success)}
+.pvf-chart-svg .pt-var{fill:var(--pvf-warning)}
+.pvf-chart-svg .legend-txt{font-size:11px;font-weight:600;fill:var(--pvf-text)}
+.pvf-chart-svg .legend-box{stroke-width:0}
+.pvf-chart-caption{margin-top:14px}
+.pvf-chart-intro{font-size:14px;line-height:1.55;color:var(--pvf-text);margin:6px 0 12px}
+.pvf-chart-takeaway-title{font-size:13px;font-weight:700;color:var(--pvf-navy);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.3px}
+.pvf-chart-takeaway{margin:6px 0 12px;padding-left:22px}
+.pvf-chart-takeaway li{font-size:13px;line-height:1.55;margin:5px 0;color:var(--pvf-text)}
+.pvf-chart-takeaway li strong{color:var(--pvf-navy)}
+.pvf-chart-method{font-size:11px;color:var(--pvf-subtle);margin:10px 0 0;line-height:1.5;border-top:1px solid var(--pvf-border);padding-top:10px}
+@media(max-width:720px){
+.pvf-chart-body{padding:14px}
+.pvf-chart-svg-wrap{padding:8px}
+.pvf-chart-acc summary.pvf-chart-summary{padding:12px 14px;font-size:13px}
+}
+.pvf-podio-tariff{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 14px}
+.pvf-podio-card{background:#fff;border:1px solid var(--pvf-border);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--pvf-shadow);position:relative;overflow:hidden}
+.pvf-podio-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pvf-primary)}
+.pvf-podio-card.gas:before{background:var(--pvf-warning)}
+.pvf-podio-label{font-size:11px;font-weight:700;color:var(--pvf-muted);text-transform:uppercase;letter-spacing:.4px}
+.pvf-podio-axis-pill{display:inline-block;background:var(--pvf-primary-50);color:var(--pvf-primary);padding:3px 9px;border-radius:9999px;font-size:11px;font-weight:700;margin:0}
+.pvf-podio-axis-pill.gas{background:#fff7ed;color:var(--pvf-warning)}
+.pvf-podio-name{font-size:17px;font-weight:800;color:var(--pvf-navy);margin:2px 0;line-height:1.3}
+.pvf-podio-price{font-size:22px;font-weight:800;color:var(--pvf-primary);line-height:1}
+.pvf-podio-card.gas .pvf-podio-price{color:var(--pvf-warning)}
+.pvf-podio-price small{font-size:12px;font-weight:500;color:var(--pvf-muted)}
+.pvf-podio-blurb{font-size:12px;color:var(--pvf-muted);line-height:1.45}
+@media(max-width:720px){
+.pvf-podio-tariff{grid-template-columns:1fr;gap:12px}
+.pvf-podio-card{padding:14px 16px}
+.pvf-podio-name{font-size:16px}
+.pvf-podio-price{font-size:20px}
+}
+</style>
+
 <div class="pvf-wrap">
-<p>Su questa pagina trovi tutte le offerte di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> a prezzo fisso (luce + gas) attive sul mercato libero, confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. Sotto trovi i due top pick del mese, la dashboard completa, la spiegazione di come funziona il prezzo fisso, la timeline cambio fornitore, voltura/subentro/allaccio, i numeri verde e i commenti reali. Per capire quando conviene il prezzo variabile leggi la guida <a href="https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/">prezzo fisso o indicizzato</a>.</p>
-<ul class="pvf-toppick-list">
-<li><strong>Top 1ª scelta</strong> — A2A Click Luce a circa <strong>66,79 €/mese</strong> (durata 12 mesi)</li>
-<li><strong>Top 2ª scelta</strong> — A2A Start Luce a circa <strong>67,18 €/mese</strong> (durata 24 mesi)</li>
-</ul>
+<p>In questa pagina raccogliamo tutte le offerte <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> a prezzo fisso ancora attive sul mercato libero, sia per la luce sia per il gas. Sotto trovi due podio: la migliore offerta luce e la migliore offerta gas, entrambe a prezzo fisso. Più in basso dividiamo il listino in due sezioni — prima tutte le luce prezzo fisso, poi tutte le gas prezzo fisso — e per ciascuna un grafico interattivo mostra come si è mossa la migliore offerta prezzo fisso contro l'andamento dell'indice PUN e contro la migliore offerta variabile negli ultimi mesi. Per capire quando conviene il variabile apri la guida <a href="https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/">prezzo fisso o indicizzato</a>.</p>
+<div class="pvf-podio-tariff">
+<div class="pvf-podio-card luce">
+<span class="pvf-podio-label">Migliore offerta fisso luce</span>
+<span class="pvf-podio-axis-pill">luce · fisso</span>
+<div class="pvf-podio-name">A2A Click Luce</div>
+<div class="pvf-podio-price">66,79 €/mese <small>(stima consumi medi)</small></div>
+<div class="pvf-podio-blurb">prezzo fisso, durata 12 mesi</div>
+</div>
+<div class="pvf-podio-card gas">
+<span class="pvf-podio-label">Migliore offerta fisso gas</span>
+<span class="pvf-podio-axis-pill gas">gas · fisso</span>
+<div class="pvf-podio-name">A2A Click - Gas</div>
+<div class="pvf-podio-price">135,20 €/mese <small>(stima consumi medi)</small></div>
+<div class="pvf-podio-blurb">prezzo fisso, durata 12 mesi</div>
+</div>
+</div>
 <details class="pvf-stima-acc">
 <summary>Come calcoliamo le stime in bolletta</summary>
 <div class="pvf-stima-body">

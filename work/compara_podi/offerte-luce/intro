@@ -1,4 +1,4 @@
-<ppn-intro>Abbiamo analizzato il mercato libero per selezionare le <strong>3 migliori offerte luce</strong> di $italy_mese_anno$ ordinate per stima mensile: <strong>CVA 7</strong> di CVA Energie, <strong>MIA LUCE FIX WEB</strong> di Magis Energia ed <strong>Energia PuntoFisso 12 mesi</strong> di Engie Italia. In questa pagina confronti anche le migliori <strong>offerte luce a prezzo fisso</strong> e le <strong>offerte luce a prezzo variabile</strong>, con focus su prezzo energia, quota fissa e convenienza reale in bolletta.</ppn-intro>
+<ppn-intro>A <strong>$italy_mese_anno$</strong>, condizionato dai recenti <a href="https://www.papernest.it/luce-gas/mercato-energetico/">risvolti geopolitici e dall'andamento del PUN</a>, il podio delle <strong>migliori offerte luce</strong> a prezzo fisso del mercato libero è: <strong>Magis Energia</strong>, <strong>Engie Italia</strong> e <strong>Dolomiti Energia</strong>. In pagina anche la classifica completa <strong>fisso</strong> e <strong>variabile</strong>, con focus su prezzo energia, quota fissa e convenienza in bolletta.</ppn-intro>
 
 <style>
   a.ppn-pill-button {
@@ -24,32 +24,166 @@
   }
 </style>
 
- <div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px; margin-bottom: 24px;">
+ <div style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #f0f3ff; border: 1px solid #e0e7ff; border-radius: 50px; margin-bottom: 4px;">
         <span style="height: 5px; width: 8px; background-color: #5a52ff; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
         <span style="font-size: 11px; font-weight: 600; color: #5a52ff;">
             Aggiornato con dati GME e ARERA a: $IT_today_date$
         </span>
     </div>
+<div style="margin-top: 0; margin-bottom: 6px; max-width: 860px;">
+  <ppn-accordion title="Metodologia: come abbiamo costruito la classifica" as="div">
+    <p style="margin: 0 0 10px 0;">La classifica è il risultato di un processo strutturato basato su dati pubblici e su un criterio di calcolo uniforme. Qui sotto la spiegazione di ogni passaggio.</p>
 
-
-<div style="margin-top: 8px; margin-bottom: 6px; max-width: 860px;">
-  <ppn-accordion title="Come scegliamo le offerte migliori" as="div">
-    <p style="margin: 0 0 8px 0;">
-      La classifica delle migliori offerte luce in questa pagina è ordinata per <strong>stima mensile</strong>, così ogni offerta viene confrontata sullo stesso profilo di consumo:
-    </p>
-    <ul style="margin: 0; padding-left: 18px; line-height: 1.5;">
-      <li><strong>Consumo tipo</strong>: 2.700 kWh/anno, pari a 225 kWh/mese.</li>
-      <li><strong>Offerte fisse</strong>: prezzo F1 per 225 kWh più quota fissa commerciale mensile.</li>
-      <li><strong>Offerte variabili</strong>: PUN di aprile 2026 più spread dell'offerta, moltiplicato per 225 kWh, più quota fissa commerciale mensile.</li>
-      <li><strong>Controllo editoriale</strong>: condizioni, durata del prezzo, area di disponibilità e affidabilità del fornitore sono usate per spiegare pro e contro.</li>
+    <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Fonti dati e aggiornamento</h3>
+    <ul style="margin: 0 0 10px 18px; line-height: 1.5; font-size:13px;">
+      <li><strong>PUN</strong>: rilevazioni ufficiali del <a href="https://www.mercatoelettrico.org/it/" rel="nofollow noopener" target="_blank">GME</a>, riferimento aprile 2026 pari a 0,13633 €/kWh.</li>
+      <li><strong>Condizioni delle offerte</strong>: portale offerte ARERA e schede pubbliche dei fornitori, aggiornate alla data in cima alla pagina.</li>
+      <li><strong>Cadenza</strong>: classifica ricalcolata ogni mese con PUN più recente e con eventuali variazioni di prezzi e quote fisse.</li>
     </ul>
+
+    <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Profilo di consumo</h3>
+    <p style="margin: 0 0 10px 0;font-size:13px;">Tutte le stime sono calcolate sullo stesso <strong>profilo tipo</strong>: 2.700 kWh/anno (225 kWh/mese), tariffa monoraria. Se il tuo consumo è diverso, la stima va ricalcolata in proporzione.</p>
+
+    <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Formula di calcolo della stima mensile</h3>
+    <ul style="margin: 0 0 10px 18px; line-height: 1.5; font-size:13px;">
+      <li><strong>Fisso</strong>: stima = (F1 €/kWh × 225) + quota fissa mensile.</li>
+      <li><strong>Variabile</strong>: stima = ((PUN aprile 2026 + spread) × 225) + quota fissa mensile.</li>
+      <li>Le stime includono solo componente energia e quota fissa di commercializzazione. <strong>Non includono</strong> oneri di sistema, trasporto, accise e IVA: voci regolate ARERA, uguali per tutti i fornitori del mercato libero.</li>
+    </ul>
+
+    <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Criteri editoriali del podio</h3>
+    <ol style="margin: 0 0 10px 18px; line-height: 1.5; font-size:13px;">
+      <li><strong>Durata blocco prezzo</strong> (fisso) o <strong>spread sul PUN</strong> (variabile).</li>
+      <li><strong>Quota fissa annua</strong> di commercializzazione.</li>
+      <li><strong>Condizioni contrattuali</strong>: area di disponibilità, riserve "solo nuovi clienti" o "solo web", energia rinnovabile certificata.</li>
+      <li><strong>Affidabilità del fornitore</strong>: recensioni pubbliche, segnalazioni ARERA, continuità servizio.</li>
+    </ol>
+
+    <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Relazione coi fornitori</h3>
+    <p style="margin: 0 0 10px 0;font-size:13px;">Papernest è un <strong>intermediario indipendente</strong>. Alcuni fornitori in pagina (badge "Partner Papernest") hanno un accordo commerciale con noi e ci riconoscono una remunerazione in caso di attivazione tramite il nostro servizio. L'accordo <strong>non influenza i prezzi che paghi</strong> (sono quelli pubblicati dal fornitore e dal portale offerte ARERA) ma rende possibile l'attivazione telefonica al numero 02 94 75 68 03, riservata alle offerte partner. Le offerte non partner restano in classifica al loro posto e si attivano sul sito del fornitore.</p>
+
+    <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Limiti delle stime</h3>
+    <p style="margin: 0;font-size:13px;">Le stime sono indicative e non costituiscono un preventivo. Il costo reale in <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a> dipende da consumi effettivi, zona, oneri e imposte regolati da <a href="https://www.papernest.it/luce-gas/mercato-energetico/arera/">ARERA</a> e da eventuali condizioni promozionali. Prima di attivare un'offerta consulta sempre la <strong>Scheda Sintetica</strong> e le <strong>Condizioni Tecniche Economiche</strong> pubblicate dal fornitore e dal portale offerte ARERA.</p>
   </ppn-accordion>
 </div>
 
-<div style="margin-top: -20px;">
-  <ppn-podium podium-title="" podium-items="[ { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/cva.png&quot;, &quot;title&quot;: &quot;CVA 7&quot;, &quot;subtitle&quot;: &quot;Stima 25,21 €/mese | F1 0,0987 €/kWh&quot;, &quot;rating&quot;: 5, &quot;highlighted&quot;: true, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot; }, { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png&quot;, &quot;title&quot;: &quot;MIA LUCE FIX WEB&quot;, &quot;subtitle&quot;: &quot;Stima 29,38 €/mese | F1 0,095 €/kWh&quot;, &quot;rating&quot;: 4.5, &quot;cta_app_label&quot;: &quot;Ti richiamiamo!&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;02 94 75 68 03&quot;, &quot;cta_call_url&quot;: &quot;tel:0294756803&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: true }, { &quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png&quot;, &quot;title&quot;: &quot;Energia PuntoFisso 12 mesi&quot;, &quot;subtitle&quot;: &quot;Stima 32,15 €/mese | F1 0,1162 €/kWh&quot;, &quot;rating&quot;: 4.0, &quot;cta_app_label&quot;: &quot;Ti richiamiamo!&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;02 94 75 68 03&quot;, &quot;cta_call_url&quot;: &quot;tel:0294756803&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: true } ]"></ppn-podium>
+<style>
+.cpv-podium { display: flex; gap: 12px; max-width: 920px; margin: 0 auto 16px; align-items: stretch; flex-wrap: nowrap; }
+.cpv-card { flex: 1 1 0; min-width: 0; background: #fff; border: 2px solid #5A51FF; border-radius: 12px; padding: 14px; box-shadow: 0 4px 16px rgba(90,82,255,0.12); display: flex; flex-direction: column; text-align: center; font-family: Arial, sans-serif; box-sizing: border-box; }
+.cpv-card--np { border-color: #ceccff; }
+.cpv-card--first { flex: 1.3 1 0; padding: 20px 16px; border-width: 3px; box-shadow: 0 6px 22px rgba(90,82,255,0.22); }
+.cpv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.cpv-rank { font-size: 22px; line-height: 1; }
+.cpv-card--first .cpv-rank { font-size: 30px; }
+.cpv-badge { display: inline-flex; align-items: center; height: 22px; font-size: 10px; font-weight: 800; padding: 0 10px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; line-height: 1; }
+.cpv-badge--partner { background: #5a52ff; color: #fff; box-shadow: 0 2px 6px rgba(90,82,255,0.35); }
+.cpv-badge--np { background: #f6f5ff; color: #5a52ff; border: 1px solid #ceccff; }
+.cpv-logo { height: 48px; display: flex; align-items: center; justify-content: center; margin: 4px 0 8px; }
+.cpv-card--first .cpv-logo { height: 60px; }
+.cpv-logo img { max-height: 100%; max-width: 140px; object-fit: contain; }
+.cpv-card--first .cpv-logo img { max-width: 170px; }
+.cpv-name { font-size: 16px; font-weight: 700; color: #212430; line-height: 1.25; margin-bottom: 4px; }
+.cpv-card--first .cpv-name { font-size: 19px; }
+.cpv-rating { font-size: 12px; color: #555; margin-bottom: 8px; }
+.cpv-price { font-size: 26px; font-weight: 700; color: #5a51ff; line-height: 1.1; }
+.cpv-card--first .cpv-price { font-size: 34px; }
+.cpv-price small { font-size: 13px; color: #555; font-weight: 400; }
+.cpv-card--first .cpv-price small { font-size: 15px; }
+.cpv-sub { font-size: 11px; color: #666; margin: 4px 0 12px; }
+.cpv-cta-box { margin-top: auto; background: #f5f5ff; border: 1px solid #d8dcff; border-radius: 10px; padding: 10px; }
+.cpv-cta-label { font-size: 10px; font-weight: 800; color: #5a52ff; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+.cpv-cta { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 12px; background: #5a52ff; color: #fff !important; border-radius: 9999px; font-weight: 700; font-size: 13px; text-decoration: none; box-shadow: 0 2px 6px rgba(90,82,255,0.25); white-space: nowrap; }
+.cpv-cta--phone { background: #00c5af; box-shadow: 0 2px 6px rgba(0,197,175,0.3); }
+.cpv-fine { font-size: 10px; color: #666; margin-top: 6px; line-height: 1.35; }
+/* Desktop: 🥇 center, 🥈 left, 🥉 right */
+@media (min-width: 769px) {
+  .cpv-card:nth-child(1) { order: 2; }
+  .cpv-card:nth-child(2) { order: 1; }
+  .cpv-card:nth-child(3) { order: 3; }
+}
+/* Mobile: 🥇 full-width row 1, 🥈 + 🥉 split row 2 */
+@media (max-width: 768px) {
+  .cpv-podium { flex-wrap: wrap; gap: 10px; }
+  .cpv-card { flex: 0 0 calc(50% - 5px); min-width: 0; padding: 12px 10px; }
+  .cpv-card--first { flex: 0 0 100%; padding: 14px; border-width: 2px; }
+  .cpv-card--first .cpv-rank { font-size: 24px; }
+  .cpv-card--first .cpv-logo { height: 50px; }
+  .cpv-card--first .cpv-logo img { max-width: 150px; }
+  .cpv-card--first .cpv-name { font-size: 17px; }
+  .cpv-card--first .cpv-price { font-size: 28px; }
+  .cpv-card--first .cpv-price small { font-size: 13px; }
+  .cpv-card .cpv-name { font-size: 13px; line-height: 1.2; }
+  .cpv-card .cpv-price { font-size: 20px; }
+  .cpv-card .cpv-price small { font-size: 11px; }
+  .cpv-card .cpv-logo { height: 38px; }
+  .cpv-card .cpv-logo img { max-width: 110px; }
+  .cpv-card .cpv-rating { font-size: 11px; margin-bottom: 6px; }
+  .cpv-card .cpv-sub { font-size: 10px; margin: 2px 0 8px; }
+  .cpv-card .cpv-badge { height: 18px; font-size: 8.5px; padding: 0 6px; letter-spacing: 0.2px; }
+  .cpv-card .cpv-rank { font-size: 18px; }
+  .cpv-card .cpv-cta-box { padding: 8px; }
+  .cpv-card .cpv-cta-label { font-size: 8.5px; margin-bottom: 6px; }
+  .cpv-card .cpv-cta { padding: 8px 6px; font-size: 11px; }
+  .cpv-card .cpv-fine { font-size: 8.5px; margin-top: 4px; }
+  .cpv-card--first .cpv-cta { padding: 11px 14px; font-size: 13px; }
+  .cpv-card--first .cpv-cta-label { font-size: 10px; }
+  .cpv-card--first .cpv-fine { font-size: 10px; }
+}
+</style>
+
+<div class="cpv-podium" aria-label="Top 3 offerte luce prezzo fisso">
+  <div class="cpv-card cpv-card--first">
+    <div class="cpv-head">
+      <span class="cpv-rank">🥇</span>
+      <span class="cpv-badge cpv-badge--partner">Partner Papernest</span>
+    </div>
+    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis Energia"></div>
+    <div class="cpv-name">MIA LUCE FIX WEB</div>
+    <div class="cpv-rating">⭐ <b>5/5</b></div>
+    <div class="cpv-price">29,38 €<small>/mese</small></div>
+    <div class="cpv-sub">F1: 0,095 €/kWh</div>
+    <div class="cpv-cta-box">
+      <div class="cpv-cta-label">Attiva con Papernest</div>
+      <a class="cpv-cta cpv-cta--phone" href="tel:0294756803">02 94 75 68 03</a>
+      <div class="cpv-fine">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
+    </div>
+  </div>
+  <div class="cpv-card">
+    <div class="cpv-head">
+      <span class="cpv-rank">🥈</span>
+      <span class="cpv-badge cpv-badge--partner">Partner Papernest</span>
+    </div>
+    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie Italia"></div>
+    <div class="cpv-name">Energia PuntoFisso 12 mesi</div>
+    <div class="cpv-rating">⭐ <b>4,5/5</b></div>
+    <div class="cpv-price">32,15 €<small>/mese</small></div>
+    <div class="cpv-sub">F1: 0,1162 €/kWh</div>
+    <div class="cpv-cta-box">
+      <div class="cpv-cta-label">Attiva con Papernest</div>
+      <a class="cpv-cta cpv-cta--phone" href="tel:0294756803">02 94 75 68 03</a>
+      <div class="cpv-fine">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
+    </div>
+  </div>
+  <div class="cpv-card cpv-card--np">
+    <div class="cpv-head">
+      <span class="cpv-rank">🥉</span>
+      <span class="cpv-badge cpv-badge--np">Non partner</span>
+    </div>
+    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia"></div>
+    <div class="cpv-name">FISSO LUCE 120</div>
+    <div class="cpv-rating">⭐ <b>4/5</b></div>
+    <div class="cpv-price">32,28 €<small>/mese</small></div>
+    <div class="cpv-sub">F1: 0,1168 €/kWh</div>
+    <div class="cpv-cta-box">
+      <div class="cpv-cta-label">Vai al sito ufficiale</div>
+      <a class="cpv-cta" href="https://www.dolomitienergia.it/casa/luce/" target="_blank" rel="noopener">Scopri di più</a>
+      <div class="cpv-fine">Attivazione direttamente sul sito del fornitore</div>
+    </div>
+  </div>
 </div>
 
 <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
 
 <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+$IT_NRJ0_no_foto_menu_mobile$

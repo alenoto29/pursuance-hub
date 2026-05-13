@@ -1,12 +1,26 @@
 <div class="pvf-wrap">
 <h2 class="pvf-h2">{{H2_CAROUSEL}}</h2>
 <p>{{INTRO_CAROUSEL}}</p>
-<div class="pvf-carousel">
-<button class="pvf-carousel-nav prev" aria-label="Precedente">‹</button>
-<button class="pvf-carousel-nav next" aria-label="Successivo">›</button>
-<div class="pvf-carousel-track">
+<div class="pvf-carousel" data-pvf-carousel>
+<button class="pvf-carousel-nav prev" type="button" aria-label="Precedente" data-pvf-carousel-prev>‹</button>
+<button class="pvf-carousel-nav next" type="button" aria-label="Successivo" data-pvf-carousel-next>›</button>
+<div class="pvf-carousel-track" data-pvf-carousel-track>
 {{REVIEW_CARDS_LOOP}}
 </div>
 </div>
+<script>setTimeout(function(){try{
+var carousels=document.querySelectorAll('[data-pvf-carousel]');
+carousels.forEach(function(car){
+var track=car.querySelector('[data-pvf-carousel-track]');
+var prev=car.querySelector('[data-pvf-carousel-prev]');
+var next=car.querySelector('[data-pvf-carousel-next]');
+if(!track||!prev||!next)return;
+function step(){var c=track.querySelector('.pvf-carousel-card');return c?c.getBoundingClientRect().width+14:340;}
+prev.addEventListener('click',function(e){e.preventDefault();track.scrollBy({left:-step(),behavior:'smooth'});});
+next.addEventListener('click',function(e){e.preventDefault();track.scrollBy({left:step(),behavior:'smooth'});});
+function sync(){var max=track.scrollWidth-track.clientWidth-2;prev.style.opacity=track.scrollLeft<=2?'0.4':'1';next.style.opacity=track.scrollLeft>=max?'0.4':'1';}
+track.addEventListener('scroll',sync);sync();
+});
+}catch(e){}},300);</script>
 {{CTA_END}}
 </div>

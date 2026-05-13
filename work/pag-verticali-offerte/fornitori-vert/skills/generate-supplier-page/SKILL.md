@@ -68,6 +68,18 @@ Skeleton custom (NON è offerte-vert generic). Vedi mockup v4 in `.superpowers/b
 7. **WP hygiene post-build**: awk check blank lines `<style>`/`<script>`, inline style <500, no inline handler, no `tel:`.
 8. **AEO gaps integration**: ogni topic in `aeo_gaps.md` ⊆ topics nel body/FAQ. Audit_trace check.
 
+## H2 wording rule (cross-skill, non-negoziabile)
+
+Tutti gli H2 devono essere **humanizzati e catchy**. Vietato:
+
+- **Pattern `X: Y`** (template-y, AI-sounding). Es. ❌ "Numeri verde: chi chiamare" → ✅ "Chi chiamare e per quale motivo"
+- **Brand name in OGNI H2** (spam stuffing, Google penalizza). Brand consentito SOLO in H1 (è la pagina del fornitore — segnale SEO necessario) e in MAX 1-2 H2 dove il brand è naturalmente parte del concetto (es. "Lo switch verso {BRAND} dura 30-60 giorni"). Negli altri H2 omettere e lasciare che il contesto pagina (H1, paragrafi, URL) renda chiaro di chi si parla
+- **Aggettivi promozionali in H1**: "Migliori", "Top", "Best" + brand = trigger spam. Preferire "Offerte {BRAND} di {MESE_ANNO}" senza superlativi
+- **Vague intensifier**: "tutto sul", "guida completa", "scopri tutte le"
+- **Stuffing keyword**: ripetere `{AXIS}` + `{BRAND}` in 80% degli H2 = pattern alert SEO
+
+Verifica deterministica: `score_headings.py` (team-kit/page-checker) → `page_verdict GREEN`, `page_avg_ai < 20`, `page_avg_spam < 20`. Cross-page: nessun H2 con `repeated_starter`. Variant library `references/wording_variants.json` codifica questo principio in 8 varianti × 6 sezioni — 6/8 senza {BRAND}, 2/8 con {BRAND} solo dove serve.
+
 ## Test Prompts
 
 (7 test in spec sezione 11)
