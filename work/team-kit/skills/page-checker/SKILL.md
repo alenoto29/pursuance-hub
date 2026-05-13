@@ -1,340 +1,224 @@
 ---
 name: page-checker
-description: "Audit rigoroso pagina papernest.it su 5 pilastri: heading AI/spam scoring, fact-check, qualita italiano deep, internal linking + anchor, CTA consistency + Gulpease. Trigger: 'check page', 'controlla pagina', 'audit pagina', URL di pagina papernest.it"
+description: "Audit qualità pagina migrata: H1/H2 spam+AI detection, fact-checking info in pagina, qualità italiano vs benchmark Paisà. Trigger: 'check page', 'controlla pagina', 'audit migrazione', 'verifica pagina', URL di pagina papernest.it"
 ---
 
-# Page Checker v2
+# Page Checker
 
-Audit editoriale rigoroso di pagine papernest.it. Obiettivo: trovare **ogni** problema, anche minore. Non si accetta "tutto bene" senza prova del double-check.
+Audit approfondito di una pagina web papernest.it su tre pilastri: qualità heading (spam/AI), accuratezza informazioni, qualità linguistica italiana.
 
 ## Intent
 
-- **Obiettivo**: report quantitativo e azionabile che elenchi ogni finding reale su 5 pilastri, con severita e fix specifico
-- **Ottimizza per**: copertura (nessun problema ignorato) + rigore (anche pelo nell'uovo) + azionabilita (ogni finding ha un fix)
-- **Sacrifica**: velocita e "simpatia" del tono — meglio 5 finding bassi in piu che 1 vero problema mancato
-- **Successo**: il report elenca tutti i problemi reali, documenta i pass di double-check, verdetto supportato da evidenza numerica
-- **Fallimento**: verdetto "Pubblicabile" senza almeno 2 pass di verifica; finding generici ("potrebbe migliorare"); nessuna proposta di rewrite per heading YELLOW/RED
+- **Obiettivo**: Report completo che permetta di decidere se la pagina è pubblicabile o necessita interventi, con fix specifici per ogni problema
+- **Ottimizza per**: Copertura (nessun problema ignorato) + azionabilità (ogni finding ha una proposta di fix)
+- **Sacrifica**: Velocità — l'analisi deve essere approfondita, non superficiale
+- **Successo**: Il report elenca tutti i problemi reali della pagina, con proposte concrete. Zero falsi negativi su errori fattuali
+- **Fallimento**: Report generico ("il testo potrebbe essere migliorato") senza indicazioni specifiche
 
 ## Gotchas
 
-1. **"Tutto bene" vietato**: se un pilastro non produce finding al primo pass, OBBLIGO di pass 2 con soglie abbassate. Documentare entrambi i pass nel report
-2. **Fingerprint anchor non esatti**: "tariffa" vs "tariffe" matcha con normalizzazione lemma-leggera; "luce" vs "energia elettrica" NO (sono token diversi). Non alzare artificialmente i match
-3. **Gulpease fuorviante da solo**: un testo puo avere Gulpease 65 e contenere errori grammaticali gravi. Mai usare Gulpease come unico indicatore di qualita
-4. **CSV link pool stale**: prima del pillar 4, verificare data di `work/nrj0_17_04_export (1).csv`. Se > 30 giorni, segnalare rischio stale
-5. **Prezzi energia cambiano mensilmente**: tutti i prezzi in pagina senza data esplicita = finding Medio minimo. Non accettare "si capisce dal contesto"
-6. **H2 spam score basso ma page_avg_ai alto**: l'aggregate page-level pesa quanto le singole H2. Check a entrambi i livelli
-7. **Orari papernest**: verificare sempre contro `https://www.papernest.it/contact/` live. Molte landing hanno orari datati
-8. **CTA dice "luce" su pagina dual**: check incoerenza semantica, non solo testo letterale
-9. **Target 10 link in-body**: pagina media papernest.it deve avere >= 10 internal link con anchor pertinente. Count < 10 = finding Medio fisso + obbligo di proporre N link mancanti con posizione esatta (sotto quale H2, paragrafo, frase) e anchor text. Mai "linking OK" con 4 link
+Da popolare dopo 3-5 usi reali.
+
+Anticipazioni basate su skill simili:
+- **Fact-checking parziale**: Se non riesci a verificare un dato online, segnalalo esplicitamente come "NON VERIFICATO — controllare manualmente" anziché ignorarlo
+- **Falsi positivi AI**: Una frase ben strutturata non è automaticamente AI. Cercare cluster di segnali, non singole occorrenze
+- **Numeri verdi cambiati**: I numeri verdi dei fornitori cambiano. Verificare SEMPRE sul sito ufficiale del fornitore, non fidarsi della cache
+- **Prezzo senza data**: Un prezzo senza data di validità è SEMPRE un finding critico
 
 ## Runtime Rules
 
-1. **Fetch la pagina** dall'URL. Fallimento → STOP e segnala
-2. **Leggi i 5 file references/** PRIMA di analizzare — sono i criteri
-3. **Verifica preprocess link pool**: se `data/link_pool.json` manca, esegui `scripts/preprocess_link_pool.py` prima di pillar 4
-4. **5 pilastri OBBLIGATORI in ordine**: (1) Heading scoring, (2) Fact-check, (3) Linguistica profonda, (4) Internal linking, (5) CTA consistency + Gulpease. MAI saltarne uno
-5. **Ogni finding ha**: problema + posizione + severita (Critico/Medio/Basso) + fix proposto concreto
-6. **Anti-complacency**: se un pilastro produce 0 finding, eseguire pass 2 con soglie abbassate e documentarlo nel report
-7. **Fact-check online**: ogni claim verificabile ha stato esplicito (✓ Confermato / ⚠ Non confermato / ✗ Errato / ⏰ Obsoleto). Mai "ok" senza fonte
-8. **Output in italiano**, termini tecnici SEO in inglese. Report markdown, struttura fissa (vedi § Output)
+1. **Fetch la pagina** dall'URL fornito. Se il fetch fallisce, STOP e segnala
+2. **Leggi i file di riferimento** nella cartella `references/` PRIMA di analizzare — contengono i criteri esatti
+3. **Tre pilastri in ordine**: (1) Heading quality, (2) Fact-checking, (3) Qualità italiano. Non saltarne nessuno
+4. **Ogni finding ha**: problema specifico + dove si trova + severità (Critico/Medio/Basso) + proposta di fix
+5. **Fact-check online**: Verifica numeri verdi, informazioni fornitore, modalità di contatto cercando sul sito ufficiale del fornitore. Se non verificabile, segnalare come "DA VERIFICARE"
+6. **Non inventare fatti**: Se non trovi conferma online di un dato, NON affermare che è corretto. Segna come "non verificato"
+7. **Benchmark italiano**: Confronta il testo con i pattern in `references/italian-patterns.md` e gli exemplar in `references/italian-exemplars.md`
+8. **Output in italiano**: Il report è in italiano. Termini tecnici SEO restano in inglese
 
 ## Test Prompt
 
-**Test 1 — Pagina con H2 spam cluster + link rotto + errore grammaticale:**
-Input: URL con 3 H2 che iniziano tutti con "Come", numero verde non verificabile, link interno verso URL inesistente nel pool, "se avrebbe" invece di "se avesse".
-Output atteso:
-- P1: `repeated_h2_starter` flag + 1 rewrite per H2 RED
-- P2: numero verde stato "Non confermato" con riga "DA VERIFICARE"
-- P3: finding grammaticale Medio con correzione specifica
-- P4: link rotto Critico
-- P5: Gulpease calcolato con verdetto
-- Pass 2 documentato se qualche pilastro resta vuoto
+**Test 1 — Pagina con AI filler + numero verde sbagliato:**
+Input: URL di pagina con H2 che iniziano tutti con "Come..." e testo con "nell'attuale panorama energetico", "è fondamentale sottolineare", numero verde inventato.
+Output atteso: Report con finding Critico per numero verde, finding Medio per pattern AI negli H2, finding Medio per filler phrases. Ogni finding con riga specifica e alternativa proposta.
 
-**Test 2 — Pagina pulita (apparentemente):**
-Input: pagina ben scritta, nessun errore evidente.
-Output atteso: pass 1 + pass 2 documentati, almeno 3 finding bassi totali (trovati grazie al pass 2), verdetto realistico. Mai "0 finding".
+**Test 2 — Pagina pulita con errore grammaticale sottile:**
+Input: URL di pagina ben scritta ma con "se avrebbe" anziché "se avesse" e un accento sbagliato su "perchè".
+Output atteso: Pilastri 1 e 2 puliti. Pilastro 3 con 2 finding: congiuntivo errato (Medio) e accento acuto mancante (Basso). Proposta di correzione esatta.
 
-**Test 3 — 404:**
-Output atteso: report STOP con suggerimento di verificare URL. No analisi inventata.
+**Test 3 — Edge case: pagina non raggiungibile:**
+Input: URL che ritorna 404 o timeout.
+Output atteso: Report che segnala impossibilità di fetch, suggerisce di verificare URL e riprovare. No analisi inventata.
 
 ## Input
 
 **Obbligatorio:**
-- URL della pagina papernest.it
+- URL della pagina da controllare
 
 **Opzionale:**
-- Primary keyword (per scoring H2 — altrimenti skill la inferisce dall'H1)
-- Contesto aggiuntivo (es. "pagina migrata da sito X")
+- Contesto aggiuntivo (es. "è una pagina migrata da sito X", "focus su offerte luce")
 
-**Errore se manca:** no URL → richiedere URL e STOP.
+**Errore se manca:** Nessun URL fornito → chiedere l'URL e STOP
 
 ## Workflow
 
-### Step 0 — Prerequisites
-
-- Verifica `data/link_pool.json` esiste. Se no: `python3 work/team-kit/skills/page-checker/scripts/preprocess_link_pool.py`
-- Verifica `scripts/compute_gulpease.py` e `scripts/score_headings.py` presenti ed eseguibili
-
 ### Step 1 — Fetch e preparazione
 
-1. Fetch della pagina dall'URL
-2. Se errore (404, timeout, blocco): STOP, segnalare
-3. Estrarre:
-   - HTML completo + testo visibile
-   - H1 + tutti gli H2 (+ H3/H4 per gerarchia)
-   - Meta tag (title, description)
-   - Tutti `<a>` interni a papernest.it (escluso header/footer/breadcrumb)
-   - Tutti i CTA (button, phone box, form)
-   - Meta info: numeri verdi, prezzi, orari, date di validita
-4. Leggere i 5 file references/:
-   - `spam-ai-detection.md` (scoring H1/H2)
-   - `italian-patterns.md` (grammatica/sintassi/ortografia/coerenza)
-   - `internal-linking-rules.md` (link audit)
-   - `cta-consistency-rules.md` (CTA coerenza)
-   - `gulpease-index.md` (readability)
+1. Fetch della pagina dall'URL fornito
+2. Se errore (404, timeout, blocco): STOP, segnalare nel report
+3. Estrarre: HTML completo, testo visibile, heading (H1-H4), meta tag, link
+4. Leggere i file di riferimento:
+   - `references/spam-ai-detection.md` (regole spam/AI)
+   - `references/italian-patterns.md` (benchmark quantitativi)
+   - `references/italian-exemplars.md` (scansione rapida per calibrare il benchmark)
 
-### Step 2 — Pilastro 1: Heading AI/Spam Scoring
+### Step 2 — Pilastro 1: Heading Quality (Spam/AI Detection)
 
-1. Estrarre H1 + tutti gli H2
-2. Eseguire `score_headings.py` con input JSON `{h1, h2s, primary_keyword}`
-3. Per ogni H2 con `verdict != GREEN`: proporre rewrite scored (confronto before/after)
-4. Controlli strutturali: `repeated_h2_starter`, near-duplicates, hierarchy skip, H1 missing, solo 1 H2 su pagina lunga
-5. **Pass 2** se page_verdict = GREEN e 0 H2 YELLOW/RED: ricercare filler subtle ("strumento utile", "guida completa", "soluzione efficace"), rhythm monotony (H2 tutti stessa lunghezza ±3 char), topic drift H2 vs H1. Documentare nel report.
+Analizzare H1 e tutti gli H2 della pagina.
 
-### Step 3 — Pilastro 2: Fact-Check
+**Per H1:**
+- Lunghezza (target: 30-70 caratteri)
+- Contiene keyword principale senza stuffing?
+- Legge come un titolo naturale o come una query di ricerca?
+- Confronta con red flags in `references/spam-ai-detection.md`
 
-1. Estrarre ogni claim verificabile:
-   - Prezzi (€/kWh, €/Smc, canoni, bonus)
-   - Numeri di telefono
-   - Orari servizio
-   - Nomi offerta + fornitori (esistono? dati coerenti con sito ufficiale?)
-   - Date/validita
-   - Claim fattuali (anno fondazione, numero clienti, certificazioni)
-   - Dati normativi (ARERA, GSE, standard)
-2. Per ogni claim: cercare fonte ufficiale → classificare ✓/⚠/✗/⏰
-3. Flaggare prezzi senza data validita esplicita → Medio minimo
-4. **Pass 2** se 0 finding: ricercare citazioni datate ("aprile 2025" su pagina aprile 2026), unita di misura sbagliate ("kWh" invece di "MWh"), claim tautologici
+**Per ogni H2:**
+- Varietà: gli H2 iniziano in modi diversi?
+- Keyword presence senza stuffing
+- Gerarchia semantica corretta (H1 > H2 > H3, no salti)
+- Pattern ripetitivi (tutti uguali nella struttura?)
 
-### Step 4 — Pilastro 3: Linguistica profonda
+**Per il contenuto sotto ogni H2:**
+- Contare segnali AI dalla lista in `references/spam-ai-detection.md`
+- Verificare uniformità sospetta (frasi tutte stessa lunghezza, paragrafi tutti 3 frasi)
+- Score per sezione: 0-1 segnali = OK, 2-3 = Yellow, 4+ = Red
 
-1. **Grammatica** (pass dedicato): concordanze, congiuntivi, reggenze verbali, pronomi, articoli
-2. **Sintassi** (pass dedicato): analisi periodo, anacoluti, ambiguita soggetto, distribuzione frasi, connettori
-3. **Ortografia** (pass dedicato): accenti (acuto vs grave), apostrofi (po', qual e), maiuscole (giorni/mesi minuscoli), elisioni, ed/ad
-4. **Coerenza**: registro (tu), tono, coerenza topica sezione per sezione, coerenza lessicale
-5. **Gulpease**: campionare 3+ paragrafi, eseguire `compute_gulpease.py`, media di pagina
-6. **Benchmark quantitativo Paisa**: distribuzione frasi, virgole/100, connettori, sentence starters
-7. **Score complessivo 1-5** con rubrica pesata
-8. **Pass 2** se score >= 4: controllare un quarto paragrafo casuale, pass dedicato punteggiatura, pass dedicato tono. Documentare.
+### Step 3 — Pilastro 2: Fact-Checking
 
-### Step 5 — Pilastro 4: Internal Linking
+Estrarre dalla pagina tutti i claim verificabili:
+- Numeri verdi / numeri di telefono
+- Indirizzi e contatti
+- Prezzi e condizioni tariffarie
+- Nomi di offerte specifiche
+- Informazioni su modalità (attivazione, recesso, tempistiche)
+- Claim fattuali su fornitori (anno fondazione, numero clienti, ecc.)
+- Orari di servizio
 
-1. Estrarre `<a>` interni in-body (escludere nav/footer/breadcrumb). **Contare total_links**
-2. Per ogni link:
-   - L1 target esiste nel pool? (match `href` vs `permalink`)
-   - L2 anchor relevance: fingerprint overlap ≥ 0.60 = OK. Sotto soglia → Medio + proposta sostituzione
-   - L3 anchor quality (generico, stuffed, empty, nofollow)
-3. **L4 count check — target 10 in-body con anchor pertinente**:
-   - `total_links < 10` → finding Medio fisso. Obbligo di proporre `10 - total_links` link nuovi
-   - `total_links >= 10` → verificare senso di ognuno. Flaggare deboli/fuori topic, proporre sostituzioni
-   - Secondary: density 1-3 link/100 parole (flag over-linking su pagine corte)
-4. **Missed opportunities + posizioni obbligatorie**:
-   - Estrarre 2-4 word phrases dal body, match con `link_pool.json` fingerprint (soglia 0.70)
-   - Per ogni proposta specificare: **sotto quale H2 + paragrafo + frase** + anchor text suggerito + target URL
-   - Min proposte: `max(10 - total_links, 10)` se count < 10. Se count >= 10, almeno 5 upgrade
-5. Cannibalization light-check: se altra pagina pool condivide >= 3 token con H1 → flag
-6. **Pass 2** se 0 finding link + count >= 10: abbassare soglia missed-opportunity a 0.50 per proporre comunque upgrade. Documentare.
+Per ogni claim:
+1. Cercare conferma online (sito ufficiale fornitore, ARERA, fonti istituzionali)
+2. Classificare:
+   - **Confermato** ✓ — dato verificato con fonte
+   - **Non confermato** ⚠ — non trovata conferma, da verificare manualmente
+   - **Errato** ✗ — dato contrastante trovato online (citare fonte)
+   - **Obsoleto** ⏰ — dato probabilmente scaduto (prezzo senza data, offerta non più attiva)
 
-### Step 6 — Pilastro 5: CTA Consistency + Gulpease verdict
+### Step 4 — Pilastro 3: Qualità Italiano
 
-1. Estrarre primary intent da H1 (Compare / Attivare / Informare / Calcolare / Trasloco)
-2. Inventario CTA: testo, tipo (btn/call/form), posizione, phone/URL
-3. C1-C7 checks (topic match, consistency, phone validity, hours, density, friction, legal proximity)
-4. Hours: verifica live contro `https://www.papernest.it/contact/`
-5. Gulpease verdict incluso qui (calcolato in step 4 ma riportato come segnale cross)
-6. **Pass 2** se 0 finding: re-check phone numbers + hours contro live contact page. Documentare.
+Analizzare il testo visibile della pagina usando i benchmark da `references/italian-patterns.md`.
 
-### Step 7 — Report finale
+**Analisi quantitativa:**
+- Distribuzione lunghezza frasi (% short/medium/long/very long vs benchmark)
+- Densità connettori (quali e quanti per sezione)
+- Densità punteggiatura (virgole, punti e virgola, due punti per 100 parole)
+- Varietà sentence starters (% di frasi che iniziano con la stessa parola)
 
-Compilare report seguendo § Output.
+**Analisi qualitativa:**
+- Errori grammaticali (concordanze, coniugazioni, accenti)
+- Registro coerente ("tu" ovunque, nessun "Lei" o impersonale misto)
+- Naturalezza: il testo suona come scritto da un umano competente o da una macchina?
+- Leggibilità: frasi chiare, no ambiguità, soggetti espliciti
+- Wording: proporre riformulazioni dove il testo è goffo, ripetitivo o poco naturale
 
-**Validazione pre-consegna**:
-- [ ] Tutti e 5 i pilastri analizzati
-- [ ] Pass 2 documentato per ogni pilastro con 0 finding al pass 1
-- [ ] Ogni finding ha: problema + posizione + severita + fix concreto
-- [ ] Per ogni H2 YELLOW/RED: rewrite scored before/after
-- [ ] Fact-check: ogni claim classificato ✓/⚠/✗/⏰
-- [ ] Score italiano motivato + rubrica pesata
-- [ ] Gulpease calcolato su >= 3 campioni
-- [ ] Link audit con link_pool.json (data verificata)
-- [ ] Count link in-body >= 10, altrimenti N proposte nuove con posizione (H2+paragrafo+frase) + anchor
-- [ ] CTA inventario completo
-- [ ] Verdetto finale con numeri (critici/medi/bassi/Gulpease/score IT)
+**Score complessivo**: 1-5 (vedi rubrica in `references/italian-patterns.md`)
+
+### Step 5 — Report Finale
+
+Compilare il report seguendo il formato in Output.
+
+**Validazione pre-consegna:**
+- [ ] Tutti e 3 i pilastri analizzati
+- [ ] Ogni finding ha: problema + posizione + severità + fix proposto
+- [ ] Fact-check: ogni claim classificato (confermato/non confermato/errato/obsoleto)
+- [ ] Score italiano assegnato con motivazione
+- [ ] Verdetto finale presente
 
 ## Output
 
-Report markdown, struttura fissa:
+Report in markdown, struttura fissa:
 
-```markdown
+```
 # Page Check Report
 
-**URL**: [url]
-**Data analisi**: [YYYY-MM-DD]
-**Link pool version**: [timestamp data/link_pool.json]
+**URL**: [url analizzata]
+**Data analisi**: [data]
 **Verdetto**: [Pubblicabile ✓ | Fix necessari ⚠ | Da revisionare ✗]
 
 ---
 
 ## Riepilogo
 
-X critici | Y medi | Z bassi
-Score italiano: [1-5]/5  |  Gulpease: [0-100]  |  page_avg_ai: [0-100]  |  page_avg_spam: [0-100]
+X finding critici | Y medi | Z bassi
+Score italiano: [1-5]/5
 
-Pass 2 eseguiti: P1 [si/no], P2 [si/no], P3 [si/no], P4 [si/no], P5 [si/no]
+## 1. Heading Quality
 
----
+### H1
+[Analisi H1: testo, lunghezza, keyword, verdict]
 
-## 1. Heading Quality (AI/Spam Scoring)
+### H2 Structure
+[Tabella H2 con analisi per ognuno]
 
-### Scoring per-heading
-
-| Heading | Chars | Words | ai_score | spam_score | Verdict | Reasons |
-|---|---|---|---|---|---|---|
-| H1: "..." | 68 | 12 | 0 | 25 | GREEN | superlative_stack |
-| H2 #1: "..." | 52 | 8 | 5 | 0 | GREEN | query_like_start |
-
-### Aggregates
-- page_avg_ai: 8.2
-- page_avg_spam: 14.5
-- page_verdict: GREEN
-- repeated_h2_starter: {word: "come", count: 3, total: 7}
-
-### Rewrite proposte (per ogni YELLOW/RED)
-
-**Original** (ai=8 spam=40 YELLOW):
-"Le migliori offerte per la seconda casa: risparmia davvero in bolletta"
-Reasons: superlative_stack, too_long, vague_intensifier
-
-**Rewrite** (ai=0 spam=10 GREEN):
-"Tariffe seconda casa: confronto tra le offerte piu convenienti del mese"
-
-### Pass 2 (se pass 1 all-GREEN)
-[documentazione: filler subtle cercati, monotony check, topic drift check]
-
----
+### Segnali AI/Spam
+[Segnali trovati con conteggio e posizione]
 
 ## 2. Fact-Check
 
 | # | Claim | Fonte | Stato | Note |
-|---|---|---|---|---|
-| 1 | Prezzo X €/kWh | fornitore.it | ✗ | Reale: Y |
-| 2 | Numero 800.xxx | fornitore.it | ✓ | |
+|---|-------|-------|-------|------|
+| 1 | [claim trovato in pagina] | [fonte verifica] | ✓/⚠/✗/⏰ | [dettaglio] |
 
-### Pass 2
-[se 0 finding al pass 1]
+## 3. Qualità Italiano
 
----
+### Metriche
+| Metrica | Valore pagina | Benchmark | Stato |
+|---------|--------------|-----------|-------|
+| Avg parole/frase | ... | 21 | OK/⚠ |
+| Distribuzione frasi | ... | 27/28/25/19% | OK/⚠ |
+| Connettori/paragrafo | ... | 1-3 | OK/⚠ |
+| Virgole/100 parole | ... | 6-8 | OK/⚠ |
+| Registro | ... | "tu" | OK/⚠ |
 
-## 3. Qualita Italiano
+### Errori trovati
+[Lista errori: originale → correzione, con posizione]
 
-### Metriche quantitative
+### Proposte di riformulazione
+[Sezioni dove il wording può migliorare: originale → proposta, con motivazione]
 
-| Metrica | Valore | Benchmark | Stato |
-|---|---|---|---|
-| Avg parole/frase | 18 | 21 | ⚠ |
-| Distribuzione (S/M/L/VL) | 35/30/25/10% | 27/28/25/19% | ⚠ |
-| Virgole/100 parole | 5 | 6-8 | ⚠ |
-| Gulpease | 62.3 | 55-70 | ✓ |
-| Registro | tu | tu | ✓ |
+### Score: [1-5]/5
+[Motivazione del punteggio]
 
-### Grammatica
-[errori con posizione + correzione]
+## Fix Prioritari (top 5)
 
-### Sintassi
-[anacoluti, ambiguita soggetto, nesting]
-
-### Ortografia
-[accenti, apostrofi, maiuscole, ed/ad]
-
-### Coerenza (registro + tono + topic + lessico)
-
-### Score: X/5
-[motivazione pesata: grammatica 30% + sintassi 25% + registro 15% + coerenza 15% + ritmo 15%]
-
-### Pass 2
-[campioni extra, pass dedicati punteggiatura/tono]
-
----
-
-## 4. Internal Linking
-
-### Summary
-- Total internal links: N (target >= 10)
-- Count status: [OK >= 10 | UNDER (N/10, servono N-10 proposte)]
-- Broken: X | Weak match: Y | Generic anchors: Z
-- Link density: D/100 parole (target 1-3 secondary)
-
-### Findings per-link
-
-| # | Anchor | Target | Match ratio | Verdict | Action |
-|---|---|---|---|---|---|
-
-### Proposte link da aggiungere (obbligatorie se count < 10, min `max(10-N, 10)` nuovi / `5` upgrade se count >= 10)
-
-| # | Anchor suggerito | Target URL | Match | Posizione (H2 / paragrafo / frase) |
-|---|---|---|---|---|
-
-### Cannibalization flags
-[se rilevate]
-
-### Pass 2
-[soglia abbassata]
-
----
-
-## 5. CTA Consistency
-
-### Intent H1
-Primary intent: [Compare|Attivare|Informare|Calcolare|Trasloco]
-
-### CTA inventory
-
-| # | Testo | Tipo | Posizione | Phone/URL |
-|---|---|---|---|---|
-
-### Findings
-
-| # | Issue | Severita | Fix |
-|---|---|---|---|
-
-### Pass 2
-[phone + hours recheck]
-
----
-
-## Fix Prioritari (top 5 cross-pilastro)
-
-1. [Critico] ...
+1. [Fix più impattante — severità + cosa fare]
 2. ...
+3. ...
+4. ...
+5. ...
 ```
 
 ## QA Gates
 
-| # | Check | Pass condition |
-|---|---|---|
-| 1 | Pagina fetchata | Analisi su contenuto reale |
-| 2 | Tutti 5 pilastri presenti | Nessuno saltato |
-| 3 | Pass 2 documentato dove serve | Ogni pilastro con 0 finding pass 1 ha pass 2 esplicito |
-| 4 | Heading scoring numerico | ai_score + spam_score per ogni H1/H2 |
-| 5 | Rewrite scored per ogni YELLOW/RED | Before/after con scores |
-| 6 | Ogni claim fact-check classificato | ✓/⚠/✗/⏰ esplicito |
-| 7 | Grammatica/sintassi/ortografia come pass separati | Ogni pass documentato |
-| 8 | Gulpease calcolato su >= 3 campioni | Media di pagina |
-| 9 | Link audit con link_pool.json corrente | Data pool verificata |
-| 9b | Count link >= 10 verificato | Se < 10, N proposte con posizione esatta (H2+paragrafo+frase) |
-| 10 | CTA inventory completo + phone verificato | Check live contro contact page |
-| 11 | Ogni finding ha problema+posizione+severita+fix | Zero finding generici |
-| 12 | Verdetto supportato da numeri | Non "sembra ok" |
+| # | Check | Pass/Fail |
+|---|-------|-----------|
+| 1 | Pagina fetchata con successo | Analisi basata su contenuto reale, non ipotesi |
+| 2 | H1 + tutti H2 analizzati | Nessun heading ignorato |
+| 3 | Tutti i claim verificabili controllati | Ogni claim ha stato: ✓/⚠/✗/⏰ |
+| 4 | Metriche italiano calcolate | Confronto quantitativo con benchmark Paisà |
+| 5 | Errori grammaticali segnalati | Con posizione e correzione |
+| 6 | Score italiano motivato | Non solo numero, ma spiegazione |
+| 7 | Verdetto finale presente | Pubblicabile / Fix necessari / Da revisionare |
+| 8 | Zero finding generici | Ogni finding ha problema + posizione + fix specifico |
 
 ---
 
-*v2.0 — Rewrite da v0.1 dopo feedback 2026-04-17: rigidita, scoring quantitativo, 5 pilastri, anti-complacency rule.*
+*v0.1 — Questa skill ha bisogno di 3-5 usi reali prima di stabilizzarsi. Dopo ogni uso: cosa ha funzionato, cosa si è rotto, cosa era ambiguo. Aggiornare Gotchas solo con evidenze.*

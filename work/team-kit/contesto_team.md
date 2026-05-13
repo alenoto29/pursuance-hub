@@ -73,7 +73,7 @@ Font: Avenir (heading/body), Inter (system), Exo (display).
 - **Target**: Consumatori domestici
 - **Lingua contenuti**: Italiano
 - **Tono**: Informativo, pratico, accessibile — NO marketing aggressivo
-- **Competitor principali**: Selectra, Luce-Gas.it, Prontobolletta, comparatori energia
+- **Competitor principali**: Selectra, Luce-Gas.it, comparatori energia
 
 ## Regole di qualita' contenuto
 

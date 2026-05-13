@@ -1,152 +1,144 @@
-# CLAUDE.md — Team SEO Papernest
+# CLAUDE.md
 
-Istruzioni operative per agenti AI (Claude Code, Antigravity, Codex, o qualsiasi piattaforma agentica).
-Questo file va nella root del progetto. L'agente lo legge automaticamente e sa come comportarsi.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Il team
+## Cosa è team-kit
 
-Team SEO & Digital Marketing @ Papernest (Barcellona, mercato italiano).
-Stack: VS Code / Codex / Antigravity, HTML/CSS puro, WordPress (ppn-deal, ppn-cta, ppn-callout), Ahrefs, GSC.
-Lingua: italiano per contenuti e comunicazione, inglese per codice e termini tecnici.
+Kit portabile per il team SEO & Digital Marketing di Papernest (mercato italiano, papernest.it, settore energia luce/gas).
+Contiene le **skill condivise** (spec markdown), il **Design System CAT** e i **template recensioni** che il team riusa su qualsiasi piattaforma agentica (Claude Code, Antigravity/Gemini, Codex). Pensato per essere copiato as-is dentro un altro workspace — l'agente legge `CLAUDE.md` dalla root e sa come operare.
 
-## Cosa facciamo
+Profilo team + processo standard end-to-end → `contesto_team.md`. Architettura spec-driven (Skill / Tool / Pipeline / Gate, pattern L4) → `architettura-reference.md`. Leggere entrambi alla prima esposizione al kit.
 
-Content SEO per papernest.it — mercato energia italiano (luce e gas, domestico).
-- **Revamp pagine**: analisi brief SEO, ottimizzazione contenuti, produzione HTML per WordPress
-- **Migrazioni**: trasferimento contenuti da siti terzi con ottimizzazione SEO
-- **Off-page**: articoli notizia per link building e outreach
-- **Audit SEO**: analisi on-page, SERP, content gap, performance
+## Struttura
+
+```
+team-kit/
+├── CLAUDE.md                  ← questo file
+├── contesto_team.md           ← chi siamo, processo, regole qualità contenuto
+├── architettura-reference.md  ← spec-driven, anatomia SKILL.md, pattern L4, Output Contract
+├── design-system/             ← Design System CAT (gate HTML/CSS) — ha CLAUDE.md proprio
+├── skills/                    ← skill condivise (vedi tabella sotto)
+├── reviews/                   ← skill `papernest-review-page-builder` + template intro/body
+├── acquisizione/              ← scratch (placeholder)
+└── numero_verde/              ← scratch (placeholder)
+```
+
+`design-system/CLAUDE.md` è la fonte autorevole per palette, typography, spacing, componenti CAT, Do's & Don'ts del design team. Leggere SEMPRE prima di scrivere HTML/CSS per papernest.it.
 
 ## Architettura: spec-driven
 
-Questo kit opera con un approccio **spec-driven**: le skill sono specifiche eseguibili che l'agente legge e sa esattamente cosa fare, senza interpretazioni.
+Skill = SPEC eseguibile in markdown con anatomia fissa:
 
-- **Skill = SPEC**: documenti markdown con struttura fissa che guidano l'esecuzione
-- **Principio**: AI probabilistica -> ragionamento; istruzioni precise -> esecuzione
-
-Ogni SKILL.md segue questa anatomia (ordine intenzionale):
 ```
-Intent -> Gotchas -> Runtime Rules (max 8) -> Test Prompt -> Input -> Workflow -> Output -> QA Gates
+Intent → Gotchas → Runtime Rules (max 8) → Test Prompt → Input → Workflow → Output → QA Gates
 ```
 
-### Sezione Gotchas (obbligatoria)
+- **Gotchas** obbligatoria fra Intent e Runtime Rules. Si popola solo con evidenze da usi reali (3-5 prima della stabilizzazione). Feedback loop non negoziabile: `errore → Gotcha update → fix → commit insieme`.
+- **Output Contract** obbligatorio fra skill in pipeline (campi attesi + formato + esempio minimo). Skill ricevente valida PRIMA di partire.
+- **Pattern L4**: Pipeline (sequenziale + checkpoint in `.tmp/`), Fan-out (parallelo → merge), Gate (handoff con approvazione umana).
 
-Ogni skill DEVE avere una sezione `## Gotchas` tra Intent e Runtime Rules. Contiene i fallimenti ricorrenti e i comportamenti inattesi che l'agente deve evitare. Questa e' la sezione a piu' alto segnale di tutta la skill.
-
-**Feedback loop**: quando una skill fallisce o produce output sotto-qualita', aggiornare i Gotchas PRIMA di fixare.
+Dettagli completi → `architettura-reference.md`.
 
 ## Skill disponibili
 
 | Skill | Path | Cosa fa |
 |---|---|---|
-| content-revamp | `skills/content-revamp/SKILL.md` | Pipeline completa: brief SEO validato -> HTML WordPress-ready |
-| ppn-design-system | `skills/ppn-design-system/SKILL.md` | Gate obbligatorio per qualsiasi output HTML/CSS papernest.it |
+| content-revamp | `skills/content-revamp/SKILL.md` | Pipeline brief SEO validato → HTML WordPress-ready |
+| ppn-design-system | `skills/ppn-design-system/SKILL.md` | **Gate obbligatorio** per qualsiasi output HTML/CSS papernest.it |
 | italian-proofreader | `skills/italian-proofreader/SKILL.md` | Revisione linguistica italiana pre-pubblicazione |
-| seo-page-audit | `skills/seo-page-audit/SKILL.md` | Audit SEO on-page completo (heading, keyword, UX, linking) |
-| off-page-article | `skills/off-page-article/SKILL.md` | Generazione articoli notizia per outreach/link building |
+| page-checker | `skills/page-checker/SKILL.md` | Audit pagina migrata su 3 pilastri: heading spam/AI, fact-check, italiano (benchmark Paisà). Ha CLAUDE.md proprio + `references/` |
+| off-page-skill | `skills/off-page-skill/SKILL.md` | Generazione articoli notizia per outreach/link building |
 | prompt-optimizer | `skills/prompt-optimizer/SKILL.md` | Ottimizza prompt ambigui prima di eseguire |
-| wp-page-builder | `skills/wp-page-builder/SKILL.md` | Genera/modifica HTML compatibile WordPress Gutenberg |
-| page-checker | `skills/page-checker/SKILL.md` | Audit rigoroso pagina (v2): 5 pilastri — heading AI/spam scoring quantitativo, fact-check, qualita' italiano deep (grammar/sintassi/ortografia/Gulpease), internal linking + anchor match, CTA consistency |
+| problem-solver | `skills/problem-solver/SKILL.md` | Diagnosi problemi + proposta soluzioni strutturate |
+| llm-query | `skills/llm-query/SKILL.md` | Esecuzione query LLM su input batch (cartelle `input/`, `output/`) |
+| arera-comparator | `skills/arera-comparator/SKILL.md` | Confronto offerte ARERA (Python: `scripts/arera_comparator.py`) |
+| seo-audit-bundle | `skills/seo-audit-bundle/{seo-audit,page-analyzer,serp-analyzer,gap-finder,data-analyzer}/` | **Bundle 5 sub-skill** per audit SEO completo (orchestrator + analyzer) |
+| ui-ux-pro-max | `skills/ui-ux-pro-max/SKILL.md` | UI/UX (templates, scripts, data) — include LICENSE propria |
+| skill-builder | `skills/skill-builder/SKILL.md` | Crea/migliora skill seguendo l'anatomia canonica |
+| papernest-review-page-builder | `reviews/SKILL.md` | Pagine recensioni fornitori energia (replica template Octopus) — usa `assets/templates/`, `references/`, `guardrails/` |
 
-### Routing delle skill
+### Routing (in ordine)
 
-1. Prompt lungo/ambiguo -> **prompt-optimizer** prima di tutto
-2. Task HTML/CSS per papernest.it -> **ppn-design-system** come pre-step obbligatorio
-3. Produzione contenuto da brief -> **content-revamp**
-4. Modifica HTML per WordPress -> **wp-page-builder**
-5. Articolo off-page/outreach -> **off-page-article**
-6. Audit SEO di una pagina -> **seo-page-audit**
-7. Revisione finale prima di pubblicare -> **italian-proofreader**
-8. Controlla pagina migrata / check page -> **page-checker**
+1. Prompt lungo/ambiguo → **prompt-optimizer** prima di tutto
+2. Task HTML/CSS papernest.it → **ppn-design-system** come pre-step obbligatorio (leggere `design-system/CLAUDE.md`)
+3. Diagnosi problema poco chiaro → **problem-solver**
+4. Produzione contenuto da brief → **content-revamp**
+5. Articolo off-page/outreach → **off-page-skill**
+6. Audit SEO pagina → **seo-audit-bundle** (entry point: `seo-audit/`)
+7. Check pagina migrata → **page-checker**
+8. Pagina recensioni fornitore → **reviews/** (`papernest-review-page-builder`)
+9. Confronto offerte ARERA → **arera-comparator**
+10. Revisione finale italiano → **italian-proofreader**
+11. Creare/migliorare una skill → **skill-builder**
 
-## Design System Papernest CAT
+## Design System CAT (gate non negoziabile)
 
-Tutti i progetti che producono HTML/CSS per papernest.it DEVONO rispettare il Design System CAT.
+Tutti gli output HTML/CSS per papernest.it DEVONO rispettare il Design System CAT. Punto d'ingresso: `design-system/CLAUDE.md` (ha quick reference completa di palette, typo, spacing, radius, shadow, componenti, Do's & Don'ts).
 
-- **Spec completa**: `design-system/DESIGN_SYSTEM_SPEC.md`
-- **CSS Variables**: `design-system/design_tokens.css`
-- **Skill gate**: `skills/ppn-design-system/SKILL.md`
+Riferimenti operativi:
+- `design-system/DESIGN_SYSTEM_SPEC.md` — 82KB raw extraction Figma
+- `design-system/design_tokens.css` — CSS custom properties pronte
+- `design-system/SEO_GUIDELINES.md` — Do's & Don'ts ufficiali del design team
+- `design-system/FIGMA/` — 24 PNG export componenti (mappa numerata in `design-system/CLAUDE.md`)
 
-### Colori core
+### Quick reference colori core
+
 | Token | Hex | Uso |
-|-------|-----|-----|
-| primary | `#5a52ff` | Bottoni, link, accenti |
+|---|---|---|
+| primary 500 | `#5a52ff` | Bottoni, link, accenti |
 | navy | `#212430` | Testo principale, heading |
-| teal | `#02c5ae` | Badge, input, accenti |
-| success | `#00bc7d` | Conferme, prezzi vantaggiosi |
-| error | `#ff2056` | Errori, alert |
+| teal 500 | `#02c5ae` | Badge, input success alt |
+| success 500 | `#00bc7d` | Conferme, CTA secondaria |
+| destructive 500 | `#ff2056` | Errori, alert |
+| warning 500 | `#fd9a00` | Attenzione, input warning |
 
-### Font
-| Tipo | Font | Uso |
-|------|------|-----|
-| heading/body | Avenir | Titoli e testo |
-| system | Inter | UI, etichette |
-| display | Exo | Numeri grandi, dati |
+Font: **Avenir** (heading/body, weight 800/500/400/350), **Inter** (system/UI), **Exo** (display/numeri), **Lucide** (solo icone outline).
 
 ## Vincoli WordPress (non negoziabili)
 
-Questi vincoli valgono per QUALSIASI output HTML destinato a papernest.it su WordPress.
+Validi per QUALSIASI output HTML destinato a papernest.it (Gutenberg).
 
 | Vincolo | Regola |
-|---------|--------|
-| JS inline | VIETATO `onclick`, `onchange` — solo `addEventListener` |
+|---|---|
+| JS inline | VIETATO `onclick`/`onchange` — solo `addEventListener` |
 | JS wrapping | Sempre `setTimeout(fn, 300)` + `try/catch` |
 | Radio/checkbox | Dentro `<div>` wrapper, mai figli diretti del root |
-| Classi CSS | Prefissi obbligatori (es. `.ckq-`, `.tk-`, `.ppn-`) — no classi generiche |
+| Classi CSS | Prefisso obbligatorio (es. `.ckq-`, `.tk-`, `.ppn-`) — no classi generiche |
 | Selettore `~` | Funziona solo tra siblings diretti dello stesso parent |
 | Plugin | Zero — non si possono installare plugin |
-| Font external | Non caricare font esterni — usare quelli gia' disponibili nel tema |
+| Font external | Non caricare font esterni — usare quelli già nel tema |
 
-## Formato Brief SEO
-
-Il brief e' l'input principale per il workflow content-revamp. Formato standard:
+## Brief SEO (input principale di content-revamp)
 
 | Campo | Descrizione |
-|-------|-------------|
-| Main Keyword | Keyword principale target (+ volume) |
+|---|---|
+| Main Keyword | Keyword principale + volume |
 | User Intent | Cosa vuole ottenere l'utente |
 | Secondary KW | Da SERP, Ahrefs Explorer, Provider, Competitor |
 | Struttura | Tag heading: `<h1>`, `<h2>`, `<h3>`, `<callout>`, `FAQ` |
 | PAA | People Also Ask — domande correlate da Google |
-| Featured Snippet | Opportunita' snippet (paragraph, list, table, N/A) |
+| Featured Snippet | Opportunità snippet (paragraph, list, table, N/A) |
 
-## Convenzioni
+## Convenzioni output
 
-### Output HTML
-- Un file per blocco WordPress: `codice_intro.html` (H1 + intro), `codice_testo.html` (corpo)
-- HTML valido per Gutenberg: `<!-- wp:paragraph -->`, `<!-- wp:heading -->`
-- Nessun tag non supportato da WP
+- **HTML papernest.it**: un file per blocco WP — `codice_intro.html` (H1 + intro), `codice_testo.html` (corpo). Wrapper Gutenberg `<!-- wp:paragraph -->`, `<!-- wp:heading -->`. Nessun tag non supportato.
+- **Italiano**: registro "tu" coerente, tono informativo-pratico, NO marketing aggressivo, NO filler, NO keyword stuffing. Density 1-2% main, 0.5-1% secondary. Min 3 link interni contestuali. FAQ con `<details><summary>`.
+- **Pipeline**: checkpoint in `.tmp/` (non committare). Se step N fallisce, riparte dallo step N. Script con prefisso numerico (`00_*.py` → `09_*.py`).
+- **Git** (se usato): commit in inglese, formato `type: description`. Non committare `.tmp/`, `__pycache__/`, `.env`.
 
-### Qualita' contenuto
-- Italiano naturale, tono informativo-pratico
-- NO marketing aggressivo, NO filler, NO ripetizioni keyword forzate
-- Keyword density: 1-2% main, 0.5-1% secondary
-- Min 3 link interni contestuali per pagina
-- FAQ con schema markup `<details><summary>`
+## Come invocare le skill (cross-platform)
 
-### Git (se usato)
-- Commit in inglese, formato: `type: description`
-- `.tmp/`, `__pycache__/`, `.env` non vanno committati
+Il kit è progettato per funzionare identico su agenti diversi:
 
-## Come usare questo kit
+| Piattaforma | Come |
+|---|---|
+| **Claude Code** | Cartella nel workspace → CLAUDE.md letto automaticamente. Invoca: "Esegui skills/[nome-skill]/SKILL.md" |
+| **Antigravity (Gemini)** | Carica CLAUDE.md come system instruction, allega SKILL.md + file della skill come contesto, dai l'input |
+| **Codex (OpenAI)** | Cartella nel workspace, lancia: "Leggi CLAUDE.md e esegui [nome skill]" |
 
-1. Copia l'intera cartella `team-kit/` nel tuo progetto o workspace
-2. L'agente leggera' automaticamente il `CLAUDE.md` dalla root
-3. Per attivare un workflow, riferisci la skill: "Esegui skills/content-revamp/SKILL.md"
-4. Prepara i file di input come indicato nella skill
-5. L'agente segue la pipeline step-by-step e produce l'output
+## Contesto: mercato di riferimento
 
-### Su Antigravity (Gemini)
-- Carica il contenuto di `CLAUDE.md` come system instruction
-- Allega i file della skill come contesto
-- Dai l'input (brief + HTML se presente)
-
-### Su Codex (OpenAI)
-- Metti la cartella nel workspace
-- Codex leggera' i file automaticamente
-- Lancia con: "Leggi CLAUDE.md e esegui [nome skill]"
-
-### Su Claude Code
-- Metti la cartella nel workspace (o nella root del repo)
-- Claude Code legge CLAUDE.md automaticamente
-- Lancia con: "Esegui skills/[nome-skill]/SKILL.md"
+- **Paese**: Italia | **Settore**: energia luce/gas | **Target**: consumatori domestici
+- **Competitor**: Selectra, Luce-Gas.it, comparatori energia
+- **Fonti affidabili per fact-check**: siti ufficiali fornitori (enel.it, eni.it, a2a.it, iren.it, ...), ARERA (`arera.it`), Portale Offerte ARERA (`ilportaleofferte.it`), papernest.it
+- **NON affidabili**: Google generico, forum, blog terzi, comparatori non istituzionali

@@ -1,154 +1,82 @@
-# Spam & AI Detection — Quantitative Scoring
+# Spam & AI Detection — Reference Rules
 
-Rules for identifying headings and content that are spam (over-optimized for SEO) or AI-generated. Produces numeric scores, not just binary flags. Use with `scripts/score_headings.py` for automated scoring, then layer human judgment on top.
+Rules for identifying heading and content that sounds spammy (over-optimized for SEO) or AI-generated.
 
-## Two scores per heading
+## H1 Red Flags
 
-Each H1/H2 gets:
+| Signal | Example | Why it's bad |
+|--------|---------|-------------|
+| Reads like a search query | "Migliori Offerte Luce Gas 2026 Risparmio" | No natural phrasing, just keywords stacked |
+| Keyword repeated | "Offerte Luce: Le Migliori Offerte Luce per Risparmiare sulla Luce" | Same word 3+ times |
+| Excessive superlatives | "Le Migliori e Più Convenienti Offerte in Assoluto" | Stacking vague qualifiers |
+| Too long (>70 chars) | Any H1 that reads like a paragraph | H1 is a title, not a sentence |
+| Too short/generic | "Offerte" | No specificity, no user value |
 
-- **`ai_score` (0-100)** — probability of AI/templated origin
-- **`spam_score` (0-100)** — SEO spam markers (stuffing, superlatives, query-like)
+## H2 Red Flags
 
-**Verdict bands**:
-- `GREEN` : max(ai, spam) < 30
-- `YELLOW` : 30 <= max(ai, spam) < 60
-- `RED` : max(ai, spam) >= 60
+| Signal | Example | Why it's bad |
+|--------|---------|-------------|
+| All H2s start the same way | "Come risparmiare su...", "Come scegliere...", "Come attivare..." | Repetitive pattern, feels templated |
+| Keyword-stuffed | "Offerte gas metano casa risparmio bolletta mercato libero" | No grammatical structure |
+| Heading hierarchy violation | H2 → H2 → H2 → H4 (skipping H3) | Broken semantic structure |
+| Duplicate H2s | Two headings with identical or near-identical text | Confuses structure |
+| Pure question spam | Every H2 is a PAA question copy-pasted | No editorial curation |
 
-**Page-level aggregates**:
-- `page_avg_ai`, `page_avg_spam` (mean across H1 + H2s)
-- `repeated_h2_starter` (flag if >= 40% of H2s start with same word and count >= 3)
+## AI-Generated Content Signals
 
----
+### Phrase patterns (Italian)
 
-## AI_score signals (weights)
+These phrases appear disproportionately in AI-generated Italian text. One occurrence is fine; 3+ in the same page = strong signal.
 
-| Signal | Weight | Detection |
-|---|---|---|
-| Known AI filler phrase | +25 each | Match from `AI_PHRASES` list below |
-| Vague intensifier ("davvero", "proprio", "veramente") | +8 each | Normalize + substring |
-| Query-like starter ("come ", "cosa ", "quando ", "perche ", "quali ") | +5 | First 2 words |
-| Double structure (`?` + `:` + two clauses) | +10 | Regex |
-| Hedging ("forse", "probabilmente", "potrebbe" in H1) | +15 each | H1 only |
+**Filler/hedging phrases:**
+- "è importante sottolineare che"
+- "in un mondo sempre più [connesso/digitale/complesso]"
+- "nell'attuale panorama [energetico/italiano/del mercato]"
+- "non è un segreto che"
+- "a 360 gradi"
+- "è fondamentale tenere presente che"
+- "in questo contesto"
+- "gioca un ruolo fondamentale/cruciale"
+- "è essenziale considerare"
+- "al fine di [garantire/ottimizzare/massimizzare]"
 
-### AI_PHRASES (non-exhaustive, grows with usage)
+**Over-structured transitions:**
+- "Innanzitutto... In secondo luogo... Infine..." (rigid 1-2-3 pattern)
+- "Da un lato... Dall'altro..." (every paragraph)
+- "Per quanto riguarda..." (repeated section opener)
+- "A tal proposito..." (used as filler, not real reference)
 
-Hard blacklist — each hit = +25 ai_score:
+**Vague authority claims:**
+- "gli esperti consigliano"
+- "secondo recenti studi"
+- "come confermano i dati"
+- "è ampiamente riconosciuto che"
 
-```
-e importante sottolineare
-e fondamentale
-e essenziale
-e necessario sottolineare
-nell attuale panorama
-in un contesto [in continua evoluzione | energetico | italiano]
-non e un segreto
-a 360 gradi
-gioca un ruolo [cruciale | fondamentale | chiave]
-al fine di [garantire | ottimizzare | massimizzare]
-innanzitutto
-da un lato ... dall altro
-per quanto riguarda
-a tal proposito
-gli esperti consigliano
-secondo recenti studi
-come confermano i dati
-e ampiamente riconosciuto
-lasciapassare
-mondo di agevolazioni
-opportunita concreta
-scelta smart
-in modo consapevole
-scelta consapevole
-primo passo fondamentale
-```
+### Structural signals
 
-### Structural AI signals (content-level, not heading-level)
+| Signal | How to detect |
+|--------|--------------|
+| Uniform sentence length | All sentences between 15-20 words, no short or long outliers |
+| Paragraph uniformity | Every paragraph is exactly 3-4 sentences |
+| Missing specificity | Claims without numbers, dates, sources, names |
+| Perfect grammar, zero personality | Text reads correctly but has no voice, no rhythm variation |
+| List dependency | Every section has a bulleted list, few connected paragraphs |
+| Synonym cycling | "risparmiare/economizzare/ridurre i costi/contenere le spese" in sequence |
 
-| Signal | Detection |
-|---|---|
-| All sentences 15-20 words | No outliers short (<8) or long (>25) |
-| Every paragraph exactly 3-4 sentences | Uniformity |
-| "Non solo ... ma anche" + motivational closer | Cluster in same paragraph |
-| Synonym cycling in sequence | "risparmiare/economizzare/ridurre costi/contenere spese" |
-| List dependency | >60% of sections have a bullet list |
-| Zero specificity | Claims without numbers, dates, sources, names |
+### How to score
 
-**Per-section scoring for content** (under each H2):
-- 0-1 signal → Clean
-- 2-3 signals → Yellow, flag for review
-- 4+ signals → Red, rewrite needed
+Count signals per section. Threshold:
+- **0-1 signals**: Clean — no action needed
+- **2-3 signals**: Yellow — flag for review, suggest alternatives
+- **4+ signals**: Red — section likely needs rewrite. Quote specific phrases, propose human-sounding alternatives
 
----
+## SEO Spam Patterns (specific to energy/utility pages)
 
-## Spam_score signals (weights)
-
-| Signal | Weight | Detection |
-|---|---|---|
-| Superlative stack (2+ roots: migliori/top/best/assoluti) | +25 | Dedupe by 6-char stem |
-| Single superlative | +10 | One match |
-| Keyword stuffing (density > 50% of heading words) | +30 | Primary keyword tokens / total words |
-| Keyword heavy (density > 35%) | +15 | Ditto |
-| Too long (>80 chars) | +15 | Length |
-| Too short (<15 chars) | +10 | Length |
-| Title Case excess (>70% Capitalized words, n>4) | +15 | Word caps ratio |
-| Heading duplication (two H2s with same first 5 words) | +20 per dup | Prefix match |
-
----
-
-## Anti-complacency rule
-
-If a page returns `page_avg_ai < 10` **and** `page_avg_spam < 10` **and** no YELLOW/RED verdicts, **run a second pass with lowered thresholds**:
-
-- Re-check for *subtle* filler ("strumento utile", "guida completa", "soluzione efficace")
-- Re-check for rhythm monotony (all H2s same length ±3 chars)
-- Re-check for topic drift between H2s and H1
-
-If still clean after pass 2 → genuinely clean. But document each pass in the report so the reader sees the double-check was done.
-
-**Never** output "all good" without showing the pass 2 was executed.
-
----
-
-## Immunization (rewrite proposals)
-
-For every heading with verdict YELLOW or RED, the report MUST include a concrete rewrite. Format:
-
-```
-Original (SCORE/VERDICT):
-  "Le migliori offerte luce e gas per la seconda casa: risparmia davvero in bolletta"
-  ai=8 spam=40 verdict=YELLOW
-  reasons: superlative_stack, too_long, vague_intensifier
-
-Rewrite:
-  "Tariffe seconda casa: confronto tra le offerte piu convenienti del mese"
-  ai=0 spam=10 verdict=GREEN
-  changes: removed "migliori" + "davvero", shortened to 68ch, keyword preserved
-```
-
-Always score the rewrite to prove it's better. If rewrite still YELLOW → propose a second rewrite.
-
----
-
-## H2 structural checks (beyond scoring)
-
-Inspect as a set:
-
-| Check | Fail condition | Severity |
-|---|---|---|
-| Repeated H2 starter | >= 3 H2s start with same word AND >= 40% of H2s | Medio |
-| Near-duplicate H2s | Two H2s share first 5 words normalized | Critico |
-| Hierarchy skip | H2 followed by H4 without H3 | Medio |
-| Missing H2 | H1 + H3s but no H2 | Medio |
-| Only one H2 | Long page (>1000 words) with just 1 H2 | Medio |
-
----
-
-## Output contract
-
-Every page-checker report MUST include a "Heading Quality" section with:
-
-1. **Per-heading table** with columns: heading, chars, words, ai_score, spam_score, verdict, reasons
-2. **Page aggregates**: `page_avg_ai`, `page_avg_spam`, `page_verdict`
-3. **Structural findings** (repeated starter, near-duplicates, hierarchy violations)
-4. **Rewrite proposals** for every YELLOW/RED heading with scored comparison
-5. **Pass 2 confirmation** if pass 1 was all GREEN
+| Pattern | Example |
+|---------|---------|
+| Price claim without date | "Offerta a soli 0.08 €/kWh" (when was this valid?) |
+| Fake urgency | "Solo per oggi!", "Ultimi posti disponibili!" |
+| Competitor bashing | "A differenza di [competitor] che è costoso e inaffidabile..." |
+| Hidden keyword stuffing | Keywords in `alt` text, `title` attributes, or white-on-white text |
+| Doorway content | Thin paragraphs that exist only to rank, no real user value |
+| Cannibal headings | H2 targets a keyword already covered by another page on the site |
