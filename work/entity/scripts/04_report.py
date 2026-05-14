@@ -23,6 +23,11 @@ def _hop_bucket(hop):
     return str(hop)
 
 
+def _fmt_hop(hop):
+    """Formatta hop_depth per le tabelle: 'null' se None, altrimenti il numero."""
+    return "null" if hop is None else hop
+
+
 def _flag_section(title, nodes, flag):
     rows = [n for n in nodes if flag in n["flags"]]
     lines = [f"## ⚠️ {title} ({len(rows)})", ""]
@@ -32,7 +37,7 @@ def _flag_section(title, nodes, flag):
         lines.append("| URL | Fornitore | Role | Hop | Link in |")
         lines.append("|---|---|---|---|---|")
         for n in sorted(rows, key=lambda x: x["url"]):
-            hop = "null" if n["hop_depth"] is None else n["hop_depth"]
+            hop = _fmt_hop(n["hop_depth"])
             lines.append(f"| {n['url']} | {n['fornitore'] or '—'} | {n['role']} "
                          f"| {hop} | {n['links_in']} |")
     lines.append("")
@@ -84,6 +89,7 @@ def render_report(fornitori_map):
     lines.append("")
     by_forn = {}
     for n in nodes:
+        # fornitore=None → label "(cluster root)"; il `(` precede le lettere, quindi appare in cima all'ordinamento per fornitore.
         by_forn.setdefault(n["fornitore"] or "(cluster root)", []).append(n)
     for forn in sorted(by_forn):
         group = sorted(by_forn[forn], key=lambda x: (x["role"] != "madre", x["url"]))
@@ -92,7 +98,7 @@ def render_report(fornitori_map):
         lines.append("| URL | Role | Hop | Link in/out | Flag |")
         lines.append("|---|---|---|---|---|")
         for n in group:
-            hop = "null" if n["hop_depth"] is None else n["hop_depth"]
+            hop = _fmt_hop(n["hop_depth"])
             flags = ", ".join(n["flags"]) if n["flags"] else "—"
             lines.append(f"| {n['url']} | {n['role']} | {hop} "
                          f"| {n['links_in']}/{n['links_out']} | {flags} |")

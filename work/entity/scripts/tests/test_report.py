@@ -48,6 +48,9 @@ def test_report_has_per_fornitore_table():
 def test_report_hop_distribution():
     md = report.render_report(FORNITORI_MAP)
     assert "Distribuzione hop" in md
+    assert "| 2 | 1 |" in md
+    assert "| 3 | 1 |" in md
+    assert "| null | 1 |" in md
 
 
 if __name__ == "__main__":
