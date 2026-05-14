@@ -18,15 +18,17 @@ DEEP_THRESHOLD = 4
 
 
 def _segments_after_prefix(url):
-    """Lista dei segmenti di path dopo il prefisso fornitori. [] per il cluster root."""
+    """Lista dei segmenti di path dopo il prefisso fornitori. [] per il cluster root.
+
+    Precondition: url.startswith(PREFIX). Chiamata solo su nodi gia' filtrati.
+    """
     rest = url[len(PREFIX):].strip("/")
     return [s for s in rest.split("/") if s]
 
 
-def build_fornitori_map(graph_full):
+def build_fornitori_map(graph_full, run_date=None):
     """Ritorna {"meta": {...}, "nodes": [...]} con solo i nodi del cluster fornitori."""
-    forn_nodes = [n for n in graph_full["nodes"]
-                  if n["url"].startswith(PREFIX) or n["url"] == PREFIX]
+    forn_nodes = [n for n in graph_full["nodes"] if n["url"].startswith(PREFIX)]
 
     # set degli edge (from_id, to_id) per il check linked_from_madre
     edge_set = {(e["from_id"], e["to_id"]) for e in graph_full["edges"]}
@@ -94,7 +96,7 @@ def build_fornitori_map(graph_full):
 
     fornitori = {n["fornitore"] for n in out_nodes if n["fornitore"]}
     meta = {
-        "run_date": datetime.date.today().isoformat(),
+        "run_date": (run_date or datetime.date.today()).isoformat(),
         "export_version": "v1",
         "n_fornitori": len(fornitori),
         "n_nodes": len(out_nodes),

@@ -14,6 +14,7 @@ GRAPH_FULL = {
         {"id": "3", "url": PFX + "enel/enel-energia/", "hop_depth": 3, "links_in": 2},
         {"id": "4", "url": PFX + "enel/enel-orphan/", "hop_depth": None, "links_in": 0},
         {"id": "5", "url": PFX + "iren/iren-sub/", "hop_depth": 6, "links_in": 1},
+        {"id": "6", "url": PFX + "enel/enel-energia/sub/subsub/", "hop_depth": 4, "links_in": 1},
         {"id": "9", "url": "https://www.papernest.it/luce-gas/bolletta/", "hop_depth": 1, "links_in": 3},
     ],
     "edges": [
@@ -32,7 +33,7 @@ def _by_id(result, node_id):
 def test_only_fornitori_prefix_kept():
     result = subset.build_fornitori_map(GRAPH_FULL)
     ids = {n["id"] for n in result["nodes"]}
-    assert ids == {"1", "2", "3", "4", "5"}  # HP e bolletta esclusi
+    assert ids == {"1", "2", "3", "4", "5", "6"}  # HP e bolletta esclusi
 
 
 def test_roles_assigned():
@@ -53,6 +54,8 @@ def test_linked_from_madre():
     result = subset.build_fornitori_map(GRAPH_FULL)
     assert _by_id(result, "3")["linked_from_madre"] is True
     assert _by_id(result, "4")["linked_from_madre"] is False
+    assert _by_id(result, "1")["linked_from_madre"] is None  # cluster_root
+    assert _by_id(result, "2")["linked_from_madre"] is None  # madre
 
 
 def test_flags():
@@ -71,6 +74,14 @@ def test_meta_counts():
     assert result["meta"]["flag_counts"]["deep"] == 1
 
 
+def test_deep_url_fornitore_extraction():
+    result = subset.build_fornitori_map(GRAPH_FULL)
+    n6 = _by_id(result, "6")
+    assert n6["fornitore"] == "enel"
+    assert n6["role"] == "sottopagina"
+    assert n6["parent_madre"] == PFX + "enel/"
+
+
 if __name__ == "__main__":
     test_only_fornitori_prefix_kept()
     test_roles_assigned()
@@ -78,4 +89,5 @@ if __name__ == "__main__":
     test_linked_from_madre()
     test_flags()
     test_meta_counts()
+    test_deep_url_fornitore_extraction()
     print("test_subset: PASS")
