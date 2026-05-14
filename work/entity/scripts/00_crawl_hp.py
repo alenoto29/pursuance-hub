@@ -23,7 +23,8 @@ def extract_editorial_links(html):
     body = soup.body or soup
     for tag in body.find_all(["header", "nav", "footer"]):
         tag.decompose()
-    seen = []
+    seen = set()
+    result = []
     for a in body.find_all("a", href=True):
         href = a["href"].strip()
         if href.startswith("//"):
@@ -34,8 +35,9 @@ def extract_editorial_links(html):
             continue
         url = normalize_url(href)
         if url not in seen:
-            seen.append(url)
-    return seen
+            seen.add(url)
+            result.append(url)
+    return result
 
 
 def fetch_homepage(retries=3):
@@ -56,7 +58,8 @@ def fetch_homepage(retries=3):
         except Exception as err:  # noqa: BLE001
             last_err = err
             print(f"  tentativo {attempt}/{retries} fallito: {err}", file=sys.stderr)
-            time.sleep(2)
+            if attempt < retries:
+                time.sleep(2)
     raise RuntimeError(f"Fetch homepage fallito dopo {retries} tentativi: {last_err}")
 
 

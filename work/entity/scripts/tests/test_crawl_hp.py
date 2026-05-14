@@ -51,10 +51,23 @@ def test_extract_editorial_links_handles_protocol_relative():
     assert "https://www.papernest.it/luce-gas/proto/" in links
 
 
+def test_extract_editorial_links_excludes_nav_nested_in_main():
+    html = (
+        '<body><main>'
+        '<a href="/offerte-luce/">editorial</a>'
+        '<nav><a href="/luce-gas/">nav-in-main</a></nav>'
+        '</main></body>'
+    )
+    links = crawl.extract_editorial_links(html)
+    assert "https://www.papernest.it/offerte-luce/" in links
+    assert "https://www.papernest.it/luce-gas/" not in links
+
+
 if __name__ == "__main__":
     test_extract_editorial_links_only_main_content()
     test_extract_editorial_links_excludes_header_nav_footer()
     test_extract_editorial_links_excludes_external_and_fragments()
     test_extract_editorial_links_deduplicates()
     test_extract_editorial_links_handles_protocol_relative()
+    test_extract_editorial_links_excludes_nav_nested_in_main()
     print("test_crawl_hp: PASS")
