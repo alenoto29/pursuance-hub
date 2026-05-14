@@ -33,6 +33,14 @@ def test_is_internal_false_for_fragment_only():
     assert lib.is_internal("#sezione") is False
 
 
+def test_is_internal_true_for_protocol_relative_papernest():
+    assert lib.is_internal("//www.papernest.it/luce-gas/") is True
+
+
+def test_is_internal_false_for_protocol_relative_external():
+    assert lib.is_internal("//www.google.com/") is False
+
+
 if __name__ == "__main__":
     test_normalize_url_adds_trailing_slash()
     test_normalize_url_strips_fragment_and_query()
@@ -40,4 +48,6 @@ if __name__ == "__main__":
     test_is_internal_true_for_papernest()
     test_is_internal_false_for_external()
     test_is_internal_false_for_fragment_only()
+    test_is_internal_true_for_protocol_relative_papernest()
+    test_is_internal_false_for_protocol_relative_external()
     print("test_lib: PASS")

@@ -10,6 +10,8 @@ def is_internal(url):
     if not url or url.startswith("#") or url.startswith("mailto:") or url.startswith("tel:"):
         return False
     parts = urlsplit(url)
+    if parts.scheme == "" and parts.netloc:  # protocol-relative URL
+        return parts.netloc.lower() in ("papernest.it", "www.papernest.it")
     if parts.scheme not in ("http", "https"):
         return False
     host = parts.netloc.lower()
