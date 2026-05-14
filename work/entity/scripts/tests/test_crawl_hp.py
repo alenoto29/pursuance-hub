@@ -63,6 +63,13 @@ def test_extract_editorial_links_excludes_nav_nested_in_main():
     assert "https://www.papernest.it/luce-gas/" not in links
 
 
+def test_extract_editorial_links_include_nav():
+    links = crawl.extract_editorial_links(MOCK_HTML, include_nav=True)
+    assert "https://www.papernest.it/luce-gas/" in links        # nav link kept
+    assert "https://www.papernest.it/chi-siamo/" in links       # header link kept
+    assert "https://www.papernest.it/contatti/" not in links    # footer still excluded
+
+
 if __name__ == "__main__":
     test_extract_editorial_links_only_main_content()
     test_extract_editorial_links_excludes_header_nav_footer()
@@ -70,4 +77,5 @@ if __name__ == "__main__":
     test_extract_editorial_links_deduplicates()
     test_extract_editorial_links_handles_protocol_relative()
     test_extract_editorial_links_excludes_nav_nested_in_main()
+    test_extract_editorial_links_include_nav()
     print("test_crawl_hp: PASS")

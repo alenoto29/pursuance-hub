@@ -14,13 +14,6 @@ from _lib import is_internal, normalize_url, save_json
 
 HOMEPAGE = "https://www.papernest.it/"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-HEADERS = {
-    "User-Agent": USER_AGENT,
-    "Accept": "text/html,application/xhtml+xml,application/xhtml+xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
-    "Accept-Encoding": "gzip, deflate, br",
-    "Connection": "keep-alive",
-}
 TMP_DIR = pathlib.Path(__file__).resolve().parent.parent / ".tmp"
 
 
@@ -69,9 +62,9 @@ def fetch_homepage(retries=3):
 
     last_err = None
     curl_cmd = [
-        "curl", "-s", "--compressed", "-L",
+        "curl", "-s", "--fail-with-body", "--compressed", "-L",
         "-H", f"User-Agent: {USER_AGENT}",
-        "-H", "Accept: text/html,application/xhtml+xml,application/xhtml+xml;q=0.9,*/*;q=0.8",
+        "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "-H", "Accept-Language: it-IT,it;q=0.9,en;q=0.8",
         "-H", "Connection: keep-alive",
         "--max-time", "20",
