@@ -59,7 +59,7 @@ const elements = [];
 const ids = new Set(DATA.nodes.map(n => n.id));
 for (const n of DATA.nodes) {{
   elements.push({{ data: {{
-    id: n.id, label: n.url.replace(/.*fornitori-energia-elettrica\\//,''),
+    id: n.id, label: n.url.replace(/.*fornitori-energia-elettrica\\//,'') || 'cluster root',
     color: hopColor(n.hop_depth), node: n
   }} }});
 }}
@@ -94,7 +94,7 @@ cy.on('tap', 'node', evt => {{
     '<div class="row"><span class="k">Role:</span> ' + n.role + '</div>' +
     '<div class="row"><span class="k">Hop depth:</span> ' + (n.hop_depth === null ? 'null' : n.hop_depth) + '</div>' +
     '<div class="row"><span class="k">Link in/out:</span> ' + n.links_in + '/' + n.links_out + '</div>' +
-    '<div class="row"><span class="k">Linked from madre:</span> ' + n.linked_from_madre + '</div>' +
+    '<div class="row"><span class="k">Linked from madre:</span> ' + (n.linked_from_madre === null ? 'N/A' : n.linked_from_madre) + '</div>' +
     '<div class="row"><span class="k">Flag:</span> ' + (n.flags.length ? n.flags.join(', ') : '—') + '</div>';
 }});
 </script>
@@ -110,7 +110,7 @@ def build_viz_html(fornitori_map):
         run_date=meta.get("run_date", "—"),
         n_fornitori=meta.get("n_fornitori", "—"),
         n_nodes=meta.get("n_nodes", len(fornitori_map["nodes"])),
-        data_json=json.dumps(fornitori_map, ensure_ascii=False),
+        data_json=json.dumps(fornitori_map, ensure_ascii=False).replace("</", "<\\/"),
     )
 
 
