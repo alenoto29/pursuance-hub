@@ -1,0 +1,86 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.edison.it#org",
+      "name": "Edison Energia S.p.A.",
+      "url": "https://www.edison.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/",
+      "name": "Offerte Edison a prezzo fisso",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#article",
+      "headline": "Offerte Edison a prezzo fisso",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#webpage"
+      },
+      "about": {
+        "@id": "https://www.edison.it#org"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#itemlist",
+      "itemListElement": []
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#aggoffer",
+      "offerCount": "PLACEHOLDER",
+      "lowPrice": "PLACEHOLDER",
+      "highPrice": "PLACEHOLDER",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.edison.it#org"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.edison.it#service-prezzo-fisso",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.edison.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#faq",
+      "mainEntity": []
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#breadcrumb",
+      "itemListElement": []
+    }
+  ],
+  "_meta": {
+    "variant": "B",
+    "axis": "prezzo-fisso",
+    "fornitore": "edison",
+    "entities_used": [
+      "Edison Energia",
+      "ARERA",
+      "Prezzo fisso"
+    ],
+    "description": "Alternative entity-rich schema variant for tariff axis"
+  }
+}

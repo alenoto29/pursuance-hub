@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview — builds/prezzo-fisso</title>
+<style>
+body{font-family:-apple-system,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#212430}
+hr{margin:32px 0;border:0;border-top:2px dashed #cbd5e1}
+</style>
+</head>
+<body>
+<style>
+:root{--pvf-primary:#5a52ff;--pvf-primary-700:#3e38b2;--pvf-primary-50:#f6f5ff;--pvf-primary-100:#f1f0ff;--pvf-navy:#212430;--pvf-text:#383c4c;--pvf-muted:#63697f;--pvf-subtle:#81859a;--pvf-border:#e7e5e4;--pvf-bg-soft:#fafaf9;--pvf-success:#00bc7d;--pvf-warning:#fd9a00;--pvf-teal:#00c5af;--pvf-shadow:0 2px 12px 1px rgba(127,131,152,0.20)}
+.pvf-wrap{font-family:inherit !important;line-height:1.55;color:var(--pvf-text)}
+.pvf-h2{font-family:inherit !important;font-size:26px !important;font-weight:700 !important;line-height:1.25 !important;color:var(--pvf-navy) !important;margin:48px 0 16px !important;letter-spacing:-0.01em}
+.pvf-h3{font-family:inherit !important;font-size:19px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:20px 0 8px !important}
+.pvf-h4{font-family:inherit !important;font-size:16px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:12px 0 6px !important}
+.pvf-wrap p{margin:8px 0}
+@media(min-width:768px){.pvf-h2{font-size:32px !important;margin-top:64px !important}}
+.pvf-arera-pill{display:inline-block;background:#f0f3ff;color:var(--pvf-primary);padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;margin:8px 0}
+.pvf-toppick-list{margin:14px 0;padding-left:22px}
+.pvf-toppick-list li{margin:8px 0;font-size:15px;line-height:1.55}
+details.pvf-stima-acc{margin:14px 0;background:var(--pvf-bg-soft);border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden}
+details.pvf-stima-acc summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;color:var(--pvf-primary);list-style:none;user-select:none}
+details.pvf-stima-acc summary::-webkit-details-marker{display:none}
+details.pvf-stima-acc summary::marker{display:none}
+details.pvf-stima-acc summary:after{content:" ▾";font-size:12px}
+details.pvf-stima-acc[open] summary:after{content:" ▴"}
+.pvf-stima-body{padding:0 16px 14px;font-size:13px;color:var(--pvf-text)}
+.pvf-stima-body ul{padding-left:22px;margin:6px 0}
+.pvf-stima-body li{margin:5px 0;line-height:1.5}
+.pvf-dash{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.pvf-chip{background:#fff;border:1px solid var(--pvf-border);padding:6px 14px;border-radius:9999px;font-size:13px;cursor:pointer;color:var(--pvf-text);user-select:none;transition:all .15s}
+.pvf-chip:hover{border-color:var(--pvf-primary)}
+.pvf-chip.pvf-chip-active{background:var(--pvf-primary);color:#fff;border-color:var(--pvf-primary)}
+.pvf-list{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+details.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow);transition:box-shadow .2s}
+details.pvf-card[open]{border-color:var(--pvf-primary-100)}
+details.pvf-card summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;background:var(--pvf-bg-soft)}
+details.pvf-card[open] summary{border-bottom:1px solid var(--pvf-border)}
+details.pvf-card summary::-webkit-details-marker{display:none}
+details.pvf-card summary::marker{display:none}
+.pvf-sum-badges{display:flex;gap:4px;flex-wrap:wrap;flex-direction:column}
+.pvf-sum-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pvf-sum-name h3{font-size:16px;margin:0;font-weight:800;color:var(--pvf-navy);line-height:1.25;word-wrap:break-word}
+.pvf-sum-name .sub{font-size:12px;color:var(--pvf-muted)}
+.pvf-sum-price{text-align:right;white-space:nowrap}
+.pvf-sum-price .p{font-size:20px;font-weight:800;color:var(--pvf-primary);line-height:1}
+.pvf-sum-price .p small{font-size:11px;font-weight:400;color:var(--pvf-muted)}
+.pvf-sum-arrow{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--pvf-border);color:var(--pvf-primary);display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s;flex-shrink:0}
+details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
+.pvf-badge-tipo{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;display:inline-block}
+.pvf-badge-tipo.var{background:#fef9c3;color:#713f12}
+.pvf-badge-dur{background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;display:inline-block}
+.pvf-body{padding:14px 18px}
+.pvf-body .disclaimer{font-size:11px;color:var(--pvf-subtle);margin:0 0 10px;font-style:italic}
+.pvf-body .specs{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.pvf-body .specs tr{border-bottom:1px solid var(--pvf-border)}
+.pvf-body .specs th{text-align:left;padding:8px 4px;font-weight:600;color:var(--pvf-muted);width:40%}
+.pvf-body .specs td{padding:8px 4px;color:var(--pvf-text);font-weight:500}
+.pvf-sconto{margin:12px 0;background:#ecfeff;border:1px solid #a5f3fc;border-radius:6px;padding:10px 14px}
+.pvf-sconto h4{font-size:13px;color:#0e7490;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.pvf-sconto .pvf-sconto-narr{font-size:12px;color:#0e7490;margin:0 0 8px;line-height:1.5;font-style:italic}
+.pvf-sconto ul{margin:0;padding-left:18px;font-size:13px}
+.pvf-sconto li{margin:3px 0;color:var(--pvf-text)}
+.pvf-sconto-amt{font-weight:800;color:#0e7490}
+.pvf-body .conditions{font-size:12px;color:var(--pvf-text);margin:12px 0;line-height:1.55;background:var(--pvf-bg-soft);padding:12px;border-radius:6px;border-left:3px solid var(--pvf-primary)}
+.pvf-body .conditions strong{color:var(--pvf-navy)}
+.pvf-body .ext-link{display:inline-block;font-size:12px;font-weight:600;margin:6px 0;text-decoration:none}
+.pvf-body .ext-link:hover{text-decoration:underline}
+.pvf-body .cta-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pvf-body .btn-primary{flex:1 1 auto;background:var(--pvf-primary);color:#fff;border:0;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center;min-width:140px}
+.pvf-body .btn-primary:hover{background:var(--pvf-primary-700);color:#fff}
+.pvf-body .btn-call{flex:0 0 auto;background:var(--pvf-teal);color:#fff;border:0;padding:12px 18px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap}
+.pvf-body .btn-call:hover{background:var(--pvf-primary);color:#fff}
+.pvf-body .non-partner{font-size:11px;color:var(--pvf-muted);font-style:italic;margin:10px 0 0;text-align:center;line-height:1.4}
+.pvf-fv p{margin:10px 0}
+.pvf-painlist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pvf-painlist > div{background:var(--pvf-bg-soft);border:1px solid var(--pvf-border);border-radius:8px;padding:14px 16px}
+.pvf-painlist h3{font-size:15px;margin:0 0 8px}
+.pvf-painlist h3.fisso-h{color:var(--pvf-primary)}
+.pvf-painlist h3.var-h{color:var(--pvf-warning)}
+.pvf-painlist ul{margin:6px 0 0;padding-left:18px}
+.pvf-painlist li{font-size:13px;margin:5px 0;line-height:1.5}
+.pvf-procon{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
+.pvf-procon th{background:var(--pvf-primary);color:#fff;padding:12px 14px;text-align:left;font-weight:700;font-size:13px}
+.pvf-procon td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);color:var(--pvf-text);vertical-align:top}
+.pvf-procon tr:last-child td{border-bottom:0}
+.pvf-procon .aspetto{font-weight:600;color:var(--pvf-navy);background:var(--pvf-bg-soft);width:24%}
+.pvf-procon .pro:before{content:"\2713 ";color:var(--pvf-success);font-weight:700}
+.pvf-procon .contro:before{content:"\2717 ";color:#ff2056;font-weight:700}
+.pvf-procon .neutral:before{content:"\2013 ";color:var(--pvf-subtle);font-weight:700}
+.pvf-tl{position:relative;padding:8px 0;margin:16px 0}
+.pvf-tl:before{content:"";position:absolute;left:30px;top:0;bottom:0;width:3px;background:var(--pvf-primary-100)}
+.pvf-tl-step{position:relative;padding:0 0 28px 80px;min-height:80px}
+.pvf-tl-step .num{position:absolute;left:14px;top:0;background:var(--pvf-primary);color:#fff;width:34px;height:34px;border-radius:50%;line-height:34px;text-align:center;font-weight:700;z-index:1;font-size:14px}
+.pvf-tl-step h4{margin:6px 0 4px}
+.pvf-tl-step p{margin:4px 0}
+.pvf-tl-step .meta{font-size:11px;color:var(--pvf-subtle);font-style:italic}
+.pvf-tl-step ul{margin:4px 0;padding-left:20px}
+.pvf-tl-step ul li{margin:3px 0}
+.pvf-vsa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.pvf-vsa-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:16px}
+.pvf-vsa-card h3{color:var(--pvf-primary);margin-top:0;margin-bottom:6px}
+.pvf-vsa-card p{font-size:13px;margin:8px 0;line-height:1.5}
+.pvf-vsa-card ul{font-size:13px;margin:6px 0;padding-left:18px}
+.pvf-vsa-card ul li{margin:3px 0}
+.pvf-vsa-card .meta-foot{font-size:12px;color:var(--pvf-subtle);text-transform:uppercase;letter-spacing:.5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--pvf-border)}
+.pvf-vsa-card .meta-foot strong{color:var(--pvf-navy)}
+.pvf-nv-table{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
+.pvf-nv-table th{background:var(--pvf-primary);color:#fff;padding:12px 14px;text-align:left;font-weight:700}
+.pvf-nv-table td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);vertical-align:top}
+.pvf-nv-table tr:last-child td{border-bottom:0}
+.pvf-nv-table td.servizio{font-weight:600;color:var(--pvf-navy);width:28%;background:var(--pvf-bg-soft)}
+.pvf-nv-table td.numero{font-weight:600;color:var(--pvf-navy);width:22%}
+.pvf-nv-table td.orari{font-size:12px;color:var(--pvf-muted);width:24%}
+.pvf-nv-table td.note{font-size:12px;color:var(--pvf-text);line-height:1.5}
+.pvf-carousel{position:relative;background:var(--pvf-bg-soft);padding:20px;border-radius:12px;margin:16px 0;overflow:hidden}
+.pvf-carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.pvf-carousel-card{flex:0 0 320px;background:#fff;border:1px solid var(--pvf-border);border-radius:10px;padding:18px;scroll-snap-align:start;display:flex;flex-direction:column}
+.pvf-carousel-meta{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pvf-carousel-src{padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;text-transform:uppercase}
+.pvf-carousel-src.reddit{background:#ff4500}
+.pvf-carousel-src.yt{background:#ff0000}
+.pvf-carousel-src.x{background:#000}
+.pvf-carousel-src.fb{background:#1877f2}
+.pvf-carousel-author{font-size:11px;color:var(--pvf-muted);font-weight:600}
+.pvf-carousel-card blockquote{font-size:13px;color:var(--pvf-text);font-style:italic;line-height:1.5;margin:8px 0;flex:1}
+.pvf-carousel-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;margin-top:8px}
+.pvf-carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:#fff;border:1px solid var(--pvf-border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:var(--pvf-shadow);color:var(--pvf-navy)}
+.pvf-carousel-nav.prev{left:6px}
+.pvf-carousel-nav.next{right:6px}
+@media(max-width:720px){
+.pvf-vsa,.pvf-painlist{grid-template-columns:1fr}
+details.pvf-card summary{grid-template-columns:auto 1fr auto;gap:10px;padding:12px 14px}
+details.pvf-card summary .pvf-sum-arrow{display:none}
+.pvf-sum-badges{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+.pvf-sum-name h3{font-size:14px}
+.pvf-sum-price{text-align:right}
+.pvf-sum-price .p{font-size:17px}
+.pvf-body .cta-row{flex-direction:column}
+.pvf-body .btn-primary,.pvf-body .btn-call{width:100%;flex:0 0 auto}
+.pvf-nv-table,.pvf-nv-table tbody,.pvf-nv-table tr,.pvf-nv-table td{display:block;width:100%}
+.pvf-nv-table thead{display:none}
+.pvf-nv-table tr{margin-bottom:10px;border:1px solid var(--pvf-border);border-radius:6px;overflow:hidden}
+.pvf-nv-table td{border-bottom:1px solid var(--pvf-border);padding:10px 12px}
+.pvf-nv-table td.servizio{background:var(--pvf-primary);color:#fff;width:100%;font-size:14px}
+.pvf-nv-table td.numero{font-size:16px;font-weight:700;color:var(--pvf-primary);width:100%}
+.pvf-nv-table td.orari,.pvf-nv-table td.note{width:100%;font-size:13px;color:var(--pvf-text)}
+.pvf-nv-table td:last-child{border-bottom:0}
+}
+</style>
+
+<style>
+.pvf-chart-acc{margin:18px 0;background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow)}
+.pvf-chart-acc[open]{border-color:var(--pvf-primary-100)}
+.pvf-chart-acc summary.pvf-chart-summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:14px;color:var(--pvf-primary);background:var(--pvf-primary-50);user-select:none;display:flex;align-items:center;gap:8px;font-family:inherit}
+.pvf-chart-acc summary.pvf-chart-summary::-webkit-details-marker{display:none}
+.pvf-chart-acc summary.pvf-chart-summary::marker{display:none}
+.pvf-chart-acc summary.pvf-chart-summary:after{content:" ▾";margin-left:auto;font-size:11px}
+.pvf-chart-acc[open] summary.pvf-chart-summary:after{content:" ▴"}
+.pvf-chart-icon{font-size:16px}
+.pvf-chart-body{padding:18px 20px;background:var(--pvf-bg-soft)}
+.pvf-chart-svg-wrap{background:#fff;border:1px solid var(--pvf-border);border-radius:6px;padding:12px;overflow-x:auto}
+.pvf-chart-svg{display:block;width:100%;height:auto;max-width:100%;font-family:inherit}
+.pvf-chart-svg .ax-line{stroke:#cbd5e1;stroke-width:1}
+.pvf-chart-svg .ax-tick{stroke:#cbd5e1;stroke-width:1}
+.pvf-chart-svg .ax-grid{stroke:#f1f5f9;stroke-width:1;stroke-dasharray:3 3}
+.pvf-chart-svg .ax-label{font-size:11px;fill:var(--pvf-muted)}
+.pvf-chart-svg .ax-title{font-size:11px;fill:var(--pvf-muted);font-weight:600}
+.pvf-chart-svg .line-pun{stroke:#64748b;stroke-width:2.2;fill:none}
+.pvf-chart-svg .line-fisso{stroke:var(--pvf-success);stroke-width:2.6;fill:none}
+.pvf-chart-svg .line-var{stroke:var(--pvf-warning);stroke-width:2.4;fill:none;stroke-dasharray:5 4}
+.pvf-chart-svg .pt-pun{fill:#64748b}
+.pvf-chart-svg .pt-fisso{fill:var(--pvf-success)}
+.pvf-chart-svg .pt-var{fill:var(--pvf-warning)}
+.pvf-chart-svg .legend-txt{font-size:11px;font-weight:600;fill:var(--pvf-text)}
+.pvf-chart-svg .legend-box{stroke-width:0}
+.pvf-chart-caption{margin-top:14px}
+.pvf-chart-intro{font-size:14px;line-height:1.55;color:var(--pvf-text);margin:6px 0 12px}
+.pvf-chart-takeaway-title{font-size:13px;font-weight:700;color:var(--pvf-navy);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.3px}
+.pvf-chart-takeaway{margin:6px 0 12px;padding-left:22px}
+.pvf-chart-takeaway li{font-size:13px;line-height:1.55;margin:5px 0;color:var(--pvf-text)}
+.pvf-chart-takeaway li strong{color:var(--pvf-navy)}
+.pvf-chart-method{font-size:11px;color:var(--pvf-subtle);margin:10px 0 0;line-height:1.5;border-top:1px solid var(--pvf-border);padding-top:10px}
+@media(max-width:720px){
+.pvf-chart-body{padding:14px}
+.pvf-chart-svg-wrap{padding:8px}
+.pvf-chart-acc summary.pvf-chart-summary{padding:12px 14px;font-size:13px}
+}
+.pvf-podio-tariff{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 14px}
+.pvf-podio-card{background:#fff;border:1px solid var(--pvf-border);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--pvf-shadow);position:relative;overflow:hidden}
+.pvf-podio-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pvf-primary)}
+.pvf-podio-card.gas:before{background:var(--pvf-warning)}
+.pvf-podio-label{font-size:11px;font-weight:700;color:var(--pvf-muted);text-transform:uppercase;letter-spacing:.4px}
+.pvf-podio-axis-pill{display:inline-block;background:var(--pvf-primary-50);color:var(--pvf-primary);padding:3px 9px;border-radius:9999px;font-size:11px;font-weight:700;margin:0}
+.pvf-podio-axis-pill.gas{background:#fff7ed;color:var(--pvf-warning)}
+.pvf-podio-name{font-size:17px;font-weight:800;color:var(--pvf-navy);margin:2px 0;line-height:1.3}
+.pvf-podio-price{font-size:22px;font-weight:800;color:var(--pvf-primary);line-height:1}
+.pvf-podio-card.gas .pvf-podio-price{color:var(--pvf-warning)}
+.pvf-podio-price small{font-size:12px;font-weight:500;color:var(--pvf-muted)}
+.pvf-podio-blurb{font-size:12px;color:var(--pvf-muted);line-height:1.45}
+@media(max-width:720px){
+.pvf-podio-tariff{grid-template-columns:1fr;gap:12px}
+.pvf-podio-card{padding:14px 16px}
+.pvf-podio-name{font-size:16px}
+.pvf-podio-price{font-size:20px}
+}
+</style>
+
+<div class="pvf-wrap">
+<p>Pagina dedicata alle offerte <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/" rel="noopener">Edison</a> a prezzo fisso: a maggio 2026 qui sotto trovi tutte le tariffe luce e tutte le tariffe gas prezzo fisso attive sul mercato libero. Ti presentiamo prima i due podio (best luce prezzo fisso + best gas prezzo fisso), poi due dashboard separate — luce e gas — con sotto a ciascuna un grafico interattivo che confronta l'andamento della migliore offerta prezzo fisso con l'indice PUN e con la migliore offerta variabile. Per il confronto fisso vs variabile in profondità c'è la guida <a href="https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/">prezzo fisso o indicizzato</a>.</p>
+<div class="pvf-podio-tariff">
+<div class="pvf-podio-card luce">
+<span class="pvf-podio-label">Migliore offerta fisso luce</span>
+<span class="pvf-podio-axis-pill">luce · fisso</span>
+<div class="pvf-podio-name">Edison Luce Fix12</div>
+<div class="pvf-podio-price">61,43 €/mese <small>(stima consumi medi)</small></div>
+<div class="pvf-podio-blurb">prezzo fisso, durata 12 mesi</div>
+</div>
+<div class="pvf-podio-card gas">
+<span class="pvf-podio-label">Migliore offerta fisso gas</span>
+<span class="pvf-podio-axis-pill gas">gas · fisso</span>
+<div class="pvf-podio-name">Edison Gas Fix12</div>
+<div class="pvf-podio-price">141,28 €/mese <small>(stima consumi medi)</small></div>
+<div class="pvf-podio-blurb">prezzo fisso, durata 12 mesi</div>
+</div>
+</div>
+<details class="pvf-stima-acc">
+<summary>Come calcoliamo le stime in bolletta</summary>
+<div class="pvf-stima-body">
+<p>Le stime mensili partono da un <strong>consumo medio italiano</strong>: 2.700 kWh/anno per la luce (225 kWh/mese, potenza 3 kW) e 1.400 Smc/anno per il gas (~117 Smc/mese), in regime <em>domestico residente</em>.</p>
+<p>Includiamo tutte le voci che compongono la bolletta secondo le formule ARERA:</p>
+<ul>
+<li><strong>Materia energia</strong>: prezzo €/kWh o €/Smc dell'offerta × consumo + quota fissa annua del fornitore (CCV/12). Per la luce applichiamo il fattore di perdita di rete (1,102). Per offerte variabili, usiamo il PUN o il PSV medio + lo spread del fornitore.</li>
+<li><strong>Trasporto e gestione contatore</strong>: TIT t1 (fissa) + TIT t2 (potenza × kW) + TIT t3 (variabile × kWh) per la luce; quota fissa + quota variabile per il gas.</li>
+<li><strong>Oneri di sistema</strong>: ASOS + ARIM × consumo per la luce; GS+RS+UG1+RE+UG2 × Smc per il gas.</li>
+<li><strong>Imposte</strong>: accise sul consumo oltre la soglia esente residente (luce) o a scaglioni (gas).</li>
+<li><strong>Sconti</strong>: bonus una-tantum del fornitore distribuiti sull'anno (se presenti).</li>
+<li><strong>IVA</strong>: 10% sul totale per la luce; 22% sulle quote fisse + 10/22% sul consumo per il gas (in base alla soglia 480 Smc/anno).</li>
+</ul>
+<p>I prezzi €/kWh ed €/Smc nelle card vengono dal portale ARERA aggiornato al <!-- WP placeholder -->. Il valore in bolletta che paghi può variare in base a fascia oraria, residenza, sconti specifici e variazioni del PUN/PSV nei mesi futuri.</p>
+</div>
+</details>
+<p><span class="pvf-arera-pill">Dati ARERA aggiornati al <!-- WP placeholder --></span></p>
+</div>
+<div style="padding:14px;background:#5a52ff;color:#fff;border-radius:8px;text-align:center;margin:14px 0">[ppn-cta-block-double Papernest CTA]</div>
+<div style="padding:14px;background:#5a52ff;color:#fff;border-radius:8px;text-align:center;margin:14px 0">[ppn-cta-block-double Papernest CTA]</div>
+<!-- WP placeholder -->
+
+<hr>
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="offerte-luce">Le tariffe luce a prezzo fisso attive a maggio 2026</h2>
+<p>Le 3 tariffe luce Edison prezzo fisso sono qui in dashboard, una sotto l'altra. Vedi €/kWh effettivo, durata del blocco, codice ARERA e una stima della bolletta su 225 kWh/mese.</p>
+<div class="pvf-list">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Edison Easyfix Luce</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 74,06 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.15460 €/kWh (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>120.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000190ESFFL23XXLEEAFX001X23XXXX5</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.edison.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su edison.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/edison/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Edison — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Edison Luce Fix12</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 61,43 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.11500 €/kWh (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>100.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000190ESFFL62XXLEMWXPFX62XXXXXX5</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.edison.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su edison.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/edison/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Edison — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Edison Web Luce</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 61,43 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.11500 €/kWh (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>100.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000190ESFFL88XX1XSRKVVAX88XXXXX5</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.edison.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su edison.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/edison/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Edison — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+</div>
+<details class="pvf-chart-acc">
+<summary class="pvf-chart-summary"><span class="pvf-chart-icon">📊</span> Apri il grafico: luce prezzo fisso vs PUN vs variabile</summary>
+<div class="pvf-chart-body">
+<div class="pvf-chart-svg-wrap"><svg class="pvf-chart-svg" viewBox="0 0 760 380" role="img" aria-label="Andamento PUN vs migliore luce fisso vs migliore luce variabile"><line class="ax-grid" x1="64" y1="324.0" x2="736" y2="324.0"/><text class="ax-label" x="56" y="328.0" text-anchor="end">0.097</text><line class="ax-grid" x1="64" y1="249.0" x2="736" y2="249.0"/><text class="ax-label" x="56" y="253.0" text-anchor="end">0.121</text><line class="ax-grid" x1="64" y1="174.0" x2="736" y2="174.0"/><text class="ax-label" x="56" y="178.0" text-anchor="end">0.145</text><line class="ax-grid" x1="64" y1="99.0" x2="736" y2="99.0"/><text class="ax-label" x="56" y="103.0" text-anchor="end">0.168</text><line class="ax-grid" x1="64" y1="24.0" x2="736" y2="24.0"/><text class="ax-label" x="56" y="28.0" text-anchor="end">0.192</text><line class="ax-line" x1="64" y1="324" x2="736" y2="324"/><line class="ax-line" x1="64" y1="24" x2="64" y2="324"/><line class="ax-tick" x1="64.0" y1="324" x2="64.0" y2="329"/><text class="ax-label" x="64.0" y="342" text-anchor="middle">07 gen</text><line class="ax-tick" x1="186.2" y1="324" x2="186.2" y2="329"/><text class="ax-label" x="186.2" y="342" text-anchor="middle">03 feb</text><line class="ax-tick" x1="308.4" y1="324" x2="308.4" y2="329"/><text class="ax-label" x="308.4" y="342" text-anchor="middle">23 mar</text><line class="ax-tick" x1="430.5" y1="324" x2="430.5" y2="329"/><text class="ax-label" x="430.5" y="342" text-anchor="middle">07 apr</text><line class="ax-tick" x1="552.7" y1="324" x2="552.7" y2="329"/><text class="ax-label" x="552.7" y="342" text-anchor="middle">15 apr</text><line class="ax-tick" x1="674.9" y1="324" x2="674.9" y2="329"/><text class="ax-label" x="674.9" y="342" text-anchor="middle">27 apr</text><line class="ax-tick" x1="736.0" y1="324" x2="736.0" y2="329"/><text class="ax-label" x="736.0" y="342" text-anchor="middle">04 mag</text><text class="ax-title" x="14" y="174.0" transform="rotate(-90,14,174.0)" text-anchor="middle">€/kWh</text><polyline class="line-pun" points="64.0,211.7 125.1,211.7 186.2,269.7 247.3,269.7 308.4,177.9 369.5,177.9 430.5,229.8 491.6,229.8 552.7,229.8 613.8,229.8 674.9,229.8 736.0,247.8"/><polyline class="line-fisso" points="125.1,209.8 186.2,181.5 247.3,194.0 308.4,159.8 369.5,103.3 430.5,168.2 491.6,168.2 552.7,168.2 613.8,248.8 674.9,269.4 736.0,269.4"/><polyline class="line-var" points="64.0,148.4 125.1,148.4 186.2,206.3 247.3,206.3 308.4,114.5 369.5,114.5 430.5,166.5 491.6,166.5 552.7,166.5 613.8,166.5 674.9,166.5 736.0,184.5"/><g><circle class="pt-pun" cx="64.0" cy="211.7" r="3"/><circle class="pt-pun" cx="125.1" cy="211.7" r="3"/><circle class="pt-pun" cx="186.2" cy="269.7" r="3"/><circle class="pt-pun" cx="247.3" cy="269.7" r="3"/><circle class="pt-pun" cx="308.4" cy="177.9" r="3"/><circle class="pt-pun" cx="369.5" cy="177.9" r="3"/><circle class="pt-pun" cx="430.5" cy="229.8" r="3"/><circle class="pt-pun" cx="491.6" cy="229.8" r="3"/><circle class="pt-pun" cx="552.7" cy="229.8" r="3"/><circle class="pt-pun" cx="613.8" cy="229.8" r="3"/><circle class="pt-pun" cx="674.9" cy="229.8" r="3"/><circle class="pt-pun" cx="736.0" cy="247.8" r="3"/></g><g><circle class="pt-fisso" cx="125.1" cy="209.8" r="3"/><circle class="pt-fisso" cx="186.2" cy="181.5" r="3"/><circle class="pt-fisso" cx="247.3" cy="194.0" r="3"/><circle class="pt-fisso" cx="308.4" cy="159.8" r="3"/><circle class="pt-fisso" cx="369.5" cy="103.3" r="3"/><circle class="pt-fisso" cx="430.5" cy="168.2" r="3"/><circle class="pt-fisso" cx="491.6" cy="168.2" r="3"/><circle class="pt-fisso" cx="552.7" cy="168.2" r="3"/><circle class="pt-fisso" cx="613.8" cy="248.8" r="3"/><circle class="pt-fisso" cx="674.9" cy="269.4" r="3"/><circle class="pt-fisso" cx="736.0" cy="269.4" r="3"/></g><g><circle class="pt-var" cx="64.0" cy="148.4" r="3"/><circle class="pt-var" cx="125.1" cy="148.4" r="3"/><circle class="pt-var" cx="186.2" cy="206.3" r="3"/><circle class="pt-var" cx="247.3" cy="206.3" r="3"/><circle class="pt-var" cx="308.4" cy="114.5" r="3"/><circle class="pt-var" cx="369.5" cy="114.5" r="3"/><circle class="pt-var" cx="430.5" cy="166.5" r="3"/><circle class="pt-var" cx="491.6" cy="166.5" r="3"/><circle class="pt-var" cx="552.7" cy="166.5" r="3"/><circle class="pt-var" cx="613.8" cy="166.5" r="3"/><circle class="pt-var" cx="674.9" cy="166.5" r="3"/><circle class="pt-var" cx="736.0" cy="184.5" r="3"/></g><g transform="translate(72,32)"><rect class="legend-box pt-pun" x="0" y="0" width="14" height="14"/><text class="legend-txt" x="20" y="11">PUN</text><rect class="legend-box pt-fisso" x="80" y="0" width="14" height="14"/><text class="legend-txt" x="100" y="11">Migliore luce fisso</text><rect class="legend-box pt-var" x="240" y="0" width="14" height="14"/><text class="legend-txt" x="260" y="11">Migliore luce variabile</text></g></svg></div>
+<div class="pvf-chart-caption">
+<p class="pvf-chart-intro">Sotto trovi il confronto visivo degli ultimi mesi tra la <strong>luce  prezzo fisso</strong> (Edison Luce Fix12), l'<strong>indice PUN</strong> e la <strong>luce  variabile</strong> (Edison World Luce Plus). Tre linee per capire come si comportano un prezzo bloccato e uno indicizzato quando il mercato si muove.</p>
+<h4 class="pvf-chart-takeaway-title">Cosa dice il grafico</h4>
+<ul class="pvf-chart-takeaway">
+<li>Il <strong>PUN</strong> si è mosso di <strong>0.029 €/kWh</strong> nel periodo; la <strong>migliore luce a prezzo fisso</strong> di <strong>0.052 €/kWh</strong>.</li>
+<li>Nei picchi del periodo, la <strong>fissa</strong> è risultata più alta della <strong>variabile</strong> di <strong>0.004 €/kWh</strong>: chi era sul variabile ha pagato meno in quei momenti.</li>
+<li>Il <strong>prezzo fisso</strong> blocca il valore in €/kWh per la durata del contratto: la bolletta è prevedibile, immune a oscillazioni PUN.</li>
+<li>Il <strong>prezzo variabile</strong> segue il PUN + spread fisso del fornitore: ottimo quando l'indice scende, doloroso quando sale.</li>
+</ul>
+<p class="pvf-chart-method"><em>Dati offerte: ARERA Portale Offerte, snapshot da gennaio a 2026-05 2026. Indice PUN: media mensile GME. Linea variabile ricostruita come PUN + spread del fornitore (spread costante per contratto): è la formula con cui le offerte indicizzate vengono fatturate.</em></p>
+</div>
+</div>
+</details>
+
+</div>
+
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="offerte-gas">Le offerte gas a prezzo fisso disponibili a maggio 2026</h2>
+<p>Sotto trovi tutte le 3 offerte gas Edison a prezzo fisso ancora vendibili sul mercato libero. Ogni card riporta prezzo €/Smc, durata, codice ARERA e stima mensile su consumi medi italiani.</p>
+<div class="pvf-list">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Edison Easyfix Gas</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 149,94 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/Smc</th><td>0.56800 €/Smc (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>120.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000190GSFML21XXLGEAFX001X21XXXX5</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/Smc bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.edison.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su edison.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/edison/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Edison — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Edison Gas Fix12</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 141,28 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/Smc</th><td>0.52000 €/Smc (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>100.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000190GSFML56XXLGMWXPFX56XXXXXX5</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/Smc bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.edison.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su edison.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/edison/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Edison — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Edison Web Gas</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 141,28 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/Smc</th><td>0.52000 €/Smc (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>100.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000190GSFML40XX1XBBPG9TX140XXXX5</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/Smc bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.edison.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su edison.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/edison/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Edison — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+</div>
+<details class="pvf-chart-acc">
+<summary class="pvf-chart-summary"><span class="pvf-chart-icon">📊</span> Andamento ultimi mesi della migliore gas prezzo fisso</summary>
+<div class="pvf-chart-body">
+<div class="pvf-chart-svg-wrap"><svg class="pvf-chart-svg" viewBox="0 0 760 380" role="img" aria-label="Andamento PSV vs migliore gas fisso vs migliore gas variabile"><line class="ax-grid" x1="64" y1="324.0" x2="736" y2="324.0"/><text class="ax-label" x="56" y="328.0" text-anchor="end">0.293</text><line class="ax-grid" x1="64" y1="249.0" x2="736" y2="249.0"/><text class="ax-label" x="56" y="253.0" text-anchor="end">0.413</text><line class="ax-grid" x1="64" y1="174.0" x2="736" y2="174.0"/><text class="ax-label" x="56" y="178.0" text-anchor="end">0.532</text><line class="ax-grid" x1="64" y1="99.0" x2="736" y2="99.0"/><text class="ax-label" x="56" y="103.0" text-anchor="end">0.651</text><line class="ax-grid" x1="64" y1="24.0" x2="736" y2="24.0"/><text class="ax-label" x="56" y="28.0" text-anchor="end">0.770</text><line class="ax-line" x1="64" y1="324" x2="736" y2="324"/><line class="ax-line" x1="64" y1="24" x2="64" y2="324"/><line class="ax-tick" x1="64.0" y1="324" x2="64.0" y2="329"/><text class="ax-label" x="64.0" y="342" text-anchor="middle">07 gen</text><line class="ax-tick" x1="186.2" y1="324" x2="186.2" y2="329"/><text class="ax-label" x="186.2" y="342" text-anchor="middle">03 feb</text><line class="ax-tick" x1="308.4" y1="324" x2="308.4" y2="329"/><text class="ax-label" x="308.4" y="342" text-anchor="middle">23 mar</text><line class="ax-tick" x1="430.5" y1="324" x2="430.5" y2="329"/><text class="ax-label" x="430.5" y="342" text-anchor="middle">07 apr</text><line class="ax-tick" x1="552.7" y1="324" x2="552.7" y2="329"/><text class="ax-label" x="552.7" y="342" text-anchor="middle">15 apr</text><line class="ax-tick" x1="674.9" y1="324" x2="674.9" y2="329"/><text class="ax-label" x="674.9" y="342" text-anchor="middle">27 apr</text><line class="ax-tick" x1="736.0" y1="324" x2="736.0" y2="329"/><text class="ax-label" x="736.0" y="342" text-anchor="middle">04 mag</text><text class="ax-title" x="14" y="174.0" transform="rotate(-90,14,174.0)" text-anchor="middle">€/Smc</text><polyline class="line-pun" points="64.0,254.4 125.1,254.4 186.2,273.2 247.3,273.2 308.4,157.6 369.5,157.6 430.5,199.1 491.6,199.1 552.7,199.1 613.8,199.1 674.9,199.1 736.0,202.8"/><polyline class="line-fisso" points="64.0,291.5 125.1,291.5 186.2,291.5 247.3,247.5 308.4,153.2 369.5,87.2 430.5,140.6 491.6,140.6 552.7,140.6 613.8,172.0 674.9,212.9 736.0,181.5"/><polyline class="line-var" points="64.0,204.1 125.1,204.1 186.2,223.0 247.3,223.0 308.4,107.3 369.5,107.3 430.5,148.8 491.6,148.8 552.7,148.8 613.8,148.8 674.9,148.8 736.0,152.5"/><g><circle class="pt-pun" cx="64.0" cy="254.4" r="3"/><circle class="pt-pun" cx="125.1" cy="254.4" r="3"/><circle class="pt-pun" cx="186.2" cy="273.2" r="3"/><circle class="pt-pun" cx="247.3" cy="273.2" r="3"/><circle class="pt-pun" cx="308.4" cy="157.6" r="3"/><circle class="pt-pun" cx="369.5" cy="157.6" r="3"/><circle class="pt-pun" cx="430.5" cy="199.1" r="3"/><circle class="pt-pun" cx="491.6" cy="199.1" r="3"/><circle class="pt-pun" cx="552.7" cy="199.1" r="3"/><circle class="pt-pun" cx="613.8" cy="199.1" r="3"/><circle class="pt-pun" cx="674.9" cy="199.1" r="3"/><circle class="pt-pun" cx="736.0" cy="202.8" r="3"/></g><g><circle class="pt-fisso" cx="64.0" cy="291.5" r="3"/><circle class="pt-fisso" cx="125.1" cy="291.5" r="3"/><circle class="pt-fisso" cx="186.2" cy="291.5" r="3"/><circle class="pt-fisso" cx="247.3" cy="247.5" r="3"/><circle class="pt-fisso" cx="308.4" cy="153.2" r="3"/><circle class="pt-fisso" cx="369.5" cy="87.2" r="3"/><circle class="pt-fisso" cx="430.5" cy="140.6" r="3"/><circle class="pt-fisso" cx="491.6" cy="140.6" r="3"/><circle class="pt-fisso" cx="552.7" cy="140.6" r="3"/><circle class="pt-fisso" cx="613.8" cy="172.0" r="3"/><circle class="pt-fisso" cx="674.9" cy="212.9" r="3"/><circle class="pt-fisso" cx="736.0" cy="181.5" r="3"/></g><g><circle class="pt-var" cx="64.0" cy="204.1" r="3"/><circle class="pt-var" cx="125.1" cy="204.1" r="3"/><circle class="pt-var" cx="186.2" cy="223.0" r="3"/><circle class="pt-var" cx="247.3" cy="223.0" r="3"/><circle class="pt-var" cx="308.4" cy="107.3" r="3"/><circle class="pt-var" cx="369.5" cy="107.3" r="3"/><circle class="pt-var" cx="430.5" cy="148.8" r="3"/><circle class="pt-var" cx="491.6" cy="148.8" r="3"/><circle class="pt-var" cx="552.7" cy="148.8" r="3"/><circle class="pt-var" cx="613.8" cy="148.8" r="3"/><circle class="pt-var" cx="674.9" cy="148.8" r="3"/><circle class="pt-var" cx="736.0" cy="152.5" r="3"/></g><g transform="translate(72,32)"><rect class="legend-box pt-pun" x="0" y="0" width="14" height="14"/><text class="legend-txt" x="20" y="11">PSV</text><rect class="legend-box pt-fisso" x="80" y="0" width="14" height="14"/><text class="legend-txt" x="100" y="11">Migliore gas fisso</text><rect class="legend-box pt-var" x="240" y="0" width="14" height="14"/><text class="legend-txt" x="260" y="11">Migliore gas variabile</text></g></svg></div>
+<div class="pvf-chart-caption">
+<p class="pvf-chart-intro">Sotto trovi il confronto visivo degli ultimi mesi tra il <strong>gas  prezzo fisso</strong> (Edison Gas Fix12), l'<strong>indice PSV</strong> e il <strong>gas  variabile</strong> (Edison Superflex Gas). Tre linee per capire come si comportano un prezzo bloccato e uno indicizzato quando il mercato si muove.</p>
+<h4 class="pvf-chart-takeaway-title">Cosa dice il grafico</h4>
+<ul class="pvf-chart-takeaway">
+<li>Il <strong>PSV</strong> si è mosso di <strong>0.184 €/Smc</strong> nel periodo; la <strong>migliore gas a prezzo fisso</strong> di <strong>0.325 €/Smc</strong>.</li>
+<li>Nei picchi del periodo, la <strong>fissa</strong> è risultata più alta della <strong>variabile</strong> di <strong>0.032 €/Smc</strong>: chi era sul variabile ha pagato meno in quei momenti.</li>
+<li>Il <strong>prezzo fisso</strong> blocca il valore in €/Smc per la durata del contratto: la bolletta è prevedibile, immune a oscillazioni PSV.</li>
+<li>Il <strong>prezzo variabile</strong> segue il PSV + spread fisso del fornitore: ottimo quando l'indice scende, doloroso quando sale.</li>
+</ul>
+<p class="pvf-chart-method"><em>Dati offerte: ARERA Portale Offerte, snapshot da gennaio a 2026-05 2026. Indice PSV: media mensile GME. Linea variabile ricostruita come PSV + spread del fornitore (spread costante per contratto): è la formula con cui le offerte indicizzate vengono fatturate.</em></p>
+</div>
+</div>
+</details>
+
+</div>
+
+<!-- WP placeholder -->
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="fisso-variabile">Prezzo bloccato contro prezzo che segue il {INDEX}</h2>
+<div class="pvf-fv">
+<p>La differenza vera non sta nel prezzo nominale. Sta in <strong>come quel prezzo reagisce nel tempo</strong>.</p>
+<p>Con il <strong>prezzo fisso</strong> blocchi il valore €/kWh per 12 o 24 mesi. La bolletta resta uguale anche se il mercato si muove.</p>
+<p>Con il <strong>prezzo variabile</strong> il costo segue il <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">PUN</a>. Paghi meno se i prezzi all'ingrosso scendono. Paghi di più se salgono.</p>
+<p>Quale conviene dipende da te. Vuoi prevedibilità o flessibilità? Vuoi dimenticare la bolletta per un anno o sei disposto a guardarla ogni mese?</p>
+<div class="pvf-painlist">
+<div>
+<h3 class="pvf-h3 fisso-h">Quando il prezzo fisso non conviene</h3>
+<ul>
+<li>Il mercato scende e tu paghi sopra il prezzo medio</li>
+<li>Cambi casa prima della scadenza e paghi penali di recesso</li>
+<li>Bloccato a un valore alto firmato in pieno shock geopolitico</li>
+</ul>
+</div>
+<div>
+<h3 class="pvf-h3 var-h">Quando il prezzo variabile non conviene</h3>
+<ul>
+<li>Il PUN schizza in alto e la bolletta raddoppia in un mese</li>
+<li>Inverno freddo o crisi internazionale: spread fisso ma indice fuori controllo</li>
+<li>Budget rigido e stipendio fisso, ma costi che cambiano ogni mese</li>
+</ul>
+</div>
+</div>
+<h3 class="pvf-h3">Confronto pro e contro: fisso vs variabile</h3>
+<table class="pvf-procon">
+<thead><tr><th>Aspetto</th><th>Fisso</th><th>Variabile</th></tr></thead>
+<tbody>
+<tr><td class="aspetto">Prevedibilità</td><td class="pro">Bolletta uguale 12-24 mesi, zero sorprese</td><td class="contro">Bolletta cambia ogni mese</td></tr>
+<tr><td class="aspetto">Reazione a shock</td><td class="pro">Hedging contro rincari geopolitici</td><td class="contro">Esposto a rincari (anche +25%)</td></tr>
+<tr><td class="aspetto">Reazione a ribassi</td><td class="contro">Se il PUN scende, paghi più del mercato</td><td class="pro">Cogli i ribassi automaticamente</td></tr>
+<tr><td class="aspetto">Costo medio</td><td class="contro">+12% di premio per la stabilità</td><td class="pro">Più basso in periodi di PUN calmo</td></tr>
+<tr><td class="aspetto">Offerte disponibili</td><td class="pro">6 offerte fisse</td><td class="pro">0 offerte variabili</td></tr>
+<tr><td class="aspetto">Recesso anticipato</td><td class="contro">Costi rivendita energia</td><td class="pro">Senza penali dopo 12 mesi</td></tr>
+<tr><td class="aspetto">Indicato per</td><td class="neutral">Famiglie con budget rigido</td><td class="neutral">Chi monitora il mercato</td></tr>
+<tr><td class="aspetto">Verdetto</td><td class="pro">Tranquillità a 12-24 mesi</td><td class="pro">Flessibilità su orizzonte breve</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- WP placeholder -->
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="cambio-fornitore">Documenti e tempi per attivare una nuova offerta</h2>
+<p>Cambio fornitore luce e gas verso Edison: zero costi, 30-60 giorni dall'inizio alla prima bolletta, fornitura sempre attiva. La regia è di Edison che si interfaccia con il distributore locale. Documenti e tempi step-by-step qui sotto.</p>
+<div class="pvf-tl">
+<div class="pvf-tl-step">
+<div class="num">1</div>
+<h4 class="pvf-h4">Scegli l'offerta Edison · giorno 0</h4>
+<p>Confronta nelle card sopra, leggi condizioni, fasce orarie e penali. Decidi tra fisso o variabile. Se non sai quale scegliere, usa il <a href="https://www.papernest.it/luce-gas/risultati-preventivo/">comparatore</a> papernest.</p>
+<p class="meta">Tempo: 10-15 minuti di analisi</p>
+</div>
+<div class="pvf-tl-step">
+<div class="num">2</div>
+<h4 class="pvf-h4">Prepara i documenti · giorno 0-1</h4>
+<p>Per firmare contratto Edison serve:</p>
+<ul>
+<li><strong>Codice POD/PDR</strong> (14 caratteri, sulla <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a>)</li>
+<li>Documento d'identità + codice fiscale</li>
+<li>IBAN per domiciliazione (obbligatoria su molte offerte)</li>
+<li>Indirizzo fornitura completo</li>
+<li>Letture contatore aggiornate (richieste solo per <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/voltura/">voltura</a>, non per cambio fornitore standard)</li>
+</ul>
+</div>
+<div class="pvf-tl-step">
+<div class="num">3</div>
+<h4 class="pvf-h4">Firma contratto Edison · giorno 1-2</h4>
+<p>Tre canali disponibili:</p>
+<ul>
+<li><strong>Online</strong>: form su edison.it (10 min con SPID/CIE)</li>
+<li><strong>Telefono</strong>: numero verde 800 14 14 14</li>
+<li><strong>App MyEdison</strong>: via SPID, attivazione veloce</li>
+</ul>
+<p>Edison ti manda contratto via email per firma digitale. Conserva il PDF.</p>
+<p class="meta">Costo: gratuito (cambio fornitore non ha costi). 25-50€ per voltura/subentro</p>
+</div>
+<div class="pvf-tl-step">
+<div class="num">4</div>
+<h4 class="pvf-h4">Diritto di recesso · giorno 3-16</h4>
+<p>Hai <strong>14 giorni</strong> di diritto di ripensamento (D.Lgs 206/2005, art. 52). Puoi annullare il contratto senza penali. Modalità: raccomandata A/R o PEC al servizio clienti Edison.</p>
+</div>
+<div class="pvf-tl-step">
+<div class="num">5</div>
+<h4 class="pvf-h4">Switch automatico · giorno 30-60</h4>
+<p>Edison invia richiesta switch al distributore locale (Italgas). Il vecchio fornitore cessa il contratto entro <strong>30 giorni</strong> (Delibera ARERA 487/2015). Lo switch effettivo avviene il <strong>1° del mese successivo</strong>. Nessun blackout.</p>
+<p class="meta">Casi speciali: morosità non sanate possono bloccare lo switch</p>
+</div>
+<div class="pvf-tl-step">
+<div class="num">6</div>
+<h4 class="pvf-h4">Prima bolletta Edison · giorno 60-90</h4>
+<p>Ricevi prima bolletta Edison con la nuova tariffa. Il vecchio fornitore manda <a href="https://www.papernest.it/luce-gas/bolletta/conguaglio/">conguaglio</a> finale. Se trovi anomalie, contatta Edison entro 30 giorni.</p>
+</div>
+</div>
+</div>
+
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="vsa">Tre operazioni distinte sul contatore</h2>
+<p>Le 3 operazioni che impattano il contatore — voltura, subentro, allaccio — hanno costi e tempi diversi. Sotto la guida pratica per scegliere quella giusta.</p>
+<div class="pvf-vsa">
+<div class="pvf-vsa-card">
+<h3 class="pvf-h3">Voltura luce e gas</h3>
+<p>Trasferimento del contratto al tuo nome <strong>senza interrompere</strong> la fornitura. Per nuovo inquilino, eredità o cambio intestatario.</p>
+<h4 class="pvf-h4">Documenti</h4>
+<ul>
+<li>Codice POD/PDR</li>
+<li>Documento + CF nuovo intestatario</li>
+<li>Letture contatore al passaggio</li>
+<li>Atto compravendita o affitto</li>
+</ul>
+<p class="meta-foot"><strong>Tempi</strong>: 7-15 gg lavorativi · <strong>Costo</strong>: ~32€ + bolli</p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/voltura/">voltura Edison</a></p>
+</div>
+<div class="pvf-vsa-card">
+<h3 class="pvf-h3">Subentro luce e gas</h3>
+<p>Riattivazione su <strong>contatore disattivato</strong>. Si usa quando la fornitura è chiusa da almeno 30 giorni e l'ex intestatario ha disdetto.</p>
+<h4 class="pvf-h4">Documenti</h4>
+<ul>
+<li>Codice POD/PDR se visibile sul contatore</li>
+<li>Tipologia contatore (mono/bioraria)</li>
+<li>Atto proprietà o contratto affitto</li>
+<li>Documento + CF nuovo intestatario</li>
+</ul>
+<p class="meta-foot"><strong>Tempi</strong>: 5-7 gg lavorativi · <strong>Costo</strong>: ~70-100€ + deposito cauzionale</p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/subentro/">subentro Edison</a></p>
+</div>
+<div class="pvf-vsa-card">
+<h3 class="pvf-h3">Allaccio nuovo</h3>
+<p><strong>Nuovo contatore</strong> su immobile mai allacciato. Tipico di nuove costruzioni e immobili rurali. Richiede sopralluogo e lavori del distributore.</p>
+<h4 class="pvf-h4">Documenti</h4>
+<ul>
+<li>Visura catastale immobile</li>
+<li>Permesso di costruire o agibilità</li>
+<li>Potenza richiesta (3 kW domestico standard)</li>
+<li>Documento + CF</li>
+</ul>
+<p class="meta-foot"><strong>Tempi</strong>: 30-60 gg · <strong>Costo</strong>: 350-700€ in base a distanza rete</p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/allaccio/">allaccio Edison</a></p>
+</div>
+</div>
+</div>
+
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="numero-verde">I numeri verde divisi per servizio</h2>
+<p>I numeri verde Edison Energia S.p.A. sono pensati per indirizzare la tua richiesta al reparto giusto al primo squillo. Sotto la lista con orari e tipologia di assistenza.</p>
+<table class="pvf-nv-table">
+<thead><tr><th>Servizio</th><th>Numero</th><th>Orari</th><th>Note</th></tr></thead>
+<tbody>
+<tr>
+<td class="servizio">Servizio clienti</td>
+<td class="numero">800 031 141</td>
+<td class="orari">Lun-Sab 8-20</td>
+<td class="note">Bolletta, contratto, modifiche, conguagli per clienti già attivi Edison. Gratuito da fisso e mobile.</td>
+</tr>
+<tr>
+<td class="servizio">Nuovi clienti</td>
+<td class="numero">800 14 14 14</td>
+<td class="orari">Lun-Sab 9-21</td>
+<td class="note">Sottoscrizione offerte, info commerciali, attivazione contratto.</td>
+</tr>
+<tr>
+<td class="servizio">Disservizi e reclami</td>
+<td class="numero">800 031 141</td>
+<td class="orari">Lun-Sab 8-20</td>
+<td class="note">Bolletta sbagliata, doppia fatturazione, attivazione mancata. PEC: <code>edisonenergia@pec.edison.it</code> · richiesta scritta consigliata.</td>
+</tr>
+<tr>
+<td class="servizio">Business / partita IVA</td>
+<td class="numero">800 031 121</td>
+<td class="orari">Lun-Ven 8-20 · Sab 8-13</td>
+<td class="note">Offerte aziendali, condomini, multi-utenza · linea dedicata.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="pvf-wrap">
+<h2 class="pvf-h2">Voci dalla community degli utenti</h2>
+<p>Abbiamo raccolto <strong>commenti reali</strong> pubblicati su Reddit, YouTube e X da utenti italiani che parlano della loro esperienza con Edison Energia S.p.A.. Scorri sotto per leggere cosa pensano del servizio clienti, dell'app, dei prezzi e del passaggio di fornitore.</p>
+<div class="pvf-carousel" data-pvf-carousel>
+<button class="pvf-carousel-nav prev" type="button" aria-label="Precedente" data-pvf-carousel-prev>‹</button>
+<button class="pvf-carousel-nav next" type="button" aria-label="Successivo" data-pvf-carousel-next>›</button>
+<div class="pvf-carousel-track" data-pvf-carousel-track>
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src fb">Facebook</span><span class="pvf-carousel-author">Tina Cortesi</span></div>
+<blockquote>"Io sono con loro da 2 anni, mai avuto nessuna sorpresa, il top per me."</blockquote>
+<a class="pvf-carousel-link" href="https://www.facebook.com/groups/truffeelettriche/posts/73700" rel="noopener">Vai al thread →</a>
+</article>
+
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@Pdor_figlio_di_Kmer</span></div>
+<blockquote>"Mi hai fatto ricordare un casino che ho avuto con Edison una decina di anni fa. Bollette per elettricità mai arrivate che ho dovuto pagare compilando a mano il bollettino postale (in un anno e con fatturazione bimestrale ne ho dovute fare quattro) e poi la ciliegina sulla torta: bollette mai arrivate per la fornitura del gas."</blockquote>
+<a class="pvf-carousel-link" href="https://youtube.com/watch?v=STEheHJwfB0" rel="noopener">Vai al thread →</a>
+</article>
+
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author"></span></div>
+<blockquote>"Si, quando ho attivato l'offerta mi han detto che il giorno seguente mi avrebbero richiamato con un prefisso di Cagliari per confermare dei dati, non avendo ricevuto alcuna chiamata ho chiamato io e mi han detto di questo problema. Io ho attivato anche l'offerta luce e per quella a quanto pare non ci sono problemi in quanto ho ricevuto anche la mail di accettazione della proposta di contratto. Infatti controllando lo stato di attivazione delle utenze dall'app il gas è allo 0% mentre luce 80%"</blockquote>
+<a class="pvf-carousel-link" href="https://www.reddit.com/r/bollette/comments/1ryrbm0/subentro_gas/obgx224/" rel="noopener">Vai al thread →</a>
+</article>
+
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src yt">YouTube</span><span class="pvf-carousel-author">@criscris402</span></div>
+<blockquote>"Se cambiate fornitore da Edison ad un altro, ricordatevi di inviare la disdetta di Edison Risolve oppure EdisonTiProtegge Gas Plus2 e altro (se le avete sottoscritte al momento del passaggio in Edison) perchè vi arriveranno da pagare lo stesso anche se siete con un altro fornitore."</blockquote>
+<a class="pvf-carousel-link" href="https://www.youtube.com/watch?v=WbxEbF9kqjQ" rel="noopener">Vai al thread →</a>
+</article>
+
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author"></span></div>
+<blockquote>"Sono con Edison da 2 anni, tariffa fissa. Zero sorprese in bolletta, pago esattamente quello che mi avevano detto in fase di attivazione. Per chi vuole dormire tranquillo senza controllare ogni mese il PUN, li consiglio."</blockquote>
+<a class="pvf-carousel-link" href="https://www.reddit.com/r/Italia/comments/1s8lun9/edison_recensione/" rel="noopener">Vai al thread →</a>
+</article>
+
+</div>
+</div>
+<script>setTimeout(function(){try{
+var carousels=document.querySelectorAll('[data-pvf-carousel]');
+carousels.forEach(function(car){
+var track=car.querySelector('[data-pvf-carousel-track]');
+var prev=car.querySelector('[data-pvf-carousel-prev]');
+var next=car.querySelector('[data-pvf-carousel-next]');
+if(!track||!prev||!next)return;
+function step(){var c=track.querySelector('.pvf-carousel-card');return c?c.getBoundingClientRect().width+14:340;}
+prev.addEventListener('click',function(e){e.preventDefault();track.scrollBy({left:-step(),behavior:'smooth'});});
+next.addEventListener('click',function(e){e.preventDefault();track.scrollBy({left:step(),behavior:'smooth'});});
+function sync(){var max=track.scrollWidth-track.clientWidth-2;prev.style.opacity=track.scrollLeft<=2?'0.4':'1';next.style.opacity=track.scrollLeft>=max?'0.4':'1';}
+track.addEventListener('scroll',sync);sync();
+});
+}catch(e){}},300);</script>
+<div style="padding:14px;background:#5a52ff;color:#fff;border-radius:8px;text-align:center;margin:14px 0">[ppn-cta-block-double Papernest CTA]</div>
+<div style="padding:14px;background:#5a52ff;color:#fff;border-radius:8px;text-align:center;margin:14px 0">[ppn-cta-block-double Papernest CTA]</div>
+</div>
+
+<!-- WP placeholder -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.edison.it#org","name":"Edison Energia S.p.A.","url":"https://www.edison.it","address":{"@type":"PostalAddress","addressLocality":"Milano"},"legalName":"Edison Energia S.p.A.","logo":{"@type":"ImageObject","url":"https://www.papernest.it/wp-content/uploads/sites/8/2022/01/edison-logo.png"},"foundingDate":"1884","contactPoint":[{"@type":"ContactPoint","telephone":"+39800031141","contactType":"customer service","availableLanguage":"Italian","areaServed":"IT"},{"@type":"ContactPoint","telephone":"+39800141414","contactType":"sales","availableLanguage":"Italian","areaServed":"IT"},{"@type":"ContactPoint","telephone":"+39800441999","contactType":"technical support","availableLanguage":"Italian","areaServed":"IT"}],"areaServed":{"@type":"Country","name":"Italia"}},{"@type":"WebSite","@id":"https://www.papernest.it#website","url":"https://www.papernest.it","name":"Papernest Italia"},{"@type":"WebPage","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#webpage","url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/","name":"Offerte Edison a prezzo fisso di maggio 2026","isPartOf":{"@id":"https://www.papernest.it#website"},"description":"Confronta le offerte Edison Energia a prezzo fisso di maggio 2026: tariffe luce e gas con prezzo bloccato, stime mensili, dati ARERA e recensioni reali.","datePublished":"2026-05-13","inLanguage":"it-IT"},{"@type":"Article","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#article","headline":"Offerte Edison a prezzo fisso di maggio 2026","mainEntityOfPage":{"@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#webpage"},"about":{"@id":"https://www.edison.it#org"},"datePublished":"2026-05-13","dateModified":"2026-05-13","inLanguage":"it-IT","author":{"@type":"Organization","name":"papernest"},"publisher":{"@type":"Organization","name":"Papernest Italia","url":"https://www.papernest.it"}},{"@type":"ItemList","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#itemlist","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Offer","name":"Edison Easyfix Luce","description":"Prezzo fisso bloccato 12 mesi a 0.1546 €/kWh. CCV 120.00 €/anno. Codice ARERA 000190ESFFL23XXLEEAFX001X23XXXX5.","category":"Tariffa fissa","priceCurrency":"EUR","areaServed":{"@type":"Country","name":"Italia"},"availability":"https://schema.org/InStock","seller":{"@id":"https://www.edison.it#org"},"url":"https://www.edison.it/luce-e-gas","itemOffered":{"@id":"https://www.edison.it#service-luce"},"sku":"000190ESFFL23XXLEEAFX001X23XXXX5","validFrom":"2026-05-13","validThrough":"2027-05-13","price":"0.1546","priceSpecification":{"@type":"UnitPriceSpecification","price":"0.1546","priceCurrency":"EUR","unitCode":"KWH","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"KWH"}}}},{"@type":"ListItem","position":2,"item":{"@type":"Offer","name":"Edison Luce Fix12","description":"Prezzo fisso bloccato 12 mesi a 0.115 €/kWh. CCV 100.00 €/anno. Codice ARERA 000190ESFFL62XXLEMWXPFX62XXXXXX5.","category":"Tariffa fissa","priceCurrency":"EUR","areaServed":{"@type":"Country","name":"Italia"},"availability":"https://schema.org/InStock","seller":{"@id":"https://www.edison.it#org"},"url":"https://www.edison.it/luce-e-gas","itemOffered":{"@id":"https://www.edison.it#service-luce"},"sku":"000190ESFFL62XXLEMWXPFX62XXXXXX5","validFrom":"2026-05-13","validThrough":"2027-05-13","price":"0.1150","priceSpecification":{"@type":"UnitPriceSpecification","price":"0.1150","priceCurrency":"EUR","unitCode":"KWH","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"KWH"}}}},{"@type":"ListItem","position":3,"item":{"@type":"Offer","name":"Edison Web Luce","description":"Prezzo fisso bloccato 12 mesi a 0.115 €/kWh. CCV 100.00 €/anno. Codice ARERA 000190ESFFL88XX1XSRKVVAX88XXXXX5.","category":"Tariffa fissa","priceCurrency":"EUR","areaServed":{"@type":"Country","name":"Italia"},"availability":"https://schema.org/InStock","seller":{"@id":"https://www.edison.it#org"},"url":"https://www.edison.it/luce-e-gas","itemOffered":{"@id":"https://www.edison.it#service-luce"},"sku":"000190ESFFL88XX1XSRKVVAX88XXXXX5","validFrom":"2026-05-13","validThrough":"2027-05-13","price":"0.1150","priceSpecification":{"@type":"UnitPriceSpecification","price":"0.1150","priceCurrency":"EUR","unitCode":"KWH","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"KWH"}}}},{"@type":"ListItem","position":4,"item":{"@type":"Offer","name":"Edison Easyfix Gas","description":"Prezzo fisso bloccato 12 mesi a 0.568 €/kWh. CCV 120.00 €/anno. Codice ARERA 000190GSFML21XXLGEAFX001X21XXXX5.","category":"Tariffa fissa","priceCurrency":"EUR","areaServed":{"@type":"Country","name":"Italia"},"availability":"https://schema.org/InStock","seller":{"@id":"https://www.edison.it#org"},"url":"https://www.edison.it/luce-e-gas","itemOffered":{"@id":"https://www.edison.it#service-luce"},"sku":"000190GSFML21XXLGEAFX001X21XXXX5","validFrom":"2026-05-13","validThrough":"2027-05-13","price":"0.5680","priceSpecification":{"@type":"UnitPriceSpecification","price":"0.5680","priceCurrency":"EUR","unitCode":"KWH","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"KWH"}}}},{"@type":"ListItem","position":5,"item":{"@type":"Offer","name":"Edison Gas Fix12","description":"Prezzo fisso bloccato 12 mesi a 0.52 €/kWh. CCV 100.00 €/anno. Codice ARERA 000190GSFML56XXLGMWXPFX56XXXXXX5.","category":"Tariffa fissa","priceCurrency":"EUR","areaServed":{"@type":"Country","name":"Italia"},"availability":"https://schema.org/InStock","seller":{"@id":"https://www.edison.it#org"},"url":"https://www.edison.it/luce-e-gas","itemOffered":{"@id":"https://www.edison.it#service-luce"},"sku":"000190GSFML56XXLGMWXPFX56XXXXXX5","validFrom":"2026-05-13","validThrough":"2027-05-13","price":"0.5200","priceSpecification":{"@type":"UnitPriceSpecification","price":"0.5200","priceCurrency":"EUR","unitCode":"KWH","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"KWH"}}}},{"@type":"ListItem","position":6,"item":{"@type":"Offer","name":"Edison Web Gas","description":"Prezzo fisso bloccato 12 mesi a 0.52 €/kWh. CCV 100.00 €/anno. Codice ARERA 000190GSFML40XX1XBBPG9TX140XXXX5.","category":"Tariffa fissa","priceCurrency":"EUR","areaServed":{"@type":"Country","name":"Italia"},"availability":"https://schema.org/InStock","seller":{"@id":"https://www.edison.it#org"},"url":"https://www.edison.it/luce-e-gas","itemOffered":{"@id":"https://www.edison.it#service-luce"},"sku":"000190GSFML40XX1XBBPG9TX140XXXX5","validFrom":"2026-05-13","validThrough":"2027-05-13","price":"0.5200","priceSpecification":{"@type":"UnitPriceSpecification","price":"0.5200","priceCurrency":"EUR","unitCode":"KWH","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"KWH"}}}}],"numberOfItems":6,"itemListOrder":"https://schema.org/ItemListOrderAscending"},{"@type":"AggregateOffer","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#aggoffer","offerCount":"6","lowPrice":"0.1150","highPrice":"0.5680","priceCurrency":"EUR","seller":{"@id":"https://www.edison.it#org"},"availability":"https://schema.org/InStock","validFrom":"2026-05-13","areaServed":{"@type":"Country","name":"Italia"},"itemOffered":{"@id":"https://www.edison.it#service-luce"},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","unitCode":"KWH","minPrice":"0.1150","maxPrice":"0.5680"}},{"@type":"Service","@id":"https://www.edison.it#service-prezzo-fisso","serviceType":"Fornitura energia","provider":{"@id":"https://www.edison.it#org"},"name":"Fornitura energia Edison","areaServed":{"@type":"Country","name":"Italia"},"description":"Confronta le offerte Edison Energia a prezzo fisso di maggio 2026: tariffe luce e gas con prezzo bloccato, stime mensili, dati ARERA e recensioni reali.","category":"Energia elettrica","brand":{"@id":"https://www.edison.it#org"}},{"@type":"FAQPage","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#faq","mainEntity":[{"@type":"Question","name":"Cosa significa prezzo fisso con Edison?","acceptedAnswer":{"@type":"Answer","text":"Un'offerta Edison a prezzo fisso blocca il valore della materia energia per un periodo definito: €/kWh per la luce e €/Smc per il gas. Restano variabili le componenti regolate, come trasporto, oneri, imposte e IVA."}},{"@type":"Question","name":"Conviene scegliere una tariffa Edison a prezzo fisso nel 2026?","acceptedAnswer":{"@type":"Answer","text":"Il prezzo fisso conviene se vuoi una bolletta più prevedibile o temi rialzi di PUN e PSV. Può essere meno conveniente se gli indici all'ingrosso scendono molto, perché il prezzo bloccato non segue il ribasso."}},{"@type":"Question","name":"Quanto dura il prezzo bloccato nelle offerte Edison?","acceptedAnswer":{"@type":"Answer","text":"La durata dipende dalla singola offerta. Nelle schede ARERA Edison sono presenti condizioni con blocco prezzo tipicamente da 12 mesi; la durata esatta è indicata nella dashboard della pagina e nelle condizioni economiche del fornitore."}},{"@type":"Question","name":"Il prezzo fisso Edison include anche trasporto e imposte?","acceptedAnswer":{"@type":"Answer","text":"No. Il blocco riguarda la componente energia o gas indicata nel contratto. Trasporto, gestione contatore, oneri di sistema, accise e IVA seguono le regole ARERA e fiscali in vigore."}},{"@type":"Question","name":"Posso passare da prezzo fisso a prezzo variabile con Edison?","acceptedAnswer":{"@type":"Answer","text":"Sì, ma normalmente serve cambiare offerta o fornitore. Prima di farlo conviene controllare durata residua, eventuali costi di recesso e differenza tra prezzo bloccato e indice PUN o PSV del periodo."}},{"@type":"Question","name":"Quali documenti servono per attivare un'offerta Edison a prezzo fisso?","acceptedAnswer":{"@type":"Answer","text":"Servono documento d'identità, codice fiscale, indirizzo della fornitura, codice POD per la luce o PDR per il gas e, se richiesto, IBAN per la domiciliazione. Per pratiche come <a href=\"https://www.papernest.it/luce-gas/voltura/\">voltura</a> o <a href=\"https://www.papernest.it/luce-gas/subentro/\">subentro</a> possono servire dati aggiuntivi."}},{"@type":"Question","name":"Le offerte Edison a prezzo fisso sono tutte domestiche?","acceptedAnswer":{"@type":"Answer","text":"No. Lo snapshot ARERA può includere offerte domestiche e business. La pagina separa le schede luce e gas e mostra il tipo cliente quando disponibile, così puoi evitare di confrontare offerte non adatte alla tua utenza."}}]},{"@type":"BreadcrumbList","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.papernest.it/"},{"@type":"ListItem","position":2,"name":"Luce e gas","item":"https://www.papernest.it/luce-gas/"},{"@type":"ListItem","position":3,"name":"Fornitori energia","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"},{"@type":"ListItem","position":4,"name":"Edison","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/"},{"@type":"ListItem","position":5,"name":"Offerte Edison a prezzo fisso di maggio 2026","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/prezzo-fisso/"}]}],"_meta":{"variant":"A","axis":"prezzo-fisso","fornitore":"edison","entities_used":["Edison Energia","ARERA","PUN","PSV"],"description":"Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"}}</script>
+
+</body>
+</html>

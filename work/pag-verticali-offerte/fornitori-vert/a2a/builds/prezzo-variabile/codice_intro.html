@@ -139,7 +139,6 @@ details.pvf-card summary .pvf-sum-arrow{display:none}
 .pvf-nv-table td:last-child{border-bottom:0}
 }
 </style>
-
 <style>
 .pvf-chart-acc{margin:18px 0;background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow)}
 .pvf-chart-acc[open]{border-color:var(--pvf-primary-100)}
@@ -196,9 +195,8 @@ details.pvf-card summary .pvf-sum-arrow{display:none}
 .pvf-podio-price{font-size:20px}
 }
 </style>
-
 <div class="pvf-wrap">
-<p>Pagina dedicata alle offerte <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" rel="noopener">A2A</a> a prezzo variabile: a maggio 2026 qui sotto trovi tutte le tariffe luce e tutte le tariffe gas prezzo variabile attive sul mercato libero. Ti presentiamo prima i due podio (best luce prezzo variabile + best gas prezzo variabile), poi due dashboard separate — luce e gas — con sotto a ciascuna un grafico interattivo che confronta l'andamento della migliore offerta prezzo variabile con l'indice PUN e con la migliore offerta fisso. Per il confronto fisso vs variabile in profondità c'è la guida <a href="https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/">prezzo fisso o indicizzato</a>.</p>
+<p>In questa pagina A2A viene letta dal punto di vista delle offerte indicizzate: prima i top pick, poi il peso degli indici PUN e PSV, delle quote fisse e delle condizioni pubblicate nelle schede. Dopo l’intro trovi il confronto con le formule bloccate, il cambio fornitore, le pratiche sul contatore, i canali di assistenza e le opinioni raccolte. Per testare altri scenari puoi usare il <a href="https://www.papernest.it/luce-gas/risultati-preventivo/">comparatore</a> papernest.</p>
 <div class="pvf-podio-tariff">
 <div class="pvf-podio-card luce">
 <span class="pvf-podio-label">Migliore offerta variabile luce</span>
@@ -216,23 +214,11 @@ details.pvf-card summary .pvf-sum-arrow{display:none}
 </div>
 </div>
 <details class="pvf-stima-acc">
-<summary>Come calcoliamo le stime in bolletta</summary>
-<div class="pvf-stima-body">
-<p>Le stime mensili partono da un <strong>consumo medio italiano</strong>: 2.700 kWh/anno per la luce (225 kWh/mese, potenza 3 kW) e 1.400 Smc/anno per il gas (~117 Smc/mese), in regime <em>domestico residente</em>.</p>
-<p>Includiamo tutte le voci che compongono la bolletta secondo le formule ARERA:</p>
-<ul>
-<li><strong>Materia energia</strong>: prezzo €/kWh o €/Smc dell'offerta × consumo + quota fissa annua del fornitore (CCV/12). Per la luce applichiamo il fattore di perdita di rete (1,102). Per offerte variabili, usiamo il PUN o il PSV medio + lo spread del fornitore.</li>
-<li><strong>Trasporto e gestione contatore</strong>: TIT t1 (fissa) + TIT t2 (potenza × kW) + TIT t3 (variabile × kWh) per la luce; quota fissa + quota variabile per il gas.</li>
-<li><strong>Oneri di sistema</strong>: ASOS + ARIM × consumo per la luce; GS+RS+UG1+RE+UG2 × Smc per il gas.</li>
-<li><strong>Imposte</strong>: accise sul consumo oltre la soglia esente residente (luce) o a scaglioni (gas).</li>
-<li><strong>Sconti</strong>: bonus una-tantum del fornitore distribuiti sull'anno (se presenti).</li>
-<li><strong>IVA</strong>: 10% sul totale per la luce; 22% sulle quote fisse + 10/22% sul consumo per il gas (in base alla soglia 480 Smc/anno).</li>
-</ul>
-<p>I prezzi €/kWh ed €/Smc nelle card vengono dal portale ARERA aggiornato al $IT_today_date$. Il valore in bolletta che paghi può variare in base a fascia oraria, residenza, sconti specifici e variazioni del PUN/PSV nei mesi futuri.</p>
-</div>
+<summary>Come valutiamo l’indicizzato A2A</summary>
+<div class="pvf-stima-body"><p>Per rendere confrontabili luce e gas usiamo 225 kWh al mese e circa 117 Smc al mese come profili di partenza.</p><p>Nelle offerte variabili la stima considera l’indice di riferimento, PUN o PSV, insieme allo spread e alla quota commerciale.</p><ul><li>Le componenti regolate non vengono escluse: trasporto, distribuzione e gestione contatore restano parte della simulazione.</li><li>Fiscalità e oneri sono inclusi perché possono incidere anche quando l’indice di mercato scende.</li><li>Bonus e sconti sono calcolati soltanto se compaiono nei dati offerta disponibili.</li></ul><p>Le card impiegano dati ARERA aggiornati a $IT_today_date$; l’importo finale segue consumi reali e oscillazioni future degli indici.</p></div>
 </details>
-<p><span class="pvf-arera-pill">Dati ARERA aggiornati al $IT_today_date$</span></p>
+<p><span class="pvf-arera-pill">Offerte variabili A2A aggiornate al $IT_today_date$</span></p>
 </div>
-<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta a prezzo variabile del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
-<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta a prezzo variabile del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double active-mode="call" class="show-call-opened" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" first-cta-active-mode="call" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-text="02 94 75 68 03" first-cta-text-color="#FFFFFF" info-direction="reverse" info-hover-text="$IT_CTA_Info_Hover_Text$" info-text="$IT_CTA_Stars$" picture-url="" second-cta-app-icon="computer" second-cta-app-is-wcb="true" second-cta-app-text="Fatti Richiamare" second-cta-color="primary" second-cta-icon="wcb" second-cta-is-wcb="true" second-cta-text="Fatti Richiamare" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" text-title="Chiama Papernest e attiva la migliore offerta a prezzo variabile del momento per risparmiare in bolletta!" type="default">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double active-mode="app" class="show-call-closed" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-icon="computer" first-cta-text-color="#FFFFFF" info-direction="reverse" info-hover-text="$IT_CTA_Info_Hover_Text$" info-text="$IT_CTA_Stars$" picture-url="" second-cta-app-icon="computer" second-cta-app-is-wcb="true" second-cta-app-text="Fatti Richiamare" second-cta-color="primary" second-cta-icon="wcb" second-cta-is-wcb="true" second-cta-text="Fatti Richiamare" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" text-title="Chiama Papernest e attiva la migliore offerta a prezzo variabile del momento per risparmiare in bolletta!" type="default">$IT_CTA_Testo$</ppn-cta-block-double>
 $IT_NRJ0_no_foto_menu_mobile$

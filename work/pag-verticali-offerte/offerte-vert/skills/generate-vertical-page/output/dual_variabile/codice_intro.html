@@ -8,7 +8,6 @@
        - Badge "Non partner di Papernest" (viola outline) per Octopus
        - Accordion DOPO il podio (non prima)
        - JS badge injection: match per contenuto card (robusto a reordering del componente) -->
-
 <style>  /* ── Spacing compatto intro: ridurre whitespace tra blocchi ── */
   .pvo-intro-wrap ppn-intro { display: block; margin: 0 0 4px; }
   /* ── ARERA update pill ── */
@@ -153,83 +152,59 @@
       box-shadow: 0 2px 8px rgba(90,82,255,0.3);
     }
   }</style>
-
 <div class="pvo-intro-wrap">
-
-  <!-- 1. Page intro -->
-  <ppn-intro>Firmare una sola offerta <strong>luce e gas a prezzo variabile</strong> &egrave; il modo pi&ugrave; diretto per pagare il mercato reale di entrambe le materie su un unico contratto, agganciando il <a href="https://www.papernest.it/luce-gas/mercato-energetico/" style="color:inherit;text-decoration:none;font-weight:700;">PUN</a> sulla luce e il PSV sul gas con uno spread fisso del fornitore. Abbiamo passato al setaccio le combinazioni dual indicizzate attive ad <strong>aprile 2026</strong> sul <a href="https://www.papernest.it/report/guerra-bollette-aumento-prezzi-luce-gas-marzo-2026/" style="color:inherit;text-decoration:none;font-weight:700;">mercato libero</a>, intersecando i bollettini <a href="https://www.papernest.it/luce-gas/mercato-energetico/arera/" style="color:inherit;text-decoration:none;font-weight:700;">ARERA</a> con i listini di oltre 20 brand: trovi qui le <strong>3 migliori combo luce + gas a prezzo variabile</strong> del momento, la tabella completa con stima mensile calcolata su 2.700 kWh e 1.400 Smc all&#x27;anno (famiglia tipo da 4 persone) usando i benchmark GME di marzo 2026 e un confronto reale tra variabile e fisso.</ppn-intro>
-
-  <!-- 2. ARERA update badge -->
-  <div class="pvo-intro-arera">
-    <span class="pvo-intro-arera-dot"></span>
-    <span class="pvo-intro-arera-text">Aggiornato con dati GME e ARERA a: $IT_today_date$</span>
-  </div>
-
-  <!-- 3. Podium (3 offerte) -->
-  <div class="pvo-podio-outer" style="position:relative;margin-top:-14px;max-width:100%;overflow:hidden;">
-    <ppn-podium podium-title="" podium-items="[{&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png&quot;, &quot;title&quot;: &quot;Illumia Luce Flex + Gas Flex&quot;, &quot;subtitle&quot;: &quot;117,16 &euro;/mese&quot;, &quot;highlighted&quot;: true, &quot;cta_call_label&quot;: &quot;02 94 75 68 03&quot;, &quot;cta_call_url&quot;: &quot;tel:0294756803&quot;, &quot;cta_app_label&quot;: &quot;Ti richiamiamo!&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_is_callback&quot;: false, &quot;cta_app_is_callback&quot;: true}, {&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png&quot;, &quot;title&quot;: &quot;Next Energy Sunlight Luce e Gas&quot;, &quot;subtitle&quot;: &quot;118,74 &euro;/mese&quot;, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot;}, {&quot;logo&quot;: &quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png&quot;, &quot;title&quot;: &quot;Octopus Flex Luce + Gas&quot;, &quot;subtitle&quot;: &quot;119,31 &euro;/mese&quot;, &quot;cta_app_label&quot;: &quot;&quot;, &quot;cta_app_url&quot;: &quot;&quot;, &quot;cta_call_label&quot;: &quot;&quot;, &quot;cta_call_url&quot;: &quot;&quot;}]"></ppn-podium>
-
-    <div class="pvo-badge-row" style="position:absolute;top:20px;left:0;right:0;display:flex;pointer-events:none;z-index:9999;padding:0 8px;box-sizing:border-box;">
-      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
-        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);pointer-events:auto;">Partner di Papernest</span>
-      </div>
-      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
-        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);pointer-events:auto;">Partner di Papernest</span>
-      </div>
-      <div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
-        <span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);pointer-events:auto;">Non partner di Papernest</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- MOBILE-ONLY: custom podium -->
-  <div class="pvo-podio-mobile">
-    <article class="pvo-podio-m-card pvo-podio-m-card--highlight">
-      <span style="position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:800;padding:0 9px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);z-index:2;">Partner di Papernest</span>
-      <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" class="pvo-podio-m-logo" width="120" height="38" style="max-height:38px;max-width:60%;width:auto;height:auto;display:block;margin-bottom:6px;">
-      <h3 class="pvo-podio-m-title">Illumia Luce Flex + Gas Flex</h3>
-      <p class="pvo-podio-m-price">117,16 &euro;/mese</p>
-      <a href="tel:0294756803" class="pvo-podio-m-cta">&#128222; 02 94 75 68 03</a>
-    </article>
-    <div class="pvo-podio-m-row">
-      <article class="pvo-podio-m-card">
-        <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);z-index:2;">Partner di Papernest</span>
-        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" alt="Sorgenia" class="pvo-podio-m-logo-sm" width="100" height="32" style="max-height:32px;max-width:78%;width:auto;height:auto;">
-        <h4 class="pvo-podio-m-title-sm">Next Energy Sunlight Luce e Gas</h4>
-        <p class="pvo-podio-m-price-sm">118,74 &euro;/mese</p>
-      </article>
-      <article class="pvo-podio-m-card">
-        <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);z-index:2;">Non partner di Papernest</span>
-        <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy Italia" class="pvo-podio-m-logo-sm" width="100" height="32" style="max-height:32px;max-width:78%;width:auto;height:auto;">
-        <h4 class="pvo-podio-m-title-sm">Octopus Flex Luce + Gas</h4>
-        <p class="pvo-podio-m-price-sm">119,31 &euro;/mese</p>
-      </article>
-    </div>
-  </div>
-
-  <!-- 4. Accordion (no H2 above) -->
-  <div style="margin-top: -12px; margin-bottom: 12px; max-width: 860px; position:relative; z-index:10;">
-    <ppn-accordion title="Criteri e pesi del nostro algoritmo" as="div">
-      <p style="margin: 0 0 12px 0;">
-        La classifica delle migliori offerte luce e gas a prezzo variabile esce da un algoritmo proprietario su 5 parametri pesati, scelti per garantire trasparenza, confrontabilit&agrave; e oggettivit&agrave; cross-vettore con il PUN sulla luce e il PSV sul gas:
-      </p>
-      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Convenienza economica (60%)</h3>
-      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Stima mensile su famiglia tipo da 2.700 kWh + 1.400 Smc/anno con benchmark GME marzo 2026 (PUN 0,1434 &euro;/kWh e PSV 0,557699 &euro;/Smc), sommando spesa materia luce indicizzata, materia gas indicizzata e quote fisse di commercializzazione su entrambi i contratti.</p>
-      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">User sentiment (15%)</h3>
-      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Rating aggregato dai commenti verificati su Reddit, YouTube e forum dedicati a luce e gas indicizzati, scartando recensioni non tracciabili o sponsorizzate.</p>
-      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Service quality (15%)</h3>
-      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">KPI di assistenza clienti, chiarezza della bolletta unica luce + gas con riepilogo PUN/PSV mensile e tempi medi di gestione per attivazione, voltura e cessazione su entrambe le forniture.</p>
-      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Variet&agrave; contrattuale (5%)</h3>
-      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Flessibilit&agrave; tra tariffe luce monorarie, biorarie e multiorarie sul ramo elettrico indicizzato e tra spread fissi e variabili sopra a PUN o PSV per consentire mix sul lato luce e su quello gas.</p>
-      <h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Brand reliability (5%)</h3>
-      <p style="margin:0 0 2px;font-size:13px;line-height:1.5;color:#383c4c;">Affidabilit&agrave; del fornitore, anzianit&agrave; sul mercato italiano e regolarit&agrave; dei dati pubblicati sul portale ARERA per entrambi i vettori energetici.</p>
-    </ppn-accordion>
-  </div>
-
-  <!-- 5. CTA block double (show when call open) -->
-  <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore combo luce e gas a prezzo variabile del momento per pagare PUN e PSV reali con spread basso!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
-
-  <!-- 6. CTA block double (show when call closed) -->
-  <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore combo luce e gas a prezzo variabile del momento per pagare PUN e PSV reali con spread basso!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
-
+<!-- 1. Page intro -->
+<ppn-intro>Le offerte dual variabili agganciano la luce al PUN e il gas al PSV dentro un solo contratto: possono seguire i ribassi, ma espongono entrambe le forniture agli indici. Abbiamo confrontato le combinazioni disponibili ad <strong>aprile 2026</strong>, usando dati ARERA/GME e listini di oltre 20 fornitori. In pagina trovi il podio delle combo indicizzate, la stima per famiglia tipo e il confronto con le dual a prezzo fisso.</ppn-intro>
+<!-- 2. ARERA update badge -->
+<div class="pvo-intro-arera">
+<span class="pvo-intro-arera-dot"></span>
+<span class="pvo-intro-arera-text">Aggiornato con dati GME e ARERA a: $IT_today_date$</span>
+</div>
+<!-- 3. Podium (3 offerte) -->
+<div class="pvo-podio-outer" style="position:relative;margin-top:-14px;max-width:100%;overflow:hidden;">
+<ppn-podium podium-items='[{"logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png", "title": "Illumia Luce Flex + Gas Flex", "subtitle": "117,16 €/mese", "highlighted": true, "cta_call_label": "02 94 75 68 03", "cta_call_url": "tel:0294756803", "cta_app_label": "Ti richiamiamo!", "cta_app_url": "", "cta_call_is_callback": false, "cta_app_is_callback": true}, {"logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png", "title": "Next Energy Sunlight Luce e Gas", "subtitle": "118,74 €/mese", "cta_app_label": "", "cta_app_url": "", "cta_call_label": "", "cta_call_url": ""}, {"logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png", "title": "Octopus Flex Luce + Gas", "subtitle": "119,31 €/mese", "cta_app_label": "", "cta_app_url": "", "cta_call_label": "", "cta_call_url": ""}]' podium-title=""></ppn-podium>
+<div class="pvo-badge-row" style="position:absolute;top:20px;left:0;right:0;display:flex;pointer-events:none;z-index:9999;padding:0 8px;box-sizing:border-box;">
+<div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+<span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);pointer-events:auto;">Partner di Papernest</span>
+</div>
+<div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+<span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);pointer-events:auto;">Partner di Papernest</span>
+</div>
+<div style="flex:1;display:flex;justify-content:flex-end;padding-right:14px;">
+<span style="display:inline-flex;align-items:center;height:22px;font-size:10px;font-weight:800;padding:0 10px;border-radius:9999px;line-height:1;white-space:nowrap;font-family:Avenir,Inter,sans-serif;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);pointer-events:auto;">Non partner di Papernest</span>
+</div>
+</div>
+</div>
+<!-- MOBILE-ONLY: custom podium -->
+<div class="pvo-podio-mobile">
+<article class="pvo-podio-m-card pvo-podio-m-card--highlight">
+<span style="position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:800;padding:0 9px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);z-index:2;">Partner di Papernest</span>
+<img alt="Illumia" class="pvo-podio-m-logo" height="38" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" style="max-height:38px;max-width:60%;width:auto;height:auto;display:block;margin-bottom:6px;" width="120"/>
+<h3 class="pvo-podio-m-title">Illumia Luce Flex + Gas Flex</h3>
+<p class="pvo-podio-m-price">117,16 €/mese</p>
+<a class="pvo-podio-m-cta" href="tel:0294756803">📞 02 94 75 68 03</a>
+</article>
+<div class="pvo-podio-m-row">
+<article class="pvo-podio-m-card">
+<span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#5a52ff;color:#ffffff;border:1px solid #5a52ff;letter-spacing:0.2px;text-transform:uppercase;box-shadow:0 1px 4px rgba(90,82,255,0.25);z-index:2;">Partner di Papernest</span>
+<img alt="Sorgenia" class="pvo-podio-m-logo-sm" height="32" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" style="max-height:32px;max-width:78%;width:auto;height:auto;" width="100"/>
+<h4 class="pvo-podio-m-title-sm">Next Energy Sunlight Luce e Gas</h4>
+<p class="pvo-podio-m-price-sm">118,74 €/mese</p>
+</article>
+<article class="pvo-podio-m-card">
+<span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;height:18px;font-size:8px;font-weight:800;padding:0 8px;border-radius:9999px;line-height:1;white-space:nowrap;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;letter-spacing:0.2px;box-shadow:0 1px 4px rgba(90,82,255,0.15);z-index:2;">Non partner di Papernest</span>
+<img alt="Octopus Energy Italia" class="pvo-podio-m-logo-sm" height="32" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" style="max-height:32px;max-width:78%;width:auto;height:auto;" width="100"/>
+<h4 class="pvo-podio-m-title-sm">Octopus Flex Luce + Gas</h4>
+<p class="pvo-podio-m-price-sm">119,31 €/mese</p>
+</article>
+</div>
+</div>
+<!-- 4. Accordion (no H2 above) -->
+<div style="margin-top: -12px; margin-bottom: 12px; max-width: 860px; position:relative; z-index:10;">
+<ppn-accordion as="div" title="Criteri e pesi del nostro algoritmo"><p style="margin: 0 0 12px 0;">Le offerte dual variabili vengono valutate come contratto integrato: cinque criteri leggono insieme PUN, PSV, spread e costi fissi.</p><h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Peso economico 60%</h3><p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">La simulazione usa famiglia tipo da 2.700 kWh e 1.400 Smc annui, con indici luce e gas più quote commerciali di entrambe le forniture.</p><h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Segnali dagli utenti 15%</h3><p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Rientrano commenti pubblici verificabili su esperienza dual, bolletta unica e gestione del prezzo indicizzato.</p><h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Qualità del servizio 15%</h3><p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Pesano assistenza, leggibilità dei documenti e tempi di gestione per pratiche che coinvolgono luce e gas.</p><h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Flessibilità 5%</h3><p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Valutiamo semplicità della formula, condizioni di recesso e chiarezza degli spread applicati ai due indici.</p><h3 style="font-family:inherit;font-size:14px;font-weight:700;color:#212430;margin:10px 0 4px;">Affidabilità dati 5%</h3><p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#383c4c;">Incrociamo bollettini ARERA/GME e listini fornitore, ricordando che PUN e PSV possono cambiare dopo l’aggiornamento.</p></ppn-accordion>
+</div>
+<!-- 5. CTA block double (show when call open) -->
+<ppn-cta-block-double active-mode="call" class="show-call-opened" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" first-cta-active-mode="call" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-text="02 94 75 68 03" info-direction="reverse" info-hover-text="$IT_CTA_Info_Hover_Text$" info-text="$IT_CTA_Stars$" picture-url="" second-cta-app-icon="computer" second-cta-app-is-wcb="true" second-cta-app-text="Fatti Richiamare" second-cta-color="primary" second-cta-icon="wcb" second-cta-is-wcb="true" second-cta-text="Fatti Richiamare" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" text-title="Chiama Papernest e attiva la migliore combo luce e gas a prezzo variabile del momento per pagare PUN e PSV reali con spread basso!" type="default">$IT_CTA_Testo$</ppn-cta-block-double>
+<!-- 6. CTA block double (show when call closed) -->
+<ppn-cta-block-double active-mode="app" class="show-call-closed" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-icon="computer" info-direction="reverse" info-hover-text="$IT_CTA_Info_Hover_Text$" info-text="$IT_CTA_Stars$" picture-url="" second-cta-app-icon="computer" second-cta-app-is-wcb="true" second-cta-app-text="Fatti Richiamare" second-cta-color="primary" second-cta-icon="wcb" second-cta-is-wcb="true" second-cta-text="Fatti Richiamare" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" text-title="Chiama Papernest e attiva la migliore combo luce e gas a prezzo variabile del momento per pagare PUN e PSV reali con spread basso!" type="default">$IT_CTA_Testo$</ppn-cta-block-double>
 </div>
