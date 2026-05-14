@@ -158,7 +158,6 @@ Checkpoint `.tmp/` per gli step 00→01→02. Da 02 in poi gli output vivono in 
   "nodes": [
     {
       "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/",
-      "slug": "enel",
       "fornitore": "enel",
       "role": "madre | sottopagina",
       "hop_depth": 2,
@@ -204,9 +203,10 @@ Flag possibili:
 - **00 crawl HP** — fetch fallisce / timeout → retry 3×, poi stop con errore chiaro. **Non**
   prosegue con una HP vuota. User-Agent dichiarato, 1 sola richiesta (no abuso). Fetch via
   `curl` (subprocess): `httpx`/`requests` ricevono 403 da Cloudflare, `curl` riceve 200.
-- **01 build graph** — URL presenti in `graph_v1` ma non in `inventory_v1` (i 424 broken) →
-  loggati in `.tmp/build_warnings.json`, non bloccanti. Edge verso target fuori inventory →
-  marcati `broken`, esclusi dal BFS.
+- **01 build graph** — gli edge di `graph_v1.json` sono già risolti e privi dei broken; gli
+  edge con `to_id` nullo vengono scartati (non entrano nel grafo, quindi esclusi dal BFS).
+  I link della HP che non mappano a un URL dell'inventory → loggati in
+  `.tmp/build_warnings.json` (`hp_links_unmapped`), non bloccanti.
 - **02 BFS** — nodi non raggiunti dalla HP → `hop_depth: null` + flag `unreachable`. È un
   finding, non un errore: lo step completa.
 - **03 subset** — fornitore senza pagina madre identificabile → flag `no_madre`, segnalato
