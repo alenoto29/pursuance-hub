@@ -25,10 +25,11 @@ link/topic/cluster tra fornitori è fuori scope: si fa dopo, separatamente.
 ### Definizione di "hop depth"
 
 Hop depth = numero minimo di click dalla homepage per raggiungere una pagina, seguendo
-**solo i link del body editoriale** (BFS shortest path). Esempio: se `enel/offerte/` è
-linkata da `enel/` (madre), che è linkata da `fornitori-energia-elettrica/` (madre fornitori),
-che è linkata dalla homepage → `enel/offerte/` è a 3 hop. Se esistesse un link diretto
-HP → `enel/offerte/`, l'hop depth sarebbe 1 (BFS prende sempre il percorso più corto reale).
+**i link del body editoriale per gli edge interni** + i link della homepage per il seed
+hop-1 (BFS shortest path). Esempio: se `enel/offerte/` è linkata da `enel/` (madre), che è
+linkata da `fornitori-energia-elettrica/` (madre fornitori), che è linkata dalla homepage
+→ `enel/offerte/` è a 3 hop. Se esistesse un link diretto HP → `enel/offerte/`, l'hop depth
+sarebbe 1 (BFS prende sempre il percorso più corto reale).
 
 ---
 
@@ -37,9 +38,9 @@ HP → `enel/offerte/`, l'hop depth sarebbe 1 (BFS prende sempre il percorso pi�
 | # | Tema | Decisione |
 |---|------|-----------|
 | D1 | Dato di input | Partire sui 622 URL di `inventory_v1.json` / `graph_v1.json`. Re-run quando arriva l'export nuovo (versionare output `_v2`). |
-| D2 | Link per il calcolo hop | Solo link del **body editoriale** (campo Content WYSIWYG dell'export). No nav/menu/footer. |
+| D2 | Link per gli edge **interni** | Solo link del **body editoriale** (campo Content WYSIWYG dell'export). No nav/menu/footer. Vale per tutti gli edge tra pagine già nell'inventory (= gli edge di `graph_v1.json`). |
 | D3 | Semantica hop | BFS shortest path dalla homepage. Hop = click minimi reali. |
-| D4 | Nodo radice | **Crawl live** della sola homepage `papernest.it/`. Estrai i link editoriali → seed hop-1. La HP non è pulita nell'export v1 (impigliata nell'anomalia 47-root). |
+| D4 | Nodo radice + seed hop-1 | **Crawl live** della sola homepage `papernest.it/`. Il seed hop-1 usa **tutti i link interni della HP, inclusa la mega-nav** (`<header>`/`<nav>`), e scarta solo `<footer>`. Motivo (verificato nel run reale 2026-05-14): la HP di papernest non ha link editoriali di prosa al cluster fornitori — i link al cluster vivono nella mega-nav. Con la regola stretta "solo body" il BFS partirebbe da 0 e tutto risulterebbe `null`. La nav è comunque il modo reale con cui HP e crawler "escono" dalla homepage. Questa eccezione vale **solo per il nodo radice HP**: D2 (edge interni body-only) resta invariato. La HP non è pulita nell'export v1 (impigliata nell'anomalia 47-root), da qui il crawl live. |
 | D5 | Scope fornitori | **Prefisso URL stretto**: tutto e solo ciò sotto `/luce-gas/fornitori-energia-elettrica/`. |
 | D6 | Output dello step | JSON grafo + report markdown findings + viz HTML statica. |
 | D7 | Struttura del lavoro | Pipeline di tool numerati (no skill: è one-shot per ora; si promuove a skill quando la mappatura diventa ricorrente per export periodici). |
@@ -125,7 +126,7 @@ work/entity/
 
 | # | Script | Input | Output | Funzione |
 |---|--------|-------|--------|----------|
-| 00 | `00_crawl_hp.py` | `papernest.it/` live (1 fetch) | `.tmp/hp_links.json` | Scarica la homepage, estrae i link del body editoriale → set hop-1. |
+| 00 | `00_crawl_hp.py` | `papernest.it/` live (1 fetch via `curl`) | `.tmp/hp_links.json` | Scarica la homepage, estrae i link interni inclusa la mega-nav (scarta solo `<footer>`) → set hop-1. Vedi D4. Il fetch usa `curl` via subprocess: papernest.it è dietro Cloudflare e risponde 403 a `httpx`/`requests`, 200 a `curl`. La funzione pura `extract_editorial_links(html, include_nav=False)` resta usata con `include_nav=False` per le pagine di contenuto (test) e `include_nav=True` per la sola HP. |
 | 01 | `01_build_graph.py` | `inventory_v1.json`, `graph_v1.json`, `.tmp/hp_links.json` | `.tmp/graph_full.json` | Unisce 622 nodi + edge del body + nodo radice HP. Grafo completo (non solo fornitori — serve per un BFS corretto). |
 | 02 | `02_hop_bfs.py` | `.tmp/graph_full.json` | `data/graph_full.json` | BFS dalla HP. Ogni nodo riceve `hop_depth` = click minimi dalla HP. Nodi non raggiungibili → `hop_depth: null`. |
 | 03 | `03_fornitori_subset.py` | `data/graph_full.json` | `data/fornitori_map.json` | Filtra il subset con prefisso `/luce-gas/fornitori-energia-elettrica/`. Identifica pagina madre per fornitore, role, collegamento madre↔HP, flag. |
@@ -201,7 +202,8 @@ Flag possibili:
 ## 6. Error handling
 
 - **00 crawl HP** — fetch fallisce / timeout → retry 3×, poi stop con errore chiaro. **Non**
-  prosegue con una HP vuota. User-Agent dichiarato, 1 sola richiesta (no abuso).
+  prosegue con una HP vuota. User-Agent dichiarato, 1 sola richiesta (no abuso). Fetch via
+  `curl` (subprocess): `httpx`/`requests` ricevono 403 da Cloudflare, `curl` riceve 200.
 - **01 build graph** — URL presenti in `graph_v1` ma non in `inventory_v1` (i 424 broken) →
   loggati in `.tmp/build_warnings.json`, non bloccanti. Edge verso target fuori inventory →
   marcati `broken`, esclusi dal BFS.
