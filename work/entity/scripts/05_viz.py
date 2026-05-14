@@ -63,12 +63,17 @@ for (const n of DATA.nodes) {{
     color: hopColor(n.hop_depth), node: n
   }} }});
 }}
+const clusterRoot = DATA.nodes.find(x => x.role === 'cluster_root');
 for (const n of DATA.nodes) {{
-  if (n.parent_madre) {{
+  let sourceId = null;
+  if (n.role === 'madre' && clusterRoot) {{
+    sourceId = clusterRoot.id;
+  }} else if (n.role === 'sottopagina' && n.parent_madre) {{
     const parent = DATA.nodes.find(x => x.url === n.parent_madre);
-    if (parent && parent.id !== n.id && ids.has(parent.id)) {{
-      elements.push({{ data: {{ source: parent.id, target: n.id }} }});
-    }}
+    if (parent && ids.has(parent.id)) sourceId = parent.id;
+  }}
+  if (sourceId && sourceId !== n.id && ids.has(sourceId)) {{
+    elements.push({{ data: {{ source: sourceId, target: n.id }} }});
   }}
 }}
 
