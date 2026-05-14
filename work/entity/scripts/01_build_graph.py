@@ -20,7 +20,11 @@ def build_full_graph(inventory, graph_v1, hp_links):
 
     graph_full = {"nodes": [...], "edges": [...]} con nodo HP (id 'HP') e edge HP->nodo
     per ogni link homepage che mappa a un URL dell'inventory.
+    Duplicate (from_id, to_id) edges already present in graph_v1 are preserved as-is; deduplication is not this step's responsibility.
     """
+    if any(n["id"] == "HP" for n in graph_v1["nodes"]):
+        raise ValueError("graph_v1 contiene un nodo con id riservato 'HP'")
+
     url_to_id = {normalize_url(item["url"]): item["id"] for item in inventory}
 
     nodes = list(graph_v1["nodes"])
@@ -40,8 +44,9 @@ def build_full_graph(inventory, graph_v1, hp_links):
         if e.get("to_id") is not None
     ]
 
+    links = hp_links.get("links", [])
     unmapped = []
-    for link in hp_links.get("links", []):
+    for link in links:
         norm = normalize_url(link)
         target_id = url_to_id.get(norm)
         if target_id is None:
@@ -51,8 +56,8 @@ def build_full_graph(inventory, graph_v1, hp_links):
 
     warnings = {
         "hp_links_unmapped": unmapped,
-        "n_hp_links_total": len(hp_links.get("links", [])),
-        "n_hp_links_mapped": len(hp_links.get("links", [])) - len(unmapped),
+        "n_hp_links_total": len(links),
+        "n_hp_links_mapped": len(links) - len(unmapped),
     }
     return {"nodes": nodes, "edges": edges}, warnings
 
@@ -63,6 +68,7 @@ def main():
     if not hp_path.exists():
         print("ERRORE: .tmp/hp_links.json mancante — riesegui lo step 00.", file=sys.stderr)
         sys.exit(1)
+    # data/ files are committed to the repo and always present; only .tmp/ outputs need existence guards.
     inventory = load_json(DATA_DIR / "inventory_v1.json")
     graph_v1 = load_json(DATA_DIR / "graph_v1.json")
     hp_links = load_json(hp_path)

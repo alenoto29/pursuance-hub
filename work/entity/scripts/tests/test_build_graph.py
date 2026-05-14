@@ -65,10 +65,23 @@ def test_node_count():
     assert len(graph["nodes"]) == 4  # 3 v1 + HP
 
 
+def test_reserved_hp_id_raises():
+    bad_graph = {
+        "nodes": [{"id": "HP", "url": "https://www.papernest.it/x/"}],
+        "edges": [],
+    }
+    try:
+        build.build_full_graph([], bad_graph, {"links": []})
+    except ValueError:
+        return
+    raise AssertionError("expected ValueError for reserved 'HP' id")
+
+
 if __name__ == "__main__":
     test_hp_node_present()
     test_hp_edges_link_to_inventory_nodes()
     test_unmapped_hp_links_go_to_warnings()
     test_broken_edges_excluded()
     test_node_count()
+    test_reserved_hp_id_raises()
     print("test_build_graph: PASS")
