@@ -16,19 +16,22 @@ TMP_DIR = ENTITY_DIR / ".tmp"
 ROOT_ID = "HP"
 
 
-def compute_hop_depth(nodes, edges):
-    """Ritorna {node_id: hop_depth}. hop_depth=None se non raggiungibile da HP."""
+def compute_hop_depth(nodes, edges, root_id=ROOT_ID):
+    """Ritorna {node_id: hop_depth}. BFS parte da root_id (default 'HP').
+
+    hop_depth=None se un nodo non è raggiungibile da root_id.
+    """
     adjacency = {n["id"]: [] for n in nodes}
     for edge in edges:
         if edge["from_id"] in adjacency:
             adjacency[edge["from_id"]].append(edge["to_id"])
 
     depths = {n["id"]: None for n in nodes}
-    if ROOT_ID not in depths:
-        raise RuntimeError(f"Nodo radice '{ROOT_ID}' assente dal grafo.")
+    if root_id not in depths:
+        raise RuntimeError(f"Nodo radice '{root_id}' assente dal grafo.")
 
-    depths[ROOT_ID] = 0
-    queue = deque([ROOT_ID])
+    depths[root_id] = 0
+    queue = deque([root_id])
     while queue:
         current = queue.popleft()
         for neighbor in adjacency.get(current, []):
@@ -51,6 +54,7 @@ def main():
 
     reachable = sum(1 for d in depths.values() if d is not None)
     unreachable = len(depths) - reachable
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     save_json(DATA_DIR / "graph_full.json", graph)
     print(f"  {reachable} nodi raggiungibili, {unreachable} non raggiungibili (hop_depth=null)")
     print(f"  -> data/graph_full.json")
