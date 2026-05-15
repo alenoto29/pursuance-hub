@@ -8,13 +8,15 @@ source su GitHub. Il lavoro procede step-by-step.
 
 ## Stato
 
-Step corrente: **mappatura IA fornitori + hop depth** (step 1).
-Step futuri: operatori e altri cluster, knowledge graph link/topic/cluster, integrazione
-layer GSC, audit schema.org, dashboard live.
+Step corrente: **step 2 — pipeline v2 + viz drill-down** (export completo, hop path-based,
+colore linkata-dalla-madre, viz a due livelli).
+Step 1 (BFS hop depth, export incompleto): completato, scripts rimossi, dati `_v1` in `data/`
+come audit. Vedi `docs/superpowers/specs/2026-05-14-entity-fornitori-ia-mapping-design.md`.
+Step futuri: operatori e altri cluster, knowledge graph link/topic/cluster, layer GSC,
+schema.org, dashboard live.
 
-Contesto storico e decisioni: vedi `RECAP.md`.
-Design + plan step 1: `docs/superpowers/specs/2026-05-14-entity-fornitori-ia-mapping-design.md`
-e `docs/superpowers/plans/2026-05-14-entity-fornitori-ia-mapping.md`.
+Design + plan step 2: `docs/superpowers/specs/2026-05-15-entity-fornitori-viz-v2-design.md`
+e `docs/superpowers/plans/2026-05-15-entity-fornitori-viz-v2.md`.
 
 ## Struttura cartella
 
@@ -24,7 +26,7 @@ work/entity/
 ├── RECAP.md             ← storia/contesto
 ├── export/              ← export grezzo sito (xlsx), robots.txt, sitemap.xml
 ├── data/                ← input v1 + output JSON pipeline
-├── scripts/             ← pipeline tool numerati + tests/
+├── scripts/             ← pipeline v2: 00_parse_export → 01_fornitori_subset → 02_report → 03_viz, + _lib.py + tests/
 ├── reports/             ← report markdown findings
 ├── viz/                 ← visualizzazioni HTML statiche
 └── .tmp/                ← checkpoint tra step (non committato)
