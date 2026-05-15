@@ -63,11 +63,6 @@ const nodesByForn = {};
 DATA.nodes.forEach(n => {
   if (n.fornitore) { (nodesByForn[n.fornitore] = nodesByForn[n.fornitore] || []).push(n); }
 });
-const linkAdj = {};
-DATA.edges.forEach(e => {
-  (linkAdj[e.from_id] = linkAdj[e.from_id] || []).push(e.to_id);
-  (linkAdj[e.to_id] = linkAdj[e.to_id] || []).push(e.from_id);
-});
 
 function healthColor(h) {
   const g = [0,182,122], r = [255,32,86];
