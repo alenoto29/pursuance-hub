@@ -127,9 +127,9 @@ def extract_links(html):
     """Ritorna [(url_normalizzato, anchor_text), ...] dei link interni nel body.
 
     Risolve link relativi /path e protocol-relative //host. Deduplicato per URL
-    (tiene il primo anchor visto).
+    (tiene il primo anchor visto). Per URL duplicato viene mantenuto il primo anchor visto.
     """
-    soup = BeautifulSoup(html or "", "html.parser")
+    soup = BeautifulSoup(html or "", "lxml")
     seen = set()
     out = []
     for a in soup.find_all("a", href=True):
@@ -144,7 +144,7 @@ def extract_links(html):
         if url in seen:
             continue
         seen.add(url)
-        out.append((url, a.get_text(strip=True)))
+        out.append((url, " ".join(a.get_text().split())))
     return out
 
 
@@ -207,9 +207,9 @@ def main():
     if not EXPORT_CSV.exists():
         print(f"ERRORE: {EXPORT_CSV} mancante.", file=sys.stderr)
         sys.exit(1)
-    csv_text = EXPORT_CSV.read_text(encoding="utf-8", errors="replace")
+    csv_text = EXPORT_CSV.read_text(encoding="utf-8", errors="strict")
     if ROBOTS_TXT.exists():
-        disallow = parse_robots_disallow(ROBOTS_TXT.read_text(encoding="utf-8", errors="replace"))
+        disallow = parse_robots_disallow(ROBOTS_TXT.read_text(encoding="utf-8", errors="strict"))
     else:
         print("  WARNING: robots.txt mancante — nessun filtro robots.", file=sys.stderr)
         disallow = []
@@ -223,9 +223,11 @@ def main():
     save_json(DATA_DIR / "graph_v2.json", graph)
     save_json(DATA_DIR / "broken_links_v2.json", broken)
     save_json(DATA_DIR / "dropped_v2.json", dropped)
+    n_orphan = sum(1 for n in graph["nodes"] if n["is_orphan"])
+    n_deadend = sum(1 for n in graph["nodes"] if n["is_deadend"])
     print(f"  {len(records)} record -> {len(inventory)} inventory, {len(dropped)} dropped")
     print(f"  grafo: {len(graph['nodes'])} nodi, {len(graph['edges'])} edge, "
-          f"{len(broken)} broken")
+          f"{len(broken)} broken · orphan {n_orphan} · deadend {n_deadend}")
     print("  -> data/inventory_v2.json, graph_v2.json, broken_links_v2.json, dropped_v2.json")
 
 
