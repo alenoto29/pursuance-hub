@@ -222,6 +222,7 @@ const cy = cytoscape({
 
 let level = 1;
 let currentForn = null;
+let pinnedNodeId = null;  // click su nodo = focus pinnato (hover non resetta)
 let activeStato = new Set(['green', 'yellow', 'red']);
 let activeFornSet = new Set();   // empty = all
 let activeTipoSet = new Set();   // empty = all
@@ -236,7 +237,7 @@ function setMetaCounts(s) {
 
 // ---------------- L1 -----------------
 function renderLevel1() {
-  level = 1; currentForn = null;
+  level = 1; currentForn = null; pinnedNodeId = null;
   document.getElementById('breadcrumb').style.display = 'none';
   closePanel();
 
@@ -292,7 +293,7 @@ function renderLevel1() {
 
 // ---------------- L2 -----------------
 function renderLevel2(forn) {
-  level = 2; currentForn = forn;
+  level = 2; currentForn = forn; pinnedNodeId = null;
   document.getElementById('breadcrumb').style.display = 'inline-block';
   closePanel();
 
@@ -378,20 +379,34 @@ function neuralReset() {
   });
 }
 
-cy.on('mouseover', 'node', evt => neuralFocus(evt.target));
-cy.on('mouseout', 'node', () => neuralReset());
+cy.on('mouseover', 'node', evt => {
+  if (pinnedNodeId) return;  // focus pinnato: hover non interferisce
+  neuralFocus(evt.target);
+});
+cy.on('mouseout', 'node', () => {
+  if (pinnedNodeId) return;
+  neuralReset();
+});
 
 cy.on('tap', 'node', evt => {
   const d = evt.target.data();
   if (level === 1 && d.kind === 'madre') {
+    pinnedNodeId = null;  // drill-down resetta pin
     renderLevel2(d.fornitore); return;
   }
+  // Pin focus su questo nodo
+  pinnedNodeId = evt.target.id();
+  neuralFocus(evt.target);
   if (d.nodeId && nodesById[d.nodeId]) {
     showPanel(nodesById[d.nodeId]);
   }
 });
 cy.on('tap', evt => {
-  if (evt.target === cy) { closePanel(); neuralReset(); }
+  if (evt.target === cy) {
+    pinnedNodeId = null;
+    closePanel();
+    neuralReset();
+  }
 });
 
 document.getElementById('breadcrumb').onclick = renderLevel1;
@@ -399,6 +414,8 @@ document.getElementById('breadcrumb').onclick = renderLevel1;
 // --------------- Pannello pagina ---------------
 function closePanel() {
   const p = document.getElementById('panel');
+  pinnedNodeId = null;
+  neuralReset();
   if (!p.classList.contains('open')) return;
   p.classList.remove('open');
   setTimeout(() => cy.resize(), 200);
