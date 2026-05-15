@@ -18,14 +18,14 @@ def main():
     for name in TEST_FILES:
         path = TESTS_DIR / name
         if not path.exists():
-            print(f"{name}: SKIP (non ancora creato)")
+            print(f"{name.removesuffix('.py')}: SKIP (non ancora creato)")
             continue
         result = subprocess.run([sys.executable, str(path)],
                                 capture_output=True, text=True)
         if result.returncode == 0:
             print(result.stdout.strip())
         else:
-            print(f"{name}: FAIL")
+            print(f"{name.removesuffix('.py')}: FAIL")
             print(result.stdout.strip())
             print(result.stderr.strip())
             failed.append(name)

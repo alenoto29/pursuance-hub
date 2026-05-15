@@ -18,6 +18,8 @@ schema.org, dashboard live.
 Design + plan step 2: `docs/superpowers/specs/2026-05-15-entity-fornitori-viz-v2-design.md`
 e `docs/superpowers/plans/2026-05-15-entity-fornitori-viz-v2.md`.
 
+Contesto storico e decisioni iniziali: vedi `RECAP.md`.
+
 ## Struttura cartella
 
 ```
@@ -34,7 +36,7 @@ work/entity/
 
 ## Convenzioni
 
-- Pipeline di tool numerati (`00_*.py` → `05_*.py`), checkpoint in `.tmp/`.
+- Pipeline di tool numerati (`00_*.py` → `03_*.py`), checkpoint in `.tmp/`.
 - Output versionati (`_v1`, `_v2`...) a ogni nuovo export del sito. La pipeline non cambia:
   cambia l'input e si ri-esegue.
 - Ogni script: una funzione pura testabile + un `main()` che fa I/O.
