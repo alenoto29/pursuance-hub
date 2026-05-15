@@ -575,6 +575,8 @@ function nodeMatches(d) {
   if (d.kind === 'hp' || d.kind === 'hub') return true;
   const n = d.nodeId ? nodesById[d.nodeId] : null;
   if (!n) return true;
+  // In L2 madre sempre visibile (focal point della cascata)
+  if (level === 2 && n.role === 'madre') return true;
   // Stato
   if (n.color !== 'purple' && !activeStato.has(n.color)) return false;
   // Fornitore
