@@ -349,7 +349,8 @@ function renderLevel2(forn) {
 
   cy.elements().remove();
   cy.add(els);
-  cy.layout({ name: 'dagre', rankDir: 'BT', nodeSep: 18, rankSep: 70,
+  // L2 cascata top-down: madre in alto, sottopagine ramificano in basso.
+  cy.layout({ name: 'dagre', rankDir: 'TB', nodeSep: 22, rankSep: 80,
               animate: true, animationDuration: 350 }).run();
   setTimeout(() => cy.fit(undefined, 40), 360);
 
