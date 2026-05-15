@@ -131,6 +131,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="sec-label">Stato</div>
     <div class="filter-row">
       <span class="chip active" data-stato="green"><span class="dot" style="background:#00b67a"></span>Verde</span>
+      <span class="chip active" data-stato="yellow"><span class="dot" style="background:#ffc940"></span>Giallo</span>
       <span class="chip active" data-stato="red"><span class="dot" style="background:#ff2056"></span>Rosso</span>
     </div>
 
@@ -171,7 +172,21 @@ function healthColor(h) {
   return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
 }
 function statColor(c) {
-  return c === 'red' ? '#ff2056' : (c === 'purple' ? '#5a52ff' : '#00b67a');
+  if (c === 'red') return '#ff2056';
+  if (c === 'yellow') return '#ffc940';
+  if (c === 'purple') return '#5a52ff';
+  return '#00b67a';
+}
+function nodeWeight(n) {
+  // Misura "importanza" nodo: links_in + links_out + 2*subtree_size.
+  // Sottoalberi grandi pesano di più rispetto ai puri link.
+  return (n.links_in || 0) + (n.links_out || 0) + 2 * (n.subtree_size || 0);
+}
+function nodeSize(n, base, scale, maxSize) {
+  const w = nodeWeight(n);
+  // Compressione logaritmica per evitare nodi giganti.
+  const s = base + scale * Math.log2(1 + w);
+  return Math.min(maxSize, s);
 }
 function shortLabel(url) {
   const m = url.replace(/\/$/, '').split('/');
@@ -226,7 +241,7 @@ const cy = cytoscape({
 
 let level = 1;
 let currentForn = null;
-let activeStato = new Set(['green', 'red']);
+let activeStato = new Set(['green', 'yellow', 'red']);
 let activeFornSet = new Set();   // empty = all
 let activeTipoSet = new Set();   // empty = all
 let activeHopSet  = new Set();   // empty = all
@@ -262,8 +277,10 @@ function renderLevel1() {
     if (!m) return;
     const isRed = (f.madre_color === 'red');
     const fillColor = healthColor(f.subtree_health);
+    // Madri: size scala con links+subtree (più offerte/sottopagine = pallino più grande)
+    const sz = nodeSize(m, 10, 3.2, 34);
     els.push({ data: { id: m.id, label: f.fornitore, fornitore: f.fornitore,
-                       kind: 'madre', color: fillColor, size: 12,
+                       kind: 'madre', color: fillColor, size: sz,
                        nodeId: m.id, madreStato: f.madre_color,
                        hop: 1, tipo: null },
                classes: isRed ? 'madre-red-border' : '' });
@@ -305,7 +322,9 @@ function renderLevel2(forn) {
 
   const els = [];
   group.forEach(n => {
-    const sz = (n.role === 'madre') ? 22 : (n.hop === 2 ? 12 : 9);
+    let sz;
+    if (n.role === 'madre') { sz = nodeSize(n, 20, 3.0, 38); }
+    else { sz = nodeSize(n, 7, 2.6, 26); }
     let lbl;
     if (n.role === 'madre') { lbl = forn; }
     else if (n.hop > 2) { lbl = shortLabel(n.url); }  // hop>2 → mostra slug, non tipo
@@ -321,7 +340,7 @@ function renderLevel2(forn) {
   DATA.edges.forEach(e => {
     if (groupIds.has(e.from_id) && groupIds.has(e.to_id)) {
       const targetNode = nodesById[e.to_id];
-      const glow = targetNode && targetNode.color === 'red' ? '#ff2056' : '#00b67a';
+      const glow = targetNode ? statColor(targetNode.color) : '#00b67a';
       els.push({ data: { id: 'e_' + e.from_id + '_' + e.to_id,
                          source: e.from_id, target: e.to_id, glow: glow },
                  classes: 'tree' });
@@ -335,13 +354,16 @@ function renderLevel2(forn) {
   setTimeout(() => cy.fit(undefined, 40), 360);
 
   const reds = group.filter(n => n.color === 'red').length;
+  const yellows = group.filter(n => n.color === 'yellow').length;
   setLegend([
-    '<span style="color:#00b67a">●</span> linkata dalla madre',
+    '<span style="color:#00b67a">●</span> linkata dal parent diretto',
+    '<span style="color:#ffc940">●</span> solo dalla madre (skip intermedio)',
     '<span style="color:#ff2056">●</span> non linkata',
     '<span class="k">hover = neuroni</span>',
   ]);
   setMetaCounts(
-    `<b>${forn}</b> · ${group.length - 1} sottopagine · ${reds} rosse`
+    `<b>${forn}</b> · ${group.length - 1} sottopagine · ` +
+    `${yellows} gialle · ${reds} rosse`
   );
   applyFilters();
 }
@@ -422,6 +444,10 @@ function showPanel(n) {
   if (n.role === 'sottopagina') {
     html += '<div class="row"><span class="k">Linkata dalla madre</span><span>' +
             (n.linked_from_madre === true ? '✓' : '✗') + '</span></div>';
+    if (n.hop > 2) {
+      html += '<div class="row"><span class="k">Linkata dal parent diretto</span><span>' +
+              (n.linked_from_parent === true ? '✓' : '✗') + '</span></div>';
+    }
   }
   if (n.role === 'madre') {
     html += '<div class="row"><span class="k">Linkata dall\'hub</span><span>' +
@@ -545,7 +571,7 @@ function buildSidebar() {
   });
 
   document.getElementById('reset-filters').addEventListener('click', () => {
-    activeStato = new Set(['green','red']);
+    activeStato = new Set(['green','yellow','red']);
     activeFornSet.clear(); activeTipoSet.clear(); activeHopSet.clear();
     document.querySelectorAll('.chip[data-stato]').forEach(c => c.classList.add('active'));
     document.querySelectorAll('#forn-list input').forEach(cb => cb.checked = false);

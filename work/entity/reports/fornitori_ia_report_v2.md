@@ -6,7 +6,7 @@
 
 - Fornitori: **112**
 - Nodi nel cluster: **418** (112 madri, 305 sottopagine)
-- Colori: verde **272** · rosso **145**
+- Colori: verde **273** · rosso **136**
 - Flag: orphan **32** · deep **0** · no-madre **0**
 
 ### Distribuzione hop
@@ -18,7 +18,7 @@
 | 2 | 233 |
 | 3 | 72 |
 
-## ⚠️ Sottopagine rosse — non linkate dalla madre (145)
+## ⚠️ Sottopagine rosse — non linkate dalla madre (136)
 
 | URL | Fornitore | Hop | Tipo |
 |---|---|---|---|
@@ -82,26 +82,19 @@
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/egea/offerte/ | egea | 2 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/ | enel | 1 | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/disdetta/ | enel | 2 | disdetta |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-luce-gas/ | enel | 3 | offerte |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-gas/ | enel | 3 | offerte |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-luce/ | enel | 3 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/rimborso/ | enel | 2 | rimborso |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/energit/area-clienti/ | energit | 2 | area-clienti |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/ | engie | 1 | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/numero-verde-contatti-assistenza/ | engie | 2 | numero-verde-contatti-assistenza |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/numero-verde/ | engie | 2 | numero-verde |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/puntofisso-12m/ | engie | 3 | offerte |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/vedochiaro/ | engie | 3 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/ | eni-plenitude | 1 | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/area-clienti/ | eni-plenitude | 2 | area-clienti |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/bolletta/ | eni-plenitude | 2 | bolletta |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/evolvere/numero-verde-contatti-assistenza/ | eni-plenitude | 3 | evolvere |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/numero-verde-contatti-assistenza/ | eni-plenitude | 2 | numero-verde-contatti-assistenza |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/ | eni-plenitude | 2 | offerte |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/ | eni-plenitude | 3 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-smart/ | eni-plenitude | 3 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/flexi-pertinenze/ | eni-plenitude | 3 | offerte |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/trend-casa/ | eni-plenitude | 3 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/recensioni/ | eni-plenitude | 2 | recensioni |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/numero-verde-contatti-assistenza/ | eon | 2 | numero-verde-contatti-assistenza |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/offerte/ | eon | 2 | offerte |
@@ -122,8 +115,6 @@
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/allaccio-luce/ | iren | 2 | allaccio-luce |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/autolettura/ | iren | 2 | autolettura |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/10x3-gas-variabile/ | iren | 3 | offerte |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/10x3-luce-variabile/ | iren | 3 | offerte |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/no-stress-luce/ | iren | 3 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/revolution-salute-luce/ | iren | 3 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/revolution-spese-protette-gas-prezzo-fisso/ | iren | 3 | offerte |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/web-self-gas-prezzo-fisso/ | iren | 3 | offerte |
@@ -243,8 +234,8 @@ _Nessuno._
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/full/ | sottopagina | 3 | offerte | red | orphan |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/ | sottopagina | 3 | offerte | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/prezzo-fisso/ | sottopagina | 3 | offerte | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/prezzo-variabile/ | sottopagina | 3 | offerte | green | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/prezzo-fisso/ | sottopagina | 3 | offerte | yellow | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/prezzo-variabile/ | sottopagina | 3 | offerte | yellow | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa-gas/ | sottopagina | 3 | offerte | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa-luce/ | sottopagina | 3 | offerte | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa/ | sottopagina | 3 | offerte | red | — |
@@ -511,13 +502,13 @@ _Nessuno._
 |---|---|---|---|---|---|
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eneide-energia/ | madre | 1 | — | green | — |
 
-### enel — salute sottoalbero: 5/31 rosse
+### enel — salute sottoalbero: 2/31 rosse
 
 | URL | Role | Hop | Tipo | Colore | Flag |
 |---|---|---|---|---|---|
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/ | madre | 1 | — | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/allaccio/ | sottopagina | 2 | allaccio | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/allaccio/contatore-esistente/ | sottopagina | 3 | allaccio | green | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/allaccio/contatore-esistente/ | sottopagina | 3 | allaccio | yellow | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/area-clienti/ | sottopagina | 2 | area-clienti | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/contatore/ | sottopagina | 2 | contatore | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/contatore/autolettura/ | sottopagina | 3 | contatore | green | — |
@@ -533,12 +524,12 @@ _Nessuno._
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/guasti/ | sottopagina | 2 | guasti | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/numero-verde-contatti-assistenza/ | sottopagina | 2 | numero-verde-contatti-assistenza | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/ | sottopagina | 2 | offerte | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-luce-gas/ | sottopagina | 3 | offerte | red | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-luce-gas/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-web-luce-gas/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-gas/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-luce/ | sottopagina | 3 | offerte | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-gas/ | sottopagina | 3 | offerte | red | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-luce/ | sottopagina | 3 | offerte | red | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-gas/ | sottopagina | 3 | offerte | green | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-luce/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/pec/ | sottopagina | 2 | pec | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/portale-produttori/ | sottopagina | 2 | portale-produttori | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/rifiuto-contratto/ | sottopagina | 2 | rifiuto-contratto | green | — |
@@ -588,7 +579,7 @@ _Nessuno._
 |---|---|---|---|---|---|
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/energrid/ | madre | 1 | — | green | — |
 
-### engie — salute sottoalbero: 4/15 rosse
+### engie — salute sottoalbero: 2/15 rosse
 
 | URL | Role | Hop | Tipo | Colore | Flag |
 |---|---|---|---|---|---|
@@ -603,13 +594,13 @@ _Nessuno._
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/numero-verde-contatti-assistenza/ | sottopagina | 2 | numero-verde-contatti-assistenza | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/numero-verde/ | sottopagina | 2 | numero-verde | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/ | sottopagina | 2 | offerte | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/puntofisso-12m/ | sottopagina | 3 | offerte | red | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/vedochiaro/ | sottopagina | 3 | offerte | red | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/puntofisso-12m/ | sottopagina | 3 | offerte | green | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/vedochiaro/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/pulse/ | sottopagina | 2 | pulse | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/recensioni/ | sottopagina | 2 | recensioni | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/voltura/ | sottopagina | 2 | voltura | green | — |
 
-### eni-plenitude — salute sottoalbero: 10/20 rosse
+### eni-plenitude — salute sottoalbero: 8/20 rosse
 
 | URL | Role | Hop | Tipo | Colore | Flag |
 |---|---|---|---|---|---|
@@ -625,10 +616,10 @@ _Nessuno._
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/fotovoltaico/ | sottopagina | 2 | fotovoltaico | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/numero-verde-contatti-assistenza/ | sottopagina | 2 | numero-verde-contatti-assistenza | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/ | sottopagina | 2 | offerte | red | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/ | sottopagina | 3 | offerte | red | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-smart/ | sottopagina | 3 | offerte | red | orphan |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/flexi-pertinenze/ | sottopagina | 3 | offerte | red | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/trend-casa/ | sottopagina | 3 | offerte | red | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/trend-casa/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/recensioni/ | sottopagina | 2 | recensioni | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/subentro/ | sottopagina | 2 | subentro | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/trasloco-utenze/ | sottopagina | 2 | trasloco-utenze | green | — |
@@ -781,7 +772,7 @@ _Nessuno._
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/luce-flex/ | sottopagina | 2 | luce-flex | red | orphan |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/numero-verde-contatti-assistenza/ | sottopagina | 2 | numero-verde-contatti-assistenza | green | — |
 
-### iren — salute sottoalbero: 12/38 rosse
+### iren — salute sottoalbero: 10/38 rosse
 
 | URL | Role | Hop | Tipo | Colore | Flag |
 |---|---|---|---|---|---|
@@ -795,13 +786,13 @@ _Nessuno._
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/autolettura-gas/ | sottopagina | 2 | autolettura-gas | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/autolettura/ | sottopagina | 2 | autolettura | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/ | sottopagina | 2 | bolletta | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/fasce-orarie/ | sottopagina | 3 | bolletta | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/gas/ | sottopagina | 3 | bolletta | green | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/fasce-orarie/ | sottopagina | 3 | bolletta | yellow | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/gas/ | sottopagina | 3 | bolletta | yellow | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/luce/ | sottopagina | 3 | bolletta | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/online/ | sottopagina | 3 | bolletta | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/ | sottopagina | 2 | contatti | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/area-clienti/ | sottopagina | 3 | contatti | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/irenyou/ | sottopagina | 3 | contatti | green | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/area-clienti/ | sottopagina | 3 | contatti | yellow | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/irenyou/ | sottopagina | 3 | contatti | yellow | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/numero-verde/ | sottopagina | 3 | contatti | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/reclami/ | sottopagina | 3 | contatti | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/segnalazione-guasti/ | sottopagina | 3 | contatti | green | — |
@@ -811,10 +802,10 @@ _Nessuno._
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/modulistica/ | sottopagina | 2 | modulistica | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/ | sottopagina | 2 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/10x3-gas-variabile/ | sottopagina | 3 | offerte | red | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/10x3-luce-variabile/ | sottopagina | 3 | offerte | red | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/10x3-luce-variabile/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/gas/ | sottopagina | 3 | offerte | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/luce/ | sottopagina | 3 | offerte | green | — |
-| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/no-stress-luce/ | sottopagina | 3 | offerte | red | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/luce/ | sottopagina | 3 | offerte | yellow | — |
+| https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/no-stress-luce/ | sottopagina | 3 | offerte | green | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/revolution-salute-luce/ | sottopagina | 3 | offerte | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/revolution-spese-protette-gas-prezzo-fisso/ | sottopagina | 3 | offerte | red | — |
 | https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/web-self-gas-prezzo-fisso/ | sottopagina | 3 | offerte | red | — |

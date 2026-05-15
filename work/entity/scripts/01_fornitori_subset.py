@@ -8,7 +8,9 @@ Regola colore:
 - madre → verde se l'hub (cluster_root) la linka nel body; rosso altrimenti.
   Fallback hardcoded (`hub_links_fallback.HUB_LINKED_MADRI`) se l'hub ha 0 edge
   in uscita nel grafo (CSV quoting bug che rompe il body).
-- sottopagina → verde se la madre del fornitore la linka nel body; rosso altrimenti.
+- sottopagina hop=2 → verde se la madre la linka, rosso altrimenti.
+- sottopagina hop>2 → verde se il parent diretto (pagina nel path) la linka;
+  giallo se solo la madre la linka (skip intermedio); rosso altrimenti.
 
 Input:  data/graph_v2.json
 Output: data/fornitori_map_v2.json
@@ -74,6 +76,18 @@ def build_fornitori_map(graph_v2, run_date=None):
         if len(segs) == 1:
             madri.add(segs[0])
 
+    # Pre-compute subtree_size: per ogni nodo, conta i discendenti nel cluster
+    # (pagine con URL che inizia con node.url + più segmenti).
+    subtree_size = {}
+    norm_urls = [normalize_url(n["url"]) for n in forn_nodes]
+    for n, u in zip(forn_nodes, norm_urls):
+        prefix_with_slash = u  # già normalizzato con trailing slash
+        count = 0
+        for other in norm_urls:
+            if other != u and other.startswith(prefix_with_slash):
+                count += 1
+        subtree_size[n["id"]] = count
+
     out_nodes = []
     for n in forn_nodes:
         segs = _segments_after_prefix(n["url"])
@@ -86,16 +100,28 @@ def build_fornitori_map(graph_v2, run_date=None):
             role, fornitore, tipo = "sottopagina", segs[0], segs[1]
 
         parent_madre = (PREFIX + fornitore + "/") if fornitore else None
-        parent_id = (
+        madre_id = (
             url_to_id.get(normalize_url(parent_madre)) if parent_madre else None
         )
+        # Parent diretto nel path (madre per hop=2, intermedio per hop>2).
+        if hop > 1:
+            direct_parent_url = PREFIX + "/".join(segs[:-1]) + "/"
+            direct_parent_id = url_to_id.get(normalize_url(direct_parent_url))
+        else:
+            direct_parent_url = None
+            direct_parent_id = None
 
         if role == "sottopagina":
             linked_from_madre = (
-                parent_id is not None and (parent_id, n["id"]) in edge_set
+                madre_id is not None and (madre_id, n["id"]) in edge_set
+            )
+            linked_from_parent = (
+                direct_parent_id is not None
+                and (direct_parent_id, n["id"]) in edge_set
             )
         else:
             linked_from_madre = None
+            linked_from_parent = None
 
         if role == "cluster_root":
             color = "purple"
@@ -108,7 +134,15 @@ def build_fornitori_map(graph_v2, run_date=None):
             color = "green" if linked_from_hub else "red"
         else:
             linked_from_hub = None
-            color = "green" if linked_from_madre else "red"
+            if hop == 2:
+                color = "green" if linked_from_madre else "red"
+            else:
+                if linked_from_parent:
+                    color = "green"
+                elif linked_from_madre:
+                    color = "yellow"
+                else:
+                    color = "red"
 
         links_in = n.get("links_in", 0)
         flags = []
@@ -129,8 +163,11 @@ def build_fornitori_map(graph_v2, run_date=None):
             "color": color,
             "links_in": links_in,
             "links_out": n.get("links_out", 0),
+            "subtree_size": subtree_size[n["id"]],
             "parent_madre": parent_madre,
+            "direct_parent_url": direct_parent_url,
             "linked_from_madre": linked_from_madre,
+            "linked_from_parent": linked_from_parent,
             "linked_from_hub": linked_from_hub,
             "flags": flags,
         })
@@ -143,14 +180,18 @@ def build_fornitori_map(graph_v2, run_date=None):
     for forn, group in sorted(by_forn.items()):
         sotto = [g for g in group if g["role"] == "sottopagina"]
         n_red = sum(1 for g in sotto if g["color"] == "red")
+        n_yellow = sum(1 for g in sotto if g["color"] == "yellow")
         madre = next((g for g in group if g["role"] == "madre"), None)
+        # subtree_health: rosso pesa 1.0, giallo 0.5, verde 0.0
+        health_raw = n_red + 0.5 * n_yellow
         fornitori.append({
             "fornitore": forn,
             "madre_id": madre["id"] if madre else None,
             "madre_color": madre["color"] if madre else None,
             "n_sottopagine": len(sotto),
             "n_red": n_red,
-            "subtree_health": (n_red / len(sotto)) if sotto else 0.0,
+            "n_yellow": n_yellow,
+            "subtree_health": (health_raw / len(sotto)) if sotto else 0.0,
         })
 
     color_counts = Counter(n["color"] for n in out_nodes)
@@ -175,8 +216,8 @@ def build_fornitori_map(graph_v2, run_date=None):
         "n_madri_green": n_madri_green,
         "n_madri_red": n_madri_red,
         "n_sottopagine": sum(1 for n in out_nodes if n["role"] == "sottopagina"),
-        "color_counts": {"green": color_counts["green"], "red": color_counts["red"],
-                         "purple": color_counts["purple"]},
+        "color_counts": {"green": color_counts["green"], "yellow": color_counts["yellow"],
+                         "red": color_counts["red"], "purple": color_counts["purple"]},
         "flag_counts": {"orphan": flag_counts["orphan"], "deep": flag_counts["deep"],
                         "no_madre": flag_counts["no_madre"]},
         "hub_fallback_used": use_fallback,
