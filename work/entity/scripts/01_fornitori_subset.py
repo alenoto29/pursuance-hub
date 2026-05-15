@@ -1,8 +1,14 @@
 """Step 01 — subset fornitori + metriche per il viz.
 
 Filtra il cluster /luce-gas/fornitori-energia-elettrica/ dal grafo completo e calcola
-role, hop (path-based), tipo, colore (linkata-dalla-madre), subtree_health, edge
-intra-cluster, flag.
+role, hop (path-based), tipo, colore, subtree_health, edge intra-cluster, flag.
+
+Regola colore:
+- cluster_root → purple
+- madre → verde se l'hub (cluster_root) la linka nel body; rosso altrimenti.
+  Fallback hardcoded (`hub_links_fallback.HUB_LINKED_MADRI`) se l'hub ha 0 edge
+  in uscita nel grafo (CSV quoting bug che rompe il body).
+- sottopagina → verde se la madre del fornitore la linka nel body; rosso altrimenti.
 
 Input:  data/graph_v2.json
 Output: data/fornitori_map_v2.json
@@ -13,7 +19,8 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _lib import load_json, save_json
+from _lib import load_json, normalize_url, save_json
+from hub_links_fallback import HUB_LINKED_MADRI
 
 ENTITY_DIR = pathlib.Path(__file__).resolve().parent.parent
 DATA_DIR = ENTITY_DIR / "data"
@@ -34,7 +41,8 @@ def build_fornitori_map(graph_v2, run_date=None):
     """Ritorna {"meta", "fornitori", "nodes", "edges"} per il cluster fornitori."""
     forn_nodes = [n for n in graph_v2["nodes"] if n["url"].startswith(PREFIX)]
     forn_ids = {n["id"] for n in forn_nodes}
-    url_to_id = {n["url"]: n["id"] for n in forn_nodes}
+    url_to_id = {normalize_url(n["url"]): n["id"] for n in forn_nodes}
+    cluster_root_id = url_to_id.get(normalize_url(PREFIX))
 
     intra_edges = [
         {"from_id": e["from_id"], "to_id": e["to_id"]}
@@ -42,6 +50,23 @@ def build_fornitori_map(graph_v2, run_date=None):
         if e["from_id"] in forn_ids and e["to_id"] in forn_ids
     ]
     edge_set = {(e["from_id"], e["to_id"]) for e in intra_edges}
+
+    hub_out_madri = (
+        {to_id for (from_id, to_id) in edge_set if from_id == cluster_root_id}
+        if cluster_root_id else set()
+    )
+    use_fallback = len(hub_out_madri) == 0
+    if use_fallback:
+        print(
+            "  WARNING: hub cluster_root ha 0 edge in uscita → fallback "
+            f"HUB_LINKED_MADRI ({len(HUB_LINKED_MADRI)} URL).",
+            file=sys.stderr,
+        )
+        if not HUB_LINKED_MADRI:
+            print(
+                "  WARNING: HUB_LINKED_MADRI vuoto → tutte le madri appariranno rosse.",
+                file=sys.stderr,
+            )
 
     madri = set()
     for n in forn_nodes:
@@ -61,18 +86,28 @@ def build_fornitori_map(graph_v2, run_date=None):
             role, fornitore, tipo = "sottopagina", segs[0], segs[1]
 
         parent_madre = (PREFIX + fornitore + "/") if fornitore else None
-        parent_id = url_to_id.get(parent_madre) if parent_madre else None
+        parent_id = (
+            url_to_id.get(normalize_url(parent_madre)) if parent_madre else None
+        )
 
         if role == "sottopagina":
-            linked_from_madre = parent_id is not None and (parent_id, n["id"]) in edge_set
+            linked_from_madre = (
+                parent_id is not None and (parent_id, n["id"]) in edge_set
+            )
         else:
             linked_from_madre = None
 
         if role == "cluster_root":
             color = "purple"
+            linked_from_hub = None
         elif role == "madre":
-            color = "green"
+            if use_fallback:
+                linked_from_hub = normalize_url(n["url"]) in HUB_LINKED_MADRI
+            else:
+                linked_from_hub = n["id"] in hub_out_madri
+            color = "green" if linked_from_hub else "red"
         else:
+            linked_from_hub = None
             color = "green" if linked_from_madre else "red"
 
         links_in = n.get("links_in", 0)
@@ -96,6 +131,7 @@ def build_fornitori_map(graph_v2, run_date=None):
             "links_out": n.get("links_out", 0),
             "parent_madre": parent_madre,
             "linked_from_madre": linked_from_madre,
+            "linked_from_hub": linked_from_hub,
             "flags": flags,
         })
 
@@ -111,6 +147,7 @@ def build_fornitori_map(graph_v2, run_date=None):
         fornitori.append({
             "fornitore": forn,
             "madre_id": madre["id"] if madre else None,
+            "madre_color": madre["color"] if madre else None,
             "n_sottopagine": len(sotto),
             "n_red": n_red,
             "subtree_health": (n_red / len(sotto)) if sotto else 0.0,
@@ -122,17 +159,27 @@ def build_fornitori_map(graph_v2, run_date=None):
         for f in n["flags"]:
             flag_counts[f] += 1
 
+    n_madri_red = sum(
+        1 for n in out_nodes if n["role"] == "madre" and n["color"] == "red"
+    )
+    n_madri_green = sum(
+        1 for n in out_nodes if n["role"] == "madre" and n["color"] == "green"
+    )
+
     meta = {
         "run_date": (run_date or datetime.date.today()).isoformat(),
         "export_version": "v2",
         "n_fornitori": len(fornitori),
         "n_nodes": len(out_nodes),
         "n_madri": sum(1 for n in out_nodes if n["role"] == "madre"),
+        "n_madri_green": n_madri_green,
+        "n_madri_red": n_madri_red,
         "n_sottopagine": sum(1 for n in out_nodes if n["role"] == "sottopagina"),
         "color_counts": {"green": color_counts["green"], "red": color_counts["red"],
                          "purple": color_counts["purple"]},
         "flag_counts": {"orphan": flag_counts["orphan"], "deep": flag_counts["deep"],
                         "no_madre": flag_counts["no_madre"]},
+        "hub_fallback_used": use_fallback,
     }
     return {"meta": meta, "fornitori": fornitori, "nodes": out_nodes, "edges": intra_edges}
 
@@ -148,9 +195,11 @@ def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     save_json(DATA_DIR / "fornitori_map_v2.json", result)
     m = result["meta"]
-    print(f"  {m['n_nodes']} nodi ({m['n_fornitori']} fornitori, {m['n_madri']} madri, "
+    print(f"  {m['n_nodes']} nodi ({m['n_fornitori']} fornitori, {m['n_madri']} madri "
+          f"[{m['n_madri_green']}G/{m['n_madri_red']}R], "
           f"{m['n_sottopagine']} sottopagine)")
     print(f"  colori: {m['color_counts']} · flag: {m['flag_counts']}")
+    print(f"  hub fallback used: {m['hub_fallback_used']}")
     print("  -> data/fornitori_map_v2.json")
 
 

@@ -1,0 +1,81 @@
+"""Fallback list of madri linked from the hub `/fornitori-energia-elettrica/`.
+
+Usato da `01_fornitori_subset.py` solo se `cluster_root` ha 0 edge in uscita nel
+grafo (situazione che indica CSV quoting bug ha rotto il body del hub).
+
+Popolare manualmente con la lista completa di URL madri visibili nel body
+della pagina hub (target: ~113 fornitori). Le URL devono essere normalizzate
+(`https://www.papernest.it/...` con trailing slash).
+"""
+
+HUB_LINKED_MADRI: set[str] = {
+    # TODO Alessandro: estendere manualmente con i ~113 URL visibili nel body
+    # della pagina /fornitori-energia-elettrica/. Per ora seed con i 66 noti
+    # dal grafo (graph_v2.edges → hub outgoing → madri).
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/alegas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/amgas-bari/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/amgas-foggia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/antenore-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/ariel-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/asec-trade/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/axpo/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/coop-luce-e-gas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/domestika-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/duferco/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eicom-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enegan/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eneide-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enercom/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/energia-base-trieste/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/energia-comune/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/energia-verde-italia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/energit/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/energrid/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enostra/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/esa-energie/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/estenergy/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/estra/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/etra-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/facile-energy/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/gala/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/geko/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/gestori-energie-rinnovabili/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/global-power/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/green-network/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/levigas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/lifegate-energy/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/lirenas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/lumenergia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/lupatotina-gas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/made-in-energy/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/metano-nord/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/miogas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/nen/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/nova-aeg/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/onda-piu/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/phlogas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/plt-puregreen/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/revoluce/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sei-energia/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/semplice-gas-e-luce/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sev-iren/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sgr/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sidigas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/simecom/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sinergas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/somet/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/spigas/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/tate/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/ubroker/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/umbria-energy/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/unicoge/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/union-gas-e-luce/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/unoenergy/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/volty/",
+    "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/windtre/",
+}

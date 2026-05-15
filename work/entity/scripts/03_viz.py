@@ -1,11 +1,16 @@
-"""Step 03 — viz drill-down a due livelli del grafo fornitori.
+"""Step 03 — viz dagre 2 livelli del grafo fornitori.
 
-Livello 1: centro FORNITORI + i fornitori (colore = subtree_health).
-Livello 2: zoom su un fornitore, sottoalbero ramificato per hop, colore verde/rosso.
-Edge tree faint sempre visibili; link edge rivelati su hover. Dark mode papernest.
+L1: HP pseudo-root -> hub -> madri (gradiente subtree_health, bordo rosso se madre
+non linkata dall'hub).
+L2: click su madre -> sottoalbero madre + sottopagine (verde/rosso).
+Layout: dagre bottom-up. Neural hover: hover nodo -> neighbors evidenziati,
+edge visibili solo durante hover. Filtri sidebar destra (stato/fornitore/tipo/hop).
+Pannello pagina inferiore con dettagli e links_in. Dark mode papernest.
 
 Input:  data/fornitori_map_v2.json
-Output: viz/fornitori_graph_v2.html  (single file, Cytoscape.js via CDN)
+Output: viz/fornitori_graph_v2.html  (single file, CDN: cytoscape + dagre)
+
+Flag --serve: lancia http.server porta 8787 (o successiva libera) e apre browser.
 """
 import json
 import pathlib
@@ -24,53 +29,114 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <title>Mappa IA Fornitori — papernest.it</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+<script src="https://unpkg.com/dagre@0.8.5/dist/dagre.min.js"></script>
+<script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
 <style>
   :root {
-    --bg:#16171f; --panel:#1c1e28; --purple:#5a52ff; --purple-h:#3e38b2;
-    --green:#00b67a; --red:#ff2056; --text:#e7e5e4; --muted:#81859a;
-    --border:#2a2c3a; --chip:#262834;
+    --bg:#0f1018; --panel:#171924; --panel-2:#1c1e2c; --purple:#5a52ff;
+    --purple-h:#3e38b2; --green:#00b67a; --red:#ff2056; --text:#e7e5e4;
+    --muted:#81859a; --border:#2a2c3a; --chip:#262834; --chip-on:#3e3f55;
+    --glow:#a59bff;
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); height:100vh;
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text);
          display:flex; flex-direction:column;
          font-family:Inter,Avenir,system-ui,sans-serif; }
   #topbar { display:flex; gap:10px; align-items:center; padding:10px 14px;
             background:var(--panel); border-bottom:1px solid var(--border); }
-  #search { flex:1; background:var(--chip); border:1px solid var(--border);
+  #brand { font-weight:700; font-size:14px; color:var(--purple); }
+  #search { flex:1; max-width:420px; background:var(--chip); border:1px solid var(--border);
             border-radius:8px; padding:8px 12px; color:var(--text); font-size:13px; }
   #search::placeholder { color:var(--muted); }
-  .chip { font-size:12px; background:var(--chip); border:1px solid var(--border);
-          border-radius:999px; padding:6px 12px; color:var(--text); cursor:pointer; }
-  #breadcrumb { padding:7px 14px; font-size:12px; color:var(--purple);
-                background:var(--panel); border-bottom:1px solid var(--border);
-                cursor:pointer; display:none; }
+  #breadcrumb { font-size:12px; color:var(--purple); cursor:pointer;
+                padding:4px 10px; border-radius:6px; background:var(--chip); display:none; }
+  #breadcrumb:hover { background:var(--chip-on); }
+  #meta-counts { font-size:11px; color:var(--muted); margin-left:auto; }
+
   #main { flex:1; display:flex; min-height:0; }
-  #cy { flex:1; position:relative; }
-  #panel { width:280px; background:var(--panel); border-left:1px solid var(--border);
-           padding:14px; overflow:auto; font-size:12px; }
+  #cy { flex:1; position:relative; background:radial-gradient(circle at center,#15172380,#0f101800); }
+  #sidebar { width:280px; background:var(--panel); border-left:1px solid var(--border);
+             padding:14px; overflow:auto; font-size:12px; flex-shrink:0; }
+  #panel { position:absolute; left:14px; right:14px; bottom:14px;
+           background:rgba(23,25,36,.96); border:1px solid var(--border);
+           border-radius:10px; padding:14px 16px; max-height:240px; overflow:auto;
+           backdrop-filter:blur(6px); display:none; }
+  #panel.open { display:block; }
+  #panel-close { position:absolute; top:6px; right:10px; color:var(--muted);
+                 cursor:pointer; font-size:18px; }
+
+  h2 { margin:0 0 4px; font-size:14px; }
   .k { color:var(--muted); }
-  .row { display:flex; justify-content:space-between; padding:3px 0; }
-  .sec-label { color:var(--purple); font-size:10px; letter-spacing:.6px; margin:14px 0 6px; }
   .red-label { color:#ff6b8a; }
-  .nv-item { display:flex; gap:6px; padding:3px 0; }
-  .legend { position:absolute; left:16px; bottom:14px; font-size:11px; color:var(--muted);
-            background:rgba(22,23,31,.85); padding:5px 9px; border-radius:6px; }
-  h2 { margin:0 0 8px; font-size:15px; }
+  .row { display:flex; justify-content:space-between; padding:2px 0; }
+  .sec-label { color:var(--purple); font-size:10px; letter-spacing:.7px;
+               margin:12px 0 6px; text-transform:uppercase; }
+  .chip { display:inline-flex; align-items:center; gap:6px;
+          font-size:11px; background:var(--chip); border:1px solid var(--border);
+          border-radius:999px; padding:5px 10px; color:var(--text); cursor:pointer;
+          user-select:none; margin-right:6px; }
+  .chip.active { background:var(--chip-on); border-color:var(--purple); }
+  .chip .dot { width:8px; height:8px; border-radius:50%; }
+  .search-mini { width:100%; background:var(--chip); border:1px solid var(--border);
+                 border-radius:6px; padding:5px 8px; color:var(--text); font-size:11px;
+                 margin-bottom:6px; }
+  .checklist { max-height:160px; overflow:auto; border:1px solid var(--border);
+               border-radius:6px; padding:6px 8px; background:var(--panel-2); }
+  .checklist label { display:flex; gap:6px; align-items:center; padding:2px 0;
+                     cursor:pointer; font-size:11px; }
+  .checklist input { accent-color:var(--purple); }
+  .filter-row { display:flex; gap:6px; flex-wrap:wrap; }
+  #reset-filters { background:var(--chip); border:1px solid var(--border);
+                   color:var(--text); border-radius:6px; padding:6px 10px;
+                   margin-top:14px; cursor:pointer; font-size:11px; width:100%; }
+  #reset-filters:hover { background:var(--chip-on); }
+  .lk-line { display:flex; gap:6px; align-items:center; padding:2px 0;
+             font-size:11px; }
+  .lk-line .pill { font-size:9px; padding:1px 6px; border-radius:999px;
+                   background:var(--chip); color:var(--muted); }
+  .lk-line.intra .pill { color:#a8eeda; }
+  .lk-line.hub .pill   { color:#bba7ff; }
+  .lk-clickable { color:var(--text); cursor:pointer; text-decoration:underline dotted; }
+  .lk-clickable:hover { color:var(--glow); }
+
+  .legend { position:absolute; left:14px; top:14px; font-size:11px; color:var(--muted);
+            background:rgba(15,16,24,.85); padding:6px 10px; border-radius:6px;
+            border:1px solid var(--border); }
 </style>
 </head>
 <body>
 <div id="topbar">
-  <input id="search" placeholder="Cerca pagina o fornitore…">
-  <span class="k" style="font-size:12px">Filtri:</span>
-  <select id="f-tipo" class="chip"><option value="">Tipo</option></select>
-  <select id="f-stato" class="chip"><option value="">Stato</option>
-    <option value="green">Verde</option><option value="red">Rosso</option></select>
-  <select id="f-forn" class="chip"><option value="">Fornitore</option></select>
+  <span id="brand">papernest entity · fornitori</span>
+  <span id="breadcrumb">← fornitori</span>
+  <input id="search" placeholder="Cerca pagina o fornitore (Enter)">
+  <span id="meta-counts"></span>
 </div>
-<div id="breadcrumb">← torna ai fornitori</div>
 <div id="main">
-  <div id="cy"><div class="legend" id="legend"></div></div>
-  <div id="panel"><em class="k">Clicca un nodo per i dettagli.</em></div>
+  <div id="cy">
+    <div class="legend" id="legend"></div>
+    <div id="panel"><span id="panel-close">×</span><div id="panel-body"></div></div>
+  </div>
+  <div id="sidebar">
+    <div class="sec-label">Stato</div>
+    <div class="filter-row">
+      <span class="chip active" data-stato="green"><span class="dot" style="background:#00b67a"></span>Verde</span>
+      <span class="chip active" data-stato="red"><span class="dot" style="background:#ff2056"></span>Rosso</span>
+    </div>
+
+    <div class="sec-label">Fornitore</div>
+    <input class="search-mini" id="forn-search" placeholder="cerca fornitore…">
+    <div class="checklist" id="forn-list"></div>
+
+    <div class="sec-label">Tipo sottopagina</div>
+    <input class="search-mini" id="tipo-search" placeholder="cerca tipo…">
+    <div class="checklist" id="tipo-list"></div>
+
+    <div class="sec-label">Hop</div>
+    <div class="filter-row" id="hop-row"></div>
+
+    <button id="reset-filters">Reset filtri</button>
+  </div>
 </div>
 <script>
 const DATA = __DATA_JSON__;
@@ -83,6 +149,11 @@ const nodesByForn = {};
 DATA.nodes.forEach(n => {
   if (n.fornitore) { (nodesByForn[n.fornitore] = nodesByForn[n.fornitore] || []).push(n); }
 });
+
+// PREFIX hub URL (cluster_root) — usato per identificare la madre/hub.
+const HUB_URL = 'https://www.papernest.it/luce-gas/fornitori-energia-elettrica/';
+const hubNode = DATA.nodes.find(n => n.role === 'cluster_root');
+const HUB_ID = hubNode ? hubNode.id : null;
 
 function healthColor(h) {
   const g = [0,182,122], r = [255,32,86];
@@ -99,201 +170,439 @@ function shortLabel(url) {
 
 const cy = cytoscape({
   container: document.getElementById('cy'),
+  wheelSensitivity: 0.25,
   style: [
     { selector: 'node', style: {
-        'background-color': 'data(color)', 'label': 'data(label)',
-        'font-size': '7px', 'color': '#cfceda', 'text-margin-y': '-5px',
-        'width': 'data(size)', 'height': 'data(size)' } },
-    { selector: 'node.center', style: {
+        'background-color': 'data(color)',
+        'label': 'data(label)',
+        'font-size': '8px',
+        'color': '#cfceda',
+        'text-margin-y': '-6px',
+        'width': 'data(size)',
+        'height': 'data(size)',
+        'border-width': 0,
+        'transition-property': 'opacity, border-width, border-color, background-color',
+        'transition-duration': '120ms',
+    } },
+    { selector: 'node.hub', style: {
         'background-color': '#5a52ff', 'color': '#fff', 'font-weight': 'bold',
-        'font-size': '9px' } },
+        'font-size': '10px', 'shape': 'ellipse' } },
+    { selector: 'node.hp', style: {
+        'background-color': '#7a72ff', 'color': '#fff', 'font-weight': 'bold',
+        'font-size': '11px', 'shape': 'ellipse', 'border-width': 2,
+        'border-color': '#a59bff' } },
+    { selector: 'node.madre-red-border', style: {
+        'border-width': 2, 'border-color': '#ff2056' } },
+    { selector: 'node.focus', style: {
+        'border-width': 3, 'border-color': '#fff' } },
+    { selector: 'node.neighbor', style: {
+        'border-width': 2, 'border-color': '#a59bff' } },
     { selector: 'node.dimmed', style: { 'opacity': 0.12 } },
-    { selector: 'node.hl', style: { 'border-width': 3, 'border-color': '#fff' } },
-    { selector: 'edge.tree', style: {
-        'width': 1, 'line-color': '#3a3d55', 'curve-style': 'bezier', 'opacity': 0.6 } },
-    { selector: 'edge.link', style: {
-        'width': 1.4, 'line-color': '#5a52ff', 'curve-style': 'bezier', 'opacity': 0 } },
-    { selector: 'edge.revealed', style: { 'opacity': 0.9 } },
+    { selector: 'node.hidden', style: { 'display': 'none' } },
+    { selector: 'edge', style: {
+        'width': 1, 'line-color': '#2a2c3a', 'curve-style': 'bezier',
+        'target-arrow-shape': 'triangle', 'target-arrow-color': '#2a2c3a',
+        'arrow-scale': 0.7, 'opacity': 0,
+        'transition-property': 'opacity, line-color, width',
+        'transition-duration': '120ms' } },
+    { selector: 'edge.tree', style: { 'opacity': 0.35, 'line-color': '#33364a',
+                                       'target-arrow-color': '#33364a' } },
+    { selector: 'edge.lit', style: { 'opacity': 0.95, 'width': 2,
+                                       'line-color': 'data(glow)',
+                                       'target-arrow-color': 'data(glow)' } },
+    { selector: 'edge.dimmed', style: { 'opacity': 0.04 } },
   ],
 });
 
 let level = 1;
 let currentForn = null;
+let activeStato = new Set(['green', 'red']);
+let activeFornSet = new Set();   // empty = all
+let activeTipoSet = new Set();   // empty = all
+let activeHopSet  = new Set();   // empty = all
 
 function setLegend(items) {
   document.getElementById('legend').innerHTML = items.join(' &nbsp; ');
 }
+function setMetaCounts(s) {
+  document.getElementById('meta-counts').innerHTML = s;
+}
 
+// ---------------- L1 -----------------
 function renderLevel1() {
   level = 1; currentForn = null;
   document.getElementById('breadcrumb').style.display = 'none';
-  const els = [{ data: { id: 'CENTER', label: 'FORNITORI', color: '#5a52ff', size: 34 },
-                 classes: 'center' }];
-  DATA.fornitori.forEach(f => {
-    els.push({ data: { id: 'f_' + f.fornitore, label: f.fornitore, fornitore: f.fornitore,
-                       kind: 'forn', color: healthColor(f.subtree_health), size: 11 } });
-    els.push({ data: { id: 'fe_' + f.fornitore, source: 'CENTER', target: 'f_' + f.fornitore },
+  closePanel();
+
+  const els = [];
+  els.push({ data: { id: 'hp-synthetic', label: 'papernest.it',
+                     color: '#7a72ff', size: 32, kind: 'hp' },
+             classes: 'hp' });
+
+  if (HUB_ID) {
+    els.push({ data: { id: HUB_ID, label: 'fornitori', color: '#5a52ff',
+                       size: 26, kind: 'hub', nodeId: HUB_ID },
+               classes: 'hub' });
+    els.push({ data: { id: 'e_hp_hub', source: 'hp-synthetic', target: HUB_ID },
                classes: 'tree' });
+  }
+
+  DATA.fornitori.forEach(f => {
+    const m = f.madre_id ? nodesById[f.madre_id] : null;
+    if (!m) return;
+    const isRed = (f.madre_color === 'red');
+    const fillColor = healthColor(f.subtree_health);
+    els.push({ data: { id: m.id, label: f.fornitore, fornitore: f.fornitore,
+                       kind: 'madre', color: fillColor, size: 12,
+                       nodeId: m.id, madreStato: f.madre_color,
+                       hop: 1, tipo: null },
+               classes: isRed ? 'madre-red-border' : '' });
+    if (HUB_ID) {
+      els.push({ data: { id: 'e_hub_' + m.id, source: HUB_ID, target: m.id,
+                         glow: isRed ? '#ff2056' : '#00b67a' },
+                 classes: 'tree' });
+    }
   });
+
   cy.elements().remove();
   cy.add(els);
-  cy.layout({ name: 'concentric', concentric: n => n.id() === 'CENTER' ? 2 : 1,
-              levelWidth: () => 1, minNodeSpacing: 16, animate: true,
-              animationDuration: 400 }).run();
-  setLegend(['<span style="color:#00b67a">●</span> sottoalbero sano',
-             '<span style="color:#ff2056">●</span> molte sottopagine rosse']);
-  refreshFilterOptions();
+  cy.layout({ name: 'dagre', rankDir: 'BT', nodeSep: 14, rankSep: 50,
+              animate: true, animationDuration: 350 }).run();
+  setTimeout(() => cy.fit(undefined, 40), 360);
+
+  setLegend([
+    '<span style="color:#00b67a">●</span> sottoalbero sano',
+    '<span style="color:#ff2056">●</span> molte sottopagine rosse',
+    '<span style="color:#ff6b8a">○ bordo rosso</span> = madre non linkata dall\'hub',
+  ]);
+  setMetaCounts(
+    `${DATA.meta.n_madri} madri · ${DATA.meta.n_madri_green || 0} verdi / ` +
+    `${DATA.meta.n_madri_red || 0} rosse · ${DATA.meta.n_sottopagine} sottopagine`
+  );
   applyFilters();
 }
 
+// ---------------- L2 -----------------
 function renderLevel2(forn) {
   level = 2; currentForn = forn;
-  document.getElementById('breadcrumb').style.display = 'block';
+  document.getElementById('breadcrumb').style.display = 'inline-block';
+  closePanel();
+
   const group = nodesByForn[forn] || [];
+  if (!group.length) { renderLevel1(); return; }
+  const groupIds = new Set(group.map(n => n.id));
   const madre = group.find(n => n.role === 'madre');
-  const centerId = madre ? madre.id : 'C_' + forn;
-  const els = [{ data: { id: centerId, label: forn, color: '#5a52ff', size: 30,
-                         kind: 'node', nodeId: madre ? madre.id : null },
-                 classes: 'center' }];
-  const inGroup = new Set(group.map(n => n.id));
+
+  const els = [];
   group.forEach(n => {
-    if (n.role === 'madre') { return; }
-    els.push({ data: { id: n.id, label: n.tipo || shortLabel(n.url),
-                       color: statColor(n.color), size: n.hop === 2 ? 10 : 6,
-                       kind: 'node', nodeId: n.id, tipo: n.tipo, stato: n.color,
-                       fornitore: forn } });
+    const sz = (n.role === 'madre') ? 22 : (n.hop === 2 ? 12 : 9);
+    const lbl = (n.role === 'madre') ? forn : (n.tipo || shortLabel(n.url));
+    const fill = (n.role === 'madre') ? '#5a52ff' : statColor(n.color);
+    els.push({ data: {
+      id: n.id, label: lbl, color: fill, size: sz,
+      kind: 'node', nodeId: n.id, fornitore: forn, tipo: n.tipo,
+      stato: n.color, hop: n.hop, role: n.role,
+    }, classes: n.role === 'madre' ? 'hub' : '' });
   });
-  group.forEach(n => {
-    if (n.role === 'madre') { return; }
-    let src = centerId;
-    if (n.hop > 2) {
-      const parentUrl = n.url.replace(/[^/]+\/$/, '');
-      const p = group.find(g => g.url === parentUrl);
-      if (p) { src = p.id; }
-    }
-    els.push({ data: { id: 'te_' + n.id, source: src, target: n.id }, classes: 'tree' });
-  });
+
   DATA.edges.forEach(e => {
-    if (inGroup.has(e.from_id) && inGroup.has(e.to_id)) {
-      els.push({ data: { id: 'le_' + e.from_id + '_' + e.to_id,
-                         source: e.from_id, target: e.to_id }, classes: 'link' });
+    if (groupIds.has(e.from_id) && groupIds.has(e.to_id)) {
+      const targetNode = nodesById[e.to_id];
+      const glow = targetNode && targetNode.color === 'red' ? '#ff2056' : '#00b67a';
+      els.push({ data: { id: 'e_' + e.from_id + '_' + e.to_id,
+                         source: e.from_id, target: e.to_id, glow: glow },
+                 classes: 'tree' });
     }
   });
+
   cy.elements().remove();
   cy.add(els);
-  cy.layout({ name: 'concentric',
-              concentric: n => n.id() === centerId ? 5 : (4 - (nodesById[n.data('nodeId')] ?
-                          nodesById[n.data('nodeId')].hop : 2)),
-              levelWidth: () => 1, minNodeSpacing: 12, animate: true,
-              animationDuration: 400 }).run();
-  setLegend(['<span style="color:#00b67a">●</span> linkata dalla madre',
-             '<span style="color:#ff2056">●</span> non linkata',
-             '<span class="k">hover = mostra collegamenti</span>']);
-  refreshFilterOptions();
+  cy.layout({ name: 'dagre', rankDir: 'BT', nodeSep: 18, rankSep: 70,
+              animate: true, animationDuration: 350 }).run();
+  setTimeout(() => cy.fit(undefined, 40), 360);
+
+  const reds = group.filter(n => n.color === 'red').length;
+  setLegend([
+    '<span style="color:#00b67a">●</span> linkata dalla madre',
+    '<span style="color:#ff2056">●</span> non linkata',
+    '<span class="k">hover = neuroni</span>',
+  ]);
+  setMetaCounts(
+    `<b>${forn}</b> · ${group.length - 1} sottopagine · ${reds} rosse`
+  );
   applyFilters();
 }
 
-cy.on('mouseover', 'node', evt => {
-  const id = evt.target.id();
-  cy.edges('.link').forEach(e => {
-    if (e.source().id() === id || e.target().id() === id) { e.addClass('revealed'); }
+// --------------- Neural hover ---------------
+function neuralFocus(node) {
+  const nb = node.neighborhood().union(node);
+  cy.batch(() => {
+    cy.nodes().addClass('dimmed').removeClass('focus neighbor');
+    cy.edges().addClass('dimmed').removeClass('lit');
+    nb.nodes().removeClass('dimmed');
+    nb.nodes().forEach(n => {
+      if (n.id() !== node.id()) { n.addClass('neighbor'); }
+    });
+    node.addClass('focus');
+    node.connectedEdges().removeClass('dimmed').addClass('lit');
   });
-});
-cy.on('mouseout', 'node', () => { cy.edges('.link').removeClass('revealed'); });
+}
+function neuralReset() {
+  cy.batch(() => {
+    cy.nodes().removeClass('dimmed focus neighbor');
+    cy.edges().removeClass('dimmed lit');
+  });
+}
+
+cy.on('mouseover', 'node', evt => neuralFocus(evt.target));
+cy.on('mouseout', 'node', () => neuralReset());
 
 cy.on('tap', 'node', evt => {
   const d = evt.target.data();
-  if (level === 1 && d.kind === 'forn') { renderLevel2(d.fornitore); return; }
-  const n = d.nodeId ? nodesById[d.nodeId] : null;
-  if (n) { showPanel(n); }
+  if (level === 1 && d.kind === 'madre') {
+    renderLevel2(d.fornitore); return;
+  }
+  if (d.nodeId && nodesById[d.nodeId]) {
+    showPanel(nodesById[d.nodeId]);
+  }
+});
+cy.on('tap', evt => {
+  if (evt.target === cy) { closePanel(); neuralReset(); }
 });
 
 document.getElementById('breadcrumb').onclick = renderLevel1;
 
+// --------------- Pannello pagina ---------------
+function closePanel() {
+  document.getElementById('panel').classList.remove('open');
+}
 function showPanel(n) {
-  const forn = n.fornitore;
-  const reds = (nodesByForn[forn] || []).filter(
-      x => x.color === 'red' && x.role === 'sottopagina');
-  let html = '<div class="sec-label">PAGINA SELEZIONATA</div>';
-  html += '<h2>' + (n.tipo || n.fornitore || shortLabel(n.url)) + '</h2>';
-  html += '<div class="k" style="margin-bottom:8px">' + n.url + '</div>';
+  const links_in_ids = DATA.edges.filter(e => e.to_id === n.id).map(e => e.from_id);
+  const linksInIntra = [];
+  const linksInHub = [];
+  links_in_ids.forEach(srcId => {
+    const src = nodesById[srcId];
+    if (!src) return;
+    if (src.role === 'cluster_root') { linksInHub.push(src); }
+    else { linksInIntra.push(src); }
+  });
+  const totalIn = n.links_in || 0;
+  const knownIn = links_in_ids.length;
+  const externalCount = Math.max(0, totalIn - knownIn);
+
+  let html = '<div class="row"><h2>' +
+             (n.role === 'cluster_root' ? 'fornitori (hub)' :
+              (n.tipo || n.fornitore || shortLabel(n.url))) +
+             '</h2>' +
+             '<span style="font-weight:700;color:' + statColor(n.color) +
+             '">' + (n.color || '').toUpperCase() + '</span></div>';
+  html += '<div class="k" style="margin-bottom:8px;font-size:11px">' + n.url + '</div>';
   html += '<div class="row"><span class="k">Role</span><span>' + n.role + '</span></div>';
   html += '<div class="row"><span class="k">Hop</span><span>' + n.hop + '</span></div>';
   html += '<div class="row"><span class="k">Tipo</span><span>' + (n.tipo || '—') + '</span></div>';
-  html += '<div class="row"><span class="k">Link in / out</span><span>'
-        + n.links_in + ' / ' + n.links_out + '</span></div>';
-  html += '<div class="row"><span class="k">Linkata da madre</span><span>'
-        + (n.linked_from_madre === null ? 'N/A' : n.linked_from_madre) + '</span></div>';
-  html += '<div class="row"><span class="k">Flag</span><span>'
-        + (n.flags.length ? n.flags.join(', ') : '—') + '</span></div>';
-  html += '<div class="sec-label red-label">NON VERDI DI ' + (forn || '').toUpperCase()
-        + ' (' + reds.length + ')</div>';
-  if (!reds.length) {
-    html += '<div class="k">Nessuna sottopagina rossa.</div>';
-  } else {
-    reds.forEach(r => {
-      html += '<div class="nv-item"><span style="color:#ff2056">●</span><span>'
-            + (r.tipo || shortLabel(r.url)) + ' <span class="k">— hop ' + r.hop
-            + (r.flags.length ? ', ' + r.flags.join(', ') : '') + '</span></span></div>';
-    });
+  html += '<div class="row"><span class="k">Fornitore</span><span>' + (n.fornitore || '—') + '</span></div>';
+  if (n.role === 'sottopagina') {
+    html += '<div class="row"><span class="k">Linkata dalla madre</span><span>' +
+            (n.linked_from_madre === true ? '✓' : '✗') + '</span></div>';
   }
-  document.getElementById('panel').innerHTML = html;
-}
+  if (n.role === 'madre') {
+    html += '<div class="row"><span class="k">Linkata dall\'hub</span><span>' +
+            (n.linked_from_hub === true ? '✓' : '✗') + '</span></div>';
+  }
+  html += '<div class="row"><span class="k">Links in / out</span><span>' +
+          n.links_in + ' / ' + n.links_out + '</span></div>';
+  html += '<div class="row"><span class="k">Flag</span><span>' +
+          (n.flags.length ? n.flags.join(', ') : '—') + '</span></div>';
 
-function refreshFilterOptions() {
-  const tipoSel = document.getElementById('f-tipo');
-  const fornSel = document.getElementById('f-forn');
-  if (tipoSel.options.length <= 1) {
-    const tipi = [...new Set(DATA.nodes.map(n => n.tipo).filter(Boolean))].sort();
-    tipi.forEach(t => { tipoSel.add(new Option(t, t)); });
-  }
-  if (fornSel.options.length <= 1) {
-    DATA.fornitori.map(f => f.fornitore).sort().forEach(
-        f => { fornSel.add(new Option(f, f)); });
-  }
-}
-function applyFilters() {
-  const tipo = document.getElementById('f-tipo').value;
-  const stato = document.getElementById('f-stato').value;
-  const forn = document.getElementById('f-forn').value;
-  cy.nodes().forEach(node => {
-    const d = node.data();
-    let show = true;
-    if (node.hasClass('center')) { show = true; }
-    else {
-      const n = d.nodeId ? nodesById[d.nodeId] : null;
-      if (tipo && (!n || n.tipo !== tipo)) { show = false; }
-      if (stato && (!n || n.color !== stato)) { show = false; }
-      if (forn && d.fornitore !== forn && d.kind === 'forn') { show = false; }
-      if (forn && n && n.fornitore !== forn) { show = false; }
+  html += '<div class="sec-label">LINKS IN ENTRATA (intra-cluster · ' +
+          linksInIntra.length + ')</div>';
+  if (!linksInIntra.length && !linksInHub.length) {
+    html += '<div class="k">Nessun link intra-cluster.</div>';
+  } else {
+    linksInHub.forEach(s => {
+      html += '<div class="lk-line hub"><span class="pill">hub</span>' +
+              '<span class="lk-clickable" data-jump="' + s.id + '">/fornitori-energia-elettrica/</span></div>';
+    });
+    linksInIntra.slice(0, 30).forEach(s => {
+      const label = shortLabel(s.url) + (s.fornitore ? ' (' + s.fornitore + ')' : '');
+      html += '<div class="lk-line intra"><span class="pill">intra</span>' +
+              '<span class="lk-clickable" data-jump="' + s.id + '">' + label + '</span></div>';
+    });
+    if (linksInIntra.length > 30) {
+      html += '<div class="k">+ ' + (linksInIntra.length - 30) + ' altri intra…</div>';
     }
-    node.toggleClass('dimmed', !show);
+  }
+  if (externalCount > 0) {
+    html += '<div class="sec-label">FUORI CLUSTER (' + externalCount + ')</div>';
+    html += '<div class="k">' + externalCount + ' link da pagine fuori dal cluster ' +
+            'fornitori (non visualizzati nel tree).</div>';
+  }
+
+  const panel = document.getElementById('panel');
+  document.getElementById('panel-body').innerHTML = html;
+  panel.classList.add('open');
+
+  panel.querySelectorAll('[data-jump]').forEach(el => {
+    el.addEventListener('click', () => {
+      const targetId = el.getAttribute('data-jump');
+      const target = cy.getElementById(targetId);
+      if (target.nonempty()) { neuralFocus(target); }
+    });
   });
 }
-['f-tipo', 'f-stato', 'f-forn'].forEach(id => {
-  document.getElementById(id).addEventListener('change', applyFilters);
-});
+document.getElementById('panel-close').onclick = closePanel;
 
+// --------------- Filtri sidebar ---------------
+function buildSidebar() {
+  // Stato chips
+  document.querySelectorAll('.chip[data-stato]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const s = chip.getAttribute('data-stato');
+      if (activeStato.has(s)) {
+        if (activeStato.size === 1) { return; } // sempre almeno 1 attivo
+        activeStato.delete(s); chip.classList.remove('active');
+      } else { activeStato.add(s); chip.classList.add('active'); }
+      applyFilters();
+    });
+  });
+
+  // Fornitore checklist
+  const fornList = document.getElementById('forn-list');
+  const forniSorted = DATA.fornitori.map(f => f.fornitore).sort();
+  forniSorted.forEach(f => {
+    const id = 'cb-f-' + f;
+    fornList.insertAdjacentHTML('beforeend',
+      '<label><input type="checkbox" id="' + id + '" data-forn="' + f + '">' + f + '</label>');
+  });
+  fornList.addEventListener('change', evt => {
+    const cb = evt.target;
+    if (!cb.dataset.forn) return;
+    const f = cb.dataset.forn;
+    if (cb.checked) { activeFornSet.add(f); } else { activeFornSet.delete(f); }
+    applyFilters();
+  });
+  document.getElementById('forn-search').addEventListener('input', evt => {
+    const q = evt.target.value.toLowerCase();
+    fornList.querySelectorAll('label').forEach(lab => {
+      lab.style.display = lab.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  // Tipo checklist
+  const tipoList = document.getElementById('tipo-list');
+  const tipi = [...new Set(DATA.nodes.map(n => n.tipo).filter(Boolean))].sort();
+  tipi.forEach(t => {
+    tipoList.insertAdjacentHTML('beforeend',
+      '<label><input type="checkbox" data-tipo="' + t + '">' + t + '</label>');
+  });
+  tipoList.addEventListener('change', evt => {
+    const cb = evt.target;
+    if (!cb.dataset.tipo) return;
+    const t = cb.dataset.tipo;
+    if (cb.checked) { activeTipoSet.add(t); } else { activeTipoSet.delete(t); }
+    applyFilters();
+  });
+  document.getElementById('tipo-search').addEventListener('input', evt => {
+    const q = evt.target.value.toLowerCase();
+    tipoList.querySelectorAll('label').forEach(lab => {
+      lab.style.display = lab.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  // Hop
+  const hopRow = document.getElementById('hop-row');
+  ['1','2','3','3+'].forEach(h => {
+    hopRow.insertAdjacentHTML('beforeend',
+      '<span class="chip" data-hop="' + h + '">' + h + '</span>');
+  });
+  hopRow.addEventListener('click', evt => {
+    const chip = evt.target.closest('.chip[data-hop]');
+    if (!chip) return;
+    const h = chip.getAttribute('data-hop');
+    if (activeHopSet.has(h)) { activeHopSet.delete(h); chip.classList.remove('active'); }
+    else { activeHopSet.add(h); chip.classList.add('active'); }
+    applyFilters();
+  });
+
+  document.getElementById('reset-filters').addEventListener('click', () => {
+    activeStato = new Set(['green','red']);
+    activeFornSet.clear(); activeTipoSet.clear(); activeHopSet.clear();
+    document.querySelectorAll('.chip[data-stato]').forEach(c => c.classList.add('active'));
+    document.querySelectorAll('#forn-list input').forEach(cb => cb.checked = false);
+    document.querySelectorAll('#tipo-list input').forEach(cb => cb.checked = false);
+    document.querySelectorAll('.chip[data-hop]').forEach(c => c.classList.remove('active'));
+    applyFilters();
+  });
+}
+
+function nodeMatches(d) {
+  // Sempre mostra pseudo-root + hub
+  if (d.kind === 'hp' || d.kind === 'hub') return true;
+  const n = d.nodeId ? nodesById[d.nodeId] : null;
+  if (!n) return true;
+  // Stato
+  if (n.color !== 'purple' && !activeStato.has(n.color)) return false;
+  // Fornitore
+  if (activeFornSet.size > 0 && (!n.fornitore || !activeFornSet.has(n.fornitore))) return false;
+  // Tipo (solo applicato a sottopagine; madri passano se filtro vuoto)
+  if (activeTipoSet.size > 0) {
+    if (!n.tipo || !activeTipoSet.has(n.tipo)) return false;
+  }
+  // Hop
+  if (activeHopSet.size > 0) {
+    const h = n.hop;
+    const tag = h <= 2 ? String(h) : (h === 3 ? '3' : '3+');
+    if (!activeHopSet.has(tag)) return false;
+  }
+  return true;
+}
+
+function applyFilters() {
+  cy.batch(() => {
+    cy.nodes().forEach(node => {
+      const d = node.data();
+      node.toggleClass('hidden', !nodeMatches(d));
+    });
+    cy.edges().forEach(edge => {
+      const s = edge.source(), t = edge.target();
+      const visible = !s.hasClass('hidden') && !t.hasClass('hidden');
+      edge.toggleClass('hidden', !visible);
+    });
+  });
+}
+
+// --------------- Search globale ---------------
 document.getElementById('search').addEventListener('keydown', evt => {
   if (evt.key !== 'Enter') { return; }
   const q = evt.target.value.trim().toLowerCase();
   if (!q) { return; }
   const hit = DATA.nodes.find(n =>
     (n.url && n.url.toLowerCase().includes(q)) ||
-    (n.fornitore && n.fornitore.toLowerCase().includes(q)));
+    (n.fornitore && n.fornitore.toLowerCase().includes(q)) ||
+    (n.tipo && n.tipo.toLowerCase().includes(q)));
   if (!hit) { return; }
-  if (hit.fornitore && (level === 1 || currentForn !== hit.fornitore)) {
+  if (hit.role === 'sottopagina' && hit.fornitore &&
+      (level === 1 || currentForn !== hit.fornitore)) {
     renderLevel2(hit.fornitore);
-  }
-  const target = cy.getElementById(hit.id);
-  if (target.nonempty()) {
-    cy.nodes().removeClass('hl');
-    target.addClass('hl');
-    cy.animate({ center: { eles: target }, zoom: 1.5 }, { duration: 400 });
-    showPanel(hit);
+    setTimeout(() => focusOnHit(hit), 380);
+  } else if (hit.role === 'madre' && level === 2 && currentForn !== hit.fornitore) {
+    renderLevel2(hit.fornitore);
+    setTimeout(() => focusOnHit(hit), 380);
+  } else {
+    focusOnHit(hit);
   }
 });
+function focusOnHit(hit) {
+  const target = cy.getElementById(hit.id);
+  if (target.nonempty()) {
+    neuralFocus(target);
+    cy.animate({ center: { eles: target }, zoom: 1.4 }, { duration: 350 });
+    showPanel(hit);
+  }
+}
 
+// --------------- Boot ---------------
+buildSidebar();
 renderLevel1();
 </script>
 </body>
@@ -302,9 +611,44 @@ renderLevel1();
 
 
 def build_viz_html(fornitori_map):
-    """Ritorna l'HTML completo (single file) della viz a due livelli."""
+    """Ritorna l'HTML completo (single file) della viz dagre a due livelli."""
     data_json = json.dumps(fornitori_map, ensure_ascii=False).replace("</", "<\\/")
     return HTML_TEMPLATE.replace("__DATA_JSON__", data_json)
+
+
+def _serve(viz_dir, filename, start_port=8787):
+    """Avvia http.server e apre il browser. Incrementa porta se occupata."""
+    import http.server
+    import os
+    import socket
+    import threading
+    import webbrowser
+
+    os.chdir(viz_dir)
+    port = start_port
+    for _ in range(10):
+        try:
+            httpd = http.server.HTTPServer(("", port), http.server.SimpleHTTPRequestHandler)
+            break
+        except OSError as exc:
+            if exc.errno not in (48, 98):  # macOS/Linux EADDRINUSE
+                raise
+            print(f"  porta {port} occupata, provo {port + 1}...", file=sys.stderr)
+            port += 1
+    else:
+        print("  ERRORE: nessuna porta libera 8787-8796.", file=sys.stderr)
+        return
+
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    url = f"http://localhost:{port}/{filename}"
+    print(f"  -> {url}")
+    webbrowser.open(url)
+    try:
+        input("  Premi ENTER per uscire...\n")
+    except (EOFError, KeyboardInterrupt):
+        pass
+    httpd.shutdown()
 
 
 def main():
@@ -320,6 +664,8 @@ def main():
     out = VIZ_DIR / "fornitori_graph_v2.html"
     out.write_text(html, encoding="utf-8")
     print(f"  -> {out}")
+    if "--serve" in sys.argv:
+        _serve(VIZ_DIR, out.name)
 
 
 if __name__ == "__main__":
