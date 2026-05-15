@@ -39,10 +39,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     --glow:#a59bff;
   }
   * { box-sizing:border-box; }
-  html, body { height:100%; }
+  html, body { height:100%; overflow:hidden; }
   body { margin:0; background:var(--bg); color:var(--text);
          display:flex; flex-direction:column;
          font-family:Inter,Avenir,system-ui,sans-serif; }
+  /* Custom scrollbar — sempre presente, evita reflow-flicker quando contenuto cambia */
+  ::-webkit-scrollbar { width:8px; height:8px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:#2a2c3a; border-radius:4px; }
+  ::-webkit-scrollbar-thumb:hover { background:#3e3f55; }
   #topbar { display:flex; gap:10px; align-items:center; padding:10px 14px;
             background:var(--panel); border-bottom:1px solid var(--border); }
   #brand { font-weight:700; font-size:14px; color:var(--purple); }
@@ -54,17 +59,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   #breadcrumb:hover { background:var(--chip-on); }
   #meta-counts { font-size:11px; color:var(--muted); margin-left:auto; }
 
-  #main { flex:1; display:flex; min-height:0; }
-  #cy { flex:1; position:relative; background:radial-gradient(circle at center,#15172380,#0f101800); }
+  #main { flex:1; display:flex; min-height:0; min-width:0; }
+  #canvas-col { flex:1; display:flex; flex-direction:column; min-width:0; min-height:0;
+                position:relative; }
+  #cy { flex:1; min-height:0; background:radial-gradient(circle at center,#15172380,#0f101800); }
   #sidebar { width:280px; background:var(--panel); border-left:1px solid var(--border);
-             padding:14px; overflow:auto; font-size:12px; flex-shrink:0; }
-  #panel { position:absolute; left:14px; right:14px; bottom:14px;
-           background:rgba(23,25,36,.96); border:1px solid var(--border);
-           border-radius:10px; padding:14px 16px; max-height:240px; overflow:auto;
-           backdrop-filter:blur(6px); display:none; }
-  #panel.open { display:block; }
-  #panel-close { position:absolute; top:6px; right:10px; color:var(--muted);
-                 cursor:pointer; font-size:18px; }
+             padding:14px; overflow-y:scroll; overflow-x:hidden; font-size:12px;
+             flex-shrink:0; }
+  #panel { height:0; overflow:hidden; background:rgba(23,25,36,.96);
+           border-top:1px solid var(--border); transition:height 180ms ease;
+           flex-shrink:0; position:relative; }
+  #panel.open { height:240px; overflow-y:scroll; overflow-x:hidden; }
+  #panel-body { padding:14px 18px; }
+  #panel-close { position:absolute; top:8px; right:12px; color:var(--muted);
+                 cursor:pointer; font-size:20px; z-index:2; }
+  #panel-close:hover { color:var(--text); }
 
   h2 { margin:0 0 4px; font-size:14px; }
   .k { color:var(--muted); }
@@ -81,8 +90,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .search-mini { width:100%; background:var(--chip); border:1px solid var(--border);
                  border-radius:6px; padding:5px 8px; color:var(--text); font-size:11px;
                  margin-bottom:6px; }
-  .checklist { max-height:160px; overflow:auto; border:1px solid var(--border);
-               border-radius:6px; padding:6px 8px; background:var(--panel-2); }
+  .checklist { max-height:160px; overflow-y:scroll; overflow-x:hidden;
+               border:1px solid var(--border); border-radius:6px;
+               padding:6px 8px; background:var(--panel-2); }
   .checklist label { display:flex; gap:6px; align-items:center; padding:2px 0;
                      cursor:pointer; font-size:11px; }
   .checklist input { accent-color:var(--purple); }
@@ -102,7 +112,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   .legend { position:absolute; left:14px; top:14px; font-size:11px; color:var(--muted);
             background:rgba(15,16,24,.85); padding:6px 10px; border-radius:6px;
-            border:1px solid var(--border); }
+            border:1px solid var(--border); pointer-events:none; z-index:1; }
 </style>
 </head>
 <body>
@@ -113,8 +123,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <span id="meta-counts"></span>
 </div>
 <div id="main">
-  <div id="cy">
-    <div class="legend" id="legend"></div>
+  <div id="canvas-col">
+    <div id="cy"><div class="legend" id="legend"></div></div>
     <div id="panel"><span id="panel-close">×</span><div id="panel-body"></div></div>
   </div>
   <div id="sidebar">
@@ -374,7 +384,10 @@ document.getElementById('breadcrumb').onclick = renderLevel1;
 
 // --------------- Pannello pagina ---------------
 function closePanel() {
-  document.getElementById('panel').classList.remove('open');
+  const p = document.getElementById('panel');
+  if (!p.classList.contains('open')) return;
+  p.classList.remove('open');
+  setTimeout(() => cy.resize(), 200);
 }
 function showPanel(n) {
   const links_in_ids = DATA.edges.filter(e => e.to_id === n.id).map(e => e.from_id);
@@ -440,7 +453,9 @@ function showPanel(n) {
 
   const panel = document.getElementById('panel');
   document.getElementById('panel-body').innerHTML = html;
+  const wasOpen = panel.classList.contains('open');
   panel.classList.add('open');
+  if (!wasOpen) { setTimeout(() => cy.resize(), 200); }
 
   panel.querySelectorAll('[data-jump]').forEach(el => {
     el.addEventListener('click', () => {
