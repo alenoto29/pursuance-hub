@@ -11,6 +11,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from page_checker_gate import markdown_section as page_checker_markdown_section
+from proofread_output import append_markdown_qa, references_dir
+
 
 THIS = Path(__file__).resolve()
 KIT = THIS.parents[1]
@@ -65,6 +68,8 @@ def run_cluster(name: str, args: argparse.Namespace) -> dict[str, Any]:
             str(args.show_overlap),
             "--json",
         ]
+        if args.skip_proofread_output:
+            cmd.append("--skip-proofread-output")
         if args.mode != "all":
             cmd.extend(["--mode", args.mode])
     elif name == "xy":
@@ -87,6 +92,8 @@ def run_cluster(name: str, args: argparse.Namespace) -> dict[str, Any]:
             str(args.show_overlap),
             "--json",
         ]
+        if args.skip_proofread_output:
+            cmd.append("--skip-proofread-output")
         if args.mode != "all":
             cmd.extend(["--mode", args.mode])
         if args.include_output:
@@ -119,6 +126,8 @@ def run_cluster(name: str, args: argparse.Namespace) -> dict[str, Any]:
             str(args.show_overlap),
             "--json",
         ]
+        if args.skip_proofread_output:
+            cmd.append("--skip-proofread-output")
     rc, payload = run_json(cmd)
     return {"cluster": name, "label": cfg["label"], "returncode": rc, "payload": payload}
 
@@ -133,7 +142,7 @@ def group_summary(group: dict[str, Any]) -> tuple[int, int, float]:
     return len(group.get("units", [])), len(violations), max_sim
 
 
-def write_report(results: list[dict[str, Any]], report_dir: Path) -> Path:
+def write_report(results: list[dict[str, Any]], report_dir: Path, page_check_urls: list[str]) -> Path:
     report_dir.mkdir(parents=True, exist_ok=True)
     date = dt.date.today().isoformat()
     out = report_dir / f"content-dedup-cluster-kit-{date}.md"
@@ -148,7 +157,7 @@ def write_report(results: list[dict[str, Any]], report_dir: Path) -> Path:
         if "groups" in payload:
             for group in payload["groups"]:
                 units, violations, max_sim = group_summary(group)
-                lines.append(f"  - `{group['name']}`: {units} unita, {violations} violazioni, max sim {max_sim:.3f}")
+                lines.append(f"  - `{group['name']}`: {units} unità, {violations} violazioni, max sim {max_sim:.3f}")
         else:
             max_sim = float(payload["pairs"][0]["text_similarity"]) if payload.get("pairs") else 0.0
             lines.append(
@@ -159,11 +168,13 @@ def write_report(results: list[dict[str, Any]], report_dir: Path) -> Path:
         "",
         "## Regola editoriale comune",
         "- Mantieni i primi 2-3 H2 solo quando servono davvero per search intent e UX.",
-        "- Ruota gli H2 successivi per ordine, taglio, esempi, casi d'uso e profondita.",
+        "- Ruota gli H2 successivi per ordine, taglio, esempi, casi d'uso e profondità.",
         "- Differenzia soprattutto scrittura: frasi, lessico, ritmo, grassetti, link e anchor text.",
         "- Non toccare prezzi, CTA, placeholder, dati ARERA, schema, fonti, recensioni o citazioni reali.",
     ])
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    content, _qa = append_markdown_qa("\n".join(lines) + "\n", references_dir())
+    content = content.rstrip() + page_checker_markdown_section(content, page_check_urls)
+    out.write_text(content, encoding="utf-8")
     return out
 
 
@@ -179,6 +190,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ngram", default=4, type=int)
     parser.add_argument("--top", default=30, type=int)
     parser.add_argument("--show-overlap", default=3, type=int)
+    parser.add_argument(
+        "--skip-proofread-output",
+        action="store_true",
+        help="Skip Italian proofreader QA on checker outputs and final report.",
+    )
+    parser.add_argument(
+        "--page-check-url",
+        action="append",
+        default=[],
+        help="Optional live URL to run the final page-checker gate on. Can be passed multiple times.",
+    )
     parser.add_argument("--include-output", action="store_true")
     parser.add_argument("--extensions", default=".html,.md,.rtf")
     parser.add_argument("--skip-dirs", default=".git,.tmp,__pycache__,node_modules,.venv,venv,skills,scripts,assets,references,reports,exports")
@@ -194,11 +216,10 @@ def main() -> int:
         print("ERROR: --root can be used only with one --cluster", file=sys.stderr)
         return 2
     results = [run_cluster(name, args) for name in names]
-    report = write_report(results, args.report_dir)
+    report = write_report(results, args.report_dir, args.page_check_url)
     print(f"report: {report}")
     return 1 if any(result["payload"]["verdict"] == "FAIL" for result in results) else 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

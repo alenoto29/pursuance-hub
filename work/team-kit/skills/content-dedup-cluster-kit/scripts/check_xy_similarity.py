@@ -4,13 +4,17 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import html
+import io
 import json
 import re
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterable
+
+from proofread_output import emit_stderr_summary, proofread_text, references_dir
 
 
 SKIP_TAGS = {"style", "script", "noscript", "svg", "template"}
@@ -348,6 +352,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--include-output", action="store_true")
     parser.add_argument("--show-overlap", default=0, type=int)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument(
+        "--skip-proofread-output",
+        action="store_true",
+        help="Skip final Italian proofreader QA on generated output.",
+    )
     return parser.parse_args()
 
 
@@ -360,21 +369,28 @@ def main() -> int:
     ]
     total_bad = sum(len(violations(g, args.threshold, args.heading_threshold, args.token_threshold)) for g in groups)
     if args.json:
-        print(json.dumps(
-            {
-                "root": str(args.root),
-                "threshold": args.threshold,
-                "heading_threshold": args.heading_threshold,
-                "token_threshold": args.token_threshold,
-                "ngram": args.ngram,
-                "groups": [group_payload(g, args.threshold, args.heading_threshold, args.token_threshold) for g in groups],
-                "verdict": "FAIL" if total_bad else "PASS",
-            },
-            ensure_ascii=False,
-            indent=2,
-        ))
+        payload = {
+            "root": str(args.root),
+            "threshold": args.threshold,
+            "heading_threshold": args.heading_threshold,
+            "token_threshold": args.token_threshold,
+            "ngram": args.ngram,
+            "groups": [group_payload(g, args.threshold, args.heading_threshold, args.token_threshold) for g in groups],
+            "verdict": "FAIL" if total_bad else "PASS",
+        }
+        output = json.dumps(payload, ensure_ascii=False, indent=2)
+        if not args.skip_proofread_output:
+            payload["italian_proofreader"] = proofread_text(output, references_dir())
+            output = json.dumps(payload, ensure_ascii=False, indent=2)
+        print(output)
     else:
-        print_report(groups, args.threshold, args.heading_threshold, args.token_threshold, args.top)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            print_report(groups, args.threshold, args.heading_threshold, args.token_threshold, args.top)
+        output = buf.getvalue()
+        print(output, end="")
+        if not args.skip_proofread_output:
+            emit_stderr_summary("check_xy_similarity output", output, references_dir())
     return 1 if total_bad else 0
 
 

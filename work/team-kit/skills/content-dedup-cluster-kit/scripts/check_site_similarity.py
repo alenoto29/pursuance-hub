@@ -4,13 +4,17 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import html
+import io
 import json
 import re
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterable
+
+from proofread_output import emit_stderr_summary, proofread_text, references_dir
 
 
 SKIP_TAGS = {"style", "script", "noscript", "svg", "template"}
@@ -314,6 +318,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--top", default=30, type=int)
     parser.add_argument("--show-overlap", default=0, type=int)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument(
+        "--skip-proofread-output",
+        action="store_true",
+        help="Skip final Italian proofreader QA on generated output.",
+    )
     return parser.parse_args()
 
 
@@ -327,9 +336,20 @@ def main() -> int:
     scores = score_units(units, args.show_overlap)
     bad = violations(scores, args.threshold, args.heading_threshold, args.token_threshold)
     if args.json:
-        print(json.dumps(payload(args.root, units, scores, args), ensure_ascii=False, indent=2))
+        data = payload(args.root, units, scores, args)
+        output = json.dumps(data, ensure_ascii=False, indent=2)
+        if not args.skip_proofread_output:
+            data["italian_proofreader"] = proofread_text(output, references_dir())
+            output = json.dumps(data, ensure_ascii=False, indent=2)
+        print(output)
     else:
-        print_report(units, scores, args)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            print_report(units, scores, args)
+        output = buf.getvalue()
+        print(output, end="")
+        if not args.skip_proofread_output:
+            emit_stderr_summary("check_site_similarity output", output, references_dir())
     return 1 if bad else 0
 
 

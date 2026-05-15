@@ -34,5 +34,24 @@ Usa checker generico:
 Quando una coppia fallisce:
 - non aggiungere testo generico solo per abbassare la similarity;
 - cambia angolo editoriale e struttura delle sezioni;
-- differenzia esempi, casi d'uso, tono e densita informativa;
+- differenzia esempi, casi d'uso, tono e densità informativa;
 - conserva dati sensibili e fonti reali.
+
+## Final QA
+
+Ogni output generato dal kit deve passare da `scripts/proofread_output.py`.
+
+Il controllo finale:
+- carica tutte le reference in questa cartella;
+- controlla accenti e registro sull'output finale;
+- non modifica i file analizzati;
+- non interrompe il JSON perché i messaggi console vengono inviati su `stderr` o inclusi nel payload.
+
+## Page Checker ultimo step
+
+Dopo il QA italiano, il macro runner deve appendere `Page Checker Gate` come ultimo blocco.
+
+Regole:
+- se l'utente passa `--page-check-url`, il gate fetch-a gli URL e controlla heading, possibili filler AI, claim prezzo/telefono e qualità italiano;
+- se non ci sono URL live, il gate non inventa controlli: scrive `MANUAL_REQUIRED`;
+- il report finale va consegnato solo dopo questo blocco.

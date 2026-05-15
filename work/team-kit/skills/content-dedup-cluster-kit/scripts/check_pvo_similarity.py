@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import html
+import io
 import json
 import re
 import sys
@@ -12,6 +14,8 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterable
+
+from proofread_output import emit_stderr_summary, proofread_text, references_dir
 
 
 SKIP_TAGS = {"style", "script", "noscript", "svg", "template"}
@@ -220,13 +224,13 @@ def group_payload(group: GroupResult, threshold: float) -> dict:
     }
 
 
-def as_json(
+def json_payload(
     root: Path,
     groups: list[GroupResult],
     threshold: float,
     ngram: int,
-) -> str:
-    payload = {
+) -> dict:
+    return {
         "root": str(root),
         "threshold": threshold,
         "ngram": ngram,
@@ -235,7 +239,6 @@ def as_json(
         if any(score.similarity > threshold for group in groups for score in group.scores)
         else "PASS",
     }
-    return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
 def print_group_report(group: GroupResult, threshold: float, top: int) -> None:
@@ -292,6 +295,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON.")
     parser.add_argument(
+        "--skip-proofread-output",
+        action="store_true",
+        help="Skip final Italian proofreader QA on generated output.",
+    )
+    parser.add_argument(
         "--show-overlap",
         default=0,
         type=int,
@@ -309,9 +317,20 @@ def main() -> int:
     groups = [build_group(args.root, mode, args.ngram, args.show_overlap) for mode in modes]
     violations = [score for group in groups for score in group.scores if score.similarity > args.threshold]
     if args.json:
-        print(as_json(args.root, groups, args.threshold, args.ngram))
+        payload = json_payload(args.root, groups, args.threshold, args.ngram)
+        output = json.dumps(payload, ensure_ascii=False, indent=2)
+        if not args.skip_proofread_output:
+            payload["italian_proofreader"] = proofread_text(output, references_dir())
+            output = json.dumps(payload, ensure_ascii=False, indent=2)
+        print(output)
     else:
-        print_text_report(args.root, groups, args.threshold, args.top)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            print_text_report(args.root, groups, args.threshold, args.top)
+        output = buf.getvalue()
+        print(output, end="")
+        if not args.skip_proofread_output:
+            emit_stderr_summary("check_pvo_similarity output", output, references_dir())
     return 1 if violations else 0
 
 
