@@ -26,6 +26,7 @@ def _segments_after_prefix(url):
 
     Precondition: url.startswith(PREFIX). Chiamata solo su nodi gia' filtrati.
     """
+    assert url.startswith(PREFIX), f"URL fuori prefisso: {url!r}"
     return [s for s in url[len(PREFIX):].split("/") if s]
 
 
@@ -76,7 +77,7 @@ def build_fornitori_map(graph_v2, run_date=None):
 
         links_in = n.get("links_in", 0)
         flags = []
-        if links_in == 0:
+        if links_in == 0 and role != "cluster_root":
             flags.append("orphan")
         if hop > DEEP_THRESHOLD:
             flags.append("deep")
