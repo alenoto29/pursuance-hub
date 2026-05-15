@@ -177,14 +177,14 @@ function statColor(c) {
   if (c === 'purple') return '#5a52ff';
   return '#00b67a';
 }
-function nodeWeight(n) {
-  // Misura "importanza" nodo: links_in + links_out + 2*subtree_size.
-  // Sottoalberi grandi pesano di più rispetto ai puri link.
-  return (n.links_in || 0) + (n.links_out || 0) + 2 * (n.subtree_size || 0);
+function nodeWeight(n, subtreeBoost) {
+  // Importanza: links_in + links_out + subtreeBoost*subtree_size.
+  // subtreeBoost default 2; bump per madri L1 dove il subtree pesa di più.
+  const boost = subtreeBoost || 2;
+  return (n.links_in || 0) + (n.links_out || 0) + boost * (n.subtree_size || 0);
 }
-function nodeSize(n, base, scale, maxSize) {
-  const w = nodeWeight(n);
-  // Compressione logaritmica per evitare nodi giganti.
+function nodeSize(n, base, scale, maxSize, subtreeBoost) {
+  const w = nodeWeight(n, subtreeBoost);
   const s = base + scale * Math.log2(1 + w);
   return Math.min(maxSize, s);
 }
@@ -200,9 +200,15 @@ const cy = cytoscape({
     { selector: 'node', style: {
         'background-color': 'data(color)',
         'label': 'data(label)',
-        'font-size': '8px',
+        'font-size': function(ele) {
+          const s = ele.data('size') || 12;
+          return Math.max(8, Math.min(13, Math.round(s * 0.42))) + 'px';
+        },
         'color': '#cfceda',
-        'text-margin-y': '-6px',
+        'text-margin-y': function(ele) {
+          const s = ele.data('size') || 12;
+          return -(s * 0.5 + 4) + 'px';
+        },
         'width': 'data(size)',
         'height': 'data(size)',
         'border-width': 0,
@@ -277,8 +283,8 @@ function renderLevel1() {
     if (!m) return;
     const isRed = (f.madre_color === 'red');
     const fillColor = healthColor(f.subtree_health);
-    // Madri: size scala con links+subtree (più offerte/sottopagine = pallino più grande)
-    const sz = nodeSize(m, 10, 3.2, 34);
+    // Madri L1: size scala aggressiva con subtree (più offerte/sottopagine = pallino più grande)
+    const sz = nodeSize(m, 14, 5.5, 56, 4);
     els.push({ data: { id: m.id, label: f.fornitore, fornitore: f.fornitore,
                        kind: 'madre', color: fillColor, size: sz,
                        nodeId: m.id, madreStato: f.madre_color,
@@ -293,7 +299,7 @@ function renderLevel1() {
 
   cy.elements().remove();
   cy.add(els);
-  cy.layout({ name: 'dagre', rankDir: 'BT', nodeSep: 14, rankSep: 50,
+  cy.layout({ name: 'dagre', rankDir: 'BT', nodeSep: 20, rankSep: 60,
               animate: true, animationDuration: 350 }).run();
   setTimeout(() => cy.fit(undefined, 40), 360);
 
@@ -323,8 +329,8 @@ function renderLevel2(forn) {
   const els = [];
   group.forEach(n => {
     let sz;
-    if (n.role === 'madre') { sz = nodeSize(n, 20, 3.0, 38); }
-    else { sz = nodeSize(n, 7, 2.6, 26); }
+    if (n.role === 'madre') { sz = nodeSize(n, 24, 5.0, 58, 4); }
+    else { sz = nodeSize(n, 9, 3.5, 34, 3); }
     let lbl;
     if (n.role === 'madre') { lbl = forn; }
     else if (n.hop > 2) { lbl = shortLabel(n.url); }  // hop>2 → mostra slug, non tipo
@@ -337,20 +343,27 @@ function renderLevel2(forn) {
     }, classes: n.role === 'madre' ? 'hub' : '' });
   });
 
-  DATA.edges.forEach(e => {
-    if (groupIds.has(e.from_id) && groupIds.has(e.to_id)) {
-      const targetNode = nodesById[e.to_id];
-      const glow = targetNode ? statColor(targetNode.color) : '#00b67a';
-      els.push({ data: { id: 'e_' + e.from_id + '_' + e.to_id,
-                         source: e.from_id, target: e.to_id, glow: glow },
-                 classes: 'tree' });
-    }
+  // Tree edges strict URL path hierarchy: parent diretto -> figlio.
+  // Edge tipo "madre skip-link to deep" (caso giallo) NON disegnata come tree
+  // edge: viene segnalata dal colore del nodo (giallo).
+  const urlToId = {};
+  group.forEach(n => { urlToId[n.url.replace(/\/$/, '')] = n.id; });
+  group.forEach(n => {
+    if (n.role === 'madre') return;
+    const parentUrl = (n.direct_parent_url || '').replace(/\/$/, '');
+    const parentId = urlToId[parentUrl];
+    if (!parentId) return;
+    const glow = statColor(n.color);
+    els.push({ data: { id: 'e_' + parentId + '_' + n.id,
+                       source: parentId, target: n.id, glow: glow },
+               classes: 'tree' });
   });
 
   cy.elements().remove();
   cy.add(els);
-  // L2 cascata top-down: madre in alto, sottopagine ramificano in basso.
-  cy.layout({ name: 'dagre', rankDir: 'TB', nodeSep: 22, rankSep: 80,
+  // L2 cascata top-down: madre in alto, sottopagine ramificano in basso
+  // seguendo gerarchia URL path (madre -> /x/ -> /x/y/ -> ...).
+  cy.layout({ name: 'dagre', rankDir: 'TB', nodeSep: 28, rankSep: 90,
               animate: true, animationDuration: 350 }).run();
   setTimeout(() => cy.fit(undefined, 40), 360);
 
