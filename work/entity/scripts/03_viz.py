@@ -306,7 +306,10 @@ function renderLevel2(forn) {
   const els = [];
   group.forEach(n => {
     const sz = (n.role === 'madre') ? 22 : (n.hop === 2 ? 12 : 9);
-    const lbl = (n.role === 'madre') ? forn : (n.tipo || shortLabel(n.url));
+    let lbl;
+    if (n.role === 'madre') { lbl = forn; }
+    else if (n.hop > 2) { lbl = shortLabel(n.url); }  // hop>2 → mostra slug, non tipo
+    else { lbl = n.tipo || shortLabel(n.url); }
     const fill = (n.role === 'madre') ? '#5a52ff' : statColor(n.color);
     els.push({ data: {
       id: n.id, label: lbl, color: fill, size: sz,
@@ -403,10 +406,12 @@ function showPanel(n) {
   const knownIn = links_in_ids.length;
   const externalCount = Math.max(0, totalIn - knownIn);
 
-  let html = '<div class="row"><h2>' +
-             (n.role === 'cluster_root' ? 'fornitori (hub)' :
-              (n.tipo || n.fornitore || shortLabel(n.url))) +
-             '</h2>' +
+  let pageTitle;
+  if (n.role === 'cluster_root') { pageTitle = 'fornitori (hub)'; }
+  else if (n.role === 'madre') { pageTitle = n.fornitore; }
+  else if (n.hop > 2) { pageTitle = shortLabel(n.url); }
+  else { pageTitle = n.tipo || shortLabel(n.url); }
+  let html = '<div class="row"><h2>' + pageTitle + '</h2>' +
              '<span style="font-weight:700;color:' + statColor(n.color) +
              '">' + (n.color || '').toUpperCase() + '</span></div>';
   html += '<div class="k" style="margin-bottom:8px;font-size:11px">' + n.url + '</div>';
