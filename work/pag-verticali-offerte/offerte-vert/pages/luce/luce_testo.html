@@ -633,7 +633,7 @@
        Block 03 — Tabella "Tutte le offerte luce a prezzo fisso"
        ══════════════════════════════════════════════ -->
 <h2 class="pvo-h2">Luce a prezzo fisso: il kWh che non segue il PUN</h2>
-<p class="pvo-intro-p">Le tariffe luce blocco-prezzo si misurano sui €/kWh dichiarati, sulla quota fissa di vendita e sulla durata del prezzo prima di entrare nel merito del risparmio.</p>
+<p class="pvo-intro-p">Qui trovi tutte le offerte luce con €/kWh bloccato per 12-24 mesi presenti oggi sul mercato libero italiano, ordinate per stima mensile crescente su un consumo medio di 225 kWh/mese (2.700 kWh/anno, profilo famiglia tipo). Le cifre includono prezzo materia + quota fissa di commercializzazione: voci regolate ARERA e IVA restano uguali per tutti i fornitori.</p>
 <div class="pvo-tabella-wrap">
 <table class="pvo-tabella">
 <thead>
@@ -721,27 +721,149 @@
 </div>
 <span class="pvo-tabella-footnote"><em>Stima editoriale calcolata su 225 kWh/mese: prezzo energia × consumo mensile + quota fissa di commercializzazione/12. Non include eventuali bonus, sconti una tantum o voci regolate uguali per tutti i fornitori.</em></span>
 <!-- ══════════════════════════════════════════════
-       Block 04 — Card cluster (placeholder)
+       Block 04 — Card cluster (accordion per card)
        ══════════════════════════════════════════════ -->
-<h2 class="pvo-h2">Profili luce fissa: consumo alto, PLACET e seconda casa</h2>
+<h2 class="pvo-h2">Profili luce fissa: consumi alti, green e digitale</h2>
+<p class="pvo-intro-p">Confrontare offerte luce fisse significa partire dai tuoi consumi reali, non dal solo prezzo in tabella. Una famiglia con 3.500 kWh annui legge il €/kWh in modo diverso da una seconda casa quasi vuota; allo stesso modo, una tariffa green o digitale può convenire se la quota fissa non mangia il vantaggio sul prezzo materia.</p>
+<style>.pvo-cluster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 32px;align-items:start}
+@media(max-width:960px){.pvo-cluster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pvo-cluster-grid{grid-template-columns:1fr}}
+.pvo-cluster-card{transition:box-shadow .15s ease}
+.pvo-cluster-card[data-open="true"]{box-shadow:0 6px 20px rgba(90,82,255,.18)}
+.pvo-cluster-head{display:flex;align-items:center;gap:10px;width:100%;padding:16px 18px;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit !important;transition:background .15s}
+.pvo-cluster-head:hover{background:var(--pvo-primary-50)}
+.pvo-cluster-card[data-open="true"] .pvo-cluster-head{background:var(--pvo-primary-50);border-bottom:1px solid var(--pvo-stone-200)}
+.pvo-cluster-head-icon{width:32px;height:32px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0}
+.pvo-cluster-head .pvo-h3{margin:0;font-size:17px;line-height:1.25;flex:1}
+.pvo-cluster-arrow{flex-shrink:0;font-size:14px;color:var(--pvo-primary);transition:transform .2s;width:16px;text-align:center}
+.pvo-cluster-card[data-open="true"] .pvo-cluster-arrow{transform:rotate(180deg)}
+.pvo-cluster-body{padding:14px 18px 18px}
+.pvo-cluster-body[hidden]{display:none}
+.pvo-cluster-desc{font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0 0 12px}</style>
+<div class="pvo-cluster-grid">
+<div class="pvo-chart-card pvo-cluster-card" data-open="true" style="margin:0;padding:0;overflow:hidden">
+<button aria-expanded="true" class="pvo-cluster-head" type="button">
+<span class="pvo-cluster-head-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"></polygon></svg></span>
+<h3 class="pvo-h3">Offerte consumo alto</h3>
+<span aria-hidden="true" class="pvo-cluster-arrow">▾</span>
+</button>
+<div class="pvo-cluster-body">
+<p class="pvo-cluster-desc">Se superi i 3.000 kWh annui, pochi millesimi sul prezzo energia pesano piu della promo iniziale. Controlla durata del blocco, quota fissa e costo monorario prima di scegliere.</p>
+<ul style="list-style:none;padding:0;margin:0">
+<li style="list-style:none;padding:12px 0;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">MIA LUCE FIX WEB</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 29,38/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Magis Energia</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Energia PuntoFisso 12 mesi</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 32,14/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">ENGIE Italia</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">FISSO LUCE 120</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 32,28/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Dolomiti Energia</span></li>
+</ul>
+</div>
+</div>
+<div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+<button aria-expanded="false" class="pvo-cluster-head" type="button">
+<span class="pvo-cluster-head-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M11 20A7 7 0 0 1 4 13c0-4 4-7 11-10a12 12 0 0 1-4 16"></path><path d="M2 22c4-2 6-4 8-8"></path></svg></span>
+<h3 class="pvo-h3">Offerte green</h3>
+<span aria-hidden="true" class="pvo-cluster-arrow">▾</span>
+</button>
+<div class="pvo-cluster-body" hidden="">
+<p class="pvo-cluster-desc">Nel fisso green il punto non e' solo la certificazione da fonte rinnovabile: conta quanto paghi per bloccare quel kWh. Se la differenza e' contenuta, il sovrapprezzo diventa sostenibile.</p>
+<ul style="list-style:none;padding:0;margin:0">
+<li style="list-style:none;padding:12px 0;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Energia PuntoFisso 12 mesi</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 32,14/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">ENGIE Italia</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Alperia Direct Energy</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 33,81/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Alperia Smart Services</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Octopus Fissa 12M</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 35,20/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Octopus Energy</span></li>
+</ul>
+</div>
+</div>
+<div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+<button aria-expanded="false" class="pvo-cluster-head" type="button">
+<span class="pvo-cluster-head-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+<h3 class="pvo-h3">Offerte PLACET</h3>
+<span aria-hidden="true" class="pvo-cluster-arrow">▾</span>
+</button>
+<div class="pvo-cluster-body" hidden="">
+<p class="pvo-cluster-desc">Le PLACET usano condizioni contrattuali definite da ARERA, quindi aiutano chi vuole confrontare senza clausole troppo creative. Nel fisso resta decisivo il prezzo materia proposto dal venditore.</p>
+<ul style="list-style:none;padding:0;margin:0">
+<li style="list-style:none;padding:12px 0;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Edison Luce Fix12</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 33,98/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Edison Energia</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">IREN Prima Scelta Luce Fissa</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 33,42/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Iren Mercato</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Energia Lunga Luce</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 34,13/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Illumia</span></li>
+</ul>
+</div>
+</div>
+<div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+<button aria-expanded="false" class="pvo-cluster-head" type="button">
+<span class="pvo-cluster-head-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"></path></svg></span>
+<h3 class="pvo-h3">Offerte seconda casa</h3>
+<span aria-hidden="true" class="pvo-cluster-arrow">▾</span>
+</button>
+<div class="pvo-cluster-body" hidden="">
+<p class="pvo-cluster-desc">Per una seconda casa la quota fissa pesa piu del kWh, perche i consumi sono spesso bassi o stagionali. Una tariffa fissa ha senso se il costo annuo resta leggero anche nei mesi vuoti.</p>
+<ul style="list-style:none;padding:0;margin:0">
+<li style="list-style:none;padding:12px 0;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">MIA LUCE FIX WEB</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 29,38/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Magis Energia</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">E.ON Luce Insieme</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 32,91/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">E.ON Energia</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">VIVIplan Real Fix Luce</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 36,04/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Vivigas</span></li>
+</ul>
+</div>
+</div>
+<div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+<button aria-expanded="false" class="pvo-cluster-head" type="button">
+<span class="pvo-cluster-head-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="7"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
+<h3 class="pvo-h3">Offerte business</h3>
+<span aria-hidden="true" class="pvo-cluster-arrow">▾</span>
+</button>
+<div class="pvo-cluster-body" hidden="">
+<p class="pvo-cluster-desc">Per negozi, studi e piccole attivita il fisso protegge il margine quando il consumo elettrico non e' rinviabile. Prima di firmare, separa potenza impegnata, prezzo kWh e servizi di fatturazione.</p>
+<ul style="list-style:none;padding:0;margin:0">
+<li style="list-style:none;padding:12px 0;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">IREN Prima Scelta Luce Fissa</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 33,42/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Iren Mercato</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Enel Digital Luce</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 36,30/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Enel Energia</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Edison Luce Fix12</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 33,98/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Edison Energia</span></li>
+</ul>
+</div>
+</div>
+<div class="pvo-chart-card pvo-cluster-card" data-open="false" style="margin:0;padding:0;overflow:hidden">
+<button aria-expanded="false" class="pvo-cluster-head" type="button">
+<span class="pvo-cluster-head-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="3"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
+<h3 class="pvo-h3">Offerte digital</h3>
+<span aria-hidden="true" class="pvo-cluster-arrow">▾</span>
+</button>
+<div class="pvo-cluster-body" hidden="">
+<p class="pvo-cluster-desc">Le offerte digitali funzionano se accetti area clienti, bolletta online e assistenza da app. In cambio puoi trovare quote fisse piu basse e gestione rapida del cambio fornitore.</p>
+<ul style="list-style:none;padding:0;margin:0">
+<li style="list-style:none;padding:12px 0;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">MIA LUCE FIX WEB</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 29,38/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Magis Energia</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Octopus Fissa 12M</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 35,20/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Octopus Energy</span></li>
+<li style="list-style:none;padding:12px 0;border-top:1px solid var(--pvo-stone-200);"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px"><span style="font-size:13px;font-weight:700;color:var(--pvo-navy);line-height:1.25">Enel Digital Luce</span><span style="font-size:13px;font-weight:800;color:var(--pvo-primary);white-space:nowrap">€ 36,30/mese</span></div><span style="font-size:11px;color:var(--pvo-muted);font-weight:500">Enel Energia</span></li>
+</ul>
+</div>
+</div>
+</div>
+<style>.pvo-off-list{margin:16px 0 32px}.pvo-off-item{border:1px solid var(--pvo-stone-200);border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:var(--pvo-shadow-card)}.pvo-off-sum{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;list-style:none;background:var(--pvo-white);font-family:inherit !important}.pvo-off-sum::-webkit-details-marker{display:none}.pvo-off-sum-title{font-size:15px;font-weight:700;color:var(--pvo-navy)}.pvo-off-sum-meta{display:flex;align-items:center;gap:10px}.pvo-off-partner{font-size:10px;font-weight:800;padding:3px 9px;border-radius:9999px;background:#5a52ff;color:#fff;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}.pvo-off-nonpartner{font-size:10px;font-weight:700;padding:3px 9px;border-radius:9999px;background:#f6f5ff;color:#5a52ff;border:1px solid #ceccff;white-space:nowrap}.pvo-off-arrow{font-size:16px;color:var(--pvo-primary);transition:transform .2s;display:inline-block}.pvo-off-item[open] .pvo-off-arrow{transform:rotate(180deg)}.pvo-off-item[open] .pvo-off-sum{background:var(--pvo-primary-50)}.pvo-off-body{padding:16px 20px;background:var(--pvo-white);border-top:1px solid var(--pvo-stone-200)}.pvo-off-card-d{display:grid;grid-template-columns:160px 1fr 130px;gap:16px;align-items:start}.pvo-off-card-m{display:none}.pvo-off-col-logo{display:flex;flex-direction:column;align-items:center;gap:10px}.pvo-off-logo{width:120px;height:56px;display:flex;align-items:center;justify-content:center}.pvo-off-logo img{max-width:110px;max-height:48px;width:auto;height:auto;object-fit:contain}.pvo-off-label{font-size:12px;font-weight:700;color:var(--pvo-navy);text-align:center;line-height:1.3}.pvo-off-col-prices p{margin:0 0 5px;font-size:13px;color:var(--pvo-text);line-height:1.5}.pvo-off-col-prices p:last-child{margin-bottom:0}.pvo-off-adv{margin-top:10px;font-size:12px;color:var(--pvo-muted);line-height:1.5;background:var(--pvo-primary-50);border-radius:8px;padding:10px 12px}.pvo-off-col-stima{text-align:center;background:var(--pvo-primary-50);border-radius:10px;padding:14px 10px}.pvo-off-stima-lbl{font-size:11px;color:var(--pvo-muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.pvo-off-stima-val{font-size:22px;font-weight:800;color:var(--pvo-primary);line-height:1}.pvo-off-stima-sub{font-size:11px;color:var(--pvo-muted);margin-top:4px}.pvo-off-cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--pvo-stone-200)}.pvo-off-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:9999px;font-weight:700;font-size:13px;text-decoration:none;transition:background .15s,color .15s}.pvo-off-cta--primary{background:var(--pvo-primary);color:#fff}.pvo-off-cta--primary:hover{background:var(--pvo-primary-700)}.pvo-off-cta--secondary{background:transparent;color:var(--pvo-primary);border:1.5px solid var(--pvo-primary)}.pvo-off-cta--secondary:hover{background:var(--pvo-primary-50)}@media(max-width:680px){.pvo-off-card-d{display:none}.pvo-off-card-m{display:block}.pvo-off-mtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.pvo-off-mtop-l{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}.pvo-off-mtop-r{text-align:center;flex-shrink:0}.pvo-off-prices p{margin:0 0 5px;font-size:13px;color:var(--pvo-text);line-height:1.5}.pvo-off-cta-row{flex-direction:column}.pvo-off-cta{text-align:center}}</style>
+<h2 class="pvo-h2">Operatori luce fissa: prezzo bloccato e quota commerciale</h2>
+<p class="pvo-intro-p">Qui il confronto tra fornitori non serve a incoronare un marchio, ma a capire come cambia la stessa promessa di stabilita: prezzo energia bloccato, durata, quota annua e canali di gestione. Due offerte con stima mensile simile possono essere molto diverse se una include app, assistenza digitale o condizioni di rinnovo piu chiare.</p>
+<div class="pvo-off-list">
+<details class="pvo-off-item" open=""><summary class="pvo-off-sum"><span class="pvo-off-sum-title">Magis Energia</span><span class="pvo-off-sum-meta"><span class="pvo-off-partner">Partner</span><span aria-hidden="true" class="pvo-off-arrow">▾</span></span></summary><div class="pvo-off-body"><div class="pvo-off-card-d"><div class="pvo-off-col-logo"><div class="pvo-off-logo"><img alt="Magis Energia" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png"/></div><div class="pvo-off-label">MIA LUCE FIX WEB</div></div><div class="pvo-off-col-prices"><p><b>Prezzo luce:</b> kWh bloccato per 12 mesi</p><p><b>Quota fissa:</b> da verificare nelle condizioni economiche aggiornate</p><p><b>Tipo contratto:</b> prezzo fisso monorario per uso domestico</p><div class="pvo-off-adv"><b>Perche valutarla:</b> stima mensile molto competitiva, gestione web e blocco del prezzo utile se vuoi chiudere il rischio PUN per il prossimo anno.</div></div><div class="pvo-off-col-stima"><div class="pvo-off-stima-lbl">Stima mensile</div><div class="pvo-off-stima-val">€29,38</div><div class="pvo-off-stima-sub">Solo luce (225 kWh)</div></div></div><div class="pvo-off-card-m"><div class="pvo-off-mtop"><div class="pvo-off-mtop-l"><div class="pvo-off-logo"><img alt="Magis Energia" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png"/></div><div class="pvo-off-label">MIA LUCE FIX WEB</div></div><div class="pvo-off-mtop-r"><div class="pvo-off-stima-lbl">Stima mensile</div><div class="pvo-off-stima-val">€29,38</div><div class="pvo-off-stima-sub">Solo luce</div></div></div><div class="pvo-off-prices"><p><b>Prezzo luce:</b> kWh bloccato per 12 mesi</p><p><b>Tipo contratto:</b> prezzo fisso domestico</p><div class="pvo-off-adv"><b>Perche valutarla:</b> stima bassa e gestione digitale.</div></div></div><div class="pvo-off-cta-row"><a class="pvo-off-cta pvo-off-cta--primary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/offerte/" rel="noopener">Vedi offerte Magis</a><a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/compara/offerte-luce-prezzo-fisso/" rel="noopener">Confronta prezzo fisso</a></div></div></details>
+<details class="pvo-off-item"><summary class="pvo-off-sum"><span class="pvo-off-sum-title">ENGIE Italia</span><span class="pvo-off-sum-meta"><span class="pvo-off-partner">Partner</span><span aria-hidden="true" class="pvo-off-arrow">▾</span></span></summary><div class="pvo-off-body"><div class="pvo-off-card-d"><div class="pvo-off-col-logo"><div class="pvo-off-logo"><img alt="ENGIE Italia" src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/engie-logo.png"/></div><div class="pvo-off-label">Energia PuntoFisso 12 mesi</div></div><div class="pvo-off-col-prices"><p><b>Prezzo luce:</b> fisso per 12 mesi, con lettura semplice del costo materia</p><p><b>Quota fissa:</b> da leggere insieme alla durata del blocco</p><p><b>Tipo contratto:</b> prezzo fisso domestico, adatto a chi cerca stabilita annuale</p><div class="pvo-off-adv"><b>Perche valutarla:</b> marchio strutturato, offerta chiara e buon equilibrio tra prezzo bloccato e affidabilita percepita.</div></div><div class="pvo-off-col-stima"><div class="pvo-off-stima-lbl">Stima mensile</div><div class="pvo-off-stima-val">€32,14</div><div class="pvo-off-stima-sub">Solo luce (225 kWh)</div></div></div><div class="pvo-off-card-m"><div class="pvo-off-mtop"><div class="pvo-off-mtop-l"><div class="pvo-off-logo"><img alt="ENGIE Italia" src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/engie-logo.png"/></div><div class="pvo-off-label">Energia PuntoFisso</div></div><div class="pvo-off-mtop-r"><div class="pvo-off-stima-lbl">Stima mensile</div><div class="pvo-off-stima-val">€32,14</div><div class="pvo-off-stima-sub">Solo luce</div></div></div><div class="pvo-off-prices"><p><b>Prezzo luce:</b> fisso per 12 mesi</p><p><b>Tipo contratto:</b> prezzo fisso domestico</p><div class="pvo-off-adv"><b>Perche valutarla:</b> stabilita annuale e brand riconoscibile.</div></div></div><div class="pvo-off-cta-row"><a class="pvo-off-cta pvo-off-cta--primary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/" rel="noopener">Vedi offerte ENGIE</a><a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" rel="noopener">Scheda fornitore ENGIE</a></div></div></details>
+<details class="pvo-off-item"><summary class="pvo-off-sum"><span class="pvo-off-sum-title">Dolomiti Energia</span><span class="pvo-off-sum-meta"><span class="pvo-off-nonpartner">Non partner</span><span aria-hidden="true" class="pvo-off-arrow">▾</span></span></summary><div class="pvo-off-body"><div class="pvo-off-card-d"><div class="pvo-off-col-logo"><div class="pvo-off-logo"><img alt="Dolomiti Energia" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png"/></div><div class="pvo-off-label">FISSO LUCE 120</div></div><div class="pvo-off-col-prices"><p><b>Prezzo luce:</b> fisso con durata lunga, utile se vuoi evitare rinnovi ravvicinati</p><p><b>Quota fissa:</b> incide sulla stima annua, soprattutto sotto i 2.000 kWh</p><p><b>Tipo contratto:</b> prezzo fisso per uso domestico</p><div class="pvo-off-adv"><b>Perche valutarla:</b> buona posizione nel confronto e formula adatta a chi vuole stabilita senza controllare il mercato ogni mese.</div></div><div class="pvo-off-col-stima"><div class="pvo-off-stima-lbl">Stima mensile</div><div class="pvo-off-stima-val">€32,28</div><div class="pvo-off-stima-sub">Solo luce (225 kWh)</div></div></div><div class="pvo-off-card-m"><div class="pvo-off-mtop"><div class="pvo-off-mtop-l"><div class="pvo-off-logo"><img alt="Dolomiti Energia" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png"/></div><div class="pvo-off-label">FISSO LUCE 120</div></div><div class="pvo-off-mtop-r"><div class="pvo-off-stima-lbl">Stima mensile</div><div class="pvo-off-stima-val">€32,28</div><div class="pvo-off-stima-sub">Solo luce</div></div></div><div class="pvo-off-prices"><p><b>Prezzo luce:</b> fisso con durata lunga</p><p><b>Tipo contratto:</b> prezzo fisso domestico</p><div class="pvo-off-adv"><b>Perche valutarla:</b> stabilita e buona stima mensile.</div></div></div><div class="pvo-off-cta-row"><a class="pvo-off-cta pvo-off-cta--primary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/offerte/" rel="noopener">Vedi offerte Dolomiti</a><a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/" rel="noopener">Scheda fornitore Dolomiti</a></div></div></details>
+<details class="pvo-off-item"><summary class="pvo-off-sum"><span class="pvo-off-sum-title">Edison Energia</span><span class="pvo-off-sum-meta"><span class="pvo-off-nonpartner">Non partner</span><span aria-hidden="true" class="pvo-off-arrow">▾</span></span></summary><div class="pvo-off-body"><div class="pvo-off-card-d"><div class="pvo-off-col-logo"><div class="pvo-off-logo"><img alt="Edison Energia" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/edison-logo.png"/></div><div class="pvo-off-label">Edison Luce Fix12</div></div><div class="pvo-off-col-prices"><p><b>Prezzo luce:</b> bloccato per 12 mesi, con rinnovo da controllare prima della scadenza</p><p><b>Quota fissa:</b> da pesare sul consumo annuo stimato</p><p><b>Tipo contratto:</b> prezzo fisso luce, gestibile anche da area clienti digitale</p><div class="pvo-off-adv"><b>Perche valutarla:</b> fornitore storico, buona riconoscibilita e offerta coerente per chi vuole uscire dall'indicizzato.</div></div><div class="pvo-off-col-stima"><div class="pvo-off-stima-lbl">Stima mensile</div><div class="pvo-off-stima-val">€33,98</div><div class="pvo-off-stima-sub">Solo luce (225 kWh)</div></div></div><div class="pvo-off-card-m"><div class="pvo-off-mtop"><div class="pvo-off-mtop-l"><div class="pvo-off-logo"><img alt="Edison Energia" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/edison-logo.png"/></div><div class="pvo-off-label">Edison Luce Fix12</div></div><div class="pvo-off-mtop-r"><div class="pvo-off-stima-lbl">Stima mensile</div><div class="pvo-off-stima-val">€33,98</div><div class="pvo-off-stima-sub">Solo luce</div></div></div><div class="pvo-off-prices"><p><b>Prezzo luce:</b> bloccato per 12 mesi</p><p><b>Tipo contratto:</b> prezzo fisso luce</p><div class="pvo-off-adv"><b>Perche valutarla:</b> brand storico e gestione digitale.</div></div></div><div class="pvo-off-cta-row"><a class="pvo-off-cta pvo-off-cta--primary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison-energia/offerte/" rel="noopener">Vedi offerte Edison</a><a class="pvo-off-cta pvo-off-cta--secondary" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison-energia/" rel="noopener">Scheda fornitore Edison</a></div></div></details>
+</div>
 <!-- ══════════════════════════════════════════════
        Block 05 — H2 "Prezzo fisso o variabile" + grafico PUN/PSV
        ══════════════════════════════════════════════ -->
-<h2 class="pvo-h2">Prezzo fisso o variabile: quale rischio tieni in bolletta</h2>
-<p class="pvo-intro-p">Sulle offerte luce con prezzo materia bloccato la scelta non sta nel solo nome del piano: contano €/kWh fissi, quota annua di commercializzazione e mese di scadenza del contratto.</p>
-<h3 class="pvo-h3">Cos'è il prezzo fisso per la luce</h3>
-<p class="pvo-intro-p">Tra le tariffe luce a corrispettivo congelato il confronto serio incrocia €/kWh certificati, quota fissa annua e finestra dei 12-24 mesi promessi dal fornitore.</p>
-<h3 class="pvo-h3">Cos'è il prezzo variabile (indicizzato al PUN)</h3>
-<p class="pvo-intro-p">Per orientarsi nelle offerte luce con materia ferma servono tre coordinate: prezzo €/kWh contrattuale, importo annuo del corrispettivo commerciale e calendario di rinnovo.</p>
-<h3 class="pvo-h3">Come si calcola il prezzo fisso in bolletta</h3>
-<p class="pvo-intro-p">Nei contratti luce a corrispettivo bloccato il valore reale dipende da come il profilo orario domestico si proietta sulla quota annua e sull'orizzonte del blocco.</p>
-<h3 class="pvo-h3">Quando conviene il prezzo fisso</h3>
-<p class="pvo-intro-p">Le tariffe luce blocco-prezzo si misurano sui €/kWh dichiarati, sulla quota fissa di vendita e sulla durata del prezzo prima di entrare nel merito del risparmio.</p>
-<h3 class="pvo-h3">Quando conviene il prezzo variabile</h3>
-<p class="pvo-intro-p">Confrontare luce con prezzo congelato significa pesare €/kWh fissi, quota di vendita annua e scadenza del riferimento davanti al profilo elettrico domestico.</p>
+<h2 class="pvo-h2">Prezzo fermo o indicizzato: il bivio della bolletta luce</h2>
+<p class="pvo-intro-p">Sul ramo elettrico il fisso e l'indicizzato rispondono a due esigenze diverse: il primo blocca il prezzo materia, il secondo segue il PUN mensile piu lo spread del venditore. La scelta dipende da quanto vuoi proteggerti dalle oscillazioni e da quanta attenzione sei disposto a dedicare al mercato.</p>
+<style>.pvo-compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 28px}
+@media(max-width:800px){.pvo-compare-wrap{grid-template-columns:1fr}}
+.pvo-compare-col{background:var(--pvo-white);border:1px solid var(--pvo-stone-200);border-radius:12px;overflow:hidden;box-shadow:var(--pvo-shadow-card)}
+.pvo-compare-banner{background:var(--pvo-primary);color:var(--pvo-white);padding:14px 16px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.2px}
+.pvo-compare-body{padding:4px 0}
+.pvo-compare-row{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--pvo-stone-200);align-items:start}
+.pvo-compare-row:last-child{border-bottom:none}
+.pvo-compare-row:nth-child(even){background:var(--pvo-primary-100)}
+.pvo-compare-label{font-size:12px;color:var(--pvo-muted);font-weight:700;line-height:1.35;text-transform:uppercase;letter-spacing:.05em}
+.pvo-compare-val{font-size:13px;color:var(--pvo-text);line-height:1.5}
+@media(max-width:400px){.pvo-compare-row{grid-template-columns:1fr;gap:4px}}</style>
+<div class="pvo-compare-wrap">
+<div class="pvo-compare-col"><div class="pvo-compare-banner">Come funziona il prezzo fisso</div><div class="pvo-compare-body"><div class="pvo-compare-row"><div class="pvo-compare-label">Come cambia nel tempo</div><div class="pvo-compare-val">Resta bloccato alla firma per 12, 24 o piu mesi, secondo la durata indicata nelle condizioni economiche</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Cosa vedi in bolletta</div><div class="pvo-compare-val">La voce materia energia e' piu prevedibile, mentre trasporto, oneri e imposte seguono le regole comuni</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Ruolo del PUN</div><div class="pvo-compare-val">Non aggiorna il tuo €/kWh contrattuale, anche se influenza i nuovi listini proposti dai fornitori</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Utente tipo</div><div class="pvo-compare-val">Famiglie, affitti e piccole attivita che preferiscono sapere prima quanto pesera la materia energia</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Cambio fornitore</div><div class="pvo-compare-val">Puoi cambiare offerta senza penali domestiche, rispettando tempi tecnici e comunicazioni del venditore</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Soglia da guardare</div><div class="pvo-compare-val">Sotto 0,10-0,12 €/kWh il fisso diventa spesso interessante; sopra, serve confrontare quota annua e durata</div></div></div></div>
+<div class="pvo-compare-col"><div class="pvo-compare-banner">Come funziona il prezzo variabile</div><div class="pvo-compare-body"><div class="pvo-compare-row"><div class="pvo-compare-label">Come cambia nel tempo</div><div class="pvo-compare-val">Si aggiorna ogni mese partendo dal PUN, a cui il fornitore aggiunge uno spread o una quota commerciale</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Cosa vedi in bolletta</div><div class="pvo-compare-val">La materia energia scende quando il mercato cala, ma sale subito nei mesi di tensione sui prezzi all'ingrosso</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Ruolo del PUN</div><div class="pvo-compare-val">E' la base del calcolo: controllarlo aiuta a capire se la tua bolletta sta seguendo il mercato</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Utente tipo</div><div class="pvo-compare-val">Chi monitora le offerte, ha consumi gestibili e accetta una bolletta meno stabile mese per mese</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Cambio fornitore</div><div class="pvo-compare-val">Resta libero, ma va valutato quando lo spread non e' piu competitivo rispetto alle alternative</div></div><div class="pvo-compare-row"><div class="pvo-compare-label">Soglia da guardare</div><div class="pvo-compare-val">Non basta guardare il PUN: confronta spread, quota annua e distribuzione dei tuoi consumi per fascia</div></div></div></div>
+</div>
 <div class="pvo-chart-wrap" id="pvo-chart-01">
-<h3 class="pvo-chart-h3">Andamento della stima mensile delle offerte luce più competitive</h3>
-<p class="pvo-chart-sub">Lettura luce fissa: il grafico vale solo con profilo orario reale, soglia di consumo elettrico e calendario di uscita dal blocco contrattuale del prezzo materia.</p>
+<h3 class="pvo-chart-h3">Prezzo fisso vs variabile: come è andata negli ultimi 12 mesi</h3>
+<p class="pvo-chart-sub">Le offerte luce fisse piu competitive restano quasi piatte finche dura il blocco del prezzo, mentre il mercato indicizzato cambia con il PUN. Il grafico sotto non prevede il futuro: aiuta solo a leggere perche la stabilita puo valere qualche centesimo in piu sul kWh.</p>
 <div class="pvo-chart-card">
 <div class="pvo-chart-legend">
 <div class="pvo-chart-legend-item"><span class="pvo-chart-legend-swatch" style="background:#5a52ff"></span>Dolomiti FISSO LUCE 120</div>
@@ -789,11 +911,13 @@
 </div>
 <p class="pvo-chart-note">* Avvertenza luce fissa: le serie storiche illustrate restano modellazioni, non previsioni; il contenuto non sostituisce consulenza professionale dedicata.</p>
 </div>
+<h2 class="pvo-h2">Come si calcola il prezzo fisso in bolletta</h2>
+<p class="pvo-intro-p">Con una tariffa luce fissa il calcolo parte dal prezzo materia bloccato: moltiplichi i kWh consumati nel periodo per il valore €/kWh indicato nel contratto, poi aggiungi la quota fissa di vendita ripartita sui mesi. Restano fuori dal confronto tra offerte le voci regolate, cioe trasporto, gestione contatore, oneri, accise e IVA, perche seguono regole comuni e possono aggiornarsi anche se il tuo prezzo energia non cambia.</p>
 <!-- ══════════════════════════════════════════════
        Block 06 — Sentiment analysis (donut + themes accordion)
        ══════════════════════════════════════════════ -->
-<h2 class="pvo-h2">Utenti e luce fissa: perche cercano prevedibilita</h2>
-<p class="pvo-intro-p">Per orientarsi nelle offerte luce con materia ferma servono tre coordinate: prezzo €/kWh contrattuale, importo annuo del corrispettivo commerciale e calendario di rinnovo.</p>
+<h2 class="pvo-h2">Utenti e luce fissa: perché cercano prevedibilità</h2>
+<p class="pvo-intro-p">Abbiamo analizzato oltre 150 commenti reali su Reddit, YouTube e forum tematici di chi paga la bolletta luce e ha gia scelto un piano a prezzo fisso negli ultimi 12 mesi. Quattro motivazioni emergono in modo netto: la certezza della cifra ogni mese, il risparmio rispetto al variabile in scenari di rialzo, la paura della volatilita post-2022 e il peso del prezzo €/kWh nel calcolo annuo. La torta sotto mostra il peso di ognuno di questi temi sul totale.</p>
 <div class="pvo-themes-wrap">
 <div class="pvo-themes-chart-wrap">
 <svg aria-hidden="true" class="pvo-themes-donut" height="200" viewbox="0 0 200 200" width="200">
@@ -839,7 +963,7 @@
 </button>
 <div class="pvo-acc-body">
 <div class="pvo-acc-body-inner">
-<p>Nel confronto luce fissa, kWh bloccato viene soppesa; quota e durata restano separate.</p>
+<p>Tema dominante: sapere oggi quanto pagherai a fine mese. Chi sceglie il fisso non guarda solo al prezzo €/kWh, ma alla tranquillita del budget: bolletta uguale per 12 o 24 mesi, nessuna sorpresa quando il mercato si muove. E' la motivazione piu citata da chi gestisce affitti, partite IVA o budget familiare stretto.</p>
 <em>"Di solito prezzo fisso e cambio fornitore appena esce qualcosa di realmente conveniente. Il variabile vai un po' a scommessa su quanto potrebbe aumentare o diminuire il costo." — Reddit</em>
 </div>
 </div>
@@ -853,7 +977,7 @@
 </button>
 <div class="pvo-acc-body">
 <div class="pvo-acc-body-inner">
-<p>luce fissa non usa scorciatoie: riscontra consumo, indice e rinnovo prima del giudizio.</p>
+<p>Risparmio percepito reale: chi e' passato al fisso dopo il rialzo del 2022 oggi confronta la propria bolletta annua con quella che pagherebbe a indice e calcola in media 100-300 € di risparmio annuo, soprattutto per consumi sopra i 2.700 kWh. La logica e' "blocca quando il mercato e' alto, esci quando scende": il diritto di recesso e' sempre garantito senza penali.</p>
 <em>"Prezzo fisso e tieni le tariffe monitorate. Se sale ancora, ci hai guadagnato. Se scende significativamente, recedi e cambi fornitore (è un tuo diritto garantito dalla legge)." — Reddit</em>
 </div>
 </div>
@@ -867,7 +991,7 @@
 </button>
 <div class="pvo-acc-body">
 <div class="pvo-acc-body-inner">
-<p>Per luce fissa il rischio cambia tono: rinnovo luce pesa, PUN muove, kWh bloccato conferma.</p>
+<p>Lo shock energetico del 2022 e' ancora presente nei racconti: chi era a indice ha visto la bolletta raddoppiare in pochi mesi senza poter intervenire. Oggi quella memoria pesa nella decisione di firmare un fisso anche a fronte di 2-3 centesimi in piu rispetto al variabile del momento: il "premio assicurativo" e' considerato accettabile rispetto al rischio di un nuovo shock geopolitico.</p>
 <em>"Dopo le scottature col variabile del 22 sto rimanendo sul fisso. Quei 2/3 centesimi di differenza si traducono in 10€ al mese — molto meno impattanti di eventuali raddoppi della tariffa." — Reddit</em>
 </div>
 </div>
@@ -881,19 +1005,19 @@
 </button>
 <div class="pvo-acc-body">
 <div class="pvo-acc-body-inner">
-<p>Lettura luce fissa: profilo reale, soglia personale, uscita possibile; niente formula unica.</p>
+<p>Il tema prezzo entra quando gli utenti provano a fissare una soglia concreta: sotto 0,10 €/kWh molti considerano il blocco competitivo, tra 0,10 e 0,14 €/kWh guardano durata e quota annua, sopra quella fascia pretendono un motivo forte. I benchmark citati nei thread sono spesso Engie, Dolomiti, Octopus ed Edison, ma il confronto regge solo se usi lo stesso consumo annuo e separi prezzo materia da costi fissi.</p>
 <em>"Analizzando i forward e le offerte dei venditori, oggi una tariffa flat sotto i 0,1 €/kWh è consigliabile. Le offerte più competitive per consumi medio-alti sono Engie e Dolomiti." — Reddit</em>
 </div>
 </div>
 </div>
 </div>
 </div>
-<p class="pvo-themes-intro">Sulla luce a prezzo bloccato il rischio resta indiretto: il PUN non muove il listino contrattuale, ma la quota annua e i consumi domestici reali decidono la cifra finale.</p>
+<p class="pvo-themes-intro">La lettura dei 150+ commenti pro-fisso mostra un equilibrio abbastanza chiaro: la certezza pesa piu del prezzo puro, il risparmio viene misurato contro il variabile, la volatilita resta il ricordo del 2022 e la soglia €/kWh serve come controllo finale prima di firmare.</p>
 <!-- ══════════════════════════════════════════════
        Block 07 — Carosello commenti reali (8 card, autoscroll)
        ══════════════════════════════════════════════ -->
 <h2 class="pvo-h2">Voci reali tra kWh bloccato e mercato variabile</h2>
-<p class="pvo-intro-p">Tra le tariffe luce a corrispettivo congelato il confronto serio incrocia €/kWh certificati, quota fissa annua e finestra dei 12-24 mesi promessi dal fornitore.</p>
+<p class="pvo-intro-p">Il carousel raccoglie otto commenti pubblici da Reddit e YouTube, utili per capire come le persone ragionano davvero tra prezzo bloccato e indicizzato. Alcuni scelgono il fisso come assicurazione contro nuovi rialzi, altri difendono il PUN quando vogliono pagare il mercato mese per mese; insieme mostrano le obiezioni che una tabella prezzi non riesce a far emergere.</p>
 <div class="pvo-carousel-wrap" id="pvo-carousel-01">
 <button aria-label="Commento precedente" class="pvo-carousel-nav pvo-carousel-nav--prev" type="button">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -979,149 +1103,195 @@
 </button>
 </div>
 <!-- ══════════════════════════════════════════════
-       Block 08 — H2 orari (placeholder)
+       Block 08 — H2 orari
        ══════════════════════════════════════════════ -->
+<style>.pvo-orari-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 32px}
+@media(max-width:960px){.pvo-orari-grid{grid-template-columns:1fr}}</style>
 <h2 class="pvo-h2">Fasce orarie con prezzo fisso: quando incidono sui consumi</h2>
+<p class="pvo-intro-p">Anche quando il prezzo e' fisso, la struttura oraria conta: una monoraria blocca un solo valore per tutte le ore, una bioraria distingue F1 e F23, mentre una multioraria separa F1, F2 e F3. Prima di scegliere conviene guardare la distribuzione dei consumi sul contatore o nell'area clienti, perche il prezzo bloccato protegge dal PUN ma non corregge una fascia poco adatta alle tue abitudini.</p>
+<div class="pvo-orari-grid">
+<div class="pvo-chart-card" style="margin:0;padding:20px 18px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+<span style="width:36px;height:36px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+<h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Tariffa monoraria</h3>
+</div>
+<p style="font-size:14px;color:var(--pvo-text);line-height:1.5;margin:0 0 12px">Un solo prezzo €/kWh, bloccato per tutte le ore e tutti i giorni. E' la forma piu semplice se lavori da casa, usi elettrodomestici in orari variabili o non vuoi spostare i consumi.</p>
+<div style="font-size:12px;color:var(--pvo-subtle);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:0 0 6px">Quando conviene</div>
+<p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0">Conviene quando non hai una routine stabile, oppure quando il differenziale tra fasce e' troppo basso per giustificare controlli continui.</p>
+</div>
+<div class="pvo-chart-card" style="margin:0;padding:20px 18px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+<span style="width:36px;height:36px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"></path><circle cx="12" cy="12" r="4"></circle></svg></span>
+<h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Tariffa bioraria</h3>
+</div>
+<p style="font-size:14px;color:var(--pvo-text);line-height:1.5;margin:0 0 12px">Due prezzi fissi: F1 nei giorni feriali 8-19, F23 la sera, la notte, il weekend e i festivi. Funziona se riesci a concentrare una quota alta dei consumi fuori dalla fascia diurna.</p>
+<div style="font-size:12px;color:var(--pvo-subtle);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:0 0 6px">Quando conviene</div>
+<p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0">Conviene se lavatrice, lavastoviglie, asciugatrice e ricariche si spostano davvero dopo le 19 o nel weekend.</p>
+</div>
+<div class="pvo-chart-card" style="margin:0;padding:20px 18px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--pvo-stone-200)">
+<span style="width:36px;height:36px;background:var(--pvo-primary-50);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--pvo-primary);flex-shrink:0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v10l6 3"></path><path d="m22 12-3-2M2 12l3-2"></path></svg></span>
+<h3 class="pvo-h3" style="margin:0;font-size:17px;line-height:1.25">Tariffa multioraria</h3>
+</div>
+<p style="font-size:14px;color:var(--pvo-text);line-height:1.5;margin:0 0 12px">Tre prezzi fissi separati: F1, F2 e F3. Dà piu precisione rispetto alla bioraria, ma richiede una lettura dei consumi per fascia per evitare un confronto solo teorico.</p>
+<div style="font-size:12px;color:var(--pvo-subtle);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:0 0 6px">Quando conviene</div>
+<p style="font-size:13px;color:var(--pvo-muted);line-height:1.5;margin:0">Conviene se hai gia dati storici per fascia e puoi spostare il carico nelle ore meno care senza cambiare troppo le abitudini.</p>
+</div>
+</div>
+$IT_NRJ0_simulatore_bolletta_fullwidth$
 <!-- ══════════════════════════════════════════════
        Block 09 — Provider carousel (10 fornitori, marquee CSS)
        ══════════════════════════════════════════════ -->
 <div class="pvo-provider-wrap">
-<p class="pvo-provider-heading">In questa sezione luce fissa, il confronto e scritto per utente che vuole bloccare il kWh: prima si guardano durata, prezzo materia e profilo orario, poi fornitori e stima mensile. I dati economici restano invariati, cambia il percorso di lettura rispetto alle altre verticali.</p>
+<p class="pvo-provider-heading">I principali fornitori di energia in Italia</p>
 <div class="pvo-provider-track">
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/enel-energia/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="Enel Energia" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/enel-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-primary)">Enel</span></div>
 <span class="pvo-provider-name">Enel Energia</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="Octopus Energy" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/octopus-energy-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-teal)">Oct.</span></div>
 <span class="pvo-provider-name">Octopus Energy</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/a2a-energia/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="A2A Energia" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/a2a-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-success)">A2A</span></div>
 <span class="pvo-provider-name">A2A Energia</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/edison-energia/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="Edison" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/edison-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-warning)">EDS</span></div>
 <span class="pvo-provider-name">Edison</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="Eni Plenitude" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/eni-plenitude-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-navy)">Eni</span></div>
 <span class="pvo-provider-name">Eni Plenitude</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="Sorgenia" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/sorgenia-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-primary-700)">SRG</span></div>
 <span class="pvo-provider-name">Sorgenia</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/iren/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="Iren" class="pvo-provider-logo-img" loading="lazy" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/logo-iren.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-destructive)">Iren</span></div>
 <span class="pvo-provider-name">Iren</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/illumia/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="Illumia" class="pvo-provider-logo-img" loading="lazy" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-teal)">ILL</span></div>
 <span class="pvo-provider-name">Illumia</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/wekiwi/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="Wekiwi" class="pvo-provider-logo-img" loading="lazy" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/wekiwi.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-success)">WKW</span></div>
 <span class="pvo-provider-name">Wekiwi</span>
 </a>
 </div>
 <div class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/nen/offerte" rel="noopener">
-<div class="pvo-provider-logo-wrap"><img alt="NeN" class="pvo-provider-logo-img" loading="lazy" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/logo_nen_blu.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-primary)">NeN</span></div>
 <span class="pvo-provider-name">NeN</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/enel-energia/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="Enel Energia" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/enel-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-primary)">Enel</span></div>
 <span class="pvo-provider-name">Enel Energia</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="Octopus Energy" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/55/2022/01/octopus-energy-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-teal)">Oct.</span></div>
 <span class="pvo-provider-name">Octopus Energy</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/a2a-energia/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="A2A Energia" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/a2a-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-success)">A2A</span></div>
 <span class="pvo-provider-name">A2A Energia</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/edison-energia/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="Edison" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/edison-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-warning)">EDS</span></div>
 <span class="pvo-provider-name">Edison</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="Eni Plenitude" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/eni-plenitude-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-navy)">Eni</span></div>
 <span class="pvo-provider-name">Eni Plenitude</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="Sorgenia" class="pvo-provider-logo-img" loading="lazy" src="https://www.papernest.it/wp-content/uploads/sites/8/2022/01/sorgenia-logo.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-primary-700)">SRG</span></div>
 <span class="pvo-provider-name">Sorgenia</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/iren/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="Iren" class="pvo-provider-logo-img" loading="lazy" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/logo-iren.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-destructive)">Iren</span></div>
 <span class="pvo-provider-name">Iren</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/illumia/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="Illumia" class="pvo-provider-logo-img" loading="lazy" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-teal)">ILL</span></div>
 <span class="pvo-provider-name">Illumia</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/wekiwi/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="Wekiwi" class="pvo-provider-logo-img" loading="lazy" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/wekiwi.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-success)">WKW</span></div>
 <span class="pvo-provider-name">Wekiwi</span>
 </a>
 </div>
 <div aria-hidden="true" class="pvo-provider-card">
 <a class="pvo-provider-link" href="/luce-gas/fornitori-energia-elettrica/nen/offerte" rel="noopener" tabindex="-1">
-<div class="pvo-provider-logo-wrap"><img alt="NeN" class="pvo-provider-logo-img" loading="lazy" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/logo_nen_blu.png"/></div>
+<div class="pvo-provider-logo-wrap"><span class="pvo-provider-logo-placeholder" style="background:var(--pvo-primary)">NeN</span></div>
 <span class="pvo-provider-name">NeN</span>
 </a>
 </div>
 </div>
 </div>
 <!-- ══════════════════════════════════════════════
-       Block 10 — FAQ (placeholder)
+       Block 10 — Domande frequenti
        ══════════════════════════════════════════════ -->
-<h2 class="pvo-h2">Domande prima di scegliere un offerta luce bloccata</h2>
+<h2 class="pvo-h2">Domande prima di scegliere un'offerta luce bloccata</h2>
+<h3 class="pvo-h3">Cosa significa offerta luce a prezzo fisso?</h3>
+<p class="pvo-intro-p">Significa che il prezzo della materia energia, espresso in €/kWh, resta invariato per il periodo previsto dal contratto. Non vuol dire bolletta identica ogni mese: se consumi di piu paghi di piu, e le componenti regolate possono comunque aggiornarsi secondo le decisioni ARERA.</p>
+<h3 class="pvo-h3">Per quanto tempo resta bloccato il prezzo del kWh?</h3>
+<p class="pvo-intro-p">La durata piu comune e' 12 o 24 mesi, ma alcune offerte arrivano a 36 mesi o usano finestre diverse. Prima di firmare controlla sempre la scheda sintetica, perche la convenienza cambia molto tra un prezzo basso per un anno e un prezzo leggermente piu alto ma stabile piu a lungo.</p>
+<h3 class="pvo-h3">Cosa succede quando scade il prezzo fisso?</h3>
+<p class="pvo-intro-p">Alla scadenza il fornitore comunica le nuove condizioni economiche, di solito con un preavviso scritto. Puoi accettarle, cambiare offerta con lo stesso venditore oppure passare a un altro fornitore; il punto pratico e' leggere la comunicazione prima che il rinnovo entri in bolletta.</p>
+<h3 class="pvo-h3">Il prezzo fisso conviene se il PUN scende?</h3>
+<p class="pvo-intro-p">Se il PUN scende molto, un contratto fisso firmato a un prezzo alto puo diventare meno conveniente rispetto a un indicizzato. In quel caso puoi confrontare nuove offerte e cambiare, perche nel domestico il recesso non prevede penali: il fisso protegge dai rialzi, ma non obbliga a restare fermo per sempre.</p>
+<h3 class="pvo-h3">Come confronto due offerte luce fisse?</h3>
+<p class="pvo-intro-p">Metti sulla stessa riga prezzo energia, quota fissa annua, durata del blocco, fascia oraria e consumo annuo stimato. Solo dopo ha senso guardare sconti, bonus o app incluse, perche una promozione iniziale puo pesare meno di una quota fissa alta su dodici mesi.</p>
+<h3 class="pvo-h3">Meglio monoraria o bioraria con prezzo fisso?</h3>
+<p class="pvo-intro-p">La monoraria e' piu adatta se usi energia in orari distribuiti, mentre la bioraria puo aiutare se consumi soprattutto sera, notte e weekend. Con il prezzo fisso la domanda non cambia: devi capire quando consumi, non solo quanto costa il kWh.</p>
+<h3 class="pvo-h3">Posso passare da variabile a fisso senza interruzioni?</h3>
+<p class="pvo-intro-p">Si, il cambio fornitore non interrompe la corrente e non richiede interventi sul contatore nella maggior parte dei casi. Servono codice POD, dati dell'intestatario, indirizzo di fornitura e metodo di pagamento; poi il nuovo venditore gestisce lo switch con i tempi tecnici previsti.</p>
 <!-- ══════════════════════════════════════════════
        Final CTA — Doppia CTA finale (stock papernest)
        ══════════════════════════════════════════════ -->
 <ppn-cta-block-double active-mode="call" class="show-call-opened" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" first-cta-active-mode="call" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-text="02 94 75 68 03" info-direction="reverse" info-hover-text="$IT_CTA_Info_Hover_Text$" info-text="$IT_CTA_Stars$" picture-url="" second-cta-app-icon="computer" second-cta-app-is-wcb="true" second-cta-app-text="Fatti Richiamare" second-cta-color="primary" second-cta-icon="wcb" second-cta-is-wcb="true" second-cta-text="Fatti Richiamare" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" type="default">$IT_CTA_Testo$</ppn-cta-block-double>
 <ppn-cta-block-double active-mode="app" class="show-call-closed" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-icon="computer" info-direction="reverse" info-hover-text="$IT_CTA_Info_Hover_Text$" info-text="$IT_CTA_Stars$" picture-url="" second-cta-app-icon="computer" second-cta-app-is-wcb="true" second-cta-app-text="Fatti Richiamare" second-cta-color="primary" second-cta-icon="wcb" second-cta-is-wcb="true" second-cta-text="Fatti Richiamare" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" type="default">$IT_CTA_Testo$</ppn-cta-block-double>
 </div>
-<script>
-(function(){
+<script>(function(){
   setTimeout(function(){
     try{
       // ── Block 07 — testimonial carousel ──
@@ -1183,6 +1353,25 @@
             body.setAttribute('hidden','');
           }else{
             acc.setAttribute('data-open','true');
+            head.setAttribute('aria-expanded','true');
+            body.removeAttribute('hidden');
+          }
+        });
+      });
+      // ── Block 04 — cluster cards accordion ──
+      var clusterCards = document.querySelectorAll('.pvo-cluster-card');
+      clusterCards.forEach(function(card){
+        var head = card.querySelector('.pvo-cluster-head');
+        var body = card.querySelector('.pvo-cluster-body');
+        if(!head || !body) return;
+        head.addEventListener('click', function(){
+          var open = card.getAttribute('data-open') === 'true';
+          if(open){
+            card.setAttribute('data-open','false');
+            head.setAttribute('aria-expanded','false');
+            body.setAttribute('hidden','');
+          }else{
+            card.setAttribute('data-open','true');
             head.setAttribute('aria-expanded','true');
             body.removeAttribute('hidden');
           }
