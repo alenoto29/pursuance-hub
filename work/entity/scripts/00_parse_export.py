@@ -12,6 +12,7 @@ import io
 import pathlib
 import re
 import sys
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -27,7 +28,12 @@ csv.field_size_limit(sys.maxsize)  # il campo Content supera il default 131072
 
 
 def parse_records(csv_text):
-    """Ritorna la lista di record {id, title, content, permalink} dal testo CSV."""
+    """Ritorna la lista di record {id, title, content, permalink} dal testo CSV.
+
+    Strippa il BOM se presente in testa al testo (papernest export inizia con U+FEFF).
+    """
+    if csv_text.startswith("﻿"):
+        csv_text = csv_text[1:]
     reader = csv.reader(io.StringIO(csv_text))
     rows = list(reader)
     records = []
@@ -35,7 +41,7 @@ def parse_records(csv_text):
         if len(row) < 4:
             continue  # riga malformata: gestita a valle come dropped
         records.append({
-            "id": row[0].lstrip("﻿").strip(),
+            "id": row[0].strip(),
             "title": row[1],
             "content": row[2],
             "permalink": row[3].strip(),
@@ -56,14 +62,14 @@ def parse_robots_disallow(robots_text):
     rules = []
     for pat in raw:
         prefix = pat.split("*")[0]
-        if prefix:
+        if prefix and prefix != "/":
             rules.append(prefix)
     return rules
 
 
 def derive_path_meta(url):
     """Da un URL normalizzato deriva path, slug, breadcrumb, depth, cluster_l1/l2/l3."""
-    path = "/" + url.split("://", 1)[1].split("/", 1)[1] if "://" in url else url
+    path = urlsplit(url).path or "/"
     segs = [s for s in path.split("/") if s]
     return {
         "path": path,

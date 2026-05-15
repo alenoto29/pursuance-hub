@@ -70,6 +70,14 @@ def test_build_inventory_node_shape():
     assert enel["has_content"] is True
 
 
+def test_parse_robots_disallow_wildcard_does_not_block_everything():
+    rules = pe.parse_robots_disallow("Disallow: /*.ppn.cat\nDisallow: /ey*\n")
+    # /*.ppn.cat split('*')[0] = '/' MUST be rejected
+    assert "/" not in rules
+    # /ey* split('*')[0] = '/ey' is valid prefix
+    assert "/ey" in rules
+
+
 if __name__ == "__main__":
     test_parse_records_strips_bom_and_reads_all()
     test_parse_robots_disallow_handles_concatenated_format()
@@ -77,4 +85,5 @@ if __name__ == "__main__":
     test_derive_path_meta_short_url()
     test_build_inventory_drops_root_robots_dup()
     test_build_inventory_node_shape()
+    test_parse_robots_disallow_wildcard_does_not_block_everything()
     print("test_parse_export: PASS")
