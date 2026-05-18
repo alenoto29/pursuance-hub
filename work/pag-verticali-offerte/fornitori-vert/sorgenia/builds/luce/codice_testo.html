@@ -1,9 +1,9 @@
 <div class="pvf-wrap">
 <h2 class="pvf-h2" id="tutte-offerte">Ogni offerta luce ancora attiva sul mercato libero</h2>
-<p>Sotto trovi il <strong>confronto completo</strong> delle 2 offerte luce. Ogni card mostra prezzo €/kWh, durata e stima mensile.</p>
+<p>Sotto trovi il <strong>confronto completo</strong> delle 3 offerte luce. Ogni card mostra prezzo €/kWh, durata e stima mensile.</p>
 <div class="pvf-dash">
-<span class="pvf-chip pvf-chip-active" data-filter="all">Tutte (2)</span>
-<span class="pvf-chip" data-filter="fisso">Prezzo fisso (1)</span>
+<span class="pvf-chip pvf-chip-active" data-filter="all">Tutte (3)</span>
+<span class="pvf-chip" data-filter="fisso">Prezzo fisso (2)</span>
 <span class="pvf-chip" data-filter="variabile">Prezzo variabile (1)</span>
 </div>
 <div class="pvf-list" data-pvf-list>
@@ -53,6 +53,34 @@
 </div>
 </details>
 
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">PLACET</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Sorgenia PLACET Fissa Luce</h3><span class="sub">Offerta regolata ARERA</span></div>
+<div class="pvf-sum-price"><div class="p">~ 93,48 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa · tariffa PLACET</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.25000 €/kWh (fisso 12m)</td></tr>
+<tr><th>CCV (quota fissa)</th><td>48.00000 €/anno</td></tr>
+<tr><th>Durata blocco</th><td>12m</td></tr>
+<tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000390ESFMP01XXES013273010000000</td></tr>
+<tr><th>Mercato</th><td>PLACET · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: PLACET = Prezzo Libero a Condizioni Equiparate di Tutela. Termini standardizzati da ARERA. Prezzo materia e CCV pubblicati nel listino ARERA del 18/05/2026.</p>
+<a class="ext-link" href="https://www.sorgenia.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su sorgenia.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Sorgenia — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+
 </div>
 <script>setTimeout(function(){try{
 var chips=document.querySelectorAll('.pvf-dash .pvf-chip[data-filter]');
@@ -67,6 +95,7 @@ var t=card.getAttribute('data-tipo');
 card.style.display=(f==='all'||t===f)?'':'none';
 });
 });});
+document.querySelectorAll(".pvf-read-more").forEach(function(btn){btn.addEventListener("click",function(){var bq=btn.previousElementSibling;if(bq && bq.tagName==="BLOCKQUOTE"){bq.classList.toggle("pvf-expanded");btn.textContent=bq.classList.contains("pvf-expanded")?"Mostra meno":"Leggi tutto";}});});
 }catch(e){}},300);</script>
 </div>
 
@@ -104,7 +133,7 @@ $IT_NRJ0_simulatore_bolletta_fullwidth$
 <tr><td class="aspetto">Reazione a shock</td><td class="pro">Hedging contro rincari geopolitici</td><td class="contro">Esposto a rincari (anche +25%)</td></tr>
 <tr><td class="aspetto">Reazione a ribassi</td><td class="contro">Se il PUN scende, paghi più del mercato</td><td class="pro">Cogli i ribassi automaticamente</td></tr>
 <tr><td class="aspetto">Costo medio</td><td class="contro">+12% di premio per la stabilità</td><td class="pro">Più basso in periodi di PUN calmo</td></tr>
-<tr><td class="aspetto">Offerte disponibili</td><td class="pro">1 offerta fissa</td><td class="pro">1 offerta variabile</td></tr>
+<tr><td class="aspetto">Offerte disponibili</td><td class="pro">2 offerte fisse</td><td class="pro">1 offerta variabile</td></tr>
 <tr><td class="aspetto">Recesso anticipato</td><td class="contro">Costi rivendita energia</td><td class="pro">Senza penali dopo 12 mesi</td></tr>
 <tr><td class="aspetto">Indicato per</td><td class="neutral">Famiglie con budget rigido</td><td class="neutral">Chi monitora il mercato</td></tr>
 <tr><td class="aspetto">Verdetto</td><td class="pro">Tranquillità a 12-24 mesi</td><td class="pro">Flessibilità su orizzonte breve</td></tr>
@@ -256,7 +285,8 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
 <div class="pvf-carousel-track" data-pvf-carousel-track>
 <article class="pvf-carousel-card">
 <div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author">BringTheThunder_</span></div>
-<blockquote>"Sono attualmente cliente di Sorgenia da ormai 6 mesi e mi trovo davvero molto bene. Ho scelto una tariffa fissa ma più per indole personale che per altro. Sorgenia ha un servizio clienti eccezionale, il call center per l’attivazione funziona benissimo e ti dà tutte le informazioni che ti servono in modo chiaro e trasparente, cosa che altri non fanno. Io, da attuale cliente, la consiglio."</blockquote>
+<blockquote class="pvf-clamp">"Sono attualmente cliente di Sorgenia da ormai 6 mesi e mi trovo davvero molto bene. Ho scelto una tariffa fissa ma più per indole personale che per altro. Sorgenia ha un servizio clienti eccezionale, il call center per l’attivazione funziona benissimo e ti dà tutte le informazioni che ti servono in modo chiaro e trasparente, cosa che altri non fanno. Io, da attuale cliente, la consiglio."</blockquote>
+<button type="button" class="pvf-read-more">Leggi tutto</button>
 <a class="pvf-carousel-link" href="https://www.reddit.com/r/bollette/comments/1qwjxuj/perché_so" rel="noopener">Vai al thread →</a>
 </article>
 
@@ -268,9 +298,10 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
 
 <article class="pvf-carousel-card">
 <div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author">BringTheThunder_</span></div>
-<blockquote>"Io ho bloccato la luce a 0,11€/kWh e il gas a 0,37€/smc che quando l'ho fatta io erano prezzi abbastanza bassi e in linea con la concorrenza. Pago 8€ di costi di commercializzazione e con il precedente fornitore ne pagavo 12. In termini di qualità, Sorgenia è attiva anche per temi legati alla violenza sulle donne, all'energia green e alla sostenibilità che (almeno per me) sono stati fattori rilevanti quando si è trattato di compiere la scelta. Il customer care è un'aggiunta non da poco, calcolando che prima venivo lasciato allo sbaraglio e non avevo alcun tipo di riferimento se non ore di attesa senza poi avere alcun tipo di risoluzione.
+<blockquote class="pvf-clamp">"Io ho bloccato la luce a 0,11€/kWh e il gas a 0,37€/smc che quando l'ho fatta io erano prezzi abbastanza bassi e in linea con la concorrenza. Pago 8€ di costi di commercializzazione e con il precedente fornitore ne pagavo 12. In termini di qualità, Sorgenia è attiva anche per temi legati alla violenza sulle donne, all'energia green e alla sostenibilità che (almeno per me) sono stati fattori rilevanti quando si è trattato di compiere la scelta. Il customer care è un'aggiunta non da poco, calcolando che prima venivo lasciato allo sbaraglio e non avevo alcun tipo di riferimento se non ore di attesa senza poi avere alcun tipo di risoluzione.
 
 Specifico anche che, come dicevo nel mio commento, io il loro customer care l'ho sentito solo in fase di attivazione perché per fortuna non ho mai avuto problemi tali da doverli risentire. Io ho fatto la mia scelta basandomi su: prezzo, eventuale servizio clienti, affidabilità dell'azienda (sempre percepita eh, non si può mai sapere), recensioni positive ed esperienze positive di amici e colleghi"</blockquote>
+<button type="button" class="pvf-read-more">Leggi tutto</button>
 <a class="pvf-carousel-link" href="https://www.reddit.com/r/bollette/comments/1qwjxuj/comment/o3vsofz/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button" rel="noopener">Vai al thread →</a>
 </article>
 
@@ -306,15 +337,17 @@ Specifico anche che, come dicevo nel mio commento, io il loro customer care l'ho
 
 <article class="pvf-carousel-card">
 <div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author">Sufficient-Sort-6701</span></div>
-<blockquote>"Mi sono sempre trovato bene, soprattutto per la chiarezza delle voci di costo nelle bollette. Non ho mai usufruito dell'assistenza clienti.
+<blockquote class="pvf-clamp">"Mi sono sempre trovato bene, soprattutto per la chiarezza delle voci di costo nelle bollette. Non ho mai usufruito dell'assistenza clienti.
 
 L'app invece funziona bene, mi piace in particolare la funzionalità con la quale stimano i consumi elettrici dei vari dispositivi in casa (frigo, luce, tv, etc.)."</blockquote>
+<button type="button" class="pvf-read-more">Leggi tutto</button>
 <a class="pvf-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/oka11yy/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button" rel="noopener">Vai al thread →</a>
 </article>
 
 <article class="pvf-carousel-card">
 <div class="pvf-carousel-meta"><span class="pvf-carousel-src reddit">Reddit</span><span class="pvf-carousel-author">DrFreeman66</span></div>
-<blockquote>"Sono con loro da parecchi anni. Inizialmente avevo una tariffa luce e gas a prezzo fisso molto conveniente, che alla scadenza è diventata a prezzo variabile, con fee che mi sembra ragionevole e costo fisso per POD/PDR che era rimasto invariato (per le nuove offerte mi sembra sia aumentato). Non saprei dirti se un'offerta nuova oggi con loro sia più o meno conveniente rispetto ad altri operatori, ma devo dire che non ho mai avuto problemi con loro, l'area riservata è ben fatta e così anche l'app. Una volta ho invitato un amico con promo invita un amico e il bonus mi è stato riconosciuto correttamente. Il loro programma fedeltà Greeners permette di accumulare punti con piccoli quiz e attività del genere e a fine anno consente di avere qualche piccolo sconto in bolletta (utilizzo più utile dei punti, secondo me). L'unica volta che ho avuto bisogno della loro assistenza è stato quando il contatore gas non mostrava più le letture (si era scaricata la batteria dello schermo). Non era competenza loro, mi hanno rimandato alla società di distribuzione, che ha sostituito il contatore, ma evidentemente non ha trasmesso a Sorgenia la lettura di chiusura. Contattata Sorgenia per segnalare il problema, si sono occupati loro di contattare la società di distribuzione e farsi dare le letture corrette, il tutto in tempi accettabili. Quindi nel complesso mi sento sicuramente di consigliarli."</blockquote>
+<blockquote class="pvf-clamp">"Sono con loro da parecchi anni. Inizialmente avevo una tariffa luce e gas a prezzo fisso molto conveniente, che alla scadenza è diventata a prezzo variabile, con fee che mi sembra ragionevole e costo fisso per POD/PDR che era rimasto invariato (per le nuove offerte mi sembra sia aumentato). Non saprei dirti se un'offerta nuova oggi con loro sia più o meno conveniente rispetto ad altri operatori, ma devo dire che non ho mai avuto problemi con loro, l'area riservata è ben fatta e così anche l'app. Una volta ho invitato un amico con promo invita un amico e il bonus mi è stato riconosciuto correttamente. Il loro programma fedeltà Greeners permette di accumulare punti con piccoli quiz e attività del genere e a fine anno consente di avere qualche piccolo sconto in bolletta (utilizzo più utile dei punti, secondo me). L'unica volta che ho avuto bisogno della loro assistenza è stato quando il contatore gas non mostrava più le letture (si era scaricata la batteria dello schermo). Non era competenza loro, mi hanno rimandato alla società di distribuzione, che ha sostituito il contatore, ma evidentemente non ha trasmesso a Sorgenia la lettura di chiusura. Contattata Sorgenia per segnalare il problema, si sono occupati loro di contattare la società di distribuzione e farsi dare le letture corrette, il tutto in tempi accettabili. Quindi nel complesso mi sento sicuramente di consigliarli."</blockquote>
+<button type="button" class="pvf-read-more">Leggi tutto</button>
 <a class="pvf-carousel-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/oka1hyq/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button" rel="noopener">Vai al thread →</a>
 </article>
 

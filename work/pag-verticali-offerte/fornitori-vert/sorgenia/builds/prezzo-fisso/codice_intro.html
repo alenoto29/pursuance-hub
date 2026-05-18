@@ -115,6 +115,11 @@ details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
 .pvf-carousel-src.fb{background:#1877f2}
 .pvf-carousel-author{font-size:11px;color:var(--pvf-muted);font-weight:600}
 .pvf-carousel-card blockquote{font-size:13px;color:var(--pvf-text);font-style:italic;line-height:1.5;margin:8px 0;flex:1}
+.pvf-carousel-card blockquote.pvf-clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;position:relative;flex:0 0 auto}
+.pvf-carousel-card blockquote.pvf-clamp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff);pointer-events:none}
+.pvf-carousel-card blockquote.pvf-expanded{display:block;-webkit-line-clamp:unset;overflow:visible}
+.pvf-carousel-card blockquote.pvf-expanded::after{display:none}
+.pvf-read-more{background:transparent;border:0;color:var(--pvf-primary);font-weight:600;cursor:pointer;padding:4px 0;font-size:12px;text-decoration:underline;align-self:flex-start;font-family:inherit}
 .pvf-carousel-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;margin-top:8px}
 .pvf-carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:#fff;border:1px solid var(--pvf-border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:var(--pvf-shadow);color:var(--pvf-navy)}
 .pvf-carousel-nav.prev{left:6px}
