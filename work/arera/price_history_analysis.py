@@ -25,12 +25,18 @@ from datetime import datetime
 # ---------------------------------------------------------------------------
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.path.join(BASE_DIR, "2026-05-04")
+OUTPUT_DIR = os.path.join(BASE_DIR, "18-5-2026")
 
 SNAPSHOT_DATES = [
     "2026-03-23", "2026-03-31", "2026-04-07", "2026-04-13",
     "2026-04-15", "2026-04-22", "2026-04-27", "2026-05-04",
+    "2026-05-18",
 ]
+
+# Overrides for snapshot dirs with non-standard naming
+SNAPSHOT_DIR_OVERRIDES = {
+    "2026-05-18": "18-5-2026",
+}
 
 CATEGORIES = ["E_MLIBERO", "E_PLACET", "G_MLIBERO", "G_PLACET"]
 CAT_LABELS = {
@@ -186,11 +192,17 @@ def match_target_fornitore(raw_fornitore):
 # Parsers
 # ---------------------------------------------------------------------------
 
+def snap_dir_for(snap):
+    """Return actual directory path for a snapshot date string."""
+    dirname = SNAPSHOT_DIR_OVERRIDES.get(snap, snap)
+    return os.path.join(BASE_DIR, dirname)
+
+
 def build_piva_map():
     """Build PIVA→denominazione map from all CSV PLACET files."""
     piva_map = {}
     for snap in SNAPSHOT_DATES:
-        snap_dir = os.path.join(BASE_DIR, snap)
+        snap_dir = snap_dir_for(snap)
         for cat in ["E_PLACET", "G_PLACET"]:
             date_str = snap.replace("-", "")
             fpath = os.path.join(snap_dir, f"PO_Offerte_{cat}_{date_str}.csv")
@@ -360,7 +372,7 @@ def parse_csv_placet(fpath, snap_date, category):
 def load_all_offers(piva_map):
     all_offers = []
     for snap in SNAPSHOT_DATES:
-        snap_dir = os.path.join(BASE_DIR, snap)
+        snap_dir = snap_dir_for(snap)
         date_str = snap.replace("-", "")
         print(f"  Loading {snap}...", file=sys.stderr)
         for cat in CATEGORIES:
@@ -689,8 +701,8 @@ def build_report1(changed_data):
 </head>
 <body>
 <div class="header">
-  <h1>ARERA Price History — Offerte Cambiate (2026-03-23 → 2026-05-04)</h1>
-  <p>Offerte con stesso nome+fornitore ma prezzi o scadenza diversi tra snapshot. 8 snapshot analizzati.</p>
+  <h1>ARERA Price History — Offerte Cambiate (2026-03-23 → 2026-05-18)</h1>
+  <p>Offerte con stesso nome+fornitore ma prezzi o scadenza diversi tra snapshot. 9 snapshot analizzati.</p>
 </div>
 <div class="stats">
   <div class="stat"><div class="n">{total_offers}</div><div class="l">Offerte cambiate</div></div>
@@ -793,7 +805,7 @@ def build_report2(changed_data):
 </head>
 <body>
 <div class="header">
-  <h1>ARERA Price History — Offerte Cambiate per Fornitore (2026-03-23 → 2026-05-04)</h1>
+  <h1>ARERA Price History — Offerte Cambiate per Fornitore (2026-03-23 → 2026-05-18)</h1>
   <p>Offerte cambiate clusterizzate per 48 fornitori target. Solo offerte in lista incluse.</p>
 </div>
 <div class="stats">
