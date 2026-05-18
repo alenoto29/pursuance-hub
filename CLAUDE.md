@@ -73,6 +73,8 @@ Route ad alto vincolo (per le altre consultare ROUTING.md):
 | recensioni-sentiment | `work/recensioni-sentiment/` | CLAUDE.md + SPEC.md |
 | pag-verticali-offerte | `work/pag-verticali-offerte/` | CLAUDE.md (root + `offerte-vert/` + `fornitori-vert/`) |
 | fornitori-vert | `work/pag-verticali-offerte/fornitori-vert/` | CLAUDE.md + skill `skills/generate-supplier-page/` (Phase A+B+C+D done, pilot A2A 4 sibling 16/16 PASS, Eni next). Spec+plan in `docs/superpowers/` (2026-05-06) |
+| entity | `work/entity/` | CLAUDE.md (step 2: pipeline v2 + viz drill-down, 418/419 fornitori, scripts `00_parse_export` → `03_viz`). Spec+plan in `docs/superpowers/specs/2026-05-15-*`. **Limit-guard**: avvisare prima di task pesanti — Alessandro su Pro (non Max) |
+| operating-system | `work/operating-system/` | CLAUDE.md (**privato — NON condividere con collega**). Digital acquisition cluster OS: rituale mattutino, night-run Ollama+DeepSeek in `night-runs/<date>/`, cluster status A2A→Eni→... Paper trail decisioni in `vault/YYYY-MM-DD_decision-<slug>.md` |
 | compara_podi | `work/compara_podi/` | — (9 subdir podi: luce/gas/condominio/giovani/..., naviga) |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | team-kit | `work/team-kit/` | CLAUDE.md |
@@ -95,14 +97,14 @@ python3 -c "import graphify" 2>/dev/null && echo "graphify OK" || echo "MISSING:
 
 ## Dipendenze cross-progetto
 
-Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + path). Consultare prima di "quale skill usare".
+Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + path + model tier consigliato: `opus-xhigh / sonnet / haiku`). Consultare prima di "quale skill usare".
 
 - **Internal linking papernest.it** → fonte autorevole [`work/internal-linking-database.md`](work/internal-linking-database.md) (664 pagine, anchor suggeriti, agg. 2026-04-17). Consultare PRIMA di scegliere link interni in qualsiasi skill che genera contenuti papernest.it
 - `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per link interni
 - `work/spec_offerte_ready/` produce Differentiation Report per schede offerta
 - `work/team-kit/` = copia portabile Design System + skill condivise
 - `work/skills/arera-comparator/` opera su snapshot in `work/arera/`
-- `work/costanti/` legge snapshot ARERA da `work/arera/[date]/` per CSV WP costanti (fuori repo)
+- `work/costanti/` legge snapshot ARERA da `work/arera/[date]/` (formato `DD-M-YYYY`, es. `18-5-2026`) per CSV WP costanti (fuori repo)
 - `work/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io. Stack `flask`+`gunicorn`+`orjson`+`Flask-Compress`+`brotli`. Perf: orjson+compress+etag+batched audit (commit `e1470c5`). `work/outreach-engine/` userà API invece di `data.json` (refactor Fase 5)
 - `work/a2a-seo-audit/` — output SERP audit 2026-05-05 (21 keyword, 4 nuove pagine). Snapshot riusabile da off-page/x-or-y
 
