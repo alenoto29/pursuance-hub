@@ -323,11 +323,18 @@ def classify(
 
         # Quota fissa
         new_qf = extract_quota_fissa(best_offer)
+        # Bug fix: also trigger when old CCV was empty but ARERA now has a value
         qf_changed = (
             new_qf is not None
-            and entry["quota_fissa"] is not None
-            and not price_format.prices_equal(entry["quota_fissa"], new_qf, 0.01)
+            and (entry["quota_fissa"] is None
+                 or not price_format.prices_equal(entry["quota_fissa"], new_qf, 0.01))
         )
+
+        # all_fasce: full row_idx map for all fasce (needed for CCV update on all rows)
+        all_fasce = {
+            fascia: {"row_idx": v["row_idx"], "title": v["title"]}
+            for fascia, v in entry["fasce"].items()
+        }
 
         if any_changed or qf_changed:
             changed.append({
@@ -340,6 +347,7 @@ def classify(
                 "nome_portale": best_offer["nome_offerta"],
                 "cod_offerta_portale": best_offer["cod_offerta"],
                 "fasce": fasce_diff,
+                "all_fasce": all_fasce,
                 "quota_fissa_old": entry["quota_fissa"],
                 "quota_fissa_new": new_qf if qf_changed else None,
             })
@@ -350,6 +358,9 @@ def classify(
                 "nn": entry["nn"],
                 "fornitore": entry["fornitore_display"],
                 "nome_offerta": entry["nome_offerta"],
+                "quota_fissa_portale": new_qf,
+                "quota_fissa_old": entry["quota_fissa"],
+                "fasce": all_fasce,
             })
 
     # Added: portale offerte not matched (matched_portale_ids contains id()s)

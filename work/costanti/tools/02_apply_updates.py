@@ -116,16 +116,36 @@ def apply_changed(
             })
             success += 1
 
-        # Update CCV if changed
+        # Update CCV on ALL fascia rows (not just price-changed ones) — use all_fasce if present
         if entry.get("quota_fissa_new") is not None:
             new_q = entry["quota_fissa_new"]
-            for _fascia, diff in entry["fasce"].items():
-                row_idx = diff["row_idx"]
+            ccv_fasce = entry.get("all_fasce") or entry["fasce"]
+            for _fascia, fascia_data in ccv_fasce.items():
+                row_idx = fascia_data["row_idx"]
                 if row_idx < len(rows):
                     rows[row_idx][COL_CCV_ANN] = price_format.format_ccv_annual(new_q)
                     rows[row_idx][COL_CCV_MEN] = price_format.format_ccv_monthly(new_q)
 
     return success, skipped, updated_info
+
+
+def apply_unchanged_ccv(rows: list[list[str]], unchanged: list[dict]) -> int:
+    """Fill CCV for unchanged entries where original CSV had empty CCV but ARERA has a value."""
+    n = 0
+    for entry in unchanged:
+        new_qf = entry.get("quota_fissa_portale")
+        if new_qf is None:
+            continue
+        for _fascia, fascia_data in entry.get("fasce", {}).items():
+            row_idx = fascia_data.get("row_idx")
+            if row_idx is None or row_idx >= len(rows):
+                continue
+            if rows[row_idx][COL_CCV_ANN].strip():
+                continue  # already has CCV → don't overwrite
+            rows[row_idx][COL_CCV_ANN] = price_format.format_ccv_annual(new_qf)
+            rows[row_idx][COL_CCV_MEN] = price_format.format_ccv_monthly(new_qf)
+            n += 1
+    return n
 
 
 def build_added_rows(
@@ -291,6 +311,43 @@ def build_added_rows(
     return new_rows, info, max_id_text, max_id_price
 
 
+def propagate_ccv_to_duplicate_titles(rows: list[list[str]]) -> int:
+    """Copy CCV from rows that have it to rows with the same title price that don't.
+
+    The original WP CSV has duplicate title rows (same title, same K). Only one gets
+    CCV written by apply_changed/apply_unchanged_ccv because costanti_map stores one
+    row_idx per fascia. This pass propagates to the missed duplicates.
+    Case-insensitive lookup handles mixed-case titles (e.g. IT_Metamer vs IT_metamer).
+    """
+    # Collect best CCV keyed by lowercase title (first non-empty, non-zero value wins)
+    title_ann: dict[str, str] = {}
+    title_men: dict[str, str] = {}
+    for row in rows:
+        title = row[COL_TITLE_PRICE].strip()
+        if not title:
+            continue
+        key = title.lower()
+        ann = row[COL_CCV_ANN].strip()
+        men = row[COL_CCV_MEN].strip()
+        if ann and key not in title_ann:
+            title_ann[key] = ann
+        if men and key not in title_men:
+            title_men[key] = men
+
+    n = 0
+    for row in rows:
+        title = row[COL_TITLE_PRICE].strip()
+        if not title:
+            continue
+        key = title.lower()
+        if not row[COL_CCV_ANN].strip() and key in title_ann:
+            row[COL_CCV_ANN] = title_ann[key]
+            n += 1
+        if not row[COL_CCV_MEN].strip() and key in title_men:
+            row[COL_CCV_MEN] = title_men[key]
+    return n
+
+
 def write_updates_only_csv(path: Path, header: list[str], updated_info: list[dict], full_rows: list[list[str]]) -> None:
     """Write a CSV with only the updated rows + extra 'old_k' column for diff."""
     ext_header = header + ["prezzo_precedente"]
@@ -431,6 +488,7 @@ def main() -> int:
     changed = report["changed"]
     added = report["added"]
     removed = report["removed"]
+    unchanged = report.get("unchanged", [])
 
     print(f"[02_apply_updates] Snapshot: {snapshot_date}")
     print(f"[02_apply_updates] Report: {report_path}")
@@ -464,6 +522,16 @@ def main() -> int:
     # Apply changed
     n_success, n_skipped, updated_info = apply_changed(rows, changed)
     print(f"[02_apply_updates] Changed applicati: {n_success} fasce, skip: {n_skipped}")
+
+    # Fill CCV for unchanged entries that had empty CCV in original CSV
+    n_ccv_filled = apply_unchanged_ccv(rows, unchanged)
+    if n_ccv_filled:
+        print(f"[02_apply_updates] CCV riempito per unchanged: {n_ccv_filled} fasce")
+
+    # Propagate CCV to duplicate-title rows not reached by costanti_map (1 row_idx per fascia)
+    n_ccv_propagated = propagate_ccv_to_duplicate_titles(rows)
+    if n_ccv_propagated:
+        print(f"[02_apply_updates] CCV propagato a duplicati: {n_ccv_propagated} righe")
 
     # Build maps for added
     display_to_simple, simple_to_display = costanti_io.build_provider_map(rows)
