@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview — builds/prezzo-fisso</title>
+<style>
+body{font-family:-apple-system,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#212430}
+hr{margin:32px 0;border:0;border-top:2px dashed #cbd5e1}
+</style>
+</head>
+<body>
+<style>
+:root{--pvf-primary:#5a52ff;--pvf-primary-700:#3e38b2;--pvf-primary-50:#f6f5ff;--pvf-primary-100:#f1f0ff;--pvf-navy:#212430;--pvf-text:#383c4c;--pvf-muted:#63697f;--pvf-subtle:#81859a;--pvf-border:#e7e5e4;--pvf-bg-soft:#fafaf9;--pvf-success:#00bc7d;--pvf-warning:#fd9a00;--pvf-teal:#00c5af;--pvf-shadow:0 2px 12px 1px rgba(127,131,152,0.20)}
+.pvf-wrap{font-family:inherit !important;line-height:1.55;color:var(--pvf-text)}
+.pvf-h2{font-family:inherit !important;font-size:26px !important;font-weight:700 !important;line-height:1.25 !important;color:var(--pvf-navy) !important;margin:48px 0 16px !important;letter-spacing:-0.01em}
+.pvf-h3{font-family:inherit !important;font-size:19px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:20px 0 8px !important}
+.pvf-h4{font-family:inherit !important;font-size:16px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:12px 0 6px !important}
+.pvf-wrap p{margin:8px 0}
+@media(min-width:768px){.pvf-h2{font-size:32px !important;margin-top:64px !important}}
+.pvf-arera-pill{display:inline-block;background:#f0f3ff;color:var(--pvf-primary);padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;margin:8px 0}
+.pvf-toppick-list{margin:14px 0;padding-left:22px}
+.pvf-toppick-list li{margin:8px 0;font-size:15px;line-height:1.55}
+details.pvf-stima-acc{margin:14px 0;background:var(--pvf-bg-soft);border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden}
+details.pvf-stima-acc summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;color:var(--pvf-primary);list-style:none;user-select:none}
+details.pvf-stima-acc summary::-webkit-details-marker{display:none}
+details.pvf-stima-acc summary::marker{display:none}
+details.pvf-stima-acc summary:after{content:" ▾";font-size:12px}
+details.pvf-stima-acc[open] summary:after{content:" ▴"}
+.pvf-stima-body{padding:0 16px 14px;font-size:13px;color:var(--pvf-text)}
+.pvf-stima-body ul{padding-left:22px;margin:6px 0}
+.pvf-stima-body li{margin:5px 0;line-height:1.5}
+.pvf-dash{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.pvf-chip{background:#fff;border:1px solid var(--pvf-border);padding:6px 14px;border-radius:9999px;font-size:13px;cursor:pointer;color:var(--pvf-text);user-select:none;transition:all .15s}
+.pvf-chip:hover{border-color:var(--pvf-primary)}
+.pvf-chip.pvf-chip-active{background:var(--pvf-primary);color:#fff;border-color:var(--pvf-primary)}
+.pvf-list{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+details.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow);transition:box-shadow .2s}
+details.pvf-card[open]{border-color:var(--pvf-primary-100)}
+details.pvf-card summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;background:var(--pvf-bg-soft)}
+details.pvf-card[open] summary{border-bottom:1px solid var(--pvf-border)}
+details.pvf-card summary::-webkit-details-marker{display:none}
+details.pvf-card summary::marker{display:none}
+.pvf-sum-badges{display:flex;gap:4px;flex-wrap:wrap;flex-direction:column}
+.pvf-sum-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pvf-sum-name h3{font-size:16px;margin:0;font-weight:800;color:var(--pvf-navy);line-height:1.25;word-wrap:break-word}
+.pvf-sum-name .sub{font-size:12px;color:var(--pvf-muted)}
+.pvf-sum-price{text-align:right;white-space:nowrap}
+.pvf-sum-price .p{font-size:20px;font-weight:800;color:var(--pvf-primary);line-height:1}
+.pvf-sum-price .p small{font-size:11px;font-weight:400;color:var(--pvf-muted)}
+.pvf-sum-arrow{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--pvf-border);color:var(--pvf-primary);display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s;flex-shrink:0}
+details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
+.pvf-badge-tipo{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;display:inline-block}
+.pvf-badge-tipo.var{background:#fef9c3;color:#713f12}
+.pvf-badge-dur{background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;display:inline-block}
+.pvf-body{padding:14px 18px}
+.pvf-body .disclaimer{font-size:11px;color:var(--pvf-subtle);margin:0 0 10px;font-style:italic}
+.pvf-body .specs{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.pvf-body .specs tr{border-bottom:1px solid var(--pvf-border)}
+.pvf-body .specs th{text-align:left;padding:8px 4px;font-weight:600;color:var(--pvf-muted);width:40%}
+.pvf-body .specs td{padding:8px 4px;color:var(--pvf-text);font-weight:500}
+.pvf-sconto{margin:12px 0;background:#ecfeff;border:1px solid #a5f3fc;border-radius:6px;padding:10px 14px}
+.pvf-sconto h4{font-size:13px;color:#0e7490;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.pvf-sconto .pvf-sconto-narr{font-size:12px;color:#0e7490;margin:0 0 8px;line-height:1.5;font-style:italic}
+.pvf-sconto ul{margin:0;padding-left:18px;font-size:13px}
+.pvf-sconto li{margin:3px 0;color:var(--pvf-text)}
+.pvf-sconto-amt{font-weight:800;color:#0e7490}
+.pvf-body .conditions{font-size:12px;color:var(--pvf-text);margin:12px 0;line-height:1.55;background:var(--pvf-bg-soft);padding:12px;border-radius:6px;border-left:3px solid var(--pvf-primary)}
+.pvf-body .conditions strong{color:var(--pvf-navy)}
+.pvf-body .ext-link{display:inline-block;font-size:12px;font-weight:600;margin:6px 0;text-decoration:none}
+.pvf-body .ext-link:hover{text-decoration:underline}
+.pvf-body .cta-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pvf-body .btn-primary{flex:1 1 auto;background:var(--pvf-primary);color:#fff;border:0;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center;min-width:140px}
+.pvf-body .btn-primary:hover{background:var(--pvf-primary-700);color:#fff}
+.pvf-body .btn-call{flex:0 0 auto;background:var(--pvf-teal);color:#fff;border:0;padding:12px 18px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap}
+.pvf-body .btn-call:hover{background:var(--pvf-primary);color:#fff}
+.pvf-body .non-partner{font-size:11px;color:var(--pvf-muted);font-style:italic;margin:10px 0 0;text-align:center;line-height:1.4}
+.pvf-fv p{margin:10px 0}
+.pvf-painlist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pvf-painlist > div{background:var(--pvf-bg-soft);border:1px solid var(--pvf-border);border-radius:8px;padding:14px 16px}
+.pvf-painlist h3{font-size:15px;margin:0 0 8px}
+.pvf-painlist h3.fisso-h{color:var(--pvf-primary)}
+.pvf-painlist h3.var-h{color:var(--pvf-warning)}
+.pvf-painlist ul{margin:6px 0 0;padding-left:18px}
+.pvf-painlist li{font-size:13px;margin:5px 0;line-height:1.5}
+.pvf-procon{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
+.pvf-procon th{background:var(--pvf-primary);color:#fff;padding:12px 14px;text-align:left;font-weight:700;font-size:13px}
+.pvf-procon td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);color:var(--pvf-text);vertical-align:top}
+.pvf-procon tr:last-child td{border-bottom:0}
+.pvf-procon .aspetto{font-weight:600;color:var(--pvf-navy);background:var(--pvf-bg-soft);width:24%}
+.pvf-procon .pro:before{content:"\2713 ";color:var(--pvf-success);font-weight:700}
+.pvf-procon .contro:before{content:"\2717 ";color:#ff2056;font-weight:700}
+.pvf-procon .neutral:before{content:"\2013 ";color:var(--pvf-subtle);font-weight:700}
+.pvf-tl{position:relative;padding:8px 0;margin:16px 0}
+.pvf-tl:before{content:"";position:absolute;left:30px;top:0;bottom:0;width:3px;background:var(--pvf-primary-100)}
+.pvf-tl-step{position:relative;padding:0 0 28px 80px;min-height:80px}
+.pvf-tl-step .num{position:absolute;left:14px;top:0;background:var(--pvf-primary);color:#fff;width:34px;height:34px;border-radius:50%;line-height:34px;text-align:center;font-weight:700;z-index:1;font-size:14px}
+.pvf-tl-step h4{margin:6px 0 4px}
+.pvf-tl-step p{margin:4px 0}
+.pvf-tl-step .meta{font-size:11px;color:var(--pvf-subtle);font-style:italic}
+.pvf-tl-step ul{margin:4px 0;padding-left:20px}
+.pvf-tl-step ul li{margin:3px 0}
+.pvf-vsa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.pvf-vsa-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:16px}
+.pvf-vsa-card h3{color:var(--pvf-primary);margin-top:0;margin-bottom:6px}
+.pvf-vsa-card p{font-size:13px;margin:8px 0;line-height:1.5}
+.pvf-vsa-card ul{font-size:13px;margin:6px 0;padding-left:18px}
+.pvf-vsa-card ul li{margin:3px 0}
+.pvf-vsa-card .meta-foot{font-size:12px;color:var(--pvf-subtle);text-transform:uppercase;letter-spacing:.5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--pvf-border)}
+.pvf-vsa-card .meta-foot strong{color:var(--pvf-navy)}
+.pvf-nv-table{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
+.pvf-nv-table th{background:var(--pvf-primary);color:#fff;padding:12px 14px;text-align:left;font-weight:700}
+.pvf-nv-table td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);vertical-align:top}
+.pvf-nv-table tr:last-child td{border-bottom:0}
+.pvf-nv-table td.servizio{font-weight:600;color:var(--pvf-navy);width:28%;background:var(--pvf-bg-soft)}
+.pvf-nv-table td.numero{font-weight:600;color:var(--pvf-navy);width:22%}
+.pvf-nv-table td.orari{font-size:12px;color:var(--pvf-muted);width:24%}
+.pvf-nv-table td.note{font-size:12px;color:var(--pvf-text);line-height:1.5}
+.pvf-carousel{position:relative;background:var(--pvf-bg-soft);padding:20px;border-radius:12px;margin:16px 0;overflow:hidden}
+.pvf-carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.pvf-carousel-card{flex:0 0 320px;background:#fff;border:1px solid var(--pvf-border);border-radius:10px;padding:18px;scroll-snap-align:start;display:flex;flex-direction:column}
+.pvf-carousel-meta{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pvf-carousel-src{padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;text-transform:uppercase}
+.pvf-carousel-src.reddit{background:#ff4500}
+.pvf-carousel-src.yt{background:#ff0000}
+.pvf-carousel-src.x{background:#000}
+.pvf-carousel-src.fb{background:#1877f2}
+.pvf-carousel-author{font-size:11px;color:var(--pvf-muted);font-weight:600}
+.pvf-carousel-card blockquote{font-size:13px;color:var(--pvf-text);font-style:italic;line-height:1.5;margin:8px 0;flex:1}
+.pvf-carousel-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;margin-top:8px}
+.pvf-carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:#fff;border:1px solid var(--pvf-border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:var(--pvf-shadow);color:var(--pvf-navy)}
+.pvf-carousel-nav.prev{left:6px}
+.pvf-carousel-nav.next{right:6px}
+@media(max-width:720px){
+.pvf-vsa,.pvf-painlist{grid-template-columns:1fr}
+details.pvf-card summary{grid-template-columns:auto 1fr auto;gap:10px;padding:12px 14px}
+details.pvf-card summary .pvf-sum-arrow{display:none}
+.pvf-sum-badges{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+.pvf-sum-name h3{font-size:14px}
+.pvf-sum-price{text-align:right}
+.pvf-sum-price .p{font-size:17px}
+.pvf-body .cta-row{flex-direction:column}
+.pvf-body .btn-primary,.pvf-body .btn-call{width:100%;flex:0 0 auto}
+.pvf-nv-table,.pvf-nv-table tbody,.pvf-nv-table tr,.pvf-nv-table td{display:block;width:100%}
+.pvf-nv-table thead{display:none}
+.pvf-nv-table tr{margin-bottom:10px;border:1px solid var(--pvf-border);border-radius:6px;overflow:hidden}
+.pvf-nv-table td{border-bottom:1px solid var(--pvf-border);padding:10px 12px}
+.pvf-nv-table td.servizio{background:var(--pvf-primary);color:#fff;width:100%;font-size:14px}
+.pvf-nv-table td.numero{font-size:16px;font-weight:700;color:var(--pvf-primary);width:100%}
+.pvf-nv-table td.orari,.pvf-nv-table td.note{width:100%;font-size:13px;color:var(--pvf-text)}
+.pvf-nv-table td:last-child{border-bottom:0}
+}
+</style>
+
+<style>
+.pvf-chart-acc{margin:18px 0;background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow)}
+.pvf-chart-acc[open]{border-color:var(--pvf-primary-100)}
+.pvf-chart-acc summary.pvf-chart-summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:14px;color:var(--pvf-primary);background:var(--pvf-primary-50);user-select:none;display:flex;align-items:center;gap:8px;font-family:inherit}
+.pvf-chart-acc summary.pvf-chart-summary::-webkit-details-marker{display:none}
+.pvf-chart-acc summary.pvf-chart-summary::marker{display:none}
+.pvf-chart-acc summary.pvf-chart-summary:after{content:" ▾";margin-left:auto;font-size:11px}
+.pvf-chart-acc[open] summary.pvf-chart-summary:after{content:" ▴"}
+.pvf-chart-icon{font-size:16px}
+.pvf-chart-body{padding:18px 20px;background:var(--pvf-bg-soft)}
+.pvf-chart-svg-wrap{background:#fff;border:1px solid var(--pvf-border);border-radius:6px;padding:12px;overflow-x:auto}
+.pvf-chart-svg{display:block;width:100%;height:auto;max-width:100%;font-family:inherit}
+.pvf-chart-svg .ax-line{stroke:#cbd5e1;stroke-width:1}
+.pvf-chart-svg .ax-tick{stroke:#cbd5e1;stroke-width:1}
+.pvf-chart-svg .ax-grid{stroke:#f1f5f9;stroke-width:1;stroke-dasharray:3 3}
+.pvf-chart-svg .ax-label{font-size:11px;fill:var(--pvf-muted)}
+.pvf-chart-svg .ax-title{font-size:11px;fill:var(--pvf-muted);font-weight:600}
+.pvf-chart-svg .line-pun{stroke:#64748b;stroke-width:2.2;fill:none}
+.pvf-chart-svg .line-fisso{stroke:var(--pvf-success);stroke-width:2.6;fill:none}
+.pvf-chart-svg .line-var{stroke:var(--pvf-warning);stroke-width:2.4;fill:none;stroke-dasharray:5 4}
+.pvf-chart-svg .pt-pun{fill:#64748b}
+.pvf-chart-svg .pt-fisso{fill:var(--pvf-success)}
+.pvf-chart-svg .pt-var{fill:var(--pvf-warning)}
+.pvf-chart-svg .legend-txt{font-size:11px;font-weight:600;fill:var(--pvf-text)}
+.pvf-chart-svg .legend-box{stroke-width:0}
+.pvf-chart-caption{margin-top:14px}
+.pvf-chart-intro{font-size:14px;line-height:1.55;color:var(--pvf-text);margin:6px 0 12px}
+.pvf-chart-takeaway-title{font-size:13px;font-weight:700;color:var(--pvf-navy);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.3px}
+.pvf-chart-takeaway{margin:6px 0 12px;padding-left:22px}
+.pvf-chart-takeaway li{font-size:13px;line-height:1.55;margin:5px 0;color:var(--pvf-text)}
+.pvf-chart-takeaway li strong{color:var(--pvf-navy)}
+.pvf-chart-method{font-size:11px;color:var(--pvf-subtle);margin:10px 0 0;line-height:1.5;border-top:1px solid var(--pvf-border);padding-top:10px}
+@media(max-width:720px){
+.pvf-chart-body{padding:14px}
+.pvf-chart-svg-wrap{padding:8px}
+.pvf-chart-acc summary.pvf-chart-summary{padding:12px 14px;font-size:13px}
+}
+.pvf-podio-tariff{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 14px}
+.pvf-podio-card{background:#fff;border:1px solid var(--pvf-border);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--pvf-shadow);position:relative;overflow:hidden}
+.pvf-podio-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pvf-primary)}
+.pvf-podio-card.gas:before{background:var(--pvf-warning)}
+.pvf-podio-label{font-size:11px;font-weight:700;color:var(--pvf-muted);text-transform:uppercase;letter-spacing:.4px}
+.pvf-podio-axis-pill{display:inline-block;background:var(--pvf-primary-50);color:var(--pvf-primary);padding:3px 9px;border-radius:9999px;font-size:11px;font-weight:700;margin:0}
+.pvf-podio-axis-pill.gas{background:#fff7ed;color:var(--pvf-warning)}
+.pvf-podio-name{font-size:17px;font-weight:800;color:var(--pvf-navy);margin:2px 0;line-height:1.3}
+.pvf-podio-price{font-size:22px;font-weight:800;color:var(--pvf-primary);line-height:1}
+.pvf-podio-card.gas .pvf-podio-price{color:var(--pvf-warning)}
+.pvf-podio-price small{font-size:12px;font-weight:500;color:var(--pvf-muted)}
+.pvf-podio-blurb{font-size:12px;color:var(--pvf-muted);line-height:1.45}
+@media(max-width:720px){
+.pvf-podio-tariff{grid-template-columns:1fr;gap:12px}
+.pvf-podio-card{padding:14px 16px}
+.pvf-podio-name{font-size:16px}
+.pvf-podio-price{font-size:20px}
+}
+</style>
+
+<div class="pvf-wrap">
+<p>In questa pagina raccogliamo tutte le offerte <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/" rel="noopener">Sorgenia</a> a prezzo fisso ancora attive sul mercato libero, sia per la luce sia per il gas. Sotto trovi due podio: la migliore offerta luce e la migliore offerta gas, entrambe a prezzo fisso. Più in basso dividiamo il listino in due sezioni — prima tutte le luce prezzo fisso, poi tutte le gas prezzo fisso — e per ciascuna un grafico interattivo mostra come si è mossa la migliore offerta prezzo fisso contro l'andamento dell'indice PUN e contro la migliore offerta variabile negli ultimi mesi. Per capire quando conviene il variabile apri la guida <a href="https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/">prezzo fisso o indicizzato</a>.</p>
+<div class="pvf-podio-tariff">
+<div class="pvf-podio-card luce">
+<span class="pvf-podio-label">Migliore offerta fisso luce</span>
+<span class="pvf-podio-axis-pill">luce · fisso</span>
+<div class="pvf-podio-name">Next Energy Hybrid</div>
+<div class="pvf-podio-price">67,62 €/mese <small>(stima consumi medi)</small></div>
+<div class="pvf-podio-blurb">prezzo fisso, durata 12 mesi</div>
+</div>
+<div class="pvf-podio-card gas">
+<span class="pvf-podio-label">Migliore offerta fisso gas</span>
+<span class="pvf-podio-axis-pill gas">gas · fisso</span>
+<div class="pvf-podio-name">Next Energy Smart Gas</div>
+<div class="pvf-podio-price">173,34 €/mese <small>(stima consumi medi)</small></div>
+<div class="pvf-podio-blurb">prezzo fisso, durata 12 mesi</div>
+</div>
+</div>
+<details class="pvf-stima-acc">
+<summary>Come calcoliamo le stime in bolletta</summary>
+<div class="pvf-stima-body">
+<p>Le stime mensili partono da un <strong>consumo medio italiano</strong>: 2.700 kWh/anno per la luce (225 kWh/mese, potenza 3 kW) e 1.400 Smc/anno per il gas (~117 Smc/mese), in regime <em>domestico residente</em>.</p>
+<p>Includiamo tutte le voci che compongono la bolletta secondo le formule ARERA:</p>
+<ul>
+<li><strong>Materia energia</strong>: prezzo €/kWh o €/Smc dell'offerta × consumo + quota fissa annua del fornitore (CCV/12). Per la luce applichiamo il fattore di perdita di rete (1,102). Per offerte variabili, usiamo il PUN o il PSV medio + lo spread del fornitore.</li>
+<li><strong>Trasporto e gestione contatore</strong>: TIT t1 (fissa) + TIT t2 (potenza × kW) + TIT t3 (variabile × kWh) per la luce; quota fissa + quota variabile per il gas.</li>
+<li><strong>Oneri di sistema</strong>: ASOS + ARIM × consumo per la luce; GS+RS+UG1+RE+UG2 × Smc per il gas.</li>
+<li><strong>Imposte</strong>: accise sul consumo oltre la soglia esente residente (luce) o a scaglioni (gas).</li>
+<li><strong>Sconti</strong>: bonus una-tantum del fornitore distribuiti sull'anno (se presenti).</li>
+<li><strong>IVA</strong>: 10% sul totale per la luce; 22% sulle quote fisse + 10/22% sul consumo per il gas (in base alla soglia 480 Smc/anno).</li>
+</ul>
+<p>I prezzi €/kWh ed €/Smc nelle card vengono dal portale ARERA aggiornato al <!-- WP placeholder -->. Il valore in bolletta che paghi può variare in base a fascia oraria, residenza, sconti specifici e variazioni del PUN/PSV nei mesi futuri.</p>
+</div>
+</details>
+<p><span class="pvf-arera-pill">Dati ARERA aggiornati al <!-- WP placeholder --></span></p>
+</div>
+<div style="padding:14px;background:#5a52ff;color:#fff;border-radius:8px;text-align:center;margin:14px 0">[ppn-cta-block-double Papernest CTA]</div>
+<div style="padding:14px;background:#5a52ff;color:#fff;border-radius:8px;text-align:center;margin:14px 0">[ppn-cta-block-double Papernest CTA]</div>
+<!-- WP placeholder -->
+
+<hr>
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="offerte-luce">Tutto il listino luce a prezzo fisso a maggio 2026</h2>
+<p>Le 1 tariffe luce Sorgenia prezzo fisso sono qui in dashboard, una sotto l'altra. Vedi €/kWh effettivo, durata del blocco, codice ARERA e una stima della bolletta su 225 kWh/mese.</p>
+<div class="pvf-list">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Next Energy Hybrid</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 67,62 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 2.700 kWh/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/kWh</th><td>0.13299 €/kWh (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>114.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000390ESFML01XXES013969010000000</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/kWh bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.sorgenia.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su sorgenia.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Sorgenia — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+</div>
+<details class="pvf-chart-acc">
+<summary class="pvf-chart-summary"><span class="pvf-chart-icon">📊</span> Andamento ultimi mesi della migliore luce prezzo fisso</summary>
+<div class="pvf-chart-body">
+<div class="pvf-chart-svg-wrap"><svg class="pvf-chart-svg" viewBox="0 0 760 380" role="img" aria-label="Andamento PUN vs migliore luce fisso vs migliore luce variabile"><line class="ax-grid" x1="64" y1="324.0" x2="736" y2="324.0"/><text class="ax-label" x="56" y="328.0" text-anchor="end">0.088</text><line class="ax-grid" x1="64" y1="249.0" x2="736" y2="249.0"/><text class="ax-label" x="56" y="253.0" text-anchor="end">0.113</text><line class="ax-grid" x1="64" y1="174.0" x2="736" y2="174.0"/><text class="ax-label" x="56" y="178.0" text-anchor="end">0.139</text><line class="ax-grid" x1="64" y1="99.0" x2="736" y2="99.0"/><text class="ax-label" x="56" y="103.0" text-anchor="end">0.164</text><line class="ax-grid" x1="64" y1="24.0" x2="736" y2="24.0"/><text class="ax-label" x="56" y="28.0" text-anchor="end">0.190</text><line class="ax-line" x1="64" y1="324" x2="736" y2="324"/><line class="ax-line" x1="64" y1="24" x2="64" y2="324"/><line class="ax-tick" x1="64.0" y1="324" x2="64.0" y2="329"/><text class="ax-label" x="64.0" y="342" text-anchor="middle">07 gen</text><line class="ax-tick" x1="232.0" y1="324" x2="232.0" y2="329"/><text class="ax-label" x="232.0" y="342" text-anchor="middle">27 gen</text><line class="ax-tick" x1="400.0" y1="324" x2="400.0" y2="329"/><text class="ax-label" x="400.0" y="342" text-anchor="middle">03 feb</text><line class="ax-tick" x1="568.0" y1="324" x2="568.0" y2="329"/><text class="ax-label" x="568.0" y="342" text-anchor="middle">23 mar</text><line class="ax-tick" x1="736.0" y1="324" x2="736.0" y2="329"/><text class="ax-label" x="736.0" y="342" text-anchor="middle">18 mag</text><text class="ax-title" x="14" y="174.0" transform="rotate(-90,14,174.0)" text-anchor="middle">€/kWh</text><polyline class="line-pun" points="64.0,192.2 232.0,192.2 400.0,246.1 568.0,160.6 736.0,225.8"/><polyline class="line-fisso" points="232.0,278.2 400.0,270.9 568.0,97.0 736.0,191.3"/><polyline class="line-var" points="64.0,168.6 232.0,168.6 400.0,222.5 568.0,137.0 736.0,202.2"/><g><circle class="pt-pun" cx="64.0" cy="192.2" r="3"/><circle class="pt-pun" cx="232.0" cy="192.2" r="3"/><circle class="pt-pun" cx="400.0" cy="246.1" r="3"/><circle class="pt-pun" cx="568.0" cy="160.6" r="3"/><circle class="pt-pun" cx="736.0" cy="225.8" r="3"/></g><g><circle class="pt-fisso" cx="232.0" cy="278.2" r="3"/><circle class="pt-fisso" cx="400.0" cy="270.9" r="3"/><circle class="pt-fisso" cx="568.0" cy="97.0" r="3"/><circle class="pt-fisso" cx="736.0" cy="191.3" r="3"/></g><g><circle class="pt-var" cx="64.0" cy="168.6" r="3"/><circle class="pt-var" cx="232.0" cy="168.6" r="3"/><circle class="pt-var" cx="400.0" cy="222.5" r="3"/><circle class="pt-var" cx="568.0" cy="137.0" r="3"/><circle class="pt-var" cx="736.0" cy="202.2" r="3"/></g><g transform="translate(72,32)"><rect class="legend-box pt-pun" x="0" y="0" width="14" height="14"/><text class="legend-txt" x="20" y="11">PUN</text><rect class="legend-box pt-fisso" x="80" y="0" width="14" height="14"/><text class="legend-txt" x="100" y="11">Migliore luce fisso</text><rect class="legend-box pt-var" x="240" y="0" width="14" height="14"/><text class="legend-txt" x="260" y="11">Migliore luce variabile</text></g></svg></div>
+<div class="pvf-chart-caption">
+<p class="pvf-chart-intro">Sotto trovi il confronto visivo degli ultimi mesi tra la <strong>luce  prezzo fisso</strong> (Next Energy Hybrid), l'<strong>indice PUN</strong> e la <strong>luce  variabile</strong> (Next Energy Sunlight Luce). Tre linee per capire come si comportano un prezzo bloccato e uno indicizzato quando il mercato si muove.</p>
+<h4 class="pvf-chart-takeaway-title">Cosa dice il grafico</h4>
+<ul class="pvf-chart-takeaway">
+<li>Il <strong>PUN</strong> si è mosso di <strong>0.029 €/kWh</strong> nel periodo; la <strong>migliore luce a prezzo fisso</strong> di <strong>0.062 €/kWh</strong>.</li>
+<li>Nei picchi del periodo, la <strong>fissa</strong> è risultata più alta della <strong>variabile</strong> di <strong>0.014 €/kWh</strong>: chi era sul variabile ha pagato meno in quei momenti.</li>
+<li>Il <strong>prezzo fisso</strong> blocca il valore in €/kWh per la durata del contratto: la bolletta è prevedibile, immune a oscillazioni PUN.</li>
+<li>Il <strong>prezzo variabile</strong> segue il PUN + spread fisso del fornitore: ottimo quando l'indice scende, doloroso quando sale.</li>
+</ul>
+<p class="pvf-chart-method"><em>Dati offerte: ARERA Portale Offerte, snapshot da gennaio a 2026-05 2026. Indice PUN: media mensile GME. Linea variabile ricostruita come PUN + spread del fornitore (spread costante per contratto): è la formula con cui le offerte indicizzate vengono fatturate.</em></p>
+</div>
+</div>
+</details>
+
+</div>
+
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="offerte-gas">Listino gas a prezzo fisso aggiornato</h2>
+<p>Il versante gas di Sorgenia a prezzo fisso comprende 1 offerte attive. Scorri sotto per €/Smc, durata, codice ARERA e stima della bolletta su consumi standard.</p>
+<div class="pvf-list">
+<details class="pvf-card" data-tipo="fisso">
+<summary>
+<div class="pvf-sum-badges"><span class="pvf-badge-tipo">Fisso</span><span class="pvf-badge-dur">12m</span></div>
+<div class="pvf-sum-name"><h3>Next Energy Smart Gas</h3><span class="sub">Tariffa fissa</span></div>
+<div class="pvf-sum-price"><div class="p">~ 173,34 €<small>/mese</small></div></div>
+<div class="pvf-sum-arrow">▾</div>
+</summary>
+<div class="pvf-body">
+<p class="disclaimer">Stima per 1.400 Smc/anno · IVA inclusa</p>
+<table class="specs">
+<tr><th>Prezzo €/Smc</th><td>0.72000 €/Smc (fisso 12m)</td></tr><tr><th>CCV (quota fissa)</th><td>144.00000 €/anno</td></tr><tr><th>Durata blocco</th><td>12m</td></tr><tr><th>Codice offerta ARERA</th><td style="font-size:11px;color:var(--pvf-subtle)">000390GSFML01XXGS013961010000000</td></tr><tr><th>Mercato</th><td>Libero · Domestico</td></tr>
+</table>
+
+<p class="conditions"><strong>Condizioni</strong>: prezzo €/Smc bloccato 12m, no indicizzazione.</p>
+<a class="ext-link" href="https://www.sorgenia.it/luce-e-gas" rel="noopener" target="_blank">↗ Pagina ufficiale su sorgenia.it</a>
+<div class="cta-row">
+<a class="btn-primary" href="/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/">Scopri di più</a>
+<a class="btn-call" href="tel:0294756803">📞 02 94 75 68 03</a>
+</div>
+<p class="non-partner">papernest non è partner di Sorgenia — il nostro consulente ti aiuta a confrontare e scegliere l'offerta migliore</p>
+</div>
+</details>
+
+</div>
+<details class="pvf-chart-acc">
+<summary class="pvf-chart-summary"><span class="pvf-chart-icon">📊</span> Andamento ultimi mesi della migliore gas prezzo fisso</summary>
+<div class="pvf-chart-body">
+<div class="pvf-chart-svg-wrap"><svg class="pvf-chart-svg" viewBox="0 0 760 380" role="img" aria-label="Andamento PSV vs migliore gas fisso vs migliore gas variabile"><line class="ax-grid" x1="64" y1="324.0" x2="736" y2="324.0"/><text class="ax-label" x="56" y="328.0" text-anchor="end">0.318</text><line class="ax-grid" x1="64" y1="249.0" x2="736" y2="249.0"/><text class="ax-label" x="56" y="253.0" text-anchor="end">0.442</text><line class="ax-grid" x1="64" y1="174.0" x2="736" y2="174.0"/><text class="ax-label" x="56" y="178.0" text-anchor="end">0.566</text><line class="ax-grid" x1="64" y1="99.0" x2="736" y2="99.0"/><text class="ax-label" x="56" y="103.0" text-anchor="end">0.690</text><line class="ax-grid" x1="64" y1="24.0" x2="736" y2="24.0"/><text class="ax-label" x="56" y="28.0" text-anchor="end">0.814</text><line class="ax-line" x1="64" y1="324" x2="736" y2="324"/><line class="ax-line" x1="64" y1="24" x2="64" y2="324"/><line class="ax-tick" x1="64.0" y1="324" x2="64.0" y2="329"/><text class="ax-label" x="64.0" y="342" text-anchor="middle">07 gen</text><line class="ax-tick" x1="232.0" y1="324" x2="232.0" y2="329"/><text class="ax-label" x="232.0" y="342" text-anchor="middle">27 gen</text><line class="ax-tick" x1="400.0" y1="324" x2="400.0" y2="329"/><text class="ax-label" x="400.0" y="342" text-anchor="middle">03 feb</text><line class="ax-tick" x1="568.0" y1="324" x2="568.0" y2="329"/><text class="ax-label" x="568.0" y="342" text-anchor="middle">23 mar</text><line class="ax-tick" x1="736.0" y1="324" x2="736.0" y2="329"/><text class="ax-label" x="736.0" y="342" text-anchor="middle">18 mag</text><text class="ax-title" x="14" y="174.0" transform="rotate(-90,14,174.0)" text-anchor="middle">€/Smc</text><polyline class="line-pun" points="64.0,272.0 232.0,272.0 400.0,290.1 568.0,178.9 736.0,222.4"/><polyline class="line-fisso" points="568.0,123.3 736.0,141.4"/><polyline class="line-var" points="64.0,181.3 232.0,181.3 400.0,199.4 568.0,88.2 736.0,131.7"/><g><circle class="pt-pun" cx="64.0" cy="272.0" r="3"/><circle class="pt-pun" cx="232.0" cy="272.0" r="3"/><circle class="pt-pun" cx="400.0" cy="290.1" r="3"/><circle class="pt-pun" cx="568.0" cy="178.9" r="3"/><circle class="pt-pun" cx="736.0" cy="222.4" r="3"/></g><g><circle class="pt-fisso" cx="568.0" cy="123.3" r="3"/><circle class="pt-fisso" cx="736.0" cy="141.4" r="3"/></g><g><circle class="pt-var" cx="64.0" cy="181.3" r="3"/><circle class="pt-var" cx="232.0" cy="181.3" r="3"/><circle class="pt-var" cx="400.0" cy="199.4" r="3"/><circle class="pt-var" cx="568.0" cy="88.2" r="3"/><circle class="pt-var" cx="736.0" cy="131.7" r="3"/></g><g transform="translate(72,32)"><rect class="legend-box pt-pun" x="0" y="0" width="14" height="14"/><text class="legend-txt" x="20" y="11">PSV</text><rect class="legend-box pt-fisso" x="80" y="0" width="14" height="14"/><text class="legend-txt" x="100" y="11">Migliore gas fisso</text><rect class="legend-box pt-var" x="240" y="0" width="14" height="14"/><text class="legend-txt" x="260" y="11">Migliore gas variabile</text></g></svg></div>
+<div class="pvf-chart-caption">
+<p class="pvf-chart-intro">Sotto trovi il confronto visivo degli ultimi mesi tra il <strong>gas  prezzo fisso</strong> (Next Energy Smart Gas), l'<strong>indice PSV</strong> e il <strong>gas  variabile</strong> (Next Energy Sunlight Gas). Tre linee per capire come si comportano un prezzo bloccato e uno indicizzato quando il mercato si muove.</p>
+<h4 class="pvf-chart-takeaway-title">Cosa dice il grafico</h4>
+<ul class="pvf-chart-takeaway">
+<li>Il <strong>PSV</strong> si è mosso di <strong>0.184 €/Smc</strong> nel periodo; la <strong>migliore gas a prezzo fisso</strong> di <strong>0.030 €/Smc</strong>.</li>
+<li>Al picco del periodo, la <strong>variabile</strong> ha superato la <strong>fissa</strong> di <strong>0.058 €/Smc</strong>: chi aveva il prezzo bloccato ha pagato meno in quel momento.</li>
+<li>Il <strong>prezzo fisso</strong> blocca il valore in €/Smc per la durata del contratto: la bolletta è prevedibile, immune a oscillazioni PSV.</li>
+<li>Il <strong>prezzo variabile</strong> segue il PSV + spread fisso del fornitore: ottimo quando l'indice scende, doloroso quando sale.</li>
+</ul>
+<p class="pvf-chart-method"><em>Dati offerte: ARERA Portale Offerte, snapshot da gennaio a 2026-05 2026. Indice PSV: media mensile GME. Linea variabile ricostruita come PSV + spread del fornitore (spread costante per contratto): è la formula con cui le offerte indicizzate vengono fatturate.</em></p>
+</div>
+</div>
+</details>
+
+</div>
+
+<!-- WP placeholder -->
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="fisso-variabile">Cosa cambia davvero tra fisso e variabile</h2>
+<div class="pvf-fv">
+<p>La differenza vera non sta nel prezzo nominale. Sta in <strong>come quel prezzo reagisce nel tempo</strong>.</p>
+<p>Con il <strong>prezzo fisso</strong> blocchi il valore €/kWh per 12 o 24 mesi. La bolletta resta uguale anche se il mercato si muove.</p>
+<p>Con il <strong>prezzo variabile</strong> il costo segue il <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">PUN</a>. Paghi meno se i prezzi all'ingrosso scendono. Paghi di più se salgono.</p>
+<p>Quale conviene dipende da te. Vuoi prevedibilità o flessibilità? Vuoi dimenticare la bolletta per un anno o sei disposto a guardarla ogni mese?</p>
+<div class="pvf-painlist">
+<div>
+<h3 class="pvf-h3 fisso-h">Quando il prezzo fisso non conviene</h3>
+<ul>
+<li>Il mercato scende e tu paghi sopra il prezzo medio</li>
+<li>Cambi casa prima della scadenza e paghi penali di recesso</li>
+<li>Bloccato a un valore alto firmato in pieno shock geopolitico</li>
+</ul>
+</div>
+<div>
+<h3 class="pvf-h3 var-h">Quando il prezzo variabile non conviene</h3>
+<ul>
+<li>Il PUN schizza in alto e la bolletta raddoppia in un mese</li>
+<li>Inverno freddo o crisi internazionale: spread fisso ma indice fuori controllo</li>
+<li>Budget rigido e stipendio fisso, ma costi che cambiano ogni mese</li>
+</ul>
+</div>
+</div>
+<h3 class="pvf-h3">Confronto pro e contro: fisso vs variabile</h3>
+<table class="pvf-procon">
+<thead><tr><th>Aspetto</th><th>Fisso</th><th>Variabile</th></tr></thead>
+<tbody>
+<tr><td class="aspetto">Prevedibilità</td><td class="pro">Bolletta uguale 12-24 mesi, zero sorprese</td><td class="contro">Bolletta cambia ogni mese</td></tr>
+<tr><td class="aspetto">Reazione a shock</td><td class="pro">Hedging contro rincari geopolitici</td><td class="contro">Esposto a rincari (anche +25%)</td></tr>
+<tr><td class="aspetto">Reazione a ribassi</td><td class="contro">Se il PUN scende, paghi più del mercato</td><td class="pro">Cogli i ribassi automaticamente</td></tr>
+<tr><td class="aspetto">Costo medio</td><td class="contro">+12% di premio per la stabilità</td><td class="pro">Più basso in periodi di PUN calmo</td></tr>
+<tr><td class="aspetto">Offerte disponibili</td><td class="pro">2 offerte fisse</td><td class="pro">0 offerte variabili</td></tr>
+<tr><td class="aspetto">Recesso anticipato</td><td class="contro">Costi rivendita energia</td><td class="pro">Senza penali dopo 12 mesi</td></tr>
+<tr><td class="aspetto">Indicato per</td><td class="neutral">Famiglie con budget rigido</td><td class="neutral">Chi monitora il mercato</td></tr>
+<tr><td class="aspetto">Verdetto</td><td class="pro">Tranquillità a 12-24 mesi</td><td class="pro">Flessibilità su orizzonte breve</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- WP placeholder -->
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="cambio-fornitore">Lo switch dura 30-60 giorni, ecco le tappe</h2>
+<p>Cambiare fornitore luce e gas a Sorgenia è gratuito e richiede 30-60 giorni totali. Non c'è interruzione della fornitura: la procedura di switch è gestita interamente da Sorgenia col tuo distributore locale. Ecco la timeline dettagliata con i documenti da preparare.</p>
+<div class="pvf-tl">
+<div class="pvf-tl-step">
+<div class="num">1</div>
+<h4 class="pvf-h4">Scegli l'offerta Sorgenia · giorno 0</h4>
+<p>Confronta nelle card sopra, leggi condizioni, fasce orarie e penali. Decidi tra fisso o variabile. Se non sai quale scegliere, usa il <a href="https://www.papernest.it/luce-gas/risultati-preventivo/">comparatore</a> papernest.</p>
+<p class="meta">Tempo: 10-15 minuti di analisi</p>
+</div>
+<div class="pvf-tl-step">
+<div class="num">2</div>
+<h4 class="pvf-h4">Prepara i documenti · giorno 0-1</h4>
+<p>Per firmare contratto Sorgenia serve:</p>
+<ul>
+<li><strong>Codice POD/PDR</strong> (14 caratteri, sulla <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a>)</li>
+<li>Documento d'identità + codice fiscale</li>
+<li>IBAN per domiciliazione (obbligatoria su molte offerte)</li>
+<li>Indirizzo fornitura completo</li>
+<li>Letture contatore aggiornate (richieste solo per <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/voltura/">voltura</a>, non per cambio fornitore standard)</li>
+</ul>
+</div>
+<div class="pvf-tl-step">
+<div class="num">3</div>
+<h4 class="pvf-h4">Firma contratto Sorgenia · giorno 1-2</h4>
+<p>Tre canali disponibili:</p>
+<ul>
+<li><strong>Online</strong>: form su sorgenia.it (10 min con SPID/CIE)</li>
+<li><strong>Telefono</strong>: numero verde 02 4445 5050</li>
+<li><strong>App MySorgenia</strong>: via SPID, attivazione veloce</li>
+</ul>
+<p>Sorgenia ti manda contratto via email per firma digitale. Conserva il PDF.</p>
+<p class="meta">Costo: gratuito (cambio fornitore non ha costi). 25-50€ per voltura/subentro</p>
+</div>
+<div class="pvf-tl-step">
+<div class="num">4</div>
+<h4 class="pvf-h4">Diritto di recesso · giorno 3-16</h4>
+<p>Hai <strong>14 giorni</strong> di diritto di ripensamento (D.Lgs 206/2005, art. 52). Puoi annullare il contratto senza penali. Modalità: raccomandata A/R o PEC al servizio clienti Sorgenia.</p>
+</div>
+<div class="pvf-tl-step">
+<div class="num">5</div>
+<h4 class="pvf-h4">Switch automatico · giorno 30-60</h4>
+<p>Sorgenia invia richiesta switch al distributore locale (Italgas). Il vecchio fornitore cessa il contratto entro <strong>30 giorni</strong> (Delibera ARERA 487/2015). Lo switch effettivo avviene il <strong>1° del mese successivo</strong>. Nessun blackout.</p>
+<p class="meta">Casi speciali: morosità non sanate possono bloccare lo switch</p>
+</div>
+<div class="pvf-tl-step">
+<div class="num">6</div>
+<h4 class="pvf-h4">Prima bolletta Sorgenia · giorno 60-90</h4>
+<p>Ricevi prima bolletta Sorgenia con la nuova tariffa. Il vecchio fornitore manda <a href="https://www.papernest.it/luce-gas/bolletta/conguaglio/">conguaglio</a> finale. Se trovi anomalie, contatta Sorgenia entro 30 giorni.</p>
+</div>
+</div>
+</div>
+
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="vsa">Differenze tra voltura, subentro e allaccio</h2>
+<p>Tre procedure, tre situazioni diverse, tre listini di costo. Sotto le distinzioni chiare per non sbagliare richiesta a Sorgenia.</p>
+<div class="pvf-vsa">
+<div class="pvf-vsa-card">
+<h3 class="pvf-h3">Voltura luce e gas</h3>
+<p>Trasferimento del contratto al tuo nome <strong>senza interrompere</strong> la fornitura. Per nuovo inquilino, eredità o cambio intestatario.</p>
+<h4 class="pvf-h4">Documenti</h4>
+<ul>
+<li>Codice POD/PDR</li>
+<li>Documento + CF nuovo intestatario</li>
+<li>Letture contatore al passaggio</li>
+<li>Atto compravendita o affitto</li>
+</ul>
+<p class="meta-foot"><strong>Tempi</strong>: 7-15 gg lavorativi · <strong>Costo</strong>: ~32€ + bolli</p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/voltura/">voltura Sorgenia</a></p>
+</div>
+<div class="pvf-vsa-card">
+<h3 class="pvf-h3">Subentro luce e gas</h3>
+<p>Riattivazione su <strong>contatore disattivato</strong>. Si usa quando la fornitura è chiusa da almeno 30 giorni e l'ex intestatario ha disdetto.</p>
+<h4 class="pvf-h4">Documenti</h4>
+<ul>
+<li>Codice POD/PDR se visibile sul contatore</li>
+<li>Tipologia contatore (mono/bioraria)</li>
+<li>Atto proprietà o contratto affitto</li>
+<li>Documento + CF nuovo intestatario</li>
+</ul>
+<p class="meta-foot"><strong>Tempi</strong>: 5-7 gg lavorativi · <strong>Costo</strong>: ~70-100€ + deposito cauzionale</p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/subentro/">subentro Sorgenia</a></p>
+</div>
+<div class="pvf-vsa-card">
+<h3 class="pvf-h3">Allaccio nuovo</h3>
+<p><strong>Nuovo contatore</strong> su immobile mai allacciato. Tipico di nuove costruzioni e immobili rurali. Richiede sopralluogo e lavori del distributore.</p>
+<h4 class="pvf-h4">Documenti</h4>
+<ul>
+<li>Visura catastale immobile</li>
+<li>Permesso di costruire o agibilità</li>
+<li>Potenza richiesta (3 kW domestico standard)</li>
+<li>Documento + CF</li>
+</ul>
+<p class="meta-foot"><strong>Tempi</strong>: 30-60 gg · <strong>Costo</strong>: 350-700€ in base a distanza rete</p>
+<p style="font-size:11px;color:var(--pvf-muted);margin-top:6px"><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/allaccio/">allaccio Sorgenia</a></p>
+</div>
+</div>
+</div>
+
+<div class="pvf-wrap">
+<h2 class="pvf-h2" id="numero-verde">Chi chiamare e per quale motivo</h2>
+<p>Sorgenia S.p.A. segmenta l'assistenza su numeri verde dedicati: clienti, nuove sottoscrizioni, partita IVA, reclami. Sotto la tabella per scegliere il numero corretto.</p>
+<table class="pvf-nv-table">
+<thead><tr><th>Servizio</th><th>Numero</th><th>Orari</th><th>Note</th></tr></thead>
+<tbody>
+<tr>
+<td class="servizio">Servizio clienti</td>
+<td class="numero">800 290 290</td>
+<td class="orari">Lun-Ven 8-22 · Sab 8-18</td>
+<td class="note">Bolletta, contratto, modifiche, conguagli per clienti già attivi Sorgenia. Gratuito da fisso e mobile.</td>
+</tr>
+<tr>
+<td class="servizio">Nuovi clienti</td>
+<td class="numero">02 4445 5050</td>
+<td class="orari">Lun-Ven 8-21 · Sab 9-18</td>
+<td class="note">Sottoscrizione offerte, info commerciali, attivazione contratto.</td>
+</tr>
+<tr>
+<td class="servizio">Disservizi e reclami</td>
+<td class="numero">800 290 290</td>
+<td class="orari">Lun-Ven 8-22 · Sab 8-18</td>
+<td class="note">Bolletta sbagliata, doppia fatturazione, attivazione mancata. PEC: <code>sorgenia@pec.sorgenia.it</code> · richiesta scritta consigliata.</td>
+</tr>
+<tr>
+<td class="servizio">Business / partita IVA</td>
+<td class="numero">800 698 020</td>
+<td class="orari">Lun-Ven 9-19</td>
+<td class="note">Offerte aziendali, condomini, multi-utenza · linea dedicata.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="pvf-wrap">
+<h2 class="pvf-h2">Cosa funziona e cosa no secondo i clienti</h2>
+<p>Sotto trovi una selezione di <strong>commenti pubblicati online</strong> da utenti reali — Reddit, YouTube e X — che hanno Sorgenia S.p.A. come fornitore. Scorri per leggere il loro punto di vista su tariffe, app, customer care e processo di switch.</p>
+<div class="pvf-carousel" data-pvf-carousel>
+<button class="pvf-carousel-nav prev" type="button" aria-label="Precedente" data-pvf-carousel-prev>‹</button>
+<button class="pvf-carousel-nav next" type="button" aria-label="Successivo" data-pvf-carousel-next>›</button>
+<div class="pvf-carousel-track" data-pvf-carousel-track>
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src x">X (Twitter)</span><span class="pvf-carousel-author">@SuperErmy</span></div>
+<blockquote>"Gestore Sorgenia? Da 4 mesi tra luce e gas sto pagando €500 al mese e vivo da sola."</blockquote>
+<a class="pvf-carousel-link" href="https://x.com/SuperErmy/status/1912789757181968829" rel="noopener">Vai al thread →</a>
+</article>
+
+<article class="pvf-carousel-card">
+<div class="pvf-carousel-meta"><span class="pvf-carousel-src x">X (Twitter)</span><span class="pvf-carousel-author">Toni</span></div>
+<blockquote>"Sono passato a Sorgenia 4 anni fa, mi ci trovo benissimo rispetto al precedente gestore."</blockquote>
+<a class="pvf-carousel-link" href="#" rel="noopener">Vai al thread →</a>
+</article>
+
+</div>
+</div>
+<script>setTimeout(function(){try{
+var carousels=document.querySelectorAll('[data-pvf-carousel]');
+carousels.forEach(function(car){
+var track=car.querySelector('[data-pvf-carousel-track]');
+var prev=car.querySelector('[data-pvf-carousel-prev]');
+var next=car.querySelector('[data-pvf-carousel-next]');
+if(!track||!prev||!next)return;
+function step(){var c=track.querySelector('.pvf-carousel-card');return c?c.getBoundingClientRect().width+14:340;}
+prev.addEventListener('click',function(e){e.preventDefault();track.scrollBy({left:-step(),behavior:'smooth'});});
+next.addEventListener('click',function(e){e.preventDefault();track.scrollBy({left:step(),behavior:'smooth'});});
+function sync(){var max=track.scrollWidth-track.clientWidth-2;prev.style.opacity=track.scrollLeft<=2?'0.4':'1';next.style.opacity=track.scrollLeft>=max?'0.4':'1';}
+track.addEventListener('scroll',sync);sync();
+});
+}catch(e){}},300);</script>
+<div style="padding:14px;background:#5a52ff;color:#fff;border-radius:8px;text-align:center;margin:14px 0">[ppn-cta-block-double Papernest CTA]</div>
+<div style="padding:14px;background:#5a52ff;color:#fff;border-radius:8px;text-align:center;margin:14px 0">[ppn-cta-block-double Papernest CTA]</div>
+</div>
+
+<!-- WP placeholder -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.sorgenia.it#org","name":"Sorgenia S.p.A.","url":"https://www.sorgenia.it","address":{"@type":"PostalAddress","addressLocality":"Milano"},"legalName":"Sorgenia S.p.A.","logo":{"@type":"ImageObject","url":"https://www.papernest.it/wp-content/uploads/sites/8/2022/01/sorgenia-logo.png"},"foundingDate":"1999","contactPoint":[{"@type":"ContactPoint","telephone":"+39800290290","contactType":"customer service","availableLanguage":"Italian","areaServed":"IT"},{"@type":"ContactPoint","telephone":"+390244455050","contactType":"sales","availableLanguage":"Italian","areaServed":"IT"},{"@type":"ContactPoint","telephone":"+39803500","contactType":"technical support","availableLanguage":"Italian","areaServed":"IT"}],"areaServed":{"@type":"Country","name":"Italia"}},{"@type":"WebSite","@id":"https://www.papernest.it#website","url":"https://www.papernest.it","name":"Papernest Italia"},{"@type":"WebPage","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#webpage","url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/","name":"Offerte Sorgenia a prezzo fisso di maggio 2026","isPartOf":{"@id":"https://www.papernest.it#website"},"description":"Confronta le offerte Sorgenia a prezzo fisso di maggio 2026: luce e gas con prezzo bloccato, energia green, app MySorgenia, dati ARERA e recensioni reali.","datePublished":"2026-05-18","inLanguage":"it-IT"},{"@type":"Article","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#article","headline":"Offerte Sorgenia a prezzo fisso di maggio 2026","mainEntityOfPage":{"@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#webpage"},"about":{"@id":"https://www.sorgenia.it#org"},"datePublished":"2026-05-18","dateModified":"2026-05-18","inLanguage":"it-IT","author":{"@type":"Organization","name":"papernest"},"publisher":{"@type":"Organization","name":"Papernest Italia","url":"https://www.papernest.it"}},{"@type":"ItemList","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#itemlist","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Offer","name":"Next Energy Hybrid","description":"Prezzo fisso bloccato 12 mesi a 0.13299 €/kWh. CCV 114.00 €/anno. Codice ARERA 000390ESFML01XXES013969010000000.","category":"Tariffa fissa","priceCurrency":"EUR","areaServed":{"@type":"Country","name":"Italia"},"availability":"https://schema.org/InStock","seller":{"@id":"https://www.sorgenia.it#org"},"url":"https://www.sorgenia.it/luce-e-gas","itemOffered":{"@id":"https://www.sorgenia.it#service-luce"},"sku":"000390ESFML01XXES013969010000000","validFrom":"2026-05-18","validThrough":"2027-05-18","price":"0.1330","priceSpecification":{"@type":"UnitPriceSpecification","price":"0.1330","priceCurrency":"EUR","unitCode":"KWH","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"KWH"}}}},{"@type":"ListItem","position":2,"item":{"@type":"Offer","name":"Next Energy Smart Gas","description":"Prezzo fisso bloccato 12 mesi a 0.72 €/kWh. CCV 144.00 €/anno. Codice ARERA 000390GSFML01XXGS013961010000000.","category":"Tariffa fissa","priceCurrency":"EUR","areaServed":{"@type":"Country","name":"Italia"},"availability":"https://schema.org/InStock","seller":{"@id":"https://www.sorgenia.it#org"},"url":"https://www.sorgenia.it/luce-e-gas","itemOffered":{"@id":"https://www.sorgenia.it#service-luce"},"sku":"000390GSFML01XXGS013961010000000","validFrom":"2026-05-18","validThrough":"2027-05-18","price":"0.7200","priceSpecification":{"@type":"UnitPriceSpecification","price":"0.7200","priceCurrency":"EUR","unitCode":"KWH","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"KWH"}}}}],"numberOfItems":2,"itemListOrder":"https://schema.org/ItemListOrderAscending"},{"@type":"AggregateOffer","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#aggoffer","offerCount":"2","lowPrice":"0.1330","highPrice":"0.7200","priceCurrency":"EUR","seller":{"@id":"https://www.sorgenia.it#org"},"availability":"https://schema.org/InStock","validFrom":"2026-05-18","areaServed":{"@type":"Country","name":"Italia"},"itemOffered":{"@id":"https://www.sorgenia.it#service-luce"},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","unitCode":"KWH","minPrice":"0.1330","maxPrice":"0.7200"}},{"@type":"Service","@id":"https://www.sorgenia.it#service-prezzo-fisso","serviceType":"Fornitura energia","provider":{"@id":"https://www.sorgenia.it#org"},"name":"Fornitura energia Sorgenia","areaServed":{"@type":"Country","name":"Italia"},"description":"Confronta le offerte Sorgenia a prezzo fisso di maggio 2026: luce e gas con prezzo bloccato, energia green, app MySorgenia, dati ARERA e recensioni reali.","category":"Energia elettrica","brand":{"@id":"https://www.sorgenia.it#org"}},{"@type":"FAQPage","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#faq","mainEntity":[{"@type":"Question","name":"Cosa significa prezzo fisso con Sorgenia?","acceptedAnswer":{"@type":"Answer","text":"Un'offerta Sorgenia a prezzo fisso blocca il valore della materia energia per il periodo indicato nelle condizioni economiche. Restano variabili consumi, imposte, oneri e alcune componenti regolate, ma il prezzo unitario luce o gas non segue PUN e PSV mese per mese."}},{"@type":"Question","name":"Conviene il prezzo fisso Sorgenia nel 2026?","acceptedAnswer":{"@type":"Answer","text":"Conviene se preferisci una bolletta più prevedibile e vuoi proteggerti da rialzi degli indici. Va valutato con attenzione se PUN o PSV scendono, perché potresti pagare un premio rispetto a una tariffa indicizzata."}},{"@type":"Question","name":"Le offerte fisse Sorgenia sono solo online?","acceptedAnswer":{"@type":"Answer","text":"Le offerte domestiche Sorgenia sono pensate per una gestione digitale, con sottoscrizione online e area clienti MySorgenia. Prima di firmare controlla modalità di pagamento, durata, costo fisso annuo e condizioni di recesso."}},{"@type":"Question","name":"Quanto dura il prezzo bloccato Sorgenia?","acceptedAnswer":{"@type":"Answer","text":"La durata dipende dalla singola offerta e viene indicata nelle condizioni economiche ARERA e nel contratto. In questa pagina la durata viene riportata nelle card offerta quando disponibile nel tracciato."}},{"@type":"Question","name":"Posso cambiare fornitore se ho una tariffa fissa Sorgenia?","acceptedAnswer":{"@type":"Answer","text":"Sì, il cambio fornitore resta possibile. Prima di avviare lo switch verifica eventuali costi di recesso o condizioni collegate alla durata del prezzo bloccato."}},{"@type":"Question","name":"Prezzo fisso Sorgenia luce e gas sono la stessa cosa?","acceptedAnswer":{"@type":"Answer","text":"No. La logica di blocco è simile, ma luce e gas hanno unità, consumi medi e componenti regolate diverse: €/kWh per l'elettricità, €/Smc per il gas naturale."}},{"@type":"Question","name":"Dove trovo il codice offerta ARERA Sorgenia?","acceptedAnswer":{"@type":"Answer","text":"Il codice offerta ARERA è riportato nelle card della pagina e nelle condizioni economiche ufficiali. Serve per identificare in modo univoco la tariffa confrontata."}}]},{"@type":"BreadcrumbList","@id":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.papernest.it/"},{"@type":"ListItem","position":2,"name":"Luce e gas","item":"https://www.papernest.it/luce-gas/"},{"@type":"ListItem","position":3,"name":"Fornitori energia","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"},{"@type":"ListItem","position":4,"name":"Sorgenia","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/"},{"@type":"ListItem","position":5,"name":"Offerte Sorgenia a prezzo fisso di maggio 2026","item":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/"}]}],"_meta":{"variant":"A","axis":"prezzo-fisso","fornitore":"sorgenia","entities_used":["Sorgenia","ARERA","PUN GME","PSV"],"description":"Entity-rich schema for fixed-price Sorgenia tariff axis"}}</script>
+
+</body>
+</html>

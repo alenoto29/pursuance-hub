@@ -1,0 +1,329 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.sorgenia.it#org",
+      "name": "Sorgenia S.p.A.",
+      "url": "https://www.sorgenia.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      },
+      "legalName": "Sorgenia S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/sorgenia-logo.png"
+      },
+      "foundingDate": "1999",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800294333",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800920960",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/",
+      "name": "Migliori offerte luce Sorgenia di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte luce Sorgenia di maggio 2026: tariffe fisse e variabili 100% rinnovabili. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
+      "datePublished": "2026-05-18",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#article",
+      "headline": "Migliori offerte luce Sorgenia di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#webpage"
+      },
+      "about": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "datePublished": "2026-05-18",
+      "dateModified": "2026-05-18",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Next Energy Hybrid",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.13299 €/kWh. CCV 114.00 €/anno. Codice ARERA 000390ESFML01XXES013969010000000.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.sorgenia.it#org"
+            },
+            "url": "https://www.sorgenia.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.sorgenia.it#service-luce"
+            },
+            "sku": "000390ESFML01XXES013969010000000",
+            "validFrom": "2026-05-18",
+            "validThrough": "2027-05-18",
+            "price": "0.1330",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1330",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Next Energy Sunlight Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.008 €/kWh. CCV 74.10 €/anno. Codice ARERA 000390ESVFL01XXES013973010000000.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.sorgenia.it#org"
+            },
+            "url": "https://www.sorgenia.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.sorgenia.it#service-luce"
+            },
+            "sku": "000390ESVFL01XXES013973010000000",
+            "validFrom": "2026-05-18",
+            "validThrough": "2027-05-18",
+            "price": "0.0080",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0080",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        }
+      ],
+      "numberOfItems": 2,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#aggoffer",
+      "offerCount": "2",
+      "lowPrice": "0.0080",
+      "highPrice": "0.1330",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-18",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.sorgenia.it#service-luce"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "KWH",
+        "minPrice": "0.0080",
+        "maxPrice": "0.1330"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sorgenia.it#service-luce",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "name": "Fornitura luce Sorgenia",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte luce Sorgenia di maggio 2026: tariffe fisse e variabili 100% rinnovabili. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
+      "category": "Energia elettrica",
+      "brand": {
+        "@id": "https://www.sorgenia.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto costa la luce con Sorgenia nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il costo dipende dall'offerta: Sorgenia propone tariffe a prezzo fisso (€/kWh bloccato 12-24 mesi, energia 100% rinnovabile) e variabili indicizzate al PUN. Per 2.700 kWh/anno la stima va da circa 60 a 75 €/mese a seconda dell'offerta scelta. Tutte le offerte Sorgenia sono solo online tramite il sito o l'app MySorgenia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conviene scegliere Sorgenia invece di Enel o Edison?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dipende dal profilo utente. Sorgenia è competitiva su clienti digital-friendly: 100% rinnovabile certificato, app MySorgenia tra le più evolute del mercato e servizio interamente online (no negozi fisici). Sui prezzi è in linea con Edison e spesso sotto Enel sul fisso. Se preferisci sportelli fisici è meno indicata. Vedi <a href=\"#tutte-offerte\">dashboard sopra</a> per il confronto offerta per offerta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sorgenia copre tutta Italia o solo alcune regioni?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sorgenia opera su tutto il territorio nazionale italiano. Essendo un fornitore online-first non ha vincoli geografici legati a sportelli fisici: il servizio è erogato ovunque tramite i distributori locali (E-Distribuzione, Areti, Unareti, ecc.), gli stessi che servono qualsiasi altro fornitore del mercato libero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come arriva la prima bolletta Sorgenia dopo il passaggio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La prima bolletta Sorgenia arriva 60-90 giorni dopo l'attivazione e copre il primo periodo di consumo con la nuova tariffa. Quota energia = €/kWh × kWh consumati (da letture distributore). Quota fissa = CCV / 12. Più oneri sistema (TRAS/DIS/ASOS) e imposte (accise + IVA), tutti regolati ARERA. Bollette consultabili nell'app MySorgenia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto tempo serve per cambiare fornitore e passare a Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo switch tecnico richiede 30-60 giorni totali: firma online del contratto giorno 0-2, diritto di recesso 14 giorni, switch automatico col distributore entro 30 giorni dalla richiesta, attivazione effettiva il 1° del mese successivo. Nessuna interruzione di fornitura. Tutto gestibile via app o sito Sorgenia, senza documenti cartacei."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali documenti servono per attivare la luce Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Codice POD (14 caratteri sulla bolletta vecchia), documento d'identità + codice fiscale, IBAN per domiciliazione (richiesta su molte offerte), indirizzo fornitura completo. Per la voltura serve in più la lettura contatore al passaggio. La sottoscrizione è 100% online: foto dei documenti e firma digitale tramite OTP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede se cambio idea dopo aver firmato il contratto Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hai 14 giorni di diritto di ripensamento (D.Lgs 206/2005 art. 52) — puoi annullare senza penali e senza dover motivare. Modalità: PEC al servizio clienti Sorgenia o procedura guidata in app. Dopo 14 giorni il contratto diventa vincolante e il recesso anticipato comporta penali ~25€ + costi rivendita energia."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sorgenia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Migliori offerte luce Sorgenia di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "luce",
+    "fornitore": "sorgenia",
+    "entities_used": [
+      "Sorgenia",
+      "PUN GME",
+      "ARERA",
+      "PLACET",
+      "Mercato Tutelato"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

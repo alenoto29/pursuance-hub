@@ -623,7 +623,7 @@ def main():
     picker = WordingPicker(WORDING_LIB, WORDING_STATE, args.fornitore, args.axis)
 
     intro_html = build_intro(master, offerte_filtered, top, args.axis, seo, italy_my, picker)
-    dashboard_html = build_dashboard(master, remaining, args.axis, picker, italy_my)
+    dashboard_html = build_dashboard(master, remaining if remaining else offerte_filtered, args.axis, picker, italy_my)
     fv_html = build_fv(master, offerte_filtered, top, args.axis, picker)
     timeline_html = build_timeline(master, args.axis, picker)
     vsa_html = build_vsa(master, args.axis, picker)

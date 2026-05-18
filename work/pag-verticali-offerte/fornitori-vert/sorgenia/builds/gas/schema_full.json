@@ -1,0 +1,327 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.sorgenia.it#org",
+      "name": "Sorgenia S.p.A.",
+      "url": "https://www.sorgenia.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      },
+      "legalName": "Sorgenia S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/sorgenia-logo.png"
+      },
+      "foundingDate": "1999",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800294333",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800920960",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/",
+      "name": "Migliori offerte gas Sorgenia di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte gas Sorgenia di maggio 2026: tariffe fisse e variabili indicizzate PSV. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
+      "datePublished": "2026-05-18",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#article",
+      "headline": "Migliori offerte gas Sorgenia di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#webpage"
+      },
+      "about": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "datePublished": "2026-05-18",
+      "dateModified": "2026-05-18",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Next Energy Smart Gas",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.72 €/Smc. CCV 144.00 €/anno. Codice ARERA 000390GSFML01XXGS013961010000000.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.sorgenia.it#org"
+            },
+            "url": "https://www.sorgenia.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.sorgenia.it#service-gas"
+            },
+            "sku": "000390GSFML01XXGS013961010000000",
+            "validFrom": "2026-05-18",
+            "validThrough": "2027-05-18",
+            "price": "0.7200",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.7200",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Next Energy Sunlight Gas",
+            "description": "Tariffa indicizzata PSV con spread 0.15 €/Smc. CCV 114.00 €/anno. Codice ARERA 000390GSVML01XXGS013964010000000.",
+            "category": "Tariffa variabile indicizzata PSV",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.sorgenia.it#org"
+            },
+            "url": "https://www.sorgenia.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.sorgenia.it#service-gas"
+            },
+            "sku": "000390GSVML01XXGS013964010000000",
+            "validFrom": "2026-05-18",
+            "validThrough": "2027-05-18",
+            "price": "0.1500",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1500",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            }
+          }
+        }
+      ],
+      "numberOfItems": 2,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#aggoffer",
+      "offerCount": "2",
+      "lowPrice": "0.1500",
+      "highPrice": "0.7200",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-18",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.sorgenia.it#service-gas"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "MTQ",
+        "minPrice": "0.1500",
+        "maxPrice": "0.7200"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sorgenia.it#service-gas",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "name": "Fornitura gas Sorgenia",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte gas Sorgenia di maggio 2026: tariffe fisse e variabili indicizzate PSV. Top pick, dashboard ARERA aggiornato, voltura, recensioni reali.",
+      "category": "Gas naturale",
+      "brand": {
+        "@id": "https://www.sorgenia.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto costa il gas con Sorgenia nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il costo dipende dall'offerta scelta. Sorgenia propone tariffe gas a prezzo fisso (€/Smc bloccato 12-24 mesi) e variabili indicizzate al PSV. Per 1.400 Smc/anno la stima full-bill (materia + trasporto + oneri + imposte + IVA) va da circa 154 a 173 €/mese a seconda della tariffa. Tutte le offerte sono sottoscrivibili solo online tramite sito o app MySorgenia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conviene scegliere Sorgenia invece di Eni o Enel sul gas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dipende dal profilo: Sorgenia è competitiva per chi è digital-friendly grazie all'app MySorgenia, alla compensazione delle emissioni CO2 sul gas e al servizio interamente online. Sui prezzi è in linea con Eni Plenitude e spesso sotto Enel Energia sul fisso. Vedi la dashboard sopra per il confronto offerta per offerta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sorgenia gas è disponibile in tutta Italia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Sorgenia opera su tutto il territorio nazionale italiano servito da rete gas distributore. Essendo un operatore online non ha negozi fisici ma il servizio è erogato ovunque tramite i distributori locali (Italgas, 2i Rete Gas, Unareti, ecc.)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come arriva la prima bolletta gas Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La prima bolletta arriva 60-90 giorni dopo l'attivazione. Quota energia = €/Smc × Smc consumati. Quota fissa = CCV / 12. Più oneri sistema (RC/RE/QT) e imposte (accise + IVA), tutti regolati ARERA. Tutto consultabile in app MySorgenia con dettaglio voci."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto tempo serve per passare al gas Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo switch tecnico richiede 30-60 giorni totali: firma online del contratto giorno 0-2, diritto di recesso 14 giorni, switch automatico col distributore entro 30 giorni dalla richiesta, attivazione effettiva il 1° del mese successivo. Nessuna interruzione di fornitura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali documenti servono per attivare il gas Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Codice PDR (14 caratteri sulla bolletta), documento d'identità + codice fiscale, IBAN per domiciliazione (richiesta su molte offerte), indirizzo fornitura completo. Per la voltura serve in più la lettura contatore al passaggio. Sottoscrizione 100% online con firma digitale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede se cambio idea dopo aver firmato il contratto gas Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hai 14 giorni di diritto di ripensamento (D.Lgs 206/2005 art. 52) — puoi annullare senza penali. Modalità: PEC al servizio clienti Sorgenia o procedura guidata in app MySorgenia. Dopo 14 giorni il contratto diventa vincolante e il recesso anticipato comporta penali ~25€ + costi rivendita."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sorgenia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Migliori offerte gas Sorgenia di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "gas",
+    "fornitore": "sorgenia",
+    "entities_used": [
+      "Sorgenia Trading",
+      "PSV",
+      "ARERA"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

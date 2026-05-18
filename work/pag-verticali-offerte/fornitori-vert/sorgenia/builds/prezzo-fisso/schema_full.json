@@ -1,0 +1,328 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.sorgenia.it#org",
+      "name": "Sorgenia S.p.A.",
+      "url": "https://www.sorgenia.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      },
+      "legalName": "Sorgenia S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/sorgenia-logo.png"
+      },
+      "foundingDate": "1999",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800294333",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800920960",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/",
+      "name": "Offerte Sorgenia a prezzo fisso di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte Sorgenia a prezzo fisso di maggio 2026: luce e gas con prezzo bloccato, energia green, app MySorgenia, dati ARERA e recensioni reali.",
+      "datePublished": "2026-05-18",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#article",
+      "headline": "Offerte Sorgenia a prezzo fisso di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#webpage"
+      },
+      "about": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "datePublished": "2026-05-18",
+      "dateModified": "2026-05-18",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Next Energy Hybrid",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.13299 €/kWh. CCV 114.00 €/anno. Codice ARERA 000390ESFML01XXES013969010000000.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.sorgenia.it#org"
+            },
+            "url": "https://www.sorgenia.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.sorgenia.it#service-luce"
+            },
+            "sku": "000390ESFML01XXES013969010000000",
+            "validFrom": "2026-05-18",
+            "validThrough": "2027-05-18",
+            "price": "0.1330",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1330",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Next Energy Smart Gas",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.72 €/kWh. CCV 144.00 €/anno. Codice ARERA 000390GSFML01XXGS013961010000000.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.sorgenia.it#org"
+            },
+            "url": "https://www.sorgenia.it/luce-e-gas",
+            "itemOffered": {
+              "@id": "https://www.sorgenia.it#service-luce"
+            },
+            "sku": "000390GSFML01XXGS013961010000000",
+            "validFrom": "2026-05-18",
+            "validThrough": "2027-05-18",
+            "price": "0.7200",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.7200",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        }
+      ],
+      "numberOfItems": 2,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#aggoffer",
+      "offerCount": "2",
+      "lowPrice": "0.1330",
+      "highPrice": "0.7200",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-18",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.sorgenia.it#service-luce"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "KWH",
+        "minPrice": "0.1330",
+        "maxPrice": "0.7200"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sorgenia.it#service-prezzo-fisso",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.sorgenia.it#org"
+      },
+      "name": "Fornitura energia Sorgenia",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte Sorgenia a prezzo fisso di maggio 2026: luce e gas con prezzo bloccato, energia green, app MySorgenia, dati ARERA e recensioni reali.",
+      "category": "Energia elettrica",
+      "brand": {
+        "@id": "https://www.sorgenia.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cosa significa prezzo fisso con Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un'offerta Sorgenia a prezzo fisso blocca il valore della materia energia per il periodo indicato nelle condizioni economiche. Restano variabili consumi, imposte, oneri e alcune componenti regolate, ma il prezzo unitario luce o gas non segue PUN e PSV mese per mese."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conviene il prezzo fisso Sorgenia nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conviene se preferisci una bolletta più prevedibile e vuoi proteggerti da rialzi degli indici. Va valutato con attenzione se PUN o PSV scendono, perché potresti pagare un premio rispetto a una tariffa indicizzata."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le offerte fisse Sorgenia sono solo online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le offerte domestiche Sorgenia sono pensate per una gestione digitale, con sottoscrizione online e area clienti MySorgenia. Prima di firmare controlla modalità di pagamento, durata, costo fisso annuo e condizioni di recesso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto dura il prezzo bloccato Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La durata dipende dalla singola offerta e viene indicata nelle condizioni economiche ARERA e nel contratto. In questa pagina la durata viene riportata nelle card offerta quando disponibile nel tracciato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso cambiare fornitore se ho una tariffa fissa Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, il cambio fornitore resta possibile. Prima di avviare lo switch verifica eventuali costi di recesso o condizioni collegate alla durata del prezzo bloccato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Prezzo fisso Sorgenia luce e gas sono la stessa cosa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La logica di blocco è simile, ma luce e gas hanno unità, consumi medi e componenti regolate diverse: €/kWh per l'elettricità, €/Smc per il gas naturale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dove trovo il codice offerta ARERA Sorgenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il codice offerta ARERA è riportato nelle card della pagina e nelle condizioni economiche ufficiali. Serve per identificare in modo univoco la tariffa confrontata."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sorgenia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Offerte Sorgenia a prezzo fisso di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "prezzo-fisso",
+    "fornitore": "sorgenia",
+    "entities_used": [
+      "Sorgenia",
+      "ARERA",
+      "PUN GME",
+      "PSV"
+    ],
+    "description": "Entity-rich schema for fixed-price Sorgenia tariff axis"
+  }
+}
