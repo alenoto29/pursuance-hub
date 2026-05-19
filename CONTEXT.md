@@ -72,6 +72,18 @@ _Avoid_: usare "whale" come sinonimo di off-page generico.
 File `work/internal-linking-database.md` (664 pagine, agg. 2026-04-17) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato.
 _Avoid_: link pool (è altro file, `work/spec_offerte_ready/references/link_pool.md`, scope diverso).
 
+**Lexicon**:
+File markdown (`lexicon-common.md`, `lexicon-xy.md`, `lexicon-pvo.md`) dentro `content-dedup-cluster-kit` con sinonimi tematici energia per diversificare testo duplicato. Pattern strati = `common` (sinonimi base condivisi) + delta specializzato per sub-skill. Consumato da `lexicon_suggester.py` quando dedup rileva N-grammi ripetuti.
+_Avoid_: dictionary, glossario (è CONTEXT.md), thesaurus.
+
+**Openers**:
+File markdown (`openers-common.md`, `openers-xy.md`, `openers-pvo.md`) con aperture H2 alternative per evitare pattern templated. Bootstrap iniziale da `work/team-kit/skills/page-checker/references/italian-exemplars.md`.
+_Avoid_: H2 templates, intro patterns.
+
+**Page Checker text-only**:
+Variante rate-limit conscious di `page-checker` per uso dentro `content-dedup-cluster-kit`. Solo controlli locali deterministici: heading quality + spam/AI detection + qualità italiano via LanguageTool. NO fetch HTTP, NO LLM call, NO ref MD caricata in contesto Claude.
+_Avoid_: page-checker (è skill standalone diversa, con 3 pilastri inclusi fact-check via fetch).
+
 ## Lingua — Skill / Architettura
 
 **Skill**:
