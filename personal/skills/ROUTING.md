@@ -23,4 +23,5 @@ Tabella di routing: keyword/intent → skill da usare.
 | 13 | "giornalisti" / "publisher" / "planner" | **outreach-planner** | `work/outreach-publishers/skills/outreach-planner/SKILL.md` | opus-xhigh |
 | 14 | "audit pagina" / "revamp wp" / "migliori gas" | skill chain | `work/audit/migliori gas/skills/` (wp-page-modifier → ppn-ux-reviewer → ppn-fe-validator) | opus-xhigh (modifier+reviewer) + sonnet (fe-validator) |
 | 15 | "design UX da zero" / "stili UI" / "palette" / "font pairing" / "best practice UX" per tool o pagine web nuove | **ui-ux-pro-max** | `personal/skills/ui-ux-pro-max/SKILL.md` — CLI Python BM25 su 161 palette, 57 font pair, 99 UX guideline. Usare come REFERENCE, NON sovrascrivere mai i design tokens Papernest (work/landing-risparmio/design-system/design_tokens.css) | sonnet |
-| 16 | Task specifico di un progetto | — | leggere il CLAUDE.md del progetto (molti progetti hanno skill locali proprie) | — |
+| 16 | "grilla questo piano" / "stress-test piano" / pre-pipeline lunga / decisione hard-to-reverse / drift terminologico | **grill-with-docs** | `~/.claude/skills/grill-with-docs/SKILL.md` (globale) — interviste 1-Q/turn, aggiorna `CONTEXT.md` root + ADR in `vault/decisions/` inline | opus-xhigh |
+| 17 | Task specifico di un progetto | — | leggere il CLAUDE.md del progetto (molti progetti hanno skill locali proprie) | — |

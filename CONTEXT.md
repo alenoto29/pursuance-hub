@@ -1,0 +1,122 @@
+# pursuance-hub
+
+Hub di lavoro Alessandro (intern SEO & Digital Marketing @ Papernest). Glossario unico dominio energia retail italiano + SEO Papernest + pipeline skill-driven.
+
+Fonte autorevole quando termini divergono tra CLAUDE.md di progetti diversi.
+
+## Lingua — Dominio energia
+
+**Fornitore**:
+Operatore energetico che vende contratti luce e/o gas al cliente finale (Enel, Eni Plenitude, Iren, Edison, A2A, Sorgenia, Octopus, ...).
+_Avoid_: operatore (ambiguo con "operatore di rete"), supplier, provider, compagnia.
+
+**Offerta**:
+Singolo contratto commercializzato da un Fornitore, identificato da codice ARERA univoco. Caratterizzato da pricing fisso o variabile, durata, condizioni.
+_Avoid_: tariffa (è una componente dell'offerta), piano, contratto (è ciò che firma il cliente).
+
+**Pricing fisso**:
+Prezzo della componente energia bloccato per durata contrattuale (tipicamente 12-24 mesi). Snapshot ARERA F0.
+_Avoid_: fisso (senza qualificatore), bloccato, locked.
+
+**Pricing variabile**:
+Prezzo indicizzato a PUN (energia) o PSV (gas) + spread fisso + componenti CCV/PCV. Formula `F1 + PUN + CCV` per energia.
+_Avoid_: indicizzato, variabile (senza qualificatore), mercato.
+
+**Costanti**:
+Snapshot mensile prezzi ARERA in formato CSV per WordPress. Output skill `costanti-updater` consumando snapshot in `work/arera/<date>/` (formato `DD-M-YYYY`).
+_Avoid_: prezzi, tariffe, snapshot (è il sorgente, non l'output).
+
+**Mercato libero / Mercato tutelato**:
+Mercato libero = competizione tra fornitori, prezzi liberi. Mercato tutelato = regime ARERA, in dismissione (gas chiuso 2024, luce vulnerabili residui).
+_Avoid_: free market, regulated (italiano è canonical).
+
+## Lingua — SEO Papernest
+
+**Scheda offerta**:
+Pagina WordPress che descrive UNA singola Offerta di UN singolo Fornitore. Output skill `offer-page-generator`. URL pattern `/offerte-luce/<fornitore>/<slug-offerta>/`.
+_Avoid_: pagina offerta (ambiguo con verticale), tariff page, deal page.
+
+**Pagina verticale**:
+Pagina aggregata che raggruppa N Fornitori per una verticale specifica (es. `/offerte-luce-prezzo-fisso/`, `/migliori-fornitori-gas/`). Template 10 blocchi (vedi `project_pag_verticali_offerte`).
+_Avoid_: hub, landing, category page.
+
+**Pagina x-or-y**:
+Pagina di confronto 1-vs-1 tra due Fornitori (es. `enel-vs-iren-luce/`). Skill `xy-page-builder`. NON un Podio.
+_Avoid_: comparison page, versus, confronto (troppo generico).
+
+**Podio**:
+Top 3 Fornitori curati a mano dentro una Pagina verticale, con logo + nome + prezzo. Posizioni 1/2/3 sostituibili. Enel = caso speciale (no-logo per regole brand).
+_Avoid_: cluster (è altro concetto), top 3, ranking, classifica.
+
+**Cluster**:
+Gruppo di 6 card tematiche dentro una Pagina verticale (blocco 4 del template). NON un Podio.
+_Avoid_: podio, gruppo card.
+
+**Sibling**:
+4 URL figli per ogni Fornitore in `fornitori-vert` (es. `/luce/`, `/gas/`, `/luce-e-gas/`, `/contatti/`). Pilot A2A 16/16 PASS.
+_Avoid_: child page, subpagina.
+
+**Off-page**:
+Categoria SEO. Articoli giornalistici fuori-dominio con backlink a papernest.it (whale outreach).
+_Avoid_: link building (ambiguo), backlinking.
+
+**Outreach**:
+Atto pratico di pitchare a giornalisti/publisher. Skill `outreach-planner` (live dashboard Fly.io).
+_Avoid_: PR, contatto (troppo generico).
+
+**Whale**:
+Skill specifica `whale-offpage-seo` che genera articolo DOCX con introduzione fissa Teresa Monaco + delimitatori INIZIO/FINE. Sotto-categoria di Off-page.
+_Avoid_: usare "whale" come sinonimo di off-page generico.
+
+**Internal linking database**:
+File `work/internal-linking-database.md` (664 pagine, agg. 2026-04-17) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato.
+_Avoid_: link pool (è altro file, `work/spec_offerte_ready/references/link_pool.md`, scope diverso).
+
+## Lingua — Skill / Architettura
+
+**Skill**:
+Spec markdown eseguibile (Intent → Gotchas → Runtime Rules → Test Prompt → Input → Workflow → Output → QA Gates). Cartella con SKILL.md + opzionali scripts/references/examples.
+_Avoid_: agent, prompt, tool (tool è altro: script Python deterministico).
+
+**Tool**:
+Script Python deterministico chiamato da una Skill. Esempio: `contract-checks/check_link_pool.py`.
+_Avoid_: skill, script (generico).
+
+**Pipeline**:
+Catena di skill/tool sequenziali con `.tmp/` come checkpoint. Script prefisso numerico `00_*.py` → `09_*.py`.
+_Avoid_: workflow (riservato a `vault/workflows/`), chain.
+
+**Output Contract**:
+Schema fissato dell'output di una skill consumato da skill downstream. Obbligatorio in pipeline L4.
+_Avoid_: interface, schema (generico).
+
+**Vault**:
+Directory `vault/` per output salvati. Sottocartelle: `prompts/`, `workflows/`, `outputs/`, `decisions/` (ADR). Naming `YYYY-MM-DD_<slug>.md`.
+_Avoid_: archive, storage.
+
+## Relazioni
+
+- Un **Fornitore** ha 0..N **Offerte**
+- Un'**Offerta** è descritta da 0..1 **Scheda offerta**
+- Una **Pagina verticale** include 1 **Podio** + N **Cluster** + N riferimenti a **Fornitori**
+- Una **Pagina x-or-y** confronta esattamente 2 **Fornitori** (non è un Podio)
+- Un **Fornitore** ha 4 **Sibling** in `fornitori-vert`
+- Le **Costanti** alimentano sia **Scheda offerta** sia **Pagina verticale** (componente prezzo)
+- Una **Skill** produce un **Output Contract** consumato da skill downstream
+- **Off-page** ⊃ **Whale** (sotto-categoria)
+
+## Example dialogue
+
+> **Dev:** "Quando aggiungo una nuova **Offerta** al **Fornitore** A2A, devo aggiornare anche il **Podio** della **Pagina verticale** `/offerte-luce-prezzo-fisso/`?"
+> **Domain expert:** "No — il **Podio** è curato editorialmente. Nuova **Offerta** entra solo se il team la promuove. La **Scheda offerta** invece deve esistere prima del **Podio**, perché il **Podio** linka alla **Scheda**."
+>
+> **Dev:** "E le **Costanti**? Quando entra una nuova **Offerta** a **Pricing variabile**, devo rigenerare il CSV?"
+> **Domain expert:** "Le **Costanti** sono mensili da snapshot ARERA. La nuova **Offerta** eredita le **Costanti** del mese di lancio, non viceversa."
+
+## Flagged ambiguities
+
+- "pagina" usata per Scheda offerta, Pagina verticale, Pagina x-or-y — risolto: tre concetti distinti, mai abbreviare in "pagina" senza qualificatore.
+- "fornitore" e "operatore" usati intercambiabilmente — risolto: **Fornitore** è canonical. "Operatore" riservato a "operatore di rete" (distribuzione).
+- "podio" e "cluster" confusi in passato — risolto: **Podio** = top 3 curati, **Cluster** = 6 card tematiche. Mai sinonimi.
+- "off-page" usato come sinonimo di "whale" — risolto: **Whale** ⊂ **Off-page**, non equivalenti.
+- "costanti" e "prezzi" — risolto: **Costanti** è output CSV WP, "prezzi" è il dato dentro snapshot ARERA.

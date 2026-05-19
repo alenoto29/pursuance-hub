@@ -16,7 +16,7 @@ Hub centralizzato per lavoro e progetti personali. Accessibile da 2 laptop via G
 work/           → progetti Papernest/SEO/tool + skills/ condivise (contract-checks, input-sanitizer, arera-comparator, seo-audit)
 personal/       → skills/ riutilizzabili, tools/ (memory-mcp), extra/, dashboard/ (graphify viz HTML), Sanfilippo/, 29/
 study/          → formazione (Python, architettura) — entry point PIANO.md per corso
-vault/          → output salvati (prompts/, workflows/, outputs/)
+vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ = ADR)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi § Knowledge graph
 pursuance/      → scratch output LLM esterni (kimi, deepseek). Non operativi.
 ```
@@ -26,6 +26,8 @@ Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUN
 ## Prima cosa a inizio sessione
 
 1. Task su progetto specifico → verificare non sia in [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md), poi leggere CLAUDE.md locale
+1a. Termine ambiguo / dominio (fornitore, scheda, podio, sibling, ...) → consultare **[`CONTEXT.md`](CONTEXT.md)** (glossario autorevole)
+1b. Decisione hard-to-reverse già presa → cercare in **[`vault/decisions/`](vault/decisions/)** prima di proporre alternative
 2. Quale skill invocare → consultare **[`personal/skills/ROUTING.md`](personal/skills/ROUTING.md)** (fonte autorevole)
 3. Comandi **solo se servono** (non preventivamente):
    - Verifica deps Python globali → solo se script le importa (§ Setup)
@@ -42,6 +44,8 @@ Skill = SPEC eseguibile (markdown struttura fissa: `Intent → Gotchas → Runti
 ### Dove vivono le skill
 
 Di progetto → `{progetto}/skills/`. Riutilizzabili → `personal/skills/`. Condivise work → `work/skills/`. Per creare/migliorare → `personal/skills/skill-builder/SKILL.md`. Lista canonica = `personal/skills/ROUTING.md` (niente duplicati qui).
+
+Skill condivise attive in `work/skills/`: `contract-checks`, `input-sanitizer`, `seo-audit`, `arera-comparator`.
 
 ### Routing skill
 
@@ -142,7 +146,7 @@ Test per-progetto → CLAUDE.md locale. Niente CI: i test girano in locale a dis
 ## Convenzioni
 
 ### Git
-- `git pull` automatico via hook `SessionStart` — non rieseguirlo manualmente
+- `git pull` automatico via hook `SessionStart` (configurato in `~/.claude/settings.json`, macchina-specifico — non in repo) — non rieseguirlo manualmente
 - Commit in inglese, prefisso obbligatorio: `add | update | fix | refactor | remove | docs` + `: description`
 - `.tmp/`, `__pycache__/`, `.env`, `.claude/`, `.mcp.json`, `.DS_Store`, `*.zip` → non committare (vedi `.gitignore`)
 
