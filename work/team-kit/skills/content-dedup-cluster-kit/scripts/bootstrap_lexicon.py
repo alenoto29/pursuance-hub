@@ -53,6 +53,7 @@ LEXICON_PATHS = {
 
 # Ignoriamo stop-word + rumore HTML
 STOP_WORDS = {
+    # Italiano comune
     "il", "lo", "la", "i", "gli", "le", "un", "uno", "una",
     "di", "a", "da", "in", "con", "su", "per", "tra", "fra",
     "e", "o", "ma", "se", "che", "non", "è", "si", "ci", "ne",
@@ -67,7 +68,30 @@ STOP_WORDS = {
     "sono", "sei", "siamo", "siete", "ho", "hai", "ha", "abbiamo", "avete", "hanno",
     "più", "meno", "solo", "ancora", "già", "qui", "qua", "lì", "là",
     "dove", "quando", "perché", "cosa", "chi",
-    "wp", "br", "p", "div", "span", "class", "href", "src", "data",
+    "wp", "br", "div", "span", "class", "href", "src", "data",
+    # CSS properties / values
+    "border", "color", "margin", "padding", "background", "width", "height",
+    "display", "weight", "primary", "radius", "align", "solid", "center",
+    "bottom", "position", "important", "family", "inter", "serif", "block",
+    "items", "table", "content", "template", "container", "columns",
+    "flex", "grid", "absolute", "relative", "static", "fixed", "hidden",
+    "auto", "none", "inline", "left", "right", "top", "middle",
+    "wrap", "nowrap", "between", "evenly", "around", "stretch",
+    "transparent", "currentcolor", "inherit", "initial", "unset",
+    "rgba", "rgb", "hsla", "hsl", "calc", "var",
+    "media", "screen", "print", "hover", "focus", "active", "visited",
+    "before", "after", "first", "last", "child", "type",
+    "transform", "rotate", "scale", "translate", "translatey", "translatex",
+    "transition", "duration", "ease", "linear",
+    # HTML/web tech
+    "https", "http", "www", "html", "head", "body", "title", "link", "meta",
+    "script", "style", "noscript", "header", "footer", "section", "article",
+    "nav", "main", "aside", "figure", "figcaption", "picture", "source",
+    "image", "img", "alt", "rel", "role", "aria", "tabindex",
+    "button", "input", "label", "select", "option", "textarea", "form",
+    "review", "carousel", "deals", "chart", "radar", "review", "expert",
+    "methodology", "slides", "card", "wrapper", "pricecurrency", "compare",
+    "viewbox", "stroke", "fill", "path", "circle", "rect", "polygon",
 }
 MIN_LEN = 5
 TOP_N = 40
@@ -75,6 +99,17 @@ TOP_N = 40
 
 def _strip_html(text: str) -> str:
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
+    # Rimuovi blocchi <style>, <script>, <noscript> + contenuto
+    text = re.sub(r"<(style|script|noscript)\b[^>]*>.*?</\1>", " ", text, flags=re.DOTALL | re.IGNORECASE)
+    # Rimuovi attributi style="..." inline (CSS noise residuo)
+    text = re.sub(r'\sstyle\s*=\s*"[^"]*"', " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\sstyle\s*=\s*'[^']*'", " ", text, flags=re.IGNORECASE)
+    # Rimuovi attributi class="..."
+    text = re.sub(r'\sclass\s*=\s*"[^"]*"', " ", text, flags=re.IGNORECASE)
+    # Rimuovi attributi data-*, aria-*, src, href (mantieni testo visibile)
+    text = re.sub(r'\s(?:data|aria)-[a-z]+\s*=\s*"[^"]*"', " ", text, flags=re.IGNORECASE)
+    text = re.sub(r'\s(?:href|src|alt|title|role)\s*=\s*"[^"]*"', " ", text, flags=re.IGNORECASE)
+    # Rimuovi resto dei tag HTML
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
     text = re.sub(r"\s+", " ", text)

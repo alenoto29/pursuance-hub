@@ -38,3 +38,48 @@ come passare a -> come fare lo switch, come cambiare gestore, iter di migrazione
 ## Whitelist da NON suggerire alternative (preservare nome proprio)
 
 Enel, Eni Plenitude, Iren, Edison, A2A, Sorgenia, Octopus, Acea, Pulsee, Wekiwi, ARERA, PUN, PSV, CCV, PCV, F1, F0
+
+## Bootstrap suggestions 2026-05-19
+
+Termini frequenti estratti automaticamente. Aggiungi le alternative manualmente sotto (formato `termine -> alt1, alt2, alt3`) e sposta le righe nelle sezioni tematiche.
+
+- prezzo (1941 occorrenze) -> 
+- fisso (1532 occorrenze) -> 
+- variabile (1453 occorrenze) -> 
+- offerte (1214 occorrenze) -> 
+- edison (971 occorrenze) -> 
+- arera (795 occorrenze) -> 
+- energia (686 occorrenze) -> 
+- codice (671 occorrenze) -> 
+- bolletta (659 occorrenze) -> 
+- mercato (611 occorrenze) -> 
+- papernest (572 occorrenze) -> 
+- fornitore (564 occorrenze) -> 
+- offerta (494 occorrenze) -> 
+- contratto (483 occorrenze) -> 
+- quota (469 occorrenze) -> 
+- fissa (466 occorrenze) -> 
+- durata (444 occorrenze) -> 
+- stima (416 occorrenze) -> 
+- mensile (397 occorrenze) -> 
+- costo (382 occorrenze) -> 
+- materia (371 occorrenze) -> 
+- spread (366 occorrenze) -> 
+- business (360 occorrenze) -> 
+- consumo (357 occorrenze) -> 
+- pagina (357 occorrenze) -> 
+- annuo (350 occorrenze) -> 
+- condizioni (332 occorrenze) -> 
+- libero (322 occorrenze) -> 
+- tariffa (320 occorrenze) -> 
+- consumi (313 occorrenze) -> 
+- confronto (300 occorrenze) -> 
+- domestico (297 occorrenze) -> 
+- testo (294 occorrenze) -> 
+- partner (284 occorrenze) -> 
+- indice (284 occorrenze) -> 
+- commerciale (280 occorrenze) -> 
+- contatore (277 occorrenze) -> 
+- reddit (272 occorrenze) -> 
+- sorgenia (271 occorrenze) -> 
+- profilo (257 occorrenze) -> 
