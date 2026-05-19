@@ -23,7 +23,7 @@ Prezzo indicizzato a PUN (energia) o PSV (gas) + spread fisso + componenti CCV/P
 _Avoid_: indicizzato, variabile (senza qualificatore), mercato.
 
 **Costanti**:
-Snapshot mensile prezzi ARERA in formato CSV per WordPress. Output skill `costanti-updater` consumando snapshot in `work/arera/<date>/` (formato `DD-M-YYYY`).
+Snapshot bisettimanale prezzi ARERA in formato CSV per WordPress. Output skill `costanti-updater` consumando snapshot in `work/arera/<date>/` (formato canonical `YYYY-MM-DD`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline).
 _Avoid_: prezzi, tariffe, snapshot (è il sorgente, non l'output).
 
 **Mercato libero / Mercato tutelato**:

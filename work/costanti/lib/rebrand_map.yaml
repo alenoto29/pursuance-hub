@@ -1,0 +1,17 @@
+# Rebrand map: fornitore_storico (denominazione ARERA) → fornitore_nuovo (denominazione canonical)
+#
+# Vedi ADR vault/decisions/2026-05-19_costanti-rebrand-map-alias.md
+# Vedi Gotcha #9 in work/costanti/CLAUDE.md
+#
+# Applicato in lib/arera_parsers.load_snapshot() PRIMA di simplify_supplier.
+# Match case-insensitive su supplier_name. Confronto su stringa normalizzata (lower + strip).
+#
+# Format: "denominazione storica (lower)": "denominazione canonical"
+# Esempio:
+#   "eni gas e luce": "Eni Plenitude"
+#   "eni gas e luce s.p.a.": "Eni Plenitude"
+#
+# Popolato run-by-run quando QA agent rileva candidate rebrand (≥5 offerte stessa PIVA con
+# denominazione cambiata cross-snapshot). Alessandro approva entry e committa map.
+
+aliases: {}

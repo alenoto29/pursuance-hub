@@ -75,6 +75,74 @@ def load_config(config_path: Path) -> dict:
     return cfg
 
 
+def apply_skip_rules(
+    offers: list[dict],
+    min_ccv: float,
+    min_fascia: float,
+) -> tuple[list[dict], list[dict]]:
+    """Apply R1/R2/FLAT skip rules per ADR `2026-05-19_costanti-skip-rules-ccv-fascia.md`.
+
+    - FLAT (TIPO_OFFERTA=03): always skipped (ADR `2026-05-19_costanti-flat-skip-dual-ignore.md`).
+    - R1: CCV annuale < min_ccv → skipped (tutte: fisse + variabili).
+    - R2: prezzo componente fascia minimo < min_fascia → skipped SOLO se tipo=fissa.
+      R2-exc: variabili NON soggette a R2 (spread basso intrinseco).
+
+    CCV None / fascia None = no signal → not skipped.
+
+    Returns (kept_offers, skipped_entries).
+    """
+    kept: list[dict] = []
+    skipped: list[dict] = []
+
+    def summary_fields(o: dict) -> dict:
+        return {
+            "fornitore": o.get("supplier_name") or o.get("piva", ""),
+            "nome_offerta": o.get("nome_offerta", ""),
+            "cod_offerta": o.get("cod_offerta", ""),
+            "commodity": o.get("commodity", ""),
+            "segmento": o.get("segmento", ""),
+            "tipo_offerta": o.get("tipo_offerta", ""),
+        }
+
+    for o in offers:
+        tipo = (o.get("tipo_offerta") or "").lower()
+
+        # FLAT skip (ADR flat-skip-dual-ignore)
+        if tipo == "flat":
+            skipped.append({**summary_fields(o), "reason": "flat_not_supported"})
+            continue
+
+        # R1: CCV annuale < min_ccv (tutte offerte)
+        qf = extract_quota_fissa(o)
+        if qf is not None and qf < min_ccv:
+            skipped.append({
+                **summary_fields(o),
+                "reason": "ccv_below_threshold",
+                "ccv_annuale": qf,
+                "threshold": min_ccv,
+            })
+            continue
+
+        # R2: fascia price < min_fascia (SOLO fisse). R2-exc: variabili pass.
+        if tipo == "fissa":
+            fasce = components_by_fascia(o)
+            fascia_prices = [c["prezzo"] for c in fasce.values() if c.get("prezzo") is not None]
+            if fascia_prices:
+                min_price = min(fascia_prices)
+                if min_price < min_fascia:
+                    skipped.append({
+                        **summary_fields(o),
+                        "reason": "fascia_below_threshold",
+                        "min_fascia_price": min_price,
+                        "threshold": min_fascia,
+                    })
+                    continue
+
+        kept.append(o)
+
+    return kept, skipped
+
+
 def resolve_snapshot(arera_dir: Path, date_arg: str | None, default: str) -> str:
     """Pick snapshot date: CLI > config default > latest dir in arera_dir."""
     if date_arg:
@@ -422,7 +490,13 @@ def write_report_md(path: Path, data: dict) -> None:
     lines.append(f"- **CSV input**: `{m['csv_input']}`")
     lines.append(f"- **Snapshot ARERA**: `{m['snapshot_dir']}`")
     lines.append(f"- **Totale costanti analizzate**: {m['totale_costanti']}")
-    lines.append(f"- **Totale offerte portale**: {m['totale_portale']}\n")
+    totale_portale = m.get('totale_portale_kept', m.get('totale_portale', 0))
+    totale_parsed = m.get('totale_portale_parsed', totale_portale)
+    lines.append(f"- **Offerte portale parsate**: {totale_parsed}")
+    lines.append(f"- **Offerte portale kept (post skip)**: {totale_portale}")
+    if m.get('rebrand_aliases_loaded'):
+        lines.append(f"- **Rebrand alias attivi**: {m['rebrand_aliases_loaded']}")
+    lines.append("")
 
     lines.append("## Riepilogo\n")
     lines.append("| Categoria | Conteggio |")
@@ -432,7 +506,17 @@ def write_report_md(path: Path, data: dict) -> None:
     lines.append(f"| Removed (non più in ARERA) | **{s['removed']}** |")
     lines.append(f"| Unchanged | {s['unchanged']} |")
     lines.append(f"| Anomalie (low confidence) | **{s['anomalie']}** |")
+    if s.get('skipped'):
+        lines.append(f"| Skipped (R1/R2/FLAT) | **{s['skipped']}** |")
     lines.append(f"| Coverage | **{s['coverage']*100:.1f}%** |\n")
+
+    if s.get('skipped_by_reason'):
+        lines.append("## Skipped — breakdown\n")
+        lines.append("| Reason | Conteggio |")
+        lines.append("|---|---|")
+        for reason, n in s['skipped_by_reason'].items():
+            lines.append(f"| `{reason}` | {n} |")
+        lines.append("\n_Dettaglio: `skipped.json` nella stessa cartella._\n")
 
     # Top 10 changed per fornitore
     by_fornitore: dict[str, int] = defaultdict(int)
@@ -548,10 +632,46 @@ def main() -> int:
     costanti_map = build_costanti_map(rows)
     print(f"[01_build_report] Offerte distinte nelle costanti: {len(costanti_map)}")
 
-    # Load ARERA snapshot
+    # Load rebrand map (Gotcha #9)
+    rebrand_map = arera_parsers.load_rebrand_map()
+    if rebrand_map:
+        print(f"[01_build_report] Rebrand alias caricati: {len(rebrand_map)} entries")
+
+    # Load ARERA snapshot (applica rebrand alias)
     print("[01_build_report] Parsing snapshot ARERA...")
-    offers = arera_parsers.load_snapshot(snapshot_dir)
-    print(f"[01_build_report] Offerte ARERA: {len(offers)}")
+    offers_raw = arera_parsers.load_snapshot(snapshot_dir, rebrand_map=rebrand_map)
+    print(f"[01_build_report] Offerte ARERA parsate: {len(offers_raw)}")
+
+    # Apply skip rules R1/R2/FLAT (ADR skip-rules-ccv-fascia)
+    skip_rules = cfg.get("skip_rules", {})
+    offers, skipped_entries = apply_skip_rules(
+        offers_raw,
+        min_ccv=float(skip_rules.get("min_ccv_annuale", 10.0)),
+        min_fascia=float(skip_rules.get("min_fascia_price", 0.001)),
+    )
+    print(f"[01_build_report] Skipped: {len(skipped_entries)} (FLAT/R1/R2)")
+    print(f"[01_build_report] Offerte tenute per match: {len(offers)}")
+
+    # Write skipped.json (consumed by QA agent)
+    skipped_by_reason: dict[str, int] = defaultdict(int)
+    for s in skipped_entries:
+        skipped_by_reason[s["reason"]] += 1
+    skipped_doc = {
+        "metadata": {
+            "snapshot_date": snapshot_date,
+            "total_parsed": len(offers_raw),
+            "total_skipped": len(skipped_entries),
+            "skip_rate": round(len(skipped_entries) / len(offers_raw), 4) if offers_raw else 0.0,
+        },
+        "by_reason": dict(skipped_by_reason),
+        "entries": skipped_entries,
+    }
+    skipped_path = out_dir / "skipped.json"
+    skipped_path.parent.mkdir(parents=True, exist_ok=True)
+    skipped_path.write_text(
+        json.dumps(skipped_doc, indent=2, ensure_ascii=False, default=str),
+        encoding="utf-8",
+    )
 
     portale_idx = build_portale_index(offers)
 
@@ -576,6 +696,8 @@ def main() -> int:
         "removed": len(results["removed"]),
         "unchanged": len(results["unchanged"]),
         "anomalie": len(results["anomalie"]),
+        "skipped": len(skipped_entries),
+        "skipped_by_reason": dict(skipped_by_reason),
         "coverage": round(coverage, 4),
     }
 
@@ -586,7 +708,9 @@ def main() -> int:
             "csv_input": str(csv_path),
             "analysis_time": datetime.now().isoformat(timespec="seconds"),
             "totale_costanti": total,
-            "totale_portale": len(offers),
+            "totale_portale_parsed": len(offers_raw),
+            "totale_portale_kept": len(offers),
+            "rebrand_aliases_loaded": len(rebrand_map),
         },
         "summary": summary,
         **results,
@@ -602,10 +726,15 @@ def main() -> int:
     print(f"  Removed:   {summary['removed']}")
     print(f"  Unchanged: {summary['unchanged']}")
     print(f"  Anomalie:  {summary['anomalie']}")
+    print(f"  Skipped:   {summary['skipped']} (R1/R2/FLAT) → skipped.json")
+    if summary['skipped_by_reason']:
+        for reason, n in summary['skipped_by_reason'].items():
+            print(f"    - {reason}: {n}")
     print(f"  Coverage:  {summary['coverage']*100:.1f}%")
     print("=" * 60)
-    print(f"\nJSON: {out_dir / 'report.json'}")
-    print(f"MD:   {out_dir / 'report.md'}")
+    print(f"\nJSON:    {out_dir / 'report.json'}")
+    print(f"MD:      {out_dir / 'report.md'}")
+    print(f"Skipped: {out_dir / 'skipped.json'}")
 
     min_cov = float(quality.get("min_coverage", 0.70))
     if coverage < min_cov:

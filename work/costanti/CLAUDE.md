@@ -15,7 +15,7 @@ Ogni ~2 settimane (quando ARERA aggiorna il Portale Offerte) il file costanti WP
 | File | Path | Note |
 |---|---|---|
 | CSV costanti WP | `~/Desktop/2.0 COSTANTI - Costanti Offerte (NRJ) (1).csv` | **Fuori repo** (vedi `config.yaml`), 16k+ righe, 20 colonne |
-| Snapshot ARERA | `work/arera/[YYYY-MM-DD]/` | 4 file: `PO_Offerte_{E,G}_{PLACET,MLIBERO}.{csv,xml}` |
+| Snapshot ARERA | `work/arera/[YYYY-MM-DD]/` (formato canonical, pre-flight auto-normalizza legacy `DD-M-YYYY`) | 4 file: `PO_Offerte_{E,G}_{PLACET,MLIBERO}.{csv,xml}`. File `PO_Offerte_D_MLIBERO_*.xml` presente ma **non parsato** (Gotcha #7) |
 
 ## Struttura
 
@@ -123,6 +123,12 @@ METADATA (Q-T):
 4. **Le nuove righe** (added) vanno in coda, raggruppate per fornitore+commodity.
 5. **Max 50% di modifiche**: `max_changed_pct` in `config.yaml`. Override con `--force` sul tool 02.
 6. **Mai generare Title con PIVA**: se un'offerta ARERA non ha `supplier_name` recuperabile (né da PLACET piva_map né da URL), va **SKIPPATA**, non scritta come `IT_01016870329_GAS_01_Text`. Vedi Gotcha #1.
+7. **Skip rules R1/R2** (ADR `2026-05-19_costanti-skip-rules-ccv-fascia.md`):
+   - **R1**: `CCV_annuale (col Q) < 10€` → skip, tutte offerte
+   - **R2**: prezzo componente fascia `< 0.001` → skip, SOLO TIPO_OFFERTA `01` (fissa)
+   - **R2-exc**: TIPO_OFFERTA `02` (variabile) NON soggette a R2
+   - Output: entry skippate in `output/<date>/skipped.json` con `reason`. NON in `updates_only.csv` / `added_only.csv`.
+8. **TIPO_OFFERTA scope** (ADR `2026-05-19_costanti-flat-skip-dual-ignore.md`): solo `01` (fissa) + `02` (variabile). `03` (FLAT) skippato. Dual (`D_MLIBERO`) file ignorato.
 
 ## Gotchas (bug-fix history — non re-introdurli)
 
@@ -192,6 +198,107 @@ Il CSV WP ha alcuni Title gas con suffisso `_Alpha_` (variabile) o `_Vol_` (volu
 
 ### #6 — Format gas fisso con 4 decimali (non 5)
 Col K per gas fisso va formattata come `"0,5900 €/Smc"` (4 decimali). Il self-check confronta **stringhe riformattate**, non float, per evitare falsi negativi quando ARERA dà 6 decimali ma il format ne mantiene 4 (es. `0.8879460` → `"0,8879 €/Smc"`).
+
+### #7 — File `PO_Offerte_D_MLIBERO_*.xml` (Dual luce+gas) NON parsato
+Snapshot ARERA include un quarto file `PO_Offerte_D_MLIBERO_<date>.xml` con offerte dual (`Accendi Casa AGILE ECOLOGICA Luce e Gas 12 mesi` ecc.). Volume ~5% snapshot. **Ignorato di proposito** (ADR `2026-05-19_costanti-flat-skip-dual-ignore.md`): schema CSV WP non rappresenta offerta single con 2 commodity, splitting in 2 entry virtuali crea collisioni naming. Se Dual diventa >5% del catalog energetico, ri-aprire decisione.
+
+**Non aggiungere** parsing D_MLIBERO senza rivedere schema costanti + Gotcha #3 (ambiguous simplified).
+
+### #8 — Re-issue offerta: COD_OFFERTA cambia, nome stesso → silent update
+Caso normale: stesso Fornitore pubblica ogni trimestre `COD_OFFERTA` nuovo con `NOME_OFFERTA` identico (es. Sorgenia rinnova quote). Match avviene su nome (col E), non su COD. Entry flaggata `re_issue: true` in `report.json` per traccia, update procede silenzioso. QA agent verifica re_issue rate (atteso ~30%, WARN se >70%).
+
+**Non re-introdurre** logica COD_OFFERTA come chiave: romperebbe match release-to-release.
+
+### #9 — Fornitore rebrand: `lib/rebrand_map.yaml` come fonte alias
+ARERA può cambiare denominazione fornitore (`Eni gas e luce` → `Eni Plenitude`, 2022). Senza alias map, fuzzy fornitore (Gotcha #4) fallisce → tutte offerte vanno in `added` + vecchie in `removed`. Doppione naming garantito.
+
+File curato `work/costanti/lib/rebrand_map.yaml`:
+```yaml
+# simplified_storico: simplified_nuovo
+enigaseluce: plenitude
+```
+
+Parser MLIBERO/PLACET applica alias prima di `simplify_supplier()`. QA agent rileva candidati confrontando PIVA invariata + denominazione nuova cross-snapshot:
+- ≥5 offerte stessa PIVA con denominazione cambiata non in map → BLOCK gate
+- <5 → WARN + proposta entry rebrand_map (umano approva/rifiuta, commit map)
+
+ADR `2026-05-19_costanti-rebrand-map-alias.md`.
+
+### #10 — Date format snapshot canonical `YYYY-MM-DD`
+Cartelle in `work/arera/` storiche mescolano `YYYY-MM-DD` (canonical) + `DD-M-YYYY` (legacy, es. `18-5-2026`) + italiano (`gennaio`, `febbraio`). Ordinamento lessicografico rompe se mischiati (`18-5-2026` < `2026-05-04` come stringhe).
+
+Pre-flight agent **auto-normalizza** `DD-M-YYYY` → `YYYY-MM-DD` rinominando cartella + non tocca file dentro (date interne ai nomi file ARERA originali). Legacy italiano → BLOCK con suggerimento rinomina manuale.
+
+Idempotente. ADR `2026-05-19_costanti-snapshot-date-yyyymmdd.md`.
+
+### #11 — Multi-fascia profile change: gate umano
+Offerta esistente CSV come monoraria (`_F0_`), ARERA stessa offerta ora bioraria (`_F1_` + `_F23_`) — o viceversa. Match per Title fallisce, codice produce `removed` + 2 `added` → doppione semantico, landing WP rotta.
+
+QA agent rileva: stesso Fornitore + match nome (col E) + fasce diverse → flag in `anomalie_decisions.json` severity WARN. Gate umano decide: (a) rinomina vecchio Title preservando ID (update inline), (b) keep entrambi (vecchio diventa orfano gestito).
+
+**Non auto-risolvere**: rischio rottura naming inherited (Gotcha #3).
+
+## Orchestrazione skill (subagent layer)
+
+Flow end-to-end skill `costanti-updater`:
+
+```
+[trigger: "aggiorna costanti [YYYY-MM-DD]"]
+   ↓
+1. PRE-FLIGHT agent
+   - Normalizza cartelle DD-M-YYYY → YYYY-MM-DD (Gotcha #10)
+   - Verifica 4 file ARERA presenti+parsabili (E_PLACET, G_PLACET, E_MLIBERO, G_MLIBERO)
+   - Integrity check: row count ±30% vs snapshot precedente
+   - Canary suppliers (config.yaml `canary_suppliers`): ≥1 offerta a testa
+   - Total offerte parsate ≥5000
+   - Verifica rebrand_map.yaml leggibile + MEMORY.md letta
+   - BLOCK se ≥1 check fail
+   ↓
+2. 01_build_report.py (deterministico)
+   - Output: report.json + report.md
+   ↓
+3. QA agent (singolo, legge SOLO report.json ~100KB)
+   - Sample 20 match → fuzzy hit corretto vs ARERA raw
+   - Verifica R1/R2/R2-exc, Gotcha #1/#2/#3, FLAT skip, re-issue rate, rebrand candidates
+   - Sanity tipo_offerta vs range prezzo (variabile con F1>0.20 = red flag)
+   - Multi-fascia profile change → anomalie_decisions.json (Gotcha #11)
+   - Output: qa_report.md + severity PASS/WARN/BLOCK
+   ↓
+4. GATE umano
+   - Vedi tabella severity sotto
+   ↓
+5. 02_apply_updates.py (deterministico) → 3 CSV output
+   ↓
+6. POST-RUN agent
+   - Append entry RUNLOG.md (silenzioso)
+   - Propone diff MEMORY.md se gotcha nuovo / pattern ricorrente 2+ snapshot
+```
+
+### Severity table (trigger gate)
+
+| Trigger | Sev | Azione |
+|---|---|---|
+| Pre-flight: ≥1 file ARERA mancante/corrotto | BLOCK | Stop, re-download |
+| Pre-flight: row count Δ >30% vs snapshot precedente | BLOCK | Stop, verifica integrity |
+| Pre-flight: canary supplier missing | BLOCK | Stop, snapshot sospetto |
+| `max_changed_pct` >50% | BLOCK | Stop, `--force` o fix |
+| Skip rate complessivo >20% | BLOCK | Stop, snapshot sporco |
+| Naming-auditor trova PIVA in Title generato | BLOCK | Stop, regression Gotcha #1 |
+| Rebrand non in map: ≥5 offerte stessa PIVA con denominazione cambiata | BLOCK | Aggiorna rebrand_map.yaml |
+| Skip rate >5% snapshot | WARN | Flag in qa_report |
+| Re-issue rate >70% | WARN | Flag |
+| Rebrand candidate <5 offerte | WARN | Proposta entry rebrand_map |
+| Match fuzzy <0.85 (sotto-soglia exact-ish) | WARN | Entry in anomalie_decisions |
+| Variabile con F1>0.20 (sanity tipo vs prezzo) | WARN | Flag entry |
+| Multi-fascia profile change (Gotcha #11) | WARN | Entry in anomalie_decisions |
+| Skip rate FLAT >5% snapshot | WARN | Ri-valutare ADR FLAT |
+
+## Memory & RunLog
+
+- `RUNLOG.md` (append-only, committato): cronologia operativa run → data, snapshot, counter update/added/skipped, severity, anomalie risolte. Post-run agent scrive.
+- `MEMORY.md` (curato, committato): context cross-sessione → gotcha emersi pending, pattern fornitori problematici, soglie override, anomalie ricorrenti. Post-run agent **propone diff**, Alessandro approva/rifiuta inline.
+
+Vedi `RUNLOG.md` + `MEMORY.md` nella root di questa cartella.
 
 ## Backup
 

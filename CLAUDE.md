@@ -108,7 +108,7 @@ Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + 
 - `work/spec_offerte_ready/` produce Differentiation Report per schede offerta
 - `work/team-kit/` = copia portabile Design System + skill condivise
 - `work/skills/arera-comparator/` opera su snapshot in `work/arera/`
-- `work/costanti/` legge snapshot ARERA da `work/arera/[date]/` (formato `DD-M-YYYY`, es. `18-5-2026`) per CSV WP costanti (fuori repo)
+- `work/costanti/` legge snapshot ARERA da `work/arera/[date]/` (formato canonical `YYYY-MM-DD`, es. `2026-05-18`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline pre-flight, vedi ADR `2026-05-19_costanti-snapshot-date-yyyymmdd.md`) per CSV WP costanti (fuori repo)
 - `work/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io. Stack `flask`+`gunicorn`+`orjson`+`Flask-Compress`+`brotli`. Perf: orjson+compress+etag+batched audit (commit `e1470c5`). `work/outreach-engine/` userà API invece di `data.json` (refactor Fase 5)
 - `work/a2a-seo-audit/` — output SERP audit 2026-05-05 (21 keyword, 4 nuove pagine). Snapshot riusabile da off-page/x-or-y
 

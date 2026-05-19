@@ -283,8 +283,65 @@ def parse_csv_placet(path: str | Path, source: str) -> tuple[list[dict], dict[st
     return offers, piva_map
 
 
-def load_snapshot(snapshot_dir: str | Path) -> list[dict]:
-    """Load all 4 ARERA files from a snapshot directory and return a flat list."""
+def load_rebrand_map(map_path: str | Path | None = None) -> dict[str, str]:
+    """Load fornitore rebrand alias map from `lib/rebrand_map.yaml`.
+
+    Returns dict {denominazione_storica_lower: denominazione_canonical}.
+    Returns empty dict if file missing or `aliases` section empty.
+
+    Vedi ADR `vault/decisions/2026-05-19_costanti-rebrand-map-alias.md`.
+    """
+    if map_path is None:
+        map_path = Path(__file__).resolve().parent / "rebrand_map.yaml"
+    p = Path(map_path)
+    if not p.exists():
+        return {}
+    aliases: dict[str, str] = {}
+    in_aliases = False
+    for raw in p.read_text(encoding="utf-8").splitlines():
+        line = raw.rstrip()
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        stripped = line.lstrip()
+        # Detect aliases section start
+        if stripped.startswith("aliases:"):
+            tail = stripped.split(":", 1)[1].strip()
+            if tail in ("{}", ""):
+                in_aliases = tail != "{}"
+            else:
+                in_aliases = True
+            continue
+        if not in_aliases:
+            continue
+        # Parse "key": "value"
+        if ":" in stripped:
+            k, _, v = stripped.partition(":")
+            k = k.strip().strip('"').strip("'").lower()
+            v = v.strip().strip('"').strip("'")
+            if k and v:
+                aliases[k] = v
+    return aliases
+
+
+def apply_rebrand_alias(supplier_name: str, alias_map: dict[str, str]) -> str:
+    """Return canonical supplier name if `supplier_name` (case-insensitive)
+    is in alias_map; otherwise return original unchanged.
+    """
+    if not supplier_name or not alias_map:
+        return supplier_name
+    key = supplier_name.strip().lower()
+    return alias_map.get(key, supplier_name)
+
+
+def load_snapshot(snapshot_dir: str | Path, rebrand_map: dict[str, str] | None = None) -> list[dict]:
+    """Load all 4 ARERA files from a snapshot directory and return a flat list.
+
+    `PO_Offerte_D_MLIBERO_*.xml` (Dual luce+gas) intenzionalmente **NON** parsato
+    (Gotcha #7, ADR `2026-05-19_costanti-flat-skip-dual-ignore.md`).
+
+    Se `rebrand_map` fornito (non None), applica alias fornitore PRIMA del return
+    (Gotcha #9, ADR `2026-05-19_costanti-rebrand-map-alias.md`).
+    """
     d = Path(snapshot_dir)
     files = {
         "E_PLACET": None, "G_PLACET": None,
@@ -292,14 +349,18 @@ def load_snapshot(snapshot_dir: str | Path) -> list[dict]:
     }
     for p in d.iterdir():
         name = p.name
-        if "E_PLACET" in name and name.endswith(".csv"):
+        # NOTA: order matters — D_MLIBERO non parsato (Gotcha #7).
+        # E_MLIBERO/G_MLIBERO check su prefisso esatto _E_/_G_ per evitare
+        # match accidentale con altri pattern.
+        if "_E_PLACET" in name and name.endswith(".csv"):
             files["E_PLACET"] = p
-        elif "G_PLACET" in name and name.endswith(".csv"):
+        elif "_G_PLACET" in name and name.endswith(".csv"):
             files["G_PLACET"] = p
-        elif "E_MLIBERO" in name and name.endswith(".xml"):
+        elif "_E_MLIBERO" in name and name.endswith(".xml"):
             files["E_MLIBERO"] = p
-        elif "G_MLIBERO" in name and name.endswith(".xml"):
+        elif "_G_MLIBERO" in name and name.endswith(".xml"):
             files["G_MLIBERO"] = p
+        # PO_Offerte_D_MLIBERO_*.xml → matcha NESSUNO dei sopra (D non in E/G).
 
     missing = [k for k, v in files.items() if v is None]
     if missing:
@@ -327,4 +388,12 @@ def load_snapshot(snapshot_dir: str | Path) -> list[dict]:
         if from_url and not from_url.isdigit():
             o["supplier_name"] = from_url
 
-    return e_placet + g_placet + e_ml + g_ml
+    all_offers = e_placet + g_placet + e_ml + g_ml
+
+    # Apply rebrand alias (Gotcha #9)
+    if rebrand_map:
+        for o in all_offers:
+            o["supplier_name_original"] = o["supplier_name"]
+            o["supplier_name"] = apply_rebrand_alias(o["supplier_name"], rebrand_map)
+
+    return all_offers
