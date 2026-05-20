@@ -142,3 +142,19 @@ def segment(raw: str) -> list[Node]:
     parser.feed(raw)
     parser.close()
     return parser.nodes
+
+
+def apply_replacements(raw: str, nodes: list[Node], replacements: dict[str, str]) -> str:
+    """Return `raw` with each node's inner span replaced by replacements[node.id].
+
+    Nodes not present in `replacements` are left unchanged. Splices are applied
+    right-to-left so earlier spans keep their original offsets.
+    """
+    by_start = sorted(nodes, key=lambda n: n.start, reverse=True)
+    out = raw
+    for node in by_start:
+        if node.id not in replacements:
+            continue
+        new_inner = replacements[node.id]
+        out = out[:node.start] + new_inner + out[node.end:]
+    return out

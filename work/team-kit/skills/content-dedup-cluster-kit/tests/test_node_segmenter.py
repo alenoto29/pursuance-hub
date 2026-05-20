@@ -57,6 +57,24 @@ def test_multiple_paragraphs_roundtrip():
         assert raw[n.start:n.end] == n.inner   # spans valid across multi-byte €
 
 
+def test_apply_replacements_roundtrip_identity():
+    raw = (FIX / "sample_intro.html").read_text(encoding="utf-8")
+    nodes = ns.segment(raw)
+    same = {n.id: n.inner for n in nodes}
+    assert ns.apply_replacements(raw, nodes, same) == raw
+
+
+def test_apply_replacements_swaps_only_targeted():
+    raw = (FIX / "sample_intro.html").read_text(encoding="utf-8")
+    nodes = ns.segment(raw)
+    h2 = next(n for n in nodes if n.tag == "h2")
+    out = ns.apply_replacements(raw, nodes, {h2.id: "Prezzo variabile spiegato"})
+    assert "Prezzo variabile spiegato" in out
+    assert "Come funziona il prezzo variabile" not in out
+    assert "Offerta A" in out          # protected content untouched
+    assert "0,25 €/kWh" in out         # other nodes untouched
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
