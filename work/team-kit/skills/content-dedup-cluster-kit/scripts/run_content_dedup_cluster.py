@@ -64,6 +64,8 @@ class PLiTextParser(HTMLParser):
 def check_p_li_duplicates(pages: dict[str, str]) -> list[dict[str, Any]]:
     def normalize(txt: str) -> str:
         txt = txt.replace("’", "'").lower()
+        # Rimuoviamo parole dell'asse tariffario per rilevare quasi-duplicati strutturali (SEO duplicate content risk)
+        txt = re.sub(r"\b(fisso|fissa|fisse|fissi|variabile|variabili)\b", "", txt)
         txt = re.sub(r"[^a-z0-9àèéìòù']+", " ", txt)
         return re.sub(r"\s+", " ", txt).strip()
 

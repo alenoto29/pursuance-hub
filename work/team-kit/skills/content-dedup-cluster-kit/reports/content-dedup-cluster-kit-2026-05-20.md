@@ -212,8 +212,9 @@ Sono stati rilevati i seguenti testi identici all'interno dei tag `<p>` o `<li>`
   - Tempi: 7-15 gg lavorativi · Costo: ~32€ + bolli
   - Tempo: 10-15 minuti di analisi
   - Trasferimento del contratto al tuo nome senza interrompere la fornitura. Per nuovo inquilino, eredità o cambio intestatario.
-- **Tra `prezzo-fisso/codice_intro.html` e `prezzo-variabile/codice_intro.html`** (1 testi identici):
+- **Tra `prezzo-fisso/codice_intro.html` e `prezzo-variabile/codice_intro.html`** (2 testi identici):
   - Includiamo tutte le voci che compongono la bolletta secondo le formule ARERA:
+  - Su questa pagina trovi tutte le offerte di Iren a prezzo fisso (luce + gas) attive sul mercato libero, confrontate offerta per offerta con prezzo, durata, codice ARERA e link al sito ufficiale del fornitore. Sotto trovi i due top pick del mese, la dashboard completa, la spiegazione di come funziona il prezzo fisso, la timeline cambio fornitore, voltura/subentro/allaccio, i numeri verde e i commenti reali. Per capire quando conviene il prezzo variabile leggi la guida prezzo fisso o indicizzato.
 - **Tra `prezzo-fisso/codice_testo.html` e `prezzo-variabile/codice_testo.html`** (38 testi identici):
   - Atto compravendita o affitto
   - Atto proprietà o contratto affitto
@@ -284,8 +285,8 @@ Sono stati rilevati i seguenti testi identici all'interno dei tag `<p>` o `<li>`
   - Riga 161 (registro): `La` -> `usa tu/impersonale coerente; evita Lei/Voi se non è una citazione`
   - Riga 188 (registro): `La` -> `usa tu/impersonale coerente; evita Lei/Voi se non è una citazione`
   - Riga 198 (registro): `La` -> `usa tu/impersonale coerente; evita Lei/Voi se non è una citazione`
-  - Riga 226 (registro): `La` -> `usa tu/impersonale coerente; evita Lei/Voi se non è una citazione`
-  - Riga 239 (registro): `La` -> `usa tu/impersonale coerente; evita Lei/Voi se non è una citazione`
+  - Riga 227 (registro): `La` -> `usa tu/impersonale coerente; evita Lei/Voi se non è una citazione`
+  - Riga 240 (registro): `La` -> `usa tu/impersonale coerente; evita Lei/Voi se non è una citazione`
 ## Page Checker Gate
 - Reference applicata: page-checker.md
 - Pilastri: heading quality, fact-check risk, qualità italiano.
