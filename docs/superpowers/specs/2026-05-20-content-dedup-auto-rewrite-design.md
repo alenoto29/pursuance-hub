@@ -150,6 +150,7 @@ Addendum a `vault/decisions/2026-05-19_content-dedup-cluster-kit-expansion.md`:
 
 ## Out of scope
 
+- **Generalizzazione a tutti i fornitori `fornitori-vert/`**: questa implementazione targetizza SOLO **Iren** (pilota). Il codice può prendere `--fornitore` ma viene esercitato/testato solo su Iren. Estensione agli altri fornitori = follow-up separato.
 - Riscrittura di dashboard/tabelle offerte, schema, recensioni (dati, non prosa)
 - Generazione di pagine nuove (questo è solo differenziazione di pagine esistenti)
 - Auto-rewrite per cluster `site` (fallback)
