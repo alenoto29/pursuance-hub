@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "snapshot": "2026-05-18",
+  "checks": [
+    {
+      "name": "1_date_normalization",
+      "result": "PASS",
+      "detail": "Numeric folders (2026-03-23 ... 2026-05-18) already canonical YYYY-MM-DD, skipped (idempotent). No DD-M-YYYY legacy folders to rename. Italian-named folders 'gennaio' and 'febbraio ' present but contain only legacy MLIBERO XML (E_MLIBERO 20260127/20260203/20260216, G_MLIBERO 20260107/20260216) — NOT the target snapshot. Per Gotcha #10 these would normally BLOCK with a manual-rename suggestion; non-blocking here because they are outside the active snapshot 2026-05-18. Suggested manual rename: 'gennaio' -> 2026-01-07 (or per-file dates), 'febbraio ' (trailing space) -> 2026-02-16. Recommend cleanup before next lexicographic scan."
+    },
+    {
+      "name": "2_file_presence",
+      "result": "PASS",
+      "detail": "All 4 required files present in work/arera/2026-05-18/: PO_Offerte_E_PLACET_20260518.csv, PO_Offerte_G_PLACET_20260518.csv, PO_Offerte_E_MLIBERO_20260518.xml, PO_Offerte_G_MLIBERO_20260518.xml. PO_Offerte_D_MLIBERO_20260519.xml present and ignored per Gotcha #7."
+    },
+    {
+      "name": "3_parsability",
+      "result": "PASS",
+      "detail": "Smoke parse OK. Both CSVs have valid headers and parse via csv module. Both XMLs valid (namespace http://www.acquirenteunico.it/schemas/SII_AU/OffertaRetail/01, offer element <offerta> lowercase). No malformed XML/CSV."
+    },
+    {
+      "name": "4_row_count_delta",
+      "result": "PASS",
+      "detail": "All deltas within +/-30% threshold. Max delta = mlibero_e +11.71%. placet_e +3.96%, placet_g +3.55%, mlibero_g +8.6%."
+    },
+    {
+      "name": "5_canary_suppliers",
+      "result": "PASS",
+      "detail": "All 5 canaries found in PLACET CSVs by exact brand match: Enel Energia -> 'Enel Energia S.p.A.'; Eni Plenitude -> 'Eni Plenitude S.p.A. Società Benefit'; A2A Energia -> 'A2A ENERGIA SPA'; Iren Mercato -> 'Iren Mercato SpA'; Edison Energia -> 'Edison Energia S.p.A.'. No MLIBERO URL fallback needed."
+    },
+    {
+      "name": "6_total_offers_threshold",
+      "result": "PASS",
+      "detail": "Total parsed = 7783 (>= 5000 min_total_offers). PLACET CSV rows + MLIBERO XML <offerta> counts."
+    },
+    {
+      "name": "7_rebrand_map",
+      "result": "PASS",
+      "detail": "work/costanti/lib/rebrand_map.yaml exists and is readable (NOT created/overwritten — already present with valid content). Active alias set is empty: 'aliases: {}'."
+    },
+    {
+      "name": "8_memory_read",
+      "result": "PASS",
+      "detail": "work/costanti/MEMORY.md read. 'Gotcha pending' section reported inline in memory_gotchas_pending."
+    }
+  ],
+  "normalized_dates": [],
+  "row_counts": {
+    "PO_Offerte_E_PLACET_20260518.csv": {"current": 946, "previous": 910, "delta_pct": 3.96},
+    "PO_Offerte_G_PLACET_20260518.csv": {"current": 1226, "previous": 1184, "delta_pct": 3.55},
+    "PO_Offerte_E_MLIBERO_20260518.xml": {"current": 3300, "previous": 2954, "delta_pct": 11.71},
+    "PO_Offerte_G_MLIBERO_20260518.xml": {"current": 2311, "previous": 2128, "delta_pct": 8.6}
+  },
+  "totals": {
+    "placet_e": 946,
+    "placet_g": 1226,
+    "mlibero_e": 3300,
+    "mlibero_g": 2311,
+    "total": 7783
+  },
+  "memory_gotchas_pending": [
+    "2026-05-19: rebrand_map.yaml non ancora creato. Sarà generato al primo trigger QA agent che rileva candidato rebrand. (NOTE: il file ora ESISTE in lib/rebrand_map.yaml con aliases: {} — questa entry MEMORY è stale, va aggiornata post-run.)",
+    "2026-05-19: config.yaml aggiornamento pending → aggiungere min_ccv_annuale: 10, min_fascia_price: 0.001, canary_suppliers: [Enel Energia, Eni Plenitude, A2A Energia, Iren Mercato, Edison Energia], max_row_count_delta_pct: 30. (NOTE: config.yaml ora CONTIENE già skip_rules + preflight.canary_suppliers + max_row_count_delta_pct — questa entry MEMORY è stale.)"
+  ]
+}

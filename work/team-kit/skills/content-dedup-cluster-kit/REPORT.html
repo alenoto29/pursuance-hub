@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Dedup Cluster Kit — Report espansione 2026-05-19</title>
+<style>
+  :root {
+    --primary: #5a52ff;
+    --navy: #212430;
+    --teal: #02c5ae;
+    --success: #00bc7d;
+    --destructive: #ff2056;
+    --warning: #fd9a00;
+    --bg: #fafafb;
+    --card: #ffffff;
+    --border: #e6e7eb;
+    --muted: #6b7280;
+    --code-bg: #f4f4f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 48px 32px; }
+  header {
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: var(--navy);
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 48px 0 20px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    color: var(--navy);
+  }
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 28px 0 12px 0;
+    color: var(--navy);
+  }
+  h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 20px 0 8px 0;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  p { margin: 8px 0 14px 0; }
+  .meta {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+  }
+  .meta span { margin-right: 16px; }
+  .meta strong { color: var(--navy); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+  .card-accent { border-left: 4px solid var(--primary); }
+  .card-success { border-left: 4px solid var(--success); }
+  .card-warning { border-left: 4px solid var(--warning); }
+  code, pre {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+  }
+  code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--navy);
+  }
+  pre {
+    background: var(--navy);
+    color: #e6e7eb;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 700;
+    color: var(--navy);
+  }
+  tr:hover td { background: #fbfbfc; }
+  ul, ol { padding-left: 22px; margin: 8px 0 14px 0; }
+  li { margin: 4px 0; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .badge-primary { background: rgba(90, 82, 255, 0.12); color: var(--primary); }
+  .badge-success { background: rgba(0, 188, 125, 0.12); color: var(--success); }
+  .badge-warning { background: rgba(253, 154, 0, 0.15); color: #b86f00; }
+  .badge-destructive { background: rgba(255, 32, 86, 0.12); color: var(--destructive); }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+  .flow {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 20px 0;
+    overflow-x: auto;
+  }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+  }
+  .flow-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .flow-arrow {
+    text-align: center;
+    color: var(--muted);
+    padding-left: 48px;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .flow-body { flex: 1; }
+  .flow-body strong { display: block; margin-bottom: 2px; }
+  .flow-body span { color: var(--muted); font-size: 13px; }
+  .key-val {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 10px 16px;
+    margin: 12px 0;
+  }
+  .key-val dt { font-weight: 700; color: var(--muted); font-size: 13.5px; }
+  .key-val dd { margin: 0; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin: 24px 0 40px 0;
+  }
+  .toc ol { padding-left: 22px; margin: 0; }
+  .toc a { color: var(--primary); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .file-tree {
+    background: var(--navy);
+    color: #d4d6dc;
+    padding: 20px 24px;
+    border-radius: 8px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+  .file-tree .new { color: var(--teal); font-weight: 700; }
+  .file-tree .updated { color: var(--warning); }
+  .file-tree .comment { color: #6b7280; font-style: italic; }
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Content Dedup Cluster Kit</h1>
+  <p style="font-size: 17px; color: var(--muted); margin: 0 0 16px 0;">
+    Report di espansione — Skill per audit e differenziazione contenuti SEO Papernest
+  </p>
+  <p class="meta">
+    <span><strong>Data:</strong> 2026-05-19</span>
+    <span><strong>Commit:</strong> <code>7b8e9c1</code>, <code>fed1f28</code></span>
+    <span><strong>Path:</strong> <code>work/team-kit/skills/content-dedup-cluster-kit/</code></span>
+  </p>
+</header>
+
+<!-- TOC -->
+<nav class="toc">
+  <h3 style="margin-top: 0;">Indice</h3>
+  <ol>
+    <li><a href="#problema">Il problema da risolvere</a></li>
+    <li><a href="#decisioni">Decisioni emerse dal grilling</a></li>
+    <li><a href="#architettura">Architettura finale</a></li>
+    <li><a href="#workflow">Workflow di esecuzione</a></li>
+    <li><a href="#sub-skills">Le 3 sub-skill specializzate</a></li>
+    <li><a href="#db">Il DB linguistico (lexicon + openers)</a></li>
+    <li><a href="#languagetool">LanguageTool: analisi sintattica</a></li>
+    <li><a href="#suggester">Lexicon-suggester: fix concreti</a></li>
+    <li><a href="#rate-limit">Rate-limit conscious by design</a></li>
+    <li><a href="#comandi">Comandi pratici</a></li>
+    <li><a href="#files">File creati e modificati</a></li>
+    <li><a href="#next">Prossimi passi</a></li>
+  </ol>
+</nav>
+
+<!-- 1. PROBLEMA -->
+<section id="problema">
+  <h2>1. Il problema da risolvere</h2>
+  <p>
+    La skill <code>content-dedup-cluster-kit</code> esisteva già con 3 cluster
+    (<code>pvo</code>, <code>xy</code>, <code>site</code>) e 2 gate finali
+    (italian-proofreader, page-checker). Era utile per misurare similarity, ma aveva limiti chiari:
+  </p>
+  <div class="card card-warning">
+    <ul>
+      <li><strong>Nessun DB linguistico</strong>: quando trovava duplicati, l'editor doveva inventare alternative a mano.</li>
+      <li><strong>Gate al livello macro</strong>: errori italiani emergevano dopo aver speso cicli sul dedup di tutto il batch.</li>
+      <li><strong>Analisi linguistica superficiale</strong>: solo accenti e registro, niente analisi sintattica/grammaticale/del periodo.</li>
+      <li><strong>Page-checker pesante</strong>: poteva fare fetch HTTP e caricare reference MD grandi in contesto Claude, bruciando token.</li>
+    </ul>
+  </div>
+  <p>
+    Obiettivo: skill <strong>generale per qualsiasi pagina</strong> con routing automatico verso
+    sub-skill specializzate per <strong>Pagina x-or-y</strong> e <strong>Pagina verticale</strong>,
+    DB lessicale per diversificazione attiva, e analisi linguistica rigorosa <em>senza bruciare rate limit</em>.
+  </p>
+</section>
+
+<!-- 2. DECISIONI -->
+<section id="decisioni">
+  <h2>2. Decisioni emerse dal grilling</h2>
+  <p>
+    11 domande di grill-with-docs, una alla volta con recommendation.
+    Tutte le decisioni catturate in
+    <code>vault/decisions/2026-05-19_content-dedup-cluster-kit-expansion.md</code>.
+  </p>
+
+  <table>
+    <thead><tr><th style="width: 28%;">Tema</th><th>Decisione</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Scope router</td>
+        <td>Fallback site-wide generico (mantiene <code>site</code> come catch-all universale).</td>
+      </tr>
+      <tr>
+        <td>Detection tipo pagina</td>
+        <td>Path-based auto-detect (nessun flag CLI obbligatorio, deterministico).</td>
+      </tr>
+      <tr>
+        <td>Natura DB linguistico</td>
+        <td>Lessico tematico + frasi-opener H2 in markdown (leggibile + diff-friendly).</td>
+      </tr>
+      <tr>
+        <td>Posizione gate</td>
+        <td>Dentro sub-skill, post-dedup. Feedback granulare per pagina.</td>
+      </tr>
+      <tr>
+        <td>Rate-limit conscious</td>
+        <td>Zero ref MD caricate in contesto Claude. Script Python attraversano i file offline.</td>
+      </tr>
+      <tr>
+        <td>Layout fisico</td>
+        <td>Sub-skill annidate in <code>sub-skills/{xy,pvo,site}/</code>, NON skill sorelle separate.</td>
+      </tr>
+      <tr>
+        <td>Site fallback DB</td>
+        <td>Lexicon comune condiviso (strati <code>common + delta</code> per sub-skill).</td>
+      </tr>
+      <tr>
+        <td>Nome + trigger</td>
+        <td>Nome invariato. Trigger: <code>/dedup</code> o "controlla duplicati". 1 entry in ROUTING.md.</td>
+      </tr>
+      <tr>
+        <td>Suggerimenti</td>
+        <td>Attivi mirati: script estrae N-grammi e propone alternative concrete dal DB.</td>
+      </tr>
+      <tr>
+        <td>Parser sintattico</td>
+        <td>LanguageTool locale (no LLM, no API call, 3000+ regole IT pronte).</td>
+      </tr>
+      <tr>
+        <td>Bootstrap DB</td>
+        <td>Estrazione automatica da corpus Paisa + scan output reali.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Parametri implementativi calibrati</h3>
+  <div class="grid-2">
+    <div class="card card-accent">
+      <h4>Lexicon-suggester</h4>
+      <dl class="key-val">
+        <dt>N-gram size</dt><dd>4 parole</dd>
+        <dt>Min occurrences</dt><dd>3 totali</dd>
+        <dt>Min pagine distinte</dt><dd>2</dd>
+      </dl>
+    </div>
+    <div class="card card-accent">
+      <h4>LanguageTool severity</h4>
+      <dl class="key-val">
+        <dt>Blocking</dt><dd>GRAMMAR + TYPOS</dd>
+        <dt>Warning</dt><dd>STYLE, REPETITIONS, PUNCTUATION, REDUNDANCY</dd>
+        <dt>Filtered</dt><dd>TYPOGRAPHY (troppi falsi positivi)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ARCHITETTURA -->
+<section id="architettura">
+  <h2>3. Architettura finale</h2>
+  <p>
+    Una skill autorevole (<code>content-dedup-cluster-kit</code>) con un <strong>router</strong>
+    che instrada verso <strong>3 sub-skill annidate</strong>. Layout fisico:
+  </p>
+
+  <div class="file-tree">
+content-dedup-cluster-kit/
+├── <span class="updated">SKILL.md</span>                              <span class="comment"># router + spec (riscritto)</span>
+├── references/
+│   ├── <span class="new">lexicon-common.md</span>                     <span class="comment"># sinonimi energia base condivisi</span>
+│   ├── <span class="new">openers-common.md</span>                     <span class="comment"># aperture H2 base condivise</span>
+│   ├── clusters.md                       <span class="comment"># legacy in uso</span>
+│   ├── italian-proofreader.md            <span class="comment"># legacy in uso</span>
+│   └── page-checker.md                   <span class="comment"># legacy in uso</span>
+├── <span class="new">sub-skills/</span>
+│   ├── <span class="new">xy/</span>
+│   │   ├── SKILL.md                      <span class="comment"># spec sub-skill x-or-y</span>
+│   │   ├── lexicon-xy.md                 <span class="comment"># delta lessicale comparativi</span>
+│   │   └── openers-xy.md                 <span class="comment"># H2 aperture x-or-y</span>
+│   ├── <span class="new">pvo/</span>
+│   │   ├── SKILL.md                      <span class="comment"># spec sub-skill verticali</span>
+│   │   ├── lexicon-pvo.md                <span class="comment"># delta lessicale verticali</span>
+│   │   └── openers-pvo.md                <span class="comment"># H2 aperture verticali</span>
+│   └── <span class="new">site/</span>
+│       └── SKILL.md                      <span class="comment"># fallback senza DB delta</span>
+├── scripts/
+│   ├── <span class="updated">run_content_dedup_cluster.py</span>      <span class="comment"># router auto-detect path</span>
+│   ├── check_xy_similarity.py            <span class="comment"># esistente</span>
+│   ├── check_pvo_similarity.py           <span class="comment"># esistente</span>
+│   ├── check_site_similarity.py          <span class="comment"># esistente</span>
+│   ├── proofread_output.py               <span class="comment"># esistente</span>
+│   ├── page_checker_gate.py              <span class="comment"># già text-only by default</span>
+│   ├── <span class="new">languagetool_check.py</span>                 <span class="comment"># wrapper LanguageTool locale</span>
+│   ├── <span class="new">lexicon_suggester.py</span>                  <span class="comment"># 4-gram → alternative dal DB</span>
+│   └── <span class="new">bootstrap_lexicon.py</span>                  <span class="comment"># estrazione iniziale DB</span>
+└── reports/                              <span class="comment"># output markdown + JSON</span>
+  </div>
+
+  <div style="margin-top: 16px; font-size: 13px; color: var(--muted);">
+    <span class="badge badge-success">NEW</span> file nuovo &nbsp;
+    <span class="badge badge-warning">MOD</span> file modificato
+  </div>
+</section>
+
+<!-- 4. WORKFLOW -->
+<section id="workflow">
+  <h2>4. Workflow di esecuzione</h2>
+  <p>Quando l'utente lancia <code>run_content_dedup_cluster.py</code>:</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-body">
+        <strong>Router path-detect</strong>
+        <span>Analizza il <code>--path</code> e decide cluster: <code>work/x or Y/*</code> → xy, <code>work/pag-verticali-offerte/{offerte,fornitori}-vert</code> → pvo, else → site.</span>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-body">
+        <strong>Dedup similarity check</strong>
+        <span>Invoca il checker della sub-skill rilevata. Misura 4-gram Jaccard su testo, sequence Jaccard su heading, set Jaccard su grassetti e anchor text.</span>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-body">
+        <strong>Italian Proofreader + LanguageTool</strong>
+        <span>Proofreader leggero (accenti, registro tu/Lei) + LanguageTool locale per analisi sintattica/grammaticale/del periodo. Graceful fallback se LT non installato.</span>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-body">
+        <strong>Page Checker text-only</strong>
+        <span>Heading quality + AI signal + qualità italiano. Nessun fetch HTTP di default. Fetch opt-in solo con <code>--page-check-url</code> esplicito.</span>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-body">
+        <strong>Lexicon-suggester</strong>
+        <span>Estrae 4-gram con ≥3 occorrenze cross-pagina su ≥2 pagine distinte. Per ognuno cerca alternative nel DB stratificato (common + delta del cluster) e cita riga di origine.</span>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">6</div>
+      <div class="flow-body">
+        <strong>Report finale</strong>
+        <span>Markdown in <code>reports/content-dedup-cluster-kit-YYYY-MM-DD.md</code> con top-3 finding per sezione + counter aggregato. JSON top-level con array completi per consumo programmatico downstream.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SUB-SKILL -->
+<section id="sub-skills">
+  <h2>5. Le 3 sub-skill specializzate</h2>
+
+  <h3>Sub-skill <code>xy</code> — Pagine di confronto fornitori</h3>
+  <div class="card">
+    <p>
+      Specializzata per <code>work/x or Y/</code>. Pattern file:
+      <code>FINAL_INTRO.html</code> + <code>FINAL_TESTO.html</code> per coppia.
+      Skippa N-grammi con pattern CTA (<code>$IT_NRJ_*$</code>, <code>tel:0282953724</code>).
+    </p>
+    <p><strong>DB delta:</strong> <code>lexicon-xy.md</code> con sinonimi comparativi (vs, confronto tra, meglio/peggio) e <code>openers-xy.md</code> con H2 aperture comparative ("Chi sono X e Y", "Quando X batte Y", "Verdetto finale").</p>
+  </div>
+
+  <h3>Sub-skill <code>pvo</code> — Pagine verticali offerte/fornitori</h3>
+  <div class="card">
+    <p>
+      Specializzata per <code>work/pag-verticali-offerte/{offerte-vert,fornitori-vert}</code>.
+      Pattern file: <code>codice_intro.html</code> + <code>codice_testo.html</code>.
+      Skippa formule pricing (<code>F1</code>, <code>PUN</code>, <code>CCV</code>, <code>PSV</code>) e nomi propri Fornitori.
+    </p>
+    <p><strong>DB delta:</strong> <code>lexicon-pvo.md</code> con termini template (verticale, podio, cluster, fornitori) e <code>openers-pvo.md</code> con H2 ("Panoramica delle offerte", "Per chi vuole prezzo bloccato", "Pricing fisso in pratica").</p>
+  </div>
+
+  <h3>Sub-skill <code>site</code> — Fallback universale</h3>
+  <div class="card">
+    <p>
+      Catch-all per cartelle generiche fuori dai path canonici (off-page, export sito, scratch).
+      Usa solo <code>lexicon-common.md</code> + <code>openers-common.md</code>, senza delta.
+      Trade-off voluto: copertura senza richiedere override CLI manuale.
+    </p>
+  </div>
+</section>
+
+<!-- 6. DB LINGUISTICO -->
+<section id="db">
+  <h2>6. Il DB linguistico (lexicon + openers)</h2>
+  <p>
+    Pattern strati: <strong>common (base condivisa) + delta (cluster-specifico)</strong>.
+    Il <code>lexicon_suggester.py</code> carica il common per primo, poi appende il delta del cluster attivo.
+  </p>
+
+  <h3>Formato lexicon (markdown leggibile)</h3>
+  <pre><code>prezzo bloccato -> prezzo fisso, prezzo garantito, tariffa fissa, costo immutato
+risparmiare -> tagliare i costi, contenere la spesa, ridurre la bolletta
+fornitore -> gestore, operatore energetico, compagnia, azienda energetica</code></pre>
+
+  <p>
+    Ogni voce è una riga <code>termine -> alt1, alt2, alt3</code>.
+    Lo script legge il file come dizionario di mapping.
+    Aggiunte e rimozioni manuali sono incoraggiate: il DB cresce nel tempo con uso reale.
+  </p>
+
+  <h3>Bootstrap iniziale</h3>
+  <p>
+    <code>bootstrap_lexicon.py</code> ha popolato i 3 file scansionando:
+  </p>
+  <ul>
+    <li>Corpus Paisa (<code>page-checker/references/italian-exemplars.md</code>, 200KB) per <code>lexicon-common</code>.</li>
+    <li>205 file in <code>work/x or Y/</code> per <code>lexicon-xy</code>.</li>
+    <li>111 file in <code>work/pag-verticali-offerte/</code> per <code>lexicon-pvo</code>.</li>
+  </ul>
+  <p>
+    Lo script strippa <code>&lt;style&gt;</code>, <code>&lt;script&gt;</code> e attributi
+    <code>style="..."</code>/<code>class="..."</code> prima di tokenizzare, per evitare di
+    catturare keyword CSS (<code>border</code>, <code>color</code>, <code>padding</code>, ...).
+    Risultato: termini reali del settore energia (<em>energia, offerte, prezzo, contratto, bolletta, mercato</em>).
+  </p>
+  <p>
+    Le sezioni <code>## Bootstrap suggestions 2026-05-19</code> contengono i termini estratti
+    <em>senza alternative</em>: l'editor decide quali curare e in che sezione tematica spostarli.
+  </p>
+</section>
+
+<!-- 7. LANGUAGETOOL -->
+<section id="languagetool">
+  <h2>7. LanguageTool: analisi sintattica/grammaticale/del periodo</h2>
+  <p>
+    <code>languagetool_check.py</code> wrappa <code>language-tool-python</code> (JVM locale,
+    ~200MB jar, 3000+ regole italiane). Restituisce un dict JSON con:
+  </p>
+  <pre><code>{
+  "status": "FAIL | WARN | PASS | UNAVAILABLE",
+  "blocking": &lt;count GRAMMAR + TYPOS&gt;,
+  "warning":  &lt;count STYLE/REPETITIONS/PUNCTUATION/REDUNDANCY&gt;,
+  "findings": [
+    {
+      "line": 42,
+      "rule_id": "AGREEMENT_SENT_START",
+      "category": "GRAMMAR",
+      "severity": "blocking",
+      "message": "Concordanza soggetto-verbo errata",
+      "replacements": ["..."]
+    }
+  ]
+}</code></pre>
+
+  <h3>Severity mapping</h3>
+  <table>
+    <thead><tr><th>Categoria LanguageTool</th><th>Severità nel report</th><th>Effetto</th></tr></thead>
+    <tbody>
+      <tr><td>GRAMMAR</td><td><span class="badge badge-destructive">blocking</span></td><td>Verdetto FAIL</td></tr>
+      <tr><td>TYPOS</td><td><span class="badge badge-destructive">blocking</span></td><td>Verdetto FAIL</td></tr>
+      <tr><td>STYLE</td><td><span class="badge badge-warning">warning</span></td><td>Segnalato, non fail</td></tr>
+      <tr><td>REPETITIONS / REPETITIONS_STYLE</td><td><span class="badge badge-warning">warning</span></td><td>Segnalato, non fail</td></tr>
+      <tr><td>PUNCTUATION</td><td><span class="badge badge-warning">warning</span></td><td>Segnalato, non fail</td></tr>
+      <tr><td>REDUNDANCY</td><td><span class="badge badge-warning">warning</span></td><td>Segnalato, non fail</td></tr>
+      <tr><td>TYPOGRAPHY</td><td colspan="2">Filtrata fuori (troppi falsi positivi su accenti curly/dritti in HTML).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Graceful fallback</h3>
+  <p>
+    Se <code>language-tool-python</code> non è installato o Java è mancante, lo script
+    ritorna <code>status: UNAVAILABLE</code> con findings vuoti e <strong>non blocca la pipeline</strong>.
+    Il report logga <code>WARN: LanguageTool unavailable, skipping syntactic analysis</code> e
+    continua con i check deterministici esistenti.
+  </p>
+</section>
+
+<!-- 8. SUGGESTER -->
+<section id="suggester">
+  <h2>8. Lexicon-suggester: fix concreti, non solo flag</h2>
+  <p>
+    <code>lexicon_suggester.py</code> è il pezzo più nuovo. Per ogni cluster:
+  </p>
+  <ol>
+    <li>Tokenizza il contenuto di ogni pagina (HTML strippato + lowercase).</li>
+    <li>Estrae tutti i 4-gram (sequenze di 4 parole consecutive).</li>
+    <li>Filtra noise: stop-word, pattern CTA <code>$IT_NRJ_*$</code>, formule (<code>F1</code>, <code>PUN</code>, <code>€/kWh</code>), numeri lunghi.</li>
+    <li>Aggrega cross-pagina. Tiene solo 4-gram con ≥3 occorrenze totali su ≥2 pagine distinte.</li>
+    <li>Per ogni N-gram problematico cerca match nel lexicon (anche sotto-stringhe). Se trova, allega alternative + riga di origine.</li>
+  </ol>
+
+  <h3>Esempio output JSON</h3>
+  <pre><code>{
+  "ngram": "prezzo bloccato per 24",
+  "occurrences": 4,
+  "pages": [
+    {"path": "enel-vs-iren.html", "count": 2},
+    {"path": "edison-vs-eni.html", "count": 2}
+  ],
+  "alternatives": ["prezzo fisso", "prezzo garantito", "tariffa fissa"],
+  "source": "references/lexicon-common.md:11"
+}</code></pre>
+
+  <h3>Smoke test risultato</h3>
+  <div class="card card-success">
+    <p style="margin: 0;">
+      Test con 3 pagine sintetiche (ripetizione di "prezzo bloccato per 24 mesi"):
+      <strong>2 N-gram rilevati</strong>, alternative proposte da
+      <code>references/lexicon-common.md:11</code>. Sistema funzionante end-to-end.
+    </p>
+  </div>
+</section>
+
+<!-- 9. RATE LIMIT -->
+<section id="rate-limit">
+  <h2>9. Rate-limit conscious by design</h2>
+  <p>
+    Tre scelte progettuali per non bruciare token Claude né fare richieste HTTP inutili:
+  </p>
+  <div class="grid-2">
+    <div class="card card-accent">
+      <h4>Zero ref MD caricate</h4>
+      <p style="margin: 0; font-size: 13.5px;">
+        Il corpus Paisa (200KB) e i <code>lexicon-*.md</code> NON vengono mai letti da Claude in contesto.
+        Solo gli script Python li attraversano offline. Risultato: pipeline gira anche su batch da 200+ pagine senza esplodere context.
+      </p>
+    </div>
+    <div class="card card-accent">
+      <h4>Zero LLM call</h4>
+      <p style="margin: 0; font-size: 13.5px;">
+        LanguageTool è 100% locale (JVM). Il proofreader è deterministico (regex). Il page-checker text-only è pattern matching.
+        Nessuna chiamata a model API durante il run.
+      </p>
+    </div>
+    <div class="card card-accent">
+      <h4>Fetch HTTP opt-in</h4>
+      <p style="margin: 0; font-size: 13.5px;">
+        Page-checker NON fetch URL live di default. Solo se passi <code>--page-check-url</code> esplicito.
+        Su batch grossi questo evita 200+ request al sito target.
+      </p>
+    </div>
+    <div class="card card-accent">
+      <h4>Skip flags granulari</h4>
+      <p style="margin: 0; font-size: 13.5px;">
+        <code>--skip-languagetool</code> e <code>--skip-lexicon-suggester</code> per disattivare gate pesanti su batch enormi quando vuoi solo il check similarity rapido.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. COMANDI -->
+<section id="comandi">
+  <h2>10. Comandi pratici</h2>
+
+  <h3>Setup iniziale (one-shot)</h3>
+  <pre><code>cd ~/Desktop/pursuance-hub
+pip3 install --break-system-packages language-tool-python
+python3 work/team-kit/skills/content-dedup-cluster-kit/scripts/bootstrap_lexicon.py</code></pre>
+
+  <h3>Audit con auto-detect (raccomandato)</h3>
+  <pre><code>python3 work/team-kit/skills/content-dedup-cluster-kit/scripts/run_content_dedup_cluster.py \
+  --path "work/x or Y"</code></pre>
+  <p style="margin-top: -8px; font-size: 13.5px; color: var(--muted);">
+    Il router rileva il path → routa a sub-skill <code>xy</code> → esegue tutta la pipeline.
+  </p>
+
+  <h3>Override esplicito del cluster</h3>
+  <pre><code>python3 .../run_content_dedup_cluster.py --cluster pvo
+python3 .../run_content_dedup_cluster.py --cluster xy --mode text
+python3 .../run_content_dedup_cluster.py --cluster all     <span style="color: #8b8d97;"># tutti i cluster</span></code></pre>
+
+  <h3>Cartella custom (fallback site)</h3>
+  <pre><code>python3 .../run_content_dedup_cluster.py \
+  --cluster site \
+  --root work/export-sito</code></pre>
+
+  <h3>Con page-checker su URL live (opt-in)</h3>
+  <pre><code>python3 .../run_content_dedup_cluster.py \
+  --cluster pvo \
+  --page-check-url https://www.papernest.it/offerte-luce/</code></pre>
+
+  <h3>Audit rapido senza gate pesanti</h3>
+  <pre><code>python3 .../run_content_dedup_cluster.py \
+  --cluster all \
+  --skip-languagetool \
+  --skip-lexicon-suggester</code></pre>
+</section>
+
+<!-- 11. FILES -->
+<section id="files">
+  <h2>11. File creati e modificati</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Stato</th>
+        <th>File</th>
+        <th>Cosa contiene</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-warning">MOD</span></td>
+        <td><code>SKILL.md</code></td>
+        <td>Riscritto come router + spec orchestration.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>references/lexicon-common.md</code></td>
+        <td>Sinonimi base settore energia (condiviso da tutte le sub-skill).</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>references/openers-common.md</code></td>
+        <td>Aperture H2 alternative base.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>sub-skills/xy/{SKILL,lexicon-xy,openers-xy}.md</code></td>
+        <td>Sub-skill x-or-y + delta lessicale comparativo.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>sub-skills/pvo/{SKILL,lexicon-pvo,openers-pvo}.md</code></td>
+        <td>Sub-skill verticali + delta termini template.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>sub-skills/site/SKILL.md</code></td>
+        <td>Fallback universale senza delta.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>scripts/languagetool_check.py</code></td>
+        <td>Wrapper LanguageTool locale + severity mapping.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>scripts/lexicon_suggester.py</code></td>
+        <td>4-gram cross-pagina + match alternative dal DB.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>scripts/bootstrap_lexicon.py</code></td>
+        <td>Estrazione automatica termini frequenti da corpus + scan output reali.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-warning">MOD</span></td>
+        <td><code>scripts/run_content_dedup_cluster.py</code></td>
+        <td>Router auto-detect path-based + integrazione nuovi script.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-warning">MOD</span></td>
+        <td><code>CONTEXT.md</code> (root repo)</td>
+        <td>Aggiunti termini <em>Lexicon</em>, <em>Openers</em>, <em>Page Checker text-only</em>.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-warning">MOD</span></td>
+        <td><code>personal/skills/ROUTING.md</code></td>
+        <td>Entry 17: trigger "dedup" / "controlla duplicati".</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-success">NEW</span></td>
+        <td><code>vault/decisions/2026-05-19_content-dedup-cluster-kit-expansion.md</code></td>
+        <td>ADR completo con tutte le decisioni motivate.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Commit log</h3>
+  <ul>
+    <li><code>7b8e9c1</code> — <code>update: content-dedup-cluster-kit expansion with router + sub-skills + lexicon DB + LanguageTool</code></li>
+    <li><code>fed1f28</code> — <code>fix: bootstrap_lexicon strips &lt;style&gt;/&lt;script&gt;/inline-CSS before tokenizing</code></li>
+  </ul>
+</section>
+
+<!-- 12. NEXT -->
+<section id="next">
+  <h2>12. Prossimi passi consigliati</h2>
+  <ol>
+    <li>
+      <strong>Curare il DB</strong>: aprire <code>lexicon-{xy,pvo}.md</code> e spostare i
+      termini di <em>Bootstrap suggestions</em> nelle sezioni tematiche esistenti, aggiungendo
+      le alternative manualmente. Nomi propri Fornitori (edison, sorgenia, plenitude, ...)
+      → spostare nella sezione <em>Whitelist</em> di <code>lexicon-pvo.md</code>.
+    </li>
+    <li>
+      <strong>Primo run reale</strong>: lanciare l'audit su un batch piccolo
+      (es. 5 pagine x-or-y) per validare i finding di LanguageTool e calibrare quali regole
+      sono troppo rumorose. Aggiungere quelle in <code>SKIP_RULE_IDS</code> di
+      <code>languagetool_check.py</code> se necessario.
+    </li>
+    <li>
+      <strong>Iterazione threshold</strong>: dopo il primo run, valutare se il default
+      (4-gram, 3+ occorrenze su 2+ pagine) è troppo aggressivo o troppo permissivo.
+      Allargare/restringere in <code>lexicon_suggester.py</code>.
+    </li>
+    <li>
+      <strong>Feedback loop sulle Gotchas</strong>: ogni volta che la skill produce un
+      finding strano o un falso positivo, aggiornare la sezione Gotchas in
+      <code>SKILL.md</code> (root o sub-skill rilevante) con l'evidenza.
+    </li>
+  </ol>
+</section>
+
+<footer>
+  Report generato 2026-05-19 — Skill <code>content-dedup-cluster-kit</code> espansa<br>
+  Commit <code>7b8e9c1</code> + <code>fed1f28</code> · Path <code>work/team-kit/skills/content-dedup-cluster-kit/</code>
+</footer>
+
+</div>
+
+</body>
+</html>

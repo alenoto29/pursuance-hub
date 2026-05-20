@@ -1,0 +1,86 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.TBD-eni.it#org",
+      "name": "Eni Plenitude S.p.A. Società Benefit",
+      "url": "https://www.TBD-eni.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Roma"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/",
+      "name": "Migliori offerte prezzo-variabile Eni Plenitude",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#article",
+      "headline": "Migliori offerte prezzo-variabile Eni Plenitude",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#webpage"
+      },
+      "about": {
+        "@id": "https://www.TBD-eni.it#org"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#itemlist",
+      "itemListElement": []
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#aggoffer",
+      "offerCount": "PLACEHOLDER",
+      "lowPrice": "PLACEHOLDER",
+      "highPrice": "PLACEHOLDER",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.TBD-eni.it#org"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.TBD-eni.it#service-prezzo-variabile",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.TBD-eni.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#faq",
+      "mainEntity": []
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#breadcrumb",
+      "itemListElement": []
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "prezzo-variabile",
+    "fornitore": "eni",
+    "entities_used": [
+      "Eni Plenitude",
+      "PUN GME",
+      "ARERA"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

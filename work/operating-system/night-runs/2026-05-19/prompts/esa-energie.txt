@@ -1,0 +1,30 @@
+Sei un assistente deterministico per task di ortografia.
+NON devi classificare, NON devi inferire, NON devi inventare. Solo enumerare.
+
+Task: data una pagina web italiana sul fornitore di energia "Esa Energie"
+(slug interno: "esa-energie"), elenca TUTTI i modi in cui questo fornitore viene
+scritto LETTERALMENTE nel testo qui sotto.
+
+Includi:
+- Nome completo (es. "Esa Energie")
+- Acronimi (es. "A2A", "ENI", "ENEL")
+- Varianti commerciali (es. "Esa Energie Energia", "Esa Energie Luce e Gas")
+- Brand alternativi se citati nel testo (es. "Plenitude" per Eni Plenitude)
+
+NON includere:
+- Nomi di altri fornitori
+- Concetti generici ("mercato libero", "tariffa", ecc.)
+- Varianti che NON compaiono letteralmente nel testo
+
+Formato output: una variante per riga, niente bullet, niente quote, niente
+spiegazioni. Solo le stringhe esatte trovate nel testo.
+
+--- TESTO ---
+Come contattare Esa Energie Esa Energie mette a disposizione diversi canali di contatto per fornire assistenza da parte di un personale esperto, efficiente e professionale, nel dettaglio: Contatto Dettagli ☎ Telefono Numero verde: 800.978.323 Numero a pagamento: 0871.348.889 📧 Email Assistenza clienti: assistenzaclienti@esaenergie.net Pagamenti: gestionecrediti@esaenergie.net Offerte/info: info@esaenergie.net 📠 Fax 087.134.88.89 🏢 Sede Via Erasmo Piaggio, 71 – 66100 Chieti (CH) Uffici Esa Energie e Energy Point Gli uffici Esa Energie , conosciuti anche come Energy Point , sono pensati per offrire assistenza diretta ai clienti e fornire informazioni su offerte luce e gas . Con oltre 40 sportelli distribuiti sul territorio , i clienti possono ricevere supporto su contratti, bollette e gestione delle forniture parlando direttamente con un consulente. Gli Energy Point Esa Energie sono presenti in diverse regioni italiane, tra cui: Marche : Ancona, Ascoli Piceno e Fermo Abruzzo e Molise : Chieti, Pescara, Teramo, L’Aquila, Campobasso e Isernia Puglia : Bari e Taranto Lazio : Roma Sul sito ufficiale Esa Energie è disponibile una mappa interattiva per trovare facilmente l’ ufficio o sportello più vicino . Esa Energie: le recensioni dei clienti Le recensioni dei clienti Esa Energie evidenziano opinioni contrastanti, con una valutazione media di circa 2 stelle su 5. Molti utenti apprezzano le offerte, ma emergono segnalazioni di miglioramento su assistenza e gestione. Recensioni positive su Esa Energie Alcuni clienti Esa Energie hanno apprezzato la convenienza delle offerte e la disponibilità del servizio clienti. Carmelita L. Sono stata più volte al point di san Benedetto del Tronto ed ho trovato da parte di Cristiana tanta disponibilità cordialità e soprattutto accoglienza nel risolvere qualsiasi problematica. Complimenti !!! Marina M. Azienda seria e competente Recensioni negative su Esa Energie In generale i clienti sono soddisfatti e consigliano Esa Energie soprattutto per la sua assistenza e disponibilità. Non mancano alcuni casi isolati e opinioni negative ma l'operatore ha sempre risposto agli utenti in questione per aiutarli a trovare la migliore soluzione. Marco P. Esperienza negativa sotto tutto i punti di vista. Ti contrattualizzano degli importi che poi non mantengono. Andrea M. Prezzi alti $IT_NRJ_CTA_comparatore_nrj0$ Esa Energie: offerte luce e gas vantaggiose Contattando Esa Energie, avrai subito la possibilità di ricevere informazioni chiare e trasparenti sulla fornitura di energia in base ai tuoi consumi reali e alle tue abitudini quotidiane. Attraverso una stima precisa dei consumi , l’azienda ti aiuterà a scegliere la migliore offerta luce e gas più adatta alle tue esigenze, evitando sprechi e ottimizzando i costi . Ogni categoria è progettata per rispondere alle specifiche necessità di consumo e gestione energetica, offrendo soluzioni adatte a diversi contesti e dimensioni. Come funzionano le tariffe di Esa Energie e quali vantaggi offrono Le proposte di Esa Energie sono caratterizzate da trasparenza , flessibilità e soluzioni su misura, con particolare attenzione alla sostenibilità ambientale . Ecco le principali tipologie di tariffe che Esa Energie mette a disposizione: Tariffe indicizzate Per la luce: il costo segue l’andamento del PUN, con uno spread fisso che copre i costi aziendali. Per il gas: basate sul PSV, anch’esso con spread aggiuntivo. Tariffe a prezzo fisso Luce monoraria fissa: prezzo uguale per tutte le ore del giorno. Luce bioraria fissa: distinzione prezzo tra fasce giorno e notte. Tariffa fissa per il gas: prezzo stabilito e non legato alle fluttuazioni mensili. I vantaggi principali quando scegli Esa Energie Trasparenza nei costi: grazie all’utilizzo di indici ufficiali
+    ( PUN , PSV ) e spread fissi,
+    è semplice capire da cosa è composto il prezzo in bolletta. Risparmio e stabilità: con le tariffe indicizzate puoi beneficiare dei ribassi di mercato,
+    mentre con le tariffe a prezzo fisso hai la certezza di costi stabili. Servizi digitali e assistenza: con l’app MyEsa gestisci bollette e consumi in autonomia,
+    mentre il servizio clienti offre supporto tramite numeri verdi ed Energy Point sul territorio. Vuoi approfondire ulteriormente il mondo delle forniture energetiche ? Ti consigliamo di visitare il sito ufficiale di ARERA (Autorità di Regolazione per Energia Reti e Ambiente), dove puoi trovare aggiornamenti costanti su normative, leggi in vigore, novità del settore e sull’andamento dei prezzi dell’energia. $IT_CTA_Testo$ $IT_CTA_Testo$ Scopri gli altri fornitori del mercato energetico: A2A Axpo Egea Enel Enerxenia Engie Energrid Made in Energy Sidigas Enegan Somet
+--- FINE TESTO ---
+
+Output (una variante per riga):

@@ -1,0 +1,138 @@
+[?2026h[?25l[1G⠙ [K[?25h[?2026l[?2026h[?25l[1G⠹ [K[?25h[?2026l[?2026h[?25l[1G⠸ [K[?25h[?2026l[?2026h[?25l[1G⠼ [K[?25h[?2026l[?25l[?2026h[?25l[1G[K[?25h[?2026l[2K[1G[?25hThinking...
+We[?25l[?25h need to extract[?25l[?25h all literal[?25l[?25h occurrences of the supplier[?25l[?25h name "Weki[?25l[?25hwi"[?25l[?25h an[2D[K
+and its variants as[?25l[?25h they[?25l[?25h appear in the text[?25l[?25h. The text contains[?25l[?25h multiple[?25l[?25h for[3D[K
+forms[?25l[?25h: "Weki[?25l[?25hwi"[?25l[?25h itself, "[?25l[?25hwe[?25l[?25hkiwi"[?25l[?25h (lowercase[?25l[?25h), "Weki[?25l[?25hwi Energ[?25l[?25hia" (as[?25l[?25h in[?25l[?25h @weki[5D[K
+@wekiwi[?25l[?25henergia on[?25l[?25h social[?25l[?25h media, but that[?25l[?25h's a[?25l[?25h username[?25l[?25h;[?25l[?25h the text[?25l[?25h says "se[?25l[?25hgui[6D[K
+"seguire @[?25l[?25hweki[?25l[?25hwiener[?25l[?25hgia" so[?25l[?25h the[?25l[?25h brand[?25l[?25h variant[?25l[?25h is "we[?25l[?25hkiwiener[?25l[?25hgia"?[?25l[?25h Actually [K
+it[?25l[?25h's written[?25l[?25h as @[?25l[?25hwekiwi[?25l[?25henergia,[?25l[?25h but the task[?25l[?25h asks[?25l[?25h for letter[?25l[?25hal[?25l[?25hmente[?25l[?25h,[?25l[?25h so we[?25l[?25h [K
+include[?25l[?25h the exact string[?25l[?25h.[?25l[?25h Also "[?25l[?25hwe[?25l[?25hkiwi[?25l[?25h" appears[?25l[?25h in email[?25l[?25h addresses:[?25l[?25h client[?25l[?25hi[7D[K
+clienti@[?25l[?25hwekiwi[?25l[?25h.it,[?25l[?25h info@we[?25l[?25hkiwi.it[?25l[?25h, wekiwi[?25l[?25h@pec[?25l[?25h.wekiwi[?25l[?25h.it,[?25l[?25h ecommerce@[?25l[?25hwekiwi[?25l[?25h.i[18D[K
+ecommerce@wekiwi.it.[?25l[?25h Also "W[?25l[?25hekiwi[?25l[?25h S.r.l."[?25l[?25h appears.[?25l[?25h Also "WeKi[?25l[?25hWi[?25l[?25h"? Not[?25l[?25h sure[?25l[?25h.[5D[K
+sure. The text has[?25l[?25h "Wekiwi[?25l[?25h" and[?25l[?25h "we[?25l[?25hkiwi[?25l[?25h" (lowercase[?25l[?25h) in various[?25l[?25h places. Als[3D[K
+Also[?25l[?25h "Wekiwi[?25l[?25h Dual" appears[?25l[?25h.[?25l[?25h Also "Car[?25l[?25hica Mens[?25l[?25hile di[?25l[?25h Wekiwi[?25l[?25h" etc[?25l[?25h. Also "W[?25l[?25heki[5D[K
+"Wekiwi"[?25l[?25h is[?25l[?25h used in phrases[?25l[?25h like "di[?25l[?25h Wekiwi".[?25l[?25h Also[?25l[?25h "Wekiwi[?25l[?25h Energ[?25l[?25hia" appears[?25l[?25h[7D[K
+appears as part[?25l[?25h of the social[?25l[?25h media handle "@[?25l[?25hwekiwiener[?25l[?25hgia".[?25l[?25h So[?25l[?25h we need to [K
+list[?25l[?25h each[?25l[?25h distinct literal string.[?25l[?25h
+
+Let's go[?25l[?25h through the text[?25l[?25h and[?25l[?25h list[?25l[?25h all occurrences:[?25l[?25h
+
+- "W[?25l[?25hekiwi"[?25l[?25h (upp[?25l[?25hercase W[?25l[?25h,[?25l[?25h rest lowercase)[?25l[?25h appears many times[?25l[?25h.
+- "we[?25l[?25hkiwi"[?25l[?25h (all[?25l[?25h lowercase)[?25l[?25h appears in:[?25l[?25h "c[?25l[?25herca “[?25l[?25hweki[?25l[?25hwi”[?25l[?25h" (in[?25l[?25h quotes[?25l[?25h), and[?25l[?25h in[2D[K
+in email[?25l[?25h addresses: client[?25l[?25hi@weki[?25l[?25hwi.it[?25l[?25h, info@we[?25l[?25hkiwi[?25l[?25h.it,[?25l[?25h wekiwi@[?25l[?25hpec.[?25l[?25hwekiwi[?25l[?25h.it[20D[K
+wekiwi@pec.wekiwi.it,[?25l[?25h ecommerce@we[?25l[?25hkiwi[?25l[?25h.it.[?25l[?25h Also in[?25l[?25h the social[?25l[?25h media handle:[7D[K
+handle: "@[?25l[?25hwekiwi[?25l[?25henergia"[?25l[?25h (but that[?25l[?25h's a[?25l[?25h single[?25l[?25h string "[?25l[?25hweki[?25l[?25hwiener[?25l[?25hgia"?[?25l[?25h Actua[5D[K
+Actually it[?25l[?25h's "@[?25l[?25hwekiwiener[?25l[?25hgia" so[?25l[?25h the literal[?25l[?25h string[?25l[?25h includes[?25l[?25h the[?25l[?25h @[?25l[?25h?[?25l[?25h The ta[2D[K
+task[?25l[?25h says "[?25l[?25hsc[?25l[?25hritti[?25l[?25h LETTERALMENT[?25l[?25hE nel[?25l[?25h testo",[?25l[?25h so we should[?25l[?25h include exactly[?25l[?25h a[1D[K
+as[?25l[?25h written: "@we[?25l[?25hkiwi[?25l[?25henergia".[?25l[?25h Also the[?25l[?25h text has[?25l[?25h "we[?25l[?25hkiwi[?25l[?25h" in[?25l[?25h "app[?25l[?25h Weki[?25l[?25hwi"[?25l[?25h bu[2D[K
+but that[?25l[?25h's "W[?25l[?25hekiwi[?25l[?25h" with capital[?25l[?25h?[?25l[?25h Actually "app[?25l[?25h Wekiwi[?25l[?25h" has[?25l[?25h capital W. Chec[4D[K
+Check[?25l[?25h: "sc[?25l[?25haricare l[?25l[?25h’ app[?25l[?25h Wekiwi[?25l[?25h" ([?25l[?25hcapital W).[?25l[?25h Also "L[?25l[?25h’app di[?25l[?25h Wekiwi[?25l[?25h" (capit[6D[K
+(capital[?25l[?25h).[?25l[?25h So[?25l[?25h lowercase[?25l[?25h "wekiwi[?25l[?25h" appears in[?25l[?25h email[?25l[?25h addresses and[?25l[?25h the[?25l[?25h search [K
+term[?25l[?25h and possibly[?25l[?25h in[?25l[?25h the PEC address[?25l[?25h.[?25l[?25h Also "we[?25l[?25hkiwi[?25l[?25h" appears[?25l[?25h in the URL[?25l[?25h?[?25l[?25h No[?25l[?25h,[3D[K
+No, just[?25l[?25h text.[?25l[?25h
+
+- "W[?25l[?25hekiwi[?25l[?25h Energ[?25l[?25hia" appears[?25l[?25h as "@[?25l[?25hweki[?25l[?25hwiener[?25l[?25hgia" ([?25l[?25hwhich[?25l[?25h is a single[?25l[?25h word). Al[2D[K
+Also[?25l[?25h "Wekiwi[?25l[?25h S.r.l[?25l[?25h." appears[?25l[?25h.[?25l[?25h
+
+- "W[?25l[?25hekiwi Dual[?25l[?25h" appears[?25l[?25h twice.
+
+- "[?25l[?25hWekiwi[?25l[?25h" in[?25l[?25h "Cont[?25l[?25hatti We[?25l[?25hkiwi[?25l[?25h" (heading[?25l[?25h)[?25l[?25h and "Num[?25l[?25hero Verde[?25l[?25h Wekiwi",[?25l[?25h "Num[?25l[?25her[6D[K
+"Numero da[?25l[?25h cellulare We[?25l[?25hkiwi[?25l[?25h", "E[?25l[?25h-mail clienti[?25l[?25h Wekiwi[?25l[?25h", "E[?25l[?25h-mail informazioni[?25l[?25h[12D[K
+informazioni Wekiwi[?25l[?25h", "P[?25l[?25hEC Weki[?25l[?25hwi",[?25l[?25h "app[?25l[?25h Wekiwi",[?25l[?25h "Car[?25l[?25hica Mens[?25l[?25hile di We[?25l[?25hkiwi[?25l[?25h[6D[K
+Wekiwi", "Weki[?25l[?25hwi:[?25l[?25h la storia[?25l[?25h", "Mass[?25l[?25himo B[?25l[?25hello è il[?25l[?25h fondatore e[?25l[?25h amministrat[?25l[?25hor[13D[K
+amministratore delegato[?25l[?25h di Wekiwi[?25l[?25h." etc[?25l[?25h.
+
+Also "[?25l[?25hWekiwi"[?25l[?25h at[?25l[?25h the beginning:[?25l[?25h "Tutti i[?25l[?25h servizi di[?25l[?25h Wekiwi".[?25l[?25h
+
+Also "W[?25l[?25hekiwi"[?25l[?25h in "[?25l[?25hSc[?25l[?25hopri la[?25l[?25h migliore offer[?25l[?25hta del momento[?25l[?25h di Wekiwi[?25l[?25h".
+
+Also "[?25l[?25hWekiwi"[?25l[?25h in "W[?25l[?25hekiwi[?25l[?25h Dual Prezzo[?25l[?25h luce"[?25l[?25h etc.
+
+Also[?25l[?25h "we[?25l[?25hkiwi"[?25l[?25h in "[?25l[?25hcerca[?25l[?25h “we[?25l[?25hkiwi[?25l[?25h”" ([?25l[?25hwith[?25l[?25h quotes, but[?25l[?25h the string is "[?25l[?25hwekiwi"[?25l[?25h [K
+without quotes[?25l[?25h? Actually[?25l[?25h the quotes[?25l[?25h are part[?25l[?25h of the text[?25l[?25h, but we include[?25l[?25h th[2D[K
+the exact[?25l[?25h string as[?25l[?25h it appears[?25l[?25h?[?25l[?25h The instruction[?25l[?25h:[?25l[?25h "data[?25l[?25h una pagina[?25l[?25h web itali[5D[K
+italiana[?25l[?25h ...[?25l[?25h elenca[?25l[?25h TUT[?25l[?25hTI i[?25l[?25h modi in[?25l[?25h cui questo[?25l[?25h fornitore viene[?25l[?25h scritto LETT[4D[K
+LETTER[?25l[?25hALMENTE[?25l[?25h nel testo".[?25l[?25h So if[?25l[?25h the text[?25l[?25h has[?25l[?25h "“[?25l[?25hwekiwi[?25l[?25h”"[?25l[?25h with quotes, the[?25l[?25h li[2D[K
+literal string includes[?25l[?25h the quotes? Usually[?25l[?25h when[?25l[?25h we[?25l[?25h say "sc[?25l[?25hritto",[?25l[?25h we mean[?25l[?25h [K
+the characters[?25l[?25h.[?25l[?25h Since[?25l[?25h the quotes[?25l[?25h are around[?25l[?25h it[?25l[?25h, they are[?25l[?25h part of the text[?25l[?25h. [K
+But I[?25l[?25h think the[?25l[?25h intent is the[?25l[?25h name[?25l[?25h itself, not[?25l[?25h the punctuation[?25l[?25h. However[?25l[?25h, th[2D[K
+the task says[?25l[?25h "LETTER[?25l[?25hALMENTE[?25l[?25h", so we[?25l[?25h should include exactly[?25l[?25h the[?25l[?25h characters [K
+that[?25l[?25h appear. For[?25l[?25h example, "@[?25l[?25hwekiwi[?25l[?25henergia"[?25l[?25h is[?25l[?25h a literal[?25l[?25h string. Similarly[?25l[?25h, [K
+"we[?25l[?25hkiwi"[?25l[?25h in "c[?25l[?25herca “[?25l[?25hweki[?25l[?25hwi”"[?25l[?25h is written[?25l[?25h with[?25l[?25h quotes, but[?25l[?25h the quotes are not[?25l[?25h[3D[K
+not part of the name[?25l[?25h. To[?25l[?25h be safe, let[?25l[?25h's examine[?25l[?25h the text[?25l[?25h: "c[?25l[?25herca “we[?25l[?25hkiwi[?25l[?25h”" [K
+–[?25l[?25h the quotes are[?25l[?25h typ[?25l[?25hographical[?25l[?25h (curly quotes[?25l[?25h). The[?25l[?25h string inside[?25l[?25h is "we[?25l[?25hkiwi[?25l[?25h[7D[K
+"wekiwi". I[?25l[?25h'd[?25l[?25h list "[?25l[?25hwekiwi[?25l[?25h" as[?25l[?25h a variant[?25l[?25h, without[?25l[?25h quotes[?25l[?25h,[?25l[?25h because the quote[5D[K
+quotes are[?25l[?25h not[?25l[?25h part of the name[?25l[?25h. But then[?25l[?25h again[?25l[?25h, "we[?25l[?25hkiwi"[?25l[?25h appears elsewhere[?25l[?25h[9D[K
+elsewhere without quotes. So[?25l[?25h it[?25l[?25h's the[?25l[?25h same string[?25l[?25h. We[?25l[?25h should list[?25l[?25h each uniq[4D[K
+unique[?25l[?25h literal string[?25l[?25h. So[?25l[?25h "[?25l[?25hwekiwi[?25l[?25h" and[?25l[?25h "W[?25l[?25hekiwi[?25l[?25h" are different[?25l[?25h cases[?25l[?25h. Also "[1D[K
+"we[?25l[?25hkiwi"[?25l[?25h in[?25l[?25h email addresses[?25l[?25h is part of the[?25l[?25h email[?25l[?25h, but the[?25l[?25h email is "client[?25l[?25hi[8D[K
+"clienti@weki[?25l[?25hwi.it[?25l[?25h" – the[?25l[?25h literal string "we[?25l[?25hkiwi"[?25l[?25h appears within[?25l[?25h that[?25l[?25h,[?25l[?25h but [K
+we should[?25l[?25h list the full[?25l[?25h email?[?25l[?25h The task[?25l[?25h asks[?25l[?25h for "mod[?25l[?25hi in cui[?25l[?25h questo fornit[?25l[?25h[6D[K
+fornitore viene[?25l[?25h scritto LETTER[?25l[?25hALMENTE[?25l[?25h". That[?25l[?25h might[?25l[?25h include the[?25l[?25h full email a[1D[K
+as[?25l[?25h a representation[?25l[?25h? Usually[?25l[?25h, they[?25l[?25h want the[?25l[?25h brand[?25l[?25h name, not[?25l[?25h the[?25l[?25h email addre[5D[K
+address[?25l[?25h. But the[?25l[?25h instruction says "[?25l[?25hInclud[?25l[?25hi: - N[?25l[?25home completo[?25l[?25h (es.[?25l[?25h '[?25l[?25hWeki[?25l[?25hwi')[?25l[?25h [K
+- Acron[?25l[?25himi -[?25l[?25h Varianti commercial[?25l[?25hi ([?25l[?25hes. '[?25l[?25hWeki[?25l[?25hwi Energ[?25l[?25hia')[?25l[?25h - Brand altern[?25l[?25hativ[10D[K
+alternativi se[?25l[?25h citati".[?25l[?25h So email[?25l[?25h addresses are[?25l[?25h not brand[?25l[?25h names[?25l[?25h. However[?25l[?25h, "[?25l[?25hw[2D[K
+"weki[?25l[?25hwi"[?25l[?25h as[?25l[?25h a lowercase[?25l[?25h string is still[?25l[?25h a variant of[?25l[?25h the name. So[?25l[?25h we[?25l[?25h should[6D[K
+should list[?25l[?25h "we[?25l[?25hkiwi[?25l[?25h" (lower[?25l[?25hcase).[?25l[?25h Also the[?25l[?25h email domain[?25l[?25h "wekiwi[?25l[?25h.it" is[?25l[?25h not [K
+a variant[?25l[?25h of the provider[?25l[?25h;[?25l[?25h the[?25l[?25h provider is We[?25l[?25hkiwi[?25l[?25h. The[?25l[?25h text[?25l[?25h also[?25l[?25h has "W[?25l[?25hekiw[6D[K
+"Wekiwi S[?25l[?25h.r.l."[?25l[?25h which is a[?25l[?25h legal name. Also[?25l[?25h "Wekiwi[?25l[?25h" with[?25l[?25h capital.[?25l[?25h
+
+Also note[?25l[?25h "[?25l[?25hwe[?25l[?25hkiwi"[?25l[?25h in[?25l[?25h "PEC[?25l[?25h we[?25l[?25hkiwi@[?25l[?25hpec.[?25l[?25hwekiwi[?25l[?25h.it" – there[?25l[?25h is "weki[?25l[?25hwi@[?25l[?25hpec.we[?25l[?25hk[15D[K
+"wekiwi@pec.wekiwi[?25l[?25h.it" but[?25l[?25h the brand[?25l[?25h name is just[?25l[?25h "wekiwi[?25l[?25h". The[?25l[?25h email[?25l[?25h strin[5D[K
+string[?25l[?25h includes[?25l[?25h "wekiwi[?25l[?25h" twice[?25l[?25h.[?25l[?25h But[?25l[?25h we only[?25l[?25h care[?25l[?25h about the name[?25l[?25h,[?25l[?25h not the fu[2D[K
+full[?25l[?25h email.[?25l[?25h
+
+Also[?25l[?25h there[?25l[?25h is "we[?25l[?25hkiwiener[?25l[?25hgia"[?25l[?25h as one[?25l[?25h word?[?25l[?25h Actually the[?25l[?25h text says[?25l[?25h "[?25l[?25hseg[?25l[?25hui @[?25l[?25hw[2D[K
+@weki[?25l[?25hwiener[?25l[?25hgia su[?25l[?25h Facebook e Twitter[?25l[?25h". So the[?25l[?25h handle[?25l[?25h is "@weki[?25l[?25hwiener[?25l[?25hgia". T[1D[K
+That[?25l[?25h is a variant[?25l[?25h:[?25l[?25h "we[?25l[?25hkiwiener[?25l[?25hgia" ([?25l[?25hwithout[?25l[?25h the[?25l[?25h @) or[?25l[?25h with[?25l[?25h @[?25l[?25h? Since[?25l[?25h it's wr[2D[K
+written[?25l[?25h with[?25l[?25h @, I[?25l[?25h'll include "@[?25l[?25hwekiwi[?25l[?25henergia[?25l[?25h". But also[?25l[?25h the[?25l[?25h text says[?25l[?25h "Weki[5D[K
+"Wekiwi[?25l[?25h Energia" never[?25l[?25h appears as[?25l[?25h separate[?25l[?25h words; only[?25l[?25h as part[?25l[?25h of the[?25l[?25h handl[5D[K
+handle. However[?25l[?25h, the task[?25l[?25h says "Vari[?25l[?25hanti commercial[?25l[?25hi ([?25l[?25hes. '[?25l[?25hWeki[?25l[?25hwi Energ[?25l[?25hia')[9D[K
+Energia')",[?25l[?25h so if[?25l[?25h it[?25l[?25h appears as "W[?25l[?25hekiwi Energ[?25l[?25hia" in[?25l[?25h text[?25l[?25h, we[?25l[?25h list[?25l[?25h it. But[?25l[?25h i[1D[K
+it doesn[?25l[?25h't appear as separate[?25l[?25h words;[?25l[?25h only[?25l[?25h as "@[?25l[?25hweki[?25l[?25hwiener[?25l[?25hgia". So[?25l[?25h I'll list[?25l[?25h[4D[K
+list "@weki[?25l[?25hwiener[?25l[?25hgia".[?25l[?25h
+
+Also "Weki[?25l[?25hwi Dual[?25l[?25h" appears[?25l[?25h.[?25l[?25h
+
+Also "Weki[?25l[?25hwi"[?25l[?25h in[?25l[?25h "W[?25l[?25hekiwi:[?25l[?25h la storia[?25l[?25h" –[?25l[?25h same[?25l[?25h.
+
+So[?25l[?25h the[?25l[?25h distinct literal[?25l[?25h strings ([?25l[?25hcase-sensitive[?25l[?25h) are:[?25l[?25h
+
+- "W[?25l[?25hekiwi"[?25l[?25h (capital[?25l[?25h W)
+- "[?25l[?25hwekiwi[?25l[?25h" (lower[?25l[?25hcase)[?25l[?25h – appears in "[?25l[?25hcerca[?25l[?25h “wekiwi[?25l[?25h”"[?25l[?25h ([?25l[?25hwithout quotes),[?25l[?25h in[?25l[?25h e[1D[K
+email addresses ([?25l[?25hbut we don[?25l[?25h't need[?25l[?25h to list the[?25l[?25h emails[?25l[?25h, just[?25l[?25h the string[?25l[?25h "wek[4D[K
+"wekiwi[?25l[?25h" itself). Also[?25l[?25h appears[?25l[?25h in the[?25l[?25h PEC address[?25l[?25h as[?25l[?25h part[?25l[?25h of the[?25l[?25h local[?25l[?25h part[4D[K
+part.[?25l[?25h So[?25l[?25h it[?25l[?25h's a[?25l[?25h variant[?25l[?25h.
+- "W[?25l[?25hekiwi S[?25l[?25h.r.l."[?25l[?25h – appears exactly[?25l[?25h that[?25l[?25h.
+- "W[?25l[?25hekiwi Dual[?25l[?25h" – appears[?25l[?25h twice.
+- "@[?25l[?25hwekiwiener[?25l[?25hgia" –[?25l[?25h appears once[?25l[?25h.
+
+Also note[?25l[?25h: "we[?25l[?25hkiwi[?25l[?25h" appears[?25l[?25h in "[?25l[?25hwekiwi@[?25l[?25hpec.[?25l[?25hwekiwi[?25l[?25h.it" but[?25l[?25h that's part[?25l[?25h of an[?25l[?25h[2D[K
+an email;[?25l[?25h the string "[?25l[?25hwekiwi"[?25l[?25h is still[?25l[?25h lowercase[?25l[?25h. So[?25l[?25h already[?25l[?25h covered.
+
+Also[?25l[?25h "W[?25l[?25hekiwi"[?25l[?25h appears in "[?25l[?25hWekiwi[?25l[?25h"[?25l[?25h with[?25l[?25h capital in[?25l[?25h many places[?25l[?25h,[?25l[?25h including "W[?25l[?25h[2D[K
+"Wekiwi Energ[?25l[?25hia"?[?25l[?25h No,[?25l[?25h not separate[?25l[?25h.
+
+Also[?25l[?25h "Wekiwi[?25l[?25h" in[?25l[?25h "Num[?25l[?25hero Verde[?25l[?25h Wekiwi[?25l[?25h" – that[?25l[?25h's "W[?25l[?25hekiwi[?25l[?25h" again[?25l[?25h.
+
+Also[?25l[?25h "Wekiwi[?25l[?25h" in "[?25l[?25hW[?25l[?25hekiwi:[?25l[?25h la storia[?25l[?25h" – same[?25l[?25h.
+
+Also[?25l[?25h "Wekiwi[?25l[?25h" in "di[?25l[?25h Weki[?25l[?25hwi" –[?25l[?25h same.
+
+Thus[?25l[?25h the list should[?25l[?25h be[?25l[?25h:
+
+W[?25l[?25hekiwi[?25l[?25h
+wekiwi[?25l[?25h
+Weki[?25l[?25hwi S[?25l[?25h.r.l.[?25l[?25h
+Wekiwi[?25l[?25h Dual[?25l[?25h
+@wekiwi[?25l[?25henergia[?25l[?25h
+
+But wait[?25l[?25h, there[?25l[?25h is also "W[?25l[?25hekiwi"[?25l[?25h in "W[?25l[?25hekiwi Energ[?25l[?25hia" as[?25l[?25h a[?25l[?25h concept[?25l[?25h? Not pres[4D[K
+present[?25l[?25h. The handle[?25l[?25h is[?25l[?25h "@wekiwi[?25l[?25henergia"[?25l[?25h –[?25l[?25h it[?25l[?25h's one[?25l[?25h word.[?25l[?25h Also[?25l[?25h "we[?25l[?25hkiwi"[?25l[?25h appe[4D[K
+appears in "[?25l[?25hwe[?25l[?25hkiwi.it[?25l[?25h" –[?25l[?25h but that[?25l[?25h's domain[?25l[?25h, not the[?25l[?25h name.[?25l[?25h
+
+Also check[?25l[?25h if "[?25l[?25hWekiwi[?25l[?25h" appears[?25l[?25h as[?25l[?25h "W[?25l[?25hekiwi Energ[?25l[?25hia" elsewhere[?25l[?25h? No.[?25l[?25h
+
+Also "W[?25l[?25hekiwi"[?25l[?25h with[?25l[?25h accent
+
+[?25l[?25h

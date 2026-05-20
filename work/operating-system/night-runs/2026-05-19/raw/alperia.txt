@@ -1,0 +1,158 @@
+[?2026h[?25l[1G⠙ [K[?25h[?2026l[?2026h[?25l[1G⠹ [K[?25h[?2026l[?2026h[?25l[1G⠹ [K[?25h[?2026l[?2026h[?25l[1G⠸ [K[?25h[?2026l[?25l[?2026h[?25l[1G[K[?25h[?2026l[2K[1G[?25hThinking...
+We[?25l[?25h need to[?25l[?25h extract all literal[?25l[?25h variants[?25l[?25h of the provider[?25l[?25h "Alperia[?25l[?25h" from[?25l[?25h the [K
+text. The[?25l[?25h task[?25l[?25h says to[?25l[?25h include:[?25l[?25h name complete[?25l[?25h, acronym[?25l[?25hs, commercial[?25l[?25h variant[7D[K
+variants, brand alternatives[?25l[?25h. Only[?25l[?25h those that[?25l[?25h appear literally in[?25l[?25h the text.[?25l[?25h[5D[K
+text.
+
+Scan[?25l[?25hning the[?25l[?25h text:
+
+-[?25l[?25h "Alper[?25l[?25hia" appears[?25l[?25h many times.[?25l[?25h
+- "Alper[?25l[?25hia Energ[?25l[?25hia" appears[?25l[?25h:[?25l[?25h "numero[?25l[?25h verde Al[?25l[?25hperia Energ[?25l[?25hia 800.[?25l[?25h110.055[?25l[?25h" and[?25l[?25h[3D[K
+and "[?25l[?25hAlperia[?25l[?25h Energia è[?25l[?25h uno dei[?25l[?25h principali provider[?25l[?25h"[?25l[?25h
+- "Al[?25l[?25hperia Lu[?25l[?25hce e[?25l[?25h Gas"?[?25l[?25h Not explicitly[?25l[?25h,[?25l[?25h but there[?25l[?25h is "offer[?25l[?25hte luce[?25l[?25h e gas di[?25l[?25h[2D[K
+di Alperia"[?25l[?25h but not[?25l[?25h as[?25l[?25h a brand variant[?25l[?25h. "Al[?25l[?25hperia" alone[?25l[?25h.
+- "F[?25l[?25hintel[?25l[?25h" appears[?25l[?25h as "[?25l[?25hFint[?25l[?25hel",[?25l[?25h "Fint[?25l[?25hel Lu[?25l[?25hce", "F[?25l[?25hintel Gas[?25l[?25h". Also "ex[?25l[?25h clien[5D[K
+client[?25l[?25hi F[?25l[?25hintel".[?25l[?25h Note[?25l[?25h: "F[?25l[?25hintel"[?25l[?25h is an[?25l[?25h alternative brand[?25l[?25h?[?25l[?25h The text says[?25l[?25h "ac[?25l[?25hq[4D[K
+"acquisizione di[?25l[?25h Fintel[?25l[?25h",[?25l[?25h so[?25l[?25h it is[?25l[?25h a brand[?25l[?25h alternative cited[?25l[?25h. Also[?25l[?25h "Clienti[8D[K
+"Clienti Al[?25l[?25hperia[?25l[?25h Fintel Lu[?25l[?25hce"[?25l[?25h and "Client[?25l[?25hi Al[?25l[?25hperia[?25l[?25h Fint[?25l[?25hel Gas[?25l[?25h"[?25l[?25h appear.[?25l[?25h So i[1D[K
+include[?25l[?25h "Fintel[?25l[?25h", "Fint[?25l[?25hel Lu[?25l[?25hce", "F[?25l[?25hintel Gas[?25l[?25h".
+- "Al[?25l[?25hperia Smart[?25l[?25h Services Sr[?25l[?25hl" appears[?25l[?25h in[?25l[?25h the recl[?25l[?25hamo address[?25l[?25h: "Post[?25l[?25ha Al[?25l[?25hper[5D[K
+Alperia Smart[?25l[?25h Services Sr[?25l[?25hl". That[?25l[?25h is[?25l[?25h a variant.[?25l[?25h
+- "Al[?25l[?25hperia"[?25l[?25h appears also[?25l[?25h in email[?25l[?25h addresses: "service[?25l[?25h@alper[?25l[?25hia.eu",[?25l[?25h "alper[?25l[?25hia[8D[K
+"alperia@pec[?25l[?25h.alper[?25l[?25hia.eu[?25l[?25h".[?25l[?25h But[?25l[?25h those[?25l[?25h are email[?25l[?25h domains[?25l[?25h, not the[?25l[?25h brand[?25l[?25h name?[?25l[?25h [K
+The task[?25l[?25h says "[?25l[?25hsc[?25l[?25hritti[?25l[?25h LETTERALMENT[?25l[?25hE nel[?25l[?25h testo".[?25l[?25h The[?25l[?25h domain[?25l[?25h includes[?25l[?25h "alper[6D[K
+"alperia[?25l[?25h" but it[?25l[?25h's part[?25l[?25h of an[?25l[?25h email. Should[?25l[?25h we include "[?25l[?25halperia[?25l[?25h.eu"?[?25l[?25h The[?25l[?25h in[2D[K
+instruction says[?25l[?25h "N[?25l[?25hON[?25l[?25h dev[?25l[?25hi classific[?25l[?25hare, NON[?25l[?25h devi infer[?25l[?25hire".[?25l[?25h The[?25l[?25h text[?25l[?25h liter[5D[K
+literally[?25l[?25h has "alper[?25l[?25hia.eu[?25l[?25h" as[?25l[?25h a[?25l[?25h string. But[?25l[?25h that[?25l[?25h's[?25l[?25h not a name[?25l[?25h of the provid[6D[K
+provider[?25l[?25h,[?25l[?25h it's a domain[?25l[?25h. However[?25l[?25h the[?25l[?25h task says "el[?25l[?25henca T[?25l[?25hUTTI[?25l[?25h i modi in[?25l[?25h cui [K
+questo[?25l[?25h fornitore viene[?25l[?25h scritto LETTER[?25l[?25hALMENTE[?25l[?25h". So[?25l[?25h we[?25l[?25h need to capture[?25l[?25h every [K
+occurrence[?25l[?25h?[?25l[?25h Actually[?25l[?25h the task[?25l[?25h says "[?25l[?25hel[?25l[?25henca TUT[?25l[?25hTI i[?25l[?25h modi in[?25l[?25h cui questo[?25l[?25h forni[5D[K
+fornitore viene[?25l[?25h scritto LETTER[?25l[?25hALMENTE[?25l[?25h nel testo".[?25l[?25h That means every[?25l[?25h distinct[8D[K
+distinct string[?25l[?25h that refers[?25l[?25h to the provider[?25l[?25h. But[?25l[?25h "al[?25l[?25hperia[?25l[?25h.eu" is[?25l[?25h not a way[?25l[?25h [K
+to write[?25l[?25h the provider[?25l[?25h,[?25l[?25h it's a[?25l[?25h domain. The[?25l[?25h email[?25l[?25h addresses[?25l[?25h contain[?25l[?25h "alper[?25l[?25hia"[?25l[?25h[9D[K
+"alperia" as part of the[?25l[?25h domain,[?25l[?25h but the provider[?25l[?25h name is "Al[?25l[?25hperia".[?25l[?25h The te[2D[K
+text[?25l[?25h also[?25l[?25h has "Alper[?25l[?25hia" capitalized[?25l[?25h. So[?25l[?25h I[?25l[?25h think we[?25l[?25h should only include stri[4D[K
+strings[?25l[?25h that are clearly[?25l[?25h the provider[?25l[?25h name or[?25l[?25h its[?25l[?25h variants,[?25l[?25h not parts[?25l[?25h of UR[2D[K
+URLs[?25l[?25h/[?25l[?25hemails unless[?25l[?25h they are used[?25l[?25h as names[?25l[?25h ([?25l[?25hlike[?25l[?25h "Alper[?25l[?25hia Energ[?25l[?25hia").[?25l[?25h But[?25l[?25h the[3D[K
+the task[?25l[?25h explicitly[?25l[?25h says "N[?25l[?25hON dev[?25l[?25hi infer[?25l[?25hire",[?25l[?25h so we must[?25l[?25h take[?25l[?25h every[?25l[?25h literal[7D[K
+literal string[?25l[?25h that matches[?25l[?25h the provider[?25l[?25h? However[?25l[?25h, it[?25l[?25h says "mod[?25l[?25hi in cui[?25l[?25h que[3D[K
+questo fornit[?25l[?25hore viene[?25l[?25h scritto".[?25l[?25h The[?25l[?25h for[?25l[?25hnitore is[?25l[?25h "Alper[?25l[?25hia". So[?25l[?25h we[?25l[?25h should[?25l[?25h o[1D[K
+only[?25l[?25h include strings[?25l[?25h that are used[?25l[?25h to[?25l[?25h refer to the provider[?25l[?25h.[?25l[?25h "[?25l[?25halperia[?25l[?25h.eu" i[1D[K
+is[?25l[?25h not a way[?25l[?25h to write[?25l[?25h the provider[?25l[?25h,[?25l[?25h it's an[?25l[?25h email domain[?25l[?25h. But[?25l[?25h "[?25l[?25halperia[?25l[?25h" in [K
+lowercase[?25l[?25h appears[?25l[?25h in the email[?25l[?25h.[?25l[?25h The[?25l[?25h text has[?25l[?25h "al[?25l[?25hperia.eu[?25l[?25h" -[?25l[?25h that's[?25l[?25h a string[?25l[?25h[6D[K
+string. However[?25l[?25h, the task[?25l[?25h says "[?25l[?25hNON dev[?25l[?25hi classific[?25l[?25hare,[?25l[?25h NON dev[?25l[?25hi infer[?25l[?25hire".[?25l[?25h [K
+So if[?25l[?25h the[?25l[?25h string[?25l[?25h "alper[?25l[?25hia" appears[?25l[?25h,[?25l[?25h it's a[?25l[?25h literal?[?25l[?25h But the[?25l[?25h text[?25l[?25h has[?25l[?25h "Al[?25l[?25hper[6D[K
+"Alperia"[?25l[?25h with capital A[?25l[?25h, and "[?25l[?25halper[?25l[?25hia" in[?25l[?25h email[?25l[?25h?[?25l[?25h Actually[?25l[?25h in[?25l[?25h the email: "[?25l[?25hs[2D[K
+"service@al[?25l[?25hperia.eu[?25l[?25h" -[?25l[?25h so[?25l[?25h "alperia[?25l[?25h" is lowercase[?25l[?25h. Is[?25l[?25h that considered[?25l[?25h a vari[4D[K
+variant[?25l[?25h? Probably[?25l[?25h not,[?25l[?25h because it's part[?25l[?25h of an[?25l[?25h email address.[?25l[?25h The task[?25l[?25h says[4D[K
+says "[?25l[?25hvari[?25l[?25hanti commercial[?25l[?25hi"[?25l[?25h and "ac[?25l[?25hronimi",[?25l[?25h etc. I[?25l[?25h think we[?25l[?25h should only inc[3D[K
+include[?25l[?25h strings[?25l[?25h that are used[?25l[?25h as names[?25l[?25h,[?25l[?25h not as part[?25l[?25h of an[?25l[?25h email or[?25l[?25h URL. The[?25l[?25h[3D[K
+The examples[?25l[?25h given[?25l[?25h: "Alper[?25l[?25hia",[?25l[?25h "A[?25l[?25h2A",[?25l[?25h "ENI",[?25l[?25h "ENEL",[?25l[?25h "Al[?25l[?25hperia Energ[?25l[?25hia", "Al[?25l[?25h[3D[K
+"Alperia Lu[?25l[?25hce e[?25l[?25h Gas",[?25l[?25h "Pl[?25l[?25henitude[?25l[?25h". So these[?25l[?25h are proper[?25l[?25h names. The[?25l[?25h text has [K
+"Al[?25l[?25hperia"[?25l[?25h many times[?25l[?25h.[?25l[?25h Also "Al[?25l[?25hperia Energ[?25l[?25hia" appears[?25l[?25h. "[?25l[?25hAlperia[?25l[?25h Smart Servic[6D[K
+Services[?25l[?25h Srl[?25l[?25h" appears[?25l[?25h. "[?25l[?25hFintel"[?25l[?25h appears as a[?25l[?25h brand. "[?25l[?25hFintel Lu[?25l[?25hce",[?25l[?25h "F[?25l[?25hintel [K
+Gas[?25l[?25h". Also "Client[?25l[?25hi Alperia[?25l[?25h Fintel Lu[?25l[?25hce"[?25l[?25h and "Client[?25l[?25hi Alperia[?25l[?25h Fint[?25l[?25hel Gas[?25l[?25h" -[1D[K
+- these[?25l[?25h are phrases[?25l[?25h but[?25l[?25h the provider[?25l[?25h variants[?25l[?25h are "Fint[?25l[?25hel Lu[?25l[?25hce"[?25l[?25h and "F[?25l[?25hintel[?25l[?25h[7D[K
+"Fintel Gas"?[?25l[?25h Actually the[?25l[?25h text says "Client[?25l[?25hi Al[?25l[?25hperia[?25l[?25h Fintel Lu[?25l[?25hce"[?25l[?25h and "Cli[4D[K
+"Client[?25l[?25hi Al[?25l[?25hperia F[?25l[?25hintel Gas[?25l[?25h",[?25l[?25h so[?25l[?25h the strings[?25l[?25h "Fintel[?25l[?25h Luce"[?25l[?25h and "F[?25l[?25hintel Gas[?25l[?25h"[4D[K
+Gas" are used[?25l[?25h as[?25l[?25h categories[?25l[?25h. Also[?25l[?25h "Alperia[?25l[?25h" appears[?25l[?25h in "[?25l[?25hArea Client[?25l[?25hi Alper[?25l[?25hi[6D[K
+Alperia", "s[?25l[?25hito u[?25l[?25hfficiale Al[?25l[?25hperia",[?25l[?25h "Energy[?25l[?25h Point Alper[?25l[?25hia"?[?25l[?25h "[?25l[?25hs[?25l[?25hportelli[?25l[?25h fis[?25l[?25hi[4D[K
+fisici Al[?25l[?25hperia"[?25l[?25h - all[?25l[?25h just[?25l[?25h "Alperia[?25l[?25h".[?25l[?25h
+
+Also note[?25l[?25h: "Alper[?25l[?25hia" appears[?25l[?25h with[?25l[?25h lowercase[?25l[?25h in[?25l[?25h email[?25l[?25h domain[?25l[?25h? Not[?25l[?25h as[?25l[?25h a name[?25l[?25h.[5D[K
+name. The text has[?25l[?25h "al[?25l[?25hperia@[?25l[?25hpec.al[?25l[?25hperia.eu[?25l[?25h" - that[?25l[?25h's "alper[?25l[?25hia" lowercase[?25l[?25h. B[1D[K
+But is[?25l[?25h that a[?25l[?25h way to write[?25l[?25h the for[?25l[?25hnitore[?25l[?25h? Probably[?25l[?25h not,[?25l[?25h because it's an[?25l[?25h ema[3D[K
+email.[?25l[?25h The[?25l[?25h task says[?25l[?25h "el[?25l[?25henca[?25l[?25h TUTTI[?25l[?25h i modi in[?25l[?25h cui questo[?25l[?25h fornitore[?25l[?25h viene scr[3D[K
+scrit[?25l[?25hto LETTER[?25l[?25hALMENTE[?25l[?25h". "[?25l[?25hquest[?25l[?25ho for[?25l[?25hnitore"[?25l[?25h refers to "[?25l[?25hAlperia[?25l[?25h". So we[?25l[?25h are[?25l[?25h t[1D[K
+to[?25l[?25h list all[?25l[?25h strings that are[?25l[?25h used to denote[?25l[?25h that[?25l[?25h for[?25l[?25hnitore.[?25l[?25h That[?25l[?25h includes "[?25l[?25h[1D[K
+"Alperia",[?25l[?25h "Alperia[?25l[?25h Energia", "[?25l[?25hAlperia Smart[?25l[?25h Services Sr[?25l[?25hl", "F[?25l[?25hintel", "[?25l[?25hFint[5D[K
+"Fintel Lu[?25l[?25hce", "F[?25l[?25hintel Gas[?25l[?25h". Also "[?25l[?25hAlperia"[?25l[?25h might[?25l[?25h appear in "[?25l[?25hEnergy[?25l[?25h Point"[?25l[?25h [K
+but that[?25l[?25h's not[?25l[?25h a variant[?25l[?25h.[?25l[?25h Also[?25l[?25h "Al[?25l[?25hperia" appears[?25l[?25h in "[?25l[?25hAlperia"[?25l[?25h alone[?25l[?25h.
+
+Also note[?25l[?25h: The[?25l[?25h text has "$[?25l[?25hIT_al[?25l[?25hperia_N[?25l[?25hRJ_01[?25l[?25h_F23[?25l[?25h_Text$[?25l[?25h" etc[?25l[?25h. Those[?25l[?25h are place[5D[K
+placeholders,[?25l[?25h not[?25l[?25h literal text[?25l[?25h?[?25l[?25h They are in[?25l[?25h the text as[?25l[?25h variables[?25l[?25h. The task[?25l[?25h[4D[K
+task says "[?25l[?25hnel testo[?25l[?25h qui sotto".[?25l[?25h So we include[?25l[?25h those strings[?25l[?25h? They contain[?25l[?25h [K
+"alper[?25l[?25hia"[?25l[?25h in lowercase within[?25l[?25h the variable[?25l[?25h. But[?25l[?25h those[?25l[?25h are likely[?25l[?25h template[?25l[?25h v[1D[K
+variables.[?25l[?25h They[?25l[?25h are presented[?25l[?25h as[?25l[?25h part[?25l[?25h of the text[?25l[?25h. However[?25l[?25h, they[?25l[?25h are not na[2D[K
+names[?25l[?25h of the provider[?25l[?25h,[?25l[?25h they are codes[?25l[?25h. Should[?25l[?25h we include them[?25l[?25h? The[?25l[?25h instruct[8D[K
+instruction[?25l[?25h says "[?25l[?25hel[?25l[?25henca T[?25l[?25hUTTI[?25l[?25h i modi in[?25l[?25h cui questo[?25l[?25h fornitore[?25l[?25h viene scrit[?25l[?25hto[7D[K
+scritto".[?25l[?25h That[?25l[?25h would[?25l[?25h include the literal[?25l[?25h string[?25l[?25h "al[?25l[?25hperia" within[?25l[?25h the[?25l[?25h variab[6D[K
+variable?[?25l[?25h But the[?25l[?25h variable is "$[?25l[?25hIT_al[?25l[?25hperia_N[?25l[?25hRJ_01[?25l[?25h_F23_[?25l[?25hText$"[?25l[?25h which[?25l[?25h is a str[3D[K
+string[?25l[?25h. It[?25l[?25h contains "alper[?25l[?25hia".[?25l[?25h However[?25l[?25h, the for[?25l[?25hnitore[?25l[?25h is "Al[?25l[?25hperia" with[?25l[?25h cap[3D[K
+capital A. The[?25l[?25h variable[?25l[?25h uses[?25l[?25h lowercase.[?25l[?25h Is that[?25l[?25h a way[?25l[?25h to write the[?25l[?25h fornit[?25l[?25hor[8D[K
+fornitore? Probably[?25l[?25h not,[?25l[?25h it[?25l[?25h's a[?25l[?25h placeholder[?25l[?25h. The task[?25l[?25h says "[?25l[?25hNON dev[?25l[?25hi classi[6D[K
+classific[?25l[?25hare, NON[?25l[?25h devi infer[?25l[?25hire".[?25l[?25h So we must[?25l[?25h only[?25l[?25h output[?25l[?25h exact[?25l[?25h strings that[4D[K
+that appear[?25l[?25h.[?25l[?25h But I[?25l[?25h think the intention[?25l[?25h is to extract[?25l[?25h the[?25l[?25h names[?25l[?25h as[?25l[?25h they appe[4D[K
+appear[?25l[?25h in plain[?25l[?25h text, not[?25l[?25h in[?25l[?25h code place[?25l[?25hholders. The[?25l[?25h example[?25l[?25h in[?25l[?25h the task:[?25l[?25h "N[2D[K
+"Nome[?25l[?25h completo ([?25l[?25hes. '[?25l[?25hAlper[?25l[?25hia')" suggests[?25l[?25h we[?25l[?25h look[?25l[?25h for the[?25l[?25h name as[?25l[?25h it appears[?25l[?25h[7D[K
+appears.[?25l[?25h The variable[?25l[?25h is[?25l[?25h not the[?25l[?25h name.[?25l[?25h Also[?25l[?25h "[?25l[?25hN[?25l[?25hON dev[?25l[?25hi invent[?25l[?25hare".[?25l[?25h So I'll s[1D[K
+skip[?25l[?25h those[?25l[?25h variable[?25l[?25h strings because[?25l[?25h they are not used[?25l[?25h to refer to the[?25l[?25h provi[5D[K
+provider in[?25l[?25h a[?25l[?25h natural language sense[?25l[?25h. They are just[?25l[?25h internal[?25l[?25h codes. Similar[7D[K
+Similarly[?25l[?25h, the email[?25l[?25h domains[?25l[?25h are not[?25l[?25h names[?25l[?25h.[?25l[?25h So I will[?25l[?25h only include the[?25l[?25h actu[4D[K
+actual[?25l[?25h mentions[?25l[?25h:[?25l[?25h "Alperia[?25l[?25h", "Al[?25l[?25hperia[?25l[?25h Energia",[?25l[?25h "Al[?25l[?25hperia[?25l[?25h Smart Services Sr[?25l[?25hl"[4D[K
+Srl", "F[?25l[?25hintel[?25l[?25h", "Fint[?25l[?25hel Luce",[?25l[?25h "Fintel[?25l[?25h Gas". Also[?25l[?25h "[?25l[?25hAlperia[?25l[?25h" appears in[?25l[?25h "Alp[4D[K
+"Alperia[?25l[?25h" alone[?25l[?25h many[?25l[?25h times.[?25l[?25h Also "Al[?25l[?25hperia" in[?25l[?25h "numero[?25l[?25h verde[?25l[?25h Alperia Energ[?25l[?25hia[7D[K
+Energia" -[?25l[?25h that's "[?25l[?25hAlperia[?25l[?25h Energia".[?25l[?25h Also "Al[?25l[?25hperia" in[?25l[?25h "s[?25l[?25hport[?25l[?25helli[?25l[?25h Alperia[?25l[?25h" [K
+etc[?25l[?25h. So[?25l[?25h just "Alper[?25l[?25hia" is[?25l[?25h a variant.
+
+Are[?25l[?25h there any[?25l[?25h other? "[?25l[?25hEx[?25l[?25h clienti F[?25l[?25hintel"[?25l[?25h - "Fint[?25l[?25hel" is there[?25l[?25h. "Fint[?25l[?25hel" also[?25l[?25h[4D[K
+also appears in[?25l[?25h "Fintel[?25l[?25h Luce" and[?25l[?25h "Fintel[?25l[?25h Gas". Also[?25l[?25h "Al[?25l[?25hperia" in[?25l[?25h "Alperia[?25l[?25h [K
+si[?25l[?25h im[?25l[?25hpegna[?25l[?25h".[?25l[?25h So[?25l[?25h output[?25l[?25h each[?25l[?25h distinct string[?25l[?25h exactly[?25l[?25h as[?25l[?25h it appears.[?25l[?25h Note[?25l[?25h cas[3D[K
+case[?25l[?25h: "Al[?25l[?25hperia"[?25l[?25h appears[?25l[?25h with capital A[?25l[?25h.[?25l[?25h "F[?25l[?25hintel"[?25l[?25h appears[?25l[?25h with capital F[?25l[?25h. "F[2D[K
+"Fint[?25l[?25hel Lu[?25l[?25hce" and[?25l[?25h "Fintel[?25l[?25h Gas"[?25l[?25h with capitals[?25l[?25h. "Al[?25l[?25hperia[?25l[?25h Energia"[?25l[?25h with capita[6D[K
+capitals[?25l[?25h. "Alper[?25l[?25hia Smart[?25l[?25h Services Sr[?25l[?25hl" exactly[?25l[?25h as in[?25l[?25h text: "Al[?25l[?25hperia Smart[?25l[?25h S[1D[K
+Services Sr[?25l[?25hl".[?25l[?25h Also note[?25l[?25h: "Alper[?25l[?25hia"[?25l[?25h appears in the[?25l[?25h text[?25l[?25h also[?25l[?25h as "Alper[?25l[?25hia" i[1D[K
+in[?25l[?25h "Alperia[?25l[?25h met[?25l[?25hte",[?25l[?25h "Alperia[?25l[?25h ha raff[?25l[?25horzato[?25l[?25h", etc. So[?25l[?25h just[?25l[?25h "Alperia[?25l[?25h".
+
+What[?25l[?25h about "Al[?25l[?25hperia" in[?25l[?25h "Al[?25l[?25hperia Energ[?25l[?25hia è[?25l[?25h uno dei[?25l[?25h principali provider"[?25l[?25h - t[1D[K
+that's[?25l[?25h "Alper[?25l[?25hia Energ[?25l[?25hia".[?25l[?25h So we have[?25l[?25h that[?25l[?25h.
+
+Also "Al[?25l[?25hperia" in[?25l[?25h "Al[?25l[?25hperia Smart[?25l[?25h Services Sr[?25l[?25hl" is[?25l[?25h separate.
+
+Also[?25l[?25h "F[?25l[?25hintel[?25l[?25h" appears[?25l[?25h alone[?25l[?25h in[?25l[?25h "ac[?25l[?25hquisizione di F[?25l[?25hintel", "[?25l[?25hex clienti F[?25l[?25hintel[6D[K
+Fintel", "[?25l[?25hgestiti[?25l[?25h direttamente da[?25l[?25h Alperia[?25l[?25h"[?25l[?25h - no[?25l[?25h,[?25l[?25h "Fintel[?25l[?25h" appears[?25l[?25h.
+
+Also "F[?25l[?25hintel Lu[?25l[?25hce"[?25l[?25h and "F[?25l[?25hintel Gas[?25l[?25h" appear as[?25l[?25h "F[?25l[?25hintel Lu[?25l[?25hce"[?25l[?25h and "Fint[?25l[?25hel Gas[?25l[?25h[3D[K
+Gas" in the[?25l[?25h table and[?25l[?25h in "[?25l[?25hex[?25l[?25h cliente[?25l[?25h Fintel Lu[?25l[?25hce o F[?25l[?25hintel Gas[?25l[?25h".[?25l[?25h
+
+Thus[?25l[?25h output[?25l[?25h list:
+
+Al[?25l[?25hperia[?25l[?25h
+Alperia[?25l[?25h Energia[?25l[?25h
+Alperia[?25l[?25h Smart Services Sr[?25l[?25hl
+F[?25l[?25hintel[?25l[?25h
+Fintel[?25l[?25h Luce[?25l[?25h
+Fintel[?25l[?25h Gas[?25l[?25h
+
+Check if[?25l[?25h there[?25l[?25h is "Al[?25l[?25hperia Lu[?25l[?25hce e Gas[?25l[?25h"? No[?25l[?25h.[?25l[?25h
+
+Also[?25l[?25h "Al[?25l[?25hperia"[?25l[?25h appears in "[?25l[?25hEnergy[?25l[?25h Point"[?25l[?25h but that[?25l[?25h's not a[?25l[?25h variant.
+
+Also[?25l[?25h "Alperia[?25l[?25h" appears[?25l[?25h in "Area[?25l[?25h Clienti Al[?25l[?25hperia"[?25l[?25h - just[?25l[?25h "Alperia[?25l[?25h".
+
+Also "Al[?25l[?25hperia" appears[?25l[?25h in "s[?25l[?25hito u[?25l[?25hfficiale Al[?25l[?25hperia".[?25l[?25h
+
+Also "Alper[?25l[?25hia" appears[?25l[?25h in "[?25l[?25hAlperia via[?25l[?25h email[?25l[?25h".
+
+So[?25l[?25h just[?25l[?25h the[?25l[?25h ones[?25l[?25h above.
+
+Note[?25l[?25h: The[?25l[?25h text also[?25l[?25h has "Al[?25l[?25hperia"[?25l[?25h in "Al[?25l[?25hperia F[?25l[?25hintel Lu[?25l[?25hce"[?25l[?25h but[?25l[?25h that's a[?25l[?25h com[3D[K
+combination.[?25l[?25h However[?25l[?25h, the distinct[?25l[?25h variants[?25l[?25h are "[?25l[?25hF[?25l[?25hintel Lu[?25l[?25hce"[?25l[?25h and "F[?25l[?25hintel G[1D[K
+Gas[?25l[?25h". The phrase "[?25l[?25hClienti Al[?25l[?25hperia F[?25l[?25hintel Lu[?25l[?25hce" includes[?25l[?25h "Al[?25l[?25hperia"[?25l[?25h and "Fint[?25l[?25h[5D[K
+"Fintel Lu[?25l[?25hce".[?25l[?25h We[?25l[?25h already have "Al[?25l[?25hperia".[?25l[?25h So no[?25l[?25h need to output[?25l[?25h the[?25l[?25h combined[8D[K
+combined phrase.
+
+Also[?25l[?25h "Alper[?25l[?25hia" appears[?25l[?25h in "[?25l[?25hAlperia Smart[?25l[?25h Services Sr[?25l[?25hl" -[?25l[?25h that's a[?25l[?25h distinct[?25l[?25h [K
+company[?25l[?25h name.
+
+Thus[?25l[?25h final[?25l[?25h output[?25l[?25h.
+...done thinking.
+
+Al[?25l[?25hperia[?25l[?25h
+Alperia[?25l[?25h Energia[?25l[?25h
+Alperia[?25l[?25h Smart Services Sr[?25l[?25hl
+F[?25l[?25hintel[?25l[?25h
+Fintel Lu[?25l[?25hce[?25l[?25h
+Fintel Gas[?25l[?25h[?25l[?25h
+
+[?25l[?25h

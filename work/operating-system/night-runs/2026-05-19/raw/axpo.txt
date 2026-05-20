@@ -1,0 +1,260 @@
+[?2026h[?25l[1G⠋ [K[?25h[?2026l[?2026h[?25l[1G⠙ [K[?25h[?2026l[?2026h[?25l[1G⠹ [K[?25h[?2026l[?2026h[?25l[1G⠸ [K[?25h[?2026l[?2026h[?25l[1G⠼ [K[?25h[?2026l[?2026h[?25l[1G⠴ [K[?25h[?2026l[?25l[?2026h[?25l[1G[K[?25h[?2026l[2K[1G[?25hThinking...
+We[?25l[?25h need to extract[?25l[?25h all literal[?25l[?25h spell[?25l[?25hings of the[?25l[?25h provider "[?25l[?25hAxpo"[?25l[?25h and[?25l[?25h its var[3D[K
+variants from[?25l[?25h the text. The[?25l[?25h text includes:[?25l[?25h Ax[?25l[?25hpo Energ[?25l[?25hia, Ax[?25l[?25hpo, My[?25l[?25hAxpo, Pul[?25l[?25hs[4D[K
+Pulsee Lu[?25l[?25hce e Gas[?25l[?25h, Pulsee ([?25l[?25hbrand[?25l[?25h).[?25l[?25h Also check for[?25l[?25h any variations[?25l[?25h like "Axpo[?25l[?25h[5D[K
+"Axpo Italia",[?25l[?25h "Axpo Energ[?25l[?25hia"[?25l[?25h with comma[?25l[?25h?[?25l[?25h Also "Ax[?25l[?25hpo"[?25l[?25h alone[?25l[?25h,[?25l[?25h "Axpo Energ[?25l[?25hia"[8D[K
+Energia",[?25l[?25h "My[?25l[?25hAxpo",[?25l[?25h "P[?25l[?25hulsee Lu[?25l[?25hce e[?25l[?25h Gas",[?25l[?25h "Pulsee[?25l[?25h". Also "Ax[?25l[?25hpo 2.[?25l[?25h0"?[?25l[?25h Yes[?25l[?25h "[?25l[?25hLa[?25l[?25h[3D[K
+"La bolletta Ax[?25l[?25hpo 2.[?25l[?25h0" appears[?25l[?25h:[?25l[?25h "Axpo[?25l[?25h 2.0[?25l[?25h". Also "Gru[?25l[?25hppo Ax[?25l[?25hpo".[?25l[?25h Also "P[?25l[?25hulse[6D[K
+"Pulsee Lu[?25l[?25hce e[?25l[?25h Gas Relax Pre[?25l[?25hzzo Vari[?25l[?25habile" etc[?25l[?25h but[?25l[?25h those are offer[?25l[?25h names, n[1D[K
+not[?25l[?25h provider[?25l[?25h name[?25l[?25h? The task[?25l[?25h says "[?25l[?25hBrand[?25l[?25h alternativi[?25l[?25h se citati nel[?25l[?25h testo ([?25l[?25hes[3D[K
+(es. '[?25l[?25hPlenitude[?25l[?25h' per En[?25l[?25hi Pl[?25l[?25henitude[?25l[?25h)". So[?25l[?25h "Pulsee[?25l[?25h"[?25l[?25h is a[?25l[?25h brand of[?25l[?25h Axpo,[?25l[?25h so[?25l[?25h in[2D[K
+include "Pul[?25l[?25hsee" and[?25l[?25h "Pulsee[?25l[?25h Luce e[?25l[?25h Gas".[?25l[?25h Also "Ax[?25l[?25hpo Italia[?25l[?25h" appears[?25l[?25h:[?25l[?25h "Axpo[?25l[?25h[5D[K
+"Axpo Italia è[?25l[?25h tra i primi[?25l[?25h player".[?25l[?25h Also "Ax[?25l[?25hpo"[?25l[?25h appears many[?25l[?25h times. Also[?25l[?25h "P[?25l[?25h[2D[K
+"Pulsee[?25l[?25h Luce e[?25l[?25h Gas"[?25l[?25h appears multiple[?25l[?25h times. Also "[?25l[?25hMyAxpo"[?25l[?25h appears. Also[?25l[?25h "Ax[3D[K
+"Axpo[?25l[?25h 2.[?25l[?25h0" appears[?25l[?25h. Also "P[?25l[?25hulsee[?25l[?25h" alone[?25l[?25h appears[?25l[?25h. So[?25l[?25h list[?25l[?25h all distinct[?25l[?25h liter[5D[K
+literal[?25l[?25h strings.
+
+Check[?25l[?25h:[?25l[?25h "Ax[?25l[?25hpo Energ[?25l[?25hia" appears[?25l[?25h multiple times.[?25l[?25h "Ax[?25l[?25hpo"[?25l[?25h alone. "My[?25l[?25hAxpo"[?25l[?25h appear[6D[K
+appears[?25l[?25h in[?25l[?25h "area[?25l[?25h clienti[?25l[?25h MyAxpo"[?25l[?25h and "My[?25l[?25hAxpo[?25l[?25h" as[?25l[?25h word[?25l[?25h. "P[?25l[?25hulsee[?25l[?25h Luce e[?25l[?25h Gas"[?25l[?25h [K
+appears as[?25l[?25h "[?25l[?25hPulsee[?25l[?25h Luce e[?25l[?25h Gas"[?25l[?25h ([?25l[?25hwith capital[?25l[?25h letters[?25l[?25h)[?25l[?25h and also[?25l[?25h "Pulsee[?25l[?25h" alo[3D[K
+alone[?25l[?25h. "Ax[?25l[?25hpo 2.[?25l[?25h0" appears[?25l[?25h exactly[?25l[?25h. "Gru[?25l[?25hppo Ax[?25l[?25hpo" appears[?25l[?25h. "Ax[?25l[?25hpo Italia[?25l[?25h" app[3D[K
+appears[?25l[?25h. Also[?25l[?25h "Pulsee[?25l[?25h" in[?25l[?25h "Pulsee[?25l[?25h è il brand[?25l[?25h digitale di[?25l[?25h Axpo".[?25l[?25h Also "Pul[?25l[?25hse[6D[K
+"Pulsee Lu[?25l[?25hce e[?25l[?25h Gas Relax..."[?25l[?25h but those[?25l[?25h are offer names[?25l[?25h, but[?25l[?25h they[?25l[?25h contain "P[2D[K
+"Pul[?25l[?25hsee Lu[?25l[?25hce e[?25l[?25h Gas"[?25l[?25h as part of[?25l[?25h the name. However[?25l[?25h the text explicitly[?25l[?25h says[?25l[?25h "[1D[K
+"Pulsee[?25l[?25h Luce e[?25l[?25h Gas Relax Pre[?25l[?25hzzo Vari[?25l[?25habile"[?25l[?25h so[?25l[?25h the string[?25l[?25h "Pulsee[?25l[?25h Luce e[?25l[?25h Gas[3D[K
+Gas"[?25l[?25h is part of it[?25l[?25h. But we should[?25l[?25h list the exact[?25l[?25h strings[?25l[?25h as they appear[?25l[?25h,[?25l[?25h in[2D[K
+including the[?25l[?25h full offer[?25l[?25h names[?25l[?25h? The[?25l[?25h task says "[?25l[?25hBrand alternativi[?25l[?25h se citati [K
+nel[?25l[?25h testo".[?25l[?25h The[?25l[?25h brand is[?25l[?25h "Pulsee[?25l[?25h"[?25l[?25h and "Pul[?25l[?25hsee Lu[?25l[?25hce e[?25l[?25h Gas"[?25l[?25h is a brand name[?25l[?25h. [K
+The[?25l[?25h offer names are[?25l[?25h longer but[?25l[?25h they contain[?25l[?25h the brand.[?25l[?25h To[?25l[?25h be safe[?25l[?25h, we can[?25l[?25h l[1D[K
+list "[?25l[?25hPulsee[?25l[?25h Luce e[?25l[?25h Gas"[?25l[?25h as a[?25l[?25h variant[?25l[?25h, but[?25l[?25h not the[?25l[?25h full offer[?25l[?25h names because[?25l[?25h[7D[K
+because they are not[?25l[?25h just[?25l[?25h provider[?25l[?25h/b[?25l[?25hrand variants[?25l[?25h.[?25l[?25h However the[?25l[?25h instruction[?25l[?25h [K
+says "[?25l[?25hInclud[?25l[?25hi: ...[?25l[?25h Brand[?25l[?25h alternativi se[?25l[?25h citati nel[?25l[?25h testo (es[?25l[?25h. 'Pl[?25l[?25henitude[?25l[?25h' p[1D[K
+per En[?25l[?25hi Pl[?25l[?25henitude[?25l[?25h)". So[?25l[?25h "Pulsee[?25l[?25h"[?25l[?25h and[?25l[?25h "Pulsee[?25l[?25h Luce e[?25l[?25h Gas" are[?25l[?25h brands[?25l[?25h. The te[2D[K
+text also[?25l[?25h has "P[?25l[?25hulsee Lu[?25l[?25hce e[?25l[?25h Gas Relax[?25l[?25h Prezzo[?25l[?25h Variabile"[?25l[?25h -[?25l[?25h that is a produc[6D[K
+product[?25l[?25h name, not[?25l[?25h just[?25l[?25h the[?25l[?25h brand. But[?25l[?25h the exact[?25l[?25h string "Pul[?25l[?25hsee Lu[?25l[?25hce e Gas[?25l[?25h" [K
+appears[?25l[?25h multiple times as[?25l[?25h a standalone phrase[?25l[?25h. We[?25l[?25h'll include[?25l[?25h that.[?25l[?25h Also "P[?25l[?25hu[3D[K
+"Pulsee[?25l[?25h Lu[?25l[?25hce e Gas[?25l[?25h"[?25l[?25h appears in the[?25l[?25h offer names[?25l[?25h but[?25l[?25h we[?25l[?25h can just[?25l[?25h take[?25l[?25h the sub[3D[K
+substring[?25l[?25h. Also "[?25l[?25hP[?25l[?25hulsee"[?25l[?25h alone appears[?25l[?25h.[?25l[?25h
+
+Also check[?25l[?25h for any[?25l[?25h other: "Ax[?25l[?25hpo"[?25l[?25h in[?25l[?25h emails[?25l[?25h? "ass[?25l[?25histenzacl[?25l[?25hienti@[?25l[?25haxpo.com[?25l[?25h" co[2D[K
+contains[?25l[?25h "axpo"[?25l[?25h but lowercase[?25l[?25h.[?25l[?25h The task[?25l[?25h says "sc[?25l[?25hritto LETTER[?25l[?25hALMENTE[?25l[?25h nel tes[3D[K
+testo".[?25l[?25h So[?25l[?25h "axpo"[?25l[?25h in email[?25l[?25h is lowercase[?25l[?25h.[?25l[?25h Should we include[?25l[?25h "[?25l[?25haxpo"[?25l[?25h ([?25l[?25hlowercas[9D[K
+(lowercase)[?25l[?25h as a variant[?25l[?25h? The text[?25l[?25h has[?25l[?25h "axpo[?25l[?25h.com" and[?25l[?25h "axpoital[?25l[?25hia" in[?25l[?25h handl[5D[K
+handles[?25l[?25h. But those[?25l[?25h are parts[?25l[?25h of email[?25l[?25h/[?25l[?25hURLs[?25l[?25h. The string[?25l[?25h "axpo[?25l[?25h" appears[?25l[?25h in[?25l[?25h th[2D[K
+those[?25l[?25h contexts. The[?25l[?25h instruction says[?25l[?25h "nome[?25l[?25h completo ([?25l[?25hes. '[?25l[?25hAxpo[?25l[?25h')"[?25l[?25h - usually[?25l[?25h[7D[K
+usually capitalized[?25l[?25h. But[?25l[?25h we[?25l[?25h need[?25l[?25h to list[?25l[?25h literal[?25l[?25h strings found[?25l[?25h. The text ha[2D[K
+has[?25l[?25h "axpo[?25l[?25h" lowercase[?25l[?25h in "ass[?25l[?25histenzacl[?25l[?25hienti@ax[?25l[?25hpo.com[?25l[?25h" and "ax[?25l[?25hpoital[?25l[?25hia" in[?25l[?25h @[?25l[?25ha[2D[K
+@axpoital[?25l[?25hia and[?25l[?25h linked[?25l[?25hin. Also[?25l[?25h "ax[?25l[?25hpoital[?25l[?25hia.b[?25l[?25hiz".[?25l[?25h Those[?25l[?25h are not[?25l[?25h exactly the[?25l[?25h [K
+provider name but[?25l[?25h sub[?25l[?25hstrings. However[?25l[?25h,[?25l[?25h the task says[?25l[?25h "T[?25l[?25hUTTI i[?25l[?25h modi in[?25l[?25h cui q[1D[K
+questo[?25l[?25h fornitore[?25l[?25h viene scrit[?25l[?25hto LETTER[?25l[?25hALMENTE[?25l[?25h".[?25l[?25h So if[?25l[?25h "[?25l[?25haxpo"[?25l[?25h appears as[?25l[?25h a su[2D[K
+substring[?25l[?25h in[?25l[?25h an[?25l[?25h email, that[?25l[?25h is a literal occurrence[?25l[?25h of[?25l[?25h the string[?25l[?25h "axpo".[?25l[?25h B[1D[K
+But is[?25l[?25h that[?25l[?25h considered a[?25l[?25h way the[?25l[?25h provider is written[?25l[?25h? Typically[?25l[?25h, the[?25l[?25h provid[6D[K
+provider name is capitalized[?25l[?25h. The[?25l[?25h text[?25l[?25h has[?25l[?25h "Axpo"[?25l[?25h capitalized[?25l[?25h many times. T[1D[K
+The[?25l[?25h lowercase "axpo[?25l[?25h" appears[?25l[?25h only[?25l[?25h in the email domain[?25l[?25h and social[?25l[?25h handles[?25l[?25h. S[1D[K
+Since[?25l[?25h it[?25l[?25h's a[?25l[?25h different[?25l[?25h casing[?25l[?25h, it's a[?25l[?25h different literal[?25l[?25h string. So[?25l[?25h we shoul[5D[K
+should include "[?25l[?25haxpo"[?25l[?25h (lowercase)[?25l[?25h as a[?25l[?25h variant?[?25l[?25h Let[?25l[?25h's see the[?25l[?25h task[?25l[?25h: "el[?25l[?25henca[7D[K
+"elenca T[?25l[?25hUTTI[?25l[?25h i modi in[?25l[?25h cui questo[?25l[?25h fornitore[?25l[?25h viene scrit[?25l[?25hto LETTER[?25l[?25hALMENTE[?25l[?25h ne[2D[K
+nel testo".[?25l[?25h So yes[?25l[?25h, include[?25l[?25h all literal[?25l[?25h strings. So[?25l[?25h "axpo"[?25l[?25h (lowercase)[?25l[?25h appe[4D[K
+appears.[?25l[?25h Also "axpo[?25l[?25hitalia" appears[?25l[?25h as[?25l[?25h one[?25l[?25h word? In[?25l[?25h "@axpo[?25l[?25hitalia"[?25l[?25h and "linke[6D[K
+"linked[?25l[?25hin.com[?25l[?25h/company/ax[?25l[?25hpo-ital[?25l[?25hia/"[?25l[?25h and "pec[?25l[?25h.ax[?25l[?25hpoitalia.b[?25l[?25hiz". So[?25l[?25h "axpoital[?25l[?25hi[10D[K
+"axpoitalia" is[?25l[?25h a literal[?25l[?25h string. But[?25l[?25h is "ax[?25l[?25hpo-ital[?25l[?25hia" with[?25l[?25h hyphen? "[?25l[?25hax[?25l[?25hpo-i[7D[K
+"axpo-ital[?25l[?25hia" in the[?25l[?25h LinkedIn[?25l[?25h URL. That[?25l[?25h's "[?25l[?25haxpo-[?25l[?25hitalia".[?25l[?25h Also "ax[?25l[?25hpoitalia"[?25l[?25h [K
+without hyphen in[?25l[?25h the email[?25l[?25h domain[?25l[?25h. So[?25l[?25h list[?25l[?25h those as[?25l[?25h well[?25l[?25h. Also "Ax[?25l[?25hpo Itali[5D[K
+Italia[?25l[?25h" with[?25l[?25h space[?25l[?25h and capital letters[?25l[?25h appears[?25l[?25h. So[?25l[?25h multiple[?25l[?25h variants[?25l[?25h.
+
+Also "P[?25l[?25hulsee[?25l[?25h" appears[?25l[?25h.[?25l[?25h Also "My[?25l[?25hAxpo"[?25l[?25h appears.[?25l[?25h
+
+Let[?25l[?25h's extract[?25l[?25h all distinct[?25l[?25h exact[?25l[?25h strings that refer[?25l[?25h to the provider[?25l[?25h or[?25l[?25h its [K
+brands.[?25l[?25h We'll go[?25l[?25h through the text[?25l[?25h systematically[?25l[?25h.
+
+Text[?25l[?25h snippets[?25l[?25h:
+
+- "[?25l[?25hnumero[?25l[?25h verde di Ax[?25l[?25hpo Energ[?25l[?25hia" →[?25l[?25h "Axpo Energ[?25l[?25hia"
+- "[?25l[?25hcontatti[?25l[?25h di Axpo Energ[?25l[?25hia" →[?25l[?25h "Axpo Energ[?25l[?25hia"
+- "[?25l[?25hassistenzacl[?25l[?25hienti@ax[?25l[?25hpo.com[?25l[?25h" → "ax[?25l[?25hpo" ([?25l[?25hlowercase)[?25l[?25h in "[?25l[?25haxpo.com[?25l[?25h"
+- "Facebook[?25l[?25h @axpo[?25l[?25hitalia"[?25l[?25h → "ax[?25l[?25hpoital[?25l[?25hia"[?25l[?25h
+- "linked[?25l[?25hin.com/company[?25l[?25h/axpo-[?25l[?25hitalia/"[?25l[?25h → "axpo[?25l[?25h-italia"[?25l[?25h
+- "pec[?25l[?25h.ax[?25l[?25hpoital[?25l[?25hia.biz"[?25l[?25h → "ax[?25l[?25hpoitalia[?25l[?25h" again[?25l[?25h?[?25l[?25h Actually "axpo[?25l[?25hitalia.b[?25l[?25hiz" so[?25l[?25h "[1D[K
+"axpoital[?25l[?25hia" (no[?25l[?25h hyphen)
+- "[?25l[?25hserv[?25l[?25hizio client[?25l[?25hi Ax[?25l[?25hpo" →[?25l[?25h "Axpo"[?25l[?25h
+- "email[?25l[?25h all'ind[?25l[?25hirizzo[?25l[?25h assistenzacl[?25l[?25hienti@[?25l[?25haxpo.com[?25l[?25h" → again[?25l[?25h "axpo"[?25l[?25h
+- "Ax[?25l[?25hpo si[?25l[?25h distingue[?25l[?25h" → "[?25l[?25hAxpo"[?25l[?25h
+- "Facebook[?25l[?25h ([?25l[?25h @axpoital[?25l[?25hia )"[?25l[?25h → "ax[?25l[?25hpoitalia"[?25l[?25h
+- "Ax[?25l[?25hpo, con[?25l[?25h sedi" →[?25l[?25h "Ax[?25l[?25hpo"
+- "[?25l[?25harea clienti[?25l[?25h MyAxpo"[?25l[?25h → "MyAx[?25l[?25hpo"
+- "[?25l[?25hAx[?25l[?25hpo Energ[?25l[?25hia met[?25l[?25hte a[?25l[?25h disposizione"[?25l[?25h → "Ax[?25l[?25hpo Energ[?25l[?25hia"
+- "[?25l[?25hsito[?25l[?25h ufficiale[?25l[?25h di Axpo Energ[?25l[?25hia" → "[?25l[?25hAxpo Energ[?25l[?25hia"
+- "[?25l[?25hArea Clienti[?25l[?25h Axpo"[?25l[?25h → "Ax[?25l[?25hpo" ([?25l[?25hin "Area[?25l[?25h Clienti Ax[?25l[?25hpo")[?25l[?25h
+- "Le[?25l[?25h offerte luce[?25l[?25h e gas di[?25l[?25h Axpo"[?25l[?25h → "Ax[?25l[?25hpo"
+- "[?25l[?25hAxpo Energ[?25l[?25hia , tra[?25l[?25h i principali"[?25l[?25h → "Ax[?25l[?25hpo Energ[?25l[?25hia"
+- "[?25l[?25hmarch[?25l[?25hio Pul[?25l[?25hsee Lu[?25l[?25hce e Gas[?25l[?25h" → "P[?25l[?25hulsee Lu[?25l[?25hce e[?25l[?25h Gas"
+- "[?25l[?25hPulsee[?25l[?25h è il brand[?25l[?25h digitale di[?25l[?25h Axpo"[?25l[?25h → "P[?25l[?25hulsee",[?25l[?25h "Ax[?25l[?25hpo"
+- "[?25l[?25hPulsee[?25l[?25h per[?25l[?25h la casa[?25l[?25h" → "P[?25l[?25hulsee"[?25l[?25h
+- "P[?25l[?25hulsee[?25l[?25h Luce e[?25l[?25h Gas Relax[?25l[?25h Prezzo Vari[?25l[?25habile" →[?25l[?25h "[?25l[?25hPulsee[?25l[?25h Luce e[?25l[?25h Gas"[?25l[?25h (as[?25l[?25h part[?25l[?25h[4D[K
+part)[?25l[?25h
+- "L[?25l[?25huce e Gas[?25l[?25h Relax Pre[?25l[?25hzzo Fis[?25l[?25hso"[?25l[?25h –[?25l[?25h that[?25l[?25h's not[?25l[?25h a brand[?25l[?25h, just[?25l[?25h offer name[?25l[?25h.[?25l[?25h No[2D[K
+Not[?25l[?25h include.[?25l[?25h
+- "Pul[?25l[?25hsee Lu[?25l[?25hce e Gas[?25l[?25h Relax Pre[?25l[?25hzzo Vari[?25l[?25habile"[?25l[?25h again[?25l[?25h
+- "La[?25l[?25h bolletta di Ax[?25l[?25hpo Energ[?25l[?25hia" →[?25l[?25h "Ax[?25l[?25hpo Energ[?25l[?25hia"
+- "[?25l[?25harea[?25l[?25h clienti My[?25l[?25hAxpo[?25l[?25h" → "My[?25l[?25hAxpo"
+-[?25l[?25h "La bolletta[?25l[?25h Axpo[?25l[?25h 2.0[?25l[?25h" → "Ax[?25l[?25hpo 2.[?25l[?25h0"
+-[?25l[?25h "Ax[?25l[?25hpo met[?25l[?25hte a[?25l[?25h disposizione"[?25l[?25h → "Ax[?25l[?25hpo"
+- "[?25l[?25hLe recension[?25l[?25hi su Ax[?25l[?25hpo Energ[?25l[?25hia" → "[?25l[?25hAxpo Energ[?25l[?25hia"
+- "[?25l[?25hrecensioni su[?25l[?25h Axpo"[?25l[?25h → "Ax[?25l[?25hpo"
+- "[?25l[?25hCon Axpo ho[?25l[?25h finalmente"[?25l[?25h → "Ax[?25l[?25hpo"
+- "[?25l[?25hUso Ax[?25l[?25hpo da[?25l[?25h diversi mesi[?25l[?25h" → "[?25l[?25hAxpo"[?25l[?25h
+- "Chi è[?25l[?25h Axpo Energ[?25l[?25hia" → "[?25l[?25hAxpo Energ[?25l[?25hia"
+- "[?25l[?25hAxpo è[?25l[?25h uno dei[?25l[?25h principali" →[?25l[?25h "Ax[?25l[?25hpo"
+- "[?25l[?25hGruppo Ax[?25l[?25hpo" →[?25l[?25h "Gruppo Ax[?25l[?25hpo"[?25l[?25h
+- "Ax[?25l[?25hpo è presente[?25l[?25h dal 200[?25l[?25h0" → "[?25l[?25hAxpo"[?25l[?25h
+- "Ax[?25l[?25hpo Italia[?25l[?25h è[?25l[?25h tra i primi[?25l[?25h" → "Ax[?25l[?25hpo Italia[?25l[?25h"
+- "P[?25l[?25hulsee[?25l[?25h Luce e[?25l[?25h Gas"[?25l[?25h appears[?25l[?25h again.[?25l[?25h
+
+Also "[?25l[?25hPulsee[?25l[?25h" appears as[?25l[?25h "[?25l[?25hPulsee[?25l[?25h" multiple[?25l[?25h times.
+
+Also[?25l[?25h "[?25l[?25hax[?25l[?25hpo" lowercase[?25l[?25h appears[?25l[?25h only[?25l[?25h in email[?25l[?25h and[?25l[?25h social[?25l[?25h.[?25l[?25h But[?25l[?25h also[?25l[?25h in[?25l[?25h "ax[?25l[?25hpo.c[7D[K
+"axpo.com[?25l[?25h" and[?25l[?25h "ax[?25l[?25hpoital[?25l[?25hia". We[?25l[?25h should[?25l[?25h list them[?25l[?25h.[?25l[?25h
+
+Also[?25l[?25h "ax[?25l[?25hpo-ital[?25l[?25hia" with[?25l[?25h hyphen.
+
+Note[?25l[?25h: "Ax[?25l[?25hpo"[?25l[?25h capitalized[?25l[?25h appears many times[?25l[?25h. "[?25l[?25hAxpo Energ[?25l[?25hia" with[?25l[?25h capital A[?25l[?25h [K
+and E.[?25l[?25h
+
+Also "My[?25l[?25hAxpo"[?25l[?25h with capital M[?25l[?25h and A.[?25l[?25h
+
+Also "Ax[?25l[?25hpo[?25l[?25h 2.0[?25l[?25h" with space[?25l[?25h and dot[?25l[?25h.
+
+Also[?25l[?25h "Gru[?25l[?25hppo Ax[?25l[?25hpo" with[?25l[?25h capital G.
+
+Also[?25l[?25h "Ax[?25l[?25hpo Italia[?25l[?25h" with capital[?25l[?25h A[?25l[?25h and I.
+
+Now[?25l[?25h check[?25l[?25h if any[?25l[?25h other brand[?25l[?25h:[?25l[?25h "Pulsee[?25l[?25h"[?25l[?25h is the[?25l[?25h only alternative[?25l[?25h brand[?25l[?25h mentio[6D[K
+mentioned[?25l[?25h.[?25l[?25h
+
+Also "Pul[?25l[?25hsee Lu[?25l[?25hce e Gas[?25l[?25h" appears[?25l[?25h as a phrase[?25l[?25h.[?25l[?25h
+
+Also[?25l[?25h maybe[?25l[?25h "Pulsee[?25l[?25h Luce e[?25l[?25h Gas Relax[?25l[?25h" but[?25l[?25h that's longer[?25l[?25h.
+
+We'll list[?25l[?25h all distinct literal[?25l[?25h strings that are[?25l[?25h directly[?25l[?25h referring[?25l[?25h to the [K
+provider[?25l[?25h or its brands[?25l[?25h,[?25l[?25h as[?25l[?25h they[?25l[?25h appear.[?25l[?25h
+
+Let's compile[?25l[?25h:[?25l[?25h
+
+1[?25l[?25h. Ax[?25l[?25hpo Energ[?25l[?25hia
+2.[?25l[?25h Axpo[?25l[?25h
+3. ax[?25l[?25hpo (lower[?25l[?25hcase from[?25l[?25h email)
+4.[?25l[?25h axpoital[?25l[?25hia (lower[?25l[?25hcase,[?25l[?25h from handles[?25l[?25h)
+5.[?25l[?25h axpo-[?25l[?25hitalia ([?25l[?25hwith[?25l[?25h hyphen,[?25l[?25h from LinkedIn URL)[?25l[?25h
+6. My[?25l[?25hAxpo[?25l[?25h
+7. Pul[?25l[?25hsee Lu[?25l[?25hce e[?25l[?25h Gas[?25l[?25h
+8. Pul[?25l[?25hsee
+9[?25l[?25h. Axpo[?25l[?25h 2.[?25l[?25h0
+10[?25l[?25h. Gruppo Ax[?25l[?25hpo[?25l[?25h
+11. Ax[?25l[?25hpo Italia[?25l[?25h
+
+Also check:[?25l[?25h "Ax[?25l[?25hpo"[?25l[?25h appears in "[?25l[?25hAxpo Italia[?25l[?25h" is[?25l[?25h separate. Also[?25l[?25h "Ax[?25l[?25hpo Energ[?25l[?25hia[7D[K
+Energia" appears[?25l[?25h.[?25l[?25h Also "Ax[?25l[?25hpo"[?25l[?25h alone.
+
+But[?25l[?25h also "Area[?25l[?25h Clienti[?25l[?25h Axpo"[?25l[?25h -[?25l[?25h that's just[?25l[?25h "Axpo"[?25l[?25h already[?25l[?25h.
+
+Also[?25l[?25h "Ax[?25l[?25hpo" appears[?25l[?25h in "[?25l[?25hAxpo,[?25l[?25h con sed[?25l[?25hi" etc[?25l[?25h.
+
+Also[?25l[?25h "Pul[?25l[?25hsee" appears[?25l[?25h as[?25l[?25h "Pulsee[?25l[?25h" ([?25l[?25hcapital P[?25l[?25h).[?25l[?25h
+
+Also "Pul[?25l[?25hsee Lu[?25l[?25hce e[?25l[?25h Gas"[?25l[?25h appears multiple[?25l[?25h times.
+
+One[?25l[?25h more: "P[?25l[?25hulsee[?25l[?25h Luce e[?25l[?25h Gas"[?25l[?25h also[?25l[?25h appears in the[?25l[?25h offer table[?25l[?25h headers[?25l[?25h.[?25l[?25h
+
+Also[?25l[?25h "[?25l[?25hPulsee[?25l[?25h Lu[?25l[?25hce e[?25l[?25h Gas Relax Pre[?25l[?25hzzo Vari[?25l[?25habile" includes[?25l[?25h the[?25l[?25h brand[?25l[?25h but[?25l[?25h we d[1D[K
+don[?25l[?25h't need[?25l[?25h the full offer[?25l[?25h name.
+
+Also[?25l[?25h "[?25l[?25hL[?25l[?25huce e[?25l[?25h Gas Relax[?25l[?25h Prezzo Fis[?25l[?25hso"[?25l[?25h does not include[?25l[?25h "Pulsee[?25l[?25h" but[?25l[?25h that's n[1D[K
+not[?25l[?25h a brand[?25l[?25h.
+
+So[?25l[?25h the[?25l[?25h list above seems[?25l[?25h comprehensive[?25l[?25h.
+
+But wait[?25l[?25h: "ax[?25l[?25hpo" lowercase[?25l[?25h also[?25l[?25h appears in "[?25l[?25hax[?25l[?25hpo.com[?25l[?25h" and[?25l[?25h "axpo[?25l[?25hitalia".[?25l[?25h Alr[3D[K
+Already[?25l[?25h included.[?25l[?25h
+
+Also "axpo[?25l[?25hitalia" appears[?25l[?25h in "[?25l[?25hpec.axpo[?25l[?25hitalia[?25l[?25h.biz"[?25l[?25h -[?25l[?25h same string[?25l[?25h.
+
+Also[?25l[?25h "axpo-[?25l[?25hitalia"[?25l[?25h appears once[?25l[?25h.
+
+What[?25l[?25h about "Ax[?25l[?25hpo"[?25l[?25h in "[?25l[?25hAxpo Italia[?25l[?25h"?[?25l[?25h That's separate[?25l[?25h string[?25l[?25h.
+
+Also[?25l[?25h "Ax[?25l[?25hpo[?25l[?25h 2.[?25l[?25h0" is[?25l[?25h a variant[?25l[?25h.
+
+Also[?25l[?25h "My[?25l[?25hAxpo"[?25l[?25h is a product[?25l[?25h name but[?25l[?25h includes[?25l[?25h "[?25l[?25hAxpo".[?25l[?25h
+
+Now, the[?25l[?25h instruction[?25l[?25h says "[?25l[?25hNON dev[?25l[?25hi classific[?25l[?25hare,[?25l[?25h NON devi[?25l[?25h inferire,[?25l[?25h NON de[2D[K
+devi[?25l[?25h inventare[?25l[?25h. Solo enumer[?25l[?25hare." So[?25l[?25h we just[?25l[?25h list the[?25l[?25h exact strings.
+
+Thus[?25l[?25h output each[?25l[?25h on[?25l[?25h its[?25l[?25h own line.
+
+We[?25l[?25h should[?25l[?25h ensure no[?25l[?25h duplicates.[?25l[?25h Let[?25l[?25h's list in[?25l[?25h order of[?25l[?25h appearance or[?25l[?25h any[?25l[?25h or[2D[K
+order.[?25l[?25h
+
+We[?25l[?25h'll produce[?25l[?25h the[?25l[?25h list.
+
+Make[?25l[?25h sure to[?25l[?25h include the[?25l[?25h capitalization[?25l[?25h exactly as in[?25l[?25h text.[?25l[?25h For "ax[?25l[?25hpo"[?25l[?25h lowe[4D[K
+lowercase, it[?25l[?25h's from[?25l[?25h "[?25l[?25hax[?25l[?25hpo.com[?25l[?25h". For[?25l[?25h "axpo[?25l[?25hitalia"[?25l[?25h it[?25l[?25h's from[?25l[?25h "@axpoital[?25l[?25hia". [K
+For[?25l[?25h "ax[?25l[?25hpo-ital[?25l[?25hia" from[?25l[?25h URL[?25l[?25h.
+
+Also[?25l[?25h "[?25l[?25hPulsee[?25l[?25h" appears[?25l[?25h with capital P[?25l[?25h.
+
+"[?25l[?25hPulsee[?25l[?25h Luce e[?25l[?25h Gas" with[?25l[?25h capital P[?25l[?25h, L, G[?25l[?25h.
+
+"A[?25l[?25hxpo Energ[?25l[?25hia" with[?25l[?25h capital A and[?25l[?25h E.
+
+"A[?25l[?25hxpo"[?25l[?25h with capital A.[?25l[?25h
+
+"My[?25l[?25hAxpo"[?25l[?25h with capital M and[?25l[?25h A.
+
+"A[?25l[?25hxpo[?25l[?25h 2.0[?25l[?25h" with space[?25l[?25h.[?25l[?25h
+
+"Gruppo[?25l[?25h Axpo" with[?25l[?25h capital G.
+
+"A[?25l[?25hxpo Italia[?25l[?25h" with capital[?25l[?25h A and[?25l[?25h I.
+
+Thus[?25l[?25h output[?25l[?25h:
+
+Ax[?25l[?25hpo Energ[?25l[?25hia
+Ax[?25l[?25hpo
+ax[?25l[?25hpo
+axpo[?25l[?25hitalia[?25l[?25h
+axpo-[?25l[?25hitalia[?25l[?25h
+MyAxpo[?25l[?25h
+Pulsee[?25l[?25h Luce e[?25l[?25h Gas[?25l[?25h
+Pulsee[?25l[?25h
+Ax[?25l[?25hpo 2.[?25l[?25h0
+Gru[?25l[?25hppo Ax[?25l[?25hpo
+Ax[?25l[?25hpo Italia[?25l[?25h
+
+But[?25l[?25h double[?25l[?25h-check:[?25l[?25h Does[?25l[?25h "ax[?25l[?25hpo"[?25l[?25h appear in "[?25l[?25hassist[?25l[?25henzacl[?25l[?25hienti@ax[?25l[?25hpo.com[?25l[?25h"[?25l[?25h as[?25l[?25h par[3D[K
+part[?25l[?25h of the[?25l[?25h domain?[?25l[?25h Yes.[?25l[?25h Also "ax[?25l[?25hpo"[?25l[?25h appears in "[?25l[?25haxpo[?25l[?25h.com" in[?25l[?25h the text[?25l[?25h?[?25l[?25h Act[3D[K
+Actually the[?25l[?25h text says[?25l[?25h "ass[?25l[?25histenzacl[?25l[?25hienti@ax[?25l[?25hpo.com[?25l[?25h" so[?25l[?25h the substring[?25l[?25h "axpo[?25l[?25h"[6D[K
+"axpo" is there[?25l[?25h. So[?25l[?25h include.
+
+Also "[?25l[?25haxpo[?25l[?25hitalia" appears[?25l[?25h in "@[?25l[?25haxpoital[?25l[?25hia" and[?25l[?25h "pec[?25l[?25h.ax[?25l[?25hpoital[?25l[?25hia.biz".[?25l[?25h So inc[3D[K
+include.[?25l[?25h
+
+Also "axpo[?25l[?25h-italia[?25l[?25h" appears[?25l[?25h in URL[?25l[?25h.
+
+All[?25l[?25h good.
+
+Now final[?25l[?25h output.[?25l[?25h
+...done thinking.
+
+Axpo Energ[?25l[?25hia
+Ax[?25l[?25hpo
+ax[?25l[?25hpo
+axpo[?25l[?25hitalia[?25l[?25h
+axpo-[?25l[?25hitalia[?25l[?25h
+MyAxpo[?25l[?25h
+Pul[?25l[?25hsee Lu[?25l[?25hce e Gas[?25l[?25h
+Pulsee[?25l[?25h
+Ax[?25l[?25hpo[?25l[?25h 2.0[?25l[?25h
+Gruppo Ax[?25l[?25hpo
+Ax[?25l[?25hpo Italia[?25l[?25h[?25l[?25h
+
+[?25l[?25h

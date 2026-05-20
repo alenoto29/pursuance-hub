@@ -1,0 +1,85 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.irenlucegas.it#org",
+      "name": "Iren Mercato S.p.A.",
+      "url": "https://www.irenlucegas.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Torino"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/",
+      "name": "Migliori offerte prezzo-fisso Iren",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#article",
+      "headline": "Migliori offerte prezzo-fisso Iren",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#webpage"
+      },
+      "about": {
+        "@id": "https://www.irenlucegas.it#org"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#itemlist",
+      "itemListElement": []
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#aggoffer",
+      "offerCount": "PLACEHOLDER",
+      "lowPrice": "PLACEHOLDER",
+      "highPrice": "PLACEHOLDER",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.irenlucegas.it#org"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.irenlucegas.it#service-prezzo-fisso",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.irenlucegas.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#faq",
+      "mainEntity": []
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#breadcrumb",
+      "itemListElement": []
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "prezzo-fisso",
+    "fornitore": "iren",
+    "entities_used": [
+      "Iren",
+      "PUN GME"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

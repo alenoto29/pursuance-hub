@@ -18,6 +18,9 @@ import datetime as dt
 import json
 import subprocess
 import sys
+import html
+import re
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +29,79 @@ from proofread_output import append_markdown_qa, references_dir
 
 import languagetool_check
 import lexicon_suggester
+
+class PLiTextParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.tag_stack = []
+        self.current_text = []
+        self.items = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        tag_lower = tag.lower()
+        if tag_lower in {"p", "li"} or self.tag_stack:
+            self.tag_stack.append(tag_lower)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag_lower = tag.lower()
+        if self.tag_stack:
+            while self.tag_stack:
+                t = self.tag_stack.pop()
+                if t == tag_lower:
+                    break
+            if tag_lower in {"p", "li"} and not self.tag_stack:
+                text = "".join(self.current_text).strip()
+                text = html.unescape(text)
+                text = re.sub(r'\s+', ' ', text)
+                if text:
+                    self.items.append(text)
+                self.current_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self.tag_stack:
+            self.current_text.append(data)
+
+def check_p_li_duplicates(pages: dict[str, str]) -> list[dict[str, Any]]:
+    def normalize(txt: str) -> str:
+        txt = txt.replace("’", "'").lower()
+        txt = re.sub(r"[^a-z0-9àèéìòù']+", " ", txt)
+        return re.sub(r"\s+", " ", txt).strip()
+
+    page_items = {}
+    for path, html_content in pages.items():
+        parser = PLiTextParser()
+        parser.feed(html_content)
+        page_items[path] = parser.items
+
+    duplicates_by_pair = []
+    paths = sorted(page_items.keys())
+    for i, path1 in enumerate(paths):
+        for path2 in paths[i+1:]:
+            items1 = page_items[path1]
+            items2 = page_items[path2]
+            
+            norm_map1 = {normalize(t): t for t in items1}
+            norm_map2 = {normalize(t): t for t in items2}
+            
+            common_norms = set(norm_map1.keys()) & set(norm_map2.keys())
+            
+            filtered = []
+            for n in common_norms:
+                orig = norm_map1[n]
+                if len(orig.split()) < 4 or "$" in orig:
+                    continue
+                if any(word in orig.lower() for word in ["materia energia", "trasporto e gestione", "oneri di sistema", "imposte", "sconti", "iva", "consumo medio"]):
+                    continue
+                filtered.append(orig)
+                
+            if filtered:
+                duplicates_by_pair.append({
+                    "left": path1,
+                    "right": path2,
+                    "items": sorted(filtered)
+                })
+    return duplicates_by_pair
+
 
 
 THIS = Path(__file__).resolve()
@@ -77,17 +153,22 @@ def detect_cluster(path: Path | None) -> str:
     return "site"
 
 
-def collect_pages(root: Path, extensions: tuple[str, ...]) -> dict[str, str]:
+def collect_pages(root: Path, extensions: tuple[str, ...], include_dirs: str = "") -> dict[str, str]:
     """Walk root and return {relative_path: content}. Skip technical dirs."""
     if not root.exists():
         return {}
     if root.is_file():
         return {str(root): root.read_text(encoding="utf-8", errors="ignore")}
+    allowed = {d.strip() for d in include_dirs.split(",") if d.strip()} if include_dirs else set()
     pages: dict[str, str] = {}
     for ext in extensions:
         for file_path in root.rglob(f"*{ext}"):
             if any(part in SKIP_DIRS_DEFAULT for part in file_path.parts):
                 continue
+            if allowed:
+                rel_parts = file_path.relative_to(root).parts
+                if not any(part in allowed for part in rel_parts):
+                    continue
             try:
                 pages[str(file_path.relative_to(root))] = file_path.read_text(
                     encoding="utf-8", errors="ignore"
@@ -162,16 +243,16 @@ def run_cluster(name: str, args: argparse.Namespace) -> dict[str, Any]:
     return {"cluster": name, "label": cfg["label"], "root": str(root), "returncode": rc, "payload": payload}
 
 
-def run_lexicon_suggester(root: Path, cluster: str, extensions: tuple[str, ...]) -> list[dict[str, Any]]:
-    pages = collect_pages(root, extensions)
+def run_lexicon_suggester(root: Path, cluster: str, extensions: tuple[str, ...], include_dirs: str = "") -> list[dict[str, Any]]:
+    pages = collect_pages(root, extensions, include_dirs)
     if not pages:
         return []
     lexicon = lexicon_suggester.load_lexicon(lexicon_suggester.default_lexicon_paths(cluster))
     return lexicon_suggester.suggest(pages, lexicon)
 
 
-def run_languagetool(root: Path, extensions: tuple[str, ...]) -> dict[str, Any]:
-    pages = collect_pages(root, extensions)
+def run_languagetool(root: Path, extensions: tuple[str, ...], include_dirs: str = "") -> dict[str, Any]:
+    pages = collect_pages(root, extensions, include_dirs)
     if not pages:
         return {"status": "PASS", "findings": [], "blocking": 0, "warning": 0}
     aggregated = "\n\n".join(content for content in pages.values())
@@ -194,6 +275,7 @@ def write_report(
     page_check_urls: list[str],
     suggestions_by_cluster: dict[str, list[dict[str, Any]]],
     lt_by_cluster: dict[str, dict[str, Any]],
+    p_li_duplicates_by_cluster: dict[str, list[dict[str, Any]]],
 ) -> Path:
     report_dir.mkdir(parents=True, exist_ok=True)
     date = dt.date.today().isoformat()
@@ -229,6 +311,21 @@ def write_report(
     for cluster, suggestions in suggestions_by_cluster.items():
         lines.append("")
         lines.append(f"### Cluster `{cluster}`")
+        
+        # Granular <p> and <li> duplicates section
+        p_li_dups = p_li_duplicates_by_cluster.get(cluster, [])
+        lines.append("")
+        lines.append("#### ⚠️ Duplicati Granulari Rilevati (p, li)")
+        if p_li_dups:
+            lines.append("Sono stati rilevati i seguenti testi identici all'interno dei tag `<p>` o `<li>` tra diverse pagine dello stesso cluster:")
+            for dup in p_li_dups:
+                lines.append(f"- **Tra `{dup['left']}` e `{dup['right']}`** ({len(dup['items'])} testi identici):")
+                for item in dup['items']:
+                    lines.append(f"  - {item}")
+        else:
+            lines.append("Nessun duplicato granulare rilevato tra i tag `<p>` e `<li>` (con i filtri attivi).")
+            
+        lines.append("")
         lines.append(lexicon_suggester.markdown_section(suggestions).rstrip())
         lt_qa = lt_by_cluster.get(cluster, {"status": "UNAVAILABLE", "findings": [], "blocking": 0, "warning": 0})
         lines.append(languagetool_check.markdown_section(lt_qa).rstrip())
@@ -289,6 +386,8 @@ def main() -> int:
 
     suggestions_by_cluster: dict[str, list[dict[str, Any]]] = {}
     lt_by_cluster: dict[str, dict[str, Any]] = {}
+    p_li_duplicates_by_cluster: dict[str, list[dict[str, Any]]] = {}
+    
     for result in results:
         cluster = result["cluster"]
         root = Path(result["root"])
@@ -296,15 +395,40 @@ def main() -> int:
         if args.skip_lexicon_suggester:
             suggestions_by_cluster[cluster] = []
         else:
-            suggestions_by_cluster[cluster] = run_lexicon_suggester(root, cluster, extensions)
+            suggestions_by_cluster[cluster] = run_lexicon_suggester(root, cluster, extensions, args.include_dirs)
         if args.skip_languagetool:
             lt_by_cluster[cluster] = {"status": "UNAVAILABLE", "findings": [], "blocking": 0, "warning": 0}
         else:
-            lt_by_cluster[cluster] = run_languagetool(root, extensions)
+            lt_by_cluster[cluster] = run_languagetool(root, extensions, args.include_dirs)
+            
+        # Granular <p> and <li> duplicates check
+        pages = collect_pages(root, extensions, args.include_dirs)
+        p_li_dups = check_p_li_duplicates(pages)
+        p_li_duplicates_by_cluster[cluster] = p_li_dups
+        result["payload"]["p_li_duplicates"] = p_li_dups
+        
+        # Clean terminal output for detected duplicates
+        if p_li_dups:
+            print(f"\n[dedup] ⚠️ Rilevati {len(p_li_dups)} accoppiamenti con duplicati granulari (<p> / <li>) nel cluster {cluster}:", file=sys.stderr)
+            for dup in p_li_dups:
+                print(f"  - `{dup['left']}` <-> `{dup['right']}`: {len(dup['items'])} elementi identici", file=sys.stderr)
+                for item in dup['items'][:5]:
+                    print(f"    * \"{item}\"", file=sys.stderr)
+                if len(dup['items']) > 5:
+                    print(f"    * ... e altri {len(dup['items']) - 5} elementi", file=sys.stderr)
+            print("", file=sys.stderr)
+            
         result["payload"]["lexicon_suggestions"] = suggestions_by_cluster[cluster]
         result["payload"]["languagetool_findings"] = lt_by_cluster[cluster].get("findings", [])
 
-    report = write_report(results, args.report_dir, args.page_check_url, suggestions_by_cluster, lt_by_cluster)
+    report = write_report(
+        results,
+        args.report_dir,
+        args.page_check_url,
+        suggestions_by_cluster,
+        lt_by_cluster,
+        p_li_duplicates_by_cluster
+    )
     print(f"report: {report}")
 
     fail = any(result["payload"]["verdict"] == "FAIL" for result in results)

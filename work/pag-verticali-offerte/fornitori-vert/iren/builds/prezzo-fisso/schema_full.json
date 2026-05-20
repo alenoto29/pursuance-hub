@@ -1,0 +1,682 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.irenlucegas.it#org",
+      "name": "Iren Mercato S.p.A.",
+      "url": "https://www.irenlucegas.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Torino"
+      },
+      "legalName": "Iren Mercato S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/iren-logo.png"
+      },
+      "foundingDate": "2010",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800969696",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800969696",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/",
+      "name": "Offerte luce e gas a prezzo fisso Iren di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte Iren a prezzo fisso di maggio 2026: luce e gas con tariffa bloccata 12-24 mesi. Stima bolletta, recensioni reali e come attivare.",
+      "datePublished": "2026-05-20",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#article",
+      "headline": "Offerte luce e gas a prezzo fisso Iren di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#webpage"
+      },
+      "about": {
+        "@id": "https://www.irenlucegas.it#org"
+      },
+      "datePublished": "2026-05-20",
+      "dateModified": "2026-05-20",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Lucestabile Condominio",
+            "description": "Prezzo fisso bloccato 15 mesi a 0.17721 €/kWh. CCV 180.00 €/anno. Codice ARERA 000208ESFFL08XX000IEAUSCON260506.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESFFL08XX000IEAUSCON260506",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-08-20",
+            "price": "0.1772",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1772",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-0.01",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto Soglia 8 oltre 9.600 kW"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-0.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto Domiciliazione"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Prezzo Fisso Extra Small Luminea Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.1487 €/kWh. CCV 159.00 €/anno. Codice ARERA 000208ESFML06XX000IEDOIXFL260519.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESFML06XX000IEDOIXFL260519",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-05-20",
+            "price": "0.1487",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1487",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-60.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus mensile 5 € per 24 mesi"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Prezzo Fisso Ultra Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.1432 €/kWh. CCV 159.00 €/anno. Codice ARERA 000208ESFML07XX000IEDOIUFL260519.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESFML07XX000IEDOIUFL260519",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-05-20",
+            "price": "0.1432",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1432",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-78.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus mensile 6,50 € per 24 me"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Quick Luce Web Top",
+            "description": "Prezzo fisso bloccato 27 mesi a 0.1298 €/kWh. CCV 147.00 €/anno. Codice ARERA 000208ESFML08XX000IEDOENBT260519.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESFML08XX000IEDOENBT260519",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-08-20",
+            "price": "0.1298",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1298",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-12.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus 12,00 € una tantum"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Revolution Salute Prezzo Fisso Luce",
+            "description": "Prezzo fisso bloccato 27 mesi a 0.1524 €/kWh. CCV 165.00 €/anno. Codice ARERA 000208ESFML11XX00IEDORSLFP260519.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESFML11XX00IEDORSLFP260519",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-08-20",
+            "price": "0.1524",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1524",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Stay Luce Prezzo Fisso Connettivita'",
+            "description": "Prezzo fisso bloccato 60 mesi a 0.13 €/kWh. CCV 159.00 €/anno. Codice ARERA 000208ESFML07XX000IEDOICNO260519.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESFML07XX000IEDOICNO260519",
+            "validFrom": "2026-05-20",
+            "validThrough": "2031-05-20",
+            "price": "0.1300",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1300",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Tua Azienda Luce Fisso",
+            "description": "Prezzo fisso bloccato 15 mesi a 0.16137 €/kWh. CCV 180.00 €/anno. Codice ARERA 000208ESFFL09XX000IEAUSTAF260506.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESFFL09XX000IEAUSTAF260506",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-08-20",
+            "price": "0.1614",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1614",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Web Self Luce Prezzo Fisso",
+            "description": "Prezzo fisso bloccato 27 mesi a 0.103 €/kWh. CCV 123.00 €/anno. Codice ARERA 000208ESFML10XX00IEDOSELFW260519.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESFML10XX00IEDOSELFW260519",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-08-20",
+            "price": "0.1030",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1030",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Gasstabile Condominio",
+            "description": "Prezzo fisso bloccato 15 mesi a 0.715 €/kWh. CCV 180.00 €/anno. Codice ARERA 000208GSFML06XX000IGAUSCON260506.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208GSFML06XX000IGAUSCON260506",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-08-20",
+            "price": "0.7150",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.7150",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-0.02",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto Soglia 2 oltre 9.600 Sm"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-0.01",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto Domiciliazione"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Tua Azienda Gas Fisso",
+            "description": "Prezzo fisso bloccato 15 mesi a 0.646 €/kWh. CCV 180.00 €/anno. Codice ARERA 000208GSFML08XX000IGAUOTAF260506.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208GSFML08XX000IGAUOTAF260506",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-08-20",
+            "price": "0.6460",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.6460",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        }
+      ],
+      "numberOfItems": 10,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#aggoffer",
+      "offerCount": "10",
+      "lowPrice": "0.1030",
+      "highPrice": "0.7150",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.irenlucegas.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-20",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.irenlucegas.it#service-luce"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "KWH",
+        "minPrice": "0.1030",
+        "maxPrice": "0.7150"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.irenlucegas.it#service-prezzo-fisso",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.irenlucegas.it#org"
+      },
+      "name": "Fornitura energia Iren",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte Iren a prezzo fisso di maggio 2026: luce e gas con tariffa bloccata 12-24 mesi. Stima bolletta, recensioni reali e come attivare.",
+      "category": "Energia elettrica",
+      "brand": {
+        "@id": "https://www.irenlucegas.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto costa il prezzo fisso Iren nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il costo dipende dalla commodity e dal consumo. Per la luce il prezzo fisso Iren blocca il costo energia per 12-24 mesi, con stime mensili che variano in base ai kWh consumati. Per il gas il blocco riguarda il €/Smc."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il prezzo fisso Iren conviene rispetto al variabile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il fisso Iren conviene quando il mercato è in crescita: blocchi il costo energia prima che salga. Il variabile può costare meno in periodi di basso PUN/PSV, ma espone a rialzi imprevisti. Scegli in base alla tua tolleranza al rischio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso uscire dal prezzo fisso Iren prima della scadenza?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, ma verifica le condizioni contrattuali: alcune offerte a prezzo fisso prevedono penali per recesso anticipato, altre no. Il diritto di ripensamento di 14 giorni resta sempre valido dalla firma."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto dura un contratto prezzo fisso Iren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le offerte a prezzo fisso Iren hanno durata tipica di 12 o 24 mesi. Al termine, se non disdici, l'offerta si rinnova generalmente a condizioni di mercato variabile (PLT). Controlla sempre la clausola di rinnovo nel contratto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il prezzo fisso Iren include anche i costi di rete?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Il prezzo fisso Iren blocca solo la quota energia (€/kWh o €/Smc). I costi di trasporto e gestione contatore (CCV/CMV), gli oneri di sistema e le imposte (accise, IVA) restano variabili e sono regolati ARERA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come attivo un'offerta Iren a prezzo fisso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puoi attivare online sul sito Iren, tramite l'app Iren Smart o chiamando il numero 800 969 696. Serve il codice POD (luce) o PDR (gas), codice fiscale e IBAN per la domiciliazione."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede dopo la scadenza del prezzo fisso Iren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se non fai alcuna azione, Iren ti sposta generalmente su una tariffa di pronta fine (PLT) a prezzo variabile mensile. Per evitare sorprese, monitora la scadenza e confronta le nuove offerte disponibili."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Iren",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Offerte luce e gas a prezzo fisso Iren di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "prezzo-fisso",
+    "fornitore": "iren",
+    "entities_used": [
+      "Iren",
+      "PUN GME"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

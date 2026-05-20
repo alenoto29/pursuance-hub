@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costanti Updater — Riepilogo 2026-05-19</title>
+<style>
+  :root {
+    --primary: #5A52FF;
+    --text: #000000;
+    --muted: #63697F;
+    --bg: #F7F7F9;
+    --card: #FFFFFF;
+    --green: #0FC4B2;
+    --yellow: #FFB81D;
+    --error: #DC2626;
+    --success: #16A34A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Avenir', 'Avenir Next', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+    padding: 48px 24px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+
+  header {
+    background: var(--card);
+    padding: 48px;
+    border-radius: 18px 10px 18px 10px;
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 40px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  section {
+    background: var(--card);
+    padding: 48px;
+    border-radius: 18px 10px 18px 10px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+  h2 .num {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 24px 0 8px;
+    color: var(--text);
+  }
+  p { margin-bottom: 16px; color: var(--muted); }
+  p.body-strong { color: var(--text); }
+
+  ul { padding-left: 0; list-style: none; }
+  li {
+    padding: 8px 0 8px 24px;
+    position: relative;
+    color: var(--muted);
+  }
+  li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 800;
+  }
+  li strong { color: var(--text); font-weight: 500; }
+
+  code, .mono {
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 13px;
+    background: var(--bg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--primary);
+  }
+  pre {
+    background: var(--text);
+    color: white;
+    padding: 24px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 16px 0;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  pre code { background: transparent; color: white; padding: 0; }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .step {
+    background: var(--bg);
+    padding: 24px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+  }
+  .step-num {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+  .step-title { font-weight: 500; color: var(--text); display: inline; }
+  .step-body { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+  .alert {
+    padding: 16px 24px;
+    border-radius: 10px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .alert-info {
+    background: rgba(76, 137, 255, 0.08);
+    border-left: 4px solid #4C89FF;
+    color: var(--text);
+  }
+  .alert-warn {
+    background: rgba(255, 184, 29, 0.12);
+    border-left: 4px solid var(--yellow);
+    color: var(--text);
+  }
+  .alert-success {
+    background: rgba(15, 196, 178, 0.10);
+    border-left: 4px solid var(--green);
+    color: var(--text);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--bg);
+  }
+  th {
+    background: var(--bg);
+    font-weight: 500;
+    color: var(--text);
+  }
+  td { color: var(--muted); }
+  td strong { color: var(--text); font-weight: 500; }
+
+  .severity-pass { color: var(--success); font-weight: 500; }
+  .severity-warn { color: #B07000; font-weight: 500; }
+  .severity-block { color: var(--error); font-weight: 500; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .kpi {
+    background: var(--bg);
+    padding: 24px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    body { padding: 24px 16px; }
+    section, header { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <span class="badge">GRILLING SESSION · 2026-05-19</span>
+    <h1>Costanti Updater — riepilogo lavoro</h1>
+    <p class="subtitle">Cosa abbiamo fatto oggi + come si usa la skill la prossima volta che devi aggiornare le costanti.</p>
+  </header>
+
+  <section>
+    <h2><span class="num">1</span>Cosa abbiamo fatto (in 30 secondi)</h2>
+
+    <p class="body-strong">La skill <code>costanti-updater</code> esisteva già. Oggi l'abbiamo <strong>rinforzata</strong> con 4 cose:</p>
+
+    <ul>
+      <li><strong>Skip rules automatiche</strong> — il sistema scarta offerte ARERA che hanno CCV sotto 10€/anno o prezzi assurdi (sotto 0,001 €/kWh). Le offerte variabili sono protette (spread basso è normale per loro).</li>
+      <li><strong>Layer di controllo (subagent)</strong> — prima e dopo la pipeline, agenti automatici verificano che tutto sia coerente. Non inventano prezzi, controllano solo.</li>
+      <li><strong>Mappa rebrand</strong> — file <code>rebrand_map.yaml</code> per gestire quando un fornitore cambia ragione sociale (es. "Eni gas e luce" → "Eni Plenitude").</li>
+      <li><strong>Memoria persistente</strong> — due nuovi file (<code>RUNLOG.md</code> + <code>MEMORY.md</code>) che ricordano cosa è successo in ogni run e i pattern problematici.</li>
+    </ul>
+
+    <div class="alert alert-info">
+      <strong>Decisioni cristallizzate:</strong> 4 ADR nuovi in <code>vault/decisions/</code> + 5 Gotchas nuovi (#7–#11) in <code>work/costanti/CLAUDE.md</code>. Niente più va perso fra una sessione e l'altra.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>Numeri del primo test</h2>
+
+    <p>Pipeline girata sui due snapshot più recenti per verificare che funzioni:</p>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <span class="kpi-value">7.783</span>
+        <span class="kpi-label">Offerte parsate (2026-05-18)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-value">96</span>
+        <span class="kpi-label">Skipped automatici</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-value">1,23%</span>
+        <span class="kpi-label">Skip rate (sotto soglia)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-value">56/56</span>
+        <span class="kpi-label">Test esistenti PASS</span>
+      </div>
+    </div>
+
+    <p>Su 96 offerte scartate dell'ultimo snapshot: <strong>74 per CCV troppo basso</strong> (R1), <strong>22 per fascia prezzo a 0</strong> (R2). Zero offerte FLAT (ARERA non ne ha pubblicate stavolta).</p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>Come si usa la prossima volta</h2>
+
+    <p class="body-strong">Workflow pratico ogni ~2 settimane quando ARERA aggiorna il Portale Offerte:</p>
+
+    <div class="step-grid">
+
+      <div class="step">
+        <span class="step-num">1</span><span class="step-title">Scarica i 4 file ARERA</span>
+        <div class="step-body">
+          Vai sul Portale Offerte ARERA e scarica i 4 file standard:<br>
+          <code>PO_Offerte_E_PLACET_*.csv</code> · <code>PO_Offerte_G_PLACET_*.csv</code> · <code>PO_Offerte_E_MLIBERO_*.xml</code> · <code>PO_Offerte_G_MLIBERO_*.xml</code><br>
+          Mettili in <code>work/arera/YYYY-MM-DD/</code> (data canonical, es. <code>2026-06-02</code>).
+          <br><br>
+          <em>Se per sbaglio scarichi anche <code>PO_Offerte_D_MLIBERO_*.xml</code> (Dual) → lascialo lì, la skill lo ignora.</em>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">2</span><span class="step-title">Backup CSV WP</span>
+        <div class="step-body">
+          Copia <code>~/Desktop/2.0 COSTANTI - Costanti Offerte (NRJ) (1).csv</code> in <code>.bak</code> manualmente prima di tutto.
+          La skill <strong>non fa backup automatico</strong>.
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">3</span><span class="step-title">Avvia la skill in Claude Code</span>
+        <div class="step-body">
+          Scrivi semplicemente in chat:
+          <pre><code>aggiorna costanti 2026-06-02</code></pre>
+          (oppure solo <code>aggiorna costanti</code> → prende l'ultimo snapshot disponibile)
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">4</span><span class="step-title">Pre-flight automatico</span>
+        <div class="step-body">
+          Un agente controlla che i 4 file ci siano, che siano integri, che fornitori grossi (Enel, Eni Plenitude, A2A, Iren, Edison) abbiano almeno un'offerta, che il totale offerte sia ≥5000. Se manca qualcosa → <span class="severity-block">BLOCK</span> con motivo. Risolvi e ri-lancia.
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">5</span><span class="step-title">Pipeline + QA agent</span>
+        <div class="step-body">
+          Il tool Python <code>01_build_report.py</code> gira da solo. Produce <code>report.json</code> + <code>skipped.json</code>. Poi un agente QA controlla 20 match a campione, verifica le regole, segnala anomalie.
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">6</span><span class="step-title">Tu decidi sulle anomalie</span>
+        <div class="step-body">
+          Se ci sono match incerti (fuzzy sotto 0.85), o un fornitore sembra aver cambiato nome, o un'offerta è passata da monoraria a bioraria → la skill ti mostra una tabella e ti chiede <strong>accept / reject / skip</strong> per ognuna.
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">7</span><span class="step-title">Applica e genera i 3 CSV</span>
+        <div class="step-body">
+          Tool <code>02_apply_updates.py</code> produce:
+          <ul style="margin-top:8px;">
+            <li><strong>updates_only.csv</strong> — solo righe con prezzi cambiati (review rapida)</li>
+            <li><strong>added_only.csv</strong> — solo offerte nuove</li>
+            <li><strong>costanti_full_updated.csv</strong> — <span style="color:var(--success);font-weight:500">questo è quello che incolli in Google Sheets per importare su WP</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">8</span><span class="step-title">Post-run: log automatico</span>
+        <div class="step-body">
+          La skill appende un entry a <code>RUNLOG.md</code> con data, severità, contatori. Se nota un pattern ricorrente, propone una modifica a <code>MEMORY.md</code> — tu approvi inline.
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">9</span><span class="step-title">Copia-incolla nel Google Sheet</span>
+        <div class="step-body">
+          Apri <code>costanti_full_updated.csv</code>, copia tutto, incolla nel foglio WP. Import su WordPress da lì come al solito.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="alert alert-success">
+      <strong>Tempo stimato totale:</strong> 5-10 minuti dal trigger al CSV pronto, se non ci sono anomalie da decidere. Più tempo se devi rivedere rebrand/multi-fascia.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>Cosa fa scattare un BLOCK (devi intervenire)</h2>
+
+    <table>
+      <thead>
+        <tr><th>Trigger</th><th>Severity</th><th>Cosa fare</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>File ARERA mancante o corrotto</td><td><span class="severity-block">BLOCK</span></td><td>Ri-scarica snapshot</td></tr>
+        <tr><td>Variazione righe &gt;30% vs ultimo</td><td><span class="severity-block">BLOCK</span></td><td>Verifica integrity download</td></tr>
+        <tr><td>Canary supplier mancante (Enel/Eni/...)</td><td><span class="severity-block">BLOCK</span></td><td>Snapshot sospetto, re-download</td></tr>
+        <tr><td>Più del 50% delle costanti cambiate</td><td><span class="severity-block">BLOCK</span></td><td>Verifica, poi rilancia con <code>--force</code></td></tr>
+        <tr><td>Skip rate &gt;20% (snapshot sporco)</td><td><span class="severity-block">BLOCK</span></td><td>ARERA ha pubblicato dati strani</td></tr>
+        <tr><td>≥5 fornitori stessa PIVA ma nome diverso</td><td><span class="severity-block">BLOCK</span></td><td>Aggiorna <code>rebrand_map.yaml</code></td></tr>
+        <tr><td>Title contiene PIVA (regressione Gotcha #1)</td><td><span class="severity-block">BLOCK</span></td><td>Bug serio, fix codice prima di procedere</td></tr>
+        <tr><td>Skip rate 5–20%, re-issue &gt;70%, match fuzzy basso</td><td><span class="severity-warn">WARN</span></td><td>Mostra report, tu confermi</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>File importanti da ricordare</h2>
+
+    <table>
+      <thead>
+        <tr><th>File</th><th>A cosa serve</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>work/costanti/CLAUDE.md</code></td><td>Documentazione tecnica progetto + 11 Gotchas</td></tr>
+        <tr><td><code>work/costanti/config.yaml</code></td><td>Soglie modificabili (CCV, fascia, canary suppliers, max delta)</td></tr>
+        <tr><td><code>work/costanti/lib/rebrand_map.yaml</code></td><td>Alias fornitori (popolato run-by-run)</td></tr>
+        <tr><td><code>work/costanti/MEMORY.md</code></td><td>Context cross-sessione — pattern problematici, soglie override</td></tr>
+        <tr><td><code>work/costanti/RUNLOG.md</code></td><td>Storia append-only delle run (chi/quando/cosa)</td></tr>
+        <tr><td><code>vault/decisions/2026-05-19_costanti-*.md</code></td><td>4 ADR — decisioni hard-to-reverse motivate</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span>Cose ancora da finire</h2>
+
+    <div class="alert alert-warn">
+      La spec è completa e copre 98% dei casi. Il <strong>codice subagent</strong> esiste come prompt nella SKILL.md ma non è stato ancora provato end-to-end. Prossima volta che fai un update reale → sarà la prima prova.
+    </div>
+
+    <ul>
+      <li>Subagent pre-flight / QA / post-run da testare in produzione</li>
+      <li><code>02_apply_updates.py</code> da aggiornare per leggere anche <code>skipped.json</code> (no logica nuova, solo metadata propagation)</li>
+      <li>Test fixtures dedicati per i 5 nuovi Gotchas (#7–#11)</li>
+      <li><code>lib/rebrand_map.yaml</code> resta vuoto finché QA agent non propone il primo alias reale</li>
+    </ul>
+  </section>
+
+  <footer>
+    Generato 2026-05-19 · sessione <code>/grill-with-docs</code> · commit <code>2a16599</code>
+  </footer>
+
+</div>
+</body>
+</html>

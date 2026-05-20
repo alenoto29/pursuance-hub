@@ -1,0 +1,1171 @@
+{
+  "snapshot": "2026-05-18",
+  "generated": "2026-05-20",
+  "generated_by": "QA agent re-audit",
+  "severity": "WARN",
+  "summary": {
+    "total": 94,
+    "accept": 93,
+    "reject": 1,
+    "skip": 0
+  },
+  "rules": {
+    "accept_rule": "fornitore_costanti e fornitore_portale sono lo stesso fornitore (simplified uguale, oppure denominazione contenuta, oppure overlap di token brand non-generici): rename minore -> apply update.",
+    "reject_rule": "fornitori diversi (PIVA diversa, nessun token brand condiviso): leak fuzzy cross-fornitore (Gotcha #4) -> NON applicare."
+  },
+  "multifascia_gotcha11": [
+    {
+      "note": "WARN gate umano: stesso fornitore+nome presente sia in removed che in added con profilo fasce diverso. Decidere: rinominare Title vecchio preservando ID (update inline) oppure tenere entrambi."
+    },
+    {
+      "fornitore": "seneccloud",
+      "nome": "SENEC CLOUD DYNAMIC CeI",
+      "removed": "IT_senec_NRJ_02_F1",
+      "added_fasce": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "tipo_cambio": "mono->multifascia"
+    },
+    {
+      "fornitore": "apeenergia",
+      "nome": "Bee Ready",
+      "removed": "IT_ape_NRJ_02_F1",
+      "added_fasce": [
+        "F1"
+      ]
+    },
+    {
+      "fornitore": "apeenergia",
+      "nome": "Bee Free",
+      "removed": "IT_ape_NRJ_01_F1",
+      "added_fasce": [
+        "F1"
+      ]
+    },
+    {
+      "fornitore": "apeenergia",
+      "nome": "BEE REAL",
+      "removed": "IT_ape_GAS_02",
+      "added_fasce": [
+        "unica"
+      ]
+    },
+    {
+      "fornitore": "apeenergia",
+      "nome": "BEE TRADE",
+      "removed": "IT_ape_GAS_01",
+      "added_fasce": [
+        "unica"
+      ]
+    },
+    {
+      "fornitore": "SIMA ENERGIA SPA",
+      "nome": "SIMA ENERGIA PALCET FISSA PIVA",
+      "removed": "IT_sima_NRJ_04_F1",
+      "added_fasce": [
+        "unica"
+      ],
+      "note": "NB: SIMA in skipped.json (fascia_below_threshold)"
+    },
+    {
+      "fornitore": "SIMA ENERGIA SPA",
+      "nome": "SIMA ENERGIA PALCET FISSA CASA",
+      "removed": "IT_sima_NRJ_01_F0",
+      "added_fasce": [
+        "unica"
+      ],
+      "note": "NB: SIMA in skipped.json (fascia_below_threshold)"
+    }
+  ],
+  "malformed_price_flags": {
+    "note": "Verificati contro ARERA raw: valori genuini ma malformati al sorgente (~8-10x realistico). FISSE tipo01, non intercettate da R1/R2. Decidere skip manuale o introdurre R3.",
+    "nrj_fissa_over_1eur_kwh": [
+      {
+        "fornitore": "PIù ENERGIE SRL / CLICK TO GREEN SRL",
+        "cod": "041316ESFFP01XX2025PLACETD/A000000",
+        "price": 1.25
+      },
+      {
+        "fornitore": "2G energia srl (white-label Sfera/Gazel/GAN/Egogreen/Barton)",
+        "cod": "020237ESFFP04XXPLACETFISSALUCEDO",
+        "price": 1.1737
+      },
+      {
+        "fornitore": "2G energia srl (white-label SUNITALY)",
+        "cod": "020237ESFFP04XXPLACETFISSALUCEBU",
+        "price": 1.1495
+      }
+    ],
+    "gas_fissa_over_2eur_smc": [
+      {
+        "fornitore": "Metamer",
+        "cod": "000670GSFMP50XXGASPLACETFISSADOM",
+        "price": 4.0
+      },
+      {
+        "fornitore": "METANO NORD S.P.A.",
+        "cod": "001260GSFMP07XX00000000000PGCF26",
+        "price": 4.0
+      },
+      {
+        "fornitore": "Octopus",
+        "cod": "000129GSFMP01XX / 000129GSVMP01XX",
+        "price": 3.5
+      },
+      {
+        "fornitore": "Estra Prometeo",
+        "cod": "001231GSFMP03XXP1XXX13052603GNPC",
+        "price": 3.5
+      },
+      {
+        "fornitore": "Olimpia S.r.l.",
+        "cod": "025867GSFMP05XX00000GBPLACET2026",
+        "price": 3.0
+      },
+      {
+        "fornitore": "LIFEGATE Energy",
+        "cod": "040230GSFMP01XX0000000GFPA00526L",
+        "price": 2.4
+      }
+    ]
+  },
+  "rebrand_candidates": [],
+  "decisions": [
+    {
+      "cod_offerta_portale": "000368GSFMP01XX3015047X260401XVE",
+      "commodity": "GAS",
+      "fornitore_costanti": "Alperia",
+      "nome_costanti": "ALPERIA SMART SERVICES PLACET FISSA GAS DOMESTICO",
+      "fornitore_portale": "ALPERIA SMART SERVICES SRL",
+      "nome_portale": "ALPERIA SMART SERVICES PLACET FISSA GAS DOMESTICI",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000368GSVMP01XX3045051X260401XVE",
+      "commodity": "GAS",
+      "fornitore_costanti": "Alperia",
+      "nome_costanti": "ALPERIA SMART SERVICES PLACET VARIABILE GAS DOMESTICO",
+      "fornitore_portale": "ALPERIA SMART SERVICES SRL",
+      "nome_portale": "ALPERIA SMART SERVICES PLACET VARIABILE GAS CONDOMINIO",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "003007ESFFP01XXPLEEDOMFIX2600000",
+      "commodity": "NRJ",
+      "fornitore_costanti": "LENERGIA S.P.A.",
+      "nome_costanti": "PLACET ENERGIA ELETTRICA DOMESTICO FISSO",
+      "fornitore_portale": "LENERGIA S.P.A.",
+      "nome_portale": "PLACET DOMESTICO EE FISSO",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000294ESFFP01XXPlacetFBX20260510",
+      "commodity": "NRJ",
+      "fornitore_costanti": "UTILITA' SPA",
+      "nome_costanti": "PLACET_FISSA_ENERGIA_ELETTRICA_BUSINESS",
+      "fornitore_portale": "A2A ENERGIA SPA",
+      "nome_portale": "A2A PLACET FISSA Luce Business",
+      "score": 0.8,
+      "decision": "reject",
+      "reason": "cross-supplier fuzzy leak (Gotcha #4): different PIVA, generic PLACET name matched. Do NOT apply."
+    },
+    {
+      "cod_offerta_portale": "025280ESFML01XXXXX26XNSFAMILYXDO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "ALPHASTAR",
+      "nome_costanti": "Fisso_No_Stress_Family_Carbon_Free_DO_Mono",
+      "fornitore_portale": "ALPHASTAR",
+      "nome_portale": "Fisso_No_Stress_Family_DO",
+      "score": 0.825,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025280ESFML01XXXXX26XNSFAMILYXDO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "ALPHASTAR",
+      "nome_costanti": "Fisso_No_Stress_Family_FCN_Capital_DO_Mono",
+      "fornitore_portale": "ALPHASTAR",
+      "nome_portale": "Fisso_No_Stress_Family_DO",
+      "score": 0.825,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "043873ESVFL01XXEEACTIVEINDUSTRIA",
+      "commodity": "NRJ",
+      "fornitore_costanti": "CAMPIDONICO ENERGY S.R.L.",
+      "nome_costanti": "ACTIVE ENERGY BUSINESS LINE PRIVILEGE",
+      "fornitore_portale": "CAMPIDONICO ENERGY S.R.L.",
+      "nome_portale": "ACTIVE ENERGY BUSINESS LINE",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "043873ESVFL01XXEEACTIVEINDUSTRIA",
+      "commodity": "NRJ",
+      "fornitore_costanti": "CAMPIDONICO ENERGY S.R.L.",
+      "nome_costanti": "ACTIVE ENERGY BUSINESS LINE TAYLOR",
+      "fornitore_portale": "CAMPIDONICO ENERGY S.R.L.",
+      "nome_portale": "ACTIVE ENERGY BUSINESS LINE",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000852ESVFL04XX00FUTURAEEDOMREV4",
+      "commodity": "NRJ",
+      "fornitore_costanti": "COIMEPA SERVIZI S.R.L.",
+      "nome_costanti": "FUTURA EE DOM REV3",
+      "fornitore_portale": "COIMEPA SERVIZI S.R.L.",
+      "nome_portale": "FUTURA EE DOM REV4",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFML01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Monoraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Monoraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFFL01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Multioraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Multioraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFFL01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Multioraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Multioraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFFL01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Multioraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Multioraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFFL01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Multioraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Multioraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFML01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Monoraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Monoraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFFL01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Multioraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Multioraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFML01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Monoraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Monoraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFFL01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Multioraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Multioraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFML01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Monoraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Monoraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "002521ESFML01XXBTA1BTA2BTA3EUPAU",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Enegan S.P.A.",
+      "nome_costanti": "Supersicura_Insieme_2.0_EE_AU_Monoraria",
+      "fornitore_portale": "Enegan S.P.A.",
+      "nome_portale": "Supersicura_+_EE_AU_Monoraria",
+      "score": 0.771,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL05XXEEDOMESCHIARO0426",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOMELIGHT_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOMELIGHT_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398ESVFL09XXEEBUSINESSLORUSSO",
+      "commodity": "NRJ",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX SOLUTION LUCE_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX SOLUTION LUCE_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "014830ESVFL01XXSHTDF2625SDBAPNXX",
+      "commodity": "NRJ",
+      "fornitore_costanti": "ForGreen S.p.a.",
+      "nome_costanti": "WeForGreen EcoHome Luce - Consumer DOM",
+      "fornitore_portale": "ForGreen S.p.a.",
+      "nome_portale": "WeForGreen EcoHome Luce - Prosumer DOM",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000487ESFFL02XX00000001013410526",
+      "commodity": "NRJ",
+      "fornitore_costanti": "GOLDENERGY S.P.A.",
+      "nome_costanti": "InsiemEnergia Casa Fix Top50 EE",
+      "fornitore_portale": "GOLDENERGY S.P.A.",
+      "nome_portale": "InsiemEnergia Casa Fix Over60 EE",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000487ESVFL03XX00000001013270526",
+      "commodity": "NRJ",
+      "fornitore_costanti": "GOLDENERGY S.P.A.",
+      "nome_costanti": "InsiemEnergia_Business_Azienda_EE",
+      "fornitore_portale": "GOLDENERGY S.P.A.",
+      "nome_portale": "InsiemEnergia Business Comfort EE",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "028703ESFML01XX1000000000IGPE107",
+      "commodity": "NRJ",
+      "fornitore_costanti": "ITALY GREEN POWER S.P.A.",
+      "nome_costanti": "FISSO 3X3 EE - DOMESTICO",
+      "fornitore_portale": "ITALY GREEN POWER S.P.A.",
+      "nome_portale": "FISSO 3X3  EE - INDUSTRY",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025867ESVFL03XX000426DOMLUCESINB",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Olimpia S.r.l.",
+      "nome_costanti": "RESIDENZIALE EE B 0325",
+      "fornitore_portale": "Olimpia S.r.l.",
+      "nome_portale": "RESIDENZIALE EE B 0426",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025867ESVFL04XX24DOMLUCESINERGYF",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Olimpia S.r.l.",
+      "nome_costanti": "RESIDENZIALE EE F 0325",
+      "fornitore_portale": "Olimpia S.r.l.",
+      "nome_portale": "RESIDENZIALE EE F 0426",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000453ESFML01XX44594IMPRESAXSJEN",
+      "commodity": "NRJ",
+      "fornitore_costanti": "SEGNOVERDE S.P.A.",
+      "nome_costanti": "IMPRESA SMALL BASE FIX",
+      "fornitore_portale": "SEGNOVERDE S.P.A.",
+      "nome_portale": "IMPRESA SMALL PREMIUM FIX",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000453ESFML01XX44594IMPRESAXSJEN",
+      "commodity": "NRJ",
+      "fornitore_costanti": "SEGNOVERDE S.P.A.",
+      "nome_costanti": "IMPRESA SMALL PLUS FIX",
+      "fornitore_portale": "SEGNOVERDE S.P.A.",
+      "nome_portale": "IMPRESA SMALL PREMIUM FIX",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "028720ESFML01XX10000000000SFEE55",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Sfera Energia SRL",
+      "nome_costanti": "FISSO 3X3 EE - DOMESTICO",
+      "fornitore_portale": "Sfera Energia SRL",
+      "nome_portale": "FISSO 3X3  EE - INDUSTRY",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "001293ESFFL01XXEDFIXSIL242605001",
+      "commodity": "NRJ",
+      "fornitore_costanti": "UNOENERGY SPA",
+      "nome_costanti": "BUSINESS SICURO LUCE FISSO 24",
+      "fornitore_portale": "UNOENERGY SPA",
+      "nome_portale": "DOMESTICO SICURO LUCE FISSO 24",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000652ESFFL48XXVVPLANDREAL150526",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Vivigas S.p.A.",
+      "nome_costanti": "VIVIplan Real Fix24 LuceGas",
+      "fornitore_portale": "Vivigas S.p.A.",
+      "nome_portale": "VIVIplan Real Fix LuceGas",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025348GSVML03XXGAS00000000000000",
+      "commodity": "GAS",
+      "fornitore_costanti": "Eco Trade s.r.l.",
+      "nome_costanti": "2023_PSV_STD_DOM",
+      "fornitore_portale": "Eco Trade s.r.l.",
+      "nome_portale": "2023_PSV_STD_BUS",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGASDOMCONVEEUREKA",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX CASA GAS PARTNERSHIP_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX CASA GAS PARTNERSHIP_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML02XXGGDOMESFRIENLORUS",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX CASA GAS FRIENDS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX CASA GAS FRIENDS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0226.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML02XXGGDOMESFRIENLORUS",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX CASA GAS FRIENDS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX CASA GAS FRIENDS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML02XXGGDOMESFRIENLORUS",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX CASA GAS FRIENDS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX CASA GAS FRIENDS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML05XXGASDOMFIDELCHIARO",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX CASA GAS FIDELITY_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX CASA GAS FIDELITY_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML05XXGASDOMFIDELCHIARO",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX CASA GAS FIDELITY_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX CASA GAS FIDELITY_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGASDOMCONVEEUREKA",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX CASA GAS PARTNERSHIP_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX CASA GAS PARTNERSHIP_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML08XXKILLODOMESTIGAS26",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX HOME GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX HOME GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGGBUSINESGASDEG25",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX IMPRESA GAS_0126.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX IMPRESA GAS_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025398GSVML04XXGASDOMCONVEEUREKA",
+      "commodity": "GAS",
+      "fornitore_costanti": "EUREKA GAS&POWER SRL",
+      "nome_costanti": "FLEX CASA GAS PARTNERSHIP_0226.1",
+      "fornitore_portale": "EUREKA GAS&POWER  SRL",
+      "nome_portale": "FLEX CASA GAS PARTNERSHIP_0426.1",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025867GSVML04XX0000426DOMGASSINH",
+      "commodity": "GAS",
+      "fornitore_costanti": "Olimpia S.r.l.",
+      "nome_costanti": "RESIDENZIALE GG H 0325",
+      "fornitore_portale": "Olimpia S.r.l.",
+      "nome_portale": "RESIDENZIALE GG H 0426",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025867GSVML03XX0000426DOMGASSINB",
+      "commodity": "GAS",
+      "fornitore_costanti": "Olimpia S.r.l.",
+      "nome_costanti": "RESIDENZIALE GG B 0325",
+      "fornitore_portale": "Olimpia S.r.l.",
+      "nome_portale": "RESIDENZIALE GG B 0426",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025867GSVML03XX0000426DOMGASSING",
+      "commodity": "GAS",
+      "fornitore_costanti": "Olimpia S.r.l.",
+      "nome_costanti": "RESIDENZIALE GG G 0325",
+      "fornitore_portale": "Olimpia S.r.l.",
+      "nome_portale": "RESIDENZIALE GG G 0426",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "025867GSVML04XX0000426DOMGASSINF",
+      "commodity": "GAS",
+      "fornitore_costanti": "Olimpia S.r.l.",
+      "nome_costanti": "RESIDENZIALE GG F 0325",
+      "fornitore_portale": "Olimpia S.r.l.",
+      "nome_portale": "RESIDENZIALE GG F 0426",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "028704GSVML01XX0SPECIAL0BUS000NL",
+      "commodity": "GAS",
+      "fornitore_costanti": "Power.it Srl",
+      "nome_costanti": "GAS SPECIAL NL FAMILY 00",
+      "fornitore_portale": "Power.it Srl",
+      "nome_portale": "GAS SPECIAL NL BUSINESS 00",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "028704GSVML01XX0PREMIUM0BUS000SL",
+      "commodity": "GAS",
+      "fornitore_costanti": "Power.it Srl",
+      "nome_costanti": "GAS PREMIUM SL FAMILY 00",
+      "fornitore_portale": "Power.it Srl",
+      "nome_portale": "GAS PREMIUM SL BUSINESS 00",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "028704GSVML01XXS0LUXURY0BUS000NL",
+      "commodity": "GAS",
+      "fornitore_costanti": "Power.it Srl",
+      "nome_costanti": "GAS LUXURY NL FAMILY 00",
+      "fornitore_portale": "Power.it Srl",
+      "nome_portale": "GAS LUXURY NL BUSINESS 00",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "028704GSVML01XX0SEMPRE0BUS0000NL",
+      "commodity": "GAS",
+      "fornitore_costanti": "Power.it Srl",
+      "nome_costanti": "GAS TUTELATIXSEMPRE NL FAMILY 00",
+      "fornitore_portale": "Power.it Srl",
+      "nome_portale": "GAS TUTELATIXSEMPRE NL BUSINESS 00",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000453GSVML01XX44612IMPRESAXSJEN",
+      "commodity": "GAS",
+      "fornitore_costanti": "SEGNOVERDE S.P.A.",
+      "nome_costanti": "IMPRESA SMALL PLUS INDEX",
+      "fornitore_portale": "SEGNOVERDE S.P.A.",
+      "nome_portale": "IMPRESA SMALL PREMIUM INDEX",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000453GSVML01XX44612IMPRESAXSJEN",
+      "commodity": "GAS",
+      "fornitore_costanti": "SEGNOVERDE S.P.A.",
+      "nome_costanti": "IMPRESA SMALL BASE INDEX",
+      "fornitore_portale": "SEGNOVERDE S.P.A.",
+      "nome_portale": "IMPRESA SMALL PREMIUM INDEX",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000453GSFML01XX44610IMPRESAXSJEN",
+      "commodity": "GAS",
+      "fornitore_costanti": "SEGNOVERDE S.P.A.",
+      "nome_costanti": "IMPRESA SMALL PLUS FIX",
+      "fornitore_portale": "SEGNOVERDE S.P.A.",
+      "nome_portale": "IMPRESA SMALL PREMIUM FIX",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000453GSFML01XX44610IMPRESAXSJEN",
+      "commodity": "GAS",
+      "fornitore_costanti": "SEGNOVERDE S.P.A.",
+      "nome_costanti": "IMPRESA SMALL BASE FIX",
+      "fornitore_portale": "SEGNOVERDE S.P.A.",
+      "nome_portale": "IMPRESA SMALL PREMIUM FIX",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "000652GSFML48XXVVPLANDREAL150526",
+      "commodity": "GAS",
+      "fornitore_costanti": "Vivigas S.p.A.",
+      "nome_costanti": "VIVIplan Real Fix24 Lucegas",
+      "fornitore_portale": "Vivigas S.p.A.",
+      "nome_portale": "VIVIplan Real Fix Lucegas",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    },
+    {
+      "cod_offerta_portale": "001145ESVMP01XXPLACETEEVTD041226",
+      "commodity": "NRJ",
+      "fornitore_costanti": "Azienda Energia e Gas Società Cooperativa",
+      "nome_costanti": "PLACET EE DOMESTICO PFIX",
+      "fornitore_portale": "Azienda Energia e Gas Società Cooperativa",
+      "nome_portale": "PLACET EE DOMESTICO PVAR",
+      "score": 0.8,
+      "decision": "accept",
+      "reason": "same supplier, minor rename (denomination/offer-name variant under exact threshold)"
+    }
+  ]
+}

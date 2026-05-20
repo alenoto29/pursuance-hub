@@ -1,0 +1,654 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.TBD-eni.it#org",
+      "name": "Eni Plenitude S.p.A. Società Benefit",
+      "url": "https://www.eniplenitude.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Roma"
+      },
+      "legalName": "Eni Plenitude S.p.A. Società Benefit",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/eni-plenitude-logo.png"
+      },
+      "foundingDate": "1953",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800900700",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800900800",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/",
+      "name": "Offerte Eni Plenitude a prezzo fisso di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte Eni Plenitude a prezzo fisso di maggio 2026: tariffe luce e gas con €/kWh e €/Smc bloccato 12-24 mesi. ARERA aggiornato, recensioni reali.",
+      "datePublished": "2026-05-19",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/#article",
+      "headline": "Offerte Eni Plenitude a prezzo fisso di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/#webpage"
+      },
+      "about": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "datePublished": "2026-05-19",
+      "dateModified": "2026-05-19",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Fixa Time",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.1634 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160ESFML46XXLFIXATIVBAS290426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESFML46XXLFIXATIVBAS290426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2027-05-19",
+            "price": "0.1634",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1634",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-20.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto 20% Luce"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Fixa Time Luce",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.1667 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160ESFFL46XXLFIXATIVBAS290426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESFFL46XXLFIXATIVBAS290426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2027-05-19",
+            "price": "0.1667",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1667",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-20.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto 20% Luce"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "Fixa Time Luce Smart",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.1634 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160ESFFL46XXLFIXATIVSMA290426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESFFL46XXLFIXATIVSMA290426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2027-05-19",
+            "price": "0.1634",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1634",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-54.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto commercializzazione"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "Fixa Time Smart",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.1601 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160ESFML46XXLFIXATIVSMA290426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESFML46XXLFIXATIVSMA290426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2027-05-19",
+            "price": "0.1601",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1601",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-54.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto commercializzazione"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "Flexi Pertinenze",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.2156 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160ESFML45XX00LPERTVBAS160426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESFML45XX00LPERTVBAS160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.2156",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.2156",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Offer",
+            "name": "Flexi Pertinenze Bioraria",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.2179 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160ESFFL45XX00LPERTVBAS160426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESFFL45XX00LPERTVBAS160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.2179",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.2179",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Offer",
+            "name": "Fixa Time Gas",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.65 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160GSFML46XX0GFIXATIBAS290426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160GSFML46XX0GFIXATIBAS290426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2027-05-19",
+            "price": "0.6500",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.6500",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-20.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto 20% Gas"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Offer",
+            "name": "Fixa Time Gas Smart",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.605 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160GSFML46XX0GFIXATISMA290426.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160GSFML46XX0GFIXATISMA290426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2027-05-19",
+            "price": "0.6050",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.6050",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-5.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              },
+              {
+                "@type": "PriceSpecification",
+                "price": "-54.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto commercializzazione"
+              }
+            ]
+          }
+        }
+      ],
+      "numberOfItems": 8,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/#aggoffer",
+      "offerCount": "8",
+      "lowPrice": "0.1601",
+      "highPrice": "0.6500",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-19",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.eniplenitude.com#service-luce"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "KWH",
+        "minPrice": "0.1601",
+        "maxPrice": "0.6500"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.TBD-eni.it#service-prezzo-fisso",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "name": "Fornitura energia Eni Plenitude",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte Eni Plenitude a prezzo fisso di maggio 2026: tariffe luce e gas con €/kWh e €/Smc bloccato 12-24 mesi. ARERA aggiornato, recensioni reali.",
+      "category": "Energia elettrica",
+      "brand": {
+        "@id": "https://www.eniplenitude.com#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cosa significa prezzo fisso con Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le offerte Eni Plenitude a prezzo fisso bloccano il valore €/kWh (luce) o €/Smc (gas) per 12 o 24 mesi. La quota energia in bolletta resta uguale anche se il PUN o il PSV salgono."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conviene il prezzo fisso Eni Plenitude nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conviene se temi rincari geopolitici o vuoi prevedibilità di spesa. Sconviene se prevedi che PUN/PSV scendano sotto i livelli attuali, perché resteresti agganciato al valore bloccato in alto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto durano i blocchi prezzo fisso Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I blocchi standard sono di 12 mesi o 24 mesi a seconda dell'offerta. A scadenza il contratto si rinnova alle nuove condizioni di mercato, salvo recesso preventivo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede se il PUN scende durante un fisso Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Resti agganciato al prezzo bloccato e paghi più del mercato. Se la differenza è significativa, valuta il recesso anticipato (con eventuali penali) e il passaggio a un'offerta variabile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso recedere prima della scadenza del fisso Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, ma con penali. Il D.Lgs 73/2010 art. 4 consente il recesso con preavviso di 1 mese, ma Eni Plenitude può applicare penali ~25€ + costi rivendita energia se sei ancora nel periodo bloccato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le offerte fisse Eni Plenitude hanno PLACET disponibile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, Eni Plenitude offre tariffe PLACET fisso sia luce che gas — parametri standardizzati ARERA, condizioni economiche libere ma struttura uniforme. Adatto se vuoi confrontare facilmente con altri fornitori."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quale offerta Eni Plenitude fissa conviene di più nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dipende da consumi e durata. Per consumi medi 2.700 kWh/anno luce, Plenitude Fixa Luce è competitiva. Per gas 1.400 Smc/anno, valutare Plenitude Fixa Gas. Vedi la dashboard sopra per stime mensili offerta per offerta."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Eni Plenitude",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Offerte Eni Plenitude a prezzo fisso di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-fisso/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "prezzo-fisso",
+    "fornitore": "eni",
+    "entities_used": [
+      "Eni Plenitude",
+      "PUN GME"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "snapshot_date": "2026-05-18",
+  "n_changed_success": 2811,
+  "n_changed_skipped": 0,
+  "n_added_rows": 8793,
+  "n_added_skipped": 167,
+  "rows_in": 16198,
+  "rows_out": 24991,
+  "self_check": [
+    {
+      "name": "row_count",
+      "pass": true,
+      "detail": "expected=24991, actual=24991"
+    },
+    {
+      "name": "changed_prices_correct",
+      "pass": true,
+      "detail": "0 fasce con K formattato diverso dall'atteso"
+    },
+    {
+      "name": "removed_intact",
+      "pass": true,
+      "detail": "0 removed con K modificata"
+    },
+    {
+      "name": "added_row_shape",
+      "pass": true,
+      "detail": "0 added con != 20 campi"
+    },
+    {
+      "name": "format_validity",
+      "pass": true,
+      "detail": "0 righe con != 20 campi"
+    }
+  ]
+}

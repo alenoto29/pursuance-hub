@@ -1,0 +1,779 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.irenlucegas.it#org",
+      "name": "Iren Mercato S.p.A.",
+      "url": "https://www.irenlucegas.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Torino"
+      },
+      "legalName": "Iren Mercato S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/iren-logo.png"
+      },
+      "foundingDate": "2010",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800969696",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800969696",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/",
+      "name": "Offerte luce e gas a prezzo variabile Iren di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte Iren a prezzo variabile di maggio 2026: luce indicizzata PUN e gas PSV. Stima bolletta, recensioni reali e rischi del variabile.",
+      "datePublished": "2026-05-20",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/#article",
+      "headline": "Offerte luce e gas a prezzo variabile Iren di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/#webpage"
+      },
+      "about": {
+        "@id": "https://www.irenlucegas.it#org"
+      },
+      "datePublished": "2026-05-20",
+      "dateModified": "2026-05-20",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren 10 Per Tre Luce Variabile",
+            "description": "Tariffa indicizzata PUN con spread 0.0332 €/kWh. CCV 159.00 €/anno. Codice ARERA 000208ESVML03XX000IEDODPQT260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESVML03XX000IEDODPQT260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-07-20",
+            "price": "0.0332",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0332",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-30.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus annuale di 30 euro"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Extra Small Luce Variabile",
+            "description": "Tariffa indicizzata PUN con spread 0.0286 €/kWh. CCV 129.00 €/anno. Codice ARERA 000208ESVML03XX000IEDOIEVS260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESVML03XX000IEDOIEVS260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-05-20",
+            "price": "0.0286",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0286",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-60.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus mensile 5€ per 12 mesi"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Large Luce Variabile",
+            "description": "Tariffa indicizzata PUN con spread 0.0286 €/kWh. CCV 117.00 €/anno. Codice ARERA 000208ESVML03XX000IEDOILVL260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESVML03XX000IEDOILVL260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-05-20",
+            "price": "0.0286",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0286",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-48.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus mensile 4 € per 48 mesi"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Small Luce Variabile",
+            "description": "Tariffa indicizzata PUN con spread 0.0165 €/kWh. CCV 159.00 €/anno. Codice ARERA 000208ESVML04XX000IEDOISVM260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESVML04XX000IEDOISVM260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-05-20",
+            "price": "0.0165",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0165",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-48.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus mensile 4 €_24 mesi"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Supersconto 100 Rca Luce Self",
+            "description": "Tariffa indicizzata PUN con spread 0.0286 €/kWh. CCV 123.00 €/anno. Codice ARERA 000208ESVML03XX000IEDOSRSC260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESVML03XX000IEDOSRSC260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-05-20",
+            "price": "0.0286",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0286",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-100.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: BONUS UNA TANTUM DI 100 EURO"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Tua Azienda Luce Variabile",
+            "description": "Tariffa indicizzata PUN con spread 0.0198 €/kWh. CCV 180.00 €/anno. Codice ARERA 000208ESVFL03XX000IEAUOTAV260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208ESVFL03XX000IEAUOTAV260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-08-20",
+            "price": "0.0198",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0198",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren 10 Per Tre Gas Variabile Psv 2023",
+            "description": "Tariffa indicizzata PUN con spread 0.23 €/kWh. CCV 156.00 €/anno. Codice ARERA 000208GSVML18XX000IGDODPTQ260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208GSVML18XX000IGDODPTQ260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-07-20",
+            "price": "0.2300",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.2300",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-30.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus annuale di 30 euro"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Large Gas Variabile Psv",
+            "description": "Tariffa indicizzata PUN con spread 0.163 €/kWh. CCV 114.00 €/anno. Codice ARERA 000208GSVML17XX000IGDOILAP260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208GSVML17XX000IGDOILAP260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-05-20",
+            "price": "0.1630",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1630",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-48.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus mensile 4€ per 48 mesi"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Small Gas Variabile Psv Mensile",
+            "description": "Tariffa indicizzata PUN con spread 0.1 €/kWh. CCV 156.00 €/anno. Codice ARERA 000208GSVML05XX000IGDOISMM260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208GSVML05XX000IGDOISMM260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2028-05-20",
+            "price": "0.1000",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1000",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-48.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus mensile 4 € mese per 24"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Stay Gas Prezzo Variabile Connettivita'",
+            "description": "Tariffa indicizzata PUN con spread 0.15 €/kWh. CCV 156.00 €/anno. Codice ARERA 000208GSVML10XX00IGDOSTAYG260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208GSVML10XX00IGDOSTAYG260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2031-05-20",
+            "price": "0.1500",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1500",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Supersconto 100 Rca Gas Self Variabile",
+            "description": "Tariffa indicizzata PUN con spread 0.163 €/kWh. CCV 120.00 €/anno. Codice ARERA 000208GSVML07XX000IGDOSRCS260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208GSVML07XX000IGDOSRCS260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-05-20",
+            "price": "0.1630",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1630",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-100.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: BONUS UNA TANTUM DI 100 EURO"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Offer",
+            "name": "Iren Tua Azienda Gas Variabile",
+            "description": "Tariffa indicizzata PUN con spread 0.155 €/kWh. CCV 180.00 €/anno. Codice ARERA 000208GSVML03XX000IGAUOTAV260610.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.irenlucegas.it#org"
+            },
+            "url": "https://www.irenlucegas.it/casa/offerte",
+            "itemOffered": {
+              "@id": "https://www.irenlucegas.it#service-luce"
+            },
+            "sku": "000208GSVML03XX000IGAUOTAV260610",
+            "validFrom": "2026-05-20",
+            "validThrough": "2027-08-20",
+            "price": "0.1550",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1550",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        }
+      ],
+      "numberOfItems": 12,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/#aggoffer",
+      "offerCount": "12",
+      "lowPrice": "0.0165",
+      "highPrice": "0.2300",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.irenlucegas.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-20",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.irenlucegas.it#service-luce"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "KWH",
+        "minPrice": "0.0165",
+        "maxPrice": "0.2300"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.irenlucegas.it#service-prezzo-variabile",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.irenlucegas.it#org"
+      },
+      "name": "Fornitura energia Iren",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte Iren a prezzo variabile di maggio 2026: luce indicizzata PUN e gas PSV. Stima bolletta, recensioni reali e rischi del variabile.",
+      "category": "Energia elettrica",
+      "brand": {
+        "@id": "https://www.irenlucegas.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto costa il prezzo variabile Iren nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il prezzo variabile Iren segue l'andamento mensile del PUN (luce) e del PSV (gas). Per la luce: prezzo = PUN medio mese + spread Iren. Per il gas: prezzo = PSV + spread. Le stime mensili oscillano in base ai mercati energetici."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il prezzo variabile Iren conviene rispetto al fisso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il variabile Iren conviene quando i mercati scendono: paghi meno del fisso in periodi di basso PUN/PSV. Il rischio è il rialzo imprevisto. Se preferisci stabilità di spesa, il fisso è più sicuro. Scegli in base alla tua tolleranza al rischio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso passare da variabile a fisso con Iren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, puoi cambiare offerta Iren in qualsiasi momento se sei a prezzo variabile (senza penali). Se sei a prezzo fisso, verifica la durata residua e l'eventuale costo di recesso anticipato prima di switchare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come funziona l'aggiornamento mensile del prezzo variabile Iren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Iren calcola il prezzo energia ogni mese sommando il PUN medio (o PSV) allo spread fisso dell'offerta. L'importo finale della bolletta dipende quindi dal consumo e dall'andamento dei mercati. Non c'è un tetto massimo automatico."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il prezzo variabile Iren ha durata vincolante?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generalmente no: le offerte a prezzo variabile Iren non prevedono penali di recesso. Puoi cambiare fornitore o passare al fisso in qualsiasi momento. Verifica comunque le condizioni specifiche dell'offerta scelta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come attivo un'offerta Iren a prezzo variabile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puoi attivare online sul sito Iren, tramite l'app Iren Smart o chiamando il numero 800 969 696. Serve il codice POD (luce) o PDR (gas), codice fiscale e IBAN per la domiciliazione."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede se il PUN sale molto con Iren variabile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se il PUN/PSV sale significativamente, la bolletta variabile Iren aumenta di conseguenza. Non c'è protezione automatica. In questo caso puoi valutare il passaggio a un'offerta a prezzo fisso Iren o di altro fornitore per bloccare il costo."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Iren",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Offerte luce e gas a prezzo variabile Iren di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "prezzo-variabile",
+    "fornitore": "iren",
+    "entities_used": [
+      "Iren",
+      "PUN GME",
+      "ARERA"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

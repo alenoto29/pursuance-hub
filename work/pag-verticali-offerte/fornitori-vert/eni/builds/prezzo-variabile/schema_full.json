@@ -1,0 +1,587 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.TBD-eni.it#org",
+      "name": "Eni Plenitude S.p.A. Società Benefit",
+      "url": "https://www.eniplenitude.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Roma"
+      },
+      "legalName": "Eni Plenitude S.p.A. Società Benefit",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/eni-plenitude-logo.png"
+      },
+      "foundingDate": "1953",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800900700",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800900800",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/",
+      "name": "Offerte Eni Plenitude a prezzo variabile di maggio 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte Eni Plenitude a prezzo variabile di maggio 2026: tariffe luce indicizzate PUN e gas indicizzate PSV con spread fisso. ARERA aggiornato, recensioni reali.",
+      "datePublished": "2026-05-19",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#article",
+      "headline": "Offerte Eni Plenitude a prezzo variabile di maggio 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#webpage"
+      },
+      "about": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "datePublished": "2026-05-19",
+      "dateModified": "2026-05-19",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Business Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.0253 €/kWh. CCV 192.00 €/anno. Codice ARERA 026160ESVFL41XX000TNDVLBAS160426.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESVFL41XX000TNDVLBAS160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.0253",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0253",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Business Luce M",
+            "description": "Tariffa indicizzata PUN con spread 0.0253 €/kWh. CCV 192.00 €/anno. Codice ARERA 026160ESVML41XX000TNDVLBAS160426.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESVML41XX000TNDVLBAS160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.0253",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0253",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Casa Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.022 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160ESVML45XX0LTCASAVBAS160426.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESVML45XX0LTCASAVBAS160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.0220",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0220",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-12.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Casa Luce Plus",
+            "description": "Tariffa indicizzata PUN con spread 0.022 €/kWh. CCV 0.00 €/anno. Codice ARERA 026160ESVFL45XX0LTCASAVPLU160426.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESVFL45XX0LTCASAVPLU160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.0220",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0220",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Casa Nopensieri Luce",
+            "description": "Tariffa indicizzata PUN con spread 0.022 €/kWh. CCV 120.00 €/anno. Codice ARERA 026160ESVML45XX0LTCASAVNOP160426.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160ESVML45XX0LTCASAVNOP160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.0220",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0220",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-12.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Business Gas",
+            "description": "Tariffa indicizzata PUN con spread 0.115 €/kWh. CCV 192.00 €/anno. Codice ARERA 026160GSVML41XX0000TNDGBAS160426.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160GSVML41XX0000TNDGBAS160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.1150",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1150",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Casa Gas",
+            "description": "Tariffa indicizzata PUN con spread 0.15 €/kWh. CCV 144.00 €/anno. Codice ARERA 026160GSVML45XX00GTCASABAS160426.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160GSVML45XX00GTCASABAS160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.1500",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1500",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-12.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Offer",
+            "name": "Trend Casa Nopensieri Gas",
+            "description": "Tariffa indicizzata PUN con spread 0.15 €/kWh. CCV 120.00 €/anno. Codice ARERA 026160GSVML45XX00GTCASANOP160426.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.eniplenitude.com#org"
+            },
+            "url": "https://www.eniplenitude.com/casa/luce-e-gas/offerte",
+            "itemOffered": {
+              "@id": "https://www.eniplenitude.com#service-luce"
+            },
+            "sku": "026160GSVML45XX00GTCASANOP160426",
+            "validFrom": "2026-05-19",
+            "validThrough": "2028-05-19",
+            "price": "0.1500",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1500",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-12.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto domiciliazione bancaria"
+              }
+            ]
+          }
+        }
+      ],
+      "numberOfItems": 8,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#aggoffer",
+      "offerCount": "8",
+      "lowPrice": "0.0220",
+      "highPrice": "0.1500",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-05-19",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.eniplenitude.com#service-luce"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "KWH",
+        "minPrice": "0.0220",
+        "maxPrice": "0.1500"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.TBD-eni.it#service-prezzo-variabile",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.TBD-eni.it#org"
+      },
+      "name": "Fornitura energia Eni Plenitude",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte Eni Plenitude a prezzo variabile di maggio 2026: tariffe luce indicizzate PUN e gas indicizzate PSV con spread fisso. ARERA aggiornato, recensioni reali.",
+      "category": "Energia elettrica",
+      "brand": {
+        "@id": "https://www.eniplenitude.com#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cosa significa prezzo variabile con Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le offerte Eni Plenitude a prezzo variabile sono indicizzate al PUN (luce) o al PSV (gas) più uno spread fisso. Il prezzo €/kWh o €/Smc cambia ogni mese seguendo l'andamento dell'indice di mercato all'ingrosso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conviene il prezzo variabile Eni Plenitude nel 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conviene se ti aspetti che PUN/PSV restino bassi o scendano. Sconviene in fasi di shock geopolitico o inverno freddo, quando gli indici possono salire del 25-50% facendo schizzare la bolletta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cos'è lo spread sulle offerte variabili Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo spread è la quota fissa che Eni Plenitude aggiunge all'indice (PUN o PSV) per coprire i propri costi e margine. Più basso lo spread, più conveniente l'offerta a parità di indice. Tipicamente varia da 0,000 a 0,025 €/kWh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto può salire la bolletta Eni Plenitude variabile in caso di shock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La quota energia segue 1:1 l'indice. Se il PUN passa da 0,098 a 0,140 €/kWh, la quota energia sale del +43%. Su un consumo medio luce, significa decine di euro al mese in più."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso passare da variabile a fisso durante il contratto Eni Plenitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo recedendo dal contratto attuale e attivandone uno nuovo. Il recesso da variabile è di solito senza penali dopo 12 mesi. Verifica nelle condizioni della tua offerta specifica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le offerte variabili Eni Plenitude hanno un cap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non tipicamente. Lo spread è fisso, ma l'indice PUN/PSV è libero di salire senza tetto contrattuale. Alcune offerte PLACET variabile hanno meccanismi di copertura specifici, ma non un vero cap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si calcola la bolletta Eni Plenitude variabile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quota energia = (PUN_medio + spread) × kWh consumati. Quota fissa = CCV / 12. Più oneri sistema (TRAS/DIS/ASOS) e imposte (accise + IVA), tutti regolati ARERA. L'indice PUN viene rilevato mensilmente da GME."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Eni Plenitude",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Offerte Eni Plenitude a prezzo variabile di maggio 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni/offerte/prezzo-variabile/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "prezzo-variabile",
+    "fornitore": "eni",
+    "entities_used": [
+      "Eni Plenitude",
+      "PUN GME",
+      "ARERA"
+    ],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

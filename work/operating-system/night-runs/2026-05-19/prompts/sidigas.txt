@@ -1,0 +1,27 @@
+Sei un assistente deterministico per task di ortografia.
+NON devi classificare, NON devi inferire, NON devi inventare. Solo enumerare.
+
+Task: data una pagina web italiana sul fornitore di energia "Sidigas"
+(slug interno: "sidigas"), elenca TUTTI i modi in cui questo fornitore viene
+scritto LETTERALMENTE nel testo qui sotto.
+
+Includi:
+- Nome completo (es. "Sidigas")
+- Acronimi (es. "A2A", "ENI", "ENEL")
+- Varianti commerciali (es. "Sidigas Energia", "Sidigas Luce e Gas")
+- Brand alternativi se citati nel testo (es. "Plenitude" per Eni Plenitude)
+
+NON includere:
+- Nomi di altri fornitori
+- Concetti generici ("mercato libero", "tariffa", ecc.)
+- Varianti che NON compaiono letteralmente nel testo
+
+Formato output: una variante per riga, niente bullet, niente quote, niente
+spiegazioni. Solo le stringhe esatte trovate nel testo.
+
+--- TESTO ---
+Chi è Sidigas? La società, fondata nel 1967 da un gruppo di imprenditori campani, si occupa da sempre della progettazione, della costruzione e della gestione di impianti di distribuzione di gas naturale . Fin da subito Sidigas si è espansa in diversi comuni dell'Iripinia fino ad arrivare, oggi, a lavorare su 82 comuni con circa 1.000.000 di metri di rete. Un fattore importante dei progetti di Sidigas è la sostenibilità . Infatti, l'azienda investe per uno sviluppo sostenibile che riguarda vari aspetti del suo lavoro: dall'attenzione per l'ambiente e lo sviluppo delle comunità fino ad una innovazione tecnologica rispettosa nei confronti dell'ambiente. Contatti Sidigas Contattare Sidigas è molto semplice e sono disponibili diverse opzioni per farlo, a seconda delle preferenze di ognuno. Il numero verde principale è 0825.6129.11, attivo per parlare direttamente con un operatore. 
+Di seguito sono elencati tutti i contatti utili per contattare l'assistenza Sidigas: Servizio Contatto Numero verde 0825.6129.11 Informazioni generali info@sidigas.it Richieste all'amministrazione amministrazione@cert.sidigas.it Sidigas dispone di sportelli sia online che fisici . Per accedere allo sportello online basta entrare nella sezione dedicata del sito e inserire le proprie credenziali; da lì è possibile gestire in autonomia tutti i servizi legati alle forniture. $IT_NRJ_CTA_comparatore_nrj0$ Dove sono gli uffici di Sidigas Se si vuole usufruire di un confronto più immediato, è possibile recarsi presso gli sportelli Sidigas diffusi sul territorio: Città Indirizzo Orari di apertura Avellino Via De Conciliis 42 Via Capozzi 19 Lunedì - Venerdì: 8:30 - 13:00 / 15:00 - 17:00 Grottaminarda Via Nazionale Baronia 52 Martedì e Giovedì: 8:30 - 13:00 Cosa dicono le recensioni dei clienti di Sidigas Vi presentiamo alcune recensioni dei clienti Sidigas, utili per capire punti di forza e criticità riscontrati nel servizio. Le opinioni riguardano soprattutto la gestione delle bollette, i tempi di risposta dell’assistenza e il funzionamento della piattaforma online. Giovanni R. Ho riscontrato problemi nella gestione delle bollette e tempi di risposta molto lunghi da parte del servizio clienti. Lucia P. Il contatto con l’assistenza è complicato e non sempre le richieste vengono risolte rapidamente. Marco T. La piattaforma online spesso presenta malfunzionamenti e non permette di consultare correttamente le bollette. Alessandra M. Il servizio clienti risponde, ma i tempi possono essere lunghi; la piattaforma è utile ma a volte lenta. Esperienza complessivamente sufficiente. Offerte Sidigas Sidigas offre diverse tipologie di offerte non solo per la casa, ma anche per aziende e industrie. Tuttavia, le promozioni hanno in comune l'aspetto ecologico e volto al risparmio grazie ad una fornitura di gas naturale - a basso impatto ambientale. Vediamo di seguito cosa propone Sidigas. Offerte per la casa Special GAS 15 : prevede uno sconto del 15% sulla componente CMEM applicato ad ogni metro cubo standard di gas prelevato dal cliente, valido sino al termine del trimestre solare in cui cade il dodicesimo mese di fornitura. Special GAS 50 : prevede un prezzo fisso di €0,249 a metro cubo valido per 2 anni di fornitura. Il cliente usufruirà anche di un bonus di €50 che riceverà dopo sei mesi dalla stipulazione del contratto. Offerta PLACET FISSO CASA : è previsto un costo fisso annuo di €7 e uno variabile di €0,32 Smc oltre a spese di trasporto e gestione del contatore e spese per oneri di sistema definiti da ARERA. Offerta PLACET VARIABILE CASA : è previsto un blocco fisso mensile della spesa di €7 per 12 mesi. le restanti componenti di spesa sono definite invece da ARERA. La fatturazione sarà bimestrale. Per maggiori informazioni sui componenti di spesa, le loro percentuali e i relativi corrispettivi visitare il sito dedicato all'offerta a cui si è interessati. Sidigas offre prezzi fissi, prezzi indicizzati ma anche formule mix, strettamente legate ai panieri energetici nel mercato e nelle borse europee. $IT_CTA_Testo$ $IT_CTA_Testo$ Scopri gli altri fornitori del mercato energetico: A2A Axpo Egea Enel Enerxenia Engie Esa Energie Energrid Made in Energy Enegan Somet Acinque Phlogas
+--- FINE TESTO ---
+
+Output (una variante per riga):

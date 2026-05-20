@@ -67,6 +67,11 @@ class LexiconEntry:
 
 def _strip_html(text: str) -> str:
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
+    text = re.sub(r"<(style|script|noscript)\b[^>]*>.*?</\1>", " ", text, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r'\sstyle\s*=\s*"[^"]*"', " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\sstyle\s*=\s*'[^']*'", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r'\sclass\s*=\s*"[^"]*"', " ", text, flags=re.IGNORECASE)
+    text = re.sub(r'\s(?:href|src|alt|title|role|data-[a-z-]+|aria-[a-z-]+)\s*=\s*"[^"]*"', " ", text, flags=re.IGNORECASE)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
     text = re.sub(r"\s+", " ", text)

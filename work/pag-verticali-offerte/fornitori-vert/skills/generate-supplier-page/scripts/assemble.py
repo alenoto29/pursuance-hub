@@ -43,7 +43,7 @@ AXIS_LABEL_MAP = {
     "prezzo-variabile": "prezzo variabile",
 }
 
-INDEX_LABEL_MAP = {"luce": "PUN", "gas": "PSV"}
+INDEX_LABEL_MAP = {"luce": "PUN", "gas": "PSV", "prezzo-fisso": "PUN o PSV", "prezzo-variabile": "PUN o PSV"}
 PRICE_UNIT_MAP = {"luce": "€/kWh", "gas": "€/Smc"}
 UNIT_CONSUMO_MAP = {"luce": "kWh", "gas": "Smc"}
 POD_LABEL_MAP = {"luce": "POD", "gas": "PDR"}
@@ -480,6 +480,7 @@ def build_fv(master, offerte_filtered, top, axis, picker):
     h2 = picker.pick("h2_fv", placeholders={
         "AXIS": AXIS_LABEL_MAP[axis],
         "BRAND": master["nome_brand"],
+        "INDEX": INDEX_LABEL_MAP.get(axis, "PUN"),
     })
     return substitute(load("04_fisso_variabile.html"), {
         "FORNITORE_BRAND": master["nome_brand"],

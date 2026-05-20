@@ -1,704 +1,1143 @@
-<h2 id="top-3-prezzo-fisso">Top 3 migliori offerte luce e gas a prezzo fisso</h2>
 <style>
-.desktop-card { display: flex; }
-.mobile-card { display: none; }
-@media (max-width: 768px) {
-  .desktop-card { display: none !important; }
-  .mobile-card { display: flex !important; }
-}
-@media (max-width: 768px) {
-  .pro-contro-wrapper,
-  .pro-contro-wrapper table,
-  .table-container,
-  .table-container_wrapper,
-  .table-container table {
-    overflow-x: visible !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
+  .pn-doc-grid,
+  .pn-panel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
-  .pro-contro-wrapper thead tr:first-child th,
-  .table-container thead tr:first-child th {
-    font-size: 14px !important;
-    padding: 9px 6px !important;
-    line-height: 1.25 !important;
-    word-break: break-word;
+  .pn-doc-card,
+  .pn-choice-panel {
+    background: #fffdf7;
+    border: 2px solid #1f2340;
+    border-radius: 18px;
+
+    box-shadow: 8px 8px 0 #d9f247;
+    padding: 18px;
   }
-  .pro-contro-wrapper thead tr:nth-child(2) td,
-  .table-container thead tr:nth-child(2) th {
-    font-size: 12px !important;
-    padding: 7px 4px !important;
-    line-height: 1.25 !important;
-    word-break: break-word;
+  .pn-doc-card:nth-child(2n),
+  .pn-choice-panel:nth-child(2n) {
+    box-shadow: 8px 8px 0 #5a51ff;
   }
-  .pro-contro-wrapper tbody td,
-  .table-container tbody td {
-    font-size: 11.5px !important;
-    padding: 7px 5px !important;
-    line-height: 1.4 !important;
-    vertical-align: top;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+  .pn-doc-tag,
+  .pn-weight-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
   }
-  .pro-contro-wrapper tbody td strong,
-  .table-container tbody td strong {
-    font-size: 12px !important;
+  .pn-doc-tag {
+    background: #eef0ff;
+    color: #5a51ff;
   }
-  .pro-contro-wrapper tbody td:first-child {
-    font-size: 12px !important;
-    font-weight: 700 !important;
+  .pn-weight-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 22px 0;
   }
-}
+  .pn-weight-tag {
+    background: #eef0ff;
+    color: #5a51ff;
+    border: 1px solid #5a51ff;
+  }
+  .pn-doc-actions,
+  .pn-choice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .pn-doc-btn,
+  .pn-choice-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 11px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.2;
+    border: 2px solid #1f2340;
+    transition: transform 0.2s ease;
+  }
+  .pn-doc-btn:hover,
+  .pn-choice-btn:hover {
+    transform: translateY(-2px);
+  }
+  .pn-doc-btn-primary,
+  .pn-choice-btn-primary {
+    background: #5a51ff;
+    color: #ffffff;
+  }
+  .pn-doc-btn-secondary,
+  .pn-choice-btn-secondary {
+    background: #d9f247;
+    color: #1f2340;
+  }
+  .pn-choice-btn-tertiary {
+    background: #00c5af;
+    color: #ffffff;
+  }
+  .pn-report-box {
+    background: linear-gradient(135deg, #eef0ff 0%, #f5f5ff 100%);
+    border: 2px solid #5a51ff;
+    border-radius: 18px;
+    box-shadow: 8px 8px 0 #5a51ff;
+    padding: 18px;
+    margin: 16px 0 22px 0;
+  }
+  .pn-final-cta {
+    background:
+      radial-gradient(circle at 10% 20%, rgba(217, 242, 71, 0.25), transparent 32%),
+      radial-gradient(circle at 92% 15%, rgba(90, 81, 255, 0.2), transparent 30%),
+      linear-gradient(135deg, #fffdf7 0%, #eef0ff 100%);
+    border: 2px solid #1f2340;
+    border-radius: 24px;
+    box-shadow: 10px 10px 0 #00c5af;
+    padding: 8px 24px 24px 24px;
+    margin: 28px 0 28px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .pn-final-cta h2 {
+    font-size: clamp(26px, 3.2vw, 34px);
+    line-height: 1.1;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #1f2340;
+    text-align: center;
+  }
+  .pn-final-cta p {
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #1f2340;
+    font-size: 17px;
+    text-align: center;
+  }
+  .pn-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: center;
+  }
+  .pn-choice-grid .pn-third-btn {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 420px);
+    text-align: center;
+  }
+  .pn-choice-panel {
+    background: #ffffff;
+  }
+  .pn-condition-links {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pn-condition-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #1f2340;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    background: #fff;
+    color: #1f2340;
+  }
+  .pn-condition-link:hover {
+    background: #eef0ff;
+  }
+  .pn-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    background: #fff;
+    margin: 0 0 24px;
+  }
+  .pn-offers-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    min-width: 740px;
+    font-size: 14px;
+  }
+  .pn-offers-table th {
+    background-color: #6C75F4;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+  }
+  .pn-offers-table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    color: #1f2340;
+  }
+  @media (max-width: 768px) {
+    .desktop-card {
+      display: none !important;
+    }
+    .mobile-card {
+      display: flex !important;
+    }
+    .pn-doc-grid,
+    .pn-panel-grid,
+    .pn-choice-grid {
+      grid-template-columns: 1fr;
+    }
+    .pn-choice-grid .pn-third-btn {
+      grid-column: auto;
+      width: 100%;
+    }
+    .pn-final-cta {
+      padding: 8px 14px 18px 14px;
+      box-shadow: 6px 6px 0 #00c5af;
+    }
+    .pn-final-cta h2 {
+      font-size: 24px;
+    }
+    .pn-final-cta p {
+      font-size: 15px;
+    }
+    .pn-offers-table {
+      min-width: 650px;
+      font-size: 13px;
+    }
+  }
 </style>
-<h3 id="magis-mia-fix-web-dual">🥇 Magis MIA FIX WEB Luce e Gas</h3>
-<strong>MIA FIX WEB Luce e Gas</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/">Magis Energia</a> conquista la prima posizione del podio dual luce e gas a <strong>prezzo fisso</strong> di $italy_mese_anno$: stima mensile <strong>91,86 €/mese</strong> sul profilo tipo famiglia di 4 persone (2.700 kWh + 1.400 Smc/anno). L'offerta blocca prezzo materia luce e gas, è riservata ai nuovi clienti Magis Energia e include energia 100% rinnovabile certificata da Garanzie d'Origine.
-<!-- MAGIS MIA FIX WEB DUAL - DESKTOP -->
-<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+
+
+<h2>Le 5 migliori offerte luce e gas di $italy_mese_anno$</h2>
+<p>Per maggio 2026 la top 5 dual parla soprattutto di stabilità: le prime posizioni sono tutte a prezzo fisso. Le variabili restano nel confronto, ma scivolano più in basso perché dipendono di più dall'andamento di PUN e PSV.</p>
+<h3 id="iren-web-self-luce-e-gas">1. Iren Web Self Luce e Gas</h3>
+<p>La prima posizione va a <strong>Iren Web Self Luce e Gas</strong>: <strong>93,73 €/mese</strong> stimati, il valore più basso della selezione. Il profilo è chiaro: prezzo bloccato per 12 mesi, gestione online e supporto Papernest in fase di attivazione.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Magis Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-    <div style="font-size: 16px;">⭐ <b>4,5 / 5</b> (312 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">MIA FIX WEB Luce e Gas</div>
-    <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;">Partner Papernest</div>
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo fisso</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,6/5</span>
+    </div>
+    <div style="font-size: 20px; font-weight: bold;">Iren Web Self Luce e Gas</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Combo dual</b> luce + gas
-    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo fisso bloccato per uso domestico</p>
-    <b>Riservata ai nuovi clienti</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima mensile <strong>più bassa del podio</strong> (91,86 €/mese).</li>
-        <li style="margin-bottom: 5px;">Energia <strong>100% rinnovabile</strong> certificata GO.</li>
-        <li style="margin-bottom: 0;">Bolletta unica luce + gas, gestione digitale.</li>
-      </ul>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> migliore stima mensile del confronto, prezzo bloccato e percorso di attivazione Papernest.
     </div>
   </div>
   <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
-    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">91,86 €</div>
-    <div style="font-size: 12px; color: #333; margin-top: 4px;">2.700 kWh + 1.400 Smc/anno</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Combo luce + gas dual</div>
-    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">93,73 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
   </div>
 </div>
-<!-- MAGIS MIA FIX WEB DUAL - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
-    <div style="flex: 1; min-width: 0;">
-      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Magis Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
-      <div style="font-size: 13px; color: #555;">⭐ <b>4,5 / 5</b> (312 voti)</div>
-      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">MIA FIX WEB Luce e Gas</div>
-      <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-top: 4px;">Partner Papernest</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">Iren Web Self Luce e Gas</div>
     </div>
-    <div style="text-align: right; flex-shrink: 0;">
-      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">91,86 €</div>
-      <div style="font-size: 10px; color: #666;">Luce + Gas</div>
-      <div style="font-size: 10px; color: #666;">dual</div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">93,73 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,6/5</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Combo dual luce + gas · prezzo fisso</b>
-    <div style="margin-top: 4px;"><b>Riservata ai nuovi clienti Magis</b></div>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima <strong>più bassa del podio</strong>.</li>
-        <li style="margin-bottom: 5px;">Energia 100% rinnovabile certificata.</li>
-        <li style="margin-bottom: 0;">Bolletta unica luce + gas.</li>
-      </ul>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> migliore stima mensile del confronto, prezzo bloccato e percorso di attivazione Papernest.
     </div>
   </div>
-  <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+  <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
 </div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su profilo tipo famiglia 4 persone (2.700 kWh/anno luce + 1.400 Smc/anno gas), considerando spesa materia + quote fisse di commercializzazione. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<h3 id="iren-web-self-luce-gas">🥈 Iren Web Self Luce e Gas Prezzo Fisso</h3>
-<strong>IREN Web Self Luce e Gas Prezzo Fisso</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/">Iren Mercato</a> è la seconda offerta dual luce e gas a <strong>prezzo fisso</strong>: stima mensile <strong>93,68 €/mese</strong> sul profilo tipo. Offerta web, blocco prezzo su entrambi i rami e gestione completamente digitale dalla app Iren You.
-<!-- IREN WEB SELF - DESKTOP -->
-<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+
+$IT_NRJ_legal_text_DUAL$
+<h3 id="energia-puntofisso-12-mesi">2. Energia PuntoFisso 12 mesi</h3>
+<p>Con <strong>Energia PuntoFisso 12 mesi</strong>, Engie entra subito dietro Iren a <strong>94,84 €/mese</strong>. Qui pesa soprattutto la semplicità della formula: prezzo fermo per un anno e distanza contenuta dalla prima offerta.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren Mercato" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-    <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (218 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">IREN Web Self Luce e Gas</div>
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo fisso</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,5/5</span>
+    </div>
+    <div style="font-size: 20px; font-weight: bold;">Energia PuntoFisso 12 mesi</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Combo dual</b> luce + gas
-    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo fisso, gestione 100% web</p>
-    <b>Sottoscrizione e gestione via app Iren You</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima <strong>93,68 €/mese</strong>, seconda del podio.</li>
-        <li style="margin-bottom: 5px;">Gestione <strong>100% digitale</strong> via app.</li>
-        <li style="margin-bottom: 0;">Bolletta unica luce + gas, sconto dual web.</li>
-      </ul>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> seconda posizione con scarto contenuto, durata 12 mesi e condizioni facili da leggere.
     </div>
   </div>
   <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
-    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">93,68 €</div>
-    <div style="font-size: 12px; color: #333; margin-top: 4px;">2.700 kWh + 1.400 Smc/anno</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Combo luce + gas dual</div>
-    <a href="https://www.irenmercato.it/casa/luce-gas/offerte/web-self-luce-gas-prezzo-fisso" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">94,84 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
   </div>
 </div>
-<!-- IREN WEB SELF - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
-    <div style="flex: 1; min-width: 0;">
-      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren Mercato" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
-      <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (218 voti)</div>
-      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">IREN Web Self Luce e Gas</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Engie" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">Energia PuntoFisso 12 mesi</div>
     </div>
-    <div style="text-align: right; flex-shrink: 0;">
-      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">93,68 €</div>
-      <div style="font-size: 10px; color: #666;">Luce + Gas</div>
-      <div style="font-size: 10px; color: #666;">dual</div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">94,84 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,5/5</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Combo dual luce + gas · prezzo fisso web</b>
-    <div style="margin-top: 4px;"><b>Gestione via app Iren You</b></div>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima 93,68 €/mese.</li>
-        <li style="margin-bottom: 5px;">Gestione 100% digitale.</li>
-        <li style="margin-bottom: 0;">Bolletta unica luce + gas.</li>
-      </ul>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> seconda posizione con scarto contenuto, durata 12 mesi e condizioni facili da leggere.
     </div>
   </div>
-  <a href="https://www.irenmercato.it/casa/luce-gas/offerte/web-self-luce-gas-prezzo-fisso" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
 </div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su profilo tipo famiglia 4 persone (2.700 kWh/anno luce + 1.400 Smc/anno gas), considerando spesa materia + quote fisse di commercializzazione. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<h3 id="octopus-fissa-12m-dual">🥉 Octopus Fissa 12M Luce e Gas</h3>
-<strong>Octopus Fissa 12M</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus">Octopus Energy</a> chiude il podio dual luce e gas a <strong>prezzo fisso</strong>: stima mensile <strong>96,14 €/mese</strong> sul profilo tipo. Blocco prezzo <strong>12 mesi</strong> su entrambi i vettori, energia 100% rinnovabile certificata, gestione completamente via app.
-<!-- OCTOPUS FISSA 12M - DESKTOP -->
-<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+
+$IT_NRJ_legal_text_DUAL$
+<h3 id="e-on-luce-e-gas-insieme">3. E.ON Luce e Gas Insieme</h3>
+<p>Sotto la soglia dei 100 € stimati trovi <strong>E.ON Luce e Gas Insieme</strong>, terza con <strong>96,20 €/mese</strong>. È una scelta da valutare se vuoi una dual fissa, ma preferisci passare direttamente dal sito E.ON.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-    <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (264 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">Octopus Fissa 12M</div>
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/02/logo-eon.png" alt="E.ON" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo fisso</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,3/5</span>
+    </div>
+    <div style="font-size: 20px; font-weight: bold;">E.ON Luce e Gas Insieme</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Combo dual</b> luce + gas
-    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo fisso per 12 mesi</p>
-    <b>Energia 100% rinnovabile certificata GO</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Blocco prezzo <strong>12 mesi</strong> luce + gas.</li>
-        <li style="margin-bottom: 5px;">Energia <strong>100% rinnovabile</strong> certificata GO.</li>
-        <li style="margin-bottom: 0;">Gestione interamente via app, supporto digitale.</li>
-      </ul>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> stima sotto i 100 €/mese, prezzo fisso e attivazione dal sito ufficiale E.ON.
     </div>
   </div>
   <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
-    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">96,14 €</div>
-    <div style="font-size: 12px; color: #333; margin-top: 4px;">2.700 kWh + 1.400 Smc/anno</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Combo luce + gas dual</div>
-    <a href="https://octopusenergy.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">96,20 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><a href="https://www.eon-energia.com/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
   </div>
 </div>
-<!-- OCTOPUS FISSA 12M - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
-    <div style="flex: 1; min-width: 0;">
-      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
-      <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (264 voti)</div>
-      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Octopus Fissa 12M</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/02/logo-eon.png" alt="E.ON" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">E.ON Luce e Gas Insieme</div>
     </div>
-    <div style="text-align: right; flex-shrink: 0;">
-      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">96,14 €</div>
-      <div style="font-size: 10px; color: #666;">Luce + Gas</div>
-      <div style="font-size: 10px; color: #666;">dual</div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">96,20 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,3/5</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Combo dual luce + gas · fisso 12 mesi</b>
-    <div style="margin-top: 4px;"><b>100% rinnovabile · gestione app</b></div>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Blocco prezzo <strong>12 mesi</strong>.</li>
-        <li style="margin-bottom: 5px;">Energia 100% rinnovabile.</li>
-        <li style="margin-bottom: 0;">Gestione via app.</li>
-      </ul>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> stima sotto i 100 €/mese, prezzo fisso e attivazione dal sito ufficiale E.ON.
     </div>
   </div>
-  <a href="https://octopusenergy.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
-</div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su profilo tipo famiglia 4 persone (2.700 kWh/anno luce + 1.400 Smc/anno gas), considerando spesa materia + quote fisse di commercializzazione. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<div class="pro-contro-wrapper" style="margin-bottom: 40px;">
-<table style="border-collapse: collapse; width: 100%;">
-  <thead>
-    <tr>
-      <th colspan="3" style="border-top-left-radius: 15px; border-top-right-radius: 15px; padding: 12px 10px; color: #ffffff; background-color: #5b5bff; text-align: center; font-size: 20px; font-weight: bold;">Top 3 offerte luce e gas a prezzo fisso di $italy_mese_anno$</th>
-    </tr>
-    <tr>
-      <td style="padding: 10px; color: #000000; background-color: #f1f3ff; text-align: center; font-size: 17px; font-weight: bold; width: 34%; border: 1px solid #d8dcff;">Offerta</td>
-      <td style="padding: 10px; color: #000000; background-color: #f1f3ff; text-align: center; font-size: 17px; font-weight: bold; width: 33%; border: 1px solid #d8dcff;">✅Pro</td>
-      <td style="padding: 10px; color: #000000; background-color: #f1f3ff; text-align: center; font-size: 17px; font-weight: bold; width: 33%; border: 1px solid #d8dcff;">❌Contro</td>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥇 Magis Energia</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Stima mensile <strong>più bassa del podio (91,86 €/mese)</strong>. Energia <strong>100% rinnovabile</strong> certificata. Bolletta unica luce + gas. Partner Papernest.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Riservata ai nuovi clienti Magis. Solo web, gestione esclusivamente digitale.</td>
-    </tr>
-    <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥈 Iren Mercato</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Stima <strong>93,68 €/mese</strong>. Gestione <strong>100% digitale</strong> via app Iren You. Bolletta unica e sconto dual web.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Offerta solo web. Stima leggermente più alta di Magis. Attivazione direttamente sul sito del fornitore.</td>
-    </tr>
-    <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff; border-bottom-left-radius: 15px;"><strong>🥉 Octopus Energy</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Blocco prezzo <strong>12 mesi</strong> luce + gas. Energia <strong>100% rinnovabile</strong>. Gestione via app, supporto digitale.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff; border-bottom-right-radius: 15px;">• Stima 96,14 €/mese, la più alta del podio. Nessuna alternativa al supporto via app.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-<h2 id="altre-offerte-prezzo-fisso">Le migliori offerte luce e gas a prezzo fisso da confrontare</h2>
-Oltre alla top 3, nel <strong>mercato libero dual</strong> sono presenti diverse <strong>combo luce + gas a prezzo fisso</strong>. La classifica qui sotto è allineata a quella della pagina <a href="https://www.papernest.it/luce-gas/compara/offerte-luce-gas/prezzo-fisso/">offerte luce e gas a prezzo fisso</a> ed è ordinata per stima mensile sul profilo tipo (2.700 kWh + 1.400 Smc/anno).
-<div class="table-container" style="overflow-x: auto; margin-top: 20px;">
-  <div class="table-container_wrapper">
-    <table style="width: 100%; border-collapse: collapse;">
-      <thead>
-        <tr>
-          <th colspan="3" style="border-top-left-radius: 15px; border-top-right-radius: 15px; padding: 12px 10px; color: #ffffff; background-color: #5b5bff; text-align: center; font-size: 18px; font-weight: bold;">⚡ Prezzi bloccati: stima mensile delle migliori combo dual fisse</th>
-        </tr>
-        <tr>
-          <th style="width: 50%; text-align: center; background-color: #6c75f4; color: white; padding: 10px; border: 1px solid #5560e0;">Offerta</th>
-          <th style="width: 25%; text-align: center; background-color: #6c75f4; color: white; padding: 10px; border: 1px solid #5560e0;">Fornitore</th>
-          <th style="width: 25%; text-align: center; background-color: #6c75f4; color: white; padding: 10px; border: 1px solid #5560e0;">Stima per offerta</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Edison Web Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Edison Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">97,15 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Energia PuntoFisso 12 mesi</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Engie Italia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">97,31 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIplan Real Fix Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">97,94 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>E.ON Luce e Gas Insieme</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">E.ON Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">99,49 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Accendi Fiducia COOP Fix 24 Mesi</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Accendi Luce &amp; Gas</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">101,92 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>A2A Click</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">A2A Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">102,48 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Enel Fix Web Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Enel Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">103,38 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Energia Lunga Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Illumia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">108,96 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIconsapevole Fix Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">109,36 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Accendi ECOLOGICA Pro Luce e Gas 24 Mesi</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Accendi Luce &amp; Gas</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">109,92 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>A2A Start</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">A2A Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">112,07 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd; border-bottom-left-radius: 15px;"><strong>VIVIweb Fisso Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff; border-bottom-right-radius: 15px;">112,23 €/mese</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: left; padding: 0.1em 0.6em;"><em>Stime mensili calcolate su 2.700 kWh/anno luce + 1.400 Smc/anno gas, considerando spesa materia + quote fisse di commercializzazione. Il costo finale in bolletta varia in base a consumi, oneri e imposte.</em></span>
-$IT_NRJ_CTA_fullwidth_general_nrj0$
-<h2 id="cosa-e-cambiato-mese-scorso">Cos'è cambiato dal mese scorso: chi sale e chi scende</h2>
-<p>Confronto diretto tra il podio dual luce e gas di <strong>aprile 2026</strong> e quello di <strong>maggio 2026</strong>: a sinistra la classifica del mese scorso, a destra quella attuale con freccia di variazione (verde sale, rossa scende, ★ debutta).</p>
-
-<style>
-.mov-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; table-layout: fixed; }
-.mov-table th, .mov-table td { border: 1px solid #d8dcff; padding: 10px 8px; text-align: center; font-size: 13.5px; vertical-align: middle; }
-.mov-table thead .mov-title { color: #fff; background: #5b5bff; font-size: 17px; font-weight: 700; padding: 12px 10px; border-top-left-radius: 12px; border-top-right-radius: 12px; }
-.mov-table thead .mov-head th { background: #f1f3ff; color: #000; font-weight: 700; font-size: 13px; }
-.mov-prev { background: #fafafe; color: #444; font-size: 13px; line-height: 1.3; width: 40%; text-align: left; padding-left: 12px; }
-.mov-curr { font-weight: 600; line-height: 1.3; width: 60%; text-align: left; padding-left: 12px; }
-.mov-rk { font-size: 20px; margin-right: 6px; vertical-align: middle; }
-.mov-curr small { display: block; font-weight: 400; color: #666; font-size: 11.5px; margin-top: 2px; margin-left: 30px; }
-.mov-pill { display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; border-radius: 9999px; font-weight: 700; font-size: 12px; line-height: 1; white-space: nowrap; margin-top: 4px; }
-.mov-pill--up { background: #dff7e2; color: #1f7a35; }
-.mov-pill--down { background: #ffe2e2; color: #b91c1c; }
-.mov-pill--new { background: #e0e7ff; color: #4338ca; }
-.mov-pill--same { background: #f1f3ff; color: #4b5563; }
-@media (max-width: 768px) {
-  .mov-table th, .mov-table td { padding: 7px 5px; font-size: 11.5px; word-break: break-word; }
-  .mov-table thead .mov-title { font-size: 13px; padding: 9px 6px; line-height: 1.25; }
-  .mov-table thead .mov-head th { font-size: 10.5px; line-height: 1.2; }
-  .mov-prev { font-size: 10.5px; padding-left: 6px; }
-  .mov-curr { font-size: 11px; line-height: 1.2; padding-left: 6px; }
-  .mov-curr small { font-size: 9.5px; margin-left: 22px; }
-  .mov-rk { font-size: 15px; margin-right: 4px; }
-  .mov-pill { font-size: 9.5px; padding: 3px 6px; gap: 2px; margin-top: 3px; }
-}
-</style>
-
-<table class="mov-table">
-  <thead>
-    <tr><th class="mov-title" colspan="2">⚡ Dual prezzo fisso · da aprile a maggio 2026</th></tr>
-    <tr class="mov-head"><th>📅 Aprile 2026</th><th>📅 Maggio 2026</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="mov-prev"><span class="mov-rk">🥇</span>Edison Web Luce e Gas</td>
-      <td class="mov-curr"><span class="mov-rk">🥇</span>Magis MIA FIX WEB Luce e Gas<small>91,86 €/mese · partner</small><span class="mov-pill mov-pill--new">★ NEW · debutta in 1°</span></td>
-    </tr>
-    <tr>
-      <td class="mov-prev"><span class="mov-rk">🥈</span>Energia PuntoFisso 12 mesi</td>
-      <td class="mov-curr"><span class="mov-rk">🥈</span>IREN Web Self Luce e Gas<small>93,68 €/mese · gestione app</small><span class="mov-pill mov-pill--up">▲ rientra al 2°</span></td>
-    </tr>
-    <tr>
-      <td class="mov-prev"><span class="mov-rk">🥉</span>VIVIplan Real Fix Lucegas</td>
-      <td class="mov-curr"><span class="mov-rk">🥉</span>Octopus Fissa 12M<small>96,14 €/mese · 100% rinnovabile</small><span class="mov-pill mov-pill--new">★ NEW · debutta</span></td>
-    </tr>
-  </tbody>
-</table>
-
-<table class="mov-table">
-  <thead>
-    <tr><th class="mov-title" colspan="2">⚡ Dual prezzo variabile · da aprile a maggio 2026</th></tr>
-    <tr class="mov-head"><th>📅 Aprile 2026</th><th>📅 Maggio 2026</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="mov-prev"><span class="mov-rk">🥇</span>NeN Surf Luce + Gas</td>
-      <td class="mov-curr"><span class="mov-rk">🥇</span>Illumia Luce Flex + Gas Flex<small>117,16 €/mese · partner</small><span class="mov-pill mov-pill--up">▲ rientra al 1°</span></td>
-    </tr>
-    <tr>
-      <td class="mov-prev"><span class="mov-rk">🥈</span>A2A Easy Luce + Gas</td>
-      <td class="mov-curr"><span class="mov-rk">🥈</span>Sorgenia Next Energy Sunlight<small>118,74 €/mese · spread basso</small><span class="mov-pill mov-pill--new">★ NEW · debutta</span></td>
-    </tr>
-    <tr>
-      <td class="mov-prev"><span class="mov-rk">🥉</span>Pulsee Luce e Gas Per Te Dual</td>
-      <td class="mov-curr"><span class="mov-rk">🥉</span>Octopus Flex Luce + Gas<small>119,31 €/mese · 100% rinnovabile</small><span class="mov-pill mov-pill--new">★ NEW · debutta</span></td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 id="top-3-variabili">Top 3 migliori offerte luce e gas a prezzo variabile</h2>
-<style>
-.cpv-podium { display: flex; gap: 12px; max-width: 920px; margin: 0 auto 16px; align-items: stretch; flex-wrap: nowrap; }
-.cpv-card { flex: 1 1 0; min-width: 0; background: #fff; border: 2px solid #5A51FF; border-radius: 12px; padding: 14px; box-shadow: 0 4px 16px rgba(90,82,255,0.12); display: flex; flex-direction: column; text-align: center; font-family: Arial, sans-serif; box-sizing: border-box; }
-.cpv-card--np { border-color: #ceccff; }
-.cpv-card--first { flex: 1.3 1 0; padding: 20px 16px; border-width: 3px; box-shadow: 0 6px 22px rgba(90,82,255,0.22); }
-.cpv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-.cpv-rank { font-size: 22px; line-height: 1; }
-.cpv-card--first .cpv-rank { font-size: 30px; }
-.cpv-badge { display: inline-flex; align-items: center; height: 22px; font-size: 10px; font-weight: 800; padding: 0 10px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; line-height: 1; }
-.cpv-badge--partner { background: #5a52ff; color: #fff; box-shadow: 0 2px 6px rgba(90,82,255,0.35); }
-.cpv-badge--np { background: #f6f5ff; color: #5a52ff; border: 1px solid #ceccff; }
-.cpv-logo { height: 48px; display: flex; align-items: center; justify-content: center; margin: 4px 0 8px; }
-.cpv-card--first .cpv-logo { height: 60px; }
-.cpv-logo img { max-height: 100%; max-width: 140px; object-fit: contain; }
-.cpv-card--first .cpv-logo img { max-width: 170px; }
-.cpv-name { font-size: 16px; font-weight: 700; color: #212430; line-height: 1.25; margin-bottom: 4px; }
-.cpv-card--first .cpv-name { font-size: 19px; }
-.cpv-rating { font-size: 12px; color: #555; margin-bottom: 8px; }
-.cpv-price { font-size: 26px; font-weight: 700; color: #5a51ff; line-height: 1.1; }
-.cpv-card--first .cpv-price { font-size: 34px; }
-.cpv-price small { font-size: 13px; color: #555; font-weight: 400; }
-.cpv-card--first .cpv-price small { font-size: 15px; }
-.cpv-sub { font-size: 11px; color: #666; margin: 4px 0 12px; }
-.cpv-cta-box { margin-top: auto; background: #f5f5ff; border: 1px solid #d8dcff; border-radius: 10px; padding: 10px; }
-.cpv-cta-label { font-size: 10px; font-weight: 800; color: #5a52ff; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
-.cpv-cta { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 12px; background: #5a52ff; color: #fff !important; border-radius: 9999px; font-weight: 700; font-size: 13px; text-decoration: none; box-shadow: 0 2px 6px rgba(90,82,255,0.25); white-space: nowrap; }
-.cpv-cta--phone { background: #00c5af; box-shadow: 0 2px 6px rgba(0,197,175,0.3); }
-.cpv-fine { font-size: 10px; color: #666; margin-top: 6px; line-height: 1.35; }
-@media (min-width: 769px) {
-  .cpv-card:nth-child(1) { order: 2; }
-  .cpv-card:nth-child(2) { order: 1; }
-  .cpv-card:nth-child(3) { order: 3; }
-}
-@media (max-width: 768px) {
-  .cpv-podium { flex-wrap: wrap; gap: 10px; }
-  .cpv-card { flex: 0 0 calc(50% - 5px); min-width: 0; padding: 12px 10px; }
-  .cpv-card--first { flex: 0 0 100%; padding: 14px; border-width: 2px; }
-  .cpv-card--first .cpv-rank { font-size: 24px; }
-  .cpv-card--first .cpv-logo { height: 50px; }
-  .cpv-card--first .cpv-logo img { max-width: 150px; }
-  .cpv-card--first .cpv-name { font-size: 17px; }
-  .cpv-card--first .cpv-price { font-size: 28px; }
-  .cpv-card--first .cpv-price small { font-size: 13px; }
-  .cpv-card .cpv-name { font-size: 13px; line-height: 1.2; }
-  .cpv-card .cpv-price { font-size: 20px; }
-  .cpv-card .cpv-price small { font-size: 11px; }
-  .cpv-card .cpv-logo { height: 38px; }
-  .cpv-card .cpv-logo img { max-width: 110px; }
-  .cpv-card .cpv-rating { font-size: 11px; margin-bottom: 6px; }
-  .cpv-card .cpv-sub { font-size: 10px; margin: 2px 0 8px; }
-  .cpv-card .cpv-badge { height: 18px; font-size: 8.5px; padding: 0 6px; letter-spacing: 0.2px; }
-  .cpv-card .cpv-rank { font-size: 18px; }
-  .cpv-card .cpv-cta-box { padding: 8px; }
-  .cpv-card .cpv-cta-label { font-size: 8.5px; margin-bottom: 6px; }
-  .cpv-card .cpv-cta { padding: 8px 6px; font-size: 11px; }
-  .cpv-card .cpv-fine { font-size: 8.5px; margin-top: 4px; }
-  .cpv-card--first .cpv-cta { padding: 11px 14px; font-size: 13px; }
-  .cpv-card--first .cpv-cta-label { font-size: 10px; }
-  .cpv-card--first .cpv-fine { font-size: 10px; }
-}
-</style>
-
-<div class="cpv-podium" aria-label="Top 3 offerte luce e gas prezzo variabile">
-  <div class="cpv-card cpv-card--first">
-    <div class="cpv-head">
-      <span class="cpv-rank">🥇</span>
-      <span class="cpv-badge cpv-badge--partner">Partner Papernest</span>
-    </div>
-    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia"></div>
-    <div class="cpv-name">Illumia Luce Flex + Gas Flex</div>
-    <div class="cpv-rating">⭐ <b>5/5</b></div>
-    <div class="cpv-price">117,16 €<small>/mese</small></div>
-    <div class="cpv-sub">Combo dual · prezzo variabile</div>
-    <div class="cpv-cta-box">
-      <div class="cpv-cta-label">Attiva con Papernest</div>
-      <a class="cpv-cta cpv-cta--phone" href="tel:0294756803">02 94 75 68 03</a>
-      <div class="cpv-fine">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
-    </div>
-  </div>
-  <div class="cpv-card cpv-card--np">
-    <div class="cpv-head">
-      <span class="cpv-rank">🥈</span>
-      <span class="cpv-badge cpv-badge--np">Non partner</span>
-    </div>
-    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" alt="Sorgenia"></div>
-    <div class="cpv-name">Sorgenia Next Energy Sunlight</div>
-    <div class="cpv-rating">⭐ <b>4,5/5</b></div>
-    <div class="cpv-price">118,74 €<small>/mese</small></div>
-    <div class="cpv-sub">Combo dual · prezzo variabile</div>
-    <div class="cpv-cta-box">
-      <div class="cpv-cta-label">Vai al sito ufficiale</div>
-      <a class="cpv-cta" href="https://www.sorgenia.it/" target="_blank" rel="noopener">Scopri di più</a>
-      <div class="cpv-fine">Attivazione direttamente sul sito del fornitore</div>
-    </div>
-  </div>
-  <div class="cpv-card cpv-card--np">
-    <div class="cpv-head">
-      <span class="cpv-rank">🥉</span>
-      <span class="cpv-badge cpv-badge--np">Non partner</span>
-    </div>
-    <div class="cpv-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy"></div>
-    <div class="cpv-name">Octopus Flex Luce + Gas</div>
-    <div class="cpv-rating">⭐ <b>4/5</b></div>
-    <div class="cpv-price">119,31 €<small>/mese</small></div>
-    <div class="cpv-sub">Combo dual · prezzo variabile</div>
-    <div class="cpv-cta-box">
-      <div class="cpv-cta-label">Vai al sito ufficiale</div>
-      <a class="cpv-cta" href="https://octopusenergy.it/" target="_blank" rel="noopener">Scopri di più</a>
-      <div class="cpv-fine">Attivazione direttamente sul sito del fornitore</div>
-    </div>
-  </div>
+  <div style="margin-top: 10px;"><a href="https://www.eon-energia.com/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
 </div>
 
-<h3 id="illumia-luce-flex-gas-flex">🥇 Illumia Luce Flex + Gas Flex</h3>
-<strong>Illumia Luce Flex + Gas Flex</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/">Illumia</a> guida la classifica delle <strong>combo dual luce + gas a prezzo variabile</strong> di $italy_mese_anno$: stima mensile <strong>117,16 €/mese</strong> sul profilo tipo. Spread basso su PUN e PSV, energia 100% rinnovabile certificata GO, fornitore partner Papernest con bolletta unica.
-<!-- ILLUMIA LUCE FLEX + GAS FLEX - DESKTOP -->
-<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+$IT_NRJ_legal_text_DUAL$
+<h3 id="magis-mia-fix-web-luce-e-gas">4. Magis MIA FIX WEB Luce e Gas</h3>
+<p>La quarta offerta è <strong>Magis MIA FIX WEB Luce e Gas</strong>. Rimane appena sotto i 100 € mensili stimati, a <strong>99,11 €/mese</strong>, e combina formula web, prezzo fisso e attivazione assistita.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo fisso</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,3/5</span>
+    </div>
+    <div style="font-size: 20px; font-weight: bold;">Magis MIA FIX WEB Luce e Gas</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> offerta web con prezzo fisso, stima sotto i 100 € e attivazione assistita.
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">99,11 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
+  </div>
+</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png" alt="Magis" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">Magis MIA FIX WEB Luce e Gas</div>
+    </div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">99,11 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,3/5</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> offerta web con prezzo fisso, stima sotto i 100 € e attivazione assistita.
+    </div>
+  </div>
+  <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
+</div>
+
+$IT_NRJ_legal_text_DUAL$
+<h3 id="a2a-click">5. A2A Click</h3>
+<p>Se cerchi una gestione il più possibile digitale, <strong>A2A Click</strong> è la proposta che chiude la top 5. Il prezzo stimato sale a <strong>101,52 €/mese</strong>, ma resta nel gruppo delle dual fisse più competitive.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/a2a-energia-logo.svg" alt="A2A" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo fisso</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,2/5</span>
+    </div>
+    <div style="font-size: 20px; font-weight: bold;">A2A Click</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> gestione digitale, prezzo fisso e stima poco sopra la soglia dei 100 €.
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">101,52 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><a href="https://www.a2aenergia.eu/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+  </div>
+</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/a2a-energia-logo.svg" alt="A2A" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">A2A Click</div>
+    </div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">101,52 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,2/5</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> gestione digitale, prezzo fisso e stima poco sopra la soglia dei 100 €.
+    </div>
+  </div>
+  <div style="margin-top: 10px;"><a href="https://www.a2aenergia.eu/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+</div>
+
+$IT_NRJ_legal_text_DUAL$
+<h2 id="offerte">Le altre offerte luce e gas da confrontare</h2>
+<p>Oltre alle 5 migliori offerte luce e gas di $italy_mese_anno$, qui trovi le proposte residue ordinate per stima mensile crescente. La colonna Tipo distingue le offerte a prezzo fisso da quelle variabili.</p>
+<div class="pn-table-wrap">
+  <table class="pn-offers-table">
+    <thead>
+      <tr>
+        <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;"><strong>Offerta</strong></th>
+        <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;"><strong>Fornitore</strong></th>
+        <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;"><strong>Tipo</strong></th>
+        <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;"><strong>Stima</strong></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Iren Pronto Fissa Luce + Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Iren</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">102,21 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Illumia Energia Lunga Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Illumia</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">102,78 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Octopus Fissa 12M</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Octopus</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">104,22 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Edison Web Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Edison</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">105,26 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIplan Real Fix Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">106,10 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIweb Fisso Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">106,16 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>A2A Start</strong></td><td style="padding: 10px; border: 1px solid #ddd;">A2A</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">111,12 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIconsapevole Fix Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">114,77 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Illumia Luce Flex + Gas Flex</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Illumia</td><td style="padding: 10px; border: 1px solid #ddd;">Variabile</td><td style="padding: 10px; border: 1px solid #ddd;">115,69 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Sorgenia Next Energy Sunlight</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Sorgenia</td><td style="padding: 10px; border: 1px solid #ddd;">Variabile</td><td style="padding: 10px; border: 1px solid #ddd;">115,84 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Octopus Flex Luce + Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Octopus</td><td style="padding: 10px; border: 1px solid #ddd;">Variabile</td><td style="padding: 10px; border: 1px solid #ddd;">117,84 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Accendi ECOLOGICA Pro Luce e Gas 24M</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Accendi Luce &amp; Gas</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">120,02 €</td></tr>
+    </tbody>
+  </table>
+</div>
+$IT_NRJ_legal_text_DUAL$
+
+<h2 id="metodologia-papernest">Come Papernest seleziona le migliori offerte luce e gas</h2>
+<p>Per individuare le offerte dual più interessanti del mese, Papernest non si limita a ordinare le tariffe dal prezzo più basso al più alto (sarebbe troppo facile, no?). La nostra selezione nasce da un <strong>percorso di analisi</strong> che parte dai file del <a href="https://www.ilportaleofferte.it/portaleOfferte/">Portale Offerte ARERA</a> e dai dati delle offerte presenti sul mercato, fino ad arrivare a una classifica comparativa costruita su criteri trasparenti, replicabili e pesati.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 26px 0;">
+  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">1. Raccolta dati</div>
+    <div style="font-size: 14px; color: #1f2340;">Partiamo dai file pubblici del Portale Offerte ARERA e dalle principali condizioni economiche del mercato.</div>
+  </div>
+  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">2. Normalizzazione</div>
+    <div style="font-size: 14px; color: #1f2340;">Allineiamo quote fisse, componenti variabili, bonus, sconti e durata delle promozioni per confrontare offerte davvero comparabili.</div>
+  </div>
+  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">3. Stima della spesa</div>
+    <div style="font-size: 14px; color: #1f2340;">Simuliamo la spesa annua per capire il comportamento reale dell'offerta sul profilo considerato.</div>
+  </div>
+  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">4. Stress test stabilità</div>
+    <div style="font-size: 14px; color: #1f2340;">Misuriamo quanto la proposta resti leggibile e sostenibile in un contesto di mercato ancora volatile.</div>
+  </div>
+  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">5. Analisi qualitativa</div>
+    <div style="font-size: 14px; color: #1f2340;">Incrociamo evidenze numeriche, feedback cliente e ranking interni su fornitori e servizio clienti.</div>
+  </div>
+</div>
+$IT_NRJ_CTA_comparatore_nrj0$
+<h2>I criteri che utilizziamo nella metodologia Papernest</h2>
+<p>La selezione finale non si basa su un solo indicatore. Le offerte vengono <strong>scelte, pesate e ordinate</strong> secondo quattro criteri che guidano in modo concreto la nostra selezione:</p>
+<div class="pn-weight-wrap">
+  <span class="pn-weight-tag">Convenienza stimata 50%</span>
+  <span class="pn-weight-tag">Stabilità della spesa 20%</span>
+  <span class="pn-weight-tag">Trasparenza delle condizioni 10%</span>
+  <span class="pn-weight-tag">Analisi qualitativa 20%</span>
+</div>
+<h3>Convenienza stimata — 50%</h3>
+<p><strong>Cosa valutiamo:</strong> non premiamo automaticamente l'offerta con il numero più basso in tabella. Guardiamo il <strong>costo complessivo plausibile</strong> della proposta dual sul profilo analizzato, quindi componente luce, componente gas, quota fissa, bonus, durata della promozione e impatto delle condizioni economiche nel primo anno utile.</p>
+<p><strong>Come lo facciamo:</strong> normalizziamo le offerte per renderle comparabili, eliminando gli effetti cosmetici di sconti iniziali poco rappresentativi e leggendo insieme prezzi unitari, quote di commercializzazione e struttura della proposta. In pratica, andiamo a capire <strong>quanto conviene davvero</strong> l'offerta, non solo quanto sembra conveniente al primo colpo d'occhio.</p>
+<p><strong>Perché conta così tanto:</strong> la convenienza pesa il 50% perché resta il primo filtro reale per chi confronta una dual. Nella top 5 Papernest entrano quindi le offerte che mostrano una <strong>spesa stimata competitiva</strong>, ma solo se questa competitività regge anche dopo una lettura completa della struttura economica.</p>
+<h3>Stabilità della spesa — 20%</h3>
+<p><strong>Cosa valutiamo:</strong> qui misuriamo la capacità di un'offerta di mantenere una spesa leggibile e meno esposta a scossoni improvvisi — soprattutto quando i benchmark all'ingrosso diventano più nervosi o le tensioni geopolitiche aumentano la sensibilità di PUN e PSV.</p>
+<div class="pn-report-box">
+  <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #5a51ff; font-weight: 700;">Mini report stabilità | Maggio 2026</div>
+  <div style="font-size: 20px; font-weight: 700; color: #1f2340; margin-top: 8px;">Top 5 dual: prime cinque posizioni a prezzo fisso</div>
+  <p style="margin: 10px 0 0 0;">Nell'aggiornamento di maggio 2026 la classifica premia le offerte dual con <strong>prezzo bloccato</strong> e stima mensile più bassa.</p>
+  <p style="margin: 10px 0 0 0;">Tradotto: se cerchi prevedibilità, la top 5 attuale dà priorità alle proposte fisse; le variabili restano confrontate nella sezione dedicata.</p>
+</div>
+<p><strong>Come lo facciamo:</strong> leggiamo durata del prezzo, presenza di componenti fisse ben definite, chiarezza sulle scadenze e sensibilità dell'offerta alle variazioni dei benchmark. In pratica, selezioniamo meglio le proposte che danno più controllo a chi, in questa fase, preferisce sapere con maggiore precisione come si muove la bolletta.</p>
+<h3>Trasparenza delle condizioni — 10%</h3>
+<p><strong>Cosa valutiamo:</strong> per Papernest un'offerta non è davvero forte se è difficile da leggere. Contano la chiarezza della formula di prezzo, la semplicità delle condizioni, la presenza di documentazione accessibile e la facilità con cui puoi verificare ciò che stai firmando. In questa fase consideriamo anche la coerenza con le voci che poi ritrovi in <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a>.</p>
+<p><strong>Come lo facciamo:</strong> leggiamo schede sintetiche, condizioni economiche e documentazione del fornitore, controllando se la proposta spiega bene durata, quote fisse, eventuali fee, bonus e meccanismi di rinnovo.</p>
+<p><strong>Perché incide nella classifica:</strong> la trasparenza pesa meno della convenienza, ma fa la differenza tra un'offerta solo attraente sulla carta e una proposta che riesci davvero a interpretare senza zone grigie.</p>
+<h3>Analisi qualitativa — 20%</h3>
+<p><strong>Cosa valutiamo:</strong> oltre ai numeri di prezzo, integriamo una lettura qualitativa costruita su <strong>feedback raccolti dai nostri clienti</strong>, segnali ricorrenti emersi nell'esperienza d'uso e nelle nostre classifiche proprietarie dedicate sia ai fornitori energia sia al servizio clienti.</p>
+<p><strong>Come lo facciamo:</strong> non usiamo un solo dato reputazionale. Incrociamo riscontri sulla qualità percepita, facilità di gestione, efficacia del supporto e posizionamento nelle nostre analisi comparative, per capire se l'offerta è sostenuta anche da una struttura di servizio coerente.</p>
+<p><strong>Perché è decisiva:</strong> questo criterio vale il 20% perché ci aiuta a non selezionare offerte valide solo sulla carta. Una buona dual, per entrare nella top 5 Papernest, deve essere competitiva ma anche supportata da un <strong>contesto di servizio credibile</strong> — perché un prezzo basso con un'assistenza inesistente non è un affare, è un problema rimandato.</p>
+<h3>Perché alcune offerte non rientrano nella top 5</h3>
+<p>Non tutte le offerte dual presenti sul mercato entrano nella shortlist Papernest. Alcune proposte possono risultare meno adatte, per esempio, quando:</p>
+<ul>
+  <li>il vantaggio economico dipende soprattutto da una promozione iniziale di breve durata;</li>
+  <li>la struttura tariffaria è meno immediata da leggere;</li>
+  <li>l'offerta appare meno lineare in scenari di mercato differenti;</li>
+  <li>la documentazione rende meno chiara la lettura complessiva della proposta.</li>
+</ul>
+<p>Per orientarti meglio tra attivazione e gestione tecnica, può essere utile anche la guida sul <a href="https://www.papernest.it/luce-gas/contatore/">contatore luce e gas</a>.</p>
+<ppn-callout type="info" title="Cosa rende unica questa analisi">
+  <p>Papernest non pubblica una semplice classifica per prezzo. La nostra selezione mette insieme <strong>dati di offerta</strong>, <strong>simulazione della spesa</strong>, <strong>stabilità della struttura economica</strong> e <strong>criteri proprietari</strong> per costruire una lettura più utile del mercato dual luce e gas.</p>
+</ppn-callout>
+<div class="pn-final-cta">
+  <h2 style="margin-top: 0;">Scopri le migliori offerte dual in base alle tue necessità</h2>
+  <p>Se vuoi andare dritto al punto, qui sotto trovi tre percorsi pensati per chi cerca <strong>stabilità</strong>, <strong>massima convenienza</strong> oppure <strong>flessibilità con spread contenuto</strong>.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;">
+    <a class="pn-choice-btn pn-choice-btn-primary" href="#scelta-stabilita" style="flex: 1 1 calc(50% - 7px); min-width: 200px; max-width: calc(50% - 7px); text-align: center; display: inline-flex; justify-content: center;">Cerco stabilità</a>
+    <a class="pn-choice-btn pn-choice-btn-secondary" href="https://www.papernest.it/luce-gas/compara/offerte-dual-convenienti/" target="_blank" rel="noopener noreferrer" style="flex: 1 1 calc(50% - 7px); min-width: 200px; max-width: calc(50% - 7px); text-align: center; display: inline-flex; justify-content: center;">Voglio le più convenienti</a>
+    <a class="pn-choice-btn pn-choice-btn-tertiary" href="#scelta-flessibilita" style="flex: 0 1 420px; text-align: center; display: inline-flex; justify-content: center;">Preferisco un variabile con spread basso</a>
+  </div>
+</div>
+<h2 id="scelta-stabilita">Le migliori offerte luce e gas a prezzo fisso (oltre il top 5)</h2>
+<p>Qui trovi le 2 migliori offerte a prezzo fisso che restano fuori dalla top 5 principale. Iren compare con una proposta diversa dalla prima posizione, quindi il confronto non duplica la stessa offerta.</p>
+<h3 id="iren-pronto-fissa-luce--gas">1. Iren Pronto Fissa Luce + Gas</h3>
+<p>Fuori dalla top 5 rientra comunque un'altra proposta Iren: <strong>Iren Pronto Fissa Luce + Gas</strong>. La stima è <strong>102,21 €/mese</strong> e il confronto resta utile perché non si tratta della stessa formula Web Self già vista al primo posto.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo fisso</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,2/5</span>
+    </div>
+    <div style="font-size: 20px; font-weight: bold;">Iren Pronto Fissa Luce + Gas</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> formula Iren diversa dalla Web Self, selezionata tra le fisse rimaste fuori dalla top 5.
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">102,21 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
+  </div>
+</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Iren" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">Iren Pronto Fissa Luce + Gas</div>
+    </div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">102,21 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,2/5</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 12 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> formula Iren diversa dalla Web Self, selezionata tra le fisse rimaste fuori dalla top 5.
+    </div>
+  </div>
+  <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
+</div>
+
+$IT_NRJ_legal_text_DUAL$
+<h3 id="illumia-energia-lunga-luce-e-gas">2. Illumia Energia Lunga Luce e Gas</h3>
+<p>Il vantaggio di <strong>Illumia Energia Lunga Luce e Gas</strong> non è solo il prezzo, pari a <strong>102,78 €/mese</strong> stimati. La differenza sta nella durata: 24 mesi di prezzo bloccato, quindi una finestra più lunga rispetto alle fisse annuali.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
     <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-    <div style="font-size: 16px;">⭐ <b>4,5 / 5</b> (208 voti)</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo fisso</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,1/5</span>
+    </div>
+    <div style="font-size: 20px; font-weight: bold;">Illumia Energia Lunga Luce e Gas</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 24 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> prezzo bloccato 24 mesi e stima vicina alla migliore fissa residua.
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">102,78 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><a href="https://www.illumia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+  </div>
+</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">Illumia Energia Lunga Luce e Gas</div>
+    </div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">102,78 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,1/5</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo fisso<br />
+    <b>Durata prezzo:</b> 24 mesi<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> prezzo bloccato 24 mesi e stima vicina alla migliore fissa residua.
+    </div>
+  </div>
+  <div style="margin-top: 10px;"><a href="https://www.illumia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+</div>
+
+$IT_NRJ_legal_text_DUAL$
+<h2 id="scelta-flessibilita">Le migliori offerte luce e gas a prezzo variabile</h2>
+<p>Tra le offerte variabili, la graduatoria di maggio 2026 parte da Illumia e Sorgenia. Sono soluzioni da valutare se accetti una spesa più esposta al mercato in cambio di una formula indicizzata.</p>
+<style>
+  .pn-pun-2026-wrap {
+    margin: 18px 0 24px 0;
+  }
+  .pn-pun-2026-wrap details {
+    border: 2px solid #1f2340;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fffdf7 0%, #eef0ff 100%);
+    box-shadow: 8px 8px 0 #00c5af;
+  }
+  .pn-pun-2026-wrap summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 18px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #1f2340;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pn-pun-2026-wrap summary::-webkit-details-marker {
+    display: none;
+  }
+  .pn-pun-2026-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a51ff;
+    background: #eef0ff;
+    border: 1px solid #5a51ff;
+    border-radius: 999px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+  .pn-pun-2026-wrap details[open] .pn-pun-2026-pill::before {
+    content: "Aperto";
+  }
+  .pn-pun-2026-wrap details:not([open]) .pn-pun-2026-pill::before {
+    content: "Apri grafico";
+  }
+  .pn-pun-2026-content {
+    border-top: 1px solid rgba(31, 35, 64, 0.15);
+    padding: 14px 16px 18px 16px;
+    background: #ffffff;
+  }
+  .pn-pun-2026-note {
+    font-size: 12px;
+    color: #5f6478;
+    margin-bottom: 10px;
+  }
+  .pn-pun-2026-canvas-wrap {
+    position: relative;
+    height: 340px;
+  }
+  @media (max-width: 768px) {
+    .pn-pun-2026-wrap summary {
+      font-size: 16px;
+      padding: 12px 14px;
+    }
+    .pn-pun-2026-content {
+      padding: 12px;
+    }
+    .pn-pun-2026-canvas-wrap {
+      height: 280px;
+    }
+  }
+</style>
+<div class="pn-pun-2026-wrap" id="pn-pun-2026-accordion">
+  <details>
+    <summary>
+      Andamento del PUN nel 2026
+      <span class="pn-pun-2026-pill"></span>
+    </summary>
+    <div class="pn-pun-2026-content">
+      <div class="pn-pun-2026-note">Fonte: <a href="https://gme.mercatoelettrico.org/it-it/Home/Esiti/Elettricita/MGP/Esiti/PUN" target="_blank" rel="noopener noreferrer">GME, MGP Report Giornaliero</a> — valori mensili F0 (monorario) da gennaio 2025 e settimanali (lunedì) gen-mag 2026</div>
+      <div class="pn-pun-2026-canvas-wrap">
+        <canvas id="chart-pun-2026-lunedi"></canvas>
+      </div>
+    </div>
+  </details>
+</div>
+<script>
+(function () {
+  var labels = [
+    "Gen 25", "Feb 25", "Mar 25", "Apr 25", "Mag 25", "Giu 25",
+    "Lug 25", "Ago 25", "Set 25", "Ott 25", "Nov 25", "Dic 25",
+    "5 gen", "12 gen", "19 gen", "26 gen", "2 feb", "9 feb", "16 feb", "23 feb", "2 mar", "9 mar",
+    "16 mar", "23 mar", "30 mar", "6 apr", "13 apr", "20 apr", "27 apr", "4 mag"
+  ];
+  var values = [
+    0.13266, 0.15036, 0.12055, 0.09985, 0.09358, 0.11178,
+    0.11313, 0.10879, 0.10908, 0.11104, 0.11709, 0.11549,
+    0.12262, 0.13297, 0.14850, 0.14949, 0.14036, 0.13683, 0.11323, 0.10499, 0.12037, 0.15618,
+    0.11536, 0.10500, 0.10800, 0.12100, 0.12300, 0.10912, 0.11500, 0.10580
+  ];
+  var root = document.getElementById("pn-pun-2026-accordion");
+  if (!root) return;
+  var details = root.querySelector("details");
+  function buildPunChart() {
+    var ctx = document.getElementById("chart-pun-2026-lunedi");
+    if (!ctx || !window.Chart || window.__ppnPun2026Chart) return;
+    window.__ppnPun2026Chart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "PUN Index GME",
+          data: values,
+          borderColor: "#5A52FF",
+          backgroundColor: "rgba(90,82,255,0.15)",
+          borderWidth: 3,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: {
+            display: true,
+            position: "bottom",
+            labels: { color: "#212431", boxWidth: 14, boxHeight: 14, padding: 14, font: { size: 12, weight: "600" } }
+          },
+          title: {
+            display: true,
+            text: "Andamento del PUN Index GME (gennaio 2025 – maggio 2026)",
+            color: "#212431",
+            font: { size: 15, weight: "700" },
+            padding: { bottom: 10 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function (context) {
+                var kwh = context.parsed.y;
+                var mwh = kwh * 1000;
+                return "PUN: " + kwh.toFixed(5) + " €/kWh (" + mwh.toFixed(2) + " €/MWh)";
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: "#5f6478", maxRotation: 45, autoSkip: true, maxTicksLimit: 12 } },
+          y: {
+            title: { display: true, text: "PUN (€/kWh)", color: "#5f6478", font: { size: 12, weight: "600" } },
+            grid: { color: "rgba(90,82,255,0.10)" },
+            ticks: { color: "#5f6478" }
+          }
+        }
+      }
+    });
+  }
+  function ensureChartWhenOpen() {
+    if (details && details.open) {
+      setTimeout(function () {
+        buildPunChart();
+        if (window.__ppnPun2026Chart) window.__ppnPun2026Chart.resize();
+      }, 120);
+    }
+  }
+  if (details) details.addEventListener("toggle", ensureChartWhenOpen);
+  if (window.Chart) { ensureChartWhenOpen(); return; }
+  var existing = document.getElementById("ppn-chartjs-loader");
+  if (existing) { existing.addEventListener("load", ensureChartWhenOpen); return; }
+  var script = document.createElement("script");
+  script.id = "ppn-chartjs-loader";
+  script.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
+  script.onload = ensureChartWhenOpen;
+  document.head.appendChild(script);
+})();
+</script>
+<style>
+  .pn-psv-2026-wrap {
+    margin: 18px 0 24px 0;
+  }
+  .pn-psv-2026-wrap details {
+    border: 2px solid #1f2340;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fffdf7 0%, #eef0ff 100%);
+    box-shadow: 8px 8px 0 #5a51ff;
+  }
+  .pn-psv-2026-wrap summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 18px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #1f2340;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pn-psv-2026-wrap summary::-webkit-details-marker {
+    display: none;
+  }
+  .pn-psv-2026-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #00a58f;
+    background: #e8fffb;
+    border: 1px solid #00a58f;
+    border-radius: 999px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+  .pn-psv-2026-wrap details[open] .pn-psv-2026-pill::before {
+    content: "Aperto";
+  }
+  .pn-psv-2026-wrap details:not([open]) .pn-psv-2026-pill::before {
+    content: "Apri grafico";
+  }
+  .pn-psv-2026-content {
+    border-top: 1px solid rgba(31, 35, 64, 0.15);
+    padding: 14px 16px 18px 16px;
+    background: #ffffff;
+  }
+  .pn-psv-2026-note {
+    font-size: 12px;
+    color: #5f6478;
+    margin-bottom: 10px;
+  }
+  .pn-psv-2026-canvas-wrap {
+    position: relative;
+    height: 340px;
+  }
+  @media (max-width: 768px) {
+    .pn-psv-2026-wrap summary {
+      font-size: 16px;
+      padding: 12px 14px;
+    }
+    .pn-psv-2026-content {
+      padding: 12px;
+    }
+    .pn-psv-2026-canvas-wrap {
+      height: 280px;
+    }
+  }
+</style>
+<div class="pn-psv-2026-wrap" id="pn-psv-2026-accordion">
+  <details>
+    <summary>
+      Andamento del PSV nel 2026
+      <span class="pn-psv-2026-pill"></span>
+    </summary>
+    <div class="pn-psv-2026-content">
+      <div class="pn-psv-2026-note">Fonte: <a href="https://gme.mercatoelettrico.org/it-it/Home/Esiti/Gas/MGAS/Esiti/PSV" target="_blank" rel="noopener noreferrer">GME, API MGAS (MGP, prezzo di riferimento giornaliero)</a> — valori mensili da gennaio 2025 e settimanali (lunedì) gen-mag 2026</div>
+      <div class="pn-psv-2026-canvas-wrap">
+        <canvas id="chart-psv-2026-lunedi"></canvas>
+      </div>
+    </div>
+  </details>
+</div>
+<script>
+(function () {
+  var labels = [
+    "Gen 25", "Feb 25", "Mar 25", "Apr 25", "Mag 25", "Giu 25",
+    "Lug 25", "Ago 25", "Set 25", "Ott 25", "Nov 25", "Dic 25",
+    "5 gen", "12 gen", "19 gen", "26 gen", "2 feb", "9 feb", "16 feb", "23 feb", "2 mar", "9 mar",
+    "16 mar", "23 mar", "30 mar", "6 apr", "13 apr", "20 apr", "27 apr", "4 mag"
+  ];
+  // Valori mensili 2025 in €/Smc (fonte GME/ARERA), poi settimanali gen-mag 2026 (apr-mag valori orientativi su media mensile)
+  var values = [
+    0.533576, 0.566000, 0.455069, 0.402366, 0.403012, 0.418840,
+    0.392481, 0.380887, 0.373361, 0.353671, 0.348705, 0.327987,
+    0.336928, 0.394326, 0.454790, 0.488360, 0.435519, 0.384552, 0.360765, 0.349350, 0.466203, 0.632048,
+    0.555000, 0.500000, 0.500000, 0.550000, 0.560000, 0.570000, 0.555000, 0.450000
+  ];
+  var root = document.getElementById("pn-psv-2026-accordion");
+  if (!root) return;
+  var details = root.querySelector("details");
+  function buildPsvChart() {
+    var ctx = document.getElementById("chart-psv-2026-lunedi");
+    if (!ctx || !window.Chart || window.__ppnPsv2026Chart) return;
+    window.__ppnPsv2026Chart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "PSV",
+          data: values,
+          borderColor: "#00C5AF",
+          backgroundColor: "rgba(0,197,175,0.18)",
+          borderWidth: 3,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: {
+            display: true,
+            position: "bottom",
+            labels: { color: "#212431", boxWidth: 14, boxHeight: 14, padding: 14, font: { size: 12, weight: "600" } }
+          },
+          title: {
+            display: true,
+            text: "Andamento del PSV (gennaio 2025 – maggio 2026)",
+            color: "#212431",
+            font: { size: 15, weight: "700" },
+            padding: { bottom: 10 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function (context) {
+                return "PSV: " + context.parsed.y.toFixed(6) + " €/Smc";
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: "#5f6478", maxRotation: 45, autoSkip: true, maxTicksLimit: 12 } },
+          y: {
+            title: { display: true, text: "PSV (€/Smc)", color: "#5f6478", font: { size: 12, weight: "600" } },
+            grid: { color: "rgba(0,197,175,0.12)" },
+            ticks: { color: "#5f6478" }
+          }
+        }
+      }
+    });
+  }
+  function ensureChartWhenOpen() {
+    if (details && details.open) {
+      setTimeout(function () {
+        buildPsvChart();
+        if (window.__ppnPsv2026Chart) window.__ppnPsv2026Chart.resize();
+      }, 120);
+    }
+  }
+  if (details) details.addEventListener("toggle", ensureChartWhenOpen);
+  if (window.Chart) { ensureChartWhenOpen(); return; }
+  var existing = document.getElementById("ppn-chartjs-loader");
+  if (existing) { existing.addEventListener("load", ensureChartWhenOpen); return; }
+  var script = document.createElement("script");
+  script.id = "ppn-chartjs-loader";
+  script.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
+  script.onload = ensureChartWhenOpen;
+  document.head.appendChild(script);
+})();
+</script>
+<h3 id="illumia-luce-flex--gas-flex">1. Illumia Luce Flex + Gas Flex</h3>
+<p>Tra le indicizzate parte avanti <strong>Illumia Luce Flex + Gas Flex</strong>, a <strong>115,69 €/mese</strong>. Qui il prezzo segue PUN e PSV: può essere interessante se accetti più variabilità in cambio di una formula legata ai mercati all'ingrosso.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo variabile</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,1/5</span>
+    </div>
     <div style="font-size: 20px; font-weight: bold;">Illumia Luce Flex + Gas Flex</div>
-    <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;">Partner Papernest</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Combo dual</b> luce + gas
-    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo variabile indicizzato a PUN e PSV</p>
-    <b>Energia 100% rinnovabile certificata GO</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima <strong>più bassa del podio variabile</strong> (117,16 €/mese).</li>
-        <li style="margin-bottom: 5px;">Energia <strong>100% rinnovabile</strong> certificata GO.</li>
-        <li style="margin-bottom: 0;">Bolletta unica luce + gas, fornitore partner Papernest.</li>
-      </ul>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo variabile<br />
+    <b>Benchmark:</b> PUN aprile 2026 0,13633 €/kWh · PSV 0,557 €/Smc<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> migliore stima tra le indicizzate, con prezzo legato ai benchmark luce e gas.
     </div>
   </div>
   <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
-    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">117,16 €</div>
-    <div style="font-size: 12px; color: #333; margin-top: 4px;">2.700 kWh + 1.400 Smc/anno</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Combo luce + gas dual</div>
-    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">115,69 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><a href="https://www.illumia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
   </div>
 </div>
-<!-- ILLUMIA LUCE FLEX + GAS FLEX - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
-    <div style="flex: 1; min-width: 0;">
-      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
-      <div style="font-size: 13px; color: #555;">⭐ <b>4,5 / 5</b> (208 voti)</div>
-      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Illumia Luce Flex + Gas Flex</div>
-      <div style="display: inline-block; background-color: #eef7ee; color: #16a34a; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-top: 4px;">Partner Papernest</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">Illumia Luce Flex + Gas Flex</div>
     </div>
-    <div style="text-align: right; flex-shrink: 0;">
-      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">117,16 €</div>
-      <div style="font-size: 10px; color: #666;">Luce + Gas</div>
-      <div style="font-size: 10px; color: #666;">dual</div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">115,69 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,1/5</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Combo dual · prezzo variabile</b>
-    <div style="margin-top: 4px;"><b>100% rinnovabile · partner</b></div>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima <strong>più bassa del podio</strong>.</li>
-        <li style="margin-bottom: 5px;">Energia 100% rinnovabile.</li>
-        <li style="margin-bottom: 0;">Bolletta unica luce + gas.</li>
-      </ul>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo variabile<br />
+    <b>Benchmark:</b> PUN aprile 2026 0,13633 €/kWh · PSV 0,557 €/Smc<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> migliore stima tra le indicizzate, con prezzo legato ai benchmark luce e gas.
     </div>
   </div>
-  <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+  <div style="margin-top: 10px;"><a href="https://www.illumia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
 </div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su profilo tipo famiglia 4 persone (2.700 kWh/anno luce + 1.400 Smc/anno gas), PUN aprile 2026 e PSV aprile 2026, considerando spesa materia + quote fisse. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<h3 id="sorgenia-next-energy-sunlight">🥈 Sorgenia Next Energy Sunlight Luce e Gas</h3>
-<strong>Next Energy Sunlight Luce e Gas</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/">Sorgenia</a> è la seconda combo dual a <strong>prezzo variabile</strong>: stima mensile <strong>118,74 €/mese</strong> sul profilo tipo. Spread contenuto su PUN/PSV, gestione completamente digitale e bolletta unica luce + gas.
-<!-- SORGENIA NEXT ENERGY - DESKTOP -->
-<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+
+$IT_NRJ_legal_text_DUAL$
+<h3 id="sorgenia-next-energy-sunlight">2. Sorgenia Next Energy Sunlight</h3>
+<p>La distanza da Illumia è minima: <strong>Sorgenia Next Energy Sunlight</strong> arriva a <strong>115,84 €/mese</strong>. È una variabile con gestione digitale, da confrontare soprattutto se vuoi restare su un percorso online e non cerchi un prezzo bloccato.</p>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" alt="Sorgenia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-    <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (172 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">Next Energy Sunlight Luce e Gas</div>
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Sorgenia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo variabile</span>
+      <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,1/5</span>
+    </div>
+    <div style="font-size: 20px; font-weight: bold;">Sorgenia Next Energy Sunlight</div>
   </div>
-  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Combo dual</b> luce + gas
-    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo variabile, spread contenuto</p>
-    <b>Gestione 100% digitale via app Sorgenia</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima <strong>118,74 €/mese</strong>, seconda del podio variabile.</li>
-        <li style="margin-bottom: 5px;">Spread contenuto su PUN e PSV.</li>
-        <li style="margin-bottom: 0;">Gestione via app, bolletta unica luce + gas.</li>
-      </ul>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+    <b>Tipo:</b> Prezzo variabile<br />
+    <b>Benchmark:</b> PUN aprile 2026 0,13633 €/kWh · PSV 0,557 €/Smc<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> variabile digitale con stima quasi allineata a Illumia e attivazione sul sito Sorgenia.
     </div>
   </div>
   <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
-    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">118,74 €</div>
-    <div style="font-size: 12px; color: #333; margin-top: 4px;">2.700 kWh + 1.400 Smc/anno</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Combo luce + gas dual</div>
-    <a href="https://www.sorgenia.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    <div style="font-size: 13px; color: #555;">Stima mensile</div>
+    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">115,84 €</div>
+    <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+    <div style="margin-top: 10px;"><a href="https://www.sorgenia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
   </div>
 </div>
-<!-- SORGENIA NEXT ENERGY - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
-    <div style="flex: 1; min-width: 0;">
-      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/sorgenia.png" alt="Sorgenia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
-      <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (172 voti)</div>
-      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Next Energy Sunlight</div>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+    <div style="width: 48%;">
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Sorgenia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">Sorgenia Next Energy Sunlight</div>
     </div>
-    <div style="text-align: right; flex-shrink: 0;">
-      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">118,74 €</div>
-      <div style="font-size: 10px; color: #666;">Luce + Gas</div>
-      <div style="font-size: 10px; color: #666;">dual</div>
+    <div style="width: 52%; text-align: right;">
+      <div style="font-size: 12px; color: #555;">Stima mensile</div>
+      <div style="font-size: 28px; font-weight: bold; color: #5a51ff;">115,84 €</div>
+      <div style="font-size: 11px; color: #666;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #5A51FF; font-weight: 700; margin-top: 6px;">Rating ⭐ 4,1/5</div>
     </div>
   </div>
-  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Combo dual · prezzo variabile</b>
-    <div style="margin-top: 4px;"><b>Spread contenuto · gestione app</b></div>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima 118,74 €/mese.</li>
-        <li style="margin-bottom: 5px;">Spread contenuto su PUN/PSV.</li>
-        <li style="margin-bottom: 0;">Gestione 100% digitale.</li>
-      </ul>
+  <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
+    <b>Tipo:</b> Prezzo variabile<br />
+    <b>Benchmark:</b> PUN aprile 2026 0,13633 €/kWh · PSV 0,557 €/Smc<br />
+    <b>Aggiornamento:</b> maggio 2026
+    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
+      <b>Perché è in classifica:</b> variabile digitale con stima quasi allineata a Illumia e attivazione sul sito Sorgenia.
     </div>
   </div>
-  <a href="https://www.sorgenia.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  <div style="margin-top: 10px;"><a href="https://www.sorgenia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
 </div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su profilo tipo famiglia 4 persone (2.700 kWh/anno luce + 1.400 Smc/anno gas), PUN aprile 2026 e PSV aprile 2026, considerando spesa materia + quote fisse. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<h3 id="octopus-flex-luce-gas">🥉 Octopus Flex Luce + Gas</h3>
-<strong>Octopus Flex Luce + Gas</strong> di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus">Octopus Energy</a> chiude il podio dual a <strong>prezzo variabile</strong>: stima mensile <strong>119,31 €/mese</strong> sul profilo tipo. Indicizzato a PUN e PSV con spread fisso, energia 100% rinnovabile, gestione completamente via app.
-<!-- OCTOPUS FLEX LUCE + GAS - DESKTOP -->
-<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
-  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
-    <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (264 voti)</div>
-    <div style="font-size: 20px; font-weight: bold;">Octopus Flex Luce + Gas</div>
-  </div>
-  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Combo dual</b> luce + gas
-    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo variabile indicizzato a PUN e PSV</p>
-    <b>Energia 100% rinnovabile certificata GO</b>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima <strong>119,31 €/mese</strong>, terza del podio variabile.</li>
-        <li style="margin-bottom: 5px;">Energia <strong>100% rinnovabile</strong> certificata GO.</li>
-        <li style="margin-bottom: 0;">Gestione interamente via app, supporto digitale.</li>
-      </ul>
-    </div>
-  </div>
-  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
-    <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-    <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">119,31 €</div>
-    <div style="font-size: 12px; color: #333; margin-top: 4px;">2.700 kWh + 1.400 Smc/anno</div>
-    <div style="font-size: 11px; color: #666; margin-top: 4px;">Combo luce + gas dual</div>
-    <a href="https://octopusenergy.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
-  </div>
-</div>
-<!-- OCTOPUS FLEX LUCE + GAS - MOBILE -->
-<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
-    <div style="flex: 1; min-width: 0;">
-      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
-      <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (264 voti)</div>
-      <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Octopus Flex Luce + Gas</div>
-    </div>
-    <div style="text-align: right; flex-shrink: 0;">
-      <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-      <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">119,31 €</div>
-      <div style="font-size: 10px; color: #666;">Luce + Gas</div>
-      <div style="font-size: 10px; color: #666;">dual</div>
-    </div>
-  </div>
-  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Combo dual · prezzo variabile</b>
-    <div style="margin-top: 4px;"><b>100% rinnovabile · gestione app</b></div>
-    <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
-      <ul style="margin: 0; padding-left: 18px;">
-        <li style="margin-bottom: 5px;">Stima 119,31 €/mese.</li>
-        <li style="margin-bottom: 5px;">Energia 100% rinnovabile.</li>
-        <li style="margin-bottom: 0;">Gestione via app.</li>
-      </ul>
-    </div>
-  </div>
-  <a href="https://octopusenergy.it/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
-</div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su profilo tipo famiglia 4 persone (2.700 kWh/anno luce + 1.400 Smc/anno gas), PUN aprile 2026 e PSV aprile 2026, considerando spesa materia + quote fisse. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
-<div class="pro-contro-wrapper" style="margin-bottom: 40px;">
-<table style="border-collapse: collapse; width: 100%;">
-  <thead>
-    <tr>
-      <th colspan="3" style="border-top-left-radius: 15px; border-top-right-radius: 15px; padding: 12px 10px; color: #ffffff; background-color: #5b5bff; text-align: center; font-size: 20px; font-weight: bold;">Top 3 offerte luce e gas a prezzo variabile di $italy_mese_anno$</th>
-    </tr>
-    <tr>
-      <td style="padding: 10px; color: #000000; background-color: #f1f3ff; text-align: center; font-size: 17px; font-weight: bold; width: 34%; border: 1px solid #d8dcff;">Offerta</td>
-      <td style="padding: 10px; color: #000000; background-color: #f1f3ff; text-align: center; font-size: 17px; font-weight: bold; width: 33%; border: 1px solid #d8dcff;">✅Pro</td>
-      <td style="padding: 10px; color: #000000; background-color: #f1f3ff; text-align: center; font-size: 17px; font-weight: bold; width: 33%; border: 1px solid #d8dcff;">❌Contro</td>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥇 Illumia</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Stima <strong>più bassa del podio variabile (117,16 €/mese)</strong>. Energia <strong>100% rinnovabile</strong> certificata GO. Fornitore partner Papernest con bolletta unica.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Bolletta esposta alle variazioni di PUN e PSV. Spread non il più basso del mercato singolo.</td>
-    </tr>
-    <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff;"><strong>🥈 Sorgenia</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Stima <strong>118,74 €/mese</strong>. Spread contenuto su PUN e PSV. Gestione 100% digitale via app.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Non partner Papernest, attivazione direttamente sul sito. Gestione esclusivamente digitale.</td>
-    </tr>
-    <tr>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 15px; font-weight: bold; vertical-align: top; border: 1px solid #d8dcff; border-bottom-left-radius: 15px;"><strong>🥉 Octopus Energy</strong></td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff;">• Energia <strong>100% rinnovabile</strong> certificata GO. Indicizzazione trasparente a PUN e PSV. Gestione via app.</td>
-      <td style="padding: 12px 10px; color: #000000; background-color: #ffffff; font-size: 14px; vertical-align: top; border: 1px solid #d8dcff; border-bottom-right-radius: 15px;">• Stima 119,31 €/mese, la più alta del podio variabile. Nessuna alternativa al supporto via app.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-<h2 id="altre-offerte-variabile">Le migliori offerte luce e gas a prezzo variabile da confrontare</h2>
-Oltre alla top 3, nel <strong>mercato libero dual</strong> sono presenti diverse <strong>combo luce + gas a prezzo variabile</strong>. La classifica qui sotto è allineata a quella della pagina <a href="https://www.papernest.it/luce-gas/compara/offerte-luce-gas/prezzo-variabile/">offerte luce e gas a prezzo variabile</a> ed è ordinata per stima mensile sul profilo tipo (2.700 kWh + 1.400 Smc/anno). Per i riferimenti regolatori puoi consultare le <a href="https://www.papernest.it/luce-gas/mercato-energetico/arera/tariffe/">tariffe ARERA</a>.
-<div class="table-container" style="overflow-x: auto; margin-top: 20px;">
-  <div class="table-container_wrapper">
-    <table style="width: 100%; border-collapse: collapse;">
-      <thead>
-        <tr>
-          <th colspan="3" style="border-top-left-radius: 15px; border-top-right-radius: 15px; padding: 12px 10px; color: #ffffff; background-color: #5b5bff; text-align: center; font-size: 18px; font-weight: bold;">📊 Indicizzate a PUN/PSV: stima mensile delle migliori combo dual variabili</th>
-        </tr>
-        <tr>
-          <th style="width: 50%; text-align: center; background-color: #6c75f4; color: white; padding: 10px; border: 1px solid #5560e0;">Offerta</th>
-          <th style="width: 25%; text-align: center; background-color: #6c75f4; color: white; padding: 10px; border: 1px solid #5560e0;">Fornitore</th>
-          <th style="width: 25%; text-align: center; background-color: #6c75f4; color: white; padding: 10px; border: 1px solid #5560e0;">Stima per offerta</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>NeN Surf Luce + Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">NeN</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">121,33 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>A2A Easy Luce + Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">A2A Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">122,33 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Pulsee Luce e Gas Per Te Dual Index</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Pulsee</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">126,23 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>Pulsee Luce e Gas Semplice Dual Index</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Pulsee</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">126,30 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>MY HOME DUAL</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">ELIT Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">132,93 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>START MY HOME DUAL</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">ELIT Energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">132,93 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIweb Market+ Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">133,14 €/mese</td></tr>
-        <tr style="background-color: #f9f9ff;"><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIattivo Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff;">133,52 €/mese</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd; border-bottom-left-radius: 15px;"><strong>VIVIweb Smart Flex Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #5b5bff; border-bottom-right-radius: 15px;">133,93 €/mese</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-<span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: left; padding: 0.1em 0.6em;"><em>Stime mensili calcolate su 2.700 kWh/anno luce + 1.400 Smc/anno gas, PUN aprile 2026 + spread offerta + quote fisse di commercializzazione. Il costo finale in bolletta varia in base a consumi, oneri e imposte.</em></span>
-$IT_NRJ_CTA_fullwidth_general_nrj0$
+
+$IT_NRJ_legal_text_DUAL$
+<ppn-callout type="info">
+  <p>Per costruire questa analisi abbiamo usato <strong>strumenti AI</strong> per raccogliere e normalizzare i dati, anche a partire dai file del Portale Offerte ARERA, e per calcolare confronti omogenei tra prezzi, canoni e condizioni economiche.</p>
+  <p><strong>Ogni risultato</strong> è poi stato <strong>controllato</strong> manualmente dal <strong>team Papernest</strong>, offerta per offerta, con una revisione finale orientata alla chiarezza e all'utilità pratica per chi deve scegliere oggi una dual luce e gas.</p>
+</ppn-callout>
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
