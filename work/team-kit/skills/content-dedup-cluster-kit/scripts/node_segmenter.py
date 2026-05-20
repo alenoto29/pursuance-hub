@@ -2,10 +2,12 @@
 """Extract rewritable prose blocks from papernest HTML and splice replacements.
 
 A "rewritable node" is the inner content of a <p>, <h2>, <h3>, or <li> that is
-NOT inside a protected container (table/dashboard/reviews/schema/style/script)
-and does NOT itself contain a CTA constant ($IT_NRJ_*$). Each node carries a
-stable id and the exact source span [start, end) of its inner HTML, so
-replacements can be spliced back byte-exactly.
+NOT inside a protected container (table/dashboard/reviews/schema/style/script).
+A node MAY contain a CTA constant ($IT_NRJ_*$) — it is still extracted (so its
+prose can be differentiated), and the CTA token is protected at apply-time by
+protected_tokens.tokens_preserved. Each node carries a stable id and the exact
+source span [start, end) of its inner HTML, so replacements can be spliced back
+byte-exactly.
 """
 from __future__ import annotations
 
