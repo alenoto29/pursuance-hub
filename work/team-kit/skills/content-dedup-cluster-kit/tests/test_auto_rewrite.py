@@ -21,6 +21,27 @@ def test_fornitore_dir_resolves():
     assert d.as_posix().endswith("pag-verticali-offerte/fornitori-vert/iren/builds")
 
 
+def test_axis_pages_discovers_intro_and_testo():
+    pages = ar.axis_pages("iren")
+    assert "luce" in pages
+    intro, testo = pages["luce"]
+    assert intro.name == "codice_intro.html"
+    assert testo.name == "codice_testo.html"
+
+
+def test_pick_anchor_uses_priority_order():
+    cfg = ar.load_config("pvo")
+    axes = ["prezzo-variabile", "gas", "luce"]   # unordered
+    assert ar.pick_anchor(axes, cfg["anchor_priority"]) == "luce"
+
+
+def test_page_similarity_identical_is_one():
+    pages = ar.axis_pages("iren")
+    luce = pages["luce"]
+    sim = ar.page_similarity(luce, luce, ngram=4)
+    assert sim > 0.99
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

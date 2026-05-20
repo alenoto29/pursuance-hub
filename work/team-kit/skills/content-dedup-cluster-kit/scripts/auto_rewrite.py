@@ -16,11 +16,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import sys
 import yaml
 
 THIS = Path(__file__).resolve()
 KIT = THIS.parents[1]
 FORNITORI_VERT = Path("work/pag-verticali-offerte/fornitori-vert")
+
+sys.path.insert(0, str(KIT / "scripts"))
+import check_pvo_similarity as cps  # noqa: E402
 
 
 def _repo_root() -> Path:
@@ -40,3 +44,39 @@ def load_config(cluster: str) -> dict:
 
 def fornitore_builds_dir(fornitore: str) -> Path:
     return _repo_root() / FORNITORI_VERT / fornitore / "builds"
+
+
+INTRO_NAME = "codice_intro.html"
+TESTO_NAME = "codice_testo.html"
+
+
+def axis_pages(fornitore: str) -> dict[str, tuple[Path, Path]]:
+    """Return {axis: (intro_path, testo_path)} for every axis with both files."""
+    base = fornitore_builds_dir(fornitore)
+    out: dict[str, tuple[Path, Path]] = {}
+    if not base.exists():
+        return out
+    for axis_dir in sorted(p for p in base.iterdir() if p.is_dir()):
+        intro = axis_dir / INTRO_NAME
+        testo = axis_dir / TESTO_NAME
+        if intro.exists() and testo.exists():
+            out[axis_dir.name] = (intro, testo)
+    return out
+
+
+def pick_anchor(axes: list[str], anchor_priority: list[str]) -> str:
+    for candidate in anchor_priority:
+        if candidate in axes:
+            return candidate
+    return sorted(axes)[0]  # deterministic fallback
+
+
+def _unit(sources: tuple[Path, ...], ngram: int) -> cps.Unit:
+    words = cps.make_words(cps.visible_text(sources))
+    return cps.Unit(label="", sources=sources, words=words,
+                    shingles=cps.make_shingles(words, ngram))
+
+
+def page_similarity(a: tuple[Path, Path], b: tuple[Path, Path], ngram: int) -> float:
+    """Jaccard 4-gram similarity of the combined intro+testo of two pages."""
+    return cps.score_pair(_unit(a, ngram), _unit(b, ngram), show_overlap=0).similarity
