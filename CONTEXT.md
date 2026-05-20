@@ -41,8 +41,15 @@ Pagina aggregata che raggruppa N Fornitori per una verticale specifica (es. `/of
 _Avoid_: hub, landing, category page.
 
 **Pagina x-or-y**:
-Pagina di confronto 1-vs-1 tra due Fornitori (es. `enel-vs-iren-luce/`). Skill `xy-page-builder`. NON un Podio.
+Pagina di confronto 1-vs-1 tra due Fornitori (es. `enel-vs-iren-luce/`). Skill `xy-page-builder`. NON un Podio. Live sotto `/luce-gas/compara/<a>-o-<b>/` o `/luce-gas/compara/meglio-<a>-<b>/`.
 _Avoid_: comparison page, versus, confronto (troppo generico).
+
+**Pagina compara**:
+Termine ombrello per qualsiasi pagina sotto `/luce-gas/compara/`. Tre sotto-tipi (`compara_type` nel cluster `entity`):
+- `xy` — **Pagina x-or-y** (slug con `-o-` o prefisso `meglio-`)
+- `verticale` — **Pagina verticale** sotto `/compara/` (slug `offerte-*`)
+- `special` — classifiche, simulatori, comparativi tematici non riconducibili agli altri due (`classifica-recensioni-fornitori`, `simulatore-bolletta-luce-gas`, `migliori-servizi-clienti-fornitori`, ...)
+_Avoid_: trattare le 51 madri di `/compara/` come entità uniformi.
 
 **Podio**:
 Top 3 Fornitori curati a mano dentro una Pagina verticale, con logo + nome + prezzo. Posizioni 1/2/3 sostituibili. Enel = caso speciale (no-logo per regole brand).

@@ -1,0 +1,355 @@
+# Override manuali per detection MENTION dei Fornitori in 01b_knowledge_graph.py.
+# Default per ogni slug: alias auto-derivati = [Title Case(slug)].
+# Override qui per acronimi, brand-name distinti dallo slug, alias multipli.
+# Match word-boundary, case-insensitive, longest-first.
+#
+# Collision rule: alias condivisi tra fornitori (es. "Eni" matcha sia `eni-plenitude`
+# che ipotetico `eni`) vengono assegnati al fornitore con slug PIU' LUNGO che contiene
+# l'alias come token. Vedi resolve_aliases() in 01b_knowledge_graph.py.
+
+4g-energia:
+- 4G Energia
+- 4genergia
+- 4G Point
+a2a:
+- A2A
+abenergie:
+- Abenergie
+- AbEnergie
+acea:
+- Acea Energia
+- Acea
+acinque:
+- AcinqueEnergia
+- Acinque Energia
+- Acinque
+agesp:
+- Agesp Energia
+- Agesp
+ajo-energia:
+- Ajo Energia srl
+- Ajò in Crociera
+- Ajò Energia
+- Ajo Energia
+alegas:
+- Alegas
+alperia:
+- Alperia Smart Services Srl
+- Alperia Energia
+- Alperia
+amgas-bari:
+- Amgas Bari
+amgas-foggia:
+- Amgas Foggia
+argos:
+- Argos Luce e Gas
+- Argos Energia
+- Argos Luce
+- Argos Gas
+- Argos
+ariel-energia:
+- Ariel Energia
+- Ariel
+asec-trade:
+- Asec Trade
+asm-energia:
+- ASM Energia
+- ASM
+astea-energia:
+- Astea Energia Spa
+- My Astea Energia
+- MyAstea Energia
+- Astea Energia
+- Astea
+atena-vercelli:
+- Atena Vercelli
+- Atena
+audax-renewables:
+- Audax Renewables
+- Audax
+axpo:
+- Axpo Energia
+- Gruppo Axpo
+- Axpo Italia
+- MyAxpo
+- Axpo
+bluenergy:
+- Bluenergy Pordenone
+- Bluenergy Offerte
+- Offerte Bluenergy
+- Bluenergy Gorizia
+- Bluenergy Trieste
+- Bluenergy Novara
+- Bluenergy Torino
+- App MyBluenergy
+- Bluenergy Udine
+- MyBluenergy
+- Bluenergy
+camer-gas-e-power:
+- Camer Gas e Power
+- Camer
+coop-luce-e-gas:
+- Coop Luce e Gas
+- Coop Luce
+cva-energie:
+- CVA Energie
+- CVA
+dolomiti-energia:
+- Gruppo Dolomiti Energia
+- Dolomiti Energia
+- Dolimiti Energia
+domestika-energia:
+- Domestika Energia
+- Domestika
+duferco:
+- Duferco Energia
+- Duferco
+ecom:
+- Ecom Energia
+- Ecomenergia
+- Ecom
+egea:
+- Egea Commerciale
+- Egea Luce e Gas
+- Egea
+eicom-energia:
+- EicomEnergia
+- Eicom Energia
+- Eicom
+eneide-energia:
+- Eneide Energia
+enel:
+- Enel Energia
+- Enel
+enercom:
+- ENERcom Luce e Gas
+- Gruppo ENERcom
+- Gruppo ENERGEI
+- Enercom
+- ENERGEI
+energia-base-trieste:
+- Energia Base Trieste
+- EBT
+energia-comune:
+- Energia Comune
+energia-verde-italia:
+- Energia Verde Italia
+energit:
+- Energit Luce e Gas Variabile
+- Energit Luce Monoraria
+- Energit Gas Fix
+- Energit Gas
+- My Energit
+- Energit
+energrid:
+- Energrid
+engie:
+- Gaz de France
+- Engie Italia
+- ENGIE Pulse
+- GDF Suez
+- Engie
+eni-plenitude:
+- Eni Plenitude
+- Plenitude
+enostra:
+- Ènostra
+eon:
+- E.ON
+- Eon
+esa-energie:
+- Energy Point Esa Energie
+- Energy Point
+- Esa Energie
+- MyEsa
+estenergy:
+- EstEnergy
+- Estenergy
+etra-energia:
+- Energia Territorio Risorse Ambientali
+- Etra Energia Click
+- Etra Energia
+- Etra
+europe-energy:
+- Europe Energy
+facile-energy:
+- Facile Energy
+gala:
+- Gala
+gas-way:
+- Gas Way
+- GasWay
+gaxa:
+- Gaxa Energia
+- MyGaxa
+- Gaxa
+geko:
+- Geko Energia
+- Geko points
+- Geko Point
+- Geko SpA
+- My Geko
+- MyGEKO
+- Geko
+gelsia:
+- Gelsia Reti
+- Gelsia
+gestori-energie-rinnovabili:
+- Gestori Energie Rinnovabili
+global-power:
+- Global Power Plus Tutela Luce
+- Global Power Plus
+- Global Power
+green-network:
+- Green Network
+gritti-energia:
+- Gritti Energia Placet
+- Gritti Luce e Gas
+- Gritti Energia
+hera:
+- Hera Comm
+- Hera
+illumia:
+- Illumia
+iren:
+- Iren Mercato
+- Iren
+italia-gas-luce:
+- Italia Gas e Luce
+- Italia Gas Luce
+jen-energia:
+- JEN Energia
+- JEN
+levigas:
+- Accendi Levigas Club
+- Levigas Gas e Luce
+- Levigas
+lifegate-energy:
+- LifeGate Energy
+- LifeGate
+lirenas:
+- My Lirenas
+- MyLirenas
+- Lirenas
+lumenergia:
+- LumEnergia
+lupatotina-gas:
+- Lupatotina Gas e Luce
+- Lupatotina
+made-in-energy:
+- Made in Energy
+magis-energia:
+- Magis Energia
+- Magis
+met-energia:
+- MET Energia Italia
+- MET Energia
+- MET Group
+- MET
+metano-nord:
+- Metano Nord
+miogas:
+- Miogas e Luce
+- Miogas
+nen:
+- NeN
+- NeN Energia
+nova-aeg:
+- Nova AEG
+nuovenergie:
+- Nuovenergie Spa
+- Nuovenergie
+nwg-energia:
+- NWG Energia
+- NWG
+octopus-energy:
+- Octopus Energy
+- Octopus
+omnia-energia:
+- Omnia Energia
+- Omnia È
+- Omnia
+onda-piu:
+- Onda Più
+- Onda Piu
+optima:
+- Optima Business
+- Business Optima
+- Optima Energia
+- Optima Italia
+- Optima mobile
+- Optima
+phlogas:
+- Phlogas&Power
+plt-puregreen:
+- PLT puregreen
+- PLT
+poste-energia:
+- Poste Energia
+pulsee:
+- Pulsee
+revoluce:
+- My Revoluce
+- MyRevoluce
+- Revoluce
+- RevoGas
+s4-energia:
+- S4 Energia
+- S4
+sei-energia:
+- Sei Energia
+semplice-gas-e-luce:
+- Semplice Gas e Luce
+- Semplice Luce e Gas
+- Semplice Gas & Luce
+sev-iren:
+- Sev Iren
+sg-energia:
+- SG Energia
+sgr:
+- SGR Luce e Gas
+- SGR
+sidigas:
+- Sidigas
+sinergas:
+- Sinergas
+sinergy-luce-gas:
+- Sinergy Luce Gas
+- Sinergy
+somet:
+- Somet Energia
+- Somet
+sorgenia:
+- Sorgenia
+spigas:
+- Spigas Clienti
+- Spigas
+tate:
+- Tate Energia
+- Tate
+ubroker:
+- U-Broker
+- Ubroker
+umbria-energy:
+- Umbria Energy
+unicoge:
+- Unicoge
+union-gas-e-luce:
+- Union Gas e Luce
+unoenergy:
+- UnoEnergy
+- Uno Energy
+vivi-energia:
+- VIVI Energia
+- VIVI Energia
+- Vivigas
+volty:
+- Volty
+wekiwi:
+- Wekiwi Dual
+- Wekiwi
+windtre:
+- WINDTRE
+- Wind Tre
+withu:
+- WithU

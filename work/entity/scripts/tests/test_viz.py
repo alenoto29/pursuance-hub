@@ -62,18 +62,28 @@ def test_viz_has_two_levels_and_neural_hover():
     html = viz.build_viz_html(FORNITORI_MAP)
     assert "renderLevel1" in html and "renderLevel2" in html
     assert "neuralFocus" in html and "neuralReset" in html
-    assert "hp-synthetic" in html  # HP pseudo-root
+    assert "pseudo-lg-root" in html  # pseudo-root /luce-gas/
 
 
 def test_viz_has_sidebar_filters_and_panel():
     html = viz.build_viz_html(FORNITORI_MAP)
     assert 'id="sidebar"' in html
     assert 'id="forn-list"' in html
-    assert 'id="tipo-list"' in html
+    # tipo filter rimosso (legenda v2): solo stato + fornitore + hop
+    assert 'id="tipo-list"' not in html
     assert 'id="hop-row"' in html
     assert 'id="reset-filters"' in html
     assert 'id="panel"' in html
     assert 'id="search"' in html
+
+
+def test_viz_l1_state_classes_present():
+    """Le 4 classi CSS per madri L1 devono esistere nello stylesheet cytoscape."""
+    html = viz.build_viz_html(FORNITORI_MAP)
+    assert "madre-green" in html
+    assert "madre-yellow" in html
+    assert "madre-orange" in html
+    assert "madre-red" in html
 
 
 def test_viz_default_fit_padding():
@@ -98,7 +108,7 @@ def test_viz_escapes_script_close():
                     "color": "green", "links_in": 0, "links_out": 0, "parent_madre": None,
                     "linked_from_madre": None, "linked_from_hub": True, "flags": []}]}
     html = viz.build_viz_html(m)
-    body = html.split("const DATA =")[1].split("</script>")[0]
+    body = html.split("const CLUSTERS_DATA =")[1].split("</script>")[0]
     assert "</script>" not in body
 
 
@@ -108,6 +118,7 @@ if __name__ == "__main__":
     test_viz_includes_dagre_cdn()
     test_viz_has_two_levels_and_neural_hover()
     test_viz_has_sidebar_filters_and_panel()
+    test_viz_l1_state_classes_present()
     test_viz_default_fit_padding()
     test_viz_serve_helper_exists()
     test_viz_escapes_script_close()

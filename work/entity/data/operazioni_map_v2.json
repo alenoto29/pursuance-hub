@@ -1,0 +1,1315 @@
+{
+ "meta": {
+  "run_date": "2026-05-19",
+  "export_version": "v2",
+  "n_fornitori": 14,
+  "n_nodes": 22,
+  "n_madri": 14,
+  "n_madri_green": 11,
+  "n_madri_red": 3,
+  "n_sottopagine": 7,
+  "color_counts": {
+   "green": 16,
+   "yellow": 0,
+   "red": 5,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 1,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "operazioni",
+  "entity_label": "operazione",
+  "prefix": "https://www.papernest.it/luce-gas/operazioni/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "annullamento-contratto-non-richiesto",
+   "madre_id": "31814",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "attivazione-fornitura-luce-gas",
+   "madre_id": "16424",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 2,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 2,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "cambio-fornitore-luce-gas",
+   "madre_id": "1806",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 1,
+   "n_red": 1,
+   "n_yellow": 0,
+   "n_violations": 1,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 0.0,
+   "depth_violations": [
+    {
+     "id": "33406",
+     "url": "https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/gas/",
+     "tipo": "gas",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 1.0
+  },
+  {
+   "fornitore": "cessazione-amministrativa",
+   "madre_id": "14815",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "dichiarazione-sostitutiva-atto-notorieta",
+   "madre_id": "31776",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "diritto-ripensamento",
+   "madre_id": "33620",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "disdetta-luce-gas",
+   "madre_id": "1787",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 2,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 2,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "distacco-gas-senza-preavviso",
+   "madre_id": "24156",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "interruzione-energia-elettrica-senza-preavviso",
+   "madre_id": "24063",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 1,
+   "n_red": 1,
+   "n_yellow": 0,
+   "n_violations": 1,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 0.0,
+   "depth_violations": [
+    {
+     "id": "31526",
+     "url": "https://www.papernest.it/luce-gas/operazioni/interruzione-energia-elettrica-senza-preavviso/rimborso/",
+     "tipo": "rimborso",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 1.0
+  },
+  {
+   "fornitore": "messa-a-terra",
+   "madre_id": "15493",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "modifica-unilaterale-contratto",
+   "madre_id": "16325",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "prova-tenuta-impianto-gas",
+   "madre_id": "16038",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "recesso-contratto-luce-gas",
+   "madre_id": "16365",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "voltura-acqua",
+   "madre_id": "16297",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "1787",
+   "url": "https://www.papernest.it/luce-gas/operazioni/disdetta-luce-gas/",
+   "fornitore": "disdetta-luce-gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 12,
+   "links_out": 24,
+   "subtree_size": 2,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/disdetta-luce-gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "1806",
+   "url": "https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/",
+   "fornitore": "cambio-fornitore-luce-gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 48,
+   "links_out": 21,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14815",
+   "url": "https://www.papernest.it/luce-gas/operazioni/cessazione-amministrativa/",
+   "fornitore": "cessazione-amministrativa",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 17,
+   "links_out": 27,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/cessazione-amministrativa/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15247",
+   "url": "https://www.papernest.it/luce-gas/operazioni/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 11,
+   "links_out": 17,
+   "subtree_size": 21,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15493",
+   "url": "https://www.papernest.it/luce-gas/operazioni/messa-a-terra/",
+   "fornitore": "messa-a-terra",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 13,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/messa-a-terra/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16038",
+   "url": "https://www.papernest.it/luce-gas/operazioni/prova-tenuta-impianto-gas/",
+   "fornitore": "prova-tenuta-impianto-gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 15,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/prova-tenuta-impianto-gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16297",
+   "url": "https://www.papernest.it/luce-gas/operazioni/voltura-acqua/",
+   "fornitore": "voltura-acqua",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/voltura-acqua/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16325",
+   "url": "https://www.papernest.it/luce-gas/operazioni/modifica-unilaterale-contratto/",
+   "fornitore": "modifica-unilaterale-contratto",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 16,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/modifica-unilaterale-contratto/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16365",
+   "url": "https://www.papernest.it/luce-gas/operazioni/recesso-contratto-luce-gas/",
+   "fornitore": "recesso-contratto-luce-gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 23,
+   "links_out": 9,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/recesso-contratto-luce-gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16424",
+   "url": "https://www.papernest.it/luce-gas/operazioni/attivazione-fornitura-luce-gas/",
+   "fornitore": "attivazione-fornitura-luce-gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 19,
+   "links_out": 20,
+   "subtree_size": 2,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/attivazione-fornitura-luce-gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "24063",
+   "url": "https://www.papernest.it/luce-gas/operazioni/interruzione-energia-elettrica-senza-preavviso/",
+   "fornitore": "interruzione-energia-elettrica-senza-preavviso",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 14,
+   "links_out": 15,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/interruzione-energia-elettrica-senza-preavviso/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "24156",
+   "url": "https://www.papernest.it/luce-gas/operazioni/distacco-gas-senza-preavviso/",
+   "fornitore": "distacco-gas-senza-preavviso",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 13,
+   "links_out": 11,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/distacco-gas-senza-preavviso/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "29862",
+   "url": "https://www.papernest.it/luce-gas/operazioni/distacco-gas-senza-preavviso/rimborso/",
+   "fornitore": "distacco-gas-senza-preavviso",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "rimborso",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/distacco-gas-senza-preavviso/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/operazioni/distacco-gas-senza-preavviso/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "31526",
+   "url": "https://www.papernest.it/luce-gas/operazioni/interruzione-energia-elettrica-senza-preavviso/rimborso/",
+   "fornitore": "interruzione-energia-elettrica-senza-preavviso",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "rimborso",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 2,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/interruzione-energia-elettrica-senza-preavviso/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/operazioni/interruzione-energia-elettrica-senza-preavviso/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "31776",
+   "url": "https://www.papernest.it/luce-gas/operazioni/dichiarazione-sostitutiva-atto-notorieta/",
+   "fornitore": "dichiarazione-sostitutiva-atto-notorieta",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 0,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/dichiarazione-sostitutiva-atto-notorieta/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": [
+    "orphan"
+   ]
+  },
+  {
+   "id": "31814",
+   "url": "https://www.papernest.it/luce-gas/operazioni/annullamento-contratto-non-richiesto/",
+   "fornitore": "annullamento-contratto-non-richiesto",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/annullamento-contratto-non-richiesto/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "31923",
+   "url": "https://www.papernest.it/luce-gas/operazioni/attivazione-fornitura-luce-gas/ritardo-attivazione-indennizzo-luce/",
+   "fornitore": "attivazione-fornitura-luce-gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "ritardo-attivazione-indennizzo-luce",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/attivazione-fornitura-luce-gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/operazioni/attivazione-fornitura-luce-gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "32156",
+   "url": "https://www.papernest.it/luce-gas/operazioni/attivazione-fornitura-luce-gas/ritardo-attivazione-indennizzo-gas/",
+   "fornitore": "attivazione-fornitura-luce-gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "ritardo-attivazione-indennizzo-gas",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/attivazione-fornitura-luce-gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/operazioni/attivazione-fornitura-luce-gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "33346",
+   "url": "https://www.papernest.it/luce-gas/operazioni/disdetta-luce-gas/gas/",
+   "fornitore": "disdetta-luce-gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "gas",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/disdetta-luce-gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/operazioni/disdetta-luce-gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "33406",
+   "url": "https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/gas/",
+   "fornitore": "cambio-fornitore-luce-gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "gas",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 3,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "33620",
+   "url": "https://www.papernest.it/luce-gas/operazioni/diritto-ripensamento/",
+   "fornitore": "diritto-ripensamento",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 8,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/diritto-ripensamento/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "34173",
+   "url": "https://www.papernest.it/luce-gas/operazioni/disdetta-luce-gas/luce/",
+   "fornitore": "disdetta-luce-gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "luce",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 1,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/operazioni/disdetta-luce-gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/operazioni/disdetta-luce-gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "1787",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "34173"
+  },
+  {
+   "from_id": "1787",
+   "to_id": "33346"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "1806",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "14815",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "1787"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "15247",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "1787"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "15493",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "1787"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "16038",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "1787"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "16297",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "16325",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "16325",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "16325",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "16325",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "16325",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "16325",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "16325",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "16325",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "16365",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "16365",
+   "to_id": "33620"
+  },
+  {
+   "from_id": "16365",
+   "to_id": "1787"
+  },
+  {
+   "from_id": "16365",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "16365",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "29862"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "32156"
+  },
+  {
+   "from_id": "16424",
+   "to_id": "31923"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "24063",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "29862"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "15247"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "15493"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "24156",
+   "to_id": "16297"
+  },
+  {
+   "from_id": "29862",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "29862",
+   "to_id": "16038"
+  },
+  {
+   "from_id": "29862",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "29862",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "29862",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "29862",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "31526",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "31526",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "31526",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "31526",
+   "to_id": "29862"
+  },
+  {
+   "from_id": "31776",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "31776",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "31776",
+   "to_id": "1787"
+  },
+  {
+   "from_id": "31776",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "31814",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "31814",
+   "to_id": "24156"
+  },
+  {
+   "from_id": "31814",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "31923",
+   "to_id": "24063"
+  },
+  {
+   "from_id": "31923",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "31923",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "33346",
+   "to_id": "32156"
+  },
+  {
+   "from_id": "33406",
+   "to_id": "33346"
+  },
+  {
+   "from_id": "33406",
+   "to_id": "32156"
+  },
+  {
+   "from_id": "33406",
+   "to_id": "29862"
+  },
+  {
+   "from_id": "33620",
+   "to_id": "16325"
+  },
+  {
+   "from_id": "33620",
+   "to_id": "14815"
+  },
+  {
+   "from_id": "33620",
+   "to_id": "16424"
+  },
+  {
+   "from_id": "33620",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "33620",
+   "to_id": "16365"
+  },
+  {
+   "from_id": "33620",
+   "to_id": "1787"
+  },
+  {
+   "from_id": "34173",
+   "to_id": "33346"
+  },
+  {
+   "from_id": "34173",
+   "to_id": "33620"
+  },
+  {
+   "from_id": "34173",
+   "to_id": "31923"
+  },
+  {
+   "from_id": "34173",
+   "to_id": "31526"
+  },
+  {
+   "from_id": "34173",
+   "to_id": "1806"
+  },
+  {
+   "from_id": "34173",
+   "to_id": "16365"
+  }
+ ]
+}

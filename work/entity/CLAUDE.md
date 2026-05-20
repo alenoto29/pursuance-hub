@@ -11,12 +11,9 @@ source su GitHub. Il lavoro procede step-by-step.
 Step corrente: **step 2 — pipeline v2 + viz drill-down** (export completo, hop path-based,
 colore linkata-dalla-madre, viz a due livelli).
 Step 1 (BFS hop depth, export incompleto): completato, scripts rimossi, dati `_v1` in `data/`
-come audit. Vedi `docs/superpowers/specs/2026-05-14-entity-fornitori-ia-mapping-design.md`.
+come audit.
 Step futuri: operatori e altri cluster, knowledge graph link/topic/cluster, layer GSC,
 schema.org, dashboard live.
-
-Design + plan step 2: `docs/superpowers/specs/2026-05-15-entity-fornitori-viz-v2-design.md`
-e `docs/superpowers/plans/2026-05-15-entity-fornitori-viz-v2.md`.
 
 Contesto storico e decisioni iniziali: vedi `RECAP.md`.
 
