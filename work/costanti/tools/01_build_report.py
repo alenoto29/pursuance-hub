@@ -79,13 +79,20 @@ def apply_skip_rules(
     offers: list[dict],
     min_ccv: float,
     min_fascia: float,
+    max_gas_price: float | None = None,
+    max_luce_price: float | None = None,
 ) -> tuple[list[dict], list[dict]]:
-    """Apply R1/R2/FLAT skip rules per ADR `2026-05-19_costanti-skip-rules-ccv-fascia.md`.
+    """Apply R1/R2/R3/FLAT skip rules per ADR `2026-05-19_costanti-skip-rules-ccv-fascia.md`.
 
     - FLAT (TIPO_OFFERTA=03): always skipped (ADR `2026-05-19_costanti-flat-skip-dual-ignore.md`).
     - R1: CCV annuale < min_ccv → skipped (tutte: fisse + variabili).
     - R2: prezzo componente fascia minimo < min_fascia → skipped SOLO se tipo=fissa.
       R2-exc: variabili NON soggette a R2 (spread basso intrinseco).
+    - R3: prezzo componente fascia MASSIMO oltre soglia assoluta → skipped SOLO se tipo=fissa
+      (offerte civetta PLACET con prezzo gonfiato, es. gas 4 €/Smc). Soglia per commodity:
+      max_gas_price (€/Smc) per GAS, max_luce_price (€/kWh) per luce/NRJ.
+      R3-exc: variabili NON soggette (alpha = spread su PUN/PSV, non prezzo assoluto).
+      Soglia None = R3 disattivata per quella commodity.
 
     CCV None / fascia None = no signal → not skipped.
 
@@ -123,11 +130,12 @@ def apply_skip_rules(
             })
             continue
 
-        # R2: fascia price < min_fascia (SOLO fisse). R2-exc: variabili pass.
+        # R2/R3: prezzo fascia min/max fuori soglia (SOLO fisse). Exc: variabili pass.
         if tipo == "fissa":
             fasce = components_by_fascia(o)
             fascia_prices = [c["prezzo"] for c in fasce.values() if c.get("prezzo") is not None]
             if fascia_prices:
+                # R2: prezzo minimo sotto soglia (componente quasi-zero).
                 min_price = min(fascia_prices)
                 if min_price < min_fascia:
                     skipped.append({
@@ -137,6 +145,19 @@ def apply_skip_rules(
                         "threshold": min_fascia,
                     })
                     continue
+                # R3: prezzo massimo oltre soglia assoluta (offerta civetta).
+                comm = (o.get("commodity") or "").upper()
+                ceiling = max_gas_price if comm == "GAS" else max_luce_price
+                if ceiling is not None:
+                    max_price = max(fascia_prices)
+                    if max_price > ceiling:
+                        skipped.append({
+                            **summary_fields(o),
+                            "reason": "price_above_ceiling",
+                            "max_fascia_price": max_price,
+                            "threshold": ceiling,
+                        })
+                        continue
 
         kept.append(o)
 
@@ -458,7 +479,9 @@ def classify(
         added.append({
             "commodity": offer["commodity"],
             "segmento": offer["segmento"],
-            "fornitore": offer["supplier_name"] or offer["piva"],
+            # Gotcha #1: NEVER fall back to PIVA as the supplier name. If no name was
+            # recovered (PLACET map / URL), leave it empty so step 02 skips the entry.
+            "fornitore": offer["supplier_name"],
             "nome_offerta": offer["nome_offerta"],
             "cod_offerta": offer["cod_offerta"],
             "tipo_offerta": offer["tipo_offerta"],
@@ -642,14 +665,21 @@ def main() -> int:
     offers_raw = arera_parsers.load_snapshot(snapshot_dir, rebrand_map=rebrand_map)
     print(f"[01_build_report] Offerte ARERA parsate: {len(offers_raw)}")
 
-    # Apply skip rules R1/R2/FLAT (ADR skip-rules-ccv-fascia)
+    # Apply skip rules R1/R2/R3/FLAT (ADR skip-rules-ccv-fascia)
     skip_rules = cfg.get("skip_rules", {})
+
+    def _opt_float(key: str) -> float | None:
+        v = skip_rules.get(key)
+        return float(v) if v is not None else None
+
     offers, skipped_entries = apply_skip_rules(
         offers_raw,
         min_ccv=float(skip_rules.get("min_ccv_annuale", 10.0)),
         min_fascia=float(skip_rules.get("min_fascia_price", 0.001)),
+        max_gas_price=_opt_float("max_gas_price_smc"),
+        max_luce_price=_opt_float("max_luce_price_kwh"),
     )
-    print(f"[01_build_report] Skipped: {len(skipped_entries)} (FLAT/R1/R2)")
+    print(f"[01_build_report] Skipped: {len(skipped_entries)} (FLAT/R1/R2/R3)")
     print(f"[01_build_report] Offerte tenute per match: {len(offers)}")
 
     # Write skipped.json (consumed by QA agent)

@@ -123,11 +123,12 @@ METADATA (Q-T):
 4. **Le nuove righe** (added) vanno in coda, raggruppate per fornitore+commodity.
 5. **Max 50% di modifiche**: `max_changed_pct` in `config.yaml`. Override con `--force` sul tool 02.
 6. **Mai generare Title con PIVA**: se un'offerta ARERA non ha `supplier_name` recuperabile (né da PLACET piva_map né da URL), va **SKIPPATA**, non scritta come `IT_01016870329_GAS_01_Text`. Vedi Gotcha #1.
-7. **Skip rules R1/R2** (ADR `2026-05-19_costanti-skip-rules-ccv-fascia.md`):
+7. **Skip rules R1/R2/R3** (ADR `2026-05-19_costanti-skip-rules-ccv-fascia.md`):
    - **R1**: `CCV_annuale (col Q) < 10€` → skip, tutte offerte
-   - **R2**: prezzo componente fascia `< 0.001` → skip, SOLO TIPO_OFFERTA `01` (fissa)
-   - **R2-exc**: TIPO_OFFERTA `02` (variabile) NON soggette a R2
-   - Output: entry skippate in `output/<date>/skipped.json` con `reason`. NON in `updates_only.csv` / `added_only.csv`.
+   - **R2**: prezzo componente fascia minimo `< 0.001` → skip, SOLO TIPO_OFFERTA `01` (fissa)
+   - **R3**: prezzo componente fascia massimo `> max_gas_price_smc` (2.0 €/Smc gas) o `> max_luce_price_kwh` (0.7 €/kWh luce) → skip, SOLO fissa. Offerte civetta PLACET con prezzo gonfiato (mediana gas reale ~0.6, civetta fino a 5.0). Soglia in `config.yaml`, `None` = R3 off. Aggiunta 2026-05-20.
+   - **R2/R3-exc**: TIPO_OFFERTA `02` (variabile) NON soggette (alpha = spread su PUN/PSV, non prezzo assoluto)
+   - Output: entry skippate in `output/<date>/skipped.json` con `reason` (`price_above_ceiling` per R3). NON in `updates_only.csv` / `added_only.csv`.
 8. **TIPO_OFFERTA scope** (ADR `2026-05-19_costanti-flat-skip-dual-ignore.md`): solo `01` (fissa) + `02` (variabile). `03` (FLAT) skippato. Dual (`D_MLIBERO`) file ignorato.
 
 ## Gotchas (bug-fix history — non re-introdurli)
@@ -143,6 +144,12 @@ Il XML MLIBERO **non contiene** `DENOMINAZIONE` del fornitore, solo `PIVA_UTENTE
 ```
 
 **Non ri-aggiungere** il fallback a `piva` come nome (era il bug originale: 3.416 righe con `IT_01016870329_GAS_01_Text`).
+
+**Recidiva 2026-05-20** (snapshot 2026-05-18): due bug concatenati riportavano 167 added su 6 PIVA al fallback PIVA:
+1. `supplier_name_from_url` strippava il TLD **prima** del path → URL con slash finale (`www.e3energy.it/`) non matchavano `.it`, cadevano nel ramo leftover-dot e tornavano `it` → `""`. Inoltre il ramo usava `parts[-1]` (TLD-ish, es. `argos.company` → `company`). Fix: `split("/")` early + ramo leftover-dot itera **da destra** prendendo il primo chunk len≥3 non in `_URL_BAD_RESULTS` (gestisce sia brand-a-destra `it.met.com`→`met`, `lp.energit.it`→`energit`, sia gTLD-a-destra `argos.company`→`argos`). `parts[0]` da solo rompeva `it.met.com`→`it`.
+2. `01_build_report.py` riga ~461 aveva di nuovo `offer["supplier_name"] or offer["piva"]`. Fix: rimosso il fallback, lascia `""` → step 02 skippa (la guardia numerica in `02_apply_updates.py` riga ~182 era l'unica barriera, ora ridondante by-design).
+
+La guardia di step 02 (`not fornitore_display or fornitore_display.replace(" ","").isdigit()`) deve restare: è la rete di sicurezza finale anche se `01` regredisce di nuovo.
 
 ### #2 — `simplify_supplier` usa tokenize, MAI `.replace()`
 Il bug originale usava `s.replace("energia", "")` che rimuoveva la stringa ovunque, producendo:

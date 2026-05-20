@@ -95,6 +95,10 @@ def supplier_name_from_url(url: str) -> str:
     except Exception:
         host = url
     host = host.lower()
+    # Strip any path/query early (handles trailing slash, e.g. "www.x.it/" → "www.x.it").
+    # MUST run before TLD strip, otherwise ".it/" never matches ".it" and the host
+    # falls through to the leftover-dot branch returning the TLD (Gotcha #1 regression).
+    host = host.split("/", 1)[0]
     # Strip common subdomains
     for prefix in ("www.", "offerte.", "casa.", "business.", "clienti.", "my.", "area."):
         if host.startswith(prefix):
@@ -105,12 +109,17 @@ def supplier_name_from_url(url: str) -> str:
         if host.endswith(tld):
             host = host[:-len(tld)]
             break
-    # Keep only the "label" before any remaining dot (e.g. co.uk → co, not ideal but rare)
-    host = host.split("/", 1)[0]
     if "." in host:
-        # Take the most specific (leftmost non-empty) chunk
-        parts = [p for p in host.split(".") if p]
-        host = parts[-1] if parts else ""
+        # Leftover dot = un-stripped gTLD (".company") or a subdomain prefix
+        # (it.met.com, lp.energit.it). The brand is the rightmost chunk that is
+        # not a generic token — scan right-to-left for the first real label.
+        chosen = ""
+        for chunk in reversed([p for p in host.split(".") if p]):
+            cleaned = re.sub(r"[^a-z0-9]", "", chunk)
+            if len(cleaned) >= 3 and cleaned not in _URL_BAD_RESULTS:
+                chosen = chunk
+                break
+        host = chosen
     host = re.sub(r"[^a-z0-9]", "", host)
 
     if len(host) < 3:

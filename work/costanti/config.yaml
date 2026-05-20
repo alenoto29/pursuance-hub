@@ -28,6 +28,8 @@ quality:
 skip_rules:
   min_ccv_annuale: 10.0          # R1: skip offerta se CCV annuale < 10€ (tutte: fisse + variabili)
   min_fascia_price: 0.001        # R2: skip offerta fissa se prezzo fascia minimo < 0.001 (R2-exc: variabili NON soggette)
+  max_gas_price_smc: 2.0         # R3: skip offerta gas FISSA se prezzo volumetrico > 2.0 €/Smc (offerte civetta PLACET, mediana reale ~0.6)
+  max_luce_price_kwh: 0.7        # R3: skip offerta luce FISSA se prezzo fascia max > 0.7 €/kWh (R3-exc: variabili = spread, non soggette)
 
 # Pre-flight integrity (Gotcha #10 + canary check)
 preflight:
