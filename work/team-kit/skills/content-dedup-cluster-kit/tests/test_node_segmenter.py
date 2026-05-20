@@ -42,6 +42,21 @@ def test_inner_spans_match_raw():
         assert raw[n.start:n.end] == n.inner
 
 
+def test_skips_target_with_protected_class():
+    raw = '<p class="ppn-cta-box">Scopri l\'offerta ora.</p><p>Testo normale qui.</p>'
+    inners = [n.inner for n in ns.segment(raw)]
+    assert "Testo normale qui." in inners
+    assert not any("Scopri l'offerta" in t for t in inners)
+
+
+def test_multiple_paragraphs_roundtrip():
+    raw = "<p>Primo paragrafo a 0,25 €/kWh.</p>\n<p>Secondo paragrafo.</p>\n<p>Terzo.</p>"
+    nodes = ns.segment(raw)
+    assert len([n for n in nodes if n.tag == "p"]) == 3
+    for n in nodes:
+        assert raw[n.start:n.end] == n.inner   # spans valid across multi-byte €
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

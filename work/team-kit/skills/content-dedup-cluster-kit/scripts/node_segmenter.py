@@ -24,6 +24,11 @@ VOID_TAGS = {"br", "img", "hr", "input", "meta", "link", "source"}
 
 @dataclass(frozen=True)
 class Node:
+    """A rewritable prose node. `start`/`end` are CHARACTER offsets into the
+    same `str` passed to `segment()`. Callers MUST read/write the file as text
+    with a consistent encoding (never byte-slice) so spans stay valid for
+    multi-byte chars like €.
+    """
     id: str
     tag: str
     inner: str
@@ -113,6 +118,8 @@ class _Segmenter(HTMLParser):
                 break
         if frame is None or not frame["is_target"]:
             return
+        if frame["protected"]:
+            return  # the target tag itself carries a protected class
         if self.protected_depth > 0:
             return  # nested inside a protected container
         inner = self.raw[frame["content_start"]:end_abs]
