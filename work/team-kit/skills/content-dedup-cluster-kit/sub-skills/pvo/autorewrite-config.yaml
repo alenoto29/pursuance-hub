@@ -1,0 +1,10 @@
+# Auto-rewrite config for the pvo cluster (fornitori-vert / offerte-vert).
+threshold: 0.15            # Jaccard 4-gram target, aligned with kit QA gate
+ngram: 4
+max_iter: 4                # cap per page, then best-effort + WARN
+anchor_priority:           # first present axis = anchor (kept intact)
+  - luce
+  - gas
+  - prezzo-fisso
+  - prezzo-variabile
+backup_dir: .stash-backup/auto-rewrite   # gitignored (commit 61350f9)
