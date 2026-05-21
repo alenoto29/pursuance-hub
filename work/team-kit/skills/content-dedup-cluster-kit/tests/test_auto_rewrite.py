@@ -65,6 +65,39 @@ def test_prepare_creates_task_with_nodes_and_anchor_ref():
     _reset_tmp()
 
 
+def test_apply_dryrun_identity_keeps_files_and_scores():
+    """Response identical to task nodes => files unchanged, sim unchanged, advances iteration."""
+    _reset_tmp()
+    task = ar.prepare("iren")
+    ar.response_path().write_text(
+        json.dumps(task["nodes"], ensure_ascii=False), encoding="utf-8"
+    )
+    target = task["target_page"]
+    intro_before = (ar.fornitore_builds_dir("iren") / target / "codice_intro.html").read_text(encoding="utf-8")
+
+    result = ar.apply("iren")
+
+    intro_after = (ar.fornitore_builds_dir("iren") / target / "codice_intro.html").read_text(encoding="utf-8")
+    assert intro_before == intro_after
+    assert result["target_page"] == target
+    assert "sim_after" in result and result["sim_after"] > 0.15
+    assert result["target_reached"] is False
+    assert result["iteration"] == 1
+    _reset_tmp()
+
+
+def test_apply_rejects_response_dropping_protected_token():
+    _reset_tmp()
+    task = ar.prepare("iren")
+    bad = dict(task["nodes"])
+    first_key = next(iter(bad))
+    bad[first_key] = "testo riscritto senza nulla di protetto"
+    ar.response_path().write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
+    result = ar.apply("iren")
+    assert any(first_key in w for w in result["warnings"])
+    _reset_tmp()
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
