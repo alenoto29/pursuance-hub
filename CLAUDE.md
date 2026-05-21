@@ -182,9 +182,9 @@ MCP server `plugin:telegram` attivo — rispondere via tool `reply`, non nel tra
 
 ## Contesto aggiuntivo
 
-- `contesto_iniziale.md` (root) → profilo dettagliato Alessandro (competenze, gap, dinamiche team). Versione canonica.
-- `personal/come-funziona-il-mio-sistema.md` → spiegazione non-tecnica sistema skill-driven (onboarding/sharing).
-- Memoria persistente auto-Claude: `~/.claude/projects/<slug-cwd>/memory/` (machine-specific). Index in `MEMORY.md`, caricato a inizio sessione.
+- `contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team). Versione canonica, nessuna copia altrove.
+- `personal/come-funziona-il-mio-sistema.md` — spiegazione non-tecnica di come funziona il sistema skill-driven (utile per onboarding o condivisione esterna).
+- Memoria persistente auto-gestita da Claude: `~/.claude/projects/-<cwd-slashified>/memory/` (index in `MEMORY.md`, sempre caricato a inizio sessione). Path legacy da Desktop: `-Users-alessandro-noto-Desktop-pursuance-hub/memory/` (ancora presente, contiene storia precedente al trasferimento del repo in home).
 
 ## Knowledge graph (graphify-out/)
 

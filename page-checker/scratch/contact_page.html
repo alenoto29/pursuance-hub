@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+  <html lang="it-IT" class="no-js no-svg">
+
+  <head>
+        <title></title>
+        <meta name="description" content="">
+        <meta name="language" content="it_IT">
+                <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="og:country-name" content="Italy">
+        <meta name="language" content="it_IT">
+        <link rel="profile" href="http://gmpg.org/xfn/11">
+        <link rel="preconnect" href="https://www.google-analytics.com/">
+        
+        <style>
+                        @font-face {
+                font-family: "Avenir";
+                font-style: normal;
+                font-weight: 400;
+                font-display: swap;
+                src: local("Avenir-Book"),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-Book.woff2) format('woff2'),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-Book.woff) format('woff'),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-Book.otf) format('ttf');
+            }
+            @font-face {
+                font-family: "Avenir";
+                font-style: normal;
+                font-weight: 600;
+                font-display: swap;
+                src: local("Avenir-Medium"),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-Medium.woff2) format('woff2'),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-Medium.woff) format('woff'),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-Medium.otf) format('ttf');
+            }
+            @font-face {
+                font-family: "Avenir";
+                font-style: normal;
+                font-weight: 800;
+                font-display: swap;
+                src: local("Avenir-heavy"),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-heavy.woff2) format('woff2'),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-heavy.woff) format('woff'),
+                url(https://d3hnpjuhtg6oio.cloudfront.net/wp-content/themes/pn-origami/assets/dist/fonts/avenir/Avenir-heavy.otf) format('ttf');
+            }
+            :root {
+                --font-name: "Avenir", "Helvetica Neue", Arial, sans-serif;
+                --fw-regular: 400;
+                --fw-medium: 600;
+                --fw-heavy: 800;
+            }
+        </style>
+
+    <style>:root{--font-c-global: hsl(233, 28%, 29%);--font-c-global-light: hsl(230, 11%, 55%)}body{--c-primary-h: 243;--c-primary-s: 100%;--c-primary-l: 66%;--c-secondary-h: 173;--c-secondary-s: 98%;--c-secondary-l: 39%;--c-tertiary-h: 41;--c-tertiary-s: 97%;--c-tertiary-l: 55%;--c-forth-h: 344;--c-forth-s: 98%;--c-forth-l: 65%;--c-grey-h: 230;--c-grey-s: 11%;--c-grey-l: 55%;--c-white: #ffffff;--c-black: #000000;--c-black-light: #212431;--c-red: #f2545b;--c-red-dark: #ed121d;--c-periwinkle-dark: #a5b0d8;--c-periwinkle: #c3cae5;--c-periwinkle-light: #f1f3ff;--c-periwinkle-lighter: #f7f8fd;--c-emerald: #1c865e;--c-cornflower: #4842cc;--c-transparent: transparent;--c-error: var(--c-red);--c-error-hover: var(--c-red-dark);--c-success: var(--c-primary);--c-success-hover: var(--c-primary-darker);--c-inactive: var(--c-periwinkle);--c-inactive-hover: var(--c-periwinkle-dark);--br-c-base: var(--c-grey-light);--br-c-light: var(--c-grey-lighter);--br-c-error: var(--c-error);--br-c-error-hover: var(--c-error-hover);--br-c-success: var(--c-success);--br-c-success-hover: var(--c-success-hover);--bg-white: var(--c-white);--bg-main-dark: var(--c-periwinkle);--bg-main: var(--c-periwinkle-light);--bg-main-light: var(--c-periwinkle-lighter);--c-grey-shadow: hsla( var(--c-grey-h), var(--c-grey-s), var(--c-grey-l), 0.2 );--c-primary-shadow: hsla( var(--c-primary-h), var(--c-primary-s), var(--c-primary-l), 0.2 );--c-secondary-shadow: hsla( var(--c-secondary-h), var(--c-secondary-s), var(--c-secondary-l), 0.2 );--icon-c: var(--c-periwinkle);--c-rgb-black: 0, 0, 0;--c-overlay: rgba(0, 0, 0, 0.4);--c-opacity: 100;--c-primary: hsla( var(--c-primary-h), var(--c-primary-s), var(--c-primary-l), var(--c-opacity) );--c-primary-light: hsla( var(--c-primary-h), var(--c-primary-s), calc(var(--c-primary-l) + 20%), var(--c-opacity) );--c-primary-lighter: hsla( var(--c-primary-h), var(--c-primary-s), 97%, var(--c-opacity) );--c-primary-dark: hsla( var(--c-primary-h), var(--c-primary-s), calc(var(--c-primary-l) - 15%), var(--c-opacity) );--c-primary-darker: hsla( var(--c-primary-h), var(--c-primary-s), calc(var(--c-primary-l) - 30%), var(--c-opacity) );--c-secondary: hsla( var(--c-secondary-h), var(--c-secondary-s), var(--c-secondary-l), var(--c-opacity) );--c-secondary-light: hsla( var(--c-secondary-h), var(--c-secondary-s), calc(var(--c-secondary-l) + 20%), var(--c-opacity) );--c-secondary-lighter: hsla( var(--c-secondary-h), var(--c-secondary-s), 97%, var(--c-opacity) );--c-secondary-dark: hsla( var(--c-secondary-h), var(--c-secondary-s), calc(var(--c-secondary-l) - 15%), var(--c-opacity) );--c-secondary-darker: hsla( var(--c-secondary-h), var(--c-secondary-s), calc(var(--c-secondary-l) - 30%), var(--c-opacity) );--c-tertiary: hsla( var(--c-tertiary-h), var(--c-tertiary-s), var(--c-tertiary-l), var(--c-opacity) );--c-tertiary-light: hsla( var(--c-tertiary-h), var(--c-tertiary-s), calc(var(--c-tertiary-l) + 20%), var(--c-opacity) );--c-tertiary-lighter: hsla( var(--c-tertiary-h), var(--c-tertiary-s), 97%, var(--c-opacity) );--c-tertiary-dark: hsla( var(--c-tertiary-h), var(--c-tertiary-s), calc(var(--c-tertiary-l) - 15%), var(--c-opacity) );--c-tertiary-darker: hsla( var(--c-tertiary-h), var(--c-tertiary-s), calc(var(--c-tertiary-l) - 30%), var(--c-opacity) );--c-forth: hsla( var(--c-forth-h), var(--c-forth-s), var(--c-forth-l), var(--c-opacity) );--c-forth-light: hsla( var(--c-forth-h), var(--c-forth-s), calc(var(--c-forth-l) + 20%), var(--c-opacity) );--c-forth-lighter: hsla( var(--c-forth-h), var(--c-forth-s), 97%, var(--c-opacity) );--c-forth-dark: hsla( var(--c-forth-h), var(--c-forth-s), calc(var(--c-forth-l) - 15%), var(--c-opacity) );--c-forth-darker: hsla( var(--c-forth-h), var(--c-forth-s), calc(var(--c-forth-l) - 30%), var(--c-opacity) );--c-grey: hsla( var(--c-grey-h), var(--c-grey-s), var(--c-grey-l), var(--c-opacity) );--c-grey-light: hsla( var(--c-grey-h), var(--c-grey-s), calc(var(--c-grey-l) + 20%), var(--c-opacity) );--c-grey-lighter: hsla( var(--c-grey-h), var(--c-grey-s), 97%, var(--c-opacity) );--c-grey-dark: hsla( var(--c-grey-h), var(--c-grey-s), calc(var(--c-grey-l) - 15%), var(--c-opacity) );--c-grey-darker: hsla( var(--c-grey-h), var(--c-grey-s), calc(var(--c-grey-l) - 30%), var(--c-opacity) );--c-primary-500: hsla( var(--c-primary-h), var(--c-primary-s), var(--c-primary-l), var(--c-opacity) );--c-primary-50: color-mix( in srgb, var(--c-primary-500) 5%, white );--c-primary-100: color-mix( in srgb, var(--c-primary-500) 10%, white );--c-primary-200: color-mix( in srgb, var(--c-primary-500) 30%, white );--c-primary-300: color-mix( in srgb, var(--c-primary-500) 50%, white );--c-primary-400: color-mix( in srgb, var(--c-primary-500) 70%, white );--c-primary-600: color-mix( in srgb, var(--c-primary-500) 75%, black );--c-primary-700: color-mix( in srgb, var(--c-primary-500) 70%, black );--c-primary-800: color-mix( in srgb, var(--c-primary-500) 50%, black );--c-primary-900: color-mix( in srgb, var(--c-primary-500) 30%, black );--c-primary-950: color-mix( in srgb, var(--c-primary-500) 20%, black );--c-secondary-500: hsla( var(--c-secondary-h), var(--c-secondary-s), var(--c-secondary-l), var(--c-opacity) );--c-secondary-50: color-mix( in srgb, var(--c-secondary-500) 5%, white );--c-secondary-100: color-mix( in srgb, var(--c-secondary-500) 10%, white );--c-secondary-200: color-mix( in srgb, var(--c-secondary-500) 30%, white );--c-secondary-300: color-mix( in srgb, var(--c-secondary-500) 50%, white );--c-secondary-400: color-mix( in srgb, var(--c-secondary-500) 70%, white );--c-secondary-600: color-mix( in srgb, var(--c-secondary-500) 75%, black );--c-secondary-700: color-mix( in srgb, var(--c-secondary-500) 70%, black );--c-secondary-800: color-mix( in srgb, var(--c-secondary-500) 50%, black );--c-secondary-900: color-mix( in srgb, var(--c-secondary-500) 30%, black );--c-secondary-950: color-mix( in srgb, var(--c-secondary-500) 20%, black );--c-tertiary-500: hsla( var(--c-tertiary-h), var(--c-tertiary-s), var(--c-tertiary-l), var(--c-opacity) );--c-tertiary-50: color-mix( in srgb, var(--c-tertiary-500) 5%, white );--c-tertiary-100: color-mix( in srgb, var(--c-tertiary-500) 10%, white );--c-tertiary-200: color-mix( in srgb, var(--c-tertiary-500) 30%, white );--c-tertiary-300: color-mix( in srgb, var(--c-tertiary-500) 50%, white );--c-tertiary-400: color-mix( in srgb, var(--c-tertiary-500) 70%, white );--c-tertiary-600: color-mix( in srgb, var(--c-tertiary-500) 75%, black );--c-tertiary-700: color-mix( in srgb, var(--c-tertiary-500) 70%, black );--c-tertiary-800: color-mix( in srgb, var(--c-tertiary-500) 50%, black );--c-tertiary-900: color-mix( in srgb, var(--c-tertiary-500) 30%, black );--c-tertiary-950: color-mix( in srgb, var(--c-tertiary-500) 20%, black );--c-forth-500: hsla( var(--c-forth-h), var(--c-forth-s), var(--c-forth-l), var(--c-opacity) );--c-forth-50: color-mix( in srgb, var(--c-forth-500) 5%, white );--c-forth-100: color-mix( in srgb, var(--c-forth-500) 10%, white );--c-forth-200: color-mix( in srgb, var(--c-forth-500) 30%, white );--c-forth-300: color-mix( in srgb, var(--c-forth-500) 50%, white );--c-forth-400: color-mix( in srgb, var(--c-forth-500) 70%, white );--c-forth-600: color-mix( in srgb, var(--c-forth-500) 75%, black );--c-forth-700: color-mix( in srgb, var(--c-forth-500) 70%, black );--c-forth-800: color-mix( in srgb, var(--c-forth-500) 50%, black );--c-forth-900: color-mix( in srgb, var(--c-forth-500) 30%, black );--c-forth-950: color-mix( in srgb, var(--c-forth-500) 20%, black );--c-grey-500: hsla( var(--c-grey-h), var(--c-grey-s), var(--c-grey-l), var(--c-opacity) );--c-grey-50: color-mix( in srgb, var(--c-grey-500) 5%, white );--c-grey-100: color-mix( in srgb, var(--c-grey-500) 10%, white );--c-grey-200: color-mix( in srgb, var(--c-grey-500) 30%, white );--c-grey-300: color-mix( in srgb, var(--c-grey-500) 50%, white );--c-grey-400: color-mix( in srgb, var(--c-grey-500) 70%, white );--c-grey-600: color-mix( in srgb, var(--c-grey-500) 75%, black );--c-grey-700: color-mix( in srgb, var(--c-grey-500) 70%, black );--c-grey-800: color-mix( in srgb, var(--c-grey-500) 50%, black );--c-grey-900: color-mix( in srgb, var(--c-grey-500) 30%, black );--c-grey-950: color-mix( in srgb, var(--c-grey-500) 20%, black );--c-opacity: 100;--bg-primary: var(--c-primary);--bg-primary-hover: var(--c-primary-dark);--bg-secondary: var(--c-secondary);--bg-secondary-hover: var(--c-secondary-dark);--bg-tertiary: var(--c-tertiary);--bg-tertiary-hover: var(--c-tertiary-dark);--bg-forth: var(--c-forth);--bg-forth-hover: var(--c-forth-dark)}body{--fs-1rem: 1rem;--fs-3xl: calc(var(--fs-base) + 1.5rem);--fs-2xl: calc(var(--fs-base) + 0.9rem);--fs-xl: calc(var(--fs-base) + 0.45rem);--fs-lg: calc(var(--fs-base) + 0.25rem);--fs-base: var(--fs-1rem);--fs-sm: calc(var(--fs-base) - 0.125rem);--fs-xs: calc(var(--fs-base) - 0.25rem);--fs-2xs: calc(var(--fs-base) - 0.3rem);--fw-light: 200;--fw-regular: 400;--fw-medium: 500;--fw-semibold: 600;--fw-bold: 700;--lh-sm: 1.3;--lh-base: 1.5;--lh-lg: 1.8;--sz-2xs: 5px;--sz-xs: 10px;--sz-sm: 15px;--sz-md: 20px;--sz-lg: 30px;--sz-xl: 40px;--sz-2xl: 50px;--sz-3xl: 60px;--sz-4xl: 75px;--sz-5xl: 100px;--sz-screen-lg: 1100px;--sz-content: calc(100% - (var(--pd-screen) * 2));--sz-form-label: 200px;--sz-popin: var(--sz-content);--sz-md-mobile-sm-max: 374px;--sz-md-mobile-max: 767px;--sz-md-tablet-min: 768px;--sz-md-tablet-max: 1279px;--sz-md-desktop-min: 1280px;--mg-2xs: var(--sz-2xs);--mg-xs: var(--sz-xs);--mg-sm: var(--sz-sm);--mg-md: var(--sz-md);--mg-lg: var(--sz-lg);--mg-xl: var(--sz-xl);--mg-2xl: var(--sz-2xl);--mg-3xl: var(--sz-3xl);--mg-4xl: var(--sz-4xl);--mg-5xl: var(--sz-5xl);--mg-between: var(--sz-lg);--mg-inside: var(--sz-xs);--pd-2xs: var(--sz-2xs);--pd-xs: var(--sz-xs);--pd-sm: var(--sz-sm);--pd-md: var(--sz-md);--pd-lg: var(--sz-lg);--pd-xl: var(--sz-xl);--pd-2xl: var(--sz-2xl);--pd-3xl: var(--sz-3xl);--pd-4xl: var(--sz-4xl);--pd-5xl: var(--sz-5xl);--pd-screen: 24px;--pd-container: var(--pd-lg);--br-r-ppn: 18px 5px;--br-r-sm: 5px;--br-r-base: 10px;--br-r-lg: 15px;--br-r-circle: 300px;--tr-faster: 0.1s;--tr-fast: 0.2s;--tr-base: 0.3s;--tr-slow: 0.5s;--tr-slower: 0.8s;--trf-ease-in: cubic-bezier(0.4, 0, 1, 1);--trf-ease-out: cubic-bezier(0, 0, 0.2, 1);--trf-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);--zi-neg-1: -1;--zi-0: 0;--zi-1: 1;--zi-2: 2;--zi-10: 10;--zi-20: 20;--zi-30: 30;--zi-40: 40;--zi-50: 50;--zi-60: 60;--zi-70: 70;--zi-80: 80;--zi-90: 90;--zi-100: 100;--zi-110: 110;--zi-max: 10000000;--op-0: 0;--op-2: 2;--op-5: 5;--op-10: 10;--op-20: 20;--op-40: 40;--op-60: 60;--op-80: 80;--op-100: 100;--bs-scale-xs: 0 0 3px;--bs-scale-sm: 0 2px 6px 0px;--bs-scale-base: 0px 2px 12px 1px;--bs-scale-lg: 0 3px 20px 2px;--bs-scale-xl: 10px 10px 50px;--bs-xs: var(--bs-scale-xs) var(--c-grey-shadow);--bs-sm: var(--bs-scale-sm) var(--c-grey-shadow);--bs-base: var(--bs-scale-base) var(--c-grey-shadow);--bs-lg: var(--bs-scale-lg) var(--c-grey-shadow);--bs-xl: var(--bs-scale-lg) var(--c-grey-shadow);--bs-primary-xs: var(--bs-scale-xs) var(--c-primary-shadow);--bs-primary-sm: var(--bs-scale-sm) var(--c-primary-shadow);--bs-primary-base: var(--bs-scale-base) var(--c-primary-shadow);--bs-primary-lg: var(--bs-scale-lg) var(--c-primary-shadow);--bs-primary-xl: var(--bs-scale-lg) var(--c-primary-shadow);--bs-secondary-xs: var(--bs-scale-xs) var(--c-secondary-shadow);--bs-secondary-sm: var(--bs-scale-sm) var(--c-secondary-shadow);--bs-secondary-base: var(--bs-scale-base) var(--c-secondary-shadow);--bs-secondary-lg: var(--bs-scale-lg) var(--c-secondary-shadow);--bs-secondary-xl: var(--bs-scale-lg) var(--c-secondary-shadow);--bs-focus: var(--bs-scale-xs) var(--c-grey);--bs-error: var(--bs-scale-xs) var(--c-error);--bs-success: var(--bs-scale-xs) var(--c-success)}@media(max-width: 767px){body{--fs-3xl: calc(var(--fs-base) + 0.7rem);--fs-2xl: calc(var(--fs-base) + 0.5rem);--fs-xl: calc(var(--fs-base) + 0.3rem);--fs-lg: calc(var(--fs-base) + 0.15rem)}}@media(min-width: 1280px){body{--sz-content: 870px}}@media(min-width: 1280px){body{--mg-inside: var(--sz-sm);--mg-between: var(--sz-xl)}}@media(min-width: 768px)and (max-width: 1279px){body{--pd-screen: 48px}}@media(min-width: 1280px){body{--pd-screen: initial}}body{--h1-lg-fs: var(--fs-3xl);--h1-fs: var(--fs-2xl);--h2-fs: var(--fs-xl);--h3-fs: var(--fs-lg);--h4-fs: var(--fs-base);--heading-lh: var(--lh-sm);--heading-fw: var(--fw-bold);--heading-mg: var(--mg-sm) 0 var(--mg-md);--heading-sm-mg: var(--mg-xs) 0 var(--mg-sm);--heading-c: var(--c-black-txt);--cta-fw: var(--fw-medium);--link-fw: var(--fw-regular);--link-c: var(--c-primary);--link-c-hover: var(--c-primary-dark);--label-fw: var(--fw-medium);--font-c-global: var(--c-black);--font-c-global-light: var(--c-grey-dark);--font-c-global-lighter: var(--c-grey);--font-c-global-lightest: var(--c-grey-light);--font-c-primary: var(--c-primary);--font-c-primary-hover: var(--c-primary-dark);--font-c-secondary: var(--c-secondary);--font-c-secondary-hover: var(--c-secondary-hover);--font-c-white: var(--c-white);--font-lh-global: var(--lh-base);--font-fw-global: var(--fw-regular);--font-fw-global-light: var(--fw-light);--paragraph-mg: 0 0 var(--mg-sm) 0;--table-fs: var(--fs-1rem);--table-lh: var(--lh-sm);--strong-fw: var(--fw-medium);--page-bg: var(--c-white);--overlay-bg: var(--c-black)}.h-screen{height:100vh}@supports(height: 100svh){.h-screen{height:100svh}}.bg-second{background-color:var(--bg-secondary)}.bg-main{background-color:var(--bg-main)}.bg-white{background-color:var(--bg-white)}.container{width:100%;padding:0 var(--pd-screen)}@media(min-width: 1280px){.container{width:var(--sz-screen-lg);margin:auto}}.container.component-footer{margin:var(--mg-md) auto;text-align:center}.container.component-footer .cta{margin:auto}.container.component-header{margin-bottom:var(--mg-sm);display:flex;flex-direction:column;align-items:center;text-align:center}.align-center{text-align:center}.align-left{text-align:left}.align-right{text-align:right}html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:"";content:none}table{border-collapse:collapse;border-spacing:0}html{box-sizing:border-box}*{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}*,*:before,*:after{box-sizing:inherit}html{scroll-behavior:smooth}body{font-size:var(--fs-base);line-height:1.5;font-family:var(--font-name);overflow-x:hidden;color:var(--font-c-global)}.show-toc{display:flex;flex-direction:column-reverse}@media(min-width: 1280px){.show-toc{display:flex;flex-flow:row-reverse nowrap;width:var(--sz-screen-lg);margin:auto;justify-content:space-between}.show-toc>article{width:870px;margin-left:auto}.show-toc>article .container{width:870px}.show-toc>article>section[class*=bg-] .container{width:800px}.show-toc>aside{width:180px}}h1,h2,h3,h4{margin-bottom:var(--mg-xs)}h1 span,h2 span,h3 span,h4 span{color:var(--c-secondary)}h1 b,h2 b,h3 b,h4 b{font-weight:var(--fw-medium)}h1{font-size:var(--fs-3xl)}h1 b{font-weight:var(--fw-heavy)}h2{font-size:var(--fs-2xl);scroll-margin-top:80px}h2 b{font-weight:var(--fw-heavy)}h3{font-size:var(----fs-xl)}h4{font-size:var(--fs-lg)}img{height:inherit;max-width:100%;width:100%}p{overflow-wrap:break-word;word-wrap:break-word;word-break:break-all;word-break:break-word}p.h1--mg0,p.h2--mg0,p.h3--mg0,p.h4--mg0{margin-bottom:0}p span{color:var(--c-secondary)}p i{font-style:italic}p.highlight span{background-color:var(--c-primary);color:var(--c-white);border-radius:var(--br-r-lg);padding:0 var(--pd-xs);-webkit-box-decoration-break:clone;box-decoration-break:clone}ul li{font-size:var(--fs-base);padding-left:20px;position:relative}ul li:before{content:"";width:5px;height:5px;min-width:inherit;background-color:var(--c-primary);border-radius:var(--br-r-circle);left:5px;transform:translateY(-50%);top:50%;position:absolute}hr{height:1px;border:none;margin:auto;border-top:1px solid var(--br-c-base)}.el-hr{width:100%;margin-bottom:var(--mg-xs)}.hr{width:calc(100% - 48px);padding-bottom:var(--pd-2xl)}@media(min-width: 768px)and (max-width: 1279px){.hr{width:calc(100% - 96px)}}@media(min-width: 1280px){.hr{width:1100px;padding-bottom:var(--pd-2xl)}}a{transition:color var(--tr-base);color:var(--link-c-hover);text-decoration:none}a:hover{color:var(--link-c-hover)}.cta,a.cta{--cta-bg: var(--cta-bg-primary, var(--c-primary));--cta-color: var(--cta-c-primary, var(--c-white));--cta-border: var(--cta-br-c-primary, var(--c-primary));--cta-bg-hover: var(--cta-bg-primary-hover, var(--c-primary-dark));--cta-color-hover: var(--cta-c-primary-hover, var(--c-white));--cta-border-hover: var(--cta-br-c-primary-hover, var(--c-primary-dark));--cta-height: var(--sz-2xl);display:inline-flex;justify-content:center;align-items:center;height:var(--cta-height);text-align:center;width:-moz-fit-content;width:fit-content;cursor:pointer;padding:0 var(--pd-lg);transition:border var(--tr-base),background var(--tr-base),color var(--tr-base);border:1px solid var(--cta-border);background-color:var(--cta-bg);color:var(--cta-color);border-radius:var(--br-r-base);margin-bottom:var(--mg-xs)}.cta:hover,a.cta:hover{background-color:var(--cta-bg-hover);color:var(--cta-color-hover);border-color:var(--cta-border-hover)}.cta.reverse,a.cta.reverse{--cta-bg: var(--cta-bg-reverse, var(--c-white));--cta-color: var(--cta-c-primary-reverse, var(--c-primary));--cta-border: var(--cta-br-c-primary-reverse, var(--c-primary))}.cta.reverse:hover,a.cta.reverse:hover{--cta-bg-hover: var(--cta-bg-primary-reverse-hover, var(--c-primary));--cta-color-hover: var(--cta-c-reverse-hover, var(--c-white));--cta-border-hover: var(--cta-br-c-primary-reverse-hover, var(--c-primary))}.cta.second,a.cta.second{--cta-bg: var(--cta-bg-seconday, var(--c-secondary));--cta-color: var(--cta-c-seconday, var(--c-white));--cta-border: var(--cta-br-c-seconday, var(--c-secondary))}.cta.second:hover,a.cta.second:hover{--cta-bg-hover: var(--c-secondary-dark);--cta-border-hover: var(--c-secondary-dark)}.cta.second-reverse,a.cta.second-reverse{--cta-bg: var(--cta-bg-reverse, var(--c-white));--cta-color: var(--cta-c-secondary-reverse, var(--c-secondary));--cta-border: var(--cta-br-c-secondary-reverse, var(--c-secondary))}.cta.second-reverse:hover,a.cta.second-reverse:hover{--cta-bg-hover: var(--cta-bg-secondary-reverse-hover, var(--c-secondary));--cta-color-hover: var(--cta-c-reverse-hover, var(--c-white));--cta-border-hover: var(--cta-br-c-secondary-reverse-hover, var(--c-secondary))}.cta.fullwidth,a.cta.fullwidth{width:100%}.cta.pn-radius,a.cta.pn-radius{border-radius:var(--br-r-ppn)}.cta.cta--icon .icon,a.cta.cta--icon .icon{height:auto;max-height:calc(var(--cta-height)*.25);width:calc(var(--cta-height)*.25);margin-right:calc(var(--mg-xs)*.5)}.cta-container__fullwidth,a.cta-container__fullwidth{display:flex;justify-content:space-between;flex-wrap:wrap}.cta-container__fullwidth .fullwidth,a.cta-container__fullwidth .fullwidth{flex-grow:1;width:auto}.cta-container__fullwidth .fullwidth:nth-child(2),a.cta-container__fullwidth .fullwidth:nth-child(2){margin-left:var(--mg-xs)}.highlighted{--color-tick-raspberry: #ED7595;--color-tick-yellow: #F7AE1E;--color-tick-papernest: #5A52FF;--color-tick-turquoise: #0FC4B2}.highlighted__highlight{position:absolute}.highlighted .highlight--yellow-red{--short-tick: var(--color-tick-yellow);--long-tick: var(--color-tick-raspberry)}.highlighted .highlight--blue-red{--short-tick: var(--color-tick-papernest);--long-tick: var(--color-tick-raspberry)}.highlighted .highlight--blue-turquoise{--short-tick: var(--color-tick-papernest);--long-tick: var(--color-tick-turquoise)}.highlighted .highlight--yellow-turquoise{--short-tick: var(--color-tick-yellow);--long-tick: var(--color-tick-turquoise)}.highlighted .highlight--turquoise-blue{--short-tick: var(--color-tick-turquoise);--long-tick: var(--color-tick-papernest)}.highlighted .highlight--turquoise-red{--short-tick: var(--color-tick-turquoise);--long-tick: var(--color-tick-raspberry)}.highlighted .highlight--blue-red-yellow{--short-tick: var(--color-tick-papernest);--middle-tick: var(--color-tick-raspberry);--long-tick: var(--color-tick-yellow)}.highlighted .highlight--red-turquoise-yellow{--short-tick: var(--color-tick-raspberry);--middle-tick: var(--color-tick-turquoise);--long-tick: var(--color-tick-yellow)}.js-no-transitions{--tr-slow: 0s;--tr-base: 0s;--tr-fast: 0s}.counter{font-weight:var(--fw-medium);text-align:center;padding:var(--pd-xs)}.counter__number{color:var(--font-c-global)}@media(min-width: 768px){.counter{margin-bottom:0}}@media(min-width: 1280px){.counter{margin-bottom:0}}.el-trustpilot{display:flex;flex-flow:row wrap;margin-bottom:var(--mg-xs)}.el-trustpilot__stars{display:flex;flex-flow:row nowrap;align-items:center}.el-trustpilot__star{width:20px;height:20px;margin-right:4px}.el-trustpilot__p{color:var(--font-c-global-light);margin:0}.geo{display:flex;flex-flow:column nowrap;position:relative}.geo__autocomplete{background-color:var(--c-white);position:absolute;display:none;top:55px;width:100%;left:0;border-radius:var(--br-r-base);border:1px solid var(--br-c-base);z-index:10}.geo__autocomplete [class^=autocomplete-]{padding:var(--pd-xs);border-bottom:1px solid var(--br-c-base);transition:background var(--tr-base);cursor:pointer}.geo__autocomplete [class^=autocomplete-]:before{content:none}.geo__autocomplete [class^=autocomplete-]:hover{background-color:var(--bg-main-light)}.geo__autocomplete [class^=autocomplete-]:last-child{border-bottom:none}.geo .autocomplete-0{border-radius:var(--br-r-base) var(--br-r-base) 0 0}.geo .autocomplete-3{border-radius:0 0 var(--br-r-base) var(--br-r-base)}.geo__icon{position:absolute;height:25px;width:20px;left:20px;top:12px;z-index:10}.geo__input,.geo__button{border-radius:var(--br-r-base);margin-bottom:var(--mg-xs);width:100%;height:50px;outline:none}.geo__input{font-size:var(--fs-base);position:relative;z-index:1;border:1px solid var(--c-secondary);padding:0 var(--pd-lg) 0 var(--pd-2xl)}.geo__button{font-size:var(--fs-lg);border:none;cursor:pointer;transition:background-color var(--tr-base);padding:0 var(--pd-lg);color:var(--c-white);background-color:var(--c-secondary)}.geo__button:hover{background-color:var(--c-secondary-dark)}@media(min-width: 1280px){.geo__button{margin:0;z-index:1;position:absolute;top:0;right:0;width:auto;border-radius:0 var(--br-r-base) var(--br-r-base) 0}}body{--header-height: 60px}.ppn-chevron{position:absolute;width:10px;height:14px;right:var(--pd-xs);top:50%;transform:translateY(-50%);transition:transform var(--tr-base) ease}.header--title-style{font-weight:bold;color:var(--c-secondary);transition:color var(--tr-base) ease}.header--title-style:hover{color:var(--c-secondary)}input[type=checkbox],input[type=radio]{display:none}.header{--logo-width: 210px;--burger-height: 21px;--space-top-list: 60px;--menu-desktop-margin-left: 20vw;--header-overlay-offset: 7px;--width-desktop: 1100px;--shadow-menu: 0 3px 12px 0 hsla(var(--c-primary-h), var(--c-primary-s), var(--c-primary-l), 0.2);--lh-lg: 35px;--lh-md: 30px;--lh-base: 24px;--lh-sm: 18px;--js-num-col-deepest-menu-desktop: 1;--js-menu-desktop-width: 700px;--js-menu-desktop-left: calc(50% + (var(--logo-width)/2 - 100px));--deepest-menu-width: 50%}.header .js-header-space{position:relative;height:var(--header-height);width:100%}.nav{position:fixed;width:100%;height:var(--header-height);top:0;z-index:var(--zi-40);background:var(--c-white);transition:box-shadow var(--tr-base) ease-in}.nav.nav__has-shadow{box-shadow:0px 0px 7px 0px rgba(0,0,0,.15)}.nav__logo-link{position:fixed;top:0;height:var(--header-height);max-width:var(--logo-width);z-index:var(--zi-40);margin-right:var(--mg-lg)}.nav__logo-img{height:100%;margin-top:2%}.nav__burger{display:none}.nav__menu-container{position:absolute;z-index:var(--zi-20);overflow-y:scroll;-webkit-overflow-scrolling:touch;display:flex;flex-flow:row nowrap;height:100vh;max-height:100vh;top:-100vh;background:var(--c-white);transition:transform var(--tr-fast) ease var(--tr-fast)}.nav .overlay-menu__wrap{position:relative;width:100%}.nav__list{opacity:0;margin-top:var(--space-top-list);width:100%;z-index:var(--zi-20);transition:opacity var(--tr-fast) ease}.nav__item{-webkit-tap-highlight-color:rgba(0,0,0,0)}.nav__item.has-submenu,.nav__link{cursor:pointer}.is-ppn-domain .nav__item:nth-last-child(-n+2):not(:last-child):not(.has-submenu) .header--title-style{padding-right:0}.nav .ppn-chevron{right:0}.nav .lang-mobile{display:flex;border-color:var(--c-white);margin-top:var(--mg-xl)}.nav .lang-mobile__link{color:var(--font-c-global-light)}@media(min-width: 1280px){.nav .lang-mobile{display:none}}.nav .menu-lang{cursor:pointer;position:relative;display:flex;align-items:center;padding-right:calc(2*(var(--pd-xs)));color:var(--font-c-global-light);transition:color var(--tr-base)}.nav .menu-lang:hover{color:var(--c-secondary)}.nav .menu-lang:hover .menu-lang__content{color:var(--font-c-global-light)}.nav .menu-lang:hover:after{transform:translateY(-50%) scale(1.4, 0.7) rotate(90deg)}.nav .menu-lang__content{position:absolute;top:60px;width:auto;padding:var(--pd-xs) var(--pd-lg)}.nav .menu-lang__lang{padding-left:0;transition:color var(--tr-base)}.nav .menu-lang__lang.lang--selected{color:var(--font-c-global)}.nav .menu-lang__lang:hover{color:var(--c-primary)}.nav .menu-lang__lang::before{display:none}.nav .menu-lang__link{color:currentColor}.nav .menu-lang:after{content:">";pointer-events:none;position:absolute;right:0px;top:50%;transform:translateY(-50%) scale(0.7, 1.4);transition:transform var(--tr-base) ease,color var(--tr-base) ease-in}@media(max-width: 1279px){.nav .menu-lang{display:none}}.nav .menu-lang:hover:after{color:var(--c-secondary)}.nav .menu-lang:hover .menu-lang__content{opacity:1;pointer-events:all}@media(max-width: 1279px){.nav::after{content:"";position:absolute;width:100vw;height:var(--header-height);background:var(--c-white);z-index:var(--zi-30);opacity:.9}.overlay-menu{height:100vh;padding-bottom:100px;overflow-x:hidden}.nav__item.has-submenu,.nav__link{display:block}.buttons-container{display:none}.cta.cta--float{position:fixed;z-index:var(--zi-40);opacity:1;visibility:visible;left:50%;width:calc(100% - 40px);bottom:20px;border-radius:var(--br-r-base);box-shadow:0px 0px 5px 0px var(--c-white);transform:translateX(-50%)}}@media(max-width: 1279px)and (orientation: landscape){.cta.cta--float{top:calc(var(--header-height)/2);right:90px;left:unset;width:auto;min-width:170px;transform:translateY(-50%)}}@media(max-width: 1279px){.nav__burger{display:block;position:fixed;cursor:pointer;height:var(--burger-height);width:35px;top:calc((var(--header-height) - var(--burger-height))/2 - 1.5px);right:20px;z-index:var(--zi-40)}.nav__burger::before,.nav__burger::after,.nav__burger .burger-line{content:"";position:absolute;top:50%;height:3px;width:100%;border-radius:1.5px;background:var(--c-primary);transition:transform var(--tr-fast) ease,top var(--tr-fast) ease var(--tr-fast),opacity var(--tr-fast) ease var(--tr-fast)}.nav__burger::before{top:0}.nav__burger::after{top:100%}.nav__burger-input[type=checkbox]:checked~.nav__menu-container{transform:translateY(100vh);transition:transform var(--tr-fast) ease}.nav__burger-input[type=checkbox]:checked~.nav__menu-container .nav__list{opacity:1;transition:opacity var(--tr-fast) ease-in .15s}.nav__burger-input[type=checkbox]:checked~.nav__menu-container .buttons-container .cta--float{animation:disappearAppear calc(var(--tr-fast)*2) ease forwards}.nav__burger-input[type=checkbox]:checked+.nav__burger::after,.nav__burger-input[type=checkbox]:checked+.nav__burger::before{top:50%;transform:rotate(-45deg);transition:transform var(--tr-fast) ease var(--tr-fast),top var(--tr-fast) ease}.nav__burger-input[type=checkbox]:checked+.nav__burger::before{transform:rotate(45deg)}.nav__burger-input[type=checkbox]:checked+.nav__burger .burger-line{opacity:0;transition:opacity var(--tr-fast) ease}}.nav__item,.overlay-menu__item{position:relative;padding:var(--pd-lg) 0;border-bottom:1px solid var(--br-c-base)}.nav__item::before,.nav__item .deepest-menu__item:before,.overlay-menu__item::before,.overlay-menu__item .deepest-menu__item:before{display:none}.overlay-menu{position:fixed;min-height:100vh;width:100%;top:0;left:0;padding-top:var(--space-top-list);background:var(--c-white);z-index:var(--zi-30);box-shadow:10px 0 4px 0 rgba(0,0,0,.05)}.overlay-menu__title-container{position:relative;display:flex;flex-direction:row;align-items:center;cursor:default;padding:var(--pd-lg) 0;margin-bottom:calc(var(--mg-xs)*-1)}.overlay-menu__title-container::before{content:"";position:absolute;width:120vw;height:60px;background:var(--c-primary);border-radius:0;top:50%;margin-left:-10vw;opacity:.2;z-index:0}.overlay-menu__title-container .ppn-chevron{left:0;transform:translateY(-50%) rotate(180deg)}.overlay-menu__title-container::before{pointer-events:none}.overlay-menu__title-container .overlay-menu__title,.overlay-menu__title-container::after{font-size:var(--fs-lg);font-weight:bold;color:var(--c-primary)}.overlay-menu__title-container .overlay-menu__title{cursor:pointer;width:100%;display:block;padding-left:var(--pd-2xl);margin-bottom:0}.overlay-menu__label{position:relative;display:block;cursor:pointer;color:var(--c-secondary)}.overlay-menu__label-link{display:none;position:absolute;height:100%;width:100%;top:0;left:0}@media(min-width: 1280px){.overlay-menu__label-link{display:block}}.overlay-menu__label-title{position:relative;display:inline-block;max-width:80%}.overlay-menu__label-title::before{content:"";display:inline-block;box-sizing:unset;pointer-events:none;position:absolute;top:50%;left:50%;height:100%;width:100%;padding:calc(var(--pd-xs)/2) var(--pd-xs);background:var(--c-secondary);border-radius:var(--br-r-base);transform:translate(-50%, -50%)}@media(max-width: 1279px){.overlay-item-input[type=checkbox]+.overlay-menu{transform:translateX(-105%);transition:transform var(--tr-fast) ease var(--tr-fast)}.overlay-item-input[type=checkbox]+.overlay-menu .overlay-menu__title-container::before{transform:translateY(-50%) scaleY(0);transition:transform var(--tr-fast) ease}.overlay-item-input[type=checkbox]+.overlay-menu .overlay-menu__item,.overlay-item-input[type=checkbox]+.overlay-menu .overlay-menu__title-container{opacity:0;transition:opacity var(--tr-fast) ease}.overlay-item-input[type=checkbox]:checked+.overlay-menu{transform:translateX(0);transition:transform var(--tr-fast) ease}.overlay-item-input[type=checkbox]:checked+.overlay-menu .overlay-menu__title-container::before{transform:translateY(-50%) scaleY(1);transition:transform var(--tr-fast) ease var(--tr-fast)}.overlay-item-input[type=checkbox]:checked+.overlay-menu .overlay-menu__item,.overlay-item-input[type=checkbox]:checked+.overlay-menu .overlay-menu__title-container{opacity:1;transition:opacity var(--tr-fast) ease-in var(--tr-fast)}}.deepest-menu{overflow:hidden;height:auto;margin-bottom:calc((var(--pd-lg))*-1)}.deepest-menu__item{overflow:hidden;padding:0}.deepest-menu__item:first-child{margin-top:var(--mg-lg)}.deepest-menu__link{color:var(--font-c-global-light)}@media(max-width: 1279px){.deepest-menu-input[type=radio]+.overlay-menu__label .overlay-menu__label-title::before{opacity:0;transition:opacity var(--tr-base) ease-in}.deepest-menu-input[type=radio]~.deepest-menu .deepest-menu__item,.deepest-menu-input[type=radio]~.deepest-menu::after{content:"";height:0px;opacity:0;transition:height var(--tr-base) ease var(--tr-fast),opacity var(--tr-fast) ease-in}.deepest-menu-input[type=radio]~.deepest-menu::after{display:block}.deepest-menu-input[type=radio]:checked+.overlay-menu__label .ppn-chevron{transform:translateY(-50%) rotate(90deg)}.deepest-menu-input[type=radio]:checked+.overlay-menu__label .overlay-menu__label-title::before{opacity:.2;transition:opacity var(--tr-base) ease-in}.deepest-menu-input[type=radio]:checked~.deepest-menu .deepest-menu__item,.deepest-menu-input[type=radio]:checked~.deepest-menu::after{height:var(--lh-md);opacity:1;transition:height var(--tr-base) ease,opacity var(--tr-fast) ease-in var(--tr-fast)}}@media(min-width: 768px){body{--header-height: 75px}.header{--space-top-list: 75px}.overlay-menu .overlay-menu__wrap{display:grid;grid-template-columns:50% 50%}}@media(min-width: 768px)and (max-width: 1279px){.overlay-menu::before{content:"";position:absolute;width:100vw;height:100vh;background:var(--c-white);top:0;left:0}}@media(min-width: 768px){.overlay-menu__title-container{grid-column-start:1;grid-column-end:3}.overlay-menu__item{grid-column-start:1;grid-column-end:2;position:static;padding:var(--lh-sm) 0;border:none}.overlay-menu__label::before{content:"";position:absolute;right:0;top:50%;pointer-events:none;z-index:var(--zi-40);height:20px;width:20px;border-radius:0 20px 0 0;opacity:1;-webkit-clip-path:polygon(0% 0, 50% 50%, 100% 100%, 0% 100%);clip-path:polygon(0% 0, 50% 50%, 100% 100%, 0% 100%);background:var(--c-white);border-top:1px solid var(--br-c-base);border-right:1px solid var(--br-c-base);transform:translate(50%, -50%) rotate(45deg) !important;transition:unset}.deepest-menu{width:50%;overflow:visible;min-height:calc(100% - var(--lh-lg)*2);height:auto;position:absolute;z-index:var(--zi-30);pointer-events:none;top:calc(var(--lh-lg)*2 - var(--mg-xs) + var(--lh-base));left:50%;padding-left:var(--pd-lg)}.deepest-menu__item{display:inline-block;line-height:var(--lh-base);width:100%;padding:calc(var(--lh-sm)/2) 0}.deepest-menu__item:first-child{margin-top:0}.deepest-menu:before{content:"";position:absolute;bottom:0;height:100%;min-height:100%;left:0;top:0;width:1px;background:var(--br-c-base);opacity:0}}@media(min-width: 768px)and (max-width: 1279px){.overlay-menu__item:nth-child(2),.deepest-menu{margin-top:var(--mg-lg);top:var(--header-height)}.overlay-menu__title-container{height:var(--header-height)}.overlay-menu__label .ppn-chevron{display:none}.deepest-menu-input[type=radio]+.overlay-menu__label:before{-webkit-clip-path:polygon(0 0, 0 100%, 100% 100%, 0% 0%);clip-path:polygon(0 0, 0 100%, 100% 100%, 0% 0%);transition:-webkit-clip-path var(--tr-fast) ease-in var(--tr-fast);transition:clip-path var(--tr-fast) ease-in var(--tr-fast);transition:clip-path var(--tr-fast) ease-in var(--tr-fast), -webkit-clip-path var(--tr-fast) ease-in var(--tr-fast)}.deepest-menu-input[type=radio]~.deepest-menu .deepest-menu__item,.deepest-menu-input[type=radio]~.deepest-menu:after{height:auto;transition:opacity var(--tr-fast) ease-in}.deepest-menu-input[type=radio]~.deepest-menu:before{opacity:0;transition:opacity var(tr-fast)}.deepest-menu-input[type=radio]:checked+.overlay-menu__label:before{opacity:1;-webkit-clip-path:polygon(0 0, 100% 0, 100% 100%, 0 0);clip-path:polygon(0 0, 100% 0, 100% 100%, 0 0);transition:opacity 0s,-webkit-clip-path var(--tr-base) ease;transition:opacity 0s,clip-path var(--tr-base) ease;transition:opacity 0s,clip-path var(--tr-base) ease,-webkit-clip-path var(--tr-base) ease}.deepest-menu-input[type=radio]:checked~.deepest-menu{pointer-events:all}.deepest-menu-input[type=radio]:checked~.deepest-menu .deepest-menu__item,.deepest-menu-input[type=radio]:checked~.deepest-menu:after{opacity:1;height:auto;transition:opacity var(--tr-fast) ease-in}.deepest-menu-input[type=radio]:checked~.deepest-menu:before{opacity:1;transition:opacity var(tr-fast) ease-in var(tr-fast)}}@media(min-width: 768px)and (max-width: 1279px)and (orientation: landscape){.deepest-menu{-moz-column-count:2;column-count:2}}@media(min-width: 1280px){.nav__menu-container{overflow:visible;display:grid;grid-template-columns:var(--logo-width) auto auto;height:var(--header-height);top:0;left:50%;background:none;transform:translateX(-50%)}.nav__item.has-submenu::after{content:">";pointer-events:none;position:absolute;right:0;top:50%;color:var(--c-secondary);transform:translateY(-50%) scale(0.7, 1.4)}.nav__logo-link{padding-right:var(--pd-lg)}.nav__logo-link::after{content:"";position:absolute;right:0;top:0;height:50%;width:1px;background:var(--br-c-base);transform:translateY(50%)}.nav__list{grid-column-start:2;display:flex;flex-flow:row nowrap;height:var(--header-height);margin-top:0;padding-left:var(--pd-lg);opacity:1}.nav__link{display:flex;align-items:center;line-height:var(--lh-sm)}.nav .cta{margin-bottom:unset}.nav .buttons-container{display:flex;flex-flow:row-reverse nowrap;align-items:center}.nav .buttons-container.container{padding:0;width:auto}.nav .buttons-container .cta:last-child:not(:nth-child(2)){margin-left:var(--mg-lg)}.nav .buttons-container .cta:nth-child(2){background:none;border:none;color:var(--c-primary);transition:color var(tr-fast) ease-in}.nav .buttons-container .cta:nth-child(2):hover{color:var(--text-main)}.nav__item.has-submenu>.nav__link::before,.nav__item.has-submenu>.nav__link::after{content:"";position:absolute;z-index:var(--zi-40);opacity:0;left:50%;bottom:calc(var(--header-overlay-offset) - 1px);height:7px;width:34px;-webkit-clip-path:polygon(30% 0, 70% 0%, 100% 100%, 0% 100%);clip-path:polygon(30% 0, 70% 0%, 100% 100%, 0% 100%);background:var(--bg-main-light);transform:translateX(-50%)}.nav__item.has-submenu>.nav__link::before{transition:opacity var(--tr-fast)}.nav__item.has-submenu>.nav__link::after{height:6px;width:32px;background:var(--c-white);transition:opacity var(--tr-base) ease-in}.nav__item{display:flex;flex-flow:row wrap;align-content:center;height:var(--header-height);padding:0;border:none}.nav__item .nav__link:hover{color:var(--c-secondary)}.nav__item .header--title-style,.nav__item.has-submenu::after,.nav__item .nav__link{font-weight:normal;padding:0 var(--pd-2xl) 0 0;color:var(--font-c-global-light);transition:color var(--tr-base) ease-in}.nav__item.has-submenu::after{padding:0;transform:translate(calc(var(--pd-lg) * -1), -50%) scale(0.7, 1.4);transition:transform var(--tr-base) ease,color var(--tr-base) ease-in}.nav__item.has-submenu:hover .nav__link,.nav__item.has-submenu:hover::after{color:var(--c-secondary)}.nav__item.has-submenu:hover .nav__link::before,.nav__item.has-submenu:hover .nav__link::after{opacity:1}.nav__item.has-submenu:hover .nav__link::before{transition:opacity var(--tr-fast) ease-in var(--tr-fast)}.nav__item.has-submenu:hover .overlay-menu{opacity:1;pointer-events:all}.nav__item.has-submenu:hover .overlay-menu__label{opacity:1;transform:translateY(0);transition:opacity var(--tr-base) ease-in var(--tr-fast),transform var(--tr-fast) ease var(--tr-fast)}.nav__item.has-submenu:hover .overlay-menu .item-first--active .deepest-menu{pointer-events:all;opacity:1;transition:opacity var(--tr-base) ease-in var(--tr-fast)}.nav__item.has-submenu:hover::after{transform-origin:center;transform:translate(calc(var(--pd-lg) * -1), -50%) scale(1.4, 0.7) rotate(90deg)}.overlay-menu{overflow:visible;grid-auto-rows:max-content;width:var(--js-menu-desktop-width);min-height:auto;padding:var(--pd-lg);top:calc(var(--header-height) - var(--header-overlay-offset));left:var(--js-menu-desktop-left);transform:translateX(-50%);opacity:0;pointer-events:none;border-radius:var(--br-r-lg);border:1px solid var(--bg-main-light);box-shadow:0 3px 12px 0 hsla(var(--c-primary-h), var(--c-primary-s), var(--c-primary-l), 0.2);transition:opacity var(--tr-fast) ease-in}.overlay-menu .overlay-menu__wrap{max-height:100%;padding-bottom:var(--pd-lg);height:var(--js-overlay-desktop-height);grid-template-columns:calc(100% - var(--deepest-menu-width)) var(--deepest-menu-width)}.overlay-menu__title-container{height:0;display:none}.overlay-menu__label-title{max-width:100%}.overlay-menu__label-title::before{opacity:0}.overlay-menu__label{padding-right:var(--pd-lg);transform:translateY(10px);z-index:var(--zi-40);opacity:0;transition:opacity var(--tr-slow) ease-in,transform 0s var(--tr-base)}.overlay-menu__label .overlay-menu__label-title{font-weight:bold}.overlay-menu__label:before{transition:unset}.overlay-menu__item{padding:var(--pd-lg) 0;z-index:var(--zi-40)}.overlay-menu__item:hover .overlay-menu__label-title,.overlay-menu__item.item-first--active .overlay-menu__label-title{color:var(--c-secondary);transition:color var(tr-normal) ease}.overlay-menu__item:hover .overlay-menu__label::before,.overlay-menu__item.item-first--active .overlay-menu__label::before{-webkit-clip-path:polygon(0 0, 100% 0, 100% 100%, 0 0);clip-path:polygon(0 0, 100% 0, 100% 100%, 0 0);transition:-webkit-clip-path var(--tr-fast) ease-in var(--tr-fast);transition:clip-path var(--tr-fast) ease-in var(--tr-fast);transition:clip-path var(--tr-fast) ease-in var(--tr-fast), -webkit-clip-path var(--tr-fast) ease-in var(--tr-fast)}.overlay-menu__item:hover .deepest-menu,.overlay-menu__item.item-first--active .deepest-menu{pointer-events:all}.overlay-menu__item:hover .deepest-menu .deepest-menu__item,.overlay-menu__item.item-first--active .deepest-menu .deepest-menu__item{opacity:1;transition:opacity var(--tr-fast) ease-in var(--tr-fast)}.overlay-menu__item:hover .deepest-menu::before,.overlay-menu__item.item-first--active .deepest-menu::before{opacity:1;transition:unset}.overlay-menu__item.item-first--active .deepest-menu{pointer-events:none;opacity:0}.deepest-menu{width:var(--deepest-menu-width);top:calc(var(--pd-lg)*-1);padding:var(--pd-lg) 0 var(--pd-lg) var(--pd-lg);left:calc(100% - var(--deepest-menu-width));min-height:100%;-moz-columns:var(--js-num-col-deepest-menu-desktop);columns:var(--js-num-col-deepest-menu-desktop);-moz-column-break-inside:avoid;break-inside:avoid;transform:translateY(var(--pd-lg))}.deepest-menu__item{height:var(--lh-lg);padding:0 var(--lh-sm) 0 0;opacity:0;transition:opacity var(--tr-fast) ease-in}.deepest-menu__link{line-height:var(--lh-sm)}.deepest-menu::before{top:var(--pd-lg);transition:unset;transform:translateY(calc(var(--pd-lg) * -1))}a.cta.cta--float{display:none}}
+</style><link rel='stylesheet' href='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/css/papernest/_generic.3b7492570bc6b85f6ded.css' id='_generic'/><link rel='stylesheet' href='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/css/papernest/footer.a1830c56e80611d2a1af.css' id='footer'/><link rel='stylesheet' href='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/css/papernest/hero.e1cba2ed412da0e21af1.css' id='hero'/><link rel='stylesheet' href='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/css/papernest/wysiwyg.a7f373fc93bf43870760.css' id='wysiwyg'/> <link rel="shortcut icon" href="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2021/07/favicon-papernest.svg">
+    <link rel="stylesheet" href="https://d11o8pt3cttu38.cloudfront.net/wp-content/build/css/tailwind.ba829780b972b9d972a646089a170812.css" id="tailwind" />
+        </head>
+
+<body class="papernest-page-template-default single single-papernest-page postid-3953 wp-custom-logo wp-embed-responsive lugia-theme js-dl-active call-opened group-blog has-header-image has-sidebar colors-light" id="body">
+    <style>
+/* Mobile menu toggle functionality */
+#js-burger-input:checked ~ nav ~ #mobile-menu {
+    display: block !important;
+}
+
+#js-burger-input:checked ~ nav label span:first-child {
+    transform: rotate(45deg);
+    position: relative;
+    top: 11px;
+}
+
+#js-burger-input:checked ~ nav label span:nth-child(2) {
+    opacity: 0;
+}
+
+#js-burger-input:checked ~ nav label span:last-child {
+    transform: rotate(-45deg);
+    position: relative;
+    top: -11px;
+}
+
+/* Mobile dropdown functionality */
+.mobile-dropdown-toggle:checked + .mobile-dropdown-button .mobile-dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.mobile-dropdown-toggle:checked ~ .mobile-dropdown-content {
+    display: block !important;
+}
+
+.mobile-dropdown-toggle:checked + .mobile-dropdown-button span {
+    color: #0FC4B2 !important;
+}
+
+.mobile-dropdown-toggle:checked + .mobile-dropdown-button .mobile-dropdown-arrow path {
+    fill: #0FC4B2 !important;
+}
+
+.mobile-dropdown-arrow {
+    transition: transform 0.3s ease;
+}
+
+/* Ensure all dropdowns are closed by default */
+.group .absolute {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+}
+
+.group:hover .absolute {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto;
+}
+
+/* Create a bridge area to maintain hover state between button and dropdown */
+.group .absolute::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 0;
+    right: 0;
+    height: 16px;
+    background: transparent;
+    pointer-events: auto;
+}
+
+/* Improved dropdown positioning and animations */
+.group .absolute {
+    transform: translateY(-5px);
+    transition: all 0.2s ease-in-out;
+}
+
+.group:hover .absolute {
+    transform: translateY(0);
+}
+
+/* Ensure dropdowns stay within viewport */
+.group .absolute.right-0 {
+    transform-origin: top right;
+}
+
+.group .absolute.left-0 {
+    transform-origin: top left;
+}
+
+/* Change parent text color when dropdown is open */
+.group:hover .mobile-dropdown-button span,
+.group:hover button span {
+    color: #0FC4B2 !important;
+}
+
+/* Rotate arrow when dropdown is open */
+.group:hover svg path {
+    transition: all 0.2s ease-in-out;
+}
+
+.group:hover .mobile-dropdown-button svg,
+.group:hover button svg {
+    transform: rotate(180deg);
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Enhance button hover states */
+.group button:hover,
+.group .mobile-dropdown-button:hover {
+    background-color: #F0F1F3 !important;
+    transition: background-color 0.2s ease-in-out;
+}
+
+/* Ensure dropdowns always appear above other elements */
+.group .absolute {
+    z-index: 9999 !important;
+}
+
+/* Mobile specific fixes */
+@media (max-width: 1279px) {
+    .group .absolute {
+        display: none !important;
+    }
+    
+    .group:hover .absolute {
+        display: none !important;
+    }
+}
+</style>
+
+<header class="fixed top-0 left-0 right-0 bg-white border-b border-[#E0E1E5] z-50">
+    <div class="md:container lg:mx-auto md:max-w-screen-2xl">
+        <!-- Mobile menu checkbox (must be outside nav for CSS sibling selector) -->
+        <input type="checkbox" autocomplete="off" id="js-burger-input" class="hidden" name="burger">
+        
+        <nav class="relative flex items-center justify-between lg:px-4 py-4">
+            <!-- Mobile Logo and Menu Container (fixed positioning to prevent movement) -->
+            <div class="xl:hidden flex items-center justify-between w-full px-4 relative z-50">
+                <a href="https://www.papernest.it/" class="flex items-center">
+                    <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/themes/pn-origami/assets/papernest/images/pn-logo.svg" alt="papernest" loading="lazy">
+                </a>
+                
+                <label for="js-burger-input" class="cursor-pointer">
+                    <div class="w-6 h-6 flex flex-col justify-between">
+                        <span class="w-full h-0.5 bg-gray-800 transform transition-all duration-300"></span>
+                        <span class="w-full h-0.5 bg-gray-800 transform transition-all duration-300"></span>
+                        <span class="w-full h-0.5 bg-gray-800 transform transition-all duration-300"></span>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Desktop Logo (separate for desktop) -->
+            <a href="https://www.papernest.it/" class="hidden xl:flex items-center relative z-50">
+                <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/themes/pn-origami/assets/papernest/images/pn-logo.svg" alt="papernest" loading="lazy">
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden xl:flex items-center gap-[40px] w-full justify-between absolute left-0 top-0 h-full px-4 py-4">
+                <!-- Logo placeholder to maintain spacing -->
+                <div class="flex items-center">
+                    <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/themes/pn-origami/assets/papernest/images/pn-logo.svg" alt="papernest" loading="lazy" class="invisible">
+                </div>
+                
+                <div class="flex items-center gap-[40px] w-full justify-between ml-4">
+                <!-- Menu Items -->
+                <div class="flex items-start gap-4">
+                                                    <div class="relative group">
+                                    <button class="flex items-center gap-4 px-4 py-2 bg-[#F7F7F9] border-none rounded text-[#63697F] hover:text-secondary-500 h-[38px] cursor-pointer " style="min-width: auto;">
+                                        <span class="font-['Avenir'] text-base whitespace-nowra hover:text-secondary-500 group-hover:text-secondary-500">Fornitori Luce e Gas</span>
+                                        <svg class="w-[14px] h-[14px]" fill="none" stroke="#63697F" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </button>
+                                    
+                                                                        <!-- Dropdown Menu -->
+                                    <div class="absolute left-0 top-full mt-2 w-[400px] rounded-md shadow-lg ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[9999]">
+                                        <div class="py-2 px-2 bg-[#F7F7F9] rounded-md w-[500px]">
+                                                                                        
+                                            <div class="grid grid-cols-2 gap-x-4">
+                                                                                                                                                            <div class="col-span-1">
+                                                                                                                            <div class="px-4 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100 mb-1">Enel</div>                                                                                                                        
+                                                                                                                                                                                                <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/numero-verde-contatti-assistenza/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Enel numero verde</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Enel offerte</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/voltura/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Enel voltura</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/subentro/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Enel subentro</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/allaccio/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Enel allaccio</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutto su Enel</a>                                                                                                                                                                                    </div>
+                                                                                                            <div class="col-span-1">
+                                                                                                                            <div class="px-4 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100 mb-1">Eni Plenitude</div>                                                                                                                        
+                                                                                                                                                                                                <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/numero-verde-contatti-assistenza/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Eni Plenitude numero verde</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Eni Plenitude offerte</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/recensioni/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Eni Plenitude recensioni</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/voltura/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Eni Plenitude voltura</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/subentro/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Eni Plenitude subentro</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/allaccio/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Eni Plenitude allaccio</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutto su Eni Plenitude</a>                                                                                                                                                                                    </div>
+                                                                                                            <div class="col-span-1">
+                                                                                                                            <div class="px-4 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100 mb-1">A2A</div>                                                                                                                        
+                                                                                                                                                                                                <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/numero-verde-contatti-assistenza/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">A2A numero verde</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">A2A offerte</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/voltura/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">A2A voltura</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/subentro/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">A2A subentro</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/allaccio/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">A2A allaccio</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutto su A2A</a>                                                                                                                                                                                    </div>
+                                                                                                            <div class="col-span-1">
+                                                                                                                            <div class="px-4 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100 mb-1">Iren</div>                                                                                                                        
+                                                                                                                                                                                                <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/contatti/numero-verde/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Iren numero verde</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/offerte/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Iren offerte</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/recensioni/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Iren recensioni</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/voltura/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Iren voltura</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/subentro/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Iren subentro</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/allaccio/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Iren allaccio</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutto su Iren</a>                                                                                                                                                                                    </div>
+                                                                                                            <div class="col-span-1">
+                                                                                                                            <div class="px-4 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100 mb-1">Octopus Energy</div>                                                                                                                        
+                                                                                                                                                                                                <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/numero-verde-contatti-assistenza/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Octopus Energy numero verde</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/recensioni/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Octopus Energy recensioni</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutto su Octopus Energy</a>                                                                                                                                                                                    </div>
+                                                                                                            <div class="col-span-1">
+                                                                                                                            <div class="px-4 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100 mb-1">Engie</div>                                                                                                                        
+                                                                                                                                                                                                <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/numero-verde-contatti-assistenza/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Engie numero verde</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Engie offerte</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/recensioni/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Engie opinioni</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/voltura/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Engie voltura</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutto su Engie</a>                                                                                                                                                                                    </div>
+                                                                                                            <div class="col-span-1">
+                                                                                                                            <div class="px-4 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100 mb-1">Hera Comm</div>                                                                                                                        
+                                                                                                                                                                                                <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/numero-verde-contatti-assistenza/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Hera numero verde</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Hera offerte</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/voltura/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Hera voltura</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/subentro/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Hera subentro</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/allaccio/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Hera allaccio</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutto su Hera</a>                                                                                                                                                                                    </div>
+                                                                                                            <div class="col-span-1">
+                                                                                                                            <div class="px-4 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100 mb-1">Informazioni utili sui fornitori</div>                                                                                                                        
+                                                                                                                                                                                                <a href="https://www.papernest.it/luce-gas/guida/numeri-verdi-assistenza/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Assistenza clienti energia</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutti i fornitori luce e gas</a>                                                                                                                                    <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Prezzo PUN oggi</a>                                                                                                                                                                                    </div>
+                                                                                                                                                </div>
+                                        </div>
+                                    </div>
+                                                                    </div>
+                                                                <div class="relative group">
+                                    <button class="flex items-center gap-4 px-4 py-2 bg-[#F7F7F9] border-none rounded text-[#63697F] hover:text-secondary-500 h-[38px] cursor-pointer " style="min-width: auto;">
+                                        <span class="font-['Avenir'] text-base whitespace-nowra hover:text-secondary-500 group-hover:text-secondary-500">Offerte</span>
+                                        <svg class="w-[14px] h-[14px]" fill="none" stroke="#63697F" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </button>
+                                    
+                                                                        <!-- Dropdown Menu -->
+                                    <div class="absolute left-0 top-full mt-2 w-[400px] rounded-md shadow-lg ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[9999]">
+                                        <div class="py-2 px-2 bg-[#F7F7F9] rounded-md w-[500px]">
+                                                                                        
+                                            <div class="grid grid-cols-2 gap-x-4">
+                                                                                                                                                            <a href="https://www.papernest.it/luce-gas/risultati-preventivo/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Comparatore offerte luce e gas</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/compara/offerte-luce-gas/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Offerte luce e gas</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/compara/offerte-luce/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Offerte luce</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/compara/offerte-gas/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Offerte gas</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/compara/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutte le offerte per la casa</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/business/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutte le offerte per il business</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/compara/simulatore-bolletta-luce-gas/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Simulatore bolletta</a>                                                                                                                                                </div>
+                                        </div>
+                                    </div>
+                                                                    </div>
+                                                                <div class="relative group">
+                                    <button class="flex items-center gap-4 px-4 py-2 bg-[#F7F7F9] border-none rounded text-[#63697F] hover:text-secondary-500 h-[38px] cursor-pointer " style="min-width: auto;">
+                                        <span class="font-['Avenir'] text-base whitespace-nowra hover:text-secondary-500 group-hover:text-secondary-500">Operazioni</span>
+                                        <svg class="w-[14px] h-[14px]" fill="none" stroke="#63697F" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </button>
+                                    
+                                                                        <!-- Dropdown Menu -->
+                                    <div class="absolute left-0 top-full mt-2 w-[400px] rounded-md shadow-lg ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[9999]">
+                                        <div class="py-2 px-2 bg-[#F7F7F9] rounded-md w-[500px]">
+                                                                                        
+                                            <div class="grid grid-cols-2 gap-x-4">
+                                                                                                                                                            <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Voltura</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Subentro</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Allaccio</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/trasloco/attivazione-contatore/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Prima attivazione</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/trasloco/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutte le operazioni luce e gas</a>                                                                                                                                                </div>
+                                        </div>
+                                    </div>
+                                                                    </div>
+                                                                <div class="relative group">
+                                    <button class="flex items-center gap-4 px-4 py-2 bg-[#F7F7F9] border-none rounded text-[#63697F] hover:text-secondary-500 h-[38px] cursor-pointer " style="min-width: auto;">
+                                        <span class="font-['Avenir'] text-base whitespace-nowra hover:text-secondary-500 group-hover:text-secondary-500">Bollette</span>
+                                        <svg class="w-[14px] h-[14px]" fill="none" stroke="#63697F" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </button>
+                                    
+                                                                        <!-- Dropdown Menu -->
+                                    <div class="absolute left-0 top-full mt-2 w-[400px] rounded-md shadow-lg ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[9999]">
+                                        <div class="py-2 px-2 bg-[#F7F7F9] rounded-md w-[500px]">
+                                                                                        
+                                            <div class="grid grid-cols-2 gap-x-4">
+                                                                                                                                                            <a href="https://www.papernest.it/luce-gas/bolletta/luce/come-pagare/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Come pagare la bolletta</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/bolletta/luce/come-leggere/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Come leggere la bolletta</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/bolletta/morosita/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Morosità e insoluti</a>                                                                                                            <a href="https://www.papernest.it/luce-gas/bolletta/" class="block px-4 py-2 text-sm text-gray-700 hover:text-secondary-500 rounded-sm">Tutto sulle bollette</a>                                                                                                                                                </div>
+                                        </div>
+                                    </div>
+                                                                    </div>
+                                                </div>
+
+                <!-- Right Side Buttons -->
+                <div class="flex items-center gap-4 ml-auto">
+                                        
+                    <!-- Left CTA Button -->
+                    
+                    <!-- Right CTA Button -->
+                                        <a href="tel:0294756803" target="_self" class="flex justify-center items-center px-4 py-2 gap-2 rounded h-[40px] font-['Avenir'] font-medium text-base whitespace-nowrap hover:text-white bg-[#5A52FF] text-white hover:bg-[#5A52FF]/90 hover:text-white">
+                        02 94 75 68 03                    </a>
+                    
+                    <!-- User Icon Button -->
+                    
+                    <div class="w-[1px] h-[30px] bg-black"></div>
+
+                    <!-- Language Selector -->
+                                        <div class="relative group">
+                        <div class="flex items-center gap-2 cursor-pointer">
+                            <!-- Line separator -->
+                            <div class="h-0 border border-black transform rotate-90 flex-none order-0"></div>
+                            <!-- Current Language Text -->
+                            <span class="font-normal text-base leading-[19px] text-black flex-none order-1">IT</span>
+                            <!-- Arrow -->
+                            <div class="order-2 relative">
+                                <svg width="12" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8 9.56621L0 1.56621L1.06674 0.499466L8 7.42406L14.9333 0.499466L16 1.56621L8 9.56621Z" fill="black"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Language Dropdown -->
+                        <div class="absolute right-0 top-full mt-4 w-24 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[9999]">
+                            <div class="py-1">
+                                <a href="https://www.papernest.com/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">FR</a>
+                                <a href="https://www.papernest.es/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">ES</a>
+                                <a href="https://www.papernest.it/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">IT</a>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="xl:hidden hidden fixed top-0 left-0 right-0 bottom-0 bg-gray-50 z-40 overflow-y-auto" id="mobile-menu">
+                <!-- Mobile Menu Content (starts below header) -->
+                <div class="pt-[72px]"></div>
+                <div class="px-0 py-4 space-y-0">
+                                                    <div class="relative">
+                                    <input type="checkbox" id="mobile-dropdown-1" class="mobile-dropdown-toggle hidden" autocomplete="off">
+                                    <label for="mobile-dropdown-1" class="mobile-dropdown-button flex items-center justify-between w-full px-4 py-4 text-lg font-normal text-gray-700 cursor-pointer border-b border-gray-200 bg-white">
+                                        <span>Fornitori Luce e Gas</span>
+                                        <svg class="mobile-dropdown-arrow ml-2" width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M7 8.49953L0 1.49953L0.933399 0.566132L7 6.62515L13.0666 0.566132L14 1.49953L7 8.49953Z" fill="currentColor"/>
+                                        </svg>
+                                    </label>
+                                    
+                                                                        <div class="mobile-dropdown-content hidden bg-white space-y-0 px-2">
+                                                                                        <div class="px-3 py-1 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                                                                                                            Enel                                                                                                    </div>
+                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/numero-verde-contatti-assistenza/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Enel numero verde                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Enel offerte                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/voltura/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Enel voltura                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/subentro/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Enel subentro                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/allaccio/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Enel allaccio                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutto su Enel                                                    </a>
+                                                                                                    <div class="px-3 py-1 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                                                                                                            Eni Plenitude                                                                                                    </div>
+                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/numero-verde-contatti-assistenza/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Eni Plenitude numero verde                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Eni Plenitude offerte                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/recensioni/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Eni Plenitude recensioni                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/voltura/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Eni Plenitude voltura                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/subentro/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Eni Plenitude subentro                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/allaccio/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Eni Plenitude allaccio                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutto su Eni Plenitude                                                    </a>
+                                                                                                    <div class="px-3 py-1 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                                                                                                            A2A                                                                                                    </div>
+                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/numero-verde-contatti-assistenza/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        A2A numero verde                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        A2A offerte                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/voltura/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        A2A voltura                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/subentro/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        A2A subentro                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/allaccio/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        A2A allaccio                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutto su A2A                                                    </a>
+                                                                                                    <div class="px-3 py-1 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                                                                                                            Iren                                                                                                    </div>
+                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/contatti/numero-verde/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Iren numero verde                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/offerte/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Iren offerte                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/recensioni/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Iren recensioni                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/voltura/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Iren voltura                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/subentro/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Iren subentro                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/allaccio/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Iren allaccio                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren-2/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutto su Iren                                                    </a>
+                                                                                                    <div class="px-3 py-1 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                                                                                                            Octopus Energy                                                                                                    </div>
+                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/numero-verde-contatti-assistenza/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Octopus Energy numero verde                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/recensioni/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Octopus Energy recensioni                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutto su Octopus Energy                                                    </a>
+                                                                                                    <div class="px-3 py-1 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                                                                                                            Engie                                                                                                    </div>
+                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/numero-verde-contatti-assistenza/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Engie numero verde                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Engie offerte                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/recensioni/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Engie opinioni                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/voltura/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Engie voltura                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutto su Engie                                                    </a>
+                                                                                                    <div class="px-3 py-1 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                                                                                                            Hera Comm                                                                                                    </div>
+                                                                                                    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/numero-verde-contatti-assistenza/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Hera numero verde                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Hera offerte                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/voltura/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Hera voltura                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/subentro/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Hera subentro                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/allaccio/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Hera allaccio                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutto su Hera                                                    </a>
+                                                                                                    <div class="px-3 py-1 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                                                                                                            Informazioni utili sui fornitori                                                                                                    </div>
+                                                                                                    <a href="https://www.papernest.it/luce-gas/guida/numeri-verdi-assistenza/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Assistenza clienti energia                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutti i fornitori luce e gas                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Prezzo PUN oggi                                                    </a>
+                                                                                        </div>
+                                                                    </div>
+                                                                <div class="relative">
+                                    <input type="checkbox" id="mobile-dropdown-2" class="mobile-dropdown-toggle hidden" autocomplete="off">
+                                    <label for="mobile-dropdown-2" class="mobile-dropdown-button flex items-center justify-between w-full px-4 py-4 text-lg font-normal text-gray-700 cursor-pointer border-b border-gray-200 bg-white">
+                                        <span>Offerte</span>
+                                        <svg class="mobile-dropdown-arrow ml-2" width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M7 8.49953L0 1.49953L0.933399 0.566132L7 6.62515L13.0666 0.566132L14 1.49953L7 8.49953Z" fill="currentColor"/>
+                                        </svg>
+                                    </label>
+                                    
+                                                                        <div class="mobile-dropdown-content hidden bg-white space-y-0 px-2">
+                                                                                            <a href="https://www.papernest.it/luce-gas/risultati-preventivo/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Comparatore offerte luce e gas                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/compara/offerte-luce-gas/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Offerte luce e gas                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/compara/offerte-luce/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Offerte luce                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/compara/offerte-gas/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Offerte gas                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/compara/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutte le offerte per la casa                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/business/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutte le offerte per il business                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/compara/simulatore-bolletta-luce-gas/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Simulatore bolletta                                                    </a>
+                                                                                        </div>
+                                                                    </div>
+                                                                <div class="relative">
+                                    <input type="checkbox" id="mobile-dropdown-3" class="mobile-dropdown-toggle hidden" autocomplete="off">
+                                    <label for="mobile-dropdown-3" class="mobile-dropdown-button flex items-center justify-between w-full px-4 py-4 text-lg font-normal text-gray-700 cursor-pointer border-b border-gray-200 bg-white">
+                                        <span>Operazioni</span>
+                                        <svg class="mobile-dropdown-arrow ml-2" width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M7 8.49953L0 1.49953L0.933399 0.566132L7 6.62515L13.0666 0.566132L14 1.49953L7 8.49953Z" fill="currentColor"/>
+                                        </svg>
+                                    </label>
+                                    
+                                                                        <div class="mobile-dropdown-content hidden bg-white space-y-0 px-2">
+                                                                                            <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Voltura                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Subentro                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Allaccio                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/trasloco/attivazione-contatore/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Prima attivazione                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/trasloco/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutte le operazioni luce e gas                                                    </a>
+                                                                                        </div>
+                                                                    </div>
+                                                                <div class="relative">
+                                    <input type="checkbox" id="mobile-dropdown-4" class="mobile-dropdown-toggle hidden" autocomplete="off">
+                                    <label for="mobile-dropdown-4" class="mobile-dropdown-button flex items-center justify-between w-full px-4 py-4 text-lg font-normal text-gray-700 cursor-pointer border-b border-gray-200 bg-white">
+                                        <span>Bollette</span>
+                                        <svg class="mobile-dropdown-arrow ml-2" width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M7 8.49953L0 1.49953L0.933399 0.566132L7 6.62515L13.0666 0.566132L14 1.49953L7 8.49953Z" fill="currentColor"/>
+                                        </svg>
+                                    </label>
+                                    
+                                                                        <div class="mobile-dropdown-content hidden bg-white space-y-0 px-2">
+                                                                                            <a href="https://www.papernest.it/luce-gas/bolletta/luce/come-pagare/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Come pagare la bolletta                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/bolletta/luce/come-leggere/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Come leggere la bolletta                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/bolletta/morosita/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Morosità e insoluti                                                    </a>
+                                                                                                        <a href="https://www.papernest.it/luce-gas/bolletta/" class="block px-6 py-3 text-base font-normal text-gray-600 hover:text-secondary-500 border-b border-gray-100">
+                                                        Tutto sulle bollette                                                    </a>
+                                                                                        </div>
+                                                                    </div>
+                                                    <div class="px-4 py-6 space-y-3 xl:mx-4 xl:rounded-md">
+                                                <a href="tel:0294756803" target="_self" class="block px-6 py-4 rounded-md text-center text-base font-medium text-white hover:text-white bg-[#5A52FF] hover:bg-[#5A52FF]/90">
+                            02 94 75 68 03                        </a>
+                                                
+                                            </div>
+                                            <div class="border-t border-gray-200 px-4 py-4 xl:mx-4 xl:rounded-md">
+                            <div class="relative">
+                                <input type="checkbox" id="mobile-language-dropdown" class="mobile-dropdown-toggle hidden" autocomplete="off">
+                                <label for="mobile-language-dropdown" class="mobile-dropdown-button flex items-center gap-2 cursor-pointer">
+                                    <div class="w-px h-4 bg-black"></div>
+                                    <span class="text-base font-normal text-black">IT</span>
+                                    <svg class="mobile-dropdown-arrow w-3 h-3 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </label>
+                                
+                                <div class="mobile-dropdown-content hidden w-full">
+                                    <div class="py-1">
+                                        <a href="https://www.papernest.com/" class="block px-2 py-2 text-sm text-gray-700">FR</a>
+                                        <a href="https://www.papernest.es/" class="block px-2 py-2 text-sm text-gray-700">ES</a>
+                                        <a href="https://www.papernest.it/" class="block px-2 py-2 text-sm text-gray-700">IT</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+    </div>
+</header>
+
+<!-- Add necessary spacing below header -->
+<div class="h-[72px]"></div><!-- <div> <svg> and the <symbol> inside-->
+<div class="sprite-container" style="display:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <symbol id="call" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M22.223 15.985c-1.511 0-2.993-.237-4.4-.7-.62-.212-1.373-.024-1.766.38l-2.828 2.133C9.968 16.075 7.9 14.008 6.2 10.772L8.29 7.997a1.79 1.79 0 0 0 .44-1.815 14.006 14.006 0 0 1-.702-4.405C8.028.797 7.23 0 6.25 0H1.778C.797 0 0 .797 0 1.777 0 14.031 9.969 24 22.223 24A1.78 1.78 0 0 0 24 22.222v-4.46c0-.98-.797-1.777-1.777-1.777"></path></symbol>
+        <symbol id="app" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="nonzero" d="M20 18c1.1 0 1.99-.9 1.99-2L22 5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2H0c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2h-4zM4 5h16v11H4V5zm8 14c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"></path></symbol>
+        <symbol id="download" viewBox="0 0 15 13"><g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"><path fill="none" d="M1.513 5.991v4.423c0 1.056.781 1.912 1.744 1.912h8.472c.962 0 1.744-.856 1.744-1.912V5.99M7.5 1v6.761"></path><path fill="none" d="M10.195 5.517l-2.69 3.351L4.79 5.517"></path></g></symbol>
+        <symbol id="wcb" viewBox="0 0 24 24"><path fill="currentColor" d="M9.33333 7.33333V2L0 11.3333L9.33333 20.6667V15.2C16 15.2 20.6667 17.3333 24 22C22.6667 15.3333 18.6667 8.66667 9.33333 7.33333Z"></path></symbol>
+        <symbol id="chevron" viewBox="0 0 19 35" fill="none"><path d="M4 4L17 17L4 30" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+</div>
+
+
+    <main >
+
+        <article>
+            
+<section class="hero hero--row">
+    <!-- CONTENT -->
+    <div class="container">
+        <article class="hero__image">
+                    <img
+            data-popup=""
+            class="image "
+                        loading="lazy"
+            src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2023/02/contact-page-illustration-papernest.com_-1024x625-1.png"
+            alt="">
+            </article>
+
+        <article class="hero__content highlighted">
+            
+<h1><b>Contattateci</b></h1>
+
+<p class=""  >
+    Avete una richiesta, un reclamo o un problema da risolvere?
+Avete bisogno di contattare il nostro team? <b>Ecco come fare!</b>
+<br><br>
+<i> Tutti i nostri numeri sono gratuiti, così come il servizio papernest!</i></p>
+
+                        <svg class="highlighted__highlight highlight--right highlight--yellow-red" width="38" height="48" viewBox="0 0 38 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect class="highlight-1__top" width="43.5572" height="8.42053" rx="4.21026" transform="matrix(0.54431 0.838884 -0.838566 0.5448 15.1855 -1)" fill="var(--long-tick)"/>
+                <rect width="24.0381" height="8.28171" rx="4.14086" transform="matrix(0.807943 0.589261 -0.589143 0.808029 3.87891 28.1167)" fill="var(--short-tick)"/>
+            </svg>
+
+            <svg class="highlighted__highlight highlight--left highlight--turquoise-blue" width="38" height="48" viewBox="0 0 38 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect class="highlight-1__top" width="43.5572" height="8.42053" rx="4.21026" transform="matrix(0.54431 0.838884 -0.838566 0.5448 15.1855 -1)" fill="var(--long-tick)"/>
+                <rect width="24.0381" height="8.28171" rx="4.14086" transform="matrix(0.807943 0.589261 -0.589143 0.808029 3.87891 28.1167)" fill="var(--short-tick)"/>
+            </svg>
+                    </article>
+    </div>
+</section>
+
+<section class="wysiwyg">
+    <div class="container">
+        <h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: bold; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Contattare un consulente papernest</span></h2>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Volete saperne di più sul servizio Papernest?</span></p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Avete bisogno di aiuto per gestire i vostri contratti o abbonamenti?</span></p>
+<p><b id="docs-internal-guid-9bbc83c8-7fff-4a27-87e2-1500920333a9" style="font-weight: normal;"> </b></p>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><a style="text-decoration: none;" href="mailto:servizio-clienti@papernest.it"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">servizio-clienti@papernest.it</span></a></h4>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><a style="text-decoration: none;" href="tel: 0294756803"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;"> 02 94 75 68 03 </span></a></h4>
+<p><b style="font-weight: normal;"> </b></p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><em><span style="font-size: 10pt; font-family: Avenir, sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Da lunedì a venerdì dalle 9:00 alle 20:00</span></em></p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><em><span style="font-size: 10pt; font-family: Avenir, sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">e il sabato dalle 9:00 alle 17:30 </span></em></p>
+<h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">—</span></h2>
+<h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: bold; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Contattare il nostro servizio clienti</span></h2>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Siete già clienti papernest. Avete un problema o una richiesta da farci? Il nostro servizio clienti è qui per rispondere a tutte le vostre domande! </span></p>
+<p><b style="font-weight: normal;"> </b></p>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><a style="text-decoration: none;" href="mailto:servizio-clienti@papernest.it"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">servizio-clienti@papernest.it</span></a></h4>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><a style="text-decoration: none;" href="tel:0294756803"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">02 94 75 68 03</span></a></h4>
+<p><b style="font-weight: normal;"> </b></p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 10pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: italic; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Disponibile dal lunedì al giovedì dalle 8.30 alle 21.00, il venerdì dalle 8.30 alle 19.00 e il sabato dalle 9.30 alle 17.30.</span></p>
+<p><b style="font-weight: normal;"> </b></p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Potete anche contattarci via chat cliccando sull'immagine in basso a destra quando siete sul vostro sito </span><a style="text-decoration: none;" href="https://app.papernest.it/home/"><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">spazio papernest</span></a><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">.</span></p>
+<h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">—</span></h2>
+<h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: bold; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Diventare partner</span></h2>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Pensate che papernest possa essere interessante per i vostri clienti e volete ottenere dei vantaggi in cambio della vostra prescrizione? Diventate nostri partner e stabiliamo insieme le condizioni di questa partnership.</span></p>
+<p><b style="font-weight: normal;"> </b></p>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Potete inviare la vostra richiesta di partnership direttamente ai nostri team compilando il <a href="https://www.papernest.it/papernest-pro/">seguente modulo</a>.</span></h4>
+<p><b style="font-weight: normal;"> </b></p>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><a style="text-decoration: none;" href="mailto:sales-it@papernest.com"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">sales-it@papernest.com</span></a></h4>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><a style="text-decoration: none;" href="tel:351 573 58 11"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">351 573 58 11</span></a></h4>
+<p><b style="font-weight: normal;"> </b></p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 10pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: italic; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Disponibile dal lunedì al venerdì dalle 9.00 alle 18.00.</span></p>
+<h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">—</span></h2>
+<h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: bold; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Contattare il team stampa</span></h2>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Volete saperne di più su Papernest? Avete bisogno di un relatore per un'intervista? Il nostro team stampa sarà lieto di rispondere alle vostre richieste!</span></p>
+<p>&nbsp;</p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Per i nostri loghi e le nostre foto, potete anche scaricare il nostro Media Kit</span> <a style="text-decoration: none;" href="https://drive.google.com/drive/folders/1qeF--gRwJaae0EjZgLr-fajpE5UmxXqQ?usp=sharing"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: underline; -webkit-text-decoration-skip: none; text-decoration-skip-ink: none; vertical-align: baseline; white-space: pre-wrap;">cliccando qui</span></a><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">.</span></p>
+<p><b style="font-weight: normal;"> </b></p>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><a style="text-decoration: none;" href="mailto:pr@papernest.com"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">pr@papernest.com</span></a></h4>
+<h4 dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><a style="text-decoration: none;" href="tel:06 66 84 85 82"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #1155cc; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">06 66 84 85 82</span></a></h4>
+<p><b style="font-weight: normal;"> </b></p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><em><span style="font-size: 10pt; font-family: Avenir, sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Disponibile dal lunedì al venerdì dalle 9.00 alle 18.00.</span></em></p>
+<h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">—</span></h2>
+<h2 dir="ltr" style="line-height: 1.38; margin-top: 20pt; margin-bottom: 6pt;"><span style="font-size: 24pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: bold; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Accesso alle nostre offerte di lavoro</span></h2>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Dal nostro lancio nel 2015, non abbiamo smesso di crescere: siamo già 1000 dipendenti, abbiamo supportato più di 1M di utenti, siamo presenti su 5 mercati in Europa e abbiamo uffici a Parigi, Reims, Barcellona e Varsavia. Le nostre dimensioni raddoppiano ogni anno e non siamo pronti a fermarci! Stiamo lanciando nuovi mercati proprio in questi giorni.</span></p>
+<p><b style="font-weight: normal;"> </b></p>
+<p dir="ltr" style="line-height: 1.38; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir,sans-serif; color: #222430; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Volete partecipare a questa folle avventura? Allora unisciti a noi!</span></p>
+<p><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #222430; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">Tutte le nostre offerte sono disponibili su </span><a href="https://careers.papernest.com/"><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #1155cc; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">careers.papernest.com</span></a></p>
+<p dir="ltr" style="line-height: 1.38; text-align: center; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 24pt; font-family: Avenir, sans-serif; color: #222430; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">—</span><span style="font-size: 11pt; font-family: Arial; color: #000000; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"></p>
+<p></span><span style="font-size: 11pt; font-family: Arial; color: #000000; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"></p>
+<p></span><span style="font-size: 24pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">Trovateci</span></p>
+<h2 class='toc-h2' id=''></h2>
+<p dir="ltr" style="line-height: 1.38; text-align: center; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">papernest non ha una propria filiale, tutti i nostri servizi si svolgono online o per telefono!</p>
+<p></span><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"></p>
+<p></span><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">papernest ha tre uffici a Parigi, Reims e Barcellona. </span><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"></p>
+<p></span><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">Gli uffici di Papernest si trovano ai seguenti indirizzi:</span></p>
+<p>&nbsp;</p>
+<p dir="ltr" style="line-height: 1.38; text-align: center; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">157, Boulevard Macdonald</span><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"></p>
+<p></span><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;">75019 Paris</span></p>
+<p dir="ltr" style="line-height: 1.38; text-align: center; margin-top: 0pt; margin-bottom: 0pt;"><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"></p>
+<p>Carrer de Ramon Turró, 200</span><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"></p>
+<p></span><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"> 08005 Barcelona</span></p>
+<p><span style="font-size: 12pt; font-family: Avenir, sans-serif; color: #353a5f; background-color: transparent; font-weight: bold; font-variant-numeric: normal; font-variant-east-asian: normal; vertical-align: baseline; white-space: pre-wrap;"> </span></p>
+<p>&nbsp;</p>
+    </div>
+</section>
+
+        </article>
+
+        
+    </main>
+    <cookie-disclaimer></cookie-disclaimer>
+    <div class="iframe-popup">
+    <div class="iframe-popup__background"></div>
+    <div class="iframe-popup__container">
+        <div class="iframe-popup__cross"></div>
+        <iframe
+            class="iframe-popup__iframe"
+            src=""
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+</div>
+
+
+<nav id="nav-footer" class="footer">
+   <div class="footer__grid container">
+      
+      <div class="footer__section section">
+         
+         <div class="footer__row">
+            <input type="radio" autocomplete="off" name="list" id="list-item-1-1" class="input-list-footer">
+
+            <label for="list-item-1-1" class="section__title">Scoprici               <svg class="ppn-chevron">
+                  <use href="#chevron"/>
+               </svg>
+            </label>
+
+            <ul class="list-footer list-footer--first-level">
+               
+               <li class="list-footer__item ">
+                  <a href="https://www.papernest.it/chi-siamo/" class="list--link">Chi siamo?</a>
+               </li>
+
+               
+               <li class="list-footer__item ">
+                  <a href="https://www.papernest.it/termini-di-servizio/" class="list--link">CGU</a>
+               </li>
+
+               
+               <li class="list-footer__item ">
+                  <a href="https://www.papernest.it/confidenzialita/" class="list--link">Politica sulla privacy</a>
+               </li>
+
+               
+               <li class="list-footer__item ">
+                  <a href="https://careers.papernest.com/" class="list--link">Lavora con noi</a>
+               </li>
+
+                           </ul>
+         </div>
+
+         
+         <!-- This will not be displayed in the HTML but it will be needed in the future so please, do not comment in the PR or you'll bring breakfast -->
+         <!-- <div class="newletter">
+         <p class="newsletter__title title--footer">Newsletter</p>
+            <form class="newsletter__form_container" action="/action_page.php">
+               <input class = "newsletter__input_text" type="text" placeholder="votre adresse email" name="mail" required>
+               <input class = "newsletter__input_submit" type="submit" value="S'aboner">
+            </form>
+         </div> -->
+      </div>
+
+      
+      <div class="footer__section section">
+         
+         <div class="footer__row">
+            <input type="radio" autocomplete="off" name="list" id="list-item-2-1" class="input-list-footer">
+
+            <label for="list-item-2-1" class="section__title">Partnerships               <svg class="ppn-chevron">
+                  <use href="#chevron"/>
+               </svg>
+            </label>
+
+            <ul class="list-footer list-footer--first-level">
+               
+               <li class="list-footer__item ">
+                  <a href="https://papernest.typeform.com/to/AX3mgNN4" class="list--link">Diventare partner</a>
+               </li>
+
+                           </ul>
+         </div>
+
+         
+         <!-- This will not be displayed in the HTML but it will be needed in the future so please, do not comment in the PR or you'll bring breakfast -->
+         <!-- <div class="newletter">
+         <p class="newsletter__title title--footer">Newsletter</p>
+            <form class="newsletter__form_container" action="/action_page.php">
+               <input class = "newsletter__input_text" type="text" placeholder="votre adresse email" name="mail" required>
+               <input class = "newsletter__input_submit" type="submit" value="S'aboner">
+            </form>
+         </div> -->
+      </div>
+
+      
+      <div class="footer__section section">
+         
+         <div class="footer__row">
+            <input type="radio" autocomplete="off" name="list" id="list-item-3-1" class="input-list-footer">
+
+            <label for="list-item-3-1" class="section__title">Papernest               <svg class="ppn-chevron">
+                  <use href="#chevron"/>
+               </svg>
+            </label>
+
+            <ul class="list-footer list-footer--first-level">
+               
+               <li class="list-footer__item ">
+                  <a href="https://www.papernest.it/blog-papernest/" class="list--link">Blog</a>
+               </li>
+
+               
+               <li class="list-footer__item ">
+                  <a href="https://www.papernest.it/luce-gas/" class="list--link">Energia</a>
+               </li>
+
+                           </ul>
+         </div>
+
+         
+         <!-- This will not be displayed in the HTML but it will be needed in the future so please, do not comment in the PR or you'll bring breakfast -->
+         <!-- <div class="newletter">
+         <p class="newsletter__title title--footer">Newsletter</p>
+            <form class="newsletter__form_container" action="/action_page.php">
+               <input class = "newsletter__input_text" type="text" placeholder="votre adresse email" name="mail" required>
+               <input class = "newsletter__input_submit" type="submit" value="S'aboner">
+            </form>
+         </div> -->
+      </div>
+
+      
+      <div class="footer__bottom">
+         <div class="bottom-logo">
+            <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/themes/pn-origami/assets/papernest/images/pn-logo.svg" loading="lazy" class="bottom-logo__logo" alt="Logo papernest">
+         </div>
+         <div class="bottom-left">
+            <p class="bottom-info info--telephone"><a href="https://www.papernest.it/chi-siamo/">Scopri di più</a></p>
+            <p class="bottom-info">Qual è il nostro servizio?</p>
+         </div>
+         <div class="bottom-right">
+            <p class="bottom-info">Copyright © papernest.com 2026 – All right reserved</p>
+         </div>
+         <div class="bottom-icons-language">
+            <div class="bottom-icons-language__container">
+                                 <a href="https://x.com/papernest_app?lang=it" class="bottom-icon-link" rel="nofollow">
+                     <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/themes/pn-origami/assets/papernest/images/logo-twitter.svg" loading="lazy" class="bottom-icon" alt="Logo twitter">
+                  </a>   
+                                 <a href="https://fr.linkedin.com/company/papernest" class="bottom-icon-link" rel="nofollow">
+                     <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/themes/pn-origami/assets/papernest/images/logo-linkedin.svg" loading="lazy" class="bottom-icon" alt="Logo linkedin">
+                  </a>   
+                                 <a href="https://medium.com/papernest" class="bottom-icon-link" rel="nofollow">
+                     <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/themes/pn-origami/assets/papernest/images/logo-medium.svg" loading="lazy" class="bottom-icon" alt="Logo medium">
+                  </a>   
+                
+            </div>
+         </div>
+      </div>
+   </div>
+</nav>
+<script type='module' src='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/js/papernest/hero.31d6cfe0d16ae931b73c.js'></script><script type='module' src='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/js/papernest/wysiwyg.31d6cfe0d16ae931b73c.js'></script><script type='module' src='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/js/papernest/critical.ac8696c0058cbd8a9d9b.js'></script><script type='module' src='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/js/papernest/_generic.a6830b0e0ccf58124a79.js'></script><script type='module' src='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/js/papernest/header.6b85803e8f6d0c0c7a9b.js'></script><script type='module' src='https://d11o8pt3cttu38.cloudfront.net/wp-content/build/js/papernest/footer.3cb09af0782435569b37.js'></script></body>
+
+</html>

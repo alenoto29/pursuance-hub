@@ -1,0 +1,1371 @@
+$IT_NRJ0_no_foto_menu_mobile$
+
+<div class="heracomm-custom-block">
+    <style>
+        /* RESET E STRUTTURA BASE */
+        .heracomm-custom-block {
+            line-height: 1.6;
+            padding: 10px 0;
+            font-family: inherit;
+        }
+
+        /* --- CARD PRINCIPALE CON BORDO NERO --- */
+        .heracomm-custom-block .main-card {
+            border: 1px solid #000000 !important;
+            padding: 25px !important;
+            border-radius: 20px !important;
+            background-color: #ffffff !important;
+            margin-bottom: 40px !important;
+        }
+
+        .heracomm-custom-block .main-card-title {
+            font-size: 18px !important;
+            color: #000000 !important;
+            margin-top: 0 !important;
+            margin-bottom: 20px !important;
+            line-height: 1.2 !important;
+            font-weight: bold !important;
+        }
+
+        /* Griglia Bottoni Grandi */
+        .heracomm-custom-block .cluster-grid {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+            gap: 15px !important;
+        }
+
+        .heracomm-custom-block a.cluster-card {
+            background: #007bff !important;
+            color: white !important;
+            padding: 20px !important;
+            border-radius: 15px !important;
+            text-align: center !important;
+            cursor: pointer !important;
+            transition: transform 0.3s !important;
+            text-decoration: none !important;
+            font-weight: bold !important;
+            font-size: 1.1rem !important;
+            display: block !important;
+            border: none !important;
+        }
+
+        .heracomm-custom-block a.cluster-card:hover {
+            transform: translateY(-5px);
+            background: #0056b3 !important;
+            color: white !important;
+        }
+
+        .heracomm-custom-block a.cluster-card.urgent {
+            background: #dc3545 !important;
+        }
+
+        .heracomm-custom-block a.cluster-card.urgent:hover {
+            background: #b02a37 !important;
+        }
+
+        /* Titoli Sezioni */
+        .heracomm-custom-block h2 {
+            border-bottom: 2px solid #eee !important;
+            padding-bottom: 10px !important;
+            margin-top: 50px !important;
+            margin-bottom: 20px !important;
+            font-weight: bold !important;
+        }
+
+        /* ACCORDION (DETAILS) BLINDATO CONTRO WP */
+        .heracomm-custom-block details {
+            margin-bottom: 15px !important;
+            border: 1px solid #eef2f6 !important;
+            border-radius: 8px !important;
+            padding: 10px 15px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+            background: #fff !important;
+            display: block !important;
+        }
+
+        .heracomm-custom-block summary {
+            cursor: pointer !important;
+            outline: none !important;
+            list-style: none !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Uccidiamo le frecce native di Chrome e Safari/WordPress */
+        .heracomm-custom-block summary::-webkit-details-marker {
+            display: none !important;
+        }
+
+        .heracomm-custom-block summary::marker {
+            content: "" !important;
+            display: none !important;
+            font-size: 0 !important;
+        }
+
+        .heracomm-custom-block summary h3 {
+            margin: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            font-size: 1.2rem !important;
+            border: none !important;
+        }
+
+        .heracomm-custom-block summary h3::after {
+            content: '+' !important;
+            font-weight: normal !important;
+            transition: transform 0.3s ease !important;
+            margin-left: 15px !important;
+            flex-shrink: 0 !important;
+            font-size: 1.4rem !important;
+        }
+
+        .heracomm-custom-block details[open] summary h3::after {
+            content: '−' !important;
+        }
+
+        /* Fix visibilità e stile contenuto interno delle risposte */
+        .heracomm-custom-block details>p,
+        .heracomm-custom-block details>ul,
+        .heracomm-custom-block details>.wrapper-tabella-heracomm,
+        .heracomm-custom-block details>.resolution-box {
+            margin-top: 15px !important;
+            padding-top: 15px !important;
+            border-top: 1px dashed #ddd !important;
+        }
+
+        .heracomm-custom-block details:not([open])>*:not(summary) {
+            display: none !important;
+        }
+
+        .heracomm-custom-block .resolution-box {
+            padding: 15px !important;
+            border-radius: 5px !important;
+            border-left: 4px solid #28a745 !important;
+            background: #f8fff9 !important;
+        }
+
+        .heracomm-custom-block .step {
+            display: inline-block !important;
+            background: #28a745 !important;
+            color: white !important;
+            padding: 2px 8px !important;
+            border-radius: 50% !important;
+            margin-right: 10px !important;
+            font-size: 0.9em !important;
+        }
+
+        /* MINI NAV BOTS BLINDATI */
+        .heracomm-custom-block .mini-nav {
+            display: flex !important;
+            gap: 10px !important;
+            margin-top: 15px !important;
+            margin-bottom: 40px !important;
+            flex-wrap: wrap !important;
+            justify-content: flex-start !important;
+        }
+
+        .heracomm-custom-block a.mini-btn {
+            background: #007bff !important;
+            color: white !important;
+            padding: 8px 15px !important;
+            border-radius: 20px !important;
+            text-decoration: none !important;
+            font-size: 0.9rem !important;
+            transition: background 0.3s !important;
+            text-align: center !important;
+            box-sizing: border-box !important;
+            display: inline-block !important;
+            border: none !important;
+            line-height: 1.2 !important;
+        }
+
+        .heracomm-custom-block a.mini-btn:hover {
+            background: #0056b3 !important;
+            color: white !important;
+        }
+
+        .heracomm-custom-block a.mini-btn.urgent {
+            background: #dc3545 !important;
+        }
+
+        .heracomm-custom-block a.mini-btn.urgent:hover {
+            background: #c82333 !important;
+        }
+
+        @media (max-width: 767px) {
+            .heracomm-custom-block .mini-nav {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 5px !important;
+                justify-content: space-between !important;
+            }
+
+            .heracomm-custom-block a.mini-btn {
+                flex: 1 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                padding: 8px 2px !important;
+                font-size: 0.75rem !important;
+                white-space: nowrap !important;
+            }
+
+            .heracomm-custom-block .main-card {
+                padding: 15px !important;
+            }
+        }
+
+        /* Stili per la Tabella Orari (Heatmap) */
+        .heracomm-custom-block .wrapper-tabella-heracomm {
+            clear: both !important;
+            margin: 20px 0 !important;
+            padding: 20px !important;
+            border: 1px solid #eee !important;
+            border-radius: 12px !important;
+            display: block !important;
+        }
+
+        .heracomm-custom-block .heracomm-desktop-table {
+            overflow-x: auto !important;
+        }
+
+        .heracomm-custom-block .heracomm-mobile-card {
+            display: none !important;
+        }
+
+        @media (max-width: 767px) {
+            .heracomm-custom-block .heracomm-desktop-table {
+                display: none !important;
+            }
+
+            .heracomm-custom-block .heracomm-mobile-card {
+                display: block !important;
+            }
+        }
+
+        .heracomm-custom-block .plen-mobile-tabs-inputs {
+            display: none !important;
+        }
+
+        .heracomm-custom-block .plen-day-tabs {
+            display: flex !important;
+            justify-content: space-between !important;
+            background: #eee !important;
+            padding: 5px !important;
+            border-radius: 8px !important;
+            margin-bottom: 15px !important;
+        }
+
+        .heracomm-custom-block .plen-day-tab {
+            flex: 1 !important;
+            text-align: center !important;
+            padding: 8px 0 !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            border-radius: 6px !important;
+        }
+
+        .heracomm-custom-block #heracomm-tab-0:checked~.plen-day-tabs label[for="heracomm-tab-0"],
+        .heracomm-custom-block #heracomm-tab-1:checked~.plen-day-tabs label[for="heracomm-tab-1"],
+        .heracomm-custom-block #heracomm-tab-2:checked~.plen-day-tabs label[for="heracomm-tab-2"],
+        .heracomm-custom-block #heracomm-tab-3:checked~.plen-day-tabs label[for="heracomm-tab-3"],
+        .heracomm-custom-block #heracomm-tab-4:checked~.plen-day-tabs label[for="heracomm-tab-4"] {
+            background: #007bff !important;
+            color: white !important;
+        }
+
+        .heracomm-custom-block .plen-day-panel {
+            display: none !important;
+            padding: 10px 0 !important;
+        }
+
+        .heracomm-custom-block #heracomm-tab-0:checked~.panel-0,
+        .heracomm-custom-block #heracomm-tab-1:checked~.panel-1,
+        .heracomm-custom-block #heracomm-tab-2:checked~.panel-2,
+        .heracomm-custom-block #heracomm-tab-3:checked~.panel-3,
+        .heracomm-custom-block #heracomm-tab-4:checked~.panel-4 {
+            display: block !important;
+        }
+
+        .heracomm-custom-block .plen-slot-row {
+            display: flex !important;
+            justify-content: space-between !important;
+            padding: 12px !important;
+            margin-bottom: 8px !important;
+            border-radius: 6px !important;
+            font-weight: bold !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .heracomm-custom-block .lvl-good {
+            background-color: #CCFFCC !important;
+        }
+
+        .heracomm-custom-block .lvl-mid {
+            background-color: #FFFFCC !important;
+        }
+
+        .heracomm-custom-block .lvl-bad {
+            background-color: #FFCCCC !important;
+        }
+
+        .heracomm-custom-block .lvl-na {
+            background-color: #E0E0E0 !important;
+        }
+
+        .heracomm-custom-block .plen-mobile-legend {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            margin-top: 15px !important;
+            padding-top: 15px !important;
+            border-top: 1px solid #eee !important;
+        }
+
+        .heracomm-custom-block .plen-m-chip {
+            padding: 4px 10px !important;
+            border-radius: 20px !important;
+            font-weight: bold !important;
+            text-transform: uppercase !important;
+            font-size: 0.85rem !important;
+        }
+    </style>
+
+    <div class="main-card">
+        <p class="main-card-title">
+            Tutte le domande degli utenti su:
+        </p>
+
+        <div class="cluster-grid">
+            <a href="#orari" class="cluster-card">🕒 Orari, giorni e contatti</a>
+            <a href="#app" class="cluster-card">📱 App e area clienti</a>
+            <a href="#bollette" class="cluster-card">💰 Contratti, bollette e costi</a>
+            <a href="#guasti" class="cluster-card urgent">🔴 Guasti ed emergenze</a>
+            <a href="#altre" class="cluster-card">❓ Altri dubbi</a>
+        </div>
+    </div>
+
+    <h2 id="orari">🕒 Orari, giorni e contatti</h2>
+
+    <details open>
+        <summary>
+            <h3>In quali orari risponde il servizio clienti di Hera Comm?</h3>
+        </summary>
+        <p>Hera Comm dispone di diverse linee telefoniche per le varie tipologie di utenti e le loro necessità. I
+            clienti domestici con contratto nel <a
+                href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/">mercato libero</a> possono
+            contattare l'800.999.500 (da cellulare o fisso) dal lunedì al venerdì dalle 08:00 alle 22:00 e il sabato
+            dalle 08:00 alle 18:00.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Qual è il numero per i clienti in regime di servizio a tutele graduali (STG)? In che orari risponde?
+            </h3>
+        </summary>
+        <p>Gli utenti privati (famiglie) soggetti ad un <a
+                href="https://www.papernest.it/luce-gas/mercato-energetico/servizio-tutele-graduali/">contratto a tutele
+                graduali</a> possono ricevere assistenza dedicata contattando il numero 800.554.000. Il servizio è
+            attivo nei "classici" giorni lavorativi dalle 08:00 alle 22:00 e, addizionalmente, il sabato dalle 08:00
+            alle 18:00.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Quando chiamare il numero verde Hera Comm per parlare rapidamente con un operatore?</h3>
+        </summary>
+        <p>Per ridurre al minimo l'attesa, contatta l'assistenza nelle fasce orarie a bassa affluenza stimata.
+            Consigliamo il martedì e il mercoledì dalle 10:00 alle 12:00, oppure il giovedì e il venerdì dalle 20:00
+            alle 22:00. Evita il lunedì mattina, in cui tipicamente si registra un picco di chiamate. Per valutare altri
+            momenti a te più opportuni, consulta la tabella sottostante:</p>
+
+        <div class="heracomm-custom-block">
+            <style>
+                /* Forza la visualizzazione del 6° pannello (Sabato) quando selezionato */
+                #heracomm-tab-5:checked~.panel-5 {
+                    display: block !important;
+                }
+            </style>
+
+            <div class="wrapper-tabella-heracomm">
+                <div style="font-size: 18px; font-weight: bold; margin-bottom: 15px; text-align: center; color: #333;">
+                    Gli orari migliori per contattare il servizio clienti Hera Comm
+                </div>
+
+                <div class="heracomm-desktop-table">
+                    <table border="0"
+                        style="width: 100%; border-collapse: separate; border-spacing: 8px; text-align: center; margin-bottom: 0;">
+                        <thead>
+                            <tr style="font-size: 17px; color:#ffffff; background-color: #007bff;">
+                                <th style="padding: 14px; color:#ffffff; border-radius: 5px; font-weight: 800;">Fascia
+                                </th>
+                                <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Lun</th>
+                                <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Mar</th>
+                                <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Mer</th>
+                                <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Gio</th>
+                                <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Ven</th>
+                                <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Sab</th>
+                            </tr>
+                        </thead>
+                        <tbody style="font-size: 14px; font-weight: 600; color: #444;">
+                            <tr>
+                                <td style="padding: 12px; background: #fff; border-radius: 5px; color: #007bff;">08:00 -
+                                    10:00</td>
+                                <td style="background-color: #FFCCCC; padding: 12px; border-radius: 5px;">Critica</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; background: #fff; border-radius: 5px; color: #007bff;">10:00 -
+                                    12:00</td>
+                                <td style="background-color: #FFCCCC; padding: 12px; border-radius: 5px;">Critica</td>
+                                <td style="background-color: #CCFFCC; padding: 12px; border-radius: 5px;">Bassa</td>
+                                <td style="background-color: #CCFFCC; padding: 12px; border-radius: 5px;">Bassa</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; background: #fff; border-radius: 5px; color: #007bff;">12:00 -
+                                    14:00</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; background: #fff; border-radius: 5px; color: #007bff;">14:00 -
+                                    20:00</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media (fino
+                                    18)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; background: #fff; border-radius: 5px; color: #007bff;">20:00 -
+                                    22:00</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Media</td>
+                                <td style="background-color: #CCFFCC; padding: 12px; border-radius: 5px;">Bassa</td>
+                                <td style="background-color: #CCFFCC; padding: 12px; border-radius: 5px;">Bassa</td>
+                                <td style="background-color: #f8f9fa; padding: 12px; border-radius: 5px; color: #bbb;">
+                                    Chiuso</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="heracomm-mobile-card">
+                    <input class="plen-mobile-tabs-inputs" id="heracomm-tab-0" type="radio" checked
+                        name="heracomm-tabs">
+                    <input class="plen-mobile-tabs-inputs" id="heracomm-tab-1" type="radio" name="heracomm-tabs">
+                    <input class="plen-mobile-tabs-inputs" id="heracomm-tab-2" type="radio" name="heracomm-tabs">
+                    <input class="plen-mobile-tabs-inputs" id="heracomm-tab-3" type="radio" name="heracomm-tabs">
+                    <input class="plen-mobile-tabs-inputs" id="heracomm-tab-4" type="radio" name="heracomm-tabs">
+                    <input class="plen-mobile-tabs-inputs" id="heracomm-tab-5" type="radio" name="heracomm-tabs">
+
+                    <div class="plen-day-tabs">
+                        <label class="plen-day-tab" for="heracomm-tab-0">Lun</label>
+                        <label class="plen-day-tab" for="heracomm-tab-1">Mar</label>
+                        <label class="plen-day-tab" for="heracomm-tab-2">Mer</label>
+                        <label class="plen-day-tab" for="heracomm-tab-3">Gio</label>
+                        <label class="plen-day-tab" for="heracomm-tab-4">Ven</label>
+                        <label class="plen-day-tab" for="heracomm-tab-5">Sab</label>
+                    </div>
+
+                    <div class="plen-day-panel panel-0">
+                        <div class="plen-slot-row lvl-bad"><span>08:00 - 10:00</span><span>Critica</span></div>
+                        <div class="plen-slot-row lvl-bad"><span>10:00 - 12:00</span><span>Critica</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>12:00 - 14:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>14:00 - 20:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>20:00 - 22:00</span><span>Media</span></div>
+                    </div>
+
+                    <div class="plen-day-panel panel-1">
+                        <div class="plen-slot-row lvl-mid"><span>08:00 - 10:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-good"><span>10:00 - 12:00</span><span>Bassa</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>12:00 - 14:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>14:00 - 20:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>20:00 - 22:00</span><span>Media</span></div>
+                    </div>
+
+                    <div class="plen-day-panel panel-2">
+                        <div class="plen-slot-row lvl-mid"><span>08:00 - 10:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-good"><span>10:00 - 12:00</span><span>Bassa</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>12:00 - 14:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>14:00 - 20:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>20:00 - 22:00</span><span>Media</span></div>
+                    </div>
+
+                    <div class="plen-day-panel panel-3">
+                        <div class="plen-slot-row lvl-mid"><span>08:00 - 10:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>10:00 - 12:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>12:00 - 14:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>14:00 - 20:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-good"><span>20:00 - 22:00</span><span>Bassa</span></div>
+                    </div>
+
+                    <div class="plen-day-panel panel-4">
+                        <div class="plen-slot-row lvl-mid"><span>08:00 - 10:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>10:00 - 12:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>12:00 - 14:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>14:00 - 20:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-good"><span>20:00 - 22:00</span><span>Bassa</span></div>
+                    </div>
+
+                    <div class="plen-day-panel panel-5">
+                        <div class="plen-slot-row lvl-mid"><span>08:00 - 10:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>10:00 - 12:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>12:00 - 14:00</span><span>Media</span></div>
+                        <div class="plen-slot-row lvl-mid"><span>14:00 - 18:00</span><span>Media</span></div>
+                        <div class="plen-slot-row" style="color: #bbb; background: #f8f9fa;"><span>18:00 -
+                                22:00</span><span>Chiuso</span></div>
+                    </div>
+
+                    <div class="plen-mobile-legend">
+                        <span class="plen-m-chip lvl-good">Bassa</span>
+                        <span class="plen-m-chip lvl-mid">Media</span>
+                        <span class="plen-m-chip lvl-bad">Critica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Esistono punti fisici per parlare con un consulente dal vivo? Dove sono locati e in che orari è
+                possibile recarsi?</h3>
+        </summary>
+        <p>Il <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/">fornitore Hera Comm</a> ha
+            una rete capillare di uffici sparsi per tutta Italia. Se preferisci gestire pratiche complesse di persona,
+            questa potrebbe essere una soluzione ideale. Gli sportelli non hanno però un orario standardizzato; puoi
+            trovare quello a te più vicino e i suoi orari sul sito ufficiale o nell'app. Di seguito le informazioni di
+            contatto di alcuni sportelli presenti sul territorio:</p>
+
+        <div class="table-container"
+            style="margin-top: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0px 4px 10px rgba(0,0,0,0.05); overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-family: sans-serif; min-width: 400px;">
+                <thead>
+                    <tr style="background-color: #5a52ff;">
+                        <th
+                            style="padding: 15px; border: 1px solid #ddd; text-align: center; color: white; font-size: 16px;">
+                            Sportello e Località</th>
+                        <th
+                            style="padding: 15px; border: 1px solid #ddd; text-align: center; color: white; font-size: 16px;">
+                            Contatti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>Hera Campobasso</strong><br>
+                            <span style="font-size: 14px; color: #666;">Via Giuseppe Garibaldi, 2, 86100</span>
+                        </td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>087.4360.393</strong></td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>Hera Perugia</strong><br>
+                            <span style="font-size: 14px; color: #666;">Via Manzoni, 110 (Ponte San Giovanni),
+                                06135</span>
+                        </td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>075.4651.060</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>Hera Terni</strong><br>
+                            <span style="font-size: 14px; color: #666;">Piazza Bruno Buozzi 25, 05100</span>
+                        </td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>074.4198.7433</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>Hera Bari</strong><br>
+                            <span style="font-size: 14px; color: #666;">Via Gaetano Salvemini 34, 71025</span>
+                        </td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>349.6953.192</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>Hera Bagheria</strong><br>
+                            <span style="font-size: 14px; color: #666;">Corso Butera, 425, 90011</span>
+                        </td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                            <strong>091.9295.173</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </details>
+
+    <details>
+        <summary>
+            <h3>Il servizio clienti è attivo anche chiamando dall'estero? In che orari?</h3>
+        </summary>
+        <p>Sì, gli utenti domestici possono contattare l'assistenza anche dall'estero. Sia lo 051.1993.3415 (per gli
+            utenti in regime di mercato libero) sia lo 051.1993.3495 (per gli utenti utenti in Servizio a Tutele
+            Graduali) rispondono sempre dal lunedì al venerdì dalle 08:00 alle 22:00 e il sabato dalle 8:00 alle 18:00.
+            Il fuso orario di riferimento rimane, ovviamente, quello italiano.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Cos'è il servizio di ultima istanza? Come e quando contattare Hera Comm per questa necessità?</h3>
+        </summary>
+        <p>Il <a href="https://www.papernest.it/luce-gas/mercato-energetico/fornitura-ultima-istanza/">Servizio di
+                Ultima Istanza</a> è la misura di tutela predisposta da <a
+                href="https://www.papernest.it/luce-gas/mercato-energetico/arera/">ARERA</a> per garantire la continuità
+            della fornitura di gas ai clienti che restano privi di un fornitore per cause indipendenti dalla propria
+            volontà. Per il periodo 2023-2025, Hera Comm è l'esercente designato per la gestione di questa prestazione
+            in gran parte d'Italia. L'attivazione avviene in modo automatico, senza interruzioni nell'erogazione e senza
+            la necessità di sottoscrivere nuovi contratti. Per chiarimenti o necessità di tale genere, il fornitore
+            mette a disposizione un supporto specifico al numero verde 800.999.790. Questa linea telefonica è operativo
+            dal lunedì al venerdì dalle 08:00 alle 22:00 e il sabato dalle 08:00 alle 18:00.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Il numero 800.087.874 è truffa o spam?</h3>
+        </summary>
+        <p>No, il numero è associato a Hera; è presente sul sito ufficiale e viene utilizzato per iniziative di
+            aggiornamento delle informazioni.</p>
+    </details>
+
+    $IT_NRJ_CTA_fullwidth_general_nrj0_heracomm$
+
+    <p>Tutte le altre domande degli utenti su:</p>
+    <div class="mini-nav">
+        <a href="#app" class="mini-btn">📱 App</a>
+        <a href="#bollette" class="mini-btn">💰 Bollette</a>
+        <a href="#guasti" class="mini-btn urgent">🔴 Guasti</a>
+        <a href="#altre" class="mini-btn">❓ Dubbi</a>
+    </div>
+
+    <h2 id="app">📱 App e area clienti</h2>
+
+    <details open>
+        <summary>
+            <h3>Cosa posso fare se l'app MyHera non funziona correttamente o si blocca?</h3>
+        </summary>
+        <p>Se riscontri bug o errori come schermate bianche, ti consigliamo di disinstallare e reinstallare l'app. Se
+            l'errore persiste, contatta il numero verde. Fintanto che non risolvi il problema, puoi comunque accedere
+            alle stesse funzioni tramite l'<a
+                href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/area-clienti/">area clienti
+                web</a>.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Posso gestire anche le bollette di acqua e rifiuti (TARI) dall'app MyHera?</h3>
+        </summary>
+        <p>Sì, le bollette di acqua e rifiuti (TARI) sono consultabili nell'app. Condizione (ovviamente) indispensabile
+            è che questi servizi siano erogati dal Gruppo Hera nel tuo Comune (come avviene per Bologna, Modena e
+            diversi altri municipi); la disponibilità dipende quindi dalla territorialità. In generale, l'app permette
+            di gestire le forniture (luce, gas e, dove previsto, acqua e servizi ambientali), effettuare pagamenti
+            digitali, consultare lo storico delle fatture e accedere a funzionalità aggiuntive come l'autolettura e il
+            supporto alla raccolta differenziata.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Posso monitorare i miei consumi digitalmente?</h3>
+        </summary>
+        <p>Sì. In particolare Hera Comm mette a disposizione di ciascun cliente uno strumento chiamato "Diario dei
+            consumi".</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Cos'è e come si attiva il "Diario dei Consumi"?</h3>
+        </summary>
+        <p>È un servizio gratuito di monitoraggio che Hera mette a disposizione per aiutarti a gestire meglio le spese
+            di luce e gas. Questo strumento analizza le tue abitudini e ti offre un confronto diretto tra i tuoi consumi
+            e quelli di famiglie simili alla tua (per numero di abitanti e tipologia di casa). Il report include inoltre
+            "un'analisi storica" dell'andamento dei tuoi consumi, consigli pratici per ridurre gli sprechi, nonché il
+            calcolo delle emissioni da te prodotte. Per attivarlo: effettua l'accesso in app o dall'area personale e in
+            pochi passi confermane l'attivazione. Una volta attivo, riceverai l'analisi via email dopo ogni fattura.</p>
+    </details>
+
+    <p>Tutte le altre domande degli utenti su:</p>
+    <div class="mini-nav">
+        <a href="#orari" class="mini-btn">🕒 Orari</a>
+        <a href="#bollette" class="mini-btn">💰 Bollette</a>
+        <a href="#guasti" class="mini-btn urgent">🔴 Guasti</a>
+        <a href="#altre" class="mini-btn">❓ Dubbi</a>
+    </div>
+
+    <h2 id="bollette">💰 Contratti, bollette e costi</h2>
+
+    <details open>
+        <summary>
+            <h3>Posso risparmiare in bolletta con offerte convenienti di Hera Comm?</h3>
+        </summary>
+        <p>Dai diversi commenti sui social media, il fornitore risulta proporre offerte valide, pur non essendo tra le
+            più competitive del mercato. Nonostante emerga qualche lamentela, l'app intuitiva e ben integrata, la rete
+            capillare di sportelli sul territorio e la solidità del brand convincono molti clienti ad affidarsi a questo
+            operatore.</p>
+
+        <style>
+            /* RESET E VARIABILI CORE */
+            .pn-body {
+                --pn-pri-2: #3e38b2;
+                --pn-ink: #212431;
+                --pn-text: #383c4c;
+                --pn-muted: #63697f;
+                --pn-line: #e7e5e4;
+                --pn-rd: #ff4500;
+                /* Reddit Orange */
+                --pn-fb: #1877f2;
+                /* Facebook Blue */
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                color: var(--pn-text);
+                max-width: 980px;
+                margin: 20px auto;
+            }
+
+            .pn-h3 {
+                margin-bottom: 12px;
+                font-weight: 900;
+                font-size: 1.5rem;
+                color: var(--pn-ink);
+            }
+
+            /* CONTENITORE SLIDER */
+            .pn-comments-wrap {
+                border: 1px solid var(--pn-line);
+                border-radius: 12px;
+                padding: 15px;
+                background: #fff;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            }
+
+            .pn-comments {
+                display: flex;
+                gap: 12px;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                scroll-snap-type: x mandatory;
+                scrollbar-width: thin;
+            }
+
+            /* CARD INDIVIDUALE */
+            .pn-comment {
+                flex: 0 0 300px;
+                min-width: 300px;
+                border: 1px solid var(--pn-line);
+                border-radius: 10px;
+                overflow: hidden;
+                background: #fff;
+                scroll-snap-align: start;
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* HEADER DELLA CARD (SOCIAL SOURCE) */
+            .pn-source {
+                padding: 8px 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                color: #fff;
+                font-size: 0.7rem;
+                font-weight: 900;
+                text-transform: uppercase;
+            }
+
+            .pn-source.facebook {
+                background: var(--pn-fb);
+            }
+
+
+            /* HEADER DELLA CARD (SOCIAL SOURCE) */
+            .pn-source {
+                padding: 8px 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                color: #fff;
+                font-size: 0.7rem;
+                font-weight: 900;
+                text-transform: uppercase;
+            }
+
+            .pn-source.reddit {
+                background: var(--pn-rd);
+            }
+
+
+            /* CORPO DELLA CARD */
+            .pn-cbody {
+                padding: 12px;
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .pn-quote {
+                font-size: 0.85rem;
+                line-height: 1.4;
+                margin-bottom: 8px;
+                color: var(--pn-text);
+            }
+
+            .pn-cbody b {
+                display: block;
+                margin-top: auto;
+                font-size: 0.75rem;
+                color: var(--pn-ink);
+            }
+
+            .pn-link {
+                color: var(--pn-pri-2);
+                text-decoration: none;
+                font-size: 0.75rem;
+                font-weight: 700;
+                margin-top: 4px;
+            }
+
+            /* LOGICA MODALE (SCOPRI DI PIU) */
+            .pn-modal-toggle {
+                display: none;
+            }
+
+            .pn-more {
+                color: var(--pn-pri-2);
+                cursor: pointer;
+                font-weight: 700;
+            }
+
+            .pn-comment-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 10000;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }
+
+            .pn-modal-backdrop {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                backdrop-filter: blur(3px);
+            }
+
+            .pn-comment-expanded {
+                position: relative;
+                background: #fff;
+                width: 100%;
+                max-width: 500px;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+
+            .pn-modal-close {
+                position: absolute;
+                top: 5px;
+                right: 12px;
+                color: #fff;
+                font-size: 24px;
+                cursor: pointer;
+                z-index: 2;
+            }
+
+            /* MOSTRA MODALE QUANDO CHECKED */
+            .pn-modal-toggle:checked~.pn-comment-modal {
+                display: flex;
+            }
+
+            body:has(.pn-modal-toggle:checked) {
+                overflow: hidden;
+            }
+        </style>
+
+        <div class="pn-body">
+            <h3 class="pn-h3">Cosa dicono i clienti</h3>
+
+            <div class="pn-comments-wrap">
+                <div class="pn-comments">
+
+                    <article class="pn-comment">
+                        <div class="pn-source facebook"><span>Facebook</span><span>Utente Verificato</span></div>
+                        <div class="pn-cbody">
+                            <input class="pn-modal-toggle" type="checkbox" id="hera-01">
+                            <p class="pn-quote">
+                                Sono con Hera da 3 anni, luce e gas. Mi trovo onestamente bene. Non è il più economico,
+                                ma la comodità di avere tutto sotto un unico operatore per me...
+                                <label class="pn-more" for="hera-01">Scopri di pi&ugrave;</label>
+                            </p>
+                            <div class="pn-comment-modal">
+                                <label class="pn-modal-backdrop" for="hera-01"></label>
+                                <div class="pn-comment-expanded">
+                                    <label class="pn-modal-close" for="hera-01">&times;</label>
+                                    <div class="pn-source facebook"><span>Facebook</span><span>Recensione</span></div>
+                                    <div class="pn-cbody">
+                                        <p class="pn-quote">"Sono con Hera da 3 anni, luce e gas. Abito a Bologna e mi
+                                            ci trovo onestamente bene. Non è il fornitore più economico in assoluto, ma
+                                            la comodità di avere luce, gas e acqua con un unico operatore per me vale
+                                            parecchio — un solo sportello, un’unica app, e quando ho avuto un problema
+                                            con il contatore gas l’hanno risolto in 4 giorni perché la rete qui la
+                                            gestiscono direttamente loro. L’app My Hera è migliorata molto nell’ultimo
+                                            anno, autolettura e pagamenti li faccio tutti da lì."</p>
+                                        <b>Recensore Bologna</b>
+                                    </div>
+                                </div>
+                            </div>
+                            <b>Utente Bologna</b>
+                        </div>
+                    </article>
+
+                    <article class="pn-comment">
+                        <div class="pn-source facebook"><span>Facebook</span><span>Cinzia M.</span></div>
+                        <div class="pn-cbody">
+                            <input class="pn-modal-toggle" type="checkbox" id="hera-03">
+                            <p class="pn-quote">
+                                Per me hera è la migliore, comunque quest'anno è molto più freddo che l'anno scorso,
+                                inoltre ... <label class="pn-more" for="hera-03">Scopri di pi&ugrave;</label>
+                            </p>
+                            <div class="pn-comment-modal">
+                                <label class="pn-modal-backdrop" for="hera-03"></label>
+                                <div class="pn-comment-expanded">
+                                    <label class="pn-modal-close" for="hera-03">&times;</label>
+                                    <div class="pn-source facebook"><span>Facebook</span><span>Cinzia M.</span></div>
+                                    <div class="pn-cbody">
+                                        <p class="pn-quote">"Per me hera è la migliore, comunque quest'anno è molto più
+                                            freddo che l'anno scorso, inoltre spegnere la caldaia alla sera e
+                                            riaccenderla alla mattina fa consumare molto di più perché resta accesa
+                                            finché non si arriva alla temperatura desiderata, io alla notte tengo fisso
+                                            a 18"</p>
+                                        <b>Cinzia M.</b>
+                                        <a class="pn-link"
+                                            href="https://www.facebook.com/groups/1251764144987830/posts/3008412369322990/"
+                                            target="_blank" rel="noopener">Apri thread</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <b>Cinzia M.</b>
+                            <a class="pn-link"
+                                href="https://www.facebook.com/groups/1251764144987830/posts/3008412369322990/"
+                                target="_blank" rel="noopener">Apri thread</a>
+                        </div>
+                    </article>
+
+                    <article class="pn-comment">
+                        <div class="pn-source facebook"><span>Facebook</span><span>Giuliano F.</span></div>
+                        <div class="pn-cbody">
+                            <input class="pn-modal-toggle" type="checkbox" id="hera-02">
+                            <p class="pn-quote">
+                                State attenti prima di contestare la bolletta, controllate bene i vostri contatori. Più
+                                del 50% della spesa non è la materia prima ma...
+                                <label class="pn-more" for="hera-02">Scopri di pi&ugrave;</label>
+                            </p>
+                            <div class="pn-comment-modal">
+                                <label class="pn-modal-backdrop" for="hera-02"></label>
+                                <div class="pn-comment-expanded">
+                                    <label class="pn-modal-close" for="hera-02">&times;</label>
+                                    <div class="pn-source facebook"><span>Facebook</span><span>Giuliano Finelli</span>
+                                    </div>
+                                    <div class="pn-cbody">
+                                        <p class="pn-quote">"State attenti prima di contestare la bolletta, controllate
+                                            bene i vostri contatori, se ci sono incongruenze allora sì. Controllate bene
+                                            e vedrete che più del 50% della spesa non è la materia prima ma tutte le
+                                            varie voci (trasporto, contatore ecc.) e le imposte. Ho provato altri ma poi
+                                            sono tornato a Hera."</p>
+                                        <b>Giuliano Finelli</b>
+                                        <a class="pn-link"
+                                            href="https://www.facebook.com/groups/980655859924493/posts/1336373174352758/"
+                                            target="_blank" rel="noopener">Apri thread</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <b>Giuliano Finelli</b>
+                            <a class="pn-link"
+                                href="https://www.facebook.com/groups/980655859924493/posts/1336373174352758/"
+                                target="_blank" rel="noopener">Apri thread</a>
+                        </div>
+                    </article>
+
+                    <article class="pn-comment">
+                        <div class="pn-source reddit"><span>Reddit</span><span>New-Reflection2499</span></div>
+                        <div class="pn-cbody">
+                            <input class="pn-modal-toggle" type="checkbox" id="hera-04">
+                            <p class="pn-quote">
+                                Sto con loro da 2 mesi, il contratto l'ho stipulato tramite un loro venditore porta a
+                                porta. In confronto a Enel pago meno della metà, non ho ... <label class="pn-more"
+                                    for="hera-04">Scopri di pi&ugrave;</label>
+                            </p>
+                            <div class="pn-comment-modal">
+                                <label class="pn-modal-backdrop" for="hera-04"></label>
+                                <div class="pn-comment-expanded">
+                                    <label class="pn-modal-close" for="hera-04">&times;</label>
+                                    <div class="pn-source reddit"><span>Reddit</span><span>New-Reflection2499</span>
+                                    </div>
+                                    <div class="pn-cbody">
+                                        <p class="pn-quote">"Sto con loro da 2 mesi, il contratto l'ho stipulato tramite
+                                            un loro venditore porta a porta. In confronto a Enel pago meno della metà,
+                                            non ho avuto nessun problema, le bollette sono facili da leggere e i costi
+                                            sono abbastanza bassi."</p>
+                                        <b>New-Reflection2499</b>
+                                        <a class="pn-link"
+                                            href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/om2tv46/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button"
+                                            target="_blank" rel="noopener">Apri thread</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <b>New-Reflection2499</b>
+                            <a class="pn-link"
+                                href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/om2tv46/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button"
+                                target="_blank" rel="noopener">Apri thread</a>
+                        </div>
+                    </article>
+
+
+
+                </div>
+            </div>
+        </div>
+
+    </details>
+
+    <details>
+        <summary>
+            <h3>È possibile attivare insieme un contratto luce e gas?</h3>
+        </summary>
+        <p>Certamente. Tra le varie opzioni presenti sul sito, diverse <a
+                href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/">offerte Hera</a>
+            vengono combinate in proposte "Dual Fuel". Queste risultano interessanti per gli utenti poiché permettono
+            spesso di ottenere prezzi vantaggiosi.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Posso cambiare la frequenza di invio della bolletta Hera (ad esempio da bimestrale a mensile)?</h3>
+        </summary>
+        <p>Non vi è la possibilità di effettuare questa modifica autonomamente dall'app o dall'area privata. Non
+            essendovi informazioni ufficiali a riguardo, gli esperti Papernest hanno contattato il servizio clienti per
+            chiarire questo aspetto. In generale, la fatturazione dipende dall'offerta scelta (quelle di Hera Comm a
+            prezzo fisso sono tutte mensili) e questa cadenza non può essere (ad oggi) modificata. Per maggiori
+            informazioni consigliamo comunque di chiamare il numero verde 800.999.500 e premere 3 sul tastierino, o
+            scrivere all'indirizzo e-mail clienti.famiglie@gruppohera.it.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Non mi è arrivata la bolletta di questo mese, dove la trovo?</h3>
+        </summary>
+        <p>Per evitare more o conseguenze peggiori, puoi recuperare immediatamente la tua bolletta Hera accedendo
+            all'area clienti dal sito ufficiale o tramite l'applicazione. Ti consigliamo inoltre di verificare la
+            correttezza dei tuoi dati anagrafici nell'area personale o chiamando il numero verde.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>È possibile chiedere la rateizzazione della bolletta con Hera Comm? Vi sono dei requisiti precisi?</h3>
+        </summary>
+        <p>Sì, puoi farlo con i diversi canali messi a disposizione dal fornitore: l'app MyHera, l'area web personale,
+            la chat presente sul sito ufficiale, chiamando il numero verde (800.999.500) o, infine, recandoti presso uno
+            sportello fisico.</p>
+        I requisiti da soddisfare:
+        <ul>
+            <li>Importo minimo: 50€.</li>
+            <li>Scadenza: la bolletta non deve essere scaduta da più di 60 giorni.</li>
+            <li>Regolarità: nessun debito già ceduto al recupero crediti o rate precedenti insolute.</li>
+        </ul>
+
+    </details>
+
+    <details>
+        <summary>
+            <h3>Che struttura ha il piano rateale di rientro tipicamente proposto da Hera Comm?</h3>
+        </summary>
+        <p>Il piano di rientro standard proposto da Hera Comm prevede tipicamente la suddivisione dell'importo in un
+            massimo di 3 rate mensili. In base alla modalità di pagamento scelta, è possibile mantenere attivi fino a
+            due piani contemporaneamente per chi utilizza il bollettino postale, mentre il limite sale a tre per chi
+            usufruisce della domiciliazione bancaria. Per quanto riguarda le tempistiche, il saldo della prima rata deve
+            avvenire entro 5 giorni dall'attivazione della richiesta in caso di pagamento con bollettino, mentre per chi
+            ha l'addebito sul conto la scadenza è fissata a 20 giorni. Qualora, invece, il cliente possa documentare una
+            situazione di comprovata difficoltà economica o sia assistito dai servizi sociali, Hera Comm offre infine la
+            possibilità di estendere la rateizzazione fino a un massimo di 6 o 9 rate.</p>
+    </details>
+
+    $IT_NRJ0_simulatore_bolletta_fullwidth$
+    &nbsp;
+
+    <details>
+        <summary>
+            <h3>Ho pagato due volte la stessa bolletta Hera Comm per errore: posso recuperare i soldi?</h3>
+        </summary>
+        <p>I soldi non andranno persi. Contattando il servizio clienti (via chat, al numero verde 800.999.500 o
+            all'indirizzo mail clienti.famiglie@gruppohera.it) e fornendo il proprio codice cliente, è possibile
+            richiedere il rimborso con bonifico o assegno. Alternativamente se rilevato automaticamente dal fornitore, o
+            se fatto presente tramite i servizi di assistenza, il pagamento effettuato in eccedenza potrà anche essere
+            scalato dalle bollette successive.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Hanno attivato un contratto a mio nome senza che io l'abbia mai autorizzato. Cosa posso fare?</h3>
+        </summary>
+        <p>Se sospetti un'attivazione non richiesta, contatta immediatamente il servizio clienti per disconoscere il
+            contratto. Hera avvierà le verifiche del caso per tutelarti da eventuali tentativi di attivazioni illecite.
+            Solitamente in queste casistiche possono essere richieste ulteriori procedure e la compilazione di moduli
+            ufficiali.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Sono moroso con un altro fornitore: posso comunque passare a Hera Comm?</h3>
+        </summary>
+        <p>Come definito dall'autoritá ARERA lo switch è quasi sempre possibile. Tuttavia, la quota morosa da pagare
+            potrebbe essere inserita come dicitura CMOR nella prima bolletta di Hera e sarà in ogni caso da pagare a
+            meno che non si dimostri il contrario.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Posso cambiare l'IBAN per l'addebito delle bollette?</h3>
+        </summary>
+        <p>Sì, è possibile cambiare il conto di addebito in ogni momento. Per comunicare le nuove coordinate bancarie
+            puoi contattare l'assistenza: telefonicamente (all' 800.999.500), tramite Pec all'indirizzo
+            heracomm@pec.gruppohera.it, scrivendo una mail a clienti.famiglie@gruppohera.it o recandoti in un punto
+            fisico Hera Comm.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Posso chiamare l'assistenza anche se il contratto è intestato a un mio familiare e non a me?</h3>
+        </summary>
+        <p>Sì, puoi chiedere informazioni generali. Tuttavia, per modifiche contrattuali o dati sensibili, l'operatore
+            dovrà parlare con l'intestatario o potrebbe richiedere una delega formale per proteggere la privacy.</p>
+    </details>
+
+    $IT_NRJ_CTA_fullwidth_general_nrj0_heracomm$
+
+    <p>Tutte le altre domande degli utenti su:</p>
+    <div class="mini-nav">
+        <a href="#orari" class="mini-btn">🕒 Orari</a>
+        <a href="#app" class="mini-btn">📱 App </a>
+        <a href="#guasti" class="mini-btn urgent">🔴 Guasti</a>
+        <a href="#altre" class="mini-btn">❓ Dubbi</a>
+    </div>
+
+    <h2 id="guasti">🔴 Guasti, emergenze e operazioni</h2>
+
+    <details open>
+        <summary>
+            <h3>C'è il rischio di rimanere al buio durante il passaggio da un altro fornitore a Hera Comm?</h3>
+        </summary>
+        <p>Assolutamente no. Il passaggio è puramente amministrativo. Hera garantisce la continuità della fornitura
+            senza alcuna interruzione di servizio.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Ho chiesto un subentro a Hera da 10 giorni ma sono ancora senza luce: chi devo sollecitare?</h3>
+        </summary>
+        <p>Se la pratica amministrativa con Hera è stata conclusa correttamente, il ritardo potrebbe essere tecnico e
+            dipendere dal distributore di zona. Ti consigliamo di contattare il numero verde per ottenere maggiori
+            informazioni.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3> Esistono dei numeri per le emergenze attivi 24h/24?</h3>
+        </summary>
+        <p>In qualità di fornitore, Hera Comm non gestisce direttamente le emergenze tecniche sulla rete. Per guasti a
+            luce o gas, è necessario contattare il distributore locale competente nella propria zona. Il numero di
+            pronto intervento (h24) è sempre riportato nella prima pagina della bolletta. Discorso diverso per il
+            teleriscaldamento, gestito direttamente dal Gruppo Hera: in questo caso è attivo il numero verde dedicato
+            800.713.699, disponibile gratuitamente 24 ore su 24 per segnalare guasti o anomalie all'impianto.</p>
+    </details>
+
+    <p>Tutte le altre domande degli utenti su:</p>
+    <div class="mini-nav">
+        <a href="#orari" class="mini-btn">🕒 Orari</a>
+        <a href="#app" class="mini-btn">📱 App</a>
+        <a href="#bollette" class="mini-btn">💰 Bollette</a>
+        <a href="#altre" class="mini-btn">❓ Dubbi</a>
+    </div>
+
+    <h2 id="altre">❓ Altri dubbi e domande</h2>
+
+    <details open>
+        <summary>
+            <h3>Che differenza c'è fra Hera, Hera comm, Hera business? Quando chiamare una società piuttosto che
+                l'altra?</h3>
+        </summary>
+        <p>Il Gruppo Hera S.p.A., è una delle principali multiutility italiane, attiva nella vendita di energia, nella
+            gestione dei rifiuti, nella distribuzione di energia e gas, ed altro ancora. È una società quotata in borsa
+            e organizzata come impresa privata, ma con una maggioranza delle azioni detenuta da enti pubblici.
+            Strutturata come holding, controlla società specializzate tra cui Hera Comm (vendita), Herambiente
+            (trattamento rifiuti), Inrete e AcegasApsAmga (per la distribuzione). Non esiste, invece, una società
+            distinta denominata "Hera Business". Per ulteriori dettagli sulla struttura societaria consulta il sito
+            ufficiale del fornitore; mentre per i diversi numeri di assistenza e supporto, puoi fare riferimenti anche
+            alla tabella riassuntiva presente all'inizio di questa pagina.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Hera serve anche clienti business?</h3>
+        </summary>
+        <p>Sì. Il gruppo opera anche con servizi e <a href="https://www.papernest.it/luce-gas/business/hera/">offerte
+                dedicate alle imprese</a> (come Hera Business Solution). I contatti principali per questa tipologia di
+            clientela sono:</p>
+        <ul>
+            <li><strong>Numero Verde Business:</strong> 800.999.700 (Orari: Lun-Ven 08:00 – 22:00 | Sab 08:00 – 18:00).
+                Telefonata gratuita da telefono fisso e cellulare.</li>
+            <li><strong>Mail clienti Business:</strong> clienti.business@gruppohera.it</li>
+            <li><strong>Indirizzo mail per condomini:</strong> clienti.condominii@gruppohera.it</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Esiste un programma fedeltà per i clienti che restano per molti anni?</h3>
+        </summary>
+        <p>GenHERAZIONI è il programma fedeltà di Hera che premia comportamenti sostenibili e digitali. Gli utenti
+            accumulano punti (ECOcoin, badge, ecc.) partecipando ad attività varie (quiz, contenuti, …) con la
+            possibilità di convertirli in sconti o premi.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Sono previste forme di assistenza clienti, anche per persone con deficit uditivi?</h3>
+        </summary>
+        <p>Sì, Hera ha implementato il servizio gratuito <strong>TELLIS</strong> per garantire piena accessibilità anche
+            agli utenti sordi. Il supporto fa uso di interpreti <strong>LIS</strong> (Lingua Italiana dei Segni)
+            collegati da remoto.</p>
+        Il servizio è operativo dal lunedì al venerdì, dalle ore 9:00 alle 17:00 (esclusi i festivi). Per attivare una
+        videochiamata, segui questi passaggi:
+        <ul>
+            <li>Cerca nella barra di ricerca del tuo browser <strong>"Hera Tellis"</strong>;</li>
+            <li>Apri il primo risultato della ricerca;</li>
+            <li>Scendi in fondo alla pagina e clicca sul pulsante <strong>"Attiva videochiamata"</strong>.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Hera Comm offre servizi accessori in materia energetica?</h3>
+        </summary>
+        <p>Sì. Fra le molte i nostri esperti hanno trovato un'interessante soluzione chiamata <strong>"Hera NoProblem
+                Luce/Gas"</strong>. Si tratta di un'assicurazione su abbonamento che la società propone ai suoi clienti.
+            L'obiettivo è quello di eliminare preoccupazioni (e i costi imprevisti) legati ai guasti agli impianti.
+            Trovi maggiori informazioni sulla <a
+                href="https://heracomm.gruppohera.it/casa/soluzioni-sostenibili/hera-no-problem" rel="nofollow">loro
+                pagina ufficiale dedicata</a>.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>800.333.822 è un numero di Hera Comm?</h3>
+        </summary>
+        <p>Sì, è un numero della holding. Risulta precedentemente associato al numero verde, ma dismesso dal 2023. Ora
+            sul sito ufficiale figura come numero relativo ad iniziative commerciali digitali.</p>
+    </details>
+
+    <details>
+        <summary>
+            <h3>Esiste un contatto raggiungibile tramite SMS? Quali funzionalità permette?</h3>
+        </summary>
+        <p>Sì, il fornitore possiede anche un numero a cui scrivere tramite il servizio di messaggistica classico. Il
+            +39.439.0032.047 risulta però dedicato unicamente all'invio dell'autolettura del contatore. Per far si che
+            l'operazione vada a buon fine, il fornitore sottolinea che il testo dovrà essere digitato senza spazi e nel
+            seguente ordine:
+        <ul>
+            <li>codice del contratto,</li>
+            <li>lettera iniziale del servizio (esempio G per l'autolettura del gas),</li>
+            <li>consumi rilevati.</li>
+        </ul>
+
+        <p>Alcuni utenti sottolineano però che, fra le diverse modalitá disponibili per effettuare l'autolettura (App,
+            chiamando il numero verde, o dall'area personale online) quello tramite SMS risulta il meno comodo.</p>
+    </details>
+
+    <h2 id="articoli-correlati">Ti potrebbe interessare anche:</h2>
+
+    <div style="width: 100%; overflow: hidden; position: relative; padding: 10px 0;">
+        <div class="custom-container"
+            style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; padding: 12px 20px 20px 20px; box-sizing: border-box; justify-content: center;">
+
+            <div class="custom-card-wrapper"
+                style="flex: 1 0 240px; max-width: 300px; display: flex; flex-direction: column;">
+                <ppn-deal rate="0" price=""
+                    img-src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/pulsee-luce-e-gas-logo.png"
+                    title-main="" subtitle="" cta-left-color="secondary-reverse" cta-left-text="Pulsee numero verde"
+                    cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/pulsee/numero-verde-contatti-assistenza/"
+                    cta-right-color="secondary-reverse" cta-right-text="Scopri di più"
+                    style="width: 100%; height: 100%; flex-grow: 1;">
+                </ppn-deal>
+            </div>
+
+            <div class="custom-card-wrapper"
+                style="flex: 1 0 240px; max-width: 300px; display: flex; flex-direction: column;">
+                <ppn-deal rate="0" price=""
+                    img-src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/accendi-luce-e-gas-coop.png"
+                    title-main="" subtitle="" cta-left-color="secondary-reverse" cta-left-text="Accendi numero verde"
+                    cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/coop-luce-e-gas/numero-verde-contatti-assistenza/"
+                    cta-right-color="secondary-reverse" cta-right-text="Scopri di più"
+                    style="width: 100%; height: 100%; flex-grow: 1;">
+                </ppn-deal>
+            </div>
+
+            <div class="custom-card-wrapper"
+                style="flex: 1 0 240px; max-width: 300px; display: flex; flex-direction: column;">
+                <ppn-deal rate="0" price=""
+                    img-src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/unicoge.webp"
+                    title-main="" subtitle="" cta-left-color="secondary-reverse" cta-left-text="Unicoge numero verde"
+                    cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/unicoge/numero-verde-contatti-assistenza/"
+                    cta-right-color="secondary-reverse" cta-right-text="Scopri di più"
+                    style="width: 100%; height: 100%; flex-grow: 1;">
+                </ppn-deal>
+            </div>
+
+        </div>
+    </div>
+
+</div> <ppn-cta-block-double class="show-call-opened"
+    style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;"
+    type="default" picture-url="" first-cta-active-mode="call"
+    text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!"
+    compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_heracomm_legal_Text$"
+    info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803"
+    first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF"
+    first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary"
+    second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true"
+    second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed"
+    style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;"
+    type="default" picture-url=""
+    text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!"
+    compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_heracomm_legal_Text$"
+    info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom"
+    first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare"
+    second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb"
+    second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse"
+    active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+$IT_AI_disclaimer$

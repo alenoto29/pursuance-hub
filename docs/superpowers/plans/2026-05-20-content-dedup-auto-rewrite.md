@@ -278,10 +278,12 @@ Expected: FAIL with `ModuleNotFoundError: No module named 'node_segmenter'`.
 """Extract rewritable prose blocks from papernest HTML and splice replacements.
 
 A "rewritable node" is the inner content of a <p>, <h2>, <h3>, or <li> that is
-NOT inside a protected container (table/dashboard/reviews/schema/style/script)
-and does NOT itself contain a CTA constant ($IT_NRJ_*$). Each node carries a
-stable id and the exact source span [start, end) of its inner HTML, so
-replacements can be spliced back byte-exactly.
+NOT inside a protected container (table/dashboard/reviews/schema/style/script).
+A node MAY contain a CTA constant ($IT_NRJ_*$) — it is still extracted (so its
+prose can be differentiated), and the CTA token is protected at apply-time by
+protected_tokens.tokens_preserved (Task 7). Each node carries a stable id and
+the exact source span [start, end) of its inner HTML, so replacements can be
+spliced back byte-exactly.
 """
 from __future__ import annotations
 
@@ -298,6 +300,11 @@ VOID_TAGS = {"br", "img", "hr", "input", "meta", "link", "source"}
 
 @dataclass(frozen=True)
 class Node:
+    """A rewritable prose node. `start`/`end` are CHARACTER offsets into the
+    same `str` passed to `segment()`. Callers MUST read/write the file as text
+    with a consistent encoding (never byte-slice) so spans stay valid for
+    multi-byte chars like €.
+    """
     id: str
     tag: str
     inner: str
@@ -387,11 +394,11 @@ class _Segmenter(HTMLParser):
                 break
         if frame is None or not frame["is_target"]:
             return
+        if frame["protected"]:
+            return  # the target tag itself carries a protected class
         if self.protected_depth > 0:
             return  # nested inside a protected container
         inner = self.raw[frame["content_start"]:end_abs]
-        if "$IT_NRJ_" in inner:
-            return  # CTA block — leave intact
         if not inner.strip():
             return
         self._counter += 1

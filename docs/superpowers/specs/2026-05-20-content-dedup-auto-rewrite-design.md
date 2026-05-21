@@ -96,9 +96,9 @@ Non si manda l'HTML grezzo all'agente. Si parsa l'HTML, si estrae una lista di *
 **Mai alterato (protected):**
 - Prezzi, `€/kWh`, `€/Smc`, `%`, date
 - Codici ARERA (`PUN`, `PSV`, `F0`/`F1`, codice offerta)
-- CTA constants `$IT_NRJ_*$`
+- CTA constants `$IT_NRJ_*$` — **preservati come token verbatim** dal validatore (un nodo prosa che contiene una CTA inline viene comunque riscritto, ma se la CTA sparisce la rewrite di quel nodo è rifiutata)
 - `href` dei link + nomi propri fornitori (whitelist: Iren, ...) — il testo anchor del link può cambiare ma href + nome entità restano
-- JSON-LD schema, dashboard offerte, recensioni/citazioni → **interi blocchi skippati** (mai estratti)
+- JSON-LD schema, dashboard offerte, recensioni/citazioni → **interi blocchi skippati** (mai estratti, via container protetti)
 - Struttura HTML / wrapper Gutenberg / classi CSS → preservata (swap solo dei text-node)
 
 **Gate preservazione**: dopo il reinserimento, il validatore confronta i token protetti presenti prima e dopo nella prosa. Se un prezzo/codice sparisce o cambia → la rewrite di quel nodo è **rifiutata** (retry nell'iterazione successiva o keep originale). L'auto-rewrite è inoltre avvolto dagli stessi gate qualità già nel kit: se proofreader/LanguageTool restituiscono finding blocking, l'iterazione conta come fallita.

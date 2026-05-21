@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Checker - Hera Comm input</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d8dee9;
+      --bg: #f7f8fb;
+      --paper: #ffffff;
+      --critical: #b42318;
+      --critical-bg: #fff1f0;
+      --medium: #b54708;
+      --medium-bg: #fff6ed;
+      --low: #175cd3;
+      --low-bg: #eff8ff;
+      --ok: #067647;
+      --ok-bg: #ecfdf3;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 36px 0 14px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: #175cd3;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 8px;
+    }
+
+    .kpi {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 12px 0;
+    }
+
+    .finding {
+      border-left: 5px solid var(--line);
+    }
+
+    .critical {
+      border-left-color: var(--critical);
+      background: var(--critical-bg);
+    }
+
+    .medium {
+      border-left-color: var(--medium);
+      background: var(--medium-bg);
+    }
+
+    .low {
+      border-left-color: var(--low);
+      background: var(--low-bg);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-right: 8px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      vertical-align: 1px;
+    }
+
+    .badge.critical { color: var(--critical); background: #fee4e2; border-left: 0; }
+    .badge.medium { color: var(--medium); background: #ffead5; border-left: 0; }
+    .badge.low { color: var(--low); background: #d1e9ff; border-left: 0; }
+    .badge.ok { color: var(--ok); background: var(--ok-bg); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef2f7;
+      font-weight: 700;
+    }
+
+    code {
+      background: #eef2f7;
+      border: 1px solid #d0d5dd;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .note {
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      main { padding: 28px 14px 56px; }
+      h1 { font-size: 26px; }
+      .summary { grid-template-columns: 1fr 1fr; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Page Checker - Hera Comm input</h1>
+    <div class="meta">
+      <div><strong>Input:</strong> <code>page-checker/input/intro.html</code> + <code>page-checker/input/testo.html</code></div>
+      <div><strong>Data audit:</strong> 2026-05-21</div>
+      <div><strong>Verdetto:</strong> fix necessari prima della pubblicazione pulita</div>
+    </div>
+
+    <section class="summary" aria-label="Sintesi audit">
+      <div class="kpi"><strong>2</strong>critici</div>
+      <div class="kpi"><strong>6</strong>medi</div>
+      <div class="kpi"><strong>5</strong>bassi</div>
+      <div class="kpi"><strong>10</strong>link interni body</div>
+    </section>
+  </header>
+
+  <section>
+    <h2>References eseguite</h2>
+    <ul>
+      <li><code>references/verifica-claims.md</code></li>
+      <li><code>references/spam-ai-detection.md</code></li>
+      <li><code>references/internal-linking-rules.md</code></li>
+      <li><code>references/italian-patterns.md</code></li>
+      <li><code>references/italian-exemplars.md</code></li>
+      <li><code>references/link_pool.json</code> come data source per internal linking</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Finding</h2>
+
+    <article class="card finding critical">
+      <h3><span class="badge critical">CRITICO</span>Orari TELLIS errati</h3>
+      <p><strong>Posizione:</strong> H3 "Sono previste forme di assistenza clienti, anche per persone con deficit uditivi?"</p>
+      <p>La pagina dice che TELLIS e operativo <code>lunedi-venerdi 9:00-17:00</code>. La fonte ufficiale Gruppo Hera indica invece: <code>lunedi, mercoledi, venerdi 9:00-12:00</code> e <code>martedi, giovedi 15:00-18:00</code>.</p>
+      <p><strong>Fix:</strong> sostituire gli orari e specificare che il servizio riguarda l'accessibilita tramite interpreti LIS collegati da remoto.</p>
+    </article>
+
+    <article class="card finding critical">
+      <h3><span class="badge critical">CRITICO</span>Numero SMS autolettura presentato come generale ma non confermato</h3>
+      <p><strong>Posizione:</strong> H3 "Esiste un contatto raggiungibile tramite SMS?"</p>
+      <p>La pagina indica <code>+39.439.0032.047</code> come numero SMS del fornitore. Le fonti ufficiali Hera/ConEnergia indicano invece <code>342 4112627</code> per l'autolettura via SMS. Una fonte secondaria segnala <code>439 0032047</code> solo come eccezione territoriale per Marche/Abruzzo.</p>
+      <p><strong>Fix:</strong> usare <code>342 4112627</code> come numero generale e, se si mantiene <code>439 0032047</code>, limitarlo esplicitamente ai casi/territori confermati.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Heatmap "orari migliori" non supportata</h3>
+      <p><strong>Posizione:</strong> H3 "Quando chiamare il numero verde Hera Comm..."</p>
+      <p>Consigli come "martedi e mercoledi 10:00-12:00", "giovedi e venerdi 20:00-22:00" e "lunedi mattina picco di chiamate" non hanno fonte o metodologia visibile.</p>
+      <p><strong>Fix:</strong> presentare la tabella come stima editoriale oppure rimuovere i gradi "Critica/Bassa/Media" se non esiste un dataset.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Claim di risparmio e sentiment clienti troppo assertivi</h3>
+      <p><strong>Posizione:</strong> H3 "Posso risparmiare..." + blocco "Cosa dicono i clienti".</p>
+      <p>"Offerte valide", "non tra le piu competitive", "convince molti clienti" e alcune recensioni social sono presentati come sintesi robusta, ma derivano da thread/commenti sparsi e non da campione o metodologia.</p>
+      <p><strong>Fix:</strong> trasformare in "alcuni utenti riportano..." e rimuovere label come "Utente Verificato" se la verifica non e dimostrabile.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Rateizzazione: dettagli operativi non tutti verificati da fonte primaria attuale</h3>
+      <p><strong>Posizione:</strong> H3 su rateizzazione e piano rateale.</p>
+      <p>Importo minimo, scadenza entro 60 giorni, numero massimo di piani e 6/9 rate sono dettagli ad alto impatto pratico. Alcuni risultano da fonti secondarie o da programmi specifici, non dalla pagina contatti principale.</p>
+      <p><strong>Fix:</strong> citare la fonte Hera esatta o semplificare: "verifica condizioni e requisiti con il servizio clienti prima della richiesta".</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Numero <code>800.333.822</code> spiegato in modo contraddittorio</h3>
+      <p><strong>Posizione:</strong> tabella iniziale + H3 "800.333.822 e un numero di Hera Comm?"</p>
+      <p>La tabella lo presenta come "Numero verde per iniziative commerciali digitali"; piu avanti il testo dice che era associato al numero verde ma "dismesso dal 2023". Le fonti Hera su ConEnergia indicano "attivo fino al 31/10/2023", mentre la pagina contatti Hera lo mostra come numero per iniziative commerciali digitali.</p>
+      <p><strong>Fix:</strong> chiarire che non e il servizio clienti ordinario e distinguere uso attuale vs storico ConEnergia.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Heading H3 troppo lunghi e query-like</h3>
+      <p>Molti H3 superano 80 caratteri e combinano due domande nello stesso heading. Esempi: STG 100 caratteri, sportelli 130, ultima istanza 93, "Hera/Hera Comm/Hera business" 121.</p>
+      <p><strong>Fix:</strong> spezzare in heading piu brevi e usare la risposta per il dettaglio operativo.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>H2 con emoji in pagina SEO</h3>
+      <p><strong>Posizione:</strong> H2 principali: Orari, App, Contratti, Guasti, Altri dubbi.</p>
+      <p>La reference spam/AI include "emoji in heading" fra i segnali da controllare. Qui gli emoji rendono il blocco piu app-like, ma rischiano di sporcare heading editoriali/SEO.</p>
+      <p><strong>Fix:</strong> valutare rimozione emoji dagli H2 e mantenere icone solo nei bottoni/mini-nav.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Micro-errori di italiano</h3>
+      <p>Occorrenze: <code>utenti utenti</code>, <code>Questa linea telefonica e operativo</code>, <code>locati</code>, <code>modalita</code> con accento errato nel sorgente, <code>autorita</code> senza accento, abbreviazioni <code>Lun-Ven</code>/<code>Sab</code> in corpo.</p>
+      <p><strong>Fix:</strong> pulizia lessicale e uniformazione stile italiano.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Internal linking appena sufficiente</h3>
+      <p>La pagina ha esattamente 10 link interni editoriali, quindi raggiunge il target minimo, ma non ha margine. Un link ha match debole: "offerte dedicate alle imprese" verso pagina business Hera, overlap 0,33.</p>
+      <p><strong>Fix:</strong> aggiungere 2-3 link editoriali mirati o rendere piu specifica l'anchor business.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Link STG domestic con target potenzialmente non perfetto</h3>
+      <p>Anchor "contratto a tutele graduali" punta a una pagina nel pool il cui titolo e "Servizio a Tutele Graduali: cos'e e impatto sulle PMI". Il contesto della pagina locale parla di clienti domestici.</p>
+      <p><strong>Fix:</strong> verificare se esiste una pagina Papernest piu aderente allo STG domestico.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>HTML potenzialmente fragile nel blocco SMS</h3>
+      <p>Nel blocco "Esiste un contatto raggiungibile tramite SMS?" il paragrafo apre un <code>&lt;p&gt;</code>, poi contiene una <code>&lt;ul&gt;</code> prima della chiusura logica del paragrafo.</p>
+      <p><strong>Fix:</strong> chiudere il paragrafo prima della lista e riaprire un nuovo <code>&lt;p&gt;</code> dopo.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>CTA/template token presenti nel testo estratto</h3>
+      <p>Nel testo auditabile compaiono token come <code>$IT_CTA_Testo$</code>, <code>$IT_NRJ0_no_foto_menu_mobile$</code>, <code>$IT_NRJ0_simulatore_bolletta_fullwidth$</code>. Se non risolti in WordPress, disturbano il contenuto.</p>
+      <p><strong>Fix:</strong> verificare render finale dopo inserimento in CMS.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Verifica Claims</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Sezione</th>
+          <th>Claim verificato</th>
+          <th>Stato</th>
+          <th>Esito/Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tabella intro / Orari</td>
+          <td><code>800.999.500</code>, <code>051.1993.3415</code>, orari famiglie <code>lun-ven 8-22</code>, <code>sab 8-18</code></td>
+          <td><span class="badge ok">Confermato</span></td>
+          <td>Confermato da pagina Contatti Hera Comm.</td>
+        </tr>
+        <tr>
+          <td>Tabella intro / STG</td>
+          <td><code>800.554.000</code>, estero <code>051.1993.3495</code>, orari <code>8-22</code>/<code>8-18</code></td>
+          <td><span class="badge ok">Confermato</span></td>
+          <td>Confermato da pagina Contatti e pagina STG domestici Hera Comm.</td>
+        </tr>
+        <tr>
+          <td>Business</td>
+          <td><code>800.999.700</code>, email <code>clienti.business@gruppohera.it</code>, orari <code>8-22</code>/<code>8-18</code></td>
+          <td><span class="badge ok">Confermato</span></td>
+          <td>Confermato da pagina Assistenza Business Hera Comm.</td>
+        </tr>
+        <tr>
+          <td>Tabella intro</td>
+          <td><code>clienti.famiglie@gruppohera.it</code>, <code>heracomm@pec.gruppohera.it</code>, fax <code>0542.368.165</code></td>
+          <td><span class="badge ok">Confermato</span></td>
+          <td>Confermato da fonti Hera/Gruppo Hera su contratto e contatti.</td>
+        </tr>
+        <tr>
+          <td>Pronto intervento</td>
+          <td><code>800.713.699</code> per teleriscaldamento, 24/24</td>
+          <td><span class="badge ok">Confermato</span></td>
+          <td>Confermato da pagina Gruppo Hera sul teleriscaldamento.</td>
+        </tr>
+        <tr>
+          <td>Ultima istanza</td>
+          <td><code>800.999.790</code>, orari <code>lun-ven 8-22</code>, <code>sab 8-18</code></td>
+          <td><span class="badge ok">Confermato</span></td>
+          <td>Confermato da pagina Hera Comm "Servizio Ultima Istanza Gas". Correggere solo grammatica: "linea telefonica e operativa".</td>
+        </tr>
+        <tr>
+          <td>800.087.874</td>
+          <td>Numero per iniziative aggiornamento informazioni, non truffa/spam</td>
+          <td><span class="badge ok">Confermato</span></td>
+          <td>Presente nella pagina Contatti Hera Comm. Evitare di chiamarlo "assistenza" ordinaria.</td>
+        </tr>
+        <tr>
+          <td>800.333.822</td>
+          <td>Numero per iniziative commerciali digitali / numero dismesso dal 2023</td>
+          <td><span class="badge medium">Da chiarire</span></td>
+          <td>La pagina Contatti lo lista come iniziative commerciali digitali; le pagine ConEnergia indicano che era attivo fino al 31/10/2023 come vecchio canale. Distinguere i due contesti.</td>
+        </tr>
+        <tr>
+          <td>SMS autolettura</td>
+          <td><code>+39.439.0032.047</code> come numero SMS generale</td>
+          <td><span class="badge critical">Errato / incompleto</span></td>
+          <td>Le fonti ufficiali Hera/ConEnergia indicano <code>342 4112627</code>. <code>439 0032047</code> va trattato al massimo come eccezione territoriale, non come generale.</td>
+        </tr>
+        <tr>
+          <td>TELLIS</td>
+          <td>Servizio attivo <code>lun-ven 9-17</code></td>
+          <td><span class="badge critical">Errato</span></td>
+          <td>Fonte ufficiale: lun/mer/ven 9-12; mar/gio 15-18.</td>
+        </tr>
+        <tr>
+          <td>Rateizzazione</td>
+          <td>Minimo 50 euro, entro 60 giorni, 3 rate, 6/9 rate in casi specifici</td>
+          <td><span class="badge medium">Parziale</span></td>
+          <td>Parte dei dati trova riscontro in fonti Hera/secondarie, ma non va presentata come regola standard senza fonte e contesto normativo.</td>
+        </tr>
+        <tr>
+          <td>Sentiment/offerte</td>
+          <td>"Offerte valide", "molti clienti", "non tra le piu competitive"</td>
+          <td><span class="badge medium">Non confermato</span></td>
+          <td>Serve metodologia o wording prudente.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Verdetto fact-check:</strong> fix necessari.</p>
+  </section>
+
+  <section>
+    <h2>Heading AI/Spam</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Elemento</th>
+          <th>Score / dato</th>
+          <th>Verdict</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>H2 principali</td>
+          <td><code>page_avg_ai=2,9</code>, <code>page_avg_spam=0,0</code></td>
+          <td><span class="badge ok">GREEN</span></td>
+          <td>Nessun H2 in Yellow/Red secondo scoring automatico.</td>
+        </tr>
+        <tr>
+          <td>H2 con emoji</td>
+          <td>5 H2 principali</td>
+          <td><span class="badge medium">MEDIO</span></td>
+          <td>La reference segnala emoji in heading come pattern da controllare; meglio spostarli in mini-nav/UI.</td>
+        </tr>
+        <tr>
+          <td>H3 lunghi</td>
+          <td>16 H3 con segnali <code>too_long</code> o query-like</td>
+          <td><span class="badge medium">MEDIO</span></td>
+          <td>Molti heading sono domande complete da FAQ, oltre 80 caratteri.</td>
+        </tr>
+        <tr>
+          <td>H2 "Ti potrebbe interessare anche:"</td>
+          <td><code>ai_score=20</code>, colon structure</td>
+          <td><span class="badge ok">GREEN</span></td>
+          <td>Non critico, ma formula generica.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Internal Linking</h2>
+    <div class="card">
+      <ul>
+        <li>Internal links editoriali non-hash: <strong>10</strong></li>
+        <li>Target minimo page-checker: <strong>10</strong>, raggiunto al limite</li>
+        <li>Broken/not in pool: <strong>0</strong></li>
+        <li>Weak/mismatch principali: <strong>2</strong></li>
+        <li><code>link_pool.json</code>: 674 entries, aggiornato 2026-05-21, non stale</li>
+      </ul>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Anchor</th>
+          <th>Target</th>
+          <th>Pool</th>
+          <th>Match</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>POD</td><td><code>/contatore/luce/pod/</code></td><td>in pool</td><td>1,00</td><td>OK</td></tr>
+        <tr><td>PDR</td><td><code>/contatore/gas/pdr/</code></td><td>in pool</td><td>1,00</td><td>OK</td></tr>
+        <tr><td>mercato libero</td><td><code>/mercato-energetico/mercato-libero/</code></td><td>in pool</td><td>1,00</td><td>OK</td></tr>
+        <tr><td>contratto a tutele graduali</td><td><code>/mercato-energetico/servizio-tutele-graduali/</code></td><td>in pool</td><td>0,67</td><td>OK lessicale, verificare intent domestico</td></tr>
+        <tr><td>fornitore Hera Comm</td><td><code>/fornitori-energia-elettrica/hera/</code></td><td>in pool</td><td>1,00</td><td>OK</td></tr>
+        <tr><td>Servizio di Ultima Istanza</td><td><code>/mercato-energetico/fornitura-ultima-istanza/</code></td><td>in pool</td><td>0,67</td><td>OK</td></tr>
+        <tr><td>ARERA</td><td><code>/mercato-energetico/arera/</code></td><td>in pool</td><td>1,00</td><td>OK</td></tr>
+        <tr><td>area clienti web</td><td><code>/fornitori-energia-elettrica/hera/area-clienti/</code></td><td>in pool</td><td>0,67</td><td>OK</td></tr>
+        <tr><td>offerte Hera</td><td><code>/fornitori-energia-elettrica/hera/offerte/</code></td><td>in pool</td><td>1,00</td><td>OK</td></tr>
+        <tr><td>offerte dedicate alle imprese</td><td><code>/luce-gas/business/hera/</code></td><td>in pool</td><td>0,33</td><td>Basso: anchor debole</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Missed opportunities / upgrade</h3>
+    <ul>
+      <li>Sotto "rateizzazione": link a una guida Papernest su rateizzazione bollette se presente nel pool.</li>
+      <li>Sotto "moroso / CMOR": link a pagina Papernest su CMOR se presente.</li>
+      <li>Sotto "pronto intervento": link a pagina su distributore locale / differenza fornitore-distributore.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Italian Patterns</h2>
+    <div class="card">
+      <ul>
+        <li>Gulpease: <strong>61,6</strong>, target 55-70, OK.</li>
+        <li>Words: <strong>3012</strong>; sentences/fragments detected: <strong>246</strong>; average sentence length: <strong>12,24</strong> words.</li>
+        <li>Sentence distribution: fragments &lt;5 parole 28,9%, short 30,1%, medium 23,2%, long 10,2%, very long 7,7%.</li>
+        <li>Punctuation per 100 words: comma 4,48; colon 4,12; semicolon 0,20; parentheses 2,46; dash 0,10.</li>
+      </ul>
+    </div>
+
+    <h3>Finding linguistici</h3>
+    <ul>
+      <li>La struttura FAQ produce molti frammenti e heading lunghi: leggibile, ma poco editoriale.</li>
+      <li>Alcune forme sono da correggere: <code>utenti utenti</code>, <code>e operativo</code>, <code>locati</code>, <code>modalita</code> con accento errato.</li>
+      <li>Registro in generale coerente con il "tu" Papernest.</li>
+      <li>Italian score: <strong>3/5</strong>. Buona base utility, ma da pulire su precisione e ritmo.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Italian Exemplars Comparison</h2>
+    <div class="card">
+      <p>Rispetto a <code>italian-exemplars.md</code>, la pagina e volutamente piu FAQ/tool che prosa editoriale. Questo va bene per una pagina contatti, ma il testo perde naturalezza quando prova a sintetizzare sentiment, heatmap e procedure senza fonti. La parte migliore e quella numerica/operativa; la parte piu fragile e quella interpretativa.</p>
+      <p><strong>Action:</strong> tenere layout FAQ, ma accorciare H3, rimuovere emoji dagli H2, trasformare claim interpretativi in wording prudente e correggere i due contatti critici.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fonti</h2>
+    <ul>
+      <li><a href="https://heracomm.gruppohera.it/contatti/">Hera Comm - Contatti e Numero Verde</a></li>
+      <li><a href="https://heracomm.gruppohera.it/servizio-a-tutele-graduali-domestici">Hera Comm - Servizio a Tutele Graduali clienti domestici</a></li>
+      <li><a href="https://heracomm.gruppohera.it/servizio-ultima-istanza-gas?inheritRedirect=true">Hera Comm - Servizio Ultima Istanza Gas</a></li>
+      <li><a href="https://heracomm.gruppohera.it/business/assistenza">Hera Comm - Assistenza Business</a></li>
+      <li><a href="https://www.gruppohera.it/offerte-e-servizi/casa/teleriscaldamento/contatti-del-servizio-teleriscaldamento">Gruppo Hera - Contatti teleriscaldamento</a></li>
+      <li><a href="https://www.gruppohera.it/servizio-tellis-per-le-persone-sorde">Gruppo Hera - Servizio TELLIS per le persone sorde</a></li>
+      <li><a href="https://heracomm.gruppohera.it/nuovi-servizi-conenergia">Hera Comm - Nuovi servizi ConEnergia</a></li>
+      <li><a href="https://heracomm.gruppohera.it/nuovi-servizi-ecogas">Hera Comm - Nuovi servizi EcoGas</a></li>
+    </ul>
+  </section>
+
+  <footer class="note">
+    Report generato da page-checker references il 2026-05-21.
+  </footer>
+</main>
+</body>
+</html>
