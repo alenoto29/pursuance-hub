@@ -42,6 +42,29 @@ def test_page_similarity_identical_is_one():
     assert sim > 0.99
 
 
+import json
+import shutil
+
+
+def _reset_tmp():
+    tmp = ar.tmp_dir()
+    if tmp.exists():
+        shutil.rmtree(tmp)
+
+
+def test_prepare_creates_task_with_nodes_and_anchor_ref():
+    _reset_tmp()
+    task = ar.prepare("iren")
+    assert task["fornitore"] == "iren"
+    assert task["target_page"] in ("gas", "prezzo-fisso", "prezzo-variabile")
+    assert task["target_page"] != "luce"        # anchor never targeted
+    assert isinstance(task["nodes"], dict) and task["nodes"]
+    assert task["anchor_reference_text"].strip()
+    assert isinstance(task["forbidden_ngrams"], list)
+    assert json.loads(ar.task_path().read_text(encoding="utf-8"))["target_page"] == task["target_page"]
+    _reset_tmp()
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
