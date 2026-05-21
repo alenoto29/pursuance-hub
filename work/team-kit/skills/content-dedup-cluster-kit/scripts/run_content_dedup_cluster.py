@@ -364,6 +364,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--skip-dirs", default=".git,.tmp,__pycache__,node_modules,.venv,venv,skills,scripts,assets,references,reports,exports")
     parser.add_argument("--include-dirs", default="")
     parser.add_argument("--min-words", default=80, type=int)
+    parser.add_argument("--auto-rewrite", action="store_true",
+                        help="Opt-in: dopo l'audit, avvia il loop auto-rewrite "
+                             "(motore = agente host via handoff JSON). Default off.")
+    parser.add_argument("--fornitore", default=None,
+                        help="Fornitore target per --auto-rewrite (es. iren).")
     return parser.parse_args()
 
 
@@ -432,6 +437,21 @@ def main() -> int:
         p_li_duplicates_by_cluster
     )
     print(f"report: {report}")
+
+    if args.auto_rewrite:
+        if not args.fornitore:
+            print("ERROR: --auto-rewrite richiede --fornitore", file=sys.stderr)
+            return 2
+        import auto_rewrite
+        task = auto_rewrite.prepare(args.fornitore)
+        print("\n[auto-rewrite] LOOP attivo — motore = questo agente host.", file=sys.stderr)
+        print(f"[auto-rewrite] task pronto: {auto_rewrite.task_path()}", file=sys.stderr)
+        print("[auto-rewrite] Passi (ripeti finché 'next' è false):", file=sys.stderr)
+        print("  1. leggi .tmp/rewrite_task.json", file=sys.stderr)
+        print("  2. scrivi .tmp/rewrite_response.json {node_key: nuovo_inner_html}", file=sys.stderr)
+        print(f"  3. python3 {Path(__file__).parent / 'auto_rewrite.py'} apply --fornitore {args.fornitore}", file=sys.stderr)
+        print("  4. se 'next' true e non target_reached → ri-esegui prepare e ripeti", file=sys.stderr)
+        print(f"  primo target: {task['target_page']} ({len(task['nodes'])} nodi)", file=sys.stderr)
 
     fail = any(result["payload"]["verdict"] == "FAIL" for result in results)
     lt_fail = any(qa.get("status") == "FAIL" for qa in lt_by_cluster.values())
