@@ -141,7 +141,7 @@ details.pvf-card summary .pvf-sum-arrow{display:none}
 </style>
 
 <div class="pvf-wrap">
-<p>In questa guida raccogliamo l'intero listino offerte gas di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/" rel="noopener">Iren</a> ancora attivo sul mercato libero a maggio 2026. Per ogni tariffa trovi prezzo €/Smc, durata, codice ARERA e link diretto al sito del fornitore. Procediamo dai due top pick del mese, scendiamo nella dashboard completa, spieghiamo fisso vs variabile, illustriamo la procedura di switch, voltura/subentro/allaccio, raccogliamo i numeri verde e chiudiamo con i commenti veri degli utenti. Per affiancare Iren agli altri operatori c'è il <a href="https://www.papernest.it/luce-gas/risultati-preventivo/">comparatore</a> di papernest.</p>
+<p>Qui trovi il listino completo delle offerte gas <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/" rel="noopener">Iren</a> attive a maggio 2026 sul mercato libero. Per ciascun piano: €/Smc, blocco temporale, codice ARERA e link al gestore. Indice: i due piani di punta del momento, tutte le tariffe nel dettaglio, fisso vs PSV, procedura di switching, voltura subentro allaccio, recapiti assistenza e opinioni di chi usa già Iren per il gas. Per valutare altri gestori usa il <a href="https://www.papernest.it/luce-gas/risultati-preventivo/">preventivatore</a> papernest.</p>
 <ul class="pvf-toppick-list">
 <li><strong>Top fisso</strong> — Iren Tua Azienda Gas Fisso a circa <strong>166,80 €/mese</strong> (prezzo bloccato 15 mesi)</li>
 <li><strong>Top variabile</strong> — Iren Supersconto 100 Rca Gas Self Variabile a circa <strong>145,98 €/mese</strong> (indicizzato PSV, durata 12 mesi)</li>
@@ -149,17 +149,17 @@ details.pvf-card summary .pvf-sum-arrow{display:none}
 <details class="pvf-stima-acc">
 <summary>Come calcoliamo le stime in bolletta</summary>
 <div class="pvf-stima-body">
-<p>Le stime mensili partono da un <strong>consumo medio italiano</strong>: 2.700 kWh/anno per la luce (225 kWh/mese, potenza 3 kW) e 1.400 Smc/anno per il gas (~117 Smc/mese), in regime <em>domestico residente</em>.</p>
-<p>Includiamo tutte le voci che compongono la bolletta secondo le formule ARERA:</p>
+<p>Ogni stima mensile si basa su <strong>1.400 Smc/anno</strong> (~117 Smc/mese), consumo di riferimento ARERA per famiglia tipo in regime <em>domestico residente</em>. I piani dual fuel affiancano anche 2.700 kWh/anno per l'energia elettrica (225 kWh/mese, 3 kW).</p>
+<p>Le voci che compongono la fattura secondo le regole ARERA:</p>
 <ul>
-<li><strong>Materia energia</strong>: prezzo €/kWh o €/Smc dell'offerta × consumo + quota fissa annua del fornitore (CCV/12). Per la luce applichiamo il fattore di perdita di rete (1,102). Per offerte variabili, usiamo il PUN o il PSV medio + lo spread del fornitore.</li>
-<li><strong>Trasporto e gestione contatore</strong>: TIT t1 (fissa) + TIT t2 (potenza × kW) + TIT t3 (variabile × kWh) per la luce; quota fissa + quota variabile per il gas.</li>
-<li><strong>Oneri di sistema</strong>: ASOS + ARIM × consumo per la luce; GS+RS+UG1+RE+UG2 × Smc per il gas.</li>
-<li><strong>Imposte</strong>: accise sul consumo oltre la soglia esente residente (luce) o a scaglioni (gas).</li>
-<li><strong>Sconti</strong>: bonus una-tantum del fornitore distribuiti sull'anno (se presenti).</li>
-<li><strong>IVA</strong>: 10% sul totale per la luce; 22% sulle quote fisse + 10/22% sul consumo per il gas (in base alla soglia 480 Smc/anno).</li>
+<li><strong>Materia prima gas</strong>: costo €/Smc moltiplicato per i Smc prelevati + quota fissa annua (CCV/12). Piano indicizzato: PSV mensile precedente (o PUN per dual fuel) + spread contrattuale fisso.</li>
+<li><strong>Trasporto e misura</strong>: tariffa fissa per PDR + quota proporzionale agli Smc trasportati, determinata dal distributore locale in accordo ARERA.</li>
+<li><strong>Oneri generali sistema</strong>: GS + RS + UG1 + RE + UG2 × Smc, da delibera ARERA.</li>
+<li><strong>Accise gas naturale</strong>: aliquote a scaglioni per fascia di consumo; agevolazione domestico residente sotto 480 Smc/anno.</li>
+<li><strong>Incentivi gestore</strong>: eventuali cashback o premi spalmati nei 12 mesi per costruire la stima mensile.</li>
+<li><strong>IVA gas naturale</strong>: 22% su tutte le quote fisse di rete; 10% sulla materia prima entro 480 Smc/anno domestici, 22% oltre soglia.</li>
 </ul>
-<p>I prezzi €/kWh ed €/Smc nelle card vengono dal portale ARERA aggiornato al $IT_today_date$. Il valore in bolletta che paghi può variare in base a fascia oraria, residenza, sconti specifici e variazioni del PUN/PSV nei mesi futuri.</p>
+<p>I valori €/kWh e €/Smc indicati vengono dal portale ARERA (dati al $IT_today_date$). La fattura reale dipende da fascia oraria, residenza, incentivi specifici e futuro andamento di PUN e PSV.</p>
 </div>
 </details>
 <p><span class="pvf-arera-pill">Dati ARERA aggiornati al $IT_today_date$</span></p>
