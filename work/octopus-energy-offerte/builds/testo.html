@@ -1,0 +1,1001 @@
+<!-- ====================================================================
+     OCTOPUS ENERGY — Pagina offerte fornitore — testo.html (v0.2)
+     URL: /luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/
+     Pattern: compara_podi/offerte-luce mobile-card (3 per row)
+     Profilo: 2.700 kWh/anno luce + 1.404 Smc/anno gas · IVA inclusa
+     ⚠️ Prezzi PLACEHOLDER — verranno aggiornati da agent ARERA + web
+     ==================================================================== -->
+
+<style>
+/* ===== Octopus offerte — stile unificato compara_podi pattern ===== */
+.oct-page * { box-sizing: border-box; }
+.oct-page { font-family: Arial, sans-serif; color: #212430; line-height: 1.5; }
+.oct-page h2 { font-size: 26px; font-weight: 700; line-height: 1.25; margin: 48px 0 16px; color: #212430; }
+.oct-page h3 { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 32px 0 12px; color: #212430; }
+.oct-page p { font-size: 16px; margin: 0 0 16px; }
+.oct-page a { color: #5a52ff; text-decoration: underline; }
+.oct-page a:hover { color: #3e38b2; }
+
+/* ===== Deal card sez. a/b — mobile-card style 1 per row (Octopus) ===== */
+.oct-deal-card {
+  background: #ffffff;
+  border: 2px solid #5A51FF;
+  border-radius: 8px;
+  padding: 16px 16px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  max-width: 720px;
+  margin: 20px auto;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+}
+.oct-deal-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.oct-deal-card__left { flex: 1; min-width: 0; }
+.oct-deal-card__logo {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.oct-deal-card__logo img { max-height: 100%; max-width: 140px; object-fit: contain; object-position: left center; }
+.oct-deal-card__rating { font-size: 13px; color: #555; margin-bottom: 4px; }
+.oct-deal-card__name { font-size: 18px; font-weight: 700; line-height: 1.2; margin-top: 4px; color: #212430; }
+.oct-deal-card__badge {
+  display: inline-block;
+  background-color: #eef7ee;
+  color: #16a34a;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 6px;
+}
+.oct-deal-card__badge--np {
+  background: #f6f5ff;
+  color: #5a52ff;
+}
+.oct-deal-card__right { text-align: right; flex-shrink: 0; }
+.oct-deal-card__stima-label { font-size: 12px; color: #555; }
+.oct-deal-card__stima { font-size: 30px; font-weight: 700; color: #5a51ff; line-height: 1.05; }
+.oct-deal-card__stima-sub { font-size: 11px; color: #666; margin-top: 2px; }
+.oct-deal-card__details {
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.oct-deal-card__details strong { font-weight: 700; }
+.oct-deal-card__infobox {
+  margin-top: 10px;
+  background-color: #f5f5ff;
+  color: #003a70;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #5A51FF;
+  line-height: 1.4;
+}
+.oct-deal-card__infobox ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.oct-deal-card__infobox li { margin-bottom: 4px; }
+.oct-deal-card__infobox li:last-child { margin-bottom: 0; }
+.oct-deal-card__cta {
+  text-decoration: none;
+  display: block;
+  margin-top: 12px;
+  color: #ffffff;
+}
+.oct-deal-card__cta-inner {
+  width: 100%;
+  padding: 14px 20px;
+  background: #00c5af;
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 17px;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0 4px 10px rgba(0,197,175,0.25);
+  letter-spacing: 0.3px;
+}
+.oct-deal-card__cta--primary .oct-deal-card__cta-inner {
+  background: #5a52ff;
+  box-shadow: 0 4px 10px rgba(90,82,255,0.25);
+}
+.oct-deal-card__disclaim {
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  display: block;
+  margin: 8px auto 0;
+  max-width: 600px;
+}
+
+/* ===== Comparator dashboard (sez. c) ===== */
+.oct-comp {
+  background: #fafaf9;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 24px 0;
+  border: 1px solid #e7e5e4;
+}
+.oct-comp__row1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e7e5e4;
+}
+.oct-comp__sel-group { display: flex; flex-direction: column; gap: 6px; }
+.oct-comp__sel-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #63697f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.oct-comp__select {
+  padding: 10px 14px;
+  border: 1px solid #e7e5e4;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  color: #212430;
+  min-width: 220px;
+  cursor: pointer;
+}
+.oct-comp__select:focus { outline: 2px solid #5a52ff; outline-offset: -1px; }
+.oct-comp__chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.oct-comp__chip {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid #e7e5e4;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: #212430;
+  cursor: pointer;
+  transition: all .15s;
+}
+.oct-comp__chip.is-active {
+  background: #5a52ff;
+  border-color: #5a52ff;
+  color: #fff;
+}
+.oct-comp__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #63697f;
+  margin-bottom: 12px;
+}
+.oct-comp__title strong { color: #212430; }
+.oct-comp__boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+@media (max-width: 760px) { .oct-comp__boxes { grid-template-columns: repeat(2, 1fr); } }
+.oct-comp__box {
+  background: #fff;
+  border: 2px solid #e7e5e4;
+  border-radius: 12px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all .15s;
+  min-height: 80px;
+  font-family: inherit;
+}
+.oct-comp__box:hover { border-color: #5a52ff; }
+.oct-comp__box.is-selected {
+  border-color: #5a52ff;
+  background: #f6f5ff;
+}
+.oct-comp__box img { max-width: 90px; max-height: 32px; height: auto; object-fit: contain; }
+.oct-comp__box .name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #212430;
+  text-align: center;
+  line-height: 1.2;
+}
+.oct-comp__box.is-disabled { opacity: 0.4; pointer-events: none; }
+.oct-comp__hint {
+  font-size: 12px;
+  color: #63697f;
+  text-align: center;
+  margin-bottom: 16px;
+}
+/* Row 3: 3 mobile-card on same row */
+.oct-comp__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 880px) {
+  .oct-comp__cards { grid-template-columns: 1fr; gap: 16px; }
+}
+.oct-comp-card {
+  background-color: #ffffff;
+  border: 2px solid #5A51FF;
+  border-radius: 8px;
+  padding: 14px 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.10);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+.oct-comp-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.oct-comp-card__left { flex: 1; min-width: 0; }
+.oct-comp-card__logo { height: 36px; display: flex; align-items: center; margin-bottom: 6px; }
+.oct-comp-card__logo img { max-height: 100%; max-width: 110px; object-fit: contain; object-position: left center; }
+.oct-comp-card__rating { font-size: 11px; color: #555; }
+.oct-comp-card__name { font-size: 15px; font-weight: 700; line-height: 1.15; margin-top: 4px; color: #212430; }
+.oct-comp-card__badge {
+  display: inline-block;
+  background-color: #eef7ee;
+  color: #16a34a;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.oct-comp-card__badge--np { background: #f6f5ff; color: #5a52ff; }
+.oct-comp-card__right { text-align: right; flex-shrink: 0; }
+.oct-comp-card__stima-label { font-size: 10px; color: #555; }
+.oct-comp-card__stima { font-size: 22px; font-weight: 700; color: #5a51ff; line-height: 1.1; }
+.oct-comp-card__stima-sub { font-size: 10px; color: #666; }
+.oct-comp-card__details {
+  font-size: 12px;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+.oct-comp-card__infobox {
+  background-color: #f5f5ff;
+  color: #003a70;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #5A51FF;
+  line-height: 1.35;
+  margin-top: 6px;
+}
+.oct-comp-card__infobox ul { margin: 0; padding-left: 16px; font-size: 11.5px; }
+.oct-comp-card__infobox li { margin-bottom: 3px; }
+.oct-comp-card__cta {
+  text-decoration: none;
+  display: block;
+  margin-top: 10px;
+  color: #ffffff;
+}
+.oct-comp-card__cta-inner {
+  width: 100%;
+  padding: 12px 14px;
+  background: #00c5af;
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0 4px 10px rgba(0,197,175,0.20);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.oct-comp-card__cta--primary .oct-comp-card__cta-inner {
+  background: #5a52ff;
+  box-shadow: 0 4px 10px rgba(90,82,255,0.20);
+}
+
+/* ===== Carousel recensioni (sez. d) ===== */
+.oct-rev { position: relative; padding: 16px 0 24px; }
+.oct-rev__track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px 4px 20px;
+}
+.oct-rev__track::-webkit-scrollbar { display: none; }
+.oct-rev__item {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid #e7e5e4;
+  border-radius: 14px;
+  padding: 18px 18px 14px;
+  box-shadow: 0 2px 12px 1px rgba(127,131,152,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.oct-rev__item::before {
+  content: "❝";
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  font-size: 38px;
+  font-weight: 800;
+  color: #f6f5ff;
+  line-height: 1;
+}
+.oct-rev__head { display: flex; align-items: center; gap: 10px; }
+.oct-rev__avatar {
+  width: 36px; height: 36px;
+  border-radius: 9999px;
+  background: #5a52ff;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+.oct-rev__meta { display: flex; flex-direction: column; }
+.oct-rev__author { font-size: 13px; font-weight: 700; color: #212430; }
+.oct-rev__src {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #ff4500;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+  align-self: flex-start;
+}
+.oct-rev__src--reddit { background: #ff4500; }
+.oct-rev__src--youtube { background: #ff0000; }
+.oct-rev__src--facebook { background: #1877f2; }
+.oct-rev__src--x { background: #000000; }
+.oct-rev__text {
+  font-size: 13.5px;
+  color: #212430;
+  line-height: 1.5;
+  margin: 0;
+}
+.oct-rev__link {
+  font-size: 11px;
+  color: #63697f;
+  text-decoration: none;
+  margin-top: auto;
+}
+.oct-rev__link:hover { text-decoration: underline; color: #5a52ff; }
+.oct-rev__nav {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.oct-rev__nav button {
+  width: 36px; height: 36px;
+  border-radius: 9999px;
+  border: 1px solid #e7e5e4;
+  background: #fff;
+  color: #212430;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+}
+.oct-rev__nav button:hover { border-color: #5a52ff; color: #5a52ff; }
+</style>
+
+<div class="oct-page">
+
+<!-- ============================================================ -->
+<!-- SEZIONE 2.a — OFFERTE PREZZO FISSO                             -->
+<!-- ============================================================ -->
+<h2 id="offerte-prezzo-fisso">Offerte Octopus Energy a prezzo fisso</h2>
+
+<h3 id="octopus-fissa-12m-luce">Octopus Fissa 12M Luce</h3>
+<p><strong>Octopus Fissa 12M Luce</strong> blocca il prezzo della componente energia per 12 mesi, con energia 100% rinnovabile certificata. La quota fissa (CCV) e il prezzo €/kWh non cambiano per tutta la durata del contratto: utile per chi vuole prevedibilità in bolletta senza dover monitorare le oscillazioni del PUN.</p>
+
+<div class="oct-deal-card">
+  <div class="oct-deal-card__top">
+    <div class="oct-deal-card__left">
+      <div class="oct-deal-card__logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy"></div>
+      <div class="oct-deal-card__rating">⭐ <b>4,7 / 5</b> Trustpilot</div>
+      <div class="oct-deal-card__name">Octopus Fissa 12M Luce</div>
+      <span class="oct-deal-card__badge oct-deal-card__badge--np">Non partner</span>
+    </div>
+    <div class="oct-deal-card__right">
+      <div class="oct-deal-card__stima-label">Stima mensile*</div>
+      <div class="oct-deal-card__stima">~ 35,20 €</div>
+      <div class="oct-deal-card__stima-sub">225 kWh/mese · 0,12980 €/kWh</div>
+    </div>
+  </div>
+  <div class="oct-deal-card__details">
+    <b>Prezzo luce:</b> 0,12980 €/kWh fisso 12m · <b>CCV:</b> 6 €/mese (72 €/anno) · <b>Durata:</b> 12 mesi
+    <div class="oct-deal-card__infobox">
+      <ul>
+        <li>Energia <strong>100% rinnovabile</strong> certificata.</li>
+        <li>Prezzo €/kWh <strong>bloccato 12 mesi</strong>, no indicizzazione PUN.</li>
+        <li>Attivazione gratuita, gestione via app + WhatsApp.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" class="oct-deal-card__cta oct-deal-card__cta--primary"><div class="oct-deal-card__cta-inner">Scopri di più</div></a>
+</div>
+
+<h3 id="octopus-fissa-12m-gas">Octopus Fissa 12M Gas</h3>
+<p><strong>Octopus Fissa 12M Gas</strong> applica lo stesso modello dell'offerta luce alla commodity gas: prezzo €/Smc bloccato 12 mesi, CCV fisso, nessun costo di attivazione. Adatto a chi vuole stabilità anche sulla bolletta gas dopo la chiusura del mercato tutelato.</p>
+
+<div class="oct-deal-card">
+  <div class="oct-deal-card__top">
+    <div class="oct-deal-card__left">
+      <div class="oct-deal-card__logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy"></div>
+      <div class="oct-deal-card__rating">⭐ <b>4,7 / 5</b> Trustpilot</div>
+      <div class="oct-deal-card__name">Octopus Fissa 12M Gas</div>
+      <span class="oct-deal-card__badge oct-deal-card__badge--np">Non partner</span>
+    </div>
+    <div class="oct-deal-card__right">
+      <div class="oct-deal-card__stima-label">Stima mensile*</div>
+      <div class="oct-deal-card__stima">~ 69,01 €</div>
+      <div class="oct-deal-card__stima-sub">117 Smc/mese · 0,53000 €/Smc</div>
+    </div>
+  </div>
+  <div class="oct-deal-card__details">
+    <b>Prezzo gas:</b> 0,53000 €/Smc fisso 12m · <b>CCV:</b> 7 €/mese (84 €/anno) · <b>Durata:</b> 12 mesi
+    <div class="oct-deal-card__infobox">
+      <ul>
+        <li>Prezzo €/Smc <strong>bloccato 12 mesi</strong>, no indicizzazione PSV.</li>
+        <li>Compensazione CO₂ inclusa.</li>
+        <li>Attivazione gratuita, assistenza via app e WhatsApp.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" class="oct-deal-card__cta oct-deal-card__cta--primary"><div class="oct-deal-card__cta-inner">Scopri di più</div></a>
+</div>
+
+<span class="oct-deal-card__disclaim"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese) per luce e 1.404 Smc/anno (117 Smc/mese) per gas, considerando componente energia e CCV. Il costo finale in bolletta varia in base a consumi, oneri, trasporto, imposte e IVA.</em></span>
+
+<!-- CTA dopo H2 prezzo fisso -->
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+
+<!-- ============================================================ -->
+<!-- SEZIONE 2.b — OFFERTE PREZZO VARIABILE                         -->
+<!-- ============================================================ -->
+<h2 id="offerte-prezzo-variabile">Offerte Octopus Energy a prezzo variabile</h2>
+
+<h3 id="octopus-flex-luce">Octopus Flex Luce</h3>
+<p><strong>Octopus Flex Luce</strong> indicizza la componente energia al PUN mensile maggiorato di uno spread fisso trasparente. Pagi meno quando il PUN scende, di più quando sale: adatto a chi vuole seguire il mercato all'ingrosso e ha consumi flessibili.</p>
+
+<div class="oct-deal-card">
+  <div class="oct-deal-card__top">
+    <div class="oct-deal-card__left">
+      <div class="oct-deal-card__logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy"></div>
+      <div class="oct-deal-card__rating">⭐ <b>4,7 / 5</b> Trustpilot</div>
+      <div class="oct-deal-card__name">Octopus Flex Luce</div>
+      <span class="oct-deal-card__badge oct-deal-card__badge--np">Non partner</span>
+    </div>
+    <div class="oct-deal-card__right">
+      <div class="oct-deal-card__stima-label">Stima mensile*</div>
+      <div class="oct-deal-card__stima">~ 30,93 €</div>
+      <div class="oct-deal-card__stima-sub">225 kWh/mese · PUN 0,102 + 0,0088 €/kWh</div>
+    </div>
+  </div>
+  <div class="oct-deal-card__details">
+    <b>Formula:</b> PUN del mese + 0,00880 €/kWh · <b>CCV:</b> 6 €/mese (72 €/anno) · <b>Durata:</b> indeterminata
+    <div class="oct-deal-card__infobox">
+      <ul>
+        <li>Indicizzato al <strong>PUN mensile</strong> con spread trasparente.</li>
+        <li>Energia <strong>100% rinnovabile</strong> certificata.</li>
+        <li>Possibilità di passare a fisso in qualsiasi momento via WhatsApp.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/" class="oct-deal-card__cta oct-deal-card__cta--primary"><div class="oct-deal-card__cta-inner">Scopri di più</div></a>
+</div>
+
+<h3 id="octopus-flex-gas">Octopus Flex Gas</h3>
+<p><strong>Octopus Flex Gas</strong> applica lo stesso modello variabile alla commodity gas, indicizzando la componente materia al PSV mensile. Adatto a chi vuole approfittare delle riduzioni dei prezzi all'ingrosso del gas senza vincoli di durata.</p>
+
+<div class="oct-deal-card">
+  <div class="oct-deal-card__top">
+    <div class="oct-deal-card__left">
+      <div class="oct-deal-card__logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy"></div>
+      <div class="oct-deal-card__rating">⭐ <b>4,7 / 5</b> Trustpilot</div>
+      <div class="oct-deal-card__name">Octopus Flex Gas</div>
+      <span class="oct-deal-card__badge oct-deal-card__badge--np">Non partner</span>
+    </div>
+    <div class="oct-deal-card__right">
+      <div class="oct-deal-card__stima-label">Stima mensile*</div>
+      <div class="oct-deal-card__stima">~ 71,62 €</div>
+      <div class="oct-deal-card__stima-sub">117 Smc/mese · PSV 0,4923 + 0,06 €/Smc</div>
+    </div>
+  </div>
+  <div class="oct-deal-card__details">
+    <b>Formula:</b> PSV del mese + 0,06000 €/Smc · <b>CCV:</b> 7 €/mese (84 €/anno) · <b>Durata:</b> indeterminata
+    <div class="oct-deal-card__infobox">
+      <ul>
+        <li>Indicizzato al <strong>PSV mensile</strong> con spread trasparente.</li>
+        <li>Compensazione CO₂ inclusa.</li>
+        <li>Cambio offerta in qualsiasi momento via WhatsApp.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/" class="oct-deal-card__cta oct-deal-card__cta--primary"><div class="oct-deal-card__cta-inner">Scopri di più</div></a>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SEZIONE 2.c — COMPARATORE OCTOPUS vs CONCORRENTI               -->
+<!-- ============================================================ -->
+<h2 id="comparatore">Compara le offerte Octopus con altri fornitori</h2>
+<p>Seleziona il tipo di offerta Octopus, scegli la commodity da confrontare e seleziona fino a 2 fornitori concorrenti. Stima mensile calcolata su 2.700 kWh/anno luce e 1.404 Smc/anno gas, IVA inclusa.</p>
+
+<div class="oct-comp" data-oct-comp>
+  <div class="oct-comp__row1">
+    <div class="oct-comp__sel-group">
+      <label for="oct-comp-type">Offerta Octopus</label>
+      <select id="oct-comp-type" class="oct-comp__select" data-oct-type>
+        <option value="fissa">Octopus Fissa 12M (prezzo fisso)</option>
+        <option value="variabile">Octopus Flex (prezzo variabile)</option>
+      </select>
+    </div>
+    <div class="oct-comp__sel-group">
+      <label>Commodity</label>
+      <div class="oct-comp__chips" data-oct-chips>
+        <button type="button" class="oct-comp__chip is-active" data-commodity="dual">Luce + Gas</button>
+        <button type="button" class="oct-comp__chip" data-commodity="luce">Solo Luce</button>
+        <button type="button" class="oct-comp__chip" data-commodity="gas">Solo Gas</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="oct-comp__title">Confronta Octopus con: <strong>massimo 2 fornitori</strong></div>
+  <div class="oct-comp__boxes" data-oct-boxes></div>
+  <p class="oct-comp__hint" data-oct-hint>Seleziona almeno 1 fornitore per vedere la comparazione</p>
+
+  <div class="oct-comp__cards" data-oct-cards></div>
+</div>
+
+<span class="oct-deal-card__disclaim"><em>*Stime mensili indicative su profilo 2.700 kWh/anno luce + 1.404 Smc/anno gas. Solo componente energia + CCV. Non include oneri di sistema, trasporto, accise e IVA (uguali per tutti i fornitori del mercato libero).</em></span>
+
+<!-- CTA dopo H2 compara -->
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================ -->
+<!-- SEZIONE 2.d — RECENSIONI OCTOPUS                               -->
+<!-- ============================================================ -->
+<h2 id="recensioni">Recensioni Octopus Energy</h2>
+<p>Opinioni di clienti reali raccolte da Reddit. Per leggere tutte le testimonianze visita la pagina <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/recensioni/">recensioni Octopus Energy</a>.</p>
+
+<div class="oct-rev">
+  <div class="oct-rev__track" data-oct-rev-track>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">D</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">Durton24</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Ho Octopus da più di un anno e mi trovato benissimo. Il servizio clienti è impeccabile e sono molto 'umani'. Poi mi sembra che hanno prezzi decisamente inferiori rispetto agli altri gestori. Inoltre, ogni volta che mettono una nuova offerta fissa con prezzo inferiore alla mia offerta attuale, mando un messaggino su whatsapp dicendo che voglio cambiare ed attivare la nuova offerta ed in genere in una manciata di minuti mi confermano l'attivazione.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">E</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">ElGatoCitrico</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Sono con loro gas+luce da circa un anno. Mi trovo molto bene: assistenza rapida e chiara, comunicazioni sintetiche ed essenziali, ottima offerta con possibilità di aggiornarla alla tariffa del momento. Mai avuto un problema. Personalmente lo consiglio ad amici e conoscenti.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">U</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">Unbundle3606</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Consiglio a tutti i clienti Octopus di guardarsi le tariffe che fanno in agosto ai nuovi, sono le più basse dell'anno e basta un singolo messaggio di WhatsApp all'assistenza clienti per farsele applicare al contratto esistente.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">T</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">Trixpr</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Oltre ad essermi trovato molto bene segnalo che: in caso esca un'offerta nuova migliorativa rispetto a quella che si era sottoscritta, basta chiamare/scrivere all'assistenza per farsela attivare ed avere condizioni più favorevoli!</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">M</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">Madfred100</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Venerdì ho salutato Sorgenia (dopo 6 anni) e sono passato a Octopus. Risparmio stimato circa 9€ al mese.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">G</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">Gattamelat4</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Tutto ok + grande vantaggio poter cambiare tariffa in 2 minuti nel caso il prezzo scendesse.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">R</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">robertogl</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">I prezzi sono bassi ma non i più bassi, il grosso vantaggio è che in ogni momento puoi cambiare offerta con un messaggio su whatsapp e passare ad una migliore. Consigliato.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">F</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">Francescollo</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Io mi trovo bene, assistenza veloce e quando ho bloccato il prezzo era molto competitivo.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">E</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">esattoredelletasse</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Ottimo Octopus.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">Z</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">Zackio9</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Io mi trovo molto bene e risparmio rispetto a prima.</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+    <article class="oct-rev__item">
+      <div class="oct-rev__head">
+        <div class="oct-rev__avatar">A</div>
+        <div class="oct-rev__meta">
+          <span class="oct-rev__author">Andrexplorer</span>
+          <span class="oct-rev__src oct-rev__src--reddit">Reddit</span>
+        </div>
+      </div>
+      <p class="oct-rev__text">Ottima esperienza, mai avuto problemi!</p>
+      <a class="oct-rev__link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener nofollow">↗ Leggi su Reddit</a>
+    </article>
+
+  </div>
+  <div class="oct-rev__nav">
+    <button type="button" data-oct-rev-prev aria-label="Recensione precedente">‹</button>
+    <button type="button" data-oct-rev-next aria-label="Recensione successiva">›</button>
+  </div>
+</div>
+
+<!-- CTA dopo H2 recensioni -->
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+</div><!-- /.oct-page -->
+
+<!-- ============================================================ -->
+<!-- JS comparator + carousel                                       -->
+<!-- ============================================================ -->
+<script>
+(function() {
+  const TEL_PARTNER = "tel:0294756803";
+  const TEL_LABEL = "02 94 75 68 03";
+
+  // Logo URLs verificati cloudfront (7/9 trovati, 2 fallback)
+  const LOGOS = {
+    octopus:   "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png",
+    enel:      "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/Enel-Energia-Logo.svg",
+    plenitude: "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg",
+    magis:     "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png",
+    iren:      "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg",
+    engie:     "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg",
+    edison:    "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg",
+    sorgenia:  "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png",
+    illumia:   "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png"
+  };
+
+  // Prezzi reali ARERA 2026-05-18. PUN stima Q2 2026 = 0,115 €/kWh · PSV = 0,43 €/Smc.
+  const COMPETITORS = [
+    { id:"enel", name:"Enel Energia", logo:LOGOS.enel, partner:false, rating:"4,2/5",
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/",
+      fissa: { name:"Enel Fix Luce e Gas (24m)", luce:51.15, gas:93.90, dual:145.05,
+        prezzo_luce:"0,17400 €/kWh", prezzo_gas:"0,70000 €/Smc",
+        ccv_l:"144 €/anno", ccv_g:"144 €/anno",
+        info:["Prezzo bloccato 24 mesi","Energia verde opzionale"] },
+      variabile: { name:"Enel Flex Control", luce:42.96, gas:85.47, dual:128.43,
+        prezzo_luce:"PUN + 0,02226 €/kWh", prezzo_gas:"PSV + 0,110 €/Smc",
+        ccv_l:"180 €/anno", ccv_g:"180 €/anno",
+        info:["Indicizzato PUN/PSV","App Enel inclusa"] } },
+    { id:"plenitude", name:"Eni Plenitude", logo:LOGOS.plenitude, partner:false, rating:"4,3/5",
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/",
+      fissa: { name:"Fixa Time Smart", luce:50.12, gas:90.16, dual:140.28,
+        prezzo_luce:"0,16940 €/kWh", prezzo_gas:"0,66800 €/Smc",
+        ccv_l:"144 €/anno", ccv_g:"144 €/anno",
+        info:["Prezzo bloccato 12 mesi","100% green"] },
+      variabile: { name:"Trend Casa (24m)", luce:39.90, gas:87.15, dual:127.05,
+        prezzo_luce:"PUN + 0,022 €/kWh", prezzo_gas:"PSV + 0,150 €/Smc",
+        ccv_l:"144 €/anno", ccv_g:"144 €/anno",
+        info:["Indicizzato PUN/PSV","Stazione ricarica EV scontata"] } },
+    { id:"magis", name:"MAGIS", logo:LOGOS.magis, partner:true, rating:"4,5/5",
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/",
+      fissa: { name:"Mia Luce Fix e Mia Gas Fix (24m)", luce:38.76, gas:74.23, dual:112.99,
+        prezzo_luce:"0,12780 €/kWh", prezzo_gas:"0,54900 €/Smc",
+        ccv_l:"120 €/anno", ccv_g:"120 €/anno",
+        info:["Prezzo bloccato 24 mesi","Bonus benvenuto"] },
+      variabile: { name:"Mia Luce e Mia Gas", luce:32.95, gas:74.05, dual:107.00,
+        prezzo_luce:"PUN puro (spread 0)", prezzo_gas:"PSV + 0,055 €/Smc",
+        ccv_l:"120 €/anno", ccv_g:"120 €/anno",
+        info:["Indicizzato PUN/PSV","Servizio cliente dedicato"] } },
+    { id:"iren", name:"Iren", logo:LOGOS.iren, partner:true, rating:"4,0/5",
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/",
+      fissa: { name:"Iren Web Self Prezzo Fisso (27m)", luce:33.43, gas:60.31, dual:93.74,
+        prezzo_luce:"0,10300 €/kWh", prezzo_gas:"0,43000 €/Smc",
+        ccv_l:"123 €/anno", ccv_g:"120 €/anno",
+        info:["Prezzo bloccato 27 mesi","Sconto online"] },
+      variabile: { name:"Iren 10x3 Variabile (26m)", luce:43.67, gas:97.53, dual:141.20,
+        prezzo_luce:"PUN + 0,0332 €/kWh", prezzo_gas:"PSV + 0,230 €/Smc",
+        ccv_l:"159 €/anno", ccv_g:"156 €/anno",
+        info:["Indicizzato PUN/PSV","Vantaggi servizi extra"] } },
+    { id:"engie", name:"Engie", logo:LOGOS.engie, partner:true, rating:"4,1/5",
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/",
+      fissa: { name:"Energia PuntoFisso 12 Mesi", luce:32.15, gas:62.69, dual:94.84,
+        prezzo_luce:"0,11620 €/kWh", prezzo_gas:"0,47600 €/Smc",
+        ccv_l:"72 €/anno", ccv_g:"84 €/anno",
+        info:["Prezzo bloccato 12 mesi","Consulente dedicato"] },
+      variabile: { name:"Energia VedoChiaro (24m)", luce:29.67, gas:66.03, dual:95.70,
+        prezzo_luce:"PUN + 0,008 €/kWh", prezzo_gas:"PSV + 0,030 €/Smc",
+        ccv_l:"59 €/anno", ccv_g:"59 €/anno",
+        info:["Indicizzato PUN trasparente","App Engie monitoraggio"] } },
+    { id:"edison", name:"Edison", logo:LOGOS.edison, partner:false, rating:"4,0/5",
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/",
+      fissa: { name:"Edison Web Luce e Gas", luce:34.21, gas:71.28, dual:105.49,
+        prezzo_luce:"0,11500 €/kWh", prezzo_gas:"0,53800 €/Smc",
+        ccv_l:"100 €/anno", ccv_g:"100 €/anno",
+        info:["Prezzo bloccato 12 mesi","Bolletta digitale"] },
+      variabile: { name:"World Plus Luce e Gas", luce:42.95, gas:77.60, dual:120.55,
+        prezzo_luce:"PUN puro (spread 0)", prezzo_gas:"PSV puro (spread 0)",
+        ccv_l:"240 €/anno", ccv_g:"240 €/anno",
+        info:["Indicizzato PUN/PSV (spread zero)","Energia 100% verde opzionale"] } },
+    { id:"sorgenia", name:"Sorgenia", logo:LOGOS.sorgenia, partner:false, rating:"4,2/5",
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/",
+      fissa: { name:"NEXT ENERGY SMART", luce:36.13, gas:70.34, dual:106.47,
+        prezzo_luce:"0,12500 €/kWh", prezzo_gas:"0,52000 €/Smc",
+        ccv_l:"114 €/anno", ccv_g:"114 €/anno",
+        info:["Prezzo bloccato 12 mesi","100% energia verde"] },
+      variabile: { name:"NEXT ENERGY HYBRID", luce:39.42, gas:67.10, dual:106.52,
+        prezzo_luce:"0,13299 €/kWh (parte fissa)", prezzo_gas:"PSV indicizzato",
+        ccv_l:"114 €/anno", ccv_g:"114 €/anno",
+        info:["Mix fisso + variabile","App MySorgenia"] } },
+    { id:"illumia", name:"Illumia", logo:LOGOS.illumia, partner:true, rating:"4,1/5",
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/",
+      fissa: { name:"Energia Lunga Luce e Gas (36m)", luce:33.77, gas:69.01, dual:102.78,
+        prezzo_luce:"0,11900 €/kWh", prezzo_gas:"0,53000 €/Smc",
+        ccv_l:"84 €/anno", ccv_g:"84 €/anno",
+        info:["Prezzo bloccato 36 mesi","Tariffa stabile"] },
+      variabile: { name:"Luce Flex e Gas Flex", luce:29.95, gas:70.47, dual:100.42,
+        prezzo_luce:"PUN puro (spread 0)", prezzo_gas:"PSV + 0,050 €/Smc",
+        ccv_l:"84 €/anno", ccv_g:"84 €/anno",
+        info:["Indicizzato PUN/PSV","Trasparenza componenti"] } }
+  ];
+
+  const OCTOPUS = {
+    fissa: {
+      name:"Octopus Fissa 12M", logo:LOGOS.octopus, partner:false, rating:"4,7/5 Trustpilot",
+      luce:35.20, gas:69.01, dual:104.21,
+      prezzo_luce:"0,12980 €/kWh", prezzo_gas:"0,53000 €/Smc",
+      ccv_l:"72 €/anno", ccv_g:"84 €/anno",
+      info:["100% energia rinnovabile","Prezzo bloccato 12 mesi","Cambio offerta via WhatsApp"],
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/"
+    },
+    variabile: {
+      name:"Octopus Flex", logo:LOGOS.octopus, partner:false, rating:"4,7/5 Trustpilot",
+      luce:30.93, gas:71.62, dual:102.55,
+      prezzo_luce:"PUN + 0,0088 €/kWh", prezzo_gas:"PSV + 0,06 €/Smc",
+      ccv_l:"72 €/anno", ccv_g:"84 €/anno",
+      info:["Indicizzato PUN/PSV mensile","100% rinnovabile","Cambio offerta via WhatsApp"],
+      url:"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/"
+    }
+  };
+
+  const state = { type: "fissa", commodity: "dual", selected: [] };
+
+  const root = document.querySelector("[data-oct-comp]");
+  if (!root) return;
+  const boxesEl = root.querySelector("[data-oct-boxes]");
+  const cardsEl = root.querySelector("[data-oct-cards]");
+  const hintEl  = root.querySelector("[data-oct-hint]");
+  const typeEl  = root.querySelector("[data-oct-type]");
+  const chipsEl = root.querySelector("[data-oct-chips]");
+
+  function fmt(n) { return (n == null) ? "—" : n.toFixed(2).replace(".", ","); }
+
+  function priceLabel(o) {
+    if (state.commodity === "luce") return o.prezzo_luce;
+    if (state.commodity === "gas")  return o.prezzo_gas;
+    return `${o.prezzo_luce} · ${o.prezzo_gas}`;
+  }
+  function ccvLabel(o) {
+    if (state.commodity === "luce") return o.ccv_l;
+    if (state.commodity === "gas")  return o.ccv_g;
+    return o.ccv_l === o.ccv_g ? o.ccv_l : `${o.ccv_l} luce · ${o.ccv_g} gas`;
+  }
+  function commodityLabel() {
+    if (state.commodity === "luce") return "225 kWh/mese";
+    if (state.commodity === "gas")  return "117 Smc/mese";
+    return "luce + gas";
+  }
+
+  function renderBoxes() {
+    boxesEl.innerHTML = COMPETITORS.map(c => {
+      const isSel = state.selected.includes(c.id);
+      const isDisabled = !isSel && state.selected.length >= 2;
+      const cls = ["oct-comp__box", isSel && "is-selected", isDisabled && "is-disabled"].filter(Boolean).join(" ");
+      return `<button type="button" class="${cls}" data-fornitore="${c.id}">
+        <img src="${c.logo}" alt="${c.name}">
+        <span class="name">${c.name}</span>
+      </button>`;
+    }).join("");
+  }
+
+  function renderCard(data, isOctopus) {
+    const o = isOctopus ? OCTOPUS[state.type] : data;
+    const offer = isOctopus ? OCTOPUS[state.type] : data[state.type];
+    const partner = isOctopus ? false : data.partner;
+    const rating = isOctopus ? OCTOPUS[state.type].rating : data.rating;
+    const url = isOctopus ? OCTOPUS[state.type].url : data.url;
+    const logo = isOctopus ? OCTOPUS[state.type].logo : data.logo;
+    const name = isOctopus ? OCTOPUS[state.type].name : offer.name;
+    const price = offer[state.commodity];
+
+    const footer = partner
+      ? `<a href="${TEL_PARTNER}" class="oct-comp-card__cta"><div class="oct-comp-card__cta-inner">${TEL_LABEL}</div></a>`
+      : `<a href="${url}" class="oct-comp-card__cta oct-comp-card__cta--primary"><div class="oct-comp-card__cta-inner">Scopri di più</div></a>`;
+    const badge = partner
+      ? `<span class="oct-comp-card__badge">Partner Papernest</span>`
+      : `<span class="oct-comp-card__badge oct-comp-card__badge--np">Non partner</span>`;
+    const infoHtml = offer.info.map(i => `<li>${i}</li>`).join("");
+
+    const stimaTxt = (price == null) ? "n/d" : `~ ${fmt(price)} €`;
+    return `<div class="oct-comp-card">
+      <div class="oct-comp-card__head">
+        <div class="oct-comp-card__left">
+          <div class="oct-comp-card__logo"><img src="${logo}" alt="${isOctopus ? 'Octopus Energy' : data.name}"></div>
+          <div class="oct-comp-card__rating">⭐ <b>${rating}</b></div>
+          <div class="oct-comp-card__name">${name}</div>
+          ${badge}
+        </div>
+        <div class="oct-comp-card__right">
+          <div class="oct-comp-card__stima-label">Stima mensile*</div>
+          <div class="oct-comp-card__stima">${stimaTxt}</div>
+          <div class="oct-comp-card__stima-sub">${commodityLabel()}</div>
+        </div>
+      </div>
+      <div class="oct-comp-card__details">
+        <b>Prezzo:</b> ${priceLabel(offer)}<br>
+        <b>CCV:</b> ${ccvLabel(offer)}
+        <div class="oct-comp-card__infobox">
+          <ul>${infoHtml}</ul>
+        </div>
+      </div>
+      ${footer}
+    </div>`;
+  }
+
+  function renderCards() {
+    const cards = [renderCard(null, true)];
+    state.selected.forEach(id => {
+      const c = COMPETITORS.find(x => x.id === id);
+      if (c) cards.push(renderCard(c, false));
+    });
+    cardsEl.innerHTML = cards.join("");
+    hintEl.style.display = state.selected.length === 0 ? "" : "none";
+  }
+
+  function rerender() { renderBoxes(); renderCards(); }
+
+  typeEl.addEventListener("change", e => { state.type = e.target.value; rerender(); });
+  chipsEl.addEventListener("click", e => {
+    const btn = e.target.closest("[data-commodity]");
+    if (!btn) return;
+    chipsEl.querySelectorAll(".oct-comp__chip").forEach(c => c.classList.remove("is-active"));
+    btn.classList.add("is-active");
+    state.commodity = btn.dataset.commodity;
+    rerender();
+  });
+  boxesEl.addEventListener("click", e => {
+    const btn = e.target.closest("[data-fornitore]");
+    if (!btn || btn.classList.contains("is-disabled")) return;
+    const id = btn.dataset.fornitore;
+    const idx = state.selected.indexOf(id);
+    if (idx >= 0) state.selected.splice(idx, 1);
+    else if (state.selected.length < 2) state.selected.push(id);
+    rerender();
+  });
+
+  rerender();
+
+  // === Carousel recensioni ===
+  const track = document.querySelector("[data-oct-rev-track]");
+  const prev  = document.querySelector("[data-oct-rev-prev]");
+  const next  = document.querySelector("[data-oct-rev-next]");
+  if (track && prev && next) {
+    const step = () => (track.querySelector(".oct-rev__item")?.offsetWidth || 320) + 14;
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left:  step(), behavior: "smooth" }));
+  }
+})();
+</script>
+
+$IT_NRJ0_no_foto_menu_mobile$
+
+$IT_AI_disclaimer$

@@ -4909,6 +4909,28 @@
 - `Perché scegliere Octopus Energy?`
 - `Octopus Energy`
 
+### Octopus Flex: offerta luce e gas a prezzo variabile indicizzato
+**URL:** `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/`
+
+**Anchor text consigliati:**
+- `Octopus Flex`
+- `Octopus Flex: offerta luce e gas a prezzo variabile`
+- `Octopus Flex Luce`
+- `Octopus Flex Gas`
+- `offerta indicizzata Octopus`
+- `Octopus Energy variabile`
+
+### Octopus Energy offerte luce e gas: confronto con altri fornitori
+**URL:** `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/`
+
+**Anchor text consigliati:**
+- `Octopus Energy offerte luce e gas: confronto con altri fornitori`
+- `offerte Octopus Energy`
+- `Tutte le offerte Octopus`
+- `Compara le offerte Octopus`
+- `Octopus vs altri fornitori`
+- `Octopus Energy: prezzi e offerte`
+
 ### Omnia Energia: offerte, contatti e recensioni dei clienti
 **URL:** `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/omnia-energia/`
 

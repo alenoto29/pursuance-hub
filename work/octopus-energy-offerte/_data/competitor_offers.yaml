@@ -1,0 +1,356 @@
+# Competitor offers + Octopus offers — prezzi ARERA snapshot 2026-05-18
+# Refresh: mensile. Fonte: ARERA Portale Offerte XML + (fallback) siti ufficiali.
+# Profilo canonical: 2700 kWh/anno luce + 1404 Smc/anno gas.
+# Tutti i prezzi IVA inclusa salvo nota.
+# Coverage ARERA: 17/20 offerte trovate. 3 buchi residui marcati NOT_FOUND.
+
+profilo:
+  luce_kwh_anno: 2700
+  gas_smc_anno: 1404
+  iva_inclusa: true
+
+market_indices_snapshot:
+  data: "2026-05-21"
+  pun_eur_kwh: 0.102     # GME aprile 2026 (avg mese)
+  psv_eur_smc: 0.4923    # Snam PSV aprile 2026 (avg mese)
+
+# === OCTOPUS ENERGY (host) — ARERA confermato ===
+octopus_energy:
+  display_name: "Octopus Energy"
+  logo: "octopus-energy.svg"
+  partner: false
+  offerte:
+    fissa:
+      nome: "Octopus Fissa 12M"
+      url: "/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/"
+      durata_mesi: 12
+      luce:
+        prezzo_kwh: 0.1298   # ARERA 2026-05-18
+        ccv_anno: 72.00
+        stima_mensile: 35.20
+      gas:
+        prezzo_smc: 0.530    # ARERA 2026-05-18
+        ccv_anno: 84.00
+        stima_mensile: 69.01
+      dual_stima_mensile: 104.21
+      info:
+        - "100% energia rinnovabile certificata"
+        - "Prezzo bloccato 12 mesi"
+        - "Cambio offerta via WhatsApp"
+    variabile:
+      nome: "Octopus Flex"
+      url: "/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/"
+      durata_mesi: null
+      luce:
+        spread_f1_kwh: 0.0088  # ARERA 2026-05-18 (spread su PUN)
+        ccv_anno: 72.00
+        stima_mensile: 33.86
+      gas:
+        spread_f1_smc: 0.06    # ARERA 2026-05-18 (spread su PSV)
+        ccv_anno: 84.00
+        stima_mensile: 64.33
+      dual_stima_mensile: 98.19
+      info:
+        - "Indicizzato PUN/PSV mensile"
+        - "100% rinnovabile"
+        - "Cambio offerta via WhatsApp"
+
+# === 8 CONCORRENTI ===
+
+competitors:
+
+  - id: enel
+    display_name: "Enel Energia"
+    partner: false
+    rating: "4,2/5"
+    url_madre: "/luce-gas/fornitori-energia-elettrica/enel/"
+    offerte:
+      fissa:
+        nome: "Enel Fix Luce e Gas"
+        durata_mesi: 24       # ARERA 2026-05-18 (NB: 24 mesi, non 12)
+        luce:
+          prezzo_kwh: 0.174   # ARERA 2026-05-18
+          ccv_anno: 144.00
+          stima_mensile: 51.15
+        gas:
+          prezzo_smc: 0.700   # ARERA 2026-05-18
+          ccv_anno: 144.00
+          stima_mensile: 93.90
+        dual_stima_mensile: 145.05
+        info:
+          - "Prezzo bloccato 24 mesi"
+          - "Energia verde opzionale"
+      variabile:
+        nome: "Enel Flex Control"
+        durata_mesi: null
+        luce:
+          spread_f1_kwh: 0.02226  # ARERA 2026-05-18
+          ccv_anno: 180.00
+          stima_mensile: 45.88
+        gas:
+          spread_f1_smc: 0.110    # ARERA 2026-05-18
+          ccv_anno: 180.00
+          stima_mensile: 78.18
+        dual_stima_mensile: 124.06
+        info:
+          - "Indicizzato PUN/PSV"
+          - "App Enel inclusa"
+
+  - id: plenitude
+    display_name: "Eni Plenitude"
+    partner: false
+    rating: "4,3/5"
+    url_madre: "/luce-gas/fornitori-energia-elettrica/eni-plenitude/"
+    offerte:
+      fissa:
+        nome: "Fixa Time Smart"
+        durata_mesi: 12
+        luce:
+          prezzo_kwh: 0.1694  # ARERA 2026-05-18
+          ccv_anno: 144.00
+          stima_mensile: 50.12
+        gas:
+          prezzo_smc: 0.668   # ARERA 2026-05-18
+          ccv_anno: 144.00
+          stima_mensile: 90.16
+        dual_stima_mensile: 140.28
+        info:
+          - "Prezzo bloccato 12 mesi"
+          - "100% green"
+      variabile:
+        nome: "Trend Casa"
+        durata_mesi: 24
+        luce:
+          spread_f1_kwh: 0.022  # ARERA 2026-05-18
+          ccv_anno: 144.00
+          stima_mensile: 42.82
+        gas:
+          spread_f1_smc: 0.150  # ARERA 2026-05-18
+          ccv_anno: 144.00
+          stima_mensile: 79.86
+        dual_stima_mensile: 122.68
+        info:
+          - "Indicizzato PUN/PSV"
+          - "Stazione ricarica EV scontata"
+
+  - id: magis
+    display_name: "MAGIS"
+    partner: true
+    rating: "4,5/5"
+    url_madre: "/luce-gas/fornitori-energia-elettrica/magis/"
+    offerte:
+      fissa:
+        nome: "Mia Luce Fix e Mia Gas Fix"
+        durata_mesi: 24       # ARERA 2026-05-18 (24m, non 12)
+        luce:
+          prezzo_kwh: 0.1278  # ARERA 2026-05-18
+          ccv_anno: 120.00
+          stima_mensile: 38.76
+        gas:
+          prezzo_smc: 0.549   # ARERA 2026-05-18
+          ccv_anno: 120.00
+          stima_mensile: 74.23
+        dual_stima_mensile: 112.99
+        info:
+          - "Prezzo bloccato 24 mesi"
+          - "Bonus benvenuto"
+      variabile:
+        nome: "Mia Luce e Mia Gas"
+        durata_mesi: 12
+        luce:
+          spread_f1_kwh: 0.000  # ARERA 2026-05-18 (PUN puro)
+          ccv_anno: 120.00
+          stima_mensile: 35.88
+        gas:
+          spread_f1_smc: 0.055  # ARERA 2026-05-18
+          ccv_anno: 120.00
+          stima_mensile: 66.75
+        dual_stima_mensile: 102.63
+        info:
+          - "Indicizzato PUN/PSV"
+          - "Servizio cliente dedicato"
+
+  - id: iren
+    display_name: "Iren"
+    partner: true
+    rating: "4,0/5"
+    url_madre: "/luce-gas/fornitori-energia-elettrica/iren/"
+    offerte:
+      fissa:
+        nome: "Iren Web Self Prezzo Fisso"
+        durata_mesi: 27       # ARERA 2026-05-18
+        luce:
+          prezzo_kwh: 0.103   # ARERA 2026-05-18
+          ccv_anno: 123.00
+          stima_mensile: 33.43
+        gas:
+          prezzo_smc: 0.430   # ARERA 2026-05-18
+          ccv_anno: 120.00
+          stima_mensile: 60.31
+        dual_stima_mensile: 93.74
+        info:
+          - "Prezzo bloccato 27 mesi"
+          - "Sconto online"
+      variabile:
+        nome: "Iren 10x3 Variabile"
+        durata_mesi: 26       # ARERA 2026-05-18
+        luce:
+          spread_f1_kwh: 0.0332  # ARERA 2026-05-18
+          ccv_anno: 159.00
+          stima_mensile: 46.60
+        gas:
+          spread_f1_smc: 0.230   # ARERA 2026-05-18
+          ccv_anno: 156.00
+          stima_mensile: 90.22
+        dual_stima_mensile: 136.82
+        info:
+          - "Indicizzato PUN/PSV"
+          - "Vantaggi servizi extra"
+
+  - id: engie
+    display_name: "Engie"
+    partner: true
+    rating: "4,1/5"
+    url_madre: "/luce-gas/fornitori-energia-elettrica/engie/"
+    offerte:
+      fissa:
+        nome: "Energia PuntoFisso 12 Mesi"
+        durata_mesi: 12
+        luce:
+          prezzo_kwh: 0.1162  # ARERA 2026-05-18
+          ccv_anno: 72.00
+          stima_mensile: 32.15
+        gas:
+          prezzo_smc: 0.476   # ARERA 2026-05-18
+          ccv_anno: 84.00
+          stima_mensile: 62.69
+        dual_stima_mensile: 94.84
+        info:
+          - "Prezzo bloccato 12 mesi"
+          - "Consulente dedicato"
+      variabile:
+        nome: "Energia VedoChiaro"
+        durata_mesi: 24
+        luce:
+          spread_f1_kwh: 0.008  # ARERA 2026-05-18
+          ccv_anno: 59.00
+          stima_mensile: 32.59
+        gas:
+          spread_f1_smc: 0.030  # ARERA 2026-05-18
+          ccv_anno: 59.00
+          stima_mensile: 58.74
+        dual_stima_mensile: 91.33
+        info:
+          - "Indicizzato PUN trasparente"
+          - "App Engie monitoraggio"
+
+  - id: edison
+    display_name: "Edison"
+    partner: false
+    rating: "4,0/5"
+    url_madre: "/luce-gas/fornitori-energia-elettrica/edison/"
+    offerte:
+      fissa:
+        nome: "Edison Web Luce e Gas"
+        durata_mesi: 12
+        luce:
+          prezzo_kwh: 0.115   # ARERA 2026-05-18
+          ccv_anno: 100.00
+          stima_mensile: 34.21
+        gas:
+          prezzo_smc: 0.538   # ARERA 2026-05-18
+          ccv_anno: 100.00
+          stima_mensile: 71.28
+        dual_stima_mensile: 105.49
+        info:
+          - "Prezzo bloccato 12 mesi"
+          - "Bolletta digitale"
+      variabile:
+        nome: "World Plus Luce e Gas"
+        durata_mesi: 12
+        luce:
+          spread_f1_kwh: 0.000  # ARERA 2026-05-18 (PUN puro, altre componenti non esposte in XML)
+          ccv_anno: 240.00
+          stima_mensile: 45.88
+        gas:
+          spread_f1_smc: null   # NOT_FOUND in ARERA XML — verificare edison.it
+          ccv_anno: 240.00
+          stima_mensile: null   # NOT_FOUND
+        dual_stima_mensile: null   # NOT_FOUND
+        info:
+          - "Indicizzato PUN/PSV"
+          - "Energia 100% verde opzionale"
+
+  - id: sorgenia
+    display_name: "Sorgenia"
+    partner: false
+    rating: "4,2/5"
+    url_madre: "/luce-gas/fornitori-energia-elettrica/sorgenia/"
+    offerte:
+      fissa:
+        nome: "NEXT ENERGY SMART"
+        durata_mesi: 12
+        luce:
+          prezzo_kwh: null    # NOT_FOUND in ARERA dominio domestico — verificare sorgenia.it
+          ccv_anno: 96.00
+          stima_mensile: null
+        gas:
+          prezzo_smc: 0.520   # ARERA 2026-05-18
+          ccv_anno: 114.00
+          stima_mensile: 70.34
+        dual_stima_mensile: null
+        info:
+          - "Prezzo bloccato 12 mesi"
+          - "100% energia verde"
+      variabile:
+        nome: "NEXT ENERGY HYBRID"
+        durata_mesi: 12
+        luce:
+          prezzo_kwh: 0.13299  # ARERA 2026-05-18 (hybrid = parte fissa)
+          ccv_anno: 114.00
+          stima_mensile: 39.42
+        gas:
+          spread_f1_smc: null  # NOT_FOUND in ARERA gas hybrid — verificare sorgenia.it
+          ccv_anno: 114.00
+          stima_mensile: null
+        dual_stima_mensile: null
+        info:
+          - "Mix fisso + variabile"
+          - "App MySorgenia"
+
+  - id: illumia
+    display_name: "Illumia"
+    partner: true
+    rating: "4,1/5"
+    url_madre: "/luce-gas/fornitori-energia-elettrica/illumia/"
+    offerte:
+      fissa:
+        nome: "Energia Lunga Luce e Gas"
+        durata_mesi: 36       # ARERA 2026-05-18 (36m)
+        luce:
+          prezzo_kwh: 0.118998  # ARERA 2026-05-18
+          ccv_anno: 84.00
+          stima_mensile: 33.77
+        gas:
+          prezzo_smc: 0.530   # ARERA 2026-05-18
+          ccv_anno: 84.00
+          stima_mensile: 69.01
+        dual_stima_mensile: 102.78
+        info:
+          - "Prezzo bloccato 36 mesi"
+          - "Tariffa stabile"
+      variabile:
+        nome: "Luce Flex e Gas Flex"
+        durata_mesi: null
+        luce:
+          spread_f1_kwh: 0.000  # ARERA 2026-05-18 (PUN puro)
+          ccv_anno: 84.00
+          stima_mensile: 32.88
+        gas:
+          spread_f1_smc: 0.050  # ARERA 2026-05-18
+          ccv_anno: 84.00
+          stima_mensile: 63.16
+        dual_stima_mensile: 96.04
+        info:
+          - "Indicizzato PUN/PSV"
+          - "Trasparenza componenti"

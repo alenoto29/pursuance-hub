@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTAT 2026 — Brief Interno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F8F5F0;
+            --surface: #FFFFFF;
+            --surface-2: #F0EDE6;
+            --sidebar-bg: #1A2744;
+            --sidebar-text: #C8D4E8;
+            --sidebar-active: #FFFFFF;
+            --sidebar-accent: #4A90D9;
+            --text: #1A1A1A;
+            --text-2: #555555;
+            --text-3: #888888;
+            --accent: #1A2744;
+            --accent-hover: #243560;
+            --red: #BE1E2D;
+            --green: #15803D;
+            --teal: #0E7490;
+            --energy-bg: #1C1917;
+            --energy-text: #F5F0E8;
+            --energy-amber: #D97706;
+            --energy-amber-light: #FDE68A;
+            --energy-card: #292524;
+            --progress: #4A90D9;
+            --border: rgba(26, 39, 68, 0.1);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+            --sidebar-w: 260px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Epilogue', sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ─── PROGRESS BAR ─── */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--progress), #8BB8E8);
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-w);
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
+            padding: 0;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+
+        .sidebar-header {
+            padding: 28px 24px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .sidebar-badge {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--sidebar-accent);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.15rem;
+            color: #FFFFFF;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-date {
+            font-size: 0.75rem;
+            color: rgba(200, 212, 232, 0.5);
+            letter-spacing: 0.04em;
+        }
+
+        .sidebar-nav {
+            padding: 16px 0 24px;
+            flex: 1;
+        }
+
+        .nav-chapter {
+            padding: 10px 24px 4px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(200, 212, 232, 0.35);
+            margin-top: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 24px;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            line-height: 1.3;
+        }
+
+        .nav-link:hover {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.04);
+            border-left-color: rgba(74, 144, 217, 0.4);
+        }
+
+        .nav-link.active {
+            color: var(--sidebar-active);
+            border-left-color: var(--sidebar-accent);
+            background: rgba(74, 144, 217, 0.08);
+            font-weight: 600;
+        }
+
+        .nav-link .dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.4;
+            flex-shrink: 0;
+        }
+
+        .nav-link.active .dot {
+            opacity: 1;
+            background: var(--sidebar-accent);
+        }
+
+        .nav-energy-link {
+            color: #FDE68A !important;
+        }
+
+        .nav-energy-link .dot {
+            background: var(--energy-amber) !important;
+            opacity: 1 !important;
+        }
+
+        .nav-energy-link:hover {
+            background: rgba(217, 119, 6, 0.1) !important;
+        }
+
+        .nav-energy-link.active {
+            border-left-color: var(--energy-amber) !important;
+            background: rgba(217, 119, 6, 0.12) !important;
+        }
+
+        .sidebar-footer {
+            padding: 16px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.7rem;
+            color: rgba(200, 212, 232, 0.3);
+        }
+
+        /* ─── MAIN CONTENT ─── */
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            background: var(--sidebar-bg);
+            color: #FFFFFF;
+            padding: 64px 64px 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(74, 144, 217, 0.15) 0%, transparent 70%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 200px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+        }
+
+        .hero-eyebrow {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--sidebar-accent);
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            line-height: 1.15;
+            margin-bottom: 8px;
+            max-width: 600px;
+        }
+
+        .hero-subtitle {
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 28px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 100px;
+        }
+
+        .hero-tag strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* ─── KEY STATS BANNER ─── */
+        .keystats {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 64px;
+            display: flex;
+            overflow-x: auto;
+        }
+
+        .keystats::-webkit-scrollbar {
+            display: none;
+        }
+
+        .keystat-item {
+            padding: 24px 32px 24px 0;
+            min-width: 160px;
+            border-right: 1px solid var(--border);
+            margin-right: 32px;
+            flex-shrink: 0;
+        }
+
+        .keystat-item:first-child {
+            padding-left: 0;
+        }
+
+        .keystat-value {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .keystat-value.red {
+            color: var(--red);
+        }
+
+        .keystat-value.green {
+            color: var(--green);
+        }
+
+        .keystat-value.amber {
+            color: var(--energy-amber);
+        }
+
+        .keystat-label {
+            font-size: 0.72rem;
+            color: var(--text-3);
+            line-height: 1.3;
+            max-width: 130px;
+        }
+
+        /* ─── CONTENT SECTIONS ─── */
+        .content-area {
+            padding: 56px 64px;
+            max-width: 900px;
+        }
+
+        .section {
+            margin-bottom: 72px;
+            scroll-margin-top: 24px;
+        }
+
+        .chapter-marker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 12px;
+        }
+
+        .chapter-marker::before {
+            content: '';
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: var(--text-3);
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+            line-height: 1.2;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .section-intro {
+            font-size: 1.05rem;
+            color: var(--text-2);
+            font-style: italic;
+            margin-bottom: 32px;
+            max-width: 680px;
+        }
+
+        .subsection {
+            margin-bottom: 40px;
+            scroll-margin-top: 24px;
+        }
+
+        .subsection-title {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid var(--border);
+        }
+
+        p {
+            margin-bottom: 14px;
+            font-size: 0.925rem;
+            color: var(--text);
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
+        /* ─── STAT CARDS GRID ─── */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card .val {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 6px;
+            color: var(--accent);
+        }
+
+        .stat-card .val.red {
+            color: var(--red);
+        }
+
+        .stat-card .val.green {
+            color: var(--green);
+        }
+
+        .stat-card .val.teal {
+            color: var(--teal);
+        }
+
+        .stat-card .val.amber {
+            color: var(--energy-amber);
+        }
+
+        .stat-card .lbl {
+            font-size: 0.75rem;
+            color: var(--text-2);
+            line-height: 1.35;
+        }
+
+        .stat-card .trend {
+            font-size: 0.68rem;
+            font-weight: 600;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .stat-card .trend.up {
+            color: var(--green);
+        }
+
+        .stat-card .trend.down {
+            color: var(--red);
+        }
+
+        .stat-card .trend.neutral {
+            color: var(--text-3);
+        }
+
+        /* ─── CALLOUT BOX ─── */
+        .callout {
+            background: var(--surface-2);
+            border-left: 3px solid var(--accent);
+            padding: 18px 22px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 24px 0;
+            font-size: 0.9rem;
+        }
+
+        .callout.warn {
+            border-left-color: var(--red);
+            background: #FEF2F2;
+        }
+
+        .callout.good {
+            border-left-color: var(--green);
+            background: #F0FDF4;
+        }
+
+        .callout.amber {
+            border-left-color: var(--energy-amber);
+            background: #FFFBEB;
+        }
+
+        /* ─── DATA TABLE ─── */
+        .data-table-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 10px 14px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            background: var(--surface-2);
+            border-bottom: 1.5px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background: var(--surface-2);
+        }
+
+        .data-table td strong {
+            color: var(--accent);
+        }
+
+        .data-table td.red {
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        .data-table td.green {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        /* ─── DIVIDER ─── */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 48px 0;
+        }
+
+        /* ─── ENERGY SECTION ─── */
+        .energy-section {
+            background: var(--energy-bg);
+            color: var(--energy-text);
+            padding: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .energy-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .energy-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -60px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .energy-eyebrow {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--energy-amber);
+            margin-bottom: 14px;
+        }
+
+        .energy-section .section-title {
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .energy-section .section-intro {
+            color: rgba(245, 240, 232, 0.55);
+        }
+
+        .energy-section .subsection-title {
+            color: var(--energy-amber);
+            border-bottom-color: rgba(217, 119, 6, 0.25);
+        }
+
+        .energy-section p {
+            color: rgba(245, 240, 232, 0.85);
+        }
+
+        .energy-section strong {
+            color: var(--energy-amber-light);
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .insight-card {
+            background: var(--energy-card);
+            border: 1px solid rgba(217, 119, 6, 0.15);
+            border-top: 2px solid var(--energy-amber);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+            position: relative;
+        }
+
+        .insight-card:hover {
+            border-color: rgba(217, 119, 6, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .insight-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            color: rgba(217, 119, 6, 0.2);
+            position: absolute;
+            top: 16px;
+            right: 20px;
+        }
+
+        .insight-title {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--energy-amber-light);
+            margin-bottom: 10px;
+            letter-spacing: 0.01em;
+            line-height: 1.3;
+            max-width: 85%;
+        }
+
+        .insight-body {
+            font-size: 0.83rem;
+            color: rgba(245, 240, 232, 0.72);
+            line-height: 1.6;
+        }
+
+        .insight-body strong {
+            color: var(--energy-amber-light);
+        }
+
+        .insight-stat {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--energy-amber);
+            margin-bottom: 4px;
+        }
+
+        .energy-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+            margin-top: 16px;
+        }
+
+        .energy-table th {
+            text-align: left;
+            padding: 10px 14px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, 0.35);
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+        }
+
+        .energy-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(245, 240, 232, 0.8);
+        }
+
+        .energy-table td strong {
+            color: var(--energy-amber-light);
+        }
+
+        .energy-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .energy-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            background: var(--sidebar-bg);
+            color: rgba(200, 212, 232, 0.4);
+            padding: 28px 64px;
+            font-size: 0.72rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer a {
+            color: rgba(200, 212, 232, 0.5);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: rgba(200, 212, 232, 0.9);
+        }
+
+        /* ─── ANIMATIONS ─── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            :root {
+                --sidebar-w: 0px;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+
+            .sidebar-header {
+                padding: 16px 20px;
+                flex-shrink: 0;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                flex-direction: row;
+                padding: 8px 0;
+                overflow-x: auto;
+            }
+
+            .nav-chapter {
+                display: none;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+                padding: 8px 14px;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .hero,
+            .content-area,
+            .energy-section {
+                padding: 32px 24px;
+            }
+
+            .keystats {
+                padding: 0 24px;
+            }
+
+            .footer {
+                padding: 20px 24px;
+            }
+
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .body {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="progress-bar"></div>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-badge">Papernest Intelligence</div>
+            <div class="sidebar-title">ISTAT Rapporto Annuale 2026</div>
+            <div class="sidebar-date">Elaborato il 21 maggio 2026</div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-chapter">Capitolo 1</div>
+            <a class="nav-link" href="#macro"><span class="dot"></span>Macroeconomia</a>
+            <a class="nav-link" href="#settori"><span class="dot"></span>Settori produttivi</a>
+            <a class="nav-link" href="#lavoro"><span class="dot"></span>Mercato del lavoro</a>
+            <a class="nav-link" href="#ambiente"><span class="dot"></span>Ambiente ed energia</a>
+            <a class="nav-link" href="#prezzi"><span class="dot"></span>Prezzi e inflazione</a>
+
+            <div class="nav-chapter">Capitolo 2</div>
+            <a class="nav-link" href="#demografia"><span class="dot"></span>Demografica</a>
+            <a class="nav-link" href="#migrazioni"><span class="dot"></span>Migrazioni</a>
+            <a class="nav-link" href="#famiglie"><span class="dot"></span>Strutture familiari</a>
+            <a class="nav-link" href="#poverta"><span class="dot"></span>Povertà</a>
+            <a class="nav-link" href="#salute"><span class="dot"></span>Salute</a>
+            <a class="nav-link" href="#istruzione"><span class="dot"></span>Istruzione</a>
+
+            <div class="nav-chapter">Energia</div>
+            <a class="nav-link nav-energy-link" href="#energia"><span class="dot"></span>10 Spunti Energetici</a>
+        </div>
+        <div class="sidebar-footer">
+            Fonti: ISTAT 2026 Cap. 1–2<br>Uso interno — non distribuire
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- HERO -->
+        <header class="hero" id="top">
+            <div class="hero-eyebrow">Rapporto Annuale ISTAT 2026 · Capitoli 1–2</div>
+            <h1 class="hero-title">Italia 2025–2026:<br>Economia, Società<br>&amp; Energia</h1>
+            <div class="hero-subtitle">Brief per il team Papernest IT</div>
+            <div class="hero-meta">
+                <span class="hero-tag"><strong>46</strong> pagine Cap.1</span>
+                <span class="hero-tag"><strong>56</strong> pagine Cap.2</span>
+                <span class="hero-tag"><strong>10</strong> spunti energia</span>
+                <span class="hero-tag">Dati al <strong>2025–2026</strong></span>
+            </div>
+        </header>
+
+        <!-- KEY STATS BANNER -->
+        <div class="keystats">
+            <div class="keystat-item">
+                <div class="keystat-value" data-count="0.5" data-suffix="%">0.5%</div>
+                <div class="keystat-label">PIL Italia 2025 (reale)</div>
+            </div>
+            <div class="keystat-item">
+                <div class="keystat-value red">−3.5%</div>
+                <div class="keystat-label">Retribuzioni reali vs 2019</div>
+            </div>
+            <div class="keystat-item">
+                <div class="keystat-value amber">+9.3%</div>
+                <div class="keystat-label">Prezzi energia apr. 2026</div>
+            </div>
+            <div class="keystat-item">
+                <div class="keystat-value" style="color:var(--teal)">58.9M</div>
+                <div class="keystat-label">Residenti in Italia</div>
+            </div>
+            <div class="keystat-item">
+                <div class="keystat-value red">1.14</div>
+                <div class="keystat-label">Figli per donna (minimo storico)</div>
+            </div>
+            <div class="keystat-item">
+                <div class="keystat-value">37.1%</div>
+                <div class="keystat-label">Famiglie unipersonali</div>
+            </div>
+            <div class="keystat-item">
+                <div class="keystat-value red">9.1%</div>
+                <div class="keystat-label">Povertà energetica 2024</div>
+            </div>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+
+            <!-- ══════════════════════════════════════ -->
+            <!-- CAPITOLO 1 — ECONOMIA E AMBIENTE -->
+            <!-- ══════════════════════════════════════ -->
+
+            <div class="section" id="macro">
+                <div class="chapter-marker">Capitolo 1 — Economia e Ambiente</div>
+                <h2 class="section-title">Macroeconomia Italia 2025</h2>
+                <p class="section-intro">Crescita contenuta ma stabile. L'Italia sopravanza la Germania ma rimane
+                    distante dalla Spagna. Lo scenario 2026 è dominato dallo shock energetico legato alla guerra
+                    USA–Iran.</p>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val">+0.5%</div>
+                        <div class="lbl">PIL reale 2025</div>
+                        <div class="trend down">▼ da +0.8% nel 2024</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">+6.4%</div>
+                        <div class="lbl">PIL vs livelli pre-Covid 2019</div>
+                        <div class="trend up">↑ recupero completato</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">137.1%</div>
+                        <div class="lbl">Debito pubblico / PIL</div>
+                        <div class="trend neutral">2° in UE dopo Grecia</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">43.1%</div>
+                        <div class="lbl">Pressione fiscale / PIL</div>
+                        <div class="trend neutral">Stabile</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">−3.5%</div>
+                        <div class="lbl">Retribuzioni reali vs 2019</div>
+                        <div class="trend down">Spagna +4.0%, Germania +0.7%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">3.1%</div>
+                        <div class="lbl">Deficit / PIL (da 3.4%)</div>
+                        <div class="trend up">▲ miglioramento</div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">PIL nel contesto europeo</div>
+                    <p>Nel 2025 l'Italia cresce dello <strong>0,5%</strong>, superando la Germania (+0,2%) ma distante
+                        da Francia (+0,9%) e Spagna (+2,8%). La domanda interna traina (+1,5 pp al PIL): consumi
+                        famiglie +0,6 pp, investimenti fissi +0,7 pp. La domanda estera netta sottrae −0,7 pp.</p>
+                    <p><strong>Consumi famiglie +1,0% reale.</strong> Crescono ICT (+2,8%) e semidurevoli (+1,9%).
+                        Calano sanità (−2,3%) e istruzione (−3,7%). Rispetto al 2019, ancora negativi: alimentari
+                        (−1,9%), abbigliamento (−1,6%), alloggio/ristorazione (−3,5%).</p>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">Scenario 2026 — Shock USA–Iran</div>
+                    <div class="callout warn">
+                        <strong>Evento critico febbraio 2026:</strong> scoppio della guerra USA–Iran. Brent a 120
+                        $/barile ad aprile, gas indice da 105 a 130 (poi stabilizzato a 115). Fiducia consumatori ai
+                        minimi biennali. PIL 2026 previsto +0,5% (FMI, Banca d'Italia) o +0,6% (MEF).
+                    </div>
+                    <p><strong>Retribuzioni e potere d'acquisto:</strong> retribuzioni contrattuali +3,1% nel 2025, ma
+                        l'inflazione cumulata 2019–2025 è +23,0% contro una crescita salariale del solo +13,2%. Perdita
+                        di potere d'acquisto residua: <strong>−8,6%</strong>.</p>
+                </div>
+            </div>
+
+            <!-- ─── SETTORI ─── -->
+            <div class="subsection" id="settori">
+                <div class="chapter-marker">Capitolo 1</div>
+                <h2 class="section-title">Settori produttivi</h2>
+
+                <div class="data-table-wrap fade-in">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Settore</th>
+                                <th>Variazione 2025</th>
+                                <th>Trend / note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Manifattura</strong></td>
+                                <td class="red">−0.3%</td>
+                                <td>Miglioramento da −4.0% (2024); −7.4% dal 2018</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Costruzioni</strong></td>
+                                <td class="green">+2.4% VA / +3.5% prod.</td>
+                                <td>+49.2% vs 2019, ora trainato da PNRR</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Energia e fornitura</strong></td>
+                                <td class="green">+6.5% VA</td>
+                                <td>Unico settore con accelerazione marcata</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Servizi</strong></td>
+                                <td>+0.3% VA</td>
+                                <td>Trainano ICT e trasporti, calano tlc e sanità</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Export merci</strong></td>
+                                <td class="green">+3.3% valore</td>
+                                <td>+34% vs 2019; farmaceutica 10% dell'export totale</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>La manifattura italiana soffre i settori <strong>energivori</strong> (metallurgia, carta, chimica)
+                    mentre farmaceutica e aerospazio crescono (+39% aerospace). Il saldo commerciale è positivo per
+                    oltre <strong>50 miliardi di euro</strong>.</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ─── MERCATO DEL LAVORO ─── -->
+            <div class="section" id="lavoro">
+                <div class="chapter-marker">Capitolo 1</div>
+                <h2 class="section-title">Mercato del lavoro</h2>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val">62.5%</div>
+                        <div class="lbl">Tasso occupazione 15–64 anni</div>
+                        <div class="trend up">+3.5 pp vs 2019</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val green">6.1%</div>
+                        <div class="lbl">Disoccupazione</div>
+                        <div class="trend up">In linea media UE</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">77.5%</div>
+                        <div class="lbl">Tasso occ. Nord</div>
+                        <div class="trend neutral">vs 50.0% Mezzogiorno</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">13.3%</div>
+                        <div class="lbl">NEET 15–29 anni (2025)</div>
+                        <div class="trend up">Da 25.7% nel 2015</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">17.0%</div>
+                        <div class="lbl">Lavoratori vulnerabili</div>
+                        <div class="trend up">Da 22.3% nel 2019</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">4.9%</div>
+                        <div class="lbl">Scienziati/ingegneri (% forza lavoro)</div>
+                        <div class="trend down">Ultimi in UE (media 9.6%)</div>
+                    </div>
+                </div>
+
+                <p>Persistono divari strutturali profondi: genere (uomini 71,2% vs donne 53,8%), Nord/Sud (27.5 pp),
+                    istruzione (laureati 82,8% vs licenza media 43,9%). I lavoratori vulnerabili (part-time involontario
+                    o a termine) guadagnano meno di <strong>7.000 €/anno</strong> lordi vs i 28.000+ dei lavoratori
+                    standard.</p>
+
+                <div class="callout fade-in">
+                    <strong>NEET nel Mezzogiorno:</strong> il 20,2% dei giovani 15–29 non studia né lavora. NEET
+                    stranieri al 23,8% contro 12,2% degli italiani. Il divario strutturale si riduce ma rimane ampio.
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ─── AMBIENTE ED ENERGIA ─── -->
+            <div class="section" id="ambiente">
+                <div class="chapter-marker">Capitolo 1</div>
+                <h2 class="section-title">Ambiente ed energia</h2>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val green">49.6%</div>
+                        <div class="lbl">Quota rinnovabili su produzione elettrica 2024</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">286.9</div>
+                        <div class="lbl">TWh elettricità nazionale 2024 (+1.8%)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val green">1.87M</div>
+                        <div class="lbl">Impianti fotovoltaici (da 688K nel 2015)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">27.9</div>
+                        <div class="lbl">Mld mc gas naturale 2024 (+2.1%)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val green">−39%</div>
+                        <div class="lbl">Emissioni produttive 2008–2024</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">24.0%</div>
+                        <div class="lbl">Elettricità nazionale consumata da capoluogo</div>
+                    </div>
+                </div>
+
+                <p>Il <strong>disaccoppiamento economia–ambiente</strong> prosegue nel 2024: PIL +0,8%, consumi
+                    energetici −0,5%, emissioni gas serra −2,8%. Il fotovoltaico ha quasi triplicato gli impianti nel
+                    decennio, raggiungendo una produzione di <strong>36 TWh</strong> (+56,9% dal 2015).</p>
+                <p>Il consumo di gas è tornato in crescita nel 2024 (+2,1%) dopo anni di calo. I 109 capoluogo pesano il
+                    <strong>27,7%</strong> del consumo nazionale di gas naturale (7,7 mld mc).</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ─── PREZZI ─── -->
+            <div class="section" id="prezzi">
+                <div class="chapter-marker">Capitolo 1</div>
+                <h2 class="section-title">Prezzi e inflazione</h2>
+
+                <div class="callout warn fade-in">
+                    <strong>Svolta energetica aprile 2026:</strong> i prezzi dei prodotti energetici sono passati da
+                    −2,1% (marzo) a <strong>+9,3%</strong> tendenziale ad aprile — una svolta di +11,4 pp in un solo
+                    mese. Inflazione totale aprile 2026: +2,8% NIC / +2,7% IPCA.
+                </div>
+
+                <div class="data-table-wrap fade-in">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Paese</th>
+                                <th>Rialzo energetico apr. 2026</th>
+                                <th>Contesto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Francia</strong></td>
+                                <td class="red">+13.9%</td>
+                                <td>Più colpita in Europa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Germania</strong></td>
+                                <td class="red">+8.9%</td>
+                                <td>Industria energivora vulnerabile</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Italia</strong></td>
+                                <td class="red">+9.3%</td>
+                                <td>Brent 120 $/barile + gas indice 130</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Spagna</strong></td>
+                                <td class="red">+6.8%</td>
+                                <td>Rinnovabili attutiscono l'impatto</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>IPCA 2025 media annua:</strong> +1,6% in Italia (sotto media UEM +2,1% e target BCE). Il
+                    processo di disinflazione era in corso, ma il conflitto USA–Iran lo ha interrotto bruscamente.
+                    Prezzi alla produzione marzo 2026: +4,2% annuo (+6,6 pp vs febbraio), trainati da petroliferi
+                    raffinati e beni intermedi.</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ══════════════════════════════════════ -->
+            <!-- CAPITOLO 2 — POPOLAZIONE E SOCIETÀ -->
+            <!-- ══════════════════════════════════════ -->
+
+            <div class="section" id="demografia">
+                <div class="chapter-marker">Capitolo 2 — Popolazione e Società</div>
+                <h2 class="section-title">Dinamiche demografiche</h2>
+                <p class="section-intro">L'Italia invecchia e si restringe. Minimo storico della fecondità, crescita
+                    concentrata al Nord, saldo naturale negativo bilanciato solo dalla migrazione.</p>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val teal">58.9M</div>
+                        <div class="lbl">Residenti al 1° gen. 2026</div>
+                        <div class="trend down">−1.3M nell'ultimo decennio</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">47.1</div>
+                        <div class="lbl">Età media (anni)</div>
+                        <div class="trend down">+2.5 mesi in un anno</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">1.14</div>
+                        <div class="lbl">Figli per donna (fecondità)</div>
+                        <div class="trend down">Minimo storico (era 1.18)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">355K</div>
+                        <div class="lbl">Nascite 2025</div>
+                        <div class="trend down">−3.9% vs 2024</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">25.1%</div>
+                        <div class="lbl">Over-65 (14.8 milioni)</div>
+                        <div class="trend down">+11.3% nel decennio</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">9.4%</div>
+                        <div class="lbl">Stranieri residenti</div>
+                        <div class="trend up">5.6 mln, +3.5% in un anno</div>
+                    </div>
+                </div>
+
+                <p><strong>Distribuzione geografica:</strong> la popolazione cresce solo al Nord (+2,3‰ Nord-ovest,
+                    +2,0‰ Nord-est). Sud −3,1‰, Isole −3,2‰. Le Aree Interne del Sud perdono fino al −5,2‰.
+                    <strong>Speranza di vita:</strong> uomini 81,7 anni, donne 85,7 anni (Nord-est i valori più alti).
+                </p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ─── MIGRAZIONI ─── -->
+            <div class="section" id="migrazioni">
+                <div class="chapter-marker">Capitolo 2</div>
+                <h2 class="section-title">Flussi migratori</h2>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val green">+296K</div>
+                        <div class="lbl">Saldo migratorio 2025</div>
+                        <div class="trend neutral">Bilancia il saldo naturale −296K</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">440K</div>
+                        <div class="lbl">Immigrazioni dall'estero</div>
+                        <div class="trend neutral">383K stranieri</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">−21K</div>
+                        <div class="lbl">Brain drain laureati 25–34 anni (2024)</div>
+                        <div class="trend down">25K espatri vs 4K rimpatri</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">−16K</div>
+                        <div class="lbl">Laureati Mezzogiorno verso Centro-nord</div>
+                        <div class="trend down">39K giovani emigrati internamente</div>
+                    </div>
+                </div>
+
+                <p><strong>Paesi di provenienza degli immigrati:</strong> Bangladesh (9,8%), Marocco (9,4%), Albania
+                    (7,0%). <strong>Mete degli italiani che emigrano:</strong> Spagna (12,2%), Germania (11,5%),
+                    Svizzera (11,0%).</p>
+                <p><strong>Nuovo Decreto Flussi 2026–2028:</strong> quasi 500.000 ingressi per motivi di lavoro (+50.000
+                    rispetto al triennio precedente). Il Mezzogiorno subisce un <strong>doppio svantaggio</strong>:
+                    perde laureati sia verso l'estero (−6.000) che verso il Centro-nord (−16.000).</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ─── FAMIGLIE ─── -->
+            <div class="section" id="famiglie">
+                <div class="chapter-marker">Capitolo 2</div>
+                <h2 class="section-title">Strutture familiari</h2>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val">26.7M</div>
+                        <div class="lbl">Famiglie totali</div>
+                        <div class="trend up">+6M in 30 anni</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">2.2</div>
+                        <div class="lbl">Dimensione media componenti</div>
+                        <div class="trend down">Era 2.7 nel 1994–95</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">37.1%</div>
+                        <div class="lbl">Famiglie unipersonali</div>
+                        <div class="trend down">Era 25.9% nel 1994–95</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">28.4%</div>
+                        <div class="lbl">Coppie con figli</div>
+                        <div class="trend down">Era 47.9% nel 1994–95</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">10.8%</div>
+                        <div class="lbl">Famiglie monogenitoriali</div>
+                        <div class="trend down">Era 8.1%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">4.6M</div>
+                        <div class="lbl">Over-65 che vivono soli</div>
+                        <div class="trend down">32.1% degli ultra-65enni</div>
+                    </div>
+                </div>
+
+                <p><strong>9,9 milioni di adulti</strong> vivono soli (19,9% della pop. ≥18 anni), più del doppio
+                    rispetto al 9,5% di trent'anni fa. Due terzi delle famiglie hanno massimo 2 componenti. Le
+                    <strong>donne sole over-74</strong> sono quasi il 50% di quella fascia d'età.</p>
+                <p><strong>Figli unici in aumento:</strong> il 16,6% degli adulti non ha mai avuto fratelli (erano 11,7%
+                    nel 2003). Oggi 8,2 milioni di persone.</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ─── POVERTÀ ─── -->
+            <div class="section" id="poverta">
+                <div class="chapter-marker">Capitolo 2</div>
+                <h2 class="section-title">Condizioni di vita e povertà</h2>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val red">18.6%</div>
+                        <div class="lbl">A rischio povertà (≈11 milioni)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">9.8%</div>
+                        <div class="lbl">Povertà assoluta 2024 (5.7 mln)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">9.1%</div>
+                        <div class="lbl">Povertà energetica 2024</div>
+                        <div class="trend down">Da 7.7% nel 2022</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">13.8%</div>
+                        <div class="lbl">Minori in povertà assoluta</div>
+                        <div class="trend neutral">1.28 milioni di bambini</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">22.4%</div>
+                        <div class="lbl">A fine mese con difficoltà</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">47.7%</div>
+                        <div class="lbl">Senza risparmi nell'ultimo anno</div>
+                    </div>
+                </div>
+
+                <div class="data-table-wrap fade-in">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Segmento</th>
+                                <th>Povertà energetica</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Italia media</strong></td>
+                                <td>9.1%</td>
+                                <td>+1.4 pp dal 2022</td>
+                            </tr>
+                            <tr>
+                                <td>Isole</td>
+                                <td class="red">14.6%</td>
+                                <td>Zona più colpita</td>
+                            </tr>
+                            <tr>
+                                <td>Sud</td>
+                                <td class="red">12.7%</td>
+                                <td>Sopra media</td>
+                            </tr>
+                            <tr>
+                                <td>Coppie 3+ figli</td>
+                                <td class="red">12.3%</td>
+                                <td>Alta spesa energetica</td>
+                            </tr>
+                            <tr>
+                                <td>Monogenitoriali</td>
+                                <td class="red">12.0%</td>
+                                <td>Reddito singolo</td>
+                            </tr>
+                            <tr>
+                                <td>Famiglie straniere</td>
+                                <td class="red">22.3%</td>
+                                <td>vs 8.0% italiane</td>
+                            </tr>
+                            <tr>
+                                <td>Nord-ovest</td>
+                                <td>8.0%</td>
+                                <td>Era 5.6% — sorpresa!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Grave deprivazione materiale:</strong> 5,2% degli individui. Il <strong>ceto medio</strong>
+                    (61,2% della pop.) ha perso il 5,6% di spesa reale tra 2014 e 2024. Il 35,9% delle famiglie
+                    considera le spese per l'abitazione un onere pesante.</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ─── SALUTE ─── -->
+            <div class="section" id="salute">
+                <div class="chapter-marker">Capitolo 2</div>
+                <h2 class="section-title">Salute e benessere</h2>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val red">22.8%</div>
+                        <div class="lbl">Con ≥2 malattie croniche (12.8 mln)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">35.4%</div>
+                        <div class="lbl">Multimorbilità tra gli anziani</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">4.2 anni</div>
+                        <div class="lbl">Scarto speranza di vita laureati vs poco istruiti</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">136.7B€</div>
+                        <div class="lbl">Spesa sanitaria 2024</div>
+                    </div>
+                </div>
+
+                <p>Le <strong>disuguaglianze sanitarie</strong> seguono le disuguaglianze economiche: un uomo a bassa
+                    istruzione nelle Isole ha una speranza di vita a 30 anni di 49,1 anni — <strong>5,7 anni in
+                        meno</strong> di un coetaneo laureato del Nord-est. La spesa socioassistenziale pro capite va da
+                    46 €/anno in Calabria a 576 € nella Provincia di Bolzano.</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ─── ISTRUZIONE ─── -->
+            <div class="section" id="istruzione">
+                <div class="chapter-marker">Capitolo 2</div>
+                <h2 class="section-title">Istruzione e capitale umano</h2>
+
+                <div class="stat-grid fade-in">
+                    <div class="stat-card">
+                        <div class="val">82.8%</div>
+                        <div class="lbl">Tasso occ. laureati 2025</div>
+                        <div class="trend up">vs 43.9% licenza media</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">23.7%</div>
+                        <div class="lbl">Laureati 25–34 in ruoli a bassa qualifica</div>
+                        <div class="trend down">Media UE 21.3%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val red">4.9%</div>
+                        <div class="lbl">Scienziati/ingegneri % forza lavoro</div>
+                        <div class="trend down">Ultimi in UE (media 9.6%)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val green">13.3%</div>
+                        <div class="lbl">NEET 15–29 anni</div>
+                        <div class="trend up">Da 25.7% nel 2015</div>
+                    </div>
+                </div>
+
+                <p>L'Italia è <strong>ultima in UE</strong> per quota di scienziati e ingegneri occupati (4,9% vs media
+                    9,6%) e penultima per risorse umane in scienza e tecnologia (33% vs 38,3% UE). Il brain drain di
+                    laureati è strutturale: −21.000 giovani laureati 25–34enni nel solo 2024.</p>
+            </div>
+
+        </div> <!-- /content-area -->
+
+        <!-- ══════════════════════════════════════════════════ -->
+        <!-- SEZIONE ENERGIA — DARK TREATMENT -->
+        <!-- ══════════════════════════════════════════════════ -->
+
+        <div class="energy-section" id="energia">
+            <div class="energy-eyebrow">Sezione speciale — Implicazioni settore energia</div>
+            <h2 class="section-title">10 Spunti per il Mercato Energetico Italiano</h2>
+            <p class="section-intro">Cosa ci dicono i dati ISTAT sul consumatore di luce e gas in Italia. Focus su
+                mercato retail, comparazione tariffe, segmentazione geografica e demografica.</p>
+
+            <div class="insight-grid fade-in">
+
+                <div class="insight-card">
+                    <div class="insight-num">01</div>
+                    <div class="insight-title">Shock energetico apr. 2026: la finestra del prezzo fisso</div>
+                    <div class="insight-stat">+9.3%</div>
+                    <div class="insight-body">I prezzi energetici sono passati da −2,1% (marzo) a <strong>+9,3%
+                            tendenziale ad aprile 2026</strong> — svolta di +11,4 pp in un mese. Brent 120 $/barile, gas
+                        indice 130. Il cliente che sceglie un'offerta a prezzo fisso oggi è in una finestra di acquisto
+                        acuta. <strong>L'urgency narrativa è documentabile con dati ISTAT.</strong></div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">02</div>
+                    <div class="insight-title">Povertà energetica: 2.3 milioni di famiglie vulnerabili</div>
+                    <div class="insight-stat">9.1%</div>
+                    <div class="insight-body">Crescita costante dal 7,7% (2022). I segmenti più esposti: monogenitoriali
+                        (12,0%), coppie 3+ figli (12,3%), famiglie straniere (<strong>22,3% vs 8,0% italiane</strong>).
+                        Sorpresa: Nord-ovest è passato da 5,6% a 8,0% — l'inflazione energetica colpisce anche le aree
+                        ricche.</div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">03</div>
+                    <div class="insight-title">9.9 milioni di famiglie unipersonali: contratti da acquisire</div>
+                    <div class="insight-stat">37.1%</div>
+                    <div class="insight-body">Le famiglie unipersonali sono il <strong>37,1% del totale</strong> (era
+                        25,9% nel 1994–95). Consumo elettrico medio-basso, alta mobilità residenziale, bassa tendenza
+                        alla comparazione attiva. Donne anziane sole (over-74: ~50% vive sola) = consumo concentrato su
+                        riscaldamento gas. <strong>Cluster SEO "offerta per chi vive solo" è un gap non saturo.</strong>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">04</div>
+                    <div class="insight-title">Retribuzioni reali −3.5% vs 2019: massima propensione alla comparazione
+                    </div>
+                    <div class="insight-stat">47.7%</div>
+                    <div class="insight-body">Il 47,7% degli italiani non ha risparmiato nulla nel 2025. Il ceto medio
+                        ha perso 5,6% di spesa reale (2014–2024). <strong>Il messaggio "risparmi X euro/anno" non è
+                            marketing: è la risposta esatta a un bisogno documentato.</strong> Chi ha tagliato tutto il
+                        tagliabile guarda alla bolletta come ultima leva.</div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">05</div>
+                    <div class="insight-title">Due Italie, due messaggi diversi</div>
+                    <div class="insight-body">
+                        <table class="energy-table">
+                            <thead>
+                                <tr>
+                                    <th>Indicatore</th>
+                                    <th>Nord</th>
+                                    <th>Sud/Isole</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tasso occ.</td>
+                                    <td><strong>77.5%</strong></td>
+                                    <td>50.0%</td>
+                                </tr>
+                                <tr>
+                                    <td>Rischio povertà</td>
+                                    <td>9–11%</td>
+                                    <td><strong>30–35%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Povertà energetica</td>
+                                    <td>7–8%</td>
+                                    <td><strong>12–15%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Famiglie con figli</td>
+                                    <td>27.1%</td>
+                                    <td><strong>31.4%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        Al Nord: cliente stabile che ottimizza → messaggio risparmio e convenienza. Al Sud: cliente
+                        vulnerabile, famiglie più numerose (consumi più alti) → messaggio sicurezza e semplicità del
+                        processo.
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">06</div>
+                    <div class="insight-title">4.6 milioni di over-65 soli: il riscaldamento è la spesa-chiave</div>
+                    <div class="insight-stat">32.1%</div>
+                    <div class="insight-body">Il 32,1% degli ultra-65enni vive solo (4,6 mln). Consumo concentrato su
+                        riscaldamento e illuminazione. <strong>Il 66,8% ha al massimo la licenza media</strong> →
+                        difficoltà di navigazione digitale. Target naturale per canale agenti/telemarketing.
+                        <strong>Finestra critica di acquisizione: ottobre–novembre.</strong></div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">07</div>
+                    <div class="insight-title">Il rialzo apr. 2026 rompe la disinflazione: domanda organica per prezzo
+                        fisso</div>
+                    <div class="insight-body">Inflazione totale: da +1,6% (2025 medio) a <strong>+2,8% ad aprile
+                            2026</strong>. BCE ha sospeso i tagli dei tassi. Il termine <strong>"offerta a prezzo fisso
+                            2026"</strong> e "come proteggersi dal rialzo prezzi energia" hanno domanda organica in
+                        crescita documentabile con dati ISTAT → E-E-A-T elevato + intent alta.</div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">08</div>
+                    <div class="insight-title">Famiglie con figli: massima spesa energetica + massima difficoltà
+                        economica</div>
+                    <div class="insight-body">Coppie con 3+ figli: 12,3% in povertà energetica + 22,3% in povertà
+                        assoluta. Consumi più alti (riscaldamento, cucina, lavatrici), ma spesso troppo stressate
+                        economicamente per completare il processo di switch. <strong>Il percorso di comparazione deve
+                            essere minimal e rapido</strong> per non perdere questo segmento.</div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">09</div>
+                    <div class="insight-title">9.3% in insicurezza alimentare: il trade-off heat or eat è reale</div>
+                    <div class="insight-body">Il 9,3% degli italiani (~5,4 mln) non può permettersi un pasto proteico
+                        ogni due giorni. In queste condizioni la bolletta energetica compete direttamente con la spesa
+                        alimentare. I segmenti più colpiti: monogenitoriali (10,4%), under-35 soli (16,5%), nuclei
+                        stranieri (19,1%). <strong>Il comparatore con risparmio istantaneo parla direttamente a questo
+                            pubblico.</strong></div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-num">10</div>
+                    <div class="insight-title">Il gas torna a crescere: +2.1% nel 2024 dopo anni di calo</div>
+                    <div class="insight-body">I consumi di gas naturale sono tornati in crescita nel 2024 (+2,1%),
+                        raggiungendo 27,9 miliardi di mc. <strong>I capoluogo pesano il 27,7% del consumo
+                            nazionale.</strong> Con il rialzo dei prezzi 2026, la spinta a comparare offerte gas è
+                        massima. Il Nord (63,4% del consumo dei capoluogo) è il mercato primario per offerte gas
+                        residenziale.</div>
+                </div>
+
+            </div>
+
+            <!-- SINTESI ACTIONABLE -->
+            <div
+                style="margin-top: 48px; padding: 28px 32px; background: rgba(217,119,6,0.08); border: 1px solid rgba(217,119,6,0.2); border-radius: 8px;">
+                <div
+                    style="font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--energy-amber); margin-bottom: 12px;">
+                    Sintesi Actionable</div>
+                <p style="font-size: 0.9rem; color: rgba(245,240,232,0.9); line-height: 1.7;">I dati ISTAT 2026
+                    fotografano un consumatore energetico italiano sotto stress economico persistente (retribuzioni
+                    reali −3,5% vs 2019), con famiglie sempre più piccole e sole (37,1% unipersonali), un terzo del
+                    Paese a rischio povertà o in povertà energetica, e un nuovo shock dei prezzi energetici (aprile
+                    2026) che rende urgente la comparazione.</p>
+                <p style="font-size: 0.9rem; color: rgba(245,240,232,0.9); line-height: 1.7; margin-top: 12px;"><strong
+                        style="color: var(--energy-amber-light);">Cluster prioritari:</strong> famiglie sole (9,9 mln),
+                    anziani (4,6 mln over-65 soli), residenti Sud/Isole, famiglie con figli, lavoratori ceto medio.
+                    <strong style="color: var(--energy-amber-light);">Messaggio vincente:</strong> risparmio concreto e
+                    quantificato, protezione dal rialzo dei prezzi, semplicità del processo di switch.</p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div>
+                Fonte: <a href="https://www.istat.it" target="_blank" rel="noopener">ISTAT — Rapporto Annuale 2026</a>,
+                Capitolo 1 (Economia e Ambiente) e Capitolo 2 (Popolazione e Società)
+            </div>
+            <div>
+                Elaborato il 21 maggio 2026 · Uso interno Papernest Italia
+            </div>
+        </footer>
+
+    </div> <!-- /main -->
+
+    <script>
+        // ── SCROLL PROGRESS BAR ──
+        const bar = document.getElementById('progress-bar');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const total = document.body.scrollHeight - window.innerHeight;
+            bar.style.width = (scrolled / total * 100) + '%';
+        });
+
+        // ── ACTIVE NAV LINKS ──
+        const sections = document.querySelectorAll('[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                    });
+                }
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+
+        sections.forEach(s => observer.observe(s));
+
+        // ── FADE IN ON SCROLL ──
+        const fadeEls = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), 80);
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeEls.forEach(el => fadeObserver.observe(el));
+    </script>
+
+</body>
+
+</html>

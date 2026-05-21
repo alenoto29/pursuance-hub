@@ -36,6 +36,10 @@ _Avoid_: free market, regulated (italiano è canonical).
 Pagina WordPress che descrive UNA singola Offerta di UN singolo Fornitore. Output skill `offer-page-generator`. URL pattern `/offerte-luce/<fornitore>/<slug-offerta>/`.
 _Avoid_: pagina offerta (ambiguo con verticale), tariff page, deal page.
 
+**Pagina offerte fornitore**:
+Pagina WordPress aggregata dedicata alle Offerte di UN singolo Fornitore, con sezioni per pricing fisso/variabile, card delle Offerte e rimandi alle relative Schede offerta. Esempio: `/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/`.
+_Avoid_: Scheda offerta (è una singola Offerta), Pagina verticale (raggruppa più Fornitori), Podio.
+
 **Pagina verticale**:
 Pagina aggregata che raggruppa N Fornitori per una verticale specifica (es. `/offerte-luce-prezzo-fisso/`, `/migliori-fornitori-gas/`). Template 10 blocchi (vedi `project_pag_verticali_offerte`).
 _Avoid_: hub, landing, category page.
@@ -117,6 +121,7 @@ _Avoid_: archive, storage.
 
 - Un **Fornitore** ha 0..N **Offerte**
 - Un'**Offerta** è descritta da 0..1 **Scheda offerta**
+- Un **Fornitore** può avere 0..1 **Pagina offerte fornitore** che aggrega le sue Offerte principali
 - Una **Pagina verticale** include 1 **Podio** + N **Cluster** + N riferimenti a **Fornitori**
 - Una **Pagina x-or-y** confronta esattamente 2 **Fornitori** (non è un Podio)
 - Un **Fornitore** ha 4 **Sibling** in `fornitori-vert`

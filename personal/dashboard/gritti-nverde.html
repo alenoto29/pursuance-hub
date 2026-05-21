@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Checker - Gritti Energia contatti</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #162033;
+      --muted: #667085;
+      --line: #d8dee9;
+      --bg: #f7f8fb;
+      --paper: #ffffff;
+      --critical: #b42318;
+      --critical-bg: #fff1f0;
+      --medium: #b54708;
+      --medium-bg: #fff6ed;
+      --low: #175cd3;
+      --low-bg: #eff8ff;
+      --ok: #067647;
+      --ok-bg: #ecfdf3;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 36px 0 14px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: #175cd3;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .url {
+      word-break: break-all;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 8px;
+    }
+
+    .kpi {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 12px 0;
+    }
+
+    .finding {
+      border-left: 5px solid var(--line);
+    }
+
+    .critical {
+      border-left-color: var(--critical);
+      background: var(--critical-bg);
+    }
+
+    .medium {
+      border-left-color: var(--medium);
+      background: var(--medium-bg);
+    }
+
+    .low {
+      border-left-color: var(--low);
+      background: var(--low-bg);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-right: 8px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      vertical-align: 1px;
+    }
+
+    .badge.critical {
+      color: var(--critical);
+      background: #fee4e2;
+      border-left: 0;
+    }
+
+    .badge.medium {
+      color: var(--medium);
+      background: #ffead5;
+      border-left: 0;
+    }
+
+    .badge.low {
+      color: var(--low);
+      background: #d1e9ff;
+      border-left: 0;
+    }
+
+    .badge.ok {
+      color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef2f7;
+      font-weight: 700;
+    }
+
+    code {
+      background: #eef2f7;
+      border: 1px solid #d0d5dd;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .sources li,
+    .refs li {
+      margin: 6px 0;
+    }
+
+    .note {
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 28px 14px 56px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>Page Checker - Gritti Energia contatti</h1>
+      <div class="meta">
+        <div><strong>URL auditata:</strong> <a class="url"
+            href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/gritti-energia/numero-verde-contatti-assistenza/">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/gritti-energia/numero-verde-contatti-assistenza/</a>
+        </div>
+        <div><strong>Data audit:</strong> 2026-05-21</div>
+        <div><strong>Verdetto:</strong> da correggere prima della pubblicazione pulita</div>
+      </div>
+
+      <section class="summary" aria-label="Sintesi audit">
+        <div class="kpi"><strong>2</strong>critici</div>
+        <div class="kpi"><strong>4</strong>medi</div>
+        <div class="kpi"><strong>4</strong>bassi</div>
+        <div class="kpi"><strong>14</strong>link interni body</div>
+      </section>
+    </header>
+
+    <section>
+      <h2>References eseguite</h2>
+      <ul class="refs">
+        <li><code>references/verifica-claims.md</code></li>
+        <li><code>references/spam-ai-detection.md</code></li>
+        <li><code>references/internal-linking-rules.md</code></li>
+        <li><code>references/italian-patterns.md</code></li>
+        <li><code>references/italian-exemplars.md</code></li>
+        <li><code>references/link_pool.json</code> come data source per internal linking</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Finding</h2>
+
+      <article class="card finding critical">
+        <h3><span class="badge critical">CRITICO</span>Orari servizio clienti errati</h3>
+        <p><strong>Posizione:</strong> intro + H2 "Qual e il numero verde..." + H2 "Orari di maggiore disponibilita del
+          centralino".</p>
+        <p>La pagina indica <code>lunedi-venerdi 9:00-18:00</code> e "chiusura nel weekend"; il sito ufficiale Gritti
+          indica servizio clienti <code>lunedi-venerdi 8:00-20:00</code> e <code>sabato 9:00-14:00</code>.</p>
+        <p><strong>Fix:</strong> aggiornare gli orari e rimuovere "chiusura nel weekend".</p>
+      </article>
+
+      <article class="card finding critical">
+        <h3><span class="badge critical">CRITICO</span>Link interno rotto/non in pool</h3>
+        <p><strong>Anchor:</strong> "metodo di saldo".</p>
+        <p>Il target <code>https://www.papernest.it/luce-gas/bolletta/come-pagare/</code> non compare in
+          <code>link_pool.json</code> e restituisce HTTP 404; nel pool esiste
+          <code>https://www.papernest.it/luce-gas/bolletta/luce/come-pagare/</code>.
+        </p>
+        <p><strong>Fix:</strong> sostituire target o rimuovere link.</p>
+      </article>
+
+      <article class="card finding medium">
+        <h3><span class="badge medium">MEDIO</span>Claim non supportato sui momenti migliori per chiamare</h3>
+        <p><strong>Posizione:</strong> H2 "Orari di maggiore disponibilita del centralino".</p>
+        <p>"I dati sulle chiamate mostrano..." e "giovedi e venerdi" non hanno fonte visibile; inoltre si basano sugli
+          orari errati sopra.</p>
+        <p><strong>Fix:</strong> citare dati reali o trasformare in consiglio prudente senza riferimento a dati.</p>
+      </article>
+
+      <article class="card finding medium">
+        <h3><span class="badge medium">MEDIO</span>Anchor generiche nei related article</h3>
+        <p>Tre link usano "Leggi l'articolo". I target Etra Energia, Amgas Bari e Umbria Energy sono nel pool, ma
+          l'anchor e generica e overlap 0.</p>
+        <p><strong>Fix:</strong> usare anchor descrittive, es. "numero verde Etra Energia", "contatti Amgas Bari",
+          "contatti Umbria Energy".</p>
+      </article>
+
+      <article class="card finding medium">
+        <h3><span class="badge medium">MEDIO</span>Link <code>contattaci</code> ambiguo nel corpo</h3>
+        <p>Target <code>https://www.papernest.it/reclami/</code> live 200 ma non presente in
+          <code>link_pool.json</code>; anchor generica.
+        </p>
+        <p><strong>Fix:</strong> se e CTA, tenerlo fuori dal blocco editoriale; se e link editoriale, usare anchor
+          esplicita e valutare inserimento nel pool.</p>
+      </article>
+
+      <article class="card finding medium">
+        <h3><span class="badge medium">MEDIO</span>Prosa/meccanica da componente</h3>
+        <p><strong>Posizione:</strong> sezione "Orari..." + blocchi related.</p>
+        <p>Rispetto a <code>italian-exemplars.md</code>, ritmo poco naturale: molte frasi-frammento generate da
+          liste/tabelle, connettori limitati, punteggiatura dominata dai due punti.</p>
+        <p><strong>Fix:</strong> compattare la tabella e riscrivere il paragrafo "Orari..." come testo informativo
+          semplice, non come dato statistico.</p>
+      </article>
+
+      <article class="card finding low">
+        <h3><span class="badge low">BASSO</span>Anchor debole - "offerta per l'energia elettrica"</h3>
+        <p>Target: offerte luce convenienti. Overlap: 0,33.</p>
+        <p><strong>Fix:</strong> usare "offerte luce piu convenienti".</p>
+      </article>
+
+      <article class="card finding low">
+        <h3><span class="badge low">BASSO</span>Anchor debole - "servizio di tutela della vulnerabilita"</h3>
+        <p>Target: mercato tutelato. Overlap: 0,00.</p>
+        <p><strong>Fix:</strong> puntare a pagina piu specifica sulla tutela vulnerabili, se disponibile, oppure
+          cambiare anchor/contesto.</p>
+      </article>
+
+      <article class="card finding low">
+        <h3><span class="badge low">BASSO</span>Micro-stile italiano</h3>
+        <p>CTA ripetuta nel render usa "Lunedi", "Venerdi", "Sabato" maiuscoli e "ed il Sabato"; reference: giorni
+          minuscoli e <code>ed</code> solo davanti a vocale identica.</p>
+        <p><strong>Fix:</strong> <code>dal lunedi al venerdi ... e il sabato</code>.</p>
+      </article>
+
+      <article class="card finding low">
+        <h3><span class="badge low">BASSO</span>H2 "FAQ" troppo secco</h3>
+        <p>Heading scoring segnala <code>too_short:3ch</code>, anche se resta GREEN.</p>
+        <p><strong>Fix:</strong> "Domande frequenti sui contatti Gritti Energia".</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Verifica Claims</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Sezione</th>
+            <th>Claim verificato</th>
+            <th>Stato</th>
+            <th>Esito/Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Intro / Numero verde</td>
+            <td><code>800.09.87.27</code> da rete fissa e <code>02.829.00.192</code> da mobile</td>
+            <td><span class="badge ok">Confermato</span></td>
+            <td>Fonte primaria Gritti Contatti: <code>800 09 87 27</code>, <code>02 829 00 192</code>.</td>
+          </tr>
+          <tr>
+            <td>Intro / Numero verde</td>
+            <td>Call center attivo <code>lunedi-venerdi 9:00-18:00</code></td>
+            <td><span class="badge critical">Errato</span></td>
+            <td>Fonte primaria Gritti Contatti: <code>8.00-20.00</code> lunedi-venerdi e <code>9.00-14.00</code> sabato.
+              Correggere.</td>
+          </tr>
+          <tr>
+            <td>Numero verde assistenza</td>
+            <td>Supporto per voltura, subentro, allaccio, bollette, pagamenti, dati personali</td>
+            <td><span class="badge medium">Approssimato</span></td>
+            <td>Operazioni plausibili per servizio clienti, ma non tutte sono confermate atomizzate nella pagina
+              Contatti. Evitare lista troppo ampia se non supportata da fonte.</td>
+          </tr>
+          <tr>
+            <td>Numero verde autolettura</td>
+            <td>Autolettura gas dal 20 al 26 di ogni mese</td>
+            <td><span class="badge ok">Confermato</span></td>
+            <td>Fonte primaria Gritti Autolettura/Contatti.</td>
+          </tr>
+          <tr>
+            <td>Numero verde autolettura</td>
+            <td><code>800.91.21.21</code> fisso e <code>02.94.34.00.99</code> mobile</td>
+            <td><span class="badge ok">Confermato</span></td>
+            <td>Fonte primaria Gritti Contatti.</td>
+          </tr>
+          <tr>
+            <td>Numero verde autolettura</td>
+            <td>Area privata e app Android/iOS come alternative</td>
+            <td><span class="badge ok">Confermato</span></td>
+            <td>Fonte primaria Gritti Autolettura: area privata e app.</td>
+          </tr>
+          <tr>
+            <td>Orari centralino</td>
+            <td>"Dati sulle chiamate" e fasce piu libere giovedi/venerdi</td>
+            <td><span class="badge medium">Non confermato</span></td>
+            <td>Nessuna fonte primaria o metodologia visibile. Rimuovere o citare fonte reale.</td>
+          </tr>
+          <tr>
+            <td>Sportelli</td>
+            <td>Prenotazione tramite <code>800 09 87 27</code>, <code>02 829 00 192</code>, email</td>
+            <td><span class="badge ok">Confermato</span></td>
+            <td>Fonte primaria Gritti Punti vendita per gli sportelli citati.</td>
+          </tr>
+          <tr>
+            <td>FAQ mail</td>
+            <td><code>servizioclienti@grittienergia.it</code> e PEC <code>commerciale@pec.grittienergia.it</code></td>
+            <td><span class="badge ok">Confermato</span></td>
+            <td>Fonte primaria Gritti Contatti.</td>
+          </tr>
+          <tr>
+            <td>FAQ reclami</td>
+            <td><code>reclami@grittienergia.it</code>, fax <code>848.000.032</code>, consegna uffici</td>
+            <td><span class="badge ok">Confermato</span></td>
+            <td>Fonte primaria modulo reclami Gritti.</td>
+          </tr>
+          <tr>
+            <td>FAQ pronto intervento</td>
+            <td>Gritti non gestisce guasti rete/contatore; usare distributore locale</td>
+            <td><span class="badge ok">Confermato</span></td>
+            <td>Coerente con distinzione fornitore/distributore e con sezione Pronto intervento Gritti.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Verdetto fact-check:</strong> Fix necessari.</p>
+    </section>
+
+    <section>
+      <h2>Heading AI/Spam</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Heading</th>
+            <th>Chars</th>
+            <th>Words</th>
+            <th>AI</th>
+            <th>Spam</th>
+            <th>Verdict</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Il numero verde di Gritti Energia per chiamare da fisso e da cellulare</td>
+            <td>70</td>
+            <td>13</td>
+            <td>0</td>
+            <td>0</td>
+            <td><span class="badge ok">GREEN</span></td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>Qual e il numero verde di Gritti Energia per contattare l'assistenza clienti?</td>
+            <td>77</td>
+            <td>13</td>
+            <td>0</td>
+            <td>15</td>
+            <td><span class="badge ok">GREEN</span></td>
+            <td>Keyword heavy 0,38, sotto soglia.</td>
+          </tr>
+          <tr>
+            <td>Numero verde per comunicare l'autolettura</td>
+            <td>41</td>
+            <td>6</td>
+            <td>0</td>
+            <td>0</td>
+            <td><span class="badge ok">GREEN</span></td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>Orari di maggiore disponibilita del centralino</td>
+            <td>46</td>
+            <td>6</td>
+            <td>0</td>
+            <td>0</td>
+            <td><span class="badge ok">GREEN</span></td>
+            <td>Claim interno da correggere, non heading.</td>
+          </tr>
+          <tr>
+            <td>Sportelli in cui e possibile prenotare telefonicamente un appuntamento</td>
+            <td>70</td>
+            <td>9</td>
+            <td>0</td>
+            <td>0</td>
+            <td><span class="badge ok">GREEN</span></td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>FAQ</td>
+            <td>3</td>
+            <td>1</td>
+            <td>0</td>
+            <td>10</td>
+            <td><span class="badge ok">GREEN</span></td>
+            <td>Troppo corto, basso.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <p><strong>Aggregati:</strong> <code>page_avg_ai=0,0</code>, <code>page_avg_spam=4,2</code>,
+          <code>page_verdict=GREEN</code>.
+        </p>
+        <p><strong>Structural checks:</strong> nessun repeated starter, nessun near-duplicate H2, gerarchia H2/H3
+          accettabile.</p>
+        <p><strong>Pass 2:</strong> non emergono RED/YELLOW, ma <code>FAQ</code> resta heading povero e il blocco H3 con
+          emoji e quiz e piu UI che heading editoriale.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Internal Linking</h2>
+      <div class="card">
+        <ul>
+          <li>Internal links in article body, excluding hash TOC: <strong>14</strong></li>
+          <li>Target minimo: <strong>10</strong>, raggiunto</li>
+          <li>Broken / not in pool critical: <strong>1</strong> certo (<code>/bolletta/come-pagare/</code>)</li>
+          <li>Generic anchors: <strong>4</strong> (<code>Leggi l'articolo</code> x3, <code>contattaci</code>)</li>
+          <li>Weak/mismatch anchors: <strong>2</strong> principali</li>
+          <li><code>link_pool.json</code>: 674 entries, aggiornato 2026-05-21, non stale</li>
+        </ul>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Anchor</th>
+            <th>Target</th>
+            <th>Pool/live</th>
+            <th>Match</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>voltura</td>
+            <td><code>/trasloco/voltura-contatore/</code></td>
+            <td>in pool</td>
+            <td>1,00</td>
+            <td>OK</td>
+          </tr>
+          <tr>
+            <td>subentro</td>
+            <td><code>/trasloco/subentro-contatore/</code></td>
+            <td>in pool</td>
+            <td>1,00</td>
+            <td>OK</td>
+          </tr>
+          <tr>
+            <td>nuovo allaccio</td>
+            <td><code>/trasloco/allacciamento-contatore/</code></td>
+            <td>in pool</td>
+            <td>0,00</td>
+            <td>Basso: anchor lessicale debole, ma intento corretto</td>
+          </tr>
+          <tr>
+            <td>bollette</td>
+            <td><code>/bolletta/</code></td>
+            <td>in pool</td>
+            <td>1,00</td>
+            <td>OK</td>
+          </tr>
+          <tr>
+            <td>metodo di saldo</td>
+            <td><code>/bolletta/come-pagare/</code></td>
+            <td>404 / not in pool</td>
+            <td>0,00</td>
+            <td>Critico</td>
+          </tr>
+          <tr>
+            <td>offerta per l'energia elettrica</td>
+            <td><code>/compara/offerte-luce-piu-convenienti-mercato-libero/</code></td>
+            <td>in pool</td>
+            <td>0,33</td>
+            <td>Basso</td>
+          </tr>
+          <tr>
+            <td>servizio di tutela della vulnerabilita</td>
+            <td><code>/mercato-energetico/mercato-tutelato/</code></td>
+            <td>in pool</td>
+            <td>0,00</td>
+            <td>Basso</td>
+          </tr>
+          <tr>
+            <td>comunicare l'autolettura del gas</td>
+            <td><code>/contatore/gas/lettura/</code></td>
+            <td>in pool</td>
+            <td>0,67</td>
+            <td>OK</td>
+          </tr>
+          <tr>
+            <td>conguagli</td>
+            <td><code>/bolletta/conguaglio/</code></td>
+            <td>in pool</td>
+            <td>1,00</td>
+            <td>OK</td>
+          </tr>
+          <tr>
+            <td>Gritti Energia</td>
+            <td><code>/fornitori-energia-elettrica/gritti-energia/</code></td>
+            <td>in pool</td>
+            <td>1,00</td>
+            <td>OK</td>
+          </tr>
+          <tr>
+            <td>Leggi l'articolo</td>
+            <td>Etra Energia contatti</td>
+            <td>in pool</td>
+            <td>0,00</td>
+            <td>Medio: generic</td>
+          </tr>
+          <tr>
+            <td>Leggi l'articolo</td>
+            <td>Amgas Bari contatti</td>
+            <td>in pool</td>
+            <td>0,00</td>
+            <td>Medio: generic</td>
+          </tr>
+          <tr>
+            <td>Leggi l'articolo</td>
+            <td>UmbriaEnergy contatti</td>
+            <td>in pool</td>
+            <td>0,00</td>
+            <td>Medio: generic</td>
+          </tr>
+          <tr>
+            <td>contattaci</td>
+            <td><code>/reclami/</code></td>
+            <td>live 200, not in pool</td>
+            <td>0,00</td>
+            <td>Medio/CTA ambiguity</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Missed opportunities / replacement suggestions</h3>
+      <ul>
+        <li>Sotto H2 "Qual e il numero verde...", frase "modificare il metodo di saldo": target
+          <code>https://www.papernest.it/luce-gas/bolletta/luce/come-pagare/</code>, anchor "come pagare la bolletta
+          luce".
+        </li>
+        <li>Sotto H2 "Qual e il numero verde...", frase "servizio di tutela della vulnerabilita": se disponibile una
+          pagina specifica sulla vulnerabilita, usarla; altrimenti anchor "mercato tutelato energia".</li>
+        <li>Related card Etra: sostituire "Leggi l'articolo" con "numero verde Etra Energia".</li>
+        <li>Related card Amgas Bari: sostituire "Leggi l'articolo" con "contatti Amgas Bari".</li>
+        <li>Related card UmbriaEnergy: sostituire "Leggi l'articolo" con "contatti Umbria Energy".</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Italian Patterns</h2>
+      <div class="card">
+        <ul>
+          <li>Gulpease: <strong>57,3</strong>, target 55-70, OK.</li>
+          <li>Words: <strong>1245</strong>; sentences/fragments detected: <strong>89</strong>; average sentence length:
+            <strong>14,0</strong> words.
+          </li>
+          <li>Sentence distribution: short 25,8%, medium 12,4%, long 13,5%, very long 14,6%, fragments under 5 words
+            33,7%.</li>
+          <li>Punctuation per 100 words: comma 3,94; colon 9,48; semicolon 0; parentheses 2,41; dash 0; exclamation
+            0,48.</li>
+        </ul>
+      </div>
+
+      <h3>Finding linguistici</h3>
+      <ul>
+        <li>Fragments under 5 words alti perche TOC/table/card UI viene catturata nel testo articolo. La pagina legge
+          piu come assemblaggio di componenti che come prosa editoriale continua.</li>
+        <li>Frequenza dei due punti molto sopra benchmark, soprattutto per tabelle/liste. Non e errore grammaticale, ma
+          sostiene il problema di lettura meccanica.</li>
+        <li>CTA copy con giorni capitalizzati e <code>ed il Sabato</code>: problema di stile/convenzione.</li>
+        <li>Nessun errore critico di grammatica o concordanza trovato nella prosa editoriale.</li>
+      </ul>
+      <p><strong>Italian score:</strong> 3/5. Pubblicabile dopo fix fattuali/link, ma il flow editoriale e meccanico
+        nella sezione "Orari" e nei related card.</p>
+    </section>
+
+    <section>
+      <h2>Italian Exemplars Comparison</h2>
+      <div class="card">
+        <p>Rispetto a <code>italian-exemplars.md</code>, la pagina manca dei principali tratti di prosa naturale:
+          varieta di frase, uso piu ricco dei connettori e varieta di punteggiatura. Questo e accettabile per una
+          contact utility page, ma il paragrafo "Orari di maggiore disponibilita" prova a suonare analitico senza fonte
+          e diventa la sezione stilisticamente piu debole.</p>
+        <p><strong>Action:</strong> tenere la pagina utilitaria. Sostituire il paragrafo analitico non supportato con un
+          blocco breve e fattuale basato solo sugli orari ufficiali, poi lasciare a tabella/sportelli il lavoro
+          operativo.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fonti</h2>
+      <ul class="sources">
+        <li><a href="https://www.grittienergia.it/contatti">Gritti Energia - Contatti</a></li>
+        <li><a href="https://www.grittienergia.it/invio-autolettura-gas">Gritti Energia - Autolettura gas</a></li>
+        <li><a href="https://www.grittienergia.it/punti-vendita">Gritti Energia - Punti vendita</a></li>
+        <li><a
+            href="https://sagrittiweb.blob.core.windows.net/media/public/files/3136/modulo-reclami-editabile-rev-2024-1.pdf">Gritti
+            Energia - Modulo reclami PDF</a></li>
+      </ul>
+    </section>
+
+    <footer class="note">
+      Report generato da page-checker references il 2026-05-21.
+    </footer>
+  </main>
+</body>
+
+</html>
