@@ -8,7 +8,7 @@
        - Comparatore = JS resiliente all'hydration: eventi delegati su
          document + re-render su load + retry temporizzati, cosi' anche
          se React ricrea il DOM il comparatore si ripopola.
-     Profilo: 2.700 kWh/anno luce + 1.404 Smc/anno gas · IVA inclusa
+     Profilo: 2.000 kWh/anno luce + 800 Smc/anno gas · IVA inclusa
      ⚠️ Prezzi PLACEHOLDER — aggiornare con dati ARERA reali.
      ⚠️ Incolla TUTTO in un unico blocco "HTML personalizzato".
      ==================================================================== -->
@@ -50,6 +50,8 @@
     .oct-comp__box:hover { border-color: #5a52ff; }
     .oct-comp__box.is-selected { border-color: #5a52ff; background: #f6f5ff; }
     .oct-comp__box img { max-width: 90px; max-height: 32px; height: auto; object-fit: contain; }
+    .oct-comp__brandmark { width: 42px; height: 42px; border-radius: 8px; background: linear-gradient(135deg, #00a3e0 0%, #00c389 100%); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; line-height: 1; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); }
+    .oct-comp-card__logo .oct-comp__brandmark { width: 36px; height: 36px; font-size: 20px; }
     .oct-comp__box .name { font-size: 12px; font-weight: 500; color: #212430; text-align: center; line-height: 1.2; }
     .oct-comp__box.is-disabled { opacity: 0.4; pointer-events: none; }
     .oct-comp__hint { font-size: 12px; color: #63697f; text-align: center; margin-bottom: 16px; }
@@ -72,9 +74,26 @@
     .oct-comp-card__infobox { background-color: #f5f5ff; color: #003a70; padding: 8px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.35; margin-top: 6px; }
     .oct-comp-card__infobox ul { margin: 0; padding-left: 16px; font-size: 11.5px; }
     .oct-comp-card__infobox li { margin-bottom: 3px; }
-    .oct-comp-card__cta { text-decoration: none; display: block; margin-top: 10px; color: #ffffff; }
+    .oct-comp-card__cta { text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; display: block; margin-top: 10px; color: #ffffff !important; }
     .oct-comp-card__cta-inner { width: 100%; padding: 12px 14px; background: #00c5af; color: #ffffff; border-radius: 9999px; font-weight: 700; font-size: 14px; text-align: center; box-sizing: border-box; box-shadow: 0 4px 10px rgba(0, 197, 175, 0.20); letter-spacing: 0.3px; white-space: nowrap; }
     .oct-comp-card__cta--primary .oct-comp-card__cta-inner { background: #5a52ff; box-shadow: 0 4px 10px rgba(90, 82, 255, 0.20); }
+    .oct-page a[href*="/octopus-energy/fissa-12m/"],
+    .oct-page a[href*="/octopus-energy/octopus-flex/"],
+    .oct-comp-card__cta:hover { text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; }
+    .oct-page a[href*="/octopus-energy/fissa-12m/"] div,
+    .oct-page a[href*="/octopus-energy/octopus-flex/"] div,
+    .oct-comp-card__cta-inner { text-decoration: none !important; }
+    .oct-comp-card__mobile-fold { display: none; }
+    .oct-comp-card__desktop-body { display: block; }
+    @media (max-width: 768px) {
+        .oct-comp-card--nonpartner .oct-comp-card__desktop-body { display: none; }
+        .oct-comp-card--nonpartner .oct-comp-card__mobile-fold { display: block; margin-top: 2px; }
+        .oct-comp-card__mobile-fold summary { cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; padding: 10px 12px 0; border-top: 1px solid #e7e5e4; color: #5a52ff; font-size: 13px; font-weight: 700; list-style: none; }
+        .oct-comp-card__mobile-fold summary::-webkit-details-marker { display: none; }
+        .oct-comp-card__mobile-fold summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid #5a52ff; border-bottom: 2px solid #5a52ff; transform: rotate(45deg); transition: transform .15s ease; margin-top: -3px; }
+        .oct-comp-card__mobile-fold[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+        .oct-comp-card__mobile-fold-body { padding-top: 10px; }
+    }
 
     /* ===== Carousel recensioni ===== */
     .oct-rev { position: relative; padding: 16px 0 24px; }
@@ -139,8 +158,8 @@
         </div>
         <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
             <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-            <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~ 35,20 €</div>
-            <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+            <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~ 27,63 €</div>
+            <div style="font-size: 12px; color: #333; margin-top: 4px;">167 kWh/mese</div>
             <div style="font-size: 11px; color: #666; margin-top: 4px;">0,12980 €/kWh</div>
             <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
         </div>
@@ -156,8 +175,8 @@
             </div>
             <div style="text-align: right; flex-shrink: 0;">
                 <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-                <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~ 35,20 €</div>
-                <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+                <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~ 27,63 €</div>
+                <div style="font-size: 10px; color: #666;">167 kWh/mese</div>
                 <div style="font-size: 10px; color: #666;">0,12980 €/kWh</div>
             </div>
         </div>
@@ -198,8 +217,8 @@
         </div>
         <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
             <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-            <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~ 69,01 €</div>
-            <div style="font-size: 12px; color: #333; margin-top: 4px;">117 Smc/mese</div>
+            <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~ 42,33 €</div>
+            <div style="font-size: 12px; color: #333; margin-top: 4px;">67 Smc/mese</div>
             <div style="font-size: 11px; color: #666; margin-top: 4px;">0,53000 €/Smc</div>
             <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
         </div>
@@ -215,8 +234,8 @@
             </div>
             <div style="text-align: right; flex-shrink: 0;">
                 <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-                <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~ 69,01 €</div>
-                <div style="font-size: 10px; color: #666;">117 Smc/mese</div>
+                <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~ 42,33 €</div>
+                <div style="font-size: 10px; color: #666;">67 Smc/mese</div>
                 <div style="font-size: 10px; color: #666;">0,53000 €/Smc</div>
             </div>
         </div>
@@ -232,8 +251,8 @@
         <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
     </div>
 
-    <span class="oct-disclaim"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese) per luce e 1.404
-            Smc/anno (117 Smc/mese) per gas, considerando componente energia e CCV. Il costo finale in bolletta varia in
+    <span class="oct-disclaim"><em>*Stima mensile calcolata su 2.000 kWh/anno (167 kWh/mese) per luce e 800
+            Smc/anno (67 Smc/mese) per gas, considerando componente energia e CCV. Il costo finale in bolletta varia in
             base a consumi, oneri, trasporto, imposte e IVA.</em></span>
 
     <!-- CTA dopo H2 prezzo fisso -->
@@ -254,7 +273,8 @@
         type="default" picture-url=""
         text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!"
         compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$"
-        info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom"
+        info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803"
+        first-cta-icon="computer" first-cta-color="custom"
         first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare"
         second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb"
         second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse"
@@ -291,8 +311,8 @@
         </div>
         <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
             <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-            <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~ 30,93 €</div>
-            <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+            <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~ 24,47 €</div>
+            <div style="font-size: 12px; color: #333; margin-top: 4px;">167 kWh/mese</div>
             <div style="font-size: 11px; color: #666; margin-top: 4px;">PUN 0,102 + 0,0088 €/kWh</div>
             <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
         </div>
@@ -308,8 +328,8 @@
             </div>
             <div style="text-align: right; flex-shrink: 0;">
                 <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-                <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~ 30,93 €</div>
-                <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+                <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~ 24,47 €</div>
+                <div style="font-size: 10px; color: #666;">167 kWh/mese</div>
                 <div style="font-size: 10px; color: #666;">PUN + 0,0088 €/kWh</div>
             </div>
         </div>
@@ -350,8 +370,8 @@
         </div>
         <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
             <div style="font-size: 13px; color: #555;">Stima mensile*</div>
-            <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~ 71,62 €</div>
-            <div style="font-size: 12px; color: #333; margin-top: 4px;">117 Smc/mese</div>
+            <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~ 43,82 €</div>
+            <div style="font-size: 12px; color: #333; margin-top: 4px;">67 Smc/mese</div>
             <div style="font-size: 11px; color: #666; margin-top: 4px;">PSV 0,4923 + 0,06 €/Smc</div>
             <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
         </div>
@@ -367,8 +387,8 @@
             </div>
             <div style="text-align: right; flex-shrink: 0;">
                 <div style="font-size: 11px; color: #555;">Stima mensile*</div>
-                <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~ 71,62 €</div>
-                <div style="font-size: 10px; color: #666;">117 Smc/mese</div>
+                <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~ 43,82 €</div>
+                <div style="font-size: 10px; color: #666;">67 Smc/mese</div>
                 <div style="font-size: 10px; color: #666;">PSV + 0,06 €/Smc</div>
             </div>
         </div>
@@ -384,17 +404,17 @@
         <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
     </div>
 
-    <span class="oct-disclaim"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese) per luce e 1.404
-            Smc/anno (117 Smc/mese) per gas, considerando componente energia e CCV. Il costo finale in bolletta varia in
+    <span class="oct-disclaim"><em>*Stima mensile calcolata su 2.000 kWh/anno (167 kWh/mese) per luce e 800
+            Smc/anno (67 Smc/mese) per gas, considerando componente energia e CCV. Il costo finale in bolletta varia in
             base a consumi, oneri, trasporto, imposte e IVA.</em></span>
 
 
     <!-- ============================================================ -->
     <!-- SEZIONE 2.c — COMPARATORE OCTOPUS vs CONCORRENTI               -->
     <!-- ============================================================ -->
-    <h2 id="comparatore">Compara le offerte Octopus con altri fornitori</h2>
+    <h2 id="comparatore">Compara le offerte con quelle degli altri fornitori</h2>
     <p>Seleziona il tipo di offerta Octopus, scegli la commodity da confrontare e seleziona fino a 2 fornitori
-        concorrenti. Stima mensile calcolata su 2.700 kWh/anno luce e 1.404 Smc/anno gas, IVA inclusa.</p>
+        concorrenti. Stima mensile calcolata su 2.000 kWh/anno luce e 800 Smc/anno gas, IVA inclusa.</p>
 
     <div class="oct-comp" data-oct-comp>
         <div class="oct-comp__row1">
@@ -422,8 +442,8 @@
         <div class="oct-comp__cards" data-oct-cards></div>
     </div>
 
-    <span class="oct-disclaim" style="text-align:left;"><em>*Stime mensili indicative su profilo 2.700 kWh/anno luce +
-            1.404 Smc/anno gas. Solo componente energia + CCV. Non include oneri di sistema, trasporto, accise e IVA
+    <span class="oct-disclaim" style="text-align:left;"><em>*Stime mensili indicative su profilo 2.000 kWh/anno luce +
+            800 Smc/anno gas. Solo componente energia + CCV. Non include oneri di sistema, trasporto, accise e IVA
             (uguali per tutti i fornitori del mercato libero).</em></span>
 
     <!-- CTA dopo H2 compara -->
@@ -636,7 +656,8 @@
         type="default" picture-url=""
         text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!"
         compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$"
-        info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom"
+        info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803"
+        first-cta-icon="computer" first-cta-color="custom"
         first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare"
         second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb"
         second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse"
@@ -655,7 +676,7 @@
 
         var LOGOS = {
             octopus: "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png",
-            enel: "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/Enel-Energia-Logo.svg",
+            enel: "",
             plenitude: "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg",
             magis: "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png",
             iren: "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg",
@@ -668,34 +689,34 @@
         // Prezzi reali ARERA 2026-05-18. PUN stima Q2 2026 = 0,115 €/kWh · PSV = 0,43 €/Smc.
         var COMPETITORS = [
             { id: "enel", name: "Enel Energia", logo: LOGOS.enel, partner: false, rating: "4,2/5", url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/",
-                fissa: { name: "Enel Fix Luce e Gas (24m)", luce: 51.15, gas: 93.90, dual: 145.05, prezzo_luce: "0,17400 €/kWh", prezzo_gas: "0,70000 €/Smc", ccv_l: "144 €/anno", ccv_g: "144 €/anno", info: ["Prezzo bloccato 24 mesi", "Energia verde opzionale"] },
-                variabile: { name: "Enel Flex Control", luce: 42.96, gas: 85.47, dual: 128.43, prezzo_luce: "PUN + 0,02226 €/kWh", prezzo_gas: "PSV + 0,110 €/Smc", ccv_l: "180 €/anno", ccv_g: "180 €/anno", info: ["Indicizzato PUN/PSV", "App Enel inclusa"] } },
+                fissa: { name: "Enel Fix Luce e Gas (24m)", luce: 41.00, gas: 58.67, dual: 99.67, prezzo_luce: "0,17400 €/kWh", prezzo_gas: "0,70000 €/Smc", ccv_l: "144 €/anno", ccv_g: "144 €/anno", info: ["Prezzo bloccato 24 mesi", "Energia verde opzionale"] },
+                variabile: { name: "Enel Flex Control", luce: 35.71, gas: 55.15, dual: 90.86, prezzo_luce: "PUN + 0,02226 €/kWh", prezzo_gas: "PSV + 0,110 €/Smc", ccv_l: "180 €/anno", ccv_g: "180 €/anno", info: ["Indicizzato PUN/PSV", "App Enel inclusa"] } },
             { id: "plenitude", name: "Eni Plenitude", logo: LOGOS.plenitude, partner: false, rating: "4,3/5", url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/",
-                fissa: { name: "Fixa Time Smart", luce: 50.12, gas: 90.16, dual: 140.28, prezzo_luce: "0,16940 €/kWh", prezzo_gas: "0,66800 €/Smc", ccv_l: "144 €/anno", ccv_g: "144 €/anno", info: ["Prezzo bloccato 12 mesi", "100% green"] },
-                variabile: { name: "Trend Casa (24m)", luce: 39.90, gas: 87.15, dual: 127.05, prezzo_luce: "PUN + 0,022 €/kWh", prezzo_gas: "PSV + 0,150 €/Smc", ccv_l: "144 €/anno", ccv_g: "144 €/anno", info: ["Indicizzato PUN/PSV", "Stazione ricarica EV scontata"] } },
+                fissa: { name: "Fixa Time Smart", luce: 40.23, gas: 56.53, dual: 96.76, prezzo_luce: "0,16940 €/kWh", prezzo_gas: "0,66800 €/Smc", ccv_l: "144 €/anno", ccv_g: "144 €/anno", info: ["Prezzo bloccato 12 mesi", "100% green"] },
+                variabile: { name: "Trend Casa (24m)", luce: 32.67, gas: 54.82, dual: 87.49, prezzo_luce: "PUN + 0,022 €/kWh", prezzo_gas: "PSV + 0,150 €/Smc", ccv_l: "144 €/anno", ccv_g: "144 €/anno", info: ["Indicizzato PUN/PSV", "Stazione ricarica EV scontata"] } },
             { id: "magis", name: "MAGIS", logo: LOGOS.magis, partner: true, rating: "4,5/5", url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis/",
-                fissa: { name: "Mia Luce Fix e Mia Gas Fix (24m)", luce: 38.76, gas: 74.23, dual: 112.99, prezzo_luce: "0,12780 €/kWh", prezzo_gas: "0,54900 €/Smc", ccv_l: "120 €/anno", ccv_g: "120 €/anno", info: ["Prezzo bloccato 24 mesi", "Bonus benvenuto"] },
-                variabile: { name: "Mia Luce e Mia Gas", luce: 32.95, gas: 74.05, dual: 107.00, prezzo_luce: "PUN puro (spread 0)", prezzo_gas: "PSV + 0,055 €/Smc", ccv_l: "120 €/anno", ccv_g: "120 €/anno", info: ["Indicizzato PUN/PSV", "Servizio cliente dedicato"] } },
+                fissa: { name: "Mia Luce Fix e Mia Gas Fix (24m)", luce: 31.30, gas: 46.60, dual: 77.90, prezzo_luce: "0,12780 €/kWh", prezzo_gas: "0,54900 €/Smc", ccv_l: "120 €/anno", ccv_g: "120 €/anno", info: ["Prezzo bloccato 24 mesi", "Bonus benvenuto"] },
+                variabile: { name: "Mia Luce e Mia Gas", luce: 27.00, gas: 46.49, dual: 73.49, prezzo_luce: "PUN puro (spread 0)", prezzo_gas: "PSV + 0,055 €/Smc", ccv_l: "120 €/anno", ccv_g: "120 €/anno", info: ["Indicizzato PUN/PSV", "Servizio cliente dedicato"] } },
             { id: "iren", name: "Iren", logo: LOGOS.iren, partner: true, rating: "4,0/5", url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/",
-                fissa: { name: "Iren Web Self Prezzo Fisso (27m)", luce: 33.43, gas: 60.31, dual: 93.74, prezzo_luce: "0,10300 €/kWh", prezzo_gas: "0,43000 €/Smc", ccv_l: "123 €/anno", ccv_g: "120 €/anno", info: ["Prezzo bloccato 27 mesi", "Sconto online"] },
-                variabile: { name: "Iren 10x3 Variabile (26m)", luce: 43.67, gas: 97.53, dual: 141.20, prezzo_luce: "PUN + 0,0332 €/kWh", prezzo_gas: "PSV + 0,230 €/Smc", ccv_l: "159 €/anno", ccv_g: "156 €/anno", info: ["Indicizzato PUN/PSV", "Vantaggi servizi extra"] } },
+                fissa: { name: "Iren Web Self Prezzo Fisso (27m)", luce: 27.42, gas: 38.67, dual: 66.08, prezzo_luce: "0,10300 €/kWh", prezzo_gas: "0,43000 €/Smc", ccv_l: "123 €/anno", ccv_g: "120 €/anno", info: ["Prezzo bloccato 27 mesi", "Sconto online"] },
+                variabile: { name: "Iren 10x3 Variabile (26m)", luce: 35.78, gas: 61.15, dual: 96.93, prezzo_luce: "PUN + 0,0332 €/kWh", prezzo_gas: "PSV + 0,230 €/Smc", ccv_l: "159 €/anno", ccv_g: "156 €/anno", info: ["Indicizzato PUN/PSV", "Vantaggi servizi extra"] } },
             { id: "engie", name: "Engie", logo: LOGOS.engie, partner: true, rating: "4,1/5", url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/",
-                fissa: { name: "Energia PuntoFisso 12 Mesi", luce: 32.15, gas: 62.69, dual: 94.84, prezzo_luce: "0,11620 €/kWh", prezzo_gas: "0,47600 €/Smc", ccv_l: "72 €/anno", ccv_g: "84 €/anno", info: ["Prezzo bloccato 12 mesi", "Consulente dedicato"] },
-                variabile: { name: "Energia VedoChiaro (24m)", luce: 29.67, gas: 66.03, dual: 95.70, prezzo_luce: "PUN + 0,008 €/kWh", prezzo_gas: "PSV + 0,030 €/Smc", ccv_l: "59 €/anno", ccv_g: "59 €/anno", info: ["Indicizzato PUN trasparente", "App Engie monitoraggio"] } },
+                fissa: { name: "Energia PuntoFisso 12 Mesi", luce: 25.37, gas: 38.73, dual: 64.10, prezzo_luce: "0,11620 €/kWh", prezzo_gas: "0,47600 €/Smc", ccv_l: "72 €/anno", ccv_g: "84 €/anno", info: ["Prezzo bloccato 12 mesi", "Consulente dedicato"] },
+                variabile: { name: "Energia VedoChiaro (24m)", luce: 23.25, gas: 39.74, dual: 62.99, prezzo_luce: "PUN + 0,008 €/kWh", prezzo_gas: "PSV + 0,030 €/Smc", ccv_l: "59 €/anno", ccv_g: "59 €/anno", info: ["Indicizzato PUN trasparente", "App Engie monitoraggio"] } },
             { id: "edison", name: "Edison", logo: LOGOS.edison, partner: false, rating: "4,0/5", url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/",
-                fissa: { name: "Edison Web Luce e Gas", luce: 34.21, gas: 71.28, dual: 105.49, prezzo_luce: "0,11500 €/kWh", prezzo_gas: "0,53800 €/Smc", ccv_l: "100 €/anno", ccv_g: "100 €/anno", info: ["Prezzo bloccato 12 mesi", "Bolletta digitale"] },
-                variabile: { name: "World Plus Luce e Gas", luce: 42.95, gas: 77.60, dual: 120.55, prezzo_luce: "PUN puro (spread 0)", prezzo_gas: "PSV puro (spread 0)", ccv_l: "240 €/anno", ccv_g: "240 €/anno", info: ["Indicizzato PUN/PSV (spread zero)", "Energia 100% verde opzionale"] } },
+                fissa: { name: "Edison Web Luce e Gas", luce: 27.50, gas: 44.20, dual: 71.70, prezzo_luce: "0,11500 €/kWh", prezzo_gas: "0,53800 €/Smc", ccv_l: "100 €/anno", ccv_g: "100 €/anno", info: ["Prezzo bloccato 12 mesi", "Bolletta digitale"] },
+                variabile: { name: "World Plus Luce e Gas", luce: 37.00, gas: 52.82, dual: 89.82, prezzo_luce: "PUN puro (spread 0)", prezzo_gas: "PSV puro (spread 0)", ccv_l: "240 €/anno", ccv_g: "240 €/anno", info: ["Indicizzato PUN/PSV (spread zero)", "Energia 100% verde opzionale"] } },
             { id: "sorgenia", name: "Sorgenia", logo: LOGOS.sorgenia, partner: false, rating: "4,2/5", url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/",
-                fissa: { name: "NEXT ENERGY SMART", luce: 36.13, gas: 70.34, dual: 106.47, prezzo_luce: "0,12500 €/kWh", prezzo_gas: "0,52000 €/Smc", ccv_l: "114 €/anno", ccv_g: "114 €/anno", info: ["Prezzo bloccato 12 mesi", "100% energia verde"] },
-                variabile: { name: "NEXT ENERGY HYBRID", luce: 39.42, gas: 67.10, dual: 106.52, prezzo_luce: "0,13299 €/kWh (parte fissa)", prezzo_gas: "PSV indicizzato", ccv_l: "114 €/anno", ccv_g: "114 €/anno", info: ["Mix fisso + variabile", "App MySorgenia"] } },
+                fissa: { name: "NEXT ENERGY SMART", luce: 30.33, gas: 44.17, dual: 74.50, prezzo_luce: "0,12500 €/kWh", prezzo_gas: "0,52000 €/Smc", ccv_l: "114 €/anno", ccv_g: "114 €/anno", info: ["Prezzo bloccato 12 mesi", "100% energia verde"] },
+                variabile: { name: "NEXT ENERGY HYBRID", luce: 31.67, gas: 42.32, dual: 73.99, prezzo_luce: "0,13299 €/kWh (parte fissa)", prezzo_gas: "PSV indicizzato", ccv_l: "114 €/anno", ccv_g: "114 €/anno", info: ["Mix fisso + variabile", "App MySorgenia"] } },
             { id: "illumia", name: "Illumia", logo: LOGOS.illumia, partner: true, rating: "4,1/5", url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/",
-                fissa: { name: "Energia Lunga Luce e Gas (36m)", luce: 33.77, gas: 69.01, dual: 102.78, prezzo_luce: "0,11900 €/kWh", prezzo_gas: "0,53000 €/Smc", ccv_l: "84 €/anno", ccv_g: "84 €/anno", info: ["Prezzo bloccato 36 mesi", "Tariffa stabile"] },
-                variabile: { name: "Luce Flex e Gas Flex", luce: 29.95, gas: 70.47, dual: 100.42, prezzo_luce: "PUN puro (spread 0)", prezzo_gas: "PSV + 0,050 €/Smc", ccv_l: "84 €/anno", ccv_g: "84 €/anno", info: ["Indicizzato PUN/PSV", "Trasparenza componenti"] } }
+                fissa: { name: "Energia Lunga Luce e Gas (36m)", luce: 26.83, gas: 42.33, dual: 69.17, prezzo_luce: "0,11900 €/kWh", prezzo_gas: "0,53000 €/Smc", ccv_l: "84 €/anno", ccv_g: "84 €/anno", info: ["Prezzo bloccato 36 mesi", "Tariffa stabile"] },
+                variabile: { name: "Luce Flex e Gas Flex", luce: 24.00, gas: 43.15, dual: 67.15, prezzo_luce: "PUN puro (spread 0)", prezzo_gas: "PSV + 0,050 €/Smc", ccv_l: "84 €/anno", ccv_g: "84 €/anno", info: ["Indicizzato PUN/PSV", "Trasparenza componenti"] } }
         ];
 
         var OCTOPUS = {
-            fissa: { name: "Octopus Fissa 12M", logo: LOGOS.octopus, partner: false, rating: "4,7/5 Trustpilot", luce: 35.20, gas: 69.01, dual: 104.21, prezzo_luce: "0,12980 €/kWh", prezzo_gas: "0,53000 €/Smc", ccv_l: "72 €/anno", ccv_g: "84 €/anno", info: ["100% energia rinnovabile", "Prezzo bloccato 12 mesi", "Cambio offerta via WhatsApp"], url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" },
-            variabile: { name: "Octopus Flex", logo: LOGOS.octopus, partner: false, rating: "4,7/5 Trustpilot", luce: 30.93, gas: 71.62, dual: 102.55, prezzo_luce: "PUN + 0,0088 €/kWh", prezzo_gas: "PSV + 0,06 €/Smc", ccv_l: "72 €/anno", ccv_g: "84 €/anno", info: ["Indicizzato PUN/PSV mensile", "100% rinnovabile", "Cambio offerta via WhatsApp"], url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/" }
+            fissa: { name: "Octopus Fissa 12M", logo: LOGOS.octopus, partner: false, rating: "4,7/5 Trustpilot", luce: 27.63, gas: 42.33, dual: 69.97, prezzo_luce: "0,12980 €/kWh", prezzo_gas: "0,53000 €/Smc", ccv_l: "72 €/anno", ccv_g: "84 €/anno", info: ["100% energia rinnovabile", "Prezzo bloccato 12 mesi", "Cambio offerta via WhatsApp"], url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" },
+            variabile: { name: "Octopus Flex", logo: LOGOS.octopus, partner: false, rating: "4,7/5 Trustpilot", luce: 24.47, gas: 43.82, dual: 68.29, prezzo_luce: "PUN + 0,0088 €/kWh", prezzo_gas: "PSV + 0,06 €/Smc", ccv_l: "72 €/anno", ccv_g: "84 €/anno", info: ["Indicizzato PUN/PSV mensile", "100% rinnovabile", "Cambio offerta via WhatsApp"], url: "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/" }
         };
 
         var state = { type: "fissa", commodity: "dual", selected: [] };
@@ -712,9 +733,14 @@
             return o.ccv_l === o.ccv_g ? o.ccv_l : (o.ccv_l + " luce · " + o.ccv_g + " gas");
         }
         function commodityLabel() {
-            if (state.commodity === "luce") return "225 kWh/mese";
-            if (state.commodity === "gas") return "117 Smc/mese";
+            if (state.commodity === "luce") return "167 kWh/mese";
+            if (state.commodity === "gas") return "67 Smc/mese";
             return "luce + gas";
+        }
+
+        function logoHTML(id, logo, alt) {
+            if (id === "enel") return '<span class="oct-comp__brandmark" aria-label="' + alt + '">E</span>';
+            return '<img src="' + logo + '" alt="' + alt + '">';
         }
 
         function boxesHTML() {
@@ -722,7 +748,7 @@
                 var isSel = state.selected.indexOf(c.id) >= 0;
                 var isDis = !isSel && state.selected.length >= 2;
                 var cls = ["oct-comp__box", isSel ? "is-selected" : "", isDis ? "is-disabled" : ""].filter(Boolean).join(" ");
-                return '<button type="button" class="' + cls + '" data-fornitore="' + c.id + '"><img src="' + c.logo + '" alt="' + c.name + '"><span class="name">' + c.name + '</span></button>';
+                return '<button type="button" class="' + cls + '" data-fornitore="' + c.id + '">' + logoHTML(c.id, c.logo, c.name) + '<span class="name">' + c.name + '</span></button>';
             }).join("");
         }
 
@@ -743,15 +769,18 @@
                 : '<span class="oct-comp-card__badge oct-comp-card__badge--np">Non partner</span>';
             var infoHtml = offer.info.map(function (i) { return "<li>" + i + "</li>"; }).join("");
             var stimaTxt = (price == null) ? "n/d" : "~ " + fmt(price) + " €";
-            return '<div class="oct-comp-card"><div class="oct-comp-card__head"><div class="oct-comp-card__left">' +
-                '<div class="oct-comp-card__logo"><img src="' + logo + '" alt="' + alt + '"></div>' +
+            var body = '<div class="oct-comp-card__details"><b>Prezzo:</b> ' + priceLabel(offer) + '<br><b>CCV:</b> ' + ccvLabel(offer) +
+                '<div class="oct-comp-card__infobox"><ul>' + infoHtml + '</ul></div></div>' + footer;
+            var mobileFold = partner ? "" : '<details class="oct-comp-card__mobile-fold"><summary>Dettagli</summary><div class="oct-comp-card__mobile-fold-body">' + body + '</div></details>';
+            var cardClass = partner ? "oct-comp-card oct-comp-card--partner" : "oct-comp-card oct-comp-card--nonpartner";
+            return '<div class="' + cardClass + '"><div class="oct-comp-card__head"><div class="oct-comp-card__left">' +
+                '<div class="oct-comp-card__logo">' + logoHTML(isOct ? "octopus" : data.id, logo, alt) + '</div>' +
                 '<div class="oct-comp-card__rating">⭐ <b>' + rating + '</b></div>' +
                 '<div class="oct-comp-card__name">' + name + '</div>' + badge + '</div>' +
                 '<div class="oct-comp-card__right"><div class="oct-comp-card__stima-label">Stima mensile*</div>' +
                 '<div class="oct-comp-card__stima">' + stimaTxt + '</div>' +
                 '<div class="oct-comp-card__stima-sub">' + commodityLabel() + '</div></div></div>' +
-                '<div class="oct-comp-card__details"><b>Prezzo:</b> ' + priceLabel(offer) + '<br><b>CCV:</b> ' + ccvLabel(offer) +
-                '<div class="oct-comp-card__infobox"><ul>' + infoHtml + '</ul></div></div>' + footer + '</div>';
+                '<div class="oct-comp-card__desktop-body">' + body + '</div>' + mobileFold + '</div>';
         }
 
         function cardsHTML() {
