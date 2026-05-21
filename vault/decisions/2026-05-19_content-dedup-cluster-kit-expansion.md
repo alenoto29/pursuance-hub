@@ -94,3 +94,22 @@ Obiettivo: skill generale per qualsiasi pagina, con routing automatico verso sub
 - Skill esistente: `work/team-kit/skills/content-dedup-cluster-kit/`
 - Corpus riusato: `work/team-kit/skills/page-checker/references/italian-exemplars.md`
 - Glossario: `CONTEXT.md` (termini Lexicon, Openers, Page Checker text-only aggiunti 2026-05-19)
+
+## Addendum 2026-05-20 — Auto-rewrite opt-in (agent-in-the-loop)
+
+Estensione: modalità `--auto-rewrite` (default OFF) che riscrive le pagine
+non-anchor di un fornitore finché ogni coppia < 0.15 Jaccard.
+
+- **Eccezione a "zero LLM call"**: vale solo per il path opt-in. L'audit-by-default
+  resta zero-LLM. Lo script `auto_rewrite.py` NON chiama alcun LLM: la prosa la
+  genera l'**agente host** (Claude/GPT/Gemini) via handoff `.tmp/rewrite_task.json`
+  → `.tmp/rewrite_response.json`. Nessun SDK vendor, nessuna API key, nessun
+  modello hardcoded → kit resta cross-platform.
+- **Anchor + riscrivi le altre**: 1 pagina intatta (priorità SEO da config), le
+  altre scese sotto soglia vs anchor E vs già-riscritte.
+- **Loop control**: `max_iter` per pagina (default 4), poi best-effort + WARN.
+- **Preservazione**: validatore token (prezzi/ARERA/CTA/href/nomi fornitori);
+  nodi che droppano un token protetto rifiutati. Dashboard/schema/recensioni mai estratti.
+- **Pilota**: solo Iren. Generalizzazione fornitori = follow-up.
+- **Spec/Plan**: `docs/superpowers/specs/2026-05-20-content-dedup-auto-rewrite-design.md`,
+  `docs/superpowers/plans/2026-05-20-content-dedup-auto-rewrite.md`.

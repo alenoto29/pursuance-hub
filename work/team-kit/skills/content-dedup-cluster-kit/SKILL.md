@@ -19,6 +19,7 @@ Quando l'editor scrive batch di pagine SEO simili (verticali offerte, x-or-y, sc
 4. **4-gram threshold = 3+ occorrenze cross-pagina**: sotto questa soglia il lexicon-suggester non flag. Soglia non configurabile da CLI per evitare drift tra run.
 5. **Page-checker text-only di default**: nessun fetch HTTP. URL live solo se `--page-check-url` esplicito. Su batch grossi questo evita 200+ request a papernest.it.
 6. **Sub-skill annidate, non sorelle**: invocare sempre via macro runner, mai direttamente. Il router garantisce coerenza Output Contract.
+7. **Auto-rewrite muta i file sorgente** (a differenza dell'audit). Sempre opt-in via `--auto-rewrite`. Backup automatico in `.stash-backup/` prima di scrivere. L'audit puro (senza flag) resta read-only e zero-LLM.
 
 ## Runtime Rules
 
@@ -95,6 +96,37 @@ Con URL live:
 ```bash
 python3 skills/content-dedup-cluster-kit/scripts/run_content_dedup_cluster.py --cluster site --page-check-url https://www.papernest.it/offerte-luce/
 ```
+
+### Auto-rewrite (opt-in — motore = agente host)
+
+Differenzia automaticamente le pagine di un fornitore finché ogni coppia scende
+sotto soglia (0.15 Jaccard). Lo script è LLM-free: la prosa la scrive l'agente
+host (Claude/GPT/Gemini) via handoff JSON. **Default OFF.**
+
+```bash
+# 1. avvia: audit + primo task
+python3 skills/content-dedup-cluster-kit/scripts/run_content_dedup_cluster.py \
+  --cluster pvo --path "work/pag-verticali-offerte/fornitori-vert/iren" \
+  --auto-rewrite --fornitore iren
+
+# 2. LOOP (agente host): leggi .tmp/rewrite_task.json → scrivi .tmp/rewrite_response.json
+#    → apply → ripeti finché "next": false
+python3 skills/content-dedup-cluster-kit/scripts/auto_rewrite.py apply --fornitore iren
+python3 skills/content-dedup-cluster-kit/scripts/auto_rewrite.py prepare --fornitore iren
+# ... (apply/prepare alternati) ...
+
+# 3. report finale
+python3 skills/content-dedup-cluster-kit/scripts/auto_rewrite.py report --fornitore iren
+```
+
+**Regole per l'agente in `rewrite_response.json`** (una entry per `node_key`):
+- Mantieni invariati: prezzi, `€/kWh`, `€/Smc`, `%`, codici ARERA, `$IT_NRJ_*$`, `href` dei link, nomi fornitori.
+- Conserva i tag inline (`<strong>`, `<a href>`); riscrivi solo il testo.
+- Spezza i `forbidden_ngrams`; diverdi da `anchor_reference_text`; registro "tu".
+- Nodi che droppano un token protetto vengono **rifiutati** da `apply` (riprova all'iterazione dopo).
+
+Anchor (pagina intatta) scelta per priorità SEO da `sub-skills/pvo/autorewrite-config.yaml`.
+Backup originali in `.stash-backup/auto-rewrite/<data>/<fornitore>/<asse>/`. Cap `max_iter` poi best-effort + WARN.
 
 Bootstrap iniziale lexicon (one-shot):
 
