@@ -287,3 +287,54 @@ def apply(fornitore: str) -> dict:
         "next": has_next,
         "warnings": warnings,
     }
+
+
+def write_report(state: dict) -> Path:
+    report_dir = KIT / "reports"
+    report_dir.mkdir(parents=True, exist_ok=True)
+    date = dt.date.today().isoformat()
+    out = report_dir / f"auto-rewrite-{state['fornitore']}-{date}.md"
+    lines = [
+        f"# Auto-Rewrite — {state['fornitore']} — {date}",
+        "",
+        f"- Anchor (intatta): `{state['anchor']}`",
+        f"- Pagine target: {', '.join(f'`{t}`' for t in state['targets'])}",
+        "",
+        "## Esiti per pagina",
+    ]
+    for d in state.get("done", []):
+        flag = "✅" if d["target_reached"] else "⚠️ WARN (best-effort)"
+        lines.append(f"- `{d['page']}`: {flag} — sim_after {d['sim_after']:.3f}, "
+                     f"{d['iterations']} iter")
+        for w in d.get("warnings", []):
+            lines.append(f"  - {w}")
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
+def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("prepare", "apply", "report", "status"))
+    parser.add_argument("--fornitore", required=True)
+    args = parser.parse_args()
+
+    if args.command == "prepare":
+        task = prepare(args.fornitore)
+        print(json.dumps({"target_page": task["target_page"], "iteration": task["iteration"],
+                          "nodes": len(task["nodes"]), "task_file": str(task_path())},
+                         ensure_ascii=False))
+    elif args.command == "apply":
+        result = apply(args.fornitore)
+        print(json.dumps(result, ensure_ascii=False))
+    elif args.command == "report":
+        state = _read_json(state_path())
+        print(str(write_report(state)))
+    else:  # status
+        state = _read_json(state_path()) if state_path().exists() else {}
+        print(json.dumps(state, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
