@@ -1,0 +1,1459 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 13,
+  "n_nodes": 26,
+  "n_madri": 13,
+  "n_madri_green": 9,
+  "n_madri_red": 4,
+  "n_sottopagine": 12,
+  "color_counts": {
+   "green": 16,
+   "yellow": 0,
+   "red": 9,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 0,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "bolletta",
+  "entity_label": "bolletta",
+  "prefix": "https://www.papernest.it/luce-gas/bolletta/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "cambio-intestatario",
+   "madre_id": "11414",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "chiusura",
+   "madre_id": "14813",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "conguaglio",
+   "madre_id": "14450",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "conservare",
+   "madre_id": "14860",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "deposito-cauzionale",
+   "madre_id": "14679",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "domiciliazione-bollette",
+   "madre_id": "28584",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "gas",
+   "madre_id": "2057",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 3,
+   "n_red": 2,
+   "n_yellow": 0,
+   "n_violations": 2,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 33.3,
+   "depth_violations": [
+    {
+     "id": "8543",
+     "url": "https://www.papernest.it/luce-gas/bolletta/gas/costo-medio/",
+     "tipo": "costo-medio",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "14618",
+     "url": "https://www.papernest.it/luce-gas/bolletta/gas/contestazione/",
+     "tipo": "contestazione",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.6666666666666666
+  },
+  {
+   "fornitore": "intestatario-contratto-affitto",
+   "madre_id": "15949",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "luce",
+   "madre_id": "2043",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 5,
+   "n_red": 3,
+   "n_yellow": 0,
+   "n_violations": 3,
+   "n_linked_ok": 2,
+   "pct_linked_ok": 40.0,
+   "depth_violations": [
+    {
+     "id": "8557",
+     "url": "https://www.papernest.it/luce-gas/bolletta/luce/costo-medio/",
+     "tipo": "costo-medio",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "28462",
+     "url": "https://www.papernest.it/luce-gas/bolletta/luce/ogni-quanto-arriva/",
+     "tipo": "ogni-quanto-arriva",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "28622",
+     "url": "https://www.papernest.it/luce-gas/bolletta/luce/come-leggere/",
+     "tipo": "come-leggere",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.6
+  },
+  {
+   "fornitore": "morosita",
+   "madre_id": "14532",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 4,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 4,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "prescrizione",
+   "madre_id": "14545",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "rateizzare",
+   "madre_id": "14656",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "seconda-casa",
+   "madre_id": "2080",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "2028",
+   "url": "https://www.papernest.it/luce-gas/bolletta/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 117,
+   "links_out": 17,
+   "subtree_size": 25,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "2043",
+   "url": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "fornitore": "luce",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 42,
+   "links_out": 16,
+   "subtree_size": 5,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "2057",
+   "url": "https://www.papernest.it/luce-gas/bolletta/gas/",
+   "fornitore": "gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 35,
+   "links_out": 10,
+   "subtree_size": 3,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "2080",
+   "url": "https://www.papernest.it/luce-gas/bolletta/seconda-casa/",
+   "fornitore": "seconda-casa",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 13,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/seconda-casa/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "8543",
+   "url": "https://www.papernest.it/luce-gas/bolletta/gas/costo-medio/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "costo-medio",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 9,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/gas/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "8557",
+   "url": "https://www.papernest.it/luce-gas/bolletta/luce/costo-medio/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "costo-medio",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 6,
+   "links_out": 8,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "11414",
+   "url": "https://www.papernest.it/luce-gas/bolletta/cambio-intestatario/",
+   "fornitore": "cambio-intestatario",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 17,
+   "links_out": 18,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/cambio-intestatario/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "14450",
+   "url": "https://www.papernest.it/luce-gas/bolletta/conguaglio/",
+   "fornitore": "conguaglio",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 24,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/conguaglio/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14532",
+   "url": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "fornitore": "morosita",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 25,
+   "links_out": 16,
+   "subtree_size": 4,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14545",
+   "url": "https://www.papernest.it/luce-gas/bolletta/prescrizione/",
+   "fornitore": "prescrizione",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 12,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/prescrizione/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14567",
+   "url": "https://www.papernest.it/luce-gas/bolletta/morosita/corrispettivo-cmor/",
+   "fornitore": "morosita",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "corrispettivo-cmor",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 7,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14609",
+   "url": "https://www.papernest.it/luce-gas/bolletta/morosita/cambio-fornitore/",
+   "fornitore": "morosita",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "cambio-fornitore",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14618",
+   "url": "https://www.papernest.it/luce-gas/bolletta/gas/contestazione/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "contestazione",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 5,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/gas/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14656",
+   "url": "https://www.papernest.it/luce-gas/bolletta/rateizzare/",
+   "fornitore": "rateizzare",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 12,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/rateizzare/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14679",
+   "url": "https://www.papernest.it/luce-gas/bolletta/deposito-cauzionale/",
+   "fornitore": "deposito-cauzionale",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 13,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/deposito-cauzionale/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14813",
+   "url": "https://www.papernest.it/luce-gas/bolletta/chiusura/",
+   "fornitore": "chiusura",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 13,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/chiusura/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14860",
+   "url": "https://www.papernest.it/luce-gas/bolletta/conservare/",
+   "fornitore": "conservare",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/conservare/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15242",
+   "url": "https://www.papernest.it/luce-gas/bolletta/morosita/distacco-gas/",
+   "fornitore": "morosita",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "distacco-gas",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 10,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15528",
+   "url": "https://www.papernest.it/luce-gas/bolletta/morosita/distacco-luce/",
+   "fornitore": "morosita",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "distacco-luce",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/morosita/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15853",
+   "url": "https://www.papernest.it/luce-gas/bolletta/gas/imposte/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "imposte",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 9,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15949",
+   "url": "https://www.papernest.it/luce-gas/bolletta/intestatario-contratto-affitto/",
+   "fornitore": "intestatario-contratto-affitto",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 9,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/intestatario-contratto-affitto/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "25183",
+   "url": "https://www.papernest.it/luce-gas/bolletta/luce/energia-reattiva/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "energia-reattiva",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 3,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "28367",
+   "url": "https://www.papernest.it/luce-gas/bolletta/luce/come-pagare/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "come-pagare",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "28462",
+   "url": "https://www.papernest.it/luce-gas/bolletta/luce/ogni-quanto-arriva/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "ogni-quanto-arriva",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 3,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "28584",
+   "url": "https://www.papernest.it/luce-gas/bolletta/domiciliazione-bollette/",
+   "fornitore": "domiciliazione-bollette",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 22,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/domiciliazione-bollette/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "28622",
+   "url": "https://www.papernest.it/luce-gas/bolletta/luce/come-leggere/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "come-leggere",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 5,
+   "links_out": 3,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/bolletta/luce/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "2028",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "2028",
+   "to_id": "14679"
+  },
+  {
+   "from_id": "2028",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "2028",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "2028",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "2028",
+   "to_id": "14860"
+  },
+  {
+   "from_id": "2028",
+   "to_id": "15949"
+  },
+  {
+   "from_id": "2028",
+   "to_id": "14656"
+  },
+  {
+   "from_id": "2028",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "14860"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "14679"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "15949"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "28367"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "25183"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "14656"
+  },
+  {
+   "from_id": "2043",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "2057",
+   "to_id": "8557"
+  },
+  {
+   "from_id": "2057",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "2057",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "2057",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "2057",
+   "to_id": "15853"
+  },
+  {
+   "from_id": "2057",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "2057",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "2057",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "8543",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "8543",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "8543",
+   "to_id": "15853"
+  },
+  {
+   "from_id": "8557",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "8557",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "8557",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "8557",
+   "to_id": "25183"
+  },
+  {
+   "from_id": "8557",
+   "to_id": "28367"
+  },
+  {
+   "from_id": "11414",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "11414",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "14860"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "15949"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "14679"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "14656"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "15853"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "14609"
+  },
+  {
+   "from_id": "14450",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "15528"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14860"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14618"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14609"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14567"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14679"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "14656"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "15242"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "8557"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "8543"
+  },
+  {
+   "from_id": "14532",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "14545",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "14545",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "14545",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "14545",
+   "to_id": "14860"
+  },
+  {
+   "from_id": "14545",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "14545",
+   "to_id": "14609"
+  },
+  {
+   "from_id": "14545",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "14567",
+   "to_id": "14609"
+  },
+  {
+   "from_id": "14567",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "14567",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "14567",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "14567",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "14567",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "14567",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "14609",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "14609",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "14609",
+   "to_id": "14567"
+  },
+  {
+   "from_id": "14609",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "14609",
+   "to_id": "14618"
+  },
+  {
+   "from_id": "14618",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "14618",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "14618",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "14618",
+   "to_id": "14609"
+  },
+  {
+   "from_id": "14618",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "14618",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "14618",
+   "to_id": "15853"
+  },
+  {
+   "from_id": "14618",
+   "to_id": "8543"
+  },
+  {
+   "from_id": "14656",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "14656",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "14656",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "14656",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "14656"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "14567"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "14609"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "14860"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "15949"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "14679",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "14679"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "14860"
+  },
+  {
+   "from_id": "14813",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "14679"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "14860",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "15242",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "15242",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "15242",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "15528",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "15528",
+   "to_id": "15242"
+  },
+  {
+   "from_id": "15853",
+   "to_id": "8543"
+  },
+  {
+   "from_id": "15853",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "15853",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "15853",
+   "to_id": "14618"
+  },
+  {
+   "from_id": "15853",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "11414"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "2057"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "14656"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "14813"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "14860"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "14679"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "15949",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "25183",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "25183",
+   "to_id": "28367"
+  },
+  {
+   "from_id": "25183",
+   "to_id": "8557"
+  },
+  {
+   "from_id": "28367",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "28367",
+   "to_id": "28584"
+  },
+  {
+   "from_id": "28367",
+   "to_id": "28462"
+  },
+  {
+   "from_id": "28367",
+   "to_id": "8557"
+  },
+  {
+   "from_id": "28367",
+   "to_id": "25183"
+  },
+  {
+   "from_id": "28462",
+   "to_id": "2043"
+  },
+  {
+   "from_id": "28462",
+   "to_id": "28622"
+  },
+  {
+   "from_id": "28462",
+   "to_id": "15528"
+  },
+  {
+   "from_id": "28462",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "28462",
+   "to_id": "28367"
+  },
+  {
+   "from_id": "28462",
+   "to_id": "28584"
+  },
+  {
+   "from_id": "28462",
+   "to_id": "14545"
+  },
+  {
+   "from_id": "28584",
+   "to_id": "2028"
+  },
+  {
+   "from_id": "28584",
+   "to_id": "14679"
+  },
+  {
+   "from_id": "28584",
+   "to_id": "2080"
+  },
+  {
+   "from_id": "28584",
+   "to_id": "14532"
+  },
+  {
+   "from_id": "28584",
+   "to_id": "14450"
+  },
+  {
+   "from_id": "28584",
+   "to_id": "28622"
+  },
+  {
+   "from_id": "28622",
+   "to_id": "28584"
+  },
+  {
+   "from_id": "28622",
+   "to_id": "28462"
+  },
+  {
+   "from_id": "28622",
+   "to_id": "28367"
+  }
+ ]
+}

@@ -1,0 +1,1034 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 5,
+  "n_nodes": 21,
+  "n_madri": 5,
+  "n_madri_green": 4,
+  "n_madri_red": 1,
+  "n_sottopagine": 15,
+  "color_counts": {
+   "green": 12,
+   "yellow": 0,
+   "red": 8,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 0,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "contatore",
+  "entity_label": "contatore",
+  "prefix": "https://www.papernest.it/luce-gas/contatore/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "appartamento-frazionato",
+   "madre_id": "23752",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "cantiere",
+   "madre_id": "11464",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "gas",
+   "madre_id": "1874",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 9,
+   "n_red": 4,
+   "n_yellow": 0,
+   "n_violations": 4,
+   "n_linked_ok": 5,
+   "pct_linked_ok": 55.6,
+   "depth_violations": [
+    {
+     "id": "14948",
+     "url": "https://www.papernest.it/luce-gas/contatore/gas/elettronico/",
+     "tipo": "elettronico",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "16396",
+     "url": "https://www.papernest.it/luce-gas/contatore/gas/sigilli/",
+     "tipo": "sigilli",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "23768",
+     "url": "https://www.papernest.it/luce-gas/contatore/gas/lettura/",
+     "tipo": "lettura",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "24101",
+     "url": "https://www.papernest.it/luce-gas/contatore/gas/spostare/",
+     "tipo": "spostare",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.4444444444444444
+  },
+  {
+   "fornitore": "installazione",
+   "madre_id": "21440",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "luce",
+   "madre_id": "1948",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 6,
+   "n_red": 3,
+   "n_yellow": 0,
+   "n_violations": 3,
+   "n_linked_ok": 3,
+   "pct_linked_ok": 50.0,
+   "depth_violations": [
+    {
+     "id": "2001",
+     "url": "https://www.papernest.it/luce-gas/contatore/luce/pod/",
+     "tipo": "pod",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "14908",
+     "url": "https://www.papernest.it/luce-gas/contatore/luce/chiusura/",
+     "tipo": "chiusura",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "20369",
+     "url": "https://www.papernest.it/luce-gas/contatore/luce/aumento-potenza/",
+     "tipo": "aumento-potenza",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.5
+  }
+ ],
+ "nodes": [
+  {
+   "id": "1858",
+   "url": "https://www.papernest.it/luce-gas/contatore/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 36,
+   "links_out": 13,
+   "subtree_size": 20,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "1874",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "fornitore": "gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 34,
+   "links_out": 9,
+   "subtree_size": 9,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "1948",
+   "url": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "fornitore": "luce",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 36,
+   "links_out": 6,
+   "subtree_size": 6,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "1989",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/pdr/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "pdr",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 111,
+   "links_out": 14,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "2001",
+   "url": "https://www.papernest.it/luce-gas/contatore/luce/pod/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "pod",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 116,
+   "links_out": 13,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "11464",
+   "url": "https://www.papernest.it/luce-gas/contatore/cantiere/",
+   "fornitore": "cantiere",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/cantiere/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14662",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/chiusura/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "chiusura",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 12,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14865",
+   "url": "https://www.papernest.it/luce-gas/contatore/luce/trifase/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "trifase",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14908",
+   "url": "https://www.papernest.it/luce-gas/contatore/luce/chiusura/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "chiusura",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 3,
+   "links_out": 14,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14948",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/elettronico/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "elettronico",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 7,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14980",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/riattivazione/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "riattivazione",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 10,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "16396",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/sigilli/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "sigilli",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 6,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "16469",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/pdr/verifica/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 3,
+   "tipo": "pdr",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 6,
+   "links_out": 9,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/pdr/",
+   "linked_from_madre": false,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "20092",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/sostituzione/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "sostituzione",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "20369",
+   "url": "https://www.papernest.it/luce-gas/contatore/luce/aumento-potenza/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "aumento-potenza",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 10,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "21440",
+   "url": "https://www.papernest.it/luce-gas/contatore/installazione/",
+   "fornitore": "installazione",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 12,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/installazione/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "23742",
+   "url": "https://www.papernest.it/luce-gas/contatore/luce/differenza-monofase-trifase/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "differenza-monofase-trifase",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "23752",
+   "url": "https://www.papernest.it/luce-gas/contatore/appartamento-frazionato/",
+   "fornitore": "appartamento-frazionato",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 6,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/appartamento-frazionato/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "23768",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/lettura/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "lettura",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 30,
+   "links_out": 8,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "23818",
+   "url": "https://www.papernest.it/luce-gas/contatore/luce/lettura/",
+   "fornitore": "luce",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "lettura",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 7,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/luce/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "24101",
+   "url": "https://www.papernest.it/luce-gas/contatore/gas/spostare/",
+   "fornitore": "gas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "spostare",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 2,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/contatore/gas/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "1858",
+   "to_id": "14865"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "20092"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "20369"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "21440"
+  },
+  {
+   "from_id": "1858",
+   "to_id": "23752"
+  },
+  {
+   "from_id": "1874",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "1874",
+   "to_id": "20092"
+  },
+  {
+   "from_id": "1874",
+   "to_id": "14980"
+  },
+  {
+   "from_id": "1874",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "1874",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "1874",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "1948",
+   "to_id": "21440"
+  },
+  {
+   "from_id": "1948",
+   "to_id": "23818"
+  },
+  {
+   "from_id": "1948",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "1948",
+   "to_id": "14865"
+  },
+  {
+   "from_id": "1948",
+   "to_id": "23742"
+  },
+  {
+   "from_id": "1948",
+   "to_id": "23752"
+  },
+  {
+   "from_id": "1989",
+   "to_id": "1858"
+  },
+  {
+   "from_id": "1989",
+   "to_id": "16469"
+  },
+  {
+   "from_id": "1989",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "1989",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "1989",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "1989",
+   "to_id": "14980"
+  },
+  {
+   "from_id": "1989",
+   "to_id": "14948"
+  },
+  {
+   "from_id": "1989",
+   "to_id": "23752"
+  },
+  {
+   "from_id": "2001",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "2001",
+   "to_id": "1858"
+  },
+  {
+   "from_id": "2001",
+   "to_id": "23818"
+  },
+  {
+   "from_id": "2001",
+   "to_id": "23742"
+  },
+  {
+   "from_id": "2001",
+   "to_id": "14865"
+  },
+  {
+   "from_id": "2001",
+   "to_id": "20369"
+  },
+  {
+   "from_id": "11464",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "11464",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "11464",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "11464",
+   "to_id": "20369"
+  },
+  {
+   "from_id": "11464",
+   "to_id": "21440"
+  },
+  {
+   "from_id": "11464",
+   "to_id": "23752"
+  },
+  {
+   "from_id": "14662",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "14662",
+   "to_id": "20092"
+  },
+  {
+   "from_id": "14865",
+   "to_id": "1858"
+  },
+  {
+   "from_id": "14865",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "14865",
+   "to_id": "14908"
+  },
+  {
+   "from_id": "14865",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "14865",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "14908",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "14908",
+   "to_id": "14865"
+  },
+  {
+   "from_id": "14908",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "14908",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "14908",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "14908",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "14908",
+   "to_id": "20369"
+  },
+  {
+   "from_id": "14908",
+   "to_id": "21440"
+  },
+  {
+   "from_id": "14948",
+   "to_id": "20092"
+  },
+  {
+   "from_id": "14948",
+   "to_id": "23768"
+  },
+  {
+   "from_id": "14948",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "14948",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "14948",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "14948",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "14948",
+   "to_id": "16396"
+  },
+  {
+   "from_id": "14980",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "14980",
+   "to_id": "20092"
+  },
+  {
+   "from_id": "14980",
+   "to_id": "14948"
+  },
+  {
+   "from_id": "14980",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "14980",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "14980",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "16396",
+   "to_id": "23768"
+  },
+  {
+   "from_id": "16396",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "16396",
+   "to_id": "14980"
+  },
+  {
+   "from_id": "16396",
+   "to_id": "20092"
+  },
+  {
+   "from_id": "16396",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "16396",
+   "to_id": "14948"
+  },
+  {
+   "from_id": "16396",
+   "to_id": "24101"
+  },
+  {
+   "from_id": "16469",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "16469",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "16469",
+   "to_id": "14980"
+  },
+  {
+   "from_id": "16469",
+   "to_id": "16396"
+  },
+  {
+   "from_id": "20092",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "20092",
+   "to_id": "14948"
+  },
+  {
+   "from_id": "20369",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "20369",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "20369",
+   "to_id": "14908"
+  },
+  {
+   "from_id": "20369",
+   "to_id": "21440"
+  },
+  {
+   "from_id": "20369",
+   "to_id": "23742"
+  },
+  {
+   "from_id": "21440",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "21440",
+   "to_id": "20369"
+  },
+  {
+   "from_id": "21440",
+   "to_id": "14908"
+  },
+  {
+   "from_id": "21440",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "21440",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "21440",
+   "to_id": "23752"
+  },
+  {
+   "from_id": "23742",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "23742",
+   "to_id": "21440"
+  },
+  {
+   "from_id": "23742",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "23742",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "1948"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "20369"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "21440"
+  },
+  {
+   "from_id": "23752",
+   "to_id": "24101"
+  },
+  {
+   "from_id": "23768",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "23768",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "23768",
+   "to_id": "20092"
+  },
+  {
+   "from_id": "23818",
+   "to_id": "14948"
+  },
+  {
+   "from_id": "23818",
+   "to_id": "2001"
+  },
+  {
+   "from_id": "23818",
+   "to_id": "1874"
+  },
+  {
+   "from_id": "24101",
+   "to_id": "23752"
+  },
+  {
+   "from_id": "24101",
+   "to_id": "1989"
+  },
+  {
+   "from_id": "24101",
+   "to_id": "14980"
+  },
+  {
+   "from_id": "24101",
+   "to_id": "14662"
+  },
+  {
+   "from_id": "24101",
+   "to_id": "11464"
+  },
+  {
+   "from_id": "24101",
+   "to_id": "23768"
+  }
+ ]
+}

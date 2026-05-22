@@ -1,0 +1,887 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 10,
+  "n_nodes": 19,
+  "n_madri": 10,
+  "n_madri_green": 9,
+  "n_madri_red": 1,
+  "n_sottopagine": 8,
+  "color_counts": {
+   "green": 15,
+   "yellow": 0,
+   "red": 3,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 0,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "business",
+  "entity_label": "business",
+  "prefix": "https://www.papernest.it/luce-gas/business/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "a2a",
+   "madre_id": "10289",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "acea",
+   "madre_id": "15383",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "attivita-commerciali",
+   "madre_id": "30883",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "enel",
+   "madre_id": "9759",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 2,
+   "n_red": 2,
+   "n_yellow": 0,
+   "n_violations": 2,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 0.0,
+   "depth_violations": [
+    {
+     "id": "36321",
+     "url": "https://www.papernest.it/luce-gas/business/enel/flex-business-luce/",
+     "tipo": "flex-business-luce",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "36339",
+     "url": "https://www.papernest.it/luce-gas/business/enel/flex-business-gas/",
+     "tipo": "flex-business-gas",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 1.0
+  },
+  {
+   "fornitore": "eni-plenitude",
+   "madre_id": "10141",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "hera",
+   "madre_id": "15505",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "iberdrola",
+   "madre_id": "16091",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 3,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 3,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "iren",
+   "madre_id": "5848",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "repower",
+   "madre_id": "15744",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 2,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 2,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "sorgenia",
+   "madre_id": "11943",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "5848",
+   "url": "https://www.papernest.it/luce-gas/business/iren/",
+   "fornitore": "iren",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 18,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/iren/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "9759",
+   "url": "https://www.papernest.it/luce-gas/business/enel/",
+   "fornitore": "enel",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 7,
+   "subtree_size": 2,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/enel/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "10141",
+   "url": "https://www.papernest.it/luce-gas/business/eni-plenitude/",
+   "fornitore": "eni-plenitude",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/eni-plenitude/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "10289",
+   "url": "https://www.papernest.it/luce-gas/business/a2a/",
+   "fornitore": "a2a",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 9,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/a2a/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "11936",
+   "url": "https://www.papernest.it/luce-gas/business/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 9,
+   "links_out": 14,
+   "subtree_size": 18,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "11943",
+   "url": "https://www.papernest.it/luce-gas/business/sorgenia/",
+   "fornitore": "sorgenia",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 0,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/sorgenia/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15383",
+   "url": "https://www.papernest.it/luce-gas/business/acea/",
+   "fornitore": "acea",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 12,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/acea/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15505",
+   "url": "https://www.papernest.it/luce-gas/business/hera/",
+   "fornitore": "hera",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/hera/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15744",
+   "url": "https://www.papernest.it/luce-gas/business/repower/",
+   "fornitore": "repower",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 11,
+   "subtree_size": 2,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/repower/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15798",
+   "url": "https://www.papernest.it/luce-gas/business/repower/numero-verde/",
+   "fornitore": "repower",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 2,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/repower/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/business/repower/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15860",
+   "url": "https://www.papernest.it/luce-gas/business/repower/disdire-contratto/",
+   "fornitore": "repower",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "disdire-contratto",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 2,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/repower/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/business/repower/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "16091",
+   "url": "https://www.papernest.it/luce-gas/business/iberdrola/",
+   "fornitore": "iberdrola",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 11,
+   "subtree_size": 3,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/iberdrola/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16657",
+   "url": "https://www.papernest.it/luce-gas/business/iberdrola/disdire-contratto/",
+   "fornitore": "iberdrola",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "disdire-contratto",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/iberdrola/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/business/iberdrola/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "20986",
+   "url": "https://www.papernest.it/luce-gas/business/iberdrola/numero-verde-contatti-assistenza/",
+   "fornitore": "iberdrola",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 8,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/iberdrola/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/business/iberdrola/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "25231",
+   "url": "https://www.papernest.it/luce-gas/business/iberdrola/voltura/",
+   "fornitore": "iberdrola",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "voltura",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/iberdrola/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/business/iberdrola/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "30883",
+   "url": "https://www.papernest.it/luce-gas/business/attivita-commerciali/",
+   "fornitore": "attivita-commerciali",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 14,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/attivita-commerciali/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "30925",
+   "url": "https://www.papernest.it/luce-gas/business/attivita-commerciali/consumo-kw/",
+   "fornitore": "attivita-commerciali",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "consumo-kw",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 1,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/attivita-commerciali/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/business/attivita-commerciali/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "36321",
+   "url": "https://www.papernest.it/luce-gas/business/enel/flex-business-luce/",
+   "fornitore": "enel",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "flex-business-luce",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/enel/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/business/enel/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "36339",
+   "url": "https://www.papernest.it/luce-gas/business/enel/flex-business-gas/",
+   "fornitore": "enel",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "flex-business-gas",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/business/enel/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/business/enel/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "5848",
+   "to_id": "10289"
+  },
+  {
+   "from_id": "5848",
+   "to_id": "15383"
+  },
+  {
+   "from_id": "5848",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "5848",
+   "to_id": "10141"
+  },
+  {
+   "from_id": "5848",
+   "to_id": "15505"
+  },
+  {
+   "from_id": "5848",
+   "to_id": "11943"
+  },
+  {
+   "from_id": "10289",
+   "to_id": "11936"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "5848"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "11943"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "10289"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "10141"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "15383"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "15744"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "15505"
+  },
+  {
+   "from_id": "11936",
+   "to_id": "16091"
+  },
+  {
+   "from_id": "15383",
+   "to_id": "10289"
+  },
+  {
+   "from_id": "15383",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "15383",
+   "to_id": "10141"
+  },
+  {
+   "from_id": "15383",
+   "to_id": "15505"
+  },
+  {
+   "from_id": "15383",
+   "to_id": "11943"
+  },
+  {
+   "from_id": "15505",
+   "to_id": "10289"
+  },
+  {
+   "from_id": "15505",
+   "to_id": "15383"
+  },
+  {
+   "from_id": "15505",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "15505",
+   "to_id": "10141"
+  },
+  {
+   "from_id": "15505",
+   "to_id": "11943"
+  },
+  {
+   "from_id": "15505",
+   "to_id": "16091"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "10289"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "15383"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "10141"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "15505"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "5848"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "11943"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "15798"
+  },
+  {
+   "from_id": "15744",
+   "to_id": "15860"
+  },
+  {
+   "from_id": "15798",
+   "to_id": "15383"
+  },
+  {
+   "from_id": "15798",
+   "to_id": "15505"
+  },
+  {
+   "from_id": "15798",
+   "to_id": "15860"
+  },
+  {
+   "from_id": "15860",
+   "to_id": "15798"
+  },
+  {
+   "from_id": "15860",
+   "to_id": "10289"
+  },
+  {
+   "from_id": "15860",
+   "to_id": "15383"
+  },
+  {
+   "from_id": "15860",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "20986"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "16657"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "25231"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "10289"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "15383"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "10141"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "15505"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "5848"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "11943"
+  },
+  {
+   "from_id": "16091",
+   "to_id": "15744"
+  },
+  {
+   "from_id": "16657",
+   "to_id": "20986"
+  },
+  {
+   "from_id": "16657",
+   "to_id": "25231"
+  },
+  {
+   "from_id": "20986",
+   "to_id": "16091"
+  },
+  {
+   "from_id": "20986",
+   "to_id": "16657"
+  },
+  {
+   "from_id": "20986",
+   "to_id": "25231"
+  },
+  {
+   "from_id": "20986",
+   "to_id": "10289"
+  },
+  {
+   "from_id": "20986",
+   "to_id": "15383"
+  },
+  {
+   "from_id": "20986",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "20986",
+   "to_id": "10141"
+  },
+  {
+   "from_id": "20986",
+   "to_id": "15505"
+  },
+  {
+   "from_id": "25231",
+   "to_id": "16091"
+  },
+  {
+   "from_id": "25231",
+   "to_id": "20986"
+  },
+  {
+   "from_id": "25231",
+   "to_id": "16657"
+  },
+  {
+   "from_id": "30883",
+   "to_id": "11936"
+  },
+  {
+   "from_id": "30883",
+   "to_id": "30925"
+  },
+  {
+   "from_id": "30883",
+   "to_id": "10141"
+  },
+  {
+   "from_id": "30883",
+   "to_id": "15505"
+  },
+  {
+   "from_id": "30883",
+   "to_id": "11943"
+  },
+  {
+   "from_id": "30925",
+   "to_id": "11936"
+  },
+  {
+   "from_id": "30925",
+   "to_id": "30883"
+  },
+  {
+   "from_id": "30925",
+   "to_id": "5848"
+  },
+  {
+   "from_id": "30925",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "36321",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "36321",
+   "to_id": "11936"
+  },
+  {
+   "from_id": "36321",
+   "to_id": "36339"
+  },
+  {
+   "from_id": "36339",
+   "to_id": "9759"
+  },
+  {
+   "from_id": "36339",
+   "to_id": "11936"
+  },
+  {
+   "from_id": "36339",
+   "to_id": "36321"
+  }
+ ]
+}

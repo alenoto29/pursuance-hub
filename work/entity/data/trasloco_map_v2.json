@@ -1,0 +1,1546 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 8,
+  "n_nodes": 32,
+  "n_madri": 8,
+  "n_madri_green": 4,
+  "n_madri_red": 4,
+  "n_sottopagine": 23,
+  "color_counts": {
+   "green": 12,
+   "yellow": 0,
+   "red": 19,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 4,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "trasloco",
+  "entity_label": "trasloco",
+  "prefix": "https://www.papernest.it/luce-gas/trasloco/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "allacciamento-contatore",
+   "madre_id": "1740",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 3,
+   "n_red": 2,
+   "n_yellow": 0,
+   "n_violations": 2,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 33.3,
+   "depth_violations": [
+    {
+     "id": "30727",
+     "url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/luce/",
+     "tipo": "luce",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "31190",
+     "url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/gas/",
+     "tipo": "gas",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.6666666666666666
+  },
+  {
+   "fornitore": "attivazione-contatore",
+   "madre_id": "1758",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "cambio-residenza",
+   "madre_id": "15330",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 10,
+   "n_red": 9,
+   "n_yellow": 0,
+   "n_violations": 9,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 10.0,
+   "depth_violations": [
+    {
+     "id": "32511",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/firenze/",
+     "tipo": "firenze",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "32875",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/torino/",
+     "tipo": "torino",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "33225",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/genova/",
+     "tipo": "genova",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "33684",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/palermo/",
+     "tipo": "palermo",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "34118",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/venezia/",
+     "tipo": "venezia",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "34302",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/modena/",
+     "tipo": "modena",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "34395",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/trieste/",
+     "tipo": "trieste",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "34484",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/brescia/",
+     "tipo": "brescia",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "34619",
+     "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/messina/",
+     "tipo": "messina",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.9
+  },
+  {
+   "fornitore": "costo",
+   "madre_id": "30845",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "requisiti-documentazione",
+   "madre_id": "15567",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "subentro-contatore",
+   "madre_id": "1732",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 3,
+   "n_red": 2,
+   "n_yellow": 0,
+   "n_violations": 2,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 33.3,
+   "depth_violations": [
+    {
+     "id": "31430",
+     "url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/gas/",
+     "tipo": "gas",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "31528",
+     "url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/luce/",
+     "tipo": "luce",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.6666666666666666
+  },
+  {
+   "fornitore": "voltura-contatore",
+   "madre_id": "1695",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "yellow",
+   "n_sottopagine": 6,
+   "n_red": 2,
+   "n_yellow": 0,
+   "n_violations": 2,
+   "n_linked_ok": 4,
+   "pct_linked_ok": 66.7,
+   "depth_violations": [
+    {
+     "id": "30092",
+     "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/luce/",
+     "tipo": "luce",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "30375",
+     "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/gas/",
+     "tipo": "gas",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.3333333333333333
+  },
+  {
+   "fornitore": "voltura-subentro",
+   "madre_id": "79",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "66",
+   "url": "https://www.papernest.it/luce-gas/trasloco/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 20,
+   "links_out": 36,
+   "subtree_size": 31,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "79",
+   "url": "https://www.papernest.it/luce-gas/trasloco/voltura-subentro/",
+   "fornitore": "voltura-subentro",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 26,
+   "links_out": 13,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/voltura-subentro/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "1695",
+   "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "fornitore": "voltura-contatore",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 127,
+   "links_out": 17,
+   "subtree_size": 6,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "1710",
+   "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/mortis-causa/",
+   "fornitore": "voltura-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "mortis-causa",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 16,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "1732",
+   "url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/",
+   "fornitore": "subentro-contatore",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 117,
+   "links_out": 15,
+   "subtree_size": 3,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "1740",
+   "url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/",
+   "fornitore": "allacciamento-contatore",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 52,
+   "links_out": 7,
+   "subtree_size": 3,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "1758",
+   "url": "https://www.papernest.it/luce-gas/trasloco/attivazione-contatore/",
+   "fornitore": "attivazione-contatore",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 21,
+   "links_out": 15,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/attivazione-contatore/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "15330",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "fornitore": "cambio-residenza",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 8,
+   "links_out": 8,
+   "subtree_size": 10,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "15450",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/bologna/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "bologna",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15567",
+   "url": "https://www.papernest.it/luce-gas/trasloco/requisiti-documentazione/",
+   "fornitore": "requisiti-documentazione",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 16,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/requisiti-documentazione/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "16490",
+   "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/cambio-fornitore/",
+   "fornitore": "voltura-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "cambio-fornitore",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 16,
+   "links_out": 19,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "24635",
+   "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/senza-accollo/",
+   "fornitore": "voltura-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "senza-accollo",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 7,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "24687",
+   "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/con-accollo/",
+   "fornitore": "voltura-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "con-accollo",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 6,
+   "links_out": 13,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "30092",
+   "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/luce/",
+   "fornitore": "voltura-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "luce",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 13,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "30375",
+   "url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/gas/",
+   "fornitore": "voltura-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "gas",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 2,
+   "links_out": 14,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/voltura-contatore/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "30727",
+   "url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/luce/",
+   "fornitore": "allacciamento-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "luce",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "30845",
+   "url": "https://www.papernest.it/luce-gas/trasloco/costo/",
+   "fornitore": "costo",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 0,
+   "links_out": 8,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/costo/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": [
+    "orphan"
+   ]
+  },
+  {
+   "id": "31190",
+   "url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/gas/",
+   "fornitore": "allacciamento-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "gas",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 2,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "31430",
+   "url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/gas/",
+   "fornitore": "subentro-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "gas",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 0,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": [
+    "orphan"
+   ]
+  },
+  {
+   "id": "31528",
+   "url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/luce/",
+   "fornitore": "subentro-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "luce",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 0,
+   "links_out": 17,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": [
+    "orphan"
+   ]
+  },
+  {
+   "id": "31886",
+   "url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/luce/come-riattivare-contatore-staccato/",
+   "fornitore": "subentro-contatore",
+   "role": "sottopagina",
+   "hop": 3,
+   "tipo": "luce",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 2,
+   "links_out": 3,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/subentro-contatore/luce/",
+   "linked_from_madre": false,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "32511",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/firenze/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "firenze",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 3,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "32875",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/torino/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "torino",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 4,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "32950",
+   "url": "https://www.papernest.it/luce-gas/trasloco/attivazione-contatore/luce/",
+   "fornitore": "attivazione-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "luce",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 1,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/attivazione-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/attivazione-contatore/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "33225",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/genova/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "genova",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 2,
+   "links_out": 3,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "33684",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/palermo/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "palermo",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 0,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": [
+    "orphan"
+   ]
+  },
+  {
+   "id": "34118",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/venezia/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "venezia",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 3,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "34302",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/modena/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "modena",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "34313",
+   "url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/seconda-casa/",
+   "fornitore": "allacciamento-contatore",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "seconda-casa",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 5,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/allacciamento-contatore/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "34395",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/trieste/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "trieste",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 3,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "34484",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/brescia/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "brescia",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 2,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "34619",
+   "url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/messina/",
+   "fornitore": "cambio-residenza",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "messina",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 2,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/trasloco/cambio-residenza/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "66",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "66",
+   "to_id": "79"
+  },
+  {
+   "from_id": "66",
+   "to_id": "34313"
+  },
+  {
+   "from_id": "66",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "66",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "66",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "79",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "79",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "79",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "79",
+   "to_id": "15330"
+  },
+  {
+   "from_id": "79",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "1710"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "24687"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "24635"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "79"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "15330"
+  },
+  {
+   "from_id": "1695",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "1710",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "1710",
+   "to_id": "24687"
+  },
+  {
+   "from_id": "1710",
+   "to_id": "24635"
+  },
+  {
+   "from_id": "1710",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "1710",
+   "to_id": "79"
+  },
+  {
+   "from_id": "1710",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "1732",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "1732",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "1732",
+   "to_id": "79"
+  },
+  {
+   "from_id": "1732",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "1740",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "1740",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "1740",
+   "to_id": "79"
+  },
+  {
+   "from_id": "1740",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "1740",
+   "to_id": "34313"
+  },
+  {
+   "from_id": "1740",
+   "to_id": "24635"
+  },
+  {
+   "from_id": "1758",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "1758",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "1758",
+   "to_id": "32950"
+  },
+  {
+   "from_id": "1758",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "1758",
+   "to_id": "34313"
+  },
+  {
+   "from_id": "15330",
+   "to_id": "15450"
+  },
+  {
+   "from_id": "15330",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "15330",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "15330",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "15330",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "15330",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "15450",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "15450",
+   "to_id": "79"
+  },
+  {
+   "from_id": "15450",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "15450",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "15567",
+   "to_id": "66"
+  },
+  {
+   "from_id": "15567",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "15567",
+   "to_id": "79"
+  },
+  {
+   "from_id": "15567",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "15567",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "15567",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "15567",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "16490",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "16490",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "16490",
+   "to_id": "1710"
+  },
+  {
+   "from_id": "16490",
+   "to_id": "30092"
+  },
+  {
+   "from_id": "16490",
+   "to_id": "30375"
+  },
+  {
+   "from_id": "16490",
+   "to_id": "24687"
+  },
+  {
+   "from_id": "16490",
+   "to_id": "15330"
+  },
+  {
+   "from_id": "16490",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "24635",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "24635",
+   "to_id": "24687"
+  },
+  {
+   "from_id": "24635",
+   "to_id": "1710"
+  },
+  {
+   "from_id": "24635",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "24687",
+   "to_id": "1710"
+  },
+  {
+   "from_id": "24687",
+   "to_id": "24635"
+  },
+  {
+   "from_id": "24687",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "24687",
+   "to_id": "79"
+  },
+  {
+   "from_id": "24687",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "24687",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "30092",
+   "to_id": "66"
+  },
+  {
+   "from_id": "30092",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "30092",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "30092",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "30092",
+   "to_id": "24635"
+  },
+  {
+   "from_id": "30092",
+   "to_id": "24687"
+  },
+  {
+   "from_id": "30375",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "30375",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "30375",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "30375",
+   "to_id": "24635"
+  },
+  {
+   "from_id": "30375",
+   "to_id": "24687"
+  },
+  {
+   "from_id": "30375",
+   "to_id": "79"
+  },
+  {
+   "from_id": "30375",
+   "to_id": "1710"
+  },
+  {
+   "from_id": "30727",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "30727",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "30727",
+   "to_id": "66"
+  },
+  {
+   "from_id": "30727",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "30727",
+   "to_id": "1710"
+  },
+  {
+   "from_id": "30845",
+   "to_id": "15450"
+  },
+  {
+   "from_id": "30845",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "30845",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "30845",
+   "to_id": "66"
+  },
+  {
+   "from_id": "30845",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "30845",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "30845",
+   "to_id": "15330"
+  },
+  {
+   "from_id": "31190",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "31190",
+   "to_id": "30375"
+  },
+  {
+   "from_id": "31190",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "31190",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "31190",
+   "to_id": "30727"
+  },
+  {
+   "from_id": "31430",
+   "to_id": "15330"
+  },
+  {
+   "from_id": "31430",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "31430",
+   "to_id": "1710"
+  },
+  {
+   "from_id": "31528",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "31528",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "31528",
+   "to_id": "31886"
+  },
+  {
+   "from_id": "31528",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "31528",
+   "to_id": "15330"
+  },
+  {
+   "from_id": "31528",
+   "to_id": "1710"
+  },
+  {
+   "from_id": "31528",
+   "to_id": "66"
+  },
+  {
+   "from_id": "31886",
+   "to_id": "24635"
+  },
+  {
+   "from_id": "31886",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "31886",
+   "to_id": "79"
+  },
+  {
+   "from_id": "32511",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "32511",
+   "to_id": "15330"
+  },
+  {
+   "from_id": "32511",
+   "to_id": "16490"
+  },
+  {
+   "from_id": "32511",
+   "to_id": "66"
+  },
+  {
+   "from_id": "32875",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "32875",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "32875",
+   "to_id": "79"
+  },
+  {
+   "from_id": "32875",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "32875",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "32875",
+   "to_id": "15450"
+  },
+  {
+   "from_id": "32875",
+   "to_id": "32511"
+  },
+  {
+   "from_id": "32950",
+   "to_id": "1758"
+  },
+  {
+   "from_id": "32950",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "32950",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "32950",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "32950",
+   "to_id": "79"
+  },
+  {
+   "from_id": "32950",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "33225",
+   "to_id": "32511"
+  },
+  {
+   "from_id": "33225",
+   "to_id": "32875"
+  },
+  {
+   "from_id": "33225",
+   "to_id": "15450"
+  },
+  {
+   "from_id": "33684",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "33684",
+   "to_id": "33225"
+  },
+  {
+   "from_id": "33684",
+   "to_id": "32511"
+  },
+  {
+   "from_id": "33684",
+   "to_id": "32875"
+  },
+  {
+   "from_id": "34118",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "34118",
+   "to_id": "79"
+  },
+  {
+   "from_id": "34118",
+   "to_id": "66"
+  },
+  {
+   "from_id": "34302",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "34302",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "34302",
+   "to_id": "1740"
+  },
+  {
+   "from_id": "34302",
+   "to_id": "34395"
+  },
+  {
+   "from_id": "34302",
+   "to_id": "32875"
+  },
+  {
+   "from_id": "34302",
+   "to_id": "33225"
+  },
+  {
+   "from_id": "34313",
+   "to_id": "15567"
+  },
+  {
+   "from_id": "34395",
+   "to_id": "79"
+  },
+  {
+   "from_id": "34395",
+   "to_id": "34302"
+  },
+  {
+   "from_id": "34395",
+   "to_id": "34484"
+  },
+  {
+   "from_id": "34395",
+   "to_id": "34619"
+  },
+  {
+   "from_id": "34484",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "34484",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "34484",
+   "to_id": "32875"
+  },
+  {
+   "from_id": "34484",
+   "to_id": "34619"
+  },
+  {
+   "from_id": "34484",
+   "to_id": "34395"
+  },
+  {
+   "from_id": "34619",
+   "to_id": "1695"
+  },
+  {
+   "from_id": "34619",
+   "to_id": "1732"
+  },
+  {
+   "from_id": "34619",
+   "to_id": "34484"
+  },
+  {
+   "from_id": "34619",
+   "to_id": "34395"
+  },
+  {
+   "from_id": "34619",
+   "to_id": "34118"
+  }
+ ]
+}

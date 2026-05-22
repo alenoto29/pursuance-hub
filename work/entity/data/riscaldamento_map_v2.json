@@ -1,0 +1,376 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 6,
+  "n_nodes": 7,
+  "n_madri": 6,
+  "n_madri_green": 6,
+  "n_madri_red": 0,
+  "n_sottopagine": 0,
+  "color_counts": {
+   "green": 6,
+   "yellow": 0,
+   "red": 0,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 0,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "riscaldamento",
+  "entity_label": "riscaldamento",
+  "prefix": "https://www.papernest.it/luce-gas/riscaldamento/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "caldaia",
+   "madre_id": "15625",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "caldaia-elettrica",
+   "madre_id": "15809",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "casa-senza-gas",
+   "madre_id": "15564",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "conviene-gpl-metano",
+   "madre_id": "23719",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "gpl",
+   "madre_id": "16234",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "pannello-radiante-infrarossi",
+   "madre_id": "20445",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "15564",
+   "url": "https://www.papernest.it/luce-gas/riscaldamento/casa-senza-gas/",
+   "fornitore": "casa-senza-gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 7,
+   "links_out": 3,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/riscaldamento/casa-senza-gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15617",
+   "url": "https://www.papernest.it/luce-gas/riscaldamento/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 4,
+   "links_out": 10,
+   "subtree_size": 6,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15625",
+   "url": "https://www.papernest.it/luce-gas/riscaldamento/caldaia/",
+   "fornitore": "caldaia",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/riscaldamento/caldaia/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15809",
+   "url": "https://www.papernest.it/luce-gas/riscaldamento/caldaia-elettrica/",
+   "fornitore": "caldaia-elettrica",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 6,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/riscaldamento/caldaia-elettrica/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16234",
+   "url": "https://www.papernest.it/luce-gas/riscaldamento/gpl/",
+   "fornitore": "gpl",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 6,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/riscaldamento/gpl/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "20445",
+   "url": "https://www.papernest.it/luce-gas/riscaldamento/pannello-radiante-infrarossi/",
+   "fornitore": "pannello-radiante-infrarossi",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/riscaldamento/pannello-radiante-infrarossi/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "23719",
+   "url": "https://www.papernest.it/luce-gas/riscaldamento/conviene-gpl-metano/",
+   "fornitore": "conviene-gpl-metano",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/riscaldamento/conviene-gpl-metano/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "15564",
+   "to_id": "15625"
+  },
+  {
+   "from_id": "15564",
+   "to_id": "15809"
+  },
+  {
+   "from_id": "15564",
+   "to_id": "16234"
+  },
+  {
+   "from_id": "15617",
+   "to_id": "15625"
+  },
+  {
+   "from_id": "15617",
+   "to_id": "15809"
+  },
+  {
+   "from_id": "15617",
+   "to_id": "16234"
+  },
+  {
+   "from_id": "15617",
+   "to_id": "15564"
+  },
+  {
+   "from_id": "15617",
+   "to_id": "20445"
+  },
+  {
+   "from_id": "15617",
+   "to_id": "23719"
+  },
+  {
+   "from_id": "15625",
+   "to_id": "16234"
+  },
+  {
+   "from_id": "15625",
+   "to_id": "15809"
+  },
+  {
+   "from_id": "15625",
+   "to_id": "15564"
+  },
+  {
+   "from_id": "15625",
+   "to_id": "20445"
+  },
+  {
+   "from_id": "15625",
+   "to_id": "23719"
+  },
+  {
+   "from_id": "15809",
+   "to_id": "15625"
+  },
+  {
+   "from_id": "15809",
+   "to_id": "16234"
+  },
+  {
+   "from_id": "15809",
+   "to_id": "15564"
+  },
+  {
+   "from_id": "15809",
+   "to_id": "20445"
+  },
+  {
+   "from_id": "15809",
+   "to_id": "23719"
+  },
+  {
+   "from_id": "16234",
+   "to_id": "23719"
+  },
+  {
+   "from_id": "16234",
+   "to_id": "15625"
+  },
+  {
+   "from_id": "16234",
+   "to_id": "15809"
+  },
+  {
+   "from_id": "16234",
+   "to_id": "15564"
+  },
+  {
+   "from_id": "20445",
+   "to_id": "15809"
+  },
+  {
+   "from_id": "20445",
+   "to_id": "16234"
+  },
+  {
+   "from_id": "20445",
+   "to_id": "15564"
+  },
+  {
+   "from_id": "23719",
+   "to_id": "15625"
+  },
+  {
+   "from_id": "23719",
+   "to_id": "15809"
+  },
+  {
+   "from_id": "23719",
+   "to_id": "15564"
+  },
+  {
+   "from_id": "23719",
+   "to_id": "20445"
+  }
+ ]
+}

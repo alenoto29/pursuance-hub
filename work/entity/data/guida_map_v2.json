@@ -1,0 +1,1236 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 13,
+  "n_nodes": 16,
+  "n_madri": 13,
+  "n_madri_green": 12,
+  "n_madri_red": 1,
+  "n_sottopagine": 2,
+  "color_counts": {
+   "green": 13,
+   "yellow": 0,
+   "red": 2,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 0,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "guida",
+  "entity_label": "guida",
+  "prefix": "https://www.papernest.it/luce-gas/guida/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "calcolo-costo-luce",
+   "madre_id": "16699",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "consumo-medio-gas",
+   "madre_id": "16099",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "consumo-medio-luce",
+   "madre_id": "16181",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "differenza-enel-e-distribuzione",
+   "madre_id": "20468",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "differenza-fornitori-distributori",
+   "madre_id": "16664",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "differenza-mercato-libero-tutelato",
+   "madre_id": "16608",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "differenza-prese-spine",
+   "madre_id": "24754",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "furto-energia-elettrica",
+   "madre_id": "20983",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "impianto-elettrico",
+   "madre_id": "23612",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 2,
+   "n_red": 1,
+   "n_yellow": 0,
+   "n_violations": 1,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 50.0,
+   "depth_violations": [
+    {
+     "id": "23152",
+     "url": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/differenza-corrente-continua-alternata/",
+     "tipo": "differenza-corrente-continua-alternata",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.5
+  },
+  {
+   "fornitore": "meglio-prezzo-fisso-indicizzato",
+   "madre_id": "23503",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "numeri-verdi-assistenza",
+   "madre_id": "20082",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "numero-199",
+   "madre_id": "15988",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "risparmiare-in-bolletta",
+   "madre_id": "16097",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "15988",
+   "url": "https://www.papernest.it/luce-gas/guida/numero-199/",
+   "fornitore": "numero-199",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 12,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/numero-199/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": []
+  },
+  {
+   "id": "16097",
+   "url": "https://www.papernest.it/luce-gas/guida/risparmiare-in-bolletta/",
+   "fornitore": "risparmiare-in-bolletta",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 22,
+   "links_out": 19,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/risparmiare-in-bolletta/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16099",
+   "url": "https://www.papernest.it/luce-gas/guida/consumo-medio-gas/",
+   "fornitore": "consumo-medio-gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 17,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/consumo-medio-gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16102",
+   "url": "https://www.papernest.it/luce-gas/guida/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 3,
+   "links_out": 18,
+   "subtree_size": 15,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "16181",
+   "url": "https://www.papernest.it/luce-gas/guida/consumo-medio-luce/",
+   "fornitore": "consumo-medio-luce",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 16,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/consumo-medio-luce/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16608",
+   "url": "https://www.papernest.it/luce-gas/guida/differenza-mercato-libero-tutelato/",
+   "fornitore": "differenza-mercato-libero-tutelato",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 16,
+   "links_out": 17,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/differenza-mercato-libero-tutelato/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16664",
+   "url": "https://www.papernest.it/luce-gas/guida/differenza-fornitori-distributori/",
+   "fornitore": "differenza-fornitori-distributori",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 21,
+   "links_out": 26,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/differenza-fornitori-distributori/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16699",
+   "url": "https://www.papernest.it/luce-gas/guida/calcolo-costo-luce/",
+   "fornitore": "calcolo-costo-luce",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 26,
+   "links_out": 14,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/calcolo-costo-luce/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "20082",
+   "url": "https://www.papernest.it/luce-gas/guida/numeri-verdi-assistenza/",
+   "fornitore": "numeri-verdi-assistenza",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 13,
+   "links_out": 17,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/numeri-verdi-assistenza/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "20468",
+   "url": "https://www.papernest.it/luce-gas/guida/differenza-enel-e-distribuzione/",
+   "fornitore": "differenza-enel-e-distribuzione",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 15,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/differenza-enel-e-distribuzione/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "20983",
+   "url": "https://www.papernest.it/luce-gas/guida/furto-energia-elettrica/",
+   "fornitore": "furto-energia-elettrica",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 13,
+   "links_out": 16,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/furto-energia-elettrica/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "23152",
+   "url": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/differenza-corrente-continua-alternata/",
+   "fornitore": "impianto-elettrico",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "differenza-corrente-continua-alternata",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 4,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "23503",
+   "url": "https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/",
+   "fornitore": "meglio-prezzo-fisso-indicizzato",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 40,
+   "links_out": 19,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/meglio-prezzo-fisso-indicizzato/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "23612",
+   "url": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/",
+   "fornitore": "impianto-elettrico",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 14,
+   "links_out": 13,
+   "subtree_size": 2,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "24754",
+   "url": "https://www.papernest.it/luce-gas/guida/differenza-prese-spine/",
+   "fornitore": "differenza-prese-spine",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 14,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/differenza-prese-spine/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "29703",
+   "url": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/quadro-elettrico-casa-schema/",
+   "fornitore": "impianto-elettrico",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "quadro-elettrico-casa-schema",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/guida/impianto-elettrico/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "15988",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "15988",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "16097",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "16099",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "23152"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "16102",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "16181",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "16608",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "16664",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "16699",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "20082",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "20468",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "20983",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "23152",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "23152",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "23152",
+   "to_id": "29703"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "23503",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "29703"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "24754"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "23612",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "16699"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "16099"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "16181"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "20468"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "16664"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "16608"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "20983"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "23503"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "20082"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "15988"
+  },
+  {
+   "from_id": "24754",
+   "to_id": "16097"
+  },
+  {
+   "from_id": "29703",
+   "to_id": "23612"
+  },
+  {
+   "from_id": "29703",
+   "to_id": "23152"
+  }
+ ]
+}

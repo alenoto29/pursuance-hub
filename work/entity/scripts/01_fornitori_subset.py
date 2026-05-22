@@ -3,10 +3,12 @@
 Filtra un cluster (prefix-based) dal grafo completo e calcola role, hop (path-based),
 tipo, colore, subtree_health, edge intra-cluster, flag, depth_violations.
 
-Cluster supportati:
+Cluster supportati: tutti gli L2 di /luce-gas/ con struttura hub+madri.
 - fornitori: /luce-gas/fornitori-energia-elettrica/ (madre = Fornitore)
 - operazioni: /luce-gas/operazioni/                 (madre = Operazione)
 - compara:   /luce-gas/compara/                     (madre = Pagina compara, 3 sotto-tipi)
+- trasloco, mercato-energetico, distributori, bolletta, contatore, business,
+  guida, riscaldamento, climatizzazione, condominio (madre = L1 del prefix)
 
 Regola colore:
 - cluster_root → purple
@@ -47,19 +49,41 @@ def classify_compara_type(slug):
     return "special"
 
 
+_LG = "https://www.papernest.it/luce-gas/"
+
 CLUSTERS = {
-    "fornitori":  {"prefix": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/",
+    "fornitori":  {"prefix": _LG + "fornitori-energia-elettrica/",
                     "entity_label": "fornitore",
                     "fallback": HUB_LINKED_MADRI,
                     "madre_classifier": None},
-    "operazioni": {"prefix": "https://www.papernest.it/luce-gas/operazioni/",
+    "operazioni": {"prefix": _LG + "operazioni/",
                     "entity_label": "operazione",
                     "fallback": set(),
                     "madre_classifier": None},
-    "compara":    {"prefix": "https://www.papernest.it/luce-gas/compara/",
+    "compara":    {"prefix": _LG + "compara/",
                     "entity_label": "compara",
                     "fallback": set(),
                     "madre_classifier": classify_compara_type},
+    "trasloco":   {"prefix": _LG + "trasloco/",
+                    "entity_label": "trasloco", "fallback": set(), "madre_classifier": None},
+    "mercato-energetico": {"prefix": _LG + "mercato-energetico/",
+                    "entity_label": "mercato", "fallback": set(), "madre_classifier": None},
+    "distributori": {"prefix": _LG + "distributori/",
+                    "entity_label": "distributore", "fallback": set(), "madre_classifier": None},
+    "bolletta":   {"prefix": _LG + "bolletta/",
+                    "entity_label": "bolletta", "fallback": set(), "madre_classifier": None},
+    "contatore":  {"prefix": _LG + "contatore/",
+                    "entity_label": "contatore", "fallback": set(), "madre_classifier": None},
+    "business":   {"prefix": _LG + "business/",
+                    "entity_label": "business", "fallback": set(), "madre_classifier": None},
+    "guida":      {"prefix": _LG + "guida/",
+                    "entity_label": "guida", "fallback": set(), "madre_classifier": None},
+    "riscaldamento": {"prefix": _LG + "riscaldamento/",
+                    "entity_label": "riscaldamento", "fallback": set(), "madre_classifier": None},
+    "climatizzazione": {"prefix": _LG + "climatizzazione/",
+                    "entity_label": "climatizzazione", "fallback": set(), "madre_classifier": None},
+    "condominio": {"prefix": _LG + "condominio/",
+                    "entity_label": "condominio", "fallback": set(), "madre_classifier": None},
 }
 
 

@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 1,
+  "n_nodes": 2,
+  "n_madri": 1,
+  "n_madri_green": 0,
+  "n_madri_red": 1,
+  "n_sottopagine": 0,
+  "color_counts": {
+   "green": 0,
+   "yellow": 0,
+   "red": 1,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 1,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "condominio",
+  "entity_label": "condominio",
+  "prefix": "https://www.papernest.it/luce-gas/condominio/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "ripartizione-spese-acqua",
+   "madre_id": "25258",
+   "madre_color": "red",
+   "madre_type": null,
+   "madre_l1_state": "red",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "20583",
+   "url": "https://www.papernest.it/luce-gas/condominio/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 7,
+   "links_out": 8,
+   "subtree_size": 1,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "25258",
+   "url": "https://www.papernest.it/luce-gas/condominio/ripartizione-spese-acqua/",
+   "fornitore": "ripartizione-spese-acqua",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "red",
+   "links_in": 0,
+   "links_out": 1,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/condominio/ripartizione-spese-acqua/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": false,
+   "flags": [
+    "orphan"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "25258",
+   "to_id": "20583"
+  }
+ ]
+}

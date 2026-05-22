@@ -5,9 +5,11 @@ L2: click su madre -> sottoalbero madre + sottopagine (verde/rosso).
 Layout: dagre bottom-up (L1) / top-down (L2). Neural hover. Filtri sidebar
 destra (stato/fornitore/hop). Pannello pagina inferiore. Dark mode papernest.
 
-Tab cluster nel topbar permette switch live tra cluster (fornitori, operazioni).
+Topbar: 3 tab — Cluster Map (switch live tra i 13 cluster), Knowledge Graph
+(KG entità), Overview (tabella problemi per-cluster: orphan/depth-viol/broken/gap).
 
-Input:  data/{cluster}_map_v2.json per ogni cluster
+Input:  data/{cluster}_map_v2.json per ogni cluster, data/knowledge_graph_v2.json,
+        data/overview_v2.json
 Output: viz/entity_graph_v2.html  (single file, CDN: cytoscape + dagre)
 
 Flag --serve: lancia http.server porta 8787 (o successiva libera) e apre browser.
@@ -23,8 +25,11 @@ ENTITY_DIR = pathlib.Path(__file__).resolve().parent.parent
 DATA_DIR = ENTITY_DIR / "data"
 VIZ_DIR = ENTITY_DIR / "viz"
 
-CLUSTERS = ["fornitori", "operazioni", "compara"]
+CLUSTERS = ["fornitori", "operazioni", "compara", "trasloco", "mercato-energetico",
+            "distributori", "bolletta", "contatore", "business", "guida",
+            "riscaldamento", "climatizzazione", "condominio"]
 KG_FILE = "knowledge_graph_v2.json"
+OVERVIEW_FILE = "overview_v2.json"
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="it">
@@ -61,6 +66,29 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .vtab:hover { background:var(--chip-on); }
   .vtab.active { background:var(--purple); border-color:var(--purple); color:#fff;
                  font-weight:600; }
+  /* Overview pane */
+  #overview-pane { display:none; position:absolute; inset:0; overflow-y:auto;
+                   padding:22px 26px; background:var(--bg); }
+  #overview-pane h2 { font-size:15px; margin:0 0 14px; color:var(--purple); }
+  #ov-totals { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:22px; }
+  .ov-card { background:var(--panel); border:1px solid var(--border); border-radius:9px;
+             padding:12px 16px; min-width:150px; }
+  .ov-card .n { font-size:26px; font-weight:700; }
+  .ov-card .l { font-size:11px; color:var(--muted); margin-top:2px; }
+  .ov-card.orphan .n { color:#ff2056; }
+  .ov-card.depth .n  { color:#ffc940; }
+  .ov-card.broken .n { color:#ff7a59; }
+  .ov-card.gap .n    { color:#2ad4ce; }
+  table.ov { border-collapse:collapse; width:100%; font-size:12px; }
+  table.ov th, table.ov td { padding:7px 10px; border-bottom:1px solid var(--border);
+                             text-align:right; }
+  table.ov th:first-child, table.ov td:first-child { text-align:left; }
+  table.ov th { color:var(--muted); font-weight:600; position:sticky; top:0;
+                background:var(--bg); }
+  table.ov tbody tr { cursor:pointer; }
+  table.ov tbody tr:hover { background:var(--chip); }
+  table.ov td.tot { font-weight:700; color:var(--purple); }
+  table.ov td.zero { color:var(--muted); }
   /* KG sidebar */
   #kg-sidebar { width:300px; background:var(--panel); border-left:1px solid var(--border);
                 padding:14px; overflow-y:scroll; overflow-x:hidden; font-size:12px;
@@ -145,6 +173,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div id="view-tabs">
     <span class="vtab active" data-view="cluster">Cluster Map</span>
     <span class="vtab" data-view="kg">Knowledge Graph</span>
+    <span class="vtab" data-view="overview">Overview</span>
   </div>
   <span id="breadcrumb">← indietro</span>
   <input id="search" placeholder="Cerca pagina (Enter)">
@@ -154,6 +183,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div id="canvas-col">
     <div id="cy"><div class="legend" id="legend"></div></div>
     <div id="panel"><span id="panel-close">×</span><div id="panel-body"></div></div>
+    <div id="overview-pane"></div>
   </div>
   <div id="kg-sidebar">
     <div class="sec-label">View</div>
@@ -200,6 +230,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script>
 const CLUSTERS_DATA = __DATA_JSON__;          // { fornitori: {...}, operazioni: {...}, compara: {...} }
 const KG_DATA = __KG_JSON__;                  // { meta, entities, edges }
+const OVERVIEW_DATA = __OVERVIEW_JSON__;      // { meta, clusters, detail }
 const CLUSTER_KEYS = Object.keys(CLUSTERS_DATA);
 
 // nodesById globale: union dei nodes di tutti i cluster, con campo `cluster` aggiunto.
@@ -329,11 +360,14 @@ function setMetaCounts(s) {
 }
 
 // ---------------- L1 -----------------
-const HUB_LABELS = { fornitori: 'fornitori', operazioni: 'operazioni', compara: 'compara' };
+const HUB_LABELS = { fornitori: 'fornitori', operazioni: 'operazioni', compara: 'compara',
+  trasloco: 'trasloco', 'mercato-energetico': 'mercato', distributori: 'distributori',
+  bolletta: 'bolletta', contatore: 'contatore', business: 'business', guida: 'guida',
+  riscaldamento: 'riscaldamento', climatizzazione: 'climatizzazione', condominio: 'condominio' };
 // L1 preset positions: pseudo-root in alto al centro, hub clusters affiancati
 // (fornitori a sinistra, operazioni a destra). Sotto ogni hub le madri sono
 // disposte in due colonne verticali alternate (left/right) per dare contrasto.
-const L1_HUB_OFFSET_X = 900;       // distanza X di ciascun hub dal centro
+const L1_HUB_SPACING = 620;        // distanza X costante tra hub adiacenti (multi-cluster)
 const L1_HUB_Y = -200;
 const L1_PSEUDO_ROOT_Y = -480;
 const L1_MADRE_COL_OFFSET = 220;   // distanza X madre da hub
@@ -356,8 +390,8 @@ function renderLevel1() {
   CLUSTER_KEYS.forEach((ck, ci) => {
     const hubId = HUB_IDS[ck];
     if (!hubId) return;
-    const t = nClusters === 1 ? 0 : (ci / (nClusters - 1)) * 2 - 1;  // -1..+1
-    const hubX = t * L1_HUB_OFFSET_X;
+    // Spaziatura costante tra hub (scala con N cluster, no overlap colonne madri).
+    const hubX = (ci - (nClusters - 1) / 2) * L1_HUB_SPACING;
     els.push({ data: { id: hubId, label: HUB_LABELS[ck] || ck,
                        color: '#5a52ff', size: 30,
                        kind: 'hub', nodeId: hubId, cluster: ck },
@@ -1151,6 +1185,45 @@ document.getElementById('kg-min-mention').addEventListener('input', evt => {
 });
 document.getElementById('kg-ent-search').addEventListener('input', renderKGEntityList);
 
+// --------------- Overview ---------------
+function renderOverview() {
+  const pane = document.getElementById('overview-pane');
+  const ov = OVERVIEW_DATA;
+  if (!ov || !ov.clusters || !ov.clusters.length) {
+    pane.innerHTML = '<h2>Overview non disponibile — riesegui 02b_overview.py</h2>';
+    return;
+  }
+  const t = ov.meta.totals || {};
+  const card = (cls, n, l) =>
+    '<div class="ov-card ' + cls + '"><div class="n">' + (n || 0) +
+    '</div><div class="l">' + l + '</div></div>';
+  let h = '<h2>Overview problemi Grafo-sito — ' + (ov.meta.n_pages_covered || 0) +
+          ' pagine · ' + (ov.meta.n_clusters || 0) + ' cluster · run ' +
+          (ov.meta.run_date || '') + '</h2>';
+  h += '<div id="ov-totals">' +
+    card('orphan', t.orphan, 'Orphan (0 link in entrata)') +
+    card('depth',  t.depth_violation, 'Depth-violation') +
+    card('broken', t.broken, 'Broken link') +
+    card('gap',    t.gap, 'Gap interlinking (MENTION≠LINK)') + '</div>';
+  h += '<table class="ov"><thead><tr><th>Cluster</th><th>Pagine</th><th>Orphan</th>' +
+       '<th>Depth-viol</th><th>Broken</th><th>Gap</th><th>Tot</th></tr></thead><tbody>';
+  const cell = (v, extra) =>
+    '<td class="' + (v === 0 ? 'zero ' : '') + (extra || '') + '">' + v + '</td>';
+  ov.clusters.forEach(c => {
+    h += '<tr data-cluster="' + c.cluster + '"><td>' + c.cluster + '</td><td>' +
+      c.n_pages + '</td>' + cell(c.orphan) + cell(c.depth_violation) +
+      cell(c.broken) + cell(c.gap) + cell(c.problem_total, 'tot') + '</tr>';
+  });
+  h += '</tbody></table>';
+  pane.innerHTML = h;
+  pane.querySelectorAll('tr[data-cluster]').forEach(row => {
+    row.addEventListener('click', () => {
+      const tab = document.querySelector('.vtab[data-view="cluster"]');
+      if (tab) tab.click();
+    });
+  });
+}
+
 // View switcher
 let currentView = 'cluster';
 document.querySelectorAll('.vtab').forEach(t => {
@@ -1161,9 +1234,12 @@ document.querySelectorAll('.vtab').forEach(t => {
     document.querySelectorAll('.vtab').forEach(x => x.classList.toggle('active', x === t));
     document.getElementById('sidebar').style.display = (v === 'cluster') ? '' : 'none';
     document.getElementById('kg-sidebar').style.display = (v === 'kg') ? 'block' : 'none';
+    document.getElementById('overview-pane').style.display = (v === 'overview') ? 'block' : 'none';
+    document.getElementById('cy').style.display = (v === 'overview') ? 'none' : '';
     setTimeout(() => cy.resize(), 50);
     if (v === 'cluster') renderLevel1();
-    else renderKG();
+    else if (v === 'kg') renderKG();
+    else renderOverview();
   });
 });
 
@@ -1188,23 +1264,27 @@ renderLevel1();
 """
 
 
-def build_viz_html(clusters_data, kg_data=None):
-    """Ritorna l'HTML (single file) viz multi-cluster + KG tab.
+def build_viz_html(clusters_data, kg_data=None, overview_data=None):
+    """Ritorna l'HTML (single file) viz multi-cluster + tab KG + tab Overview.
 
     Accetta:
     - dict cluster_name -> cluster_map  (multi-cluster, modalità attuale)
     - cluster_map singolo (back-compat per i test pre-multi-cluster: viene
       wrappato automaticamente come {"fornitori": cluster_map})
     `kg_data` opzionale: knowledge_graph_v2.json caricato. Se None → KG vuoto.
+    `overview_data` opzionale: overview_v2.json caricato. Se None → tab vuoto.
     """
     if isinstance(clusters_data, dict) and "nodes" in clusters_data and "fornitori" in clusters_data:
         clusters_data = {"fornitori": clusters_data}
     data_json = json.dumps(clusters_data, ensure_ascii=False).replace("</", "<\\/")
     kg_json = json.dumps(kg_data or {"meta": {}, "entities": [], "edges": []},
                         ensure_ascii=False).replace("</", "<\\/")
+    overview_json = json.dumps(overview_data or {"meta": {}, "clusters": [], "detail": {}},
+                               ensure_ascii=False).replace("</", "<\\/")
     return (HTML_TEMPLATE
             .replace("__DATA_JSON__", data_json)
-            .replace("__KG_JSON__", kg_json))
+            .replace("__KG_JSON__", kg_json)
+            .replace("__OVERVIEW_JSON__", overview_json))
 
 
 def _serve(viz_dir, filename, start_port=8787):
@@ -1264,7 +1344,18 @@ def main():
         kg_data = None
         print(f"  KG: data/{KG_FILE} mancante — tab Knowledge Graph vuota.",
               file=sys.stderr)
-    html = build_viz_html(clusters_data, kg_data)
+    ov_path = DATA_DIR / OVERVIEW_FILE
+    if ov_path.exists():
+        overview_data = load_json(ov_path)
+        ot = overview_data.get("meta", {}).get("totals", {})
+        print(f"  Overview: orphan {ot.get('orphan', 0)} · "
+              f"depth-viol {ot.get('depth_violation', 0)} · "
+              f"broken {ot.get('broken', 0)} · gap {ot.get('gap', 0)}")
+    else:
+        overview_data = None
+        print(f"  Overview: data/{OVERVIEW_FILE} mancante — tab Overview vuota. "
+              f"Riesegui 02b_overview.py.", file=sys.stderr)
+    html = build_viz_html(clusters_data, kg_data, overview_data)
     VIZ_DIR.mkdir(exist_ok=True)
     out = VIZ_DIR / "entity_graph_v2.html"
     out.write_text(html, encoding="utf-8")

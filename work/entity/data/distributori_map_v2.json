@@ -1,0 +1,1871 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 16,
+  "n_nodes": 30,
+  "n_madri": 16,
+  "n_madri_green": 16,
+  "n_madri_red": 0,
+  "n_sottopagine": 13,
+  "color_counts": {
+   "green": 28,
+   "yellow": 0,
+   "red": 1,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 0,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "distributori",
+  "entity_label": "distributore",
+  "prefix": "https://www.papernest.it/luce-gas/distributori/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "2i-rete-gas",
+   "madre_id": "15612",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "acegas-aps-amga",
+   "madre_id": "32894",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "areti",
+   "madre_id": "14227",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "ascopiave",
+   "madre_id": "21806",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "butangas",
+   "madre_id": "15562",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 1,
+   "n_red": 1,
+   "n_yellow": 0,
+   "n_violations": 1,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 0.0,
+   "depth_violations": [
+    {
+     "id": "32666",
+     "url": "https://www.papernest.it/luce-gas/distributori/butangas/numero-verde-contatti-assistenza/",
+     "tipo": "numero-verde-contatti-assistenza",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 1.0
+  },
+  {
+   "fornitore": "centria",
+   "madre_id": "14492",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "deval",
+   "madre_id": "14202",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "e-distribuzione",
+   "madre_id": "14267",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "erogasmet",
+   "madre_id": "14248",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "ireti",
+   "madre_id": "14591",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "italgas",
+   "madre_id": "14185",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 5,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 5,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "medea",
+   "madre_id": "14294",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "toscana-energia",
+   "madre_id": "32355",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "unareti",
+   "madre_id": "21174",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 1,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 1,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "univergas",
+   "madre_id": "21392",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "v-reti",
+   "madre_id": "21302",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "12640",
+   "url": "https://www.papernest.it/luce-gas/distributori/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 31,
+   "links_out": 21,
+   "subtree_size": 29,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "13325",
+   "url": "https://www.papernest.it/luce-gas/distributori/italgas/numero-verde-contatti-assistenza/",
+   "fornitore": "italgas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 8,
+   "links_out": 8,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14066",
+   "url": "https://www.papernest.it/luce-gas/distributori/e-distribuzione/numero-verde-contatti-assistenza/",
+   "fornitore": "e-distribuzione",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/e-distribuzione/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/e-distribuzione/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14185",
+   "url": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "fornitore": "italgas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 27,
+   "links_out": 19,
+   "subtree_size": 5,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14202",
+   "url": "https://www.papernest.it/luce-gas/distributori/deval/",
+   "fornitore": "deval",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 14,
+   "links_out": 21,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/deval/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14227",
+   "url": "https://www.papernest.it/luce-gas/distributori/areti/",
+   "fornitore": "areti",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 18,
+   "links_out": 13,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/areti/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14248",
+   "url": "https://www.papernest.it/luce-gas/distributori/erogasmet/",
+   "fornitore": "erogasmet",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 16,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/erogasmet/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14267",
+   "url": "https://www.papernest.it/luce-gas/distributori/e-distribuzione/",
+   "fornitore": "e-distribuzione",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 28,
+   "links_out": 14,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/e-distribuzione/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14271",
+   "url": "https://www.papernest.it/luce-gas/distributori/italgas/myitalgas/",
+   "fornitore": "italgas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "myitalgas",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 6,
+   "links_out": 8,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14294",
+   "url": "https://www.papernest.it/luce-gas/distributori/medea/",
+   "fornitore": "medea",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 15,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/medea/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14325",
+   "url": "https://www.papernest.it/luce-gas/distributori/italgas/modulistica/",
+   "fornitore": "italgas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "modulistica",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 5,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14492",
+   "url": "https://www.papernest.it/luce-gas/distributori/centria/",
+   "fornitore": "centria",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 15,
+   "links_out": 17,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/centria/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14543",
+   "url": "https://www.papernest.it/luce-gas/distributori/deval/tariffe/",
+   "fornitore": "deval",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "tariffe",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 1,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/deval/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/deval/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14591",
+   "url": "https://www.papernest.it/luce-gas/distributori/ireti/",
+   "fornitore": "ireti",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 17,
+   "links_out": 17,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/ireti/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15562",
+   "url": "https://www.papernest.it/luce-gas/distributori/butangas/",
+   "fornitore": "butangas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 15,
+   "links_out": 14,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/butangas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15612",
+   "url": "https://www.papernest.it/luce-gas/distributori/2i-rete-gas/",
+   "fornitore": "2i-rete-gas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 17,
+   "links_out": 14,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/2i-rete-gas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "20139",
+   "url": "https://www.papernest.it/luce-gas/distributori/italgas/sostituzione-contatore/",
+   "fornitore": "italgas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "sostituzione-contatore",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 5,
+   "links_out": 9,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "21174",
+   "url": "https://www.papernest.it/luce-gas/distributori/unareti/",
+   "fornitore": "unareti",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 17,
+   "links_out": 20,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/unareti/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "21302",
+   "url": "https://www.papernest.it/luce-gas/distributori/v-reti/",
+   "fornitore": "v-reti",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 15,
+   "links_out": 15,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/v-reti/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "21392",
+   "url": "https://www.papernest.it/luce-gas/distributori/univergas/",
+   "fornitore": "univergas",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 14,
+   "links_out": 16,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/univergas/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "21728",
+   "url": "https://www.papernest.it/luce-gas/distributori/unareti/numero-verde-contatti-assistenza/",
+   "fornitore": "unareti",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 1,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/unareti/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/unareti/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "21806",
+   "url": "https://www.papernest.it/luce-gas/distributori/ascopiave/",
+   "fornitore": "ascopiave",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 14,
+   "links_out": 15,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/ascopiave/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "21852",
+   "url": "https://www.papernest.it/luce-gas/distributori/ascopiave/numero-verde-contatti-assistenza/",
+   "fornitore": "ascopiave",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 1,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/ascopiave/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/ascopiave/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "25642",
+   "url": "https://www.papernest.it/luce-gas/distributori/italgas/area-clienti/",
+   "fornitore": "italgas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "area-clienti",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 5,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/italgas/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "25785",
+   "url": "https://www.papernest.it/luce-gas/distributori/ireti/numero-verde-contatti-assistenza/",
+   "fornitore": "ireti",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 1,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/ireti/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/ireti/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "32329",
+   "url": "https://www.papernest.it/luce-gas/distributori/toscana-energia/numero-verde-contatti-assistenza/",
+   "fornitore": "toscana-energia",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 2,
+   "links_out": 4,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/toscana-energia/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/toscana-energia/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "32355",
+   "url": "https://www.papernest.it/luce-gas/distributori/toscana-energia/",
+   "fornitore": "toscana-energia",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 1,
+   "links_out": 5,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/toscana-energia/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "32666",
+   "url": "https://www.papernest.it/luce-gas/distributori/butangas/numero-verde-contatti-assistenza/",
+   "fornitore": "butangas",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 1,
+   "links_out": 1,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/butangas/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/butangas/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "32852",
+   "url": "https://www.papernest.it/luce-gas/distributori/acegas-aps-amga/numero-verde-contatti-assistenza/",
+   "fornitore": "acegas-aps-amga",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 2,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/acegas-aps-amga/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/distributori/acegas-aps-amga/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "32894",
+   "url": "https://www.papernest.it/luce-gas/distributori/acegas-aps-amga/",
+   "fornitore": "acegas-aps-amga",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 1,
+   "links_out": 6,
+   "subtree_size": 1,
+   "parent_madre": "https://www.papernest.it/luce-gas/distributori/acegas-aps-amga/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "12640",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "32894"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "32355"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "12640",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "13325",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "13325",
+   "to_id": "25642"
+  },
+  {
+   "from_id": "13325",
+   "to_id": "14325"
+  },
+  {
+   "from_id": "13325",
+   "to_id": "14271"
+  },
+  {
+   "from_id": "13325",
+   "to_id": "20139"
+  },
+  {
+   "from_id": "14066",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "13325"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "20139"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14325"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14271"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "25642"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "14185",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "12640"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "14543"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "14202",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "14227",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "12640"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "14248",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "14066"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "14267",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "14271",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14271",
+   "to_id": "13325"
+  },
+  {
+   "from_id": "14271",
+   "to_id": "25642"
+  },
+  {
+   "from_id": "14271",
+   "to_id": "20139"
+  },
+  {
+   "from_id": "14271",
+   "to_id": "14325"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "14294",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "14325",
+   "to_id": "14271"
+  },
+  {
+   "from_id": "14325",
+   "to_id": "13325"
+  },
+  {
+   "from_id": "14325",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14325",
+   "to_id": "25642"
+  },
+  {
+   "from_id": "14325",
+   "to_id": "20139"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "12640"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "14492",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "14543",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "14543",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "14543",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "25785"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "14591",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "15562",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "13325"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "15612",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "20139",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "20139",
+   "to_id": "13325"
+  },
+  {
+   "from_id": "20139",
+   "to_id": "14271"
+  },
+  {
+   "from_id": "20139",
+   "to_id": "25642"
+  },
+  {
+   "from_id": "20139",
+   "to_id": "14325"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "21728"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "21174",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "21302",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "21806"
+  },
+  {
+   "from_id": "21392",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "21852"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "14227"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "14591"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "14248"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "14492"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "14202"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "14294"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "21174"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "21392"
+  },
+  {
+   "from_id": "21806",
+   "to_id": "21302"
+  },
+  {
+   "from_id": "25642",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "25642",
+   "to_id": "20139"
+  },
+  {
+   "from_id": "25642",
+   "to_id": "13325"
+  },
+  {
+   "from_id": "25642",
+   "to_id": "14325"
+  },
+  {
+   "from_id": "25642",
+   "to_id": "14271"
+  },
+  {
+   "from_id": "32329",
+   "to_id": "14066"
+  },
+  {
+   "from_id": "32329",
+   "to_id": "13325"
+  },
+  {
+   "from_id": "32329",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "32355",
+   "to_id": "32329"
+  },
+  {
+   "from_id": "32355",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "32355",
+   "to_id": "14185"
+  },
+  {
+   "from_id": "32355",
+   "to_id": "15612"
+  },
+  {
+   "from_id": "32666",
+   "to_id": "15562"
+  },
+  {
+   "from_id": "32852",
+   "to_id": "14267"
+  },
+  {
+   "from_id": "32852",
+   "to_id": "25785"
+  },
+  {
+   "from_id": "32894",
+   "to_id": "32852"
+  },
+  {
+   "from_id": "32894",
+   "to_id": "32329"
+  },
+  {
+   "from_id": "32894",
+   "to_id": "32666"
+  },
+  {
+   "from_id": "32894",
+   "to_id": "21302"
+  }
+ ]
+}

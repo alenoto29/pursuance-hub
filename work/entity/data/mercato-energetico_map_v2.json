@@ -1,0 +1,2207 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 16,
+  "n_nodes": 30,
+  "n_madri": 16,
+  "n_madri_green": 16,
+  "n_madri_red": 0,
+  "n_sottopagine": 13,
+  "color_counts": {
+   "green": 24,
+   "yellow": 0,
+   "red": 5,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 0,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "mercato-energetico",
+  "entity_label": "mercato",
+  "prefix": "https://www.papernest.it/luce-gas/mercato-energetico/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "arera",
+   "madre_id": "15139",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 2,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 2,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "costo-kwh",
+   "madre_id": "2020",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "fornitura-ultima-istanza",
+   "madre_id": "15010",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "gas-naturale",
+   "madre_id": "15231",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "gestore-mercati-energetici",
+   "madre_id": "15141",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "gestore-servizi-energetici",
+   "madre_id": "14906",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 2,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 2,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "mercato-libero",
+   "madre_id": "1913",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "mercato-tutelato",
+   "madre_id": "1975",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "passaggio-al-mercato-libero",
+   "madre_id": "1957",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "prezzo-gas-smc",
+   "madre_id": "2543",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "psv",
+   "madre_id": "16028",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "pun",
+   "madre_id": "16265",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "sen",
+   "madre_id": "15088",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "orange",
+   "n_sottopagine": 9,
+   "n_red": 5,
+   "n_yellow": 0,
+   "n_violations": 5,
+   "n_linked_ok": 4,
+   "pct_linked_ok": 44.4,
+   "depth_violations": [
+    {
+     "id": "15077",
+     "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/area-clienti/",
+     "tipo": "area-clienti",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "15266",
+     "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/numero-verde-contatti-assistenza/",
+     "tipo": "numero-verde-contatti-assistenza",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "20787",
+     "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/rimborso/",
+     "tipo": "rimborso",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "24123",
+     "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/subentro/",
+     "tipo": "subentro",
+     "hop": 2,
+     "reason": "madre non linka"
+    },
+    {
+     "id": "24549",
+     "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/guasti/",
+     "tipo": "guasti",
+     "hop": 2,
+     "reason": "madre non linka"
+    }
+   ],
+   "subtree_health": 0.5555555555555556
+  },
+  {
+   "fornitore": "servizio-tutele-graduali",
+   "madre_id": "15203",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "smag",
+   "madre_id": "23901",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "terna",
+   "madre_id": "14046",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "1913",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/",
+   "fornitore": "mercato-libero",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 89,
+   "links_out": 14,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "1957",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/passaggio-al-mercato-libero/",
+   "fornitore": "passaggio-al-mercato-libero",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 16,
+   "links_out": 14,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/passaggio-al-mercato-libero/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "1975",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/mercato-tutelato/",
+   "fornitore": "mercato-tutelato",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 35,
+   "links_out": 17,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/mercato-tutelato/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "2020",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/costo-kwh/",
+   "fornitore": "costo-kwh",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 43,
+   "links_out": 23,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/costo-kwh/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "2543",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/",
+   "fornitore": "prezzo-gas-smc",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 48,
+   "links_out": 14,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14046",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/terna/",
+   "fornitore": "terna",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 15,
+   "links_out": 18,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/terna/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14165",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 26,
+   "links_out": 28,
+   "subtree_size": 29,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "14906",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-servizi-energetici/",
+   "fornitore": "gestore-servizi-energetici",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 18,
+   "links_out": 23,
+   "subtree_size": 2,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-servizi-energetici/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "14993",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/email/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "email",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 9,
+   "links_out": 18,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15010",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/fornitura-ultima-istanza/",
+   "fornitore": "fornitura-ultima-istanza",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 17,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/fornitura-ultima-istanza/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15077",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/area-clienti/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "area-clienti",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 7,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15082",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-servizi-energetici/area-clienti/",
+   "fornitore": "gestore-servizi-energetici",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "area-clienti",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 2,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-servizi-energetici/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-servizi-energetici/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15088",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "fornitore": "sen",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 24,
+   "links_out": 17,
+   "subtree_size": 9,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15122",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/costo-kwh/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "costo-kwh",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 9,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15139",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/arera/",
+   "fornitore": "arera",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 53,
+   "links_out": 15,
+   "subtree_size": 2,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/arera/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15141",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-mercati-energetici/",
+   "fornitore": "gestore-mercati-energetici",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 20,
+   "links_out": 2,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-mercati-energetici/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15197",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/arera/tariffe/",
+   "fornitore": "arera",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "tariffe",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 7,
+   "links_out": 11,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/arera/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/arera/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15203",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/servizio-tutele-graduali/",
+   "fornitore": "servizio-tutele-graduali",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 14,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/servizio-tutele-graduali/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15231",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/gas-naturale/",
+   "fornitore": "gas-naturale",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 20,
+   "links_out": 16,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/gas-naturale/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15266",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/numero-verde-contatti-assistenza/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "numero-verde-contatti-assistenza",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 5,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15300",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-servizi-energetici/contatti/",
+   "fornitore": "gestore-servizi-energetici",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "contatti",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 3,
+   "links_out": 7,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-servizi-energetici/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/gestore-servizi-energetici/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15345",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/voltura/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "voltura",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 11,
+   "links_out": 9,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15371",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/arera/sportello-del-consumatore/",
+   "fornitore": "arera",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "sportello-del-consumatore",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 10,
+   "links_out": 12,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/arera/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/arera/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15488",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/rateizzare-bolletta/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "rateizzare-bolletta",
+   "madre_type": null,
+   "color": "green",
+   "links_in": 7,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": true,
+   "linked_from_parent": true,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "16028",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/psv/",
+   "fornitore": "psv",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 50,
+   "links_out": 17,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/psv/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "16265",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/pun/",
+   "fornitore": "pun",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 55,
+   "links_out": 19,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/pun/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "20787",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/rimborso/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "rimborso",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 8,
+   "links_out": 9,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "23901",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/smag/",
+   "fornitore": "smag",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 13,
+   "links_out": 14,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/smag/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "24123",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/subentro/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "subentro",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 8,
+   "links_out": 10,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "24549",
+   "url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/guasti/",
+   "fornitore": "sen",
+   "role": "sottopagina",
+   "hop": 2,
+   "tipo": "guasti",
+   "madre_type": null,
+   "color": "red",
+   "links_in": 7,
+   "links_out": 16,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "direct_parent_url": "https://www.papernest.it/luce-gas/mercato-energetico/sen/",
+   "linked_from_madre": false,
+   "linked_from_parent": false,
+   "linked_from_hub": null,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "1913",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "1913",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "1957",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "15197"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "1975",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "2020",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "15197"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "2543",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "14046",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "15300"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "14165",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "15300"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "15082"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "14906",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15082"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15266"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "24549"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15077"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "24123"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15488"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "14993",
+   "to_id": "20787"
+  },
+  {
+   "from_id": "15010",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "15010",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "15010",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "15010",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "15010",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "15010",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "15010",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "15010",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "15077",
+   "to_id": "15488"
+  },
+  {
+   "from_id": "15077",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "15077",
+   "to_id": "20787"
+  },
+  {
+   "from_id": "15077",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "15077",
+   "to_id": "24549"
+  },
+  {
+   "from_id": "15077",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "15077",
+   "to_id": "24123"
+  },
+  {
+   "from_id": "15077",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "15082",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "15082",
+   "to_id": "15300"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "15088",
+   "to_id": "15488"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "24549"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "15266"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "15488"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "15077"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "20787"
+  },
+  {
+   "from_id": "15122",
+   "to_id": "24123"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "15371"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "15139",
+   "to_id": "15197"
+  },
+  {
+   "from_id": "15141",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "15141",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "15197",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "15197",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "15197",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "15197",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "15197",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "15197",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "15197",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "15197",
+   "to_id": "15371"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "15203",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "15231",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "15266",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "15266",
+   "to_id": "15488"
+  },
+  {
+   "from_id": "15266",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "15266",
+   "to_id": "15077"
+  },
+  {
+   "from_id": "15266",
+   "to_id": "24123"
+  },
+  {
+   "from_id": "15266",
+   "to_id": "20787"
+  },
+  {
+   "from_id": "15266",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "15300",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "15300",
+   "to_id": "15082"
+  },
+  {
+   "from_id": "15300",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "15300",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "15300",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "15300",
+   "to_id": "15371"
+  },
+  {
+   "from_id": "15300",
+   "to_id": "15197"
+  },
+  {
+   "from_id": "15345",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "15345",
+   "to_id": "15077"
+  },
+  {
+   "from_id": "15345",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "15345",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "15345",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "15345",
+   "to_id": "24549"
+  },
+  {
+   "from_id": "15345",
+   "to_id": "20787"
+  },
+  {
+   "from_id": "15345",
+   "to_id": "24123"
+  },
+  {
+   "from_id": "15371",
+   "to_id": "15197"
+  },
+  {
+   "from_id": "15371",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "15371",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "15371",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "15371",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "15077"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "24549"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "15266"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "20787"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "24123"
+  },
+  {
+   "from_id": "15488",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "16028",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "14165"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "15231"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "23901"
+  },
+  {
+   "from_id": "16265",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "20787",
+   "to_id": "15077"
+  },
+  {
+   "from_id": "20787",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "20787",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "20787",
+   "to_id": "15488"
+  },
+  {
+   "from_id": "20787",
+   "to_id": "24549"
+  },
+  {
+   "from_id": "20787",
+   "to_id": "24123"
+  },
+  {
+   "from_id": "20787",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "15139"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "2020"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "15010"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "15141"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "14906"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "1913"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "1975"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "1957"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "2543"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "16028"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "16265"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "15203"
+  },
+  {
+   "from_id": "23901",
+   "to_id": "14046"
+  },
+  {
+   "from_id": "24123",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "24123",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "24123",
+   "to_id": "15077"
+  },
+  {
+   "from_id": "24123",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "24123",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "24123",
+   "to_id": "24549"
+  },
+  {
+   "from_id": "24123",
+   "to_id": "15488"
+  },
+  {
+   "from_id": "24123",
+   "to_id": "20787"
+  },
+  {
+   "from_id": "24549",
+   "to_id": "15088"
+  },
+  {
+   "from_id": "24549",
+   "to_id": "15122"
+  },
+  {
+   "from_id": "24549",
+   "to_id": "14993"
+  },
+  {
+   "from_id": "24549",
+   "to_id": "15266"
+  },
+  {
+   "from_id": "24549",
+   "to_id": "20787"
+  },
+  {
+   "from_id": "24549",
+   "to_id": "15345"
+  },
+  {
+   "from_id": "24549",
+   "to_id": "24123"
+  },
+  {
+   "from_id": "24549",
+   "to_id": "15139"
+  }
+ ]
+}

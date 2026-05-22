@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "run_date": "2026-05-22",
+  "export_version": "v2",
+  "n_fornitori": 2,
+  "n_nodes": 3,
+  "n_madri": 2,
+  "n_madri_green": 2,
+  "n_madri_red": 0,
+  "n_sottopagine": 0,
+  "color_counts": {
+   "green": 2,
+   "yellow": 0,
+   "red": 0,
+   "purple": 1
+  },
+  "flag_counts": {
+   "orphan": 0,
+   "deep": 0,
+   "no_madre": 0
+  },
+  "hub_fallback_used": false,
+  "cluster_name": "climatizzazione",
+  "entity_label": "climatizzazione",
+  "prefix": "https://www.papernest.it/luce-gas/climatizzazione/"
+ },
+ "fornitori": [
+  {
+   "fornitore": "ariel-energia",
+   "madre_id": "15843",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  },
+  {
+   "fornitore": "condizionatori",
+   "madre_id": "15679",
+   "madre_color": "green",
+   "madre_type": null,
+   "madre_l1_state": "green",
+   "n_sottopagine": 0,
+   "n_red": 0,
+   "n_yellow": 0,
+   "n_violations": 0,
+   "n_linked_ok": 0,
+   "pct_linked_ok": 100.0,
+   "depth_violations": [],
+   "subtree_health": 0.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "13209",
+   "url": "https://www.papernest.it/luce-gas/climatizzazione/",
+   "fornitore": null,
+   "role": "cluster_root",
+   "hop": 0,
+   "tipo": null,
+   "madre_type": null,
+   "color": "purple",
+   "links_in": 5,
+   "links_out": 6,
+   "subtree_size": 2,
+   "parent_madre": null,
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": null,
+   "flags": []
+  },
+  {
+   "id": "15679",
+   "url": "https://www.papernest.it/luce-gas/climatizzazione/condizionatori/",
+   "fornitore": "condizionatori",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 4,
+   "links_out": 5,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/climatizzazione/condizionatori/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  },
+  {
+   "id": "15843",
+   "url": "https://www.papernest.it/luce-gas/climatizzazione/ariel-energia/",
+   "fornitore": "ariel-energia",
+   "role": "madre",
+   "hop": 1,
+   "tipo": null,
+   "madre_type": null,
+   "color": "green",
+   "links_in": 2,
+   "links_out": 6,
+   "subtree_size": 0,
+   "parent_madre": "https://www.papernest.it/luce-gas/climatizzazione/ariel-energia/",
+   "direct_parent_url": null,
+   "linked_from_madre": null,
+   "linked_from_parent": null,
+   "linked_from_hub": true,
+   "flags": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "13209",
+   "to_id": "15679"
+  },
+  {
+   "from_id": "13209",
+   "to_id": "15843"
+  },
+  {
+   "from_id": "15679",
+   "to_id": "15843"
+  },
+  {
+   "from_id": "15843",
+   "to_id": "13209"
+  },
+  {
+   "from_id": "15843",
+   "to_id": "15679"
+  }
+ ]
+}

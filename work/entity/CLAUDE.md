@@ -25,7 +25,7 @@ work/entity/
 ├── RECAP.md             ← storia/contesto
 ├── export/              ← export grezzo sito (xlsx), robots.txt, sitemap.xml
 ├── data/                ← input v1 + output JSON pipeline
-├── scripts/             ← pipeline v2: 00_parse_export → 01_fornitori_subset → 02_report → 03_viz, + _lib.py + tests/
+├── scripts/             ← pipeline v2: 00_parse_export → 01_fornitori_subset → 02_report → 02b_overview → 03_viz, + _lib.py + tests/
 ├── reports/             ← report markdown findings
 ├── viz/                 ← visualizzazioni HTML statiche
 └── .tmp/                ← checkpoint tra step (non committato)

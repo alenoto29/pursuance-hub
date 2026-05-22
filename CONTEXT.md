@@ -57,11 +57,15 @@ _Avoid_: trattare le 51 madri di `/compara/` come entità uniformi.
 
 **Podio**:
 Top 3 Fornitori curati a mano dentro una Pagina verticale, con logo + nome + prezzo. Posizioni 1/2/3 sostituibili. Enel = caso speciale (no-logo per regole brand).
-_Avoid_: cluster (è altro concetto), top 3, ranking, classifica.
+_Avoid_: cluster (è altro concetto), card cluster, top 3, ranking, classifica.
 
 **Cluster**:
-Gruppo di 6 card tematiche dentro una Pagina verticale (blocco 4 del template). NON un Podio.
-_Avoid_: podio, gruppo card.
+Blocco di pagine del sito sotto una sezione di secondo livello `/luce-gas/<X>/` (es. cluster `fornitori-energia-elettrica`, `compara`, `bolletta`, `trasloco`). Unità di analisi del progetto `entity`. "Tutte le pagine del cluster compara" = tutte le pagine sotto `/luce-gas/compara/`.
+_Avoid_: card cluster (è il blocco UI), sezione (generico), categoria.
+
+**Card cluster**:
+Blocco UI di 6 card tematiche dentro una Pagina verticale (blocco 04 del template `offerte-vert`, classi `.pvo-cluster-card`). NON un Podio, NON un Cluster (sito).
+_Avoid_: cluster (è il blocco di pagine), gruppo card, podio.
 
 **Sibling**:
 4 URL figli per ogni Fornitore in `fornitori-vert` (es. `/luce/`, `/gas/`, `/luce-e-gas/`, `/contatti/`). Pilot A2A 16/16 PASS.
@@ -95,6 +99,28 @@ _Avoid_: H2 templates, intro patterns.
 Variante rate-limit conscious di `page-checker` per uso dentro `content-dedup-cluster-kit`. Solo controlli locali deterministici: heading quality + spam/AI detection + qualità italiano via LanguageTool. NO fetch HTTP, NO LLM call, NO ref MD caricata in contesto Claude.
 _Avoid_: page-checker (è skill standalone diversa, con 3 pilastri inclusi fact-check via fetch).
 
+## Lingua — Grafo-sito (entity)
+
+**Grafo-sito**:
+Modello completo di papernest.it nel progetto `entity`: pagine + link interni + entità. Sorgente = export WordPress (post type `nrj-0` = `/luce-gas/`), NON il codice. Artefatti: `graph_v2.json` (page→page), Cluster map, KG entità.
+_Avoid_: knowledge graph (ambiguo con KG-codice), grafo (generico).
+
+**Cluster map**:
+Vista per-Cluster del Grafo-sito (entity step `01`): gerarchia pagine hub→madri→sottopagine + salute link (verde/giallo/rosso, orphan, depth-violation). Un file `{cluster}_map_v2.json` per Cluster. Copre 688/694 pagine `/luce-gas/` su 13 Cluster.
+_Avoid_: sitemap, site map, cluster graph.
+
+**KG entità**:
+Layer entità del Grafo-sito (entity step `01b`): nodi = Fornitori + Concetti energia, edge = LINK (link reale nel body) + MENTION (citazione testuale senza link). `knowledge_graph_v2.json`.
+_Avoid_: knowledge graph (senza qualificatore), KG-codice.
+
+**KG-codice**:
+Grafo dell'architettura del CODICE sorgente prodotto da `understand-anything` (`/understand`, `/understand-dashboard`). Nodi = file/moduli/funzioni, edge = import/call. Mappa il codice di un progetto, NON il sito papernest.it.
+_Avoid_: knowledge graph (ambiguo con Grafo-sito), grafo del progetto.
+
+**Orphan / Depth-violation / Gap interlinking**:
+Tre problemi rilevati sul Grafo-sito. **Orphan** = pagina con 0 link interni in entrata. **Depth-violation** = sottopagina non linkata dal suo parent diretto nella gerarchia URL. **Gap interlinking** = MENTION senza LINK (una pagina cita un'entità ma non la linka → candidato link interno).
+_Avoid_: broken link (è link in uscita verso URL inesistente, problema diverso).
+
 ## Lingua — Skill / Architettura
 
 **Skill**:
@@ -122,12 +148,14 @@ _Avoid_: archive, storage.
 - Un **Fornitore** ha 0..N **Offerte**
 - Un'**Offerta** è descritta da 0..1 **Scheda offerta**
 - Un **Fornitore** può avere 0..1 **Pagina offerte fornitore** che aggrega le sue Offerte principali
-- Una **Pagina verticale** include 1 **Podio** + N **Cluster** + N riferimenti a **Fornitori**
+- Una **Pagina verticale** include 1 **Podio** + N **Card cluster** + N riferimenti a **Fornitori**
 - Una **Pagina x-or-y** confronta esattamente 2 **Fornitori** (non è un Podio)
 - Un **Fornitore** ha 4 **Sibling** in `fornitori-vert`
 - Le **Costanti** alimentano sia **Scheda offerta** sia **Pagina verticale** (componente prezzo)
 - Una **Skill** produce un **Output Contract** consumato da skill downstream
 - **Off-page** ⊃ **Whale** (sotto-categoria)
+- Il **Grafo-sito** contiene 1 **Cluster map** (N Cluster) + 1 **KG entità**; è disgiunto dal **KG-codice**
+- Una **Cluster map** copre N **Cluster**; un **Cluster** raggruppa le pagine di una sezione `/luce-gas/<X>/`
 
 ## Example dialogue
 
@@ -144,3 +172,5 @@ _Avoid_: archive, storage.
 - "podio" e "cluster" confusi in passato — risolto: **Podio** = top 3 curati, **Cluster** = 6 card tematiche. Mai sinonimi.
 - "off-page" usato come sinonimo di "whale" — risolto: **Whale** ⊂ **Off-page**, non equivalenti.
 - "costanti" e "prezzi" — risolto: **Costanti** è output CSV WP, "prezzi" è il dato dentro snapshot ARERA.
+- "knowledge graph" usato per due grafi diversi — risolto: **Grafo-sito** (pagine+link papernest.it, progetto entity) vs **KG-codice** (architettura sorgente, understand-anything). Mai "knowledge graph" da solo.
+- "cluster" usato per blocco UI E blocco di pagine — risolto: **Cluster** = blocco di pagine di una sezione `/luce-gas/<X>/`; **Card cluster** = blocco UI 6 card in Pagina verticale.
