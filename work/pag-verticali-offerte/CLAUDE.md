@@ -57,6 +57,11 @@ Leggere `work/design-system/CLAUDE.md` **prima** di scrivere qualsiasi HTML/CSS,
 ### Workflow — UX guidance
 Prima di scrivere un componente nuovo, invocare la skill **`ui-ux-pro-max`** (`personal/skills/ui-ux-pro-max/`) per guidance UX: domain `ux` (layout/hierarchy), `color` (combinazioni palette), `landing` (pattern conversione). Serve come reference, non sostituisce il design system Papernest — i token restano vincolanti.
 
+### Struttura pagina — read-before-edit (obbligatorio)
+Prima di editare una pagina offerta/verticale: **leggere il file e riassumere la struttura reale** (sezioni, podio + n card, offerte per tipo, dual luce-gas vs solo-elettrico). NON assumere il layout per analogia con un'altra pagina. Confermare la struttura prima di modificare.
+- **Dual luce-gas ≠ solo-luce**: layout, podio e numero card/offerte-per-tipo differiscono. Verificare nel file, non dedurre.
+- **Ogni variante è distinta**: NON duplicare FAQ, H2 o testo editoriale tra pagine luce/gas/price-type. Vale anche (soprattutto) quando solo una variante è pubblicata — le altre devono restare diverse.
+
 ## Riferimenti
 
 - Design tokens: `work/design-system/` (gate obbligatorio)
