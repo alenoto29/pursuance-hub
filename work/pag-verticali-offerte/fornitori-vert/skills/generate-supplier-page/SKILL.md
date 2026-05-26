@@ -46,7 +46,7 @@ Skeleton custom (NON è offerte-vert generic). Vedi mockup v4 in `.superpowers/b
 - `_data/partner-list.json` — flag partner Papernest
 - `work/arera/price_history_by_fornitore.html` — offerte ARERA snap (2026-05-04)
 - `work/recensioni-sentiment/MAIN.xlsx` — reviews
-- `work/internal-linking-database.md` — 664 URL whitelist
+- `work/skills/internal-linking/query.py` — API link interni (`url_exists`, `suggest_links`). NON leggere il .md direttamente.
 - `work/skills/seo-audit/` — SEO frame H2 + FAQ candidates
 - `work/team-kit/skills/italian-proofreader/` — wording_guard pass
 - `work/team-kit/skills/page-checker/` — audit gate 5 pilastri
@@ -55,7 +55,7 @@ Skeleton custom (NON è offerte-vert generic). Vedi mockup v4 in `.superpowers/b
 
 ## Gotchas (20 — vedi spec sezione 9)
 
-8 hard rules + 12 soft rules. Hard: input data hardcoded = errore, wpautop trap (no blank lines `<style>`/`<script>`), zero `tel:` link, no outbound competitor (eccezione fornitore protagonista), URL whitelist `internal-linking-database.md`, classi prefisso `.pvf-*`, font `inherit !important`, `<details>` HTML5 nativo. Soft: reviews 5-10 max, anti-overlap cross-axis ≤30%, top pick intro plain HTML, NO FAQ DOM, numero verde info-only, partner vs non-partner CTA logic, AEO gaps integrati, schema variant deterministica, no axis drift, anti-poisoning P2b, outbound A2A.it solo per A2A page, WP shadow DOM closed.
+8 hard rules + 12 soft rules. Hard: input data hardcoded = errore, wpautop trap (no blank lines `<style>`/`<script>`), zero `tel:` link, no outbound competitor (eccezione fornitore protagonista), URL whitelist via `query.url_exists()` (work/skills/internal-linking/), classi prefisso `.pvf-*`, font `inherit !important`, `<details>` HTML5 nativo. Soft: reviews 5-10 max, anti-overlap cross-axis ≤30%, top pick intro plain HTML, NO FAQ DOM, numero verde info-only, partner vs non-partner CTA logic, AEO gaps integrati, schema variant deterministica, no axis drift, anti-poisoning P2b, outbound A2A.it solo per A2A page, WP shadow DOM closed.
 
 ## Runtime Rules (max 8)
 

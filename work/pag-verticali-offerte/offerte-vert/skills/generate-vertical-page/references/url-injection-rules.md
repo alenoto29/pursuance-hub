@@ -2,7 +2,7 @@
 
 v1 · 2026-04-23
 
-Regole per iniettare internal link nei blocchi di pagine verticali offerte. Fonte URL = `work/internal-linking-database.md` (664 URL papernest.it). **Nessuna URL fuori dal DB**.
+Regole per iniettare internal link nei blocchi di pagine verticali offerte. Fonte URL = `work/skills/internal-linking/query.py` (API: `suggest_links`, `url_exists`). NON leggere `work/internal-linking-database.md` direttamente. **Nessuna URL fuori dal DB**.
 
 ## Principio: body ≠ FAQ
 
@@ -35,7 +35,7 @@ Regola pratica: un topic è in **body** se serve per capire il prezzo o le offer
 
 ## URL pool per commodity + tariffa
 
-Il pool URL varia per combinazione. Ogni pagina pesca da `internal-linking-database.md` filtrando per rilevanza.
+Il pool URL varia per combinazione. Ogni pagina pesca da `work/skills/internal-linking/query.py` via `suggest_links(source_url, topic_keywords)` filtrando per rilevanza.
 
 ### Gas (tutte le tariffe)
 
@@ -103,7 +103,7 @@ Unione dei pool luce + gas, con preferenza per URL che trattano entrambe le comm
 ## Workflow di iniezione URL
 
 1. **Step 3 `assemble.py`**: dopo data swap, applicare regex substitution `{{ITA_LINK:slug}}` → `<a class="pvo-link" href="...">anchor</a>` per ogni anchor di `pool body`.
-2. **Validazione**: ogni href generato va cercato in `work/internal-linking-database.md`. Miss → log warning + rimuovere `<a>` mantenendo il testo plain o wrapping in `<strong>`.
+2. **Validazione**: ogni href generato va validato via `url_exists(url)` da `work/skills/internal-linking/query.py`. Miss → log warning + rimuovere `<a>` mantenendo il testo plain o wrapping in `<strong>`.
 3. **Step 4 `generate_faq.py`** (o manuale in gate umano): per ogni FAQ pescare 1 URL da `pool FAQ` non presente nel body. Tracking in `.tmp/{c}_{t}/04_faq_links.json`.
 4. **Gate finale `run_gates.py`**: (a) conta link body ≥10, (b) conta link FAQ: ≥5 FAQ con 1 link, 0 FAQ con 2+ link, (c) nessuna URL appare sia in body sia in FAQ della stessa pagina.
 

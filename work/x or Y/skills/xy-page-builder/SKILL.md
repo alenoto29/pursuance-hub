@@ -136,10 +136,10 @@ Skill complementare a:
 
 ### Internal linking (post 2026-04-28)
 
-**Fonte autorevole**: [`work/internal-linking-database.md`](../../../internal-linking-database.md) — 664 pagine papernest.it indicizzate con anchor text suggeriti per categoria (Bolletta, Business, Compara, Contatore, Distributori, Fornitori, Mercato, Operazioni, Trasloco). Aggiornato 17 aprile 2026.
+**Fonte autorevole**: `work/skills/internal-linking/query.py` — API link interni (auto-gen da SF crawl, ADR 2026-05-26). Funzioni: `suggest_links(source_url, topic_keywords, k)`, `get_anchors(url)`, `url_exists(url)`. NON leggere `work/internal-linking-database.md` direttamente.
 
 **Regole**:
-1. **PRIMA di scegliere link interni** consultare `internal-linking-database.md` — non hardcodare URL nuovi
+1. **PRIMA di scegliere link interni** chiamare `suggest_links(source_url, topic_keywords, k=6)` da `work/skills/internal-linking/query.py` — non hardcodare URL nuovi
 2. Per ogni paragrafo di link interni nel testo X-or-Y, scegliere 3 link da categorie pertinenti (es. mercato-energetico, operazioni, trasloco)
 3. Anchor text dalla lista del database (variare tra le 6 alternative suggerite per evitare anchor stuffing cross-pagina)
 4. Target minimo 6 link interni nel TESTO (3 + 3 nei due paragrafi link), distribuiti su categorie diverse

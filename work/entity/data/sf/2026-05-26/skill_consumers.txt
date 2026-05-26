@@ -1,0 +1,29 @@
+# Skill consumers of work/internal-linking-database.md
+# Generated: 2026-05-26 (Step 2.1)
+# Classification: SKILL = reads .md via LLM File Read; PYTHON = parses .md in code; PASSIVE = cites path, no parse
+
+## SKILL consumers (LLM reads .md directly)
+work/spec_offerte_ready/skill_offerta.md
+work/spec_offerte_ready/skill_pre_analisi.md
+work/pag-verticali-offerte/offerte-vert/skills/generate-vertical-page/SKILL.md
+work/pag-verticali-offerte/offerte-vert/skills/generate-vertical-page/references/url-injection-rules.md
+work/pag-verticali-offerte/fornitori-vert/skills/generate-supplier-page/SKILL.md
+work/x or Y/skills/xy-page-builder/SKILL.md
+
+## PYTHON consumers (parse .md in code — priority for refactor)
+work/pag-verticali-offerte/offerte-vert/skills/generate-vertical-page/scripts/pick_internal_links.py
+work/entity/scripts/05_sf_audit_g4_db_validation.py
+work/entity/scripts/07_sf_audit_g3_anchor_drift.py
+# NOTE: work/entity/scripts/08_regen_linking_db.py is the GENERATOR, not a consumer
+
+## CANDIDATES — grep miss, verify manually (expected consumers per spec but no .md/.py reference found)
+# personal/skills/offer-page-generator/  → check if SKILL.md reads internal-linking-database.md via LLM instruction
+# personal/skills/whale-offpage-seo/     → check if SKILL.md references internal link DB
+
+## PASSIVE references (CLAUDE.md / docs — no parse logic)
+work/spec_offerte_ready/CLAUDE.md
+work/pag-verticali-offerte/fornitori-vert/CLAUDE.md
+work/x or Y/CLAUDE.md
+work/octopus-energy-offerte/CLAUDE.md
+work/entity/RECAP.md
+work/x or Y/edison-o-sorgenia/AUDIT_REPORT.md

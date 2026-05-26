@@ -39,23 +39,13 @@ TARIFFA_KEYWORDS = {
 
 
 def parse_db(path: Path) -> list[dict]:
-    """Parse internal-linking-database.md into list of {url, title, anchors}."""
-    text = path.read_text(encoding="utf-8")
-    entries = []
-    blocks = re.split(r"^### ", text, flags=re.MULTILINE)
-    for block in blocks[1:]:
-        lines = block.splitlines()
-        title = lines[0].strip() if lines else ""
-        url_match = re.search(r"\*\*URL:\*\*\s*`([^`]+)`", block)
-        url = url_match.group(1).strip() if url_match else None
-        anchors = []
-        for line in lines:
-            m = re.match(r"\s*-\s*`([^`]+)`", line)
-            if m:
-                anchors.append(m.group(1).strip())
-        if url and title:
-            entries.append({"url": url, "title": title, "anchors": anchors})
-    return entries
+    """Delegate to shared internal-linking module instead of local duplicate parser."""
+    _il = str(path.parent / "skills/internal-linking")  # path.parent == work/
+    if _il not in sys.path:
+        sys.path.insert(0, _il)
+    from data import parse
+    raw = parse(path)
+    return [{"url": url, "title": e["title"], "anchors": e["anchors"]} for url, e in raw.items()]
 
 
 def score_entry(entry: dict, commodity: str, tariffa: str) -> float:

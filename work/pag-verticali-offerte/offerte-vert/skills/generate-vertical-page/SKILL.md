@@ -54,7 +54,7 @@ Il template `pages/luce_testo.html` è **gold standard visuale** (pagina live lu
 
 - **Template offerte-vert**: `work/pag-verticali-offerte/offerte-vert/components/` (HTML blocchi) + `SPEC.md` (contratto) + `pages/luce_testo.html` (reference build validato).
 - **Sentiment**: `work/sentiment-energia/insights/` (riusato cross-commodity stessa tariffa — vedi `references/sentiment-mapping.md`).
-- **Internal linking DB**: `work/internal-linking-database.md` (664 URL papernest, categorie + anchor consigliati).
+- **Internal linking DB**: `work/skills/internal-linking/query.py` (API: `suggest_links`, `get_anchors`, `url_exists`). NON leggere `work/internal-linking-database.md` direttamente.
 - **SEO frame**: chiamata in-pipeline a `work/skills/seo-audit/` per H1/title/meta e heading tree (1 audit per combo commodity+tariffa).
 - **QA gates**: `work/team-kit/skills/italian-proofreader/` + `work/team-kit/skills/page-checker/` (5 pilastri).
 - **Design system**: `work/design-system/CLAUDE.md` (gate HTML/CSS obbligatorio).
@@ -68,7 +68,7 @@ Il template `pages/luce_testo.html` è **gold standard visuale** (pagina live lu
 5. **Anti-overlap blocchi 05/08**: 5 pagine stesso template rischiano testo identico. Skill usa `references/copy-library.md` (≥3 varianti per blocco per commodity+tariffa) e **rotazione deterministica**: hash(commodity+tariffa) → indice variante. Stessa combo → stessa variante (idempotente). Diverse combo → varianti diverse.
 6. **Anti-AI wording**: ban list `references/anti-ai-banlist.md` contiene filler che avvelenano page_avg_ai del page-checker. Esempi: "nel mondo di oggi", "strumento utile", "guida completa", "soluzione efficace", "scegliere con consapevolezza", "esplora le migliori opzioni", "senza promesse vaghe", "con i numeri alla mano", "pensate davvero per quel caso", "nessuna testimonianza costruita", "solo voci di utenti verificati", "così puoi giudicare se il prezzo bloccato è davvero un buon affare", "cosa sentono, ma cosa li convince". **Em-dash ` — `** nel body: vietato (eccezioni: verbatim quote attribution `— Reddit/YouTube` OK, header comment banner OK). Sostituire con virgole o parentesi. Pre-check regex prima del gate.
 7. **Link internal no-overlap cross-page**: ogni pagina usa ≥10 internal link ma **subset diverso** dalle altre 4. Lo script `pick_internal_links.py` mantiene `state/links_used.json` (per pagina) + pool globale per commodity. Evita che luce-fisso e luce-variabile si linkino le stesse 10 URL.
-   - **Fonte autorevole URL**: `work/internal-linking-database.md` (664 URL papernest.it) è l'unico albero URL valido. Mai inventare URL: se l'URL non esiste nel DB, non linkarlo (stub `<strong>` o rimuovi l'anchor).
+   - **Fonte autorevole URL**: `work/skills/internal-linking/query.py` → `url_exists(url)` per validare, `suggest_links(source, keywords, k)` per selezionare. NON leggere `work/internal-linking-database.md` direttamente. Mai inventare URL: se non presente nel DB, non linkarlo (stub `<strong>` o rimuovi l'anchor).
    - **Distribuzione**: body (codice_testo) ≥10 link ripartiti in modo che **ogni H2 section ne abbia almeno 1**, mai più di 3 per paragrafo. FAQ answers in `metadata.json` ≥5 link, **max 1 link per risposta** (gotcha #13).
    - **Anchor text**: mai URL nudo, mai "clicca qui". Anchor = concetto chiave del link (es. `<a href=".../psv/">PSV</a>`, `<a href=".../consumo-medio-gas/">consumo medio gas</a>`).
    - **Cross-page dedup**: la stessa URL può comparire in body **o** FAQ di una pagina ma non in entrambe (duplica la link equity interna).
@@ -77,8 +77,8 @@ Il template `pages/luce_testo.html` è **gold standard visuale** (pagina live lu
 10. **Data dinamica**: badge ARERA dentro codice_intro usa costante WP `$IT_today_date$`, MAI una stringa hardcoded tipo "22 April 2026". Idem `{{ITALY_MESE_ANNO}}` viene interpolato come `$italy_mese_anno$` (costante WP).
 11. **FAQ wording**: le 7 Q in `metadata.json` non devono contenere formulazioni stantie tipo "quale conviene nel 2026?". Preferire domande specifiche (es. "Conviene di più un prezzo fisso o variabile sul gas?", "Cosa succede alla scadenza dei 12 mesi di prezzo bloccato sul gas?"). Cross-commodity: niente FAQ identica tra luce/gas per la stessa tariffa.
 12. **Table banner e column headers**: banner =  "Le migliori offerte {commodity} prezzo {tariffa}" (secco, no emoji 🔥, no claim tipo "scegli quella più adatta"). Th column: "Nome offerta / Nome Fornitore / Stima mensile" (parole bi-words per restare su una riga mobile).
-13. **FAQ topic + URL injection**: le 7 FAQ in `metadata.json` devono coprire **topic NON citati nel body** della stessa pagina (complementarietà, non ridondanza). Esempio gas-fisso: body cita PSV/ARERA/materia gas/distributori/PLACET → FAQ coprono tutele graduali, bonus sociale gas, consumo medio Smc, conguaglio/autolettura, deposito cauzionale, FUI (fornitura ultima istanza), voltura/subentro trasloco. **Max 1 link per risposta** (pulizia grafica + focus). Ogni link ancorato a una parola chiave specifica, URL preso dal `work/internal-linking-database.md`. No URL duplicati tra body e FAQ della stessa pagina.
-14. **URL whitelist da database**: nessuna skill inventa URL. Ogni `<a href="...">` in body o metadata va confrontato con `work/internal-linking-database.md` (664 URL papernest.it). Se l'URL suggerito dal draft non esiste nel DB: (a) cerca variante simile nel DB, (b) rimuovi l'anchor se nessun match pertinente. Lo script `pick_internal_links.py` deve leggere il DB come sorgente, non un elenco interno hardcoded.
+13. **FAQ topic + URL injection**: le 7 FAQ in `metadata.json` devono coprire **topic NON citati nel body** della stessa pagina (complementarietà, non ridondanza). Esempio gas-fisso: body cita PSV/ARERA/materia gas/distributori/PLACET → FAQ coprono tutele graduali, bonus sociale gas, consumo medio Smc, conguaglio/autolettura, deposito cauzionale, FUI (fornitura ultima istanza), voltura/subentro trasloco. **Max 1 link per risposta** (pulizia grafica + focus). Ogni link ancorato a una parola chiave specifica, URL da `work/skills/internal-linking/query.py` (NON dal .md direttamente). No URL duplicati tra body e FAQ della stessa pagina.
+14. **URL whitelist da database**: nessuna skill inventa URL. Ogni `<a href="...">` in body o metadata va validato via `url_exists(url)` da `work/skills/internal-linking/query.py`. Se non esiste nel DB: (a) cerca variante simile con `suggest_links`, (b) rimuovi l'anchor se nessun match pertinente. Lo script `pick_internal_links.py` usa il modulo condiviso invece di parsare il .md direttamente.
 
 ## Runtime Rules (max 8)
 
@@ -227,7 +227,7 @@ Selezione internal link:
 ```bash
 python3 scripts/pick_internal_links.py \
   --commodity {c} --tariffa {t} \
-  --db work/internal-linking-database.md \
+  --db work/internal-linking-database.md \  # deprecated, ora usa query.py internamente
   --state state/links_used.json \
   --min 12 --out .tmp/{c}_{t}/03_links.json
 ```

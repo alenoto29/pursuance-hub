@@ -45,7 +45,7 @@ Dopo la generazione del report (Fase 4), auto-critica su 5 criteri quantitativi.
 | **File Read** (page_registry.md) | Stato cross-pagina | Fase 2 |
 | **Grep** (pattern extraction) | Estrazione rapida heading/link da HTML | Fase 2 |
 | **WebSearch** | Analisi SERP, PAA, title tag competitor | Fase 3 |
-| **File Read** (internal-linking-database.md) | Selezione link interni diversificati | Fase 4 |
+| **Bash / subagent** (`query.py suggest_links`) | Selezione link interni diversificati | Fase 4 |
 
 ### 4. Parallelization (Cap.3) — Lettura simultanea
 
@@ -74,7 +74,7 @@ Automatico (recuperato dalla skill):
   5. data/template/*/codice_testo.html — tutte le pagine gia generate
   6. data/page_registry.md — registro cross-pagina
   7. references/codice_testo_reference.html — template Fixa Time
-  8. work/internal-linking-database.md — 664 URL con anchor text (aggiornato 17/04/2026)
+  8. work/skills/internal-linking/query.py — API link interni (NON leggere .md direttamente)
 ```
 
 ---
@@ -293,7 +293,7 @@ ALTERNATIVE SUGGERITE:
 
 #### 4.6 — Internal Links
 
-Selezionare 12-15 URL da `work/internal-linking-database.md`, con queste priorita:
+Selezionare 12-15 URL usando il modulo `work/skills/internal-linking/query.py`. NON leggere `work/internal-linking-database.md` direttamente. Chiamare `suggest_links(source_url=<scheda_url>, topic_keywords=<keywords_fase>, k=5)` per ogni categoria, con queste priorità:
 1. **Link specifici del fornitore** (hub, offerte, recensioni, contatti) — 4-5 link
 2. **Guide tematiche** pertinenti all'offerta — 3-4 link
 3. **Pagine comparazione** — 2-3 link
@@ -573,4 +573,4 @@ Questo è il contratto tra `skill_pre_analisi.md` e `skill_offerta.md`. Il Diffe
 | `data/page_registry.md` | Registro cross-pagina (H2, H3, FAQ, link, angoli per ogni pagina generata) |
 | `data/template/*/codice_testo.html` | Pagine HTML gia generate |
 | `references/codice_testo_reference.html` | Template Fixa Time (gold standard) |
-| `work/internal-linking-database.md` | 664 URL papernest.it con anchor text suggeriti (aggiornato 17/04/2026) |
+| `work/skills/internal-linking/query.py` | API link interni (auto-gen da SF crawl, ADR 2026-05-26). Funzioni: `get_anchors`, `suggest_links`, `url_exists`, `canonicalize` |

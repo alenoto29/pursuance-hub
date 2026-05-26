@@ -8,7 +8,6 @@ Writes: entity/data/sf/2026-05-26/g3_anchor_drift.json
         entity/data/sf/2026-05-26/g3_anchor_drift_report.md
 """
 import json
-import re
 import sqlite3
 from pathlib import Path
 
@@ -28,31 +27,16 @@ GENERIC_ANCHORS = {
     "link", "papernest", "papernest.it", "papernest.it/",
 }
 
-URL_RE = re.compile(r'^\*\*URL:\*\*\s*`(.+?)`')
-ANCHOR_ITEM_RE = re.compile(r'^-\s*`?(.+?)`?\s*$')
+_IL_PATH = str(REPO_ROOT / "work/skills/internal-linking")
+if _IL_PATH not in sys.path:
+    sys.path.insert(0, _IL_PATH)
+from query import load as _il_load
 
 
 def parse_linking_db(path):
-    result = {}
-    current_url = None
-    in_anchors = False
-    for line in path.read_text(encoding="utf-8").splitlines():
-        m_url = URL_RE.match(line)
-        if m_url:
-            current_url = canonicalize(m_url.group(1).strip())
-            in_anchors = False
-            result[current_url] = []
-            continue
-        if line.strip() == "**Anchor text consigliati:**":
-            in_anchors = True
-            continue
-        if in_anchors:
-            m_a = ANCHOR_ITEM_RE.match(line)
-            if m_a and current_url is not None:
-                result[current_url].append(m_a.group(1).strip())
-            elif line.strip() == "" or line.startswith("#") or line.startswith("**"):
-                in_anchors = False
-    return result
+    # Delegate to shared module; returns {canonical_url: [anchors]}.
+    db = _il_load()
+    return {url: entry["anchors"] for url, entry in db.items()}
 
 
 def main():

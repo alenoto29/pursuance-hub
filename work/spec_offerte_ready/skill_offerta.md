@@ -22,7 +22,7 @@ Genera landing page per schede offerta energia (luce/gas/dual fuel) di papernest
 
 **Pagina gas: no `cambio-fornitore-luce/`** — Non esiste `/compara/cambio-fornitore-gas/`. Per pagine gas, usare `/luce-gas/cambio-fornitore-luce-gas/` che copre entrambe le commodity.
 
-**Database internal linking** — Usare `work/internal-linking-database.md` (664 URL, aggiornato 17/04/2026) come fonte autorevole per internal link. Il vecchio `references/link_pool.md` non esiste più.
+**Database internal linking** — Usare il modulo `work/skills/internal-linking/query.py` come fonte autorevole per internal link. NON leggere `work/internal-linking-database.md` direttamente — il file è auto-generato e può cambiare. API: `get_anchors(url)` → anchor suggeriti; `suggest_links(source_url, topic_keywords, k=3)` → link rilevanti con score. Il vecchio `references/link_pool.md` non esiste più.
 
 **Direttive manager 2026-04-24** — (1) CTA iniziale da mobile troppo in basso: inserire `$IT_NRJ_CTA_fullwidth_general_nrj0$` in wrapper `.pn-cta-mid-mobile` (mobile-only) tra slider consumo e `card-final` del codice_intro. (2) Dopo tabellona SEZ.1 del codice_testo: sempre `$IT_NRJ0_simulatore_bolletta_fullwidth$`. (3) Fine codice_intro: sempre `$IT_NRJ0_no_foto_menu_mobile$` (hide sommario) + `$IT_AI_disclaimer$`. (4) H2 spammy/lunghi come Fixa Time NON sono più tollerati: max 60 char, no colon-stuffing, no keyword-chain. Costanti WP: usare ESATTAMENTE gli slug forniti dal manager, mai inventare varianti.
 
@@ -109,7 +109,7 @@ La skill usa strumenti esterni per raccogliere dati autonomamente:
 | **File Read** (ARERA export) | Estrarre prezzi, codici, date validita | Fase 0.1 — Sempre |
 | **WebSearch** | Cercare PUN su GME, prezzi competitor, SERP/PAA | Fase 0.3, 0.4, 0.7 |
 | **WebFetch** | Scrapare pagina fornitore per PDF, pagina offerta | Fase 0.5 |
-| **File Read** (internal-linking-database.md) | Pool link interni per diversificazione | Fase 3 |
+| **Bash / subagent** (`query.py suggest_links`) | Pool link interni per diversificazione | Fase 3 |
 | **File Read** (template reference) | Struttura HTML gold standard | Fase 3 |
 
 **Tool selection logic:** La skill sceglie il tool appropriato per ogni tipo di dato. Non usa un solo tool per tutto. Se WebSearch fallisce per il PUN, prova WebFetch su mercatoelettrico.org. Se anche quello fallisce, STOP e chiedi all'utente.
@@ -506,7 +506,20 @@ Il file segue ESATTAMENTE la struttura del template Fixa Time (`references/codic
 - **Anchor text con keyword** quando naturale (es. "offerte luce biorarie" non "le biorarie")
 
 ### Pool link disponibili
-Consultare `work/internal-linking-database.md` (664 URL, 17 categorie, anchor text suggeriti per ogni URL). Il vecchio `references/link_pool.md` è deprecato.
+Usare il modulo `work/skills/internal-linking/query.py`. NON leggere `work/internal-linking-database.md` direttamente.
+
+```python
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path("work/skills/internal-linking")))
+from query import suggest_links, get_anchors, canonicalize
+
+# Per ogni sezione: suggerisci link rilevanti
+links = suggest_links(source_url=<scheda_url>, topic_keywords=<paragraph_keywords>, k=3)
+# Inserire SOLO link da output API. Se lista vuota, nessun link in quel paragrafo.
+```
+
+Il vecchio `references/link_pool.md` è deprecato.
 
 ### Priorita di linking (per ogni landing page)
 1. **Hub fornitore**: `/luce-gas/fornitori-energia-elettrica/[fornitore]/` (1 link)
@@ -708,7 +721,7 @@ Checklist con esito di ogni controllo:
 |---|---|
 | `references/codice_intro_reference.html` | Template Fixa Time intro (gold standard) — card interattiva pure CSS |
 | `references/codice_testo_reference.html` | Template Fixa Time testo (gold standard) — 8 sezioni editoriali |
-| `work/internal-linking-database.md` | 664 URL papernest.it con anchor text suggeriti (aggiornato 17/04/2026) |
+| `work/skills/internal-linking/query.py` | API link interni (auto-gen da SF crawl, ADR 2026-05-26). Funzioni: `get_anchors`, `suggest_links`, `url_exists`, `canonicalize` |
 | `references/Agentic_Design_Patterns_Riassunto_IT 2.pdf` | 21 Agentic Design Pattern (Antonio Gulli) — fondamento architettonico |
 
 Questi file sono la verita di riferimento. In caso di dubbio su struttura/stile, consultare sempre i reference.

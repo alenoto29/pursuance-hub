@@ -8,7 +8,6 @@ Writes: entity/data/sf/2026-05-26/g4_db_validation.json
         entity/data/sf/2026-05-26/g4_db_validation_report.md
 """
 import json
-import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -24,15 +23,16 @@ OUT_DIR = ENTITY_ROOT / "data/sf" / SNAPSHOT
 OUT_JSON = OUT_DIR / "g4_db_validation.json"
 OUT_MD = OUT_DIR / "g4_db_validation_report.md"
 
-URL_RE = re.compile(r'\*\*URL:\*\*\s*`(.+?)`')
+_IL_PATH = str(REPO_ROOT / "work/skills/internal-linking")
+if _IL_PATH not in sys.path:
+    sys.path.insert(0, _IL_PATH)
+from query import load as _il_load
 
 
 def parse_linking_db(path):
-    urls = []
-    text = path.read_text(encoding="utf-8")
-    for m in URL_RE.finditer(text):
-        urls.append(m.group(1).strip())
-    return urls
+    # Delegate to shared module; returns already-canonicalized URL keys.
+    db = _il_load()
+    return list(db.keys())
 
 
 def classify(status_code, inlink_count_sf):
