@@ -8,12 +8,19 @@ source su GitHub. Il lavoro procede step-by-step.
 
 ## Stato
 
-Step corrente: **step 2 — pipeline v2 + viz drill-down** (export completo, hop path-based,
-colore linkata-dalla-madre, viz a due livelli).
-Step 1 (BFS hop depth, export incompleto): completato, scripts rimossi, dati `_v1` in `data/`
-come audit.
-Step futuri: operatori e altri cluster, knowledge graph link/topic/cluster, layer GSC,
-schema.org, dashboard live.
+Step corrente: **step 3 — v3 ibrida crawl+CMS, full domain** (current).
+
+- **v3 = current** (default per consumi downstream). Sorgente LINK = Screaming Frog crawl (ground truth), MENTION = CMS body text (WP export). Scope esteso a tutto papernest.it (era solo `/luce-gas/` in v2). Include topic cluster semantici (sentence-transformers + HDBSCAN) e KG entità con `confidence` validato (FP rate 4%, sample 50/3305, seed=42).
+- **v2 = audit-only** (NON cancellare, mantenuto come riferimento). Scope `/luce-gas/`, sorgente solo export WP.
+- **v1 = storico**, dati in `data/` con suffisso `_v1`.
+
+Pipeline v3 scripts: `10_discover_clusters → 10b_cluster_map_v3 → 11_entity_catalog → 11b_kg_entity_v3 → 12_overview_v3 → 12b_viz_v3 → 13_topic_embeddings → 13b_topic_cluster → 13c_annotate_topic → 14_kg_validation_sample → 14b_kg_validation_aggregate`.
+
+Decisioni: vedi ADR `vault/decisions/2026-05-26_*.md` (3 ADR: three-layer split, linking DB derivato da SF, entity v3 default).
+
+Step futuri: snapshot-diff (al prossimo crawl SF), GSC layer, schema.org, dashboard live.
+
+Contesto storico e decisioni iniziali: vedi `RECAP.md`.
 
 Contesto storico e decisioni iniziali: vedi `RECAP.md`.
 

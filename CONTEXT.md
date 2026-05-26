@@ -106,7 +106,7 @@ Termine ombrello per qualsiasi modello strutturale di papernest.it (pagine + lin
 _Avoid_: knowledge graph (ambiguo con KG-codice), grafo (generico), Grafo-sito senza qualificatore.
 
 **Grafo-sito CMS**:
-Vista del Grafo-sito derivata da export WordPress (post type `nrj-0` = `/luce-gas/`). Risponde a "cosa il CMS dichiara di linkare". Artefatti in `entity/data/`: `graph_v2.json` (page→page), Cluster map per cluster, KG entità. Copre 688/694 pagine `/luce-gas/`. Sorgente = `nrj-0-export-*.csv`.
+Vista del Grafo-sito derivata da export WordPress (post type `nrj-0` = `/luce-gas/`). Risponde a "cosa il CMS dichiara di linkare". Artefatti v2 (audit-only) in `entity/data/`: `graph_v2.json` (page→page), Cluster map per cluster, KG entità v2. Copre 688/694 pagine `/luce-gas/`. Sorgente = `nrj-0-export-*.csv`. **NOTA v3 (current, 2026-05-26)**: pipeline v3 è ibrida — LINK provengono dal Grafo-sito crawl (SF, ground truth), MENTION restano CMS body text (unica sorgente disponibile per text-match). Quindi v3 non è più "puro CMS": è CMS+crawl combinati.
 _Avoid_: Grafo-sito (senza qualificatore), CMS graph, WP graph.
 
 **Grafo-sito crawl**:
@@ -118,7 +118,7 @@ Vista per-Cluster del **Grafo-sito CMS** (entity step `01`): gerarchia pagine hu
 _Avoid_: sitemap, site map, cluster graph.
 
 **KG entità**:
-Layer entità del **Grafo-sito CMS** (entity step `01b`): nodi = Fornitori + Concetti energia, edge = LINK (link reale nel body export WP) + MENTION (citazione testuale senza link). `knowledge_graph_v2.json`.
+Layer entità del Grafo-sito: nodi = Fornitori + Concetti energia, edge = LINK + MENTION. **v3 (current)** in `knowledge_graph_v3.json`: LINK derivati da SF crawl (ground truth `<a href>` reali), MENTION derivati da CMS body text (text-match con alias YAML). Ogni MENTION ha campo `confidence` (default 0.96 da validation FP rate 4% — vedi `reports/kg_validation_report_v3.md`). **v2 (audit-only)** in `knowledge_graph_v2.json`: LINK + MENTION entrambi da CMS body text.
 _Avoid_: knowledge graph (senza qualificatore), KG-codice.
 
 **KG-codice**:
