@@ -84,7 +84,7 @@ Skill specifica `whale-offpage-seo` che genera articolo DOCX con introduzione fi
 _Avoid_: usare "whale" come sinonimo di off-page generico.
 
 **Internal linking database**:
-File `work/internal-linking-database.md` (664 pagine, agg. 2026-04-17) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato.
+File `work/internal-linking-database.md` (787 pagine, agg. 2026-05-26) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato. Output di `entity/scripts/08_regen_linking_db.py`.
 _Avoid_: link pool (è altro file, `work/spec_offerte_ready/references/link_pool.md`, scope diverso).
 
 **Lexicon**:

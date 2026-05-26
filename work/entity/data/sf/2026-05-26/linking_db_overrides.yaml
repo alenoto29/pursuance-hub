@@ -1,0 +1,18 @@
+# Override editoriali per linking DB autogenerato.
+# Ogni entry: lista anchor preferite per URL target.
+# Generator userà queste invece di derivate da SF/Title.
+
+version: "1.0"
+updated: "2026-05-26"
+
+overrides: {}
+  # Esempio:
+  # "https://www.papernest.it/luce-gas/bolletta/":
+  #   preferred_anchors:
+  #     - "Bolletta luce e gas: cosa ci troviamo dentro e come risparmiare!"
+  #     - "Bolletta luce e gas"
+  #   notes: "Anchor brand-aligned per top of funnel"
+
+exclusions: []
+  # URL da NON includere nel linking DB (es. pagine deprecate ma ancora 200)
+  # - "https://www.papernest.it/luce-gas/example-deprecated/"
