@@ -102,15 +102,23 @@ _Avoid_: page-checker (è skill standalone diversa, con 3 pilastri inclusi fact-
 ## Lingua — Grafo-sito (entity)
 
 **Grafo-sito**:
-Modello completo di papernest.it nel progetto `entity`: pagine + link interni + entità. Sorgente = export WordPress (post type `nrj-0` = `/luce-gas/`), NON il codice. Artefatti: `graph_v2.json` (page→page), Cluster map, KG entità.
-_Avoid_: knowledge graph (ambiguo con KG-codice), grafo (generico).
+Termine ombrello per qualsiasi modello strutturale di papernest.it (pagine + link interni + entità). Due viste distinte coesistono: **Grafo-sito CMS** (descrittivo da export WordPress) e **Grafo-sito crawl** (descrittivo da crawl live). Disambiguare sempre con qualificatore.
+_Avoid_: knowledge graph (ambiguo con KG-codice), grafo (generico), Grafo-sito senza qualificatore.
+
+**Grafo-sito CMS**:
+Vista del Grafo-sito derivata da export WordPress (post type `nrj-0` = `/luce-gas/`). Risponde a "cosa il CMS dichiara di linkare". Artefatti in `entity/data/`: `graph_v2.json` (page→page), Cluster map per cluster, KG entità. Copre 688/694 pagine `/luce-gas/`. Sorgente = `nrj-0-export-*.csv`.
+_Avoid_: Grafo-sito (senza qualificatore), CMS graph, WP graph.
+
+**Grafo-sito crawl**:
+Vista del Grafo-sito derivata da crawl Screaming Frog di papernest.it. Risponde a "quali link `<a href>` Googlebot vede in produzione". Sorgente = 4 export SF (Internal All, All Inlinks, All Outlinks, External All). Copre l'intero dominio papernest.it (non solo `/luce-gas/`). Ground truth per link reali. Diverge da Grafo-sito CMS quando il rendering aggiunge/rimuove link rispetto al contenuto WP.
+_Avoid_: live graph, SF graph, crawl (generico), Grafo-sito (senza qualificatore).
 
 **Cluster map**:
-Vista per-Cluster del Grafo-sito (entity step `01`): gerarchia pagine hub→madri→sottopagine + salute link (verde/giallo/rosso, orphan, depth-violation). Un file `{cluster}_map_v2.json` per Cluster. Copre 688/694 pagine `/luce-gas/` su 13 Cluster.
+Vista per-Cluster del **Grafo-sito CMS** (entity step `01`): gerarchia pagine hub→madri→sottopagine + salute link (verde/giallo/rosso, orphan, depth-violation). Un file `{cluster}_map_v2.json` per Cluster. Copre 688/694 pagine `/luce-gas/` su 13 Cluster.
 _Avoid_: sitemap, site map, cluster graph.
 
 **KG entità**:
-Layer entità del Grafo-sito (entity step `01b`): nodi = Fornitori + Concetti energia, edge = LINK (link reale nel body) + MENTION (citazione testuale senza link). `knowledge_graph_v2.json`.
+Layer entità del **Grafo-sito CMS** (entity step `01b`): nodi = Fornitori + Concetti energia, edge = LINK (link reale nel body export WP) + MENTION (citazione testuale senza link). `knowledge_graph_v2.json`.
 _Avoid_: knowledge graph (senza qualificatore), KG-codice.
 
 **KG-codice**:
@@ -154,7 +162,9 @@ _Avoid_: archive, storage.
 - Le **Costanti** alimentano sia **Scheda offerta** sia **Pagina verticale** (componente prezzo)
 - Una **Skill** produce un **Output Contract** consumato da skill downstream
 - **Off-page** ⊃ **Whale** (sotto-categoria)
-- Il **Grafo-sito** contiene 1 **Cluster map** (N Cluster) + 1 **KG entità**; è disgiunto dal **KG-codice**
+- Il **Grafo-sito** ha due viste: **Grafo-sito CMS** (export WP) + **Grafo-sito crawl** (SF); entrambe disgiunte dal **KG-codice**
+- Il **Grafo-sito CMS** contiene 1 **Cluster map** (N Cluster) + 1 **KG entità**
+- L'**Internal linking database** è prescrittivo (anchor consigliati); il **Grafo-sito CMS/crawl** sono descrittivi. Drift tra prescrittivo e descrittivo = candidato fix di internal linking
 - Una **Cluster map** copre N **Cluster**; un **Cluster** raggruppa le pagine di una sezione `/luce-gas/<X>/`
 
 ## Example dialogue
