@@ -1,0 +1,37 @@
+# new-transcript
+
+Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 transcript CSV. Output: dashboard HTML.
+
+## Entry points
+- Spec: `../../docs/superpowers/specs/2026-05-27-new-transcript-call-analysis-design.md`
+- Plan: `../../docs/superpowers/plans/2026-05-27-new-transcript-call-analysis.md`
+
+## Pipeline (eseguire in ordine)
+1. `python3 scripts/00_load_split.py` → manifest + raw transcripts (1936 file)
+2. `python3 scripts/01_prep_for_cline.py` → genera INSTRUCTIONS_FOR_CLINE.md
+3. [Cline+Qwen 3.7 Max in VSCode, overnight] → riempie `data/01_cleaned/`
+4. `python3 scripts/99_check_errors.py` → verifica coverage >=95%
+5. `python3 scripts/02_extract_painpoints.py --dry-run`
+6. `python3 scripts/02_extract_painpoints.py --sample-only=50` (QA gate)
+7. Eseguire via 2 subagent paralleli:
+   - Agent A: `python3 scripts/02_extract_painpoints.py --filter=convert`
+   - Agent B: `python3 scripts/02_extract_painpoints.py --filter=no_convert`
+8. QA gate manuale (10 painpoint random)
+9. `python3 scripts/03_cluster_topics.py`
+10. QA gate manuale (top 20 cluster label)
+11. `python3 scripts/04_aggregate.py`
+12. `python3 scripts/05_dashboard.py`
+13. Apri `output/dashboard.html`
+
+## Smoke test
+`python3 scripts/run_smoke.py` — end-to-end su 30 sample, <5 min.
+
+## Gotchas
+- `client_e > 0.75` = converti (NON binario). 293 convert / 1643 no_convert su 1936.
+- URL parser fallisce su edge case → `fornitore="unknown"`, no crash, log only.
+- Transcript >20k char → chunked in step 02.
+- ANTHROPIC_API_KEY richiesta in env per step 02/03.
+- Cline overnight: laptop attaccato a corrente, no sleep, lasciar girare.
+
+## Test
+`pytest tests/` — unit test puri, no LLM live.
