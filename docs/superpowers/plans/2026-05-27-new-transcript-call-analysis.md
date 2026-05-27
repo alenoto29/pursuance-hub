@@ -16,7 +16,7 @@
 
 ```
 work/new-transcript/
-├── CLAUDE.MD                          ← entry point progetto, status pipeline
+├── CLAUDE.md                          ← entry point progetto, status pipeline
 ├── INPUT/
 │   └── Copy of results-20260527-150601 - results-20260527-150601.csv  (esistente)
 ├── requirements.txt
@@ -64,7 +64,7 @@ work/new-transcript/
 ## Task 1: Bootstrap progetto
 
 **Files:**
-- Create: `work/new-transcript/CLAUDE.MD`
+- Create: `work/new-transcript/CLAUDE.md`
 - Create: `work/new-transcript/requirements.txt`
 - Create: `work/new-transcript/.gitignore`
 - Create: `work/new-transcript/scripts/__init__.py` (empty)
@@ -106,7 +106,7 @@ __pycache__/
 .env
 ```
 
-- [ ] **Step 4: Write `CLAUDE.MD`** (rimpiazza file vuoto esistente)
+- [ ] **Step 4: Write `CLAUDE.md`** (rimpiazza file vuoto esistente)
 
 ```markdown
 # new-transcript
@@ -182,8 +182,8 @@ Verifica `work/new-transcript/data/` non già ignorato globalmente. Skip se ok.
 
 ```bash
 cd /Users/alessandro.noto/pursuance-hub
-git add work/new-transcript/CLAUDE.MD work/new-transcript/requirements.txt work/new-transcript/.gitignore work/new-transcript/scripts/__init__.py work/new-transcript/tests/__init__.py work/new-transcript/tests/conftest.py
-git commit -m "add: new-transcript bootstrap (CLAUDE.MD, requirements, gitignore, pytest scaffolding)"
+git add work/new-transcript/CLAUDE.md work/new-transcript/requirements.txt work/new-transcript/.gitignore work/new-transcript/scripts/__init__.py work/new-transcript/tests/__init__.py work/new-transcript/tests/conftest.py
+git commit -m "add: new-transcript bootstrap (CLAUDE.md, requirements, gitignore, pytest scaffolding)"
 ```
 
 ---
@@ -2276,8 +2276,8 @@ Riapri Cline, ri-incolla `INSTRUCTIONS_FOR_CLINE.md`. Cline skip file già esist
 - [ ] **Step 5: Commit risultato (no source code, solo verify)**
 
 ```bash
-# Non commit dei data/01_cleaned/ (gitignored). Solo aggiorna CLAUDE.MD con stato:
-git add work/new-transcript/CLAUDE.MD  # se aggiornato manualmente
+# Non commit dei data/01_cleaned/ (gitignored). Solo aggiorna CLAUDE.md con stato:
+git add work/new-transcript/CLAUDE.md  # se aggiornato manualmente
 git commit --allow-empty -m "update: step 01 cleaning Cline+Qwen completato ($(ls data/01_cleaned/ | wc -l)/1936 file)"
 ```
 

@@ -54,7 +54,7 @@ Due obiettivi business:
 
 ```
 work/new-transcript/
-├── CLAUDE.MD                          (entry point, modificare con stato pipeline)
+├── CLAUDE.md                          (entry point, modificare con stato pipeline)
 ├── INPUT/
 │   └── Copy of results-20260527-150601 - results-20260527-150601.csv
 ├── scripts/
