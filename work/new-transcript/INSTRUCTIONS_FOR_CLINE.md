@@ -38,14 +38,16 @@ NON devi:
 **Input (sporco)**:
 ```
 pronto buon giorno sono alessandra come posso essere ut le si pronto buonasera
-sono il signor rossi vorrei disdire il contratto a a perche
+sono il signor rossi vorrei disdire il contratto perche non lo uso piu
 ```
 
 **Output (pulito)**:
 ```
 Operatore: Pronto, buongiorno, sono Alessandra, come posso essere utile?
-Cliente: Pronto, buonasera, sono il signor Rossi, vorrei disdire il contratto A2A perché...
+Cliente: Pronto, buonasera, sono il signor Rossi, vorrei disdire il contratto perché non lo uso più.
 ```
+
+NB: il nome del fornitore va riportato SOLO se chiaramente presente nel transcript. Se ambiguo (es. token "a a" o "e n l") lascia testuale, NON inferire.
 
 ## Esito atteso
 
