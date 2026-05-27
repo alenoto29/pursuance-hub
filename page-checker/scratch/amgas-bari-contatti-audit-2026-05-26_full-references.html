@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Checker - Amgas Bari contatti assistenza</title>
+  <style>
+    :root { color-scheme: light; --ink:#162033; --muted:#667085; --line:#d8dee9; --bg:#f7f8fb; --paper:#fff; --critical:#b42318; --critical-bg:#fff1f0; --medium:#b54708; --medium-bg:#fff6ed; --low:#175cd3; --low-bg:#eff8ff; --ok:#067647; --ok-bg:#ecfdf3; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:1120px; margin:0 auto; padding:40px 24px 72px; }
+    header { margin-bottom:28px; border-bottom:1px solid var(--line); padding-bottom:20px; }
+    h1 { margin:0 0 10px; font-size:34px; line-height:1.15; letter-spacing:0; }
+    h2 { margin:36px 0 14px; font-size:22px; letter-spacing:0; }
+    h3 { margin:24px 0 10px; font-size:17px; letter-spacing:0; }
+    a { color:#175cd3; text-decoration-thickness:1px; text-underline-offset:3px; }
+    .meta { display:grid; gap:8px; color:var(--muted); }
+    .url { word-break:break-all; }
+    .summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:20px 0 8px; }
+    .kpi { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+    .kpi strong { display:block; font-size:26px; line-height:1; margin-bottom:6px; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:18px; margin:12px 0; }
+    .finding { border-left:5px solid var(--line); }
+    .critical { border-left-color:var(--critical); background:var(--critical-bg); }
+    .medium { border-left-color:var(--medium); background:var(--medium-bg); }
+    .low { border-left-color:var(--low); background:var(--low-bg); }
+    .badge { display:inline-block; margin-right:8px; border-radius:999px; padding:2px 8px; font-size:12px; font-weight:700; vertical-align:1px; }
+    .badge.critical { color:var(--critical); background:#fee4e2; border-left:0; }
+    .badge.medium { color:var(--medium); background:#ffead5; border-left:0; }
+    .badge.low { color:var(--low); background:#d1e9ff; border-left:0; }
+    .badge.ok { color:var(--ok); background:var(--ok-bg); }
+    table { width:100%; border-collapse:collapse; margin:12px 0 22px; background:var(--paper); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:table; }
+    th,td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:#eef2f7; font-weight:700; }
+    code { background:#eef2f7; border:1px solid #d0d5dd; border-radius:4px; padding:1px 4px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    ul { padding-left:20px; }
+    .sources li,.refs li { margin:6px 0; }
+    .note { color:var(--muted); }
+    .verdict { display:inline-block; padding:6px 16px; border-radius:8px; font-weight:700; font-size:15px; margin-top:8px; background:#fff6ed; color:var(--medium); }
+    @media (max-width:760px) { main{padding:28px 14px 56px;} h1{font-size:26px;} .summary{grid-template-columns:1fr 1fr;} table{display:block; overflow-x:auto; white-space:nowrap;} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Page Checker - Amgas Bari contatti assistenza</h1>
+    <div class="meta">
+      <div><strong>URL auditata:</strong> <a class="url" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/amgas-bari/numero-verde-contatti-assistenza/">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/amgas-bari/numero-verde-contatti-assistenza/</a></div>
+      <div><strong>Data audit:</strong> 2026-05-26</div>
+      <div><strong>Verdetto:</strong> <span class="verdict">Fix necessari, nessun contatto critico errato</span></div>
+    </div>
+    <section class="summary" aria-label="Sintesi audit">
+      <div class="kpi"><strong>0</strong>Critici</div>
+      <div class="kpi"><strong>2</strong>Medi</div>
+      <div class="kpi"><strong>4</strong>Bassi</div>
+      <div class="kpi"><strong>9</strong>Link editoriali prima dei correlati</div>
+    </section>
+  </header>
+
+  <section>
+    <h2>Finding</h2>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Internal linking - pagina leggermente sotto target</h3>
+      <p><strong>Posizione:</strong> corpo editoriale prima di "Articoli correlati".</p>
+      <p><strong>Evidenza:</strong> link editoriali utili rilevati prima dei correlati: 9. Target reference: almeno 10 link interni pertinenti. Esclusi TOC, self-link, CTA, autore, footer e card correlate.</p>
+      <p><strong>Fix:</strong> aggiungere almeno 1 link interno; sotto sono proposte 5 opportunità per portare la pagina sopra soglia.</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Heading quality - H1 e H2 keyword-heavy</h3>
+      <p><strong>Posizione:</strong> H1 "Amgas Bari: numero verde e contatti" e H2 "Quando conviene chiamare Amgas Bari?".</p>
+      <p><strong>Evidenza:</strong> <code>score_headings.py</code>: H1 verdict YELLOW, spam_score 30, reason <code>kw_stuffing:density=0.83</code>; H2 verdict YELLOW, spam_score 45, reasons <code>kw_heavy:density=0.40</code> e <code>title_case_excess</code>.</p>
+      <p><strong>Fix:</strong> alleggerire le due heading: "Numero verde e contatti Amgas Bari" e "Orari consigliati per chiamare il servizio clienti".</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Italiano - un campione Gulpease fuori target</h3>
+      <p><strong>Posizione:</strong> sezioni app, sportelli e moduli.</p>
+      <p><strong>Evidenza:</strong> campioni Gulpease: 55,9; 67,9; 47,5; 58,1. Target reference: 55-70. Il campione 3 è troppo denso, con media di 22 parole per frase.</p>
+      <p><strong>Fix:</strong> spezzare le frasi più lunghe nelle sezioni operative e ridurre incisi informativi consecutivi.</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Internal linking - anchor debole per autolettura</h3>
+      <p><strong>Posizione:</strong> H2 "Che operazioni puoi effettuare nell'area riservata e con l'app ufficiale di Amgas Bari?".</p>
+      <p><strong>Evidenza:</strong> anchor <code>autolettura</code> punta alla pagina "Contatore luce", con overlap fingerprint 0,00. Non è rotta, ma la destinazione è meno specifica dell'anchor.</p>
+      <p><strong>Fix:</strong> cambiare anchor in "lettura del contatore luce" oppure usare una destinazione più specifica se disponibile nel pool.</p>
+      <p><strong>Confidence:</strong> medium.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Internal linking - anchor generiche nei correlati</h3>
+      <p><strong>Posizione:</strong> H3 "Articoli correlati".</p>
+      <p><strong>Evidenza:</strong> tre card usano <code>Leggi l'articolo</code>, anchor generica vietata dalla reference L3. Sono fuori corpo editoriale, quindi il rischio è basso.</p>
+      <p><strong>Fix:</strong> sostituire con anchor descrittive: "contatti Etra Energia", "assistenza Astea Energia", "contatti JEN Energia".</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Fact-check - app confermata, ma la sezione va formulata con precisione</h3>
+      <p><strong>Posizione:</strong> H2 "Che operazioni puoi effettuare nell'area riservata e con l'app ufficiale di Amgas Bari?".</p>
+      <p><strong>Evidenza:</strong> Google Play e App Store confermano app ufficiale, autolettura, letture e fatture in PDF. Il sito Amgas parla anche di nuova app e nuova registrazione. La pagina è sostanzialmente corretta, ma non cita la necessità di registrarsi o usare codice cliente/fattura.</p>
+      <p><strong>Fix:</strong> aggiungere una frase breve: "Per usare i servizi personalizzati dell'app serve la registrazione con codice cliente e numero fattura".</p>
+      <p><strong>Confidence:</strong> medium.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Italiano - refuso nei correlati</h3>
+      <p><strong>Posizione:</strong> card correlata "Contatti JEN Energia: canali utili".</p>
+      <p><strong>Evidenza:</strong> la descrizione inizia con <code>Como contattare JEN Energia</code>.</p>
+      <p><strong>Fix:</strong> correggere in <code>Come contattare JEN Energia</code>.</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Link Da Aggiungere</h2>
+    <table>
+      <thead><tr><th>Anchor suggerito</th><th>URL</th><th>Posizione esatta</th></tr></thead>
+      <tbody>
+        <tr><td>numero verde luce e gas</td><td><a href="https://www.papernest.it/luce-gas/guida/numeri-verdi-assistenza/">https://www.papernest.it/luce-gas/guida/numeri-verdi-assistenza/</a></td><td>Sotto H2 "Contatti principali", nella frase sui contatti principali.</td></tr>
+        <tr><td>distributore locale</td><td><a href="https://www.papernest.it/luce-gas/distributori/">https://www.papernest.it/luce-gas/distributori/</a></td><td>Sotto H2 "Chi devo chiamare in caso di guasti ed emergenze?", nella prima frase sul distributore locale.</td></tr>
+        <tr><td>pronto intervento gas</td><td><a href="https://www.papernest.it/luce-gas/distributori/italgas/numero-verde-contatti-assistenza/">https://www.papernest.it/luce-gas/distributori/italgas/numero-verde-contatti-assistenza/</a></td><td>Sotto H2 "Chi devo chiamare in caso di guasti ed emergenze?", nella frase su fuga di gas e pronto intervento.</td></tr>
+        <tr><td>fornitori di energia elettrica e gas</td><td><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/</a></td><td>Sotto H2 "Dove puoi trovare gli sportelli e uffici Amgas Bari?", dopo la frase sulle agenzie commerciali.</td></tr>
+        <tr><td>contestare una bolletta</td><td><a href="https://www.papernest.it/luce-gas/bolletta/gas/contestazione/">https://www.papernest.it/luce-gas/bolletta/gas/contestazione/</a></td><td>Sotto H2 "Quali sono i moduli utili da scaricare?", nella frase su reclamo o disservizio.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Script Checks</h2>
+    <div class="card">
+      <ul>
+        <li><code>curl</code>: fetch pagina OK, HTTP 200, 212.686 byte.</li>
+        <li><code>parse_html.js</code>: H1 trovato, 6 H2, 2 H3, LD+JSON non rilevato.</li>
+        <li><code>score_headings.py</code>: page_avg_ai 4,3; page_avg_spam 15,0; page_verdict GREEN; H1 e un H2 YELLOW.</li>
+        <li><code>compute_gulpease.py</code>: 3 campioni OK, 1 fuori target.</li>
+        <li><code>link_pool.json</code>: 674 entry, aggiornato il 2026-05-21, non stale.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fact Check Notes</h2>
+    <div class="card">
+      <p class="note">Note non conteggiate come finding: numero verde da fisso, numero da cellulare, fax, PEC, email, orari call center, sportelli principali, agenzie commerciali, moduli reclamo, app ufficiale, pronto intervento Rete Gas Bari e 803.500 E-Distribuzione risultano supportati da fonti ufficiali o primarie. La tabella degli orari ottimali dichiara valore orientativo editoriale, quindi non è stata trattata come dato ufficiale.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>References Applicate</h2>
+    <div class="card">
+      <ul class="refs">
+        <li><code>page-checker/Altro/controllo pagine generico.md</code></li>
+        <li><code>page-checker/Altro/SKILL.md</code></li>
+        <li><code>page-checker/references/verifica-claims.md</code></li>
+        <li><code>page-checker/references/internal-linking-rules.md</code></li>
+        <li><code>page-checker/references/link_pool.json</code></li>
+        <li><code>page-checker/references/spam-ai-detection.md</code></li>
+        <li><code>page-checker/references/italian-patterns.md</code></li>
+        <li><code>page-checker/references/italian-exemplars.md</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fonti</h2>
+    <div class="card">
+      <ul class="sources">
+        <li><a href="https://www.amgasbarisrl.com/comunica-con-amgas/contatti/">Amgas Bari - Contatti</a></li>
+        <li><a href="https://www.amgasbarisrl.com/azienda/uffici/">Amgas Bari - Uffici</a></li>
+        <li><a href="https://www.amgasbarisrl.com/comunica-con-amgas/reclami/">Amgas Bari - Reclami</a></li>
+        <li><a href="https://www.amgasbarisrl.com/comunica-con-amgas/pronto-intervento/">Amgas Bari - Pronto intervento</a></li>
+        <li><a href="https://www.e-distribuzione.it/numero-verde-assistenza-clienti.html">E-Distribuzione - Numero verde assistenza clienti</a></li>
+        <li><a href="https://www.amgasbarisrl.com/una-nuova-app/">Amgas Bari - Nuova app</a></li>
+        <li><a href="https://play.google.com/store/apps/details?hl=it&amp;id=com.amgasbarisrl.amgas">Google Play - Amgas Bari S.r.l.</a></li>
+        <li><a href="https://apps.apple.com/it/app/amgasbari/id529916171">App Store - AmgasBari</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

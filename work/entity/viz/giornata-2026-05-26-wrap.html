@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Wrap giornata 2026-05-26 — Entity SF + Strada B</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #1a1a1a;
+    --green: #2e5f3e;
+    --warm: #c46b3a;
+    --warmer: #d4a574;
+    --purple: #6e4a8c;
+    --mute: #6b6b6b;
+    --card: #ffffff;
+    --line: #e5e0d8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    background: var(--bg);
+    color: var(--ink);
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  h1 {
+    font-size: 38px;
+    line-height: 1.1;
+    margin: 0 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    color: var(--mute);
+    font-style: italic;
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+  .day-label {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 3px 12px;
+    border-radius: 4px;
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    margin-bottom: 32px;
+  }
+  h2 {
+    margin-top: 56px;
+    font-size: 28px;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    margin-top: 32px;
+    font-size: 20px;
+    color: var(--green);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .stat {
+    background: var(--card);
+    padding: 18px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .stat .v {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-family: -apple-system, sans-serif;
+  }
+  .stat .l {
+    font-size: 11px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 8px;
+  }
+  .stat.warm .v { color: var(--warm); }
+  .stat.purple .v { color: var(--purple); }
+  .layers-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .layer {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .layer.cms { border-left: 5px solid var(--mute); }
+  .layer.crawl { border-left: 5px solid var(--warm); }
+  .layer.hybrid { border-left: 5px solid var(--green); }
+  .layer.editorial { border-left: 5px solid var(--purple); }
+  .layer h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-family: -apple-system, sans-serif;
+  }
+  .layer .tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: -apple-system, sans-serif;
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .tag.current { background: var(--green); color: white; }
+  .tag.audit { background: #ccc; color: #333; }
+  .tag.gt { background: var(--warm); color: white; }
+  .tag.policy { background: var(--purple); color: white; }
+  .layer .what {
+    color: var(--mute);
+    font-size: 13px;
+    margin: 6px 0 0;
+  }
+  .step {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 14px 0;
+  }
+  .step.next { border-left: 4px solid var(--warm); }
+  .step.bug { border-left: 4px solid #c2452f; }
+  .step.win { border-left: 4px solid var(--green); }
+  .num {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+    margin-right: 8px;
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+  }
+  .num.warm { background: var(--warm); }
+  .num.bug { background: #c2452f; }
+  code {
+    background: #f0ece4;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: 'SF Mono', Menlo, monospace;
+  }
+  pre {
+    background: #1a1a1a;
+    color: #e5e0d8;
+    padding: 14px 18px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .commits {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-family: 'SF Mono', Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 16px 0;
+  }
+  .commits .h { color: var(--warm); font-weight: 600; }
+  .commits .a { color: var(--green); }
+  .commits .d { color: var(--purple); }
+  .arrow-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .box {
+    background: white;
+    border: 2px solid var(--green);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .box.warm { border-color: var(--warm); }
+  .box.purple { border-color: var(--purple); }
+  .arr { color: var(--mute); font-size: 18px; }
+  blockquote {
+    border-left: 4px solid var(--warmer);
+    padding: 6px 18px;
+    margin: 24px 0;
+    background: rgba(212, 165, 116, 0.12);
+    font-style: italic;
+    color: #4a3a2a;
+  }
+  ul li { margin-bottom: 6px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    background: #f0ece4;
+    font-family: -apple-system, sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tip {
+    background: #f4ede0;
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  .tip strong { color: var(--warm); }
+  .footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--mute);
+    font-size: 13px;
+    font-style: italic;
+  }
+  @media (max-width: 700px) {
+    .hero-stats, .layers-4 { grid-template-columns: 1fr 1fr; }
+    body { padding: 24px 16px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<span class="day-label">26 MAGGIO 2026 · WRAP COMPLETO</span>
+<h1>Una giornata, quattro layer, un sito intero</h1>
+<p class="subtitle">
+Da "tre mappe scollegate del sito" a "v3 ibrida full-domain con confidence validato" — in 11 commit.
+</p>
+
+<h2>I numeri</h2>
+
+<div class="hero-stats">
+  <div class="stat"><div class="v">11</div><div class="l">commit oggi</div></div>
+  <div class="stat warm"><div class="v">3</div><div class="l">ADR scritti</div></div>
+  <div class="stat purple"><div class="v">6</div><div class="l">sessioni eseguite</div></div>
+  <div class="stat"><div class="v">21</div><div class="l">cluster mappati</div></div>
+  <div class="stat warm"><div class="v">1043</div><div class="l">pagine sito</div></div>
+  <div class="stat"><div class="v">87k</div><div class="l">inlinks SF</div></div>
+  <div class="stat purple"><div class="v">5282</div><div class="l">edges KG</div></div>
+  <div class="stat warm"><div class="v">96%</div><div class="l">confidence MENTION</div></div>
+</div>
+
+<h2>Cosa abbiamo costruito (mattina)</h2>
+
+<div class="step win">
+<h3><span class="num">0</span> Fase 0 — Import + audit linking</h3>
+<p>
+Screaming Frog crawl importato in SQLite (<code>sf.db</code>, 140 MB).
+Tre audit immediati: G4 (valida link DB vs crawl), G1 (orphan detection),
+G3 (anchor drift vs prescritti).
+</p>
+</div>
+
+<div class="step win">
+<h3><span class="num">1</span> Fase 1 — Internal linking DB auto-generato</h3>
+<p>
+Da file manuale di 664 pagine (vecchio 1 mese) a output auto-derivato da SF crawl +
+override editoriali YAML. <strong>787 pagine</strong> ora indicizzate (+123 scoperte
+dal crawl). ADR scritto: rimane "single source of truth", cambia solo come si produce.
+</p>
+</div>
+
+<div class="step win">
+<h3><span class="num">2</span> Fase 2 — Modulo API condivisa</h3>
+<p>
+<code>work/skills/internal-linking/query.py</code>: 4 funzioni
+(<code>get_anchors</code>, <code>suggest_links</code>, <code>url_exists</code>,
+<code>canonicalize</code>). 6/6 test pytest pass. Tutte le skill che generavano
+link interni ora la chiamano. Fine del parsing duplicato del .md.
+</p>
+</div>
+
+<h2>Cosa abbiamo costruito (pomeriggio — Strada B)</h2>
+
+<div class="step win">
+<h3><span class="num">3</span> Sessione 1+2 — Cluster map v3 + KG entity v3</h3>
+<p>
+21 cluster mappati (10 sotto <code>luce-gas</code>, 10 fuori — assicurazioni, telefonia,
+ecc.), <strong>scope esteso a tutto papernest.it</strong>. KG entità v3 con
+<strong>120 entities</strong> (Fornitori + Concetti), 1977 LINK + 3305 MENTION.
+</p>
+</div>
+
+<div class="step win">
+<h3><span class="num">4</span> Sessione 3 — Overview + viz</h3>
+<p>
+Nuovo <code>entity_graph_v3.html</code>: heatmap cross-cluster authority flow (segnale
+di chi linka chi attraverso le verticali), drill-down per cluster, KG tab. Apertura
+in browser sotto. Vedi tu come sta messo.
+</p>
+</div>
+
+<div class="step win">
+<h3><span class="num">5</span> Sessione 4 — Topic cluster semantici</h3>
+<p>
+Embeddings <code>paraphrase-multilingual-MiniLM-L12-v2</code> + HDBSCAN.
+<strong>27 cluster semantici</strong> scoperti su 817 pagine. Annotate in-place su
+ogni <code>{cluster}_map_v3.json</code> con <code>topic_id</code>. Ora una pagina
+"bolletta del contatore" sa di essere sia bolletta sia contatore (URL cluster vs
+topic cluster, ortogonali).
+</p>
+</div>
+
+<div class="step win">
+<h3><span class="num">6</span> Sessione 5+6 — KG validation + promote v3</h3>
+<p>
+Bug nel sample generator (mescolava LINK e MENTION) — trovato e fixato. Sample 50
+MENTION (seed=42) reviewato automaticamente: <strong>48 TP, 2 FP, FP rate 4%</strong>.
+Confidence 0.96 applicata a tutti i 3305 MENTION del KG. ADR per promozione v3 a
+current default.
+</p>
+</div>
+
+<h2>I 4 layer attivi adesso</h2>
+
+<div class="layers-4">
+  <div class="layer cms">
+    <h4>Grafo-sito CMS v2 <span class="tag audit">audit-only</span></h4>
+    <p>Sorgente: export WordPress. Scope: <code>/luce-gas/</code>. 688/694 pagine.</p>
+    <p class="what">Conservato 1 mese come riferimento. Non cancellare.</p>
+  </div>
+  <div class="layer hybrid">
+    <h4>Grafo-sito v3 (ibrido) <span class="tag current">current</span></h4>
+    <p>LINK = crawl SF (ground truth). MENTION = CMS body text + alias YAML.
+    Scope: tutto papernest.it. 1043 pagine.</p>
+    <p class="what">Sorgente unica per consumo downstream da oggi.</p>
+  </div>
+  <div class="layer crawl">
+    <h4>Grafo-sito crawl <span class="tag gt">ground truth</span></h4>
+    <p>Screaming Frog snapshot 2026-05-26. 1043 pagine, 87.450 inlinks,
+    109.980 outlinks, 2446 external.</p>
+    <p class="what">Base per v3 + per audit indipendente (orphan, broken).</p>
+  </div>
+  <div class="layer editorial">
+    <h4>Internal Linking DB <span class="tag policy">policy</span></h4>
+    <p>787 pagine indexable, anchor prescritti. Auto-generato da crawl + override
+    YAML editoriali.</p>
+    <p class="what">Consumato via <code>work/skills/internal-linking/query.py</code>.</p>
+  </div>
+</div>
+
+<h2>I commit di oggi</h2>
+
+<div class="commits">
+<span class="d">48d6e6c</span> docs: three-layer split grafo-sito + SF integration plan<br>
+<span class="a">14ef36a</span> add: SF crawl import + tactical linking audit (G4 G1 G3)<br>
+<span class="h">53703df</span> update: regenerate internal-linking-database.md from SF crawl<br>
+<span class="a">afb7199</span> add: internal-linking shared module + skill refactor<br>
+<span class="d">44392ed</span> docs: strada B rebuild v3 plan + runbook + ELI10 explainer<br>
+<span class="a">77b3147</span> add: cluster map v3 from SF crawl (full domain)<br>
+<span class="a">22b1de9</span> add: KG entity v3 (SF crawl LINK + CMS MENTION)<br>
+<span class="a">35a66a1</span> add: overview + viz v3 (full domain, crawl-based)<br>
+<span class="a">7886b0f</span> add: entity topic clustering — UMAP+HDBSCAN, 27 clusters, 817 pages annotated<br>
+<span class="a">3cf6235</span> add: KG entity v3 validation + confidence (FP rate 4%)<br>
+<span class="d">5417cc3</span> docs: promote entity v3 to current
+</div>
+
+<h2>Cosa puoi fare ORA che prima non potevi</h2>
+
+<div class="step">
+<p><strong>Suggerire link interni con score:</strong></p>
+<pre><code>from work.skills.internal_linking.query import suggest_links
+suggest_links(
+    source_url="https://www.papernest.it/luce-gas/bolletta/",
+    topic_keywords=["conguaglio", "lettura"],
+    k=5
+)</code></pre>
+</div>
+
+<div class="step">
+<p><strong>Trovare pagine orfane su tutto il dominio:</strong></p>
+<pre><code>sqlite3 work/entity/export/sf/2026-05-26/sf.db \
+  "SELECT p.url, p.title FROM pages p
+   LEFT JOIN inlinks i ON i.target=p.url AND i.follow=1
+   WHERE p.is_papernest=1 AND p.status_code=200
+   GROUP BY p.url HAVING COUNT(i.source)=0;"</code></pre>
+</div>
+
+<div class="step">
+<p><strong>Chiedere a una pagina con quali fornitori è in relazione (LINK o MENTION):</strong></p>
+<pre><code>jq '.edges[] | select(.source_url=="https://www.papernest.it/luce-gas/trasloco/")' \
+  work/entity/data/knowledge_graph_v3.json</code></pre>
+</div>
+
+<div class="step">
+<p><strong>Vedere il topic cluster di una pagina:</strong></p>
+<pre><code>jq '.pages[] | select(.url | contains("conguaglio")) | {url, topic_id, topic_keywords}' \
+  work/entity/data/luce-gas__bolletta_map_v3.json</code></pre>
+</div>
+
+<h2>Prossimi passi — divisi per urgenza</h2>
+
+<h3>Subito (questa settimana, ~2h totali)</h3>
+
+<div class="step bug">
+<h3><span class="num bug">!</span> Fix alias overreach</h3>
+<p>
+Validation ha trovato che <code>ASM</code> (3 char) matcha "ASM Brescia" storica
+(parte fusione AEM→A2A) anziché <code>asm-energia</code> fornitore. Pulisci
+<code>work/entity/data/fornitori_aliases_overrides.yaml</code>: rimuovi alias
+&lt;=4 caratteri (o richiedi context disambiguation).
+</p>
+<p style="color: var(--mute); font-size: 13px;">
+Sessione Sonnet, ~30 min.
+</p>
+</div>
+
+<div class="step bug">
+<h3><span class="num bug">!</span> Filtro CSS in extraction MENTION</h3>
+<p>
+Validation ha trovato che <code>.ppn-offer-note--enel</code> (classe CSS) viene
+matchata come MENTION di Enel. Edit <code>work/entity/scripts/11b_kg_entity_v3.py</code>:
+prima del text-match, rimuovi blocchi <code>&lt;style&gt;...&lt;/style&gt;</code> e
+attributi <code>class="..."</code> dal body.
+</p>
+<p style="color: var(--mute); font-size: 13px;">
+Sessione Sonnet, ~30 min. Poi re-run S2+S5 per validare.
+</p>
+</div>
+
+<h3>Medio termine (settimana prossima, ~3h totali)</h3>
+
+<div class="step next">
+<h3><span class="num warm">A</span> Re-validation sample 200</h3>
+<p>
+Sample 50/3305 = 1.5% coverage, CI molto wide. Post fix alias + CSS, generare sample
+200 con nuova seed (ripetibile), re-validare con Opus, aggiornare confidence per-entity
+invece di uniforme.
+</p>
+</div>
+
+<div class="step next">
+<h3><span class="num warm">B</span> Estensione skill consumer v3</h3>
+<p>
+Skill che oggi leggono <code>*_map_v2.json</code>: vanno aggiornate per consumare
+<code>*_map_v3.json</code>. Discovery: <code>grep -r "_map_v2" work/ personal/</code>.
+Per ognuna: bump path + verifica schema compatibilità.
+</p>
+</div>
+
+<h3>Quando arriverà nuovo crawl SF (2-4 settimane)</h3>
+
+<div class="step next">
+<h3><span class="num warm">C</span> Sessione "snapshot diff"</h3>
+<p>
+Crawl SF futuro → nuova cartella <code>sf/YYYY-MM-DD/</code> → re-run pipeline 04→14b
+→ <strong>nuovo</strong> script <code>15_snapshot_diff.py</code> che compara due cartelle
+SF e produce <code>delta_YYYY-MM-DD.md</code>: pagine perse link, nuove orphan,
+anchor drift cambiati. Output azionabile per SEO ops.
+</p>
+</div>
+
+<h3>Lungo termine (2-3 mesi, da pianificare)</h3>
+
+<div class="step next">
+<h3><span class="num warm">D</span> GSC layer</h3>
+<p>
+Aggiungere dati Google Search Console (impression, click, position per URL).
+Match con v3 → pagine che hanno traffico ma orfane internamente = priorità alta
+da linkare. Pagine senza traffico ma molto linkate = candidati noindex/consolidamento.
+</p>
+</div>
+
+<div class="step next">
+<h3><span class="num warm">E</span> Schema.org structured data audit</h3>
+<p>
+Crawl di nuovo SF abilitando estrazione JSON-LD/Schema.org. Compara contro
+<code>knowledge_graph_v3</code>: per ogni Fornitore, la sua hub-page espone
+Organization schema? Le Offerte espongono Product/Offer? Gap report.
+</p>
+</div>
+
+<div class="step next">
+<h3><span class="num warm">F</span> Dashboard live (rimanda ancora)</h3>
+<p>
+CLAUDE.md di entity dice "dashboard live auto-aggiornante". Aspetta finché D+E
+non sono done — dashboard è output, non strumento. Premature.
+</p>
+</div>
+
+<h2>Stato del repo a fine giornata</h2>
+
+<table>
+<tr><th>Cosa</th><th>Stato</th></tr>
+<tr><td>Tre layer Grafo-sito (CMS / crawl / editorial)</td><td>Documentati in CONTEXT.md, ADR scritto</td></tr>
+<tr><td>Pipeline entity v2</td><td>Conservata audit-only (NON cancellata)</td></tr>
+<tr><td>Pipeline entity v3</td><td>Current default (commit 5417cc3)</td></tr>
+<tr><td>Internal linking DB</td><td>Auto-generato da SF + override YAML</td></tr>
+<tr><td>Modulo API <code>internal-linking</code></td><td>6/6 pytest, consumato da skill</td></tr>
+<tr><td>SF snapshot 2026-05-26</td><td>In <code>entity/export/sf/2026-05-26/</code></td></tr>
+<tr><td>KG entity v3</td><td>120 nodes, 5282 edges, confidence 0.96 su MENTION</td></tr>
+<tr><td>Topic cluster v3</td><td>27 cluster semantici, 817 pagine annotate</td></tr>
+<tr><td>Dashboard v3</td><td><code>entity/viz/entity_graph_v3.html</code> (apertura ora)</td></tr>
+</table>
+
+<h2>Una frase per ricordare</h2>
+
+<blockquote>
+Oggi il sito ha smesso di essere "una cosa di cui non sappiamo bene la forma" ed è diventato "tre viste coerenti dello stesso oggetto, con un layer ibrido current che le sintetizza, e una confidence validata su quello che non è ground truth."
+</blockquote>
+
+<div class="tip">
+<strong>Sequenza consigliata per la prossima sessione:</strong>
+fix alias + CSS filter (Sonnet, ~1h) → re-run S2+S5 → re-validation sample 200 (Opus, 1.5h).
+Tutto il resto è non-urgente.
+</div>
+
+<div class="footer">
+File generato 2026-05-26 fine giornata. Vedi anche
+<code>work/entity/viz/sf-integration-explainer.html</code> (ELI10 Fase 0+1+2),
+<code>docs/superpowers/specs/2026-05-26-*</code> (4 spec/runbook),
+<code>vault/decisions/2026-05-26_*.md</code> (3 ADR).
+</div>
+
+</body>
+</html>

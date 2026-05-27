@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Checker - Axpo contatti assistenza</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #162033;
+      --muted: #667085;
+      --line: #d8dee9;
+      --bg: #f7f8fb;
+      --paper: #ffffff;
+      --critical: #b42318;
+      --critical-bg: #fff1f0;
+      --medium: #b54708;
+      --medium-bg: #fff6ed;
+      --low: #175cd3;
+      --low-bg: #eff8ff;
+      --ok: #067647;
+      --ok-bg: #ecfdf3;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 36px 0 14px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: #175cd3;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .url {
+      word-break: break-all;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 8px;
+    }
+
+    .kpi {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 12px 0;
+    }
+
+    .finding {
+      border-left: 5px solid var(--line);
+    }
+
+    .critical {
+      border-left-color: var(--critical);
+      background: var(--critical-bg);
+    }
+
+    .medium {
+      border-left-color: var(--medium);
+      background: var(--medium-bg);
+    }
+
+    .low {
+      border-left-color: var(--low);
+      background: var(--low-bg);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-right: 8px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      vertical-align: 1px;
+    }
+
+    .badge.critical { color: var(--critical); background: #fee4e2; border-left: 0; }
+    .badge.medium { color: var(--medium); background: #ffead5; border-left: 0; }
+    .badge.low { color: var(--low); background: #d1e9ff; border-left: 0; }
+    .badge.ok { color: var(--ok); background: var(--ok-bg); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef2f7;
+      font-weight: 700;
+    }
+
+    code {
+      background: #eef2f7;
+      border: 1px solid #d0d5dd;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .sources li,
+    .refs li {
+      margin: 6px 0;
+    }
+
+    .note {
+      color: var(--muted);
+    }
+
+    .verdict {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 8px;
+      background: #fff6ed;
+      color: var(--medium);
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 28px 14px 56px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Page Checker - Axpo contatti assistenza</h1>
+    <div class="meta">
+      <div><strong>URL auditata:</strong> <a class="url" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/axpo/numero-verde-contatti-assistenza/">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/axpo/numero-verde-contatti-assistenza/</a></div>
+      <div><strong>Data audit:</strong> 2026-05-22</div>
+      <div><strong>Verdetto:</strong> <span class="verdict">Fix necessari prima di pubblicazione pulita</span></div>
+    </div>
+
+    <section class="summary" aria-label="Sintesi audit">
+      <div class="kpi"><strong>0</strong>Critici</div>
+      <div class="kpi"><strong>4</strong>Medi</div>
+      <div class="kpi"><strong>3</strong>Bassi</div>
+      <div class="kpi"><strong>6</strong>Link editoriali in-body</div>
+    </section>
+  </header>
+
+  <section>
+    <h2>Finding</h2>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Fact-check - tabella fasce orarie non verificabile</h3>
+      <p><strong>Posizione:</strong> H2 "Il servizio clienti al numero verde risponde subito?", tabella "Orari migliori per contattare il servizio clienti Axpo".</p>
+      <p><strong>Evidenza:</strong> la pagina attribuisce le fasce "Critica", "Media" e "Ottimale" a dati raccolti "in base all'esperienza dei nostri analisti", ma non indica campione, periodo, fonte o metodo. Le fonti ufficiali Axpo confermano solo giorni e orari del servizio clienti, non i tempi medi di attesa.</p>
+      <p><strong>Fix:</strong> aggiungere nota metodologica con periodo e base dati, oppure rimuovere la heatmap e lasciare solo orari ufficiali Axpo.</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Fact-check - relazione Axpo/Pulsee formulata in modo impreciso</h3>
+      <p><strong>Posizione:</strong> FAQ "Axpo e pulsee sono la stessa cosa?".</p>
+      <p><strong>Evidenza:</strong> la risposta "In termini societari sì" è troppo netta. Le fonti ufficiali descrivono Pulsee come società/brand per clienti domestici parte di Axpo Italia o del Gruppo Axpo, non come entità operativamente identica ad Axpo Italia.</p>
+      <p><strong>Fix:</strong> sostituire con una formula tipo: "Pulsee fa parte di Axpo Italia/Gruppo Axpo ed è dedicata alla clientela domestica; Axpo Italia resta il riferimento per business e PMI".</p>
+      <p><strong>Confidence:</strong> medium.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Internal linking - pagina sotto target</h3>
+      <p><strong>Posizione:</strong> corpo editoriale prima dei correlati.</p>
+      <p><strong>Evidenza:</strong> link editoriali unici in-body rilevati: 6. Target reference: almeno 10 link interni pertinenti. Esclusi dal conteggio TOC, self-link, footer, autore, CTA e correlati.</p>
+      <p><strong>Fix:</strong> aggiungere almeno 4 link interni; per robustezza, 5 proposte operative sotto.</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+
+    <article class="card finding medium">
+      <h3><span class="badge medium">MEDIO</span>Italiano - Gulpease fuori range</h3>
+      <p><strong>Posizione:</strong> campioni corpo articolo, esclusi CTA e blocchi Papernest.</p>
+      <p><strong>Evidenza:</strong> campioni Gulpease: 49,6; 48,7; 47,8. Target reference: 55-70. La causa principale è la lunghezza media delle frasi, spesso sopra 20 parole, con incisi e subordinate ravvicinate.</p>
+      <p><strong>Fix:</strong> spezzare i periodi più lunghi, ridurre incisi tra parentesi e trasformare alcune liste in frasi dirette.</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Heading quality - H2 con score YELLOW</h3>
+      <p><strong>Posizione:</strong> H2 "Sedi e uffici Axpo Italia SpA".</p>
+      <p><strong>Evidenza:</strong> script <code>score_headings.py</code>: spam_score 30, verdict YELLOW, reason <code>title_case_excess</code>. Il rischio e basso perche "Axpo Italia SpA" contiene proper noun e sigla societaria, ma il checker lo segnala.</p>
+      <p><strong>Fix:</strong> se si vuole azzerare il warning, usare "Sedi e uffici di Axpo in Italia".</p>
+      <p><strong>Confidence:</strong> medium.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Italiano - refusi e micro-reggenze</h3>
+      <p><strong>Posizione:</strong> intro, H2 "Contatti principali", H2 "Altri contatti per assistenza e reclami", H2 "Sedi e uffici Axpo Italia SpA".</p>
+      <p><strong>Evidenza:</strong> <code>societá</code> da correggere in <code>società</code>; <code>estratti unicamente della pagina</code> da correggere in <code>estratti unicamente dalla pagina</code>; <code>Di seguito quindi elencati</code> manca il verbo; <code>professionsta</code> da correggere in <code>professionista</code>.</p>
+      <p><strong>Fix:</strong> correggere i quattro punti senza riscrivere il paragrafo.</p>
+      <p><strong>Confidence:</strong> high.</p>
+    </article>
+
+    <article class="card finding low">
+      <h3><span class="badge low">BASSO</span>Internal linking - anchor deboli</h3>
+      <p><strong>Posizione:</strong> link editoriali in-body.</p>
+      <p><strong>Evidenza:</strong> overlap fingerprint sotto 0,60 per quattro anchor: "mercato business" verso pagina business, "brand Pulsee" verso Pulsee, "distributore locale" verso distributori, "Axpo Italia" verso pagina fornitore Axpo. Non sono fuorvianti, ma risultano deboli secondo la reference L2.</p>
+      <p><strong>Fix:</strong> usare anchor piu descrittive: "offerte luce business", "Pulsee luce e gas", "distributori luce e gas", "fornitore Axpo Energia".</p>
+      <p><strong>Confidence:</strong> medium.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Link Da Aggiungere</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Anchor suggerito</th>
+          <th>URL</th>
+          <th>Posizione esatta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>numero verde luce e gas</td>
+          <td><a href="https://www.papernest.it/luce-gas/guida/numeri-verdi-assistenza/">https://www.papernest.it/luce-gas/guida/numeri-verdi-assistenza/</a></td>
+          <td>Sotto H2 "Contatti principali", nella frase sui recapiti ufficiali.</td>
+        </tr>
+        <tr>
+          <td>bolletta luce e gas</td>
+          <td><a href="https://www.papernest.it/luce-gas/bolletta/">https://www.papernest.it/luce-gas/bolletta/</a></td>
+          <td>Sotto H2 "Informazioni orarie e tastierino", nella frase "gestione di fatture, offerte o segnalazioni".</td>
+        </tr>
+        <tr>
+          <td>Sportello del Consumatore ARERA</td>
+          <td><a href="https://www.papernest.it/luce-gas/mercato-energetico/arera/sportello-del-consumatore/">https://www.papernest.it/luce-gas/mercato-energetico/arera/sportello-del-consumatore/</a></td>
+          <td>Sotto H2 "Moduli utili (in PDF) da scaricare", nella frase sui 30 giorni solari ARERA.</td>
+        </tr>
+        <tr>
+          <td>interruzione energia elettrica senza preavviso</td>
+          <td><a href="https://www.papernest.it/luce-gas/operazioni/interruzione-energia-elettrica-senza-preavviso/">https://www.papernest.it/luce-gas/operazioni/interruzione-energia-elettrica-senza-preavviso/</a></td>
+          <td>Sotto H2 "Come risolvere i guasti? Chi chiamare", nella frase su fuga di gas o interruzione dell'energia.</td>
+        </tr>
+        <tr>
+          <td>fornitori di energia elettrica e gas</td>
+          <td><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/</a></td>
+          <td>Sotto H2 "Sedi e uffici Axpo Italia SpA", dopo la frase sulla pagina principale dedicata ad Axpo Italia.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Script Checks</h2>
+    <div class="card">
+      <ul>
+        <li><code>curl</code>: fetch pagina OK, HTTP 200, 172.413 byte.</li>
+        <li><code>parse_html.js</code>: H1 trovato, 10 H2, 7 H3, LD+JSON non rilevato.</li>
+        <li><code>score_headings.py</code>: page_avg_ai 4,1; page_avg_spam 6,4; page_verdict GREEN; un H2 YELLOW.</li>
+        <li><code>compute_gulpease.py</code>: tre campioni fuori target 55-70.</li>
+        <li><code>link_pool.json</code>: 674 entry, aggiornato il 2026-05-21, non stale.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fact Check Notes</h2>
+    <div class="card">
+      <p class="note">Note non conteggiate come finding: numeri principali Axpo, orari ufficiali, email assistenza, fax reclami, sedi, moduli reclami, PEC e termine ARERA dei 30 giorni risultano supportati da fonti ufficiali o primarie. Il report mostra sopra solo elementi negativi o da sistemare.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Area verificata</th>
+            <th>Esito operativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Telefono fisso, mobile, orari, email</td>
+            <td>Nessun finding negativo: fonte Axpo contatti.</td>
+          </tr>
+          <tr>
+            <td>Moduli reclami e invio via email/posta</td>
+            <td>Nessun finding negativo: fonte Axpo moduli reclami.</td>
+          </tr>
+          <tr>
+            <td>PEC</td>
+            <td>Nessun finding negativo: confermata in documentazione ufficiale Axpo privacy B2B.</td>
+          </tr>
+          <tr>
+            <td>30 giorni solari per risposta reclami</td>
+            <td>Nessun finding negativo: confermato dal TIQV ARERA in vigore dal 1 gennaio 2026.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>References Applicate</h2>
+    <div class="card">
+      <ul class="refs">
+        <li><code>page-checker/Altro/controllo pagine generico.md</code></li>
+        <li><code>page-checker/Altro/SKILL.md</code></li>
+        <li><code>page-checker/references/verifica-claims.md</code></li>
+        <li><code>page-checker/references/internal-linking-rules.md</code></li>
+        <li><code>page-checker/references/link_pool.json</code></li>
+        <li><code>page-checker/references/spam-ai-detection.md</code></li>
+        <li><code>page-checker/references/italian-patterns.md</code></li>
+        <li><code>page-checker/references/italian-exemplars.md</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fonti</h2>
+    <div class="card">
+      <ul class="sources">
+        <li><a href="https://www.axpo.com/it/it/supporto/contatti.html">Axpo - Contatti e assistenza</a></li>
+        <li><a href="https://www.axpo.com/it/it/supporto/moduli-reclami.html">Axpo - Moduli reclami</a></li>
+        <li><a href="https://www.axpo.com/content/dam/axpo19/italy/documents/privacy/Axpo-Informativa_privacy-Fornitori_e_controparti_B2B-2024-04.pdf">Axpo - Informativa privacy fornitori e controparti B2B</a></li>
+        <li><a href="https://www.arera.it/fileadmin/allegati/docs/16/TIQV_Allegato_A_in_vigore_dal_1_gennaio_2026.pdf">ARERA - TIQV Allegato A in vigore dal 1 gennaio 2026</a></li>
+        <li><a href="https://pulsee.it/chi-siamo">Pulsee - Chi siamo</a></li>
+        <li><a href="https://www.axpo.com/it/it/news-e-media/comunicati-stampa/nasce-pulsee-luce-e-gas-la-societa-per-clientela-consumer.html">Axpo - Pulsee società per clientela consumer</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

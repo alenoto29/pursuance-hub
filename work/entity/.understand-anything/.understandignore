@@ -1,0 +1,18 @@
+# .understandignore — patterns for files/dirs to exclude from analysis
+# Scope: analyze the pipeline CODE only (scripts/*.py + context docs).
+# Generated/output data and big embedded-data HTML viz are excluded as noise.
+
+# --- Generated pipeline output (big JSON, not code) ---
+data/
+
+# --- Raw site export (xlsx/csv/png/sitemap/robots — input data) ---
+export/
+
+# --- Generated reports (markdown findings, not code) ---
+reports/
+
+# --- Pre-built visualizations (832K HTML w/ embedded data) ---
+viz/
+
+# --- Backups ---
+*.bak

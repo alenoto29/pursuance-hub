@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Checker Report - A2A Area Clienti - 2026-05-26</title>
+  <style>
+    :root { --bg:#f7f8fb; --panel:#fff; --ink:#172033; --muted:#667085; --line:#dfe5ef; --critical:#b42318; --medium:#b54708; --low:#475467; --code:#f2f4f7; --accent:#3556d6; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:1120px; margin:0 auto; padding:32px 18px 56px; }
+    header, section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin-bottom:18px; }
+    h1,h2,h3 { margin:0; line-height:1.2; }
+    h1 { font-size:28px; }
+    h2 { font-size:22px; margin-bottom:12px; }
+    h3 { font-size:17px; margin:14px 0 8px; }
+    p { margin:8px 0; }
+    a { color:var(--accent); }
+    code { background:var(--code); border-radius:4px; padding:1px 4px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; }
+    .muted { color:var(--muted); }
+    .url { overflow-wrap:anywhere; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; background:var(--code); padding:2px 5px; border-radius:4px; }
+    .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-top:18px; }
+    .box { border:1px solid var(--line); border-radius:6px; padding:12px; background:#fbfcff; }
+    .summary { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 18px; }
+    .pill { border-radius:999px; padding:4px 10px; font-weight:700; font-size:13px; border:1px solid var(--line); background:#fff; }
+    .pill.critical { color:var(--critical); border-color:#f4b7ae; background:#fff4f2; }
+    .pill.medium { color:var(--medium); border-color:#fedf89; background:#fffaeb; }
+    .pill.low { color:var(--low); border-color:#d0d5dd; background:#f9fafb; }
+    ol.findings { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+    li.finding { border-left:4px solid var(--line); padding:12px 14px; background:#fcfcfd; border-radius:6px; }
+    li.critical { border-left-color:var(--critical); }
+    li.medium { border-left-color:var(--medium); }
+    li.low { border-left-color:var(--low); }
+    .severity { display:inline-block; min-width:76px; font-size:12px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; margin-right:6px; }
+    .critical .severity { color:var(--critical); }
+    .medium .severity { color:var(--medium); }
+    .low .severity { color:var(--low); }
+    .evidence { margin-top:6px; color:var(--muted); font-size:14px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+    th,td { border-bottom:1px solid var(--line); text-align:left; vertical-align:top; padding:9px 8px; }
+    th { color:var(--muted); font-weight:700; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Page Checker Report - A2A Area Clienti</h1>
+    <p class="muted">Esecuzione del 2026-05-26 su pagina live Papernest. Audit basato su fetch HTML, parser locale, reference page-checker, link pool, heading score, Gulpease e fact-check su fonti A2A.</p>
+    <div class="meta">
+      <div class="box">
+        <h3>Input</h3>
+        <p><span class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/area-clienti/</span></p>
+      </div>
+      <div class="box">
+        <h3>File scaricato</h3>
+        <p><code>page-checker/scratch/a2a-area-clienti-page_2026-05-26.html</code></p>
+      </div>
+      <div class="box">
+        <h3>Nota sorgente</h3>
+        <p>In <code>work/a2a-seo-audit</code> non risultano file codice per questa pagina; presenti solo <code>offerte_intro.html</code> e <code>offerte_testo.html</code>.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Finding</h2>
+    <div class="summary">
+      <span class="pill critical">1 critico</span>
+      <span class="pill medium">7 medi</span>
+      <span class="pill low">3 bassi</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Disdetta tramite Area Clienti non confermata da fonte primaria.</strong>
+        <p>La FAQ afferma: <code>Sì, puoi richiedere la disdetta nella sezione “Modifiche contrattuali” dell’Area Clienti</code>. Questo è un claim procedurale sensibile: dalla verifica non emerge una fonte A2A pubblica che confermi quella sezione e quel flusso specifico.</p>
+        <p class="evidence">Fix: sostituire con formulazione prudente: “verifica nell’Area Clienti o contatta il servizio clienti A2A per conoscere il canale corretto di disdetta”.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Manca link diretto a login/registrazione ufficiale A2A.</strong>
+        <p>La pagina spiega login e registrazione, ma nell’article non c’è alcun link esterno verso <code>login.a2a.it</code> o <code>registrati.a2a.it</code>. L’utente deve uscire dalla pagina e cercare manualmente.</p>
+        <p class="evidence">Fix: inserire link ufficiale nel primo blocco login e nel blocco registrazione, mantenendo il testo informativo.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Modifiche contrattuali attribuite all’Area Clienti in modo troppo ampio.</strong>
+        <p>La sezione servizi dice che dall’Area Clienti si possono eseguire <code>volture, subentri o cessazioni di contratto</code>. Claim operativo non confermato in modo puntuale da fonte primaria pubblica per tutti e tre i casi.</p>
+        <p class="evidence">Fix: “puoi gestire richieste e pratiche legate al contratto; per voltura, subentro o cessazione verifica disponibilità nell’area riservata o tramite assistenza A2A”.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Recensioni utenti non verificabili.</strong>
+        <p>La sezione recensioni mostra 5 testimonianze con nomi generici e citazioni positive, senza fonte, link o piattaforma di provenienza. Per una pagina informativa su servizi digitali, questi quote sembrano sintetici e non auditabili.</p>
+        <p class="evidence">Fix: rimuovere le recensioni o sostituirle con dati verificabili e fonte dichiarata.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>La pagina è in italiano, ma il documento live ha <code>&lt;html lang="en"&gt;</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target nella prima parte della pagina.</strong>
+        <p>Gulpease su 3 campioni: <code>54,7</code>, <code>54,6</code>, <code>61,5</code>. I primi due campioni sono sotto il target interno 55-70.</p>
+        <p class="evidence">Fix: spezzare i paragrafi su login/registrazione e ridurre frasi con liste incorporate.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Heading “Recensioni Area Clienti A2A Energia” in Title Case e YELLOW.</strong>
+        <p>Lo score heading segnala <code>Recensioni Area Clienti A2A Energia: cosa ne pensano gli utenti</code> con <code>spam_score 30</code> per title case e struttura templata.</p>
+        <p class="evidence">Fix: “Recensioni sull’area clienti A2A: opinioni degli utenti”.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor interne generiche nella sezione articoli correlati.</strong>
+        <p>Due card usano <code>Leggi l'articolo</code>. La reference internal linking lo classifica come anchor generica.</p>
+        <p class="evidence">Fix: usare anchor descrittive: “rateizzazione bolletta A2A” e “fasce orarie A2A”.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Link pool: target compara A2A non presenti nel catalogo locale.</strong>
+        <p>Gli URL <code>/compara/a2a-o-edison/</code>, <code>/compara/a2a-o-sorgenia/</code>, <code>/compara/a2a-o-dolomiti/</code>, <code>/compara/a2a-o-estra/</code> non risultano in <code>link_pool.json</code>. Possibile pool non aggiornato.</p>
+        <p class="evidence">Fix: verificare se sono URL live e aggiornare il pool; se non sono nel catalogo, sostituire.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>H2 servizi sopra 80 caratteri.</strong>
+        <p><code>Area Clienti A2A Energia: servizi disponibili per bollette, contratti e assistenza</code> ha 82 caratteri.</p>
+        <p class="evidence">Fix: “Area clienti A2A: bollette, contratti e assistenza”.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Accento errato in CTA visibile.</strong>
+        <p>Nel testo CTA compare <code>piú</code> invece di <code>più</code>. Le CTA sono fuori dal perimetro principale, ma l’errore è visibile above the fold.</p>
+        <p class="evidence">Fix: correggere nel template CTA se modificabile.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Metriche Tecniche</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Parametro</th>
+          <th>Valore</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Word count parser</td><td>2491 approx parser; 1902 testo article pulito</td></tr>
+        <tr><td>Internal links in-body</td><td>17</td></tr>
+        <tr><td>Tabelle</td><td>6 totali; 1 wrapper rilevato, 5 tabelle recensioni senza wrapper</td></tr>
+        <tr><td>Heading score</td><td>1 H2 YELLOW; page verdict GREEN</td></tr>
+        <tr><td>Gulpease</td><td>54,7 / 54,6 / 61,5</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Fonti Consultate</h2>
+    <ul>
+      <li><a href="https://login.a2a.it/">Login Area Clienti A2A</a></li>
+      <li><a href="https://registrati.a2a.it/">Registrazione Area Clienti A2A</a></li>
+      <li><a href="https://www.a2a.it/app-mya2a">App MyA2A - pagina ufficiale A2A</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

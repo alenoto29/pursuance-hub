@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Checker Report - Edison Pages - 2026-05-26</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #637087;
+      --line: #dfe5ef;
+      --critical: #b42318;
+      --medium: #b54708;
+      --low: #475467;
+      --code: #f2f4f7;
+      --accent: #3556d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 32px 18px 56px; }
+    header, section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.2; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; margin-bottom: 12px; }
+    h3 { font-size: 17px; margin: 14px 0 8px; }
+    p { margin: 8px 0; }
+    a { color: var(--accent); }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      background: #fbfcff;
+    }
+    .muted { color: var(--muted); }
+    .url {
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--code);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+    .pill {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .pill.critical { color: var(--critical); border-color: #f4b7ae; background: #fff4f2; }
+    .pill.medium { color: var(--medium); border-color: #fedf89; background: #fffaeb; }
+    .pill.low { color: var(--low); border-color: #d0d5dd; background: #f9fafb; }
+    ol.findings {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    li.finding {
+      border-left: 4px solid var(--line);
+      padding: 12px 14px;
+      background: #fcfcfd;
+      border-radius: 6px;
+    }
+    li.finding.critical { border-left-color: var(--critical); }
+    li.finding.medium { border-left-color: var(--medium); }
+    li.finding.low { border-left-color: var(--low); }
+    .severity {
+      display: inline-block;
+      min-width: 76px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+    .critical .severity { color: var(--critical); }
+    .medium .severity { color: var(--medium); }
+    .low .severity { color: var(--low); }
+    .evidence { margin-top: 6px; color: var(--muted); font-size: 14px; }
+    code {
+      background: var(--code);
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      padding: 9px 8px;
+    }
+    th { color: var(--muted); font-weight: 700; }
+    .sources li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Page Checker Report - Edison Pages</h1>
+    <p class="muted">Esecuzione del 2026-05-26. Output generato da fetch live, parsing tecnico locale, heading score, Gulpease, link-pool audit e fact-check su fonti Edison/ARERA dove necessario. CTA Papernest, orari Papernest e Trustpilot Papernest esclusi dal perimetro.</p>
+    <div class="meta">
+      <div class="box">
+        <h3>Input</h3>
+        <p><span class="url">/edison/bolletta/quando-arriva/</span></p>
+        <p><span class="url">/edison/numero-verde-contatti-assistenza/</span></p>
+        <p><span class="url">/edison/area-clienti/</span></p>
+        <p><span class="url">/edison/disdetta/</span></p>
+        <p><span class="url">/edison/bolletta/</span></p>
+        <p><span class="url">/edison/spendi-riprendi/</span></p>
+        <p><span class="url">/edison/modulo/</span></p>
+        <p><span class="url">/edison/recensioni/</span></p>
+      </div>
+      <div class="box">
+        <h3>Script locali usati</h3>
+        <p><code>page-checker/scratch/parse_html.js</code></p>
+        <p><code>page-checker/Script pyton/score_headings.py</code></p>
+        <p><code>page-checker/Script pyton/compute_gulpease.py</code></p>
+        <p><code>page-checker/references/link_pool.json</code></p>
+      </div>
+      <div class="box">
+        <h3>Verdetto globale</h3>
+        <p><strong>Da revisionare</strong>: errori fattuali su alcune pagine, diversi claim non datati/non confermati, anchor generiche ricorrenti e <code>lang="en"</code> su tutte le pagine.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Bolletta Edison: Quando Arriva</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/bolletta/quando-arriva/</p>
+    <div class="summary">
+      <span class="pill critical">1 critico</span>
+      <span class="pill medium">4 medi</span>
+      <span class="pill low">1 basso</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Frequenza di fatturazione gas semplificata.</strong>
+        <p>La pagina dice che Edison usa in modo generale fatturazione bimestrale per domestici e mensile per aziende/non domestici. La fonte Edison/ARERA distingue invece la fatturazione gas anche per consumo annuo: fino a 500 Smc, tra 500 e 5.000 Smc, oltre 5.000 Smc.</p>
+        <p class="evidence">Fix: distinguere luce, gas e fasce Smc; evitare "successive ogni due mesi" come regola assoluta.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Heading con refuso visibile.</strong>
+        <p>H2: <code>Quado viene emessa la bolletta Edison?</code>.</p>
+        <p class="evidence">Fix: correggere in <code>Quando viene emessa la bolletta Edison?</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target.</strong>
+        <p>Gulpease su 3 campioni: <code>54,0</code>, <code>48,3</code>, <code>52,6</code>. Tutti sotto il target interno <code>55-70</code>.</p>
+        <p class="evidence">Fix: spezzare periodi e alleggerire le sezioni su mercato libero/tutelato e ritardi.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor generiche.</strong>
+        <p>Anchor come <code>bolletta</code>, <code>voltura</code>, <code>subentro</code> e <code>Scopri ora la classifica</code> sono generiche o mismatch rispetto al target.</p>
+        <p class="evidence">Fix: usare <code>bolletta Edison</code>, <code>voltura Edison</code>, <code>subentro Edison</code>, <code>offerte luce più convenienti</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Il markup ha <code>&lt;html class="scroll-smooth" lang="en"&gt;</code> nonostante il contenuto sia italiano.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Heading title-case e doppia struttura.</strong>
+        <p><code>Bolletta Edison: quando arriva?</code> e <code>Bolletta Gas Edison non arriva: cosa fare?</code> risultano YELLOW nello scoring heading.</p>
+        <p class="evidence">Fix: usare heading più naturali, es. <code>Quando arriva la bolletta Edison</code>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Numero Verde Edison</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/numero-verde-contatti-assistenza/</p>
+    <div class="summary">
+      <span class="pill critical">1 critico</span>
+      <span class="pill medium">4 medi</span>
+      <span class="pill low">1 basso</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Prezzo gas Edison Dynamic non allineato alla fonte ufficiale corrente.</strong>
+        <p>La pagina riporta <code>PSV + 0,06 €/Smc</code> per Edison Dynamic. La pagina ufficiale Edison Dynamic corrente indica invece un contributo gas fino a 700 Smc pari a <code>0,085 €/Smc</code>.</p>
+        <p class="evidence">Fix: aggiornare il prezzo o rimuovere il box offerta se non è mantenuto con validità esplicita.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Contatto WhatsApp non confermato nella fonte contatti ufficiale.</strong>
+        <p>La pagina cita <code>366.963.10.14</code> come WhatsApp solo messaggi. La pagina contatti Edison ufficiale consultata non lo mostra nel blocco clienti domestici principale.</p>
+        <p class="evidence">Fix: verificare su fonte Edison aggiornata o rimuovere il numero.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor interne generiche.</strong>
+        <p><code>Subentro</code>, <code>Allaccio</code>, <code>Voltura</code> sono anchor generiche.</p>
+        <p class="evidence">Fix: usare <code>subentro Edison</code>, <code>allaccio Edison</code>, <code>voltura Edison</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target in una sezione centrale.</strong>
+        <p>Gulpease: <code>66,8</code>, <code>49,6</code>, <code>56,4</code>. Il secondo campione è fuori target.</p>
+        <p class="evidence">Fix: accorciare la sezione "Altri contatti" e il box offerta.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Pagina in italiano con <code>lang="en"</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Target distributori con anchor debole.</strong>
+        <p><code>lista e i contatti di tutti i distributori</code> verso la pagina distributori ha match basso nel link-pool.</p>
+        <p class="evidence">Fix: usare <code>distributori luce e gas</code>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Area Clienti Edison</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/area-clienti/</p>
+    <div class="summary">
+      <span class="pill critical">0 critici</span>
+      <span class="pill medium">5 medi</span>
+      <span class="pill low">1 basso</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>EdisonVille presentato come servizio attivo senza chiarire il programma attuale.</strong>
+        <p>La pagina cita <code>EdisonVille: programma fedeltà</code>. Le fonti Edison attuali spingono il mondo Risolve/Spendi&amp;Riprendi come programma fedeltà/promozionale.</p>
+        <p class="evidence">Fix: chiarire se EdisonVille è ancora attivo o indicarlo come precedente programma.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Rateizzazione via Area Clienti non supportata da fonte nel testo.</strong>
+        <p>FAQ: <code>puoi richiedere la rateizzazione ... nell'Area Clienti</code>. Il claim è plausibile ma va confermato con fonte Edison o formulato come "se disponibile".</p>
+        <p class="evidence">Fix: aggiungere condizione o fonte.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor generiche negli articoli correlati.</strong>
+        <p>Tre link usano <code>Leggi l'articolo</code>; altre anchor deboli: <code>bollette</code>, <code>programmi fedeltà</code>.</p>
+        <p class="evidence">Fix: sostituire con <code>disdetta Edison</code>, <code>recensioni Edison</code>, <code>quando arriva la bolletta Edison</code>, <code>Spendi e Riprendi Edison</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target in sezione centrale.</strong>
+        <p>Gulpease: <code>56,1</code>, <code>47,8</code>, <code>58,0</code>. Il secondo campione è sotto target.</p>
+        <p class="evidence">Fix: semplificare i paragrafi su servizi disponibili e vantaggi.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Pagina in italiano con <code>lang="en"</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Carattere spurio prima di Edison Risolve.</strong>
+        <p>H3 visualizzato con simbolo residuo: <code>️ Edison Risolve: assistenza casa</code>.</p>
+        <p class="evidence">Fix: rimuovere il carattere spurio.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Disdetta Edison</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/disdetta/</p>
+    <div class="summary">
+      <span class="pill critical">2 critici</span>
+      <span class="pill medium">4 medi</span>
+      <span class="pill low">0 bassi</span>
+      <span class="pill">Verdetto: da revisionare</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Indirizzo postale Edison errato.</strong>
+        <p>La pagina indica <code>Codice Postale 94, 20080 - BASIGLIO (MI)</code>. La pagina contatti Edison ufficiale riporta <code>Casella postale 94, 20079 Basiglio (MI)</code>.</p>
+        <p class="evidence">Fix: correggere CAP e dicitura in <code>Casella postale 94, 20079 Basiglio (MI)</code>.</p>
+      </li>
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Costi disdetta Edison non confermati come importi ufficiali.</strong>
+        <p>La pagina afferma <code>23 € + IVA</code> per energia elettrica e <code>53 € + IVA</code> per gas. La fonte Edison sulla disdetta consultata non espone questi importi come costi standard Edison; parla di procedura, dati necessari e canali.</p>
+        <p class="evidence">Fix: rimuovere importi o attribuirli solo se presenti in condizioni contrattuali ufficiali aggiornate.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Chiusura entro 7 giorni lavorativi formulata come certezza.</strong>
+        <p>La pagina dice che la chiusura avviene entro <code>7 giorni lavorativi</code>. Senza distinguere tempi tecnici del distributore e condizioni contrattuali, il claim è troppo assoluto.</p>
+        <p class="evidence">Fix: formulare come tempistica indicativa o da confermare nelle comunicazioni Edison/distributore.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor generiche negli articoli correlati.</strong>
+        <p>Tre link usano <code>Leggi l'articolo</code>.</p>
+        <p class="evidence">Fix: <code>contatti Edison</code>, <code>recensioni Edison</code>, <code>quando arriva la bolletta Edison</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target.</strong>
+        <p>Gulpease: <code>57,3</code>, <code>54,8</code>, <code>50,1</code>. Due campioni sotto target.</p>
+        <p class="evidence">Fix: spezzare "Quanto costa", "Contatti utili" e "Deposito cauzionale".</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Pagina in italiano con <code>lang="en"</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Bolletta Edison</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/bolletta/</p>
+    <div class="summary">
+      <span class="pill critical">1 critico</span>
+      <span class="pill medium">5 medi</span>
+      <span class="pill low">2 bassi</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Sezione maggior tutela obsoleta/imprecisa.</strong>
+        <p>La pagina afferma che Edison offre servizi nel regime tutelato per energia elettrica e gas naturale. Nel 2026 il contesto tutela/STG va distinto con precisione; per il gas la tutela domestica ordinaria è terminata e per l'elettricità restano casistiche specifiche.</p>
+        <p class="evidence">Fix: aggiornare la sezione distinguendo mercato libero, clienti vulnerabili e Servizio a Tutele Graduali.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Metodi pagamento non confermati nel dettaglio.</strong>
+        <p>La pagina cita Google Pay, Apple Pay, Satispay, MyBank e Hype. Le fonti Edison generali confermano pagamento online/domiciliazione/bollettino/bonifico/carta, ma non tutti questi wallet come metodi Edison sempre disponibili.</p>
+        <p class="evidence">Fix: formulare "dove disponibili" o verificare su fonte Edison specifica.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Heading quality sotto standard.</strong>
+        <p>YELLOW: <code>Bolletta Gas Edison: quali sono le voci principali?</code>, <code>La Bolletta Edison per il Servizio di Maggior Tutela</code>, <code>My Edison Fatture: quali sono i servizi disponibili?</code>, <code>Bollette Edison non pagate: cosa fare in questo caso?</code>.</p>
+        <p class="evidence">Fix: rendere heading più naturali e meno title-case.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target.</strong>
+        <p>Gulpease: <code>58,4</code>, <code>47,8</code>, <code>50,3</code>. Due campioni sotto target.</p>
+        <p class="evidence">Fix: semplificare sezioni lettura bolletta, pagamenti e morosità.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor interne mismatch.</strong>
+        <p><code>Scopri ora la classifica</code>, <code>offerta scelta</code>, <code>termine di scadenza</code> hanno match nullo o debole rispetto ai target.</p>
+        <p class="evidence">Fix: usare <code>offerte luce più convenienti</code>, <code>offerte Edison</code>, <code>quando arriva la bolletta Edison</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Pagina in italiano con <code>lang="en"</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Meta title con refuso.</strong>
+        <p><code>come leggera</code> invece di <code>come leggerla</code>.</p>
+        <p class="evidence">Fix: correggere title.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>H1 con accordo errato.</strong>
+        <p><code>gestirne tutte i pagamenti</code>.</p>
+        <p class="evidence">Fix: <code>gestirne tutti i pagamenti</code> o <code>gestire tutti i pagamenti</code>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Spendi e Riprendi Edison</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/spendi-riprendi/</p>
+    <div class="summary">
+      <span class="pill critical">1 critico</span>
+      <span class="pill medium">5 medi</span>
+      <span class="pill low">0 bassi</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Programma promozionale senza date/regolamento espliciti.</strong>
+        <p>La pagina presenta Spendi e Riprendi come programma attivo e dettaglia punti, badge, premi e sconti. Le condizioni Edison trovate indicano scadenze/regole temporali dell'iniziativa; senza date in pagina il contenuto rischia di essere obsoleto o non valido.</p>
+        <p class="evidence">Fix: aggiungere periodo di validità, regolamento ufficiale e data di aggiornamento dei premi.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Premi e punti non verificabili nel testo.</strong>
+        <p>Claim come <code>fino a 30€ al mese</code>, badge <code>Player</code>, <code>Sapientone</code>, <code>Fedelissimo</code> e punti assegnati non hanno fonte o data accanto.</p>
+        <p class="evidence">Fix: citare regolamento Edison e data di validità.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Heading troppo lungo.</strong>
+        <p><code>Differenze tra EdisonVille e Spendi e Riprendi: come è cambiato il programma fedeltà di Edison</code> è lungo <code>94</code> caratteri.</p>
+        <p class="evidence">Fix: <code>EdisonVille e Spendi e Riprendi: cosa cambia</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor generiche negli articoli correlati.</strong>
+        <p>Tre link usano <code>Leggi l'articolo</code>; <code>La Classifica</code> è mismatch con il target.</p>
+        <p class="evidence">Fix: <code>offerte Edison</code>, <code>contatti Edison</code>, <code>bolletta Edison</code>, <code>offerte luce PLACET</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target in sezione centrale.</strong>
+        <p>Gulpease: <code>58,3</code>, <code>46,9</code>, <code>58,6</code>. Il secondo campione è sotto target.</p>
+        <p class="evidence">Fix: alleggerire "Come funziona" e "Premi".</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Pagina in italiano con <code>lang="en"</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Modulo Edison</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/modulo/</p>
+    <div class="summary">
+      <span class="pill critical">1 critico</span>
+      <span class="pill medium">5 medi</span>
+      <span class="pill low">1 basso</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Indirizzo postale Edison errato.</strong>
+        <p>La pagina indica <code>CP 94, 20080 Basiglio MI</code>. Edison ufficiale riporta <code>Casella postale 94, 20079 Basiglio (MI)</code>.</p>
+        <p class="evidence">Fix: correggere CAP e dicitura.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Decorrenza ripensamento formulata male.</strong>
+        <p>La pagina dice che il modulo va inviato entro 14 giorni dalla <code>comunicazione di attivazione</code>. La fonte Edison parla di ripensamento entro 14 giorni dalla sottoscrizione/conclusione del contratto.</p>
+        <p class="evidence">Fix: correggere la decorrenza.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Elenco moduli non perfettamente allineato alla fonte Edison.</strong>
+        <p>La fonte Edison "Moduli Casa" mostra moduli ufficiali come ripensamento, variazione uso, distacco luce, distacco gas, eccezione prescrizione e reclami. La pagina Papernest aggiunge categorie e naming che vanno verificati uno per uno.</p>
+        <p class="evidence">Fix: riallineare titoli dei moduli ai nomi ufficiali Edison.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor generiche.</strong>
+        <p><code>voltura</code>, <code>allaccio</code>, <code>subentro</code>, <code>disdetta</code> sono anchor generiche.</p>
+        <p class="evidence">Fix: <code>voltura Edison</code>, <code>allaccio Edison</code>, <code>subentro Edison</code>, <code>disdetta Edison</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target su tutta la pagina.</strong>
+        <p>Gulpease: <code>43,2</code>, <code>52,9</code>, <code>49,8</code>. Tutti i campioni sono sotto target.</p>
+        <p class="evidence">Fix: riscrivere in frasi più brevi, soprattutto sezioni "modulistica" e "ripensamento".</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Pagina in italiano con <code>lang="en"</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Title con spazio non-break finale.</strong>
+        <p><code>Edison moduli: tutta la modulistica di cui hai bisogno&nbsp;</code>.</p>
+        <p class="evidence">Fix: rimuovere spazio finale.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Recensioni Edison</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/recensioni/</p>
+    <div class="summary">
+      <span class="pill critical">1 critico</span>
+      <span class="pill medium">5 medi</span>
+      <span class="pill low">1 basso</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Rating Trustpilot probabilmente obsoleto/non verificato.</strong>
+        <p>La pagina riporta <code>4,1 su 5</code> come rating Trustpilot. Le fonti esterne aggiornate indicano valori diversi per Edison Energia; senza data di rilevazione e link diretto al profilo Trustpilot, il claim è instabile.</p>
+        <p class="evidence">Fix: aggiornare rating, numero recensioni e data controllo, oppure rimuovere il dato numerico.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Valutazioni per categoria senza dati visibili.</strong>
+        <p>La tabella "Prezzi e Tariffe / Assistenza Clienti / Facilità di Gestione / Trasparenza / Affidabilità" appare come sintesi ma non esplicita valori, metodo o fonte.</p>
+        <p class="evidence">Fix: aggiungere valori reali e metodologia, oppure rimuovere la tabella.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Heading title-case eccessivo.</strong>
+        <p>YELLOW: <code>Recensioni su Edison Energia: valutazioni degli utenti (fonte Trustpilot)</code>, <code>Recensioni positive su Edison Energia</code>, <code>Recensioni negative su Edison Energia</code>.</p>
+        <p class="evidence">Fix: ridurre title-case e formulazioni duplicate.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor generiche negli articoli correlati.</strong>
+        <p>Tre link usano <code>Leggi l'articolo</code>.</p>
+        <p class="evidence">Fix: <code>bolletta Edison</code>, <code>offerte Edison</code>, <code>area clienti Edison</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target.</strong>
+        <p>Gulpease: <code>46,1</code>, <code>51,6</code>, <code>55,6</code>. Due campioni sotto target.</p>
+        <p class="evidence">Fix: alleggerire sezioni recensioni positive/negative e analisi Papernest.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Pagina in italiano con <code>lang="en"</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Immagini con alt vuoti.</strong>
+        <p>Il parser rileva più immagini con alt vuoto nella pagina recensioni.</p>
+        <p class="evidence">Fix: aggiungere alt descrittivi o marcare decorative se previsto dal componente.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Metriche Tecniche</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Pagina</th>
+          <th>Word count article</th>
+          <th>Gulpease</th>
+          <th>Heading score</th>
+          <th>Internal link issue principali</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>quando-arriva</td><td>1719</td><td>54,0 / 48,3 / 52,6</td><td>2 YELLOW</td><td>11 issue su 16 link non-current</td></tr>
+        <tr><td>numero-verde</td><td>1750</td><td>66,8 / 49,6 / 56,4</td><td>page green</td><td>11 issue su 14 link non-current</td></tr>
+        <tr><td>area-clienti</td><td>1131</td><td>56,1 / 47,8 / 58,0</td><td>page green</td><td>13 issue su 17 link non-current</td></tr>
+        <tr><td>disdetta</td><td>1605</td><td>57,3 / 54,8 / 50,1</td><td>page green</td><td>10 issue su 16 link non-current</td></tr>
+        <tr><td>bolletta</td><td>2033</td><td>58,4 / 47,8 / 50,3</td><td>4 YELLOW + H1 lungo</td><td>9 issue su 16 link non-current</td></tr>
+        <tr><td>spendi-riprendi</td><td>1231</td><td>58,3 / 46,9 / 58,6</td><td>2 heading lunghi</td><td>10 issue su 12 link non-current</td></tr>
+        <tr><td>modulo</td><td>1250</td><td>43,2 / 52,9 / 49,8</td><td>1 YELLOW</td><td>10 issue su 16 link non-current</td></tr>
+        <tr><td>recensioni</td><td>1183</td><td>46,1 / 51,6 / 55,6</td><td>3 YELLOW</td><td>9 issue su 10 link non-current</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Fonti Consultate</h2>
+    <ul class="sources">
+      <li><a href="https://www.edisonenergia.it/edison/assistenza/contatti">Edison Energia - Contatti</a></li>
+      <li><a href="https://www.edisonenergia.it/edison/informazioni-e-moduli-utili/moduli-casa">Edison Energia - Moduli Casa</a></li>
+      <li><a href="https://www.edisonenergia.it/edison/tips/contratti/disdetta-luce-gas">Edison Energia - Disdetta luce e gas</a></li>
+      <li><a href="https://www.edisonenergia.it/edison/tips/bollette/frequenza-emissione-bolletta-gas">Edison Energia - Frequenza emissione bolletta gas</a></li>
+      <li><a href="https://www.edisonenergia.it/edison/tips/bollette/pagare-bolletta-online">Edison Energia - Pagare bolletta online</a></li>
+      <li><a href="https://www.edisonenergia.it/edison/casa/luce-e-gas/dynamic-luce-e-gas">Edison Energia - Dynamic Luce e Gas</a></li>
+      <li><a href="https://www.edisonenergia.it/edison/informazioni-e-moduli-utili/decreto-bollette-2026">Edison Energia - Decreto Bollette 2026 / Spendi&amp;Riprendi</a></li>
+      <li><a href="https://it.trustpilot.com/review/www.edisonenergia.it">Trustpilot - Edison Energia</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

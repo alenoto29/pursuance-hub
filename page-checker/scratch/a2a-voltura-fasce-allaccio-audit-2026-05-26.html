@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Checker Report - A2A Voltura, Fasce Orarie e Allaccio - 2026-05-26</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #637087;
+      --line: #dfe5ef;
+      --critical: #b42318;
+      --medium: #b54708;
+      --low: #475467;
+      --code: #f2f4f7;
+      --accent: #3556d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 18px 56px;
+    }
+    header, section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.2; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; margin-bottom: 12px; }
+    h3 { font-size: 17px; margin: 14px 0 8px; }
+    p { margin: 8px 0; }
+    a { color: var(--accent); }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      background: #fbfcff;
+    }
+    .muted { color: var(--muted); }
+    .url {
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--code);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+    .pill {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .pill.critical { color: var(--critical); border-color: #f4b7ae; background: #fff4f2; }
+    .pill.medium { color: var(--medium); border-color: #fedf89; background: #fffaeb; }
+    .pill.low { color: var(--low); border-color: #d0d5dd; background: #f9fafb; }
+    ol.findings {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    li.finding {
+      border-left: 4px solid var(--line);
+      padding: 12px 14px;
+      background: #fcfcfd;
+      border-radius: 6px;
+    }
+    li.finding.critical { border-left-color: var(--critical); }
+    li.finding.medium { border-left-color: var(--medium); }
+    li.finding.low { border-left-color: var(--low); }
+    .severity {
+      display: inline-block;
+      min-width: 76px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+    .critical .severity { color: var(--critical); }
+    .medium .severity { color: var(--medium); }
+    .low .severity { color: var(--low); }
+    .evidence {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    code {
+      background: var(--code);
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      padding: 9px 8px;
+    }
+    th { color: var(--muted); font-weight: 700; }
+    .sources li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Page Checker Report - A2A Voltura, Fasce Orarie e Allaccio</h1>
+    <p class="muted">Esecuzione del 2026-05-26. Output HTML generato da fetch live, parsing tecnico locale, scoring heading, Gulpease, link-pool audit e fact-check su fonti A2A/ARERA/Unareti.</p>
+    <div class="meta">
+      <div class="box">
+        <h3>Input</h3>
+        <p><span class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/voltura/</span></p>
+        <p><span class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/fasce-orarie/</span></p>
+        <p><span class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/allaccio/</span></p>
+      </div>
+      <div class="box">
+        <h3>Script locali usati</h3>
+        <p><code>page-checker/scratch/parse_html.js</code></p>
+        <p><code>page-checker/Script pyton/score_headings.py</code></p>
+        <p><code>page-checker/Script pyton/compute_gulpease.py</code></p>
+      </div>
+      <div class="box">
+        <h3>File sorgente scaricati</h3>
+        <p><code>a2a-voltura-page_2026-05-26.html</code></p>
+        <p><code>a2a-fasce-orarie-page_2026-05-26.html</code></p>
+        <p><code>a2a-allaccio-page_2026-05-26.html</code></p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Voltura A2A</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/voltura/</p>
+    <div class="summary">
+      <span class="pill critical">1 critico</span>
+      <span class="pill medium">4 medi</span>
+      <span class="pill low">1 basso</span>
+      <span class="pill">Verdetto: fix necessari</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Tabella costi voltura non allineata alle fonti A2A.</strong>
+        <p>La pagina riporta <code>25,88 € + IVA</code> di oneri amministrativi, <code>23 € + IVA</code> di oneri gestione, deposito cauzionale solo con bollettino e IVA <code>10% luce / 22% gas</code>. Le fonti A2A usano valori e casistiche diverse: costo regolato <code>25,81 €</code>, quota commerciale <code>23 €</code>, condizioni particolari per voltura mortis causa e costi differenziati tra mercato libero/tutele/servizi territoriali.</p>
+        <p class="evidence">Fix: sostituire la tabella con importi A2A correnti e nota per mercato libero, tutele e voltura mortis causa.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Voltura mortis causa incompleta.</strong>
+        <p>La sezione dice solo che la pratica può richiedere tempistiche diverse e consiglia di contattare il servizio clienti. La fonte A2A specifica invece una casistica dedicata: per coniuge, convivente, erede o familiare del defunto può non essere applicato il costo amministrativo e le tempistiche indicate sono diverse dalla voltura standard.</p>
+        <p class="evidence">Fix: aggiungere una frase con gratuità/casistiche e tempi indicati da A2A.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Leggibilità sotto target nella seconda metà della pagina.</strong>
+        <p>Gulpease su 3 campioni: <code>55,3</code>, <code>52,8</code>, <code>54,5</code>. Due campioni sono sotto il target interno <code>55-70</code>.</p>
+        <p class="evidence">Fix: spezzare i periodi nelle sezioni "Modulo", "Costi" e "Tempistiche".</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato.</strong>
+        <p>Il documento è in italiano, ma il markup principale ha <code>&lt;html class="scroll-smooth" lang="en"&gt;</code>.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Internal link con anchor generica/mismatch.</strong>
+        <p>Anchor <code>La Classifica</code> verso offerte gas convenienti e <code>guida completa sulla voltura del contatore</code> hanno match debole rispetto al fingerprint del target; alcuni link compara A2A non risultano nel <code>link_pool.json</code> locale.</p>
+        <p class="evidence">Fix: usare anchor più descrittive, ad esempio <code>offerte gas più convenienti</code> e <code>voltura luce e gas</code>; aggiornare link pool se i compara sono pubblicati.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>CTA/cluster editoriale nel body gonfia il conteggio link.</strong>
+        <p>Il parser trova <code>106</code> link interni totali, ma solo <code>15</code> link editoriali non-TOC dentro l'article. La sezione "Compara i valori di A2A" rischia di alterare metriche e audit link se non esclusa come modulo template.</p>
+        <p class="evidence">Fix: trattare il cluster compara come componente, non come internal linking editoriale.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Fasce Orarie A2A</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/fasce-orarie/</p>
+    <div class="summary">
+      <span class="pill critical">2 critici</span>
+      <span class="pill medium">5 medi</span>
+      <span class="pill low">1 basso</span>
+      <span class="pill">Verdetto: da revisionare</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Prezzi delle offerte biorarie A2A non allineati alle fonti ufficiali.</strong>
+        <p>La tabella riporta, tra gli altri, A2A Click <code>0,1470 €/kWh</code> F1 e <code>0,1264 €/kWh</code> F23, A2A Full <code>0,14801 €/kWh</code> F1 e <code>0,14630 €/kWh</code> F23, Smart Casa <code>PUN + 0,028996 €/kWh</code>. Le pagine ufficiali A2A correnti riportano valori diversi per Click, Full e Smart Casa.</p>
+        <p class="evidence">Fix: aggiornare la tabella con i prezzi ufficiali A2A e indicare data di validità/offerta.</p>
+      </li>
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Tabella PLACET e confronto monoraria/bioraria incoerenti.</strong>
+        <p>La pagina mostra PLACET Fissa con valori diversi in due punti: prima <code>0,19900 / 0,19751 €/kWh</code>, poi <code>0,21560 / 0,20730 €/kWh</code>. L'utente vede quindi due prezzi non coerenti per la stessa offerta.</p>
+        <p class="evidence">Fix: mantenere una sola versione dei prezzi PLACET e riallinearla alla scheda ufficiale A2A aggiornata.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Prezzi senza data di validità accanto alle tabelle.</strong>
+        <p>Le tabelle contengono prezzi energia ma non riportano una data di validità o data controllo vicino ai dati. Per offerte energia, il page-checker marca questo come finding automatico.</p>
+        <p class="evidence">Fix: aggiungere sotto le tabelle una nota tipo "Prezzi verificati il 26/05/2026, condizioni valide secondo schede A2A".</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Claim troppo assoluto sulla convenienza delle fasce serali/notturne.</strong>
+        <p>La pagina afferma che il prezzo è "più basso nelle ore serali, notturne e nei weekend". È vero per molte offerte biorarie a prezzo fisso, ma non va formulato come regola generale per tutte le offerte del mercato libero o indicizzate.</p>
+        <p class="evidence">Fix: riscrivere in modo condizionale: "nelle offerte biorarie il prezzo F23 può essere inferiore alla F1, secondo le condizioni economiche sottoscritte".</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Heading con segnali spam/title case.</strong>
+        <p>Lo score heading marca <code>A2A Fasce Orarie F1, F2, F3: Le offerte biorarie di A2A</code> come YELLOW: keyword density alta e title case eccessivo.</p>
+        <p class="evidence">Fix: riscrivere in <code>Offerte biorarie A2A: prezzi F1 e F23</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor generiche negli articoli correlati.</strong>
+        <p>Tre link usano <code>Leggi l'articolo</code> verso offerte A2A, A2A Business e bolletta A2A. L'anchor non descrive il target.</p>
+        <p class="evidence">Fix: sostituire con <code>offerte A2A</code>, <code>A2A Business</code>, <code>bolletta A2A</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato e leggibilità sotto target.</strong>
+        <p>Il markup ha <code>lang="en"</code>. Gulpease su 3 campioni: <code>54,5</code>, <code>51,0</code>, <code>59,3</code>; due campioni sono sotto target.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code> e accorciare periodi nelle sezioni prezzi/convenienza.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Micro-refuso di punteggiatura.</strong>
+        <p>Nel paragrafo sulle offerte A2A compare <code>A2A ,dove</code>.</p>
+        <p class="evidence">Fix: correggere in <code>A2A, dove</code>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Allaccio A2A</h2>
+    <p class="url">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/allaccio/</p>
+    <div class="summary">
+      <span class="pill critical">2 critici</span>
+      <span class="pill medium">6 medi</span>
+      <span class="pill low">2 bassi</span>
+      <span class="pill">Verdetto: da revisionare</span>
+    </div>
+    <ol class="findings">
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Costi allaccio presentati come stime puntuali non verificabili.</strong>
+        <p>La tabella indica <code>Contributo fisso A2A 35 € + IVA</code>, allaccio gas <code>200-600 €</code>, allaccio luce <code>180-500 €</code>, attivazione contatore <code>30-45 €</code>. Per allaccio luce/gas il costo effettivo dipende dal preventivo del distributore; le fonti ufficiali A2A/Unareti non supportano questi range come prezzi A2A standard.</p>
+        <p class="evidence">Fix: sostituire i range con "preventivo del distributore" e indicare solo eventuali costi commerciali ufficiali documentati.</p>
+      </li>
+      <li class="finding critical">
+        <span class="severity">Critico</span><strong>Tempistica gas "fino a 120 giorni" formulata in modo fuorviante.</strong>
+        <p>La pagina dice <code>Attivazione del contatore gas: fino a 120 giorni solari dalla verifica documentale</code>. Nelle procedure gas il riferimento a 120 giorni riguarda la finestra massima per inviare/completare documentazione e accertamento, non una durata standard di attivazione del contatore da comunicare così all'utente.</p>
+        <p class="evidence">Fix: distinguere tempi di preventivo/lavori, accertamento documentale e attivazione effettiva dopo esito positivo.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Ruolo A2A/distributore semplificato troppo.</strong>
+        <p>La pagina dice che se il comune non è coperto dal Gruppo A2A bisogna contattare il distributore competente. La procedura va formulata meglio: il distributore esegue i lavori tecnici, ma la richiesta può passare dal venditore quando l'allaccio è collegato all'attivazione di una fornitura.</p>
+        <p class="evidence">Fix: separare "solo posa contatore" da "allaccio + contratto di fornitura".</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Canali documento/contatti con terminologia legacy.</strong>
+        <p>La pagina cita invio moduli "via fax" e email corporate generiche come <code>info@a2a.eu</code>, <code>infomi@a2a.eu</code>, <code>infobg@a2a.eu</code>. Per pratiche operative A2A è meglio rimandare a sportelli, area clienti, canali pratica e numero verde ufficiale.</p>
+        <p class="evidence">Fix: rimuovere il fax se non confermato dalla modulistica corrente e usare contatti specifici per pratiche energia.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Heading H1 troppo lungo e H2 YELLOW.</strong>
+        <p>H1: <code>Allaccio A2A: scopri procedura, costi, tempistiche e tutta la documentazione necessaria</code> è lungo <code>87</code> caratteri. Lo score marca anche <code>Documenti per allaccio A2A: modulistica, POD e PDR</code> come YELLOW per title case e struttura colon.</p>
+        <p class="evidence">Fix: H1 più asciutto, ad esempio <code>Allaccio A2A: procedura, costi e documenti</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Attributo lingua HTML errato e leggibilità sotto target.</strong>
+        <p>Il markup ha <code>lang="en"</code>. Gulpease su 3 campioni: <code>57,2</code>, <code>45,7</code>, <code>53,4</code>; due campioni sono sotto target e il secondo è molto distante.</p>
+        <p class="evidence">Fix: impostare <code>lang="it"</code> e spezzare sezioni "Costi", "Tempi" e "FAQ".</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Anchor generiche e mismatch.</strong>
+        <p>Anchor <code>Scopri ora la classifica</code>, <code>Subentro</code>, <code>Voltura</code> e due <code>Leggi l'articolo</code> non sono abbastanza descrittive. Il link "Scopri ora la classifica" ha match <code>0,00</code> con il target "Offerte luce più convenienti".</p>
+        <p class="evidence">Fix: usare <code>offerte luce più convenienti</code>, <code>subentro A2A</code>, <code>voltura A2A</code>, <code>fasce orarie A2A</code>, <code>offerte A2A</code>.</p>
+      </li>
+      <li class="finding medium">
+        <span class="severity">Medio</span><strong>Target compara non presenti nel link pool locale.</strong>
+        <p>Come nelle altre pagine A2A, diversi URL <code>/compara/a2a-o-...</code> non risultano nel <code>link_pool.json</code>. Secondo la reference internal-linking, un target assente dal pool va verificato prima di considerarlo valido.</p>
+        <p class="evidence">Fix: aggiornare il pool se le pagine sono nel catalogo WP; altrimenti sostituire i link.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Carattere spurio prima di "Autorizzazione edilizia".</strong>
+        <p>Nella lista documenti compare un simbolo residuo prima della voce: <code>️ Autorizzazione edilizia</code>.</p>
+        <p class="evidence">Fix: rimuovere il carattere spurio.</p>
+      </li>
+      <li class="finding low">
+        <span class="severity">Basso</span><strong>Refuso in FAQ.</strong>
+        <p>Nella FAQ compare <code>non è scegliibile dal cliente</code>.</p>
+        <p class="evidence">Fix: correggere in <code>non è scegliibile</code> → <code>non è scelto dal cliente</code> oppure <code>non può essere scelto dal cliente</code>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Metriche Tecniche</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Pagina</th>
+          <th>Word count parser</th>
+          <th>Link interni article</th>
+          <th>Heading score</th>
+          <th>Gulpease campioni</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Voltura A2A</td>
+          <td>1611 approx parser; 1106 article pulito</td>
+          <td>26 totali; 15 non-TOC editoriali</td>
+          <td>page avg ai 5,7 / spam 4,3; tutti GREEN</td>
+          <td>55,3 · 52,8 · 54,5</td>
+        </tr>
+        <tr>
+          <td>Fasce Orarie A2A</td>
+          <td>2106 approx parser; 1594 article pulito</td>
+          <td>21 totali; 17 non-TOC editoriali</td>
+          <td>1 H2 YELLOW; page avg ai 2,9 / spam 7,9</td>
+          <td>54,5 · 51,0 · 59,3</td>
+        </tr>
+        <tr>
+          <td>Allaccio A2A</td>
+          <td>2143 approx parser; 1586 article pulito</td>
+          <td>16 non-TOC editoriali</td>
+          <td>1 H2 YELLOW; H1 87 caratteri</td>
+          <td>57,2 · 45,7 · 53,4</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Fonti Consultate</h2>
+    <ul class="sources">
+      <li><a href="https://www.a2a.it/magazine/energia-per-la-casa/voltura-o-subentro-differenza-e-modalita-di-attivazione">A2A Magazine - voltura o subentro</a></li>
+      <li><a href="https://www.a2a.it/casa/a2a-click">A2A Click - pagina ufficiale A2A</a></li>
+      <li><a href="https://www.a2a.it/casa/a2a-full">A2A Full - pagina ufficiale A2A</a></li>
+      <li><a href="https://www.a2a.it/casa/smart-casa">Smart Casa - pagina ufficiale A2A</a></li>
+      <li><a href="https://www.a2a.it/casa/a2a-easy">A2A Easy - pagina ufficiale A2A</a></li>
+      <li><a href="https://www.a2a.it/casa/placetfissa">PLACET Fissa - pagina ufficiale A2A</a></li>
+      <li><a href="https://www.arera.it/atlante-per-il-consumatore/elettricita/la-bolletta/il-prezzo-dellenergia/che-cosa-sono-le-fasce-orarie">ARERA - fasce orarie</a></li>
+      <li><a href="https://www.unareti.it/">Unareti - procedure e contatti distributore</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

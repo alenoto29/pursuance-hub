@@ -1,0 +1,1419 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "entity",
+    "languages": [
+      "markdown",
+      "python",
+      "unknown"
+    ],
+    "frameworks": [],
+    "description": "Python data pipeline for technical and semantic SEO analysis of papernest.it, working toward a live self-updating dashboard backed by structured, tested data. Numbered pipeline scripts (00_parse_export -> 03_viz) each pair one pure testable function with a main() that handles I/O.",
+    "analyzedAt": "2026-05-22T10:09:05.315682+00:00",
+    "gitCommitHash": "9c2299ab76a0d3414850c98a556a872ec2b2004a"
+  },
+  "nodes": [
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "Guida operativa del progetto entity: scopo (SEO tecnica/semantica di papernest.it), stato corrente (step 2 pipeline v2 + viz drill-down), struttura cartelle, convenzioni pipeline numerata e tabella di model-routing con limit-guard.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "project-guide",
+        "conventions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:RECAP.md",
+      "type": "document",
+      "name": "RECAP.md",
+      "filePath": "RECAP.md",
+      "summary": "Documento di contesto storico e decisioni del progetto entity: visione, decisioni provvisorie della sessione grill-me, lavoro tecnico v1 (filtraggio inventory, clusterizzazione, metriche interlinking), findings e domande aperte.",
+      "tags": [
+        "documentation",
+        "project-history",
+        "decisions",
+        "context"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/00_parse_export.py",
+      "type": "file",
+      "name": "00_parse_export.py",
+      "filePath": "scripts/00_parse_export.py",
+      "summary": "Primo step della pipeline: parsa l'export CSV del sito e robots.txt, costruisce l'inventory delle pagine interne (con filtro disallow e dedup) e il grafo dei link interni estraendo gli href dai contenuti HTML.",
+      "tags": [
+        "entry-point",
+        "data-pipeline",
+        "parsing",
+        "serialization",
+        "html-parsing",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Estrae link con doppia strategia: BeautifulSoup più un fallback regex (_HREF_RE) per recuperare href persi dal parser."
+    },
+    {
+      "id": "file:scripts/01_fornitori_subset.py",
+      "type": "file",
+      "name": "01_fornitori_subset.py",
+      "filePath": "scripts/01_fornitori_subset.py",
+      "summary": "Secondo step: ritaglia il sottografo del cluster fornitori, calcola hop path-based, ruolo (madre/sottopagina/cluster root), colore di salute dell'interlinking e violazioni di profondità per generare la fornitori_map usata da report e viz.",
+      "tags": [
+        "data-pipeline",
+        "clustering",
+        "graph-analysis",
+        "seo-metrics",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "build_cluster_map è una funzione molto ampia (~240 righe) che concentra tutta la logica di colore/salute; usa un classificatore di madre iniettabile e un fallback hub-links per robustezza al CSV quoting bug."
+    },
+    {
+      "id": "file:scripts/01b_knowledge_graph.py",
+      "type": "file",
+      "name": "01b_knowledge_graph.py",
+      "filePath": "scripts/01b_knowledge_graph.py",
+      "summary": "Costruisce il knowledge graph entità-relazioni: deriva entità fornitore e concetto, indicizza alias con regex master, conta menzioni nei testi e genera edge di tipo link e mention tra pagine ed entità.",
+      "tags": [
+        "data-pipeline",
+        "knowledge-graph",
+        "entity-extraction",
+        "nlp",
+        "serialization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/01c_alias_prep.py",
+      "type": "file",
+      "name": "01c_alias_prep.py",
+      "filePath": "scripts/01c_alias_prep.py",
+      "summary": "Prepara un night-run per l'estrazione alias: estrae il testo dei body dei fornitori, costruisce i prompt per ciascuno slug e scrive cartella prompts/raw, config e launcher eseguibile per il batch notturno (Ollama/DeepSeek).",
+      "tags": [
+        "data-pipeline",
+        "prompt-generation",
+        "batch-processing",
+        "automation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/01d_alias_merge.py",
+      "type": "file",
+      "name": "01d_alias_merge.py",
+      "filePath": "scripts/01d_alias_merge.py",
+      "summary": "Chiude il ciclo alias: ripulisce l'output del night-run (ANSI, blocchi think), parsa e filtra gli alias proposti, costruisce una proposal con report di merge e applica il merge negli overrides fornitore con backup.",
+      "tags": [
+        "data-pipeline",
+        "parsing",
+        "validation",
+        "merge",
+        "automation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/02_report.py",
+      "type": "file",
+      "name": "02_report.py",
+      "filePath": "scripts/02_report.py",
+      "summary": "Step di reporting: trasforma la fornitori_map in un report markdown con summary, distribuzione hop, sezioni per flag (red/yellow) e dettaglio salute interlinking raggruppato per fornitore.",
+      "tags": [
+        "data-pipeline",
+        "reporting",
+        "markdown",
+        "seo-metrics",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/03_viz.py",
+      "type": "file",
+      "name": "03_viz.py",
+      "filePath": "scripts/03_viz.py",
+      "summary": "Ultimo step: incorpora cluster data e knowledge graph in un template HTML self-contained (visualizzazione a due livelli con dagre), salva la viz statica e la serve via HTTP server locale aprendo il browser.",
+      "tags": [
+        "data-pipeline",
+        "visualization",
+        "html-generation",
+        "web-server",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "File molto grande (1281 righe) dominato da un HTML_TEMPLATE inline con CSS/JS dagre; la logica Python si riduce a tre funzioni (embed dati, serve, main)."
+    },
+    {
+      "id": "file:scripts/_lib.py",
+      "type": "file",
+      "name": "_lib.py",
+      "filePath": "scripts/_lib.py",
+      "summary": "Modulo di utilità condiviso dalla pipeline: normalizzazione URL (https/www + trailing slash, strip query/fragment), test di appartenenza al dominio interno e helper load/save JSON.",
+      "tags": [
+        "utility",
+        "url-handling",
+        "serialization",
+        "shared-lib",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/hub_links_fallback.py",
+      "type": "file",
+      "name": "hub_links_fallback.py",
+      "filePath": "scripts/hub_links_fallback.py",
+      "summary": "Modulo dati di fallback con la lista ground-truth delle 110 madri linkate dal body del hub fornitori, usato da 01_fornitori_subset quando il grafo non cattura gli edge in uscita dal cluster root.",
+      "tags": [
+        "data-model",
+        "fallback",
+        "constants",
+        "seo-metrics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/tests/run_tests.py",
+      "type": "file",
+      "name": "run_tests.py",
+      "filePath": "scripts/tests/run_tests.py",
+      "summary": "Runner di test minimale: esegue ciascun file test_*.py via subprocess pytest, raccoglie i fallimenti e restituisce un exit code aggregato.",
+      "tags": [
+        "test",
+        "test-runner",
+        "automation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/tests/test_fornitori_subset.py",
+      "type": "file",
+      "name": "test_fornitori_subset.py",
+      "filePath": "scripts/tests/test_fornitori_subset.py",
+      "summary": "Suite di test per 01_fornitori_subset: verifica filtro prefisso, hop e ruoli, regole colore sottopagina/madre, subtree size/health, stati madre L1, violazioni profondità, normalizzazione URL e fallback hub.",
+      "tags": [
+        "test",
+        "graph-analysis",
+        "clustering"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Usa import dinamico via importlib e un piccolo helper di monkeypatch (_run_with_monkeypatch) per isolare le dipendenze del modulo testato."
+    },
+    {
+      "id": "file:scripts/tests/test_lib.py",
+      "type": "file",
+      "name": "test_lib.py",
+      "filePath": "scripts/tests/test_lib.py",
+      "summary": "Test per _lib: copre normalize_url (trailing slash, strip query/fragment, forzatura host https/www) e is_internal (papernest vs esterni, fragment-only, URL protocol-relative).",
+      "tags": [
+        "test",
+        "url-handling",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/tests/test_parse_export.py",
+      "type": "file",
+      "name": "test_parse_export.py",
+      "filePath": "scripts/tests/test_parse_export.py",
+      "summary": "Test per 00_parse_export: verifica parse_records (strip BOM), parse_robots_disallow (formato concatenato e wildcard), derive_path_meta, build_inventory (dedup root/robots, shape nodi) ed extract_links/build_graph.",
+      "tags": [
+        "test",
+        "parsing",
+        "graph-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/tests/test_report.py",
+      "type": "file",
+      "name": "test_report.py",
+      "filePath": "scripts/tests/test_report.py",
+      "summary": "Test per 02_report: verifica che render_report produca summary, elenco pagine red, distribuzione hop e sezione per fornitore.",
+      "tags": [
+        "test",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/tests/test_viz.py",
+      "type": "file",
+      "name": "test_viz.py",
+      "filePath": "scripts/tests/test_viz.py",
+      "summary": "Test per 03_viz: verifica che build_viz_html produca un singolo file HTML con dati embedded (nessun placeholder residuo), CDN dagre, due livelli, sidebar/filtri, classi stato L1 e corretto escape della chiusura script.",
+      "tags": [
+        "test",
+        "visualization",
+        "html-generation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/00_parse_export.py:parse_records",
+      "type": "function",
+      "name": "parse_records",
+      "filePath": "scripts/00_parse_export.py",
+      "lineRange": [
+        30,
+        68
+      ],
+      "summary": "Parsa il testo CSV dell'export rimuovendo il BOM, mappa le colonne richieste per indice e restituisce i record con id, permalink e contenuto.",
+      "tags": [
+        "parsing",
+        "csv",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/00_parse_export.py:build_inventory",
+      "type": "function",
+      "name": "build_inventory",
+      "filePath": "scripts/00_parse_export.py",
+      "lineRange": [
+        108,
+        142
+      ],
+      "summary": "Costruisce l'inventory delle pagine interne normalizzando le URL, scartando duplicati e pagine bloccate da robots disallow, e derivando i metadati di path.",
+      "tags": [
+        "data-pipeline",
+        "filtering",
+        "url-handling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/00_parse_export.py:extract_links",
+      "type": "function",
+      "name": "extract_links",
+      "filePath": "scripts/00_parse_export.py",
+      "lineRange": [
+        162,
+        193
+      ],
+      "summary": "Estrae i link interni da un blob HTML usando BeautifulSoup più un fallback regex, risolvendo e deduplicando gli href con il loro anchor text.",
+      "tags": [
+        "html-parsing",
+        "extraction",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/00_parse_export.py:build_graph",
+      "type": "function",
+      "name": "build_graph",
+      "filePath": "scripts/00_parse_export.py",
+      "lineRange": [
+        196,
+        247
+      ],
+      "summary": "Costruisce il grafo dei link interni risolvendo ogni href a un id di pagina, separando gli edge validi da quelli rotti e producendo nodi ed edge.",
+      "tags": [
+        "graph-analysis",
+        "data-pipeline",
+        "serialization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/00_parse_export.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/00_parse_export.py",
+      "lineRange": [
+        250,
+        276
+      ],
+      "summary": "Orchestrazione I/O dello step 0: legge export e robots, esegue parse/inventory/graph e salva gli output JSON nella cartella data.",
+      "tags": [
+        "entry-point",
+        "io",
+        "orchestration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01_fornitori_subset.py:classify_compara_type",
+      "type": "function",
+      "name": "classify_compara_type",
+      "filePath": "scripts/01_fornitori_subset.py",
+      "lineRange": [
+        36,
+        47
+      ],
+      "summary": "Classifica il tipo di pagina compara a partire dallo slug per distinguere madre, sottopagina e altri tipi nel cluster.",
+      "tags": [
+        "classification",
+        "utility",
+        "seo-metrics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/01_fornitori_subset.py:build_cluster_map",
+      "type": "function",
+      "name": "build_cluster_map",
+      "filePath": "scripts/01_fornitori_subset.py",
+      "lineRange": [
+        75,
+        314
+      ],
+      "summary": "Cuore del passo 2: ritaglia il sottografo del cluster, calcola hop path-based, ruoli, colori di salute interlinking, subtree size/health, stati madre L1 e violazioni di profondità producendo nodi, edge, fornitori e meta.",
+      "tags": [
+        "graph-analysis",
+        "clustering",
+        "seo-metrics",
+        "core-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/01_fornitori_subset.py:build_fornitori_map",
+      "type": "function",
+      "name": "build_fornitori_map",
+      "filePath": "scripts/01_fornitori_subset.py",
+      "lineRange": [
+        317,
+        322
+      ],
+      "summary": "Wrapper che invoca build_cluster_map con il prefisso e i parametri del cluster fornitori per produrre la fornitori_map.",
+      "tags": [
+        "data-pipeline",
+        "wrapper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/01_fornitori_subset.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/01_fornitori_subset.py",
+      "lineRange": [
+        325,
+        349
+      ],
+      "summary": "Orchestrazione I/O dello step 1: carica il grafo v2, itera i cluster configurati invocando build_cluster_map e salva le mappe risultanti.",
+      "tags": [
+        "entry-point",
+        "io",
+        "orchestration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01b_knowledge_graph.py:build_fornitore_entities",
+      "type": "function",
+      "name": "build_fornitore_entities",
+      "filePath": "scripts/01b_knowledge_graph.py",
+      "lineRange": [
+        97,
+        125
+      ],
+      "summary": "Costruisce le entità fornitore dalla fornitori_map derivando label title-case dallo slug e applicando override manuali di alias.",
+      "tags": [
+        "entity-extraction",
+        "knowledge-graph",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01b_knowledge_graph.py:build_alias_index",
+      "type": "function",
+      "name": "build_alias_index",
+      "filePath": "scripts/01b_knowledge_graph.py",
+      "lineRange": [
+        143,
+        168
+      ],
+      "summary": "Costruisce l'indice alias→entity-id rilevando collisioni e compila una regex master ordinata per lunghezza per il matching delle menzioni.",
+      "tags": [
+        "nlp",
+        "indexing",
+        "regex"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01b_knowledge_graph.py:build_link_edges",
+      "type": "function",
+      "name": "build_link_edges",
+      "filePath": "scripts/01b_knowledge_graph.py",
+      "lineRange": [
+        183,
+        204
+      ],
+      "summary": "Genera gli edge di tipo link tra pagine ed entità fornitore a partire dal grafo dei link, deduplicando le coppie.",
+      "tags": [
+        "knowledge-graph",
+        "graph-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01b_knowledge_graph.py:build_mention_edges",
+      "type": "function",
+      "name": "build_mention_edges",
+      "filePath": "scripts/01b_knowledge_graph.py",
+      "lineRange": [
+        207,
+        224
+      ],
+      "summary": "Conta le menzioni testuali delle entità nei body delle pagine e produce gli edge mention sopra una soglia minima.",
+      "tags": [
+        "knowledge-graph",
+        "nlp",
+        "graph-analysis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01b_knowledge_graph.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/01b_knowledge_graph.py",
+      "lineRange": [
+        227,
+        276
+      ],
+      "summary": "Orchestrazione I/O dello step 1b: carica grafo, override e concetti, costruisce entità ed edge link/mention e salva il knowledge graph JSON.",
+      "tags": [
+        "entry-point",
+        "io",
+        "orchestration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/01c_alias_prep.py:build_prompts",
+      "type": "function",
+      "name": "build_prompts",
+      "filePath": "scripts/01c_alias_prep.py",
+      "lineRange": [
+        103,
+        130
+      ],
+      "summary": "Costruisce i prompt di estrazione alias per ciascun fornitore concatenando il testo dei body e formattando il template di prompt.",
+      "tags": [
+        "prompt-generation",
+        "nlp",
+        "batch-processing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01c_alias_prep.py:write_nightrun",
+      "type": "function",
+      "name": "write_nightrun",
+      "filePath": "scripts/01c_alias_prep.py",
+      "lineRange": [
+        133,
+        191
+      ],
+      "summary": "Scrive la struttura del night-run: cartelle prompts/raw, file di prompt per slug, config.md e un launcher shell eseguibile per il batch notturno.",
+      "tags": [
+        "automation",
+        "batch-processing",
+        "io"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/01c_alias_prep.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/01c_alias_prep.py",
+      "lineRange": [
+        194,
+        210
+      ],
+      "summary": "Orchestrazione I/O dello step 1c: carica export e override, costruisce i prompt e scrive il night-run datato.",
+      "tags": [
+        "entry-point",
+        "io",
+        "orchestration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01d_alias_merge.py:parse_output",
+      "type": "function",
+      "name": "parse_output",
+      "filePath": "scripts/01d_alias_merge.py",
+      "lineRange": [
+        81,
+        108
+      ],
+      "summary": "Parsa l'output testuale del night-run estraendo gli alias candidati riga per riga dopo aver ripulito ANSI e blocchi di reasoning.",
+      "tags": [
+        "parsing",
+        "nlp",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01d_alias_merge.py:filter_aliases",
+      "type": "function",
+      "name": "filter_aliases",
+      "filePath": "scripts/01d_alias_merge.py",
+      "lineRange": [
+        111,
+        143
+      ],
+      "summary": "Filtra gli alias proposti scartando duplicati, collisioni con altri slug e candidati di bassa qualità, restituendo una lista ordinata pulita.",
+      "tags": [
+        "validation",
+        "filtering",
+        "nlp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01d_alias_merge.py:build_proposal",
+      "type": "function",
+      "name": "build_proposal",
+      "filePath": "scripts/01d_alias_merge.py",
+      "lineRange": [
+        146,
+        175
+      ],
+      "summary": "Aggrega gli output raw del night-run in una proposta di alias per slug, deduplicando contro gli override esistenti.",
+      "tags": [
+        "merge",
+        "validation",
+        "data-pipeline"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01d_alias_merge.py:write_proposal",
+      "type": "function",
+      "name": "write_proposal",
+      "filePath": "scripts/01d_alias_merge.py",
+      "lineRange": [
+        178,
+        203
+      ],
+      "summary": "Scrive la proposta di alias in YAML e genera un merge_report markdown con il riepilogo per moderazione umana.",
+      "tags": [
+        "io",
+        "reporting",
+        "merge"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01d_alias_merge.py:apply_merge",
+      "type": "function",
+      "name": "apply_merge",
+      "filePath": "scripts/01d_alias_merge.py",
+      "lineRange": [
+        206,
+        224
+      ],
+      "summary": "Applica la proposta approvata negli overrides fornitore creando un backup del file YAML originale prima della scrittura.",
+      "tags": [
+        "merge",
+        "io",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/01d_alias_merge.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/01d_alias_merge.py",
+      "lineRange": [
+        227,
+        258
+      ],
+      "summary": "Orchestrazione I/O dello step 1d con modalità apply/propose: carica override e raw, costruisce/scrive la proposta o applica il merge.",
+      "tags": [
+        "entry-point",
+        "io",
+        "orchestration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/02_report.py:render_report",
+      "type": "function",
+      "name": "render_report",
+      "filePath": "scripts/02_report.py",
+      "lineRange": [
+        33,
+        103
+      ],
+      "summary": "Funzione pura che trasforma la fornitori_map in markdown: summary, distribuzione hop, sezioni per flag e dettaglio salute interlinking per fornitore.",
+      "tags": [
+        "reporting",
+        "markdown",
+        "core-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/02_report.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/02_report.py",
+      "lineRange": [
+        106,
+        118
+      ],
+      "summary": "Orchestrazione I/O dello step 2: carica la fornitori_map, renderizza il report e lo salva nella cartella reports.",
+      "tags": [
+        "entry-point",
+        "io",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/03_viz.py:build_viz_html",
+      "type": "function",
+      "name": "build_viz_html",
+      "filePath": "scripts/03_viz.py",
+      "lineRange": [
+        1191,
+        1207
+      ],
+      "summary": "Funzione pura che incorpora cluster data e knowledge graph nel template HTML (con escape della chiusura script) producendo la pagina di visualizzazione self-contained.",
+      "tags": [
+        "html-generation",
+        "visualization",
+        "core-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/03_viz.py:_serve",
+      "type": "function",
+      "name": "_serve",
+      "filePath": "scripts/03_viz.py",
+      "lineRange": [
+        1210,
+        1242
+      ],
+      "summary": "Avvia un HTTP server locale su una porta libera servendo la viz in un thread e apre il browser, attendendo input per lo shutdown.",
+      "tags": [
+        "web-server",
+        "io",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/03_viz.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/03_viz.py",
+      "lineRange": [
+        1245,
+        1277
+      ],
+      "summary": "Orchestrazione I/O dello step 3: carica cluster e knowledge graph, costruisce l'HTML, salva la viz statica e la serve localmente.",
+      "tags": [
+        "entry-point",
+        "io",
+        "orchestration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/_lib.py:is_internal",
+      "type": "function",
+      "name": "is_internal",
+      "filePath": "scripts/_lib.py",
+      "lineRange": [
+        8,
+        18
+      ],
+      "summary": "Determina se una URL appartiene al dominio interno papernest gestendo URL protocol-relative, fragment-only e host con/senza www.",
+      "tags": [
+        "utility",
+        "url-handling",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/_lib.py:normalize_url",
+      "type": "function",
+      "name": "normalize_url",
+      "filePath": "scripts/_lib.py",
+      "lineRange": [
+        21,
+        29
+      ],
+      "summary": "Normalizza una URL forzando host https/www, rimuovendo query e fragment e aggiungendo il trailing slash per un confronto canonico.",
+      "tags": [
+        "utility",
+        "url-handling",
+        "normalization"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "file:scripts/_lib.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "file:scripts/_lib.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "file:scripts/hub_links_fallback.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "file:scripts/_lib.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/01c_alias_prep.py",
+      "target": "file:scripts/_lib.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "file:scripts/_lib.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/02_report.py",
+      "target": "file:scripts/_lib.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/03_viz.py",
+      "target": "file:scripts/_lib.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:parse_records",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:build_inventory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:extract_links",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:build_graph",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:parse_records",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:build_inventory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:extract_links",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "function:scripts/00_parse_export.py:build_graph",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "function:scripts/01_fornitori_subset.py:classify_compara_type",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "function:scripts/01_fornitori_subset.py:build_cluster_map",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "function:scripts/01_fornitori_subset.py:build_fornitori_map",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "function:scripts/01_fornitori_subset.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "function:scripts/01_fornitori_subset.py:build_cluster_map",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "function:scripts/01_fornitori_subset.py:build_fornitori_map",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "function:scripts/01_fornitori_subset.py:classify_compara_type",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/01_fornitori_subset.py:build_fornitori_map",
+      "target": "function:scripts/01_fornitori_subset.py:build_cluster_map",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:build_fornitore_entities",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:build_alias_index",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:build_link_edges",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:build_mention_edges",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:build_fornitore_entities",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:build_alias_index",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:build_link_edges",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01b_knowledge_graph.py",
+      "target": "function:scripts/01b_knowledge_graph.py:build_mention_edges",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01c_alias_prep.py",
+      "target": "function:scripts/01c_alias_prep.py:build_prompts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01c_alias_prep.py",
+      "target": "function:scripts/01c_alias_prep.py:write_nightrun",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01c_alias_prep.py",
+      "target": "function:scripts/01c_alias_prep.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01c_alias_prep.py",
+      "target": "function:scripts/01c_alias_prep.py:build_prompts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01c_alias_prep.py",
+      "target": "function:scripts/01c_alias_prep.py:write_nightrun",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:parse_output",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:filter_aliases",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:build_proposal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:write_proposal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:apply_merge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:parse_output",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:filter_aliases",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:build_proposal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:write_proposal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/01d_alias_merge.py",
+      "target": "function:scripts/01d_alias_merge.py:apply_merge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/01d_alias_merge.py:build_proposal",
+      "target": "function:scripts/01d_alias_merge.py:parse_output",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/01d_alias_merge.py:build_proposal",
+      "target": "function:scripts/01d_alias_merge.py:filter_aliases",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/02_report.py",
+      "target": "function:scripts/02_report.py:render_report",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/02_report.py",
+      "target": "function:scripts/02_report.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/02_report.py",
+      "target": "function:scripts/02_report.py:render_report",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/03_viz.py",
+      "target": "function:scripts/03_viz.py:build_viz_html",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/03_viz.py",
+      "target": "function:scripts/03_viz.py:_serve",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/03_viz.py",
+      "target": "function:scripts/03_viz.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/03_viz.py",
+      "target": "function:scripts/03_viz.py:build_viz_html",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/_lib.py",
+      "target": "function:scripts/_lib.py:is_internal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/_lib.py",
+      "target": "function:scripts/_lib.py:normalize_url",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/_lib.py",
+      "target": "function:scripts/_lib.py:is_internal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/_lib.py",
+      "target": "function:scripts/_lib.py:normalize_url",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/00_parse_export.py",
+      "target": "file:scripts/tests/test_parse_export.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/01_fornitori_subset.py",
+      "target": "file:scripts/tests/test_fornitori_subset.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/02_report.py",
+      "target": "file:scripts/tests/test_report.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/03_viz.py",
+      "target": "file:scripts/tests/test_viz.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/_lib.py",
+      "target": "file:scripts/tests/test_lib.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/00_parse_export.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/01_fornitori_subset.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/02_report.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/03_viz.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/_lib.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:RECAP.md",
+      "target": "document:CLAUDE.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:pipeline",
+      "name": "Pipeline Stages",
+      "description": "Numbered sequential scripts that transform a raw papernest.it site export into the fornitori link/entity graph, alias prompts, markdown report, and HTML visualization (steps 00 through 03).",
+      "nodeIds": [
+        "file:scripts/00_parse_export.py",
+        "file:scripts/01_fornitori_subset.py",
+        "file:scripts/01b_knowledge_graph.py",
+        "file:scripts/01c_alias_prep.py",
+        "file:scripts/01d_alias_merge.py",
+        "file:scripts/02_report.py",
+        "file:scripts/03_viz.py"
+      ]
+    },
+    {
+      "id": "layer:utility",
+      "name": "Shared Foundation",
+      "description": "Cross-cutting helpers and ground-truth constants imported by the pipeline stages: URL normalization, internal-link checks, JSON I/O (_lib.py, fan-in 7) and the hub-fornitori fallback link data.",
+      "nodeIds": [
+        "file:scripts/_lib.py",
+        "file:scripts/hub_links_fallback.py"
+      ]
+    },
+    {
+      "id": "layer:test",
+      "name": "Test Suite",
+      "description": "Pytest suite plus a subprocess runner that validate the pure functions of each pipeline stage and the shared library.",
+      "nodeIds": [
+        "file:scripts/tests/run_tests.py",
+        "file:scripts/tests/test_fornitori_subset.py",
+        "file:scripts/tests/test_lib.py",
+        "file:scripts/tests/test_parse_export.py",
+        "file:scripts/tests/test_report.py",
+        "file:scripts/tests/test_viz.py"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "Project guide and historical context: scope, status, structure, conventions, model-routing, and recorded decisions for the entity project.",
+      "nodeIds": [
+        "document:CLAUDE.md",
+        "document:RECAP.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview & History",
+      "description": "Start with CLAUDE.md, the project's README equivalent. It defines the mission (technical and semantic SEO of papernest.it), the current state (step 2: pipeline v2 plus a drill-down visualization), the folder layout, and the core convention every script obeys: one pure testable function plus a main() that does I/O. RECAP.md complements it with the vision, the provisional decisions, and the v1 technical history, so you understand why the pipeline looks the way it does before reading a single line of code.",
+      "nodeIds": [
+        "document:CLAUDE.md",
+        "document:RECAP.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "The Shared Foundation",
+      "description": "Every pipeline stage imports _lib.py first, so understand it before the stages. With a fan-in of 8 it is by far the most depended-upon module in the project: it provides URL normalization (force https/www, normalize trailing slash, strip query and fragment), the internal-domain membership test, and the load/save JSON helpers that move data between stages. Getting URL normalization right here is what lets later stages dedupe pages and match links reliably.",
+      "nodeIds": [
+        "file:scripts/_lib.py"
+      ],
+      "languageLesson": "The project's convention — a pure, testable function plus a thin main() for I/O — is what makes _lib.py easy to unit-test in isolation. In Python this separation keeps side effects (file reads/writes) out of the logic you assert against."
+    },
+    {
+      "order": 3,
+      "title": "Step 0 — Parse the Site Export",
+      "description": "00_parse_export.py is the pipeline's entry point and the first stage in execution order. Building on _lib's URL helpers, it reads the raw site export CSV and robots.txt, builds the internal-page inventory (filtering out disallowed paths and deduplicating), and constructs the internal link graph by extracting hrefs from each page's HTML. This raw inventory and link graph are the substrate that every later stage consumes.",
+      "nodeIds": [
+        "file:scripts/00_parse_export.py"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Step 1 — Carve the Fornitori Cluster",
+      "description": "01_fornitori_subset.py takes the full link graph from Step 0 and carves out the fornitori (suppliers) cluster subgraph. Its core build_cluster_map logic (~240 lines) computes a path-based hop distance, assigns each page a role (mother / subpage / cluster-root), derives an interlinking-health color, and flags depth violations, producing the fornitori_map that drives the report and viz. hub_links_fallback.py supplies a ground-truth list of 110 mothers linked from the fornitori hub, used as a fallback when the crawled graph misses the cluster-root's outbound edges.",
+      "nodeIds": [
+        "file:scripts/01_fornitori_subset.py",
+        "file:scripts/hub_links_fallback.py"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Step 1b — Build the Knowledge Graph",
+      "description": "01b_knowledge_graph.py shifts from link topology to semantics. It derives entities (fornitori and concepts), indexes their aliases with a master regex, counts mentions across page bodies, and emits both link edges and mention edges. This is the entity-relation layer that turns a plain link graph into a knowledge graph, and its output is later embedded into the visualization in Step 3.",
+      "nodeIds": [
+        "file:scripts/01b_knowledge_graph.py"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Steps 1c & 1d — The Alias Night-Run Loop",
+      "description": "These two scripts bracket an autonomous nightly batch that discovers entity aliases. 01c_alias_prep.py extracts each fornitore's body text, builds per-slug prompts, and writes the config plus an executable launcher for the night-run (Ollama/DeepSeek). 01d_alias_merge.py closes the loop the next morning: it cleans the raw model output (stripping ANSI codes and think blocks), parses and filters the proposed aliases, builds a merge proposal with a report, and applies approved aliases into the fornitore overrides with a backup. Human moderation sits between the two by design.",
+      "nodeIds": [
+        "file:scripts/01c_alias_prep.py",
+        "file:scripts/01d_alias_merge.py"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Step 2 — The Markdown Report",
+      "description": "02_report.py is the first human-facing output. It consumes the fornitori_map from Step 1 and renders a markdown report: a summary, the hop distribution, red and yellow flag sections for problem pages, and an interlinking-health breakdown grouped by fornitore. This is where the structural analysis becomes an actionable SEO findings document.",
+      "nodeIds": [
+        "file:scripts/02_report.py"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Step 3 — The Interactive Visualization",
+      "description": "03_viz.py is the pipeline's capstone. It embeds both the cluster data from Step 1 and the knowledge graph from Step 1b into a single self-contained HTML template — a two-level drill-down dagre visualization with a sidebar and filters — then saves the static file and serves it over a local HTTP server. With no build tooling, the data is inlined directly into the page so it can be opened anywhere.",
+      "nodeIds": [
+        "file:scripts/03_viz.py"
+      ],
+      "languageLesson": "Inlining JSON inside an HTML <script> tag requires escaping any literal '</script>' sequence in the data, otherwise the browser closes the script block early. This is exactly what the viz test asserts."
+    },
+    {
+      "order": 9,
+      "title": "The Test Suite",
+      "description": "Each pipeline stage has a matching pytest file that locks in its behavior, and run_tests.py is a minimal runner that executes every test_*.py via subprocess and returns an aggregate exit code. test_lib covers URL normalization and internal-domain edge cases; test_parse_export covers BOM handling, robots parsing, inventory dedup and graph building; test_fornitori_subset covers hop/roles, color rules, depth violations and the hub fallback; test_report and test_viz assert the report and HTML outputs. Because every script is a pure function plus main(), the pure logic is what these tests exercise.",
+      "nodeIds": [
+        "file:scripts/tests/run_tests.py",
+        "file:scripts/tests/test_lib.py",
+        "file:scripts/tests/test_parse_export.py",
+        "file:scripts/tests/test_fornitori_subset.py",
+        "file:scripts/tests/test_report.py"
+      ]
+    }
+  ]
+}

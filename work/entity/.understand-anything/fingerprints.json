@@ -1,0 +1,1423 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "9c2299ab76a0d3414850c98a556a872ec2b2004a",
+  "generatedAt": "2026-05-22T10:09:39.161Z",
+  "files": {
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "a2f7c4c6ac8348fd5e758655c412fbf76a64e2233a67d25898ef4244e4ced7f3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    "RECAP.md": {
+      "filePath": "RECAP.md",
+      "contentHash": "2166a45a305b88e60fedbcdd60a1b82ab88a3a4b75b18e4467147330de022b75",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 194,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/00_parse_export.py": {
+      "filePath": "scripts/00_parse_export.py",
+      "contentHash": "068c64f967f43982a5d346af5698750d85c0c4c3e3b8bb897da814b8ee881e7e",
+      "functions": [
+        {
+          "name": "parse_records",
+          "params": [
+            "csv_text"
+          ],
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "parse_robots_disallow",
+          "params": [
+            "robots_text"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "derive_path_meta",
+          "params": [
+            "url"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "_matches_disallow",
+          "params": [
+            "path",
+            "rules"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "build_inventory",
+          "params": [
+            "records",
+            "disallow_rules"
+          ],
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "_resolve_href",
+          "params": [
+            "href"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "extract_links",
+          "params": [
+            "html"
+          ],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "build_graph",
+          "params": [
+            "inventory",
+            "records"
+          ],
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "csv",
+          "specifiers": [
+            "csv"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "io"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urlsplit"
+          ]
+        },
+        {
+          "source": "bs4",
+          "specifiers": [
+            "BeautifulSoup"
+          ]
+        },
+        {
+          "source": "_lib",
+          "specifiers": [
+            "is_internal",
+            "normalize_url",
+            "save_json"
+          ]
+        }
+      ],
+      "exports": [
+        "parse_records",
+        "parse_robots_disallow",
+        "derive_path_meta",
+        "_matches_disallow",
+        "build_inventory",
+        "_resolve_href",
+        "extract_links",
+        "build_graph",
+        "main"
+      ],
+      "totalLines": 281,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/01_fornitori_subset.py": {
+      "filePath": "scripts/01_fornitori_subset.py",
+      "contentHash": "4adf91c06d8db4b405ca26d26c70f744aef47a0fb13fd0f417feda304045599d",
+      "functions": [
+        {
+          "name": "classify_compara_type",
+          "params": [
+            "slug"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "_segments_after_prefix",
+          "params": [
+            "url",
+            "prefix"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "build_cluster_map",
+          "params": [
+            "graph_v2",
+            "prefix",
+            "fallback_madri",
+            "run_date",
+            "madre_classifier"
+          ],
+          "exported": true,
+          "lineCount": 240
+        },
+        {
+          "name": "build_fornitori_map",
+          "params": [
+            "graph_v2",
+            "run_date"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "Counter"
+          ]
+        },
+        {
+          "source": "_lib",
+          "specifiers": [
+            "load_json",
+            "normalize_url",
+            "save_json"
+          ]
+        },
+        {
+          "source": "hub_links_fallback",
+          "specifiers": [
+            "HUB_LINKED_MADRI"
+          ]
+        }
+      ],
+      "exports": [
+        "classify_compara_type",
+        "_segments_after_prefix",
+        "build_cluster_map",
+        "build_fornitori_map",
+        "main"
+      ],
+      "totalLines": 354,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/01b_knowledge_graph.py": {
+      "filePath": "scripts/01b_knowledge_graph.py",
+      "contentHash": "c8595b97dcdca9cc60cd0e9bd675365601e83470c0ea7b123713cf095dfe3a6d",
+      "functions": [
+        {
+          "name": "parse_records",
+          "params": [
+            "csv_text"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "html_to_text",
+          "params": [
+            "html"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "_title_case_slug",
+          "params": [
+            "slug"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "build_fornitore_entities",
+          "params": [
+            "fornitori_map",
+            "overrides"
+          ],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "build_concetto_entities",
+          "params": [
+            "concetti_yaml"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "build_alias_index",
+          "params": [
+            "entities"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "count_mentions",
+          "params": [
+            "text",
+            "master_re",
+            "alias_to_eid"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "build_link_edges",
+          "params": [
+            "graph_v2",
+            "fornitore_entities",
+            "page_ids_in_inventory"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "build_mention_edges",
+          "params": [
+            "records",
+            "entities",
+            "min_count"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "csv",
+          "specifiers": [
+            "csv"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "io"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "Counter"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "bs4",
+          "specifiers": [
+            "BeautifulSoup"
+          ]
+        },
+        {
+          "source": "_lib",
+          "specifiers": [
+            "load_json",
+            "normalize_url",
+            "save_json"
+          ]
+        }
+      ],
+      "exports": [
+        "parse_records",
+        "html_to_text",
+        "_title_case_slug",
+        "build_fornitore_entities",
+        "build_concetto_entities",
+        "build_alias_index",
+        "count_mentions",
+        "build_link_edges",
+        "build_mention_edges",
+        "main"
+      ],
+      "totalLines": 281,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/01c_alias_prep.py": {
+      "filePath": "scripts/01c_alias_prep.py",
+      "contentHash": "a57b90048fd531c12ff6627d26e4faf934af19d703a089faa2fc9e8a1300b5fe",
+      "functions": [
+        {
+          "name": "parse_records",
+          "params": [
+            "csv_text"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "html_to_text",
+          "params": [
+            "html"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "build_prompts",
+          "params": [
+            "fornitori_map",
+            "body_by_id",
+            "overrides"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "write_nightrun",
+          "params": [
+            "prompts",
+            "run_date"
+          ],
+          "exported": true,
+          "lineCount": 59
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "csv",
+          "specifiers": [
+            "csv"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "io"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "bs4",
+          "specifiers": [
+            "BeautifulSoup"
+          ]
+        },
+        {
+          "source": "_lib",
+          "specifiers": [
+            "load_json"
+          ]
+        }
+      ],
+      "exports": [
+        "parse_records",
+        "html_to_text",
+        "build_prompts",
+        "write_nightrun",
+        "main"
+      ],
+      "totalLines": 215,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/01d_alias_merge.py": {
+      "filePath": "scripts/01d_alias_merge.py",
+      "contentHash": "5eee47d225371b6a4bdad46f798ff61b2773de1ac01e228858b1700de1699e6c",
+      "functions": [
+        {
+          "name": "_clean_streaming",
+          "params": [
+            "raw_text"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "parse_output",
+          "params": [
+            "raw_text"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "filter_aliases",
+          "params": [
+            "aliases",
+            "slug",
+            "all_slugs"
+          ],
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "build_proposal",
+          "params": [
+            "folder",
+            "overrides",
+            "all_slugs"
+          ],
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "write_proposal",
+          "params": [
+            "folder",
+            "proposal",
+            "skipped"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "apply_merge",
+          "params": [
+            "folder",
+            "overrides"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        }
+      ],
+      "exports": [
+        "_clean_streaming",
+        "parse_output",
+        "filter_aliases",
+        "build_proposal",
+        "write_proposal",
+        "apply_merge",
+        "main"
+      ],
+      "totalLines": 263,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/02_report.py": {
+      "filePath": "scripts/02_report.py",
+      "contentHash": "9f9b7c5734831f17d46749f81324f4d820216cfed31c1032881d34073da160b8",
+      "functions": [
+        {
+          "name": "_flag_section",
+          "params": [
+            "title",
+            "nodes",
+            "flag"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "render_report",
+          "params": [
+            "fornitori_map"
+          ],
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "Counter"
+          ]
+        },
+        {
+          "source": "_lib",
+          "specifiers": [
+            "load_json"
+          ]
+        }
+      ],
+      "exports": [
+        "_flag_section",
+        "render_report",
+        "main"
+      ],
+      "totalLines": 123,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/03_viz.py": {
+      "filePath": "scripts/03_viz.py",
+      "contentHash": "38fe9a9920cbda68fb8f9021bb4fba2e18cb44f051a73515e52285babe551106",
+      "functions": [
+        {
+          "name": "build_viz_html",
+          "params": [
+            "clusters_data",
+            "kg_data"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "_serve",
+          "params": [
+            "viz_dir",
+            "filename",
+            "start_port"
+          ],
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "_lib",
+          "specifiers": [
+            "load_json"
+          ]
+        }
+      ],
+      "exports": [
+        "build_viz_html",
+        "_serve",
+        "main"
+      ],
+      "totalLines": 1282,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/_lib.py": {
+      "filePath": "scripts/_lib.py",
+      "contentHash": "3930d0ba0034c68aa22d2bcf6e7255510dcef65aff796c19f228b720769fdd57",
+      "functions": [
+        {
+          "name": "is_internal",
+          "params": [
+            "url"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "normalize_url",
+          "params": [
+            "url"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "load_json",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "save_json",
+          "params": [
+            "path",
+            "data"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urlsplit",
+            "urlunsplit"
+          ]
+        }
+      ],
+      "exports": [
+        "is_internal",
+        "normalize_url",
+        "load_json",
+        "save_json"
+      ],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/hub_links_fallback.py": {
+      "filePath": "scripts/hub_links_fallback.py",
+      "contentHash": "df38c8f87ed620e1563cbef75ab5fd4af69405da4f63e64220d8a38a1c7a4c12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/tests/run_tests.py": {
+      "filePath": "scripts/tests/run_tests.py",
+      "contentHash": "8a9d3cd2ebfb5a019a614fd1450b45b90f092894bd6c741952221e3eda812e8e",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/tests/test_fornitori_subset.py": {
+      "filePath": "scripts/tests/test_fornitori_subset.py",
+      "contentHash": "a31e129c8c555378b8ac4bcd4f561cb14bb5f94bc542572bf9955fb93afbcb2e",
+      "functions": [
+        {
+          "name": "_node",
+          "params": [
+            "result",
+            "nid"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_only_prefix_kept",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_role_hop",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_color_sottopagina_hop2",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_color_sottopagina_hop3_green_when_parent_links",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_color_sottopagina_hop3_yellow_when_only_madre_links",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_color_sottopagina_hop3_red_when_none_link",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_subtree_size_computed",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_color_madre_linked_from_hub_green",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_color_madre_not_linked_from_hub_red",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_cluster_root_purple",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_tipo",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_intra_cluster_edges_only",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_subtree_health",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_madre_l1_state_and_depth_violations",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "test_madre_l1_state_green_when_no_violations",
+          "params": [],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "test_madre_l1_state_yellow_above_50",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "test_madre_l1_state_orange_at_or_below_50",
+          "params": [],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "test_flags_and_meta",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_url_normalization_robust_lookup",
+          "params": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_hub_fallback_activated_when_no_hub_edges",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_cluster_map_works_with_alternative_prefix",
+          "params": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "_run_with_monkeypatch",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "importlib",
+          "specifiers": [
+            "importlib"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "_node",
+        "test_only_prefix_kept",
+        "test_role_hop",
+        "test_color_sottopagina_hop2",
+        "test_color_sottopagina_hop3_green_when_parent_links",
+        "test_color_sottopagina_hop3_yellow_when_only_madre_links",
+        "test_color_sottopagina_hop3_red_when_none_link",
+        "test_subtree_size_computed",
+        "test_color_madre_linked_from_hub_green",
+        "test_color_madre_not_linked_from_hub_red",
+        "test_cluster_root_purple",
+        "test_tipo",
+        "test_intra_cluster_edges_only",
+        "test_subtree_health",
+        "test_madre_l1_state_and_depth_violations",
+        "test_madre_l1_state_green_when_no_violations",
+        "test_madre_l1_state_yellow_above_50",
+        "test_madre_l1_state_orange_at_or_below_50",
+        "test_flags_and_meta",
+        "test_url_normalization_robust_lookup",
+        "test_hub_fallback_activated_when_no_hub_edges",
+        "test_cluster_map_works_with_alternative_prefix",
+        "_run_with_monkeypatch"
+      ],
+      "totalLines": 341,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/tests/test_lib.py": {
+      "filePath": "scripts/tests/test_lib.py",
+      "contentHash": "802c2f94dafd3d4bc837447a77473acaa406d22ea7a344c14164e6c4a72c0b76",
+      "functions": [
+        {
+          "name": "test_normalize_url_adds_trailing_slash",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_normalize_url_strips_fragment_and_query",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_normalize_url_forces_https_www_host",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_is_internal_true_for_papernest",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_is_internal_false_for_external",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_is_internal_false_for_fragment_only",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_is_internal_true_for_protocol_relative_papernest",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_is_internal_false_for_protocol_relative_external",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "importlib",
+          "specifiers": [
+            "importlib"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "test_normalize_url_adds_trailing_slash",
+        "test_normalize_url_strips_fragment_and_query",
+        "test_normalize_url_forces_https_www_host",
+        "test_is_internal_true_for_papernest",
+        "test_is_internal_false_for_external",
+        "test_is_internal_false_for_fragment_only",
+        "test_is_internal_true_for_protocol_relative_papernest",
+        "test_is_internal_false_for_protocol_relative_external"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/tests/test_parse_export.py": {
+      "filePath": "scripts/tests/test_parse_export.py",
+      "contentHash": "0f37a8decaf3156cf6c8d31bce47b917b18623b7f4577862c58125eaf0c4ed2a",
+      "functions": [
+        {
+          "name": "test_parse_records_strips_bom_and_reads_all",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_parse_robots_disallow_handles_concatenated_format",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_derive_path_meta",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_derive_path_meta_short_url",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_build_inventory_drops_root_robots_dup",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_build_inventory_node_shape",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_parse_robots_disallow_wildcard_does_not_block_everything",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_extract_links_internal_only_normalized_deduped",
+          "params": [],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_build_graph_resolves_edges_and_separates_broken",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "importlib",
+          "specifiers": [
+            "importlib"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "test_parse_records_strips_bom_and_reads_all",
+        "test_parse_robots_disallow_handles_concatenated_format",
+        "test_derive_path_meta",
+        "test_derive_path_meta_short_url",
+        "test_build_inventory_drops_root_robots_dup",
+        "test_build_inventory_node_shape",
+        "test_parse_robots_disallow_wildcard_does_not_block_everything",
+        "test_extract_links_internal_only_normalized_deduped",
+        "test_build_graph_resolves_edges_and_separates_broken"
+      ],
+      "totalLines": 137,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/tests/test_report.py": {
+      "filePath": "scripts/tests/test_report.py",
+      "contentHash": "f8f4f057abbdef3635e190eeca7742d42b0db3c64b2c1b77ae881dac06d3ad05",
+      "functions": [
+        {
+          "name": "test_report_summary",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_report_lists_red_pages",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_report_hop_distribution",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_report_per_fornitore",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "importlib",
+          "specifiers": [
+            "importlib"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "test_report_summary",
+        "test_report_lists_red_pages",
+        "test_report_hop_distribution",
+        "test_report_per_fornitore"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/tests/test_viz.py": {
+      "filePath": "scripts/tests/test_viz.py",
+      "contentHash": "c7f81c377993ab8e2179e4c712f8e928f1b50cba171866020f66a3a80cf67f49",
+      "functions": [
+        {
+          "name": "test_viz_single_html_file",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_viz_embeds_data_no_placeholder_left",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_viz_includes_dagre_cdn",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_viz_has_two_levels_and_neural_hover",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_viz_has_sidebar_filters_and_panel",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_viz_l1_state_classes_present",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_viz_default_fit_padding",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_viz_serve_helper_exists",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_viz_escapes_script_close",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "importlib",
+          "specifiers": [
+            "importlib"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "test_viz_single_html_file",
+        "test_viz_embeds_data_no_placeholder_left",
+        "test_viz_includes_dagre_cdn",
+        "test_viz_has_two_levels_and_neural_hover",
+        "test_viz_has_sidebar_filters_and_panel",
+        "test_viz_l1_state_classes_present",
+        "test_viz_default_fit_padding",
+        "test_viz_serve_helper_exists",
+        "test_viz_escapes_script_close"
+      ],
+      "totalLines": 126,
+      "hasStructuralAnalysis": true
+    }
+  }
+}
