@@ -35,6 +35,18 @@ class TestParseFornitore:
     def test_empty_url(self):
         assert parse_fornitore_from_url("") == "unknown"
 
+    def test_papernest_business_path(self):
+        url = "https://www.papernest.it/luce-gas/business/iberdrola/numero-verde-contatti-assistenza/"
+        assert parse_fornitore_from_url(url) == "iberdrola"
+
+    def test_prontobolletta_contatti_suffix_stripped(self):
+        url = "https://www.prontobolletta.it/enel-energia-contatti/"
+        assert parse_fornitore_from_url(url) == "enel-energia"
+
+    def test_junk_contatti_slug_returns_unknown(self):
+        url = "https://www.prontobolletta.it/contatti/?k=g"
+        assert parse_fornitore_from_url(url) == "unknown"
+
 
 class TestRowId:
     def test_stable_hash(self):
@@ -60,11 +72,15 @@ class TestAtomicWrite:
         assert target.read_text() == "hello world"
 
     def test_no_partial_on_error(self, tmp_path: Path, monkeypatch):
+        import os as _os
         target = tmp_path / "out.txt"
-        # simula write parziale: target non deve esistere se rename fallisce
-        # (test pragmatico: verifica almeno che file finale = contenuto completo)
-        atomic_write_text(target, "complete content")
-        assert target.read_text() == "complete content"
+        monkeypatch.setattr(_os, "replace", lambda *a, **kw: (_ for _ in ()).throw(OSError("simulated")))
+        with pytest.raises(OSError):
+            atomic_write_text(target, "content")
+        assert not target.exists()
+        # nessun .tmp_* file deve restare in tmp_path
+        leftover = list(tmp_path.glob(".tmp_*"))
+        assert leftover == [], f"tmp file leaked: {leftover}"
 
 
 class TestFornitoreDisplay:

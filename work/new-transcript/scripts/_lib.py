@@ -2,7 +2,6 @@
 from __future__ import annotations
 import hashlib
 import os
-import re
 import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
@@ -37,8 +36,32 @@ FORNITORE_DISPLAY_NAMES: dict[str, str] = {
     "estra": "Estra",
     "tate": "Tate",
     "dolomiti-energia": "Dolomiti Energia",
+    "eni-plenitude": "Eni Plenitude",
+    "simecom-luce-gas": "Simecom Luce Gas",
+    "windtre": "WindTre",
+    "inrete": "InRete",
+    "mercato-energetico": "Mercato Energetico",
+    "poste-italiane-energia": "Poste Italiane Energia",
+    "bluenergy": "Bluenergy",
+    "evolvere": "Evolvere",
+    "arera": "ARERA",
+    "areti": "Areti",
+    "gaxa": "Gaxa",
+    "optima": "Optima",
+    "2i-rete-gas": "2i Rete Gas",
+    "sinergas": "Sinergas",
+    "butangas": "Butangas",
+    "coop-luce-e-gas": "Coop Luce e Gas",
+    "jen-energia": "Jen Energia",
+    "enel-energia": "Enel Energia",
+    "servizio-elettrico-nazionale": "Servizio Elettrico Nazionale",
+    "agsm": "AGSM",
     "unknown": "Sconosciuto",
 }
+
+
+# Token che non sono fornitori — vengono filtrati anche se appaiono come primo segmento
+_NON_FORNITORE_TOKENS = frozenset({"contatti", "numero-verde", "area-clienti", "servizio-clienti"})
 
 
 def parse_fornitore_from_url(url: str) -> str:
@@ -63,23 +86,36 @@ def parse_fornitore_from_url(url: str) -> str:
         # papernest.it: skip primi segmenti noti, prendi fornitore dopo
         if "papernest.it" in host:
             skip_segments = ("luce-gas", "fornitori-energia-elettrica", "fornitori-gas",
-                             "distributori", "fornitori-luce", "telco", "internet", "mobile")
+                             "distributori", "fornitori-luce", "telco", "internet", "mobile",
+                             "business")
+            candidate = None
             for skip_segment in skip_segments:
                 if skip_segment in parts:
                     idx = parts.index(skip_segment)
                     if idx + 1 < len(parts):
-                        candidate = parts[idx + 1]
+                        next_seg = parts[idx + 1]
                         # se ulteriore skip (es. luce-gas/fornitori-energia-elettrica/X)
-                        if candidate in skip_segments:
+                        if next_seg in skip_segments:
                             continue
-                        return candidate
-            return "unknown"
+                        candidate = next_seg
+                        break
+            if candidate is None:
+                return "unknown"
+            if candidate in _NON_FORNITORE_TOKENS:
+                return "unknown"
+            return candidate
 
         # energia-luce.it / prontobolletta.it: primo segmento = fornitore
         if host in ("energia-luce.it", "prontobolletta.it"):
-            if parts:
-                return parts[0]
-            return "unknown"
+            if not parts:
+                return "unknown"
+            candidate = parts[0]
+            # prontobolletta usa suffisso "-contatti" sul nome fornitore (es. "enel-energia-contatti")
+            if host == "prontobolletta.it" and candidate.endswith("-contatti"):
+                candidate = candidate[: -len("-contatti")]
+            if candidate in _NON_FORNITORE_TOKENS:
+                return "unknown"
+            return candidate
 
         return "unknown"
     except Exception:
