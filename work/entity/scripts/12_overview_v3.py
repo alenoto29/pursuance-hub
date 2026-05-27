@@ -3,11 +3,13 @@
 Aggrega per cluster e totali (v3 schema):
 - page_count, orphan_count, depth_violation_count
 - avg_inlinks_internal, avg_outlinks_internal
+- cohesion_unlinked_pct (from cluster map files)
 - Cross-cluster authority flow matrix (N×N da sf.db inlinks)
 - Top 50 pagine più linkate del dominio (inlinks_internal desc)
-- Top 50 pagine orfane del dominio (crawl_depth desc)
+- Top 50 pagine orfane del dominio (hop_from_hp desc, null=∞)
+  — hop_from_hp = primary metric; crawl_depth kept as raw_sf_depth for audit
 
-Input:  data/{cluster}_map_v3.json (tutti),
+Input:  data/{cluster}_map_v3.json (tutti, include hop_from_hp per page),
         data/cluster_taxonomy_v3.json,
         data/knowledge_graph_v3.json,
         export/sf/2026-05-26/sf.db (per flow matrix)
@@ -117,14 +119,16 @@ def render_md(ov):
 
     # Top 50 orphans
     lines += [
-        "## Top 50 Pagine Orfane (depth desc)",
+        "## Top 50 Pagine Orfane (hop_from_hp desc, null=∞)",
         "",
-        "| # | URL | Cluster | Crawl depth |",
-        "|--:|---|---|--:|",
+        "| # | URL | Cluster | Hop from HP | Crawl depth (raw) |",
+        "|--:|---|---|--:|--:|",
     ]
     for i, p in enumerate(ov["top_orphan_pages"], 1):
+        hop = p.get("hop_from_hp")
+        hop_str = str(hop) if hop is not None else "∞"
         lines.append(
-            f"| {i} | {p['url']} | {p['cluster']} | {p['crawl_depth']} |"
+            f"| {i} | {p['url']} | {p['cluster']} | {hop_str} | {p.get('raw_sf_depth', p.get('crawl_depth'))} |"
         )
     lines.append("")
 
@@ -159,6 +163,7 @@ def main():
             "depth_violation_count": depth_viol_count,
             "avg_inlinks_internal": avg_in,
             "avg_outlinks_internal": avg_out,
+            "cohesion_unlinked_pct": cmap.get("cohesion_unlinked_pct"),
         }
         for p in pages:
             url_to_cluster[p["url"]] = cid
@@ -167,7 +172,9 @@ def main():
                 "cluster": cid,
                 "title": p.get("title") or "",
                 "inlinks_internal": p["inlinks_internal"],
-                "crawl_depth": p["crawl_depth"],
+                "raw_sf_depth": p["crawl_depth"],
+                "crawl_depth": p["crawl_depth"],  # kept for backward compat
+                "hop_from_hp": p.get("hop_from_hp"),
                 "is_orphan": p["is_orphan"],
             })
 
@@ -183,10 +190,10 @@ def main():
     # Top 50 most linked (inlinks_internal desc)
     top_linked = sorted(all_pages, key=lambda x: -x["inlinks_internal"])[:50]
 
-    # Top 50 orphans (crawl_depth desc); None depth treated as 0
+    # Top 50 orphans (hop_from_hp desc; null treated as ∞ = highest priority)
     top_orphans = sorted(
         [p for p in all_pages if p["is_orphan"]],
-        key=lambda x: -(x["crawl_depth"] or 0),
+        key=lambda x: -(x["hop_from_hp"] if x["hop_from_hp"] is not None else 1000),
     )[:50]
 
     # Cross-cluster flow matrix

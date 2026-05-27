@@ -4,12 +4,42 @@
   "source": "sf_crawl",
   "page_count": 3,
   "hub_url": "https://www.papernest.it/luce-gas/climatizzazione/",
+  "missing_root": false,
+  "cohesion_unlinked_pct": 33.3,
+  "cohesion_null_pct": 0.0,
+  "intra_edges": [
+    {
+      "source": "https://www.papernest.it/luce-gas/climatizzazione/",
+      "target": "https://www.papernest.it/luce-gas/climatizzazione/ariel-energia/"
+    },
+    {
+      "source": "https://www.papernest.it/luce-gas/climatizzazione/",
+      "target": "https://www.papernest.it/luce-gas/climatizzazione/condizionatori/"
+    },
+    {
+      "source": "https://www.papernest.it/luce-gas/climatizzazione/ariel-energia/",
+      "target": "https://www.papernest.it/luce-gas/climatizzazione/"
+    },
+    {
+      "source": "https://www.papernest.it/luce-gas/climatizzazione/ariel-energia/",
+      "target": "https://www.papernest.it/luce-gas/climatizzazione/condizionatori/"
+    },
+    {
+      "source": "https://www.papernest.it/luce-gas/climatizzazione/condizionatori/",
+      "target": "https://www.papernest.it/luce-gas/climatizzazione/"
+    },
+    {
+      "source": "https://www.papernest.it/luce-gas/climatizzazione/condizionatori/",
+      "target": "https://www.papernest.it/luce-gas/climatizzazione/ariel-energia/"
+    }
+  ],
   "pages": [
     {
       "url": "https://www.papernest.it/luce-gas/climatizzazione/",
       "title": "Climatizzazione casa: soluzioni, consumi e consigli utili",
       "h1": "Climatizzazione: sistemi di raffrescamento, consumi e caratteristiche",
       "crawl_depth": 2,
+      "hop_from_hp": 2,
       "status_code": 200,
       "indexable": true,
       "inlinks_total": 32,
@@ -21,20 +51,16 @@
       "outlinks_external": 13,
       "is_orphan": false,
       "depth_violation": null,
-      "topic_id": 14,
-      "topic_keywords": [
-        "casa",
-        "costi",
-        "luce",
-        "riscaldamento",
-        "seconda"
-      ]
+      "linked_from_madre": false,
+      "linked_from_madre_source": "sf",
+      "depth_in_cluster": 0
     },
     {
       "url": "https://www.papernest.it/luce-gas/climatizzazione/ariel-energia/",
       "title": "Ariel Energia: offerte, recensioni e contatti - Papernest.it",
       "h1": "Ariel Energia: offerte, recensioni e contatti",
       "crawl_depth": 3,
+      "hop_from_hp": 3,
       "status_code": 200,
       "indexable": true,
       "inlinks_total": 30,
@@ -46,20 +72,16 @@
       "outlinks_external": 20,
       "is_orphan": false,
       "depth_violation": null,
-      "topic_id": 21,
-      "topic_keywords": [
-        "offerte",
-        "contatti",
-        "recensioni",
-        "energia",
-        "papernest.it"
-      ]
+      "linked_from_madre": true,
+      "linked_from_madre_source": "sf",
+      "depth_in_cluster": 1
     },
     {
       "url": "https://www.papernest.it/luce-gas/climatizzazione/condizionatori/",
       "title": "Condizionatore: consumi, costi e come risparmiare - Papernest.it",
       "h1": "Condizionatore: consumi, costi e come risparmiare",
       "crawl_depth": 3,
+      "hop_from_hp": 3,
       "status_code": 200,
       "indexable": true,
       "inlinks_total": 21,
@@ -71,14 +93,9 @@
       "outlinks_external": 14,
       "is_orphan": false,
       "depth_violation": null,
-      "topic_id": 24,
-      "topic_keywords": [
-        "costi",
-        "luce",
-        "tempistiche",
-        "tempi",
-        "guida"
-      ]
+      "linked_from_madre": true,
+      "linked_from_madre_source": "sf",
+      "depth_in_cluster": 1
     }
   ],
   "issues": {

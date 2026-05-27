@@ -4,12 +4,26 @@
   "source": "sf_crawl",
   "page_count": 3,
   "hub_url": "https://www.papernest.it/luce-gas/",
+  "missing_root": false,
+  "cohesion_unlinked_pct": 100.0,
+  "cohesion_null_pct": 0.0,
+  "intra_edges": [
+    {
+      "source": "https://www.papernest.it/luce-gas/risultati-preventivo/",
+      "target": "https://www.papernest.it/luce-gas/"
+    },
+    {
+      "source": "https://www.papernest.it/luce-gas/risultati-preventivo/",
+      "target": "https://www.papernest.it/luce-gas/calcolo-preventivo/"
+    }
+  ],
   "pages": [
     {
       "url": "https://www.papernest.it/luce-gas/",
       "title": "Risparmia sulle bollette Luce e Gas con Papernest",
       "h1": "Confronta e attiva le migliori offerte per gas e luce con gli esperti di papernest.it",
       "crawl_depth": 1,
+      "hop_from_hp": 1,
       "status_code": 200,
       "indexable": true,
       "inlinks_total": 31,
@@ -21,20 +35,16 @@
       "outlinks_external": 10,
       "is_orphan": false,
       "depth_violation": null,
-      "topic_id": 4,
-      "topic_keywords": [
-        "bolletta",
-        "luce",
-        "bollette",
-        "papernest.it",
-        "risparmiare"
-      ]
+      "linked_from_madre": false,
+      "linked_from_madre_source": "sf",
+      "depth_in_cluster": 0
     },
     {
       "url": "https://www.papernest.it/luce-gas/calcolo-preventivo/",
       "title": "Compara offerte luce e gas: confronto prezzi, tariffe e preventivo su misura- Papernest.it",
       "h1": "Comparatore di offerte di energia elettrica e gas",
       "crawl_depth": 2,
+      "hop_from_hp": 2,
       "status_code": 200,
       "indexable": true,
       "inlinks_total": 4,
@@ -46,20 +56,16 @@
       "outlinks_external": 10,
       "is_orphan": false,
       "depth_violation": null,
-      "topic_id": 13,
-      "topic_keywords": [
-        "tariffe",
-        "offerte",
-        "luce",
-        "contatti",
-        "recensioni"
-      ]
+      "linked_from_madre": false,
+      "linked_from_madre_source": "sf",
+      "depth_in_cluster": null
     },
     {
       "url": "https://www.papernest.it/luce-gas/risultati-preventivo/",
       "title": "Comparatore Papernest: confronta le offerte luce e gas",
       "h1": "Il comparatore di Papernest di offerte luce e gas: prezzo fisso e indicizzato",
       "crawl_depth": 1,
+      "hop_from_hp": 1,
       "status_code": 200,
       "indexable": true,
       "inlinks_total": 150,
@@ -71,8 +77,9 @@
       "outlinks_external": 11,
       "is_orphan": false,
       "depth_violation": null,
-      "topic_id": -1,
-      "topic_keywords": []
+      "linked_from_madre": false,
+      "linked_from_madre_source": "sf",
+      "depth_in_cluster": null
     }
   ],
   "issues": {

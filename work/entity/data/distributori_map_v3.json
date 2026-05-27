@@ -3,13 +3,18 @@
   "cluster": "distributori",
   "source": "sf_crawl",
   "page_count": 1,
-  "hub_url": "https://www.papernest.it/distributori/ascopiave/",
+  "hub_url": "https://www.papernest.it/distributori/",
+  "missing_root": true,
+  "cohesion_unlinked_pct": null,
+  "cohesion_null_pct": 100.0,
+  "intra_edges": [],
   "pages": [
     {
       "url": "https://www.papernest.it/distributori/ascopiave/",
       "title": "Ascopiave: contatti, sportelli e informazioni del distributore - Papernest.it",
       "h1": "Ascopiave: contatti, sportelli e informazioni del distributore",
       "crawl_depth": 4,
+      "hop_from_hp": 4,
       "status_code": 200,
       "indexable": false,
       "inlinks_total": 13,
@@ -21,8 +26,9 @@
       "outlinks_external": 3,
       "is_orphan": false,
       "depth_violation": null,
-      "topic_id": -1,
-      "topic_keywords": []
+      "linked_from_madre": null,
+      "linked_from_madre_source": "none",
+      "depth_in_cluster": null
     }
   ],
   "issues": {

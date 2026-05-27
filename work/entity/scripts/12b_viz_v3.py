@@ -1,13 +1,17 @@
-"""Step 12b — Viz v3: 4-tab single-file dashboard.
+"""Step 12b — Viz v3: 4-tab dashboard + dual-view (Crawl reachability / Cluster cohesion).
 
 Tab 1 – Heatmap      : cross-cluster authority matrix
-Tab 2 – Mappa Sito   : cytoscape cluster network (interlinking overview)
-Tab 3 – Drill-down   : per-cluster page table, sortable + filterable
+Tab 2 – Mappa Sito   : cytoscape cluster network (interlinking overview), colored by view
+Tab 3 – Drill-down   : per-cluster page table (sortable + filterable) + concentric graph
 Tab 4 – KG Entità    : D3 force co-occurrence entity graph
 
+Views (topbar toggle):
+  V1 Crawl reachability : gap-based color (hop_from_hp − url_path_depth) + VIP cap
+  V2 Cluster cohesion   : cohesion_unlinked_pct per cluster; linked_from_madre per page
+
 Input:  data/overview_v3.json
-        data/cluster_taxonomy_v3.json
-        data/{cluster}_map_v3.json (tutti)
+        data/cluster_taxonomy_v3.json    (includes vip_caps)
+        data/{cluster}_map_v3.json (tutti, include hop_from_hp/linked_from_madre/intra_edges)
         data/knowledge_graph_v3.json
 Output: viz/entity_graph_v3.html
 """
@@ -65,7 +69,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 /* ── Topbar ─────────────────────────────────────────────── */
 #topbar {
   flex-shrink: 0;
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: 6px;
   height: 48px; padding: 0 16px;
   background: var(--surf); border-bottom: 1px solid var(--border);
 }
@@ -80,6 +84,16 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 }
 .tab:hover { background: var(--surf2); color: var(--text); }
 .tab.active { background: var(--surf3); border-color: var(--border2); color: var(--accent); }
+.view-sep {
+  width: 1px; height: 20px; background: var(--border2); margin: 0 6px; flex-shrink: 0;
+}
+.view-btn {
+  font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid var(--border2); cursor: pointer; user-select: none; white-space: nowrap;
+  color: var(--muted2); background: transparent; transition: all .15s;
+}
+.view-btn:hover { background: var(--surf2); color: var(--text); }
+.view-btn.active { background: #1a1c2e; border-color: var(--accent); color: var(--warn); }
 #meta { margin-left: auto; font-size: 10px; font-family: var(--mono); color: var(--muted);
   white-space: nowrap; }
 
@@ -116,6 +130,9 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
   padding: 1px 5px; border-radius: 3px;
 }
 .cluster-item.active .cluster-badge { background: var(--surf3); color: var(--accent); }
+.cluster-cohesion-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
 
 .panel-main { flex: 1; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
 
@@ -153,7 +170,7 @@ table.hm td:not(.self):hover { outline: 1px solid var(--accent); opacity: 0.85; 
 #map-tooltip {
   position: absolute; background: var(--surf); border: 1px solid var(--border2);
   border-radius: 6px; padding: 8px 10px; font-size: 11px; pointer-events: none;
-  display: none; z-index: 10; max-width: 200px;
+  display: none; z-index: 10; max-width: 220px;
 }
 #map-tooltip .tt-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
 #map-tooltip .tt-row { color: var(--muted2); margin-bottom: 2px; }
@@ -161,7 +178,7 @@ table.hm td:not(.self):hover { outline: 1px solid var(--accent); opacity: 0.85; 
 #map-legend {
   position: absolute; bottom: 16px; left: 16px; font-size: 10px;
   background: var(--surf); border: 1px solid var(--border); border-radius: 6px;
-  padding: 8px 10px; color: var(--muted2); line-height: 1.8;
+  padding: 8px 10px; color: var(--muted2); line-height: 1.8; min-width: 160px;
 }
 .map-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
   margin-right: 4px; vertical-align: middle; }
@@ -174,8 +191,8 @@ table.hm td:not(.self):hover { outline: 1px solid var(--accent); opacity: 0.85; 
 #pane-drill { flex-direction: row; }
 #drill-main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
 #drill-header {
-  flex-shrink: 0; padding: 12px 16px; background: var(--surf);
-  border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0; padding: 10px 16px; background: var(--surf);
+  border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px;
   flex-wrap: wrap;
 }
 #drill-title { font-size: 13px; font-weight: 700; color: var(--accent); }
@@ -183,6 +200,22 @@ table.hm td:not(.self):hover { outline: 1px solid var(--accent); opacity: 0.85; 
   background: var(--surf2); padding: 2px 7px; border-radius: 3px; }
 .drill-stat.warn { color: var(--warn); }
 .drill-stat.danger { color: var(--danger); }
+.badge-missing-root {
+  font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 3px;
+  background: #3a0f0f; color: var(--danger); border: 1px solid #5a1515;
+  font-family: var(--mono);
+}
+#drill-subtabs {
+  flex-shrink: 0; display: flex; align-items: center; gap: 0;
+  border-bottom: 1px solid var(--border); background: var(--surf);
+}
+.subtab {
+  font-size: 10px; font-weight: 600; padding: 6px 14px; cursor: pointer;
+  border: none; border-bottom: 2px solid transparent; background: transparent;
+  color: var(--muted2); font-family: var(--font); transition: all .12s;
+}
+.subtab:hover { color: var(--text); }
+.subtab.active { color: var(--accent); border-bottom-color: var(--accent); }
 #drill-filters {
   flex-shrink: 0; display: flex; align-items: center; gap: 8px;
   padding: 8px 16px; border-bottom: 1px solid var(--border); background: var(--surf);
@@ -203,6 +236,8 @@ table.hm td:not(.self):hover { outline: 1px solid var(--accent); opacity: 0.85; 
 }
 #drill-search::placeholder { color: var(--muted); }
 #drill-table-wrap { flex: 1; overflow-y: auto; overflow-x: auto; }
+#drill-graph-wrap { flex: 1; min-height: 0; position: relative; display: none; }
+#drill-cy { width: 100%; height: 100%; background: var(--bg); }
 table.dtable {
   width: 100%; border-collapse: collapse; font-size: 11px;
 }
@@ -220,11 +255,11 @@ table.dtable tbody tr:hover { background: var(--surf2); cursor: pointer; }
 table.dtable td { padding: 7px 10px; vertical-align: middle; }
 .td-url {
   font-family: var(--mono); font-size: 10px; color: var(--muted2);
-  max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .td-url a { color: var(--accent); text-decoration: none; }
 .td-url a:hover { text-decoration: underline; }
-.td-title { color: var(--text); max-width: 240px; overflow: hidden;
+.td-title { color: var(--text); max-width: 200px; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
 .td-num { font-family: var(--mono); font-size: 11px; text-align: right; color: var(--muted2); }
 .td-num.hi { color: var(--accent); }
@@ -233,9 +268,15 @@ table.dtable td { padding: 7px 10px; vertical-align: middle; }
   font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 3px;
   white-space: nowrap; font-family: var(--mono);
 }
-.badge-ok     { background: #0d2e1f; color: var(--success); }
-.badge-orphan { background: #2e1015; color: var(--danger); }
-.badge-depth  { background: #2e220a; color: var(--warn); }
+.badge-ok      { background: #0d2e1f; color: var(--success); }
+.badge-orphan  { background: #2e1015; color: var(--danger); }
+.badge-depth   { background: #2e220a; color: var(--warn); }
+.badge-gold    { background: #2e2000; color: #fbbf24; }
+.badge-green   { background: #0d2e1f; color: var(--success); }
+.badge-yellow  { background: #2e220a; color: var(--warn); }
+.badge-red     { background: #2e1015; color: var(--danger); }
+.badge-grey    { background: var(--surf3); color: var(--muted2); }
+.badge-orange  { background: #2e1a06; color: var(--orange); }
 #drill-empty { padding: 40px; text-align: center; color: var(--muted); font-size: 12px; }
 
 /* ── Tab 4: KG ──────────────────────────────────────────── */
@@ -273,6 +314,9 @@ table.dtable td { padding: 7px 10px; vertical-align: middle; }
     <button class="tab" data-tab="map">Mappa Sito</button>
     <button class="tab" data-tab="drill">Drill-down</button>
     <button class="tab" data-tab="kg">KG Entità</button>
+    <div class="view-sep"></div>
+    <button class="view-btn active" data-view="crawl" title="V1: hop_from_hp gap-based">⊕ Crawl reach.</button>
+    <button class="view-btn" data-view="cohesion" title="V2: cohesion madre→figlia">⊗ Cohesion</button>
     <span id="meta"></span>
   </div>
   <div id="content">
@@ -298,11 +342,7 @@ table.dtable td { padding: 7px 10px; vertical-align: middle; }
     <div class="pane" id="pane-map" style="position:absolute;inset:0;">
       <div id="map-cy"></div>
       <div id="map-tooltip"></div>
-      <div id="map-legend">
-        <div class="kg-leg-row"><span class="map-dot" style="background:var(--accent)"></span>luce-gas/*</div>
-        <div class="kg-leg-row"><span class="map-dot" style="background:var(--success)"></span>altri cluster</div>
-        <div style="margin-top:4px;font-size:9px;color:var(--muted)">Arco = flusso inlink cross-cluster<br>Spessore = volume</div>
-      </div>
+      <div id="map-legend"></div>
       <div id="map-hint">Scorri per zoom · trascina per spostare · clicca cluster → drill-down</div>
     </div>
 
@@ -316,6 +356,10 @@ table.dtable td { padding: 7px 10px; vertical-align: middle; }
         <div id="drill-header">
           <span id="drill-title">Seleziona un cluster</span>
         </div>
+        <div id="drill-subtabs">
+          <button class="subtab active" data-subtab="table">Tabella</button>
+          <button class="subtab" data-subtab="graph">Grafo 360°</button>
+        </div>
         <div id="drill-filters">
           <label>Filtro:</label>
           <button class="filt-btn active" data-filt="all">Tutti</button>
@@ -325,6 +369,9 @@ table.dtable td { padding: 7px 10px; vertical-align: middle; }
         </div>
         <div id="drill-table-wrap">
           <div id="drill-empty">← Seleziona un cluster dalla sidebar</div>
+        </div>
+        <div id="drill-graph-wrap">
+          <div id="drill-cy"></div>
         </div>
       </div>
     </div>
@@ -360,6 +407,55 @@ const OVERVIEW = __OVERVIEW_JSON__;
 const TAXONOMY = __TAXONOMY_JSON__;
 const CLUSTER_DATA = __CLUSTER_DATA_JSON__;
 const KG_GRAPH = __KG_GRAPH_JSON__;
+const VIP_CAPS = TAXONOMY.vip_caps || {};
+
+// ── View state ────────────────────────────────────────────────────────────────
+let currentView = 'crawl'; // 'crawl' | 'cohesion'
+
+// ── Color helpers ─────────────────────────────────────────────────────────────
+function colorCrawl(page, vipCaps) {
+  if (page.hop_from_hp === 0) return 'gold';
+  if (page.hop_from_hp == null) return '#5a5f7a';
+  const cap = vipCaps[page.url];
+  if (cap != null && page.hop_from_hp > cap) return '#f87171';
+  const pathDepth = page.url.replace('https://www.papernest.it/', '').replace(/\/$/, '').split('/').filter(Boolean).length;
+  const gap = page.hop_from_hp - pathDepth;
+  if (gap <= 0) return '#34d399';
+  if (gap === 1) return '#fbbf24';
+  return '#f87171';
+}
+
+function colorCrawlCss(page, vipCaps) {
+  const c = colorCrawl(page, vipCaps);
+  if (c === 'gold') return 'badge-gold';
+  if (c === '#34d399') return 'badge-green';
+  if (c === '#fbbf24') return 'badge-yellow';
+  if (c === '#f87171') return 'badge-red';
+  return 'badge-grey';
+}
+
+function colorCohesionPage(page) {
+  if (page.linked_from_madre === null || page.linked_from_madre === undefined) return '#5a5f7a';
+  return page.linked_from_madre ? '#34d399' : '#f87171';
+}
+
+function colorCohesionPct(pct) {
+  if (pct == null) return '#5a5f7a';
+  if (pct === 0) return '#34d399';
+  if (pct <= 15) return '#fbbf24';
+  if (pct <= 40) return '#fb923c';
+  return '#f87171';
+}
+
+function colorCrawlCluster(cdata) {
+  if (!cdata) return '#5a5f7a';
+  const pages = cdata.pages || [];
+  if (!pages.length) return '#5a5f7a';
+  let red = 0;
+  pages.forEach(p => { if (colorCrawl(p, VIP_CAPS) === '#f87171') red++; });
+  const pct = 100 * red / pages.length;
+  return colorCohesionPct(pct);
+}
 
 // ── Tab switching ─────────────────────────────────────────────────────────────
 const panes = {
@@ -387,6 +483,28 @@ document.querySelectorAll('.tab').forEach(btn => {
     });
     if (t === 'map' && !mapInited) { mapInited = true; initMap(); }
     if (t === 'kg'  && !kgInited)  { kgInited = true;  initKG(); }
+    if (t === 'map') updateMapLegend();
+  });
+});
+
+// ── View toggle ───────────────────────────────────────────────────────────────
+document.querySelectorAll('.view-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const v = btn.getAttribute('data-view');
+    if (v === currentView) return;
+    currentView = v;
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+    recolorMapNodes();
+    updateMapLegend();
+    // Re-render drill if cluster selected
+    if (currentCluster) {
+      const safe = currentCluster.replace(/\//g, '__');
+      const cmap = CLUSTER_DATA[safe];
+      if (cmap) {
+        renderDrillTable(cmap.pages || []);
+        if (currentSubtab === 'graph') renderDrillGraph(currentCluster);
+      }
+    }
   });
 });
 
@@ -417,9 +535,7 @@ document.querySelectorAll('.tab').forEach(btn => {
 
   let html = '<table class="hm"><thead><tr>';
   html += '<th class="row-head" style="min-width:140px">da \\ a</th>';
-  clusters.forEach(c => {
-    html += `<th title="${c}">${shortName(c)}</th>`;
-  });
+  clusters.forEach(c => { html += `<th title="${c}">${shortName(c)}</th>`; });
   html += '</tr></thead><tbody>';
   clusters.forEach(src => {
     html += `<tr><th class="row-head">${shortName(src)}</th>`;
@@ -440,26 +556,36 @@ document.querySelectorAll('.tab').forEach(btn => {
 })();
 
 // ── Tab 2: Mappa Sito (Cytoscape cluster network) ────────────────────────────
+let _mapCy = null;
+
+function getClusterColor(cid) {
+  const safe = cid.replace(/\//g, '__');
+  const cdata = CLUSTER_DATA[safe];
+  if (currentView === 'crawl') {
+    return colorCrawlCluster(cdata);
+  } else {
+    const clusterOv = OVERVIEW.clusters.find(c => c.id === cid);
+    return colorCohesionPct(clusterOv ? clusterOv.cohesion_unlinked_pct : null);
+  }
+}
+
 function initMap() {
   const flow = OVERVIEW.flow_matrix || {};
   const clusterInfo = {};
   TAXONOMY.clusters.forEach(c => { clusterInfo[c.id] = c; });
 
-  // Nodes: one per cluster
   const elements = [];
   TAXONOMY.clusters.forEach(c => {
-    const isLuceGas = c.id.startsWith('luce-gas');
+    const color = getClusterColor(c.id);
     elements.push({ data: {
       id: c.id,
       label: c.id.replace('luce-gas/', 'lg/'),
       page_count: c.page_count,
-      isLuceGas,
-      color: isLuceGas ? '#818cf8' : '#34d399',
+      color,
       size: Math.max(18, Math.min(60, 10 + Math.sqrt(c.page_count) * 4)),
     }});
   });
 
-  // Edges: cross-cluster flows above threshold
   const allWeights = [];
   Object.entries(flow).forEach(([src, dests]) => {
     Object.entries(dests).forEach(([tgt, w]) => allWeights.push(w));
@@ -472,15 +598,13 @@ function initMap() {
     Object.entries(dests).forEach(([tgt, w]) => {
       if (!clusterInfo[tgt] || w < threshold) return;
       elements.push({ data: {
-        id: `e_${src}_${tgt}`,
-        source: src, target: tgt,
-        weight: w,
+        id: `e_${src}_${tgt}`, source: src, target: tgt, weight: w,
         width: Math.max(0.5, Math.log1p(w) / 2),
       }});
     });
   });
 
-  const cy = cytoscape({
+  _mapCy = cytoscape({
     container: document.getElementById('map-cy'),
     elements,
     style: [
@@ -493,8 +617,8 @@ function initMap() {
         'text-valign': 'center', 'text-halign': 'center',
         'text-wrap': 'wrap', 'text-max-width': '70px',
         'border-width': 1, 'border-color': '#1e2132',
-        'transition-property': 'border-color, border-width',
-        'transition-duration': '100ms',
+        'transition-property': 'background-color, border-color, border-width',
+        'transition-duration': '200ms',
       }},
       { selector: 'node:selected', style: {
         'border-width': 3, 'border-color': '#818cf8',
@@ -518,38 +642,77 @@ function initMap() {
   });
 
   const tooltip = document.getElementById('map-tooltip');
-  cy.on('mouseover', 'node', evt => {
+  _mapCy.on('mouseover', 'node', evt => {
     const d = evt.target.data();
     const pos = evt.renderedPosition || { x: 0, y: 0 };
     const info = clusterInfo[d.id] || {};
+    const safe = d.id.replace(/\//g, '__');
+    const cdata = CLUSTER_DATA[safe];
+    const pct = (OVERVIEW.clusters.find(c => c.id === d.id) || {}).cohesion_unlinked_pct;
     tooltip.style.display = 'block';
     tooltip.style.left = (pos.x + 15) + 'px';
     tooltip.style.top  = (pos.y - 10) + 'px';
     tooltip.innerHTML = `<div class="tt-title">${d.id}</div>
-      <div class="tt-row">Pagine: <span>${info.page_count || 0}</span></div>`;
+      <div class="tt-row">Pagine: <span>${info.page_count || 0}</span></div>
+      <div class="tt-row">Cohesion unlinked: <span>${pct != null ? pct + '%' : 'n/a'}</span></div>`;
   });
-  cy.on('mouseout', 'node', () => { tooltip.style.display = 'none'; });
+  _mapCy.on('mouseout', 'node', () => { tooltip.style.display = 'none'; });
 
-  cy.on('tap', 'node', evt => {
+  _mapCy.on('tap', 'node', evt => {
     const cid = evt.target.data('id');
     tooltip.style.display = 'none';
-    // Switch to drill-down and select that cluster
     document.querySelector('.tab[data-tab="drill"]').click();
     setTimeout(() => selectCluster(cid), 50);
   });
+
+  updateMapLegend();
+}
+
+function recolorMapNodes() {
+  if (!_mapCy) return;
+  _mapCy.nodes().forEach(node => {
+    node.data('color', getClusterColor(node.data('id')));
+  });
+}
+
+function updateMapLegend() {
+  const el = document.getElementById('map-legend');
+  if (!el) return;
+  if (currentView === 'crawl') {
+    el.innerHTML = `
+      <div style="font-size:9px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase">V1 — Crawl Reachability</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#34d399"></span>OK (gap ≤ 0)</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#fbbf24"></span>Gap = 1</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#f87171"></span>Gap ≥ 2 / VIP overflow</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#5a5f7a"></span>Irraggiungibile</div>
+      <div style="margin-top:4px;font-size:9px;color:var(--muted)">Cluster: % pagine rosse</div>`;
+  } else {
+    el.innerHTML = `
+      <div style="font-size:9px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase">V2 — Cluster Cohesion</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#34d399"></span>0% unlinked</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#fbbf24"></span>1–15% unlinked</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#fb923c"></span>16–40% unlinked</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#f87171"></span>>40% unlinked</div>
+      <div class="kg-leg-row"><span class="map-dot" style="background:#5a5f7a"></span>n/a (no madre)</div>
+      <div style="margin-top:4px;font-size:9px;color:var(--muted)">Pagine (drill): verde=linkata, rosso=non linkata</div>`;
+  }
 }
 
 // ── Tab 3: Drill-down ─────────────────────────────────────────────────────────
 let currentCluster = null;
+let currentSubtab = 'table';
 let drillSort = { key: 'inlinks_internal', dir: -1 };
 let drillFilter = 'all';
 let drillSearch = '';
+let _drillCy = null;
 
 // Build cluster list
 (function buildClusterList() {
   const list = document.getElementById('drill-cluster-list');
   const sorted = [...TAXONOMY.clusters].sort((a, b) => b.page_count - a.page_count);
   sorted.forEach(c => {
+    const safe = c.id.replace(/\//g, '__');
+    const cdata = CLUSTER_DATA[safe];
     const el = document.createElement('div');
     el.className = 'cluster-item';
     el.setAttribute('data-cid', c.id);
@@ -572,22 +735,25 @@ function selectCluster(cid) {
   const pages = cmap.pages || [];
   const orphans = pages.filter(p => p.is_orphan).length;
   const depths  = pages.filter(p => p.depth_violation != null).length;
+  const missingRoot = cmap.missing_root;
+  const cohPct = cmap.cohesion_unlinked_pct;
 
-  // Header
   const header = document.getElementById('drill-header');
   header.innerHTML = `
     <span id="drill-title">${cid}</span>
     <span class="drill-stat">${pages.length} pagine</span>
+    ${missingRoot ? '<span class="badge-missing-root">MISSING ROOT</span>' : ''}
     ${orphans ? `<span class="drill-stat danger">${orphans} orfane</span>` : ''}
     ${depths  ? `<span class="drill-stat warn">${depths} depth viol.</span>` : ''}
+    ${cohPct != null ? `<span class="drill-stat ${cohPct > 40 ? 'danger' : cohPct > 15 ? 'warn' : ''}">cohesion: ${cohPct}% unlinked</span>` : ''}
     <span class="drill-stat">hub: <code style="font-family:var(--mono);font-size:9px">${(cmap.hub_url || '').replace('https://www.papernest.it','')}</code></span>
   `;
 
-  renderDrillTable(pages);
+  if (currentSubtab === 'table') renderDrillTable(pages);
+  else renderDrillGraph(cid);
 }
 
 function renderDrillTable(pages) {
-  // Apply filter
   let rows = pages;
   if (drillFilter === 'orphan') rows = rows.filter(p => p.is_orphan);
   if (drillFilter === 'depth')  rows = rows.filter(p => p.depth_violation != null);
@@ -597,7 +763,6 @@ function renderDrillTable(pages) {
       p.url.toLowerCase().includes(q) || (p.title || '').toLowerCase().includes(q)
     );
   }
-  // Sort
   rows = [...rows].sort((a, b) => {
     const va = a[drillSort.key], vb = b[drillSort.key];
     if (va == null && vb == null) return 0;
@@ -612,10 +777,14 @@ function renderDrillTable(pages) {
     return;
   }
 
+  // V1: show hop column; V2: show madre column
+  const viewLabel = currentView === 'crawl' ? 'Hop' : 'Madre?';
+  const viewKey   = currentView === 'crawl' ? 'hop_from_hp' : 'linked_from_madre';
+
   const cols = [
     { key: 'url',               label: 'URL',       cls: 'td-url' },
     { key: 'title',             label: 'Titolo',    cls: 'td-title' },
-    { key: 'crawl_depth',       label: 'Depth',     cls: 'td-num' },
+    { key: viewKey,             label: viewLabel,   cls: 'td-num' },
     { key: 'inlinks_internal',  label: 'In↓',       cls: 'td-num' },
     { key: 'outlinks_internal', label: 'Out↑',      cls: 'td-num' },
     { key: '_status',           label: 'Status',    cls: '' },
@@ -636,10 +805,23 @@ function renderDrillTable(pages) {
     else if (p.depth_violation != null) statusBadge = '<span class="badge badge-depth">depth</span>';
 
     const inCls = p.inlinks_internal > 50 ? 'hi' : p.inlinks_internal > 10 ? 'mid' : '';
+
+    // View-specific cell
+    let viewCell;
+    if (currentView === 'crawl') {
+      const cls = colorCrawlCss(p, VIP_CAPS);
+      const hop = p.hop_from_hp != null ? p.hop_from_hp : '∞';
+      viewCell = `<span class="badge ${cls}">${hop}</span>`;
+    } else {
+      if (p.linked_from_madre === true)  viewCell = '<span class="badge badge-green">✓</span>';
+      else if (p.linked_from_madre === false) viewCell = '<span class="badge badge-red">✗</span>';
+      else viewCell = '<span class="badge badge-grey">n/a</span>';
+    }
+
     html += `<tr data-url="${p.url}">
       <td class="td-url"><a href="${p.url}" target="_blank" title="${p.url}">${path}</a></td>
       <td class="td-title" title="${p.title || ''}">${p.title || '<span style="color:var(--muted)">—</span>'}</td>
-      <td class="td-num">${p.crawl_depth != null ? p.crawl_depth : '—'}</td>
+      <td class="td-num">${viewCell}</td>
       <td class="td-num ${inCls}">${p.inlinks_internal}</td>
       <td class="td-num">${p.outlinks_internal}</td>
       <td>${statusBadge}</td>
@@ -648,7 +830,6 @@ function renderDrillTable(pages) {
   html += '</tbody></table>';
   wrap.innerHTML = html;
 
-  // Sort on header click
   wrap.querySelectorAll('thead th[data-key]').forEach(th => {
     th.addEventListener('click', () => {
       const k = th.getAttribute('data-key');
@@ -660,7 +841,6 @@ function renderDrillTable(pages) {
     });
   });
 
-  // Row click → open URL
   wrap.querySelectorAll('tbody tr[data-url]').forEach(row => {
     row.addEventListener('click', e => {
       if (e.target.tagName === 'A') return;
@@ -669,10 +849,127 @@ function renderDrillTable(pages) {
   });
 }
 
+function renderDrillGraph(cid) {
+  const safe = cid.replace(/\//g, '__');
+  const cmap = CLUSTER_DATA[safe];
+  if (!cmap) return;
+
+  // Destroy previous instance
+  if (_drillCy) { _drillCy.destroy(); _drillCy = null; }
+
+  const pages = cmap.pages || [];
+  const edges = cmap.intra_edges || [];
+  const hubUrl = cmap.hub_url || '';
+
+  const elements = [];
+  pages.forEach(p => {
+    const isHub = p.url === hubUrl;
+    const color = currentView === 'crawl'
+      ? (isHub ? 'gold' : colorCrawl(p, VIP_CAPS))
+      : (isHub ? '#818cf8' : colorCohesionPage(p));
+    elements.push({ data: {
+      id: p.url,
+      label: p.url.replace('https://www.papernest.it', '') || '/',
+      color,
+      depth_in_cluster: p.depth_in_cluster != null ? p.depth_in_cluster : 99,
+      size: isHub ? 32 : Math.max(14, Math.min(28, 10 + Math.sqrt(p.inlinks_internal || 0))),
+      border: isHub ? 3 : 1,
+      borderColor: isHub ? '#fbbf24' : '#1e2132',
+      isHub,
+    }});
+  });
+
+  // Dedup edges
+  const edgeSet = new Set();
+  edges.forEach((e, i) => {
+    const key = e.source + '|' + e.target;
+    if (!edgeSet.has(key) && e.source !== e.target) {
+      edgeSet.add(key);
+      elements.push({ data: { id: `de_${i}`, source: e.source, target: e.target }});
+    }
+  });
+
+  const container = document.getElementById('drill-cy');
+  _drillCy = cytoscape({
+    container,
+    elements,
+    style: [
+      { selector: 'node', style: {
+        'background-color': 'data(color)',
+        'label': 'data(label)',
+        'width': 'data(size)', 'height': 'data(size)',
+        'font-size': '8px', 'font-family': "'JetBrains Mono', monospace",
+        'color': '#dde0f0', 'font-weight': '500',
+        'text-valign': 'bottom', 'text-margin-y': 3,
+        'text-wrap': 'ellipsis', 'text-max-width': '80px',
+        'border-width': 'data(border)', 'border-color': 'data(borderColor)',
+        'text-outline-width': 0,
+      }},
+      { selector: 'node[?isHub]', style: {
+        'font-weight': '700', 'color': '#fbbf24',
+      }},
+      { selector: 'node:selected', style: {
+        'border-width': 3, 'border-color': '#818cf8',
+      }},
+      { selector: 'edge', style: {
+        'curve-style': 'bezier',
+        'width': 1,
+        'line-color': '#272a3a',
+        'target-arrow-shape': 'triangle',
+        'target-arrow-color': '#272a3a',
+        'arrow-scale': 0.5,
+        'opacity': 0.5,
+      }},
+    ],
+    layout: {
+      name: 'concentric',
+      concentric: n => -(n.data('depth_in_cluster') != null ? n.data('depth_in_cluster') : 99),
+      levelWidth: () => 1,
+      minNodeSpacing: 40,
+      spacingFactor: 1.5,
+      animate: false,
+    },
+    wheelSensitivity: 0.3,
+  });
+
+  // Tooltip on node click
+  _drillCy.on('tap', 'node', evt => {
+    window.open(evt.target.data('id'), '_blank');
+  });
+}
+
 function renderDrillEmpty(msg) {
   document.getElementById('drill-table-wrap').innerHTML =
     `<div id="drill-empty">${msg}</div>`;
 }
+
+// Subtab switching
+document.querySelectorAll('.subtab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const st = btn.getAttribute('data-subtab');
+    currentSubtab = st;
+    document.querySelectorAll('.subtab').forEach(b => b.classList.toggle('active', b === btn));
+
+    const tableFilters = document.getElementById('drill-filters');
+    const tableWrap    = document.getElementById('drill-table-wrap');
+    const graphWrap    = document.getElementById('drill-graph-wrap');
+
+    if (st === 'table') {
+      tableFilters.style.display = '';
+      tableWrap.style.display = '';
+      graphWrap.style.display = 'none';
+      if (currentCluster) {
+        const safe = currentCluster.replace(/\//g, '__');
+        renderDrillTable(CLUSTER_DATA[safe]?.pages || []);
+      }
+    } else {
+      tableFilters.style.display = 'none';
+      tableWrap.style.display = 'none';
+      graphWrap.style.display = 'flex';
+      if (currentCluster) renderDrillGraph(currentCluster);
+    }
+  });
+});
 
 // Filter buttons
 document.querySelectorAll('.filt-btn[data-filt]').forEach(btn => {
@@ -704,7 +1001,6 @@ function initKG() {
 
   const nodes = KG_GRAPH.nodes.map(d => ({...d}));
   const links = KG_GRAPH.edges.map(d => ({...d}));
-  const nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
 
   const degree = {};
   links.forEach(e => {
@@ -811,16 +1107,24 @@ def build_cluster_data(taxonomy):
         result[safe] = {
             "cluster": data["cluster"],
             "hub_url": data.get("hub_url", ""),
+            "missing_root": data.get("missing_root", False),
             "page_count": data["page_count"],
+            "cohesion_unlinked_pct": data.get("cohesion_unlinked_pct"),
+            "cohesion_null_pct": data.get("cohesion_null_pct"),
+            "intra_edges": data.get("intra_edges", []),
             "pages": [
                 {
                     "url": p["url"],
                     "title": (p.get("title") or "").strip(),
                     "crawl_depth": p["crawl_depth"],
+                    "hop_from_hp": p.get("hop_from_hp"),
                     "inlinks_internal": p["inlinks_internal"],
                     "outlinks_internal": p["outlinks_internal"],
                     "is_orphan": p["is_orphan"],
                     "depth_violation": p["depth_violation"],
+                    "linked_from_madre": p.get("linked_from_madre"),
+                    "linked_from_madre_source": p.get("linked_from_madre_source", "none"),
+                    "depth_in_cluster": p.get("depth_in_cluster"),
                 }
                 for p in data["pages"]
             ],
@@ -829,7 +1133,7 @@ def build_cluster_data(taxonomy):
 
 
 def main():
-    print("Step 12b — viz v3")
+    print("Step 12b — viz v3 (dual-view)")
     for p in [DATA_DIR / "overview_v3.json", DATA_DIR / "cluster_taxonomy_v3.json",
               DATA_DIR / "knowledge_graph_v3.json"]:
         if not p.exists():
@@ -846,6 +1150,10 @@ def main():
     kg_graph = precompute_kg_graph(DATA_DIR / "knowledge_graph_v3.json")
     print(f"  KG: {len(kg_graph['nodes'])} entities, {len(kg_graph['edges'])} edges")
 
+    # Spot-check vip_caps present in taxonomy
+    assert "vip_caps" in taxonomy, "vip_caps missing from taxonomy — run Task 3"
+    print(f"  VIP caps: {len(taxonomy['vip_caps'])} entries")
+
     def esc(d):
         return json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
 
@@ -858,7 +1166,9 @@ def main():
     VIZ_DIR.mkdir(exist_ok=True)
     out = VIZ_DIR / "entity_graph_v3.html"
     out.write_text(html, encoding="utf-8")
-    print(f"  -> {out}  ({out.stat().st_size // 1024} KB)")
+    kb = out.stat().st_size // 1024
+    print(f"  -> {out}  ({kb} KB)")
+    print("OK")
 
 
 if __name__ == "__main__":

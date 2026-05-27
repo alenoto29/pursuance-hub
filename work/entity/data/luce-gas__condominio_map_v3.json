@@ -4,12 +4,22 @@
   "source": "sf_crawl",
   "page_count": 2,
   "hub_url": "https://www.papernest.it/luce-gas/condominio/",
+  "missing_root": false,
+  "cohesion_unlinked_pct": 100.0,
+  "cohesion_null_pct": 0.0,
+  "intra_edges": [
+    {
+      "source": "https://www.papernest.it/luce-gas/condominio/ripartizione-spese-acqua/",
+      "target": "https://www.papernest.it/luce-gas/condominio/"
+    }
+  ],
   "pages": [
     {
       "url": "https://www.papernest.it/luce-gas/condominio/",
       "title": "Offerte luce e gas per condomini 2025: le soluzioni per risparmiare",
       "h1": "Le migliori offerte luce e gas per condomini: confronta e risparmia",
       "crawl_depth": 2,
+      "hop_from_hp": 2,
       "status_code": 200,
       "indexable": true,
       "inlinks_total": 28,
@@ -21,20 +31,16 @@
       "outlinks_external": 13,
       "is_orphan": false,
       "depth_violation": null,
-      "topic_id": 4,
-      "topic_keywords": [
-        "bolletta",
-        "luce",
-        "bollette",
-        "papernest.it",
-        "risparmiare"
-      ]
+      "linked_from_madre": false,
+      "linked_from_madre_source": "sf",
+      "depth_in_cluster": 0
     },
     {
       "url": "https://www.papernest.it/luce-gas/condominio/ripartizione-spese-acqua/",
       "title": "Ripartizione consumo acqua condominio: cosa devi sapere - Papernest.it",
       "h1": "Ripartizione consumo acqua condominio: cosa devi sapere",
       "crawl_depth": null,
+      "hop_from_hp": null,
       "status_code": 200,
       "indexable": true,
       "inlinks_total": 21,
@@ -46,8 +52,9 @@
       "outlinks_external": 13,
       "is_orphan": true,
       "depth_violation": null,
-      "topic_id": -1,
-      "topic_keywords": []
+      "linked_from_madre": false,
+      "linked_from_madre_source": "sf",
+      "depth_in_cluster": null
     }
   ],
   "issues": {
