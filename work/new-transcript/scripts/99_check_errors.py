@@ -63,8 +63,6 @@ def main():
     print("=" * 60)
     print("STEP 02 — Painpoint extraction (Sonnet)")
     print("=" * 60)
-    cov02 = coverage(args.data_dir / "01_cleaned", args.data_dir / "02_painpoints", ext=".json")
-    cov02_alt = coverage(args.data_dir / "01_cleaned", args.data_dir / "02_painpoints", ext=".txt")
     # i file in 02 sono .json, in 01 sono .txt → compara basename
     raw01 = {p.stem for p in (args.data_dir / "01_cleaned").glob("*.txt")}
     done02 = {p.stem for p in (args.data_dir / "02_painpoints").glob("*.json")}
