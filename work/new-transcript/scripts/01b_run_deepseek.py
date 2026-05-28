@@ -40,11 +40,13 @@ def call_deepseek(prompt: str, timeout: int = 180) -> tuple[str | None, str | No
     Ritorna (output, error_class). output=None se errore.
     """
     import ollama
+    # num_predict: ~2x prompt chars in tokens (4 chars/token), capped at 32768
+    num_predict = min(32768, max(4096, len(prompt) // 2))
     try:
         resp = ollama.generate(
             model=MODEL,
             prompt=prompt,
-            options={"temperature": 0, "num_predict": 4096},
+            options={"temperature": 0, "num_predict": num_predict},
             think=False,  # critico: DeepSeek V4 Flash e thinking model. Senza, brucia budget in thinking e response resta vuoto.
             stream=False,
         )

@@ -103,20 +103,6 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 .badge-orange { background: #2e1a06; color: var(--orange); }
 #sb-empty { color: var(--muted); font-size: 11px; text-align: center; padding: 20px 0; }
 
-/* ── KG section */
-#kg-section {
-  height: 300px; flex-shrink: 0; overflow: hidden;
-  border-top: 1px solid var(--border); display: flex; flex-direction: column;
-}
-#kg-summary {
-  flex-shrink: 0; padding: 8px 16px;
-  background: var(--surf2); border-bottom: 1px solid var(--border);
-  font-size: 10px; font-weight: 700; color: var(--muted2);
-  display: flex; align-items: center; gap: 8px; cursor: pointer;
-}
-#kg-summary:hover { color: var(--text); }
-#kg-toggle { font-size: 10px; color: var(--muted); }
-#kg-inner { flex: 1; display: flex; overflow: hidden; }
 #kg-canvas { flex: 1; min-width: 0; overflow: hidden; }
 #kg-svg { width: 100%; height: 100%; }
 #kg-panel {
@@ -131,6 +117,108 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 .kg-row { color: var(--muted2); margin-bottom: 3px; font-size: 10px; }
 .kg-row span { color: var(--text); }
 .kg-anchor { font-size: 9px; font-family: var(--mono); margin-bottom: 2px; }
+
+/* ── v3 dashboard shell */
+#topbar { height: 52px; background: #0a0b0f; }
+.metric-tabs, .main-tabs { display: flex; align-items: center; gap: 6px; }
+.main-tab {
+  border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted2);
+  cursor: pointer; font-family: var(--font); font-size: 11px; font-weight: 700;
+  letter-spacing: .02em; padding: 6px 11px;
+}
+.main-tab:hover { background: #12141b; color: var(--text); }
+.main-tab.active { background: #131820; border-color: #2c7a6f; color: #8ff5d1; }
+.vtab { padding: 5px 10px; }
+#content { background: #07080b; }
+#workspace { flex: 1; min-width: 0; position: relative; overflow: hidden; }
+.workspace-view { display: none; width: 100%; height: 100%; overflow: hidden; }
+.workspace-view.active { display: flex; }
+#graph-view { position: relative; }
+#graph-area { width: 100%; height: 100%; }
+#cy { background:
+  linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+  #07080b; background-size: 34px 34px; }
+.layer-back, .open-table-btn {
+  position: absolute; z-index: 12; border: 1px solid var(--border2); border-radius: 6px;
+  background: rgba(13,15,21,.92); color: var(--text); cursor: pointer; font-family: var(--font);
+  font-size: 10px; font-weight: 700; padding: 7px 10px;
+}
+.layer-back { left: 16px; top: 16px; display: none; }
+.layer-back.active { display: block; }
+.open-table-btn { left: 16px; top: 56px; color: #8ff5d1; }
+.cluster-status {
+  position: absolute; z-index: 11; left: 112px; top: 16px; max-width: 55%;
+  background: rgba(13,15,21,.9); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; color: var(--muted2); font-size: 10px; line-height: 1.35;
+}
+.cluster-status strong { color: var(--text); font-size: 12px; }
+#legend { left: 16px; bottom: 16px; }
+#sidebar { width: 318px; background: #0b0d10; }
+.panel-block { border-bottom: 1px solid var(--border); padding: 12px; }
+.panel-title {
+  color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .12em;
+  margin-bottom: 10px; text-transform: uppercase;
+}
+.field { margin-bottom: 11px; }
+.field label { color: var(--muted2); display: block; font-size: 10px; font-weight: 700; margin-bottom: 5px; }
+.field input, .field select {
+  width: 100%; border: 1px solid var(--border2); border-radius: 6px; background: #080a0d;
+  color: var(--text); font-family: var(--mono); font-size: 10px; outline: none; padding: 8px 9px;
+}
+.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.filter-pill {
+  align-items: center; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted2);
+  cursor: pointer; display: flex; font-size: 10px; gap: 6px; min-height: 28px; padding: 5px 7px;
+}
+.filter-pill input { accent-color: #00b67a; margin: 0; }
+.filter-dot { border-radius: 50%; display: inline-block; height: 8px; width: 8px; }
+#filter-count { color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 1.5; }
+#details-panel { flex: 1; min-height: 0; overflow-y: auto; }
+#sb-head { padding: 12px; }
+#sb-body { padding: 12px; }
+.panel-action {
+  width: 100%; border: 1px solid #2c7a6f; border-radius: 6px; background: #0d201c;
+  color: #8ff5d1; cursor: pointer; font-family: var(--font); font-size: 10px;
+  font-weight: 800; margin-top: 10px; padding: 8px 10px;
+}
+.panel-action.secondary {
+  border-color: var(--border2); background: #11141a; color: var(--muted2);
+}
+.manual-note {
+  color: #8ff5d1; display: block; font-family: var(--mono); font-size: 9px; margin-top: 5px;
+}
+#table-view { background: #08090c; flex-direction: column; }
+.table-top {
+  align-items: center; border-bottom: 1px solid var(--border); display: flex; gap: 12px;
+  height: 58px; padding: 0 16px;
+}
+.table-title { color: var(--text); font-size: 13px; font-weight: 800; }
+.table-title span { color: var(--muted2); display: block; font-family: var(--mono); font-size: 10px; font-weight: 400; margin-top: 2px; }
+.table-select { margin-left: auto; max-width: 240px; }
+.table-select {
+  border: 1px solid var(--border2); border-radius: 6px; background: #080a0d;
+  color: var(--text); font-family: var(--mono); font-size: 10px; outline: none; padding: 8px 9px;
+}
+.table-scroll { flex: 1; overflow: auto; }
+#url-table { border-collapse: collapse; min-width: 1040px; width: 100%; }
+#url-table th {
+  background: #0e1015; border-bottom: 1px solid var(--border); color: var(--muted);
+  font-size: 9px; letter-spacing: .08em; padding: 9px 10px; position: sticky;
+  text-align: left; text-transform: uppercase; top: 0; z-index: 3;
+}
+#url-table td { border-bottom: 1px solid #161923; color: var(--muted2); font-family: var(--mono); font-size: 10px; padding: 8px 10px; vertical-align: top; }
+#url-table tr:hover td { background: #0d1116; color: var(--text); }
+.url-cell { color: var(--text); max-width: 360px; word-break: break-all; }
+.parent-row td {
+  background: #10151a !important; color: #8ff5d1 !important; font-family: var(--font) !important;
+  font-size: 10px !important; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+}
+#kg-view { background: #07080b; }
+#kg-canvas { flex: 1; height: 100%; }
+#kg-panel { width: 260px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; }
+.badge a { color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -140,58 +228,113 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
   <div id="topbar">
     <span id="brand">papernest · Entity v2</span>
     <div class="sep"></div>
-    <button class="vtab active" id="btn-v1" onclick="setView('v1')">Crawl reachability</button>
-    <button class="vtab" id="btn-v2" onclick="setView('v2')">Parent-child cohesion</button>
+    <div class="main-tabs">
+      <button class="main-tab active" id="tab-graph" onclick="setTab('graph')">Clusters</button>
+      <button class="main-tab" id="tab-table" onclick="setTab('table')">URL table</button>
+      <button class="main-tab" id="tab-kg" onclick="setTab('kg')">Knowledge Graph</button>
+    </div>
     <div class="sep"></div>
-    <span id="hint-bar">Click cluster to expand · Click node for details</span>
+    <div class="metric-tabs">
+      <button class="vtab active" id="btn-v1" onclick="setView('v1')">Crawl reachability</button>
+      <button class="vtab" id="btn-v2" onclick="setView('v2')">Parent-child cohesion</button>
+    </div>
     <span id="meta">luce-gas/<em id="meta-info">loading…</em></span>
   </div>
 
   <!-- Main content -->
   <div id="content">
+    <div id="workspace">
+      <section id="graph-view" class="workspace-view active">
+        <div id="graph-area">
+          <button class="layer-back" id="btn-back-overview" onclick="resetGraphLayer()">← Clusters</button>
+          <button class="open-table-btn" onclick="openClusterTable()">URL table</button>
+          <div class="cluster-status" id="cluster-status">
+            <strong>Cluster overview</strong><br>
+            <span id="cluster-status-text">15 cluster · 706 URL</span>
+          </div>
+          <div id="cy"></div>
+          <div id="legend"></div>
+        </div>
+      </section>
 
-    <!-- Graph -->
-    <div id="graph-area">
-      <div id="cy"></div>
-      <div id="legend"></div>
+      <section id="table-view" class="workspace-view">
+        <div class="table-top">
+          <div class="table-title">
+            URL inventory
+            <span id="table-summary">loading…</span>
+          </div>
+          <select class="field table-select" id="table-cluster-filter"></select>
+        </div>
+        <div class="table-scroll">
+          <table id="url-table">
+            <thead>
+              <tr>
+                <th>URL</th>
+                <th>Cluster</th>
+                <th>Parent URL</th>
+                <th>Crawl</th>
+                <th>Cohesion</th>
+                <th>Hop</th>
+                <th>Inlinks</th>
+              </tr>
+            </thead>
+            <tbody id="url-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="kg-view" class="workspace-view">
+        <div id="kg-canvas"><svg id="kg-svg"></svg></div>
+        <div id="kg-panel">
+          <div>
+            <div class="kg-label">Legenda</div>
+            <div class="kg-row"><span style="color:#818cf8">■</span> fornitore</div>
+            <div class="kg-row"><span style="color:#34d399">■</span> concetto</div>
+          </div>
+          <div id="kg-info-box">
+            <div id="kg-info-name"></div>
+            <div class="kg-row">Tipo: <span id="ki-type">—</span></div>
+            <div class="kg-row">Degree: <span id="ki-degree">—</span></div>
+            <div>
+              <div class="kg-label">Pagine</div>
+              <div id="ki-anchors"></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Sidebar -->
     <div id="sidebar">
-      <div id="sb-head">Node details</div>
-      <div id="sb-body">
-        <div id="sb-empty">Select a node</div>
-        <div id="sb-content" style="display:none"></div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- KG section -->
-  <div id="kg-section">
-    <div id="kg-summary" onclick="toggleKG()">
-      <span>⬡ Knowledge Graph Entità</span>
-      <span id="kg-toggle">▲ collapse</span>
-    </div>
-    <div id="kg-inner">
-      <div id="kg-canvas"><svg id="kg-svg"></svg></div>
-      <div id="kg-panel">
-        <div>
-          <div class="kg-label">Legenda</div>
-          <div class="kg-row"><span style="color:#818cf8">■</span> fornitore</div>
-          <div class="kg-row"><span style="color:#34d399">■</span> concetto</div>
+      <div class="panel-block">
+        <div class="panel-title">Filters</div>
+        <div class="field">
+          <label for="url-search">URL search</label>
+          <input id="url-search" type="search" placeholder="/luce-gas/fornitori…" autocomplete="off">
         </div>
-        <div id="kg-info-box">
-          <div id="kg-info-name"></div>
-          <div class="kg-row">Tipo: <span id="ki-type">—</span></div>
-          <div class="kg-row">Degree: <span id="ki-degree">—</span></div>
-          <div>
-            <div class="kg-label">Pagine</div>
-            <div id="ki-anchors"></div>
-          </div>
+        <div class="field">
+          <label for="supplier-filter">Fornitori</label>
+          <select id="supplier-filter"></select>
+        </div>
+        <div class="field">
+          <label>Crawl reachability</label>
+          <div class="filter-grid" id="crawl-filters"></div>
+        </div>
+        <div class="field">
+          <label>Parent-child cohesion</label>
+          <div class="filter-grid" id="cohesion-filters"></div>
+        </div>
+        <div id="filter-count">0 URL visible</div>
+      </div>
+      <div id="details-panel">
+        <div id="sb-head">Selection</div>
+        <div id="sb-body">
+          <div id="sb-empty">No node selected</div>
+          <div id="sb-content" style="display:none"></div>
         </div>
       </div>
     </div>
+
   </div>
 
 </div><!-- #app -->
@@ -201,10 +344,58 @@ const VIZ_DATA = {"nodes": [{"data": {"id": "cluster_luce-gas___root", "label": 
 const KG_GRAPH = {"nodes": [{"id": "4g-energia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/4g-energia/"]}, {"id": "a2a", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/allaccio/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/bolletta/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/bolletta/rateizzazione/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/fasce-orarie/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/click/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/full/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/prezzo-variabile/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/start-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/start-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/prima-attivazione/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/subentro/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/voltura/"]}, {"id": "acea", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/allaccio/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/contatti-numero-verde-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/fasce-orarie/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/energia-fix/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/sprint-web/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/recensioni/"]}, {"id": "acinque", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acinque/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acinque/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acinque/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acinque/voltura/"]}, {"id": "agesp", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agesp/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/agesp/area-clienti/"]}, {"id": "ajo-energia", "type": "fornitore", "anchor_pages": []}, {"id": "alperia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/alperia/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/alperia/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/alperia/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/alperia/tariffe/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/alperia/tariffe/direct-energy/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/alperia/tariffe/gas-home-promo/"]}, {"id": "amgas-bari", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/amgas-bari/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/amgas-bari/numero-verde-contatti-assistenza/"]}, {"id": "asec-trade", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/asec-trade/"]}, {"id": "asm-energia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/asm-energia/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/asm-energia/area-clienti/"]}, {"id": "astea-energia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/astea-energia/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/astea-energia/numero-verde-contatti-assistenza/"]}, {"id": "audax-renewables", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/audax-renewables/"]}, {"id": "axpo", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/axpo/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/axpo/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/axpo/numero-verde-contatti-assistenza/"]}, {"id": "coop-luce-e-gas", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/coop-luce-e-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/coop-luce-e-gas/allaccio/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/coop-luce-e-gas/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/coop-luce-e-gas/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/coop-luce-e-gas/tariffe/"]}, {"id": "dolomiti-energia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/flex-24-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/flex-24-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/numero-verde-contatti-assistenza/"]}, {"id": "duferco", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/duferco/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/duferco/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/duferco/recensioni/"]}, {"id": "egea", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/egea/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/egea/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/egea/attivare-contatore/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/egea/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/egea/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/egea/subentro/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/egea/voltura/"]}, {"id": "enel", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/allaccio/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/allaccio/contatore-esistente/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/contatore/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/contatore/autolettura/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/contatore/luce-rossa/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/contatore/scegliere-potenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/contatore/sub-contatore/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/contatore/verifica/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/conviene/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/disdetta/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/enel-x/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/enel-x/contatti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/fasce-orarie/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/guasti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-luce-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-web-luce-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-box/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/pec/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/portale-produttori/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/rifiuto-contratto/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/rimborso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/subentro/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/truffe-come-evitare/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/voltura/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/voltura/per-decesso/"]}, {"id": "enercom", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enercom/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enercom/numero-verde-contatti-assistenza/"]}, {"id": "engie", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/app/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/app/non-funziona/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/area-clienti/non-funziona/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/aumento-potenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/autolettura/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/disdetta-contratto/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/puntofisso-12m/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/vedochiaro/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/pulse/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/recensioni/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/voltura/"]}, {"id": "eni-plenitude", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/allaccio/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/autolettura/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/bolletta/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/bolletta/rateizzazione/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/eni-plenitude-store/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/evolvere/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/evolvere/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/fotovoltaico/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-gas-smart/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-smart/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/flexi-pertinenze/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/prezzo-variabile/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/trend-casa/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/recensioni/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/subentro/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/trasloco-utenze/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/voltura/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/voltura/per-decesso/"]}, {"id": "eon", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/offerte/flex-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/recensioni/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eon/subentro/"]}, {"id": "esa-energie", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/esa-energie/"]}, {"id": "green-network", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/green-network/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/green-network/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/green-network/recensioni/"]}, {"id": "hera", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/allaccio/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/subentro/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/voltura/"]}, {"id": "illumia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/luce-flex/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/numero-verde-contatti-assistenza/"]}, {"id": "iren", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/allaccio-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/allaccio-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/allaccio/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/attivazione-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/attivazione-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/aumento-potenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/autolettura-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/autolettura/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/fasce-orarie/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/online/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/irenyou/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/numero-verde/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/reclami/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/contatti/segnalazione-guasti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/disdetta-contratto/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/mercato-libero/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/mercato-tutelato/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/modulistica/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/10x3-gas-variabile/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/10x3-luce-variabile/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/gas-2/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/luce-3/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/no-stress-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/revolution-salute-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/revolution-spese-protette-gas-prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/web-self-gas-prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/web-self-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/recensioni/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/smart-solutions/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/subentro/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/voltura/"]}, {"id": "nen", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/nen/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/nen/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/nen/recensioni/"]}, {"id": "nova-aeg", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/nova-aeg/"]}, {"id": "octopus-energy", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/octopus-flex/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/recensioni/"]}, {"id": "poste-energia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/poste-energia/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/poste-energia/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/poste-energia/numero-verde/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/poste-energia/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/poste-energia/recensioni/"]}, {"id": "pulsee", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/pulsee/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/pulsee/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/pulsee/gas-relax/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/pulsee/luce-relax-fix/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/pulsee/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/pulsee/recensioni/"]}, {"id": "revoluce", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/revoluce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/revoluce/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/revoluce/numero-verde-contatti-assistenza/"]}, {"id": "sei-energia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sei-energia/"]}, {"id": "sinergy-luce-gas", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sinergy-luce-gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sinergy-luce-gas/recensioni/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sinergy-luce-gas/tariffe/"]}, {"id": "somet", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/somet/"]}, {"id": "sorgenia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/allaccio/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/numero-verde-contatti-assistenza/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/gas/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/next-energy-smart-luce/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/next-energy-sunlight/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/prezzo-variabile/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/recensioni/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/subentro/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/voltura/"]}, {"id": "tate", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/tate/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/tate/numero-verde-contatti-assistenza/"]}, {"id": "vivi-energia", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/vivi-energia/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/vivi-energia/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/vivi-energia/numero-verde/"]}, {"id": "wekiwi", "type": "fornitore", "anchor_pages": ["https://www.papernest.it/luce-gas/fornitori-energia-elettrica/wekiwi/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/wekiwi/area-clienti/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/wekiwi/offerte/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/wekiwi/offerte/prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/wekiwi/pec/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/wekiwi/recensioni/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/wekiwi/subentro/"]}, {"id": "mercato-tutelato", "type": "concetto", "anchor_pages": ["https://www.papernest.it/luce-gas/mercato-energetico/mercato-tutelato/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/mercato-tutelato/"]}, {"id": "mercato-libero", "type": "concetto", "anchor_pages": ["https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/mercato-libero/"]}, {"id": "prezzo-fisso", "type": "concetto", "anchor_pages": ["https://www.papernest.it/luce-gas/compara/offerte-gas/prezzo-fisso/", "https://www.papernest.it/luce-gas/compara/offerte-luce/prezzo-fisso/", "https://www.papernest.it/luce-gas/compara/offerte-luce-gas/prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/prezzo-fisso/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-fisso/"]}, {"id": "prezzo-variabile", "type": "concetto", "anchor_pages": ["https://www.papernest.it/luce-gas/compara/offerte-gas/prezzo-variabile/", "https://www.papernest.it/luce-gas/compara/offerte-luce/prezzo-variabile/", "https://www.papernest.it/luce-gas/compara/offerte-luce-gas/prezzo-variabile/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/prezzo-variabile/", "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/prezzo-variabile/"]}, {"id": "pun", "type": "concetto", "anchor_pages": ["https://www.papernest.it/luce-gas/mercato-energetico/pun/"]}, {"id": "psv", "type": "concetto", "anchor_pages": ["https://www.papernest.it/luce-gas/mercato-energetico/psv/"]}, {"id": "biorario", "type": "concetto", "anchor_pages": []}, {"id": "monorario", "type": "concetto", "anchor_pages": []}, {"id": "dual", "type": "concetto", "anchor_pages": []}, {"id": "green", "type": "concetto", "anchor_pages": []}, {"id": "arera", "type": "concetto", "anchor_pages": ["https://www.papernest.it/luce-gas/mercato-energetico/arera/", "https://www.papernest.it/luce-gas/mercato-energetico/arera/tariffe/", "https://www.papernest.it/luce-gas/mercato-energetico/arera/sportello-del-consumatore/"]}, {"id": "domiciliazione", "type": "concetto", "anchor_pages": []}, {"id": "ccv", "type": "concetto", "anchor_pages": []}, {"id": "spread", "type": "concetto", "anchor_pages": []}], "edges": [{"source": "dual", "target": "mercato-libero", "weight": 242}, {"source": "arera", "target": "dual", "weight": 238}, {"source": "arera", "target": "mercato-libero", "weight": 208}, {"source": "dual", "target": "prezzo-fisso", "weight": 206}, {"source": "dual", "target": "prezzo-variabile", "weight": 200}, {"source": "prezzo-fisso", "target": "prezzo-variabile", "weight": 191}, {"source": "dual", "target": "enel", "weight": 185}, {"source": "dual", "target": "green", "weight": 174}, {"source": "mercato-libero", "target": "prezzo-fisso", "weight": 172}, {"source": "mercato-libero", "target": "prezzo-variabile", "weight": 168}, {"source": "domiciliazione", "target": "dual", "weight": 166}, {"source": "enel", "target": "mercato-libero", "weight": 160}, {"source": "dual", "target": "pun", "weight": 150}, {"source": "arera", "target": "prezzo-fisso", "weight": 145}, {"source": "arera", "target": "enel", "weight": 140}, {"source": "arera", "target": "prezzo-variabile", "weight": 139}, {"source": "prezzo-variabile", "target": "pun", "weight": 135}, {"source": "psv", "target": "pun", "weight": 134}, {"source": "dual", "target": "iren", "weight": 133}, {"source": "dual", "target": "psv", "weight": 132}, {"source": "mercato-libero", "target": "pun", "weight": 131}, {"source": "enel", "target": "prezzo-fisso", "weight": 127}, {"source": "green", "target": "prezzo-fisso", "weight": 126}, {"source": "prezzo-fisso", "target": "pun", "weight": 125}, {"source": "prezzo-variabile", "target": "psv", "weight": 123}, {"source": "arera", "target": "pun", "weight": 120}, {"source": "arera", "target": "domiciliazione", "weight": 119}, {"source": "mercato-libero", "target": "mercato-tutelato", "weight": 118}, {"source": "mercato-libero", "target": "psv", "weight": 117}, {"source": "a2a", "target": "dual", "weight": 117}, {"source": "prezzo-fisso", "target": "psv", "weight": 116}, {"source": "enel", "target": "prezzo-variabile", "weight": 114}, {"source": "green", "target": "prezzo-variabile", "weight": 113}, {"source": "arera", "target": "psv", "weight": 113}, {"source": "dual", "target": "eni-plenitude", "weight": 111}, {"source": "green", "target": "mercato-libero", "weight": 111}, {"source": "dual", "target": "engie", "weight": 111}, {"source": "domiciliazione", "target": "mercato-libero", "weight": 109}, {"source": "domiciliazione", "target": "prezzo-variabile", "weight": 102}, {"source": "arera", "target": "mercato-tutelato", "weight": 102}, {"source": "dual", "target": "mercato-tutelato", "weight": 99}, {"source": "a2a", "target": "enel", "weight": 97}, {"source": "domiciliazione", "target": "prezzo-fisso", "weight": 95}, {"source": "iren", "target": "mercato-libero", "weight": 93}, {"source": "enel", "target": "pun", "weight": 90}, {"source": "enel", "target": "iren", "weight": 88}, {"source": "arera", "target": "iren", "weight": 87}, {"source": "enel", "target": "eni-plenitude", "weight": 86}, {"source": "a2a", "target": "mercato-libero", "weight": 85}, {"source": "dual", "target": "sorgenia", "weight": 84}, {"source": "a2a", "target": "arera", "weight": 84}, {"source": "green", "target": "pun", "weight": 83}, {"source": "a2a", "target": "prezzo-fisso", "weight": 83}, {"source": "eni-plenitude", "target": "mercato-libero", "weight": 81}, {"source": "iren", "target": "prezzo-fisso", "weight": 81}, {"source": "a2a", "target": "prezzo-variabile", "weight": 80}, {"source": "enel", "target": "green", "weight": 79}, {"source": "iren", "target": "prezzo-variabile", "weight": 79}, {"source": "arera", "target": "eni-plenitude", "weight": 78}, {"source": "arera", "target": "green", "weight": 77}, {"source": "prezzo-variabile", "target": "spread", "weight": 76}, {"source": "dual", "target": "wekiwi", "weight": 75}, {"source": "engie", "target": "prezzo-variabile", "weight": 75}, {"source": "enel", "target": "psv", "weight": 74}, {"source": "domiciliazione", "target": "pun", "weight": 73}, {"source": "mercato-libero", "target": "spread", "weight": 73}, {"source": "engie", "target": "prezzo-fisso", "weight": 72}, {"source": "engie", "target": "green", "weight": 72}, {"source": "green", "target": "psv", "weight": 71}, {"source": "arera", "target": "spread", "weight": 70}, {"source": "eni-plenitude", "target": "prezzo-fisso", "weight": 69}, {"source": "domiciliazione", "target": "enel", "weight": 69}, {"source": "mercato-libero", "target": "sorgenia", "weight": 69}, {"source": "prezzo-fisso", "target": "spread", "weight": 69}, {"source": "engie", "target": "mercato-libero", "weight": 68}, {"source": "dual", "target": "hera", "weight": 68}, {"source": "domiciliazione", "target": "green", "weight": 66}, {"source": "acea", "target": "dual", "weight": 66}, {"source": "prezzo-fisso", "target": "sorgenia", "weight": 66}, {"source": "prezzo-variabile", "target": "sorgenia", "weight": 66}, {"source": "iren", "target": "pun", "weight": 66}, {"source": "eni-plenitude", "target": "prezzo-variabile", "weight": 64}, {"source": "a2a", "target": "green", "weight": 63}, {"source": "dual", "target": "spread", "weight": 63}, {"source": "pun", "target": "spread", "weight": 63}, {"source": "enel", "target": "sorgenia", "weight": 63}, {"source": "eni-plenitude", "target": "iren", "weight": 62}, {"source": "green", "target": "sorgenia", "weight": 61}, {"source": "domiciliazione", "target": "psv", "weight": 61}, {"source": "psv", "target": "spread", "weight": 61}, {"source": "green", "target": "iren", "weight": 60}, {"source": "enel", "target": "engie", "weight": 60}, {"source": "enel", "target": "mercato-tutelato", "weight": 60}, {"source": "engie", "target": "wekiwi", "weight": 59}, {"source": "eni-plenitude", "target": "green", "weight": 58}, {"source": "engie", "target": "iren", "weight": 58}, {"source": "a2a", "target": "iren", "weight": 58}, {"source": "arera", "target": "engie", "weight": 56}, {"source": "a2a", "target": "eni-plenitude", "weight": 56}, {"source": "acea", "target": "mercato-libero", "weight": 55}, {"source": "a2a", "target": "psv", "weight": 54}, {"source": "a2a", "target": "pun", "weight": 54}, {"source": "arera", "target": "sorgenia", "weight": 54}, {"source": "mercato-tutelato", "target": "prezzo-fisso", "weight": 53}, {"source": "engie", "target": "pun", "weight": 53}, {"source": "mercato-tutelato", "target": "prezzo-variabile", "weight": 53}, {"source": "dual", "target": "monorario", "weight": 52}, {"source": "eni-plenitude", "target": "pun", "weight": 52}, {"source": "mercato-libero", "target": "monorario", "weight": 52}, {"source": "iren", "target": "sorgenia", "weight": 52}, {"source": "a2a", "target": "domiciliazione", "weight": 52}, {"source": "domiciliazione", "target": "iren", "weight": 52}, {"source": "iren", "target": "psv", "weight": 52}, {"source": "green", "target": "wekiwi", "weight": 51}, {"source": "domiciliazione", "target": "engie", "weight": 50}, {"source": "acea", "target": "arera", "weight": 50}, {"source": "acea", "target": "prezzo-variabile", "weight": 50}, {"source": "prezzo-variabile", "target": "wekiwi", "weight": 50}, {"source": "prezzo-fisso", "target": "wekiwi", "weight": 49}, {"source": "acea", "target": "enel", "weight": 49}, {"source": "eni-plenitude", "target": "sorgenia", "weight": 49}, {"source": "acea", "target": "prezzo-fisso", "weight": 48}, {"source": "dual", "target": "octopus-energy", "weight": 48}, {"source": "pun", "target": "sorgenia", "weight": 48}, {"source": "domiciliazione", "target": "eni-plenitude", "weight": 47}, {"source": "octopus-energy", "target": "prezzo-variabile", "weight": 47}, {"source": "a2a", "target": "engie", "weight": 47}, {"source": "mercato-libero", "target": "octopus-energy", "weight": 46}, {"source": "octopus-energy", "target": "prezzo-fisso", "weight": 46}, {"source": "enel", "target": "spread", "weight": 46}, {"source": "arera", "target": "monorario", "weight": 45}, {"source": "eni-plenitude", "target": "psv", "weight": 45}, {"source": "dual", "target": "illumia", "weight": 45}, {"source": "enel", "target": "hera", "weight": 45}, {"source": "acea", "target": "sorgenia", "weight": 44}, {"source": "iren", "target": "mercato-tutelato", "weight": 44}, {"source": "a2a", "target": "sorgenia", "weight": 44}, {"source": "monorario", "target": "prezzo-fisso", "weight": 43}, {"source": "arera", "target": "octopus-energy", "weight": 43}, {"source": "engie", "target": "psv", "weight": 43}, {"source": "domiciliazione", "target": "mercato-tutelato", "weight": 42}, {"source": "acea", "target": "engie", "weight": 42}, {"source": "acea", "target": "iren", "weight": 42}, {"source": "engie", "target": "sorgenia", "weight": 42}, {"source": "mercato-tutelato", "target": "pun", "weight": 42}, {"source": "ccv", "target": "mercato-libero", "weight": 41}, {"source": "ccv", "target": "prezzo-variabile", "weight": 41}, {"source": "enel", "target": "octopus-energy", "weight": 41}, {"source": "a2a", "target": "acea", "weight": 41}, {"source": "hera", "target": "mercato-libero", "weight": 41}, {"source": "iren", "target": "wekiwi", "weight": 40}, {"source": "arera", "target": "ccv", "weight": 40}, {"source": "hera", "target": "prezzo-variabile", "weight": 40}, {"source": "ccv", "target": "prezzo-fisso", "weight": 39}, {"source": "hera", "target": "prezzo-fisso", "weight": 39}, {"source": "mercato-libero", "target": "wekiwi", "weight": 38}, {"source": "acea", "target": "eni-plenitude", "weight": 38}, {"source": "engie", "target": "illumia", "weight": 38}, {"source": "enel", "target": "monorario", "weight": 37}, {"source": "monorario", "target": "prezzo-variabile", "weight": 37}, {"source": "domiciliazione", "target": "spread", "weight": 37}, {"source": "domiciliazione", "target": "sorgenia", "weight": 37}, {"source": "engie", "target": "eni-plenitude", "weight": 37}, {"source": "mercato-tutelato", "target": "psv", "weight": 37}, {"source": "green", "target": "octopus-energy", "weight": 36}, {"source": "psv", "target": "sorgenia", "weight": 36}, {"source": "acea", "target": "green", "weight": 35}, {"source": "acea", "target": "pun", "weight": 35}, {"source": "green", "target": "spread", "weight": 35}, {"source": "arera", "target": "hera", "weight": 35}, {"source": "hera", "target": "iren", "weight": 35}, {"source": "a2a", "target": "hera", "weight": 35}, {"source": "monorario", "target": "pun", "weight": 34}, {"source": "a2a", "target": "spread", "weight": 34}, {"source": "acea", "target": "psv", "weight": 34}, {"source": "green", "target": "illumia", "weight": 34}, {"source": "green", "target": "mercato-tutelato", "weight": 33}, {"source": "acea", "target": "mercato-tutelato", "weight": 33}, {"source": "octopus-energy", "target": "psv", "weight": 33}, {"source": "dual", "target": "pulsee", "weight": 33}, {"source": "octopus-energy", "target": "spread", "weight": 33}, {"source": "alperia", "target": "dual", "weight": 33}, {"source": "octopus-energy", "target": "pun", "weight": 32}, {"source": "ccv", "target": "dual", "weight": 31}, {"source": "dual", "target": "eon", "weight": 31}, {"source": "eni-plenitude", "target": "hera", "weight": 31}, {"source": "green", "target": "monorario", "weight": 31}, {"source": "domiciliazione", "target": "wekiwi", "weight": 31}, {"source": "coop-luce-e-gas", "target": "dual", "weight": 30}, {"source": "illumia", "target": "mercato-libero", "weight": 30}, {"source": "arera", "target": "wekiwi", "weight": 30}, {"source": "sorgenia", "target": "wekiwi", "weight": 29}, {"source": "ccv", "target": "psv", "weight": 29}, {"source": "acea", "target": "domiciliazione", "weight": 29}, {"source": "acea", "target": "wekiwi", "weight": 28}, {"source": "mercato-tutelato", "target": "sorgenia", "weight": 28}, {"source": "arera", "target": "illumia", "weight": 28}, {"source": "a2a", "target": "mercato-tutelato", "weight": 28}, {"source": "dual", "target": "egea", "weight": 28}, {"source": "ccv", "target": "spread", "weight": 28}, {"source": "eni-plenitude", "target": "mercato-tutelato", "weight": 27}, {"source": "ccv", "target": "pun", "weight": 27}, {"source": "engie", "target": "spread", "weight": 27}, {"source": "eon", "target": "iren", "weight": 27}, {"source": "enel", "target": "illumia", "weight": 27}, {"source": "monorario", "target": "psv", "weight": 27}, {"source": "pun", "target": "wekiwi", "weight": 27}, {"source": "ccv", "target": "domiciliazione", "weight": 26}, {"source": "engie", "target": "hera", "weight": 26}, {"source": "eni-plenitude", "target": "octopus-energy", "weight": 26}, {"source": "eon", "target": "prezzo-variabile", "weight": 26}, {"source": "green", "target": "hera", "weight": 26}, {"source": "illumia", "target": "prezzo-fisso", "weight": 26}, {"source": "illumia", "target": "prezzo-variabile", "weight": 26}, {"source": "iren", "target": "spread", "weight": 26}, {"source": "illumia", "target": "wekiwi", "weight": 26}, {"source": "engie", "target": "mercato-tutelato", "weight": 25}, {"source": "ccv", "target": "enel", "weight": 25}, {"source": "eon", "target": "mercato-libero", "weight": 25}, {"source": "eon", "target": "prezzo-fisso", "weight": 25}, {"source": "illumia", "target": "iren", "weight": 25}, {"source": "prezzo-variabile", "target": "pulsee", "weight": 25}, {"source": "sorgenia", "target": "spread", "weight": 25}, {"source": "eni-plenitude", "target": "wekiwi", "weight": 25}, {"source": "mercato-tutelato", "target": "monorario", "weight": 25}, {"source": "engie", "target": "eon", "weight": 24}, {"source": "a2a", "target": "octopus-energy", "weight": 24}, {"source": "axpo", "target": "dual", "weight": 24}, {"source": "enel", "target": "eon", "weight": 24}, {"source": "eni-plenitude", "target": "spread", "weight": 24}, {"source": "hera", "target": "sorgenia", "weight": 24}, {"source": "a2a", "target": "monorario", "weight": 24}, {"source": "a2a", "target": "wekiwi", "weight": 24}, {"source": "alperia", "target": "engie", "weight": 24}, {"source": "dual", "target": "revoluce", "weight": 24}, {"source": "dual", "target": "sinergy-luce-gas", "weight": 24}, {"source": "enel", "target": "wekiwi", "weight": 24}, {"source": "psv", "target": "wekiwi", "weight": 24}, {"source": "arera", "target": "biorario", "weight": 23}, {"source": "domiciliazione", "target": "hera", "weight": 23}, {"source": "a2a", "target": "eon", "weight": 23}, {"source": "acea", "target": "hera", "weight": 23}, {"source": "green", "target": "pulsee", "weight": 23}, {"source": "octopus-energy", "target": "sorgenia", "weight": 23}, {"source": "alperia", "target": "green", "weight": 23}, {"source": "asm-energia", "target": "dual", "weight": 23}, {"source": "dual", "target": "vivi-energia", "weight": 23}, {"source": "domiciliazione", "target": "monorario", "weight": 22}, {"source": "mercato-tutelato", "target": "wekiwi", "weight": 22}, {"source": "arera", "target": "eon", "weight": 22}, {"source": "coop-luce-e-gas", "target": "engie", "weight": 22}, {"source": "hera", "target": "pun", "weight": 22}, {"source": "domiciliazione", "target": "illumia", "weight": 22}, {"source": "eon", "target": "green", "weight": 22}, {"source": "iren", "target": "octopus-energy", "weight": 22}, {"source": "green", "target": "green-network", "weight": 22}, {"source": "sinergy-luce-gas", "target": "wekiwi", "weight": 22}, {"source": "eni-plenitude", "target": "monorario", "weight": 21}, {"source": "arera", "target": "pulsee", "weight": 21}, {"source": "axpo", "target": "engie", "weight": 21}, {"source": "dual", "target": "nen", "weight": 21}, {"source": "prezzo-fisso", "target": "pulsee", "weight": 21}, {"source": "alperia", "target": "illumia", "weight": 21}, {"source": "amgas-bari", "target": "dual", "weight": 21}, {"source": "dual", "target": "green-network", "weight": 21}, {"source": "illumia", "target": "sinergy-luce-gas", "weight": 21}, {"source": "revoluce", "target": "sinergy-luce-gas", "weight": 21}, {"source": "revoluce", "target": "wekiwi", "weight": 21}, {"source": "iren", "target": "monorario", "weight": 21}, {"source": "coop-luce-e-gas", "target": "wekiwi", "weight": 21}, {"source": "dual", "target": "poste-energia", "weight": 20}, {"source": "a2a", "target": "axpo", "weight": 20}, {"source": "eni-plenitude", "target": "eon", "weight": 20}, {"source": "eon", "target": "sorgenia", "weight": 20}, {"source": "a2a", "target": "ccv", "weight": 20}, {"source": "alperia", "target": "wekiwi", "weight": 20}, {"source": "egea", "target": "engie", "weight": 20}, {"source": "engie", "target": "sinergy-luce-gas", "weight": 20}, {"source": "illumia", "target": "revoluce", "weight": 20}, {"source": "alperia", "target": "domiciliazione", "weight": 20}, {"source": "illumia", "target": "pun", "weight": 20}, {"source": "biorario", "target": "mercato-libero", "weight": 19}, {"source": "ccv", "target": "octopus-energy", "weight": 19}, {"source": "acea", "target": "spread", "weight": 19}, {"source": "a2a", "target": "illumia", "weight": 19}, {"source": "axpo", "target": "enel", "weight": 19}, {"source": "illumia", "target": "sorgenia", "weight": 19}, {"source": "nen", "target": "prezzo-fisso", "weight": 19}, {"source": "a2a", "target": "egea", "weight": 19}, {"source": "alperia", "target": "revoluce", "weight": 19}, {"source": "alperia", "target": "sinergy-luce-gas", "weight": 19}, {"source": "axpo", "target": "egea", "weight": 19}, {"source": "dual", "target": "duferco", "weight": 19}, {"source": "egea", "target": "enel", "weight": 19}, {"source": "coop-luce-e-gas", "target": "green", "weight": 19}, {"source": "alperia", "target": "coop-luce-e-gas", "weight": 19}, {"source": "coop-luce-e-gas", "target": "illumia", "weight": 19}, {"source": "coop-luce-e-gas", "target": "sinergy-luce-gas", "weight": 19}, {"source": "biorario", "target": "dual", "weight": 18}, {"source": "engie", "target": "octopus-energy", "weight": 18}, {"source": "hera", "target": "psv", "weight": 18}, {"source": "engie", "target": "pulsee", "weight": 18}, {"source": "green", "target": "nen", "weight": 18}, {"source": "iren", "target": "pulsee", "weight": 18}, {"source": "nen", "target": "prezzo-variabile", "weight": 18}, {"source": "dolomiti-energia", "target": "dual", "weight": 18}, {"source": "engie", "target": "green-network", "weight": 18}, {"source": "engie", "target": "revoluce", "weight": 18}, {"source": "green", "target": "sinergy-luce-gas", "weight": 18}, {"source": "coop-luce-e-gas", "target": "revoluce", "weight": 18}, {"source": "biorario", "target": "prezzo-variabile", "weight": 17}, {"source": "ccv", "target": "green", "weight": 17}, {"source": "ajo-energia", "target": "dual", "weight": 17}, {"source": "axpo", "target": "prezzo-fisso", "weight": 17}, {"source": "eni-plenitude", "target": "illumia", "weight": 17}, {"source": "mercato-libero", "target": "pulsee", "weight": 17}, {"source": "alperia", "target": "prezzo-fisso", "weight": 17}, {"source": "asm-energia", "target": "mercato-libero", "weight": 17}, {"source": "astea-energia", "target": "dual", "weight": 17}, {"source": "dolomiti-energia", "target": "prezzo-fisso", "weight": 17}, {"source": "dual", "target": "esa-energie", "weight": 17}, {"source": "dual", "target": "tate", "weight": 17}, {"source": "green", "target": "revoluce", "weight": 17}, {"source": "green-network", "target": "wekiwi", "weight": 17}, {"source": "alperia", "target": "prezzo-variabile", "weight": 17}, {"source": "monorario", "target": "sorgenia", "weight": 17}, {"source": "biorario", "target": "prezzo-fisso", "weight": 16}, {"source": "domiciliazione", "target": "octopus-energy", "weight": 16}, {"source": "acea", "target": "illumia", "weight": 16}, {"source": "axpo", "target": "prezzo-variabile", "weight": 16}, {"source": "acinque", "target": "dual", "weight": 16}, {"source": "asm-energia", "target": "astea-energia", "weight": 16}, {"source": "asm-energia", "target": "green", "weight": 16}, {"source": "asm-energia", "target": "prezzo-fisso", "weight": 16}, {"source": "dolomiti-energia", "target": "mercato-libero", "weight": 16}, {"source": "dual", "target": "enercom", "weight": 16}, {"source": "egea", "target": "prezzo-fisso", "weight": 16}, {"source": "green", "target": "tate", "weight": 16}, {"source": "illumia", "target": "tate", "weight": 16}, {"source": "tate", "target": "wekiwi", "weight": 16}, {"source": "egea", "target": "prezzo-variabile", "weight": 16}, {"source": "monorario", "target": "spread", "weight": 16}, {"source": "domiciliazione", "target": "sinergy-luce-gas", "weight": 16}, {"source": "biorario", "target": "monorario", "weight": 15}, {"source": "biorario", "target": "pun", "weight": 15}, {"source": "poste-energia", "target": "prezzo-variabile", "weight": 15}, {"source": "a2a", "target": "pulsee", "weight": 15}, {"source": "acea", "target": "octopus-energy", "weight": 15}, {"source": "arera", "target": "nen", "weight": 15}, {"source": "domiciliazione", "target": "pulsee", "weight": 15}, {"source": "enel", "target": "pulsee", "weight": 15}, {"source": "eni-plenitude", "target": "pulsee", "weight": 15}, {"source": "illumia", "target": "octopus-energy", "weight": 15}, {"source": "iren", "target": "nen", "weight": 15}, {"source": "mercato-libero", "target": "nen", "weight": 15}, {"source": "nen", "target": "sorgenia", "weight": 15}, {"source": "amgas-bari", "target": "enercom", "weight": 15}, {"source": "dual", "target": "nova-aeg", "weight": 15}, {"source": "enercom", "target": "green", "weight": 15}, {"source": "engie", "target": "nova-aeg", "weight": 15}, {"source": "engie", "target": "tate", "weight": 15}, {"source": "engie", "target": "vivi-energia", "weight": 15}, {"source": "green", "target": "nova-aeg", "weight": 15}, {"source": "green", "target": "vivi-energia", "weight": 15}, {"source": "hera", "target": "mercato-tutelato", "weight": 15}, {"source": "hera", "target": "wekiwi", "weight": 15}, {"source": "illumia", "target": "nova-aeg", "weight": 15}, {"source": "nova-aeg", "target": "wekiwi", "weight": 15}, {"source": "prezzo-fisso", "target": "vivi-energia", "weight": 15}, {"source": "sinergy-luce-gas", "target": "tate", "weight": 15}, {"source": "eon", "target": "pun", "weight": 15}, {"source": "coop-luce-e-gas", "target": "domiciliazione", "weight": 15}, {"source": "asm-energia", "target": "prezzo-variabile", "weight": 15}, {"source": "acea", "target": "monorario", "weight": 15}, {"source": "pulsee", "target": "pun", "weight": 15}, {"source": "biorario", "target": "enel", "weight": 14}, {"source": "acea", "target": "eon", "weight": 14}, {"source": "arera", "target": "axpo", "weight": 14}, {"source": "domiciliazione", "target": "eon", "weight": 14}, {"source": "eon", "target": "hera", "weight": 14}, {"source": "eon", "target": "illumia", "weight": 14}, {"source": "psv", "target": "pulsee", "weight": 14}, {"source": "alperia", "target": "amgas-bari", "weight": 14}, {"source": "alperia", "target": "tate", "weight": 14}, {"source": "amgas-bari", "target": "green", "weight": 14}, {"source": "amgas-bari", "target": "green-network", "weight": 14}, {"source": "arera", "target": "vivi-energia", "weight": 14}, {"source": "asec-trade", "target": "dual", "weight": 14}, {"source": "asm-energia", "target": "vivi-energia", "weight": 14}, {"source": "dolomiti-energia", "target": "enel", "weight": 14}, {"source": "dolomiti-energia", "target": "green", "weight": 14}, {"source": "duferco", "target": "enercom", "weight": 14}, {"source": "duferco", "target": "engie", "weight": 14}, {"source": "duferco", "target": "green", "weight": 14}, {"source": "duferco", "target": "green-network", "weight": 14}, {"source": "duferco", "target": "illumia", "weight": 14}, {"source": "duferco", "target": "sinergy-luce-gas", "weight": 14}, {"source": "duferco", "target": "tate", "weight": 14}, {"source": "duferco", "target": "wekiwi", "weight": 14}, {"source": "enercom", "target": "engie", "weight": 14}, {"source": "enercom", "target": "green-network", "weight": 14}, {"source": "enercom", "target": "illumia", "weight": 14}, {"source": "engie", "target": "esa-energie", "weight": 14}, {"source": "green-network", "target": "illumia", "weight": 14}, {"source": "green-network", "target": "sinergy-luce-gas", "weight": 14}, {"source": "green-network", "target": "tate", "weight": 14}, {"source": "illumia", "target": "mercato-tutelato", "weight": 14}, {"source": "revoluce", "target": "tate", "weight": 14}, {"source": "domiciliazione", "target": "revoluce", "weight": 14}, {"source": "engie", "target": "monorario", "weight": 14}, {"source": "prezzo-variabile", "target": "vivi-energia", "weight": 14}, {"source": "coop-luce-e-gas", "target": "tate", "weight": 14}, {"source": "poste-energia", "target": "prezzo-fisso", "weight": 13}, {"source": "green", "target": "poste-energia", "weight": 13}, {"source": "hera", "target": "poste-energia", "weight": 13}, {"source": "a2a", "target": "nen", "weight": 13}, {"source": "axpo", "target": "green", "weight": 13}, {"source": "eon", "target": "octopus-energy", "weight": 13}, {"source": "illumia", "target": "spread", "weight": 13}, {"source": "biorario", "target": "psv", "weight": 13}, {"source": "4g-energia", "target": "dual", "weight": 13}, {"source": "a2a", "target": "acinque", "weight": 13}, {"source": "a2a", "target": "esa-energie", "weight": 13}, {"source": "agesp", "target": "dual", "weight": 13}, {"source": "alperia", "target": "duferco", "weight": 13}, {"source": "alperia", "target": "enercom", "weight": 13}, {"source": "alperia", "target": "green-network", "weight": 13}, {"source": "alperia", "target": "nova-aeg", "weight": 13}, {"source": "alperia", "target": "sei-energia", "weight": 13}, {"source": "amgas-bari", "target": "asec-trade", "weight": 13}, {"source": "amgas-bari", "target": "duferco", "weight": 13}, {"source": "amgas-bari", "target": "engie", "weight": 13}, {"source": "amgas-bari", "target": "illumia", "weight": 13}, {"source": "amgas-bari", "target": "nova-aeg", "weight": 13}, {"source": "amgas-bari", "target": "revoluce", "weight": 13}, {"source": "amgas-bari", "target": "sei-energia", "weight": 13}, {"source": "amgas-bari", "target": "sinergy-luce-gas", "weight": 13}, {"source": "amgas-bari", "target": "tate", "weight": 13}, {"source": "amgas-bari", "target": "wekiwi", "weight": 13}, {"source": "arera", "target": "asm-energia", "weight": 13}, {"source": "arera", "target": "egea", "weight": 13}, {"source": "asec-trade", "target": "enercom", "weight": 13}, {"source": "asec-trade", "target": "green", "weight": 13}, {"source": "asec-trade", "target": "green-network", "weight": 13}, {"source": "asm-energia", "target": "audax-renewables", "weight": 13}, {"source": "asm-energia", "target": "hera", "weight": 13}, {"source": "astea-energia", "target": "vivi-energia", "weight": 13}, {"source": "dual", "target": "sei-energia", "weight": 13}, {"source": "duferco", "target": "nova-aeg", "weight": 13}, {"source": "duferco", "target": "revoluce", "weight": 13}, {"source": "duferco", "target": "sei-energia", "weight": 13}, {"source": "enel", "target": "esa-energie", "weight": 13}, {"source": "enercom", "target": "nova-aeg", "weight": 13}, {"source": "enercom", "target": "revoluce", "weight": 13}, {"source": "enercom", "target": "sei-energia", "weight": 13}, {"source": "enercom", "target": "sinergy-luce-gas", "weight": 13}, {"source": "enercom", "target": "tate", "weight": 13}, {"source": "enercom", "target": "wekiwi", "weight": 13}, {"source": "engie", "target": "sei-energia", "weight": 13}, {"source": "green", "target": "sei-energia", "weight": 13}, {"source": "green-network", "target": "nova-aeg", "weight": 13}, {"source": "green-network", "target": "revoluce", "weight": 13}, {"source": "green-network", "target": "sei-energia", "weight": 13}, {"source": "hera", "target": "vivi-energia", "weight": 13}, {"source": "illumia", "target": "sei-energia", "weight": 13}, {"source": "iren", "target": "vivi-energia", "weight": 13}, {"source": "nova-aeg", "target": "revoluce", "weight": 13}, {"source": "nova-aeg", "target": "sei-energia", "weight": 13}, {"source": "nova-aeg", "target": "sinergy-luce-gas", "weight": 13}, {"source": "nova-aeg", "target": "tate", "weight": 13}, {"source": "revoluce", "target": "sei-energia", "weight": 13}, {"source": "sei-energia", "target": "sinergy-luce-gas", "weight": 13}, {"source": "sei-energia", "target": "tate", "weight": 13}, {"source": "sei-energia", "target": "wekiwi", "weight": 13}, {"source": "domiciliazione", "target": "egea", "weight": 13}, {"source": "mercato-tutelato", "target": "spread", "weight": 13}, {"source": "a2a", "target": "somet", "weight": 13}, {"source": "engie", "target": "somet", "weight": 13}, {"source": "biorario", "target": "mercato-tutelato", "weight": 13}, {"source": "dolomiti-energia", "target": "prezzo-variabile", "weight": 13}, {"source": "domiciliazione", "target": "duferco", "weight": 13}, {"source": "coop-luce-e-gas", "target": "duferco", "weight": 13}, {"source": "coop-luce-e-gas", "target": "green-network", "weight": 13}, {"source": "axpo", "target": "mercato-libero", "weight": 12}, {"source": "eni-plenitude", "target": "nen", "weight": 12}, {"source": "hera", "target": "spread", "weight": 12}, {"source": "illumia", "target": "psv", "weight": 12}, {"source": "octopus-energy", "target": "pulsee", "weight": 12}, {"source": "acinque", "target": "enel", "weight": 12}, {"source": "acinque", "target": "engie", "weight": 12}, {"source": "alperia", "target": "arera", "weight": 12}, {"source": "alperia", "target": "asec-trade", "weight": 12}, {"source": "alperia", "target": "mercato-libero", "weight": 12}, {"source": "arera", "target": "dolomiti-energia", "weight": 12}, {"source": "asec-trade", "target": "duferco", "weight": 12}, {"source": "asec-trade", "target": "engie", "weight": 12}, {"source": "asec-trade", "target": "illumia", "weight": 12}, {"source": "asec-trade", "target": "nova-aeg", "weight": 12}, {"source": "asec-trade", "target": "revoluce", "weight": 12}, {"source": "asec-trade", "target": "sei-energia", "weight": 12}]};
 
 // ── State
+const CLUSTERS = VIZ_DATA.nodes.map(n => n.data).filter(d => d.type === 'cluster');
+const PAGES = VIZ_DATA.nodes.map(n => n.data).filter(d => d.type === 'page');
+const CLUSTER_BY_ID = Object.fromEntries(CLUSTERS.map(d => [d.id, d]));
+const PAGE_BY_URL = Object.fromEntries(PAGES.map(d => [d.url, d]));
+
 let currentView = 'v1';
+let currentTab = 'graph';
+let selectedClusterId = null;
 let cy = null;
 let kgInitialized = false;
-let kgVisible = true;
+let overviewPositions = {};
+let selectedPageUrl = null;
+
+const LINK_OVERRIDE_STORAGE_KEY = 'papernest_entity_v3_link_overrides';
+let linkOverrides = loadLinkOverrides();
+
+const filters = {
+  query: '',
+  supplier: 'all',
+  crawl: new Set(['ok', 'warn', 'danger', 'unreachable', 'hp']),
+  cohesion: new Set(['linked', 'not-linked', 'unknown']),
+};
+
+const CRAWL_FILTERS = [
+  ['ok', 'OK', '#00b67a'],
+  ['warn', 'Gap +1', '#ffc940'],
+  ['danger', 'Risk', '#ff2056'],
+  ['unreachable', 'Null', '#555'],
+  ['hp', 'HP', '#ffd700'],
+];
+
+const COHESION_FILTERS = [
+  ['linked', 'Linked', '#00b67a'],
+  ['not-linked', 'Missing', '#ff2056'],
+  ['unknown', 'Null', '#555'],
+];
+
+function loadLinkOverrides() {
+  try {
+    return JSON.parse(localStorage.getItem(LINK_OVERRIDE_STORAGE_KEY) || '{}');
+  } catch (err) {
+    return {};
+  }
+}
+
+function saveLinkOverrides() {
+  try {
+    localStorage.setItem(LINK_OVERRIDE_STORAGE_KEY, JSON.stringify(linkOverrides));
+  } catch (err) {
+    console.warn('Unable to persist link overrides', err);
+  }
+}
 
 // ── Color logic
 function colorNode(data) {
@@ -226,16 +417,114 @@ function colorCrawl(d) {
 
 function colorCohesion(d) {
   if (d.type === 'cluster') {
-    const p = d.cohesion_v2_unlinked_pct;
+    const p = effectiveClusterUnlinkedPct(d.id);
     if (p == null) return '#555';
     if (p === 0) return '#00b67a';
     if (p <= 15) return '#ffc940';
     if (p <= 40) return '#ff7a59';
     return '#ff2056';
   }
-  if (d.linked_from_parent === true) return '#00b67a';
-  if (d.linked_from_parent === false) return '#ff2056';
+  const linked = effectiveLinkedFromParent(d);
+  if (linked === true) return '#00b67a';
+  if (linked === false) return '#ff2056';
   return '#555';
+}
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function stripDomain(url) {
+  return (url || '').replace('https://www.papernest.it', '') || '—';
+}
+
+function clusterLabel(clusterId) {
+  return CLUSTER_BY_ID[clusterId]?.label || clusterId || '—';
+}
+
+function supplierSlug(d) {
+  const parts = (new URL(d.url)).pathname.split('/').filter(Boolean);
+  const idx = parts.indexOf('fornitori-energia-elettrica');
+  if (idx >= 0 && parts[idx + 1]) return parts[idx + 1];
+  return '';
+}
+
+function hasLinkOverride(d) {
+  return d?.url && Object.prototype.hasOwnProperty.call(linkOverrides, d.url);
+}
+
+function effectiveLinkedFromParent(d) {
+  if (hasLinkOverride(d)) return linkOverrides[d.url];
+  return d.linked_from_parent;
+}
+
+function effectiveClusterUnlinkedPct(clusterId) {
+  const pages = PAGES.filter(d => d.cluster_id === clusterId);
+  const known = pages.filter(d => effectiveLinkedFromParent(d) != null);
+  if (!known.length) return CLUSTER_BY_ID[clusterId]?.cohesion_v2_unlinked_pct ?? null;
+  const unlinked = known.filter(d => effectiveLinkedFromParent(d) === false).length;
+  return (unlinked / known.length) * 100;
+}
+
+function crawlStatus(d) {
+  if (d.hop_from_hp === 0) return 'hp';
+  if (d.hop_from_hp == null) return 'unreachable';
+  const cap = VIZ_DATA.vip_caps[d.url];
+  if (cap != null && d.hop_from_hp > cap) return 'danger';
+  const gap = d.hop_from_hp - d.url_path_depth;
+  if (gap <= 0) return 'ok';
+  if (gap === 1) return 'warn';
+  return 'danger';
+}
+
+function cohesionStatus(d) {
+  const linked = effectiveLinkedFromParent(d);
+  if (linked === true) return 'linked';
+  if (linked === false) return 'not-linked';
+  return 'unknown';
+}
+
+function statusLabel(kind, value) {
+  const source = kind === 'crawl' ? CRAWL_FILTERS : COHESION_FILTERS;
+  return source.find(([id]) => id === value)?.[1] || value;
+}
+
+function pageMatchesFilters(d) {
+  const q = filters.query.trim().toLowerCase();
+  const haystack = `${d.url || ''} ${d.title || ''} ${d.label || ''}`.toLowerCase();
+  if (q && !haystack.includes(q)) return false;
+
+  const supplier = supplierSlug(d);
+  if (filters.supplier === 'supplier-pages' && !supplier) return false;
+  if (filters.supplier === 'no-supplier' && supplier) return false;
+  if (!['all', 'supplier-pages', 'no-supplier'].includes(filters.supplier) && supplier !== filters.supplier) return false;
+
+  if (!filters.crawl.has(crawlStatus(d))) return false;
+  if (!filters.cohesion.has(cohesionStatus(d))) return false;
+  return true;
+}
+
+function filteredPages(scopeClusterId = null) {
+  return PAGES
+    .filter(d => !scopeClusterId || d.cluster_id === scopeClusterId)
+    .filter(pageMatchesFilters);
+}
+
+function groupByParent(pages) {
+  const groups = new Map();
+  pages.forEach(page => {
+    const key = page.parent_url || 'No parent URL';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(page);
+  });
+  return Array.from(groups.entries())
+    .map(([parent, items]) => [parent, items.sort((a, b) => stripDomain(a.url).localeCompare(stripDomain(b.url)))])
+    .sort((a, b) => b[1].length - a[1].length || stripDomain(a[0]).localeCompare(stripDomain(b[0])));
 }
 
 // ── Legend
@@ -267,6 +556,7 @@ function setView(v) {
   document.getElementById('btn-v2').classList.toggle('active', v === 'v2');
   updateLegend();
   recolor();
+  renderUrlTable();
 }
 
 function recolor() {
@@ -279,20 +569,111 @@ function recolor() {
   });
 }
 
+function setTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.main-tab').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.workspace-view').forEach(view => view.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById(`${tab}-view`).classList.add('active');
+
+  if (tab === 'kg' && !kgInitialized) {
+    setTimeout(initKG, 80);
+  }
+  if (tab === 'graph' && cy) {
+    setTimeout(() => fitVisibleGraph(70), 40);
+  }
+  renderUrlTable();
+}
+
+function openClusterTable() {
+  const select = document.getElementById('table-cluster-filter');
+  if (select && selectedClusterId) select.value = selectedClusterId;
+  setTab('table');
+}
+
+function badge(text, cls = 'badge-grey') {
+  return `<span class="badge ${cls}">${escapeHtml(text)}</span>`;
+}
+
+function crawlBadge(d) {
+  const status = crawlStatus(d);
+  const cls = status === 'ok' ? 'badge-green'
+    : status === 'warn' ? 'badge-yellow'
+    : status === 'hp' ? 'badge-gold'
+    : status === 'danger' ? 'badge-red'
+    : 'badge-grey';
+  return badge(statusLabel('crawl', status), cls);
+}
+
+function cohesionBadge(d) {
+  const status = cohesionStatus(d);
+  const cls = status === 'linked' ? 'badge-green'
+    : status === 'not-linked' ? 'badge-red'
+    : 'badge-grey';
+  const label = hasLinkOverride(d) ? `${statusLabel('cohesion', status)} · manual` : statusLabel('cohesion', status);
+  return badge(label, cls);
+}
+
+function linkOverrideControls(d) {
+  const encodedUrl = encodeURIComponent(d.url);
+  const linked = effectiveLinkedFromParent(d);
+  const manual = hasLinkOverride(d);
+  const markButton = linked === true
+    ? ''
+    : `<button class="panel-action" onclick="markPageLinked('${encodedUrl}')">Mark linked from parent</button>`;
+  const resetButton = manual
+    ? `<button class="panel-action secondary" onclick="clearPageLinkOverride('${encodedUrl}')">Reset crawl value</button>`
+    : '';
+  const note = manual
+    ? '<span class="manual-note">Manual dashboard override saved locally.</span>'
+    : '';
+  return `${markButton}${resetButton}${note}`;
+}
+
+function refreshAfterLinkOverride(url) {
+  const node = cy?.getElementById(url);
+  if (node && node.length) {
+    node.style('background-color', colorNode(node.data()));
+  }
+  recolor();
+  applyGraphState();
+  renderUrlTable();
+  const page = PAGE_BY_URL[url];
+  if (page) showSidebar(page);
+}
+
+function markPageLinked(encodedUrl) {
+  const url = decodeURIComponent(encodedUrl);
+  if (!PAGE_BY_URL[url]) return;
+  linkOverrides[url] = true;
+  saveLinkOverrides();
+  refreshAfterLinkOverride(url);
+}
+
+function clearPageLinkOverride(encodedUrl) {
+  const url = decodeURIComponent(encodedUrl);
+  if (!PAGE_BY_URL[url]) return;
+  delete linkOverrides[url];
+  saveLinkOverrides();
+  refreshAfterLinkOverride(url);
+}
+
 // ── Sidebar
-function showSidebar(node) {
-  const d = node.data();
+function showSidebar(input) {
+  const d = typeof input?.data === 'function' ? input.data() : input;
+  selectedPageUrl = d.type === 'page' ? d.url : null;
   document.getElementById('sb-empty').style.display = 'none';
   const c = document.getElementById('sb-content');
   c.style.display = 'block';
 
   if (d.type === 'cluster') {
-    const v2pct = d.cohesion_v2_unlinked_pct;
+    const v2pct = effectiveClusterUnlinkedPct(d.id);
     const v1pct = d.cohesion_unlinked_pct;
+    const manualCount = PAGES.filter(page => page.cluster_id === d.id && hasLinkOverride(page)).length;
     c.innerHTML = `
       <div class="sb-section">
         <div class="sb-label">Cluster</div>
-        <div class="sb-val">${d.label}</div>
+        <div class="sb-val">${escapeHtml(d.label)}</div>
       </div>
       <div class="sb-section">
         <div class="sb-label">Pages</div>
@@ -300,47 +681,39 @@ function showSidebar(node) {
       </div>
       <div class="sb-section">
         <div class="sb-label">Cohesion V2 (linked_from_parent)</div>
-        <div class="sb-val">${v2pct != null ? v2pct.toFixed(1) + '% unlinked' : '—'}</div>
+        <div class="sb-val">${v2pct != null ? v2pct.toFixed(1) + '% unlinked' : '—'}${manualCount ? `<span class="manual-note">${manualCount} manual override${manualCount === 1 ? '' : 's'} applied</span>` : ''}</div>
       </div>
       <div class="sb-section">
         <div class="sb-label">Cohesion V1 (linked_from_madre)</div>
         <div class="sb-val">${v1pct != null ? v1pct.toFixed(1) + '% unlinked' : '—'}</div>
       </div>
+      <button class="panel-action" onclick="openClusterTable()">Open URL table</button>
     `;
   } else {
     const hop = d.hop_from_hp != null ? d.hop_from_hp : '—';
     const pathd = d.url_path_depth;
-    const gap = d.hop_from_hp != null ? d.hop_from_hp - pathd : null;
-    const lfp = d.linked_from_parent;
-    const lfpBadge = lfp === true ? '<span class="badge badge-green">linked ✓</span>'
-                   : lfp === false ? '<span class="badge badge-red">not linked ✗</span>'
-                   : '<span class="badge badge-grey">null</span>';
-    const vipCap = VIZ_DATA.vip_caps[d.url];
-    const crawlBadge = (function() {
-      if (d.hop_from_hp == null) return '<span class="badge badge-grey">unreachable</span>';
-      if (d.hop_from_hp === 0) return '<span class="badge badge-gold">HP</span>';
-      if (vipCap != null && d.hop_from_hp > vipCap) return '<span class="badge badge-red">VIP over-cap</span>';
-      if (gap <= 0) return '<span class="badge badge-green">OK</span>';
-      if (gap === 1) return '<span class="badge badge-yellow">+1 gap</span>';
-      return '<span class="badge badge-red">+' + gap + ' gap</span>';
-    })();
     c.innerHTML = `
       <div class="sb-section">
         <div class="sb-label">URL</div>
-        <div class="sb-val"><a href="${d.url}" target="_blank">${d.url.replace('https://www.papernest.it','')}</a></div>
+        <div class="sb-val"><a href="${escapeHtml(d.url)}" target="_blank">${escapeHtml(stripDomain(d.url))}</a></div>
       </div>
-      ${d.title ? `<div class="sb-section"><div class="sb-label">Title</div><div class="sb-val">${d.title}</div></div>` : ''}
+      ${d.title ? `<div class="sb-section"><div class="sb-label">Title</div><div class="sb-val">${escapeHtml(d.title)}</div></div>` : ''}
+      <div class="sb-section">
+        <div class="sb-label">Cluster</div>
+        <div class="sb-val">${escapeHtml(clusterLabel(d.cluster_id))}</div>
+      </div>
       <div class="sb-section">
         <div class="sb-label">Parent URL</div>
-        <div class="sb-val">${d.parent_url ? d.parent_url.replace('https://www.papernest.it','') : '—'}</div>
+        <div class="sb-val">${escapeHtml(d.parent_url ? stripDomain(d.parent_url) : '—')}</div>
       </div>
       <div class="sb-section">
         <div class="sb-label">linked_from_parent</div>
-        <div class="sb-val">${lfpBadge}</div>
+        <div class="sb-val">${cohesionBadge(d)}</div>
       </div>
+      ${linkOverrideControls(d)}
       <div class="sb-section">
         <div class="sb-label">hop_from_hp</div>
-        <div class="sb-val">${hop} (path depth ${pathd}) ${crawlBadge}</div>
+        <div class="sb-val">${hop} (path depth ${pathd}) ${crawlBadge(d)}</div>
       </div>
       <div class="sb-section">
         <div class="sb-label">Internal inlinks</div>
@@ -350,16 +723,95 @@ function showSidebar(node) {
   }
 }
 
-// ── KG toggle
-function toggleKG() {
-  const inner = document.getElementById('kg-inner');
-  const btn = document.getElementById('kg-toggle');
-  kgVisible = !kgVisible;
-  inner.style.display = kgVisible ? 'flex' : 'none';
-  btn.textContent = kgVisible ? '▲ collapse' : '▼ expand';
-  if (kgVisible && !kgInitialized) {
-    setTimeout(initKG, 50);
+function renderFilterGroup(containerId, items, setName) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(([id, label, color]) => `
+    <label class="filter-pill">
+      <input type="checkbox" data-filter-set="${setName}" value="${id}" checked>
+      <span class="filter-dot" style="background:${color}"></span>
+      ${escapeHtml(label)}
+    </label>
+  `).join('');
+}
+
+function initFilters() {
+  renderFilterGroup('crawl-filters', CRAWL_FILTERS, 'crawl');
+  renderFilterGroup('cohesion-filters', COHESION_FILTERS, 'cohesion');
+
+  const supplierValues = Array.from(new Set(PAGES.map(supplierSlug).filter(Boolean))).sort();
+  document.getElementById('supplier-filter').innerHTML = [
+    ['all', 'All URLs'],
+    ['supplier-pages', 'Only fornitori'],
+    ['no-supplier', 'No fornitore'],
+    ...supplierValues.map(s => [s, s]),
+  ].map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join('');
+
+  document.getElementById('table-cluster-filter').innerHTML = [
+    ['all', 'All clusters'],
+    ...CLUSTERS.map(c => [c.id, c.label]),
+  ].map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join('');
+
+  document.getElementById('url-search').addEventListener('input', syncFilters);
+  document.getElementById('supplier-filter').addEventListener('change', syncFilters);
+  document.getElementById('table-cluster-filter').addEventListener('change', () => {
+    selectedClusterId = document.getElementById('table-cluster-filter').value;
+    if (selectedClusterId === 'all') selectedClusterId = null;
+    applyGraphState();
+    renderUrlTable();
+  });
+  document.querySelectorAll('[data-filter-set]').forEach(input => input.addEventListener('change', syncFilters));
+}
+
+function syncFilters() {
+  filters.query = document.getElementById('url-search').value || '';
+  filters.supplier = document.getElementById('supplier-filter').value || 'all';
+  filters.crawl = new Set(Array.from(document.querySelectorAll('[data-filter-set="crawl"]:checked')).map(i => i.value));
+  filters.cohesion = new Set(Array.from(document.querySelectorAll('[data-filter-set="cohesion"]:checked')).map(i => i.value));
+  applyGraphState();
+  renderUrlTable();
+}
+
+function renderUrlTable() {
+  const tbody = document.getElementById('url-tbody');
+  if (!tbody) return;
+
+  const tableScope = document.getElementById('table-cluster-filter')?.value || 'all';
+  const scope = tableScope !== 'all' ? tableScope : null;
+  const pages = filteredPages(scope);
+  const totalInScope = PAGES.filter(d => !scope || d.cluster_id === scope).length;
+  const summaryLabel = scope ? clusterLabel(scope) : 'all clusters';
+  document.getElementById('table-summary').textContent = `${pages.length}/${totalInScope} URL · ${summaryLabel}`;
+  document.getElementById('filter-count').textContent = `${pages.length} URL match current filters`;
+
+  if (!pages.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="url-cell">No URL match current filters.</td></tr>`;
+    return;
   }
+
+  tbody.innerHTML = groupByParent(pages).map(([parent, items]) => `
+    <tr class="parent-row"><td colspan="7">${escapeHtml(stripDomain(parent))} · ${items.length} URL</td></tr>
+    ${items.map(d => `
+      <tr onclick="selectPageFromTable('${encodeURIComponent(d.url)}')">
+        <td class="url-cell"><a href="${escapeHtml(d.url)}" target="_blank" style="color:inherit;text-decoration:none">${escapeHtml(stripDomain(d.url))}</a></td>
+        <td>${escapeHtml(clusterLabel(d.cluster_id))}</td>
+        <td>${escapeHtml(stripDomain(d.parent_url))}</td>
+        <td>${crawlBadge(d)}</td>
+        <td>${cohesionBadge(d)}</td>
+        <td>${d.hop_from_hp == null ? 'null' : d.hop_from_hp} / ${d.url_path_depth}</td>
+        <td>${d.inlinks_internal || 0}</td>
+      </tr>
+    `).join('')}
+  `).join('');
+}
+
+function selectPageFromTable(encodedUrl) {
+  const url = decodeURIComponent(encodedUrl);
+  const d = PAGE_BY_URL[url];
+  if (!d) return;
+  selectedClusterId = d.cluster_id;
+  const select = document.getElementById('table-cluster-filter');
+  if (select) select.value = selectedClusterId;
+  showSidebar(d);
 }
 
 // ── Cytoscape init
@@ -415,6 +867,16 @@ function initCy() {
         }
       },
       {
+        selector: 'node.mother-node',
+        style: {
+          'width': 26,
+          'height': 26,
+          'border-width': 3,
+          'border-color': '#8ff5d1',
+          'shape': 'roundrectangle',
+        }
+      },
+      {
         selector: 'edge',
         style: {
           'width': 1,
@@ -451,78 +913,22 @@ function initCy() {
     avoidOverlapPadding: 60,
     rows: Math.ceil(Math.sqrt(n_clusters)),
   }).run();
+  clusterNodes.forEach(n => { overviewPositions[n.id()] = {...n.position()}; });
 
-  // Apply initial colors
   recolor();
   updateLegend();
+  applyGraphState();
 
-  const expandedClusters = new Set();
-  const pageNodes = () => cy.nodes('[type="page"]');
-  const pagesForCluster = clusterId => pageNodes().filter(n => n.data('cluster_id') === clusterId);
-
-  function positionPagesAround(clusterNode, pages) {
-    const center = clusterNode.position();
-    const pageArray = pages.toArray();
-    let placed = 0;
-    let ring = 0;
-
-    while (placed < pageArray.length) {
-      const capacity = Math.min(pageArray.length - placed, 14 + ring * 8);
-      const radius = 95 + ring * 38;
-      const angleOffset = ring * 0.35;
-
-      for (let j = 0; j < capacity; j++) {
-        const page = pageArray[placed + j];
-        const angle = angleOffset + (Math.PI * 2 * j) / capacity;
-        page.position({
-          x: center.x + Math.cos(angle) * radius,
-          y: center.y + Math.sin(angle) * radius,
-        });
-      }
-
-      placed += capacity;
-      ring += 1;
-    }
-  }
-
-  function updateVisibleEdges() {
-    cy.edges().forEach(edge => {
-      const sourceVisible = edge.source().style('display') !== 'none';
-      const targetVisible = edge.target().style('display') !== 'none';
-      edge.style('display', sourceVisible && targetVisible ? 'element' : 'none');
-    });
-  }
-
-  function toggleCluster(clusterNode) {
-    const clusterId = clusterNode.id();
-    const pages = pagesForCluster(clusterId);
-
-    if (expandedClusters.has(clusterId)) {
-      pages.unselect();
-      pages.style('display', 'none');
-      expandedClusters.delete(clusterId);
-    } else {
-      positionPagesAround(clusterNode, pages);
-      pages.style('display', 'element');
-      expandedClusters.add(clusterId);
-    }
-
-    updateVisibleEdges();
-  }
-
-  // Click: cluster toggle page visibility
   cy.on('tap', 'node[type="cluster"]', function(evt) {
     const node = evt.target;
-    toggleCluster(node);
+    enterClusterLayer(node.id());
     showSidebar(node);
   });
 
-  // Click: page node → show details
   cy.on('tap', 'node[type="page"]', function(evt) {
     showSidebar(evt.target);
   });
 
-  // Click background: clear sidebar
   cy.on('tap', function(evt) {
     if (evt.target === cy) {
       document.getElementById('sb-empty').style.display = 'block';
@@ -531,14 +937,127 @@ function initCy() {
   });
 }
 
+function pageCollectionForCluster(clusterId) {
+  return cy.nodes('[type="page"]').filter(n => n.data('cluster_id') === clusterId);
+}
+
+function fitVisibleGraph(padding = 80) {
+  if (!cy) return;
+  const visible = cy.elements().filter(ele => ele.visible());
+  if (visible.length) cy.fit(visible, padding);
+}
+
+function updateVisibleEdges() {
+  cy.edges().forEach(edge => {
+    const sourceVisible = edge.source().style('display') !== 'none';
+    const targetVisible = edge.target().style('display') !== 'none';
+    edge.style('display', sourceVisible && targetVisible ? 'element' : 'none');
+  });
+}
+
+function positionClusterLayer(clusterId) {
+  const clusterNode = cy.getElementById(clusterId);
+  const allPages = pageCollectionForCluster(clusterId);
+  const visiblePages = allPages.filter(n => pageMatchesFilters(n.data()));
+  const visibleData = visiblePages.map(n => n.data());
+  const groups = groupByParent(visibleData);
+  const columnCount = Math.max(1, Math.min(4, Math.ceil(Math.sqrt(groups.length || 1))));
+  const columnX = Array.from({ length: columnCount }, (_, i) => 130 + i * 265);
+  const columnHeights = Array(columnCount).fill(0);
+
+  cy.nodes().removeClass('mother-node');
+  clusterNode.position({ x: -170, y: 0 });
+
+  groups.forEach(([parentUrl, items]) => {
+    const col = columnHeights.indexOf(Math.min(...columnHeights));
+    const blockCols = items.length > 14 ? 3 : items.length > 6 ? 2 : 1;
+    const rows = Math.ceil(items.length / blockCols);
+    const blockHeight = Math.max(110, rows * 44 + 40);
+    const originX = columnX[col];
+    const originY = columnHeights[col];
+    const parentInGroup = parentUrl && PAGE_BY_URL[parentUrl];
+
+    items.forEach((page, idx) => {
+      const node = cy.getElementById(page.url);
+      const localCol = idx % blockCols;
+      const localRow = Math.floor(idx / blockCols);
+      const x = originX + (localCol - (blockCols - 1) / 2) * 76;
+      const y = originY + localRow * 44;
+      node.position({ x, y });
+      if (parentInGroup && page.url === parentUrl) {
+        node.addClass('mother-node');
+      }
+    });
+
+    columnHeights[col] += blockHeight;
+  });
+
+  const maxHeight = Math.max(...columnHeights, 1);
+  visiblePages.forEach(node => node.position({ x: node.position('x'), y: node.position('y') - maxHeight / 2 + 20 }));
+}
+
+function applyGraphState() {
+  if (!cy) return;
+
+  const backBtn = document.getElementById('btn-back-overview');
+  const status = document.getElementById('cluster-status');
+
+  cy.nodes('[type="page"]').style('display', 'none');
+  cy.edges().style('display', 'none');
+  cy.nodes().removeClass('mother-node');
+
+  if (!selectedClusterId) {
+    cy.nodes('[type="cluster"]').forEach(node => {
+      node.style('display', 'element');
+      if (overviewPositions[node.id()]) node.position(overviewPositions[node.id()]);
+    });
+    backBtn.classList.remove('active');
+    status.innerHTML = `<strong>Cluster overview</strong><br><span id="cluster-status-text">${CLUSTERS.length} cluster · ${PAGES.length} URL</span>`;
+    updateVisibleEdges();
+    fitVisibleGraph(80);
+    return;
+  }
+
+  const cluster = CLUSTER_BY_ID[selectedClusterId];
+  const pages = pageCollectionForCluster(selectedClusterId);
+  const visiblePages = pages.filter(n => pageMatchesFilters(n.data()));
+  cy.nodes('[type="cluster"]').forEach(node => {
+    node.style('display', node.id() === selectedClusterId ? 'element' : 'none');
+  });
+  pages.style('display', 'none');
+  positionClusterLayer(selectedClusterId);
+  visiblePages.style('display', 'element');
+  backBtn.classList.add('active');
+  status.innerHTML = `<strong>${escapeHtml(cluster.label)}</strong><br><span id="cluster-status-text">${visiblePages.length}/${pages.length} URL · grouped by parent_url</span>`;
+  updateVisibleEdges();
+  fitVisibleGraph(70);
+}
+
+function enterClusterLayer(clusterId) {
+  selectedClusterId = clusterId;
+  const select = document.getElementById('table-cluster-filter');
+  if (select) select.value = clusterId;
+  applyGraphState();
+  renderUrlTable();
+}
+
+function resetGraphLayer() {
+  selectedClusterId = null;
+  const select = document.getElementById('table-cluster-filter');
+  if (select) select.value = 'all';
+  applyGraphState();
+  renderUrlTable();
+}
+
 // ── KG (unchanged from prior viz)
 function initKG() {
   kgInitialized = true;
   const wrap = document.getElementById('kg-canvas');
   const W = wrap.clientWidth || 600;
-  const H = wrap.clientHeight || 240;
+  const H = wrap.clientHeight || 520;
 
   const svg = d3.select('#kg-svg').attr('width', W).attr('height', H);
+  svg.selectAll('*').remove();
 
   const nodes = KG_GRAPH.nodes.map(d => ({...d}));
   const links = KG_GRAPH.edges.map(d => ({...d}));
@@ -609,8 +1128,9 @@ function initKG() {
 
 // ── Bootstrap
 window.addEventListener('DOMContentLoaded', () => {
+  initFilters();
   initCy();
-  initKG();  // init immediately (KG visible by default)
+  renderUrlTable();
 });
 </script>
 </body>

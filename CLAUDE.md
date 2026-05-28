@@ -156,7 +156,8 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | lead-gen | `work/lead-gen/` | CLAUDE.md + SPEC.md + SETUP_GUIDE.md (B2B lead generation engine) |
 | sentiment_insta | `work/sentiment_insta/` | CLAUDE.md + SPEC.md (health insurance sentiment analysis agent) |
 | transcript | `work/transcript/` | CLAUDE.md (multi-agent pipeline su ~200 call center papernest → pattern IVR; `multi_agent_*_pipeline.py`) |
-| a2a-seo-audit | `work/a2a-seo-audit/` | — (output SERP audit 2026-05-05: 21 keyword, 4 nuove pagine. Subdir per cluster: `allaccio/`, `bolletta/`, `fasce-orarie/`, `numero-verde/`, `voltura/`. Snapshot riusabile da off-page/x-or-y) |
+| new-transcript | `work/new-transcript/` | CLAUDE.md + spec/plan `docs/superpowers/{specs,plans}/2026-05-27-new-transcript-call-analysis*`. Pipeline pain-point su 1936 transcript CSV (293 convert / 1643 no_convert) → dashboard HTML. Step `00_load_split` → `05_dashboard`, DeepSeek V4 Flash overnight via bash loop. Smoke: `python3 scripts/run_smoke.py`. Gotcha: `client_e > 0.75` = converti (non binario) |
+| fix-revamp-acq | `work/fix-revamp-acq/` | CLAUDE.md + skill obbligatoria `skills/fix-revamp-page-updater/SKILL.md`. Fix pagine fornitori energia (HTML locali) post-audit. Subdir `a2a/` (ex `a2a-seo-audit/`, migrato 2026-05-28) + `edison/`. Path con spazi anomali (es. `edison/ bolletta/`) → quotare sempre |
 | cmo-onboarding | `work/cmo-onboarding/` | CLAUDE.md (materiali onboarding Claude Cowork/Code spec-driven) |
 | 29 | `personal/29/` | CLAUDE.md |
 | study/* | `study/` | PIANO.md per corso |
@@ -196,7 +197,7 @@ Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + 
 - `work/skills/arera-comparator/` opera su snapshot in `work/arera/`
 - `work/costanti/` legge snapshot ARERA da `work/arera/[date]/` (formato canonical `YYYY-MM-DD`, es. `2026-05-18`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline pre-flight, vedi ADR `2026-05-19_costanti-snapshot-date-yyyymmdd.md`) per CSV WP costanti (fuori repo)
 - `work/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io. Stack `flask`+`gunicorn`+`orjson`+`Flask-Compress`+`brotli`. Perf: orjson+compress+etag+batched audit (commit `e1470c5`). `work/outreach-engine/` userà API invece di `data.json` (refactor Fase 5)
-- `work/a2a-seo-audit/` — output SERP audit 2026-05-05 (21 keyword, 4 nuove pagine). Snapshot riusabile da off-page/x-or-y
+- `work/fix-revamp-acq/a2a/` — ex `work/a2a-seo-audit/` (migrato 2026-05-28). Output SERP audit 2026-05-05 (21 keyword, 4 nuove pagine). Snapshot riusabile da off-page/x-or-y
 
 ## Testing & Contract Check
 
