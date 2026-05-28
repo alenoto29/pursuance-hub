@@ -4,7 +4,7 @@
 
 **Goal:** Costruire pipeline numerata 00→05 + dashboard HTML standalone per analisi pain point granulari da 1936 transcript centralino Papernest.
 
-**Architecture:** Python scripts numerati (`00_..05_`) con `_lib.py` condivisa. File-per-row_id in step 01/02 = resumable. Step 01 = handoff Cline+Qwen 3.7 Max (overnight, local). Step 02 = Anthropic Sonnet 4.6 struct output, eseguito da 2 subagent paralleli (filter convert / no_convert). Step 03 = sentence-transformers embedding + HDBSCAN + LLM labeling. Step 05 = HTML standalone con Chart.js (CDN).
+**Architecture:** Python scripts numerati (`00_..05_`) con `_lib.py` condivisa. File-per-row_id in step 01/02 = resumable. Step 01 = handoff DeepSeek V4 Flash (bash loop) (overnight, local). Step 02 = Anthropic Sonnet 4.6 struct output, eseguito da 2 subagent paralleli (filter convert / no_convert). Step 03 = sentence-transformers embedding + HDBSCAN + LLM labeling. Step 05 = HTML standalone con Chart.js (CDN).
 
 **Tech Stack:** Python 3.9+, anthropic SDK, sentence-transformers, hdbscan, numpy, pydantic, Chart.js (CDN), pytest
 
@@ -20,11 +20,11 @@ work/new-transcript/
 ├── INPUT/
 │   └── Copy of results-20260527-150601 - results-20260527-150601.csv  (esistente)
 ├── requirements.txt
-├── INSTRUCTIONS_FOR_CLINE.md          ← generato da step 01, handoff per Cline
+├── INSTRUCTIONS_FOR_DEEPSEEK.md          ← generato da step 01, handoff per DeepSeek V4 Flash
 ├── scripts/
 │   ├── _lib.py                        ← parse_fornitore_from_url, row_id hash, atomic_write, fornitore name map
 │   ├── 00_load_split.py               ← CSV → data/00_split.json + data/00_raw_transcripts/{row_id}.txt
-│   ├── 01_prep_for_cline.py           ← genera INSTRUCTIONS_FOR_CLINE.md + assert raw transcripts presenti
+│   ├── 01_prep_for_deepseek.py           ← genera INSTRUCTIONS_FOR_DEEPSEEK.md + assert raw transcripts presenti
 │   ├── 02_extract_painpoints.py       ← async LLM extraction con --filter, --dry-run, --sample-only, --workers
 │   ├── 03_cluster_topics.py           ← embed + HDBSCAN + label LLM
 │   ├── 04_aggregate.py                ← pivot builder
@@ -119,8 +119,8 @@ Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 tran
 
 ## Pipeline (eseguire in ordine)
 1. `python3 scripts/00_load_split.py` → manifest + raw transcripts (1936 file)
-2. `python3 scripts/01_prep_for_cline.py` → genera INSTRUCTIONS_FOR_CLINE.md
-3. [Cline+Qwen 3.7 Max in VSCode, overnight] → riempie `data/01_cleaned/`
+2. `python3 scripts/01_prep_for_deepseek.py` → genera INSTRUCTIONS_FOR_DEEPSEEK.md
+3. [DeepSeek V4 Flash (bash loop) in VSCode, overnight] → riempie `data/01_cleaned/`
 4. `python3 scripts/99_check_errors.py` → verifica coverage >=95%
 5. `python3 scripts/02_extract_painpoints.py --dry-run`
 6. `python3 scripts/02_extract_painpoints.py --sample-only=50` (QA gate)
@@ -142,7 +142,7 @@ Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 tran
 - URL parser fallisce su edge case → `fornitore="unknown"`, no crash, log only.
 - Transcript >20k char → chunked in step 02.
 - ANTHROPIC_API_KEY richiesta in env per step 02/03.
-- Cline overnight: laptop attaccato a corrente, no sleep, lasciar girare.
+- bash loop DeepSeek V4 Flash overnight: laptop attaccato a corrente, no sleep, lasciar girare.
 
 ## Test
 `pytest tests/` — unit test puri, no LLM live.
@@ -658,15 +658,15 @@ git commit -m "add: 00_load_split.py + fixtures (1936 row manifest, 293 convert 
 
 ---
 
-## Task 4: `01_prep_for_cline.py` + `INSTRUCTIONS_FOR_CLINE.md`
+## Task 4: `01_prep_for_deepseek.py` + `INSTRUCTIONS_FOR_DEEPSEEK.md`
 
 **Files:**
-- Create: `work/new-transcript/scripts/01_prep_for_cline.py`
+- Create: `work/new-transcript/scripts/01_prep_for_deepseek.py`
 
-- [ ] **Step 1: Write `01_prep_for_cline.py`**
+- [ ] **Step 1: Write `01_prep_for_deepseek.py`**
 
 ```python
-"""Genera INSTRUCTIONS_FOR_CLINE.md (handoff Cline+Qwen 3.7 Max per cleaning transcript)."""
+"""Genera INSTRUCTIONS_FOR_DEEPSEEK.md (handoff DeepSeek V4 Flash (bash loop) per cleaning transcript)."""
 from __future__ import annotations
 import sys
 from pathlib import Path
@@ -675,7 +675,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from _lib import atomic_write_text
 
 
-INSTRUCTIONS_TEMPLATE = """# Task per Cline + Qwen 3.7 Max — Cleaning Transcript Centralino
+INSTRUCTIONS_TEMPLATE = """# Task per DeepSeek V4 Flash — Cleaning Transcript Centralino
 
 **Working dir**: `/Users/alessandro.noto/pursuance-hub/work/new-transcript/`
 
@@ -738,7 +738,7 @@ cd /Users/alessandro.noto/pursuance-hub/work/new-transcript
 python3 scripts/99_check_errors.py
 ```
 
-Se coverage < 95%, ri-incolla questo prompt in Cline → riprende sui mancanti.
+Se coverage < 95%, ri-incolla questo prompt , bash loop riprende sui mancanti automaticamente.
 """
 
 
@@ -746,7 +746,7 @@ def main():
     project_root = Path(__file__).parent.parent
     raw_dir = project_root / "data" / "00_raw_transcripts"
     cleaned_dir = project_root / "data" / "01_cleaned"
-    instructions_out = project_root / "INSTRUCTIONS_FOR_CLINE.md"
+    instructions_out = project_root / "INSTRUCTIONS_FOR_DEEPSEEK.md"
 
     cleaned_dir.mkdir(parents=True, exist_ok=True)
 
@@ -764,28 +764,28 @@ def main():
     print(f"OK: {instructions_out} generato.")
     print(f"  - {n_files} file in {raw_dir} da processare")
     print(f"  - soglia minima accettabile: {n_files_min} (95%)")
-    print(f"\nNext: apri VSCode + Cline (modello Qwen 3.7 Max), incolla il contenuto di {instructions_out.name}.")
+    print(f"\nNext: apri bash loop DeepSeek (modello DeepSeek V4 Flash), incolla il contenuto di {instructions_out.name}.")
 ```
 
 - [ ] **Step 2: Run script**
 
 ```bash
-python3 scripts/01_prep_for_cline.py
+python3 scripts/01_prep_for_deepseek.py
 ```
-Expected: stampa "OK", crea `INSTRUCTIONS_FOR_CLINE.md`.
+Expected: stampa "OK", crea `INSTRUCTIONS_FOR_DEEPSEEK.md`.
 
 - [ ] **Step 3: Verifica file generato**
 
 ```bash
-head -20 INSTRUCTIONS_FOR_CLINE.md
+head -20 INSTRUCTIONS_FOR_DEEPSEEK.md
 ```
 Expected: vede placeholder sostituiti (`{n_files}` → numero reale).
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add work/new-transcript/scripts/01_prep_for_cline.py work/new-transcript/INSTRUCTIONS_FOR_CLINE.md
-git commit -m "add: 01_prep_for_cline.py + INSTRUCTIONS_FOR_CLINE.md (handoff Cline+Qwen overnight)"
+git add work/new-transcript/scripts/01_prep_for_deepseek.py work/new-transcript/INSTRUCTIONS_FOR_DEEPSEEK.md
+git commit -m "add: 01_prep_for_deepseek.py + INSTRUCTIONS_FOR_DEEPSEEK.md (handoff DeepSeek V4 Flash overnight)"
 ```
 
 ---
@@ -849,7 +849,7 @@ def main():
     args = parser.parse_args()
 
     print("=" * 60)
-    print("STEP 01 — Cleaning (Cline+Qwen)")
+    print("STEP 01 — Cleaning (DeepSeek V4 Flash)")
     print("=" * 60)
     cov01 = coverage(args.data_dir / "00_raw_transcripts", args.data_dir / "01_cleaned", ext=".txt")
     print(f"  raw:      {cov01['raw_count']}")
@@ -2238,7 +2238,7 @@ git commit -m "add: run_smoke.py + verified end-to-end 30 sample pipeline workin
 
 ---
 
-## Task 11: Step 01 handoff — Cline+Qwen overnight
+## Task 11: Step 01 handoff — DeepSeek V4 Flash overnight
 
 **Files:**
 - Nessun nuovo file Python. Esegue handoff a operatore umano (Alessandro).
@@ -2248,39 +2248,41 @@ git commit -m "add: run_smoke.py + verified end-to-end 30 sample pipeline workin
 ```bash
 cd /Users/alessandro.noto/pursuance-hub/work/new-transcript
 ls data/00_raw_transcripts/ | wc -l  # → 1936
-test -f INSTRUCTIONS_FOR_CLINE.md && echo "OK" || echo "MISSING"
+test -f INSTRUCTIONS_FOR_DEEPSEEK.md && echo "OK" || echo "MISSING"
 ```
 
-- [ ] **Step 2: Alessandro apre VSCode + Cline**
+- [ ] **Step 2: Alessandro lancia bash loop DeepSeek V4 Flash overnight**
 
 Istruzioni:
-1. Apri VSCode con root `/Users/alessandro.noto/pursuance-hub/`
-2. Apri estensione Cline
-3. Seleziona modello: **Qwen 3.7 Max**
-4. Apri `work/new-transcript/INSTRUCTIONS_FOR_CLINE.md`
-5. Copia tutto il contenuto, incolla come prompt iniziale in Cline
-6. Verifica laptop attaccato a corrente + impostazioni → no sleep
-7. Lancia → lascia girare overnight
+1. Apri `work/new-transcript/INSTRUCTIONS_FOR_DEEPSEEK.md` — contiene il bash script completo (`run_cleaning.sh`) da copiare nella root del progetto
+2. Copia il blocco bash dal doc e salva come `work/new-transcript/run_cleaning.sh`
+3. Scegli backend (opzione A Ollama locale O opzione B API DeepSeek/OpenRouter) — commenta l'altro
+4. Verifica Ollama: `ollama list | grep deepseek` (se mancante: `ollama pull deepseek-v4-flash`). Oppure verifica `$DEEPSEEK_API_KEY` esportata
+5. Verifica laptop attaccato a corrente + impostazioni → no sleep
+6. Lancia in background: `chmod +x run_cleaning.sh && nohup bash run_cleaning.sh > cleaning.log 2>&1 & disown`
+7. Verifica primi 5 file scritti: `sleep 30 && ls data/01_cleaned/ | wc -l` → output > 0
+8. Lascia girare overnight
 
 - [ ] **Step 3: Mattina dopo — coverage check**
 
 ```bash
 cd /Users/alessandro.noto/pursuance-hub/work/new-transcript
 python3 scripts/99_check_errors.py
+cat data/cleaning_errors.log | awk '{print $3}' | sort | uniq -c | sort -rn  # tipologia errori
 ```
 
 Expected: `data/01_cleaned/` >= 1840 file (95%).
 
-- [ ] **Step 4: Se coverage <95%, ri-run Cline**
+- [ ] **Step 4: Se coverage <95%, ri-run bash loop**
 
-Riapri Cline, ri-incolla `INSTRUCTIONS_FOR_CLINE.md`. Cline skip file già esistenti = riprende dai mancanti.
+Semplice rilancio: `bash run_cleaning.sh`. Lo script skip file già presenti in `data/01_cleaned/` e riprova solo i mancanti/falliti. Resumable garantito (atomic write + skip-if-exists).
 
 - [ ] **Step 5: Commit risultato (no source code, solo verify)**
 
 ```bash
 # Non commit dei data/01_cleaned/ (gitignored). Solo aggiorna CLAUDE.md con stato:
 git add work/new-transcript/CLAUDE.md  # se aggiornato manualmente
-git commit --allow-empty -m "update: step 01 cleaning Cline+Qwen completato ($(ls data/01_cleaned/ | wc -l)/1936 file)"
+git commit --allow-empty -m "update: step 01 cleaning DeepSeek V4 Flash completato ($(ls data/01_cleaned/ | wc -l)/1936 file)"
 ```
 
 ---
@@ -2409,7 +2411,7 @@ Eseguita su questo plan. Risultati:
    - 99_check_errors + run_smoke: Task 5, 10
    - Subagent parallel split step 02: Task 12
    - Gate QA umani: Task 12 step 5, Task 13 step 2
-   - Cline handoff: Task 4 (prep) + Task 11 (esecuzione)
+   - DeepSeek V4 Flash handoff: Task 4 (prep) + Task 11 (esecuzione)
    - Dashboard 4 viste: Task 9
    - Test schema: Task 6 step 1
 

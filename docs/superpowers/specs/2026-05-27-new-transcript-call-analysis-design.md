@@ -60,7 +60,7 @@ work/new-transcript/
 ├── scripts/
 │   ├── _lib.py                        (parser URL, fornitore map, common utils)
 │   ├── 00_load_split.py
-│   ├── 01_prep_for_cline.py
+│   ├── 01_prep_for_deepseek.py
 │   ├── 02_extract_painpoints.py
 │   ├── 03_cluster_topics.py
 │   ├── 04_aggregate.py
@@ -69,15 +69,15 @@ work/new-transcript/
 │   └── run_smoke.py                   (golden path end-to-end su 30 sample)
 ├── data/
 │   ├── 00_split.json                  (manifest: row_id → metadata)
-│   ├── 00_raw_transcripts/            (1936 file .txt input per Cline)
-│   ├── 01_cleaned/                    (output Cline+Qwen, file-per-row_id)
+│   ├── 00_raw_transcripts/            (1936 file .txt input per DeepSeek V4 Flash)
+│   ├── 01_cleaned/                    (output DeepSeek V4 Flash, file-per-row_id)
 │   ├── 02_painpoints/                 (output Sonnet, JSON file-per-row_id)
 │   ├── 03_topics.json
 │   ├── 04_pivot.json
 │   └── errors.jsonl                   (failure log accumulator)
 ├── output/
 │   └── dashboard.html                 (deliverable finale)
-├── INSTRUCTIONS_FOR_CLINE.md          (prompt + loop spec per Cline+Qwen step 01)
+├── INSTRUCTIONS_FOR_DEEPSEEK.md          (prompt + loop spec per DeepSeek V4 Flash step 01)
 └── .tmp/                              (checkpoint generic, gitignored)
 ```
 
@@ -126,15 +126,15 @@ write_json("data/00_split.json", manifest)
 - `sum(1 for r in manifest if r['esito']=='no_convert') == 1643`
 - Nessun row_id duplicato.
 
-### Step 01 — `01_prep_for_cline.py` + handoff Cline+Qwen
+### Step 01 — `01_prep_for_deepseek.py` + handoff DeepSeek V4 Flash
 
 **Input**: `data/00_split.json`, `data/00_raw_transcripts/`.
-**Output**: `INSTRUCTIONS_FOR_CLINE.md` + (dopo run Cline) `data/01_cleaned/{row_id}.txt`.
+**Output**: `INSTRUCTIONS_FOR_DEEPSEEK.md` + (dopo run bash loop) `data/01_cleaned/{row_id}.txt`.
 
-`INSTRUCTIONS_FOR_CLINE.md` contiene:
+`INSTRUCTIONS_FOR_DEEPSEEK.md` contiene:
 
 ```
-# Task per Cline + Qwen 3.7 Max
+# Task per DeepSeek V4 Flash
 
 Working dir: /Users/alessandro.noto/pursuance-hub/work/new-transcript/
 
@@ -154,7 +154,7 @@ Per ogni file in `data/00_raw_transcripts/` che NON esiste ancora come
 Esito atteso: 1936 file in data/01_cleaned/ (>= 95% accettabile).
 ```
 
-**Resumability**: skip file già esistenti = Cline può crashare/essere fermato e riprendere.
+**Resumability**: skip file già esistenti = bash loop può crashare/essere fermato e riprendere.
 
 **Gate**: Alessandro verifica `ls data/01_cleaned/ | wc -l` >= 1840 prima di step 02. Esegue `99_check_errors.py` per identificare mancanti.
 
@@ -339,8 +339,8 @@ Vedi sezione 4 per gate per-step. Aggiunte:
 
 | Rischio | Impatto | Mitigazione |
 |---|---|---|
-| Cline+Qwen non completa tutti i 1936 file | Step 02 parte con dati parziali | Gate >=95% prima di 02; `99_check_errors.py` identifica missing; ri-run Cline su residui |
-| Qwen riscrive cambiando significato | Painpoint corrotti | Evidence_span check in step 02 (warning se non ⊆ transcript pulito); QA gate manuale post-02 |
+| DeepSeek V4 Flash non completa tutti i 1936 file | Step 02 parte con dati parziali | Gate >=95% prima di 02; `99_check_errors.py` identifica missing; ri-run bash loop su residui |
+| DeepSeek V4 Flash riscrive cambiando significato | Painpoint corrotti | Evidence_span check in step 02 (warning se non ⊆ transcript pulito); QA gate manuale post-02 |
 | Rate limit Anthropic durante step 02 | Pipeline stalla | Semaphore=10, retry 60s su 429, resumable |
 | Costo step 02 > stima | Budget overrun | Dry-run + sample-only gate prima full |
 | Cluster taxonomy noisy (cluster -1 > 30%) | Dashboard inutile | Ritrain embedding/HDBSCAN o aumenta min_cluster_size; gate sanity check |
@@ -373,7 +373,7 @@ Vedi sezione 4 per gate per-step. Aggiunte:
 | Decisione | Valore | Note |
 |---|---|---|
 | Soglia conversione | `client_e > 0.75` | Confermato da Alessandro |
-| Modello step 01 (cleaning) | Qwen 3.7 Max via Cline VSCode | Local, overnight, no API cost |
+| Modello step 01 (cleaning) | DeepSeek V4 Flash via bash loop deterministico | Local, overnight, no API cost |
 | Modello step 02 (extraction) | Anthropic Sonnet 4.6 | Struct output, IT strong |
 | Embedding step 03 | paraphrase-multilingual-MiniLM-L12-v2 | Locale, gratis |
 | Cluster algo | HDBSCAN min_cluster_size=3 | Singleton preserved in -1 |
@@ -387,9 +387,9 @@ Vedi sezione 4 per gate per-step. Aggiunte:
 Ordine esecuzione + chi fa cosa:
 
 1. **Claude esegue** `scripts/00_load_split.py` → genera manifest + raw transcripts
-2. **Claude esegue** `scripts/01_prep_for_cline.py` → genera `INSTRUCTIONS_FOR_CLINE.md`
-3. **→ Alessandro** apre VSCode + Cline, incolla istruzioni, fa partire Cline+Qwen 3.7 Max. **Lascia girare overnight**.
-4. **Mattina dopo**: Alessandro lancia `python3 scripts/99_check_errors.py` per verificare coverage `data/01_cleaned/`. Se <95% → ri-run Cline sui mancanti.
+2. **Claude esegue** `scripts/01_prep_for_deepseek.py` → genera `INSTRUCTIONS_FOR_DEEPSEEK.md`
+3. **→ Alessandro** apre bash loop DeepSeek, incolla istruzioni, fa partire DeepSeek V4 Flash (bash loop). **Lascia girare overnight**.
+4. **Mattina dopo**: Alessandro lancia `python3 scripts/99_check_errors.py` per verificare coverage `data/01_cleaned/`. Se <95% → ri-run bash loop sui mancanti.
 5. **Claude esegue** `scripts/02_extract_painpoints.py --dry-run` → cost extrapolation
 6. **Claude esegue** `scripts/02_extract_painpoints.py --sample-only=50` → QA gate Alessandro
 7. **Claude esegue** `scripts/02_extract_painpoints.py` (full, spawn 2 subagent paralleli)

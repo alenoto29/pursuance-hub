@@ -8,8 +8,8 @@ Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 tran
 
 ## Pipeline (eseguire in ordine)
 1. `python3 scripts/00_load_split.py` → manifest + raw transcripts (1936 file)
-2. `python3 scripts/01_prep_for_cline.py` → genera INSTRUCTIONS_FOR_CLINE.md
-3. [Cline+Qwen 3.7 Max in VSCode, overnight] → riempie `data/01_cleaned/`
+2. `python3 scripts/01_prep_for_deepseek.py` → genera INSTRUCTIONS_FOR_DEEPSEEK.md + prompt template
+3. [DeepSeek V4 Flash via bash loop deterministico, overnight] → riempie `data/01_cleaned/`
 4. `python3 scripts/99_check_errors.py` → verifica coverage >=95%
 5. `python3 scripts/02_extract_painpoints.py --dry-run`
 6. `python3 scripts/02_extract_painpoints.py --sample-only=50` (QA gate)
@@ -31,7 +31,7 @@ Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 tran
 - URL parser fallisce su edge case → `fornitore="unknown"`, no crash, log only.
 - Transcript >20k char → chunked in step 02.
 - ANTHROPIC_API_KEY richiesta in env per step 02/03.
-- Cline overnight: laptop attaccato a corrente, no sleep, lasciar girare.
+- bash loop DeepSeek V4 Flash overnight: laptop attaccato a corrente, no sleep, lasciar girare.
 
 ## Test
 `pytest tests/` — unit test puri, no LLM live.
