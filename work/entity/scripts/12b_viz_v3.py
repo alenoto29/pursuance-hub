@@ -1,6 +1,6 @@
-"""Step 12b — Viz v3: compound nodes dashboard (V2 rewrite).
+"""Step 12b — Viz v3: Cytoscape dashboard (V2 rewrite).
 
-Layout: compound nodes Cytoscape (L1 cluster + L2 pages expandable in-place)
+Layout: L1 cluster nodes + L2 page nodes shown/hidden in-place
 Views:  V1 Crawl reachability (gap-based + VIP cap)
         V2 Parent-child cohesion (linked_from_parent / HTML live)
 Scope:  /luce-gas/* only (V2 spec Q13)
@@ -34,7 +34,7 @@ def url_path_depth(url: str) -> int:
 
 
 def build_viz_data(taxonomy, body_outlinks: dict) -> dict:
-    """Build Cytoscape nodes/edges for luce-gas compound nodes viz."""
+    """Build Cytoscape nodes/edges for luce-gas viz."""
     luce_gas_ids = [
         c["id"] for c in taxonomy["clusters"]
         if c["id"].startswith("luce-gas/")
@@ -56,7 +56,7 @@ def build_viz_data(taxonomy, body_outlinks: dict) -> dict:
         cluster_node_id = f"cluster_{safe}"
         cluster_node_ids.add(cluster_node_id)
 
-        # L1 compound node
+        # L1 cluster node
         nodes.append({
             "data": {
                 "id": cluster_node_id,
@@ -78,7 +78,7 @@ def build_viz_data(taxonomy, body_outlinks: dict) -> dict:
                     "id": url,
                     "label": label_seg,
                     "type": "page",
-                    "parent": cluster_node_id,
+                    "cluster_id": cluster_node_id,
                     "hop_from_hp": page.get("hop_from_hp"),
                     "url_path_depth": url_path_depth(url),
                     "linked_from_parent": page.get("linked_from_parent"),
@@ -146,8 +146,6 @@ HTML = r"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
-<script src="https://unpkg.com/cytoscape-cose-bilkent@4.1.0/cytoscape-cose-bilkent.js"></script>
-<script src="https://unpkg.com/cytoscape-expand-collapse@4.1.0/cytoscape-expand-collapse.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <style>
 :root {
@@ -344,7 +342,6 @@ const KG_GRAPH = __KG_GRAPH_JSON__;
 // ── State
 let currentView = 'v1';
 let cy = null;
-let expandCollapseApi = null;
 let kgInitialized = false;
 let kgVisible = true;
 
@@ -553,6 +550,7 @@ function initCy() {
           'width': 18,
           'height': 18,
           'shape': 'ellipse',
+          'display': 'none',
         }
       },
       {
@@ -563,6 +561,7 @@ function initCy() {
           'opacity': 0.5,
           'curve-style': 'bezier',
           'target-arrow-shape': 'none',
+          'display': 'none',
         }
       },
       {
@@ -579,54 +578,81 @@ function initCy() {
     maxZoom: 5,
   });
 
-  // Expand-collapse plugin
-  expandCollapseApi = cy.expandCollapse({
-    layoutBy: {
-      name: 'cose-bilkent',
-      animate: false,
-      randomize: false,
-      fit: false,
-      nodeRepulsion: 4500,
-      idealEdgeLength: 50,
-      edgeElasticity: 0.45,
-    },
-    fisheye: false,
-    animate: true,
-    animationDuration: 250,
-    undoable: false,
-    cueEnabled: false,
-  });
+  cy.nodes('[type="page"]').style('display', 'none');
+  cy.edges().style('display', 'none');
 
-  // Initial layout on ALL nodes — cose-bilkent handles compound nodes.
-  // collapseAll() runs AFTER layout finishes (animate:false = synchronous).
-  cy.layout({
-    name: 'cose-bilkent',
-    animate: false,
-    randomize: false,
+  const clusterNodes = cy.nodes('[type="cluster"]');
+  clusterNodes.layout({
+    name: 'grid',
     fit: true,
-    padding: 60,
-    nodeRepulsion: 6000,
-    idealEdgeLength: 80,
-    edgeElasticity: 0.45,
-    nestingFactor: 1.2,
-    numIter: 2500,
+    padding: 80,
+    avoidOverlap: true,
+    avoidOverlapPadding: 60,
+    rows: Math.ceil(Math.sqrt(n_clusters)),
   }).run();
-
-  // Collapse all → only L1 cluster nodes visible
-  expandCollapseApi.collapseAll();
 
   // Apply initial colors
   recolor();
   updateLegend();
 
-  // Click: cluster toggle expand/collapse
+  const expandedClusters = new Set();
+  const pageNodes = () => cy.nodes('[type="page"]');
+  const pagesForCluster = clusterId => pageNodes().filter(n => n.data('cluster_id') === clusterId);
+
+  function positionPagesAround(clusterNode, pages) {
+    const center = clusterNode.position();
+    const pageArray = pages.toArray();
+    let placed = 0;
+    let ring = 0;
+
+    while (placed < pageArray.length) {
+      const capacity = Math.min(pageArray.length - placed, 14 + ring * 8);
+      const radius = 95 + ring * 38;
+      const angleOffset = ring * 0.35;
+
+      for (let j = 0; j < capacity; j++) {
+        const page = pageArray[placed + j];
+        const angle = angleOffset + (Math.PI * 2 * j) / capacity;
+        page.position({
+          x: center.x + Math.cos(angle) * radius,
+          y: center.y + Math.sin(angle) * radius,
+        });
+      }
+
+      placed += capacity;
+      ring += 1;
+    }
+  }
+
+  function updateVisibleEdges() {
+    cy.edges().forEach(edge => {
+      const sourceVisible = edge.source().style('display') !== 'none';
+      const targetVisible = edge.target().style('display') !== 'none';
+      edge.style('display', sourceVisible && targetVisible ? 'element' : 'none');
+    });
+  }
+
+  function toggleCluster(clusterNode) {
+    const clusterId = clusterNode.id();
+    const pages = pagesForCluster(clusterId);
+
+    if (expandedClusters.has(clusterId)) {
+      pages.unselect();
+      pages.style('display', 'none');
+      expandedClusters.delete(clusterId);
+    } else {
+      positionPagesAround(clusterNode, pages);
+      pages.style('display', 'element');
+      expandedClusters.add(clusterId);
+    }
+
+    updateVisibleEdges();
+  }
+
+  // Click: cluster toggle page visibility
   cy.on('tap', 'node[type="cluster"]', function(evt) {
     const node = evt.target;
-    if (expandCollapseApi.isCollapsed(node)) {
-      expandCollapseApi.expand(node);
-    } else {
-      expandCollapseApi.collapse(node);
-    }
+    toggleCluster(node);
     showSidebar(node);
   });
 
@@ -734,7 +760,7 @@ window.addEventListener('DOMContentLoaded', () => {
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
-    print("Step 12b — viz v3 (compound nodes V2)")
+    print("Step 12b — viz v3 (cluster/page nodes V2)")
 
     for p in [DATA_DIR / "cluster_taxonomy_v3.json", DATA_DIR / "knowledge_graph_v3.json"]:
         if not p.exists():
