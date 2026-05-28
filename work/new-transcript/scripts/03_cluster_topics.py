@@ -74,11 +74,15 @@ Sintetizza in UNA frase italiana breve (max 6 parole) il tema comune. Esempio ou
 
 Rispondi SOLO con la frase, niente prefisso, niente virgolette."""
 
-    resp = client.messages.create(
-        model=LABEL_MODEL_ID,
-        max_tokens=100,
-        messages=[{"role": "user", "content": prompt}],
-    )
+    try:
+        resp = client.messages.create(
+            model=LABEL_MODEL_ID,
+            max_tokens=100,
+            messages=[{"role": "user", "content": prompt}],
+        )
+    except Exception as e:
+        # SDK already retried (max_retries=5 below). Fallback label rather than crash mid-loop.
+        return f"Cluster senza label ({type(e).__name__})"
     text = "".join(b.text for b in resp.content if hasattr(b, "text")).strip()
     return text or "Cluster senza label"
 
@@ -118,7 +122,7 @@ def main():
     if not api_key:
         print("ERROR: ANTHROPIC_API_KEY non impostato.", file=sys.stderr)
         sys.exit(1)
-    client = anthropic.Anthropic(api_key=api_key)
+    client = anthropic.Anthropic(api_key=api_key, max_retries=5)
 
     clusters = []
     sorted_ids = sorted(cluster_map.keys(), key=lambda c: (-len(cluster_map[c]) if c != -1 else -1, c))
