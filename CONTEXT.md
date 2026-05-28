@@ -60,8 +60,29 @@ Top 3 Fornitori curati a mano dentro una Pagina verticale, con logo + nome + pre
 _Avoid_: cluster (è altro concetto), card cluster, top 3, ranking, classifica.
 
 **Cluster**:
-Blocco di pagine del sito sotto una sezione di secondo livello `/luce-gas/<X>/` (es. cluster `fornitori-energia-elettrica`, `compara`, `bolletta`, `trasloco`). Unità di analisi del progetto `entity`. "Tutte le pagine del cluster compara" = tutte le pagine sotto `/luce-gas/compara/`.
+Blocco di pagine del sito sotto un path di secondo livello. In v2 era limitato a `/luce-gas/<X>/`; in v3 (current) scope esteso a tutto papernest.it, quindi anche `/blog/`, `/news/`, `/business-model/`, ecc. Unità di analisi del progetto `entity`. "Tutte le pagine del cluster compara" = tutte le pagine sotto `/luce-gas/compara/`.
 _Avoid_: card cluster (è il blocco UI), sezione (generico), categoria.
+
+**Pagina madre** (canonical, ridefinita 2026-05-27 v2 grilling) / **parent_url** (field JSON):
+URL parent path immediato di una pagina = path con ultimo slug rimosso. Esempi:
+- `/luce-gas/fornitori-energia-elettrica/enel/offerte/mov-luce/` → madre = `/luce-gas/fornitori-energia-elettrica/enel/offerte/`
+- `/luce-gas/fornitori-energia-elettrica/enel/` → madre = `/luce-gas/fornitori-energia-elettrica/`
+- `/luce-gas/` → madre = `/` (HP)
+Modello strict per cohesion check: "le figlie immediate sono linkate dal parent diretto?". Sostituisce vecchio modello "Pagina madre cluster = hub_url path-based" (deprecato 2026-05-27 v2, vedi sotto).
+_Avoid_: hub page, cluster hub, root cluster.
+
+**Pagina hub cluster** (deprecato 2026-05-27 v2):
+Vecchia definizione (decisione 2026-05-27 v1) "URL root del Cluster" path-based. Sostituita da Pagina madre = parent path immediato. Mantieni per audit storico, ma non usare in nuovo codice.
+
+**Crawl reachability view** (V1 dashboard entity):
+Vista del Grafo-sito che risponde alla domanda "il bot Google raggiunge tutto il sito entro un numero ragionevole di hop, dato il livello logico della pagina?". Metrica per pagina = `hop_from_hp` calcolata noi via BFS su `inlinks` SF da HP (decisione 2026-05-27, Q7.1=A — SF `crawl_depth` inaffidabile: seed multipli, HP risultava depth=3, madre `/enel/` depth=3 mentre figlie depth=1). Filter BFS: `follow=1` only, tutte le `link_position` incluse (Nav/Header/Footer/Content). URL irraggiungibili da HP via BFS → `hop_from_hp=null` = veri orphan crawl. Color = **gap-based + VIP cap** (decisione 2026-05-27, Q6.1=C):
+- Default: `gap = crawl_depth - url_path_depth`. Verde gap ≤ 0, giallo gap = 1, rosso gap ≥ 2.
+- VIP list (override): pagine top-brand (es. `/luce-gas/fornitori-energia-elettrica/{enel,iren,a2a,eni,...}/`) hanno cap esplicito = 2 hop. Eccede cap → rosso indipendentemente da gap. Lista definita in `cluster_taxonomy_v3.json`.
+_Avoid_: depth view (ambiguo), crawl map (collide con Crawl map più ampio).
+
+**Parent-child cohesion view** (V2 dashboard entity, ridefinita 2026-05-27 v2):
+Vista del Grafo-sito che risponde alla domanda "ogni pagina è linkata dal suo parent immediato?". Metrica per pagina = `linked_from_parent: bool|null` calcolata via match `(parent_url, page.url) in body_outlinks[parent_url]` (body HTML CMS WP parsato con BeautifulSoup, accordion INCLUSI). SF inlinks usato come cross-check secondario. Aggregato per Cluster = % figlie con `linked_from_parent=false`. Color stesso threshold (0% verde, 1-15% giallo, 16-40% arancio, >40% rosso). Decisione 2026-05-27 v2 (post-grilling round 2).
+_Avoid_: cohesion view (generico), cluster cohesion (vecchia versione hub-based, deprecato), interlinking view.
 
 **Card cluster**:
 Blocco UI di 6 card tematiche dentro una Pagina verticale (blocco 04 del template `offerte-vert`, classi `.pvo-cluster-card`). NON un Podio, NON un Cluster (sito).

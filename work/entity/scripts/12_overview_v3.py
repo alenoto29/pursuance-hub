@@ -156,6 +156,13 @@ def main():
         depth_viol_count = sum(1 for p in pages if p["depth_violation"] is not None)
         avg_in = round(sum(p["inlinks_internal"] for p in pages) / n, 2) if n else 0.0
         avg_out = round(sum(p["outlinks_internal"] for p in pages) / n, 2) if n else 0.0
+
+        # V2: top unlinked pages (linked_from_parent=False), sorted by hop_from_hp desc
+        unlinked_pages_v2 = sorted(
+            [p for p in pages if p.get("linked_from_parent") is False],
+            key=lambda x: -(x.get("hop_from_hp") or 0),
+        )
+
         cluster_stats[cid] = {
             "id": cid,
             "page_count": n,
@@ -164,6 +171,17 @@ def main():
             "avg_inlinks_internal": avg_in,
             "avg_outlinks_internal": avg_out,
             "cohesion_unlinked_pct": cmap.get("cohesion_unlinked_pct"),
+            # V2 fields
+            "cohesion_v2_unlinked_pct": cmap.get("cohesion_v2_unlinked_pct"),
+            "cohesion_v2_null_pct": cmap.get("cohesion_v2_null_pct"),
+            "top_unlinked_v2": [
+                {
+                    "url": p["url"],
+                    "hop_from_hp": p.get("hop_from_hp"),
+                    "parent_url": p.get("parent_url"),
+                }
+                for p in unlinked_pages_v2[:10]
+            ],
         }
         for p in pages:
             url_to_cluster[p["url"]] = cid
@@ -176,6 +194,9 @@ def main():
                 "crawl_depth": p["crawl_depth"],  # kept for backward compat
                 "hop_from_hp": p.get("hop_from_hp"),
                 "is_orphan": p["is_orphan"],
+                # V2 fields
+                "linked_from_parent": p.get("linked_from_parent"),
+                "parent_url": p.get("parent_url"),
             })
 
     total_pages = sum(s["page_count"] for s in cluster_stats.values())
@@ -187,12 +208,30 @@ def main():
         f"page count mismatch: computed {total_pages} vs taxonomy {taxonomy['total_pages']}"
     )
 
-    # Top 50 most linked (inlinks_internal desc)
+    # V2: filter to luce-gas/* scope for v2-specific stats
+    luce_gas_pages = [
+        p for p in all_pages
+        if p["url"].startswith("https://www.papernest.it/luce-gas/")
+        or p["url"] == "https://www.papernest.it/"
+    ]
+    luce_gas_cluster_ids = {
+        cid for cid in cluster_stats
+        if cid.startswith("luce-gas/") or cid == "luce-gas/_root"
+    }
+    luce_gas_clusters = {cid: cluster_stats[cid] for cid in luce_gas_cluster_ids}
+
+    # Top 50 most linked (inlinks_internal desc) — full domain
     top_linked = sorted(all_pages, key=lambda x: -x["inlinks_internal"])[:50]
 
-    # Top 50 orphans (hop_from_hp desc; null treated as ∞ = highest priority)
+    # Top 50 orphans (hop_from_hp desc; null treated as ∞) — full domain
     top_orphans = sorted(
         [p for p in all_pages if p["is_orphan"]],
+        key=lambda x: -(x["hop_from_hp"] if x["hop_from_hp"] is not None else 1000),
+    )[:50]
+
+    # Top 50 v2 unlinked (linked_from_parent=False, luce-gas scope, hop_from_hp desc)
+    top_unlinked_v2 = sorted(
+        [p for p in luce_gas_pages if p.get("linked_from_parent") is False],
         key=lambda x: -(x["hop_from_hp"] if x["hop_from_hp"] is not None else 1000),
     )[:50]
 
@@ -210,6 +249,11 @@ def main():
         "flow_matrix": flow_matrix,
         "top_linked_pages": top_linked,
         "top_orphan_pages": top_orphans,
+        # V2 scope: luce-gas only
+        "v2_scope": "luce-gas",
+        "v2_luce_gas_page_count": len(luce_gas_pages),
+        "v2_luce_gas_clusters": sorted(luce_gas_clusters.values(), key=lambda x: -x["page_count"]),
+        "v2_top_unlinked_pages": top_unlinked_v2,
     }
 
     DATA_DIR.mkdir(exist_ok=True)

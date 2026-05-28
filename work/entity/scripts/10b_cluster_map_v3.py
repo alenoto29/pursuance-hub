@@ -34,6 +34,16 @@ BASE = "https://www.papernest.it/"
 sys.path.insert(0, str(Path(__file__).parent))
 from _sf_lib import canonicalize, is_papernest
 from _lib import is_internal, normalize_url
+from _v2_lib import parent_url as _parent_url
+
+# V2: body_outlinks (HTML live fetch, per madre URL)
+BODY_OUTLINKS_PATH = DATA_DIR / "body_outlinks_v2.json"
+if BODY_OUTLINKS_PATH.exists():
+    body_outlinks_v2: dict = json.loads(BODY_OUTLINKS_PATH.read_text())
+    print(f"  loaded body_outlinks_v2: {len(body_outlinks_v2)} madre URLs")
+else:
+    body_outlinks_v2 = {}
+    print("  WARN: body_outlinks_v2.json not found — run 09b_fetch_madre_html.py first")
 
 LUCE_GAS_SUBS = {
     "bolletta", "business", "climatizzazione", "compara", "condominio",
@@ -247,7 +257,7 @@ def make_cluster_file(cluster_id: str, cluster_pages_urls: set) -> dict:
         inlinks_cross_cluster = inlinks_internal - inlinks_same_cluster
         follow_internal = sum(1 for _, f in internal_inlinks if f == 1)
 
-        # linked_from_madre (cascading)
+        # linked_from_madre (cascading, legacy)
         if madre_source_type == "sf":
             linked_from_madre = url in sf_outlinks_by_source.get(hub_url, set())
             lm_source = "sf"
@@ -257,6 +267,14 @@ def make_cluster_file(cluster_id: str, cluster_pages_urls: set) -> dict:
         else:
             linked_from_madre = None
             lm_source = "none"
+
+        # V2: parent_url (immediate parent path) + linked_from_parent (HTML live)
+        page_parent_url = _parent_url(url)
+        parent_bo = body_outlinks_v2.get(page_parent_url) if page_parent_url else None
+        if parent_bo is None:
+            linked_from_parent = None
+        else:
+            linked_from_parent = url in parent_bo
 
         pages_data.append({
             "url": url,
@@ -278,9 +296,12 @@ def make_cluster_file(cluster_id: str, cluster_pages_urls: set) -> dict:
             "linked_from_madre": linked_from_madre,
             "linked_from_madre_source": lm_source,
             "depth_in_cluster": depth_in_cluster.get(url),
+            # V2 fields
+            "parent_url": page_parent_url,
+            "linked_from_parent": linked_from_parent,
         })
 
-    # Cohesion stats
+    # Cohesion stats (legacy — based on linked_from_madre / cluster hub_url)
     linked_pages = [p for p in pages_data if p["linked_from_madre"] is True]
     unlinked_pages = [p for p in pages_data if p["linked_from_madre"] is False]
     null_pages = [p for p in pages_data if p["linked_from_madre"] is None]
@@ -292,6 +313,18 @@ def make_cluster_file(cluster_id: str, cluster_pages_urls: set) -> dict:
         round(100 * len(null_pages) / len(pages_data), 1) if pages_data else None
     )
 
+    # V2 cohesion stats (based on linked_from_parent / immediate parent URL / HTML live)
+    v2_linked = [p for p in pages_data if p["linked_from_parent"] is True]
+    v2_unlinked = [p for p in pages_data if p["linked_from_parent"] is False]
+    v2_null = [p for p in pages_data if p["linked_from_parent"] is None]
+    v2_denom = len(v2_linked) + len(v2_unlinked)
+    cohesion_v2_unlinked_pct = (
+        round(100 * len(v2_unlinked) / v2_denom, 1) if v2_denom > 0 else None
+    )
+    cohesion_v2_null_pct = (
+        round(100 * len(v2_null) / len(pages_data), 1) if pages_data else None
+    )
+
     orphan_count = sum(1 for p in pages_data if p["is_orphan"])
     depth_violation_count = sum(1 for p in pages_data if p["depth_violation"] is not None)
     broken_count = sum(broken_by_source.get(url, 0) for url in cluster_pages_urls)
@@ -301,10 +334,13 @@ def make_cluster_file(cluster_id: str, cluster_pages_urls: set) -> dict:
         "cluster": cluster_id,
         "source": "sf_crawl",
         "page_count": len(pages_data),
-        "hub_url": hub_url,
+        "hub_url": hub_url,  # deprecated in v2; use parent_url per page
         "missing_root": missing_root,
         "cohesion_unlinked_pct": cohesion_unlinked_pct,
         "cohesion_null_pct": cohesion_null_pct,
+        # V2 fields
+        "cohesion_v2_unlinked_pct": cohesion_v2_unlinked_pct,
+        "cohesion_v2_null_pct": cohesion_v2_null_pct,
         "intra_edges": [{"source": s, "target": t} for s, t in sorted(intra_edges_set)],
         "pages": pages_data,
         "issues": {

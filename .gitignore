@@ -2,6 +2,7 @@
 *.zip
 .tmp/
 .env
+*.env
 __pycache__/
 .pytest_cache/
 *.pyc
@@ -32,3 +33,5 @@ work/entity/export/sf/
 # outreach-publishers pipeline artifacts
 work/outreach-publishers/tools/enrich_exa_log.json
 work/outreach-publishers/backend/db.sqlite.pre-*-backup
+*.bak*
+work/entity/data/cache_html/

@@ -7,6 +7,8 @@
   "missing_root": false,
   "cohesion_unlinked_pct": 33.3,
   "cohesion_null_pct": 0.0,
+  "cohesion_v2_unlinked_pct": 33.3,
+  "cohesion_v2_null_pct": 0.0,
   "intra_edges": [
     {
       "source": "https://www.papernest.it/luce-gas/climatizzazione/",
@@ -53,7 +55,9 @@
       "depth_violation": null,
       "linked_from_madre": false,
       "linked_from_madre_source": "sf",
-      "depth_in_cluster": 0
+      "depth_in_cluster": 0,
+      "parent_url": "https://www.papernest.it/luce-gas/",
+      "linked_from_parent": false
     },
     {
       "url": "https://www.papernest.it/luce-gas/climatizzazione/ariel-energia/",
@@ -74,7 +78,9 @@
       "depth_violation": null,
       "linked_from_madre": true,
       "linked_from_madre_source": "sf",
-      "depth_in_cluster": 1
+      "depth_in_cluster": 1,
+      "parent_url": "https://www.papernest.it/luce-gas/climatizzazione/",
+      "linked_from_parent": true
     },
     {
       "url": "https://www.papernest.it/luce-gas/climatizzazione/condizionatori/",
@@ -95,7 +101,9 @@
       "depth_violation": null,
       "linked_from_madre": true,
       "linked_from_madre_source": "sf",
-      "depth_in_cluster": 1
+      "depth_in_cluster": 1,
+      "parent_url": "https://www.papernest.it/luce-gas/climatizzazione/",
+      "linked_from_parent": true
     }
   ],
   "issues": {

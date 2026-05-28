@@ -78,7 +78,7 @@ Lingua: italiano per comunicazione, inglese per codice e termini tecnici.
 Hub centralizzato per lavoro e progetti personali. Accessibile da 2 laptop via GitHub (`git pull` automatico via hook `SessionStart`).
 
 ```
-work/           → progetti Papernest/SEO/tool + skills/ condivise (contract-checks, input-sanitizer, arera-comparator, seo-audit)
+work/           → progetti Papernest/SEO/tool + skills/ condivise (contract-checks, input-sanitizer, arera-comparator, seo-audit, internal-linking)
 personal/       → skills/ riutilizzabili, tools/ (memory-mcp), extra/, dashboard/ (graphify viz HTML), Sanfilippo/, 29/
 study/          → formazione (Python, architettura) — entry point PIANO.md per corso
 vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ = ADR)
@@ -86,9 +86,9 @@ graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) —
 pursuance/      → scratch output LLM esterni (kimi, deepseek). Non operativi.
 ```
 
-Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` = scratch notes personali; `skills-overview.html` = visualization generata (non operativo); `page-checker/` = tool Python check pagine; `scratch/` = script throwaway. Non modificare senza richiesta esplicita.
+Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` = scratch notes personali; `skills-overview.html` = visualization generata (non operativo); `page-checker/` = tool Python check pagine; `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
 
-`AGENTS.md` (root) = mirror di questo file per tool agent non-Claude (Codex/Copilot/Gemini). Tenere in sync quando si modifica CLAUDE.md.
+`AGENTS.md` (root) = symlink a CLAUDE.md per tool agent non-Claude (Codex/Copilot/Gemini). Sync automatico, niente azione richiesta.
 
 ## Prima cosa a inizio sessione
 
@@ -113,24 +113,17 @@ Skill = SPEC eseguibile (markdown struttura fissa: `Intent → Gotchas → Runti
 
 Di progetto → `{progetto}/skills/`. Riutilizzabili → `personal/skills/`. Condivise work → `work/skills/`. Per creare/migliorare → `personal/skills/skill-builder/SKILL.md`. Lista canonica = `personal/skills/ROUTING.md` (niente duplicati qui).
 
-Skill condivise attive in `work/skills/`: `contract-checks`, `input-sanitizer`, `seo-audit`, `arera-comparator`.
+Skill condivise attive in `work/skills/`: `contract-checks`, `input-sanitizer`, `seo-audit`, `arera-comparator`, `internal-linking`.
 
 ### Routing skill
 
 Invocazione: `/skill-name` in chat, oppure tool `Skill` con nome esatto da `personal/skills/ROUTING.md`.
 
-Route ad alto vincolo (per le altre consultare ROUTING.md):
+Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, niente duplicati qui):
 - HTML/CSS papernest → **ppn-design-system** (gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima)
 - "genera scheda offerta" → **offer-page-generator** (pipeline obbligatoria)
 - Task `study/python/` → **exercise-reviewer** (MAI scrivere codice per Alessandro)
 - Task specifico di un progetto → leggere CLAUDE.md del progetto
-
-Quick triggers (più comuni):
-- "crea grafo" / "build graph" → `/graphify` (vedi § Knowledge graph)
-- "articolo papernest" / "outreach" → `whale-offpage-seo`
-- "ottimizza prompt" / "passa a X" → `prompt-optimizer`
-- "stress-test piano" / "grilling" → `grill-with-docs`
-- "comprimi token" → `caveman:caveman` (lite/full/ultra)
 
 ## Progetti — leggere SEMPRE l'entry point locale prima di operare
 
@@ -163,6 +156,7 @@ Quick triggers (più comuni):
 | lead-gen | `work/lead-gen/` | CLAUDE.md + SPEC.md + SETUP_GUIDE.md (B2B lead generation engine) |
 | sentiment_insta | `work/sentiment_insta/` | CLAUDE.md + SPEC.md (health insurance sentiment analysis agent) |
 | transcript | `work/transcript/` | CLAUDE.md (multi-agent pipeline su ~200 call center papernest → pattern IVR; `multi_agent_*_pipeline.py`) |
+| a2a-seo-audit | `work/a2a-seo-audit/` | — (output SERP audit 2026-05-05: 21 keyword, 4 nuove pagine. Subdir per cluster: `allaccio/`, `bolletta/`, `fasce-orarie/`, `numero-verde/`, `voltura/`. Snapshot riusabile da off-page/x-or-y) |
 | cmo-onboarding | `work/cmo-onboarding/` | CLAUDE.md (materiali onboarding Claude Cowork/Code spec-driven) |
 | 29 | `personal/29/` | CLAUDE.md |
 | study/* | `study/` | PIANO.md per corso |
