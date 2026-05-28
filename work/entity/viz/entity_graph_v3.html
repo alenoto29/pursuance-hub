@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>papernest · Entity Graph v3 (V2)</title>
+<title>papernest · Entity v3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
@@ -17,7 +17,7 @@
   --border:  #1e2132;
   --border2: #272a3a;
   --text:    #dde0f0;
-  --muted:   #5a5f7a;
+  --muted:   #868cab;
   --muted2:  #7c82a0;
   --accent:  #818cf8;
   --success: #00b67a;
@@ -30,7 +30,11 @@
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
-  font-family: var(--font); font-size: 13px; }
+  font-family: var(--font); font-size: 14px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, .main-tab:focus-visible, .vtab:focus-visible,
+input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; }
 ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
 
 /* ── App shell */
@@ -54,7 +58,6 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 .vtab:hover { background: var(--surf2); color: var(--text); }
 .vtab.active { background: #1a1c2e; border-color: var(--accent); color: var(--warn); }
 #meta { margin-left: auto; font-size: 10px; font-family: var(--mono); color: var(--muted); white-space: nowrap; }
-#hint-bar { font-size: 10px; color: var(--muted); padding: 0 8px; white-space: nowrap; }
 
 /* ── Main content row */
 #content { flex: 1; min-height: 0; display: flex; overflow: hidden; }
@@ -69,11 +72,10 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
   background: var(--surf); border: 1px solid var(--border); border-radius: 8px;
   padding: 10px 12px; font-size: 10px; color: var(--muted2); min-width: 160px;
 }
-.leg-title { font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+.leg-title { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 8px; }
 .leg-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; line-height: 1.3; }
 .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.leg-sq  { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
 
 /* ── Sidebar */
 #sidebar {
@@ -82,18 +84,18 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
   display: flex; flex-direction: column; overflow: hidden;
 }
 #sb-head {
-  padding: 10px 12px 8px; font-size: 9px; font-weight: 700; letter-spacing: .1em;
+  padding: 10px 12px 8px; font-size: 10px; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 #sb-body { flex: 1; overflow-y: auto; padding: 10px 12px; font-size: 11px; }
 .sb-section { margin-bottom: 10px; }
-.sb-label { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+.sb-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase;
   letter-spacing: .08em; margin-bottom: 4px; }
 .sb-val { color: var(--text); font-family: var(--mono); font-size: 10px; word-break: break-all; }
 .sb-val a { color: var(--accent); text-decoration: none; }
 .sb-val a:hover { text-decoration: underline; }
-.badge { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 3px;
+.badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px;
   white-space: nowrap; font-family: var(--mono); }
 .badge-green  { background: #0d2e1f; color: var(--success); }
 .badge-yellow { background: #2e220a; color: var(--warn); }
@@ -110,13 +112,13 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
   border-left: 1px solid var(--border); padding: 10px; overflow-y: auto; font-size: 11px;
   display: flex; flex-direction: column; gap: 8px;
 }
-.kg-label { font-size: 9px; font-weight: 700; letter-spacing: .1em;
+.kg-label { font-size: 10px; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 #kg-info-box { display: none; }
 #kg-info-name { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
 .kg-row { color: var(--muted2); margin-bottom: 3px; font-size: 10px; }
 .kg-row span { color: var(--text); }
-.kg-anchor { font-size: 9px; font-family: var(--mono); margin-bottom: 2px; }
+.kg-anchor { font-size: 10px; font-family: var(--mono); margin-bottom: 2px; }
 
 /* ── v3 dashboard shell */
 #topbar { height: 52px; background: #0a0b0f; }
@@ -157,14 +159,14 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 #sidebar { width: 318px; background: #0b0d10; }
 .panel-block { border-bottom: 1px solid var(--border); padding: 12px; }
 .panel-title {
-  color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .12em;
+  color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .12em;
   margin-bottom: 10px; text-transform: uppercase;
 }
 .field { margin-bottom: 11px; }
 .field label { color: var(--muted2); display: block; font-size: 10px; font-weight: 700; margin-bottom: 5px; }
 .field input, .field select {
   width: 100%; border: 1px solid var(--border2); border-radius: 6px; background: #080a0d;
-  color: var(--text); font-family: var(--mono); font-size: 10px; outline: none; padding: 8px 9px;
+  color: var(--text); font-family: var(--mono); font-size: 10px; outline: none; padding: 8px 9px; /* outline sostituto via :focus-visible globale */
 }
 .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .filter-pill {
@@ -186,7 +188,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
   border-color: var(--border2); background: #11141a; color: var(--muted2);
 }
 .manual-note {
-  color: #8ff5d1; display: block; font-family: var(--mono); font-size: 9px; margin-top: 5px;
+  color: #8ff5d1; display: block; font-family: var(--mono); font-size: 10px; margin-top: 5px;
 }
 #table-view { background: #08090c; flex-direction: column; }
 .table-top {
@@ -198,13 +200,13 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 .table-select { margin-left: auto; max-width: 240px; }
 .table-select {
   border: 1px solid var(--border2); border-radius: 6px; background: #080a0d;
-  color: var(--text); font-family: var(--mono); font-size: 10px; outline: none; padding: 8px 9px;
+  color: var(--text); font-family: var(--mono); font-size: 10px; outline: none; padding: 8px 9px; /* outline sostituto via :focus-visible globale */
 }
 .table-scroll { flex: 1; overflow: auto; }
 #url-table { border-collapse: collapse; min-width: 1040px; width: 100%; }
 #url-table th {
   background: #0e1015; border-bottom: 1px solid var(--border); color: var(--muted);
-  font-size: 9px; letter-spacing: .08em; padding: 9px 10px; position: sticky;
+  font-size: 10px; letter-spacing: .08em; padding: 9px 10px; position: sticky;
   text-align: left; text-transform: uppercase; top: 0; z-index: 3;
 }
 #url-table td { border-bottom: 1px solid #161923; color: var(--muted2); font-family: var(--mono); font-size: 10px; padding: 8px 10px; vertical-align: top; }
@@ -226,19 +228,19 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 
   <!-- Topbar -->
   <div id="topbar">
-    <span id="brand">papernest · Entity v2</span>
+    <span id="brand">papernest · Entity v3</span>
     <div class="sep"></div>
-    <div class="main-tabs">
-      <button class="main-tab active" id="tab-graph" onclick="setTab('graph')">Clusters</button>
-      <button class="main-tab" id="tab-table" onclick="setTab('table')">URL table</button>
-      <button class="main-tab" id="tab-kg" onclick="setTab('kg')">Knowledge Graph</button>
+    <div class="main-tabs" role="tablist" aria-label="Viste dashboard">
+      <button class="main-tab active" id="tab-graph" onclick="setTab('graph')" role="tab" aria-selected="true">Cluster</button>
+      <button class="main-tab" id="tab-table" onclick="setTab('table')" role="tab" aria-selected="false">Tabella URL</button>
+      <button class="main-tab" id="tab-kg" onclick="setTab('kg')" role="tab" aria-selected="false">Grafo entità</button>
     </div>
     <div class="sep"></div>
     <div class="metric-tabs">
-      <button class="vtab active" id="btn-v1" onclick="setView('v1')">Crawl reachability</button>
-      <button class="vtab" id="btn-v2" onclick="setView('v2')">Parent-child cohesion</button>
+      <button class="vtab active" id="btn-v1" onclick="setView('v1')" title="Quanti click servono dalla home per raggiungere ogni pagina. Verde = vicina, rosso = troppo profonda.">Raggiungibilità crawl</button>
+      <button class="vtab" id="btn-v2" onclick="setView('v2')" title="Ogni pagina è linkata dalla sua pagina padre? Rosso = link mancante nel corpo del padre.">Coesione padre-figlio</button>
     </div>
-    <span id="meta">luce-gas/<em id="meta-info">loading…</em></span>
+    <span id="meta"><em id="meta-info">…</em></span>
   </div>
 
   <!-- Main content -->
@@ -246,11 +248,11 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
     <div id="workspace">
       <section id="graph-view" class="workspace-view active">
         <div id="graph-area">
-          <button class="layer-back" id="btn-back-overview" onclick="resetGraphLayer()">← Clusters</button>
-          <button class="open-table-btn" onclick="openClusterTable()">URL table</button>
+          <button class="layer-back" id="btn-back-overview" onclick="resetGraphLayer()">← Cluster</button>
+          <button class="open-table-btn" onclick="openClusterTable()">Tabella URL</button>
           <div class="cluster-status" id="cluster-status">
-            <strong>Cluster overview</strong><br>
-            <span id="cluster-status-text">15 cluster · 706 URL</span>
+            <strong>Panoramica cluster</strong><br>
+            <span id="cluster-status-text">…</span>
           </div>
           <div id="cy"></div>
           <div id="legend"></div>
@@ -260,8 +262,8 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
       <section id="table-view" class="workspace-view">
         <div class="table-top">
           <div class="table-title">
-            URL inventory
-            <span id="table-summary">loading…</span>
+            Inventario URL
+            <span id="table-summary">…</span>
           </div>
           <select class="field table-select" id="table-cluster-filter"></select>
         </div>
@@ -271,11 +273,11 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
               <tr>
                 <th>URL</th>
                 <th>Cluster</th>
-                <th>Parent URL</th>
-                <th>Crawl</th>
-                <th>Cohesion</th>
-                <th>Hop</th>
-                <th>Inlinks</th>
+                <th>URL padre</th>
+                <th>Raggiungibilità</th>
+                <th>Coesione</th>
+                <th title="Numero minimo di click dalla home page">Distanza HP</th>
+                <th title="La pagina padre linka questa pagina?">Link entranti</th>
               </tr>
             </thead>
             <tbody id="url-tbody"></tbody>
@@ -294,7 +296,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
           <div id="kg-info-box">
             <div id="kg-info-name"></div>
             <div class="kg-row">Tipo: <span id="ki-type">—</span></div>
-            <div class="kg-row">Degree: <span id="ki-degree">—</span></div>
+            <div class="kg-row">Grado: <span id="ki-degree">—</span></div>
             <div>
               <div class="kg-label">Pagine</div>
               <div id="ki-anchors"></div>
@@ -307,29 +309,29 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
     <!-- Sidebar -->
     <div id="sidebar">
       <div class="panel-block">
-        <div class="panel-title">Filters</div>
+        <div class="panel-title">Filtri</div>
         <div class="field">
-          <label for="url-search">URL search</label>
-          <input id="url-search" type="search" placeholder="/luce-gas/fornitori…" autocomplete="off">
+          <label for="url-search">Cerca URL</label>
+          <input id="url-search" type="search" placeholder="/fornitori-energia-elettrica/…" autocomplete="off">
         </div>
         <div class="field">
           <label for="supplier-filter">Fornitori</label>
           <select id="supplier-filter"></select>
         </div>
         <div class="field">
-          <label>Crawl reachability</label>
+          <label>Raggiungibilità crawl</label>
           <div class="filter-grid" id="crawl-filters"></div>
         </div>
         <div class="field">
-          <label>Parent-child cohesion</label>
+          <label>Coesione padre-figlio</label>
           <div class="filter-grid" id="cohesion-filters"></div>
         </div>
-        <div id="filter-count">0 URL visible</div>
+        <div id="filter-count">0 URL visibili</div>
       </div>
       <div id="details-panel">
-        <div id="sb-head">Selection</div>
+        <div id="sb-head">Selezione</div>
         <div id="sb-body">
-          <div id="sb-empty">No node selected</div>
+          <div id="sb-empty">Nessun nodo selezionato</div>
           <div id="sb-content" style="display:none"></div>
         </div>
       </div>
@@ -369,16 +371,16 @@ const filters = {
 
 const CRAWL_FILTERS = [
   ['ok', 'OK', '#00b67a'],
-  ['warn', 'Gap +1', '#ffc940'],
-  ['danger', 'Risk', '#ff2056'],
-  ['unreachable', 'Null', '#555'],
-  ['hp', 'HP', '#ffd700'],
+  ['warn', '+1 click', '#ffc940'],
+  ['danger', 'A rischio', '#ff2056'],
+  ['unreachable', 'Nessun dato', '#555'],
+  ['hp', 'Home', '#ffd700'],
 ];
 
 const COHESION_FILTERS = [
-  ['linked', 'Linked', '#00b67a'],
-  ['not-linked', 'Missing', '#ff2056'],
-  ['unknown', 'Null', '#555'],
+  ['linked', 'Linkato', '#00b67a'],
+  ['not-linked', 'Mancante', '#ff2056'],
+  ['unknown', 'Nessun dato', '#555'],
 ];
 
 function loadLinkOverrides() {
@@ -529,20 +531,20 @@ function groupByParent(pages) {
 
 // ── Legend
 const LEGEND_V1 = `
-  <div class="leg-title">Crawl reachability</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#ffd700"></span>HP (hop=0)</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#00b67a"></span>gap ≤ 0 (OK)</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#ffc940"></span>gap = 1 (warn)</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#ff2056"></span>gap ≥ 2 / VIP over-cap</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#555"></span>unreachable (null)</div>
+  <div class="leg-title">Raggiungibilità crawl</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#ffd700"></span>Home page</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#00b67a"></span>OK</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#ffc940"></span>Attenzione (+1 click)</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#ff2056"></span>A rischio (≥2 click di troppo)</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#555"></span>Non raggiungibile</div>
 `;
 const LEGEND_V2 = `
-  <div class="leg-title">Parent-child cohesion</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#00b67a"></span>Cluster 0% unlinked / page linked ✓</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#ffc940"></span>Cluster 1–15% unlinked</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#ff7a59"></span>Cluster 16–40% unlinked</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#ff2056"></span>Cluster &gt;40% unlinked / page not linked</div>
-  <div class="leg-row"><span class="leg-dot" style="background:#555"></span>No data (null)</div>
+  <div class="leg-title">Coesione padre-figlio</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#00b67a"></span>Tutto linkato dal padre</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#ffc940"></span>1–15% non linkato</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#ff7a59"></span>16–40% non linkato</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#ff2056"></span>&gt;40% non linkato / pagina non linkata</div>
+  <div class="leg-row"><span class="leg-dot" style="background:#555"></span>Nessun dato</div>
 `;
 
 function updateLegend() {
@@ -553,7 +555,9 @@ function updateLegend() {
 function setView(v) {
   currentView = v;
   document.getElementById('btn-v1').classList.toggle('active', v === 'v1');
+  document.getElementById('btn-v1').setAttribute('aria-selected', v === 'v1');
   document.getElementById('btn-v2').classList.toggle('active', v === 'v2');
+  document.getElementById('btn-v2').setAttribute('aria-selected', v === 'v2');
   updateLegend();
   recolor();
   renderUrlTable();
@@ -565,16 +569,24 @@ function recolor() {
     const d = n.data();
     if (d.type === 'cluster' || d.type === 'page') {
       n.style('background-color', colorNode(d));
+      if (d.type === 'page') {
+        const isAlert = crawlStatus(d) === 'danger' || cohesionStatus(d) === 'not-linked';
+        n.style('border-width', isAlert ? 3 : 1);
+        n.style('border-color', isAlert ? '#ffffff' : '#2a2d3e');
+        n.style('border-style', isAlert ? 'double' : 'solid');
+      }
     }
   });
 }
 
 function setTab(tab) {
   currentTab = tab;
-  document.querySelectorAll('.main-tab').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(btn => { btn.classList.remove('active'); btn.setAttribute('aria-selected', 'false'); });
   document.querySelectorAll('.workspace-view').forEach(view => view.classList.remove('active'));
   document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById(`tab-${tab}`).setAttribute('aria-selected', 'true');
   document.getElementById(`${tab}-view`).classList.add('active');
+  document.querySelector('.metric-tabs').style.display = (tab === 'kg') ? 'none' : 'flex';
 
   if (tab === 'kg' && !kgInitialized) {
     setTimeout(initKG, 80);
@@ -610,7 +622,7 @@ function cohesionBadge(d) {
   const cls = status === 'linked' ? 'badge-green'
     : status === 'not-linked' ? 'badge-red'
     : 'badge-grey';
-  const label = hasLinkOverride(d) ? `${statusLabel('cohesion', status)} · manual` : statusLabel('cohesion', status);
+  const label = hasLinkOverride(d) ? `${statusLabel('cohesion', status)} · manuale` : statusLabel('cohesion', status);
   return badge(label, cls);
 }
 
@@ -620,12 +632,12 @@ function linkOverrideControls(d) {
   const manual = hasLinkOverride(d);
   const markButton = linked === true
     ? ''
-    : `<button class="panel-action" onclick="markPageLinked('${encodedUrl}')">Mark linked from parent</button>`;
+    : `<button class="panel-action" onclick="markPageLinked('${encodedUrl}')">Segna come linkato dal padre</button>`;
   const resetButton = manual
-    ? `<button class="panel-action secondary" onclick="clearPageLinkOverride('${encodedUrl}')">Reset crawl value</button>`
+    ? `<button class="panel-action secondary" onclick="clearPageLinkOverride('${encodedUrl}')">Ripristina valore originale</button>`
     : '';
   const note = manual
-    ? '<span class="manual-note">Manual dashboard override saved locally.</span>'
+    ? '<span class="manual-note">Modifica manuale salvata solo su questo browser.</span>'
     : '';
   return `${markButton}${resetButton}${note}`;
 }
@@ -638,6 +650,7 @@ function refreshAfterLinkOverride(url) {
   recolor();
   applyGraphState();
   renderUrlTable();
+  renderOverridesBanner();
   const page = PAGE_BY_URL[url];
   if (page) showSidebar(page);
 }
@@ -658,6 +671,28 @@ function clearPageLinkOverride(encodedUrl) {
   refreshAfterLinkOverride(url);
 }
 
+function clearAllOverrides() {
+  linkOverrides = {};
+  saveLinkOverrides();
+  recolor();
+  applyGraphState();
+  renderUrlTable();
+  renderOverridesBanner();
+}
+
+function renderOverridesBanner() {
+  const existing = document.getElementById('overrides-banner');
+  if (existing) existing.remove();
+  const count = Object.keys(linkOverrides).length;
+  if (!count) return;
+  const filterBlock = document.querySelector('.panel-block');
+  const banner = document.createElement('div');
+  banner.id = 'overrides-banner';
+  banner.style.cssText = 'margin-top:8px;font-size:10px;font-family:var(--mono);color:#8ff5d1;';
+  banner.innerHTML = `${count} modifica${count === 1 ? '' : 'he'} manuale (solo questo browser) · <a href="#" onclick="event.preventDefault();clearAllOverrides()" style="color:#ff7a59;">azzera</a>`;
+  filterBlock.appendChild(banner);
+}
+
 // ── Sidebar
 function showSidebar(input) {
   const d = typeof input?.data === 'function' ? input.data() : input;
@@ -676,18 +711,18 @@ function showSidebar(input) {
         <div class="sb-val">${escapeHtml(d.label)}</div>
       </div>
       <div class="sb-section">
-        <div class="sb-label">Pages</div>
+        <div class="sb-label">Pagine</div>
         <div class="sb-val">${d.page_count}</div>
       </div>
       <div class="sb-section">
-        <div class="sb-label">Cohesion V2 (linked_from_parent)</div>
-        <div class="sb-val">${v2pct != null ? v2pct.toFixed(1) + '% unlinked' : '—'}${manualCount ? `<span class="manual-note">${manualCount} manual override${manualCount === 1 ? '' : 's'} applied</span>` : ''}</div>
+        <div class="sb-label">Coesione padre-figlio</div>
+        <div class="sb-val">${v2pct != null ? v2pct.toFixed(1) + '% non linkato' : '—'}${manualCount ? `<span class="manual-note">${manualCount} modifica${manualCount === 1 ? '' : 'he'} manuali applicata</span>` : ''}</div>
       </div>
       <div class="sb-section">
-        <div class="sb-label">Cohesion V1 (linked_from_madre)</div>
-        <div class="sb-val">${v1pct != null ? v1pct.toFixed(1) + '% unlinked' : '—'}</div>
+        <div class="sb-label">Coesione (modello storico)</div>
+        <div class="sb-val">${v1pct != null ? v1pct.toFixed(1) + '% non linkato' : '—'}</div>
       </div>
-      <button class="panel-action" onclick="openClusterTable()">Open URL table</button>
+      <button class="panel-action" onclick="openClusterTable()">Apri tabella URL</button>
     `;
   } else {
     const hop = d.hop_from_hp != null ? d.hop_from_hp : '—';
@@ -707,16 +742,16 @@ function showSidebar(input) {
         <div class="sb-val">${escapeHtml(d.parent_url ? stripDomain(d.parent_url) : '—')}</div>
       </div>
       <div class="sb-section">
-        <div class="sb-label">linked_from_parent</div>
+        <div class="sb-label">Linkato dalla pagina padre</div>
         <div class="sb-val">${cohesionBadge(d)}</div>
       </div>
       ${linkOverrideControls(d)}
       <div class="sb-section">
-        <div class="sb-label">hop_from_hp</div>
-        <div class="sb-val">${hop} (path depth ${pathd}) ${crawlBadge(d)}</div>
+        <div class="sb-label">Distanza dalla home (click)</div>
+        <div class="sb-val">${hop} click (profondità URL ${pathd}) ${crawlBadge(d)}</div>
       </div>
       <div class="sb-section">
-        <div class="sb-label">Internal inlinks</div>
+        <div class="sb-label">Link interni entranti</div>
         <div class="sb-val">${d.inlinks_internal || 0}</div>
       </div>
     `;
@@ -740,14 +775,14 @@ function initFilters() {
 
   const supplierValues = Array.from(new Set(PAGES.map(supplierSlug).filter(Boolean))).sort();
   document.getElementById('supplier-filter').innerHTML = [
-    ['all', 'All URLs'],
-    ['supplier-pages', 'Only fornitori'],
-    ['no-supplier', 'No fornitore'],
+    ['all', 'Tutti gli URL'],
+    ['supplier-pages', 'Solo fornitori'],
+    ['no-supplier', 'Senza fornitore'],
     ...supplierValues.map(s => [s, s]),
   ].map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join('');
 
   document.getElementById('table-cluster-filter').innerHTML = [
-    ['all', 'All clusters'],
+    ['all', 'Tutti i cluster'],
     ...CLUSTERS.map(c => [c.id, c.label]),
   ].map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join('');
 
@@ -779,19 +814,19 @@ function renderUrlTable() {
   const scope = tableScope !== 'all' ? tableScope : null;
   const pages = filteredPages(scope);
   const totalInScope = PAGES.filter(d => !scope || d.cluster_id === scope).length;
-  const summaryLabel = scope ? clusterLabel(scope) : 'all clusters';
+  const summaryLabel = scope ? clusterLabel(scope) : 'tutti i cluster';
   document.getElementById('table-summary').textContent = `${pages.length}/${totalInScope} URL · ${summaryLabel}`;
-  document.getElementById('filter-count').textContent = `${pages.length} URL match current filters`;
+  document.getElementById('filter-count').textContent = `${pages.length} URL corrispondono ai filtri`;
 
   if (!pages.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="url-cell">No URL match current filters.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="url-cell">Nessun URL corrisponde ai filtri.</td></tr>`;
     return;
   }
 
   tbody.innerHTML = groupByParent(pages).map(([parent, items]) => `
     <tr class="parent-row"><td colspan="7">${escapeHtml(stripDomain(parent))} · ${items.length} URL</td></tr>
     ${items.map(d => `
-      <tr onclick="selectPageFromTable('${encodeURIComponent(d.url)}')">
+      <tr onclick="selectPageFromTable('${encodeURIComponent(d.url)}')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPageFromTable('${encodeURIComponent(d.url)}')}">
         <td class="url-cell"><a href="${escapeHtml(d.url)}" target="_blank" style="color:inherit;text-decoration:none">${escapeHtml(stripDomain(d.url))}</a></td>
         <td>${escapeHtml(clusterLabel(d.cluster_id))}</td>
         <td>${escapeHtml(stripDomain(d.parent_url))}</td>
@@ -857,7 +892,7 @@ function initCy() {
           'border-color': '#2a2d3e',
           'color': '#9ca3af',
           'font-family': "'JetBrains Mono', monospace",
-          'font-size': 8,
+          'font-size': 10,
           'text-valign': 'bottom',
           'text-margin-y': 3,
           'width': 18,
@@ -1012,7 +1047,7 @@ function applyGraphState() {
       if (overviewPositions[node.id()]) node.position(overviewPositions[node.id()]);
     });
     backBtn.classList.remove('active');
-    status.innerHTML = `<strong>Cluster overview</strong><br><span id="cluster-status-text">${CLUSTERS.length} cluster · ${PAGES.length} URL</span>`;
+    status.innerHTML = `<strong>Panoramica cluster</strong><br><span id="cluster-status-text">${CLUSTERS.length} cluster · ${PAGES.length} URL</span>`;
     updateVisibleEdges();
     fitVisibleGraph(80);
     return;
@@ -1028,7 +1063,7 @@ function applyGraphState() {
   positionClusterLayer(selectedClusterId);
   visiblePages.style('display', 'element');
   backBtn.classList.add('active');
-  status.innerHTML = `<strong>${escapeHtml(cluster.label)}</strong><br><span id="cluster-status-text">${visiblePages.length}/${pages.length} URL · grouped by parent_url</span>`;
+  status.innerHTML = `<strong>${escapeHtml(cluster.label)}</strong><br><span id="cluster-status-text">${visiblePages.length}/${pages.length} URL · raggruppato per URL padre</span>`;
   updateVisibleEdges();
   fitVisibleGraph(70);
 }
@@ -1101,7 +1136,12 @@ function initKG() {
     .attr('fill', '#9ca3af').attr('text-anchor', 'middle').attr('dy', '0.35em')
     .attr('pointer-events', 'none');
 
+  svg.on('click', (evt) => {
+    if (evt.target === svg.node()) document.getElementById('kg-info-box').style.display = 'none';
+  });
+
   node.on('click', (evt, d) => {
+    evt.stopPropagation();
     document.getElementById('kg-info-box').style.display = 'block';
     document.getElementById('kg-info-name').textContent = d.id;
     document.getElementById('ki-type').textContent = d.type;
@@ -1131,6 +1171,7 @@ window.addEventListener('DOMContentLoaded', () => {
   initFilters();
   initCy();
   renderUrlTable();
+  renderOverridesBanner();
 });
 </script>
 </body>
