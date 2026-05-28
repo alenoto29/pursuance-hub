@@ -91,16 +91,19 @@ def build_viz_data(taxonomy, body_outlinks: dict) -> dict:
                 }
             })
 
-    # Edges: only between L2 page nodes (both must be in graph)
-    # parent_url → child from body_outlinks
-    for madre_url, child_urls in body_outlinks.items():
-        if madre_url not in all_page_urls:
+    # Edges: ONLY direct parent→child (page.parent_url → page.url)
+    # Spec: coppie (parent_url, page.url) dove body_outlinks[parent_url] contiene page.url
+    # Max ~N_pages edges (1 per page max) — non tutti i body_outlinks
+    bo_sets = {k: set(v) for k, v in body_outlinks.items()}  # pre-convert to sets
+    for node_data in nodes:
+        d = node_data["data"]
+        if d["type"] != "page":
             continue
-        for child_url in child_urls:
-            if child_url in all_page_urls and child_url != madre_url:
-                edges.append({
-                    "data": {"source": madre_url, "target": child_url}
-                })
+        pu = d.get("parent_url", "")
+        url = d["url"]
+        # Only add edge if parent is also a page in graph AND body_outlinks confirms link
+        if pu and pu in all_page_urls and url in bo_sets.get(pu, set()):
+            edges.append({"data": {"source": pu, "target": url}})
 
     return {
         "nodes": nodes,
@@ -594,17 +597,22 @@ function initCy() {
     cueEnabled: false,
   });
 
-  // Initial layout: clusters only
-  cy.nodes('[type="cluster"]').layout({
+  // Initial layout on ALL nodes — cose-bilkent handles compound nodes.
+  // collapseAll() runs AFTER layout finishes (animate:false = synchronous).
+  cy.layout({
     name: 'cose-bilkent',
     animate: false,
     randomize: false,
     fit: true,
-    nodeRepulsion: 8000,
-    idealEdgeLength: 120,
+    padding: 60,
+    nodeRepulsion: 6000,
+    idealEdgeLength: 80,
+    edgeElasticity: 0.45,
+    nestingFactor: 1.2,
+    numIter: 2500,
   }).run();
 
-  // Collapse all compound nodes so only L1 visible
+  // Collapse all → only L1 cluster nodes visible
   expandCollapseApi.collapseAll();
 
   // Apply initial colors
