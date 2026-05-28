@@ -1,10 +1,9 @@
-"""Step 03: embed painpoints + HDBSCAN cluster + LLM cluster labeling."""
+"""Step 03: embed painpoints + HDBSCAN cluster + DeepSeek V4 Flash labeling (gratis via Ollama)."""
 from __future__ import annotations
 import argparse
 import json
-import os
 import sys
-from collections import defaultdict
+from collections import defaultdict, Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -12,11 +11,10 @@ from _lib import atomic_write_json
 
 PROJECT_ROOT = Path(__file__).parent.parent
 EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-LABEL_MODEL_ID = "claude-sonnet-4-6"
+LABEL_MODEL_ID = "deepseek-v4-flash:cloud"
 
 
 def load_painpoints(painpoints_dir: Path) -> dict[str, dict]:
-    """row_id → painpoint extraction dict."""
     out = {}
     for f in painpoints_dir.glob("*.json"):
         try:
@@ -27,10 +25,6 @@ def load_painpoints(painpoints_dir: Path) -> dict[str, dict]:
 
 
 def collect_painpoint_texts(painpoints: dict[str, dict]) -> tuple[list[str], list[dict]]:
-    """Estrae tutti i painpoint.text + questions_asked + info_missing come stringhe.
-
-    Ritorna (texts, source_map) dove source_map[i] = {row_id, kind, original_text}.
-    """
     texts: list[str] = []
     source: list[dict] = []
     for row_id, ext in painpoints.items():
@@ -61,8 +55,8 @@ def cluster(embeddings, min_cluster_size: int = 3):
     return labels.tolist()
 
 
-def label_cluster_with_llm(client, cluster_examples: list[str]) -> str:
-    """Sintesi cluster label da top-5 painpoint esempi."""
+def label_cluster_with_llm(cluster_examples: list[str]) -> str:
+    """Sintesi label cluster via DeepSeek V4 Flash. Fallback se errore."""
     if not cluster_examples:
         return "Empty cluster"
     sample = cluster_examples[:5]
@@ -70,21 +64,25 @@ def label_cluster_with_llm(client, cluster_examples: list[str]) -> str:
 
 {chr(10).join(f'- {s}' for s in sample)}
 
-Sintetizza in UNA frase italiana breve (max 6 parole) il tema comune. Esempio output: "Disdetta contratto morosità", "Problema fatturazione errata", "Allaccio nuovo contratto".
+Sintetizza in UNA frase italiana breve (max 6 parole) il tema comune. Esempio output: "Disdetta contratto morosita", "Problema fatturazione errata", "Allaccio nuovo contratto".
 
 Rispondi SOLO con la frase, niente prefisso, niente virgolette."""
 
+    import ollama
     try:
-        resp = client.messages.create(
+        resp = ollama.generate(
             model=LABEL_MODEL_ID,
-            max_tokens=100,
-            messages=[{"role": "user", "content": prompt}],
+            prompt=prompt,
+            options={"temperature": 0, "num_predict": 100},
+            think=False,
+            stream=False,
         )
+        text = (resp.response or "").strip()
+        # Pulisci virgolette extra se modello le aggiunge
+        text = text.strip('"\'').strip()
+        return text or "Cluster senza label"
     except Exception as e:
-        # SDK already retried (max_retries=5 below). Fallback label rather than crash mid-loop.
         return f"Cluster senza label ({type(e).__name__})"
-    text = "".join(b.text for b in resp.content if hasattr(b, "text")).strip()
-    return text or "Cluster senza label"
 
 
 def main():
@@ -116,13 +114,7 @@ def main():
 
     print(f"  {len(cluster_map)} cluster (incluso -1 outlier)")
 
-    print("Labeling clusters via Sonnet...")
-    import anthropic
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        print("ERROR: ANTHROPIC_API_KEY non impostato.", file=sys.stderr)
-        sys.exit(1)
-    client = anthropic.Anthropic(api_key=api_key, max_retries=5)
+    print(f"Labeling clusters via {LABEL_MODEL_ID}...")
 
     clusters = []
     sorted_ids = sorted(cluster_map.keys(), key=lambda c: (-len(cluster_map[c]) if c != -1 else -1, c))
@@ -134,11 +126,9 @@ def main():
         if cid == -1:
             label = "Pain point unici (singleton / outlier)"
         else:
-            label = label_cluster_with_llm(client, member_texts)
+            label = label_cluster_with_llm(member_texts)
 
-        # categoria modale del cluster
         cats = [source[i].get("category") for i in member_idxs if source[i].get("category")]
-        from collections import Counter
         cat_modal = Counter(cats).most_common(1)
         category = cat_modal[0][0] if cat_modal else "other"
 
@@ -162,12 +152,13 @@ def main():
 
     result = {
         "embedding_model": EMBEDDING_MODEL,
+        "label_model": LABEL_MODEL_ID,
         "min_cluster_size": args.min_cluster_size,
         "total_text_units": total_units,
         "n_clusters": len(clusters),
         "outlier_pct": round(outlier_pct, 2),
         "clusters": clusters,
-        "source_map": source,  # per drill-down successivo (index → row_id + text + kind)
+        "source_map": source,
     }
     atomic_write_json(args.out, result)
     print(f"\nSaved {args.out}")
