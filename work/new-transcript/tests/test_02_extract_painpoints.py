@@ -80,3 +80,18 @@ class TestSkipExisting:
     def test_no_skip_if_missing(self, tmp_path):
         mod = _load_module()
         assert mod.should_skip(tmp_path / "missing.json") is False
+
+
+class TestTruncateTranscript:
+    def test_short_unchanged(self):
+        mod = _load_module()
+        assert mod.truncate_transcript("hello", max_chars=100) == "hello"
+
+    def test_long_truncated(self):
+        mod = _load_module()
+        text = "A" * 1000 + "B" * 1000
+        out = mod.truncate_transcript(text, max_chars=100)
+        assert len(out) < len(text)
+        assert "[...truncated...]" in out
+        assert out.startswith("A")  # head preserved
+        assert out.endswith("B")    # tail preserved

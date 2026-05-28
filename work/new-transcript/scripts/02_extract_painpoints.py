@@ -131,9 +131,6 @@ async def extract_one(client, row: dict, cleaned_dir: Path, out_dir: Path, error
     cleaned_path = cleaned_dir / f"{row_id}.txt"
     out_path = out_dir / f"{row_id}.json"
 
-    if should_skip(out_path):
-        return True
-
     if not cleaned_path.exists():
         log_error(errors_file, "02_extract", row_id, "missing_input",
                   f"file {cleaned_path} non trovato")
@@ -142,36 +139,33 @@ async def extract_one(client, row: dict, cleaned_dir: Path, out_dir: Path, error
     transcript = truncate_transcript(cleaned_path.read_text(encoding="utf-8"))
     prompt = build_extraction_prompt(transcript, row)
 
-    last_err = None
-    for attempt in range(3):
-        try:
-            resp = await client.messages.create(
-                model=MODEL_ID,
-                max_tokens=4096,
-                tools=[EXTRACTION_TOOL],
-                tool_choice={"type": "tool", "name": "save_painpoint_extraction"},
-                messages=[{"role": "user", "content": prompt}],
-            )
+    try:
+        resp = await client.messages.create(
+            model=MODEL_ID,
+            max_tokens=4096,
+            tools=[EXTRACTION_TOOL],
+            tool_choice={"type": "tool", "name": "save_painpoint_extraction"},
+            messages=[{"role": "user", "content": prompt}],
+        )
+    except Exception as e:
+        # SDK already retried network/429 with proper backoff. Log permanent failure.
+        log_error(errors_file, "02_extract", row_id, type(e).__name__, str(e))
+        return False
 
-            tool_block = next((b for b in resp.content if getattr(b, "type", None) == "tool_use"), None)
-            if not tool_block:
-                raise ValueError("no tool_use block in response")
+    tool_block = next((b for b in resp.content if getattr(b, "type", None) == "tool_use"), None)
+    if not tool_block:
+        log_error(errors_file, "02_extract", row_id, "no_tool_use",
+                  "response missing tool_use block")
+        return False
 
-            extraction = PainpointExtraction.model_validate(tool_block.input)
-            atomic_write_json(out_path, extraction.model_dump())
-            return True
+    try:
+        extraction = PainpointExtraction.model_validate(tool_block.input)
+    except Exception as e:  # pydantic.ValidationError — non-transient, do NOT retry
+        log_error(errors_file, "02_extract", row_id, "validation_error", str(e)[:300])
+        return False
 
-        except Exception as e:
-            last_err = e
-            err_str = str(e)
-            if "rate_limit" in err_str.lower() or "429" in err_str:
-                await asyncio.sleep(60)
-            else:
-                await asyncio.sleep(2 ** attempt)
-
-    log_error(errors_file, "02_extract", row_id, type(last_err).__name__ if last_err else "unknown",
-              str(last_err) if last_err else "all retries exhausted")
-    return False
+    atomic_write_json(out_path, extraction.model_dump())
+    return True
 
 
 async def run_async(rows: list[dict], cleaned_dir: Path, out_dir: Path, errors_file: Path,
@@ -184,7 +178,7 @@ async def run_async(rows: list[dict], cleaned_dir: Path, out_dir: Path, errors_f
         print("ERROR: ANTHROPIC_API_KEY non impostato in env.", file=sys.stderr)
         sys.exit(1)
 
-    client = anthropic.AsyncAnthropic(api_key=api_key)
+    client = anthropic.AsyncAnthropic(api_key=api_key, max_retries=5)
     sem = asyncio.Semaphore(workers)
 
     async def bounded(row):
