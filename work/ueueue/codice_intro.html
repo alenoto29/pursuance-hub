@@ -1,0 +1,1483 @@
+<style>
+  .pvo-el-page {
+    --pvo-primary: #5a52ff;
+    --pvo-primary-dark: #3e38b2;
+    --pvo-primary-darker: #2d297f;
+    --pvo-primary-light: #8a85ff;
+    --pvo-primary-bg: #f6f5ff;
+    --pvo-primary-muted: #f1f0ff;
+    --pvo-teal: #02c5ae;
+    --pvo-teal-dark: #018979;
+    --pvo-teal-bg: #e0f8f6;
+    --pvo-success: #00bc7d;
+    --pvo-success-dark: #007a55;
+    --pvo-success-bg: #ecfdf5;
+    --pvo-warning: #fd9a00;
+    --pvo-warning-dark: #973c00;
+    --pvo-warning-bg: #fffbeb;
+    --pvo-error: #ff2056;
+    --pvo-error-dark: #a50036;
+    --pvo-error-bg: #fff1f2;
+    --pvo-navy: #212430;
+    --pvo-text: #383c4c;
+    --pvo-muted: #63697f;
+    --pvo-subtle: #81859a;
+    --pvo-border: #e7e5e4;
+    --pvo-surface: #fafaf9;
+    --pvo-input: #f5f5f4;
+    --pvo-white: #ffffff;
+    --pvo-shadow-card: 0 2px 12px 1px rgba(127, 131, 152, 0.20);
+    --pvo-shadow-primary: 0 2px 8px rgba(90, 82, 255, 0.40);
+    color: var(--pvo-text);
+    font-family: Avenir, Inter, -apple-system, system-ui, sans-serif;
+    line-height: 1.55;
+  }
+
+  .pvo-el-page *,
+  .pvo-el-page *::before,
+  .pvo-el-page *::after {
+    box-sizing: border-box;
+  }
+
+  .pvo-el-page a {
+    color: var(--pvo-primary);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .pvo-el-page a:hover {
+    color: var(--pvo-primary-dark);
+    text-decoration: underline;
+  }
+
+  .pvo-el-shell {
+    margin: 0 auto;
+    max-width: 1120px;
+    padding: 0 16px;
+  }
+
+  /* ============ HERO ============ */
+  .pvo-el-hero {
+    background:
+      radial-gradient(circle at 78% 18%, #e0f8f6 0, rgba(224, 248, 246, 0) 32%),
+      radial-gradient(circle at 18% 0, #ceccff 0, rgba(206, 204, 255, 0) 34%),
+      linear-gradient(135deg, #ffffff 0%, #f6f5ff 48%, #fafaf9 100%);
+    border: 1px solid var(--pvo-border);
+    border-radius: 24px 8px 24px 8px;
+    box-shadow: var(--pvo-shadow-card);
+    margin: 0 0 24px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pvo-el-hero::before {
+    background-image:
+      linear-gradient(90deg, rgba(90, 82, 255, 0.10) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(90, 82, 255, 0.10) 1px, transparent 1px);
+    background-size: 32px 32px;
+    content: "";
+    inset: 0;
+    mask-image: linear-gradient(120deg, transparent 0%, #000000 36%, transparent 92%);
+    -webkit-mask-image: linear-gradient(120deg, transparent 0%, #000000 36%, transparent 92%);
+    opacity: 0.55;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .pvo-el-hero-inner {
+    align-items: stretch;
+    display: grid;
+    gap: 32px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pvo-el-badge {
+    align-items: center;
+    background: var(--pvo-white);
+    border: 1px solid #ceccff;
+    border-radius: 9999px;
+    color: var(--pvo-primary-dark);
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 800;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 8px 16px;
+  }
+
+  .pvo-el-badge-dot {
+    background: var(--pvo-teal);
+    border-radius: 9999px;
+    box-shadow: 0 0 0 4px #e0f8f6;
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+  }
+
+  .pvo-el-hero h1 {
+    color: var(--pvo-navy);
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 48px;
+    margin: 0 0 16px;
+    max-width: 760px;
+  }
+
+  .pvo-el-highlight {
+    color: var(--pvo-primary);
+    position: relative;
+  }
+
+  .pvo-el-hero-copy {
+    color: var(--pvo-text);
+    font-size: 16px;
+    margin: 0 0 24px;
+    max-width: 720px;
+  }
+
+  .pvo-el-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .pvo-el-btn {
+    align-items: center;
+    border-radius: 9999px;
+    display: inline-flex;
+    font-size: 14px;
+    font-weight: 800;
+    gap: 8px;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+
+  .pvo-el-btn:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .pvo-el-btn-primary {
+    background: radial-gradient(circle, #8a85ff, #5a52ff, #3e38b2);
+    box-shadow: var(--pvo-shadow-primary);
+    color: var(--pvo-white) !important;
+  }
+
+  .pvo-el-btn-secondary {
+    background: var(--pvo-white);
+    border: 1px solid #ceccff;
+    color: var(--pvo-primary) !important;
+  }
+
+  .pvo-el-note {
+    color: var(--pvo-muted);
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .pvo-el-hero-panel {
+    align-self: stretch;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid #ceccff;
+    border-radius: 8px 24px 8px 24px;
+    box-shadow: var(--pvo-shadow-card);
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .pvo-el-meter {
+    background: var(--pvo-navy);
+    border-radius: 16px 6px 16px 6px;
+    color: var(--pvo-white);
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+  }
+
+  .pvo-el-meter::after {
+    background: radial-gradient(circle, rgba(2, 197, 174, 0.55), rgba(2, 197, 174, 0));
+    content: "";
+    height: 160px;
+    position: absolute;
+    right: -56px;
+    top: -64px;
+    width: 160px;
+  }
+
+  .pvo-el-meter-label {
+    color: #aca8ff;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pvo-el-meter-value {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 40px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pvo-el-meter-sub {
+    color: #f1f0ff;
+    font-size: 13px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pvo-el-mini-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pvo-el-mini-stat {
+    background: var(--pvo-primary-bg);
+    border: 1px solid #ceccff;
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .pvo-el-mini-stat strong {
+    color: var(--pvo-navy);
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 24px;
+  }
+
+  .pvo-el-mini-stat span {
+    color: var(--pvo-muted);
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    margin-top: 4px;
+  }
+
+  .pvo-el-spark {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .pvo-el-spark svg {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  /* ============ PROVIDER MARQUEE ============ */
+  .pvo-el-provider-strip {
+    border-bottom: 1px solid var(--pvo-border);
+    border-top: 1px solid var(--pvo-border);
+    margin: 0 0 32px;
+    overflow: hidden;
+    padding: 12px 0;
+  }
+
+  .pvo-el-marquee {
+    animation: pvoElMarquee 28s linear infinite;
+    display: flex;
+    gap: 12px;
+    min-width: max-content;
+  }
+
+  .pvo-el-provider {
+    align-items: center;
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 9999px;
+    color: var(--pvo-navy);
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 36px;
+    padding: 8px 16px;
+    white-space: nowrap;
+  }
+
+  @keyframes pvoElMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ============ BREADCRUMB + PAGE HERO ============ */
+  .pvo-el-breadcrumbs {
+    color: var(--pvo-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 13px;
+    gap: 8px;
+    margin: 0 0 16px;
+  }
+
+  .pvo-el-page-hero {
+    margin-bottom: 24px;
+  }
+
+  .pvo-el-page-hero h2 {
+    color: var(--pvo-navy);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 40px;
+    margin: 0 0 12px;
+  }
+
+  .pvo-el-page-intro {
+    color: var(--pvo-text);
+    font-size: 16px;
+    margin: 0;
+    max-width: 920px;
+  }
+
+  .pvo-el-meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pvo-el-tag {
+    align-items: center;
+    background: var(--pvo-primary-bg);
+    border: 1px solid #ceccff;
+    border-radius: 9999px;
+    color: var(--pvo-primary-dark);
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 800;
+    gap: 6px;
+    padding: 6px 12px;
+  }
+
+  /* ============ SNAPSHOT + KPI ============ */
+  .pvo-el-snapshot {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 24px;
+  }
+
+  .pvo-el-kpi-strip {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 24px;
+  }
+
+  .pvo-el-kpi-card {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    box-shadow: var(--pvo-shadow-card);
+    padding: 18px;
+    position: relative;
+  }
+
+  .pvo-el-kpi-card::before {
+    background: var(--pvo-primary);
+    border-radius: 9999px;
+    content: "";
+    height: 22px;
+    left: 0;
+    position: absolute;
+    top: 18px;
+    width: 4px;
+  }
+
+  .pvo-el-kpi-card strong {
+    color: var(--pvo-navy);
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 30px;
+    padding-left: 12px;
+  }
+
+  .pvo-el-kpi-card span {
+    color: var(--pvo-muted);
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    margin-top: 6px;
+    padding-left: 12px;
+  }
+
+  .pvo-el-card {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    box-shadow: var(--pvo-shadow-card);
+    padding: 20px;
+  }
+
+  .pvo-el-card h3,
+  .pvo-el-card h4 {
+    align-items: center;
+    color: var(--pvo-navy);
+    display: flex;
+    font-size: 18px;
+    font-weight: 800;
+    gap: 8px;
+    line-height: 24px;
+    margin: 0 0 12px;
+  }
+
+  .pvo-el-card-icon {
+    align-items: center;
+    background: var(--pvo-primary-bg);
+    border-radius: 8px;
+    color: var(--pvo-primary);
+    display: inline-flex;
+    height: 32px;
+    justify-content: center;
+    width: 32px;
+  }
+
+  /* ============ TABLE ============ */
+  .pvo-el-table-wrap {
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    overflow: auto;
+  }
+
+  .pvo-el-table {
+    border-collapse: collapse;
+    min-width: 680px;
+    width: 100%;
+  }
+
+  .pvo-el-table caption {
+    color: var(--pvo-muted);
+    font-size: 12px;
+    padding: 12px 16px;
+    text-align: left;
+  }
+
+  .pvo-el-table th {
+    background: var(--pvo-navy);
+    color: var(--pvo-white);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 16px;
+    padding: 14px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .pvo-el-sortable {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pvo-el-sortable .pvo-el-arrow {
+    color: #aca8ff;
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  .pvo-el-table td {
+    border-top: 1px solid var(--pvo-border);
+    color: var(--pvo-text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    padding: 14px 16px;
+    vertical-align: top;
+  }
+
+  .pvo-el-table tbody tr:nth-child(even) td {
+    background: var(--pvo-primary-bg);
+  }
+
+  .pvo-el-table tbody tr.pvo-el-row-highlight td {
+    background: var(--pvo-teal-bg);
+    font-weight: 800;
+  }
+
+  .pvo-el-rank {
+    color: var(--pvo-primary);
+    font-weight: 800;
+  }
+
+  .pvo-el-col-right {
+    text-align: right;
+  }
+
+  .pvo-el-rate {
+    border-radius: 9999px;
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  .pvo-el-rate-good {
+    background: var(--pvo-success-bg);
+    color: var(--pvo-success-dark);
+  }
+
+  .pvo-el-rate-watch {
+    background: var(--pvo-warning-bg);
+    color: var(--pvo-warning-dark);
+  }
+
+  .pvo-el-rate-risk {
+    background: var(--pvo-error-bg);
+    color: var(--pvo-error-dark);
+  }
+
+  /* ============ TOC ============ */
+  .pvo-el-toc {
+    background: var(--pvo-surface);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    margin: 0 0 32px;
+    padding: 12px;
+    position: sticky;
+    top: 8px;
+    z-index: 4;
+  }
+
+  .pvo-el-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pvo-el-toc a {
+    align-items: center;
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 9999px;
+    color: var(--pvo-navy);
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 800;
+    min-height: 34px;
+    padding: 8px 12px;
+  }
+
+  .pvo-el-toc a.pvo-el-active {
+    background: var(--pvo-primary);
+    border-color: var(--pvo-primary);
+    color: var(--pvo-white);
+  }
+
+  /* ============ SECTIONS ============ */
+  .pvo-el-section {
+    margin: 0 auto 40px;
+    max-width: 1120px;
+    padding: 0 16px;
+    scroll-margin-top: 16px;
+  }
+
+  .pvo-el-section-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .pvo-el-section-num {
+    align-items: center;
+    background: var(--pvo-primary);
+    border-radius: 9999px;
+    color: var(--pvo-white);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 800;
+    height: 32px;
+    justify-content: center;
+    width: 32px;
+  }
+
+  .pvo-el-section h2 {
+    color: var(--pvo-navy);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 36px;
+    margin: 0;
+  }
+
+  .pvo-el-section p {
+    color: var(--pvo-text);
+    font-size: 15px;
+    margin: 0 0 16px;
+  }
+
+  .pvo-el-table-header {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    margin: 0 0 12px;
+  }
+
+  .pvo-el-table-info {
+    color: var(--pvo-muted);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .pvo-el-search {
+    align-items: center;
+    background: var(--pvo-input);
+    border: 1px solid var(--pvo-border);
+    border-radius: 9999px;
+    display: flex;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 12px;
+    width: min(100%, 300px);
+  }
+
+  .pvo-el-search span {
+    color: var(--pvo-subtle);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .pvo-el-search input {
+    background: transparent;
+    border: 0;
+    color: var(--pvo-navy);
+    font: 500 14px/20px Avenir, Inter, sans-serif;
+    outline: 0;
+    padding: 8px 0;
+    width: 100%;
+  }
+
+  /* ============ KPI INLINE ============ */
+  .pvo-el-kpis {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pvo-el-kpi {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    box-shadow: var(--pvo-shadow-card);
+    padding: 20px;
+  }
+
+  .pvo-el-kpi strong {
+    color: var(--pvo-primary);
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 32px;
+    margin-bottom: 6px;
+  }
+
+  .pvo-el-kpi span {
+    color: var(--pvo-muted);
+    display: block;
+    font-size: 13px;
+  }
+
+  .pvo-el-split {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* ============ TAKEAWAYS ============ */
+  .pvo-el-takeaways {
+    background: var(--pvo-navy);
+    border-radius: 24px 8px 24px 8px;
+    color: var(--pvo-white);
+    margin: 0 auto 40px;
+    max-width: 1120px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pvo-el-takeaways::after {
+    background: radial-gradient(circle, rgba(2, 197, 174, 0.40), rgba(2, 197, 174, 0));
+    content: "";
+    height: 220px;
+    position: absolute;
+    right: -80px;
+    top: -90px;
+    width: 220px;
+  }
+
+  .pvo-el-takeaways h3 {
+    color: var(--pvo-white);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 28px;
+    margin: 0 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pvo-el-takeaways-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: relative;
+    z-index: 1;
+  }
+
+  .pvo-el-takeaway {
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    display: flex;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .pvo-el-icon {
+    align-items: center;
+    background: rgba(2, 197, 174, 0.16);
+    border-radius: 8px;
+    color: var(--pvo-teal);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 16px;
+    font-weight: 800;
+    height: 28px;
+    justify-content: center;
+    width: 28px;
+  }
+
+  .pvo-el-takeaway span:last-child {
+    color: #f1f0ff;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .pvo-el-takeaway strong {
+    color: var(--pvo-white);
+  }
+
+  /* ============ MAP / VISUAL PANEL ============ */
+  .pvo-el-map {
+    background: var(--pvo-primary-bg);
+    border: 1px solid #ceccff;
+    border-radius: 24px 8px 24px 8px;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    padding: 24px;
+    position: relative;
+  }
+
+  /* fasce orarie (day bars) */
+  .pvo-el-fasce {
+    display: grid;
+    gap: 8px;
+  }
+
+  .pvo-el-fasce-row {
+    align-items: center;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 52px 1fr;
+  }
+
+  .pvo-el-fasce-day {
+    color: var(--pvo-navy);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .pvo-el-fasce-bar {
+    border-radius: 6px;
+    display: flex;
+    height: 26px;
+    overflow: hidden;
+  }
+
+  .pvo-el-fasce-seg {
+    height: 100%;
+  }
+
+  .pvo-el-f1 { background: var(--pvo-primary); }
+  .pvo-el-f2 { background: var(--pvo-teal); }
+  .pvo-el-f3 { background: var(--pvo-success); }
+
+  .pvo-el-fasce-scale {
+    color: var(--pvo-subtle);
+    display: flex;
+    font-size: 11px;
+    font-weight: 800;
+    justify-content: space-between;
+    margin: 6px 0 0 64px;
+  }
+
+  .pvo-el-legend {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .pvo-el-legend h3 {
+    color: var(--pvo-navy);
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 12px;
+  }
+
+  .pvo-el-legend-item {
+    align-items: flex-start;
+    border-top: 1px solid var(--pvo-border);
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .pvo-el-legend-item:first-of-type {
+    border-top: 0;
+  }
+
+  .pvo-el-swatch {
+    border-radius: 4px;
+    flex: 0 0 auto;
+    height: 16px;
+    margin-top: 2px;
+    width: 16px;
+  }
+
+  .pvo-el-legend-item strong {
+    color: var(--pvo-navy);
+    display: block;
+    font-size: 13px;
+  }
+
+  .pvo-el-legend-item span {
+    color: var(--pvo-muted);
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .pvo-el-legend-row {
+    align-items: center;
+    border-top: 1px solid var(--pvo-border);
+    display: flex;
+    font-size: 13px;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+
+  .pvo-el-legend-row:first-of-type {
+    border-top: 0;
+  }
+
+  .pvo-el-profile-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 16px;
+  }
+
+  .pvo-el-profile {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    padding: 16px;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .pvo-el-profile:hover {
+    box-shadow: var(--pvo-shadow-card);
+    transform: translateY(-2px);
+  }
+
+  .pvo-el-profile h3 {
+    color: var(--pvo-navy);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 22px;
+    margin: 0 0 8px;
+  }
+
+  .pvo-el-profile p {
+    color: var(--pvo-text);
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .pvo-el-bar {
+    background: var(--pvo-input);
+    border-radius: 9999px;
+    height: 10px;
+    margin: 12px 0 8px;
+    overflow: hidden;
+  }
+
+  .pvo-el-bar span {
+    background: var(--pvo-primary);
+    border-radius: 9999px;
+    display: block;
+    height: 100%;
+  }
+
+  /* ============ STACKED BAR (composizione bolletta) ============ */
+  .pvo-el-chart {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .pvo-el-chart svg {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .pvo-el-stack {
+    border-radius: 8px;
+    display: flex;
+    height: 44px;
+    margin: 4px 0 16px;
+    overflow: hidden;
+  }
+
+  .pvo-el-stack-seg {
+    align-items: center;
+    color: var(--pvo-white);
+    display: flex;
+    font-size: 12px;
+    font-weight: 800;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .pvo-el-stack-legend {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pvo-el-stack-legend-item {
+    align-items: center;
+    display: flex;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .pvo-el-stack-legend-item .pvo-el-swatch {
+    margin-top: 0;
+  }
+
+  /* ============ REGION / CRITERIA CARDS ============ */
+  .pvo-el-region-cards {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 16px;
+  }
+
+  .pvo-el-region-card {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-left: 6px solid var(--pvo-primary);
+    border-radius: 8px;
+    box-shadow: var(--pvo-shadow-card);
+    padding: 18px;
+  }
+
+  .pvo-el-region-card--teal { border-left-color: var(--pvo-teal); }
+  .pvo-el-region-card--green { border-left-color: var(--pvo-success); }
+  .pvo-el-region-card--warning { border-left-color: var(--pvo-warning); }
+
+  .pvo-el-region-card h3 {
+    color: var(--pvo-navy);
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 8px;
+  }
+
+  .pvo-el-region-card p {
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* ============ FAQ ============ */
+  .pvo-el-faq {
+    display: grid;
+    gap: 10px;
+  }
+
+  .pvo-el-faq details {
+    background: var(--pvo-white);
+    border: 1px solid var(--pvo-border);
+    border-radius: 8px;
+    box-shadow: var(--pvo-shadow-card);
+    overflow: hidden;
+  }
+
+  .pvo-el-faq summary {
+    color: var(--pvo-navy);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 800;
+    list-style: none;
+    padding: 16px 48px 16px 16px;
+    position: relative;
+  }
+
+  .pvo-el-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pvo-el-faq summary::after {
+    color: var(--pvo-primary);
+    content: "+";
+    font-size: 24px;
+    font-weight: 500;
+    position: absolute;
+    right: 16px;
+    top: 10px;
+  }
+
+  .pvo-el-faq details[open] summary::after {
+    content: "\2212";
+  }
+
+  .pvo-el-faq-answer {
+    border-top: 1px solid var(--pvo-border);
+    padding: 16px;
+  }
+
+  .pvo-el-faq-answer p {
+    margin: 0;
+  }
+
+  /* ============ INFO BOX ============ */
+  .pvo-el-info-box {
+    background: var(--pvo-primary-bg);
+    border: 1px solid #ceccff;
+    border-left: 6px solid var(--pvo-primary);
+    border-radius: 8px;
+    padding: 18px;
+  }
+
+  .pvo-el-info-box p {
+    margin: 0 0 12px;
+  }
+
+  .pvo-el-info-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pvo-el-download {
+    align-items: center;
+    color: var(--pvo-primary);
+    display: inline-flex;
+    font-weight: 800;
+    gap: 6px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .pvo-el-hero-inner,
+    .pvo-el-map {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+
+    .pvo-el-hero h1 {
+      font-size: 36px;
+      line-height: 40px;
+    }
+
+    .pvo-el-snapshot,
+    .pvo-el-split,
+    .pvo-el-kpis,
+    .pvo-el-region-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .pvo-el-kpi-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pvo-el-takeaways-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pvo-el-shell,
+    .pvo-el-section {
+      padding: 0 12px;
+    }
+
+    .pvo-el-hero {
+      border-radius: 16px 8px 16px 8px;
+    }
+
+    .pvo-el-hero-inner {
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .pvo-el-hero-panel,
+    .pvo-el-card,
+    .pvo-el-kpi,
+    .pvo-el-kpi-card,
+    .pvo-el-profile,
+    .pvo-el-region-card,
+    .pvo-el-chart,
+    .pvo-el-legend {
+      padding: 16px;
+    }
+
+    .pvo-el-hero h1 {
+      font-size: 30px;
+      line-height: 36px;
+    }
+
+    .pvo-el-actions {
+      flex-direction: column;
+    }
+
+    .pvo-el-btn {
+      width: 100%;
+    }
+
+    .pvo-el-meter-value {
+      font-size: 30px;
+      line-height: 36px;
+    }
+
+    .pvo-el-page-hero h2,
+    .pvo-el-section h2 {
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    .pvo-el-mini-grid,
+    .pvo-el-profile-grid,
+    .pvo-el-takeaways-grid,
+    .pvo-el-kpi-strip,
+    .pvo-el-stack-legend {
+      grid-template-columns: 1fr;
+    }
+
+    .pvo-el-table-header {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .pvo-el-search {
+      width: 100%;
+    }
+
+    .pvo-el-toc {
+      position: static;
+    }
+
+    .pvo-el-map,
+    .pvo-el-takeaways {
+      border-radius: 16px 8px 16px 8px;
+      padding: 16px;
+    }
+
+    .pvo-el-fasce-row {
+      grid-template-columns: 44px 1fr;
+      gap: 8px;
+    }
+
+    .pvo-el-fasce-scale {
+      margin-left: 52px;
+    }
+
+    /* TABLES: never scroll sideways on mobile */
+    .pvo-el-table-wrap {
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    .pvo-el-table {
+      min-width: 0;
+      table-layout: fixed;
+      width: 100%;
+    }
+
+    .pvo-el-table caption {
+      background: var(--pvo-surface);
+      border: 1px solid var(--pvo-border);
+      border-radius: 8px 8px 0 0;
+      border-bottom: 0;
+      padding: 10px 12px;
+    }
+
+    .pvo-el-table:not(.pvo-el-table-stacked) td {
+      padding: 12px;
+      white-space: normal;
+    }
+
+    /* JS-enhanced: tables with a header become stacked cards */
+    .pvo-el-table-stacked {
+      border-collapse: separate;
+      border-spacing: 0;
+      display: block;
+    }
+
+    .pvo-el-table-stacked caption {
+      background: var(--pvo-surface);
+      border: 1px solid var(--pvo-border);
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      width: 100%;
+    }
+
+    .pvo-el-table-stacked thead {
+      display: none;
+    }
+
+    .pvo-el-table-stacked tbody {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pvo-el-table-stacked tr {
+      background: var(--pvo-white);
+      border: 1px solid var(--pvo-border);
+      border-radius: 8px;
+      box-shadow: var(--pvo-shadow-card);
+      display: block;
+      overflow: hidden;
+    }
+
+    .pvo-el-table-stacked tbody tr:nth-child(even) td,
+    .pvo-el-table-stacked tbody tr.pvo-el-row-highlight td {
+      background: var(--pvo-white);
+    }
+
+    .pvo-el-table-stacked td {
+      align-items: flex-start;
+      border-top: 1px solid var(--pvo-border);
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      padding: 12px;
+      text-align: right;
+      white-space: normal;
+      width: 100%;
+    }
+
+    .pvo-el-table-stacked td:first-child {
+      border-top: 0;
+    }
+
+    .pvo-el-table-stacked td::before {
+      color: var(--pvo-muted);
+      content: attr(data-label);
+      flex: 0 0 42%;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 16px;
+      text-align: left;
+    }
+
+    .pvo-el-table-stacked td:empty {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pvo-el-marquee {
+      animation: none;
+    }
+
+    .pvo-el-btn,
+    .pvo-el-profile {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="pvo-el-page">
+  <div class="pvo-el-shell">
+    <section class="pvo-el-hero" aria-labelledby="pvo-el-main-title">
+      <div class="pvo-el-hero-inner">
+        <div>
+          <div class="pvo-el-badge"><span class="pvo-el-badge-dot"></span> Aggiornato per il mercato libero italiano</div>
+          <h1 id="pvo-el-main-title">Offerte luce: confronta le <span class="pvo-el-highlight">tariffe energia</span> per la tua casa</h1>
+          <p class="pvo-el-hero-copy">Una pagina in stile data hub per orientarsi tra prezzo fisso, prezzo indicizzato al PUN, fasce orarie, potenza del contatore e condizioni contrattuali. Papernest ti aiuta a leggere le offerte luce con gli stessi criteri usati nelle comparazioni editoriali: costo energia, quota fissa, profilo di consumo, trasparenza e facilita di attivazione.</p>
+          <div class="pvo-el-actions" id="preventivo">
+            <a class="pvo-el-btn pvo-el-btn-primary" href="https://www.papernest.it/luce-gas/risultati-preventivo/">Confronta le offerte</a>
+            <a class="pvo-el-btn pvo-el-btn-secondary" href="https://www.papernest.it/luce-gas/compara/offerte-luce/">Vedi tariffe luce</a>
+          </div>
+          <p class="pvo-el-note">Le condizioni economiche cambiano spesso: prima della pubblicazione aggiorna i prezzi con Portale Offerte ARERA, GME e schede dei fornitori.</p>
+        </div>
+
+        <aside class="pvo-el-hero-panel" aria-label="Sintesi comparazione offerte luce">
+          <div class="pvo-el-meter">
+            <div class="pvo-el-meter-label">Profilo standard Papernest</div>
+            <div class="pvo-el-meter-value">2.700 kWh</div>
+            <p class="pvo-el-meter-sub">Consumo annuo domestico usato come base per stimare le offerte luce casa.</p>
+          </div>
+
+          <div class="pvo-el-mini-grid">
+            <div class="pvo-el-mini-stat"><strong>Fisso</strong><span>Prezzo bloccato per chi vuole stabilita</span></div>
+            <div class="pvo-el-mini-stat"><strong>PUN</strong><span>Indicizzato per seguire il mercato</span></div>
+            <div class="pvo-el-mini-stat"><strong>F1/F23</strong><span>Fasce orarie per consumi serali</span></div>
+          </div>
+
+          <div class="pvo-el-spark" aria-label="Schema visuale prezzo fisso e prezzo variabile">
+            <svg viewBox="0 0 460 170" role="img" aria-labelledby="pvo-el-spark-title pvo-el-spark-desc">
+              <title id="pvo-el-spark-title">Confronto visuale fra prezzo fisso e prezzo variabile</title>
+              <desc id="pvo-el-spark-desc">La linea viola mostra un prezzo fisso stabile, la linea verde una tariffa variabile che segue il mercato.</desc>
+              <line x1="30" y1="28" x2="430" y2="28" stroke="#e7e5e4" stroke-width="1"/>
+              <line x1="30" y1="70" x2="430" y2="70" stroke="#e7e5e4" stroke-width="1"/>
+              <line x1="30" y1="112" x2="430" y2="112" stroke="#e7e5e4" stroke-width="1"/>
+              <line x1="30" y1="142" x2="430" y2="142" stroke="#e7e5e4" stroke-width="1"/>
+              <polyline points="36,82 116,82 196,82 276,82 356,82 426,82" fill="none" stroke="#5a52ff" stroke-width="5" stroke-linecap="round"/>
+              <polyline points="36,118 116,96 196,122 276,54 356,72 426,42" fill="none" stroke="#02c5ae" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="276" cy="54" r="8" fill="#02c5ae" stroke="#ffffff" stroke-width="4"/>
+              <text x="36" y="162" fill="#63697f" font-family="Avenir, Inter, sans-serif" font-size="12" font-weight="800">Gen</text>
+              <text x="196" y="162" fill="#63697f" font-family="Avenir, Inter, sans-serif" font-size="12" font-weight="800">Estate</text>
+              <text x="370" y="162" fill="#63697f" font-family="Avenir, Inter, sans-serif" font-size="12" font-weight="800">Inverno</text>
+              <text x="38" y="22" fill="#5a52ff" font-family="Avenir, Inter, sans-serif" font-size="12" font-weight="800">Prezzo fisso</text>
+              <text x="296" y="38" fill="#018979" font-family="Avenir, Inter, sans-serif" font-size="12" font-weight="800">Prezzo indicizzato</text>
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div class="pvo-el-provider-strip" aria-label="Fornitori luce confrontabili">
+    <div class="pvo-el-marquee">
+      <span class="pvo-el-provider">Enel Energia</span>
+      <span class="pvo-el-provider">Eni Plenitude</span>
+      <span class="pvo-el-provider">A2A Energia</span>
+      <span class="pvo-el-provider">Edison</span>
+      <span class="pvo-el-provider">Hera Comm</span>
+      <span class="pvo-el-provider">Iren</span>
+      <span class="pvo-el-provider">Sorgenia</span>
+      <span class="pvo-el-provider">Engie</span>
+      <span class="pvo-el-provider">Octopus Energy</span>
+      <span class="pvo-el-provider">NeN</span>
+      <span class="pvo-el-provider">Pulsee</span>
+      <span class="pvo-el-provider">Wekiwi</span>
+      <span class="pvo-el-provider">Enel Energia</span>
+      <span class="pvo-el-provider">Eni Plenitude</span>
+      <span class="pvo-el-provider">A2A Energia</span>
+      <span class="pvo-el-provider">Edison</span>
+      <span class="pvo-el-provider">Hera Comm</span>
+      <span class="pvo-el-provider">Iren</span>
+      <span class="pvo-el-provider">Sorgenia</span>
+      <span class="pvo-el-provider">Engie</span>
+      <span class="pvo-el-provider">Octopus Energy</span>
+      <span class="pvo-el-provider">NeN</span>
+      <span class="pvo-el-provider">Pulsee</span>
+      <span class="pvo-el-provider">Wekiwi</span>
+    </div>
+  </div>
+
+  <div class="pvo-el-shell">
+    <nav class="pvo-el-breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://www.papernest.it/">Home</a>
+      <span>/</span>
+      <a href="https://www.papernest.it/luce-gas/">Luce e gas</a>
+      <span>/</span>
+      <span>Offerte luce</span>
+    </nav>
+
+    <div class="pvo-el-page-hero">
+      <div class="pvo-el-meta">
+        <span class="pvo-el-tag">Metodo Papernest</span>
+        <span class="pvo-el-tag">ARERA + GME + schede fornitore</span>
+      </div>
+      <h2>Come leggere una tariffa luce prima di attivarla</h2>
+      <p class="pvo-el-page-intro">Le migliori offerte luce non si scelgono guardando solo il prezzo al kWh. Vanno confrontati <strong>prezzo energia</strong>, <strong>quota fissa annua</strong>, durata del prezzo, tipo di indicizzazione, fasce orarie, potenza impegnata e modalita di fatturazione. Questa pagina replica la logica di una pagina dati: prima sintesi, poi tabelle filtrabili, profili di consumo, grafici e FAQ operative.</p>
+    </div>
+
+    <div class="pvo-el-kpi-strip" aria-label="Numeri chiave delle offerte luce">
+      <div class="pvo-el-kpi-card"><strong>2.700 kWh</strong><span>Consumo annuo del profilo domestico standard</span></div>
+      <div class="pvo-el-kpi-card"><strong>3 kW</strong><span>Potenza piu diffusa nelle case italiane</span></div>
+      <div class="pvo-el-kpi-card"><strong>3 fasce</strong><span>F1, F2 e F3 definite dalle ore di consumo</span></div>
+      <div class="pvo-el-kpi-card"><strong>4 voci</strong><span>Materia energia, trasporto, oneri e imposte in bolletta</span></div>
+    </div>
+
+    <div class="pvo-el-snapshot" id="pvo-el-snapshot">
+      <div class="pvo-el-card">
+        <h3><span class="pvo-el-card-icon" aria-hidden="true">&#9737;</span> Casa residente</h3>
+        <div class="pvo-el-table-wrap">
+          <table class="pvo-el-table">
+            <caption>Checklist sintetica per utenza luce domestica residente</caption>
+            <tbody>
+              <tr><td>Consumo da simulare</td><td class="pvo-el-col-right"><strong>2.700 kWh/anno</strong></td></tr>
+              <tr><td>Potenza piu comune</td><td class="pvo-el-col-right">3 kW</td></tr>
+              <tr><td>Profilo utile</td><td class="pvo-el-col-right">Monoraria o bioraria</td></tr>
+              <tr><td>Dato da verificare</td><td class="pvo-el-col-right"><span class="pvo-el-rate pvo-el-rate-watch">Quota fissa</span></td></tr>
+              <tr><td>Link utile</td><td class="pvo-el-col-right"><a href="https://www.papernest.it/luce-gas/compara/offerte-luce/">Offerte luce</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pvo-el-card">
+        <h3><span class="pvo-el-card-icon" aria-hidden="true">&#9889;</span> Seconda casa o alto consumo</h3>
+        <div class="pvo-el-table-wrap">
+          <table class="pvo-el-table">
+            <caption>Checklist sintetica per utenze con profilo non standard</caption>
+            <tbody>
+              <tr><td>Consumo da simulare</td><td class="pvo-el-col-right"><strong>3.500+ kWh/anno</strong></td></tr>
+              <tr><td>Potenza frequente</td><td class="pvo-el-col-right">4,5-6 kW</td></tr>
+              <tr><td>Profilo utile</td><td class="pvo-el-col-right">Bioraria se usi sera/weekend</td></tr>
+              <tr><td>Dato da verificare</td><td class="pvo-el-col-right"><span class="pvo-el-rate pvo-el-rate-risk">Costi fissi</span></td></tr>
+              <tr><td>Link utile</td><td class="pvo-el-col-right"><a href="https://www.papernest.it/luce-gas/compara/offerte-luce-6kw/">Offerte luce 6 kW</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <nav class="pvo-el-toc" aria-label="Indice pagina">
+      <ul>
+        <li><a href="#pvo-el-tipologie">Tipologie</a></li>
+        <li><a href="#pvo-el-quando">Fisso o variabile</a></li>
+        <li><a href="#pvo-el-fasce">Fasce orarie</a></li>
+        <li><a href="#pvo-el-profili">Profili consumo</a></li>
+        <li><a href="#pvo-el-bolletta">Composizione bolletta</a></li>
+        <li><a href="#pvo-el-criteri">Criteri Papernest</a></li>
+        <li><a href="#pvo-el-trend">Trend mercato</a></li>
+        <li><a href="#pvo-el-faq">FAQ</a></li>
+        <li><a href="#pvo-el-fonti">Fonti</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>

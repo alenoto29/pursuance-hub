@@ -1,0 +1,1232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Electricity Rates by State (May 2026) | Electric Choice</title>
+    <meta name="description" content="Compare electricity rates across all 50 states (May 2026). See residential and commercial rates, find where electricity is cheapest, where it's rising fastest, and how to save in deregulated markets.">
+    <link rel="canonical" href="https://www.electricchoice.com/electricity-prices-by-state/">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Electricity Rates by State (May 2026) | Electric Choice">
+    <meta property="og:description" content="Compare electricity rates across all 50 states (May 2026). See residential and commercial rates, find where electricity is cheapest, where it's rising fastest, and how to save in deregulated markets.">
+    <meta property="og:url" content="https://www.electricchoice.com/electricity-prices-by-state/">
+    <meta property="og:site_name" content="ElectricChoice.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Electricity Rates by State (May 2026) | Electric Choice">
+    <meta name="twitter:description" content="Compare electricity rates across all 50 states (May 2026). See residential and commercial rates, find where electricity is cheapest, where it's rising fastest, and how to save in deregulated markets.">
+    <meta property="og:image" content="https://www.electricchoice.com/html/og-images/output/og-electricity-prices-by-state.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:image" content="https://www.electricchoice.com/html/og-images/output/og-electricity-prices-by-state.png">
+
+            
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/wp-content/themes/Extra/favicon-icon.png">
+
+        <!-- Typography: Plus Jakarta Sans (non-signup pages only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+    
+    <!-- Remix Icons (non-blocking) -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"></noscript>
+
+    <!-- EC Styles -->
+    <link rel="stylesheet" href="/html/assets/css/ec-base.min.css?v=1779332944">
+    <link rel="stylesheet" href="/html/assets/css/ec-header.min.css?v=1776940520">
+    <link rel="stylesheet" href="/html/assets/css/ec-footer.min.css?v=1776914874">
+
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VVYH4XWCSS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VVYH4XWCSS');
+    </script>
+
+    <script defer src="https://d3js.org/d3.v7.min.js"></script>
+    <script defer src="https://d3js.org/topojson.v3.min.js"></script>
+
+    <link rel="stylesheet" href="/html/assets/css/state-rates.css">
+
+    <!-- Structured Data: Article + Breadcrumbs + Dataset -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": "https://www.electricchoice.com/electricity-prices-by-state/",
+                "name": "Electricity Rates by State",
+                "description": "Compare electricity rates across all 50 states (May 2026). See residential and commercial rates, find where electricity is cheapest, where it's rising fastest, and how to save in deregulated markets.",
+                "specialty": "Electricity rate comparison",
+                "lastReviewed": "2026-05-28T18:56:18+00:00",
+                "mainContentOfPage": { "@type": "WebPageElement", "cssSelector": ".ec-page-content" },
+                "breadcrumb": { "@id": "#breadcrumb" }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "#breadcrumb",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.electricchoice.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Electricity Rates by State", "item": "https://www.electricchoice.com/electricity-prices-by-state/" }
+                ]
+            },
+            {
+                "@type": "Article",
+                "headline": "Electricity Rates by State (May 2026)",
+                "description": "Compare electricity rates across all 50 states (May 2026). See residential and commercial rates, find where electricity is cheapest, where it's rising fastest, and how to save in deregulated markets.",
+                "datePublished": "2015-01-15T08:00:00-06:00",
+                "dateModified": "2026-05-28T18:56:18+00:00",
+                "author": { "@type": "Organization", "@id": "https://www.electricchoice.com/#organization" },
+                "publisher": { "@type": "Organization", "@id": "https://www.electricchoice.com/#organization" },
+                "mainEntityOfPage": { "@id": "https://www.electricchoice.com/electricity-prices-by-state/" },
+                "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".ec-page-intro", ".ec-takeaways", ".ec-faq-answer"] },
+                "image": [
+                    "https://www.electricchoice.com/html/og-images/output/og-electricity-prices-by-state.png",
+                    "https://www.electricchoice.com/html/og-images/output/og-electricity-rate-trends.png"
+                ],
+                "about": {
+                    "@type": "Dataset",
+                    "name": "U.S. Electricity Rates by State — May 2026",
+                    "description": "Average residential and commercial electricity rates for all 50 U.S. states and Washington D.C., sourced from the U.S. Energy Information Administration.",
+                    "temporalCoverage": "2026-05",
+                    "creator": { "@type": "Organization", "name": "U.S. Energy Information Administration", "url": "https://www.eia.gov" },
+                    "distribution": { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://www.electricchoice.com/electricity-prices-by-state/rates.csv" }
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- Structured Data: FAQ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is the average electricity rate in the US?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The average U.S. electricity rate is 18.05 cents per kWh for residential customers and 14.12 cents per kWh for commercial customers as of May 2026. Rates range from 12.44¢/kWh in Louisiana to 42.00¢/kWh in Hawaii. The national average has risen 5.4% year-over-year." }
+            },
+            {
+                "@type": "Question",
+                "name": "What state has the cheapest electricity?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Louisiana has the cheapest residential electricity at 12.44¢/kWh—31% below the national average—followed by Idaho (12.51¢), North Dakota (12.87¢), Missouri (13.01¢), and Tennessee (13.12¢). For commercial rates, North Dakota is cheapest at 7.44¢/kWh. Low rates in these states are driven by abundant natural gas, hydroelectric power, and low population density." }
+            },
+            {
+                "@type": "Question",
+                "name": "What state has the most expensive electricity?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Hawaii has the most expensive electricity at 42.00¢/kWh—133% above the national average—because it imports petroleum for most power generation. California (33.75¢), Massachusetts (31.51¢), Rhode Island (31.30¢), and Maine (29.55¢) round out the top five. Six of the ten most expensive states are in New England, with the Northeast dominating the list." }
+            },
+            {
+                "@type": "Question",
+                "name": "Why is my electric bill so high?",
+                "acceptedAnswer": { "@type": "Answer", "text": "High electric bills are typically caused by above-average rates in your state, seasonal usage spikes (AC in summer, heating in winter), inefficient appliances, or being on your utility's default rate instead of a competitive plan. In deregulated states, switching providers can save 15–30%. Check your cost per kWh on your bill and compare it to your state's average on this page." }
+            },
+            {
+                "@type": "Question",
+                "name": "How much does electricity cost per kWh?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Electricity costs an average of 18.05 cents per kWh for residential customers in the U.S. as of 2026. The cost per kWh varies dramatically by state: from 12.44¢ in Louisiana to 42.00¢ in Hawaii. Commercial rates average 14.12¢/kWh nationally, about 22% less than residential." }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I choose my electricity provider?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you live in a deregulated state. 14 states plus D.C. have competitive electricity markets where you can shop for a provider: Texas, Pennsylvania, Ohio, Illinois, New York, New Jersey, Connecticut, Delaware, Maine, Maryland, Massachusetts, New Hampshire, Rhode Island, and parts of others. Customers in deregulated markets save 15–30% on average by comparing plans." }
+            },
+            {
+                "@type": "Question",
+                "name": "Why are electricity rates going up?",
+                "acceptedAnswer": { "@type": "Answer", "text": "U.S. electricity rates rose 5.4% from 2025 to 2026, driven by rising natural gas prices, grid modernization and weather-hardening investments, increased demand from data centers and electric vehicles, and renewable energy transition costs. California (+8.9%), Rhode Island (+8.4%), and Maine (+8.1%) saw the steepest increases." }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a deregulated electricity market?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A deregulated electricity market is one where consumers can choose their electricity supplier instead of being locked into a single utility. Your local utility still delivers the power and maintains the grid, but you pick which company generates it. Texas, Ohio, Pennsylvania, and Massachusetts are the largest deregulated markets. Shopping for a competitive rate in these states can lower your bill by 15–30%." }
+            },
+            {
+                "@type": "Question",
+                "name": "How can I lower my electricity bill?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The fastest way to lower your electricity bill is to compare providers in deregulated states—switching can save 15–30% with zero lifestyle changes. Other strategies: switch to LED lighting, upgrade to Energy Star appliances, install a smart thermostat, seal air leaks, shift usage to off-peak hours, and consider rooftop solar. Many utilities also offer free energy audits." }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.electricchoice.com/#organization","name":"ElectricChoice.com","url":"https://www.electricchoice.com","logo":{"@type":"ImageObject","url":"https://www.electricchoice.com/wp-content/themes/Extra/new_ui/images/Electric-Choice-Logo.svg","width":280,"height":50},"description":"ElectricChoice.com is a licensed electricity marketplace operated by Eisenbach Consulting, LLC. Our team of energy consultants compares electricity rates across every deregulated U.S. market.","foundingDate":"2010","legalName":"Eisenbach Consulting, LLC","publishingPrinciples":"https://www.electricchoice.com/licenses-certifications/","ethicsPolicy":"https://www.electricchoice.com/licenses-certifications/#editorial-independence","correctionsPolicy":"https://www.electricchoice.com/licenses-certifications/#corrections","knowsAbout":["Electricity rates","Energy deregulation","Electricity plan comparison","Residential electricity","Commercial electricity","Retail energy providers","Public utility commissions","Energy Information Administration data"],"hasCredential":[{"@type":"Credential","credentialCategory":"Regulatory License","name":"Texas REP Certificate","recognizedBy":{"@type":"GovernmentOrganization","name":"Public Utility Commission of Texas"},"validIn":{"@type":"State","name":"Texas"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Pennsylvania Electric Generation Supplier License","recognizedBy":{"@type":"GovernmentOrganization","name":"Pennsylvania Public Utility Commission"},"validIn":{"@type":"State","name":"Pennsylvania"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Ohio CRES Provider Certification","recognizedBy":{"@type":"GovernmentOrganization","name":"Public Utilities Commission of Ohio"},"validIn":{"@type":"State","name":"Ohio"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Connecticut Electric Supplier License","recognizedBy":{"@type":"GovernmentOrganization","name":"Connecticut PURA"},"validIn":{"@type":"State","name":"Connecticut"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Maryland Electricity Supplier License","recognizedBy":{"@type":"GovernmentOrganization","name":"Maryland PSC"},"validIn":{"@type":"State","name":"Maryland"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"New Jersey Electric Power Supplier License","recognizedBy":{"@type":"GovernmentOrganization","name":"New Jersey BPU"},"validIn":{"@type":"State","name":"New Jersey"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"New Hampshire Competitive Electric Power Supplier Registration","recognizedBy":{"@type":"GovernmentOrganization","name":"New Hampshire PUC"},"validIn":{"@type":"State","name":"New Hampshire"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"New York ESCO Eligibility","recognizedBy":{"@type":"GovernmentOrganization","name":"New York PSC"},"validIn":{"@type":"State","name":"New York"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Illinois ARES Certificate","recognizedBy":{"@type":"GovernmentOrganization","name":"Illinois Commerce Commission"},"validIn":{"@type":"State","name":"Illinois"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Delaware Electric Supplier License","recognizedBy":{"@type":"GovernmentOrganization","name":"Delaware PSC"},"validIn":{"@type":"State","name":"Delaware"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Maine Competitive Electricity Provider License","recognizedBy":{"@type":"GovernmentOrganization","name":"Maine PUC"},"validIn":{"@type":"State","name":"Maine"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Massachusetts Competitive Supplier License","recognizedBy":{"@type":"GovernmentOrganization","name":"Massachusetts DPU"},"validIn":{"@type":"State","name":"Massachusetts"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Rhode Island Non-Regulated Power Producer License","recognizedBy":{"@type":"GovernmentOrganization","name":"Rhode Island PUC"},"validIn":{"@type":"State","name":"Rhode Island"}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Washington DC Electricity Supplier License","recognizedBy":{"@type":"GovernmentOrganization","name":"DC PSC"},"validIn":{"@type":"AdministrativeArea","name":"Washington, D.C."}},{"@type":"Credential","credentialCategory":"Regulatory License","name":"Virginia Competitive Service Provider Registration","recognizedBy":{"@type":"GovernmentOrganization","name":"Virginia SCC"},"validIn":{"@type":"State","name":"Virginia"}}],"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"Ohio"},{"@type":"State","name":"Pennsylvania"},{"@type":"State","name":"Connecticut"},{"@type":"State","name":"Maryland"},{"@type":"State","name":"New Jersey"},{"@type":"State","name":"New Hampshire"},{"@type":"State","name":"New York"},{"@type":"State","name":"Illinois"},{"@type":"State","name":"Delaware"},{"@type":"State","name":"Maine"},{"@type":"State","name":"Massachusetts"},{"@type":"State","name":"Rhode Island"},{"@type":"State","name":"Washington, D.C."},{"@type":"State","name":"Virginia"}],"sameAs":["https://www.facebook.com/electricchoice","https://twitter.com/electricchoice"]}</script>
+</head>
+<body>
+
+<div id="page-container">
+
+        <!-- ========================================================
+         NAVIGATION
+         ======================================================== -->
+        <nav class="ec-nav" role="navigation" aria-label="Main navigation">
+        <div class="ec-nav-inner">
+            <a href="/" class="ec-nav-logo" aria-label="Electric Choice - Home">
+                <span class="ec-nav-logo-electric">ELECTRIC</span><span class="ec-nav-logo-choice">CHOICE</span>
+            </a>
+
+                        <ul class="ec-nav-menu" role="menubar">
+                <li class="ec-nav-item ec-has-mega" role="none">
+                    <a href="/electricity-prices-by-state/" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                        Electricity Rates
+                        <svg class="ec-nav-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 7.5l5 5 5-5H5z"/></svg>
+                    </a>
+                    <div class="ec-mega" role="menu" aria-label="Electricity Rates">
+                        <div class="ec-mega-grid">
+                            <div class="ec-mega-texas">
+                                <a href="/electricity-prices-by-state/texas/" class="ec-mega-texas-header">
+                                    <h4 class="ec-mega-texas-title">Texas</h4>
+                                    <img class="ec-mega-texas-icon" src="/wp-content/themes/Extra/new_ui/images/texas.png" alt="Texas" aria-hidden="true">
+                                </a>
+                                <ul class="ec-mega-texas-grid">
+                                    <li><a href="/electricity-prices-by-state/texas/houston/">Houston</a></li>
+                                    <li><a href="/electricity-prices-by-state/texas/dallas/">Dallas</a></li>
+                                    <li><a href="/electricity-prices-by-state/texas/fort-worth/">Fort Worth</a></li>
+                                    <li><a href="/electricity-prices-by-state/texas/arlington/">Arlington</a></li>
+                                    <li><a href="/electricity-prices-by-state/texas/corpus-christi/">Corpus Christi</a></li>
+                                    <li><a href="/electricity-prices-by-state/texas/plano/">Plano</a></li>
+                                    <li><a href="/electricity-prices-by-state/texas/laredo/">Laredo</a></li>
+                                    <li><a href="/electricity-prices-by-state/texas/lubbock/">Lubbock</a></li>
+                                </ul>
+                                <a href="/electricity-prices-by-state/texas/" class="ec-mega-texas-cta">All Texas rates &rarr;</a>
+                            </div>
+                            <div class="ec-mega-col">
+                                <h4 class="ec-mega-heading">Popular</h4>
+                                <ul>
+                                    <li><a href="/apples-to-apples/">Ohio</a></li>
+                                    <li><a href="/electricity-prices-by-state/pennsylvania/">Pennsylvania</a></li>
+                                    <li><a href="/electricity-prices-by-state/ohio/columbus/">Columbus, OH</a></li>
+                                </ul>
+                                <span class="ec-mega-note">Serving all <a href="/map-deregulated-energy-markets/" class="ec-mega-note-link">deregulated states and markets &rarr;</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="ec-nav-item" role="none">
+                    <a href="/business-electricity/" role="menuitem">Business</a>
+                </li>
+                <li class="ec-nav-item" role="none">
+                    <a href="/providers/" role="menuitem">Providers</a>
+                </li>
+                <li class="ec-nav-item ec-has-dropdown" role="none">
+                    <a href="#" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                        Resources
+                        <svg class="ec-nav-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 7.5l5 5 5-5H5z"/></svg>
+                    </a>
+                    <ul class="ec-dropdown" role="menu" aria-label="Resources">
+                        <li role="none"><a href="/map-deregulated-energy-markets/" role="menuitem">Deregulation Map</a></li>
+                        <li role="none"><a href="/datacenters/" role="menuitem">Data Center Map</a></li>
+                        <li role="none"><a href="/ev-charging-costs/" role="menuitem">EV Charging Costs</a></li>
+                        <li role="none"><a href="/average-electric-bills/" role="menuitem">Average Electric Bills</a></li>
+                        <li role="none"><a href="/esi-id/" role="menuitem">ESI-ID Search</a></li>
+                        <li role="none"><a href="/blog/" role="menuitem">Blog</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="ec-nav-actions">
+                <button class="ec-nav-hamburger" aria-label="Open navigation menu" aria-expanded="false">
+                    <i class="ri-menu-3-line" aria-hidden="true"></i>
+                </button>
+            </div>
+                    </div>
+    </nav>
+
+        <div class="ec-drawer-overlay" aria-hidden="true"></div>
+
+    <aside class="ec-drawer" role="dialog" aria-label="Navigation menu" aria-hidden="true">
+        <div class="ec-drawer-header">
+            <span></span>
+            <button class="ec-drawer-close" aria-label="Close menu">
+                <i class="ri-close-line" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="ec-drawer-body">
+            <ul class="ec-drawer-menu">
+                <li>
+                    <button type="button" aria-expanded="false">
+                        Electricity Rates
+                        <svg class="ec-drawer-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 7.5l5 5 5-5H5z"/></svg>
+                    </button>
+                    <ul class="ec-drawer-sub">
+                        <li><a href="/electricity-prices-by-state/texas/">Texas</a></li>
+                        <li><a href="/apples-to-apples/">Ohio</a></li>
+                        <li><a href="/electricity-prices-by-state/pennsylvania/">Pennsylvania</a></li>
+                        <li><a href="/electricity-prices-by-state/">All States &raquo;</a></li>
+                    </ul>
+                </li>
+                <li><a href="/business-electricity/">Business</a></li>
+                <li><a href="/providers/">Providers</a></li>
+                <li>
+                    <button type="button" aria-expanded="false">
+                        Resources
+                        <svg class="ec-drawer-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 7.5l5 5 5-5H5z"/></svg>
+                    </button>
+                    <ul class="ec-drawer-sub">
+                        <li><a href="/map-deregulated-energy-markets/">Deregulation Map</a></li>
+                        <li><a href="/datacenters/">Data Center Map</a></li>
+                        <li><a href="/ev-charging-costs/">EV Charging Costs</a></li>
+                        <li><a href="/average-electric-bills/">Average Electric Bills</a></li>
+                        <li><a href="/esi-id/">ESI-ID Search</a></li>
+                        <li><a href="/blog/">Blog</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="ec-drawer-footer">
+            <a href="tel:8009743020" class="ec-drawer-phone">
+                <i class="ri-phone-fill" aria-hidden="true"></i>
+                800-974-3020
+            </a>
+        </div>
+    </aside>
+    
+    <!-- ========================================================
+         HERO BANNER + PARTNER LOGOS
+         ======================================================== -->
+        <section class="ec-hero">
+        <div class="ec-hero-inner">
+            <div class="ec-hero-left">
+                <div class="ec-hero-badge">
+                    <span class="ec-hero-badge-dot"></span>
+                    Updated today
+                </div>
+                <h2 class="ec-hero-headline">Find the <span class="ec-highlight">best electricity rate</span> for your home or business.</h2>
+                <div class="ec-hero-search">
+                    <form id="seeRatesForm" class="rates-inquiry-form" target="_self" method="post" action="/utility/validate">
+                        <input id="api_key" name="api_key" type="hidden" value="4cfe504">
+                        <input type="hidden" name="api_key" value="4cfe504">
+                        <input type="hidden" name="page_url" value="">
+                        <input type="hidden" id="getPageId" name="page_id" value="0">
+                        <input type="hidden" name="page_title" value="">
+                        <input type="hidden" id="esiid" name="esiid" value="">
+                        <div class="ec-search-pill">
+                            <div class="ec-search-input">
+                                <i class="ri-map-pin-2-fill"></i>
+                                <input type="tel" id="zipInput" name="zip" placeholder="ZIP code" pattern="([0-9]{5}(-[0-9]{4})?)" maxlength="5" required>
+                            </div>
+                            <button type="submit" name="submit" class="ec-search-btn">
+                                <span>See Rates</span>
+                                <i class="ri-arrow-right-line"></i>
+                            </button>
+                        </div>
+                        <input type="hidden" name="service_type" value="not_set">
+                    </form>
+                    <script>
+                    if (window.innerWidth >= 1024) {
+                        document.getElementById('zipInput').focus();
+                    }
+                    </script>
+                </div>
+            </div>
+            <div class="ec-hero-right">
+                <div class="ec-hero-stats">
+                    <div class="ec-hero-stat">
+                        <div class="ec-hero-stat-num">75+</div>
+                        <div class="ec-hero-stat-label">Providers</div>
+                    </div>
+                    <div class="ec-hero-stat">
+                        <div class="ec-hero-stat-num">5M+</div>
+                        <div class="ec-hero-stat-label">Shoppers</div>
+                    </div>
+                    <div class="ec-hero-stat">
+                        <div class="ec-hero-stat-num">20+</div>
+                        <div class="ec-hero-stat-label">Years online</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ec-partners">
+        <div class="ec-marquee">
+            <div class="ec-marquee-item"><img src="/providerimages/NRG.webp" alt="NRG"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/DirectEnergy.webp" alt="Direct Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/APG&E.webp" alt="APG&E"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/HudsonEnergy.webp" alt="Hudson Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/FreepointEnergySolutions.webp" alt="Freepoint Energy Solutions"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/GexaEnergy.webp" alt="Gexa Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/NextEraEnergy.webp" alt="NextEra Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Engie.webp" alt="Engie"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/CleanSkyEnergy.svg" alt="Clean Sky Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/AtlanticEnergy.svg" alt="Atlantic Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Ammper-Power.webp" alt="Ammper Power"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Branch-Energy.webp" alt="Branch Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/BP-Energy.webp" alt="BP Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Shell-Energy.webp" alt="Shell Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Gridmatic-Energy.webp" alt="Gridmatic Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Eligo-Energy.webp" alt="Eligo Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/National-Gas-&-Electric.webp" alt="National Gas & Electric"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Octopus-Energy.webp" alt="Octopus Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Rhythm-Energy.webp" alt="Rhythm Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/NRG.webp" alt="NRG"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/DirectEnergy.webp" alt="Direct Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/APG&E.webp" alt="APG&E"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/HudsonEnergy.webp" alt="Hudson Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/FreepointEnergySolutions.webp" alt="Freepoint Energy Solutions"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/GexaEnergy.webp" alt="Gexa Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/NextEraEnergy.webp" alt="NextEra Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Engie.webp" alt="Engie"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/CleanSkyEnergy.svg" alt="Clean Sky Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/AtlanticEnergy.svg" alt="Atlantic Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Ammper-Power.webp" alt="Ammper Power"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Branch-Energy.webp" alt="Branch Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/BP-Energy.webp" alt="BP Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Shell-Energy.webp" alt="Shell Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Gridmatic-Energy.webp" alt="Gridmatic Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Eligo-Energy.webp" alt="Eligo Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/National-Gas-&-Electric.webp" alt="National Gas & Electric"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Octopus-Energy.webp" alt="Octopus Energy"></div>
+            <div class="ec-marquee-item"><img src="/providerimages/Rhythm-Energy.webp" alt="Rhythm Energy"></div>
+        </div>
+    </div>
+    
+
+    <div class="ec-page-content">
+
+        <!-- Breadcrumbs -->
+        <nav class="ec-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="separator">&raquo;</span>
+            <span>Electricity Rates by State</span>
+        </nav>
+
+        <!-- Page Hero -->
+        <div class="ec-page-hero">
+            <h1>Electricity Rates by State</h1>
+            <div class="ec-page-meta">
+                <span class="ec-badge">Updated May 2026 by <a href="/licenses-certifications/">our Energy Team</a></span>
+                
+            </div>
+            <p class="ec-page-intro">The average U.S. electricity rate is <strong>18.05&cent;/kWh</strong> residential and <strong>14.12&cent;/kWh</strong> commercial (May 2026), ranging from <strong>12.44&cent;</strong> in <a href="/electricity-prices-by-state/louisiana/">Louisiana</a> to <strong>42.00&cent;</strong> in <a href="/electricity-prices-by-state/hawaii/">Hawaii</a> &mdash; up <strong>5.4%</strong> year-over-year.</p>
+        </div>
+
+        <!-- Snapshot: Residential vs Commercial -->
+        <div class="ec-snapshot" id="snapshot">
+            <div class="ec-snapshot-col">
+                <h3 class="ec-snapshot-heading"><i class="ri-home-4-fill"></i> Residential</h3>
+                <table class="ec-snapshot-table">
+                    <caption class="sr-only">Key U.S. residential electricity rate statistics including national average, cheapest and most expensive states</caption>
+                    <tbody>
+                        <tr><td>National Average</td><td class="ec-col-right"><strong>18.05&cent;/kWh</strong></td></tr>
+                        <tr><td>Cheapest State</td><td class="ec-col-right"><a href="/electricity-prices-by-state/louisiana/">Louisiana</a> &mdash; 12.44&cent;</td></tr>
+                        <tr><td>Most Expensive</td><td class="ec-col-right"><a href="/electricity-prices-by-state/hawaii/">Hawaii</a> &mdash; 42.00&cent;</td></tr>
+                        <tr><td>YoY Change</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.4%</span></td></tr>
+                        <tr><td>Largest Increase</td><td class="ec-col-right"><a href="/electricity-prices-by-state/california/">California</a> &mdash; +8.9%</td></tr>
+                        <tr><td>Smallest Increase</td><td class="ec-col-right"><a href="/electricity-prices-by-state/louisiana/">Louisiana</a> &mdash; +1.8%</td></tr>
+                    </tbody>
+                </table>
+                <p class="ec-snapshot-footnote">Key U.S. residential electricity rate statistics, May 2026</p>
+            </div>
+            <div class="ec-snapshot-col">
+                <h3 class="ec-snapshot-heading"><i class="ri-building-2-fill"></i> Commercial</h3>
+                <table class="ec-snapshot-table">
+                    <caption class="sr-only">Key U.S. commercial electricity rate statistics including national average, cheapest and most expensive states</caption>
+                    <tbody>
+                        <tr><td>National Average</td><td class="ec-col-right"><strong>14.12&cent;/kWh</strong></td></tr>
+                        <tr><td>Cheapest State</td><td class="ec-col-right"><a href="/electricity-prices-by-state/north-dakota/">North Dakota</a> &mdash; 7.44&cent;</td></tr>
+                        <tr><td>Most Expensive</td><td class="ec-col-right"><a href="/electricity-prices-by-state/hawaii/">Hawaii</a> &mdash; 38.79&cent;</td></tr>
+                        <tr><td>YoY Change</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.0%</span></td></tr>
+                        <tr><td>Largest Increase</td><td class="ec-col-right"><a href="/electricity-prices-by-state/new-jersey/">New Jersey</a> &mdash; +9.1%</td></tr>
+                        <tr><td>Smallest Increase</td><td class="ec-col-right"><a href="/electricity-prices-by-state/north-dakota/">North Dakota</a> &mdash; +1.3%</td></tr>
+                    </tbody>
+                </table>
+                <p class="ec-snapshot-footnote">Key U.S. commercial electricity rate statistics, May 2026</p>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <nav class="ec-toc" aria-label="Page sections">
+            <ul>
+                <li><a href="#rates">Cost per kWh by State</a></li>
+                <li><a href="#most-expensive">Most Expensive States</a></li>
+                <li><a href="#cheapest">Cheapest States</a></li>
+                <li><a href="#map">Electricity Rate Map</a></li>
+                <li><a href="#regional">Electricity Rates by Region</a></li>
+                <li><a href="#trends">Rate Trends (2022–2026)</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#sources">Data Sources</a></li>
+            </ul>
+        </nav>
+
+
+        <!-- ============================
+             SECTION 01: ALL RATES BY STATE
+             ============================ -->
+        <div class="ec-content-section" id="rates">
+            <div class="ec-section-header">
+                <span class="ec-section-num">01</span>
+                <h2>Cost per kWh by State</h2>
+            </div>
+            <p>What consumers and businesses pay per kilowatt-hour varies dramatically by location. States with hydroelectric power (Idaho, Washington) enjoy the lowest rates, while island states like Hawaii pay a premium due to fuel imports. Commercial rates average 22% less than residential nationwide.</p>
+
+            <div class="ec-table-header">
+                <div class="ec-table-info">All 50 States + D.C. &middot; May 2026</div>
+                <div class="ec-table-search">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Filter by state&hellip;" data-table="rates-table">
+                </div>
+            </div>
+
+            <div class="ec-table-wrap">
+                <table class="ec-table" id="rates-table" itemscope itemtype="https://schema.org/Table">
+                    <caption itemprop="about">Average residential and commercial electricity rates by state for May 2026, in cents per kWh with year-over-year change</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">State</th>
+                            <th scope="col" class="ec-col-right ec-sortable" data-sort="rate" data-col="1">Residential <i class="ri-arrow-up-down-line"></i></th>
+                            <th scope="col" class="ec-col-right ec-sortable" data-sort="rate" data-col="2">Commercial <i class="ri-arrow-up-down-line"></i></th>
+                            <th scope="col" class="ec-col-right ec-sortable" data-sort="pct" data-col="3">vs 2025 <i class="ri-arrow-up-down-line"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="/electricity-prices-by-state/alabama/" class="ec-state-link">Alabama</a></td><td class="ec-col-right">16.79</td><td class="ec-col-right">14.46</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.0%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/alaska/" class="ec-state-link">Alaska</a></td><td class="ec-col-right">26.57</td><td class="ec-col-right">23.12</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.4%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/arizona/" class="ec-state-link">Arizona</a></td><td class="ec-col-right">15.62</td><td class="ec-col-right">13.09</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.1%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/arkansas/" class="ec-state-link">Arkansas</a></td><td class="ec-col-right">13.32</td><td class="ec-col-right">10.77</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.3%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/california/" class="ec-state-link">California</a></td><td class="ec-col-right">33.75</td><td class="ec-col-right">29.46</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+8.9%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/colorado/" class="ec-state-link">Colorado</a></td><td class="ec-col-right">16.33</td><td class="ec-col-right">13.32</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.7%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/connecticut/" class="ec-state-link">Connecticut</a></td><td class="ec-col-right">27.84</td><td class="ec-col-right">23.89</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+7.0%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/delaware/" class="ec-state-link">Delaware</a></td><td class="ec-col-right">18.39</td><td class="ec-col-right">12.69</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.3%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/washington-dc/" class="ec-state-link">District of Columbia</a></td><td class="ec-col-right">24.03</td><td class="ec-col-right">20.86</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.8%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/florida/" class="ec-state-link">Florida</a></td><td class="ec-col-right">15.77</td><td class="ec-col-right">11.55</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.4%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/georgia/" class="ec-state-link">Georgia</a></td><td class="ec-col-right">14.60</td><td class="ec-col-right">11.44</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.0%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/hawaii/" class="ec-state-link">Hawaii</a></td><td class="ec-col-right">42.00</td><td class="ec-col-right">39.89</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.3%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/idaho/" class="ec-state-link">Idaho</a></td><td class="ec-col-right">12.51</td><td class="ec-col-right">8.19</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.1%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/illinois/" class="ec-state-link">Illinois</a></td><td class="ec-col-right">18.82</td><td class="ec-col-right">14.01</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+6.0%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/indiana/" class="ec-state-link">Indiana</a></td><td class="ec-col-right">17.42</td><td class="ec-col-right">14.16</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.1%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/iowa/" class="ec-state-link">Iowa</a></td><td class="ec-col-right">13.54</td><td class="ec-col-right">13.31</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.6%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/kansas/" class="ec-state-link">Kansas</a></td><td class="ec-col-right">15.23</td><td class="ec-col-right">12.05</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.7%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/kentucky/" class="ec-state-link">Kentucky</a></td><td class="ec-col-right">13.68</td><td class="ec-col-right">12.15</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.9%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/louisiana/" class="ec-state-link">Louisiana</a></td><td class="ec-col-right">12.44</td><td class="ec-col-right">10.93</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+1.8%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/maine/" class="ec-state-link">Maine</a></td><td class="ec-col-right">29.55</td><td class="ec-col-right">21.40</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+8.1%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/maryland/" class="ec-state-link">Maryland</a></td><td class="ec-col-right">22.40</td><td class="ec-col-right">15.18</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+6.4%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/massachusetts/" class="ec-state-link">Massachusetts</a></td><td class="ec-col-right">31.51</td><td class="ec-col-right">23.40</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+7.7%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/michigan/" class="ec-state-link">Michigan</a></td><td class="ec-col-right">20.55</td><td class="ec-col-right">14.92</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+6.1%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/minnesota/" class="ec-state-link">Minnesota</a></td><td class="ec-col-right">16.44</td><td class="ec-col-right">13.22</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.0%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/mississippi/" class="ec-state-link">Mississippi</a></td><td class="ec-col-right">14.53</td><td class="ec-col-right">12.67</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.7%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/missouri/" class="ec-state-link">Missouri</a></td><td class="ec-col-right">13.01</td><td class="ec-col-right">12.51</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.5%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/montana/" class="ec-state-link">Montana</a></td><td class="ec-col-right">14.33</td><td class="ec-col-right">12.61</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.3%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/nebraska/" class="ec-state-link">Nebraska</a></td><td class="ec-col-right">13.19</td><td class="ec-col-right">9.58</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.4%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/nevada/" class="ec-state-link">Nevada</a></td><td class="ec-col-right">13.83</td><td class="ec-col-right">9.91</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.1%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/new-hampshire/" class="ec-state-link">New Hampshire</a></td><td class="ec-col-right">27.39</td><td class="ec-col-right">20.54</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+7.3%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/new-jersey/" class="ec-state-link">New Jersey</a></td><td class="ec-col-right">22.65</td><td class="ec-col-right">18.78</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+6.6%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/new-mexico/" class="ec-state-link">New Mexico</a></td><td class="ec-col-right">15.00</td><td class="ec-col-right">12.24</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.5%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/new-york/" class="ec-state-link">New York</a></td><td class="ec-col-right">27.07</td><td class="ec-col-right">22.54</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+7.1%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/north-carolina/" class="ec-state-link">North Carolina</a></td><td class="ec-col-right">15.12</td><td class="ec-col-right">10.09</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.2%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/north-dakota/" class="ec-state-link">North Dakota</a></td><td class="ec-col-right">12.87</td><td class="ec-col-right">7.44</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.0%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/ohio/" class="ec-state-link">Ohio</a></td><td class="ec-col-right">17.93</td><td class="ec-col-right">11.55</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.6%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/oklahoma/" class="ec-state-link">Oklahoma</a></td><td class="ec-col-right">14.48</td><td class="ec-col-right">10.04</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.4%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/oregon/" class="ec-state-link">Oregon</a></td><td class="ec-col-right">16.23</td><td class="ec-col-right">11.36</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.9%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/pennsylvania/" class="ec-state-link">Pennsylvania</a></td><td class="ec-col-right">20.58</td><td class="ec-col-right">12.79</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+6.3%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/rhode-island/" class="ec-state-link">Rhode Island</a></td><td class="ec-col-right">31.30</td><td class="ec-col-right">22.44</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+8.4%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/south-carolina/" class="ec-state-link">South Carolina</a></td><td class="ec-col-right">15.71</td><td class="ec-col-right">10.88</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.6%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/south-dakota/" class="ec-state-link">South Dakota</a></td><td class="ec-col-right">14.15</td><td class="ec-col-right">10.99</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.8%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/tennessee/" class="ec-state-link">Tennessee</a></td><td class="ec-col-right">13.12</td><td class="ec-col-right">13.02</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.3%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/texas/" class="ec-state-link">Texas</a></td><td class="ec-col-right">16.18</td><td class="ec-col-right">9.12</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.3%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/utah/" class="ec-state-link">Utah</a></td><td class="ec-col-right">13.75</td><td class="ec-col-right">10.87</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+2.7%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/vermont/" class="ec-state-link">Vermont</a></td><td class="ec-col-right">24.89</td><td class="ec-col-right">19.33</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+6.7%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/virginia/" class="ec-state-link">Virginia</a></td><td class="ec-col-right">16.43</td><td class="ec-col-right">9.73</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.1%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/washington/" class="ec-state-link">Washington</a></td><td class="ec-col-right">14.12</td><td class="ec-col-right">11.90</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.0%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/west-virginia/" class="ec-state-link">West Virginia</a></td><td class="ec-col-right">16.26</td><td class="ec-col-right">11.65</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.5%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/wisconsin/" class="ec-state-link">Wisconsin</a></td><td class="ec-col-right">18.45</td><td class="ec-col-right">13.70</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.8%</span></td></tr>
+                        <tr><td><a href="/electricity-prices-by-state/wyoming/" class="ec-state-link">Wyoming</a></td><td class="ec-col-right">15.18</td><td class="ec-col-right">9.79</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.6%</span></td></tr>
+                        <tr class="ec-table-highlight"><td>U.S. Average</td><td class="ec-col-right">18.05</td><td class="ec-col-right">14.12</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.4%</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- ============================
+             MOST / LEAST EXPENSIVE STATES
+             ============================ -->
+        <div class="ec-content-section" id="most-expensive">
+            <h2>Most Expensive States</h2>
+            <p>Hawaii leads the nation at <strong>42.00&cent;/kWh</strong>&mdash;more than double the national average&mdash;because it relies on imported petroleum for most of its power generation. Island geography means no access to mainland natural gas pipelines or neighboring grid interconnections. California (33.75&cent;) ranks second, driven by aggressive renewable mandates, wildfire infrastructure costs, and high demand. The rest of the top 10 are concentrated in the Northeast, where aging grid infrastructure, limited domestic fuel production, congested transmission corridors, and strict environmental regulations combine to push rates 40&ndash;70% above the national average.</p>
+
+            <div class="ec-table-wrap">
+                <table class="ec-table ec-table--compact">
+                    <caption>Top 10 most expensive states for residential electricity (May 2026)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">State</th>
+                            <th scope="col" class="ec-col-right">Residential</th>
+                            <th scope="col" class="ec-col-right">Commercial</th>
+                            <th scope="col" class="ec-col-right">vs Avg</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td><a href="/electricity-prices-by-state/hawaii/">Hawaii</a></td><td class="ec-col-right">42.00&cent;</td><td class="ec-col-right">39.89&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+133%</span></td></tr>
+                        <tr><td>2</td><td><a href="/electricity-prices-by-state/california/">California</a></td><td class="ec-col-right">33.75&cent;</td><td class="ec-col-right">29.46&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+87%</span></td></tr>
+                        <tr><td>3</td><td><a href="/electricity-prices-by-state/massachusetts/">Massachusetts</a></td><td class="ec-col-right">31.51&cent;</td><td class="ec-col-right">23.40&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+75%</span></td></tr>
+                        <tr><td>4</td><td><a href="/electricity-prices-by-state/rhode-island/">Rhode Island</a></td><td class="ec-col-right">31.30&cent;</td><td class="ec-col-right">22.44&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+73%</span></td></tr>
+                        <tr><td>5</td><td><a href="/electricity-prices-by-state/maine/">Maine</a></td><td class="ec-col-right">29.55&cent;</td><td class="ec-col-right">21.40&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+64%</span></td></tr>
+                        <tr><td>6</td><td><a href="/electricity-prices-by-state/connecticut/">Connecticut</a></td><td class="ec-col-right">27.84&cent;</td><td class="ec-col-right">23.89&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+54%</span></td></tr>
+                        <tr><td>7</td><td><a href="/electricity-prices-by-state/new-hampshire/">New Hampshire</a></td><td class="ec-col-right">27.39&cent;</td><td class="ec-col-right">20.54&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+52%</span></td></tr>
+                        <tr><td>8</td><td><a href="/electricity-prices-by-state/new-york/">New York</a></td><td class="ec-col-right">27.07&cent;</td><td class="ec-col-right">22.54&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+50%</span></td></tr>
+                        <tr><td>9</td><td><a href="/electricity-prices-by-state/alaska/">Alaska</a></td><td class="ec-col-right">26.57&cent;</td><td class="ec-col-right">23.12&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+47%</span></td></tr>
+                        <tr><td>10</td><td><a href="/electricity-prices-by-state/vermont/">Vermont</a></td><td class="ec-col-right">24.89&cent;</td><td class="ec-col-right">19.33&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+38%</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The &ldquo;vs Avg&rdquo; column shows how far each state&rsquo;s residential rate sits above the national average of 18.05&cent;/kWh. Six of the ten most expensive states are in New England, and eight are in the broader Northeast, where winter heating demand and reliance on imported natural gas create chronic price pressure.</p>
+        </div>
+
+        <div class="ec-content-section" id="cheapest">
+            <h2>Cheapest States</h2>
+            <p><strong>Louisiana</strong> has the cheapest residential electricity in the U.S. at <strong>12.44&cent;/kWh</strong>&mdash;31% below the national average. The state&rsquo;s low rates are driven by abundant domestic natural gas production, significant refining infrastructure, and relatively low population density that keeps grid costs manageable. Idaho (12.51&cent;) follows closely, benefiting from extensive hydroelectric power along the Snake River. The South Central and Mountain West regions dominate the cheapest states list, where a combination of low-cost fuel sources (natural gas, hydro, coal, wind), minimal grid congestion, and lighter regulatory overhead keep rates well below the national average.</p>
+
+            <div class="ec-table-wrap">
+                <table class="ec-table ec-table--compact">
+                    <caption>Top 10 cheapest states for residential electricity (May 2026)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">State</th>
+                            <th scope="col" class="ec-col-right">Residential</th>
+                            <th scope="col" class="ec-col-right">Commercial</th>
+                            <th scope="col" class="ec-col-right">vs Avg</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td><a href="/electricity-prices-by-state/louisiana/">Louisiana</a></td><td class="ec-col-right">12.44&cent;</td><td class="ec-col-right">10.93&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-31%</span></td></tr>
+                        <tr><td>2</td><td><a href="/electricity-prices-by-state/idaho/">Idaho</a></td><td class="ec-col-right">12.51&cent;</td><td class="ec-col-right">8.19&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-31%</span></td></tr>
+                        <tr><td>3</td><td><a href="/electricity-prices-by-state/north-dakota/">North Dakota</a></td><td class="ec-col-right">12.87&cent;</td><td class="ec-col-right">7.44&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-29%</span></td></tr>
+                        <tr><td>4</td><td><a href="/electricity-prices-by-state/missouri/">Missouri</a></td><td class="ec-col-right">13.01&cent;</td><td class="ec-col-right">12.51&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-28%</span></td></tr>
+                        <tr><td>5</td><td><a href="/electricity-prices-by-state/tennessee/">Tennessee</a></td><td class="ec-col-right">13.12&cent;</td><td class="ec-col-right">13.02&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-27%</span></td></tr>
+                        <tr><td>6</td><td><a href="/electricity-prices-by-state/nebraska/">Nebraska</a></td><td class="ec-col-right">13.19&cent;</td><td class="ec-col-right">9.58&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-27%</span></td></tr>
+                        <tr><td>7</td><td><a href="/electricity-prices-by-state/arkansas/">Arkansas</a></td><td class="ec-col-right">13.32&cent;</td><td class="ec-col-right">10.77&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-26%</span></td></tr>
+                        <tr><td>8</td><td><a href="/electricity-prices-by-state/iowa/">Iowa</a></td><td class="ec-col-right">13.54&cent;</td><td class="ec-col-right">13.31&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-25%</span></td></tr>
+                        <tr><td>9</td><td><a href="/electricity-prices-by-state/kentucky/">Kentucky</a></td><td class="ec-col-right">13.68&cent;</td><td class="ec-col-right">12.15&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-24%</span></td></tr>
+                        <tr><td>10</td><td><a href="/electricity-prices-by-state/utah/">Utah</a></td><td class="ec-col-right">13.75&cent;</td><td class="ec-col-right">10.87&cent;</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--down">-24%</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>For commercial rates, the ranking shifts: <a href="/electricity-prices-by-state/north-dakota/">North Dakota</a> (7.44&cent;) is the cheapest, followed by <a href="/electricity-prices-by-state/idaho/">Idaho</a> (8.19&cent;) and <a href="/electricity-prices-by-state/texas/">Texas</a> (9.12&cent;). Texas stands out with a 7.06&cent; gap between its residential and commercial rates, reflecting its deregulated ERCOT market where competition among 100+ retail providers drives commercial pricing especially low.</p>
+        </div>
+
+
+        <!-- ============================
+             KEY TAKEAWAYS + US RATE MAP
+             ============================ -->
+        <div class="ec-takeaways">
+            <h3>Key Takeaways</h3>
+            <div class="ec-takeaways-grid">
+                <div class="ec-takeaway-item">
+                    <i class="ri-flashlight-fill"></i>
+                    <span><strong>Louisiana</strong> has the cheapest electricity at 12.44&cent;/kWh</span>
+                </div>
+                <div class="ec-takeaway-item">
+                    <i class="ri-arrow-up-circle-fill"></i>
+                    <span><strong>Hawaii</strong> is 2.3x the national average at 42.00&cent;</span>
+                </div>
+                <div class="ec-takeaway-item">
+                    <i class="ri-line-chart-fill"></i>
+                    <span><strong>+5.4%</strong> national residential increase year-over-year</span>
+                </div>
+                <div class="ec-takeaway-item">
+                    <i class="ri-government-fill"></i>
+                    <span><strong>14 states</strong> have deregulated electricity markets</span>
+                </div>
+                <div class="ec-takeaway-item">
+                    <i class="ri-money-dollar-circle-fill"></i>
+                    <span><strong>15&ndash;30%</strong> typical savings by switching providers</span>
+                </div>
+                <div class="ec-takeaway-item">
+                    <i class="ri-alarm-warning-fill"></i>
+                    <span><strong>California</strong> saw the largest increase at +8.9%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ec-content-section" id="map">
+            <div class="ec-map-section ecus-map-container" role="img" aria-label="Interactive map of United States showing average electricity rates by state">
+                <div class="ecus-map-header">
+                    <h2 class="ecus-map-title">Electricity Rate Map</h2>
+                    <p class="ecus-map-subtitle">Residential electricity prices in cents per kWh &mdash; May 2026</p>
+                </div>
+
+                <div class="ecus-map-wrapper">
+                    <div class="ecus-map-svg" id="ecusStateMap">
+                        <noscript>
+                            <p>Interactive map requires JavaScript. Here is a summary: Louisiana (12.44&cent;), Idaho (12.51&cent;), and North Dakota (12.87&cent;) have the lowest residential electricity rates. Hawaii (42.00&cent;), California (33.75&cent;), and Massachusetts (31.51&cent;) have the highest. The national average is 18.05&cent;/kWh.</p>
+                        </noscript>
+                    </div>
+
+                    <div class="ecus-map-legend">
+                        <h4 class="ecus-legend-title">Rate Categories</h4>
+                        <div class="ecus-legend-items" id="ecusLegendItems"></div>
+
+                        <div class="ecus-stats-box">
+                            <h5 class="ecus-stats-title">National Statistics</h5>
+                            <div class="ecus-stat-row"><span class="ecus-stat-label">National Average</span><span class="ecus-stat-value">18.05&cent;/kWh</span></div>
+                            <div class="ecus-stat-row"><span class="ecus-stat-label">Lowest Rate</span><span class="ecus-stat-value low">LA &mdash; 12.44&cent;</span></div>
+                            <div class="ecus-stat-row"><span class="ecus-stat-label">Highest Rate</span><span class="ecus-stat-value high">HI &mdash; 42.00&cent;</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ecus-map-tooltip" id="ecusMapTooltip">
+                    <span class="ecus-tooltip-state"></span>
+                    <div class="ecus-tooltip-rate-label">Average Rate</div>
+                    <div class="ecus-tooltip-rate-value"></div>
+                    <div class="ecus-tooltip-comparison"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ============================
+             SECTION 02: REGIONAL ANALYSIS
+             ============================ -->
+        <div class="ec-content-section" id="regional">
+            <div class="ec-section-header">
+                <span class="ec-section-num">02</span>
+                <h2>Electricity Rates by Region</h2>
+            </div>
+            <p>The five U.S. regions rank from cheapest to most expensive for residential electricity: South Central (14.11&cent;), Southeast (15.20&cent;), Midwest (15.97&cent;), West (19.01&cent;), and Northeast (25.63&cent;). These patterns are driven by fuel sources, infrastructure age, and regulatory structure &mdash; the Northeast pays 42% more than the national average, while the South Central region enjoys rates 22% below it.</p>
+
+            <figure class="ec-chart-figure">
+                <div class="ec-chart-container">
+                    <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing average electricity rates across five U.S. regions in May 2026">
+                        <title>Average Residential Electricity Rates by U.S. Region &mdash; May 2026</title>
+                        <desc>Horizontal bar chart showing South Central at 14.11 cents, Southeast at 15.20 cents, Midwest at 15.97 cents, West at 19.01 cents, and Northeast at 25.63 cents per kilowatt-hour. The national average is 18.05 cents.</desc>
+                        <text x="125" y="48" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#374151">South Central</text>
+                        <text x="125" y="98" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#374151">Southeast</text>
+                        <text x="125" y="148" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#374151">Midwest</text>
+                        <text x="125" y="198" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#374151">West</text>
+                        <text x="125" y="248" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#374151">Northeast</text>
+                        <rect x="130" y="30" width="253" height="36" rx="4" fill="#34d399"/>
+                        <rect x="130" y="80" width="273" height="36" rx="4" fill="#fbbf24"/>
+                        <rect x="130" y="130" width="286" height="36" rx="4" fill="#fbbf24"/>
+                        <rect x="130" y="180" width="341" height="36" rx="4" fill="#f97316"/>
+                        <rect x="130" y="230" width="460" height="36" rx="4" fill="#ef4444"/>
+                        <text x="389" y="53" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#374151">14.11&cent;</text>
+                        <text x="409" y="103" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#374151">15.20&cent;</text>
+                        <text x="422" y="153" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#374151">15.97&cent;</text>
+                        <text x="477" y="203" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#374151">19.01&cent;</text>
+                        <text x="596" y="253" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#374151">25.63&cent;</text>
+                        <line x1="454" y1="18" x2="454" y2="274" stroke="#1f2937" stroke-width="2" stroke-dasharray="6,4"/>
+                        <text x="454" y="12" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="11" font-weight="600" fill="#6b7280">National Avg: 18.05&cent;</text>
+                    </svg>
+                </div>
+                <figcaption>Average residential electricity rate by U.S. region, May 2026.</figcaption>
+            </figure>
+
+            <div class="ec-region-cards">
+                <div class="ec-region-card ec-region-card--red">
+                    <div class="ec-region-header">
+                        <h3 class="ec-region-name">Northeast</h3>
+                        <span class="ec-region-rate">25.63&cent;/kWh</span>
+                    </div>
+                    <div class="ec-region-vs"><strong class="above">42% above</strong> national average &middot; CT, DE, DC, ME, MD, MA, NH, NJ, NY, PA, RI, VT</div>
+                    <p class="ec-region-body">Aging grid infrastructure, limited domestic fuel production, congested transmission corridors, and aggressive renewable energy mandates all drive costs higher. <a href="/electricity-prices-by-state/massachusetts/">Massachusetts</a> (31.51&cent;), <a href="/electricity-prices-by-state/rhode-island/">Rhode Island</a> (31.30&cent;), and <a href="/electricity-prices-by-state/maine/">Maine</a> (29.55&cent;) rank among the five most expensive states nationally. On the upside, most northeastern states have <a href="/map-deregulated-energy-markets/">deregulated electricity markets</a>, giving consumers the ability to shop for competitive rates from alternative suppliers.</p>
+                </div>
+
+                <div class="ec-region-card ec-region-card--orange">
+                    <div class="ec-region-header">
+                        <h3 class="ec-region-name">West</h3>
+                        <span class="ec-region-rate">19.01&cent;/kWh</span>
+                    </div>
+                    <div class="ec-region-vs"><strong class="above">5% above</strong> national average &middot; AK, AZ, CA, CO, HI, ID, MT, NV, NM, OR, UT, WA, WY</div>
+                    <p class="ec-region-body">The western average is heavily skewed by three outliers: <a href="/electricity-prices-by-state/hawaii/">Hawaii</a> (42.00&cent;), <a href="/electricity-prices-by-state/california/">California</a> (33.75&cent;), and <a href="/electricity-prices-by-state/alaska/">Alaska</a> (26.57&cent;). Remove those three and the remaining ten states average just 14.59&cent;/kWh &mdash; well below the national average &mdash; thanks to abundant hydroelectric power in the Pacific Northwest and growing solar capacity in the desert Southwest. <a href="/electricity-prices-by-state/idaho/">Idaho</a> (12.51&cent;) and <a href="/electricity-prices-by-state/nevada/">Nevada</a> (13.83&cent;) are among the most affordable states in the country.</p>
+                </div>
+
+                <div class="ec-region-card ec-region-card--yellow">
+                    <div class="ec-region-header">
+                        <h3 class="ec-region-name">Midwest</h3>
+                        <span class="ec-region-rate">15.97&cent;/kWh</span>
+                    </div>
+                    <div class="ec-region-vs"><strong class="below">12% below</strong> national average &middot; IL, IN, IA, KS, MI, MN, MO, NE, ND, OH, SD, WI</div>
+                    <p class="ec-region-body">The Midwest sits near the national average with a wide internal spread. <a href="/electricity-prices-by-state/michigan/">Michigan</a> (20.55&cent;) and <a href="/electricity-prices-by-state/illinois/">Illinois</a> (18.82&cent;) push the regional average higher, while wind-rich Great Plains states like <a href="/electricity-prices-by-state/north-dakota/">North Dakota</a> (12.87&cent;) and <a href="/electricity-prices-by-state/iowa/">Iowa</a> (13.54&cent;) keep costs low. Deregulated markets in <a href="/electricity-prices-by-state/ohio/">Ohio</a> and Illinois give consumers in those states the option to <a href="/providers/">compare and switch providers</a> for potential savings of 15&ndash;30%.</p>
+                </div>
+
+                <div class="ec-region-card ec-region-card--yellow">
+                    <div class="ec-region-header">
+                        <h3 class="ec-region-name">Southeast</h3>
+                        <span class="ec-region-rate">15.20&cent;/kWh</span>
+                    </div>
+                    <div class="ec-region-vs"><strong class="below">16% below</strong> national average &middot; AL, FL, GA, KY, MS, NC, SC, TN, VA, WV</div>
+                    <p class="ec-region-body">Low fuel costs and stable regulatory environments keep southeastern rates well below the national average. <a href="/electricity-prices-by-state/tennessee/">Tennessee</a> (13.12&cent;) and <a href="/electricity-prices-by-state/georgia/">Georgia</a> (14.60&cent;) benefit from TVA hydroelectric infrastructure and nuclear baseload generation. None of these ten states offer retail electricity choice &mdash; rates are set by regulated utilities &mdash; but the trade-off is generally lower, more predictable pricing.</p>
+                </div>
+
+                <div class="ec-region-card ec-region-card--green">
+                    <div class="ec-region-header">
+                        <h3 class="ec-region-name">South Central</h3>
+                        <span class="ec-region-rate">14.11&cent;/kWh</span>
+                    </div>
+                    <div class="ec-region-vs"><strong class="below">22% below</strong> national average &middot; AR, LA, OK, TX</div>
+                    <p class="ec-region-body">The four South Central states enjoy the lowest regional average in the country. <a href="/electricity-prices-by-state/louisiana/">Louisiana</a> (12.44&cent;) leads the nation in affordability thanks to abundant natural gas production and refining capacity. <a href="/electricity-prices-by-state/texas/">Texas</a> (16.18&cent;) is the regional outlier &mdash; its deregulated ERCOT market creates more price variability, but also gives consumers more <a href="/providers/">provider choices</a> than any other state. <a href="/electricity-prices-by-state/arkansas/">Arkansas</a> and <a href="/electricity-prices-by-state/oklahoma/">Oklahoma</a> round out the group with rates comfortably below the national average.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ============================
+             SECTION 03: HISTORICAL TRENDS
+             ============================ -->
+        <div class="ec-content-section" id="trends">
+            <div class="ec-section-header">
+                <span class="ec-section-num">03</span>
+                <h2>Rate Trends (2022&ndash;2026)</h2>
+            </div>
+            <p>U.S. electricity rates have risen 21% in five years, from 14.92&cent;/kWh in 2022 to 18.05&cent;/kWh in 2026. Year-over-year increases were +6.2% (2023), +4.9% (2024), +3.0% (2025), and +5.4% (2026). This sustained climb reflects fuel cost inflation, grid modernization investments, and surging demand from data centers and electric vehicle adoption.</p>
+
+            <figure class="ec-chart-figure">
+                <div class="ec-chart-container">
+                    <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart showing national average residential electricity rate rising from 14.92 cents in 2022 to 18.05 cents in 2026">
+                        <title>National Average Residential Electricity Rate Trend, 2022&ndash;2026</title>
+                        <desc>Line chart showing the national average residential electricity rate increased from 14.92 cents per kilowatt-hour in 2022 to 15.85 cents in 2023, 16.63 cents in 2024, 17.13 cents in 2025, and 18.05 cents in 2026.</desc>
+                        <defs>
+                            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.15"/>
+                                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.02"/>
+                            </linearGradient>
+                        </defs>
+                        <line x1="55" y1="30" x2="665" y2="30" stroke="#e5e7eb" stroke-width="1"/>
+                        <line x1="55" y1="78" x2="665" y2="78" stroke="#e5e7eb" stroke-width="1"/>
+                        <line x1="55" y1="126" x2="665" y2="126" stroke="#e5e7eb" stroke-width="1"/>
+                        <line x1="55" y1="174" x2="665" y2="174" stroke="#e5e7eb" stroke-width="1"/>
+                        <line x1="55" y1="222" x2="665" y2="222" stroke="#e5e7eb" stroke-width="1"/>
+                        <line x1="55" y1="270" x2="665" y2="270" stroke="#d1d5db" stroke-width="1"/>
+                        <text x="48" y="34" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="12" fill="#9ca3af">19&cent;</text>
+                        <text x="48" y="82" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="12" fill="#9ca3af">18&cent;</text>
+                        <text x="48" y="130" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="12" fill="#9ca3af">17&cent;</text>
+                        <text x="48" y="178" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="12" fill="#9ca3af">16&cent;</text>
+                        <text x="48" y="226" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="12" fill="#9ca3af">15&cent;</text>
+                        <text x="48" y="274" text-anchor="end" font-family="-apple-system,system-ui,sans-serif" font-size="12" fill="#9ca3af">14&cent;</text>
+                        <text x="55" y="295" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#6b7280">2022</text>
+                        <text x="207" y="295" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#6b7280">2023</text>
+                        <text x="360" y="295" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#6b7280">2024</text>
+                        <text x="512" y="295" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#6b7280">2025</text>
+                        <text x="665" y="295" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="600" fill="#6b7280">2026</text>
+                        <path d="M55,226 L207,181 L360,144 L512,120 L665,76 L665,270 L55,270 Z" fill="url(#areaGrad)"/>
+                        <polyline points="55,226 207,181 360,144 512,120 665,76" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+                        <circle cx="55" cy="226" r="5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+                        <circle cx="207" cy="181" r="5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+                        <circle cx="360" cy="144" r="5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+                        <circle cx="512" cy="120" r="5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+                        <circle cx="665" cy="76" r="6" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+                        <text x="55" y="214" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#374151">14.92&cent;</text>
+                        <text x="207" y="169" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#374151">15.85&cent;</text>
+                        <text x="360" y="132" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#374151">16.63&cent;</text>
+                        <text x="512" y="108" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#374151">17.13&cent;</text>
+                        <text x="665" y="64" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="800" fill="#7c3aed">18.05&cent;</text>
+                    </svg>
+                </div>
+                <figcaption>National average residential electricity rate, 2022&ndash;2026.</figcaption>
+            </figure>
+
+            <div class="ec-table-wrap">
+                <table class="ec-table">
+                    <caption>National average residential electricity rates from 2022 to 2026, showing year-over-year percentage change</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Year</th>
+                            <th scope="col" class="ec-col-right">Avg Rate (&cent;/kWh)</th>
+                            <th scope="col" class="ec-col-right">YoY Change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>2022</td><td class="ec-col-right">14.92</td><td class="ec-col-right">&mdash;</td></tr>
+                        <tr><td>2023</td><td class="ec-col-right">15.85</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+6.2%</span></td></tr>
+                        <tr><td>2024</td><td class="ec-col-right">16.63</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+4.9%</span></td></tr>
+                        <tr><td>2025</td><td class="ec-col-right">17.13</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+3.0%</span></td></tr>
+                        <tr class="ec-table-highlight"><td>2026</td><td class="ec-col-right">18.05</td><td class="ec-col-right"><span class="ec-rate-change ec-rate-change--up">+5.4%</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>The 2025&ndash;2026 jump of 5.4% reversed a two-year slowdown, driven largely by rising natural gas prices and unprecedented electricity demand growth. Record data center construction in 2025 pushed commercial and industrial consumption higher. At the same time, grid hardening investments in response to extreme weather &mdash; wildfires in the West, hurricanes along the Gulf Coast, and winter storms in Texas &mdash; added infrastructure costs that utilities passed through to ratepayers.</p>
+        </div>
+
+
+        <!-- ============================
+             SECTION 04: FAQ
+             ============================ -->
+        <div class="ec-content-section" id="faq">
+            <div class="ec-section-header">
+                <span class="ec-section-num">04</span>
+                <h2>FAQ</h2>
+            </div>
+
+            <div class="ec-faq">
+                <details open>
+                    <summary>What is the average electricity rate in the US?</summary>
+                    <div class="ec-faq-answer">
+                        <p>The average U.S. electricity rate is <strong>18.05&cent;/kWh</strong> for residential customers and <strong>14.12&cent;/kWh</strong> for commercial customers as of May 2026. Rates range from 12.44&cent;/kWh in <a href="/electricity-prices-by-state/louisiana/">Louisiana</a> to 42.00&cent;/kWh in <a href="/electricity-prices-by-state/hawaii/">Hawaii</a>. The national average has risen 5.4% year-over-year. See the full <a href="#rates">state-by-state rate table</a> above for every state&rsquo;s current residential and commercial rates.</p>
+                    </div>
+                </details>
+                <details open>
+                    <summary>What state has the cheapest electricity?</summary>
+                    <div class="ec-faq-answer">
+                        <p><strong>Louisiana</strong> has the cheapest residential electricity at 12.44&cent;/kWh&mdash;31% below the national average&mdash;followed by <a href="/electricity-prices-by-state/idaho/">Idaho</a> (12.51&cent;), <a href="/electricity-prices-by-state/north-dakota/">North Dakota</a> (12.87&cent;), <a href="/electricity-prices-by-state/missouri/">Missouri</a> (13.01&cent;), and <a href="/electricity-prices-by-state/tennessee/">Tennessee</a> (13.12&cent;). For commercial rates, North Dakota is cheapest at 7.44&cent;/kWh. Low rates in these states are driven by abundant natural gas, hydroelectric power, and low population density. See the full <a href="#cheapest">top 10 cheapest states</a>.</p>
+                    </div>
+                </details>
+                <details open>
+                    <summary>What state has the most expensive electricity?</summary>
+                    <div class="ec-faq-answer">
+                        <p><strong>Hawaii</strong> has the most expensive electricity at 42.00&cent;/kWh&mdash;133% above the national average&mdash;because it imports petroleum for most power generation. <a href="/electricity-prices-by-state/california/">California</a> (33.75&cent;), <a href="/electricity-prices-by-state/massachusetts/">Massachusetts</a> (31.51&cent;), <a href="/electricity-prices-by-state/rhode-island/">Rhode Island</a> (31.30&cent;), and <a href="/electricity-prices-by-state/maine/">Maine</a> (29.55&cent;) round out the top five. Six of the ten most expensive states are in New England, with the Northeast dominating the list overall. Aging grid infrastructure and reliance on imported natural gas drive costs higher across the region. See the full <a href="#most-expensive">top 10 most expensive states</a>.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Why is my electric bill so high?</summary>
+                    <div class="ec-faq-answer">
+                        <p>High electric bills are typically caused by above-average rates in your state, seasonal usage spikes (AC in summer, heating in winter), inefficient appliances, or being on your utility&rsquo;s default rate instead of a competitive plan. In <a href="/map-deregulated-energy-markets/">deregulated states</a>, switching providers can save 15&ndash;30%. Check your cost per kWh on your bill and compare it to your state&rsquo;s average in the <a href="#rates">rate table above</a>&mdash;if you&rsquo;re paying more, you may be overpaying.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>How much does electricity cost per kWh?</summary>
+                    <div class="ec-faq-answer">
+                        <p>Electricity costs an average of <strong>18.05 cents per kWh</strong> for residential customers in the U.S. as of 2026. The cost per kWh varies dramatically by state: from 12.44&cent; in Louisiana to 42.00&cent; in Hawaii. Commercial rates average 14.12&cent;/kWh nationally, about 22% less than residential. Your actual rate also depends on your usage tier, plan type, and whether you live in a <a href="/map-deregulated-energy-markets/">regulated or deregulated market</a>.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can I choose my electricity provider?</summary>
+                    <div class="ec-faq-answer">
+                        <p>Yes, if you live in a deregulated state. <strong>14 states plus D.C.</strong> have competitive electricity markets where you can shop for a provider: Texas, Pennsylvania, Ohio, Illinois, New York, New Jersey, Connecticut, Delaware, Maine, Maryland, Massachusetts, New Hampshire, Rhode Island, and parts of others. Customers in deregulated markets save 15&ndash;30% on average by <a href="/providers/">comparing plans</a>. Your utility still delivers the power and handles outages&mdash;only the generation company changes.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Why are electricity rates going up?</summary>
+                    <div class="ec-faq-answer">
+                        <p>U.S. electricity rates rose 5.4% from 2025 to 2026, driven by rising natural gas prices, grid modernization and weather-hardening investments, increased demand from data centers and electric vehicles, and renewable energy transition costs. <a href="/electricity-prices-by-state/california/">California</a> (+8.9%), <a href="/electricity-prices-by-state/rhode-island/">Rhode Island</a> (+8.4%), and <a href="/electricity-prices-by-state/maine/">Maine</a> (+8.1%) saw the steepest increases. See the <a href="#trends">historical trend section</a> for how rates have changed over the past five years. Data sourced from the <a href="https://www.eia.gov/electricity/monthly/" rel="noopener" target="_blank">U.S. Energy Information Administration (EIA)</a>.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>What is a deregulated electricity market?</summary>
+                    <div class="ec-faq-answer">
+                        <p>A deregulated electricity market is one where consumers can choose their electricity supplier instead of being locked into a single utility. Your local utility still delivers the power and maintains the grid, but you pick which company generates it. <a href="/electricity-prices-by-state/texas/">Texas</a>, Ohio, Pennsylvania, and Massachusetts are the largest deregulated markets. Shopping for a competitive rate in these states can lower your bill by 15&ndash;30%. See our <a href="/map-deregulated-energy-markets/">deregulated energy markets map</a> for the full list.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>How can I lower my electricity bill?</summary>
+                    <div class="ec-faq-answer">
+                        <p>The fastest way to lower your electricity bill is to <a href="/signup/">compare providers</a> in deregulated states&mdash;switching can save 15&ndash;30% with zero lifestyle changes. Other strategies: switch to LED lighting, upgrade to Energy Star appliances, install a smart thermostat, seal air leaks, shift usage to off-peak hours, and consider rooftop solar if you own your home. Many utilities also offer free energy audits to identify savings opportunities.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+
+        <!-- ============================
+             SECTION 05: DATA SOURCES
+             ============================ -->
+        <div class="ec-content-section" id="sources">
+            <div class="ec-section-header">
+                <span class="ec-section-num">05</span>
+                <h2>Data Sources</h2>
+            </div>
+
+            <div class="ec-info-box">
+                <p>Rate data is sourced from the <a href="https://www.eia.gov/electricity/monthly/" rel="noopener" target="_blank">U.S. Energy Information Administration (EIA)</a>. Regional averages, year-over-year comparisons, and trend analysis are compiled internally by <a href="/about/">ElectricChoice.com&rsquo;s editorial team</a> (PUCT #BR190455, est. 2002). All data is reviewed and updated monthly. Last refresh: May 28, 2026.</p>
+                <p><a href="/electricity-prices-by-state/rates.csv" class="ec-download-link" download><i class="ri-download-2-line"></i> Download rate data (CSV)</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Table filter + sort + TOC + state highlight -->
+    <script>
+    document.querySelectorAll('.ec-table-search input').forEach(function(input) {
+        input.addEventListener('input', function() {
+            var filter = this.value.toLowerCase();
+            var tableId = this.getAttribute('data-table');
+            var table = document.getElementById(tableId);
+            if (!table) return;
+            var rows = table.querySelectorAll('tbody tr');
+            rows.forEach(function(row) {
+                if (row.classList.contains('ec-table-highlight')) return;
+                var state = row.cells[0].textContent.toLowerCase();
+                row.style.display = state.indexOf(filter) !== -1 ? '' : 'none';
+            });
+        });
+    });
+
+    (function() {
+        var sortState = {};
+        document.querySelectorAll('.ec-sortable').forEach(function(th) {
+            th.style.cursor = 'pointer';
+            th.addEventListener('click', function() {
+                var table = th.closest('table');
+                var tbody = table.querySelector('tbody');
+                var colIdx = parseInt(th.getAttribute('data-col'));
+                var sortType = th.getAttribute('data-sort');
+                var tableId = table.id || 'table';
+                var key = tableId + '-' + colIdx;
+                sortState[key] = sortState[key] === 'asc' ? 'desc' : 'asc';
+                var dir = sortState[key];
+                var rows = Array.from(tbody.querySelectorAll('tr'));
+                var highlight = rows.filter(function(r) { return r.classList.contains('ec-table-highlight'); });
+                var sortable = rows.filter(function(r) { return !r.classList.contains('ec-table-highlight'); });
+
+                sortable.sort(function(a, b) {
+                    var aVal, bVal;
+                    if (sortType === 'rate') {
+                        aVal = parseFloat(a.cells[colIdx].textContent);
+                        bVal = parseFloat(b.cells[colIdx].textContent);
+                    } else {
+                        aVal = parseFloat(a.cells[colIdx].textContent.replace(/[^-\d.]/g, ''));
+                        bVal = parseFloat(b.cells[colIdx].textContent.replace(/[^-\d.]/g, ''));
+                    }
+                    return dir === 'asc' ? aVal - bVal : bVal - aVal;
+                });
+
+                sortable.forEach(function(r) { tbody.appendChild(r); });
+                highlight.forEach(function(r) { tbody.appendChild(r); });
+
+                table.querySelectorAll('.ec-sortable i').forEach(function(icon) {
+                    icon.className = 'ri-arrow-up-down-line';
+                });
+                th.querySelector('i').className = dir === 'asc' ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line';
+            });
+        });
+    })();
+
+    (function() {
+        var tocLinks = document.querySelectorAll('.ec-toc a');
+        var sections = [];
+        tocLinks.forEach(function(link) {
+            var id = link.getAttribute('href').replace('#', '');
+            var el = document.getElementById(id);
+            if (el) sections.push({ id: id, el: el, link: link });
+        });
+        if (!sections.length) return;
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                var link = document.querySelector('.ec-toc a[href="#' + entry.target.id + '"]');
+                if (!link) return;
+                if (entry.isIntersecting) {
+                    tocLinks.forEach(function(l) { l.classList.remove('ec-toc-active'); });
+                    link.classList.add('ec-toc-active');
+                }
+            });
+        }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+        sections.forEach(function(s) { observer.observe(s.el); });
+    })();
+
+    (function() {
+        var stateNameMap = {
+            'Alabama':'AL','Alaska':'AK','Arizona':'AZ','Arkansas':'AR','California':'CA',
+            'Colorado':'CO','Connecticut':'CT','Delaware':'DE','Florida':'FL','Georgia':'GA',
+            'Hawaii':'HI','Idaho':'ID','Illinois':'IL','Indiana':'IN','Iowa':'IA','Kansas':'KS',
+            'Kentucky':'KY','Louisiana':'LA','Maine':'ME','Maryland':'MD','Massachusetts':'MA',
+            'Michigan':'MI','Minnesota':'MN','Mississippi':'MS','Missouri':'MO','Montana':'MT',
+            'Nebraska':'NE','Nevada':'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM',
+            'New York':'NY','North Carolina':'NC','North Dakota':'ND','Ohio':'OH','Oklahoma':'OK',
+            'Oregon':'OR','Pennsylvania':'PA','Rhode Island':'RI','South Carolina':'SC',
+            'South Dakota':'SD','Tennessee':'TN','Texas':'TX','Utah':'UT','Vermont':'VT',
+            'Virginia':'VA','Washington':'WA','West Virginia':'WV','Wisconsin':'WI','Wyoming':'WY'
+        };
+        fetch('https://ipinfo.io/json?token=95d9adcaa9eb11')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (!data.region) return;
+                var region = data.region;
+                document.querySelectorAll('#rates-table tbody tr').forEach(function(row) {
+                    if (row.classList.contains('ec-table-highlight')) return;
+                    var stateName = row.cells[0].textContent.trim();
+                    if (stateName === region || (stateNameMap[stateName] && stateNameMap[region] === stateNameMap[stateName])) {
+                        row.classList.add('ec-your-state');
+                    }
+                });
+            })
+            .catch(function() {});
+    })();
+    </script>
+
+    <!-- D3 US Map -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    var stateRates = {
+        "01":{name:"Alabama",abbr:"AL",rate:16.79},"02":{name:"Alaska",abbr:"AK",rate:26.57},
+        "04":{name:"Arizona",abbr:"AZ",rate:15.62},"05":{name:"Arkansas",abbr:"AR",rate:13.32},
+        "06":{name:"California",abbr:"CA",rate:33.75},"08":{name:"Colorado",abbr:"CO",rate:16.33},
+        "09":{name:"Connecticut",abbr:"CT",rate:27.84},"10":{name:"Delaware",abbr:"DE",rate:18.39},
+        "11":{name:"District of Columbia",abbr:"DC",rate:24.03},"12":{name:"Florida",abbr:"FL",rate:15.77},
+        "13":{name:"Georgia",abbr:"GA",rate:14.60},"15":{name:"Hawaii",abbr:"HI",rate:42.00},
+        "16":{name:"Idaho",abbr:"ID",rate:12.51},"17":{name:"Illinois",abbr:"IL",rate:18.82},
+        "18":{name:"Indiana",abbr:"IN",rate:17.42},"19":{name:"Iowa",abbr:"IA",rate:13.54},
+        "20":{name:"Kansas",abbr:"KS",rate:15.23},"21":{name:"Kentucky",abbr:"KY",rate:13.68},
+        "22":{name:"Louisiana",abbr:"LA",rate:12.44},"23":{name:"Maine",abbr:"ME",rate:29.55},
+        "24":{name:"Maryland",abbr:"MD",rate:22.40},"25":{name:"Massachusetts",abbr:"MA",rate:31.51},
+        "26":{name:"Michigan",abbr:"MI",rate:20.55},"27":{name:"Minnesota",abbr:"MN",rate:16.44},
+        "28":{name:"Mississippi",abbr:"MS",rate:14.53},"29":{name:"Missouri",abbr:"MO",rate:13.01},
+        "30":{name:"Montana",abbr:"MT",rate:14.33},"31":{name:"Nebraska",abbr:"NE",rate:13.19},
+        "32":{name:"Nevada",abbr:"NV",rate:13.83},"33":{name:"New Hampshire",abbr:"NH",rate:27.39},
+        "34":{name:"New Jersey",abbr:"NJ",rate:22.65},"35":{name:"New Mexico",abbr:"NM",rate:15.00},
+        "36":{name:"New York",abbr:"NY",rate:27.07},"37":{name:"North Carolina",abbr:"NC",rate:15.12},
+        "38":{name:"North Dakota",abbr:"ND",rate:12.87},"39":{name:"Ohio",abbr:"OH",rate:17.93},
+        "40":{name:"Oklahoma",abbr:"OK",rate:14.48},"41":{name:"Oregon",abbr:"OR",rate:16.23},
+        "42":{name:"Pennsylvania",abbr:"PA",rate:20.58},"44":{name:"Rhode Island",abbr:"RI",rate:31.30},
+        "45":{name:"South Carolina",abbr:"SC",rate:15.71},"46":{name:"South Dakota",abbr:"SD",rate:14.15},
+        "47":{name:"Tennessee",abbr:"TN",rate:13.12},"48":{name:"Texas",abbr:"TX",rate:16.18},
+        "49":{name:"Utah",abbr:"UT",rate:13.75},"50":{name:"Vermont",abbr:"VT",rate:24.89},
+        "51":{name:"Virginia",abbr:"VA",rate:16.43},"53":{name:"Washington",abbr:"WA",rate:14.12},
+        "54":{name:"West Virginia",abbr:"WV",rate:16.26},"55":{name:"Wisconsin",abbr:"WI",rate:18.45},
+        "56":{name:"Wyoming",abbr:"WY",rate:15.18}
+    };
+    var nationalAvg = 18.05;
+    var rateCategories = [
+        {min:0,max:13,label:"Very Low",color:"#10b981",description:"<13¢"},
+        {min:13,max:15,label:"Low",color:"#34d399",description:"13-15¢"},
+        {min:15,max:18,label:"Average",color:"#fbbf24",description:"15-18¢"},
+        {min:18,max:24,label:"Moderate",color:"#f97316",description:"18-24¢"},
+        {min:24,max:32,label:"High",color:"#ef4444",description:"24-32¢"},
+        {min:32,max:100,label:"Very High",color:"#991b1b",description:">32¢"}
+    ];
+    function getRateColor(rate){for(var i=0;i<rateCategories.length;i++){if(rate>=rateCategories[i].min&&rate<rateCategories[i].max)return rateCategories[i].color;}return rateCategories[rateCategories.length-1].color;}
+    function getRateCategory(rate){for(var i=0;i<rateCategories.length;i++){if(rate>=rateCategories[i].min&&rate<rateCategories[i].max)return rateCategories[i].label;}return rateCategories[rateCategories.length-1].label;}
+    var legendContainer=document.getElementById('ecusLegendItems');
+    if(legendContainer){rateCategories.forEach(function(cat){var item=document.createElement('div');item.className='ecus-legend-item';item.setAttribute('data-category',cat.label);var colorClass='cat-'+cat.label.toLowerCase().replace(/ /g,'');item.innerHTML='<div class="ecus-legend-color '+colorClass+'"></div><span class="ecus-legend-label">'+cat.label+'</span><span class="ecus-legend-range">'+cat.description+'</span>';legendContainer.appendChild(item);});}
+    var mapContainer=document.getElementById('ecusStateMap');
+    var tooltip=document.getElementById('ecusMapTooltip');
+    if(mapContainer&&typeof d3!=='undefined'){
+        var width=960,height=600;
+        var svg=d3.select('#ecusStateMap').append('svg').attr('viewBox','0 0 '+width+' '+height).attr('preserveAspectRatio','xMidYMid meet');
+        d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json').then(function(us){
+            var projection=d3.geoAlbersUsa().scale(1200).translate([width/2,height/2]);
+            var path=d3.geoPath().projection(projection);
+            var states=topojson.feature(us,us.objects.states).features;
+            svg.selectAll('path.ecus-state').data(states).enter().append('path').attr('class','ecus-state').attr('d',path)
+                .attr('fill',function(d){var fips=d.id.toString().padStart(2,'0');var sd=stateRates[fips];return sd?getRateColor(sd.rate):'#e5e7eb';})
+                .on('mouseover',function(event,d){var fips=d.id.toString().padStart(2,'0');var sd=stateRates[fips];if(sd&&tooltip){tooltip.querySelector('.ecus-tooltip-state').textContent=sd.name;tooltip.querySelector('.ecus-tooltip-rate-value').textContent=sd.rate.toFixed(2)+'¢/kWh';var diff=sd.rate-nationalAvg;var ct=Math.abs(diff)<0.5?'Near national average':diff>0?'<span class="higher">'+diff.toFixed(1)+'¢ above</span> national avg':'<span class="lower">'+Math.abs(diff).toFixed(1)+'¢ below</span> national avg';tooltip.querySelector('.ecus-tooltip-comparison').innerHTML=ct;tooltip.classList.add('ecus-visible');}})
+                .on('mousemove',function(event){if(tooltip){var cr=document.querySelector('.ecus-map-container').getBoundingClientRect();var x=event.clientX-cr.left+15;var y=event.clientY-cr.top-10;if(x+200>cr.width)x=event.clientX-cr.left-220;if(y<0)y=10;tooltip.style.left=x+'px';tooltip.style.top=y+'px';}})
+                .on('mouseout',function(){if(tooltip)tooltip.classList.remove('ecus-visible');})
+                .on('click',function(event,d){var fips=d.id.toString().padStart(2,'0');var sd=stateRates[fips];if(!sd)return;var validStates={'TX':'/electricity-prices-by-state/texas/','OH':'/electricity-prices-by-state/ohio/','PA':'/electricity-prices-by-state/pennsylvania/','CT':'/electricity-prices-by-state/connecticut/','MD':'/electricity-prices-by-state/maryland/','NJ':'/electricity-prices-by-state/new-jersey/','NH':'/electricity-prices-by-state/new-hampshire/','NY':'/electricity-prices-by-state/new-york/','IL':'/electricity-prices-by-state/illinois/','DE':'/electricity-prices-by-state/delaware/','ME':'/electricity-prices-by-state/maine/','MA':'/electricity-prices-by-state/massachusetts/','RI':'/electricity-prices-by-state/rhode-island/','DC':'/electricity-prices-by-state/washington-dc/','SC':'/electricity-prices-by-state/south-carolina/','VA':'/electricity-prices-by-state/virginia/','CA':'/electricity-prices-by-state/california/','FL':'/electricity-prices-by-state/florida/','GA':'/electricity-prices-by-state/georgia/','MI':'/electricity-prices-by-state/michigan/','NC':'/electricity-prices-by-state/north-carolina/','AZ':'/electricity-prices-by-state/arizona/','IN':'/electricity-prices-by-state/indiana/','WA':'/electricity-prices-by-state/washington/','TN':'/electricity-prices-by-state/tennessee/','NV':'/electricity-prices-by-state/nevada/','LA':'/electricity-prices-by-state/louisiana/','CO':'/electricity-prices-by-state/colorado/','OR':'/electricity-prices-by-state/oregon/','KY':'/electricity-prices-by-state/kentucky/','MN':'/electricity-prices-by-state/minnesota/','AL':'/electricity-prices-by-state/alabama/','HI':'/electricity-prices-by-state/hawaii/','AK':'/electricity-prices-by-state/alaska/','IA':'/electricity-prices-by-state/iowa/','AR':'/electricity-prices-by-state/arkansas/','OK':'/electricity-prices-by-state/oklahoma/','UT':'/electricity-prices-by-state/utah/','WV':'/electricity-prices-by-state/west-virginia/','WI':'/electricity-prices-by-state/wisconsin/','ID':'/electricity-prices-by-state/idaho/','KS':'/electricity-prices-by-state/kansas/','MS':'/electricity-prices-by-state/mississippi/','MO':'/electricity-prices-by-state/missouri/','MT':'/electricity-prices-by-state/montana/','NE':'/electricity-prices-by-state/nebraska/','NM':'/electricity-prices-by-state/new-mexico/','ND':'/electricity-prices-by-state/north-dakota/','SD':'/electricity-prices-by-state/south-dakota/','VT':'/electricity-prices-by-state/vermont/','WY':'/electricity-prices-by-state/wyoming/'};if(validStates[sd.abbr])window.location.href=validStates[sd.abbr];});
+            svg.append('path').datum(topojson.mesh(us,us.objects.states,function(a,b){return a!==b;})).attr('fill','none').attr('stroke','#ffffff').attr('stroke-width',1).attr('d',path);
+            document.querySelectorAll('.ecus-legend-item').forEach(function(item){
+                item.addEventListener('mouseenter',function(){var category=this.getAttribute('data-category');svg.selectAll('.ecus-state').style('opacity',function(d){var fips=d.id.toString().padStart(2,'0');var sd=stateRates[fips];return sd&&getRateCategory(sd.rate)===category?1:0.25;});});
+                item.addEventListener('mouseleave',function(){svg.selectAll('.ecus-state').style('opacity',1);});
+            });
+        }).catch(function(error){console.error('Error loading US map data:',error);mapContainer.innerHTML='<p style="padding:40px;text-align:center;color:#6b7280;">Map loading failed. Please refresh the page.</p>';});
+    }
+    });
+    </script>
+
+        <link rel="stylesheet" href="/html/assets/css/ec-footer.css?v4">
+    <footer class="footer-shell">
+        <!-- Landscape Image at Top -->
+        <div class="footer-landscape">
+            <picture>
+                <source media="(max-width: 680px)" srcset="/html/assets/img/footer-illustration-sm.webp" type="image/webp">
+                <source media="(max-width: 680px)" srcset="/html/assets/img/footer-illustration-sm.png" type="image/png">
+                <source media="(min-width: 681px)" srcset="/html/assets/img/footer-illustration-lg.webp" type="image/webp">
+                <source media="(min-width: 681px)" srcset="/html/assets/img/footer-illustration-lg.png" type="image/png">
+                <img src="/html/assets/img/footer-illustration-lg.webp" alt="" aria-hidden="true" loading="lazy">
+            </picture>
+        </div>
+
+        <!-- Main Footer Content -->
+        <div class="footer-content">
+            <!-- CTA Section -->
+            <section class="footer-cta" aria-labelledby="footer-cta-heading">
+                <div class="footer-cta-inner">
+                    <div class="cta-form">
+                        <form id="footerZipForm" method="post" action="/utility/validate">
+                            <input type="hidden" name="api_key" value="4cfe504" />
+                            <input type="hidden" name="page_url" id="footerPageUrl" value="" />
+                            <input type="hidden" name="page_id" value="footer" />
+                            <input type="hidden" name="page_title" value="Footer CTA" />
+                            <input type="hidden" name="esiid" value="" />
+                            <input type="hidden" name="service_type" value="not_set" />
+                            <div class="zip-pill">
+                                <div class="zip-pill-input">
+                                    <i class="ri-map-pin-2-line" aria-hidden="true"></i>
+                                    <input id="zip-footer-v3" class="zip-input" type="tel" name="zip" inputmode="numeric" pattern="[0-9]{5}" placeholder="Enter ZIP code" maxlength="5" aria-label="ZIP code" required />
+                                </div>
+                                <button class="zip-pill-btn" type="submit">
+                                    <span>Compare Rates</span>
+                                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </form>
+                        <script>document.getElementById('footerPageUrl').value = window.location.href;</script>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Links -->
+            <div class="footer-links">
+                <div class="footer-links-inner">
+                    <div class="links-grid" aria-label="Footer links">
+                        <!-- Brand Column -->
+                        <div class="links-col links-col--brand">
+                            <a href="/" class="footer-logo">
+                                Electric<span class="logo-text"> Choice</span>
+                            </a>
+                            <p class="brand-tagline">Compare electricity rates from 75+ providers. Trusted by over 5 million Texans since 2003.</p>
+                            <div class="footer-social">
+                                <a href="https://facebook.com/ElectricChoice" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                                    <svg width="16" height="16" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true"><path d="M80 299.3V512h116V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4.4 37 1.2V7.9C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg>
+                                </a>
+                                <a href="https://twitter.com/ElectricChoice" class="social-link" aria-label="X (Twitter)" target="_blank" rel="noopener">
+                                    <svg width="16" height="16" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Texas Cities -->
+                        <div class="links-col">
+                            <h4>Texas Cities</h4>
+                            <a href="/electricity-prices-by-state/texas/houston/">Houston</a>
+                            <a href="/electricity-prices-by-state/texas/dallas/">Dallas</a>
+                            <a href="/electricity-prices-by-state/texas/fort-worth/">Fort Worth</a>
+                            <a href="/electricity-prices-by-state/texas/corpus-christi/">Corpus Christi</a>
+                        </div>
+
+                        <!-- Resources -->
+                        <div class="links-col">
+                            <h4>Resources</h4>
+                            <a href="/blog/">Blog</a>
+                            <a href="/solar/">Solar</a>
+                            <a href="/gas/">Natural Gas</a>
+                            <a href="/map-deregulated-energy-markets/">Deregulation Map</a>
+                            <a href="/utilities/">Texas Utilities</a>
+                            <a href="/esi-id/">ESI-ID Lookup</a>
+                        </div>
+
+                        <!-- Company -->
+                        <div class="links-col">
+                            <h4>Company</h4>
+                            <a href="/about/">About Us</a>
+                            <a href="/contact/">Contact</a>
+                            <a href="tel:8009743020" class="phone-link">800-974-3020</a>
+                            <p class="contact-info">Tyler, Texas 75703<br>PUCT #BR190455</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legal Bar -->
+            <div class="footer-legal">
+                <div class="legal-inner">
+                    <span class="legal-copy">&copy; 2026 Eisenbach Consulting, LLC. All rights reserved.</span>
+                    <nav class="legal-links" aria-label="Legal">
+                        <a href="/privacy/">Privacy</a>
+                        <a href="/terms/">Terms</a>
+                        <a href="/licenses-certifications/">Trust &amp; Licensing</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Navigation + Modal JavaScript -->
+    <script src="/html/assets/js/ec-footer.js?v4"></script>
+
+</body>
+</html>
