@@ -20,6 +20,8 @@ Decisioni: vedi ADR `vault/decisions/2026-05-26_*.md` (3 ADR: three-layer split,
 
 Step futuri: snapshot-diff (al prossimo crawl SF), GSC layer, schema.org, dashboard live.
 
+**HANDOFF 2026-05-29**: design del generatore structured data fatto in sessione grill (14 Tipi di pagina → 8 pattern schema.org, success criterion 50/50 rich+GEO) → **`structured-data-design.md`**. Structured data ora **in PAUSA** (Ale fa analisi dati prima). **Focus prossima sessione = DASHBOARD** (vedi § Dashboard handoff in `structured-data-design.md`). Nuovo termine canonico **"Tipo di pagina"** aggiunto a `CONTEXT.md`.
+
 Contesto storico e decisioni iniziali: vedi `RECAP.md`.
 
 Contesto storico e decisioni iniziali: vedi `RECAP.md`.

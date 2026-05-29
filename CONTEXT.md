@@ -59,6 +59,10 @@ _Avoid_: trattare le 51 madri di `/compara/` come entità uniformi.
 Top 3 Fornitori curati a mano dentro una Pagina verticale, con logo + nome + prezzo. Posizioni 1/2/3 sostituibili. Enel = caso speciale (no-logo per regole brand).
 _Avoid_: cluster (è altro concetto), card cluster, top 3, ranking, classifica.
 
+**Tipo di pagina** (canonical 2026-05-29):
+Classificazione di una pagina per template + intento di ricerca, ortogonale al Cluster. Un Cluster contiene N Tipi; un Tipo attraversa N Cluster. È la chiave che determina quale pattern schema.org si applica alla pagina. I valori sono i nomi-pagina già nel glossario (Scheda offerta, Pagina offerte fornitore, Pagina verticale, Pagina x-or-y, Pagina compara) più i Tipi non-offerta (brand hub fornitore, recensioni, how-to/operazione, concetto informativo, blog/news, corporate) — tassonomia completa in `work/entity/`.
+_Avoid_: Cluster (è blocco di pagine per path), categoria, template (è solo la metà tecnica, manca l'intento), archetype, page type (italiano è canonical).
+
 **Cluster**:
 Blocco di pagine del sito sotto un path di secondo livello. In v2 era limitato a `/luce-gas/<X>/`; in v3 (current) scope esteso a tutto papernest.it, quindi anche `/blog/`, `/news/`, `/business-model/`, ecc. Unità di analisi del progetto `entity`. "Tutte le pagine del cluster compara" = tutte le pagine sotto `/luce-gas/compara/`.
 _Avoid_: card cluster (è il blocco UI), sezione (generico), categoria.
@@ -187,6 +191,8 @@ _Avoid_: archive, storage.
 - Il **Grafo-sito CMS** contiene 1 **Cluster map** (N Cluster) + 1 **KG entità**
 - L'**Internal linking database** è prescrittivo (anchor consigliati); il **Grafo-sito CMS/crawl** sono descrittivi. Drift tra prescrittivo e descrittivo = candidato fix di internal linking
 - Una **Cluster map** copre N **Cluster**; un **Cluster** raggruppa le pagine di una sezione `/luce-gas/<X>/`
+- Un **Cluster** contiene pagine di N **Tipi di pagina**; un **Tipo di pagina** attraversa N **Cluster** (le due classificazioni sono ortogonali)
+- Ogni **Tipo di pagina** mappa a 1 **Pattern schema.org**; più Tipi possono condividere lo stesso Pattern (relazione N:1 Tipo → Pattern). Es. Guida informativa e Concetto energia condividono `Article + FAQPage`
 
 ## Example dialogue
 
@@ -205,3 +211,4 @@ _Avoid_: archive, storage.
 - "costanti" e "prezzi" — risolto: **Costanti** è output CSV WP, "prezzi" è il dato dentro snapshot ARERA.
 - "knowledge graph" usato per due grafi diversi — risolto: **Grafo-sito** (pagine+link papernest.it, progetto entity) vs **KG-codice** (architettura sorgente, understand-anything). Mai "knowledge graph" da solo.
 - "cluster" usato per blocco UI E blocco di pagine — risolto: **Cluster** = blocco di pagine di una sezione `/luce-gas/<X>/`; **Card cluster** = blocco UI 6 card in Pagina verticale.
+- "tipo di pagina" vs "cluster" — risolto: **Tipo di pagina** = template+intento (chiave per schema.org), **Cluster** = blocco di pagine per path. Ortogonali: un Cluster contiene più Tipi. Mai usare Cluster come chiave per scegliere lo schema.
