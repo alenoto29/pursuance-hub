@@ -110,6 +110,10 @@ _Avoid_: PR (è il progetto/engine specifico, non sinonimo di outreach), contatt
 Progetto `work/new-off-page/PR/`. Pipeline outreach topic-driven: dato il Topic di un report (es. Nucleare), scopre giornalisti IT in target, ne trova l'email, popola la CSV locked in `<TOPIC>/INPUT/`. Distinto da outreach-planner (vedi **Outreach**). Output organizzato per cartella-topic (`NUCLEARE/`, ...).
 _Avoid_: PR come sinonimo generico di Off-page o Outreach.
 
+**WHALE (progetto)**:
+Progetto `work/new-off-page/WHALE/` per monitorare il workflow Whale/off-page come CRM: campagne, report prodotti, destinatari, invii, placement/backlink, metriche e storico import. Distinto dalla skill Whale, che genera il DOCX.
+_Avoid_: usare WHALE project e Whale skill come se fossero lo stesso oggetto.
+
 **Giornalista in target / Target score**:
 Quanto un giornalista è rilevante per un Topic, misurato da evidenze (n. articoli on-topic, tema in titolo, recency, author page, beat abituale) su scala 0–100. **"Target over DR"** = il ranking outreach premia il target_score, NON il DR; il DR (autorità dominio) è solo tie-breaker. Un verticale energia super-in-target batte un generalista alto-DR che ha toccato il tema una volta.
 _Avoid_: rilevanza (generico), DR-first (il DR non è la chiave di ranking).
@@ -124,7 +128,7 @@ _Avoid_: verificata (riservato a tier A), email valida (ambiguo).
 
 **Whale**:
 Skill specifica `whale-offpage-seo` che genera articolo DOCX con introduzione fissa Teresa Monaco + delimitatori INIZIO/FINE. Sotto-categoria di Off-page.
-_Avoid_: usare "whale" come sinonimo di off-page generico.
+_Avoid_: usare "whale" come sinonimo di off-page generico o confonderla con **WHALE (progetto)**.
 
 **Internal linking database**:
 File `work/internal-linking-database.md` (787 pagine, agg. 2026-05-26) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato. Output di `entity/scripts/08_regen_linking_db.py`.

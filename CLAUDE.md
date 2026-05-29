@@ -99,7 +99,7 @@ Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUN
 2. Quale skill invocare → consultare **[`personal/skills/ROUTING.md`](personal/skills/ROUTING.md)** (fonte autorevole)
 3. Comandi **solo se servono** (non preventivamente):
    - Verifica deps Python globali → solo se script le importa (§ Setup)
-   - Contract check cross-progetto → **eseguire PRIMA di pipeline** che tocca `off-page/`, `spec_offerte_ready/`, `outreach-publishers/`, `outreach-engine/`, `personal/skills/ROUTING.md` (§ Testing & Contract Check)
+   - Contract check cross-progetto → **eseguire PRIMA di pipeline** che tocca `off-page/`, `spec_offerte_ready/`, `new-off-page/outreach-publishers/`, `new-off-page/outreach-engine/`, `personal/skills/ROUTING.md` (§ Testing & Contract Check)
 
 ## Architettura: spec-driven
 
@@ -108,6 +108,16 @@ Skill = SPEC eseguibile (markdown struttura fissa: `Intent → Gotchas → Runti
 - **Gotchas** obbligatorie. Feedback loop: `fallimento → Gotcha update → fix → commit insieme`
 - **Output Contract** obbligatorio tra skill in pipeline (template `personal/skills/skill-builder/SKILL.md § Anatomia`)
 - **Orchestrazione L4**: Pipeline (sequenziale + `.tmp/`), Fan-out (parallelo → merge), Gate (approvazione umana)
+
+### Tre meccanismi spec — non confondere
+
+| Meccanismo | Cosa specifica | Dove | Quando |
+|---|---|---|---|
+| **Skill** | COME eseguire un task ripetibile | `*/skills/*/SKILL.md` | crea/modifica → **skill-builder** |
+| **ADR** | Decisione hard-to-reverse già presa | `vault/decisions/YYYY-MM-DD_*.md` | scelta architetturale → **grill-with-docs** |
+| **OpenSpec change** | COSA costruire (proposal + specs + tasks) prima di codice | `<progetto>/openspec/changes/<nome>/` | feature spec-driven → skill **openspec** |
+
+**OpenSpec**: CLI `@fission-ai/openspec` (globale `~/.local/bin`, v1.3.1). Flusso `propose → apply → archive`. `openspec init` è **per-progetto** (genera slash `/opsx:*` + scaffold `openspec/`). Hub root già inizializzato (`openspec/` presente). Skill `personal/skills/openspec/SKILL.md` guida la CLI; route 18a in ROUTING.md. NON per skill interne (→ skill-builder) né ADR (→ vault). Sorgente CLI clonato in `personal/OpenSpec/` (repo `.git` proprio, gitignored — non committare).
 
 ### Dove vivono le skill
 
@@ -123,6 +133,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 - HTML/CSS papernest → **ppn-design-system** (gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima)
 - "genera scheda offerta" → **offer-page-generator** (pipeline obbligatoria)
 - Task `study/python/` → **exercise-reviewer** (MAI scrivere codice per Alessandro)
+- "openspec" / "proponi una change" / spec-driven → **openspec** (CLI wrapper, flusso propose→apply→archive)
 - Task specifico di un progetto → leggere CLAUDE.md del progetto
 
 ## Progetti — leggere SEMPRE l'entry point locale prima di operare
@@ -133,8 +144,11 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
 | off-page | `work/off-page/` | CLAUDE.md |
 | design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
-| outreach-publishers | `work/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend, `skills/outreach-planner/`) | CLAUDE.md + `backend/README.md` |
-| outreach-engine | `work/outreach-engine/` | CLAUDE.md |
+| **new-off-page** | `work/new-off-page/` | — (gruppo off-page: contiene `outreach-publishers/`, `outreach-engine/`, `operating-system/`, `PR/`, `WHALE/`) |
+| outreach-publishers | `work/new-off-page/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend, `skills/outreach-planner/`) | CLAUDE.md + `backend/README.md` |
+| outreach-engine | `work/new-off-page/outreach-engine/` | CLAUDE.md |
+| PR | `work/new-off-page/PR/` | CLAUDE.MD (engine outreach topic-driven: scopre giornalisti IT nuovi per topic report → CSV locked. Opus pianifica 1×/topic, Sonnet discovery via `skills/journalist-finder/`, Python scoring/QA. Pilot per topic: NUCLEARE, CHAMPIONS. Email tier A/B/C col R, MAI inventare. ADR `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`) |
+| WHALE | `work/new-off-page/WHALE/` | — (dashboard off-page IT: xlsx DB publishers + `tools/build_whale_dashboard_data.py`) |
 | arera | `work/arera/` | CLAUDE.md |
 | costanti | `work/costanti/` | CLAUDE.md |
 | x-or-y | `work/x or Y/` (path con spazio — quotare: `cd "work/x or Y/"`) | SPEC.md + CURRENT_STATE.md + DEPLOY_CHECKLIST.md |
@@ -146,7 +160,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | pag-verticali-offerte | `work/pag-verticali-offerte/` | CLAUDE.md (root + `offerte-vert/` + `fornitori-vert/`) |
 | fornitori-vert | `work/pag-verticali-offerte/fornitori-vert/` | CLAUDE.md + skill `skills/generate-supplier-page/` (Phase A+B+C+D done, pilot A2A 4 sibling 16/16 PASS, Eni next). Spec+plan in `docs/superpowers/` (2026-05-06) |
 | entity | `work/entity/` | CLAUDE.md (step 2: pipeline v2 + viz drill-down, 418/419 fornitori, scripts `00_parse_export` → `03_viz`). Spec+plan in `docs/superpowers/specs/2026-05-15-*`. **Limit-guard**: avvisare prima di task pesanti — Alessandro su Pro (non Max) |
-| operating-system | `work/operating-system/` | CLAUDE.md (**privato — NON condividere con collega**). Digital acquisition cluster OS: rituale mattutino, night-run Ollama+DeepSeek in `night-runs/<date>/`, cluster status A2A→Eni→... Paper trail decisioni in `vault/YYYY-MM-DD_decision-<slug>.md` |
+| operating-system | `work/new-off-page/operating-system/` | CLAUDE.md (**privato — NON condividere con collega**). Digital acquisition cluster OS: rituale mattutino, night-run Ollama+DeepSeek in `night-runs/<date>/`, cluster status A2A→Eni→... Paper trail decisioni in `vault/YYYY-MM-DD_decision-<slug>.md` |
 | compara_podi | `work/compara_podi/` | — (9 subdir podi: luce/gas/condominio/giovani/..., naviga) |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | team-kit | `work/team-kit/` | CLAUDE.md |
@@ -164,7 +178,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 
 Progetti inattivi → [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md)
 
-WIP/scratch in `work/` senza entry point (HTML statici o draft, non trattare come progetti strutturati): `ai-seo-course/`, `comparatore-fashion/`, `energy-comparator-lab/`, `octopus/`, `tools-brainstorming/`, `context/` (vuoto), `workflows/` (vuoto). Verificare contenuto prima di operare.
+WIP/scratch in `work/` senza entry point (HTML statici o draft, non trattare come progetti strutturati): `ai-seo-course/`, `comparatore-fashion/`, `energy-comparator-lab/`, `octopus/`, `tools-brainstorming/`, `context/` (vuoto), `workflows/` (vuoto), `ueueue/` (HTML draft), `test.html`, `istat-2026-brief.html`. Verificare contenuto prima di operare.
 
 ## Setup
 
@@ -175,7 +189,7 @@ python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"   # solo
 python3 -c "import graphify" 2>/dev/null && echo "graphify OK" || echo "MISSING: pip install graphifyy"
 ```
 
-`requirements.txt` per-progetto (autorevoli): `work/sentiment-energia/`, `work/recensioni-sentiment/`, `work/outreach-publishers/backend/`, `work/x or Y/`. Altre deps → CLAUDE.md locale.
+`requirements.txt` per-progetto (autorevoli): `work/sentiment-energia/`, `work/recensioni-sentiment/`, `work/new-off-page/outreach-publishers/backend/`, `work/x or Y/`. Altre deps → CLAUDE.md locale.
 
 ### Gotchas comuni
 
@@ -196,7 +210,8 @@ Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + 
 - `work/team-kit/` = copia portabile Design System + skill condivise
 - `work/skills/arera-comparator/` opera su snapshot in `work/arera/`
 - `work/costanti/` legge snapshot ARERA da `work/arera/[date]/` (formato canonical `YYYY-MM-DD`, es. `2026-05-18`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline pre-flight, vedi ADR `2026-05-19_costanti-snapshot-date-yyyymmdd.md`) per CSV WP costanti (fuori repo)
-- `work/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io. Stack `flask`+`gunicorn`+`orjson`+`Flask-Compress`+`brotli`. Perf: orjson+compress+etag+batched audit (commit `e1470c5`). `work/outreach-engine/` userà API invece di `data.json` (refactor Fase 5)
+- `work/new-off-page/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io. Stack `flask`+`gunicorn`+`orjson`+`Flask-Compress`+`brotli`. Perf: orjson+compress+etag+batched audit (commit `e1470c5`). `work/new-off-page/outreach-engine/` userà API invece di `data.json` (refactor Fase 5)
+- `work/new-off-page/PR/` — engine outreach topic-driven, distinto da `outreach-publishers` (DB contatti noti): PR SCOPRE giornalisti nuovi. Legge `data.json` per `dr_lookup.json` (tie-breaker DR). Pilot per topic in subdir `NUCLEARE/`, `CHAMPIONS/`
 - `work/fix-revamp-acq/a2a/` — ex `work/a2a-seo-audit/` (migrato 2026-05-28). Output SERP audit 2026-05-05 (21 keyword, 4 nuove pagine). Snapshot riusabile da off-page/x-or-y
 
 ## Testing & Contract Check
@@ -227,7 +242,7 @@ python3 work/skills/input-sanitizer/tests/run_tests.py      # 8 sample (7 malici
 **Backend outreach-publishers** — dev locale + test:
 
 ```bash
-cd work/outreach-publishers/backend
+cd work/new-off-page/outreach-publishers/backend
 pip install -r requirements.txt
 python3 app.py                                              # dev server
 python3 -m pytest tests/                                    # test suite (se presente)
