@@ -32,11 +32,13 @@ def main() -> None:
     ap.add_argument("--topic-dir", required=True)
     args = ap.parse_args()
     topic_root = PR_ROOT / args.topic_dir
-    csv_path = next((topic_root / "INPUT").glob("*.csv"))
-    scored = json.loads((topic_root / ".tmp" / "scored.json").read_text(encoding="utf-8"))
     plan_files = list((topic_root / "PLAN").glob("*_plan.json"))
     plan = json.loads(plan_files[0].read_text(encoding="utf-8")) if plan_files else {}
+    csv_subdir = plan.get("csv_input_subdir", "INPUT")
+    csv_path = next((topic_root / csv_subdir).glob("*.csv"))
+    scored = json.loads((topic_root / ".tmp" / "scored.json").read_text(encoding="utf-8"))
     floor = plan.get("thresholds", {}).get("target_floor", 40)
+    conf_col = plan.get("confidence_col_index", 17)
 
     # mappa email_lower -> (score, set evidenze emails)
     by_email, by_ns = {}, {}
@@ -61,7 +63,7 @@ def main() -> None:
     # check righe engine
     engine_rows = 0
     for n, r in enumerate(rows[2:], start=3):
-        r = r + [""] * (18 - len(r))
+        r = r + [""] * (conf_col + 1 - len(r))
         email = r[10].strip().lower()
         ns = f"{r[7].strip().lower()}|{r[8].strip().lower()}"
         rec = by_email.get(email) or by_ns.get(ns)
@@ -73,8 +75,8 @@ def main() -> None:
             errors.append(f"{tag}: Example Article (D) vuoto")
         if rec["score"] < floor:
             errors.append(f"{tag}: target_score {rec['score']} < floor {floor}")
-        rcell = r[17].lower()
-        # tier dal label in R
+        rcell = r[conf_col].lower()
+        # tier dal label in confidence col
         if "a-confirmed" not in rcell:  # tier B o C
             if "confirmed=false" not in rcell:
                 errors.append(f"{tag}: tier B/C senza confirmed=false in col R ('{r[17]}')")

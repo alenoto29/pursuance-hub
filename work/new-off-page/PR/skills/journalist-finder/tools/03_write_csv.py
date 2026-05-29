@@ -63,28 +63,32 @@ def main() -> None:
     ap.add_argument("--topic-dir", required=True)
     args = ap.parse_args()
     topic_root = PR_ROOT / args.topic_dir
-    csv_files = list((topic_root / "INPUT").glob("*.csv"))
+    plan_files = list((topic_root / "PLAN").glob("*_plan.json"))
+    plan = json.loads(plan_files[0].read_text(encoding="utf-8")) if plan_files else {}
+    # support per-topic CSV subdir (default INPUT/, override via plan.csv_input_subdir)
+    csv_subdir = plan.get("csv_input_subdir", "INPUT")
+    csv_files = list((topic_root / csv_subdir).glob("*.csv"))
     if not csv_files:
-        raise SystemExit(f"CSV mancante in {topic_root/'INPUT'}")
+        raise SystemExit(f"CSV mancante in {topic_root / csv_subdir}")
     csv_path = csv_files[0]
     dr_lookup = json.loads((PR_ROOT / "data" / "dr_lookup.json").read_text(encoding="utf-8"))
     scored = json.loads((topic_root / ".tmp" / "scored.json").read_text(encoding="utf-8"))
-    plan_files = list((topic_root / "PLAN").glob("*_plan.json"))
-    plan = json.loads(plan_files[0].read_text(encoding="utf-8")) if plan_files else {}
     run_date = plan.get("run_date", "2026-05-29")
     batch = f"{run_date[8:10]}/{run_date[5:7]}"  # DD/MM
+    # confidence column index: default 17 (col R), override if that col is already used
+    conf_col = plan.get("confidence_col_index", 17)
 
     with csv_path.open(encoding="utf-8") as f:
         rows = list(csv.reader(f))
     if len(rows) < 2:
         raise SystemExit("CSV malformato: meno di 2 righe header")
     width = max(len(r) for r in rows)
-    width = max(width, 18)  # garantisci colonna R
+    width = max(width, conf_col + 1)
     rows = [r + [""] * (width - len(r)) for r in rows]
 
-    # header R (riga 2, indice 1, colonna R = indice 17)
-    if not rows[1][17].strip():
-        rows[1][17] = COL_R_HEADER
+    # header confidence col (riga 2, indice 1)
+    if not rows[1][conf_col].strip():
+        rows[1][conf_col] = COL_R_HEADER
 
     # indice righe esistenti (dalla riga 3 in poi)
     existing = set()
@@ -119,7 +123,7 @@ def main() -> None:
         new[14] = "New Contact"                          # O On our DB
         new[15] = ""                                       # P Can send now
         new[16] = c.get("mobile", "")                    # Q Mobile
-        new[17] = conf_label(be)                         # R Email confidence
+        new[conf_col] = conf_label(be)                   # confidence col (R default, S for topics with R occupied)
         rows.append(new)
         existing.add(key)
         added += 1

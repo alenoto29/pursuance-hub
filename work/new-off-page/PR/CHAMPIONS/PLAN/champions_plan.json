@@ -1,0 +1,72 @@
+{
+  "topic": "Champions League",
+  "run_date": "2026-05-29",
+  "writing_angle": "quanto costa (in termini di consumi energetici / impatto in bolletta) guardare la Champions League - angolo lifestyle + costi, non sport puro",
+
+  "topic_core": ["champions league", "finale champions", "UCL", "calcio", "partita champions"],
+  "topic_expansion": ["bolletta", "quanto costa", "costo energia", "consumi energetici", "risparmio bollette", "tv e consumi", "sport e costi", "lifestyle", "costo della vita"],
+
+  "_target_profile": "NON giornalisti sportivi puri (già coperti: Eurosport/TuttoSport/CalcioFinanza/UltimoUomo). Cercare: (1) generalisti lifestyle/cultura che citano il calcio; (2) personal finance / 'quanto costa' blog; (3) consumer media (altroconsumo, sostariffe, facile.it); (4) generalisti che trattano sport come fenomeno sociale/economico.",
+
+  "already_in_csv": [
+    "Samuele Fortino (eurosport.it)",
+    "Matteo Mombelli (businesspeople.it)",
+    "Redazione (ultimouomo.it)",
+    "Filippo Conticello (corriere.it)",
+    "SportEconomy (sporteconomy.it)",
+    "Antonino Milone (tuttosport.it)",
+    "Lorenzo Lucchesi (calcioefinanza.it)"
+  ],
+
+  "seed_publishers": [
+    "money.it", "quifinanza.it", "sostariffe.it", "altroconsumo.it",
+    "fanpage.it", "huffingtonpost.it", "ilpost.it", "wired.it",
+    "panorama.it", "vanityfair.it", "grazia.it", "donnamoderna.com",
+    "cosmopolitan.com/it", "style.corriere.it", "ilgiornale.it",
+    "corriere.it", "repubblica.it", "lastampa.it",
+    "ilsole24ore.com", "ilfattoquotidiano.it", "editorialedomani.it",
+    "today.it", "open.online", "formiche.net",
+    "segugio.it", "facile.it", "investireoggi.it", "trend-online.com"
+  ],
+
+  "scoring_weights": {
+    "on_topic_articles": 35,
+    "headline_match": 25,
+    "recency": 20,
+    "author_page": 10,
+    "topic_focus": 10
+  },
+
+  "thresholds": {
+    "dr_floor": 50,
+    "target_floor": 35,
+    "cap_total": 25,
+    "per_publisher": 1
+  },
+
+  "confidence_col_index": 18,
+  "_note_conf_col": "Col R (index 17) già occupata da 'TEMPLATE X FORM DA INVIARE'. Confidence va in col S (index 18).",
+
+  "csv_input_subdir": "input",
+  "_note_csv_dir": "CHAMPIONS usa 'input/' (minuscolo) invece di 'INPUT/'. Il tool deve leggere questo override.",
+
+  "email_pattern_hints": {
+    "corriere.it": "finitial+surname",
+    "rcs.it": "finitial+surname",
+    "repubblica.it": "finitial+surname",
+    "ilsole24ore.com": "first.last",
+    "huffpost.it": "first.last",
+    "huffingtonpost.it": "first.last",
+    "money.it": "first.last",
+    "today.it": "first.last",
+    "fanpage.it": "first.last",
+    "open.online": "first.last",
+    "ilfattoquotidiano.it": "first.last",
+    "wired.it": "first.last"
+  },
+
+  "publisher_email_domain": {
+    "corriere.it": "rcs.it",
+    "huffingtonpost.it": "huffpost.it"
+  }
+}
