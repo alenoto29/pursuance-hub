@@ -1,0 +1,49 @@
+{
+  "topic": "Nucleare",
+  "run_date": "2026-05-29",
+  "writing_angle": "nucleare generale in Italia legato all'energia (ritorno al nucleare, SMR, mix energetico, transizione)",
+
+  "topic_core": ["nucleare", "energia nucleare", "reattori", "reattore", "SMR", "small modular reactor", "atomo", "centrali nucleari", "fissione"],
+  "topic_expansion": ["transizione energetica", "mix energetico", "decarbonizzazione", "rinnovabili", "politica energetica", "fabbisogno elettrico", "sicurezza energetica", "fusione", "nuovo nucleare sostenibile"],
+
+  "seed_publishers": [
+    "corriere.it", "ilsole24ore.com", "repubblica.it", "ansa.it", "wired.it",
+    "ilfattoquotidiano.it", "lastampa.it", "ilpost.it", "ilfoglio.it", "money.it",
+    "huffingtonpost.it", "formiche.net", "startmag.it", "open.online", "affaritaliani.it",
+    "qualenergia.it", "renewablematter.eu", "rinnovabili.it", "e-gazette.it",
+    "staffettaonline.com", "canaleenergia.com", "gruppoitaliaenergia.it", "nextville.it"
+  ],
+
+  "scoring_weights": {
+    "on_topic_articles": 35,
+    "headline_match": 25,
+    "recency": 20,
+    "author_page": 10,
+    "topic_focus": 10
+  },
+
+  "thresholds": {
+    "dr_floor": 50,
+    "target_floor": 40,
+    "cap_total": 30,
+    "per_publisher": 1
+  },
+
+  "email_pattern_hints": {
+    "ilsole24ore.com": "first.last",
+    "rcs.it": "finitial+surname",
+    "repubblica.it": "finitial+surname",
+    "lastampa.it": "first.last",
+    "money.it": "first.last",
+    "huffpost.it": "first.last",
+    "qualenergia.it": "finitial.surname",
+    "ilfoglio.it": "surname"
+  },
+
+  "publisher_email_domain": {
+    "corriere.it": "rcs.it",
+    "huffingtonpost.it": "huffpost.it"
+  },
+
+  "_notes": "Corriere usa @rcs.it per le email autore (es. ffubini@rcs.it). HuffPost usa @huffpost.it. L'agent deve usare il dominio email corretto (publisher_email_domain) quando genera tier B, NON il dominio del sito. Verticali energia (qualenergia, canaleenergia, ...) pesano sul topic_focus: in-target altissimo anche a DR piu basso."
+}

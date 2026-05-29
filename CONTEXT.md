@@ -101,8 +101,26 @@ Categoria SEO. Articoli giornalistici fuori-dominio con backlink a papernest.it 
 _Avoid_: link building (ambiguo), backlinking.
 
 **Outreach**:
-Atto pratico di pitchare a giornalisti/publisher. Skill `outreach-planner` (live dashboard Fly.io).
-_Avoid_: PR, contatto (troppo generico).
+Atto pratico di pitchare a giornalisti/publisher. Due engine distinti, NON confondere:
+- **outreach-planner** (`work/outreach-publishers/`, dashboard Fly.io): opera sul DB esistente (2817 giornalisti già raccolti) → seleziona batch + email pitch. Parte da contatti noti.
+- **PR engine** (`work/new-off-page/PR/`, standalone): parte da un Topic di report → SCOPRE giornalisti nuovi via web (discovery agentica) → trova email → popola CSV per topic. Non legge il DB dashboard (solo snapshot read-only `dr_lookup.json` per il DR).
+_Avoid_: PR (è il progetto/engine specifico, non sinonimo di outreach), contatto (troppo generico).
+
+**PR (progetto)**:
+Progetto `work/new-off-page/PR/`. Pipeline outreach topic-driven: dato il Topic di un report (es. Nucleare), scopre giornalisti IT in target, ne trova l'email, popola la CSV locked in `<TOPIC>/INPUT/`. Distinto da outreach-planner (vedi **Outreach**). Output organizzato per cartella-topic (`NUCLEARE/`, ...).
+_Avoid_: PR come sinonimo generico di Off-page o Outreach.
+
+**Giornalista in target / Target score**:
+Quanto un giornalista è rilevante per un Topic, misurato da evidenze (n. articoli on-topic, tema in titolo, recency, author page, beat abituale) su scala 0–100. **"Target over DR"** = il ranking outreach premia il target_score, NON il DR; il DR (autorità dominio) è solo tie-breaker. Un verticale energia super-in-target batte un generalista alto-DR che ha toccato il tema una volta.
+_Avoid_: rilevanza (generico), DR-first (il DR non è la chiave di ranking).
+
+**Author page**:
+Pagina dedicata di una testata che lista gli articoli firmati da un giornalista (pattern URL `/author/`, `/autore/`). Prova di copertura on-topic + fonte primaria per scraping email pubblicata (tier A).
+_Avoid_: profilo (generico), bio page.
+
+**Email tier (A/B/C)**:
+Modello di confidence dell'email outreach, dato che la verifica gratis al 100% è impossibile sui domini big (catch-all / SMTP bloccato). **A** = email pubblicata dal giornalista stesso (author page, sito, LinkedIn/X bio) → 100% reale, `confirmed=true`. **B** = pattern dedotto `nome.cognome@dominio` + formato confermato → predetta, `confirmed=false`. **C** = solo email redazione generica → fallback, `confirmed=false`. Il flag `confirmed` va in colonna CSV dedicata (R), mai inline nell'email.
+_Avoid_: verificata (riservato a tier A), email valida (ambiguo).
 
 **Whale**:
 Skill specifica `whale-offpage-seo` che genera articolo DOCX con introduzione fissa Teresa Monaco + delimitatori INIZIO/FINE. Sotto-categoria di Off-page.

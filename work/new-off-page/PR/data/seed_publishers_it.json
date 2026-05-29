@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "description": "Seed list testate IT per discovery PR engine. DR da dr_lookup.json (Ahrefs snapshot). Gate umano: Alessandro valida prima dell'uso (task 2.2).",
+    "dr_floor": 50,
+    "note_below_floor": "Verticali energia con DR<50 esclusi dal floor unico (decisione grill 2026-05-29). Listati in excluded_below_floor per override manuale: alta rilevanza topic, basso DR.",
+    "built": "2026-05-29",
+    "source_dr": "data/dr_lookup.json"
+  },
+  "generaliste": [
+    {"name": "Corriere della Sera", "domain": "corriere.it", "dr": 90},
+    {"name": "Il Sole 24 Ore", "domain": "ilsole24ore.com", "dr": 90},
+    {"name": "La Repubblica", "domain": "repubblica.it", "dr": 90},
+    {"name": "ANSA", "domain": "ansa.it", "dr": 90},
+    {"name": "Wired Italia", "domain": "wired.it", "dr": 90},
+    {"name": "Fanpage", "domain": "fanpage.it", "dr": 89},
+    {"name": "Il Fatto Quotidiano", "domain": "ilfattoquotidiano.it", "dr": 88},
+    {"name": "Il Messaggero", "domain": "ilmessaggero.it", "dr": 87},
+    {"name": "La Stampa", "domain": "lastampa.it", "dr": 85},
+    {"name": "Il Giornale", "domain": "ilgiornale.it", "dr": 85},
+    {"name": "Open", "domain": "open.online", "dr": 85},
+    {"name": "Adnkronos", "domain": "adnkronos.com", "dr": 85},
+    {"name": "Sky TG24", "domain": "skytg24.it", "dr": 84},
+    {"name": "HuffPost Italia", "domain": "huffingtonpost.it", "dr": 83},
+    {"name": "Today", "domain": "today.it", "dr": 82},
+    {"name": "Il Secolo XIX", "domain": "ilsecoloxix.it", "dr": 80},
+    {"name": "Il Post", "domain": "ilpost.it", "dr": 77},
+    {"name": "Affari Italiani", "domain": "affaritaliani.it", "dr": 76},
+    {"name": "Il Foglio", "domain": "ilfoglio.it", "dr": 75},
+    {"name": "Money", "domain": "money.it", "dr": 74},
+    {"name": "Formiche", "domain": "formiche.net", "dr": 72},
+    {"name": "Start Magazine", "domain": "startmag.it", "dr": 71}
+  ],
+  "verticali_energia": [
+    {"name": "QualEnergia", "domain": "qualenergia.it", "dr": 73},
+    {"name": "Renewable Matter", "domain": "renewablematter.eu", "dr": 59},
+    {"name": "Rinnovabili.it", "domain": "rinnovabili.it", "dr": 58},
+    {"name": "e-gazette", "domain": "e-gazette.it", "dr": 57},
+    {"name": "Staffetta Quotidiana", "domain": "staffettaonline.com", "dr": 53},
+    {"name": "Canale Energia", "domain": "canaleenergia.com", "dr": 52},
+    {"name": "Gruppo Italia Energia", "domain": "gruppoitaliaenergia.it", "dr": 52},
+    {"name": "Nextville", "domain": "nextville.it", "dr": 50}
+  ],
+  "excluded_below_floor": [
+    {"name": "Greenreport", "domain": "greenreport.it", "dr": 48, "reason": "verticale energia/ambiente, sotto floor 50"},
+    {"name": "Quotidiano Energia", "domain": "quotidianoenergia.it", "dr": 47, "reason": "verticale energia molto in-target, sotto floor 50"}
+  ]
+}
