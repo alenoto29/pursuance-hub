@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHALE — preview standalone</title>
+    <link rel="stylesheet" href="whale.css">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'Avenir','Inter',system-ui,sans-serif;background:#f7f5f1}
+        /* fake 56px topbar so sticky subnav (top:56px) sits correctly */
+        .fake-topbar{height:56px;background:#212430;color:#fff;display:flex;align-items:center;padding:0 24px;font-weight:800;font-size:14px;position:sticky;top:0;z-index:100}
+    </style>
+    <script src="whale.js" defer></script>
+</head>
+<body>
+    <div class="fake-topbar">WHALE — preview standalone (no backend)</div>
+    <div id="whale-root"></div>
+    <script>
+        window.addEventListener("load", () => window.renderWhaleDashboard());
+    </script>
+</body>
+</html>

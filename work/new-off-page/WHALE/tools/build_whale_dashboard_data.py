@@ -369,7 +369,11 @@ def build_campaigns(placements, campaign_history):
             "email_sent": email_sent,
             "weeks": sorted({h["week"] for h in history if h.get("week")}, reverse=True),
             "history": history[:8],
-            "sample_placements": sorted(rows, key=lambda r: (r.get("date") or "", r.get("dr") or 0), reverse=True)[:30],
+            "samples": [
+                r["rp_url"]
+                for r in sorted(rows, key=lambda r: (r.get("date") or "", r.get("dr") or 0), reverse=True)
+                if r.get("rp_url")
+            ][:5],
         })
     return sorted(campaigns, key=lambda c: (c["backlinks"], c["unique_rp"], c.get("avg_dr") or 0), reverse=True)
 
