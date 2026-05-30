@@ -144,11 +144,12 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
 | off-page | `work/off-page/` | CLAUDE.md |
 | design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
-| **new-off-page** | `work/new-off-page/` | — (gruppo off-page: contiene `outreach-publishers/`, `outreach-engine/`, `operating-system/`, `PR/`, `WHALE/`) |
+| **new-off-page** | `work/new-off-page/` | — (gruppo off-page: contiene `outreach-publishers/`, `outreach-engine/`, `operating-system/`, `PR/`, `WHALE/`, `papers-references/`) |
 | outreach-publishers | `work/new-off-page/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend, `skills/outreach-planner/`) | CLAUDE.md + `backend/README.md` |
 | outreach-engine | `work/new-off-page/outreach-engine/` | CLAUDE.md |
 | PR | `work/new-off-page/PR/` | CLAUDE.MD (engine outreach topic-driven: scopre giornalisti IT nuovi per topic report → CSV locked. Opus pianifica 1×/topic, Sonnet discovery via `skills/journalist-finder/`, Python scoring/QA. Pilot per topic: NUCLEARE, CHAMPIONS. Email tier A/B/C col R, MAI inventare. ADR `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`) |
 | WHALE | `work/new-off-page/WHALE/` | — (dashboard off-page IT: xlsx DB publishers + `tools/build_whale_dashboard_data.py`) |
+| papers-references | `work/new-off-page/papers-references/` | CLAUDE.md (report consultant engine: topic energia → harvest paper free-API → brief 2 angoli + 10 analisi feasible per top-tier IT. **Trigger**: `report-brief <topic> [\| angle: <x>]` → leggere CLAUDE.md locale ed eseguire workflow. NON inventare numeri, solo suggerire analisi) |
 | arera | `work/arera/` | CLAUDE.md |
 | costanti | `work/costanti/` | CLAUDE.md |
 | x-or-y | `work/x or Y/` (path con spazio — quotare: `cd "work/x or Y/"`) | SPEC.md + CURRENT_STATE.md + DEPLOY_CHECKLIST.md |
