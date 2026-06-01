@@ -1,0 +1,56 @@
+{
+  "topic": "Condizionatori",
+  "run_date": "2026-06-01",
+  "writing_angle": "consumo dei condizionatori e peso in bolletta estiva: costo del caldo, efficienza degli apparecchi, climatizzazione domestica in Italia (report papernest)",
+
+  "topic_core": ["condizionatore", "condizionatori", "climatizzatore", "climatizzatori", "climatizzazione", "aria condizionata", "raffrescamento", "bolletta estiva", "consumi estivi", "costo del condizionatore", "quanto consuma il condizionatore"],
+  "topic_expansion": ["bollette luce", "caro energia", "caro bollette", "efficienza energetica", "classe energetica", "elettrodomestici", "ondata di calore", "caldo record", "risparmio energetico", "pompa di calore", "consumi elettrici", "tariffe luce", "ARERA", "gradi-giorno", "fasce orarie", "transizione energetica"],
+
+  "seed_publishers": [
+    "ilsole24ore.com", "corriere.it", "repubblica.it", "lastampa.it", "ilmessaggero.it",
+    "ilfattoquotidiano.it", "money.it", "qualenergia.it", "canaleenergia.com",
+    "rinnovabili.it", "e-gazette.it", "staffettaonline.com", "altroconsumo.it",
+    "facile.it", "segugio.it", "sostariffe.it", "supermoney.it", "dday.it",
+    "greenme.it", "lifegate.it", "infobuildenergia.it", "casaeclima.com",
+    "tomshw.it", "wired.it", "open.online", "fanpage.it", "today.it",
+    "ilgiornale.it", "affaritaliani.it", "startmag.it"
+  ],
+
+  "scoring_weights": {
+    "on_topic_articles": 35,
+    "headline_match": 25,
+    "recency": 20,
+    "author_page": 10,
+    "topic_focus": 10
+  },
+
+  "thresholds": {
+    "dr_floor": 50,
+    "dr_ceiling": 90,
+    "target_floor": 40,
+    "cap_total": 24,
+    "per_publisher": 2
+  },
+
+  "email_pattern_hints": {
+    "ilsole24ore.com": "first.last",
+    "rcs.it": "finitial+surname",
+    "repubblica.it": "finitial+surname",
+    "lastampa.it": "first.last",
+    "money.it": "first.last",
+    "qualenergia.it": "finitial.surname",
+    "altroconsumo.it": "first.last",
+    "wired.it": "first.last",
+    "ilgiornale.it": "finitial.surname"
+  },
+
+  "publisher_email_domain": {
+    "corriere.it": "rcs.it",
+    "lastampa.it": "lastampa.it",
+    "ilmessaggero.it": "ilmessaggero.it"
+  },
+
+  "exclude_dashboard": ".tmp/exclude_dashboard.json",
+
+  "_notes": "Topic consumer + energia. DR 50-90 (dr_ceiling enforced in discovery+filtro: niente generaliste DR>90 e niente sotto 50). 'Non in dashboard': escludere nomi/email in .tmp/exclude_dashboard.json (301 IT gia presenti). Verticali energia (qualenergia, canaleenergia, rinnovabili, e-gazette, staffetta) + consumer-finance (altroconsumo, facile, segugio, sostariffe, money, supermoney) pesano alto sul topic_focus anche a DR medio. Climatizzazione/casa (casaeclima, infobuildenergia) e tech-elettrodomestici (dday, tomshw) = articoli 'quanto consuma il condizionatore'. per_publisher=2 per arrivare a 20 nuovi netti."
+}

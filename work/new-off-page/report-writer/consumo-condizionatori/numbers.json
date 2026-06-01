@@ -1,0 +1,166 @@
+{
+  "topic": "consumo-condizionatori",
+  "constants": {
+    "tariff_eur_kwh": 0.3024,
+    "season_days": 93,
+    "duty_cycle": 0.5,
+    "season_cdd_2024": 380.47,
+    "summer_base_eur": 227.3,
+    "annual_bill_eur": 889.0,
+    "annual_consumption_kwh_mid": 2950.0
+  },
+  "scenarios": [
+    {
+      "id": "mono",
+      "name": "Monolocale nuovo efficiente",
+      "m2": 40,
+      "p_cool_kw": 2.5,
+      "seer": 8.5,
+      "hours_day": 6,
+      "eflh_h": 279.0,
+      "thermal_kwh": 697.5,
+      "season_kwh": 82.1,
+      "season_eur": 24.8,
+      "share_summer_bill_pct": 9.8,
+      "eur_per_cdd": 0.065,
+      "eur_per_degree_season": 6.1,
+      "eur_per_heatwave_50cdd": 3.3,
+      "degree_table_eur": {
+        "+1C": 6.1,
+        "+2C": 12.1,
+        "+3C": 18.2,
+        "+4C": 24.3,
+        "+5C": 30.3
+      },
+      "tou_shift_to_evening_eur": 2.0
+    },
+    {
+      "id": "tri",
+      "name": "Trilocale anni '90",
+      "m2": 90,
+      "p_cool_kw": 5.0,
+      "seer": 3.2,
+      "hours_day": 8,
+      "eflh_h": 372.0,
+      "thermal_kwh": 1860.0,
+      "season_kwh": 581.2,
+      "season_eur": 175.8,
+      "share_summer_bill_pct": 43.6,
+      "eur_per_cdd": 0.462,
+      "eur_per_degree_season": 43.0,
+      "eur_per_heatwave_50cdd": 23.1,
+      "degree_table_eur": {
+        "+1C": 43.0,
+        "+2C": 85.9,
+        "+3C": 128.9,
+        "+4C": 171.9,
+        "+5C": 214.8
+      },
+      "tou_shift_to_evening_eur": 14.1
+    },
+    {
+      "id": "villa",
+      "name": "Villetta vecchia non isolata",
+      "m2": 140,
+      "p_cool_kw": 8.0,
+      "seer": 2.6,
+      "hours_day": 10,
+      "eflh_h": 465.0,
+      "thermal_kwh": 3720.0,
+      "season_kwh": 1430.8,
+      "season_eur": 432.7,
+      "share_summer_bill_pct": 65.6,
+      "eur_per_cdd": 1.137,
+      "eur_per_degree_season": 105.8,
+      "eur_per_heatwave_50cdd": 56.9,
+      "degree_table_eur": {
+        "+1C": 105.8,
+        "+2C": 211.5,
+        "+3C": 317.3,
+        "+4C": 423.0,
+        "+5C": 528.8
+      },
+      "tou_shift_to_evening_eur": 34.7
+    }
+  ],
+  "efficiency_swap": {
+    "tri": {
+      "name": "Trilocale anni '90",
+      "kwh_old": 581.2,
+      "kwh_new": 218.8,
+      "eur_saved": 109.6,
+      "pct_saved": 62.4
+    },
+    "villa": {
+      "name": "Villetta vecchia non isolata",
+      "kwh_old": 1430.8,
+      "kwh_new": 437.6,
+      "eur_saved": 300.3,
+      "pct_saved": 69.4
+    }
+  },
+  "national": {
+    "300": {
+      "ac_households_m": 14.73,
+      "twh": 4.42,
+      "eur_bn": 1.34
+    },
+    "400": {
+      "ac_households_m": 14.73,
+      "twh": 5.89,
+      "eur_bn": 1.78
+    },
+    "500": {
+      "ac_households_m": 14.73,
+      "twh": 7.36,
+      "eur_bn": 2.23
+    }
+  },
+  "national_growth": {
+    "diffusion_ratio": 1.905,
+    "cdd_ratio": 1.621,
+    "cdd_old_smoothed": 214.8,
+    "cdd_new_smoothed": 348.2,
+    "combined_multiplier": 3.087,
+    "pct_growth": 208.7
+  },
+  "national_context": {
+    "residential_twh_low": 71.0,
+    "residential_twh_high": 84.2,
+    "ac_share_residential_pct_low": 5.3,
+    "ac_share_residential_pct_high": 10.4,
+    "annual_consumption_kwh": [
+      2700,
+      3200
+    ]
+  },
+  "tou": {
+    "maggio2026": {
+      "f1": 107.17,
+      "f2": 131.44,
+      "f3": 120.81
+    },
+    "maggio2025": {
+      "f1": 89.09,
+      "f2": 110.64,
+      "f3": 87.11
+    },
+    "summer2025_avg": {
+      "f1": 109.41,
+      "f2": 121.89,
+      "f3": 103.85
+    },
+    "yoy_maggio_pct": {
+      "f1": 20.3,
+      "f2": 18.8,
+      "f3": 38.7
+    },
+    "evening_premium_eur_kwh_2026": 0.0243,
+    "f2_always_priciest_2025": true,
+    "per_scenario_shift_to_evening_eur": {
+      "mono": 2.0,
+      "tri": 14.1,
+      "villa": 34.7
+    }
+  }
+}

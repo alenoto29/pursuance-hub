@@ -1,6 +1,6 @@
 # CLAUDE.md — report-writer (stage 3-5: brief → report .docx)
 
-Engine che trasforma un **Brief consultant** (output stage 2, `papers-references/<TOPIC>/brief.md`)
+Engine ctant** (output stage 2he trasforma un **Brief consul, `papers-references/<TOPIC>/brief.md`)
 + la scelta di Alessandro (1 angolo + 3-4 analisi) nel **Report** off-page papernest: un
 `.docx` data-driven da pitchare ai giornalisti top-tier IT. Tre stage, tre draft, gate umano
 tra ognuno.
@@ -42,7 +42,7 @@ flag `[DA CALCOLARE: motivo]`, mai un numero finto.
 report-writer/
   CLAUDE.md                      # questo file
   skills/
-    report-deep-draft/SKILL.md   # stage 3 (opus-xhigh)
+    report-deep-draft/SKILL.md   # stage 3
     report-visual-draft/SKILL.md # stage 4
     report-final-draft/SKILL.md  # stage 5
   tools/                         # deterministici, NO LLM

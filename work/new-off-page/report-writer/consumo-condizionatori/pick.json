@@ -1,0 +1,66 @@
+{
+  "topic": "Consumo condizionatori (peso in bolletta)",
+  "brief_path": "../papers-references/consumo-condizionatori/brief.md",
+  "framing": "Il condizionatore è l'elettrodomestico che cresce più in fretta in Italia ed è il\nprincipale driver della bolletta estiva, ma quasi nessuno ne pubblica il peso in € per\nla famiglia tipo. Topic stagionale (estate 2026, ondate di calore + aggiornamenti\ntariffe ARERA) con hook evergreen: ogni estate riapre la domanda \"quanto mi costa tenere\nil fresco?\". Spazio per un numero proprietario — €/stagione e % della bolletta estiva —\nche oggi nessun outlet italiano calcola con metodo.",
+  "angle": {
+    "letter": "A",
+    "name": "\"Quanto pesa il condizionatore nella bolletta\"",
+    "thesis": "il condizionatore è la singola voce che gonfia di più la bolletta estiva della famiglia italiana, e il suo peso in € è quantificabile con metodo bottom-up.",
+    "headline": "\"il condizionatore vale fino al X% della bolletta elettrica estiva, ~€Y a stagione per la famiglia tipo\" (kWh stimati × tariffa ARERA).",
+    "paper_basis": "bottom-up end-use / unit energy consumption [#38 Alajmi-Phelan Kuwait], pattern di uso e quota AC sul consumo residenziale [#28 Ramapragada India, 15,1 kWh/giorno estate], scomposizione component-level del carico cooling [#23 Speake-Wilson US], decomposizione driver cooling EU-28 [#50].",
+    "hook": "wallet puro + nazionale — \"quanto ti costa il condizionatore quest'estate\", traducibile in €/famiglia e in totale-Italia.",
+    "authority": "calcolo proprio bottom-up su ISTAT (diffusione + consumi) × ARERA (€/kWh) — cifra Italia che nessun comparatore pubblica con metodo trasparente."
+  },
+  "analyses": [
+    {
+      "id": 1,
+      "analysis": "Peso AC sulla bolletta estiva famiglia tipo",
+      "method": "bottom-up end-use (UEC)",
+      "feeds": "ISTAT consumi+diffusione AC × ARERA €/kWh",
+      "output_metric": "% bolletta estiva + €/stagione",
+      "diff": "M",
+      "pickup": "H",
+      "feasible": "yes"
+    },
+    {
+      "id": 2,
+      "analysis": "\"Costo di 1°C in più\" — consumo normalizzato sul caldo",
+      "method": "degree-day normalization (CDD)",
+      "feeds": "Eurostat CDD `nrg_chdd` + ISTAT consumi",
+      "output_metric": "€/famiglia per CDD extra",
+      "diff": "M",
+      "pickup": "H",
+      "feasible": "yes"
+    },
+    {
+      "id": 4,
+      "analysis": "Consumo nazionale per raffrescamento + crescita decennale",
+      "method": "bottom-up + trend/decomposizione",
+      "feeds": "Terna domanda + Eurostat `nrg_bal` + CDD",
+      "output_metric": "TWh cooling + % crescita 10 anni",
+      "diff": "M",
+      "pickup": "H",
+      "feasible": "yes"
+    },
+    {
+      "id": 8,
+      "analysis": "Vecchio AC vs inverter: risparmio €/anno",
+      "method": "bottom-up confronto COP/SCOP",
+      "feeds": "spec apparecchi (COP/SCOP) + ARERA + CDD",
+      "output_metric": "€/anno risparmiati",
+      "diff": "E",
+      "pickup": "M",
+      "feasible": "yes"
+    },
+    {
+      "id": 10,
+      "analysis": "Spostare l'AC in fascia oraria: risparmio TOU",
+      "method": "load shift / cost (fasce)",
+      "feeds": "ARERA tariffe fasce F1/F2/F3 + profilo AC",
+      "output_metric": "€/anno risparmiati shiftando",
+      "diff": "M",
+      "pickup": "M",
+      "feasible": "yes"
+    }
+  ]
+}
