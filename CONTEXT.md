@@ -101,10 +101,15 @@ Categoria SEO. Articoli giornalistici fuori-dominio con backlink a papernest.it 
 _Avoid_: link building (ambiguo), backlinking.
 
 **Outreach**:
-Atto pratico di pitchare a giornalisti/publisher. Due engine distinti, NON confondere:
-- **outreach-planner** (`work/outreach-publishers/`, dashboard Fly.io): opera sul DB esistente (2817 giornalisti già raccolti) → seleziona batch + email pitch. Parte da contatti noti.
-- **PR engine** (`work/new-off-page/PR/`, standalone): parte da un Topic di report → SCOPRE giornalisti nuovi via web (discovery agentica) → trova email → popola CSV per topic. Non legge il DB dashboard (solo snapshot read-only `dr_lookup.json` per il DR).
+Atto pratico di pitchare a giornalisti/publisher. Tre skill peer coprono i tipi di outreach (vedi **Suite outreach**), NON confondere:
+- **outreach-planner** (`work/new-off-page/outreach-publishers/`, dashboard Fly.io): opera sul DB esistente (2817 giornalisti già raccolti) → seleziona batch + email pitch. Parte da contatti noti.
+- **journalist-finder / PR engine** (`work/new-off-page/PR/`, standalone): parte da un Topic → SCOPRE giornalisti nuovi via web (discovery agentica) → trova email → popola CSV per topic.
+- **outreach principles + daily-enrich** (skill 1, hub): documenta come si fa outreach + ri-lancia la discovery sui topic già fatti per arricchire il DB dashboard. Trigger frase `espandi il database di PR`.
 _Avoid_: PR (è il progetto/engine specifico, non sinonimo di outreach), contatto (troppo generico).
+
+**Suite outreach (3 skill)**:
+Tassonomia decisa 2026-06-01: tre skill peer registrate in `personal/skills/ROUTING.md` (righe 13, 13a, 13b) coprono tutto l'outreach. (1) **outreach-hub** principi + daily-enrich (`work/new-off-page/outreach-engine/skills/`), (2) **outreach-planner** = batch+pitch da DB noto, (3) **journalist-finder** = discovery topic-driven. **Output unificato**: sia (1) che (3) confluiscono nel DB dashboard LIVE (Fly.io SQLite) via `POST /api/journalists/enrich` con dedup pre-insert (match email O nome+cognome) + **skip** se presente, marcatura `enrichment_source='journalist-finder'` (zero migrazione: riusa `created_at`); la CSV per-topic resta artefatto intermedio. Tab dashboard "Auto-aggiunti". Whale è separata (genera DOCX, non fa contatti). ADR: `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md`.
+_Avoid_: chiamarle "main + sub-skill" (sono peer); confondere la suite con la skill Whale.
 
 **PR (progetto)**:
 Progetto `work/new-off-page/PR/`. Pipeline outreach topic-driven: dato il Topic di un report (es. Nucleare), scopre giornalisti IT in target, ne trova l'email, popola la CSV locked in `<TOPIC>/INPUT/`. Distinto da outreach-planner (vedi **Outreach**). Output organizzato per cartella-topic (`NUCLEARE/`, ...).
@@ -129,6 +134,18 @@ _Avoid_: verificata (riservato a tier A), email valida (ambiguo).
 **Whale**:
 Skill specifica `whale-offpage-seo` che genera articolo DOCX con introduzione fissa Teresa Monaco + delimitatori INIZIO/FINE. Sotto-categoria di Off-page.
 _Avoid_: usare "whale" come sinonimo di off-page generico o confonderla con **WHALE (progetto)**.
+
+**Report (off-page)**:
+Deliverable data-driven dell'off-page papernest (stile `papernest.it/report/`): documento che parte da un Topic energia, presenta numeri proprietari (open data × metodo paper-grade) e viene pitchato ai giornalisti top-tier IT. Prodotto dal progetto `report-writer` in 3 draft `.docx`. Distinto dal **Brief consultant** (input advisor, non il deliverable) e dall'**Articolo whale** (pezzo outreach breve ~500 parole, skill `whale-offpage-seo`).
+_Avoid_: brief (è l'input advisor), articolo (è il whale), paper (non è accademico).
+
+**Brief consultant**:
+Output della skill `report-consultant` (`papers-references/<TOPIC>/brief.md`): 2 angoli distinti + 10 analisi feasible (feed open × metodo paper-grade), scored per pickup. NON contiene numeri calcolati — suggerisce le analisi, non i risultati. Input al progetto `report-writer`; Alessandro picka 1 angolo + 3-4 analisi.
+_Avoid_: report (è il deliverable finale), analisi (è una riga del brief), paper digest (è il checkpoint harvest).
+
+**report-writer (progetto)**:
+Progetto `work/new-off-page/report-writer/`. Stage 3-5 della pipeline report off-page: consuma il **Brief consultant** + la scelta di Alessandro (1 angolo + 3-4 analisi) → produce il **Report** in 3 draft `.docx` (deep-draft con numeri calcolati → visual-draft con grafici + proofreader → final pulito). I numeri sono calcolati da **Tool** Python deterministici, MAI da ragionamento LLM (coerente con l'iron rule "mai inventare numeri"). Distinto da `report-consultant`/papers-references (advisor che suggerisce le analisi, non scrive il report).
+_Avoid_: report-consultant (è l'advisor, stage 2), confondere con la skill/progetto whale.
 
 **Internal linking database**:
 File `work/internal-linking-database.md` (787 pagine, agg. 2026-05-26) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato. Output di `entity/scripts/08_regen_linking_db.py`.
@@ -208,7 +225,8 @@ _Avoid_: archive, storage.
 - Un **Fornitore** ha 4 **Sibling** in `fornitori-vert`
 - Le **Costanti** alimentano sia **Scheda offerta** sia **Pagina verticale** (componente prezzo)
 - Una **Skill** produce un **Output Contract** consumato da skill downstream
-- **Off-page** ⊃ **Whale** (sotto-categoria)
+- **Off-page** ⊃ **Report** e **Articolo whale** (due deliverable distinti; whale = pezzo breve, report = documento data-driven)
+- Pipeline report off-page: **Idea** (umana) → **Brief consultant** (`report-consultant`, stage 2) → **Report** (`report-writer`, 3 draft, stage 3-5) → outreach (`PR` / `outreach-*`)
 - Il **Grafo-sito** ha due viste: **Grafo-sito CMS** (export WP) + **Grafo-sito crawl** (SF); entrambe disgiunte dal **KG-codice**
 - Il **Grafo-sito CMS** contiene 1 **Cluster map** (N Cluster) + 1 **KG entità**
 - L'**Internal linking database** è prescrittivo (anchor consigliati); il **Grafo-sito CMS/crawl** sono descrittivi. Drift tra prescrittivo e descrittivo = candidato fix di internal linking
