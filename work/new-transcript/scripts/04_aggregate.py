@@ -30,6 +30,35 @@ def build_pivots(manifest: list[dict], topics: dict, painpoints: dict[str, dict]
     # Pivots di livello cluster: topic x esito + topic x fornitore + drill-down
     for cluster in topics.get("clusters", []):
         label = cluster["label"]
+        members = cluster.get("members") or []
+
+        if members:
+            painpoint_members = [m for m in members if m.get("kind") == "painpoint"]
+            unique_rows = {m.get("row_id") for m in painpoint_members if m.get("row_id")}
+
+            for rid in unique_rows:
+                row = by_id.get(rid)
+                if not row:
+                    continue
+                esito = row["esito"]
+                fornitore = row["fornitore"]
+                pivot_topic_x_esito[label][esito] += 1
+                pivot_topic_x_fornitore[label][fornitore] += 1
+
+            for member in painpoint_members:
+                rid = member.get("row_id")
+                row = by_id.get(rid, {})
+                drill_down_painpoints[label].append({
+                    "row_id": rid,
+                    "text": member.get("text", ""),
+                    "category": member.get("category"),
+                    "evidence_span": member.get("evidence_span", ""),
+                    "esito": row.get("esito"),
+                    "fornitore": row.get("fornitore"),
+                    "url": row.get("url"),
+                })
+            continue
+
         member_row_ids = cluster.get("members_row_ids", [])
 
         # row_ids unique che appartengono al cluster

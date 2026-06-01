@@ -6,21 +6,42 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #17201a;
+    --muted: #69726d;
+    --line: #dfe4df;
+    --panel: #ffffff;
+    --wash: #f3f5f1;
+    --convert: #256d3b;
+    --no-convert: #b64242;
+    --accent: #315f72;
+    --warn: #9a6b12;
+  }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-         background: #fafafa; color: #1a1a1a; padding: 20px; line-height: 1.4; }
+         background: var(--wash); color: var(--ink); padding: 20px; line-height: 1.4; }
   h1 { font-size: 22px; margin-bottom: 8px; }
-  .meta { color: #666; font-size: 13px; margin-bottom: 24px; }
-  .filters { background: #fff; border: 1px solid #ddd; border-radius: 6px;
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  .filters { background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
              padding: 12px; margin-bottom: 20px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
   .filters label { font-size: 13px; font-weight: 600; }
   .filters select, .filters input { padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+  .filters .check { display: flex; gap: 6px; align-items: center; }
+  .filters .check input { width: auto; }
   .stats { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 10px; margin-bottom: 20px; }
-  .stat { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; min-height: 74px; }
-  .stat-label { color: #777; font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; min-height: 74px; }
+  .stat-label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
   .stat-value { color: #111; font-size: 24px; line-height: 1.1; margin-top: 8px; font-weight: 750; }
-  .stat-sub { color: #777; font-size: 12px; margin-top: 4px; }
+  .stat-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .insights { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .insight { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 14px; min-height: 132px; }
+  .insight h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 10px; }
+  .insight-main { font-size: 18px; font-weight: 760; line-height: 1.2; margin-bottom: 7px; }
+  .insight-detail { color: var(--muted); font-size: 12px; }
+  .insight-list { display: grid; gap: 7px; font-size: 12px; }
+  .insight-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; border-top: 1px solid #edf0ed; padding-top: 7px; }
+  .insight-row:first-child { border-top: 0; padding-top: 0; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
   .card h2 { font-size: 16px; margin-bottom: 12px; }
   .card.full { grid-column: 1 / -1; }
   canvas { max-width: 100%; }
@@ -37,6 +58,17 @@
   .btn:hover { border-color: #777; background: #f7f7f7; }
   .btn.primary { border-color: #1f5f36; background: #2c7a3f; color: #fff; }
   .btn.ghost { color: #555; }
+  .btn.small { padding: 4px 7px; font-size: 11px; }
+  .topic-table-wrap { max-height: 520px; overflow: auto; border: 1px solid #edf0ed; border-radius: 4px; }
+  .topic-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .topic-table th, .topic-table td { padding: 8px 9px; border-bottom: 1px solid #edf0ed; text-align: right; }
+  .topic-table th { position: sticky; top: 0; background: #f7f8f6; color: #4d5852; font-size: 11px; text-transform: uppercase; letter-spacing: .025em; z-index: 1; }
+  .topic-table th:first-child, .topic-table td:first-child { text-align: left; }
+  .topic-table tbody tr:hover { background: #f8faf7; }
+  .topic-name { font-weight: 700; max-width: 480px; }
+  .topic-sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .ratio-bar { height: 6px; background: #ecefed; border-radius: 999px; overflow: hidden; min-width: 90px; }
+  .ratio-bar span { display: block; height: 100%; background: var(--no-convert); }
   .heatmap-table { width: 100%; border-collapse: collapse; font-size: 12px; }
   .heatmap-table th, .heatmap-table td { padding: 4px 6px; border: 1px solid #eee; text-align: center; }
   .heatmap-table th { background: #f0f0f0; position: sticky; top: 0; }
@@ -72,6 +104,7 @@
   .empty-state { color: #777; padding: 16px; font-size: 13px; }
   @media (max-width: 860px) {
     .stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+    .insights { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; }
     .drawer-body { grid-template-columns: 1fr; }
     .transcript-points { max-height: 220px; border-right: 0; border-bottom: 1px solid #e6e6e6; }
@@ -97,6 +130,18 @@
   <label>Ricerca pain point:
     <input type="text" id="filterSearch" placeholder="keyword..." size="20">
   </label>
+  <label>Ordina topic:
+    <select id="sortTopics">
+      <option value="volume">Volume</option>
+      <option value="no_convert_share">No convert %</option>
+      <option value="convert_share">Convert %</option>
+      <option value="lift_no_convert">Lift no convert</option>
+    </select>
+  </label>
+  <label class="check">
+    <input type="checkbox" id="hideOutlier" checked>
+    Nascondi outlier
+  </label>
 </div>
 
 <div class="stats">
@@ -107,11 +152,23 @@
   <div class="stat"><div class="stat-label">Transcript leggibili</div><div class="stat-value" id="statReadable">0</div><div class="stat-sub">con testo cleaned embedded</div></div>
 </div>
 
+<div class="insights">
+  <div class="insight" id="insightNoConvert"></div>
+  <div class="insight" id="insightConvert"></div>
+  <div class="insight" id="insightSupplier"></div>
+  <div class="insight" id="insightQuality"></div>
+</div>
+
 <div class="grid">
   <div class="card full">
     <h2>Topic × Esito (convert / no_convert)</h2>
     <canvas id="chartTopicEsito" height="100"></canvas>
     <div id="drillDown"><strong>Pain point per topic selezionato:</strong><div id="ppList"></div></div>
+  </div>
+
+  <div class="card full">
+    <h2>Topic explorer</h2>
+    <div id="topicTableHost"></div>
   </div>
 
   <div class="card full">
@@ -166,12 +223,21 @@ function currentFilters() {
     esito: document.getElementById('filterEsito').value,
     fornitore: document.getElementById('filterFornitore').value,
     search: document.getElementById('filterSearch').value.trim().toLowerCase(),
+    sortTopics: document.getElementById('sortTopics').value,
+    hideOutlier: document.getElementById('hideOutlier').checked,
   };
+}
+
+function isOutlierTopic(label) {
+  return (label || '').toLowerCase().includes('outlier') ||
+    (label || '').toLowerCase().includes('singleton') ||
+    (label || '').toLowerCase().includes('unici');
 }
 
 function pointMatchesFilters(pp, f) {
   if (f.esito !== 'all' && pp.esito !== f.esito) return false;
   if (f.fornitore !== 'all' && pp.fornitore !== f.fornitore) return false;
+  if (f.hideOutlier && isOutlierTopic(pp.topic_label)) return false;
   if (f.search) {
     const haystack = [pp.topic_label, pp.text, pp.evidence_span, pp.category, pp.fornitore, pp.row_id]
       .filter(Boolean).join(' ').toLowerCase();
@@ -212,6 +278,58 @@ function uniquePainpoints(points) {
   });
 }
 
+function groupCount(values) {
+  return values.reduce((acc, value) => {
+    if (value) acc[value] = (acc[value] || 0) + 1;
+    return acc;
+  }, {});
+}
+
+function topEntry(counts) {
+  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0] || ['', 0];
+}
+
+function pct(value) {
+  return `${Math.round(value * 100)}%`;
+}
+
+function buildTopicRows() {
+  const grouped = {};
+  uniquePainpoints(filteredPainpoints()).forEach(pp => {
+    grouped[pp.topic_label] ||= { topic: pp.topic_label, total: 0, convert: 0, no_convert: 0, fornitori: {}, categories: {} };
+    const row = grouped[pp.topic_label];
+    row.total += 1;
+    row[pp.esito] = (row[pp.esito] || 0) + 1;
+    row.fornitori[pp.fornitore] = (row.fornitori[pp.fornitore] || 0) + 1;
+    row.categories[pp.category] = (row.categories[pp.category] || 0) + 1;
+  });
+  const allPoints = uniquePainpoints(filteredPainpoints());
+  const baselineNoConvert = allPoints.length ? allPoints.filter(pp => pp.esito === 'no_convert').length / allPoints.length : 0;
+  const rows = Object.values(grouped).map(row => {
+    const noConvertShare = row.total ? row.no_convert / row.total : 0;
+    const convertShare = row.total ? row.convert / row.total : 0;
+    const [topSupplier, topSupplierCount] = topEntry(row.fornitori);
+    const [topCategory] = topEntry(row.categories);
+    return {
+      ...row,
+      noConvertShare,
+      convertShare,
+      liftNoConvert: noConvertShare - baselineNoConvert,
+      topSupplier,
+      topSupplierCount,
+      topCategory,
+    };
+  });
+  const sort = currentFilters().sortTopics;
+  rows.sort((a, b) => {
+    if (sort === 'no_convert_share') return (b.noConvertShare - a.noConvertShare) || (b.total - a.total);
+    if (sort === 'convert_share') return (b.convertShare - a.convertShare) || (b.total - a.total);
+    if (sort === 'lift_no_convert') return (b.liftNoConvert - a.liftNoConvert) || (b.total - a.total);
+    return b.total - a.total;
+  });
+  return rows;
+}
+
 // === Meta bar ===
 document.getElementById('metaBar').textContent =
   `Transcript: ${DATA.meta.total_transcripts} (${DATA.meta.total_convert} convert / ${DATA.meta.total_no_convert} no_convert) | ` +
@@ -240,27 +358,84 @@ function renderStats() {
   document.getElementById('statReadable').textContent = uniqueCount(uniquePoints.filter(pp => DATA.transcripts[pp.row_id]).map(pp => pp.row_id));
 }
 
+function renderInsights() {
+  const rows = buildTopicRows();
+  const substantial = rows.filter(row => row.total >= 8);
+  const noConvert = substantial.slice().sort((a, b) => (b.noConvertShare - a.noConvertShare) || (b.no_convert - a.no_convert)).slice(0, 3);
+  const convert = substantial.slice().sort((a, b) => (b.convertShare - a.convertShare) || (b.convert - a.convert)).slice(0, 3);
+  const supplierCounts = groupCount(uniquePainpoints(filteredPainpoints()).map(pp => pp.fornitore));
+  const [topSupplier, topSupplierCount] = topEntry(supplierCounts);
+  const q = DATA.quality || {};
+  const evidence = q.evidence || {};
+  const evidenceTotal = Object.values(evidence).reduce((a, b) => a + b, 0);
+  const strongMatches = (evidence.exact || 0) + (evidence.case || 0) + (evidence.normalized || 0);
+  const matchRate = evidenceTotal ? strongMatches / evidenceTotal : 0;
+
+  document.getElementById('insightNoConvert').innerHTML = `
+    <h3>Friction no convert</h3>
+    <div class="insight-list">${renderInsightRows(noConvert, row => `${row.no_convert} no convert`, row => pct(row.noConvertShare))}</div>
+  `;
+  document.getElementById('insightConvert').innerHTML = `
+    <h3>Friction convertita</h3>
+    <div class="insight-list">${renderInsightRows(convert, row => `${row.convert} convert`, row => pct(row.convertShare))}</div>
+  `;
+  document.getElementById('insightSupplier').innerHTML = `
+    <h3>Fornitore dominante</h3>
+    <div class="insight-main">${escapeHtml(topSupplier || 'n/d')}</div>
+    <div class="insight-detail">${topSupplierCount || 0} pain point nel filtro corrente</div>
+  `;
+  document.getElementById('insightQuality').innerHTML = `
+    <h3>Qualità estrazione</h3>
+    <div class="insight-main">${pct(matchRate)} evidence forti</div>
+    <div class="insight-detail">${q.analysis_count || 0}/${q.cleaned_count || 0} transcript analizzati · ${(evidence.not_found || 0)} evidence non trovate · ${(q.empty_painpoint_files || 0)} vuoti</div>
+  `;
+}
+
+function renderInsightRows(rows, leftFn, rightFn) {
+  if (!rows.length) return '<div class="empty-state">Nessun segmento sufficiente.</div>';
+  return rows.map(row => `
+    <div class="insight-row">
+      <span>${escapeHtml(row.topic)}<br><span class="insight-detail">${escapeHtml(leftFn(row))}</span></span>
+      <strong>${escapeHtml(rightFn(row))}</strong>
+    </div>
+  `).join('');
+}
+
+function renderTopicTable() {
+  const rows = buildTopicRows().slice(0, 120);
+  if (!rows.length) {
+    document.getElementById('topicTableHost').innerHTML = '<div class="empty-state">Nessun topic nel filtro corrente.</div>';
+    return;
+  }
+  let html = '<div class="topic-table-wrap"><table class="topic-table"><thead><tr>' +
+    '<th>Topic</th><th>Totale</th><th>Convert</th><th>No convert</th><th>No convert %</th><th>Top fornitore</th><th></th>' +
+    '</tr></thead><tbody>';
+  rows.forEach(row => {
+    html += `<tr>
+      <td><div class="topic-name">${escapeHtml(row.topic)}</div><div class="topic-sub">${escapeHtml(row.topCategory || 'other')}</div></td>
+      <td>${row.total}</td>
+      <td>${row.convert}</td>
+      <td>${row.no_convert}</td>
+      <td><div>${pct(row.noConvertShare)}</div><div class="ratio-bar"><span style="width:${Math.round(row.noConvertShare * 100)}%"></span></div></td>
+      <td>${escapeHtml(row.topSupplier || '')}<div class="topic-sub">${row.topSupplierCount || 0} pp</div></td>
+      <td><button type="button" class="btn small topic-open" data-topic="${escapeHtml(row.topic)}">Apri</button></td>
+    </tr>`;
+  });
+  html += '</tbody></table></div>';
+  document.getElementById('topicTableHost').innerHTML = html;
+  document.querySelectorAll('.topic-open').forEach(btn => {
+    btn.addEventListener('click', () => showDrillDown(btn.dataset.topic));
+  });
+}
+
 // === Chart 1: Topic × Esito (stacked bar) ===
 let chartTopicEsito;
 function renderChart1() {
   const f = currentFilters();
-  const topicCounts = {};
-  filteredPainpoints().forEach(pp => {
-    topicCounts[pp.topic_label] ||= { convert: 0, no_convert: 0 };
-    topicCounts[pp.topic_label][pp.esito] = (topicCounts[pp.topic_label][pp.esito] || 0) + 1;
-  });
-  let labels = Object.keys(topicCounts);
-
-  // sort by total desc
-  labels.sort((a, b) => {
-    const sa = (topicCounts[a].convert || 0) + (topicCounts[a].no_convert || 0);
-    const sb = (topicCounts[b].convert || 0) + (topicCounts[b].no_convert || 0);
-    return sb - sa;
-  });
-  labels = labels.slice(0, 40);
-
-  const convertData = labels.map(l => f.esito === 'no_convert' ? 0 : (topicCounts[l].convert || 0));
-  const noConvertData = labels.map(l => f.esito === 'convert' ? 0 : (topicCounts[l].no_convert || 0));
+  const topicRows = buildTopicRows().slice(0, 40);
+  const labels = topicRows.map(row => row.topic);
+  const convertData = topicRows.map(row => f.esito === 'no_convert' ? 0 : row.convert);
+  const noConvertData = topicRows.map(row => f.esito === 'convert' ? 0 : row.no_convert);
 
   if (chartTopicEsito) chartTopicEsito.destroy();
   const ctx = document.getElementById('chartTopicEsito').getContext('2d');
@@ -292,11 +467,16 @@ function renderChart1() {
 function showDrillDown(topicLabel) {
   selectedTopicLabel = topicLabel;
   const f = currentFilters();
-  const items = ALL_PAINPOINTS.filter(pp => pp.topic_label === topicLabel && pointMatchesFilters(pp, f));
+  const items = uniquePainpoints(ALL_PAINPOINTS.filter(pp => pp.topic_label === topicLabel && pointMatchesFilters(pp, f)));
 
   const host = document.getElementById('drillDown');
   const list = document.getElementById('ppList');
   list.innerHTML = `<p style="margin: 8px 0 12px 0;"><strong>${topicLabel}</strong> — ${items.length} pain point</p>`;
+  if (!items.length) {
+    list.innerHTML += '<div class="empty-state">Nessun pain point nel filtro corrente.</div>';
+    host.style.display = 'block';
+    return;
+  }
   items.slice(0, 200).forEach(pp => {
     const div = document.createElement('div');
     div.className = `pp-item ${pp.esito}`;
@@ -328,7 +508,7 @@ function escapeHtml(s) {
 function renderHeatmap() {
   const f = currentFilters();
   const pivot = {};
-  filteredPainpoints().forEach(pp => {
+  uniquePainpoints(filteredPainpoints()).forEach(pp => {
     pivot[pp.topic_label] ||= {};
     pivot[pp.topic_label][pp.fornitore] = (pivot[pp.topic_label][pp.fornitore] || 0) + 1;
   });
@@ -582,9 +762,9 @@ function tokenize(s) {
 }
 
 // === Bind filters ===
-['filterEsito', 'filterFornitore', 'filterSearch'].forEach(id => {
+['filterEsito', 'filterFornitore', 'filterSearch', 'sortTopics', 'hideOutlier'].forEach(id => {
   document.getElementById(id).addEventListener('input', () => {
-    renderStats(); renderChart1(); renderHeatmap(); renderFailure(); renderFailureFornitore();
+    renderStats(); renderInsights(); renderChart1(); renderTopicTable(); renderHeatmap(); renderFailure(); renderFailureFornitore();
     if (selectedTopicLabel) showDrillDown(selectedTopicLabel);
   });
 });
@@ -596,7 +776,9 @@ document.addEventListener('keydown', evt => {
 
 // === Initial render ===
 renderStats();
+renderInsights();
 renderChart1();
+renderTopicTable();
 renderHeatmap();
 renderFailure();
 renderFailureFornitore();

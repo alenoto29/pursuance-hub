@@ -122,28 +122,80 @@ def should_skip(out_path: Path) -> bool:
     return out_path.exists() and out_path.stat().st_size > 0
 
 
-_LIST_FIELDS = ("painpoints", "questions_asked", "blockers", "info_missing")
+_LIST_FIELDS = ("questions_asked", "blockers", "info_missing")
+_DICT_STRING_KEYS = ("text", "question", "content", "value", "message")
+
+
+def _to_str(v) -> str | None:
+    if isinstance(v, str):
+        s = v.strip()
+        return s if s else None
+    if isinstance(v, dict):
+        for k in _DICT_STRING_KEYS:
+            if k in v and isinstance(v[k], str) and v[k].strip():
+                return v[k].strip()
+        # Fallback: dump dict to JSON, skip if it is empty/None
+        import json as _json
+        try:
+            return _json.dumps(v, ensure_ascii=False)
+        except Exception:
+            return None
+    if v is None:
+        return None
+    return str(v).strip() or None
 
 
 def _coerce_list_fields(parsed: dict) -> dict:
-    """Coerce string → [string] for list fields; drop painpoints that are not dicts.
+    """Normalize list-shaped fields so pydantic strict validation passes.
 
-    MiniMax sometimes wraps a single-item list in a scalar string. Pydantic strict
-    rejects that, so we normalize before validation. Idempotent on already-valid input.
+    Cases seen in MiniMax output:
+      - string scalar → wrap in [string]
+      - dict like {"text": "..."} or {"question": "..."} → unwrap to string
+      - mixed list of str/dict → flatten to list[str]
+      - None or missing → []
+    Painpoints may arrive as list[str] or list[dict]; normalize to list[dict]
+    with required keys {text, category, evidence_span}, falling back to "other".
+    Idempotent on already-valid input.
     """
     if not isinstance(parsed, dict):
         return parsed
     out = dict(parsed)
     for key in _LIST_FIELDS:
         v = out.get(key)
-        if isinstance(v, str):
-            out[key] = [v] if v.strip() else []
-        elif v is None:
+        if v is None:
             out[key] = []
-        elif not isinstance(v, list):
-            out[key] = [v]
-    if isinstance(out.get("painpoints"), list):
-        out["painpoints"] = [p for p in out["painpoints"] if isinstance(p, dict)]
+            continue
+        if isinstance(v, (str, dict)):
+            v = [v]
+        if not isinstance(v, list):
+            v = [v]
+        flat = []
+        for item in v:
+            s = _to_str(item)
+            if s:
+                flat.append(s)
+        out[key] = flat
+
+    # Painpoints: each must be dict with text+category+evidence_span.
+    pp = out.get("painpoints", [])
+    if isinstance(pp, (str, dict)):
+        pp = [pp]
+    fixed_pp = []
+    for item in (pp or []):
+        if isinstance(item, dict):
+            # Ensure required keys
+            text = _to_str(item.get("text")) or ""
+            cat = item.get("category")
+            if cat not in {"billing", "technical", "contract", "info", "service", "other"}:
+                cat = "other"
+            ev = _to_str(item.get("evidence_span")) or text
+            if text:
+                fixed_pp.append({"text": text, "category": cat, "evidence_span": ev})
+        elif isinstance(item, str):
+            s = _to_str(item)
+            if s:
+                fixed_pp.append({"text": s, "category": "other", "evidence_span": s})
+    out["painpoints"] = fixed_pp
     return out
 
 
@@ -217,8 +269,9 @@ def extract_one(row: dict, cleaned_dir: Path, out_dir: Path, errors_file: Path) 
         return ("fail", row_id)
 
     # MiniMax occasionally returns list-shaped fields (blockers, info_missing,
-    # questions_asked) as a single string. Coerce to one-element list so the
-    # schema validates. Same for painpoints if model returns a dict.
+    # questions_asked) as a single string, as dicts like {"text": "..."} /
+    # {"question": "..."}, or painpoints as list[str] instead of list[dict].
+    # Coerce everything to the strict schema before validation.
     parsed = _coerce_list_fields(parsed)
 
     try:

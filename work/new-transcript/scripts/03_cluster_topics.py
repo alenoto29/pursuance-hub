@@ -90,7 +90,18 @@ def main():
     parser.add_argument("--painpoints-dir", type=Path, default=PROJECT_ROOT / "data" / "02_painpoints")
     parser.add_argument("--out", type=Path, default=PROJECT_ROOT / "data" / "03_topics.json")
     parser.add_argument("--min-cluster-size", type=int, default=3)
+    parser.add_argument("--reuse-labels-from", type=Path, default=None,
+                        help="riusa label esistenti per cluster_id, evitando nuove chiamate LLM")
     args = parser.parse_args()
+
+    reused_labels = {}
+    if args.reuse_labels_from and args.reuse_labels_from.exists():
+        previous = json.loads(args.reuse_labels_from.read_text(encoding="utf-8"))
+        reused_labels = {
+            c.get("cluster_id"): c.get("label")
+            for c in previous.get("clusters", [])
+            if c.get("label")
+        }
 
     print(f"Loading painpoints from {args.painpoints_dir}")
     painpoints = load_painpoints(args.painpoints_dir)
@@ -122,9 +133,12 @@ def main():
         member_idxs = cluster_map[cid]
         members_row_ids = list({source[i]["row_id"] for i in member_idxs})
         member_texts = [source[i]["text"] for i in member_idxs]
+        members = [source[i] for i in member_idxs]
 
         if cid == -1:
             label = "Pain point unici (singleton / outlier)"
+        elif cid in reused_labels:
+            label = reused_labels[cid]
         else:
             label = label_cluster_with_llm(member_texts)
 
@@ -138,6 +152,8 @@ def main():
             "size": len(member_idxs),
             "category": category,
             "members_row_ids": members_row_ids,
+            "member_kind_counts": dict(Counter(m.get("kind", "unknown") for m in members)),
+            "members": members,
             "examples": member_texts[:5],
         })
         print(f"  cluster {cid:>3} (n={len(member_idxs):>4}): {label}")
