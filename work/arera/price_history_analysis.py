@@ -25,18 +25,21 @@ from datetime import datetime
 # ---------------------------------------------------------------------------
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.path.join(BASE_DIR, "18-5-2026")
 
 SNAPSHOT_DATES = [
     "2026-03-23", "2026-03-31", "2026-04-07", "2026-04-13",
     "2026-04-15", "2026-04-22", "2026-04-27", "2026-05-04",
-    "2026-05-18",
+    "2026-05-18", "2026-06-01",
 ]
 
 # Overrides for snapshot dirs with non-standard naming
 SNAPSHOT_DIR_OVERRIDES = {
-    "2026-05-18": "18-5-2026",
 }
+
+REPORT_START = SNAPSHOT_DATES[0]
+REPORT_END = SNAPSHOT_DATES[-1]
+REPORT_SNAPSHOT_COUNT = len(SNAPSHOT_DATES)
+REPORT_SUFFIX = f"{REPORT_START.replace('-', '')}_{REPORT_END.replace('-', '')}"
 
 CATEGORIES = ["E_MLIBERO", "E_PLACET", "G_MLIBERO", "G_PLACET"]
 CAT_LABELS = {
@@ -50,7 +53,7 @@ TIPO_OFFERTA_XML = {"01": "fissa", "02": "variabile"}
 TIPO_CLIENTE_XML = {"01": "domestico", "02": "non domestico", "03": "condominio"}
 FASCIA_MAP = {"01": "F1", "02": "F2", "03": "F3", "91": "F91", "07": "F7", "08": "F8"}
 
-PRICE_FIELDS = ["F1", "F2", "F3", "MONO", "CCV"]
+PRICE_FIELDS = ["F1", "F2", "F3", "MONO", "ALPHA", "PREZZO", "CCV"]
 ALL_TRACKED = PRICE_FIELDS + ["data_fine", "durata"]
 
 # Fornitori target (dal brief utente)
@@ -333,20 +336,38 @@ def parse_csv_placet(fpath, snap_date, category):
                 data_fine = fmt_date((row.get("data_fine") or "").strip())
 
                 prices = {}
-                for field, col in [("F1", "p_vol_f1"), ("F2", "p_vol_f2"),
-                                    ("F3", "p_vol_f3"), ("MONO", "p_vol_mono")]:
-                    v = to_float(row.get(col))
-                    if v is not None:
-                        prices[field] = round6(v)
-                # CCV: p_fix_f = €/anno fisso
-                ccv_v = to_float(row.get("p_fix_f"))
+                tipo_norm = tipo_off.lower()
+                is_fixed = "fiss" in tipo_norm
+
+                if is_gas:
+                    if is_fixed:
+                        v = to_float(row.get("p_vol"))
+                        if v is not None:
+                            prices["PREZZO"] = round6(v)
+                        ccv_v = to_float(row.get("p_fix_f"))
+                    else:
+                        alpha_v = to_float(row.get("alpha"))
+                        if alpha_v is not None:
+                            prices["ALPHA"] = round6(alpha_v)
+                        ccv_v = to_float(row.get("p_fix_v"))
+                else:
+                    if is_fixed:
+                        for field, col in [
+                            ("F1", "p_vol_f1"), ("F2", "p_vol_f2"),
+                            ("F3", "p_vol_f3"), ("MONO", "p_vol_mono"),
+                        ]:
+                            v = to_float(row.get(col))
+                            if v is not None:
+                                prices[field] = round6(v)
+                        ccv_v = to_float(row.get("p_fix_f"))
+                    else:
+                        alpha_v = to_float(row.get("alpha"))
+                        if alpha_v is not None:
+                            prices["ALPHA"] = round6(alpha_v)
+                        ccv_v = to_float(row.get("p_fix_v"))
+
                 if ccv_v is not None:
                     prices["CCV"] = round6(ccv_v)
-                # alpha (gas variabile markup)
-                if is_gas:
-                    alpha_v = to_float(row.get("alpha"))
-                    if alpha_v is not None:
-                        prices["MONO"] = round6(alpha_v)  # gas ha mono/alpha
 
                 offers.append({
                     "snap_date":    snap_date,
@@ -701,8 +722,8 @@ def build_report1(changed_data):
 </head>
 <body>
 <div class="header">
-  <h1>ARERA Price History — Offerte Cambiate (2026-03-23 → 2026-05-18)</h1>
-  <p>Offerte con stesso nome+fornitore ma prezzi o scadenza diversi tra snapshot. 9 snapshot analizzati.</p>
+  <h1>ARERA Price History — Offerte Cambiate ({REPORT_START} → {REPORT_END})</h1>
+  <p>Offerte con stesso nome+fornitore ma prezzi o scadenza diversi tra snapshot. {REPORT_SNAPSHOT_COUNT} snapshot analizzati.</p>
 </div>
 <div class="stats">
   <div class="stat"><div class="n">{total_offers}</div><div class="l">Offerte cambiate</div></div>
@@ -805,7 +826,7 @@ def build_report2(changed_data):
 </head>
 <body>
 <div class="header">
-  <h1>ARERA Price History — Offerte Cambiate per Fornitore (2026-03-23 → 2026-05-18)</h1>
+  <h1>ARERA Price History — Offerte Cambiate per Fornitore ({REPORT_START} → {REPORT_END})</h1>
   <p>Offerte cambiate clusterizzate per 48 fornitori target. Solo offerte in lista incluse.</p>
 </div>
 <div class="stats">
@@ -863,12 +884,12 @@ def main():
 
     print("[4/4] Generating HTML reports...", file=sys.stderr)
 
-    out1 = os.path.join(BASE_DIR, "price_history_report.html")
+    out1 = os.path.join(BASE_DIR, f"price_history_report_{REPORT_SUFFIX}.html")
     with open(out1, "w", encoding="utf-8") as fh:
         fh.write(build_report1(changed_data))
     print(f"      Report 1: {out1}", file=sys.stderr)
 
-    out2 = os.path.join(BASE_DIR, "price_history_by_fornitore.html")
+    out2 = os.path.join(BASE_DIR, f"price_history_by_fornitore_{REPORT_SUFFIX}.html")
     with open(out2, "w", encoding="utf-8") as fh:
         fh.write(build_report2(changed_data))
     print(f"      Report 2: {out2}", file=sys.stderr)

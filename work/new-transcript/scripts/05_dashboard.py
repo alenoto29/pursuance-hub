@@ -14,13 +14,32 @@ PROJECT_ROOT = Path(__file__).parent.parent
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pivot", type=Path, default=PROJECT_ROOT / "data" / "04_pivot.json")
+    parser.add_argument("--manifest", type=Path, default=PROJECT_ROOT / "data" / "00_split.json")
+    parser.add_argument("--cleaned-dir", type=Path, default=PROJECT_ROOT / "data" / "01_cleaned")
     parser.add_argument("--template", type=Path,
                         default=Path(__file__).parent / "templates" / "dashboard.html.tpl")
     parser.add_argument("--out", type=Path, default=PROJECT_ROOT / "output" / "dashboard.html")
     args = parser.parse_args()
 
     pivot_data = json.loads(args.pivot.read_text(encoding="utf-8"))
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     template = args.template.read_text(encoding="utf-8")
+
+    row_ids_with_painpoints = set()
+    for items in pivot_data.get("drill_down_painpoints", {}).values():
+        for item in items:
+            row_id = item.get("row_id")
+            if row_id:
+                row_ids_with_painpoints.add(row_id)
+
+    transcripts = {}
+    for row_id in row_ids_with_painpoints:
+        cleaned_path = args.cleaned_dir / f"{row_id}.txt"
+        if cleaned_path.exists():
+            transcripts[row_id] = cleaned_path.read_text(encoding="utf-8")
+
+    pivot_data["row_index"] = {row["row_id"]: row for row in manifest}
+    pivot_data["transcripts"] = transcripts
 
     # iniezione JSON inline
     json_str = json.dumps(pivot_data, ensure_ascii=False, separators=(",", ":"))

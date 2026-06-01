@@ -888,6 +888,7 @@
             <button data-page="entities">Entità</button>
             <button data-page="graph">Knowledge Graph</button>
             <button data-page="history">Storico</button>
+            <button data-page="autoadded">Auto-aggiunti</button>
             <button data-page="whale">WHALE</button>
         </nav>
     </div>
@@ -1243,6 +1244,27 @@
 </div>
 
 <!-- ═══════════════════════════════════════════
+     PAGE: AUTO-AGGIUNTI (enrichment_source = journalist-finder)
+     ═══════════════════════════════════════════ -->
+<div class="page" id="page-autoadded">
+    <div class="container">
+        <div class="page-header">
+            <h2>Contatti Auto-aggiunti</h2>
+            <p>Giornalisti aggiunti automaticamente dalla discovery (journalist-finder / daily-enrich), con la data di aggiunta.</p>
+        </div>
+        <div class="results-count" id="autoadded-count"></div>
+        <div class="table-wrap">
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Nome</th><th>Publisher</th><th>Email</th><th>Mercato</th><th>Data aggiunta</th></tr></thead>
+                    <tbody id="autoadded-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
      PAGE: WHALE
      ═══════════════════════════════════════════ -->
 <div class="page" id="page-whale">
@@ -1416,6 +1438,7 @@ function __ppnStartDashboard() {
             });
         }
         if (page === "history") renderHistory();
+        if (page === "autoadded") renderAutoAdded();
         if (page === "whale" && window.renderWhaleDashboard) window.renderWhaleDashboard();
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2091,6 +2114,29 @@ function __ppnStartDashboard() {
 
     // Topic list for filter dropdown
     const allTopicsFlat = collectTopics();
+
+    // ── AUTO-AGGIUNTI PAGE (enrichment_source = journalist-finder) ───
+    function renderAutoAdded() {
+        const rows = journalists
+            .filter(j => j.enrichment_source === "journalist-finder")
+            .sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+        $("#autoadded-count").innerHTML = `<strong>${rows.length}</strong> contatti auto-aggiunti`;
+        if (rows.length === 0) {
+            $("#autoadded-tbody").innerHTML = `<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-subtle)">Nessun contatto auto-aggiunto ancora.</td></tr>`;
+            return;
+        }
+        $("#autoadded-tbody").innerHTML = rows.map(j => {
+            const name = [j.first_name, j.last_name].filter(Boolean).join(" ") || "—";
+            const added = (j.created_at || "").slice(0, 10) || "—";
+            return `<tr>
+                <td>${esc(name)}</td>
+                <td>${esc(j.publisher || "—")}</td>
+                <td>${esc(j.email || "—")}</td>
+                <td>${esc(j.market || "—")}</td>
+                <td>${esc(added)}</td>
+            </tr>`;
+        }).join("");
+    }
 
     // ── HISTORY PAGE ────────────────────────────────────────────────
     function renderHistory() {

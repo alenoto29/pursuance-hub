@@ -332,6 +332,15 @@ Dopo Fase 5:
 - Dashboard: vista "batch corrente" con status tracking
 - Eventuale batch-tracker skill per FU automatizzati
 
+## Suite outreach — enrich endpoint + tab Auto-aggiunti (2026-06-01)
+
+Parte della suite outreach a 3 skill (vedi `work/new-off-page/outreach-engine/CLAUDE.md` + ADR `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md`). Questo backend è il **single source of truth** dei contatti.
+
+- **`POST /api/journalists/enrich`** (`routes/journalists.py`): auto-add da discovery (journalist-finder / daily-enrich). Body `{"candidates": [...]}`. Dedup per email O nome+cognome → **skip** se presente (mai UPDATE, non tocca il curato a mano). Marca `enrichment_source='journalist-finder'`; `created_at` = data aggiunta. Idempotente. Test: `tests/test_enrich.py` (6 pass). **Zero migrazione** (riusa colonne esistenti).
+- **Tab dashboard "Auto-aggiunti"** (`dashboard/index.html`): lista i giornalisti con `enrichment_source='journalist-finder'` + data aggiunta. Filtro client-side su `/api/export/json`.
+- Distinto da `POST /api/import/csv` (import manuale, che fa UPDATE).
+- **NOTA infra**: migration `004_article_canonical_url.sql` rinumerata → `005_*` (collideva con `004_add_uk_pt_markets` su `schema_version.version`, causando skip silenzioso in prod + crash conftest test).
+
 ## Riferimenti backend
 
 - Spec completa: [`backend/SPEC.md`](backend/SPEC.md)

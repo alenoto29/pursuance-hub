@@ -22,7 +22,10 @@ l'email a tier di confidence, popola la CSV locked del topic. Distinto da
    + filtro manuale: target>=floor, 1/publisher, cap; aggiungi why_in_target (col J)
 4  python3 tools/03_write_csv.py --topic-dir <TOPIC>   # scrive CSV locked (A–K + col R)
 5  python3 tools/04_qa_gate.py  --topic-dir <TOPIC>    # exit 0 obbligatorio
+6  python3 tools/05_push_dashboard.py --topic-dir <TOPIC> [--dry-run]  # push DB dashboard (dedup+skip)
 ```
+
+**Output unificato (2026-06-01)**: dopo QA, `05_push_dashboard.py` fa confluire i contatti nel DB dashboard `outreach-publishers` via `POST /api/journalists/enrich` (`enrichment_source=journalist-finder`, dedup+skip idempotente). CSV per-topic = artefatto intermedio. Parte della suite outreach a 3 skill (ADR `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md`).
 
 Test: `python3 skills/journalist-finder/tests/run_tests.py` (18 pass, deterministici)
 

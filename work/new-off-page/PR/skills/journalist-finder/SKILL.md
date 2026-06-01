@@ -103,11 +103,16 @@ FASE 3: python3 tools/01_scoring.py --topic-dir <TOPIC>     -> .tmp/scored.json
 FASE 4: gate on-topic + scrivi why_in_target su ogni candidato sopra-soglia
 FASE 5: python3 tools/03_write_csv.py --topic-dir <TOPIC>
         python3 tools/04_qa_gate.py  --topic-dir <TOPIC>    (exit 0 obbligatorio)
+FASE 6: python3 tools/05_push_dashboard.py --topic-dir <TOPIC> [--dry-run]
+        (output unificato: confluisce nel DB dashboard via /api/journalists/enrich,
+         dedup+skip, enrichment_source=journalist-finder. CSV resta artefatto intermedio.)
 ```
 
 ## Output
 - CSV locked aggiornata: righe nuove (A-K + R confidence), ordinate per target_score.
 - `.tmp/candidates.json` + `.tmp/scored.json` (checkpoint, non committati).
+- Contatti pushati nel DB dashboard outreach-publishers (`enrichment_source=journalist-finder`,
+  dedup+skip idempotente) via `05_push_dashboard.py`. Vedi ADR 2026-06-01.
 - Output Contract riga: vedi `references/email_tiers.md` per il formato colonna R.
 
 ## QA Gates

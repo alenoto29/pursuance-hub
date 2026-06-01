@@ -14,22 +14,68 @@
              padding: 12px; margin-bottom: 20px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
   .filters label { font-size: 13px; font-weight: 600; }
   .filters select, .filters input { padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .stat { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; min-height: 74px; }
+  .stat-label { color: #777; font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+  .stat-value { color: #111; font-size: 24px; line-height: 1.1; margin-top: 8px; font-weight: 750; }
+  .stat-sub { color: #777; font-size: 12px; margin-top: 4px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 16px; }
   .card h2 { font-size: 16px; margin-bottom: 12px; }
   .card.full { grid-column: 1 / -1; }
   canvas { max-width: 100%; }
-  #drillDown { display: none; margin-top: 16px; max-height: 400px; overflow-y: auto;
+  #drillDown { display: none; margin-top: 16px; max-height: 520px; overflow-y: auto;
                background: #f5f5f5; padding: 12px; border-radius: 4px; }
-  .pp-item { background: #fff; border-left: 3px solid #999; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
+  .pp-item { background: #fff; border-left: 3px solid #999; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; }
   .pp-item.convert { border-left-color: #2c7a3f; }
   .pp-item.no_convert { border-left-color: #c14d4d; }
-  .pp-meta { color: #888; font-size: 11px; margin-top: 4px; }
+  .pp-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+  .pp-meta { color: #777; font-size: 11px; margin-top: 6px; }
+  .pp-evidence { color: #555; margin-top: 6px; font-size: 12px; }
+  .btn { border: 1px solid #bbb; background: #fff; color: #1a1a1a; border-radius: 4px; padding: 6px 9px;
+         font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: #777; background: #f7f7f7; }
+  .btn.primary { border-color: #1f5f36; background: #2c7a3f; color: #fff; }
+  .btn.ghost { color: #555; }
   .heatmap-table { width: 100%; border-collapse: collapse; font-size: 12px; }
   .heatmap-table th, .heatmap-table td { padding: 4px 6px; border: 1px solid #eee; text-align: center; }
   .heatmap-table th { background: #f0f0f0; position: sticky; top: 0; }
   .heatmap-table th.label { text-align: left; }
-  .heatmap-table td.label { text-align: left; font-weight: 600; }
+  .heatmap-table td.label { text-align: left; font-weight: 600; cursor: pointer; }
+  .heatmap-table td.label:hover { text-decoration: underline; }
+  .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.32); display: none; z-index: 20; }
+  .drawer { position: fixed; top: 0; right: 0; width: min(920px, 96vw); height: 100vh; background: #fff;
+            box-shadow: -20px 0 60px rgba(0,0,0,.18); transform: translateX(100%); transition: transform .18s ease;
+            z-index: 21; display: grid; grid-template-rows: auto auto 1fr; border-left: 1px solid #ddd; }
+  .drawer.open { transform: translateX(0); }
+  .drawer-backdrop.open { display: block; }
+  .drawer-head { padding: 16px; border-bottom: 1px solid #e6e6e6; display: grid; gap: 10px; }
+  .drawer-title { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+  .drawer-title h2 { font-size: 17px; line-height: 1.25; }
+  .badge { display: inline-block; padding: 3px 7px; border-radius: 999px; font-size: 11px; font-weight: 750; }
+  .badge.convert { background: #e8f3ec; color: #1f6d39; }
+  .badge.no_convert { background: #f8e9e9; color: #9f3535; }
+  .drawer-meta { color: #666; display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+  .selected-evidence { background: #f8f5e8; border-top: 1px solid #eee1ad; border-bottom: 1px solid #eee1ad;
+                       padding: 12px 16px; font-size: 13px; }
+  .selected-evidence strong { display: block; margin-bottom: 5px; }
+  .drawer-body { min-height: 0; display: grid; grid-template-columns: 280px 1fr; }
+  .transcript-points { border-right: 1px solid #e6e6e6; padding: 12px; overflow: auto; background: #fbfbfb; }
+  .transcript-points h3 { font-size: 12px; margin-bottom: 8px; color: #555; text-transform: uppercase; letter-spacing: .03em; }
+  .point-chip { width: 100%; text-align: left; border: 1px solid #ddd; background: #fff; border-radius: 4px;
+                padding: 8px; margin-bottom: 7px; font-size: 12px; cursor: pointer; }
+  .point-chip.active { border-color: #2c7a3f; box-shadow: inset 3px 0 0 #2c7a3f; }
+  .transcript-box { padding: 16px; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                    white-space: pre-wrap; font-size: 12px; line-height: 1.65; background: #fff; }
+  mark.evidence-hit { background: #ffe66d; color: #111; padding: 1px 2px; border-radius: 2px; }
+  mark.evidence-approx { background: #ffd1a6; color: #111; padding: 1px 2px; border-radius: 2px; }
+  .empty-state { color: #777; padding: 16px; font-size: 13px; }
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+    .grid { grid-template-columns: 1fr; }
+    .drawer-body { grid-template-columns: 1fr; }
+    .transcript-points { max-height: 220px; border-right: 0; border-bottom: 1px solid #e6e6e6; }
+  }
 </style>
 </head>
 <body>
@@ -51,6 +97,14 @@
   <label>Ricerca pain point:
     <input type="text" id="filterSearch" placeholder="keyword..." size="20">
   </label>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-label">Transcript filtrati</div><div class="stat-value" id="statTranscripts">0</div><div class="stat-sub" id="statTranscriptsSub">0 convert / 0 no_convert</div></div>
+  <div class="stat"><div class="stat-label">Pain point</div><div class="stat-value" id="statPainpoints">0</div><div class="stat-sub">estratti nel filtro corrente</div></div>
+  <div class="stat"><div class="stat-label">Topic visibili</div><div class="stat-value" id="statTopics">0</div><div class="stat-sub">con almeno 1 pain point</div></div>
+  <div class="stat"><div class="stat-label">Fornitori</div><div class="stat-value" id="statFornitori">0</div><div class="stat-sub">nel filtro corrente</div></div>
+  <div class="stat"><div class="stat-label">Transcript leggibili</div><div class="stat-value" id="statReadable">0</div><div class="stat-sub">con testo cleaned embedded</div></div>
 </div>
 
 <div class="grid">
@@ -76,21 +130,86 @@
   </div>
 </div>
 
+<div class="drawer-backdrop" id="transcriptBackdrop"></div>
+<aside class="drawer" id="transcriptDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-title">
+      <h2 id="drawerTitle">Transcript</h2>
+      <button type="button" class="btn ghost" id="closeDrawer">Chiudi</button>
+    </div>
+    <div class="drawer-meta" id="drawerMeta"></div>
+  </div>
+  <div class="selected-evidence" id="selectedEvidence"></div>
+  <div class="drawer-body">
+    <div class="transcript-points">
+      <h3>Pain point nella chiamata</h3>
+      <div id="transcriptPointList"></div>
+    </div>
+    <div class="transcript-box" id="transcriptBox"></div>
+  </div>
+</aside>
+
 <script>
 const DATA = __DATA_JSON__;
 window.__DATA__ = DATA;
+const ROWS = Object.values(DATA.row_index || {});
+const ALL_PAINPOINTS = Object.entries(DATA.drill_down_painpoints || {}).flatMap(([topic, items]) =>
+  (items || []).map((pp, index) => ({ ...pp, topic_label: topic, item_id: `${topic}::${pp.row_id}::${index}` }))
+);
+let selectedTopicLabel = null;
+let activeTranscriptRowId = null;
+let activePainpointKey = null;
 
 // === Utils ===
-function applyFilters(rows, predicate) {
-  return rows.filter(predicate);
-}
-
 function currentFilters() {
   return {
     esito: document.getElementById('filterEsito').value,
     fornitore: document.getElementById('filterFornitore').value,
     search: document.getElementById('filterSearch').value.trim().toLowerCase(),
   };
+}
+
+function pointMatchesFilters(pp, f) {
+  if (f.esito !== 'all' && pp.esito !== f.esito) return false;
+  if (f.fornitore !== 'all' && pp.fornitore !== f.fornitore) return false;
+  if (f.search) {
+    const haystack = [pp.topic_label, pp.text, pp.evidence_span, pp.category, pp.fornitore, pp.row_id]
+      .filter(Boolean).join(' ').toLowerCase();
+    if (!haystack.includes(f.search)) return false;
+  }
+  return true;
+}
+
+function rowMatchesFilters(row, f, rowIdsFromSearch) {
+  if (f.esito !== 'all' && row.esito !== f.esito) return false;
+  if (f.fornitore !== 'all' && row.fornitore !== f.fornitore) return false;
+  if (f.search && rowIdsFromSearch && !rowIdsFromSearch.has(row.row_id)) return false;
+  return true;
+}
+
+function filteredPainpoints() {
+  const f = currentFilters();
+  return ALL_PAINPOINTS.filter(pp => pointMatchesFilters(pp, f));
+}
+
+function filteredRows(points) {
+  const f = currentFilters();
+  const rowIdsFromSearch = f.search ? new Set(points.map(pp => pp.row_id)) : null;
+  return ROWS.filter(row => rowMatchesFilters(row, f, rowIdsFromSearch));
+}
+
+function uniqueCount(values) {
+  return new Set(values.filter(Boolean)).size;
+}
+
+function uniquePainpoints(points) {
+  const seen = new Set();
+  return points.filter(pp => {
+    const key = `${pp.row_id}|${pp.text}|${pp.evidence_span}|${pp.category}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 // === Meta bar ===
@@ -106,30 +225,42 @@ DATA.meta.fornitori.forEach(f => {
   fornitoreSelect.appendChild(opt);
 });
 
+// === Filter-aware stats ===
+function renderStats() {
+  const points = filteredPainpoints();
+  const uniquePoints = uniquePainpoints(points);
+  const rows = filteredRows(points);
+  const convert = rows.filter(r => r.esito === 'convert').length;
+  const noConvert = rows.filter(r => r.esito === 'no_convert').length;
+  document.getElementById('statTranscripts').textContent = rows.length;
+  document.getElementById('statTranscriptsSub').textContent = `${convert} convert / ${noConvert} no_convert`;
+  document.getElementById('statPainpoints').textContent = uniquePoints.length;
+  document.getElementById('statTopics').textContent = uniqueCount(points.map(pp => pp.topic_label));
+  document.getElementById('statFornitori').textContent = uniqueCount(rows.map(r => r.fornitore));
+  document.getElementById('statReadable').textContent = uniqueCount(uniquePoints.filter(pp => DATA.transcripts[pp.row_id]).map(pp => pp.row_id));
+}
+
 // === Chart 1: Topic × Esito (stacked bar) ===
 let chartTopicEsito;
 function renderChart1() {
   const f = currentFilters();
-  const pivot = DATA.pivot_topic_x_esito;
-  let labels = Object.keys(pivot);
-
-  // search filter on label
-  if (f.search) {
-    labels = labels.filter(l => l.toLowerCase().includes(f.search) ||
-      (DATA.drill_down_painpoints[l] || []).some(pp =>
-        (pp.text || '').toLowerCase().includes(f.search)));
-  }
+  const topicCounts = {};
+  filteredPainpoints().forEach(pp => {
+    topicCounts[pp.topic_label] ||= { convert: 0, no_convert: 0 };
+    topicCounts[pp.topic_label][pp.esito] = (topicCounts[pp.topic_label][pp.esito] || 0) + 1;
+  });
+  let labels = Object.keys(topicCounts);
 
   // sort by total desc
   labels.sort((a, b) => {
-    const sa = (pivot[a].convert || 0) + (pivot[a].no_convert || 0);
-    const sb = (pivot[b].convert || 0) + (pivot[b].no_convert || 0);
+    const sa = (topicCounts[a].convert || 0) + (topicCounts[a].no_convert || 0);
+    const sb = (topicCounts[b].convert || 0) + (topicCounts[b].no_convert || 0);
     return sb - sa;
   });
   labels = labels.slice(0, 40);
 
-  const convertData = labels.map(l => f.esito === 'no_convert' ? 0 : (pivot[l].convert || 0));
-  const noConvertData = labels.map(l => f.esito === 'convert' ? 0 : (pivot[l].no_convert || 0));
+  const convertData = labels.map(l => f.esito === 'no_convert' ? 0 : (topicCounts[l].convert || 0));
+  const noConvertData = labels.map(l => f.esito === 'convert' ? 0 : (topicCounts[l].no_convert || 0));
 
   if (chartTopicEsito) chartTopicEsito.destroy();
   const ctx = document.getElementById('chartTopicEsito').getContext('2d');
@@ -149,6 +280,7 @@ function renderChart1() {
       onClick: (evt, els) => {
         if (els.length) {
           const idx = els[0].index;
+          selectedTopicLabel = labels[idx];
           showDrillDown(labels[idx]);
         }
       },
@@ -158,13 +290,9 @@ function renderChart1() {
 
 // === Drill-down ===
 function showDrillDown(topicLabel) {
+  selectedTopicLabel = topicLabel;
   const f = currentFilters();
-  const items = (DATA.drill_down_painpoints[topicLabel] || []).filter(pp => {
-    if (f.esito !== 'all' && pp.esito !== f.esito) return false;
-    if (f.fornitore !== 'all' && pp.fornitore !== f.fornitore) return false;
-    if (f.search && !(pp.text || '').toLowerCase().includes(f.search)) return false;
-    return true;
-  });
+  const items = ALL_PAINPOINTS.filter(pp => pp.topic_label === topicLabel && pointMatchesFilters(pp, f));
 
   const host = document.getElementById('drillDown');
   const list = document.getElementById('ppList');
@@ -172,10 +300,24 @@ function showDrillDown(topicLabel) {
   items.slice(0, 200).forEach(pp => {
     const div = document.createElement('div');
     div.className = `pp-item ${pp.esito}`;
-    div.innerHTML = `${escapeHtml(pp.text)}<div class="pp-meta">${pp.fornitore} | ${pp.category} | ${pp.esito} | evidence: "${escapeHtml((pp.evidence_span||'').slice(0,120))}"</div>`;
+    div.innerHTML = `
+      <div class="pp-row">
+        <div>
+          <strong>${escapeHtml(pp.text)}</strong>
+          <div class="pp-meta">${escapeHtml(pp.fornitore)} | ${escapeHtml(pp.category)} | ${escapeHtml(pp.esito)} | row ${escapeHtml(pp.row_id)}</div>
+          <div class="pp-evidence">evidence: "${escapeHtml((pp.evidence_span || '').slice(0, 180))}"</div>
+        </div>
+        <button type="button" class="btn primary pp-open" data-item-id="${escapeHtml(pp.item_id)}">Leggi transcript</button>
+      </div>`;
     list.appendChild(div);
   });
   host.style.display = 'block';
+  list.querySelectorAll('.pp-open').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const point = ALL_PAINPOINTS.find(pp => pp.item_id === btn.dataset.itemId);
+      if (point) openTranscript(point);
+    });
+  });
 }
 
 function escapeHtml(s) {
@@ -185,11 +327,12 @@ function escapeHtml(s) {
 // === Heatmap topic × fornitore ===
 function renderHeatmap() {
   const f = currentFilters();
-  const pivot = DATA.pivot_topic_x_fornitore;
+  const pivot = {};
+  filteredPainpoints().forEach(pp => {
+    pivot[pp.topic_label] ||= {};
+    pivot[pp.topic_label][pp.fornitore] = (pivot[pp.topic_label][pp.fornitore] || 0) + 1;
+  });
   let topics = Object.keys(pivot);
-  if (f.search) {
-    topics = topics.filter(t => t.toLowerCase().includes(f.search));
-  }
   // sort topics by total
   topics.sort((a, b) => {
     const sa = Object.values(pivot[a]).reduce((x,y)=>x+y,0);
@@ -218,7 +361,7 @@ function renderHeatmap() {
   topics.forEach(t => fornitori.forEach(fr => { maxVal = Math.max(maxVal, pivot[t][fr] || 0); }));
 
   topics.forEach(t => {
-    html += `<tr><td class="label">${escapeHtml(t)}</td>`;
+    html += `<tr><td class="label" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</td>`;
     fornitori.forEach(fr => {
       const v = pivot[t][fr] || 0;
       const intensity = v / maxVal;
@@ -229,21 +372,24 @@ function renderHeatmap() {
   });
   html += '</tbody></table>';
   document.getElementById('heatmapHost').innerHTML = html;
+  document.querySelectorAll('#heatmapHost td.label').forEach(td => {
+    td.addEventListener('click', () => showDrillDown(td.dataset.topic));
+  });
 }
 
 // === Chart: Failure reason donut ===
 let chartFailure;
 function renderFailure() {
   const f = currentFilters();
-  const fr = DATA.pivot_failure_reason_x_fornitore;
-  const reasons = Object.keys(fr);
-  const totals = reasons.map(r => {
-    let total = 0;
-    Object.entries(fr[r]).forEach(([forn, c]) => {
-      if (f.fornitore === 'all' || forn === f.fornitore) total += c;
-    });
-    return total;
+  const points = filteredPainpoints();
+  const rows = filteredRows(points);
+  const counts = {};
+  rows.forEach(row => {
+    const reason = row.sale_failure_reason_llm || 'Unknown';
+    counts[reason] = (counts[reason] || 0) + 1;
   });
+  const reasons = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  const totals = reasons.map(r => counts[r]);
 
   if (chartFailure) chartFailure.destroy();
   const ctx = document.getElementById('chartFailure').getContext('2d');
@@ -259,7 +405,14 @@ function renderFailure() {
 let chartFailureFornitore;
 function renderFailureFornitore() {
   const f = currentFilters();
-  const fr = DATA.pivot_failure_reason_x_fornitore;
+  const points = filteredPainpoints();
+  const rows = filteredRows(points);
+  const fr = {};
+  rows.forEach(row => {
+    const reason = row.sale_failure_reason_llm || 'Unknown';
+    fr[reason] ||= {};
+    fr[reason][row.fornitore] = (fr[reason][row.fornitore] || 0) + 1;
+  });
   const reasons = Object.keys(fr);
 
   // top 6 fornitori
@@ -285,14 +438,164 @@ function renderFailureFornitore() {
   });
 }
 
+// === Transcript drawer ===
+function openTranscript(point) {
+  activeTranscriptRowId = point.row_id;
+  activePainpointKey = point.item_id;
+  renderTranscriptDrawer(point);
+  document.getElementById('transcriptBackdrop').classList.add('open');
+  document.getElementById('transcriptDrawer').classList.add('open');
+  document.getElementById('transcriptDrawer').setAttribute('aria-hidden', 'false');
+}
+
+function closeTranscript() {
+  document.getElementById('transcriptBackdrop').classList.remove('open');
+  document.getElementById('transcriptDrawer').classList.remove('open');
+  document.getElementById('transcriptDrawer').setAttribute('aria-hidden', 'true');
+}
+
+function renderTranscriptDrawer(point) {
+  const row = DATA.row_index[point.row_id] || {};
+  const transcript = DATA.transcripts[point.row_id] || '';
+  const sameTranscript = dedupePoints(ALL_PAINPOINTS.filter(pp => pp.row_id === point.row_id));
+  const title = point.text || point.topic_label || 'Pain point';
+  document.getElementById('drawerTitle').textContent = title;
+  document.getElementById('drawerMeta').innerHTML = `
+    <span class="badge ${escapeHtml(row.esito || point.esito)}">${escapeHtml(row.esito || point.esito || 'unknown')}</span>
+    <span>${escapeHtml(row.fornitore || point.fornitore || 'unknown')}</span>
+    <span>${escapeHtml(point.category || 'other')}</span>
+    <span>row ${escapeHtml(point.row_id)}</span>
+    ${row.url ? `<a href="${escapeHtml(row.url)}" target="_blank" rel="noopener">URL sorgente</a>` : ''}
+  `;
+  document.getElementById('selectedEvidence').innerHTML = `
+    <strong>Evidence selezionata</strong>
+    <div>${escapeHtml(point.evidence_span || 'Nessuna evidence disponibile')}</div>
+  `;
+
+  const pointList = document.getElementById('transcriptPointList');
+  pointList.innerHTML = '';
+  sameTranscript.forEach(pp => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `point-chip ${pp.item_id === point.item_id ? 'active' : ''}`;
+    btn.textContent = pp.text || pp.topic_label || 'Pain point';
+    btn.addEventListener('click', () => {
+      activePainpointKey = pp.item_id;
+      renderTranscriptDrawer(pp);
+    });
+    pointList.appendChild(btn);
+  });
+
+  const box = document.getElementById('transcriptBox');
+  if (!transcript) {
+    box.innerHTML = '<div class="empty-state">Transcript cleaned non disponibile per questo pain point.</div>';
+    return;
+  }
+  const rendered = highlightTranscript(transcript, point.evidence_span || '');
+  const note = rendered.status === 'exact' ? '' :
+    rendered.status === 'approx' ? '<div class="empty-state">Match evidence approssimato: evidenzio la riga più vicina.</div>' :
+    '<div class="empty-state">Evidence non trovata nel testo cleaned: mostro il transcript senza highlight.</div>';
+  box.innerHTML = note + rendered.html;
+}
+
+function dedupePoints(points) {
+  const seen = new Set();
+  return points.filter(pp => {
+    const key = `${pp.text}|${pp.evidence_span}|${pp.category}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function highlightTranscript(text, evidence) {
+  const range = findEvidenceRange(text, evidence) || findApproxEvidenceRange(text, evidence);
+  if (!range) return { html: escapeHtml(text), status: 'none' };
+  const cls = range.approx ? 'evidence-approx' : 'evidence-hit';
+  return {
+    html: escapeHtml(text.slice(0, range.start)) +
+      `<mark class="${cls}">` + escapeHtml(text.slice(range.start, range.end)) + '</mark>' +
+      escapeHtml(text.slice(range.end)),
+    status: range.approx ? 'approx' : 'exact',
+  };
+}
+
+function findEvidenceRange(text, evidence) {
+  if (!text || !evidence) return null;
+  let idx = text.indexOf(evidence);
+  if (idx >= 0) return { start: idx, end: idx + evidence.length };
+  idx = text.toLowerCase().indexOf(evidence.toLowerCase());
+  if (idx >= 0) return { start: idx, end: idx + evidence.length };
+
+  const indexedText = buildSearchIndex(text);
+  const indexedEvidence = buildSearchIndex(evidence);
+  const needle = indexedEvidence.norm.trim();
+  if (!needle) return null;
+  const normIdx = indexedText.norm.indexOf(needle);
+  if (normIdx < 0) return null;
+  const start = indexedText.map[normIdx];
+  const end = (indexedText.map[normIdx + needle.length - 1] || start) + 1;
+  return { start, end };
+}
+
+function buildSearchIndex(str) {
+  let norm = '';
+  const map = [];
+  let lastSpace = true;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i].toLowerCase();
+    if (/[\p{L}\p{N}]/u.test(ch)) {
+      norm += ch;
+      map.push(i);
+      lastSpace = false;
+    } else if (!lastSpace) {
+      norm += ' ';
+      map.push(i);
+      lastSpace = true;
+    }
+  }
+  return { norm, map };
+}
+
+function findApproxEvidenceRange(text, evidence) {
+  const tokens = tokenize(evidence);
+  if (tokens.length < 3) return null;
+  let best = null;
+  let offset = 0;
+  text.split('\n').forEach(line => {
+    const lineTokens = new Set(tokenize(line));
+    const overlap = tokens.filter(t => lineTokens.has(t)).length;
+    const score = overlap / tokens.length;
+    if (!best || score > best.score) {
+      best = { score, overlap, start: offset, end: offset + line.length };
+    }
+    offset += line.length + 1;
+  });
+  if (best && best.overlap >= 3 && best.score >= 0.35) {
+    return { start: best.start, end: best.end, approx: true };
+  }
+  return null;
+}
+
+function tokenize(s) {
+  return (s || '').toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || [];
+}
+
 // === Bind filters ===
 ['filterEsito', 'filterFornitore', 'filterSearch'].forEach(id => {
   document.getElementById(id).addEventListener('input', () => {
-    renderChart1(); renderHeatmap(); renderFailure(); renderFailureFornitore();
+    renderStats(); renderChart1(); renderHeatmap(); renderFailure(); renderFailureFornitore();
+    if (selectedTopicLabel) showDrillDown(selectedTopicLabel);
   });
+});
+document.getElementById('closeDrawer').addEventListener('click', closeTranscript);
+document.getElementById('transcriptBackdrop').addEventListener('click', closeTranscript);
+document.addEventListener('keydown', evt => {
+  if (evt.key === 'Escape') closeTranscript();
 });
 
 // === Initial render ===
+renderStats();
 renderChart1();
 renderHeatmap();
 renderFailure();

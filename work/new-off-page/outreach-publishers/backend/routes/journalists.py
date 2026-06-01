@@ -347,6 +347,93 @@ def restore_journalist(jid):
     return jsonify({"ok": True})
 
 
+ENRICH_SOURCE = "journalist-finder"
+
+
+@bp.route("/journalists/enrich", methods=["POST"])
+@require_auth
+def enrich_journalists():
+    """Auto-add da discovery (journalist-finder / daily-enrich).
+    Dedup per email O nome+cognome -> SKIP se gia presente (mai UPDATE, non tocca il curato a mano).
+    Marca enrichment_source=journalist-finder; created_at = data di aggiunta. Idempotente.
+    Body: {"candidates": [ {email, market, first_name, last_name, publisher, topics, ...}, ... ]}
+    """
+    data = request.get_json(silent=True) or {}
+    candidates = data.get("candidates")
+    if not isinstance(candidates, list):
+        return jsonify({"error": "validation", "message": "candidates must be a list"}), 400
+
+    user = get_user()
+    role = get_role(user)
+    results = {"created": 0, "skipped": 0, "errors": []}
+
+    for i, c in enumerate(candidates):
+        if not isinstance(c, dict):
+            results["errors"].append({"index": i, "msg": "candidate must be an object"})
+            continue
+        email = str(c.get("email") or "").strip()
+        if not email or "@" not in email or email.startswith("@") or email.endswith("@"):
+            results["errors"].append({"index": i, "msg": f"invalid email: {email!r}"})
+            continue
+        market = str(c.get("market") or "").strip().upper()
+        if market not in VALID_MARKETS:
+            results["errors"].append({"index": i, "msg": f"invalid market: {market!r}"})
+            continue
+
+        first = (c.get("first_name") or "").strip()
+        last = (c.get("last_name") or "").strip()
+
+        # Dedup pre-insert: email OR nome+cognome (case-insensitive). Skip, mai UPDATE.
+        dup = query("SELECT id FROM journalists WHERE lower(email)=lower(?)", (email,), one=True)
+        if not dup and first and last:
+            dup = query(
+                "SELECT id FROM journalists WHERE lower(first_name)=lower(?) AND lower(last_name)=lower(?)",
+                (first, last), one=True,
+            )
+        if dup:
+            results["skipped"] += 1
+            continue
+
+        ts = now()
+        try:
+            with transaction() as conn:
+                publisher_id = _resolve_publisher(c, market)
+                jid, _ = execute(
+                    """INSERT INTO journalists
+                       (email, first_name, last_name, job_title, publisher_id, market,
+                        email_type, author_page, linkedin, twitter, main_topic, notes,
+                        enrichment_source, enrichment_last_scraped,
+                        contact_count, reports_count, created_at, updated_at, updated_by)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (
+                        email, first or None, last or None,
+                        (c.get("job_title") or "").strip() or None,
+                        publisher_id, market,
+                        (c.get("email_type") or "").strip() or None,
+                        (c.get("author_page") or "").strip() or None,
+                        (c.get("linkedin") or "").strip() or None,
+                        (c.get("twitter") or "").strip() or None,
+                        (c.get("main_topic") or "").strip() or None,
+                        (c.get("notes") or "").strip() or None,
+                        ENRICH_SOURCE, ts,
+                        0, 0, ts, ts, user,
+                    ),
+                    conn=conn,
+                )
+                _sync_topics(jid, c.get("topics") or [], user, conn=conn)
+                _sync_campaigns(jid, c.get("campaigns") or [], market, conn=conn)
+                _log_audit(jid, "create", user, role, conn=conn)
+            results["created"] += 1
+        except sqlite3.IntegrityError as e:
+            # Race: email UNIQUE colpita tra il check e l'insert -> skip pulito.
+            if "UNIQUE" in str(e):
+                results["skipped"] += 1
+            else:
+                results["errors"].append({"index": i, "msg": "constraint failed"})
+
+    return jsonify(results)
+
+
 def _resolve_publisher(data, market):
     pub_name = (data.get("publisher_name") or data.get("publisher") or "").strip()
     pub_domain = (data.get("publisher_domain") or data.get("domain") or "").strip()

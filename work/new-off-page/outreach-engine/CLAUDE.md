@@ -23,3 +23,14 @@ Parti scaffoldate (vuote): `data/decision_trees/`, `data/message_templates/`, `r
 ## Scope
 
 Questo progetto NON genera articoli. Scope: articolo/report esiste → routing verso giornalisti giusti → messaggio personalizzato. La generazione articoli è in `work/off-page/`.
+
+## Skill: outreach-hub (suite outreach, skill 1 di 3)
+
+`skills/outreach-hub/SKILL.md` — hub dell'outreach off-page. Documenta i principi + orchestra il
+**daily-enrich** del DB dashboard: ri-gira la discovery (`journalist-finder`) sui topic già lavorati
+(`PR/<TOPIC>/`) e fa confluire i nuovi contatti nel DB `outreach-publishers` via
+`POST /api/journalists/enrich` (dedup email O nome+cognome → skip, `enrichment_source=journalist-finder`).
+
+- **Trigger**: `espandi il database di PR` (solo manuale, niente cron).
+- **Suite (3 skill peer)**: 1 outreach-hub · 2 outreach-planner (`outreach-publishers/skills/`) · 3 journalist-finder (`PR/skills/`). Vedi `CONTEXT.md` → **Suite outreach** + ADR `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md`. Routing: ROUTING.md righe 13, 13a, 13b.
+- **Output unificato**: DB dashboard LIVE = single source of truth; CSV per-topic = artefatto intermedio.
