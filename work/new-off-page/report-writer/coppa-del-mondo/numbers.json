@@ -1,0 +1,318 @@
+{
+  "topic": "coppa-del-mondo",
+  "model": "appliance bottom-up (W x h = kWh x tariffa) — Angolo A, Mondiali 2026",
+  "constants": {
+    "tariff_flat_eur_kwh": 0.3024,
+    "pun_f1_f2_f3_eur_mwh": [
+      107.17,
+      131.44,
+      120.81
+    ],
+    "pun_avg_hours_weighted_eur_mwh": 119.35,
+    "retail_f1_eur_kwh": 0.2902,
+    "retail_f2_eur_kwh": 0.3145,
+    "retail_f3_eur_kwh": 0.3039,
+    "households_it_m": 26.3,
+    "families_tv_m": 25.25,
+    "ac_diffusion": 0.56,
+    "match_h": 2.25,
+    "viewer_scenarios": {
+      "occasionale": 5,
+      "tipo": 10,
+      "appassionato": 25
+    },
+    "tv_mix": {
+      "tv65_f": 0.2,
+      "tv55_c": 0.45,
+      "tv43_a": 0.35
+    },
+    "national_hh": [
+      6000000,
+      8000000,
+      10000000
+    ],
+    "wc_matches": 104,
+    "wc_night_matches_f3": 69
+  },
+  "a1_tv_per_match": [
+    {
+      "id": "tv43_a",
+      "name": "TV 43\" LED classe A (efficiente 2024)",
+      "w": 38,
+      "note": "ENEA 43\" LED classe A, range 35-42W",
+      "kwh_match": 0.0855,
+      "eur_flat": 0.0259,
+      "eur_f1": 0.0248,
+      "eur_f2": 0.0269,
+      "eur_f3": 0.026
+    },
+    {
+      "id": "tv55_c",
+      "name": "TV 55\" LED classe C (media gamma)",
+      "w": 82,
+      "note": "ENEA 55\" LED classe C, range 75-90W",
+      "kwh_match": 0.1845,
+      "eur_flat": 0.0558,
+      "eur_f1": 0.0535,
+      "eur_f2": 0.058,
+      "eur_f3": 0.0561
+    },
+    {
+      "id": "tv65_f",
+      "name": "TV 65\" vecchia classe F + soundbar",
+      "w": 195,
+      "note": "ENEA 65\" classe F 150-175W + soundbar 25-35W",
+      "kwh_match": 0.4388,
+      "eur_flat": 0.1327,
+      "eur_f1": 0.1273,
+      "eur_f2": 0.138,
+      "eur_f3": 0.1333
+    }
+  ],
+  "a2_tv_per_tournament": {
+    "per_profile": {
+      "tv43_a": {
+        "name": "TV 43\" LED classe A (efficiente 2024)",
+        "scenarios": {
+          "occasionale": {
+            "n_matches": 5,
+            "kwh": 0.4275,
+            "eur_flat": 0.1293
+          },
+          "tipo": {
+            "n_matches": 10,
+            "kwh": 0.855,
+            "eur_flat": 0.2586
+          },
+          "appassionato": {
+            "n_matches": 25,
+            "kwh": 2.1375,
+            "eur_flat": 0.6464
+          }
+        }
+      },
+      "tv55_c": {
+        "name": "TV 55\" LED classe C (media gamma)",
+        "scenarios": {
+          "occasionale": {
+            "n_matches": 5,
+            "kwh": 0.9225,
+            "eur_flat": 0.279
+          },
+          "tipo": {
+            "n_matches": 10,
+            "kwh": 1.845,
+            "eur_flat": 0.5579
+          },
+          "appassionato": {
+            "n_matches": 25,
+            "kwh": 4.6125,
+            "eur_flat": 1.3948
+          }
+        }
+      },
+      "tv65_f": {
+        "name": "TV 65\" vecchia classe F + soundbar",
+        "scenarios": {
+          "occasionale": {
+            "n_matches": 5,
+            "kwh": 2.1938,
+            "eur_flat": 0.6634
+          },
+          "tipo": {
+            "n_matches": 10,
+            "kwh": 4.3875,
+            "eur_flat": 1.3268
+          },
+          "appassionato": {
+            "n_matches": 25,
+            "kwh": 10.9688,
+            "eur_flat": 3.3169
+          }
+        }
+      }
+    },
+    "headline": {
+      "occasionale": {
+        "n_matches": 5,
+        "kwh_mix": 1.0035,
+        "eur_flat": 0.3035
+      },
+      "tipo": {
+        "n_matches": 10,
+        "kwh_mix": 2.007,
+        "eur_flat": 0.6069
+      },
+      "appassionato": {
+        "n_matches": 25,
+        "kwh_mix": 5.0175,
+        "eur_flat": 1.5173
+      }
+    },
+    "mix_assumption": "20% 65\"F / 45% 55\"C / 35% 43\"A"
+  },
+  "a3_fasce": {
+    "wholesale_eur_mwh": {
+      "F1": 107.17,
+      "F2": 131.44,
+      "F3": 120.81
+    },
+    "hours": {
+      "F1": 220,
+      "F2": 180,
+      "F3": 344
+    },
+    "pun_avg_eur_mwh": 119.35,
+    "retail_eur_kwh": {
+      "F1": 0.2902,
+      "F2": 0.3145,
+      "F3": 0.3039
+    },
+    "match_distribution": {
+      "F1_giorno": 0,
+      "F2_sera": 35,
+      "F3_notte": 69,
+      "F1_pct": 0.0,
+      "F2_pct": 33.7,
+      "F3_pct": 66.3
+    },
+    "eur_per_match_tipo": {
+      "F1": 0.0535,
+      "F2": 0.058,
+      "F3": 0.0561
+    },
+    "f2_vs_f3_pct_wholesale": 8.8,
+    "f2_vs_f1_pct_wholesale": 22.6,
+    "finding": "0 partite in F1 (giorno, la fascia piu' economica 2026); il fuso USA spinge tutto in F2 (sera, piu' cara) e F3 (notte)."
+  },
+  "a4_comfort_ac": {
+    "tv_ref": {
+      "id": "tv55_c",
+      "name": "TV 55\" LED classe C (media gamma)",
+      "w": 82,
+      "kwh_match": 0.1845,
+      "eur_match_flat": 0.0558
+    },
+    "per_ac_profile": {
+      "ac_eff": {
+        "name": "Split inverter A+++ (efficiente)",
+        "kw": 0.5,
+        "note": "resa ~2,5 kW / SEER 8,5, modulazione part-load -> ~0,5 kW elettrici medi",
+        "kwh_match_ac": 1.125,
+        "eur_match_ac_flat": 0.3402,
+        "ac_vs_tv_ratio": 6.1,
+        "tournament_tipo": {
+          "n_matches": 10,
+          "tv_kwh": 1.845,
+          "tv_eur": 0.5579,
+          "ac_kwh": 11.25,
+          "ac_eur": 3.402,
+          "tot_kwh": 13.095,
+          "tot_eur": 3.9599,
+          "ac_share_pct": 85.9
+        }
+      },
+      "ac_tipo": {
+        "name": "Split medio (tipico parco IT)",
+        "kw": 0.8,
+        "note": "resa ~2,6 kW / SEER ~4-5 -> ~0,8 kW elettrici medi",
+        "kwh_match_ac": 1.8,
+        "eur_match_ac_flat": 0.5443,
+        "ac_vs_tv_ratio": 9.8,
+        "tournament_tipo": {
+          "n_matches": 10,
+          "tv_kwh": 1.845,
+          "tv_eur": 0.5579,
+          "ac_kwh": 18.0,
+          "ac_eur": 5.4432,
+          "tot_kwh": 19.845,
+          "tot_eur": 6.0011,
+          "ac_share_pct": 90.7
+        }
+      },
+      "ac_old": {
+        "name": "Climatizzatore fisso vecchio",
+        "kw": 1.1,
+        "note": "resa ~2,5 kW / EER 2,6, gira a pieno carico -> ~1,1 kW elettrici",
+        "kwh_match_ac": 2.475,
+        "eur_match_ac_flat": 0.7484,
+        "ac_vs_tv_ratio": 13.4,
+        "tournament_tipo": {
+          "n_matches": 10,
+          "tv_kwh": 1.845,
+          "tv_eur": 0.5579,
+          "ac_kwh": 24.75,
+          "ac_eur": 7.4844,
+          "tot_kwh": 26.595,
+          "tot_eur": 8.0423,
+          "ac_share_pct": 93.1
+        }
+      }
+    },
+    "national": {
+      "6000000": {
+        "hh_m": 6.0,
+        "tv_gwh": 11.07,
+        "ac_gwh": 60.48,
+        "tot_gwh": 71.55,
+        "tv_eur_m": 3.35,
+        "ac_eur_m": 18.29,
+        "tot_eur_m": 21.64,
+        "ac_share_pct": 84.5
+      },
+      "8000000": {
+        "hh_m": 8.0,
+        "tv_gwh": 14.76,
+        "ac_gwh": 80.64,
+        "tot_gwh": 95.4,
+        "tv_eur_m": 4.46,
+        "ac_eur_m": 24.39,
+        "tot_eur_m": 28.85,
+        "ac_share_pct": 84.5
+      },
+      "10000000": {
+        "hh_m": 10.0,
+        "tv_gwh": 18.45,
+        "ac_gwh": 100.8,
+        "tot_gwh": 119.25,
+        "tv_eur_m": 5.58,
+        "ac_eur_m": 30.48,
+        "tot_eur_m": 36.06,
+        "ac_share_pct": 84.5
+      }
+    },
+    "national_assumption": "HH guardano torneo (scenario tipo, 10 partite x 2.25h); AC acceso solo dal 56% con AC (ISTAT); AC tipico 0.8 kW"
+  },
+  "a10_cross_country": {
+    "tournament_kwh_tv_only": 1.845,
+    "tournament_kwh_tv_ac": 19.845,
+    "per_country": {
+      "Italia": {
+        "price_eur_kwh": 0.302,
+        "eur_tv_only": 0.56,
+        "eur_tv_ac": 5.99,
+        "vs_italia_pct": 0.0
+      },
+      "Spagna": {
+        "price_eur_kwh": 0.188,
+        "eur_tv_only": 0.35,
+        "eur_tv_ac": 3.73,
+        "vs_italia_pct": 60.6
+      },
+      "Francia": {
+        "price_eur_kwh": 0.228,
+        "eur_tv_only": 0.42,
+        "eur_tv_ac": 4.52,
+        "vs_italia_pct": 32.5
+      },
+      "Germania": {
+        "price_eur_kwh": 0.392,
+        "eur_tv_only": 0.72,
+        "eur_tv_ac": 7.78,
+        "vs_italia_pct": -23.0
+      }
+    },
+    "it_vs_es_pct": 60.6,
+    "note": "Italia paga di piu' e nemmeno gioca; Spagna qualificata paga meno per guardarne di piu'."
+  }
+}

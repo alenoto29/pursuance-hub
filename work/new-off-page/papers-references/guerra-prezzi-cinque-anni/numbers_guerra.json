@@ -1,0 +1,228 @@
+{
+  "topic": "guerra-prezzi-cinque-anni",
+  "model": "PUN/PSV annual averages + ARERA tariff structure",
+  "retrieval_date": "2026-06-02",
+  "sources": {
+    "PUN_annual": "GME Annuario Statistico Mercato Elettrico",
+    "PSV_annual": "GME Mercato Gas Italia",
+    "tariff_structure": "ARERA bollettini prezzi + validazione condizionatori (mag 2026)",
+    "household_kwh": "ARERA cliente tipo 2700 kWh/anno",
+    "households_it": "ISTAT 2023-24",
+    "gas_nexus": "Zakeri et al. 2023 (Energy Reports)"
+  },
+  "constants": {
+    "baseline_year": 2019,
+    "baseline_pun_eur_mwh": 52.3,
+    "baseline_psv_eur_mwh": 15.3,
+    "fixed_components_eur_mwh": 195.0,
+    "household_kwh_year": 2700,
+    "households_it_millions": 26.3,
+    "bill_baseline_2019_eur": 668.0
+  },
+  "annual_series": {
+    "2018": {
+      "pun_eur_mwh": 61.3,
+      "psv_eur_mwh": 25.1,
+      "pun_yoy_pct": 0.0,
+      "psv_yoy_pct": 0.0,
+      "pun_vs_2019x": 1.17,
+      "psv_vs_2019x": 1.64,
+      "retail_eur_mwh": 256.3,
+      "bill_eur_year": 692.0,
+      "guerra_tax_eur": 24.0
+    },
+    "2019": {
+      "pun_eur_mwh": 52.3,
+      "psv_eur_mwh": 15.3,
+      "pun_yoy_pct": -14.7,
+      "psv_yoy_pct": -39.0,
+      "pun_vs_2019x": 1.0,
+      "psv_vs_2019x": 1.0,
+      "retail_eur_mwh": 247.3,
+      "bill_eur_year": 668.0,
+      "guerra_tax_eur": 0.0
+    },
+    "2020": {
+      "pun_eur_mwh": 38.9,
+      "psv_eur_mwh": 9.0,
+      "pun_yoy_pct": -25.6,
+      "psv_yoy_pct": -41.2,
+      "pun_vs_2019x": 0.74,
+      "psv_vs_2019x": 0.59,
+      "retail_eur_mwh": 233.9,
+      "bill_eur_year": 632.0,
+      "guerra_tax_eur": -36.0
+    },
+    "2021": {
+      "pun_eur_mwh": 125.1,
+      "psv_eur_mwh": 47.4,
+      "pun_yoy_pct": 221.6,
+      "psv_yoy_pct": 426.7,
+      "pun_vs_2019x": 2.39,
+      "psv_vs_2019x": 3.1,
+      "retail_eur_mwh": 320.1,
+      "bill_eur_year": 864.0,
+      "guerra_tax_eur": 197.0
+    },
+    "2022": {
+      "pun_eur_mwh": 302.9,
+      "psv_eur_mwh": 124.8,
+      "pun_yoy_pct": 142.1,
+      "psv_yoy_pct": 163.3,
+      "pun_vs_2019x": 5.79,
+      "psv_vs_2019x": 8.16,
+      "retail_eur_mwh": 497.9,
+      "bill_eur_year": 1344.0,
+      "guerra_tax_eur": 677.0
+    },
+    "2023": {
+      "pun_eur_mwh": 128.1,
+      "psv_eur_mwh": 40.9,
+      "pun_yoy_pct": -57.7,
+      "psv_yoy_pct": -67.2,
+      "pun_vs_2019x": 2.45,
+      "psv_vs_2019x": 2.67,
+      "retail_eur_mwh": 323.1,
+      "bill_eur_year": 872.0,
+      "guerra_tax_eur": 205.0
+    },
+    "2024": {
+      "pun_eur_mwh": 108.5,
+      "psv_eur_mwh": 34.1,
+      "pun_yoy_pct": -15.3,
+      "psv_yoy_pct": -16.6,
+      "pun_vs_2019x": 2.07,
+      "psv_vs_2019x": 2.23,
+      "retail_eur_mwh": 303.5,
+      "bill_eur_year": 819.0,
+      "guerra_tax_eur": 152.0
+    }
+  },
+  "monthly_peaks": {
+    "PUN": {
+      "peak_month": "2022-08",
+      "peak_value_eur_mwh": 543.0,
+      "note": "Media mensile agosto 2022 — il mese più caro nella storia del mercato IT. Fonte: GME dati MGP agosto 2022."
+    },
+    "PSV": {
+      "peak_month": "2022-08",
+      "peak_value_eur_mwh": 335.0,
+      "note": "Media mensile agosto 2022 PSV (allineato a TTF europeo). TTF spot 26 ago 2022: 346 €/MWh (massimo storico EEX). Fonte: GME Gas + ICIS Energy."
+    }
+  },
+  "pun_quarterly_2022": {
+    "Q1": 235.0,
+    "Q2": 246.0,
+    "Q3": 491.0,
+    "Q4": 246.0
+  },
+  "peak_analysis": {
+    "peak_quarter": "Q3-2022",
+    "pun_q3_avg_eur_mwh": 491.0,
+    "bill_annualized_peak_eur": 1852.0,
+    "guerra_tax_peak_quarter_eur": 1184.0
+  },
+  "guerra_tax_summary": {
+    "cumulative_2021_2024_famiglia_eur": 1231.0,
+    "cumulative_2021_2024_nazionale_mld_eur": 32.38,
+    "by_year": {
+      "2021": {
+        "famiglia_eur": 197.0,
+        "nazionale_mld_eur": 5.18
+      },
+      "2022": {
+        "famiglia_eur": 677.0,
+        "nazionale_mld_eur": 17.81
+      },
+      "2023": {
+        "famiglia_eur": 205.0,
+        "nazionale_mld_eur": 5.39
+      },
+      "2024": {
+        "famiglia_eur": 152.0,
+        "nazionale_mld_eur": 4.0
+      }
+    }
+  },
+  "pun_psv_correlation": {
+    "pearson_r": 0.9937,
+    "interpretation": "Correlazione molto alta PUN-PSV (annual averages 2018-2024). Conferma il nexus gas→elettricità documentato da Zakeri et al. 2023.",
+    "note": "Calcolato su medie annuali — non sostituisce analisi daily lead-lag."
+  },
+  "gas_electricity_nexus": {
+    "gas_price_setting_pct": 58,
+    "gas_specific_pct": 39,
+    "source": "Zakeri et al. 2023, Energy Reports (paper #8 harvest)",
+    "interpretation": "Gas fissa il prezzo dell'elettricità in quasi 6 ore su 10 in EU. In Italia la dipendenza gas è storicamente superiore alla media EU."
+  },
+  "events": [
+    {
+      "id": 1,
+      "name": "Gas crunch autunno 2021",
+      "date": "2021-09-01",
+      "type": "supply_squeeze",
+      "description": "Post-COVID demand surge + Gazprom supply squeeze in Q4 2021",
+      "pun_period": "H2-2021",
+      "psv_period": "H2-2021"
+    },
+    {
+      "id": 2,
+      "name": "Invasione russa Ucraina",
+      "date": "2022-02-24",
+      "type": "war_supply_cut",
+      "description": "Russia invade Ucraina: shock supply + sanzioni, massimo shock del quinquennio",
+      "pun_period": "H1-2022",
+      "psv_period": "H1-2022"
+    },
+    {
+      "id": 3,
+      "name": "Sabotaggio Nord Stream",
+      "date": "2022-09-26",
+      "type": "infrastructure",
+      "description": "Esplosioni Nord Stream 1 e 2: fine permanente del gas russo via Baltic",
+      "pun_period": "Q4-2022",
+      "psv_period": "Q4-2022"
+    },
+    {
+      "id": 4,
+      "name": "Hamas + guerra Gaza",
+      "date": "2023-10-07",
+      "type": "regional_conflict",
+      "description": "Attacco Hamas: rischio escalation MO, rialzo oil/LNG limitato e breve",
+      "pun_period": "Q4-2023",
+      "psv_period": "Q4-2023"
+    },
+    {
+      "id": 5,
+      "name": "Attacchi Houthi Mar Rosso",
+      "date": "2023-12-15",
+      "type": "shipping_disruption",
+      "description": "Houthi bloccano rotte LNG/tanker Mar Rosso: +15-20% fret LNG, Brent +5%",
+      "pun_period": "Q1-2024",
+      "psv_period": "Q1-2024"
+    },
+    {
+      "id": 6,
+      "name": "Escalation Iran-Israele",
+      "date": "2024-04-13",
+      "type": "regional_conflict",
+      "description": "Attacco diretto Iran su Israele: spike oil +7%, rientro in 2 settimane",
+      "pun_period": "Q2-2024",
+      "psv_period": "Q2-2024"
+    },
+    {
+      "id": 7,
+      "name": "Tariffe Trump + LNG USA",
+      "date": "2025-01-20",
+      "type": "trade_policy",
+      "description": "Insediamento Trump: tariffe, ridefinizione commercio LNG USA→Europa, TTF +10-15%",
+      "pun_period": "H1-2025",
+      "psv_period": "H1-2025"
+    }
+  ],
+  "flags": {
+    "event_study_car": "[DA CALCOLARE: event study (CAR + t-test) su finestre ±14/30gg richiede GME MGP giornaliero. Download: mercatoelettrico.org → Statistiche → MGP. Disponibile gratuitamente, formato Excel/CSV per anno.]",
+    "structural_break": "[DA CALCOLARE: Bai-Perron structural break richiede serie GME giornaliera + libreria Python (ruptures). Ipotesi forte: break in Feb 2022. Da verificare con test formale.]",
+    "synthetic_control": "[DA CALCOLARE: synthetic control richiede prezzi giornalieri comparatori (AT, CH, FR da ENTSO-E API). Token ENTSO-E disponibile su portale europeo registrazione gratuita.]"
+  }
+}

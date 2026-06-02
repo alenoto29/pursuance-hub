@@ -1,10 +1,24 @@
 {
   "topic": "consumo-condizionatori",
+  "model": "termofisico v2 (involucro + apporti solari) — mirror Foglio Riscaldamento papernest",
   "constants": {
     "tariff_eur_kwh": 0.3024,
     "season_days": 93,
-    "duty_cycle": 0.5,
-    "season_cdd_2024": 380.47,
+    "t_int_setpoint": 26,
+    "height_m": 2.7,
+    "irradiance_w_m2": 220,
+    "q_internal_w_m2": 4,
+    "rho_c_air": 0.34,
+    "zones": {
+      "calda": {
+        "label": "Zona calda (Centro-Sud)",
+        "t_ext": 34
+      },
+      "temperata": {
+        "label": "Zona temperata (Nord)",
+        "t_ext": 31
+      }
+    },
     "summer_base_eur": 227.3,
     "annual_bill_eur": 889.0,
     "annual_consumption_kwh_mid": 2950.0
@@ -14,88 +28,190 @@
       "id": "mono",
       "name": "Monolocale nuovo efficiente",
       "m2": 40,
-      "p_cool_kw": 2.5,
+      "u_avg": 0.3,
+      "a_disp": 50,
+      "ach": 0.4,
+      "a_window": 5,
+      "shgc": 0.3,
       "seer": 8.5,
       "hours_day": 6,
-      "eflh_h": 279.0,
-      "thermal_kwh": 697.5,
-      "season_kwh": 82.1,
-      "season_eur": 24.8,
-      "share_summer_bill_pct": 9.8,
-      "eur_per_cdd": 0.065,
-      "eur_per_degree_season": 6.1,
-      "eur_per_heatwave_50cdd": 3.3,
-      "degree_table_eur": {
-        "+1C": 6.1,
-        "+2C": 12.1,
-        "+3C": 18.2,
-        "+4C": 24.3,
-        "+5C": 30.3
+      "k_cond": 15.0,
+      "k_inf": 14.7,
+      "k_tot": 29.7,
+      "q_solar": 330.0,
+      "q_internal": 160.0,
+      "q_gain": 490.0,
+      "zones": {
+        "calda": {
+          "delta_T": 8.0,
+          "power_envelope_w": 237.6,
+          "power_gain_w": 490.0,
+          "power_w": 727.6,
+          "thermal_kwh": 406.0,
+          "season_kwh": 47.8,
+          "season_eur": 14.44,
+          "share_summer_bill_pct": 6.0
+        },
+        "temperata": {
+          "delta_T": 5.0,
+          "power_envelope_w": 148.5,
+          "power_gain_w": 490.0,
+          "power_w": 638.5,
+          "thermal_kwh": 356.3,
+          "season_kwh": 41.9,
+          "season_eur": 12.68,
+          "share_summer_bill_pct": 5.3
+        }
       },
-      "tou_shift_to_evening_eur": 2.0
+      "eur_per_degree_season": 0.59,
+      "el_kwh_per_degree": 1.95,
+      "degree_table_eur": {
+        "+1C": 0.6,
+        "+2C": 1.2,
+        "+3C": 1.8,
+        "+4C": 2.4,
+        "+5C": 2.9
+      },
+      "heatwave_plus4_14d_eur": 0.4
     },
     {
       "id": "tri",
       "name": "Trilocale anni '90",
       "m2": 90,
-      "p_cool_kw": 5.0,
+      "u_avg": 0.9,
+      "a_disp": 150,
+      "ach": 0.6,
+      "a_window": 14,
+      "shgc": 0.45,
       "seer": 3.2,
       "hours_day": 8,
-      "eflh_h": 372.0,
-      "thermal_kwh": 1860.0,
-      "season_kwh": 581.2,
-      "season_eur": 175.8,
-      "share_summer_bill_pct": 43.6,
-      "eur_per_cdd": 0.462,
-      "eur_per_degree_season": 43.0,
-      "eur_per_heatwave_50cdd": 23.1,
-      "degree_table_eur": {
-        "+1C": 43.0,
-        "+2C": 85.9,
-        "+3C": 128.9,
-        "+4C": 171.9,
-        "+5C": 214.8
+      "k_cond": 135.0,
+      "k_inf": 49.6,
+      "k_tot": 184.6,
+      "q_solar": 1386.0,
+      "q_internal": 360.0,
+      "q_gain": 1746.0,
+      "zones": {
+        "calda": {
+          "delta_T": 8.0,
+          "power_envelope_w": 1476.8,
+          "power_gain_w": 1746.0,
+          "power_w": 3222.8,
+          "thermal_kwh": 2397.8,
+          "season_kwh": 749.3,
+          "season_eur": 226.59,
+          "share_summer_bill_pct": 49.9
+        },
+        "temperata": {
+          "delta_T": 5.0,
+          "power_envelope_w": 923.0,
+          "power_gain_w": 1746.0,
+          "power_w": 2669.0,
+          "thermal_kwh": 1985.7,
+          "season_kwh": 620.5,
+          "season_eur": 187.65,
+          "share_summer_bill_pct": 45.2
+        }
       },
-      "tou_shift_to_evening_eur": 14.1
+      "eur_per_degree_season": 12.98,
+      "el_kwh_per_degree": 42.92,
+      "degree_table_eur": {
+        "+1C": 13.0,
+        "+2C": 26.0,
+        "+3C": 38.9,
+        "+4C": 51.9,
+        "+5C": 64.9
+      },
+      "heatwave_plus4_14d_eur": 7.8
     },
     {
       "id": "villa",
       "name": "Villetta vecchia non isolata",
       "m2": 140,
-      "p_cool_kw": 8.0,
+      "u_avg": 1.3,
+      "a_disp": 300,
+      "ach": 0.8,
+      "a_window": 22,
+      "shgc": 0.55,
       "seer": 2.6,
       "hours_day": 10,
-      "eflh_h": 465.0,
-      "thermal_kwh": 3720.0,
-      "season_kwh": 1430.8,
-      "season_eur": 432.7,
-      "share_summer_bill_pct": 65.6,
-      "eur_per_cdd": 1.137,
-      "eur_per_degree_season": 105.8,
-      "eur_per_heatwave_50cdd": 56.9,
-      "degree_table_eur": {
-        "+1C": 105.8,
-        "+2C": 211.5,
-        "+3C": 317.3,
-        "+4C": 423.0,
-        "+5C": 528.8
+      "k_cond": 390.0,
+      "k_inf": 102.8,
+      "k_tot": 492.8,
+      "q_solar": 2662.0,
+      "q_internal": 560.0,
+      "q_gain": 3222.0,
+      "zones": {
+        "calda": {
+          "delta_T": 8.0,
+          "power_envelope_w": 3942.4,
+          "power_gain_w": 3222.0,
+          "power_w": 7164.4,
+          "thermal_kwh": 6662.9,
+          "season_kwh": 2562.7,
+          "season_eur": 774.95,
+          "share_summer_bill_pct": 77.3
+        },
+        "temperata": {
+          "delta_T": 5.0,
+          "power_envelope_w": 2464.0,
+          "power_gain_w": 3222.0,
+          "power_w": 5686.0,
+          "thermal_kwh": 5288.0,
+          "season_kwh": 2033.8,
+          "season_eur": 615.03,
+          "share_summer_bill_pct": 73.0
+        }
       },
-      "tou_shift_to_evening_eur": 34.7
+      "eur_per_degree_season": 53.3,
+      "el_kwh_per_degree": 176.27,
+      "degree_table_eur": {
+        "+1C": 53.3,
+        "+2C": 106.6,
+        "+3C": 159.9,
+        "+4C": 213.2,
+        "+5C": 266.5
+      },
+      "heatwave_plus4_14d_eur": 32.1
     }
   ],
   "efficiency_swap": {
     "tri": {
       "name": "Trilocale anni '90",
-      "kwh_old": 581.2,
-      "kwh_new": 218.8,
-      "eur_saved": 109.6,
+      "seer_old": 3.2,
+      "zones": {
+        "calda": {
+          "kwh_old": 749.3,
+          "kwh_new": 282.1,
+          "eur_saved": 141.3,
+          "pct_saved": 62.4
+        },
+        "temperata": {
+          "kwh_old": 620.5,
+          "kwh_new": 233.6,
+          "eur_saved": 117.0,
+          "pct_saved": 62.4
+        }
+      },
       "pct_saved": 62.4
     },
     "villa": {
       "name": "Villetta vecchia non isolata",
-      "kwh_old": 1430.8,
-      "kwh_new": 437.6,
-      "eur_saved": 300.3,
+      "seer_old": 2.6,
+      "zones": {
+        "calda": {
+          "kwh_old": 2562.7,
+          "kwh_new": 783.9,
+          "eur_saved": 537.9,
+          "pct_saved": 69.4
+        },
+        "temperata": {
+          "kwh_old": 2033.8,
+          "kwh_new": 622.1,
+          "eur_saved": 426.9,
+          "pct_saved": 69.4
+        }
+      },
       "pct_saved": 69.4
     }
   },
@@ -158,9 +274,9 @@
     "evening_premium_eur_kwh_2026": 0.0243,
     "f2_always_priciest_2025": true,
     "per_scenario_shift_to_evening_eur": {
-      "mono": 2.0,
-      "tri": 14.1,
-      "villa": 34.7
+      "mono": 1.2,
+      "tri": 18.2,
+      "villa": 62.2
     }
   }
 }

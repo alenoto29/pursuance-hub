@@ -1,0 +1,490 @@
+{
+  "topic": "finale-champions-league",
+  "model": "appliance bottom-up v1 (W x h = kWh x tariffa)",
+  "constants": {
+    "tariff_flat_eur_kwh": 0.3024,
+    "tariff_f2_eur_kwh": 0.3267,
+    "f2_premium_eur_kwh": 0.0243,
+    "pun_f1_eur_kwh": 0.10717,
+    "pun_f2_eur_kwh": 0.13144,
+    "households_it_m": 26.3,
+    "families_tv_m": 25.25,
+    "final_viewers_no_it_m": 7.0,
+    "final_viewers_with_it_m": 10.0,
+    "season_viewers_m": 15.0,
+    "match_duration_h": 1.833,
+    "full_viewing_h": 3.0,
+    "final_viewing_h": 3.5,
+    "season_matches_avg": 8,
+    "season_matches_hardcore": 13
+  },
+  "angle_a_tv": [
+    {
+      "id": "tv43_a",
+      "name": "TV 43\" smart LED classe A (efficiente 2024)",
+      "w": 38,
+      "source_note": "ENEA prod. 43\" LED classe A EU 2021, range 35-42W",
+      "match_only": {
+        "kwh": 0.0697,
+        "eur_flat": 0.0211,
+        "eur_f2": 0.0228,
+        "eur_f2_premium": 0.0017
+      },
+      "full_viewing": {
+        "kwh": 0.114,
+        "eur_flat": 0.0345,
+        "eur_f2": 0.0372,
+        "eur_f2_premium": 0.0027
+      },
+      "final": {
+        "kwh": 0.133,
+        "eur_flat": 0.0402,
+        "eur_f2": 0.0435,
+        "eur_f2_premium": 0.0033
+      },
+      "season_8": {
+        "kwh": 0.912,
+        "eur_flat": 0.2758,
+        "eur_f2": 0.298,
+        "matches": 8
+      },
+      "season_13": {
+        "kwh": 1.482,
+        "eur_flat": 0.4482,
+        "eur_f2": 0.4842,
+        "matches": 13
+      },
+      "eu_finale": {
+        "Italia": 0.0402,
+        "Spagna": 0.025,
+        "Germania": 0.0521,
+        "Francia": 0.0303
+      },
+      "delta_it_es_pct": 60.8
+    },
+    {
+      "id": "tv55_c",
+      "name": "TV 55\" smart LED classe C (media gamma 2022)",
+      "w": 82,
+      "source_note": "ENEA prod. 55\" LED classe C, range 75-90W",
+      "match_only": {
+        "kwh": 0.1503,
+        "eur_flat": 0.0455,
+        "eur_f2": 0.0491,
+        "eur_f2_premium": 0.0036
+      },
+      "full_viewing": {
+        "kwh": 0.246,
+        "eur_flat": 0.0744,
+        "eur_f2": 0.0804,
+        "eur_f2_premium": 0.006
+      },
+      "final": {
+        "kwh": 0.287,
+        "eur_flat": 0.0868,
+        "eur_f2": 0.0938,
+        "eur_f2_premium": 0.007
+      },
+      "season_8": {
+        "kwh": 1.968,
+        "eur_flat": 0.5951,
+        "eur_f2": 0.6429,
+        "matches": 8
+      },
+      "season_13": {
+        "kwh": 3.198,
+        "eur_flat": 0.9671,
+        "eur_f2": 1.0448,
+        "matches": 13
+      },
+      "eu_finale": {
+        "Italia": 0.0867,
+        "Spagna": 0.054,
+        "Germania": 0.1125,
+        "Francia": 0.0654
+      },
+      "delta_it_es_pct": 60.6
+    },
+    {
+      "id": "tv65_f_soundbar",
+      "name": "TV 65\" vecchia classe F + soundbar 30W",
+      "w": 195,
+      "source_note": "ENEA prod. 65\" classe F (ex A+ pre-2021), range 150-175W + soundbar 25-35W",
+      "match_only": {
+        "kwh": 0.3575,
+        "eur_flat": 0.1081,
+        "eur_f2": 0.1168,
+        "eur_f2_premium": 0.0087
+      },
+      "full_viewing": {
+        "kwh": 0.585,
+        "eur_flat": 0.1769,
+        "eur_f2": 0.1911,
+        "eur_f2_premium": 0.0142
+      },
+      "final": {
+        "kwh": 0.6825,
+        "eur_flat": 0.2064,
+        "eur_f2": 0.223,
+        "eur_f2_premium": 0.0166
+      },
+      "season_8": {
+        "kwh": 4.68,
+        "eur_flat": 1.4152,
+        "eur_f2": 1.529,
+        "matches": 8
+      },
+      "season_13": {
+        "kwh": 7.605,
+        "eur_flat": 2.2998,
+        "eur_f2": 2.4846,
+        "matches": 13
+      },
+      "eu_finale": {
+        "Italia": 0.2061,
+        "Spagna": 0.1283,
+        "Germania": 0.2675,
+        "Francia": 0.1556
+      },
+      "delta_it_es_pct": 60.6
+    }
+  ],
+  "pun_analysis": {
+    "pun_f2_eur_mwh": 131.44,
+    "pun_f1_eur_mwh": 107.17,
+    "f2_premium_eur_kwh": 0.0243,
+    "f2_vs_f1_pct": 22.6,
+    "finale_fascia": "F2 (sabato ore 21:00)",
+    "per_profile": {
+      "tv43_a": {
+        "kwh_finale": 0.133,
+        "eur_flat": 0.0402,
+        "eur_f2": 0.0435,
+        "premium_eur": 0.0033,
+        "premium_pct": 8.2
+      },
+      "tv55_c": {
+        "kwh_finale": 0.287,
+        "eur_flat": 0.0868,
+        "eur_f2": 0.0938,
+        "premium_eur": 0.007,
+        "premium_pct": 8.1
+      },
+      "tv65_f_soundbar": {
+        "kwh_finale": 0.6825,
+        "eur_flat": 0.2064,
+        "eur_f2": 0.223,
+        "premium_eur": 0.0166,
+        "premium_pct": 8.0
+      }
+    },
+    "national_f2_premium": {
+      "finale_no_it": {
+        "households_m": 7.0,
+        "extra_eur_vs_flat": 48819.0,
+        "extra_eur_k": 48.8
+      },
+      "finale_with_it": {
+        "households_m": 10.0,
+        "extra_eur_vs_flat": 69741.0,
+        "extra_eur_k": 69.7
+      }
+    }
+  },
+  "national": {
+    "finale_no_it": {
+      "tv43_a": {
+        "households_m": 7.0,
+        "total_kwh": 931000.0,
+        "total_mwh": 931.0,
+        "total_gwh": 0.931,
+        "total_eur": 281534.0,
+        "total_eur_k": 281.5
+      },
+      "tv55_c": {
+        "households_m": 7.0,
+        "total_kwh": 2009000.0,
+        "total_mwh": 2009.0,
+        "total_gwh": 2.009,
+        "total_eur": 607522.0,
+        "total_eur_k": 607.5
+      },
+      "tv65_f_soundbar": {
+        "households_m": 7.0,
+        "total_kwh": 4777500.0,
+        "total_mwh": 4777.5,
+        "total_gwh": 4.777,
+        "total_eur": 1444716.0,
+        "total_eur_k": 1444.7
+      },
+      "mix_realistico": {
+        "households_m": 7.0,
+        "total_kwh": 2185400.0,
+        "total_mwh": 2185.4,
+        "total_gwh": 2.185,
+        "total_eur": 660865.0,
+        "total_eur_k": 660.9,
+        "mix_assumption": "20% 65\"F+soundbar / 45% 55\"C / 35% 43\"A"
+      }
+    },
+    "finale_with_it": {
+      "tv43_a": {
+        "households_m": 10.0,
+        "total_kwh": 1330000.0,
+        "total_mwh": 1330.0,
+        "total_gwh": 1.33,
+        "total_eur": 402192.0,
+        "total_eur_k": 402.2
+      },
+      "tv55_c": {
+        "households_m": 10.0,
+        "total_kwh": 2870000.0,
+        "total_mwh": 2870.0,
+        "total_gwh": 2.87,
+        "total_eur": 867888.0,
+        "total_eur_k": 867.9
+      },
+      "tv65_f_soundbar": {
+        "households_m": 10.0,
+        "total_kwh": 6825000.0,
+        "total_mwh": 6825.0,
+        "total_gwh": 6.825,
+        "total_eur": 2063880.0,
+        "total_eur_k": 2063.9
+      },
+      "mix_realistico": {
+        "households_m": 10.0,
+        "total_kwh": 3122000.0,
+        "total_mwh": 3122.0,
+        "total_gwh": 3.122,
+        "total_eur": 944093.0,
+        "total_eur_k": 944.1,
+        "mix_assumption": "20% 65\"F+soundbar / 45% 55\"C / 35% 43\"A"
+      }
+    },
+    "season_all": {
+      "tv43_a": {
+        "households_m": 15.0,
+        "total_kwh": 13680000.0,
+        "total_mwh": 13680.0,
+        "total_gwh": 13.68,
+        "total_eur": 4136832.0,
+        "total_eur_k": 4136.8
+      },
+      "tv55_c": {
+        "households_m": 15.0,
+        "total_kwh": 29520000.0,
+        "total_mwh": 29520.0,
+        "total_gwh": 29.52,
+        "total_eur": 8926848.0,
+        "total_eur_k": 8926.8
+      },
+      "tv65_f_soundbar": {
+        "households_m": 15.0,
+        "total_kwh": 70200000.0,
+        "total_mwh": 70200.0,
+        "total_gwh": 70.2,
+        "total_eur": 21228480.0,
+        "total_eur_k": 21228.5
+      },
+      "mix_realistico": {
+        "households_m": 15.0,
+        "total_kwh": 32112000.0,
+        "total_mwh": 32112.0,
+        "total_gwh": 32.112,
+        "total_eur": 9710669.0,
+        "total_eur_k": 9710.7,
+        "mix_assumption": "20% 65\"F+soundbar / 45% 55\"C / 35% 43\"A"
+      }
+    }
+  },
+  "angle_b_devices": [
+    {
+      "id": "tablet_10",
+      "name": "Tablet 10\" (streaming, es. iPad / Samsung Tab)",
+      "w": 6,
+      "source_note": "Spec. Apple iPad / Samsung Tab: batteria ~30Wh, autonomia ~5h = 6W medi",
+      "full_viewing": {
+        "kwh": 0.018,
+        "eur_flat": 0.0054,
+        "eur_f2": 0.0059,
+        "eur_f2_premium": 0.0005
+      },
+      "final": {
+        "kwh": 0.021,
+        "eur_flat": 0.0064,
+        "eur_f2": 0.0069,
+        "eur_f2_premium": 0.0005
+      },
+      "season_8": {
+        "kwh": 0.144,
+        "eur_flat": 0.0435,
+        "eur_f2": 0.047,
+        "matches": 8
+      },
+      "season_13": {
+        "kwh": 0.234,
+        "eur_flat": 0.0708,
+        "eur_f2": 0.0764,
+        "matches": 13
+      },
+      "eu_finale": {
+        "Italia": 0.0063,
+        "Spagna": 0.0039,
+        "Germania": 0.0082,
+        "Francia": 0.0048
+      },
+      "appliance_equiv_season8": {
+        "Lavatrice 60°C (ciclo medio, 0,9 kWh)": 0.16,
+        "Asciugacapelli 2kW (1 sessione 15min)": 0.29,
+        "Ferro da stiro 2,2kW (1h)": 0.07,
+        "LED 10W (1 ora)": 14.4
+      }
+    },
+    {
+      "id": "laptop_ultra",
+      "name": "Laptop ultrabook 13\" (es. MacBook Air M2)",
+      "w": 18,
+      "source_note": "Apple energy report MacBook Air M2: ~18W durante riproduzione video",
+      "full_viewing": {
+        "kwh": 0.054,
+        "eur_flat": 0.0163,
+        "eur_f2": 0.0176,
+        "eur_f2_premium": 0.0013
+      },
+      "final": {
+        "kwh": 0.063,
+        "eur_flat": 0.0191,
+        "eur_f2": 0.0206,
+        "eur_f2_premium": 0.0015
+      },
+      "season_8": {
+        "kwh": 0.432,
+        "eur_flat": 0.1306,
+        "eur_f2": 0.1411,
+        "matches": 8
+      },
+      "season_13": {
+        "kwh": 0.702,
+        "eur_flat": 0.2123,
+        "eur_f2": 0.2293,
+        "matches": 13
+      },
+      "eu_finale": {
+        "Italia": 0.019,
+        "Spagna": 0.0118,
+        "Germania": 0.0247,
+        "Francia": 0.0144
+      },
+      "appliance_equiv_season8": {
+        "Lavatrice 60°C (ciclo medio, 0,9 kWh)": 0.48,
+        "Asciugacapelli 2kW (1 sessione 15min)": 0.86,
+        "Ferro da stiro 2,2kW (1h)": 0.2,
+        "LED 10W (1 ora)": 43.2
+      }
+    },
+    {
+      "id": "laptop_std",
+      "name": "Laptop standard 15\" (business / studenti)",
+      "w": 35,
+      "source_note": "Spec. generiche laptop Intel/AMD 15\", carico medio streaming: 30-40W",
+      "full_viewing": {
+        "kwh": 0.105,
+        "eur_flat": 0.0318,
+        "eur_f2": 0.0343,
+        "eur_f2_premium": 0.0025
+      },
+      "final": {
+        "kwh": 0.1225,
+        "eur_flat": 0.037,
+        "eur_f2": 0.04,
+        "eur_f2_premium": 0.003
+      },
+      "season_8": {
+        "kwh": 0.84,
+        "eur_flat": 0.254,
+        "eur_f2": 0.2744,
+        "matches": 8
+      },
+      "season_13": {
+        "kwh": 1.365,
+        "eur_flat": 0.4128,
+        "eur_f2": 0.4459,
+        "matches": 13
+      },
+      "eu_finale": {
+        "Italia": 0.037,
+        "Spagna": 0.023,
+        "Germania": 0.048,
+        "Francia": 0.0279
+      },
+      "appliance_equiv_season8": {
+        "Lavatrice 60°C (ciclo medio, 0,9 kWh)": 0.93,
+        "Asciugacapelli 2kW (1 sessione 15min)": 1.68,
+        "Ferro da stiro 2,2kW (1h)": 0.38,
+        "LED 10W (1 ora)": 84.0
+      }
+    },
+    {
+      "id": "laptop_gaming",
+      "name": "Laptop gaming 15\" in streaming (es. ASUS ROG, MSI)",
+      "w": 110,
+      "source_note": "Misurato in streaming: GPU attiva HW-decode + display 144Hz + fans = 90-130W; uso 110W",
+      "full_viewing": {
+        "kwh": 0.33,
+        "eur_flat": 0.0998,
+        "eur_f2": 0.1078,
+        "eur_f2_premium": 0.008
+      },
+      "final": {
+        "kwh": 0.385,
+        "eur_flat": 0.1164,
+        "eur_f2": 0.1258,
+        "eur_f2_premium": 0.0094
+      },
+      "season_8": {
+        "kwh": 2.64,
+        "eur_flat": 0.7983,
+        "eur_f2": 0.8625,
+        "matches": 8
+      },
+      "season_13": {
+        "kwh": 4.29,
+        "eur_flat": 1.2973,
+        "eur_f2": 1.4015,
+        "matches": 13
+      },
+      "eu_finale": {
+        "Italia": 0.1163,
+        "Spagna": 0.0724,
+        "Germania": 0.1509,
+        "Francia": 0.0878
+      },
+      "appliance_equiv_season8": {
+        "Lavatrice 60°C (ciclo medio, 0,9 kWh)": 2.93,
+        "Asciugacapelli 2kW (1 sessione 15min)": 5.28,
+        "Ferro da stiro 2,2kW (1h)": 1.2,
+        "LED 10W (1 ora)": 264.0
+      }
+    }
+  ],
+  "angle_b_comparisons": {
+    "gaming_vs_tv43a": {
+      "gaming_kwh_season8": 2.64,
+      "tv43a_kwh_season8": 0.912,
+      "multiplier": 2.89,
+      "delta_eur_season8": 0.5225
+    },
+    "gaming_vs_tablet": {
+      "gaming_kwh_season8": 2.64,
+      "tablet_kwh_season8": 0.144,
+      "multiplier": 18.3,
+      "delta_eur_season8": 0.7548
+    },
+    "national_switch_gaming_to_tablet": {
+      "households_m": 1.0,
+      "delta_kwh_season": 2496000.0,
+      "delta_eur_season": 754800.0
+    }
+  }
+}

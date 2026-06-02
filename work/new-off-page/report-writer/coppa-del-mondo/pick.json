@@ -1,0 +1,36 @@
+{
+  "topic": "coppa-del-mondo",
+  "angle": "A",
+  "angle_name": "Quanto costa guardare i Mondiali 2026 in bolletta",
+  "analyses": [1, 2, 3, 4, 10],
+  "brief": "../../../papers-references/coppa-del-mondo/brief.md",
+  "grill": "papers-references/coppa-del-mondo/brief.md (blocco 🔒 Grill outcomes 2026-06-02)",
+  "locked_decisions": {
+    "italy_absent": true,
+    "viewer_scenarios_matches": {"occasionale": 5, "tipo": 10, "appassionato": 25},
+    "match_duration_h": 2.25,
+    "analysis_3": "mappa fasce (F1 giorno = piu' economica 2026; 0 partite in F1; 35 F2 / 69 F3)",
+    "analysis_4": "co-consumo descrittivo TV vs TV+AC; AC ~10x TV; no claim causale",
+    "headline": "AC flip + totale nazionale EUR-milioni (NON il per-famiglia)"
+  },
+  "headline_numbers": {
+    "national_8m_eur_m": 28.85,
+    "national_8m_gwh": 95.4,
+    "national_ac_share_pct": 84.5,
+    "ac_vs_tv_ratio_tipico": 9.8,
+    "matches_in_f1_cheapest": 0,
+    "it_vs_es_premium_pct": 60.6
+  },
+  "outputs": {
+    "anchors": ".tmp/feeds/anchors.json",
+    "numbers": "numbers.json",
+    "compute": "compute_run.py",
+    "xlsx": "FoglioDiCalcolo_MondialiA2026_Papernest.xlsx"
+  },
+  "refinement_notes": [
+    "Fascia distribution = mapping aggregato sourced (69 kickoff 22:00-06:00 CEST -> F3; 35 <22:00 -> F2). Raffinabile con calendario per-partita dated + weekday/weekend ARERA esatto.",
+    "Audience nazionale = assunzione di scenario (6/8/10M HH, Italia assente). Auditel per-match affinerebbe.",
+    "AC kW elettrici medi = assunzione da etichetta EU/SEER, non misura."
+  ],
+  "next_stage": "report-visual-draft (stage 4): grafici matplotlib branded da numbers.json + draft1.docx narrativa"
+}

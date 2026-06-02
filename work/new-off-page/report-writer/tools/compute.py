@@ -94,6 +94,73 @@ def old_vs_new(thermal_kwh, seer_old, seer_new, tariff):
     }
 
 
+# --- envelope physics for cooling (modello "Foglio Riscaldamento" + apporti solari) ---
+# Mirror del foglio di calcolo riscaldamento papernest, applicato al fresco: il carico
+# di raffrescamento ha DUE termini — l'involucro (K_tot x ΔT, dipende dal salto termico)
+# e gli APPORTI GRATUITI estivi (sole + interni, NON dipendono dal ΔT). Questo secondo
+# termine d'inverno è trascurabile (il foglio riscaldamento lo ignora) ma d'estate è il
+# carico dominante: per questo va aggiunto. 0,34 Wh/(m³·K) = capacità termica volumica
+# dell'aria (ρ·c), costante standard di fisica tecnica (UNI/ISO 13789).
+
+_RHO_C_AIR = 0.34  # Wh/(m³·K)
+
+
+def envelope_conductance(u_avg, a_disp, ach, volume):
+    """Conduttanze dell'involucro (W/K).
+    K_cond = U medio x superficie disperdente ; K_inf = 0,34 x ricambi/h x volume.
+    Identica fisica del foglio riscaldamento (lì K_cond/K_inf sono dati a mano; qui li
+    deriviamo da U e ricambi d'aria, così ogni input è ispezionabile)."""
+    k_cond = float(u_avg) * float(a_disp)
+    k_inf = _RHO_C_AIR * float(ach) * float(volume)
+    return {"k_cond": round(k_cond, 1), "k_inf": round(k_inf, 1),
+            "k_tot": round(k_cond + k_inf, 1)}
+
+
+def solar_internal_gains(a_window, irradiance_w_m2, shgc_eff, a_floor, q_internal_w_m2):
+    """Apporti gratuiti estivi che entrano in casa durante le ore di AC acceso (W).
+    Q_solare = sup. vetrata x irraggiamento estivo medio nelle ore di funzionamento
+               x fattore solare effettivo (vetro x schermatura/tende).
+    Q_interni = densità apporti interni (persone+elettrodomestici+luci) x superficie.
+    NON dipendono dal ΔT: per questo il costo marginale di un grado resta puro involucro."""
+    q_solar = float(a_window) * float(irradiance_w_m2) * float(shgc_eff)
+    q_internal = float(q_internal_w_m2) * float(a_floor)
+    return {"q_solar": round(q_solar, 1), "q_internal": round(q_internal, 1),
+            "q_gain": round(q_solar + q_internal, 1)}
+
+
+def cooling_load(k_tot, delta_t, q_gain, seer, hours_day, season_days, tariff):
+    """Carico di raffrescamento (W) = K_tot x ΔT (involucro) + Q_apporti (sole+interni).
+    ΔT = T_esterna (ore di funzionamento) − T_interna (setpoint). -> kWh termici/giorno
+    -> stagione -> kWh elettrici via SEER -> €/stagione."""
+    dt = max(0.0, float(delta_t))
+    power_envelope = float(k_tot) * dt
+    power_w = power_envelope + float(q_gain)
+    thermal_kwh_day = power_w * float(hours_day) / 1000.0
+    thermal_kwh_season = thermal_kwh_day * float(season_days)
+    el_kwh_season = thermal_kwh_season / float(seer)
+    return {
+        "delta_T": dt,
+        "power_envelope_w": round(power_envelope, 1),
+        "power_gain_w": round(float(q_gain), 1),
+        "power_w": round(power_w, 1),
+        "thermal_kwh_season": round(thermal_kwh_season, 1),
+        "el_kwh_season": round(el_kwh_season, 1),
+        "season_eur": round(el_kwh_season * float(tariff), 2),
+    }
+
+
+def marginal_degree_cost(k_tot, seer, hours_day, season_days, tariff):
+    """Costo marginale di UN grado di ΔT, sostenuto su tutta la stagione (estate più calda
+    di 1°C O termostato 1°C più basso: stesso effetto). Puro involucro: +1°C alza il carico
+    di K_tot (W); gli apporti restano invariati. Indipendente dalla zona climatica.
+    kWh el/°C = K_tot x 1 x ore x giorni / 1000 / SEER ; € = x tariffa."""
+    thermal_kwh_per_deg = float(k_tot) * float(hours_day) * float(season_days) / 1000.0
+    el_kwh_per_deg = thermal_kwh_per_deg / float(seer)
+    return {"thermal_kwh_per_deg": round(thermal_kwh_per_deg, 2),
+            "el_kwh_per_deg": round(el_kwh_per_deg, 2),
+            "eur_per_deg": round(el_kwh_per_deg * float(tariff), 2)}
+
+
 # --- primitives (pure math on lists of floats) ---
 
 def descriptive(series):
