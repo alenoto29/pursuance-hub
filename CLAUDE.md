@@ -144,10 +144,10 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
 | off-page | `work/off-page/` | CLAUDE.md |
 | design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
-| **new-off-page** | `work/new-off-page/` | — (gruppo off-page: contiene `outreach-publishers/`, `outreach-engine/`, `operating-system/`, `PR/`, `WHALE/`, `papers-references/`, `report-writer/`) |
+| **new-off-page** | `work/new-off-page/` | — (gruppo off-page: contiene `outreach-publishers/`, `outreach-engine/`, `PR/`, `WHALE/`, `papers-references/`, `report-writer/`) |
 | outreach-publishers | `work/new-off-page/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend, `skills/outreach-planner/`) | CLAUDE.md + `backend/README.md` |
 | outreach-engine | `work/new-off-page/outreach-engine/` | CLAUDE.md |
-| PR | `work/new-off-page/PR/` | CLAUDE.MD (engine outreach topic-driven: scopre giornalisti IT nuovi per topic report → CSV locked. Opus pianifica 1×/topic, Sonnet discovery via `skills/journalist-finder/`, Python scoring/QA. Pilot per topic: NUCLEARE, CHAMPIONS. Email tier A/B/C col R, MAI inventare. ADR `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`) |
+| PR | `work/new-off-page/PR/` | CLAUDE.MD (engine outreach topic-driven: scopre giornalisti IT nuovi per topic report → CSV locked. Opus pianifica 1×/topic, Sonnet discovery via `skills/journalist-finder/`, Python scoring/QA. Pilot per topic: NUCLEARE, CHAMPIONS, CONDIZIONATORI. Email tier A/B/C col R, MAI inventare. ADR `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`) |
 | WHALE | `work/new-off-page/WHALE/` | — (dashboard off-page IT: xlsx DB publishers + `tools/build_whale_dashboard_data.py`) |
 | papers-references | `work/new-off-page/papers-references/` | CLAUDE.md (report consultant engine: topic energia → harvest paper free-API → brief 2 angoli + 10 analisi feasible per top-tier IT. **Trigger**: `report-brief <topic> [\| angle: <x>]` → leggere CLAUDE.md locale ed eseguire workflow. NON inventare numeri, solo suggerire analisi) |
 | report-writer | `work/new-off-page/report-writer/` | CLAUDE.md (stage 3-5 pipeline report off-page: consuma Brief consultant + pick → Report `.docx` in 3 draft con gate umano. **Trigger**: `report-draft <topic> [\| angle: <x> \| analyses: <ids>]`. 3 skill: `report-deep-draft` (numeri da tool deterministici, MAI LLM) → `report-visual-draft` (grafici matplotlib + italian-proofreader) → `report-final-draft` (deliverable pulito). OpenSpec `openspec/changes/add-report-writer-pipeline/`) |
@@ -162,7 +162,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | pag-verticali-offerte | `work/pag-verticali-offerte/` | CLAUDE.md (root + `offerte-vert/` + `fornitori-vert/`) |
 | fornitori-vert | `work/pag-verticali-offerte/fornitori-vert/` | CLAUDE.md + skill `skills/generate-supplier-page/` (Phase A+B+C+D done, pilot A2A 4 sibling 16/16 PASS, Eni next). Spec+plan in `docs/superpowers/` (2026-05-06) |
 | entity | `work/entity/` | CLAUDE.md (step 2: pipeline v2 + viz drill-down, 418/419 fornitori, scripts `00_parse_export` → `03_viz`). Spec+plan in `docs/superpowers/specs/2026-05-15-*`. **Limit-guard**: avvisare prima di task pesanti — Alessandro su Pro (non Max) |
-| operating-system | `work/new-off-page/operating-system/` | CLAUDE.md (**privato — NON condividere con collega**). Digital acquisition cluster OS: rituale mattutino, night-run Ollama+DeepSeek in `night-runs/<date>/`, cluster status A2A→Eni→... Paper trail decisioni in `vault/YYYY-MM-DD_decision-<slug>.md` |
+| operating-system | `work/operating-system/` | CLAUDE.md (**privato — NON condividere con collega**). Digital acquisition cluster OS: rituale mattutino, night-run Ollama+DeepSeek in `night-runs/<date>/`, cluster status A2A→Eni→... Paper trail decisioni in `vault/YYYY-MM-DD_decision-<slug>.md` |
 | compara_podi | `work/compara_podi/` | — (9 subdir podi: luce/gas/condominio/giovani/..., naviga) |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | team-kit | `work/team-kit/` | CLAUDE.md |
@@ -180,7 +180,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 
 Progetti inattivi → [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md)
 
-WIP/scratch in `work/` senza entry point (HTML statici o draft, non trattare come progetti strutturati): `ai-seo-course/`, `comparatore-fashion/`, `energy-comparator-lab/`, `octopus/`, `tools-brainstorming/`, `context/` (vuoto), `workflows/` (vuoto), `ueueue/` (HTML draft), `test.html`, `istat-2026-brief.html`. Verificare contenuto prima di operare.
+WIP/scratch in `work/` senza entry point (HTML statici o draft, non trattare come progetti strutturati): `ai-seo-course/`, `comparatore-fashion/`, `energy-comparator-lab/`, `tools-brainstorming/`, `context/` (vuoto), `workflows/` (vuoto), `ueueue/` (HTML draft), `test.html`, `istat-2026-brief.html`. Verificare contenuto prima di operare.
 
 ## Setup
 
