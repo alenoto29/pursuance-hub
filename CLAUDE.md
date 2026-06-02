@@ -129,6 +129,8 @@ Skill condivise attive in `work/skills/`: `contract-checks`, `input-sanitizer`, 
 
 Invocazione: `/skill-name` in chat, oppure tool `Skill` con nome esatto da `personal/skills/ROUTING.md`.
 
+**Skill globali (fuori repo)**: alcune skill instradate vivono in `~/.claude/skills/`, non nel repo — `grill-with-docs`, `graphify`, `whale-offpage-seo`, `offer-page-generator`. Cercarle nel repo (grep/find) non le trova: invocare per nome col tool `Skill`. NB: `offer-page-generator` ha anche una pipeline locale in `work/spec_offerte_ready/skill_offerta.md` (la skill globale orchestra, il file locale è la spec di progetto).
+
 Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, niente duplicati qui):
 - HTML/CSS papernest → **ppn-design-system** (gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima)
 - "genera scheda offerta" → **offer-page-generator** (pipeline obbligatoria)
