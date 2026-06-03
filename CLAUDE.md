@@ -79,14 +79,14 @@ Hub centralizzato per lavoro e progetti personali. Accessibile da 2 laptop via G
 
 ```
 work/           → progetti Papernest/SEO/tool + skills/ condivise (contract-checks, input-sanitizer, arera-comparator, seo-audit, internal-linking)
-personal/       → skills/ riutilizzabili, tools/ (memory-mcp), extra/, dashboard/ (graphify viz HTML), evals/ (model-routing harness), Sanfilippo/, 29/
+personal/       → skills/ riutilizzabili, tools/ (memory-mcp), extra/, dashboard/ (graphify viz HTML), evals/ (model-routing harness), health-hub/ (GRILL_LOG.md), agents/, context/, Sanfilippo/, 29/
 study/          → formazione (Python, architettura) — entry point PIANO.md per corso
 vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ = ADR)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi § Knowledge graph
 pursuance/      → scratch output LLM esterni (kimi, deepseek). Non operativi.
 ```
 
-Note root-level: `Link Pool Contract Check.md`, `Memory MCP System.md`, `_COMMUNITY_Scheda Offerta Pipeline.md` = scratch notes personali; `skills-overview.html` = visualization generata (non operativo); `page-checker/` = tool Python check pagine; `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
+Note root-level: `skills-overview.html` = visualization generata (non operativo); `page-checker/` = tool Python check pagine; `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
 
 `AGENTS.md` (root) = symlink a CLAUDE.md per tool agent non-Claude (Codex/Copilot/Gemini). Sync automatico, niente azione richiesta.
 
@@ -156,6 +156,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | arera | `work/arera/` | CLAUDE.md |
 | costanti | `work/costanti/` | CLAUDE.md |
 | x-or-y | `work/x or Y/` (path con spazio — quotare: `cd "work/x or Y/"`) | SPEC.md + CURRENT_STATE.md + DEPLOY_CHECKLIST.md |
+| seo-dashboard | `work/seo-dashboard/` | README.md (dashboard SEO team HTML locale: `index.html` + `ingest/` + `data/` + `serve.sh`, mix Grafana/Strapi) |
 | seo-audit | `work/skills/seo-audit/` | CLAUDE.md |
 | audit | `work/audit/` | CLAUDE.md |
 | cta-analysis | `work/cta-analysis/` | CLAUDE.md |
