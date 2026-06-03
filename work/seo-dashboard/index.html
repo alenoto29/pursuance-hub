@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Team Dashboard — papernest.it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="topbar">
+    <div id="brand">SEO Dashboard <span class="dot">●</span> papernest</div>
+    <nav id="tabs"></nav>
+    <div id="updated"></div>
+  </div>
+
+  <main id="main">
+    <!-- Overview -->
+    <section class="view" data-view="overview">
+      <h1 class="view-title">Overview</h1>
+      <p class="view-sub">Stato sintetico di tutte le fonti. Click su un tab per il dettaglio.</p>
+      <div class="kpi-row" id="ov-kpis"></div>
+      <div class="card">
+        <div class="sec-label">Internal Linking — pagine per categoria</div>
+        <div class="bars" id="ov-cat-bars"></div>
+      </div>
+    </section>
+
+    <!-- Internal Linking -->
+    <section class="view" data-view="internal_linking">
+      <h1 class="view-title">Internal Linking</h1>
+      <p class="view-sub">Grafo link interni — cluster, hop dalla home, orfani, inlink per pagina.</p>
+      <div class="frame-wrap" id="il-frame"></div>
+    </section>
+
+    <!-- Screaming Frog -->
+    <section class="view" data-view="screaming_frog">
+      <h1 class="view-title">Screaming Frog</h1>
+      <p class="view-sub">Insight tecnici dall'ultimo crawl.</p>
+      <div id="sf-content"></div>
+    </section>
+
+    <!-- GSC -->
+    <section class="view" data-view="gsc">
+      <h1 class="view-title">Google Search Console</h1>
+      <p class="view-sub">Performance: query, pagine, click & impression.</p>
+      <div id="gsc-content"></div>
+    </section>
+
+    <!-- Knowledge Graph -->
+    <section class="view" data-view="knowledge_graph">
+      <h1 class="view-title">Knowledge Graph</h1>
+      <p class="view-sub">Grafo entità & relazioni.</p>
+      <div class="frame-wrap" id="kg-frame"></div>
+    </section>
+
+    <!-- Transcript -->
+    <section class="view" data-view="transcript">
+      <h1 class="view-title">Transcript</h1>
+      <p class="view-sub">Pipeline trascrizioni — gap, topic, pivot.</p>
+      <div class="frame-wrap" id="tr-frame"></div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

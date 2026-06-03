@@ -1,0 +1,25 @@
+{
+  "title": "SEO Team Dashboard — papernest.it",
+  "sources": {
+    "internal_linking": {
+      "label": "Internal Linking",
+      "file": "data/internal-linking.json",
+      "ingest": "python3 ingest/ingest_internal_linking.py"
+    },
+    "screaming_frog": {
+      "label": "Screaming Frog",
+      "file": "data/screaming-frog.json",
+      "ingest": "python3 ingest/ingest_sf.py <export.csv>"
+    },
+    "gsc": {
+      "label": "GSC",
+      "file": "data/gsc.json",
+      "ingest": "python3 ingest/ingest_gsc.py <export.csv>"
+    }
+  },
+  "frames": {
+    "internal_linking": "/work/entity/viz/entity_graph_v3.html",
+    "knowledge_graph": "/work/entity/viz/fornitori_graph_v2.html",
+    "transcript": "/work/new-transcript/output/dashboard.html"
+  }
+}
