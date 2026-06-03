@@ -17,6 +17,7 @@ Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 tran
    - Agent A: `python3 scripts/02_extract_painpoints.py --filter=convert`
    - Agent B: `python3 scripts/02_extract_painpoints.py --filter=no_convert`
 8. QA gate manuale (10 painpoint random)
+8b. [Opzionale drawer brief] `python3 scripts/02b_extract_call_briefs_minimax.py --sample-only 50 --workers 2` → QA, poi `python3 scripts/02b_extract_call_briefs_minimax.py --workers 6` (`minimax-m3:cloud`, output `data/02_call_briefs/`)
 9. `python3 scripts/03_cluster_topics.py`
 10. QA gate manuale (top 20 cluster label)
 11. `python3 scripts/04_aggregate.py`
@@ -30,6 +31,7 @@ Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 tran
 - `client_e > 0.75` = converti (NON binario). 293 convert / 1643 no_convert su 1936.
 - URL parser fallisce su edge case → `fornitore="unknown"`, no crash, log only.
 - Transcript >20k char → chunked in step 02.
+- Call brief 02b usa solo transcript gia puliti in `data/01_cleaned/`; se 65 cleaned mancano, li salta e resta sul target >=95%.
 - ANTHROPIC_API_KEY richiesta in env per step 02/03.
 - bash loop DeepSeek V4 Flash overnight: laptop attaccato a corrente, no sleep, lasciar girare.
 

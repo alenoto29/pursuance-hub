@@ -147,6 +147,10 @@ _Avoid_: report (è il deliverable finale), analisi (è una riga del brief), pap
 Progetto `work/new-off-page/report-writer/`. Stage 3-5 della pipeline report off-page: consuma il **Brief consultant** + la scelta di Alessandro (1 angolo + 3-4 analisi) → produce il **Report** in 3 draft `.docx` (deep-draft con numeri calcolati → visual-draft con grafici + proofreader → final pulito). I numeri sono calcolati da **Tool** Python deterministici, MAI da ragionamento LLM (coerente con l'iron rule "mai inventare numeri"). Distinto da `report-consultant`/papers-references (advisor che suggerisce le analisi, non scrive il report).
 _Avoid_: report-consultant (è l'advisor, stage 2), confondere con la skill/progetto whale.
 
+**Modello AC (deliverable xlsx)**:
+Output deterministico standalone dei tool di `report-writer`: motore termofisico (involucro + apporti ÷ SEER → €/stagione) → `.xlsx` multi-tab GSheet-importable, N combo × analisi, SENZA il layer Report `.docx`. Prima istanza: `report-writer/condizionatori-spagna/` (mercato ES, 6 combo = 3 case × A+++/G; analisi gradi/rating/modo/paradosso). Tutto sourced reale (Eurostat `nrg_pc_204`, SEER EU 626/2011 + unità reali, CTE) — zero invenzione.
+_Avoid_: Report (è il docx pitchato), `modello_analisi.md` (è la doc-metodologia, non il deliverable), "modello termofisico" (è il motore interno, non il deliverable).
+
 **Internal linking database**:
 File `work/internal-linking-database.md` (787 pagine, agg. 2026-05-26) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato. Output di `entity/scripts/08_regen_linking_db.py`.
 _Avoid_: link pool (è altro file, `work/spec_offerte_ready/references/link_pool.md`, scope diverso).
@@ -252,3 +256,4 @@ _Avoid_: archive, storage.
 - "knowledge graph" usato per due grafi diversi — risolto: **Grafo-sito** (pagine+link papernest.it, progetto entity) vs **KG-codice** (architettura sorgente, understand-anything). Mai "knowledge graph" da solo.
 - "cluster" usato per blocco UI E blocco di pagine — risolto: **Cluster** = blocco di pagine di una sezione `/luce-gas/<X>/`; **Card cluster** = blocco UI 6 card in Pagina verticale.
 - "tipo di pagina" vs "cluster" — risolto: **Tipo di pagina** = template+intento (chiave per schema.org), **Cluster** = blocco di pagine per path. Ortogonali: un Cluster contiene più Tipi. Mai usare Cluster come chiave per scegliere lo schema.
+- "modello" sovraccarico in report-writer — risolto: 3 sensi distinti → **motore termofisico** (il codice che calcola il carico), **`modello_analisi.md`** (doc-metodologia: come si arriva a ogni numero), **Modello AC (deliverable xlsx)** (il foglio di calcolo standalone). Disambiguare sempre.

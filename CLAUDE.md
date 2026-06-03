@@ -79,7 +79,7 @@ Hub centralizzato per lavoro e progetti personali. Accessibile da 2 laptop via G
 
 ```
 work/           → progetti Papernest/SEO/tool + skills/ condivise (contract-checks, input-sanitizer, arera-comparator, seo-audit, internal-linking)
-personal/       → skills/ riutilizzabili, tools/ (memory-mcp), extra/, dashboard/ (graphify viz HTML), Sanfilippo/, 29/
+personal/       → skills/ riutilizzabili, tools/ (memory-mcp), extra/, dashboard/ (graphify viz HTML), evals/ (model-routing harness), Sanfilippo/, 29/
 study/          → formazione (Python, architettura) — entry point PIANO.md per corso
 vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ = ADR)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi § Knowledge graph
@@ -129,7 +129,7 @@ Skill condivise attive in `work/skills/`: `contract-checks`, `input-sanitizer`, 
 
 Invocazione: `/skill-name` in chat, oppure tool `Skill` con nome esatto da `personal/skills/ROUTING.md`.
 
-**Skill globali (fuori repo)**: alcune skill instradate vivono in `~/.claude/skills/`, non nel repo — `grill-with-docs`, `graphify`, `whale-offpage-seo`, `offer-page-generator`. Cercarle nel repo (grep/find) non le trova: invocare per nome col tool `Skill`. NB: `offer-page-generator` ha anche una pipeline locale in `work/spec_offerte_ready/skill_offerta.md` (la skill globale orchestra, il file locale è la spec di progetto).
+**Skill globali (fuori repo)**: alcune skill instradate vivono in `~/.claude/skills/`, non nel repo — `grill-with-docs`, `graphify`, `whale-offpage-seo`, `offer-page-generator`, `prompt-optimizer`. Cercarle nel repo (grep/find) non le trova: invocare per nome col tool `Skill`. NB: `offer-page-generator` ha anche una pipeline locale in `work/spec_offerte_ready/skill_offerta.md` (la skill globale orchestra, il file locale è la spec di progetto). NB2: `prompt-optimizer` esiste in due posizioni — globale `~/.claude/skills/prompt-optimizer/` e repo `personal/skills/prompt-optimizer/` (ROUTING riga 1) — copia duplicata: verificare quale carica il tool `Skill` prima di modificarne una, dedupe quando possibile.
 
 Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, niente duplicati qui):
 - HTML/CSS papernest → **ppn-design-system** (gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima)
@@ -149,7 +149,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | **new-off-page** | `work/new-off-page/` | — (gruppo off-page: contiene `outreach-publishers/`, `outreach-engine/`, `PR/`, `WHALE/`, `papers-references/`, `report-writer/`) |
 | outreach-publishers | `work/new-off-page/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend, `skills/outreach-planner/`) | CLAUDE.md + `backend/README.md` |
 | outreach-engine | `work/new-off-page/outreach-engine/` | CLAUDE.md |
-| PR | `work/new-off-page/PR/` | CLAUDE.MD (engine outreach topic-driven: scopre giornalisti IT nuovi per topic report → CSV locked. Opus pianifica 1×/topic, Sonnet discovery via `skills/journalist-finder/`, Python scoring/QA. Pilot per topic: NUCLEARE, CHAMPIONS, CONDIZIONATORI. Email tier A/B/C col R, MAI inventare. ADR `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`) |
+| PR | `work/new-off-page/PR/` | CLAUDE.MD (engine outreach topic-driven: scopre giornalisti IT nuovi per topic report → CSV locked. Opus pianifica 1×/topic, Sonnet discovery via `skills/journalist-finder/`, Python scoring/QA. Pilot per topic: NUCLEARE, CHAMPIONS, CONDIZIONATORI; `FRA/` è diverso — articolo-report PDF "simulazione bollette" generato in-house via `build_report_pdf.py` (deliverable diretto per redazioni IT, NON journalist-discovery). Email tier A/B/C col R, MAI inventare. ADR `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`) |
 | WHALE | `work/new-off-page/WHALE/` | — (dashboard off-page IT: xlsx DB publishers + `tools/build_whale_dashboard_data.py`) |
 | papers-references | `work/new-off-page/papers-references/` | CLAUDE.md (report consultant engine: topic energia → harvest paper free-API → brief 2 angoli + 10 analisi feasible per top-tier IT. **Trigger**: `report-brief <topic> [\| angle: <x>]` → leggere CLAUDE.md locale ed eseguire workflow. NON inventare numeri, solo suggerire analisi) |
 | report-writer | `work/new-off-page/report-writer/` | CLAUDE.md (stage 3-5 pipeline report off-page: consuma Brief consultant + pick → Report `.docx` in 3 draft con gate umano. **Trigger**: `report-draft <topic> [\| angle: <x> \| analyses: <ids>]`. 3 skill: `report-deep-draft` (numeri da tool deterministici, MAI LLM) → `report-visual-draft` (grafici matplotlib + italian-proofreader) → `report-final-draft` (deliverable pulito). OpenSpec `openspec/changes/add-report-writer-pipeline/`) |
@@ -206,7 +206,7 @@ python3 -c "import graphify" 2>/dev/null && echo "graphify OK" || echo "MISSING:
 
 ## Dipendenze cross-progetto
 
-Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + path + model tier consigliato: `opus-xhigh / sonnet / haiku`). Consultare prima di "quale skill usare".
+Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + path + model tier consigliato: `opus-xhigh / sonnet / haiku`). Consultare prima di "quale skill usare". Evidenza dietro i tier → `personal/evals/model-routing/` (eval harness work-shaped, non benchmark generici: `RUNBOOK.md`, `TASK_FAMILIES.md`, `cases/`, `results/`). Re-run quando cambiano modelli/prompt/workflow.
 
 - **Internal linking papernest.it** → fonte autorevole [`work/internal-linking-database.md`](work/internal-linking-database.md) (auto-generato da SF crawl, vedi ADR 2026-05-26). Consultare PRIMA di scegliere link interni in qualsiasi skill che genera contenuti papernest.it
 - `work/off-page/` usa `work/spec_offerte_ready/references/link_pool.md` per link interni
@@ -215,7 +215,7 @@ Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + 
 - `work/skills/arera-comparator/` opera su snapshot in `work/arera/`
 - `work/costanti/` legge snapshot ARERA da `work/arera/[date]/` (formato canonical `YYYY-MM-DD`, es. `2026-05-18`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline pre-flight, vedi ADR `2026-05-19_costanti-snapshot-date-yyyymmdd.md`) per CSV WP costanti (fuori repo)
 - `work/new-off-page/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io. Stack `flask`+`gunicorn`+`orjson`+`Flask-Compress`+`brotli`. Perf: orjson+compress+etag+batched audit (commit `e1470c5`). `work/new-off-page/outreach-engine/` userà API invece di `data.json` (refactor Fase 5)
-- `work/new-off-page/PR/` — engine outreach topic-driven, distinto da `outreach-publishers` (DB contatti noti): PR SCOPRE giornalisti nuovi. Legge `data.json` per `dr_lookup.json` (tie-breaker DR). Pilot per topic in subdir `NUCLEARE/`, `CHAMPIONS/`
+- `work/new-off-page/PR/` — engine outreach topic-driven, distinto da `outreach-publishers` (DB contatti noti): PR SCOPRE giornalisti nuovi. Legge `data.json` per `dr_lookup.json` (tie-breaker DR). Pilot per topic in subdir `NUCLEARE/`, `CHAMPIONS/`, `CONDIZIONATORI/` (+ `FRA/` = articolo-report PDF self-contained, non discovery — vedi tabella progetti)
 - `work/fix-revamp-acq/a2a/` — ex `work/a2a-seo-audit/` (migrato 2026-05-28). Output SERP audit 2026-05-05 (21 keyword, 4 nuove pagine). Snapshot riusabile da off-page/x-or-y
 
 ## Testing & Contract Check

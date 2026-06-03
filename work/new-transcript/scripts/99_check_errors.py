@@ -74,6 +74,17 @@ def main():
 
     print()
     print("=" * 60)
+    print("STEP 02b — Call brief extraction (MiniMax M3)")
+    print("=" * 60)
+    done02b = {p.stem for p in (args.data_dir / "02_call_briefs").glob("*.json")}
+    print(f"  source (01_cleaned): {len(raw01)}")
+    print(f"  done (02_call_briefs): {len(done02b)}")
+    print(f"  missing:               {len(raw01 - done02b)}")
+    if raw01:
+        print(f"  coverage:              {round(len(done02b & raw01) / len(raw01) * 100, 2)}%")
+
+    print()
+    print("=" * 60)
     print("ERRORS LOG")
     print("=" * 60)
     err = errors_summary(args.data_dir / "errors.jsonl")
