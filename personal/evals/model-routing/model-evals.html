@@ -642,8 +642,8 @@ function buildScatter(chartData, rosterMap, filterFamily, allData) {
     return pl + (Math.log10(p) - logMin) / (logMax - logMin) * cw;
   }
 
-  // y: quality 0-100
-  const minQ = 55, maxQ = 100;
+  // y: quality 0-100 (full scale)
+  const minQ = 0, maxQ = 100;
   function yScale(q) {
     return pt + ch - (q - minQ) / (maxQ - minQ) * ch;
   }
@@ -652,8 +652,7 @@ function buildScatter(chartData, rosterMap, filterFamily, allData) {
   const speeds = points.map(p => p.speed).filter(v => v > 0);
   const minS = Math.min(...speeds), maxS = Math.max(...speeds);
   function rScale(s) {
-    if (!s || maxS === minS) return 10;
-    return 7 + ((s - minS) / (maxS - minS)) * 14;
+    return 9;  // uniform bubble size — clarity over speed encoding (speed still in tooltip)
   }
 
   const svgEl = svg('svg', {
@@ -674,7 +673,7 @@ function buildScatter(chartData, rosterMap, filterFamily, allData) {
   svgEl.appendChild(bg);
 
   // grid lines - y (quality lines at 60, 70, 80, 90)
-  [60, 70, 80, 90].forEach(q => {
+  [0, 20, 40, 60, 80, 100].forEach(q => {
     const y = yScale(q);
     const line = svg('line', {
       x1: pl, y1: y, x2: pl + cw, y2: y,
@@ -695,7 +694,7 @@ function buildScatter(chartData, rosterMap, filterFamily, allData) {
   // grid lines - x (log ticks)
   const xTicks = [];
   for (let e = Math.floor(logMin); e <= Math.ceil(logMax); e++) {
-    for (const m of [1, 2, 5]) {
+    for (const m of [1, 1.5, 2, 3, 5, 7]) {
       const v = m * Math.pow(10, e);
       if (v >= minP * 0.7 && v <= maxP * 1.5) xTicks.push(v);
     }
