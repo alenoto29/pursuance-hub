@@ -1289,6 +1289,64 @@ function initModelEvals(rootEl, data) {
 /* ═══ BOOTSTRAP ═══ */
 window.initModelEvals = initModelEvals;
 
+/* ── output viewer: see each model's actual output; full-build rendered live ── */
+function buildOutputViewer(root, data){
+  const runs = (data.runs || []);
+  if(!runs.length) return;
+  const wrap = document.createElement('section');
+  wrap.style.cssText='margin:20px auto 0;max-width:1100px;background:#16181e;border:1px solid #232733;border-radius:14px;padding:20px;';
+  const cases=[...new Set(runs.map(r=>r.case))].sort();
+  const defCase = cases.includes('comparison-tool-build')?'comparison-tool-build':cases[0];
+  const opt=(v,sel)=>`<option value="${v}"${sel?' selected':''}>${v}</option>`;
+  const ss='background:#13151a;color:#e8e9ee;border:1px solid #2a2d36;border-radius:6px;padding:6px 10px;font-size:12px;';
+  wrap.innerHTML=`
+    <h2 style="margin:0 0 4px;font-size:15px;color:#e8e9ee;">Output viewer</h2>
+    <div style="color:#8b8fa8;font-size:11px;margin-bottom:12px;">Output reale del modello. Il comparatore (full-build) è renderizzato live in iframe.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <select id="mev-ov-case" style="${ss}">${cases.map(c=>opt(c,c===defCase)).join('')}</select>
+      <select id="mev-ov-model" style="${ss}"></select>
+      <button id="mev-ov-toggle" style="background:#1c1f27;color:#8b8fa8;border:1px solid #2a2d36;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;">vedi codice</button>
+    </div>
+    <div id="mev-ov-meta" style="color:#8b8fa8;font-size:11px;margin-bottom:8px;"></div>
+    <div id="mev-ov-body"></div>`;
+  root.appendChild(wrap);
+  const caseSel=wrap.querySelector('#mev-ov-case'), modelSel=wrap.querySelector('#mev-ov-model');
+  const bodyEl=wrap.querySelector('#mev-ov-body'), metaEl=wrap.querySelector('#mev-ov-meta'), toggle=wrap.querySelector('#mev-ov-toggle');
+  let showCode=false, lastText='', lastHtml='';
+  const rel=r=>'results/raw/'+r.date+'_'+r.case+'_'+r.model+'.output.md';
+  const extractHtml=t=>{const m=t.match(/```(?:html)?\s*([\s\S]*?)```/i);return m?m[1]:t;};
+  function fillModels(){const c=caseSel.value;modelSel.innerHTML=runs.filter(r=>r.case===c).map((r,i)=>opt(r.model,i===0)).join('');}
+  function draw(){
+    const looksHtml=/<!doctype html|<html|<table|<div|<style|<section/i.test(lastHtml);
+    bodyEl.innerHTML='';
+    if(showCode||!looksHtml){
+      const pre=document.createElement('pre');
+      pre.style.cssText='background:#0d0e11;border:1px solid #2a2d36;border-radius:8px;padding:14px;max-height:520px;overflow:auto;color:#cfd2dc;font-size:11.5px;white-space:pre-wrap;word-break:break-word;';
+      pre.textContent=lastText||'(vuoto)';
+      bodyEl.appendChild(pre);
+    }else{
+      const ifr=document.createElement('iframe');
+      ifr.style.cssText='width:100%;height:620px;border:1px solid #2a2d36;border-radius:8px;background:#fff;';
+      ifr.setAttribute('sandbox','allow-scripts');
+      ifr.srcdoc=lastHtml;
+      bodyEl.appendChild(ifr);
+    }
+  }
+  async function render(){
+    const r=runs.find(x=>x.case===caseSel.value&&x.model===modelSel.value);
+    if(!r){bodyEl.innerHTML='';return;}
+    metaEl.textContent='quality '+(r.quality??'—')+' · '+((r.critical_failures&&r.critical_failures.length)?('⚠ '+r.critical_failures.join(', ')):'no critical failures');
+    bodyEl.innerHTML='<div style="color:#8b8fa8;font-size:12px;padding:12px;">caricamento…</div>';
+    try{const res=await fetch(rel(r));if(!res.ok)throw 0;lastText=await res.text();}
+    catch{bodyEl.innerHTML='<div style="color:#e05b5b;font-size:12px;padding:12px;">output non trovato ('+rel(r)+')</div>';return;}
+    lastHtml=extractHtml(lastText); draw();
+  }
+  toggle.onclick=()=>{showCode=!showCode;toggle.textContent=showCode?'vedi render':'vedi codice';draw();};
+  caseSel.onchange=()=>{fillModels();render();};
+  modelSel.onchange=render;
+  fillModels(); render();
+}
+
 async function bootstrap() {
   const rootEl = document.getElementById('mev-page');
   const root = document.getElementById('mev-root');
@@ -1307,6 +1365,7 @@ async function bootstrap() {
       data = await tryFetch('results/sample_index.json');
     }
     initModelEvals(root, data);
+    try { buildOutputViewer(root, data); } catch (e) { console.error('viewer:', e); }
   } catch (err) {
     rootEl.innerHTML = `<div style="color:#e05b5b;padding:40px;font-size:13px;">
       Failed to load eval data: ${err.message}<br>
