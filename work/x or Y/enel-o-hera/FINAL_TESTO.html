@@ -1,4 +1,32 @@
-<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;">
+<style>
+/* XvsY mobile table cards: prevents lateral scroll in WordPress. */
+@media (max-width: 768px) {
+  .ppn-table-wrap { overflow-x: visible !important; border: 0 !important; box-shadow: none !important; }
+  .ppn-pros-cons-table { display: block !important; min-width: 0 !important; width: 100% !important; background: transparent !important; }
+  .ppn-pros-cons-table thead { display: none !important; }
+  .ppn-pros-cons-table tbody,
+  .ppn-pros-cons-table tr,
+  .ppn-pros-cons-table td { display: block !important; width: 100% !important; box-sizing: border-box !important; }
+  .ppn-pros-cons-table tr { margin-bottom: 14px !important; border: 1px solid #e5e7f2 !important; border-radius: 8px !important; overflow: hidden !important; background: #fff !important; box-shadow: 0 10px 24px rgba(32,36,58,.08) !important; }
+  .ppn-pros-cons-table td { border-top: 1px solid #edf0ff !important; border-right: 0 !important; padding: 14px !important; }
+  .ppn-pros-cons-table td:first-child { border-top: 0 !important; background: #f4f5fb !important; }
+  .ppn-pros-cons-table td:nth-child(2)::before,
+  .ppn-pros-cons-table td:nth-child(3)::before { display: block !important; margin-bottom: 8px !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .04em !important; text-transform: uppercase !important; color: #666f89 !important; }
+  .ppn-pros-cons-table td:nth-child(2)::before { content: "Pro"; }
+  .ppn-pros-cons-table td:nth-child(3)::before { content: "Contro"; }
+}
+</style>
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;"> <style>
+/* XvsY WP render fixes: scoped for WordPress custom elements. */
+.ppn-body-content { max-width: 1040px !important; width: 100%; }
+.ppn-body-content p,
+.ppn-body-content .review-content p,
+.ppn-body-content .ppn-review-text,
+.ppn-body-content .ppn-review-text--full { max-width: none !important; }
+.ppn-deals-row ppn-deal {
+}
+
+</style>
   <style>
     .ppn-body-content h2 {
       font-size: 26px;
@@ -424,7 +452,7 @@
 
   <h2>Enel o Hera: opinioni, offerte e convenienza a confronto</h2>
   <p>Chi vive in Emilia-Romagna, Veneto o nelle Marche si trova spesso a scegliere tra <strong>Enel Energia</strong> e <strong>Hera Comm</strong>. Il confronto non è solo sul prezzo: <strong>Hera è un operatore radicato nel territorio</strong> con una rete multi-utility (gas, acqua, teleriscaldamento), mentre <strong>Enel punta su capillarità nazionale</strong> e un ecosistema digitale completo.</p>
-  <p>Ad aprile 2026, ecco cosa emerge dai dati ARERA, dalle offerte attive e dalle opinioni reali degli utenti. Per approfondire il contesto puoi leggere anche le guide su <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/"><strong>Enel Energia</strong></a>, <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/"><strong>Hera Comm</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero//"><strong>mercato libero energia</strong></a>.</p>
+  <p>Ad $italy_mese_anno$, ecco cosa emerge dai dati ARERA, dalle offerte attive e dalle opinioni reali degli utenti. Per approfondire il contesto puoi leggere anche le guide su <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/"><strong>Enel Energia</strong></a>, <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/"><strong>Hera Comm</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero//"><strong>mercato libero energia</strong></a>.</p>
 
 <p><strong>Prima di decidere:</strong> confronta la tua ultima bolletta con la scheda economica di Enel Energia e Hera Comm. Una differenza piccola sulla stima può essere superata da canone, durata o qualità del supporto.</p>
 
@@ -477,7 +505,7 @@
           <td><span class="ppn-supplier">Hera Comm</span></td>
           <td>
             <ul class="ppn-list-clean">
-              <li>✅ <strong>75 offerte luce attive su ARERA</strong> (dati marzo 2026) — catalogo più profondo di Enel nella sua area.</li>
+              <li>✅ <strong>75 offerte luce attive su ARERA</strong> (dati $italy_mese_anno$) — catalogo più profondo di Enel nella sua area.</li>
               <li>🏠 <strong>Operatore multi-utility</strong>: in Emilia-Romagna gestisce anche acqua e teleriscaldamento.</li>
               <li>📍 Conoscenza diretta del territorio e delle <strong>infrastrutture di rete locali</strong>.</li>
             </ul>
@@ -493,6 +521,7 @@
       </tbody>
     </table>
   </div>
+
 $IT_NRJ_CTA_fullwidth_general_nrj0$
 
   <h2>Luce: conviene Hera o Enel?</h2>
@@ -501,10 +530,10 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
   <h3>Offerte luce</h3>
   <div class="ppn-deals-row">
     <ppn-deals-list title-component="" as="">
-      <ppn-deal rate="" price="34,00€" img-src="" title-main="Enel Fix Web Luce" subtitle="Stima mensile · 0,135 €/kWh fisso 24 mesi · Quota fissa 12 €/mese · Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal>
+      <ppn-deal rate="" price="34,00€" img-src="" title-main="Enel Fix Web Luce" subtitle="Stima mensile · 0,135 €/kWh fisso 24 mesi · Quota fissa 12 €/mese · Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta"></ppn-deal>
     </ppn-deals-list>
     <ppn-deals-list title-component="" as="">
-      <ppn-deal rate="" price="45,00€" img-src="" title-main="Hera Hybrid Special Luce" subtitle="Stima mensile · 0,1349 €/kWh ibrido 24 mesi · Quota fissa 12 €/mese · Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal>
+      <ppn-deal rate="" price="45,00€" img-src="" title-main="Hera Hybrid Special Luce" subtitle="Stima mensile · 0,1349 €/kWh ibrido 24 mesi · Quota fissa 12 €/mese · Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta"></ppn-deal>
     </ppn-deals-list>
   </div>
 
@@ -529,10 +558,10 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
   <h3>Gas: meglio Hera Comm o Enel Energia?</h3>
   <div class="ppn-deals-row">
     <ppn-deals-list title-component="" as="">
-      <ppn-deal rate="" price="40,00€" img-src="" title-main="Enel Fix Web Gas" subtitle="Stima mensile · 0,420 €/Smc fisso 24 mesi · Quota fissa 12 €/mese · Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal>
+      <ppn-deal rate="" price="40,00€" img-src="" title-main="Enel Fix Web Gas" subtitle="Stima mensile · 0,420 €/Smc fisso 24 mesi · Quota fissa 12 €/mese · Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta"></ppn-deal>
     </ppn-deals-list>
     <ppn-deals-list title-component="" as="">
-      <ppn-deal rate="" price="57,00€" img-src="" title-main="Hera Hybrid Special Gas" subtitle="Stima mensile · 0,499 €/Smc ibrido 24 mesi · Quota fissa 12 €/mese · Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal>
+      <ppn-deal rate="" price="57,00€" img-src="" title-main="Hera Hybrid Special Gas" subtitle="Stima mensile · 0,499 €/Smc ibrido 24 mesi · Quota fissa 12 €/mese · Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta"></ppn-deal>
     </ppn-deals-list>
   </div>
 
@@ -706,6 +735,5 @@ setTimeout(function(){try{
     </div>
   </div>
 
-  <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest per attivare in 5 minuti l'offerta più giusta per te!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_Enel_legal_Text$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
-  <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Chiama Papernest per attivare in 5 minuti l'offerta più giusta per te!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_Enel_legal_Text$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+$IT_NRJ_CTA_fullwidth_general_nrj0$
 </div>

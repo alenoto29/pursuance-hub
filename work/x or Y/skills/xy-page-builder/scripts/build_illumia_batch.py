@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Illumia X-or-Y comparison pages requested in May 2026."""
+"""Generate Illumia X-or-Y comparison pages."""
 from __future__ import annotations
 
 import importlib.util
@@ -16,7 +16,6 @@ BUILD_PAGE = BASE / "scripts" / "build_page.py"
 
 def load_builder():
     src = BUILD_PAGE.read_text()
-    src = src.replace('BASE = "/Users/alessandro.noto/Desktop/pursuance-hub/work/x or Y"', f'BASE = "{ROOT}"')
     src = re.sub(r"^write_page\((PAGE[A-Z0-9_]*)\)$", r"pass  # was write_page(\1)", src, flags=re.MULTILINE)
     src = re.sub(r"^(\s+)write_page\((PAGE[A-Z0-9_]*)\)$", r"\1pass  # was write_page(\2)", src, flags=re.MULTILINE)
     bp = importlib.util.module_from_spec(importlib.util.spec_from_loader("build_page", loader=None))
@@ -39,7 +38,7 @@ PROVIDERS = {
         "slug": "illumia",
         "review": "illumia",
         "vals": [78, 62, 70, 70, 70],
-        "positioning": "prezzo bloccato 36 mesi, canone contenuto e catalogo domestico ampio negli export ARERA di maggio 2026",
+        "positioning": "prezzo bloccato 36 mesi, canone contenuto e catalogo domestico ampio negli export ARERA di $italy_mese_anno$",
         "strength": "blocco triennale e quota fissa da 84 euro/anno sulle offerte Energia Lunga",
         "weakness": "assistenza e pratiche tecniche da controllare con attenzione, specie su subentri e casi non standard",
         "luce_title": "Illumia Energia Lunghissima Luce",
@@ -51,7 +50,7 @@ PROVIDERS = {
         "pros": [
             "&#9989; <strong>Prezzo bloccato 36 mesi</strong> su Energia Lunghissima Luce ed Energia Lunga Gas.",
             "&#9989; <strong>Canone 84 &#8364;/anno</strong> sulle offerte selezionate, pi&ugrave; leggero di molti piani con servizi inclusi.",
-            "&#9989; <strong>Catalogo domestico visibile negli export ARERA</strong>: 16 offerte luce e 18 offerte gas mercato libero nel dump del 18 maggio 2026.",
+            "&#9989; <strong>Catalogo domestico visibile negli export ARERA</strong>: 16 offerte luce e 18 offerte gas mercato libero nel dump del $italy_mese_anno$.",
         ],
         "cons": [
             "&#9888;&#65039; <strong>Assistenza da verificare sui casi tecnici</strong>: alcuni feedback citano subentri o pratiche gestite con poca chiarezza.",
@@ -64,7 +63,7 @@ PROVIDERS = {
             "&#9888;&#65039; Prima della firma controlla penali, recesso e condizioni di rinnovo.",
         ],
         "note_gas": [
-            "<strong>Gas fisso 36 mesi</strong> con materia prima a 0,530 &#8364;/Smc nel dump ARERA del 18 maggio 2026.",
+            "<strong>Gas fisso 36 mesi</strong> con materia prima a 0,530 &#8364;/Smc nel dump ARERA del $italy_mese_anno$.",
             "Canone 84 &#8364;/anno, pi&ugrave; basso di molte offerte con servizi accessori.",
             "&#9888;&#65039; Valuta bene il blocco lungo se segui da vicino l'andamento PSV.",
         ],
@@ -76,8 +75,8 @@ PROVIDERS = {
         "review": "iren",
         "vals": [70, 61, 70, 68, 75],
         "positioning": "blocco prezzo lungo, servizi inclusi nel canone e radicamento multiutility nel Nord Italia",
-        "strength": "servizi Revolution e stabilita' fino al 2028",
-        "weakness": "canoni piu' alti delle offerte digitali essenziali",
+        "strength": "servizi Revolution e stabilit&agrave; fino al $italy_mese_anno$",
+        "weakness": "canoni pi&ugrave; alti delle offerte digitali essenziali",
         "luce_title": "Iren Revolution Salute Luce",
         "luce_price": "45,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,1621 &#8364;/kWh fisso fino al 31/05/2028 &middot; Canone 165 &#8364;/anno &middot; Polizza sanitaria inclusa &middot; Profilo 1.200 kWh/anno",
@@ -85,7 +84,7 @@ PROVIDERS = {
         "gas_price": "77,00&#8364;",
         "gas_sub": "Stima mensile &middot; 0,626 &#8364;/Smc fisso fino al 31/05/2028 &middot; Canone 162 &#8364;/anno &middot; Profilo 800 Smc/anno",
         "pros": [
-            "&#9989; <strong>Prezzo bloccato fino al 2028</strong> sulle offerte Revolution selezionate.",
+            "&#9989; <strong>Prezzo bloccato fino al $italy_mese_anno$</strong> sulle offerte Revolution selezionate.",
             "&#9989; <strong>Servizi inclusi</strong>: assistenza sanitaria sulla luce e protezione spese sul gas.",
             "&#9989; Radicamento multiutility nel Nord Italia con sportelli e app IrenYou.",
         ],
@@ -97,7 +96,7 @@ PROVIDERS = {
         "note_luce": [
             "<strong>Blocco lungo</strong>: prezzo kWh invariato fino al 31/05/2028.",
             "Assistenza sanitaria inclusa nel canone.",
-            "&#9888;&#65039; Canone piu' alto rispetto alle offerte web essenziali.",
+            "&#9888;&#65039; Canone pi&ugrave; alto rispetto alle offerte web essenziali.",
         ],
         "note_gas": [
             "<strong>Gas a 0,626 &#8364;/Smc</strong> con blocco fino al 31/05/2028.",
@@ -113,7 +112,7 @@ PROVIDERS = {
         "vals": [78, 57, 57, 87, 82],
         "positioning": "prezzi web essenziali, assistenza digitale e aggiornamento tariffa via canali online",
         "strength": "gestione digitale snella e prezzi competitivi sul breve periodo",
-        "weakness": "catalogo e presidio fisico piu' ridotti rispetto ai fornitori storici",
+        "weakness": "catalogo e presidio fisico pi&ugrave; ridotti rispetto ai fornitori storici",
         "luce_title": "Octopus Fissa 12M Luce",
         "luce_price": "27,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,123 &#8364;/kWh fisso 12 mesi &middot; Canone 72 &#8364;/anno &middot; Energia 100% green &middot; Profilo 1.200 kWh/anno",
@@ -123,17 +122,17 @@ PROVIDERS = {
         "pros": [
             "&#9989; <strong>Stime leggere</strong> su luce e gas, con canoni contenuti.",
             "&#9989; <strong>Gestione digitale</strong>: attivazione, bollette e supporto passano da canali online.",
-            "&#9989; Alcuni utenti citano assistenza rapida e possibilita' di aggiornare la tariffa.",
+            "&#9989; Alcuni utenti citano assistenza rapida e possibilit&agrave; di aggiornare la tariffa.",
         ],
         "cons": [
             "&#9888;&#65039; <strong>Nessun punto fisico</strong>: assistenza solo digitale o telefonica.",
-            "&#9888;&#65039; Presenza italiana piu' recente rispetto ai grandi operatori nazionali.",
-            "&#9888;&#65039; Catalogo offerte piu' ridotto negli export ARERA.",
+            "&#9888;&#65039; Presenza italiana pi&ugrave; recente rispetto ai grandi operatori nazionali.",
+            "&#9888;&#65039; Catalogo offerte pi&ugrave; ridotto negli export ARERA.",
         ],
         "note_luce": [
             "<strong>Prezzo luce competitivo</strong> con canone 72 &#8364;/anno.",
             "Energia elettrica 100% green e attivazione online.",
-            "&#9888;&#65039; Blocco di 12 mesi, piu' corto rispetto ai 36 mesi Illumia.",
+            "&#9888;&#65039; Blocco di 12 mesi, pi&ugrave; corto rispetto ai 36 mesi Illumia.",
         ],
         "note_gas": [
             "<strong>Gas a 0,48 &#8364;/Smc</strong>, utile se consumi molto in inverno.",
@@ -149,7 +148,7 @@ PROVIDERS = {
         "vals": [88, 73, 15, 17, 85],
         "positioning": "gestione full digital, app e prezzo fisso 12 mesi",
         "strength": "esperienza digitale semplice e assistenza orientata all'onboarding online",
-        "weakness": "assenza di sportelli fisici e stima gas piu' alta",
+        "weakness": "assenza di sportelli fisici e stima gas pi&ugrave; alta",
         "luce_title": "Sorgenia Next Energy Smart Luce",
         "luce_price": "39,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,159 &#8364;/kWh fisso 12 mesi &middot; Canone 120 &#8364;/anno &middot; Garanzie d'Origine &middot; Profilo 1.200 kWh/anno",
@@ -164,7 +163,7 @@ PROVIDERS = {
         "cons": [
             "&#9888;&#65039; <strong>Nessuno sportello fisico</strong>: assistenza soprattutto digitale o telefonica.",
             "&#9888;&#65039; Prezzo finale da verificare nel preventivo personalizzato prima della firma.",
-            "&#9888;&#65039; La stima gas pesa piu' delle offerte web piu' aggressive.",
+            "&#9888;&#65039; La stima gas pesa pi&ugrave; delle offerte web pi&ugrave; aggressive.",
         ],
         "note_luce": [
             "Energia elettrica da fonti rinnovabili certificate con Garanzie d'Origine.",
@@ -185,7 +184,7 @@ PROVIDERS = {
         "vals": [85, 62, 62, 68, 72],
         "positioning": "offerte Click digitali, energia green e radicamento territoriale lombardo",
         "strength": "prezzi Click e presidio multiutility in Lombardia",
-        "weakness": "copertura fisica piu' concentrata nel Nord Italia",
+        "weakness": "copertura fisica pi&ugrave; concentrata nel Nord Italia",
         "luce_title": "A2A Click Luce",
         "luce_price": "35,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,139 &#8364;/kWh fisso 12 mesi &middot; Canone 114 &#8364;/anno &middot; Energia 100% green &middot; Profilo 1.200 kWh/anno",
@@ -198,19 +197,19 @@ PROVIDERS = {
             "&#9989; Radici pubbliche in Lombardia e canali digitali per la gestione del contratto.",
         ],
         "cons": [
-            "&#9888;&#65039; <strong>Blocco 12 mesi</strong>, piu' corto rispetto alle offerte triennali Illumia.",
-            "&#9888;&#65039; Copertura territoriale piu' forte nei bacini storici lombardi.",
+            "&#9888;&#65039; <strong>Blocco 12 mesi</strong>, pi&ugrave; corto rispetto alle offerte triennali Illumia.",
+            "&#9888;&#65039; Copertura territoriale pi&ugrave; forte nei bacini storici lombardi.",
             "&#9888;&#65039; Alcuni feedback citano chiamate commerciali o gestione post-disdetta poco gradita.",
         ],
         "note_luce": [
             "<strong>Prezzo luce fisso 12 mesi</strong> con energia 100% green.",
             "Gestione digitale e canone 114 &#8364;/anno.",
-            "&#9888;&#65039; Durata piu' breve rispetto al blocco 36 mesi di Illumia.",
+            "&#9888;&#65039; Durata pi&ugrave; breve rispetto al blocco 36 mesi di Illumia.",
         ],
         "note_gas": [
-            "<strong>Gas a 0,49 &#8364;/Smc</strong>, leggermente piu' basso di Illumia Energia Lunga Gas.",
+            "<strong>Gas a 0,49 &#8364;/Smc</strong>, leggermente pi&ugrave; basso di Illumia Energia Lunga Gas.",
             "Buona scelta se vuoi un prezzo gas essenziale per 12 mesi.",
-            "&#9888;&#65039; Canone piu' alto di Illumia sul profilo standard.",
+            "&#9888;&#65039; Canone pi&ugrave; alto di Illumia sul profilo standard.",
         ],
     },
     "eni": {
@@ -221,7 +220,7 @@ PROVIDERS = {
         "vals": [93, 62, 70, 51, 77],
         "positioning": "brand nazionale, app Plenitude e sconto canone nel primo anno",
         "strength": "ecosistema digitale maturo e copertura nazionale",
-        "weakness": "stima gas piu' alta rispetto ai competitor digitali",
+        "weakness": "stima gas pi&ugrave; alta rispetto ai competitor digitali",
         "luce_title": "Eni Plenitude Fixa Time Smart Luce",
         "luce_price": "37,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,1958 &#8364;/kWh fisso 12 mesi &middot; Canone 60 &#8364;/anno &middot; Profilo 1.200 kWh/anno",
@@ -234,14 +233,14 @@ PROVIDERS = {
             "&#9989; Prezzo bloccato 12 mesi e sconto canone nel primo anno.",
         ],
         "cons": [
-            "&#9888;&#65039; <strong>Gas meno leggero</strong> nelle stime rispetto alle offerte web piu' aggressive.",
+            "&#9888;&#65039; <strong>Gas meno leggero</strong> nelle stime rispetto alle offerte web pi&ugrave; aggressive.",
             "&#9888;&#65039; Lo sconto canone va ricontrollato al rinnovo del contratto.",
             "&#9888;&#65039; Alcuni utenti segnalano letture presunte e tempi di gestione non sempre rapidi.",
         ],
         "note_luce": [
             "Brand nazionale e gestione da app, utile se vuoi un fornitore strutturato.",
             "Prezzo bloccato 12 mesi con canone scontato nel primo anno.",
-            "&#9888;&#65039; La materia prima luce e' piu' alta di molte offerte web concorrenti.",
+            "&#9888;&#65039; La materia prima luce &egrave; pi&ugrave; alta di molte offerte web concorrenti.",
         ],
         "note_gas": [
             "Gestione gas integrata nell'area clienti Plenitude.",
@@ -271,17 +270,17 @@ PROVIDERS = {
         ],
         "cons": [
             "&#9888;&#65039; <strong>Canone alto</strong> rispetto alle offerte digitali pure.",
-            "&#9888;&#65039; La formula a soglie richiede piu' attenzione nel confronto.",
-            "&#9888;&#65039; Presidio piu' forte in Emilia-Romagna e aree limitrofe.",
+            "&#9888;&#65039; La formula a soglie richiede pi&ugrave; attenzione nel confronto.",
+            "&#9888;&#65039; Presidio pi&ugrave; forte in Emilia-Romagna e aree limitrofe.",
         ],
         "note_luce": [
             "<strong>Prezzo entro soglia competitivo</strong> sulla quota coperta da prezzo fisso.",
-            "Durata 24 mesi, piu' lunga dei classici 12 mesi.",
+            "Durata 24 mesi, pi&ugrave; lunga dei classici 12 mesi.",
             "&#9888;&#65039; Oltre soglia entra una componente variabile collegata al mercato.",
         ],
         "note_gas": [
             "<strong>Gas a 0,499 &#8364;/Smc entro soglia</strong>, interessante su consumi medi.",
-            "Durata 24 mesi e canali Hera per chi e' gia' nel perimetro del gruppo.",
+            "Durata 24 mesi e canali Hera per chi &egrave; gi&agrave; nel perimetro del gruppo.",
             "&#9888;&#65039; Oltre soglia il prezzo segue una formula variabile.",
         ],
     },
@@ -293,7 +292,7 @@ PROVIDERS = {
         "vals": [96, 57, 85, 85, 72],
         "positioning": "catalogo offerte ampio, app strutturata e rete Spazio Enel",
         "strength": "brand nazionale, ampiezza di catalogo e assistenza fisica",
-        "weakness": "stima complessiva piu' alta rispetto alle offerte web essenziali",
+        "weakness": "stima complessiva pi&ugrave; alta rispetto alle offerte web essenziali",
         "luce_title": "Enel Fix Web Luce",
         "luce_price": "39,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,138 &#8364;/kWh fisso 12 mesi &middot; Canone 144 &#8364;/anno &middot; Profilo 1.200 kWh/anno",
@@ -307,18 +306,18 @@ PROVIDERS = {
         ],
         "cons": [
             "&#9888;&#65039; <strong>Canone alto</strong> rispetto alle offerte digitali essenziali.",
-            "&#9888;&#65039; Prezzo gas piu' alto di molte alternative web.",
+            "&#9888;&#65039; Prezzo gas pi&ugrave; alto di molte alternative web.",
             "&#9888;&#65039; Alcune recensioni segnalano tempi di gestione non sempre rapidi.",
         ],
         "note_luce": [
-            "App e punti fisici rendono la gestione piu' completa.",
+            "App e punti fisici rendono la gestione pi&ugrave; completa.",
             "Prezzo bloccato 12 mesi, utile se vuoi evitare oscillazioni PUN.",
             "&#9888;&#65039; Canone superiore a Illumia Energia Lunghissima Luce.",
         ],
         "note_gas": [
             "Gestione gas integrata con luce e app Enel Energia.",
             "Prezzo fisso 12 mesi, semplice da leggere.",
-            "&#9888;&#65039; Stima gas piu' alta sul profilo da 800 Smc.",
+            "&#9888;&#65039; Stima gas pi&ugrave; alta sul profilo da 800 Smc.",
         ],
     },
     "dolomiti": {
@@ -329,7 +328,7 @@ PROVIDERS = {
         "vals": [65, 76, 77, 68, 80],
         "positioning": "prezzo bloccato lungo, energia rinnovabile e presidio storico in Trentino-Alto Adige",
         "strength": "stabilita' di 36 mesi e filiera rinnovabile locale",
-        "weakness": "presidio fisico piu' forte nel Nord-Est che nel resto d'Italia",
+        "weakness": "presidio fisico pi&ugrave; forte nel Nord-Est che nel resto d'Italia",
         "luce_title": "Dolomiti Mitica Energia 36 Web",
         "luce_price": "27,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,122 &#8364;/kWh fisso 36 mesi &middot; Canone 72 &#8364;/anno &middot; Energia 100% rinnovabile &middot; Profilo 1.200 kWh/anno",
@@ -353,7 +352,7 @@ PROVIDERS = {
         ],
         "note_gas": [
             "<strong>Gas a prezzo fisso 36 mesi</strong>, interessante con riscaldamento autonomo.",
-            "Canone 72 &#8364;/anno, piu' contenuto di Illumia.",
+            "Canone 72 &#8364;/anno, pi&ugrave; contenuto di Illumia.",
             "Compensazione della CO2 associata al gas naturale fornito.",
         ],
     },
@@ -375,17 +374,17 @@ PROVIDERS = {
         "pros": [
             "&#9989; <strong>Prezzi web competitivi</strong> su luce e gas, con valori puntuali nelle card.",
             "&#9989; <strong>Brand nazionale</strong> con catalogo luce e gas ampio e gestione digitale.",
-            "&#9989; Servizi Edison Risolve e iniziative dedicate ai clienti gia' attivi.",
+            "&#9989; Servizi Edison Risolve e iniziative dedicate ai clienti gi&agrave; attivi.",
         ],
         "cons": [
             "&#9888;&#65039; <strong>Validita' commerciale da verificare</strong>: le condizioni web possono cambiare spesso.",
-            "&#9888;&#65039; Alcuni utenti segnalano criticita' su bollette, conguagli e assistenza.",
-            "&#9888;&#65039; Il canone annuo resta piu' alto rispetto alle offerte con quota fissa ridotta.",
+            "&#9888;&#65039; Alcuni utenti segnalano criticit&agrave; su bollette, conguagli e assistenza.",
+            "&#9888;&#65039; Il canone annuo resta pi&ugrave; alto rispetto alle offerte con quota fissa ridotta.",
         ],
         "note_luce": [
             "<strong>Materia prima a 0,114 &#8364;/kWh</strong>, competitiva sul profilo standard.",
             "Prezzo bloccato 12 mesi e gestione web della sottoscrizione.",
-            "Controlla validita' e documenti economici prima della firma.",
+            "Controlla validit&agrave; e documenti economici prima della firma.",
         ],
         "note_gas": [
             "<strong>Gas a 0,47 &#8364;/Smc</strong>, utile nei mesi di riscaldamento.",
@@ -412,14 +411,14 @@ def page_config(a_key: str, b_key: str, folder: str) -> dict:
         "name_b": b["name"],
         "slug_b": b["slug"],
         "focus_keyword": focus,
-        "h1": f"Meglio {a['short']} o {b['short']}? Confronto offerte, prezzi e recensioni 2026",
+        "h1": f"Meglio {a['short']} o {b['short']}? Confronto offerte, prezzi e recensioni $italy_mese_anno$",
         "title_tag": f"Meglio {a['short']} o {b['short']}? Prezzi e offerte | papernest",
-        "meta_description": f"Meglio {a['short']} o {b['short']} a maggio 2026? Confronto offerte luce e gas, prezzi, pro e contro e recensioni reali.",
+        "meta_description": f"Meglio {a['short']} o {b['short']} a $italy_mese_anno$? Confronto offerte luce e gas, prezzi, pro e contro e recensioni reali.",
         "vals_a": a["vals"],
         "vals_b": b["vals"],
-        "intro": f"<strong>Meglio {a['short']} o {b['short']}</strong>? Confrontiamo <strong>{a['name']}</strong> e <strong>{b['name']}</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate a maggio 2026. Guardiamo canoni, durata del prezzo, gestione digitale e presenza territoriale. Il confronto usa dati pubblici ARERA del 18 maggio 2026 e opinioni reali da Reddit e Facebook.",
+        "intro": f"<strong>Meglio {a['short']} o {b['short']}</strong>? Confrontiamo <strong>{a['name']}</strong> e <strong>{b['name']}</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate a $italy_mese_anno$. Guardiamo canoni, durata del prezzo, gestione digitale e presenza territoriale. Il confronto usa dati pubblici ARERA del $italy_mese_anno$ e opinioni reali da Reddit e Facebook.",
         "h2_main": f"{a['short']} o {b['short']}: il verdetto",
-        "p_intro_1": f"A maggio 2026, <strong>{lighter['name']} parte piu' leggero nelle stime editoriali</strong> su un profilo domestico standard. {a['name']} punta su {a['positioning']}. {b['name']} risponde con {b['positioning']}. La scelta non dipende solo dalla stima mensile: valuta durata del prezzo, canali di assistenza e modo in cui vuoi gestire bollette e pratiche.",
+        "p_intro_1": f"A $italy_mese_anno$, <strong>{lighter['name']} parte pi&ugrave; leggero nelle stime editoriali</strong> su un profilo domestico standard. {a['name']} punta su {a['positioning']}. {b['name']} risponde con {b['positioning']}. La scelta non dipende solo dalla stima mensile: valuta durata del prezzo, canali di assistenza e modo in cui vuoi gestire bollette e pratiche.",
         "pro_a": li(a["pros"]),
         "con_a": li(a["cons"]),
         "pro_b": li(b["pros"]),
@@ -447,11 +446,11 @@ def page_config(a_key: str, b_key: str, folder: str) -> dict:
         "h3_reviews": "Recensioni e opinioni reali dei clienti",
         "reviews_a": bp.REVIEWS[a["review"]],
         "reviews_b": bp.REVIEWS[b["review"]],
-        "expert_p": f"Per un profilo domestico standard, <strong>{lighter['name']} e' la scelta piu' leggera sulla stima complessiva</strong>. {other['name']} resta da valutare se per te contano di piu' {other['strength']}. Il mio consiglio: scegli {lighter['short']} se vuoi dare priorita' alla spesa stimata. Scegli {other['short']} se il suo modello di servizio e la durata dell'offerta sono piu' adatti alle tue abitudini.",
-        "expert_box1_title": f"Perche' scegliere {a['short']}",
-        "expert_box1_text": f"<strong>{a['name']}</strong> e' piu' interessante se cerchi {a['strength']}.",
-        "expert_box2_title": f"Perche' scegliere {b['short']}",
-        "expert_box2_text": f"<strong>{b['name']}</strong> e' piu' interessante se cerchi {b['strength']}.",
+        "expert_p": f"Per un profilo domestico standard, <strong>{lighter['name']} &egrave; la scelta pi&ugrave; leggera sulla stima complessiva</strong>. {other['name']} resta da valutare se per te contano di pi&ugrave; {other['strength']}. Il mio consiglio: scegli {lighter['short']} se vuoi dare priorit&agrave; alla spesa stimata. Scegli {other['short']} se il suo modello di servizio e la durata dell'offerta sono pi&ugrave; adatti alle tue abitudini.",
+        "expert_box1_title": f"Perch&egrave; scegliere {a['short']}",
+        "expert_box1_text": f"<strong>{a['name']}</strong> &egrave; pi&ugrave; interessante se cerchi {a['strength']}.",
+        "expert_box2_title": f"Perch&egrave; scegliere {b['short']}",
+        "expert_box2_text": f"<strong>{b['name']}</strong> &egrave; pi&ugrave; interessante se cerchi {b['strength']}.",
         "expert_box3_title": "Attenzione al contratto",
         "expert_box3_text": f"Controlla durata, quota fissa e rinnovo: {a['weakness']} per {a['short']}, mentre {b['weakness']} per {b['short']}.",
         "expert_box4_title": "Prima della firma",
@@ -506,7 +505,7 @@ def main() -> None:
     ]
     for page in pages:
         if page["folder"] == "eni-plenitude-o-illumia":
-            page["h1"] = "Confronto luce e gas tra Eni Plenitude e Illumia nel 2026"
+            page["h1"] = "Confronto luce e gas tra Eni Plenitude e Illumia nel $italy_mese_anno$"
     for page in pages:
         bp.write_page(page)
         root = ROOT / page["folder"]

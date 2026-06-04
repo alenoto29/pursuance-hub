@@ -10,7 +10,7 @@ Meglio A2A o Estra? Confronto offerte luce e gas 2026
 Meglio A2A o Estra? Confronto offerte luce e gas 2026 | Papernest
 
 ## Meta description (≤155 char)
-A2A o Estra? Confronto offerte luce e gas aprile 2026: prezzi reali, recensioni utenti, pacchetto assistenza Estra e verdetto sulla convenienza.
+A2A o Estra? Confronto offerte luce e gas $italy_mese_anno$: prezzi reali, recensioni utenti, pacchetto assistenza Estra e verdetto sulla convenienza.
 
 ## URL slug
 `/luce-gas/compara/a2a-o-estra/`
@@ -21,7 +21,7 @@ A2A o Estra? Confronto offerte luce e gas aprile 2026: prezzi reali, recensioni 
 - a2a energia o estra
 - estra o a2a energia
 
-## SERP note (aprile 2026)
+## SERP note ($italy_mese_anno$)
 - Competitor in top: fornitori-luce.it, luce-gas.it, sostariffe.it, tomshw.it
 - Trustpilot delta netto: A2A 3,1/5 (1.406 review) vs Estra 1,7/5 (92 review)
 - Differentiator Estra: Unica Fix Assicura include pacchetto assistenza casa (idraulico, elettricista, caldaia)

@@ -10,7 +10,7 @@ Meglio A2A o Dolomiti Energia? Confronto offerte luce e gas 2026
 Meglio A2A o Dolomiti Energia? Confronto 2026 | Papernest
 
 ## Meta description (≤155 char)
-A2A o Dolomiti Energia? Confronto offerte luce e gas aprile 2026: prezzi reali, recensioni utenti e verdetto su convenienza e servizio clienti.
+A2A o Dolomiti Energia? Confronto offerte luce e gas $italy_mese_anno$: prezzi reali, recensioni utenti e verdetto su convenienza e servizio clienti.
 
 ## URL slug
 `/luce-gas/compara/a2a-o-dolomiti/`
@@ -21,7 +21,7 @@ A2A o Dolomiti Energia? Confronto offerte luce e gas aprile 2026: prezzi reali, 
 - meglio dolomiti o a2a
 - dolomiti energia o a2a
 
-## SERP note (aprile 2026)
+## SERP note ($italy_mese_anno$)
 - Competitor in top: prontobolletta.it, luce-gas.it, facile.it
 - Query con volume medio-basso, territoriale Trentino-Alto Adige
 - Gap informazionale: materia prima reale luce+gas A2A vs Dolomiti con stime mensili editoriali

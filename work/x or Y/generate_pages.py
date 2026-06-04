@@ -3,7 +3,7 @@
 
 import json, os, math
 
-BASE = "/Users/alessandro.noto/Desktop/pursuance-hub/work/x or Y"
+BASE = os.path.dirname(os.path.abspath(__file__))
 with open(f"{BASE}/skills/xy-review-carousel/data/reviews.json") as f:
     REVIEWS = json.load(f)
 
@@ -188,12 +188,9 @@ def review_slides(supplier_key):
 
 # --- CTA Block ---
 def cta_block(sup_a_name, sup_b_name, call_open=True):
-    c = "show-call-opened" if call_open else "show-call-closed"
-    mode = "call" if call_open else "app"
-    phone_or_app = """first-cta-text='02 94 75 68 03' first-cta-href='tel:0294756803' first-cta-icon='phone'""" if call_open else """first-cta-icon='computer'"""
-    wcb_hidden = """second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true'"""
-    info = f"Annuncio: Papernest non e&#39; partner di {sup_a_name} ne&#39; di {sup_b_name}. 4,8/5 su Trustpilot ⭐⭐⭐⭐⭐"
-    return f"""<ppn-cta-block-double class='{c}' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' first-cta-active-mode='call' text-title="Chiama Papernest per attivare in 5 minuti l'offerta più giusta per te!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='{info}' info-hover-text='$IT_CTA_Info_Hover_Text$' {phone_or_app} first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' {wcb_hidden} info-direction='reverse' active-mode='{mode}'>$IT_CTA_Testo$</ppn-cta-block-double>"""
+    if call_open:
+        return """<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>"""
+    return """<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>"""
 
 # --- CSS (shared) ---
 INTRO_CSS = """<style> .ppn-radar-compare { margin: 18px 0 26px; font-family: 'Inter', sans-serif; color: #212431; } .ppn-radar-compare__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .ppn-radar-compare__card { background: #fff; border: 1px solid #ececff; border-radius: 12px; box-shadow: 0 8px 24px rgba(33, 36, 49, 0.08); padding: 22px 16px 16px; position: relative; overflow: hidden; } .ppn-radar-compare__card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 12px 12px 0 0; } .ppn-radar-compare__card--enel::before { background: #5a52ff; } .ppn-radar-compare__card--eni::before { background: #43c9b9; } .ppn-radar-compare__name { text-align: center; font-size: 46px; line-height: 1.2; font-weight: 800; margin: 4px 0 8px; letter-spacing: -0.02em; } .ppn-radar-compare__name--enel { color: #5a52ff; } .ppn-radar-compare__name--eni { color: #43c9b9; } .ppn-radar-compare__svg { width: 100%; max-width: 420px; margin: 0 auto; } .ppn-radar-compare__svg svg { width: 100%; height: auto; display: block; } .ppn-methodology { margin-top: 16px; margin-bottom: 24px; font-family: 'Inter', sans-serif; } .ppn-methodology__accordion { border: 1px solid #dfe4ff; border-radius: 12px; background: linear-gradient(180deg, #f8f7ff 0%, #ffffff 100%); box-shadow: 0 8px 22px rgba(33, 36, 49, 0.07); overflow: hidden; } .ppn-methodology__accordion summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; font-size: 15px; font-weight: 800; color: #1f2440; background: linear-gradient(90deg, #eeecff 0%, #eafaf6 100%); border-bottom: 1px solid #e9ecff; } .ppn-methodology__accordion summary::-webkit-details-marker { display: none; } .ppn-methodology__accordion summary::after { content: "▾"; font-size: 16px; color: #5a52ff; transition: transform .2s ease; } .ppn-methodology__accordion[open] summary::after { transform: rotate(180deg); } .ppn-methodology__content { padding: 14px 16px 16px; animation: ppnFadeIn .22s ease; } .ppn-methodology__legal { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: #5e6487; background: #f7f9ff; border: 1px solid #e7ebff; border-radius: 10px; padding: 10px 11px; } .ppn-methodology__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ppn-methodology__item { border: 1px solid #e8ebff; border-radius: 10px; padding: 10px 11px; background: #fff; } .ppn-methodology__item h4 { margin: 0 0 6px; font-size: 13px; line-height: 1.3; color: #23284a; font-weight: 800; } .ppn-methodology__item p { margin: 0; font-size: 13px; line-height: 1.5; color: #4e5475; } @keyframes ppnFadeIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: translateY(0); } } @media (max-width: 768px) { .ppn-radar-compare__grid { grid-template-columns: 1fr !important; gap: 12px; } .ppn-radar-compare__card { padding: 14px 8px 10px; } .ppn-radar-compare__name { font-size: 28px; } .ppn-methodology__grid { grid-template-columns: 1fr; } } </style>"""
@@ -237,7 +234,7 @@ TESTO_CSS = """<style> .ppn-body-content h2 { font-size: 26px; line-height: 1.25
 .author-info .name a { color: #1f2440; font-weight: 700; text-decoration: none; }
 .author-info .title { font-size: 13px; color: #5b6282; }
 .author-info .date-update { font-size: 12px; color: #6b7397; }
-@media (max-width: 768px) { .ppn-body-content h2 { font-size: 23px; } .ppn-body-content h3 { font-size: 19px; } .ppn-deals-row, .ppn-offer-notes-grid, .expert-grid { grid-template-columns: 1fr; } .ppn-pros-cons-table { min-width: 680px; } .expert-title { font-size: 16px; } .review-card { margin-bottom: 28px; } }
+@media (max-width: 768px) { .ppn-body-content h2 { font-size: 23px; } .ppn-body-content h3 { font-size: 19px; } .ppn-deals-row, .ppn-offer-notes-grid, .expert-grid { grid-template-columns: 1fr; } .ppn-table-wrap { overflow-x: visible; border: 0; box-shadow: none; } .ppn-pros-cons-table { display: block; min-width: 0 !important; width: 100%; background: transparent; } .ppn-pros-cons-table thead { display: none; } .ppn-pros-cons-table tbody, .ppn-pros-cons-table tr, .ppn-pros-cons-table td { display: block; width: 100% !important; box-sizing: border-box; } .ppn-pros-cons-table tr { margin-bottom: 14px; border: 1px solid #e5e7f2; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 10px 24px rgba(32,36,58,.08); } .ppn-pros-cons-table td { border-top: 1px solid #edf0ff; border-right: 0 !important; padding: 14px; } .ppn-pros-cons-table td:first-child { border-top: 0; background: #f4f5fb; } .ppn-pros-cons-table td:nth-child(2)::before, .ppn-pros-cons-table td:nth-child(3)::before { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #666f89; } .ppn-pros-cons-table td:nth-child(2)::before { content: "Pro"; } .ppn-pros-cons-table td:nth-child(3)::before { content: "Contro"; } .expert-title { font-size: 16px; } .review-card { margin-bottom: 28px; } }
 .ppn-reviews-carousel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; margin-bottom: 24px; justify-items: center; }
 .ppn-review-carousel { display: flex; align-items: center; gap: 12px; }
 .ppn-review-arrow { width: 32px; height: 32px; min-width: 32px; border: none; border-radius: 8px; background: #5a52ff; color: #fff; cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s ease; padding: 0; line-height: 1; }
@@ -301,43 +298,43 @@ PAGES = [
         "folder": "dolomiti-o-estra",
         "a_key": "dolomiti", "b_key": "estra",
         "focus_kw": "meglio dolomiti o estra",
-        "intro_text": "<strong>Meglio Dolomiti o Estra</strong>? In questa guida confrontiamo <strong>Dolomiti Energia</strong> ed <strong>Estra Energie</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
+        "intro_text": "<strong>Meglio Dolomiti o Estra</strong>? In questa guida confrontiamo <strong>Dolomiti Energia</strong> ed <strong>Estra Energie</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad $italy_mese_anno$. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
     },
     {
         "folder": "dolomiti-o-hera",
         "a_key": "dolomiti", "b_key": "hera",
         "focus_kw": "meglio dolomiti o hera",
-        "intro_text": "<strong>Meglio Dolomiti o Hera</strong>? In questa guida confrontiamo <strong>Dolomiti Energia</strong> e <strong>Hera Comm</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
+        "intro_text": "<strong>Meglio Dolomiti o Hera</strong>? In questa guida confrontiamo <strong>Dolomiti Energia</strong> e <strong>Hera Comm</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad $italy_mese_anno$. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
     },
     {
         "folder": "dolomiti-o-iren",
         "a_key": "dolomiti", "b_key": "iren",
         "focus_kw": "meglio dolomiti o iren",
-        "intro_text": "<strong>Meglio Dolomiti o Iren</strong>? In questa guida confrontiamo <strong>Dolomiti Energia</strong> e <strong>Iren Luce Gas</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
+        "intro_text": "<strong>Meglio Dolomiti o Iren</strong>? In questa guida confrontiamo <strong>Dolomiti Energia</strong> e <strong>Iren Luce Gas</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad $italy_mese_anno$. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
     },
     {
         "folder": "dolomiti-o-sorgenia",
         "a_key": "dolomiti", "b_key": "sorgenia",
         "focus_kw": "meglio dolomiti o sorgenia",
-        "intro_text": "<strong>Meglio Dolomiti o Sorgenia</strong>? In questa guida confrontiamo <strong>Dolomiti Energia</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
+        "intro_text": "<strong>Meglio Dolomiti o Sorgenia</strong>? In questa guida confrontiamo <strong>Dolomiti Energia</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad $italy_mese_anno$. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
     },
     {
         "folder": "edison-o-estra",
         "a_key": "edison", "b_key": "estra",
         "focus_kw": "meglio edison o estra",
-        "intro_text": "<strong>Meglio Edison o Estra</strong>? In questa guida confrontiamo <strong>Edison Energia</strong> ed <strong>Estra Energie</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
+        "intro_text": "<strong>Meglio Edison o Estra</strong>? In questa guida confrontiamo <strong>Edison Energia</strong> ed <strong>Estra Energie</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad $italy_mese_anno$. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
     },
     {
         "folder": "edison-o-hera",
         "a_key": "edison", "b_key": "hera",
         "focus_kw": "meglio edison o hera",
-        "intro_text": "<strong>Meglio Edison o Hera</strong>? In questa guida confrontiamo <strong>Edison Energia</strong> e <strong>Hera Comm</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
+        "intro_text": "<strong>Meglio Edison o Hera</strong>? In questa guida confrontiamo <strong>Edison Energia</strong> e <strong>Hera Comm</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad $italy_mese_anno$. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
     },
     {
         "folder": "edison-o-sorgenia",
         "a_key": "edison", "b_key": "sorgenia",
         "focus_kw": "meglio edison o sorgenia",
-        "intro_text": "<strong>Meglio Edison o Sorgenia</strong>? In questa guida confrontiamo <strong>Edison Energia</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
+        "intro_text": "<strong>Meglio Edison o Sorgenia</strong>? In questa guida confrontiamo <strong>Edison Energia</strong> e <strong>Sorgenia</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad $italy_mese_anno$. Analizziamo cosa conviene davvero nel <strong>mercato libero</strong> guardando <strong>PUN</strong>, <strong>PSV</strong>, <strong>spread</strong>, <strong>costi fissi</strong> e gestione contrattuale — con dati ARERA e opinioni da YouTube, Reddit e Facebook.",
     },
 ]
 
@@ -346,13 +343,13 @@ METHODOLOGY = """<div class="ppn-methodology">
 <details class="ppn-methodology__accordion">
 <summary>📊 Metodologia dei valori</summary>
 <div class="ppn-methodology__content">
-<p class="ppn-methodology__legal">I valori mostrati hanno finalità informativa/editoriale, sono costruiti su fonti pubbliche e indicatori comparativi e possono variare nel tempo in base agli aggiornamenti delle fonti stesse. Il processo di scoring utilizzato e' proprietario e multifattoriale: combina segnali quantitativi, verifica la coerenza tra fonti e normalizza i risultati su scala comparabile.</p>
-<p class="ppn-methodology__legal">Le stime di prezzo nelle card offerta sono elaborate su un profilo tipo di consumo domestico e su simulazioni editoriali basate su informazioni pubbliche, incluse le rilevazioni del Portale Offerte ARERA alla data di analisi. Il calcolo considera componente energia, quota fissa e principali parametri contrattuali disponibili, con finalita' di confronto e non di preventivo personalizzato.</p>
+<p class="ppn-methodology__legal">I valori mostrati hanno finalità informativa/editoriale, sono costruiti su fonti pubbliche e indicatori comparativi e possono variare nel tempo in base agli aggiornamenti delle fonti stesse. Il processo di scoring utilizzato &egrave; proprietario e multifattoriale: combina segnali quantitativi, verifica la coerenza tra fonti e normalizza i risultati su scala comparabile.</p>
+<p class="ppn-methodology__legal">Le stime di prezzo nelle card offerta sono elaborate su un profilo tipo di consumo domestico e su simulazioni editoriali basate su informazioni pubbliche, incluse le rilevazioni del Portale Offerte ARERA alla data di analisi. Il calcolo considera componente energia, quota fissa e principali parametri contrattuali disponibili, con finalit&agrave; di confronto e non di preventivo personalizzato.</p>
 <div class="ppn-methodology__grid">
 <article class="ppn-methodology__item"><h4>Offerte luce e gas</h4><p>La profondità offerte luce e gas sono calcolate separatamente partendo dal numero di offerte <strong>destinate a clienti domestici</strong> rilevate negli open data del <a href="https://www.ilportaleofferte.it/portaleOfferte/it/open-data.page">Portale Offerte ARERA</a>. I volumi vengono normalizzati su scala 0-100.</p></article>
 <article class="ppn-methodology__item"><h4>Notorietà brand</h4><p>Derivata dal volume di recensioni Trustpilot e da indicatori quantitativi disponibili nei dataset pubblici ARERA. I segnali vengono aggregati con logica pesata.</p></article>
-<article class="ppn-methodology__item"><h4>Servizio clienti</h4><p>Basato su stime editoriali e su risultati comparativi pubblici di Altroconsumo. La valutazione considera accessibilita' canali, chiarezza operativa e continuita' assistenza.</p></article>
-<article class="ppn-methodology__item"><h4>Ranking fornitore</h4><p>Costruito sulla qualita' media delle recensioni Trustpilot e su analisi comparative Altroconsumo. L'indice integra performance reputazionale e indicatori di esperienza cliente.</p></article>
+<article class="ppn-methodology__item"><h4>Servizio clienti</h4><p>Basato su stime editoriali e su risultati comparativi pubblici di Altroconsumo. La valutazione considera accessibilit&agrave; canali, chiarezza operativa e continuit&agrave; assistenza.</p></article>
+<article class="ppn-methodology__item"><h4>Ranking fornitore</h4><p>Costruito sulla qualit&agrave; media delle recensioni Trustpilot e su analisi comparative Altroconsumo. L'indice integra performance reputazionale e indicatori di esperienza cliente.</p></article>
 </div></div></details></div>"""
 
 # --- BUILD ---
@@ -423,14 +420,12 @@ def build_testo(a_key, b_key, a_name, b_name, a_slug, b_slug):
     revs_a, n_a = review_slides(a_key)
     revs_b, n_b = review_slides(b_key)
 
-    cta_info = f"Annuncio: Papernest non e' partner di {a_name} ne' di {b_name}. 4,8/5 su Trustpilot ⭐⭐⭐⭐⭐"
-
     # --- Verdict and editorial content (generated to be unique per page) ---
     # H2 title
     h2_main = f"Meglio {a_name} o {b_name}? Confronto offerte luce e gas, recensioni e convenienza"
 
     # Verdict paragraph (tradeoff between the two)
-    verdict = f"<p>Ad aprile 2026, <strong>il confronto tra {a_name} e {b_name}</strong> va oltre il semplice prezzo. Sul fronte offerte luce e gas, le condizioni economiche e la struttura contrattuale raccontano due approcci diversi al mercato libero. {a_name} punta su un catalogo orientato alla trasparenza e alla sostenibilità, mentre {b_name} propone soluzioni flessibili con servizi accessori integrati. La scelta tra i due dipende principalmente dal profilo di consumo e dalle priorità personali: prezzo puro, servizi digitali o flessibilità contrattuale.</p>"
+    verdict = f"<p>Ad $italy_mese_anno$, <strong>il confronto tra {a_name} e {b_name}</strong> va oltre il semplice prezzo. Sul fronte offerte luce e gas, le condizioni economiche e la struttura contrattuale raccontano due approcci diversi al mercato libero. {a_name} punta su un catalogo orientato alla trasparenza e alla sostenibilità, mentre {b_name} propone soluzioni flessibili con servizi accessori integrati. La scelta tra i due dipende principalmente dal profilo di consumo e dalle priorità personali: prezzo puro, servizi digitali o flessibilità contrattuale.</p>"
 
     # Pros/cons
     pros_a = f"""<tr><td><span class="ppn-supplier">{a_name}</span></td>
@@ -463,7 +458,7 @@ def build_testo(a_key, b_key, a_name, b_name, a_slug, b_slug):
 
     # H2 offers
     intro_offerte = f"""<h2>Conviene di più {a_name} o {b_name}? Offerte luce e gas a confronto</h2>
-<p>Qui sotto trovi le stime mensili editoriali per le offerte di punta di ciascun fornitore, calcolate su un profilo tipo da 1.200 kWh/anno per la luce e 800 Smc/anno per il gas. I prezzi sono aggiornati ad aprile 2026 sulla base delle condizioni pubbliche disponibili. Le stime sono editoriali e non sostituiscono un preventivo personalizzato.</p>
+<p>Qui sotto trovi le stime mensili editoriali per le offerte di punta di ciascun fornitore, calcolate su un profilo tipo da 1.200 kWh/anno per la luce e 800 Smc/anno per il gas. I prezzi sono aggiornati ad $italy_mese_anno$ sulla base delle condizioni pubbliche disponibili. Le stime sono editoriali e non sostituiscono un preventivo personalizzato.</p>
 <p>Per approfondire puoi leggere le guide su <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/"><strong>mercato libero</strong></a>, <a href="https://www.papernest.it/luce-gas/mercato-energetico/costo-kwh/"><strong>costo kWh</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/"><strong>prezzo gas Smc</strong></a>. Per supporto operativo su cambi fornitore trovi le guide su <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/"><strong>cambio fornitore</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro</strong></a>.</p>"""
 
     # Light offers
@@ -545,11 +540,11 @@ def build_testo(a_key, b_key, a_name, b_name, a_slug, b_slug):
 <div class="author-info"><div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div>
 <div class="title">Esperto in energia</div>
 <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div></div></div></div>
-<p style="font-size: 12px; color: #666; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili nel mercato puo' consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p>"""
+<p style="font-size: 12px; color: #666; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili nel mercato puoi consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p>"""
 
     # Final CTAs
-    final_cta = f"""<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest per attivare in 5 minuti l'offerta più giusta per te!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="{cta_info}" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
-<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Chiama Papernest per attivare in 5 minuti l'offerta più giusta per te!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="{cta_info}" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>"""
+    final_cta = """<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>"""
 
     return f"""<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;">
 {TESTO_CSS}
@@ -569,9 +564,9 @@ $IT_NRJ0_MLluce_fullwidth_convenienti$
 </div>"""
 
 def build_metadata(a_name, b_name, focus_kw):
-    h1 = f"Meglio {a_name} o {b_name}? Confronto offerte, prezzi e recensioni 2026"
+    h1 = f"Meglio {a_name} o {b_name}? Confronto offerte, prezzi e recensioni $italy_mese_anno$"
     title_seo = f"Meglio {a_name} o {b_name}? Confronto prezzi e offerte | papernest"
-    meta = f"Meglio {a_name} o {b_name} ad aprile 2026? Confronto offerte luce e gas, prezzi reali, pro e contro con dati ARERA e recensioni verificate. Scopri chi conviene."
+    meta = f"Meglio {a_name} o {b_name} ad $italy_mese_anno$? Confronto offerte luce e gas, prezzi reali, pro e contro con dati ARERA e recensioni verificate. Scopri chi conviene."
     return f"""# WordPress Metadata — {a_name} o {b_name}
 
 ## H1

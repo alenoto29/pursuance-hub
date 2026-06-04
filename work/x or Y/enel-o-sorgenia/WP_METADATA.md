@@ -7,10 +7,10 @@ meglio enel o sorgenia
 Meglio Enel Energia o Sorgenia? Confronto offerte luce e gas 2026
 
 ## SEO Title (Yoast)
-Meglio Enel o Sorgenia? Confronto offerte, prezzi e recensioni 2026
+Meglio Enel o Sorgenia? Confronto offerte, prezzi e recensioni $italy_mese_anno$
 
 ## Meta description (Yoast)
-Meglio Enel Energia o Sorgenia? Confronto offerte luce e gas, prezzi reali, servizio clienti e recensioni verificate aprile 2026. Scopri quale conviene.
+Meglio Enel Energia o Sorgenia? Confronto offerte luce e gas, prezzi reali, servizio clienti e recensioni verificate $italy_mese_anno$. Scopri quale conviene.
 
 ## Slug URL
 meglio-enel-o-sorgenia

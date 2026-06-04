@@ -4,8 +4,9 @@ import importlib.util
 import os
 import shutil
 import sys
+from pathlib import Path
 
-BASE = "/Users/alessandro.noto/Desktop/pursuance-hub/work/x or Y"
+BASE = str(Path(__file__).resolve().parents[3])
 BUILD_PAGE = os.path.join(BASE, "skills/xy-page-builder/scripts/build_page.py")
 
 _old_argv = sys.argv[:]
@@ -29,7 +30,7 @@ PROVIDERS = {
         "vals": [65, 76, 77, 68, 80],
         "positioning": "prezzo bloccato lungo, energia rinnovabile e presidio storico in Trentino-Alto Adige",
         "strength": "stabilita' di 36 mesi e filiera rinnovabile locale",
-        "weakness": "presidio fisico piu' forte nel Nord-Est che nel resto d'Italia",
+        "weakness": "presidio fisico pi&ugrave; forte nel Nord-Est che nel resto d'Italia",
         "luce_title": "Dolomiti Mitica Energia 36 Web",
         "luce_price": "27,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,122 &#8364;/kWh fisso 36 mesi &middot; Canone 72 &#8364;/anno &middot; Energia 100% rinnovabile &middot; Profilo 1.200 kWh/anno",
@@ -42,18 +43,18 @@ PROVIDERS = {
             "&#9989; <strong>Radicamento territoriale</strong> in Trentino-Alto Adige, con area clienti myDOLOMITI e canali locali.",
         ],
         "cons": [
-            "&#9888;&#65039; <strong>Copertura fisica non omogenea</strong>: fuori dal Nord-Est il presidio territoriale e' meno immediato.",
+            "&#9888;&#65039; <strong>Copertura fisica non omogenea</strong>: fuori dal Nord-Est il presidio territoriale &egrave; meno immediato.",
             "&#9888;&#65039; Il blocco lungo protegge dai rialzi, ma pesa se il mercato scende molto.",
-            "&#9888;&#65039; Il catalogo nazionale e' meno ampio rispetto ai grandi operatori multi-regione.",
+            "&#9888;&#65039; Il catalogo nazionale &egrave; meno ampio rispetto ai grandi operatori multi-regione.",
         ],
         "note_luce": [
             "&#128176; <strong>Stima luce leggera</strong> grazie a materia prima e canone contenuti.",
-            "Prezzo bloccato 36 mesi, piu' lungo dei classici 12 mesi delle offerte digitali.",
+            "Prezzo bloccato 36 mesi, pi&ugrave; lungo dei classici 12 mesi delle offerte digitali.",
             "&#127793; Energia elettrica 100% rinnovabile certificata con Garanzie d&rsquo;Origine.",
         ],
         "note_gas": [
             "&#128176; <strong>Gas a prezzo fisso 36 mesi</strong>, interessante per chi usa riscaldamento autonomo.",
-            "Canone 72 &#8364;/anno, piu' contenuto di molte offerte nazionali.",
+            "Canone 72 &#8364;/anno, pi&ugrave; contenuto di molte offerte nazionali.",
             "&#127793; Compensazione della CO2 associata al gas naturale fornito.",
         ],
     },
@@ -75,17 +76,17 @@ PROVIDERS = {
         "pros": [
             "&#9989; <strong>Prezzi web competitivi</strong> su luce e gas, con valori puntuali pubblicati nella pagina offerta.",
             "&#9989; <strong>Brand nazionale</strong> con catalogo luce e gas ampio e gestione digitale.",
-            "&#9989; Servizi Edison Risolve e iniziative dedicate ai clienti gia' attivi.",
+            "&#9989; Servizi Edison Risolve e iniziative dedicate ai clienti gi&agrave; attivi.",
         ],
         "cons": [
             "&#9888;&#65039; <strong>Validita' commerciale da verificare</strong>: le condizioni web possono cambiare spesso.",
-            "&#9888;&#65039; Alcuni utenti segnalano criticita' su conguagli e assistenza post-attivazione.",
-            "&#9888;&#65039; Il canone annuo resta piu' alto rispetto alle offerte con quota fissa ridotta.",
+            "&#9888;&#65039; Alcuni utenti segnalano criticit&agrave; su conguagli e assistenza post-attivazione.",
+            "&#9888;&#65039; Il canone annuo resta pi&ugrave; alto rispetto alle offerte con quota fissa ridotta.",
         ],
         "note_luce": [
             "&#128176; <strong>Materia prima a 0,114 &#8364;/kWh</strong>, molto competitiva sul profilo standard.",
             "Prezzo bloccato 12 mesi e gestione web della sottoscrizione.",
-            "Controlla validita' e documenti economici prima della firma.",
+            "Controlla validit&agrave; e documenti economici prima della firma.",
         ],
         "note_gas": [
             "&#128176; <strong>Gas a 0,47 &#8364;/Smc</strong>, utile nei mesi di riscaldamento.",
@@ -101,7 +102,7 @@ PROVIDERS = {
         "vals": [93, 62, 70, 51, 77],
         "positioning": "brand nazionale, app Plenitude e sconto canone nel primo anno",
         "strength": "ecosistema digitale maturo e copertura nazionale",
-        "weakness": "stima gas piu' alta rispetto ai competitor digitali",
+        "weakness": "stima gas pi&ugrave; alta rispetto ai competitor digitali",
         "luce_title": "Eni Plenitude Fixa Time Smart Luce",
         "luce_price": "37,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,1958 &#8364;/kWh fisso 12 mesi &middot; Canone 60 &#8364;/anno &middot; Profilo 1.200 kWh/anno",
@@ -114,14 +115,14 @@ PROVIDERS = {
             "&#9989; Prezzo bloccato 12 mesi e sconto canone nel primo anno.",
         ],
         "cons": [
-            "&#9888;&#65039; <strong>Gas meno leggero</strong> nelle stime rispetto alle offerte web piu' aggressive.",
+            "&#9888;&#65039; <strong>Gas meno leggero</strong> nelle stime rispetto alle offerte web pi&ugrave; aggressive.",
             "&#9888;&#65039; Lo sconto canone va ricontrollato al rinnovo del contratto.",
             "&#9888;&#65039; Alcuni utenti segnalano letture presunte e tempi di gestione non sempre rapidi.",
         ],
         "note_luce": [
             "Brand nazionale e gestione da app, utile se vuoi un fornitore strutturato.",
             "Prezzo bloccato 12 mesi con canone scontato nel primo anno.",
-            "&#9888;&#65039; La materia prima luce e' piu' alta di molte offerte web concorrenti.",
+            "&#9888;&#65039; La materia prima luce &egrave; pi&ugrave; alta di molte offerte web concorrenti.",
         ],
         "note_gas": [
             "Gestione gas integrata nell'area clienti Plenitude.",
@@ -152,7 +153,7 @@ PROVIDERS = {
         "cons": [
             "&#9888;&#65039; <strong>Copertura meno omogenea</strong> fuori dal bacino storico.",
             "&#9888;&#65039; Le formule indicizzate cambiano con PUN o PSV mese per mese.",
-            "&#9888;&#65039; L'esperienza digitale e' meno centrale rispetto ai fornitori nati online.",
+            "&#9888;&#65039; L'esperienza digitale &egrave; meno centrale rispetto ai fornitori nati online.",
         ],
         "note_luce": [
             "&#128176; <strong>Canone luce contenuto</strong> e prezzo bloccato 12 mesi.",
@@ -162,7 +163,7 @@ PROVIDERS = {
         "note_gas": [
             "<strong>Formula indicizzata al PSV</strong> con spread contrattuale dichiarato.",
             "Risulta competitiva quando il PSV resta basso.",
-            "&#9888;&#65039; Non e' una tariffa fissa: valuta la tolleranza alle oscillazioni.",
+            "&#9888;&#65039; Non &egrave; una tariffa fissa: valuta la tolleranza alle oscillazioni.",
         ],
     },
     "hera": {
@@ -187,17 +188,17 @@ PROVIDERS = {
         ],
         "cons": [
             "&#9888;&#65039; <strong>Canone alto</strong> rispetto alle offerte digitali pure.",
-            "&#9888;&#65039; La formula a soglie richiede piu' attenzione nel confronto.",
-            "&#9888;&#65039; Presidio piu' forte in Emilia-Romagna e aree limitrofe.",
+            "&#9888;&#65039; La formula a soglie richiede pi&ugrave; attenzione nel confronto.",
+            "&#9888;&#65039; Presidio pi&ugrave; forte in Emilia-Romagna e aree limitrofe.",
         ],
         "note_luce": [
             "<strong>Prezzo entro soglia competitivo</strong> sulla quota coperta da prezzo fisso.",
-            "Durata 24 mesi, piu' lunga dei classici 12 mesi.",
+            "Durata 24 mesi, pi&ugrave; lunga dei classici 12 mesi.",
             "&#9888;&#65039; Oltre soglia entra una componente variabile collegata al mercato.",
         ],
         "note_gas": [
             "&#128176; <strong>Gas a 0,499 &#8364;/Smc entro soglia</strong>, interessante su consumi medi.",
-            "Durata 24 mesi e canali Hera per chi e' gia' nel perimetro del gruppo.",
+            "Durata 24 mesi e canali Hera per chi &egrave; gi&agrave; nel perimetro del gruppo.",
             "&#9888;&#65039; Oltre soglia il prezzo segue una formula variabile.",
         ],
     },
@@ -208,8 +209,8 @@ PROVIDERS = {
         "review": "iren",
         "vals": [70, 61, 70, 68, 75],
         "positioning": "blocco prezzo lungo e servizi inclusi nel canone",
-        "strength": "stabilita' fino al 2028 e servizi Revolution",
-        "weakness": "canoni piu' alti delle offerte digitali",
+        "strength": "stabilita' fino al $italy_mese_anno$ e servizi Revolution",
+        "weakness": "canoni pi&ugrave; alti delle offerte digitali",
         "luce_title": "Iren Revolution Salute Luce",
         "luce_price": "45,00&#8364;",
         "luce_sub": "Stima mensile &middot; 0,1621 &#8364;/kWh fisso fino al 31/05/2028 &middot; Canone 165 &#8364;/anno &middot; Polizza sanitaria inclusa &middot; Profilo 1.200 kWh/anno",
@@ -217,7 +218,7 @@ PROVIDERS = {
         "gas_price": "77,00&#8364;",
         "gas_sub": "Stima mensile &middot; 0,626 &#8364;/Smc fisso fino al 31/05/2028 &middot; Canone 162 &#8364;/anno &middot; Profilo 800 Smc/anno",
         "pros": [
-            "&#9989; <strong>Prezzo bloccato fino al 2028</strong> sulle offerte Revolution selezionate.",
+            "&#9989; <strong>Prezzo bloccato fino al $italy_mese_anno$</strong> sulle offerte Revolution selezionate.",
             "&#9989; <strong>Servizi inclusi</strong>: assistenza sanitaria sulla luce e protezione spese sul gas.",
             "&#9989; Radicamento multiutility nel Nord Italia con sportelli e app IrenYou.",
         ],
@@ -229,7 +230,7 @@ PROVIDERS = {
         "note_luce": [
             "<strong>Blocco lungo</strong>: prezzo kWh invariato fino al 31/05/2028.",
             "Assistenza sanitaria inclusa nel canone.",
-            "&#9888;&#65039; Canone piu' alto rispetto alle offerte web essenziali.",
+            "&#9888;&#65039; Canone pi&ugrave; alto rispetto alle offerte web essenziali.",
         ],
         "note_gas": [
             "&#128176; <strong>Gas a 0,626 &#8364;/Smc</strong> con blocco fino al 31/05/2028.",
@@ -260,7 +261,7 @@ PROVIDERS = {
         "cons": [
             "&#9888;&#65039; <strong>Nessuno sportello fisico</strong>: assistenza soprattutto digitale o telefonica.",
             "&#9888;&#65039; Prezzo finale da verificare nel preventivo personalizzato prima della firma.",
-            "&#9888;&#65039; La stima gas pesa piu' delle offerte web piu' aggressive.",
+            "&#9888;&#65039; La stima gas pesa pi&ugrave; delle offerte web pi&ugrave; aggressive.",
         ],
         "note_luce": [
             "&#127793; Energia elettrica da fonti rinnovabili certificate con Garanzie d&rsquo;Origine.",
@@ -312,14 +313,14 @@ def page_config(a_key, b_key, folder):
         "name_b": b["name"],
         "slug_b": b["slug"],
         "focus_keyword": focus,
-        "h1": f"Meglio {a['short']} o {b['short']}? Confronto offerte, prezzi e recensioni 2026",
+        "h1": f"Meglio {a['short']} o {b['short']}? Confronto offerte, prezzi e recensioni $italy_mese_anno$",
         "title_tag": f"Meglio {a['short']} o {b['short']}? Prezzi e offerte | papernest",
-        "meta_description": f"Meglio {a['short']} o {b['short']} ad aprile 2026? Confronto offerte luce e gas, prezzi, pro e contro e recensioni reali.",
+        "meta_description": f"Meglio {a['short']} o {b['short']} ad $italy_mese_anno$? Confronto offerte luce e gas, prezzi, pro e contro e recensioni reali.",
         "vals_a": a["vals"],
         "vals_b": b["vals"],
-        "intro": f"<strong>Meglio {a['short']} o {b['short']}</strong>? Confrontiamo <strong>{a['name']}</strong> e <strong>{b['name']}</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad aprile 2026. Guardiamo prezzo bloccato, canoni, durata, gestione digitale e presenza territoriale. Il confronto usa dati pubblici ARERA, pagine ufficiali e opinioni reali da YouTube, Reddit, Facebook e X.",
+        "intro": f"<strong>Meglio {a['short']} o {b['short']}</strong>? Confrontiamo <strong>{a['name']}</strong> e <strong>{b['name']}</strong> su <strong>offerte luce e gas</strong>, <strong>prezzi reali</strong>, <strong>servizio clienti</strong> e <strong>recensioni</strong> verificate ad $italy_mese_anno$. Guardiamo prezzo bloccato, canoni, durata, gestione digitale e presenza territoriale. Il confronto usa dati pubblici ARERA, pagine ufficiali e opinioni reali da YouTube, Reddit, Facebook e X.",
         "h2_main": f"{a['short']} o {b['short']}: il verdetto",
-        "p_intro_1": f"Ad aprile 2026, <strong>{lighter['name']} parte piu' leggero nelle stime editoriali</strong> su un profilo domestico standard. {a['name']} punta su {a['positioning']}. {b['name']} risponde con {b['positioning']}. La scelta non dipende solo dalla stima mensile: valuta anche durata del prezzo, canali di assistenza e modo in cui vuoi gestire bollette e pratiche.",
+        "p_intro_1": f"Ad $italy_mese_anno$, <strong>{lighter['name']} parte pi&ugrave; leggero nelle stime editoriali</strong> su un profilo domestico standard. {a['name']} punta su {a['positioning']}. {b['name']} risponde con {b['positioning']}. La scelta non dipende solo dalla stima mensile: valuta anche durata del prezzo, canali di assistenza e modo in cui vuoi gestire bollette e pratiche.",
         "pro_a": li(a["pros"]),
         "con_a": li(a["cons"]),
         "pro_b": li(b["pros"]),
@@ -347,11 +348,11 @@ def page_config(a_key, b_key, folder):
         "h3_reviews": "Recensioni e opinioni reali dei clienti",
         "reviews_a": bp.REVIEWS[a["review"]],
         "reviews_b": bp.REVIEWS[b["review"]],
-        "expert_p": f"Per un profilo domestico standard, <strong>{lighter['name']} e' la scelta piu' leggera sulla stima complessiva</strong>. {other['name']} resta da valutare se per te contano di piu' {other['strength']}. Il mio consiglio: scegli {lighter['short']} se vuoi dare priorita' alla spesa stimata. Scegli {other['short']} se il suo modello di servizio e la durata dell'offerta sono piu' adatti alle tue abitudini.",
-        "expert_box1_title": f"Perche' scegliere {a['short']}",
-        "expert_box1_text": f"<strong>{a['name']}</strong> e' piu' interessante se cerchi {a['strength']}.",
-        "expert_box2_title": f"Perche' scegliere {b['short']}",
-        "expert_box2_text": f"<strong>{b['name']}</strong> e' piu' interessante se cerchi {b['strength']}.",
+        "expert_p": f"Per un profilo domestico standard, <strong>{lighter['name']} &egrave; la scelta pi&ugrave; leggera sulla stima complessiva</strong>. {other['name']} resta da valutare se per te contano di pi&ugrave; {other['strength']}. Il mio consiglio: scegli {lighter['short']} se vuoi dare priorit&agrave; alla spesa stimata. Scegli {other['short']} se il suo modello di servizio e la durata dell'offerta sono pi&ugrave; adatti alle tue abitudini.",
+        "expert_box1_title": f"Perch&egrave; scegliere {a['short']}",
+        "expert_box1_text": f"<strong>{a['name']}</strong> &egrave; pi&ugrave; interessante se cerchi {a['strength']}.",
+        "expert_box2_title": f"Perch&egrave; scegliere {b['short']}",
+        "expert_box2_text": f"<strong>{b['name']}</strong> &egrave; pi&ugrave; interessante se cerchi {b['strength']}.",
         "expert_box3_title": "Attenzione al contratto",
         "expert_box3_text": f"Controlla durata, quota fissa e rinnovo: {a['weakness']} per {a['short']}, mentre {b['weakness']} per {b['short']}.",
         "expert_box4_title": "Prima della firma",
