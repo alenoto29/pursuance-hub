@@ -168,7 +168,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | fornitori-vert | `work/pag-verticali-offerte/fornitori-vert/` | CLAUDE.md + skill `skills/generate-supplier-page/` (Phase A+B+C+D done, pilot A2A 4 sibling 16/16 PASS, Eni next). Spec+plan in `docs/superpowers/` (2026-05-06) |
 | entity | `work/entity/` | CLAUDE.md (step 2: pipeline v2 + viz drill-down, 418/419 fornitori, scripts `00_parse_export` → `03_viz`). Spec+plan in `docs/superpowers/specs/2026-05-15-*`. **Limit-guard**: avvisare prima di task pesanti — Alessandro su Pro (non Max) |
 | operating-system | `work/operating-system/` | CLAUDE.md (**privato — NON condividere con collega**). Digital acquisition cluster OS: rituale mattutino, night-run Ollama+DeepSeek in `night-runs/<date>/`, cluster status A2A→Eni→... Paper trail decisioni in `vault/YYYY-MM-DD_decision-<slug>.md` |
-| compara_podi | `work/compara_podi/` | — (9 subdir podi: luce/gas/condominio/giovani/..., naviga) |
+| compara_podi | `work/compara_podi/` | — (8 subdir podi: `offerte-luce`, `offerte-gas`, `offerte-luce-gas`, `offerte-green`, `offerte-6kw`, `offerte-seconda-casa`, `offerte-luce-piu-convenienti-mercato-libero`, `offerte-gas-mercato-libero-convenienti` — naviga. `build_best_offers.py` genera `best_offers_<date>.html`: top 20 offerte × 8 bucket, riusa parser `work/costanti/lib` + snapshot `work/arera/`) |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | team-kit | `work/team-kit/` | CLAUDE.md |
 | high-energy-funnel | `work/high-energy-funnel/` | SPEC.md + README.md |
@@ -217,6 +217,7 @@ Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + 
 - `work/team-kit/` = copia portabile Design System + skill condivise
 - `work/skills/arera-comparator/` opera su snapshot in `work/arera/`
 - `work/costanti/` legge snapshot ARERA da `work/arera/[date]/` (formato canonical `YYYY-MM-DD`, es. `2026-05-18`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline pre-flight, vedi ADR `2026-05-19_costanti-snapshot-date-yyyymmdd.md`) per CSV WP costanti (fuori repo)
+- `work/compara_podi/build_best_offers.py` riusa i parser deterministici `work/costanti/lib` (`load_snapshot`) + snapshot `work/arera/[date]/` come fonte ARERA unica. Stima mensile = metodologia pagine podio (luce `kWh*200 + quota_fissa/12`, gas `Smc*80 + quota_fissa/12`)
 - `work/new-off-page/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io. Stack `flask`+`gunicorn`+`orjson`+`Flask-Compress`+`brotli`. Perf: orjson+compress+etag+batched audit (commit `e1470c5`). `work/new-off-page/outreach-engine/` userà API invece di `data.json` (refactor Fase 5)
 - `work/new-off-page/PR/` — engine outreach topic-driven, distinto da `outreach-publishers` (DB contatti noti): PR SCOPRE giornalisti nuovi. Legge `data.json` per `dr_lookup.json` (tie-breaker DR). Pilot per topic in subdir `NUCLEARE/`, `CHAMPIONS/`, `CONDIZIONATORI/` (+ `FRA/` = articolo-report PDF self-contained, non discovery — vedi tabella progetti)
 - `work/fix-revamp-acq/a2a/` — ex `work/a2a-seo-audit/` (migrato 2026-05-28). Output SERP audit 2026-05-05 (21 keyword, 4 nuove pagine). Snapshot riusabile da off-page/x-or-y
