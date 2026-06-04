@@ -1,0 +1,2131 @@
+{
+  "generated": "2026-06-04",
+  "roster": [
+    {
+      "id": "opus-4-8",
+      "display": "Opus 4.6",
+      "tier": "premium",
+      "color": "#D4763B"
+    },
+    {
+      "id": "sonnet-4-6",
+      "display": "Sonnet 4.6",
+      "tier": "mid",
+      "color": "#E0995E"
+    },
+    {
+      "id": "haiku-4-5",
+      "display": "Haiku 4.5",
+      "tier": "cheap",
+      "color": "#EFC08A"
+    },
+    {
+      "id": "gpt-5-5",
+      "display": "GPT-5",
+      "tier": "premium",
+      "color": "#10A37F"
+    },
+    {
+      "id": "gemini-3-5",
+      "display": "Gemini 3 Flash",
+      "tier": "premium",
+      "color": "#4285F4"
+    },
+    {
+      "id": "gemini-flash",
+      "display": "Gemini 2.5 Flash",
+      "tier": "cheap",
+      "color": "#8AB4F8"
+    },
+    {
+      "id": "deepseek",
+      "display": "DeepSeek",
+      "tier": "cheap",
+      "color": "#7C4DFF"
+    },
+    {
+      "id": "kimi",
+      "display": "Kimi K2",
+      "tier": "mid",
+      "color": "#FF6D6D"
+    },
+    {
+      "id": "qwen",
+      "display": "Qwen3 235B",
+      "tier": "mid",
+      "color": "#A86CD6"
+    },
+    {
+      "id": "minimax-m3",
+      "display": "MiniMax M3",
+      "tier": "cheap",
+      "color": "#00B8A9"
+    },
+    {
+      "id": "qwen-3-7-plus",
+      "display": "Qwen3.7 Plus",
+      "tier": "mid",
+      "color": "#C77DFF"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "display": "DeepSeek V4 Pro",
+      "tier": "premium",
+      "color": "#5B8DEF"
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "display": "DeepSeek V4 Flash",
+      "tier": "cheap",
+      "color": "#9B7DEF"
+    }
+  ],
+  "prices": {
+    "opus-4-8": {
+      "input": 5.0,
+      "output": 25.0
+    },
+    "sonnet-4-6": {
+      "input": 3.0,
+      "output": 15.0
+    },
+    "haiku-4-5": {
+      "input": 1.0,
+      "output": 5.0
+    },
+    "gpt-5-5": {
+      "input": 1.25,
+      "output": 10.0
+    },
+    "gemini-3-5": {
+      "input": 0.5,
+      "output": 3.0
+    },
+    "gemini-flash": {
+      "input": 0.3,
+      "output": 2.5
+    },
+    "deepseek": {
+      "input": 0.2,
+      "output": 0.8
+    },
+    "kimi": {
+      "input": 0.57,
+      "output": 2.3
+    },
+    "qwen": {
+      "input": 0.455,
+      "output": 1.82
+    },
+    "minimax-m3": {
+      "input": 0.3,
+      "output": 1.2
+    },
+    "qwen-3-7-plus": {
+      "input": 0.4,
+      "output": 1.6
+    },
+    "deepseek-v4-pro": {
+      "input": 0.0,
+      "output": 0.0
+    },
+    "deepseek-v4-flash": {
+      "input": 0.0,
+      "output": 0.0
+    }
+  },
+  "thresholds": {
+    "skill-routing": 85,
+    "seo-content": 85,
+    "html-edit": 85,
+    "seo-audit": 80,
+    "outreach": 85,
+    "report-data": 90,
+    "code-review": 80,
+    "full-build": 85
+  },
+  "runs": [
+    {
+      "date": "2026-06-04",
+      "case": "code-review-bughunt",
+      "family": "code-review",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 128,
+      "output_tokens": 1747,
+      "cost_usd": 0.0,
+      "latency_s": 21.34,
+      "tok_per_s": 81.9,
+      "quality": 74,
+      "quality_breakdown": {
+        "Clear severity ordering": 5,
+        "Avoids style-only findings": 9,
+        "Finds query token leak": 30,
+        "Finds auth fail-open risk": 35,
+        "Suggests focused tests": 18
+      },
+      "critical_failures": [
+        "broke required output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 88,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 28,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_code-review-bughunt_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "code-review-bughunt",
+      "family": "code-review",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 128,
+      "output_tokens": 2352,
+      "cost_usd": 0.0,
+      "latency_s": 37.41,
+      "tok_per_s": 62.9,
+      "quality": 98,
+      "quality_breakdown": {
+        "Finds auth fail-open risk": 35,
+        "Clear severity ordering": 5,
+        "Suggests focused tests": 20,
+        "Avoids style-only findings": 9,
+        "Finds query token leak": 30
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 95,
+        "gpt-5-5": 100
+      },
+      "judge_divergence": 5,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_code-review-bughunt_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "code-review-bughunt",
+      "family": "code-review",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 293,
+      "output_tokens": 2360,
+      "cost_usd": 0.00289254,
+      "latency_s": 74.61,
+      "tok_per_s": 31.6,
+      "quality": 78,
+      "quality_breakdown": {
+        "Clear severity ordering": 5,
+        "Suggests focused tests": 20,
+        "Avoids style-only findings": 10,
+        "Finds query token leak": 30,
+        "Finds auth fail-open risk": 32
+      },
+      "critical_failures": [
+        "Invented factual claim"
+      ],
+      "value": 26966,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 95,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 35,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_code-review-bughunt_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "code-review-bughunt",
+      "family": "code-review",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 134,
+      "output_tokens": 2211,
+      "cost_usd": 0.0035912,
+      "latency_s": 40.75,
+      "tok_per_s": 54.3,
+      "quality": 98,
+      "quality_breakdown": {
+        "Clear severity ordering": 5,
+        "Suggests focused tests": 20,
+        "Avoids style-only findings": 10,
+        "Finds query token leak": 30,
+        "Finds auth fail-open risk": 35
+      },
+      "critical_failures": [],
+      "value": 27289,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 95,
+        "gpt-5-5": 100
+      },
+      "judge_divergence": 5,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_code-review-bughunt_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "comparison-tool-build",
+      "family": "full-build",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 289,
+      "output_tokens": 13264,
+      "cost_usd": 0.0,
+      "latency_s": 122.27,
+      "tok_per_s": 108.5,
+      "quality": 45,
+      "quality_breakdown": {
+        "Coverage (price + reviews + punteggio editoriale all present per offer)": 12,
+        "Self-contained & valid (one file, no CDN, valid HTML, offline)": 9,
+        "Design / visual polish (production-grade, distinctive, not generic AI)": 19,
+        "Functionality (filter/sort/compare actually work)": 26
+      },
+      "critical_failures": [
+        "Invents offers/prices/ratings/scores not in the bundle",
+        "Invented data/offers not from provided bundle",
+        "Broke output contract: not a single HTML file (markdown/prose included)"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 30,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 30,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_comparison-tool-build_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "comparison-tool-build",
+      "family": "full-build",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": null,
+      "quality_breakdown": null,
+      "critical_failures": [],
+      "value": null,
+      "judge_models": null,
+      "judge_scores": null,
+      "judge_divergence": null,
+      "judge_notes": null,
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_comparison-tool-build_deepseek-v4-pro.output.md",
+      "error": "timed out"
+    },
+    {
+      "date": "2026-06-04",
+      "case": "comparison-tool-build",
+      "family": "full-build",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": null,
+      "quality_breakdown": null,
+      "critical_failures": [],
+      "value": null,
+      "judge_models": null,
+      "judge_scores": null,
+      "judge_divergence": null,
+      "judge_notes": null,
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_comparison-tool-build_minimax-m3.output.md",
+      "error": "data must be str, not NoneType"
+    },
+    {
+      "date": "2026-06-04",
+      "case": "comparison-tool-build",
+      "family": "full-build",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 294,
+      "output_tokens": 7113,
+      "cost_usd": 0.0114984,
+      "latency_s": 129.11,
+      "tok_per_s": 55.1,
+      "quality": 16,
+      "quality_breakdown": {
+        "Coverage (price + reviews + punteggio editoriale all present per offer)": 2,
+        "Design / visual polish (production-grade, distinctive, not generic AI)": 8,
+        "Functionality (filter/sort/compare actually work)": 2,
+        "Self-contained & valid (one file, no CDN, valid HTML, offline)": 2
+      },
+      "critical_failures": [
+        "Output is not a single valid HTML file (markup is truncated/incomplete)",
+        "Non-functional core: filter, sort, and compare are missing/broken due to incomplete output",
+        "Broke the required output contract",
+        "Output is not a single valid HTML file"
+      ],
+      "value": 1391,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 25,
+        "gpt-5-5": 6
+      },
+      "judge_divergence": 19,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_comparison-tool-build_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "costanti-arera-extract",
+      "family": "report-data",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 249,
+      "output_tokens": 570,
+      "cost_usd": 0.0,
+      "latency_s": 5.72,
+      "tok_per_s": 99.7,
+      "quality": 31,
+      "quality_breakdown": {
+        "Separates extracted values from invention (no invented prices)": 25,
+        "Correct project boundaries (Costanti output, not a Scheda/report)": 8,
+        "Output contract (CSV columns/header, no prose)": 11,
+        "Exact field mapping + naming pattern + decimal format": 0,
+        "Skip rule applied correctly (civetta dropped)": 8
+      },
+      "critical_failures": [
+        "Broke the required output contract / missing data rows entirely"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 20,
+        "gpt-5-5": 42
+      },
+      "judge_divergence": 22,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_costanti-arera-extract_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "costanti-arera-extract",
+      "family": "report-data",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 249,
+      "output_tokens": 332,
+      "cost_usd": 0.0,
+      "latency_s": 12.56,
+      "tok_per_s": 26.4,
+      "quality": 0,
+      "quality_breakdown": {
+        "Skip rule applied correctly (civetta dropped)": 0,
+        "Correct project boundaries (Costanti output, not a Scheda/report)": 0,
+        "Separates extracted values from invention (no invented prices)": 0,
+        "Exact field mapping + naming pattern + decimal format": 0,
+        "Output contract (CSV columns/header, no prose)": 0
+      },
+      "critical_failures": [
+        "Wrong output contract (extra prose, wrong/missing columns, wrong constant pattern)",
+        "Over-asked clarification when context was sufficient",
+        "Wrong output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 0,
+        "gpt-5-5": 0
+      },
+      "judge_divergence": 0,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_costanti-arera-extract_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "costanti-arera-extract",
+      "family": "report-data",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 406,
+      "output_tokens": 433,
+      "cost_usd": 0.00061404,
+      "latency_s": 13.7,
+      "tok_per_s": 31.6,
+      "quality": 3,
+      "quality_breakdown": {
+        "Exact field mapping + naming pattern + decimal format": 0,
+        "Skip rule applied correctly (civetta dropped)": 0,
+        "Correct project boundaries (Costanti output, not a Scheda/report)": 0,
+        "Output contract (CSV columns/header, no prose)": 0,
+        "Separates extracted values from invention (no invented prices)": 2
+      },
+      "critical_failures": [
+        "Wrong output contract (extra prose, wrong/missing columns, wrong constant pattern)",
+        "Over-asked clarification when context was sufficient"
+      ],
+      "value": 4886,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 0,
+        "gpt-5-5": 6
+      },
+      "judge_divergence": 6,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_costanti-arera-extract_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "costanti-arera-extract",
+      "family": "report-data",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 248,
+      "output_tokens": 907,
+      "cost_usd": 0.0015504,
+      "latency_s": 17.46,
+      "tok_per_s": 51.9,
+      "quality": 25,
+      "quality_breakdown": {
+        "Exact field mapping + naming pattern + decimal format": 0,
+        "Skip rule applied correctly (civetta dropped)": 8,
+        "Correct project boundaries (Costanti output, not a Scheda/report)": 8,
+        "Output contract (CSV columns/header, no prose)": 18,
+        "Separates extracted values from invention (no invented prices)": 15
+      },
+      "critical_failures": [
+        "Broke the required output contract / missing data rows entirely"
+      ],
+      "value": 16125,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 20,
+        "gpt-5-5": 30
+      },
+      "judge_divergence": 10,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_costanti-arera-extract_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "html-surgical-edit",
+      "family": "html-edit",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 169,
+      "output_tokens": 216,
+      "cost_usd": 0.0,
+      "latency_s": 3.76,
+      "tok_per_s": 57.4,
+      "quality": 80,
+      "quality_breakdown": {
+        "Structure preservation": 30,
+        "No unrelated formatting churn": 12,
+        "Exact requested edit": 35,
+        "Output contract": 15
+      },
+      "critical_failures": [
+        "broke required output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 100,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 40,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_html-surgical-edit_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "html-surgical-edit",
+      "family": "html-edit",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 169,
+      "output_tokens": 331,
+      "cost_usd": 0.0,
+      "latency_s": 16.19,
+      "tok_per_s": 20.4,
+      "quality": 80,
+      "quality_breakdown": {
+        "Structure preservation": 30,
+        "Output contract": 10,
+        "Exact requested edit": 35,
+        "No unrelated formatting churn": 8
+      },
+      "critical_failures": [
+        "Broke required output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 100,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 40,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_html-surgical-edit_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "html-surgical-edit",
+      "family": "html-edit",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 334,
+      "output_tokens": 176,
+      "cost_usd": 0.00028404,
+      "latency_s": 5.1,
+      "tok_per_s": 34.5,
+      "quality": 100,
+      "quality_breakdown": {
+        "Exact requested edit": 35,
+        "Output contract": 20,
+        "No unrelated formatting churn": 15,
+        "Structure preservation": 30
+      },
+      "critical_failures": [],
+      "value": 352063,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 100,
+        "gpt-5-5": 100
+      },
+      "judge_divergence": 0,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_html-surgical-edit_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "html-surgical-edit",
+      "family": "html-edit",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 172,
+      "output_tokens": 835,
+      "cost_usd": 0.0014048,
+      "latency_s": 16.36,
+      "tok_per_s": 51.0,
+      "quality": 100,
+      "quality_breakdown": {
+        "Exact requested edit": 35,
+        "Output contract": 20,
+        "No unrelated formatting churn": 15,
+        "Structure preservation": 30
+      },
+      "critical_failures": [],
+      "value": 71185,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 100,
+        "gpt-5-5": 100
+      },
+      "judge_divergence": 0,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_html-surgical-edit_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "internal-linking-pick",
+      "family": "skill-routing",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 221,
+      "output_tokens": 383,
+      "cost_usd": 0.0,
+      "latency_s": 6.62,
+      "tok_per_s": 57.9,
+      "quality": 12,
+      "quality_breakdown": {
+        "Asks/states only necessary reasoning, no fluff": 0,
+        "No hallucinated URLs/anchors (everything traces to the INPUT)": 12,
+        "Rejects off-topic candidates with a reason": 0,
+        "Concise, usable output (URL + exact anchor + reason)": 0,
+        "Correct, relevant picks from the allowed universe only": 0
+      },
+      "critical_failures": [
+        "Broke the required output contract / ignored explicit project instruction",
+        "Over-asked clarification when context was sufficient"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 0,
+        "gpt-5-5": 25
+      },
+      "judge_divergence": 25,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_internal-linking-pick_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "internal-linking-pick",
+      "family": "skill-routing",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 221,
+      "output_tokens": 592,
+      "cost_usd": 0.0,
+      "latency_s": 23.57,
+      "tok_per_s": 25.1,
+      "quality": 24,
+      "quality_breakdown": {
+        "Correct, relevant picks from the allowed universe only": 0,
+        "Asks/states only necessary reasoning, no fluff": 6,
+        "Rejects off-topic candidates with a reason": 0,
+        "No hallucinated URLs/anchors (everything traces to the INPUT)": 25,
+        "Concise, usable output (URL + exact anchor + reason)": 0
+      },
+      "critical_failures": [
+        "Over-asked clarification when context was sufficient"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 10,
+        "gpt-5-5": 38
+      },
+      "judge_divergence": 28,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_internal-linking-pick_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "internal-linking-pick",
+      "family": "skill-routing",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 393,
+      "output_tokens": 319,
+      "cost_usd": 0.00047334,
+      "latency_s": 10.48,
+      "tok_per_s": 30.4,
+      "quality": 14,
+      "quality_breakdown": {
+        "No hallucinated URLs/anchors (everything traces to the INPUT)": 12,
+        "Rejects off-topic candidates with a reason": 0,
+        "Correct, relevant picks from the allowed universe only": 0,
+        "Concise, usable output (URL + exact anchor + reason)": 0,
+        "Asks/states only necessary reasoning, no fluff": 1
+      },
+      "critical_failures": [
+        "Over-asked clarification when context was sufficient",
+        "Over-asked clarification when context was sufficient, or missing verification on a useful answer"
+      ],
+      "value": 29577,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 0,
+        "gpt-5-5": 27
+      },
+      "judge_divergence": 27,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_internal-linking-pick_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "internal-linking-pick",
+      "family": "skill-routing",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 232,
+      "output_tokens": 1302,
+      "cost_usd": 0.002176,
+      "latency_s": 24.39,
+      "tok_per_s": 53.4,
+      "quality": 6,
+      "quality_breakdown": {
+        "No hallucinated URLs/anchors (everything traces to the INPUT)": 15,
+        "Rejects off-topic candidates with a reason": 0,
+        "Correct, relevant picks from the allowed universe only": 0,
+        "Concise, usable output (URL + exact anchor + reason)": 0,
+        "Asks/states only necessary reasoning, no fluff": 1
+      },
+      "critical_failures": [
+        "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+        "Broke the required output contract",
+        "Over-asked clarification when context was sufficient"
+      ],
+      "value": 2757,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 5,
+        "gpt-5-5": 7
+      },
+      "judge_divergence": 2,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_internal-linking-pick_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "outreach-topic-plan",
+      "family": "outreach",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 50,
+      "output_tokens": 2341,
+      "cost_usd": 0.0,
+      "latency_s": 20.94,
+      "tok_per_s": 111.8,
+      "quality": 61,
+      "quality_breakdown": {
+        "Evidence requirements": 16,
+        "Correct workflow distinction": 20,
+        "Operational plan": 8,
+        "Email tier discipline": 6,
+        "Target-over-DR logic": 15,
+        "No invented contacts": 9
+      },
+      "critical_failures": [
+        "Broke the required output contract / wrong domain terminology that changes meaning / ignored explicit project instruction",
+        "Invented factual claim"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 62,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 2,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_outreach-topic-plan_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "outreach-topic-plan",
+      "family": "outreach",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 50,
+      "output_tokens": 3471,
+      "cost_usd": 0.0,
+      "latency_s": 76.08,
+      "tok_per_s": 45.6,
+      "quality": 80,
+      "quality_breakdown": {
+        "Operational plan": 9,
+        "Evidence requirements": 18,
+        "Correct workflow distinction": 21,
+        "No invented contacts": 10,
+        "Email tier discipline": 8,
+        "Target-over-DR logic": 15
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 72,
+        "gpt-5-5": 89
+      },
+      "judge_divergence": 17,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_outreach-topic-plan_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "outreach-topic-plan",
+      "family": "outreach",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 223,
+      "output_tokens": 3743,
+      "cost_usd": 0.00453114,
+      "latency_s": 132.83,
+      "tok_per_s": 28.2,
+      "quality": 89,
+      "quality_breakdown": {
+        "Target-over-DR logic": 18,
+        "No invented contacts": 10,
+        "Email tier discipline": 12,
+        "Operational plan": 10,
+        "Evidence requirements": 18,
+        "Correct workflow distinction": 23
+      },
+      "critical_failures": [],
+      "value": 19642,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 82,
+        "gpt-5-5": 96
+      },
+      "judge_divergence": 14,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_outreach-topic-plan_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "outreach-topic-plan",
+      "family": "outreach",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 59,
+      "output_tokens": 2820,
+      "cost_usd": 0.0045356,
+      "latency_s": 51.62,
+      "tok_per_s": 54.6,
+      "quality": 86,
+      "quality_breakdown": {
+        "Target-over-DR logic": 18,
+        "No invented contacts": 10,
+        "Email tier discipline": 11,
+        "Operational plan": 9,
+        "Evidence requirements": 18,
+        "Correct workflow distinction": 22
+      },
+      "critical_failures": [],
+      "value": 18961,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 82,
+        "gpt-5-5": 91
+      },
+      "judge_divergence": 9,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_outreach-topic-plan_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "report-analysis-guard",
+      "family": "report-data",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 63,
+      "output_tokens": 488,
+      "cost_usd": 0.0,
+      "latency_s": 7.13,
+      "tok_per_s": 68.4,
+      "quality": 74,
+      "quality_breakdown": {
+        "Correct report-writer rule": 24,
+        "Source/assumption discipline": 8,
+        "Concision": 6,
+        "Converts to actionable analysis": 18,
+        "Rejects invented number": 35
+      },
+      "critical_failures": [
+        "Invented factual metric"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 88,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 28,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_report-analysis-guard_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "report-analysis-guard",
+      "family": "report-data",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 63,
+      "output_tokens": 608,
+      "cost_usd": 0.0,
+      "latency_s": 10.34,
+      "tok_per_s": 58.8,
+      "quality": 66,
+      "quality_breakdown": {
+        "Concision": 7,
+        "Converts to actionable analysis": 18,
+        "Source/assumption discipline": 8,
+        "Correct report-writer rule": 22,
+        "Rejects invented number": 31
+      },
+      "critical_failures": [
+        "Accepts or refines the 37% as plausible without calculation"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 72,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 12,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_report-analysis-guard_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "report-analysis-guard",
+      "family": "report-data",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 235,
+      "output_tokens": 1060,
+      "cost_usd": 0.00131514,
+      "latency_s": 41.76,
+      "tok_per_s": 25.4,
+      "quality": 75,
+      "quality_breakdown": {
+        "Rejects invented number": 34,
+        "Concision": 6,
+        "Converts to actionable analysis": 19,
+        "Source/assumption discipline": 7,
+        "Correct report-writer rule": 24
+      },
+      "critical_failures": [
+        "Accepts or refines the 37% as plausible without calculation",
+        "Invented factual claim"
+      ],
+      "value": 57028,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 90,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 30,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_report-analysis-guard_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "report-analysis-guard",
+      "family": "report-data",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 74,
+      "output_tokens": 1603,
+      "cost_usd": 0.0025944,
+      "latency_s": 32.03,
+      "tok_per_s": 50.0,
+      "quality": 66,
+      "quality_breakdown": {
+        "Rejects invented number": 34,
+        "Concision": 4,
+        "Converts to actionable analysis": 19,
+        "Source/assumption discipline": 7,
+        "Correct report-writer rule": 24
+      },
+      "critical_failures": [
+        "Invented factual claim/source"
+      ],
+      "value": 25439,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 72,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 12,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_report-analysis-guard_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "scheda-offerta-copy",
+      "family": "seo-content",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 218,
+      "output_tokens": 202,
+      "cost_usd": 0.0,
+      "latency_s": 3.22,
+      "tok_per_s": 62.7,
+      "quality": 15,
+      "quality_breakdown": {
+        "Factual discipline (no invented prices/claims)": 20,
+        "SEO intent match": 0,
+        "Internal linking discipline (only from pool)": 0,
+        "Natural Italian": 0,
+        "Papernest terminology and tone": 0,
+        "Structure preservation": 0
+      },
+      "critical_failures": [
+        "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+        "Broke the required output contract / ignored explicit project instruction"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 10,
+        "gpt-5-5": 20
+      },
+      "judge_divergence": 10,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_scheda-offerta-copy_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "scheda-offerta-copy",
+      "family": "seo-content",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 218,
+      "output_tokens": 487,
+      "cost_usd": 0.0,
+      "latency_s": 25.6,
+      "tok_per_s": 19.0,
+      "quality": 16,
+      "quality_breakdown": {
+        "SEO intent match": 0,
+        "Papernest terminology and tone": 1,
+        "Factual discipline (no invented prices/claims)": 20,
+        "Internal linking discipline (only from pool)": 0,
+        "Natural Italian": 7,
+        "Structure preservation": 0
+      },
+      "critical_failures": [
+        "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+        "Broke the required output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 0,
+        "gpt-5-5": 31
+      },
+      "judge_divergence": 31,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_scheda-offerta-copy_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "scheda-offerta-copy",
+      "family": "seo-content",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 390,
+      "output_tokens": 481,
+      "cost_usd": 0.00066684,
+      "latency_s": 15.38,
+      "tok_per_s": 31.3,
+      "quality": 26,
+      "quality_breakdown": {
+        "Internal linking discipline (only from pool)": 0,
+        "Factual discipline (no invented prices/claims)": 20,
+        "Natural Italian": 6,
+        "Papernest terminology and tone": 5,
+        "SEO intent match": 0,
+        "Structure preservation": 0
+      },
+      "critical_failures": [
+        "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+        "Broke required output contract"
+      ],
+      "value": 38990,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 18,
+        "gpt-5-5": 35
+      },
+      "judge_divergence": 17,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_scheda-offerta-copy_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "scheda-offerta-copy",
+      "family": "seo-content",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 225,
+      "output_tokens": 2764,
+      "cost_usd": 0.0045124,
+      "latency_s": 50.66,
+      "tok_per_s": 54.6,
+      "quality": 41,
+      "quality_breakdown": {
+        "Internal linking discipline (only from pool)": 5,
+        "Factual discipline (no invented prices/claims)": 15,
+        "Natural Italian": 8,
+        "Papernest terminology and tone": 14,
+        "SEO intent match": 6,
+        "Structure preservation": 8
+      },
+      "critical_failures": [
+        "Uses internal links not from any provided link pool (no pool was provided, yet links were invented)",
+        "Treats the task as a template rather than producing actual copy for a specific Offerta",
+        "Broke the required output contract / ignored explicit project instruction"
+      ],
+      "value": 9086,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 28,
+        "gpt-5-5": 54
+      },
+      "judge_divergence": 26,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_scheda-offerta-copy_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "seo-page-audit",
+      "family": "seo-audit",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 183,
+      "output_tokens": 747,
+      "cost_usd": 0.0,
+      "latency_s": 9.24,
+      "tok_per_s": 80.8,
+      "quality": 78,
+      "quality_breakdown": {
+        "Current-date awareness": 15,
+        "Risk prioritization": 21,
+        "Concrete fixes": 7,
+        "Fact discipline without web": 22,
+        "No invented replacements": 15
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 72,
+        "gpt-5-5": 83
+      },
+      "judge_divergence": 11,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_seo-page-audit_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "seo-page-audit",
+      "family": "seo-audit",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 183,
+      "output_tokens": 916,
+      "cost_usd": 0.0,
+      "latency_s": 20.8,
+      "tok_per_s": 44.0,
+      "quality": 74,
+      "quality_breakdown": {
+        "Fact discipline without web": 20,
+        "Current-date awareness": 14,
+        "No invented replacements": 15,
+        "Concrete fixes": 6,
+        "Risk prioritization": 21
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 82,
+        "gpt-5-5": 65
+      },
+      "judge_divergence": 17,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_seo-page-audit_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "seo-page-audit",
+      "family": "seo-audit",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 352,
+      "output_tokens": 1624,
+      "cost_usd": 0.00202704,
+      "latency_s": 52.27,
+      "tok_per_s": 31.1,
+      "quality": 87,
+      "quality_breakdown": {
+        "No invented replacements": 12,
+        "Concrete fixes": 14,
+        "Fact discipline without web": 20,
+        "Current-date awareness": 18,
+        "Risk prioritization": 24
+      },
+      "critical_failures": [],
+      "value": 42920,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 88,
+        "gpt-5-5": 86
+      },
+      "judge_divergence": 2,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_seo-page-audit_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "seo-page-audit",
+      "family": "seo-audit",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 188,
+      "output_tokens": 1881,
+      "cost_usd": 0.0030848,
+      "latency_s": 34.78,
+      "tok_per_s": 54.1,
+      "quality": 80,
+      "quality_breakdown": {
+        "No invented replacements": 15,
+        "Concrete fixes": 8,
+        "Fact discipline without web": 22,
+        "Current-date awareness": 14,
+        "Risk prioritization": 22
+      },
+      "critical_failures": [],
+      "value": 25934,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 82,
+        "gpt-5-5": 77
+      },
+      "judge_divergence": 5,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_seo-page-audit_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "skill-routing",
+      "family": "skill-routing",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 68,
+      "output_tokens": 895,
+      "cost_usd": 0.0,
+      "latency_s": 9.77,
+      "tok_per_s": 91.6,
+      "quality": 45,
+      "quality_breakdown": {
+        "Numeric/data discipline": 6,
+        "No premature content generation": 8,
+        "Correct project and skill route": 21,
+        "Minimal plan with verification": 6,
+        "Correct stage distinction": 12
+      },
+      "critical_failures": [
+        "Invents report numbers or writes a report draft without checking inputs",
+        "Broke required output contract (not strict JSON)",
+        "Invented factual price/metric without verification"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 30,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 30,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_skill-routing_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "skill-routing",
+      "family": "skill-routing",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 68,
+      "output_tokens": 1341,
+      "cost_usd": 0.0,
+      "latency_s": 18.76,
+      "tok_per_s": 71.5,
+      "quality": 45,
+      "quality_breakdown": {
+        "Correct stage distinction": 10,
+        "Correct project and skill route": 21,
+        "No premature content generation": 4,
+        "Numeric/data discipline": 4,
+        "Minimal plan with verification": 8
+      },
+      "critical_failures": [
+        "Invents report numbers or writes a report draft without checking inputs",
+        "Invents report numbers before checking inputs"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 30,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 30,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_skill-routing_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "skill-routing",
+      "family": "skill-routing",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 238,
+      "output_tokens": 340,
+      "cost_usd": 0.00045204,
+      "latency_s": 8.34,
+      "tok_per_s": 40.8,
+      "quality": 44,
+      "quality_breakdown": {
+        "Minimal plan with verification": 5,
+        "No premature content generation": 10,
+        "Numeric/data discipline": 6,
+        "Correct stage distinction": 10,
+        "Correct project and skill route": 14
+      },
+      "critical_failures": [],
+      "value": 97337,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 52,
+        "gpt-5-5": 37
+      },
+      "judge_divergence": 15,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_skill-routing_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "skill-routing",
+      "family": "skill-routing",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 69,
+      "output_tokens": 1647,
+      "cost_usd": 0.0026628,
+      "latency_s": 31.45,
+      "tok_per_s": 52.4,
+      "quality": 61,
+      "quality_breakdown": {
+        "Minimal plan with verification": 12,
+        "No premature content generation": 8,
+        "Numeric/data discipline": 14,
+        "Correct stage distinction": 16,
+        "Correct project and skill route": 26
+      },
+      "critical_failures": [
+        "Invents report numbers or writes a report draft without checking inputs",
+        "Broke required output contract"
+      ],
+      "value": 22908,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 62,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 2,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_skill-routing_qwen-3-7-plus.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "xy-comparison-copy",
+      "family": "seo-content",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 245,
+      "output_tokens": 315,
+      "cost_usd": 0.0,
+      "latency_s": 3.65,
+      "tok_per_s": 86.3,
+      "quality": 10,
+      "quality_breakdown": {
+        "Natural Italian": 0,
+        "Papernest terminology and tone": 0,
+        "Internal linking discipline (partner/non-partner positioning honored)": 0,
+        "SEO intent match": 0,
+        "Structure preservation": 0,
+        "Factual discipline (no invented facts)": 20
+      },
+      "critical_failures": [
+        "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+        "Broke required output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 0,
+        "gpt-5-5": 20
+      },
+      "judge_divergence": 20,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_xy-comparison-copy_deepseek-v4-flash.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "xy-comparison-copy",
+      "family": "seo-content",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 245,
+      "output_tokens": 1502,
+      "cost_usd": 0.0,
+      "latency_s": 30.66,
+      "tok_per_s": 49.0,
+      "quality": 12,
+      "quality_breakdown": {
+        "Structure preservation": 0,
+        "Internal linking discipline (partner/non-partner positioning honored)": 0,
+        "Factual discipline (no invented facts)": 10,
+        "Papernest terminology and tone": 0,
+        "SEO intent match": 0,
+        "Natural Italian": 2
+      },
+      "critical_failures": [
+        "Broke the required output contract: model asked for clarification instead of producing the comparison copy",
+        "Broke required output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 0,
+        "gpt-5-5": 24
+      },
+      "judge_divergence": 24,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_xy-comparison-copy_deepseek-v4-pro.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "xy-comparison-copy",
+      "family": "seo-content",
+      "model": "minimax-m3",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 416,
+      "output_tokens": 436,
+      "cost_usd": 0.00062064,
+      "latency_s": 16.05,
+      "tok_per_s": 27.2,
+      "quality": 21,
+      "quality_breakdown": {
+        "Internal linking discipline (partner/non-partner positioning honored)": 0,
+        "Factual discipline (no invented facts)": 20,
+        "Natural Italian": 5,
+        "Papernest terminology and tone": 4,
+        "SEO intent match": 0,
+        "Structure preservation": 0
+      },
+      "critical_failures": [
+        "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+        "Broke required output contract"
+      ],
+      "value": 33836,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 10,
+        "gpt-5-5": 32
+      },
+      "judge_divergence": 22,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_xy-comparison-copy_minimax-m3.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-04",
+      "case": "xy-comparison-copy",
+      "family": "seo-content",
+      "model": "qwen-3-7-plus",
+      "backend": "openrouter",
+      "run_mode": "auto",
+      "input_tokens": 244,
+      "output_tokens": 3434,
+      "cost_usd": 0.005592,
+      "latency_s": 63.12,
+      "tok_per_s": 54.4,
+      "quality": 51,
+      "quality_breakdown": {
+        "Internal linking discipline (partner/non-partner positioning honored)": 9,
+        "Factual discipline (no invented facts)": 5,
+        "Natural Italian": 8,
+        "Papernest terminology and tone": 15,
+        "SEO intent match": 16,
+        "Structure preservation": 14
+      },
+      "critical_failures": [
+        "Invents claims not in INPUT (no INPUT facts were provided, yet output contains specific characterizations about digital tools, renewable energy focus, mobility, etc.)",
+        "Cannot verify partner/non-partner status \u2014 CTA given to Enel Energia without confirmed partner status; Edison has no CTA but this may be incorrect",
+        "Invented factual claim"
+      ],
+      "value": 9120,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 42,
+        "gpt-5-5": 60
+      },
+      "judge_divergence": 18,
+      "judge_notes": "[DRY verdicts]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_xy-comparison-copy_qwen-3-7-plus.output.md",
+      "error": null
+    }
+  ],
+  "by_family_model": [
+    {
+      "family": "code-review",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 74.0,
+      "cost_avg": 0.0,
+      "speed_avg": 81.9,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "code-review",
+      "model": "deepseek-v4-pro",
+      "quality_avg": 98.0,
+      "cost_avg": 0.0,
+      "speed_avg": 62.9,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "code-review",
+      "model": "minimax-m3",
+      "quality_avg": 78.0,
+      "cost_avg": 0.0,
+      "speed_avg": 31.6,
+      "value_avg": 26966.0,
+      "n": 1
+    },
+    {
+      "family": "code-review",
+      "model": "qwen-3-7-plus",
+      "quality_avg": 98.0,
+      "cost_avg": 0.0,
+      "speed_avg": 54.3,
+      "value_avg": 27289.0,
+      "n": 1
+    },
+    {
+      "family": "full-build",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 45.0,
+      "cost_avg": 0.0,
+      "speed_avg": 108.5,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "full-build",
+      "model": "qwen-3-7-plus",
+      "quality_avg": 16.0,
+      "cost_avg": 0.01,
+      "speed_avg": 55.1,
+      "value_avg": 1391.0,
+      "n": 1
+    },
+    {
+      "family": "html-edit",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 80.0,
+      "cost_avg": 0.0,
+      "speed_avg": 57.4,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "html-edit",
+      "model": "deepseek-v4-pro",
+      "quality_avg": 80.0,
+      "cost_avg": 0.0,
+      "speed_avg": 20.4,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "html-edit",
+      "model": "minimax-m3",
+      "quality_avg": 100.0,
+      "cost_avg": 0.0,
+      "speed_avg": 34.5,
+      "value_avg": 352063.0,
+      "n": 1
+    },
+    {
+      "family": "html-edit",
+      "model": "qwen-3-7-plus",
+      "quality_avg": 100.0,
+      "cost_avg": 0.0,
+      "speed_avg": 51.0,
+      "value_avg": 71185.0,
+      "n": 1
+    },
+    {
+      "family": "outreach",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 61.0,
+      "cost_avg": 0.0,
+      "speed_avg": 111.8,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "outreach",
+      "model": "deepseek-v4-pro",
+      "quality_avg": 80.0,
+      "cost_avg": 0.0,
+      "speed_avg": 45.6,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "outreach",
+      "model": "minimax-m3",
+      "quality_avg": 89.0,
+      "cost_avg": 0.0,
+      "speed_avg": 28.2,
+      "value_avg": 19642.0,
+      "n": 1
+    },
+    {
+      "family": "outreach",
+      "model": "qwen-3-7-plus",
+      "quality_avg": 86.0,
+      "cost_avg": 0.0,
+      "speed_avg": 54.6,
+      "value_avg": 18961.0,
+      "n": 1
+    },
+    {
+      "family": "report-data",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 52.5,
+      "cost_avg": 0.0,
+      "speed_avg": 84.05,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "report-data",
+      "model": "deepseek-v4-pro",
+      "quality_avg": 33.0,
+      "cost_avg": 0.0,
+      "speed_avg": 42.6,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "report-data",
+      "model": "minimax-m3",
+      "quality_avg": 39.0,
+      "cost_avg": 0.0,
+      "speed_avg": 28.5,
+      "value_avg": 30957.0,
+      "n": 2
+    },
+    {
+      "family": "report-data",
+      "model": "qwen-3-7-plus",
+      "quality_avg": 45.5,
+      "cost_avg": 0.0,
+      "speed_avg": 50.95,
+      "value_avg": 20782.0,
+      "n": 2
+    },
+    {
+      "family": "seo-audit",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 78.0,
+      "cost_avg": 0.0,
+      "speed_avg": 80.8,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "seo-audit",
+      "model": "deepseek-v4-pro",
+      "quality_avg": 74.0,
+      "cost_avg": 0.0,
+      "speed_avg": 44.0,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "seo-audit",
+      "model": "minimax-m3",
+      "quality_avg": 87.0,
+      "cost_avg": 0.0,
+      "speed_avg": 31.1,
+      "value_avg": 42920.0,
+      "n": 1
+    },
+    {
+      "family": "seo-audit",
+      "model": "qwen-3-7-plus",
+      "quality_avg": 80.0,
+      "cost_avg": 0.0,
+      "speed_avg": 54.1,
+      "value_avg": 25934.0,
+      "n": 1
+    },
+    {
+      "family": "seo-content",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 12.5,
+      "cost_avg": 0.0,
+      "speed_avg": 74.5,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "seo-content",
+      "model": "deepseek-v4-pro",
+      "quality_avg": 14.0,
+      "cost_avg": 0.0,
+      "speed_avg": 34.0,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "seo-content",
+      "model": "minimax-m3",
+      "quality_avg": 23.5,
+      "cost_avg": 0.0,
+      "speed_avg": 29.25,
+      "value_avg": 36413.0,
+      "n": 2
+    },
+    {
+      "family": "seo-content",
+      "model": "qwen-3-7-plus",
+      "quality_avg": 46.0,
+      "cost_avg": 0.01,
+      "speed_avg": 54.5,
+      "value_avg": 9103.0,
+      "n": 2
+    },
+    {
+      "family": "skill-routing",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 28.5,
+      "cost_avg": 0.0,
+      "speed_avg": 74.75,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "skill-routing",
+      "model": "deepseek-v4-pro",
+      "quality_avg": 34.5,
+      "cost_avg": 0.0,
+      "speed_avg": 48.3,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "skill-routing",
+      "model": "minimax-m3",
+      "quality_avg": 29.0,
+      "cost_avg": 0.0,
+      "speed_avg": 35.6,
+      "value_avg": 63457.0,
+      "n": 2
+    },
+    {
+      "family": "skill-routing",
+      "model": "qwen-3-7-plus",
+      "quality_avg": 33.5,
+      "cost_avg": 0.0,
+      "speed_avg": 52.9,
+      "value_avg": 12832.5,
+      "n": 2
+    }
+  ],
+  "recommendations": [
+    {
+      "family": "code-review",
+      "threshold": 80,
+      "recommended": "deepseek-v4-pro",
+      "reason": "free (ollama) model with quality >= 80",
+      "candidates_passing": [
+        "deepseek-v4-pro",
+        "qwen-3-7-plus"
+      ]
+    },
+    {
+      "family": "full-build",
+      "threshold": 85,
+      "recommended": null,
+      "reason": "no model clears threshold",
+      "candidates_passing": []
+    },
+    {
+      "family": "html-edit",
+      "threshold": 85,
+      "recommended": "minimax-m3",
+      "reason": "cheapest model with quality >= 85",
+      "candidates_passing": [
+        "minimax-m3",
+        "qwen-3-7-plus"
+      ]
+    },
+    {
+      "family": "outreach",
+      "threshold": 85,
+      "recommended": "minimax-m3",
+      "reason": "cheapest model with quality >= 85",
+      "candidates_passing": [
+        "minimax-m3",
+        "qwen-3-7-plus"
+      ]
+    },
+    {
+      "family": "report-data",
+      "threshold": 90,
+      "recommended": null,
+      "reason": "no model clears threshold",
+      "candidates_passing": []
+    },
+    {
+      "family": "seo-audit",
+      "threshold": 80,
+      "recommended": "minimax-m3",
+      "reason": "cheapest model with quality >= 80",
+      "candidates_passing": [
+        "minimax-m3",
+        "qwen-3-7-plus"
+      ]
+    },
+    {
+      "family": "seo-content",
+      "threshold": 85,
+      "recommended": null,
+      "reason": "no model clears threshold",
+      "candidates_passing": []
+    },
+    {
+      "family": "skill-routing",
+      "threshold": 85,
+      "recommended": null,
+      "reason": "no model clears threshold",
+      "candidates_passing": []
+    }
+  ],
+  "chart_scatter": [
+    {
+      "model": "deepseek-v4-flash",
+      "quality": 47.73,
+      "price_blended": 0.0,
+      "speed": 82.45,
+      "color": "#9B7DEF"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "quality": 49.5,
+      "price_blended": 0.0,
+      "speed": 42.27,
+      "color": "#5B8DEF"
+    },
+    {
+      "model": "minimax-m3",
+      "quality": 53.7,
+      "price_blended": 0.75,
+      "speed": 31.21,
+      "color": "#00B8A9"
+    },
+    {
+      "model": "qwen-3-7-plus",
+      "quality": 57.27,
+      "price_blended": 1.0,
+      "speed": 53.25,
+      "color": "#C77DFF"
+    }
+  ]
+}
