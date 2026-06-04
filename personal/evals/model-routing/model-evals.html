@@ -634,12 +634,15 @@ function buildScatter(chartData, rosterMap, filterFamily, allData) {
   const pl = 52, pr = 20, pt = 16, pb = 48;
   const cw = W - pl - pr, ch = H - pt - pb;
 
-  // x: log scale over price_blended
-  const prices = points.map(p => p.price_blended).filter(v => v > 0);
-  const minP = Math.min(...prices), maxP = Math.max(...prices);
-  const logMin = Math.log10(minP * 0.7), logMax = Math.log10(maxP * 1.5);
+  // x: log scale over price_blended; free ($0 ollama) clamped into a left "free lane" so it stays inside the plot
+  const paid = points.map(p => p.price_blended).filter(v => v > 0);
+  const minP = paid.length ? Math.min(...paid) : 0.1;
+  const maxP = paid.length ? Math.max(...paid) : 1;
+  const floorP = minP * 0.4;                 // x position for $0 / free models (left of cheapest paid)
+  const logMin = Math.log10(floorP * 0.7), logMax = Math.log10(maxP * 1.5);
   function xScale(p) {
-    return pl + (Math.log10(p) - logMin) / (logMax - logMin) * cw;
+    const pp = p > 0 ? p : floorP;           // clamp $0 (ollama) inside the plot
+    return pl + (Math.log10(pp) - logMin) / (logMax - logMin) * cw;
   }
 
   // y: quality 0-100 (full scale)

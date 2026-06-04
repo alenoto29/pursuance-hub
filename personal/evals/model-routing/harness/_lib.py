@@ -111,7 +111,7 @@ def compute_value(quality: int | None, cost_usd: float) -> int | None:
 # call_model
 # ---------------------------------------------------------------------------
 
-def call_model(model_cfg: dict, prompt: str) -> dict:
+def call_model(model_cfg: dict, prompt: str, effort: str = None) -> dict:
     """
     Call one model and return:
       {text, input_tokens, output_tokens, cost_usd, latency_s}
@@ -124,14 +124,14 @@ def call_model(model_cfg: dict, prompt: str) -> dict:
     prices = load_prices()
 
     if backend == "openrouter":
-        return _call_openrouter(model_cfg, prompt, prices)
+        return _call_openrouter(model_cfg, prompt, prices, effort)
     elif backend == "ollama":
         return _call_ollama(model_cfg, prompt)
     else:
         raise ValueError(f"Unknown backend: {backend!r}")
 
 
-def _call_openrouter(model_cfg: dict, prompt: str, prices: dict) -> dict:
+def _call_openrouter(model_cfg: dict, prompt: str, prices: dict, effort: str = None) -> dict:
     import urllib.request
     import urllib.error
 
@@ -139,11 +139,14 @@ def _call_openrouter(model_cfg: dict, prompt: str, prices: dict) -> dict:
     model_id = model_cfg["id"]
     openrouter_id = model_cfg["openrouter_id"]
 
-    payload = json.dumps({
+    body_obj = {
         "model": openrouter_id,
         "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": 4000,
-    }).encode()
+        "max_tokens": 8000 if effort else 4000,
+    }
+    if effort:
+        body_obj["reasoning"] = {"effort": effort}
+    payload = json.dumps(body_obj).encode()
 
     req = urllib.request.Request(
         "https://openrouter.ai/api/v1/chat/completions",

@@ -167,6 +167,8 @@ def main():
                         help="Make ONE real API call. Requires --case <slug> --model <id>.")
     parser.add_argument("--live", action="store_true",
                         help="Real calls for ALL selected case×model (batch). Guard with --max-usd.")
+    parser.add_argument("--effort", default=None, choices=["low", "medium", "high"],
+                        help="Reasoning effort for OpenRouter models (e.g. opus/gpt high).")
     parser.add_argument("--max-usd", type=float, default=None,
                         help="Abort if projected cost exceeds this value (USD).")
     args = parser.parse_args()
@@ -246,7 +248,7 @@ def main():
 
             if args.smoke or args.live:
                 try:
-                    result = call_model(model, case["prompt"])
+                    result = call_model(model, case["prompt"], effort=args.effort)
                     json_path = _write_real_raw(date, case, model, result)
                     print(f"OK  → {json_path.name}")
                 except Exception as exc:
