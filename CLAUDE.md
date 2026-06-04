@@ -241,6 +241,8 @@ python3 work/skills/contract-checks/check_page_registry.py  # page_registry.md
 python3 work/skills/contract-checks/check_routing.py        # ROUTING.md
 ```
 
+**Gate pre-commit (portante)**: `run_all.py` esce `1` su FAIL (commit bloccato) / `0` su WARN (passa con avviso). Enforcement via hook versionato `.githooks/pre-commit` — attivare 1 volta per laptop: `git config core.hooksPath .githooks`. Bypass d'emergenza: `git commit --no-verify`. Semantica FAIL/WARN → `CONTEXT.md` § "Contract check". Vedi `.githooks/README.md`.
+
 **Regression test** dopo modifiche al codice relativo:
 
 ```bash

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Contract-check gate (pursuance-hub).
+# Blocca il commit se un contract check FAILs (exit 1). WARN passa (exit 0).
+# Bypass d'emergenza: git commit --no-verify
+#
+# Attivazione (1 volta per laptop): git config core.hooksPath .githooks
+
+python3 work/skills/contract-checks/run_all.py
+status=$?
+
+if [ "$status" -ne 0 ]; then
+    echo ""
+    echo "✗ COMMIT BLOCCATO — contract-checks FAILED (exit $status)."
+    echo "  Fixa i FAIL sopra, oppure bypassa con: git commit --no-verify"
+    exit 1
+fi
+
+exit 0
