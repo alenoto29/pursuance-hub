@@ -215,9 +215,51 @@ _Avoid_: workflow (riservato a `vault/workflows/`), chain.
 Schema fissato dell'output di una skill consumato da skill downstream. Obbligatorio in pipeline L4.
 _Avoid_: interface, schema (generico).
 
+**Contract check — FAIL vs WARN** (canonical 2026-06-04):
+Esito di un check in `work/skills/contract-checks/`. **FAIL** = contratto rotto, bloccante: `run_all.py` esce `1`, il commit è negato (gate pre-commit `.githooks/`). **WARN** = avviso advisory non bloccante: esce `0`, il commit passa con nota (es. cannibalization H2 duplicate). Un gate che non può uscire ≠0 e fermare la pipeline non è un gate — è un commento.
+_Avoid_: usare "fail" per warning, trattare WARN come bloccante.
+
 **Vault**:
 Directory `vault/` per output salvati. Sottocartelle: `prompts/`, `workflows/`, `outputs/`, `decisions/` (ADR). Naming `YYYY-MM-DD_<slug>.md`.
 _Avoid_: archive, storage.
+
+## Lingua — Model evals / routing
+
+**Task family** (canonical):
+Classe di workflow ricorrente usata per decidere il routing modello (es. SEO content generation, HTML surgical edit, report/data reasoning). Definite in `personal/evals/model-routing/TASK_FAMILIES.md` con pesi-qualità per famiglia. Una famiglia raggruppa N **Benchmark case**.
+_Avoid_: task type (generico), categoria, skill (la famiglia attraversa più skill).
+
+**Benchmark case**:
+Singolo test riproducibile per una **Task family**: input congelato (fixture) + rubric di scoring + soglia. Vive in `personal/evals/model-routing/cases/<slug>.md`. Eseguito su tutto il **Model roster**.
+_Avoid_: test (generico), prompt, case di unit test del codice.
+
+**Model roster**:
+Insieme dei modelli candidati messi in gara nei benchmark. **Backend per modello** = `openrouter` (default, accounting token/costo) o `ollama` (locale, gratis, Alessandro specifica quando usarlo). Definito in `config/roster.json`. Roster 2026-06-04 (9): Opus 4.8, Sonnet 4.6, Haiku 4.5, DeepSeek, Gemini Flash, Gemini 3.5, Kimi, Qwen, GPT 5.5.
+_Avoid_: lista modelli (generico), tier (il tier è la fascia ROUTING, non il roster).
+
+**Eval engine (hybrid)** (canonical 2026-06-04):
+Architettura di esecuzione degli eval. **Auto backbone** = harness Python chiama ogni modello del roster col prompt del case single-shot, un **Judge** scora, scrive JSON per-run (ripetibile, cheap, cron-abile). **Manual lane** = 2-3 case agentici girati a mano in sessione Claude Code fresca (tool use reale) e scorati con `RESULT_TEMPLATE.md`. I due alimentano lo stesso `results/`.
+_Avoid_: chiamarlo "automatico" tout court (la lane manuale resta), confondere col runner pipeline.
+
+**Judge / LLM-judge**:
+**Judge panel** = media dei punteggi di **Opus 4.8 + GPT 5.5**, ognuno scora l'output contro la rubric → Quality 0–100. Final = mean dei due punteggi capped. Critical-failure = unione (se uno dei due flagga → cap). Divergenza > 15 punti → flag per review manuale. Il panel (non un giudice solo) mitiga il bias self-judging.
+_Avoid_: validator (è il check di contratto), reviewer, "judge singolo".
+
+**Asse Quality / Cost / Speed** (canonical 2026-06-04):
+Tre assi grezzi MAI collassati in un unico numero. **Quality** = 0–100 dal Judge vs rubric (capped da critical-failure). **Cost** = $/run (token OpenRouter × prezzo) + $/Mtok blended per il chart. **Speed** = tok/s + wall-time. In più **Value** = Quality per dollaro (asse scatter stile artificialanalysis).
+_Avoid_: composite score pesato (scartato: opaco), "punteggio" senza qualificatore.
+
+**Quality threshold (Q_family)**:
+Soglia minima di Quality per considerare un modello idoneo a una **Task family**. Definita in `config/thresholds.json`.
+_Avoid_: cutoff (generico), pass mark.
+
+**Routing rule**:
+Regola di scelta modello per una Task family = "il modello più cheap con Quality ≥ Q_family". Produce 1 raccomandazione secca per task (leggibile da chi entra nel team) mantenendo visibile il tradeoff.
+_Avoid_: best model (ambiguo: best per cosa?), default tier.
+
+**Model-evals dashboard**:
+Pannello HTML single-file self-contained (`personal/evals/model-routing/model-evals.html`) che legge `results/index.json` e mostra chart stile artificialanalysis (scatter Quality-vs-Price, bar per famiglia, tabella reco per task). Embed-ready: progettato per essere incluso come tab nel futuro **SEO-team dashboard** senza riscrittura.
+_Avoid_: entity dashboard (è il Grafo-sito, dominio diverso), confondere con seo-dashboard esistente.
 
 ## Relazioni
 
@@ -237,6 +279,10 @@ _Avoid_: archive, storage.
 - Una **Cluster map** copre N **Cluster**; un **Cluster** raggruppa le pagine di una sezione `/luce-gas/<X>/`
 - Un **Cluster** contiene pagine di N **Tipi di pagina**; un **Tipo di pagina** attraversa N **Cluster** (le due classificazioni sono ortogonali)
 - Ogni **Tipo di pagina** mappa a 1 **Pattern schema.org**; più Tipi possono condividere lo stesso Pattern (relazione N:1 Tipo → Pattern). Es. Guida informativa e Concetto energia condividono `Article + FAQPage`
+- Una **Task family** raggruppa N **Benchmark case**; ogni case è eseguito su tutto il **Model roster** via l'**Eval engine**
+- Per ogni (Benchmark case, modello) il run produce **Quality / Cost / Speed**; la **Routing rule** sceglie per Task family il modello più cheap con Quality ≥ **Q_family**
+- La **Model-evals dashboard** è descrittiva (mostra i risultati); la **Routing rule** + `personal/skills/ROUTING.md` sono prescrittive (dicono quale modello usare). Drift tra le due = re-run eval o aggiorna ROUTING
+- Un **Contract check** FAIL blocca il commit (`.githooks/` pre-commit); WARN è advisory
 
 ## Example dialogue
 
@@ -257,3 +303,6 @@ _Avoid_: archive, storage.
 - "cluster" usato per blocco UI E blocco di pagine — risolto: **Cluster** = blocco di pagine di una sezione `/luce-gas/<X>/`; **Card cluster** = blocco UI 6 card in Pagina verticale.
 - "tipo di pagina" vs "cluster" — risolto: **Tipo di pagina** = template+intento (chiave per schema.org), **Cluster** = blocco di pagine per path. Ortogonali: un Cluster contiene più Tipi. Mai usare Cluster come chiave per scegliere lo schema.
 - "modello" sovraccarico in report-writer — risolto: 3 sensi distinti → **motore termofisico** (il codice che calcola il carico), **`modello_analisi.md`** (doc-metodologia: come si arriva a ogni numero), **Modello AC (deliverable xlsx)** (il foglio di calcolo standalone). Disambiguare sempre.
+- "modello" in model-evals — risolto: lì **modello** = LLM del **Model roster** (Opus, Sonnet, DeepSeek...), distinto dai 3 sensi di report-writer. Disambiguare con "modello LLM" se il contesto è ambiguo.
+- "dashboard" usata per entity E evals E seo-team — risolto: **Grafo-sito dashboard** (entity, dominio papernest.it), **Model-evals dashboard** (routing LLM, standalone), **SEO-team dashboard** (hub futuro che le aggrega come tab). Mai "dashboard" senza qualificatore.
+- "score/punteggio" in evals — risolto: niente composite unico; sempre uno tra **Quality**, **Cost**, **Speed**, **Value** (qualificare quale).
