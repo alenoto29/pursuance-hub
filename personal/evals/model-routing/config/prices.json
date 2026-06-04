@@ -1,0 +1,15 @@
+{
+  "_note": "Prezzi list USD per Mtoken (input/output). STIME da confermare contro OpenRouter /models al selftest. Usati per: asse $ del chart + calcolo cost/run quando OpenRouter non ritorna il cost reale. backend ollama = 0 (locale, gratis). Aggiornare a ogni cambio prezzo / nuovo modello.",
+  "currency": "USD_per_Mtok",
+  "prices": {
+    "opus-4-8":     { "input": 15.0, "output": 75.0 },
+    "sonnet-4-6":   { "input": 3.0,  "output": 15.0 },
+    "haiku-4-5":    { "input": 0.8,  "output": 4.0 },
+    "gpt-5-5":      { "input": 10.0, "output": 30.0 },
+    "gemini-3-5":   { "input": 5.0,  "output": 15.0 },
+    "gemini-flash": { "input": 0.15, "output": 0.60 },
+    "deepseek":     { "input": 0.27, "output": 1.10 },
+    "kimi":         { "input": 0.60, "output": 2.50 },
+    "qwen":         { "input": 0.40, "output": 1.20 }
+  }
+}

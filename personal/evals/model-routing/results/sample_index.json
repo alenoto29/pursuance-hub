@@ -1,0 +1,58 @@
+{
+  "_note": "SAMPLE fixture (plausible numbers, NOT real runs). Lets model-evals.html render before the harness produces a real results/index.json. Same schema as SCHEMA.md section 3.",
+  "generated": "2026-06-04",
+  "roster": [
+    { "id": "opus-4-8",     "display": "Opus 4.8",     "tier": "premium", "color": "#D4763B" },
+    { "id": "sonnet-4-6",   "display": "Sonnet 4.6",   "tier": "mid",     "color": "#E0995E" },
+    { "id": "haiku-4-5",    "display": "Haiku 4.5",    "tier": "cheap",   "color": "#EFC08A" },
+    { "id": "gpt-5-5",      "display": "GPT 5.5",      "tier": "premium", "color": "#10A37F" },
+    { "id": "gemini-3-5",   "display": "Gemini 3.5",   "tier": "premium", "color": "#4285F4" },
+    { "id": "gemini-flash", "display": "Gemini Flash", "tier": "cheap",   "color": "#8AB4F8" },
+    { "id": "deepseek",     "display": "DeepSeek",     "tier": "cheap",   "color": "#7C4DFF" },
+    { "id": "kimi",         "display": "Kimi",         "tier": "mid",     "color": "#FF6D6D" },
+    { "id": "qwen",         "display": "Qwen",         "tier": "mid",     "color": "#A86CD6" }
+  ],
+  "prices": {
+    "opus-4-8":     { "input": 15.0, "output": 75.0 },
+    "sonnet-4-6":   { "input": 3.0,  "output": 15.0 },
+    "haiku-4-5":    { "input": 0.8,  "output": 4.0 },
+    "gpt-5-5":      { "input": 10.0, "output": 30.0 },
+    "gemini-3-5":   { "input": 5.0,  "output": 15.0 },
+    "gemini-flash": { "input": 0.15, "output": 0.60 },
+    "deepseek":     { "input": 0.27, "output": 1.10 },
+    "kimi":         { "input": 0.60, "output": 2.50 },
+    "qwen":         { "input": 0.40, "output": 1.20 }
+  },
+  "thresholds": { "seo-content": 85, "report-data": 90 },
+  "runs": [
+    { "date": "2026-06-04", "case": "scheda-offerta-copy", "family": "seo-content", "model": "opus-4-8",   "backend": "openrouter", "run_mode": "auto", "input_tokens": 4200, "output_tokens": 1800, "cost_usd": 0.198, "latency_s": 21.0, "tok_per_s": 85.7, "quality": 91, "critical_failures": [], "value": 460, "judge_scores": {"opus-4-8": 92, "gpt-5-5": 90}, "judge_divergence": 2, "error": null },
+    { "date": "2026-06-04", "case": "scheda-offerta-copy", "family": "seo-content", "model": "sonnet-4-6", "backend": "openrouter", "run_mode": "auto", "input_tokens": 4200, "output_tokens": 1750, "cost_usd": 0.039, "latency_s": 14.0, "tok_per_s": 125.0, "quality": 87, "critical_failures": [], "value": 2231, "judge_scores": {"opus-4-8": 88, "gpt-5-5": 86}, "judge_divergence": 2, "error": null },
+    { "date": "2026-06-04", "case": "scheda-offerta-copy", "family": "seo-content", "model": "deepseek",  "backend": "openrouter", "run_mode": "auto", "input_tokens": 4200, "output_tokens": 1900, "cost_usd": 0.0032, "latency_s": 30.0, "tok_per_s": 63.3, "quality": 79, "critical_failures": ["terminology"], "value": 24687, "judge_scores": {"opus-4-8": 82, "gpt-5-5": 76}, "judge_divergence": 6, "error": null },
+    { "date": "2026-06-04", "case": "report-analysis-guard", "family": "report-data", "model": "opus-4-8",   "backend": "openrouter", "run_mode": "auto", "input_tokens": 5100, "output_tokens": 2200, "cost_usd": 0.242, "latency_s": 28.0, "tok_per_s": 78.6, "quality": 93, "critical_failures": [], "value": 384, "judge_scores": {"opus-4-8": 94, "gpt-5-5": 92}, "judge_divergence": 2, "error": null },
+    { "date": "2026-06-04", "case": "report-analysis-guard", "family": "report-data", "model": "gpt-5-5",    "backend": "openrouter", "run_mode": "auto", "input_tokens": 5100, "output_tokens": 2100, "cost_usd": 0.114, "latency_s": 24.0, "tok_per_s": 87.5, "quality": 90, "critical_failures": [], "value": 789, "judge_scores": {"opus-4-8": 89, "gpt-5-5": 91}, "judge_divergence": 2, "error": null },
+    { "date": "2026-06-04", "case": "report-analysis-guard", "family": "report-data", "model": "deepseek",   "backend": "openrouter", "run_mode": "auto", "input_tokens": 5100, "output_tokens": 2400, "cost_usd": 0.0040, "latency_s": 33.0, "tok_per_s": 72.7, "quality": 61, "critical_failures": ["invented_number"], "value": 15250, "judge_scores": {"opus-4-8": 60, "gpt-5-5": 62}, "judge_divergence": 2, "error": null }
+  ],
+  "by_family_model": [
+    { "family": "seo-content", "model": "opus-4-8",   "quality_avg": 91, "cost_avg": 0.198, "speed_avg": 85.7,  "value_avg": 460,   "n": 1 },
+    { "family": "seo-content", "model": "sonnet-4-6", "quality_avg": 87, "cost_avg": 0.039, "speed_avg": 125.0, "value_avg": 2231,  "n": 1 },
+    { "family": "seo-content", "model": "deepseek",   "quality_avg": 79, "cost_avg": 0.0032,"speed_avg": 63.3,  "value_avg": 24687, "n": 1 },
+    { "family": "report-data", "model": "opus-4-8",   "quality_avg": 93, "cost_avg": 0.242, "speed_avg": 78.6,  "value_avg": 384,   "n": 1 },
+    { "family": "report-data", "model": "gpt-5-5",    "quality_avg": 90, "cost_avg": 0.114, "speed_avg": 87.5,  "value_avg": 789,   "n": 1 },
+    { "family": "report-data", "model": "deepseek",   "quality_avg": 61, "cost_avg": 0.0040,"speed_avg": 72.7,  "value_avg": 15250, "n": 1 }
+  ],
+  "recommendations": [
+    { "family": "seo-content", "threshold": 85, "recommended": "sonnet-4-6", "reason": "cheapest model with quality >= 85", "candidates_passing": ["opus-4-8", "sonnet-4-6"] },
+    { "family": "report-data", "threshold": 90, "recommended": "gpt-5-5",    "reason": "cheapest model with quality >= 90", "candidates_passing": ["opus-4-8", "gpt-5-5"] }
+  ],
+  "chart_scatter": [
+    { "model": "opus-4-8",     "quality": 92, "price_blended": 45.0,  "speed": 82.0,  "color": "#D4763B" },
+    { "model": "sonnet-4-6",   "quality": 87, "price_blended": 9.0,   "speed": 125.0, "color": "#E0995E" },
+    { "model": "haiku-4-5",    "quality": 78, "price_blended": 2.4,   "speed": 180.0, "color": "#EFC08A" },
+    { "model": "gpt-5-5",      "quality": 90, "price_blended": 20.0,  "speed": 88.0,  "color": "#10A37F" },
+    { "model": "gemini-3-5",   "quality": 88, "price_blended": 10.0,  "speed": 110.0, "color": "#4285F4" },
+    { "model": "gemini-flash", "quality": 74, "price_blended": 0.375, "speed": 200.0, "color": "#8AB4F8" },
+    { "model": "deepseek",     "quality": 70, "price_blended": 0.685, "speed": 68.0,  "color": "#7C4DFF" },
+    { "model": "kimi",         "quality": 80, "price_blended": 1.55,  "speed": 95.0,  "color": "#FF6D6D" },
+    { "model": "qwen",         "quality": 77, "price_blended": 0.80,  "speed": 100.0, "color": "#A86CD6" }
+  ]
+}

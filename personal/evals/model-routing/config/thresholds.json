@@ -1,0 +1,14 @@
+{
+  "_note": "Q_family = soglia minima di Quality (0-100) per considerare un modello idoneo a una task family. Routing rule = modello piu' cheap con Quality >= soglia. Famiglie soldi/numeri (report, data) hanno bar alto perche' un errore entra in deliverable pubblicati. Rivedere se 2 fallimenti in 5 run produzione.",
+  "thresholds": {
+    "skill-routing":   85,
+    "seo-content":     85,
+    "html-edit":       85,
+    "seo-audit":       80,
+    "outreach":        85,
+    "report-data":     90,
+    "code-review":     80,
+    "full-build":      85
+  },
+  "divergence_flag": 15
+}
