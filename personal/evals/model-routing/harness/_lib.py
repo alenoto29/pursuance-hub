@@ -142,6 +142,7 @@ def _call_openrouter(model_cfg: dict, prompt: str, prices: dict) -> dict:
     payload = json.dumps({
         "model": openrouter_id,
         "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": 4000,
     }).encode()
 
     req = urllib.request.Request(
