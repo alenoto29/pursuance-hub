@@ -165,6 +165,8 @@ def main():
                         help="Date string YYYY-MM-DD (default: placeholder 'DATE')")
     parser.add_argument("--smoke", action="store_true",
                         help="Make ONE real API call. Requires --case <slug> --model <id>.")
+    parser.add_argument("--live", action="store_true",
+                        help="Real calls for ALL selected case×model (batch). Guard with --max-usd.")
     parser.add_argument("--max-usd", type=float, default=None,
                         help="Abort if projected cost exceeds this value (USD).")
     args = parser.parse_args()
@@ -221,7 +223,7 @@ def main():
     # Budget guard
     if args.max_usd is not None:
         check_budget(cases, models, prices, args.max_usd)
-    elif not args.smoke:
+    elif not args.smoke and not args.live:
         proj = sum(
             (
                 3000 * prices.get(m["id"], {}).get("input",  0) +
@@ -233,7 +235,7 @@ def main():
 
     _RAW.mkdir(parents=True, exist_ok=True)
 
-    mode_label = "SMOKE (1 real call)" if args.smoke else "DRY"
+    mode_label = "LIVE (real batch)" if args.live else ("SMOKE (1 real call)" if args.smoke else "DRY")
     print(f"Run mode: {mode_label} | {len(cases)} case(s) × {len(models)} model(s)")
 
     written = []
@@ -242,7 +244,7 @@ def main():
             mid = model["id"]
             print(f"  {case['slug']} × {mid} ...", end=" ", flush=True)
 
-            if args.smoke:
+            if args.smoke or args.live:
                 try:
                     result = call_model(model, case["prompt"])
                     json_path = _write_real_raw(date, case, model, result)

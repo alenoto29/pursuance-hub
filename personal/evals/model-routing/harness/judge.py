@@ -124,7 +124,7 @@ def _fake_verdict(judge_id: str, rubric: dict[str, int]) -> dict:
 # Judge one raw file
 # ---------------------------------------------------------------------------
 
-def judge_raw_file(raw_path: Path, smoke: bool, roster_raw: dict, prices: dict) -> None:
+def judge_raw_file(raw_path: Path, smoke: bool, roster_raw: dict, prices: dict, live: bool = False) -> None:
     raw = json.loads(raw_path.read_text())
 
     # Skip files that already have quality set (real verdicts)
@@ -166,8 +166,8 @@ def judge_raw_file(raw_path: Path, smoke: bool, roster_raw: dict, prices: dict) 
             print(f"  WARN: judge {judge_id!r} not in roster, skipping.")
             continue
 
-        if smoke and judge_id == judge_panel_ids[0]:
-            # Real call for first judge only
+        if live or (smoke and judge_id == judge_panel_ids[0]):
+            # Real call (live = every judge; smoke = first judge only)
             print(f"    judging with {judge_id} (REAL)...", end=" ", flush=True)
             full_prompt = build_judge_prompt(
                 judge_prompt_system,
@@ -261,6 +261,8 @@ def main():
     parser.add_argument("--smoke", action="store_true",
                         help="Make ONE real judge call for the first judge in panel. "
                              "Requires --run <specific file>.")
+    parser.add_argument("--live", action="store_true",
+                        help="Real calls for ALL judges over ALL raw files (batch).")
     args = parser.parse_args()
 
     if args.smoke and args.run == "all":
@@ -285,11 +287,11 @@ def main():
             sys.exit(1)
         raw_files = [p]
 
-    mode_label = "SMOKE (1 real judge call)" if args.smoke else "DRY"
+    mode_label = "LIVE (real batch)" if args.live else ("SMOKE (1 real judge call)" if args.smoke else "DRY")
     print(f"Judge mode: {mode_label} | {len(raw_files)} file(s)")
 
     for rf in raw_files:
-        judge_raw_file(rf, args.smoke, roster_raw, prices)
+        judge_raw_file(rf, args.smoke, roster_raw, prices, live=args.live)
 
     print("Done.")
 

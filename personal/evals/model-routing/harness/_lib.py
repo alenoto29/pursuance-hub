@@ -63,15 +63,19 @@ def load_all_config() -> tuple[dict, dict, dict, str]:
 # ---------------------------------------------------------------------------
 
 def read_openrouter_api_key() -> str:
-    """Parse OPENROUTER_API_KEY from openrouter.env file."""
+    """Read the OpenRouter key from openrouter.env.
+
+    Tolerant of the var name (OPENROUTER_API_KEY, Openrouter_API, ...): grabs the
+    first sk-or- token anywhere in the file.
+    """
+    import re
     path = OPENROUTER_ENV_FILE
     if not path.exists():
         raise FileNotFoundError(f"openrouter.env not found at {path}")
-    for line in path.read_text().splitlines():
-        line = line.strip()
-        if line.startswith("OPENROUTER_API_KEY="):
-            return line.split("=", 1)[1].strip().strip('"').strip("'")
-    raise ValueError("OPENROUTER_API_KEY not found in openrouter.env")
+    m = re.search(r"sk-or-[A-Za-z0-9_-]+", path.read_text())
+    if m:
+        return m.group(0)
+    raise ValueError("no sk-or- key found in openrouter.env")
 
 
 # ---------------------------------------------------------------------------

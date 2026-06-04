@@ -1,15 +1,15 @@
 {
-  "_note": "Model roster (9). backend=openrouter|ollama. openrouter_id va confermato contro https://openrouter.ai/api/v1/models al selftest dell'harness (slug post-cutoff possono cambiare). ollama_id = nome modello locale. judge=true -> usato nel judge panel. color = hex per il chart.",
+  "_note": "Model roster (9). Slug confermati su OpenRouter /models 2026-06-04 (Opus 4.8/GPT 5.5/Gemini 3.5 NON esistono su OR -> usati i piu' alti reali: opus-4.6, gpt-5, gemini-3-flash-preview). id interni stabili; ri-verificare openrouter_id a nuovi rilasci. backend=openrouter|ollama. judge=true -> judge panel.",
   "models": [
-    { "id": "opus-4-8",     "display": "Opus 4.8",     "backend": "openrouter", "openrouter_id": "anthropic/claude-opus-4.8",      "tier": "premium", "color": "#D4763B", "judge": true  },
-    { "id": "sonnet-4-6",   "display": "Sonnet 4.6",   "backend": "openrouter", "openrouter_id": "anthropic/claude-sonnet-4.6",    "tier": "mid",     "color": "#E0995E", "judge": false },
-    { "id": "haiku-4-5",    "display": "Haiku 4.5",    "backend": "openrouter", "openrouter_id": "anthropic/claude-haiku-4.5",     "tier": "cheap",   "color": "#EFC08A", "judge": false },
-    { "id": "gpt-5-5",      "display": "GPT 5.5",      "backend": "openrouter", "openrouter_id": "openai/gpt-5.5",                 "tier": "premium", "color": "#10A37F", "judge": true  },
-    { "id": "gemini-3-5",   "display": "Gemini 3.5",   "backend": "openrouter", "openrouter_id": "google/gemini-3.5",              "tier": "premium", "color": "#4285F4", "judge": false },
-    { "id": "gemini-flash", "display": "Gemini Flash", "backend": "openrouter", "openrouter_id": "google/gemini-2.5-flash",        "tier": "cheap",   "color": "#8AB4F8", "judge": false },
-    { "id": "deepseek",     "display": "DeepSeek",     "backend": "openrouter", "openrouter_id": "deepseek/deepseek-chat",         "tier": "cheap",   "color": "#7C4DFF", "judge": false },
-    { "id": "kimi",         "display": "Kimi",         "backend": "openrouter", "openrouter_id": "moonshotai/kimi-k2",             "tier": "mid",     "color": "#FF6D6D", "judge": false },
-    { "id": "qwen",         "display": "Qwen",         "backend": "openrouter", "openrouter_id": "qwen/qwen3-235b",                "tier": "mid",     "color": "#A86CD6", "judge": false }
+    { "id": "opus-4-8",     "display": "Opus 4.6",      "backend": "openrouter", "openrouter_id": "anthropic/claude-opus-4.6",     "tier": "premium", "color": "#D4763B", "judge": true  },
+    { "id": "sonnet-4-6",   "display": "Sonnet 4.6",    "backend": "openrouter", "openrouter_id": "anthropic/claude-sonnet-4.6",   "tier": "mid",     "color": "#E0995E", "judge": false },
+    { "id": "haiku-4-5",    "display": "Haiku 4.5",     "backend": "openrouter", "openrouter_id": "anthropic/claude-haiku-4.5",    "tier": "cheap",   "color": "#EFC08A", "judge": false },
+    { "id": "gpt-5-5",      "display": "GPT-5",         "backend": "openrouter", "openrouter_id": "openai/gpt-5",                  "tier": "premium", "color": "#10A37F", "judge": true  },
+    { "id": "gemini-3-5",   "display": "Gemini 3 Flash","backend": "openrouter", "openrouter_id": "google/gemini-3-flash-preview", "tier": "premium", "color": "#4285F4", "judge": false },
+    { "id": "gemini-flash", "display": "Gemini 2.5 Flash","backend": "openrouter","openrouter_id": "google/gemini-2.5-flash",      "tier": "cheap",   "color": "#8AB4F8", "judge": false },
+    { "id": "deepseek",     "display": "DeepSeek",      "backend": "openrouter", "openrouter_id": "deepseek/deepseek-chat",        "tier": "cheap",   "color": "#7C4DFF", "judge": false },
+    { "id": "kimi",         "display": "Kimi K2",       "backend": "openrouter", "openrouter_id": "moonshotai/kimi-k2",            "tier": "mid",     "color": "#FF6D6D", "judge": false },
+    { "id": "qwen",         "display": "Qwen3 235B",    "backend": "openrouter", "openrouter_id": "qwen/qwen3-235b-a22b",          "tier": "mid",     "color": "#A86CD6", "judge": false }
   ],
   "judge_panel": ["opus-4-8", "gpt-5-5"]
 }
