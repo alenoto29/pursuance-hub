@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Routing Evals</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   BASE RESET + FONTS
+───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: #0d0e11;
+  color: #e2e4e9;
+  min-height: 100vh;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MEV ROOT — all component CSS scoped here
+───────────────────────────────────────────────────────────── */
+.mev-root {
+  --bg-base:       #0d0e11;
+  --bg-surface:    #13151a;
+  --bg-card:       #1a1d24;
+  --bg-card-hover: #1f2330;
+  --border:        rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.13);
+  --text-primary:  #e2e4e9;
+  --text-secondary:#8b8fa8;
+  --text-muted:    #555972;
+  --accent:        #D4763B;
+  --accent-dim:    rgba(212,118,59,0.15);
+  --accent-glow:   rgba(212,118,59,0.35);
+  --green:         #10A37F;
+  --red:           #e05b5b;
+  --yellow:        #f0c042;
+  --grid:          rgba(255,255,255,0.04);
+  --radius-sm:     6px;
+  --radius:        10px;
+  --radius-lg:     16px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  padding: 0;
+}
+
+/* ── PAGE LAYOUT ── */
+.mev-root .mev-page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 40px 28px 80px;
+}
+
+/* ── TOPBAR ── */
+.mev-root .mev-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.mev-root .mev-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mev-root .mev-logo-mark {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.mev-root .mev-logo-mark svg { width: 20px; height: 20px; }
+.mev-root .mev-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.mev-root .mev-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.mev-root .mev-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: right;
+}
+.mev-root .mev-meta span {
+  display: block;
+}
+.mev-root .mev-generated {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ── SECTION HEADERS ── */
+.mev-root .mev-section {
+  margin-bottom: 48px;
+}
+.mev-root .mev-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.mev-root .mev-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.mev-root .mev-section-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── FILTER BAR ── */
+.mev-root .mev-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.mev-root .mev-filter-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 4px;
+}
+.mev-root .mev-chip {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+.mev-root .mev-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.mev-root .mev-chip.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── HERO SCATTER CARD ── */
+.mev-root .mev-hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.mev-root .mev-hero-card::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+.mev-root .mev-hero-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.mev-root .mev-hero-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+.mev-root .mev-hero-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.mev-root .mev-chart-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.mev-root .mev-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.mev-root .mev-legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mev-root .mev-scatter-wrap {
+  width: 100%;
+  overflow: visible;
+  margin-top: 20px;
+  position: relative;
+}
+
+/* ── TOOLTIP ── */
+.mev-root .mev-tooltip {
+  position: fixed;
+  background: #1f2330;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  pointer-events: none;
+  z-index: 9999;
+  min-width: 160px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  transition: opacity 0.1s;
+}
+.mev-root .mev-tooltip.hidden { opacity: 0; }
+.mev-root .mev-tooltip-model {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.mev-root .mev-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.mev-root .mev-tooltip-key { color: var(--text-muted); }
+.mev-root .mev-tooltip-val { font-weight: 600; }
+
+/* ── TWO-COL GRID ── */
+.mev-root .mev-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+@media (max-width: 900px) {
+  .mev-root .mev-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ── GENERIC CARD ── */
+.mev-root .mev-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+.mev-root .mev-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.mev-root .mev-card-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* ── GROUPED BAR CHART ── */
+.mev-root .mev-bar-svg {
+  width: 100%;
+  overflow: visible;
+}
+
+/* ── RECOMMENDATION TABLE ── */
+.mev-root .mev-rec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.mev-root .mev-rec-table thead th {
+  text-align: left;
+  padding: 0 12px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.mev-root .mev-rec-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+.mev-root .mev-rec-table tbody tr:last-child { border-bottom: none; }
+.mev-root .mev-rec-table tbody tr:hover { background: var(--bg-card-hover); }
+.mev-root .mev-rec-table tbody td {
+  padding: 14px 12px;
+  vertical-align: middle;
+}
+.mev-root .mev-family-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: "SF Mono", "Fira Code", monospace;
+}
+.mev-root .mev-rec-model {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.mev-root .mev-rec-model .mev-color-swatch {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+.mev-root .mev-stat {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.mev-root .mev-stat-num {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.mev-root .mev-candidate-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin: 1px 2px 1px 0;
+  font-family: "SF Mono", "Fira Code", monospace;
+}
+.mev-root .mev-candidate-pill.recommended {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+.mev-root .mev-no-rec {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 12px;
+}
+.mev-root .mev-threshold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  background: rgba(240,192,66,0.1);
+  border: 1px solid rgba(240,192,66,0.2);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+/* ── VALUE LEADERBOARD ── */
+.mev-root .mev-leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.mev-root .mev-lb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mev-root .mev-lb-row:last-child { border-bottom: none; }
+.mev-root .mev-lb-rank {
+  width: 22px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: right;
+  flex-shrink: 0;
+}
+.mev-root .mev-lb-rank.top { color: var(--accent); }
+.mev-root .mev-lb-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mev-root .mev-lb-name {
+  font-weight: 600;
+  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mev-root .mev-lb-bar-wrap {
+  flex: 2;
+  min-width: 0;
+}
+.mev-root .mev-lb-bar-bg {
+  height: 5px;
+  background: var(--bg-surface);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mev-root .mev-lb-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s cubic-bezier(0.23,1,0.32,1);
+}
+.mev-root .mev-lb-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+  min-width: 52px;
+  flex-shrink: 0;
+}
+.mev-root .mev-lb-free {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(16,163,127,0.1);
+  border: 1px solid rgba(16,163,127,0.2);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.mev-root .mev-lb-section-divider {
+  padding: 8px 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+/* ── DIVERGENCE FLAGS ── */
+.mev-root .mev-divflag-section .mev-runs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mev-root .mev-run-flag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(224,91,91,0.06);
+  border: 1px solid rgba(224,91,91,0.18);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+.mev-root .mev-run-flag .mev-flag-icon {
+  color: var(--red);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.mev-root .mev-run-flag .mev-flag-case {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.mev-root .mev-run-flag .mev-flag-model {
+  color: var(--text-muted);
+}
+.mev-root .mev-run-flag .mev-flag-div {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--red);
+}
+.mev-root .mev-no-flags {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 12px 0;
+}
+
+/* ── STAT ROW (summary bar) ── */
+.mev-root .mev-stat-row {
+  display: flex;
+  gap: 0;
+  margin-bottom: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.mev-root .mev-stat-cell {
+  flex: 1;
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+}
+.mev-root .mev-stat-cell:last-child { border-right: none; }
+.mev-root .mev-stat-cell-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.mev-root .mev-stat-cell-value {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+.mev-root .mev-stat-cell-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.mev-root .mev-stat-cell-value.accent { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="mev-root" id="mev-root">
+  <div class="mev-page" id="mev-page">
+    <div style="color:#555;font-size:13px;padding:40px;text-align:center;">Loading eval data…</div>
+  </div>
+</div>
+
+<!-- Tooltip (singleton, lives outside page flow) -->
+<div class="mev-root">
+  <div class="mev-tooltip hidden" id="mev-tt"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   MODEL EVALS DASHBOARD
+   Entry: initModelEvals(rootEl, data)
+   Bootstrap below fetches data and calls it.
+═══════════════════════════════════════════════════════════════ */
+
+(function () {
+'use strict';
+
+/* ── helpers ── */
+function h(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') el.className = v;
+      else if (k === 'style') el.style.cssText = v;
+      else if (k.startsWith('data-')) el.dataset[k.slice(5)] = v;
+      else el.setAttribute(k, v);
+    }
+  }
+  for (const c of children) {
+    if (c == null) continue;
+    if (typeof c === 'string') el.appendChild(document.createTextNode(c));
+    else el.appendChild(c);
+  }
+  return el;
+}
+
+function svg(tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function fmtQ(q) { return q != null ? q.toFixed(0) : '—'; }
+function fmtCost(c) { return c != null ? '$' + c.toFixed(3) : '—'; }
+function fmtSpeed(s) { return s != null ? s.toFixed(0) + ' t/s' : '—'; }
+function fmtVal(v) { return v != null ? v.toLocaleString() : 'free'; }
+function fmtPrice(p) { return p != null ? '$' + p.toFixed(3) + '/Mtok' : '—'; }
+
+/* ── tooltip ── */
+const tt = document.getElementById('mev-tt');
+function showTT(e, html) {
+  tt.innerHTML = html;
+  tt.classList.remove('hidden');
+  moveTT(e);
+}
+function moveTT(e) {
+  const pad = 14;
+  let x = e.clientX + pad;
+  let y = e.clientY - tt.offsetHeight / 2;
+  if (x + tt.offsetWidth > window.innerWidth - 10) x = e.clientX - tt.offsetWidth - pad;
+  if (y < 6) y = 6;
+  if (y + tt.offsetHeight > window.innerHeight - 6) y = window.innerHeight - tt.offsetHeight - 6;
+  tt.style.left = x + 'px';
+  tt.style.top = y + 'px';
+}
+function hideTT() { tt.classList.add('hidden'); }
+document.addEventListener('mousemove', moveTT);
+
+/* ── scatter chart (inline SVG, log x-axis) ── */
+function buildScatter(chartData, rosterMap, filterFamily, allData) {
+  // If a family filter is set, recompute model quality averages for that family
+  let points = chartData;
+  if (filterFamily && filterFamily !== 'all') {
+    const bfm = allData.by_family_model.filter(r => r.family === filterFamily);
+    if (bfm.length > 0) {
+      const qualityByModel = {};
+      bfm.forEach(r => { qualityByModel[r.model] = r.quality_avg; });
+      points = chartData.map(p => ({
+        ...p,
+        quality: qualityByModel[p.model] != null ? qualityByModel[p.model] : null
+      })).filter(p => p.quality != null);
+    }
+  }
+
+  const W = 720, H = 320;
+  const pl = 52, pr = 20, pt = 16, pb = 48;
+  const cw = W - pl - pr, ch = H - pt - pb;
+
+  // x: log scale over price_blended
+  const prices = points.map(p => p.price_blended).filter(v => v > 0);
+  const minP = Math.min(...prices), maxP = Math.max(...prices);
+  const logMin = Math.log10(minP * 0.7), logMax = Math.log10(maxP * 1.5);
+  function xScale(p) {
+    return pl + (Math.log10(p) - logMin) / (logMax - logMin) * cw;
+  }
+
+  // y: quality 0-100
+  const minQ = 55, maxQ = 100;
+  function yScale(q) {
+    return pt + ch - (q - minQ) / (maxQ - minQ) * ch;
+  }
+
+  // bubble size from speed
+  const speeds = points.map(p => p.speed).filter(v => v > 0);
+  const minS = Math.min(...speeds), maxS = Math.max(...speeds);
+  function rScale(s) {
+    if (!s || maxS === minS) return 10;
+    return 7 + ((s - minS) / (maxS - minS)) * 14;
+  }
+
+  const svgEl = svg('svg', {
+    viewBox: `0 0 ${W} ${H}`,
+    style: 'width:100%;height:auto;display:block;overflow:visible;'
+  });
+
+  // defs: clip path
+  const defs = svg('defs');
+  const clip = svg('clipPath', { id: 'mev-scatter-clip' });
+  const rect = svg('rect', { x: pl, y: pt, width: cw, height: ch });
+  clip.appendChild(rect);
+  defs.appendChild(clip);
+  svgEl.appendChild(defs);
+
+  // background
+  const bg = svg('rect', { x: pl, y: pt, width: cw, height: ch, fill: '#13151a', rx: '4' });
+  svgEl.appendChild(bg);
+
+  // grid lines - y (quality lines at 60, 70, 80, 90)
+  [60, 70, 80, 90].forEach(q => {
+    const y = yScale(q);
+    const line = svg('line', {
+      x1: pl, y1: y, x2: pl + cw, y2: y,
+      stroke: 'rgba(255,255,255,0.05)', 'stroke-width': '1'
+    });
+    svgEl.appendChild(line);
+    const label = svg('text', {
+      x: pl - 6, y: y + 4,
+      'text-anchor': 'end',
+      fill: '#555972',
+      'font-size': '9',
+      'font-family': 'system-ui'
+    });
+    label.textContent = q;
+    svgEl.appendChild(label);
+  });
+
+  // grid lines - x (log ticks)
+  const xTicks = [];
+  for (let e = Math.floor(logMin); e <= Math.ceil(logMax); e++) {
+    for (const m of [1, 2, 5]) {
+      const v = m * Math.pow(10, e);
+      if (v >= minP * 0.7 && v <= maxP * 1.5) xTicks.push(v);
+    }
+  }
+  // dedupe and sort
+  const uniqueTicks = [...new Set(xTicks)].sort((a, b) => a - b);
+  uniqueTicks.forEach(v => {
+    const x = xScale(v);
+    if (x < pl || x > pl + cw) return;
+    const line = svg('line', {
+      x1: x, y1: pt, x2: x, y2: pt + ch,
+      stroke: 'rgba(255,255,255,0.04)', 'stroke-width': '1'
+    });
+    svgEl.appendChild(line);
+    let label;
+    if (v >= 1000) label = (v/1000).toFixed(0) + 'k';
+    else if (v >= 1) label = v.toFixed(0);
+    else if (v >= 0.1) label = v.toFixed(2);
+    else label = v.toFixed(3);
+    const t = svg('text', {
+      x, y: pt + ch + 14,
+      'text-anchor': 'middle',
+      fill: '#555972',
+      'font-size': '9',
+      'font-family': 'system-ui'
+    });
+    t.textContent = '$' + label;
+    svgEl.appendChild(t);
+  });
+
+  // axis labels
+  const yAxisLabel = svg('text', {
+    x: 10, y: pt + ch / 2,
+    'text-anchor': 'middle',
+    fill: '#8b8fa8',
+    'font-size': '9.5',
+    'font-family': 'system-ui',
+    transform: `rotate(-90, 10, ${pt + ch / 2})`
+  });
+  yAxisLabel.textContent = 'QUALITY';
+  svgEl.appendChild(yAxisLabel);
+
+  const xAxisLabel = svg('text', {
+    x: pl + cw / 2, y: H - 4,
+    'text-anchor': 'middle',
+    fill: '#8b8fa8',
+    'font-size': '9.5',
+    'font-family': 'system-ui'
+  });
+  xAxisLabel.textContent = 'PRICE $/Mtok blended (log scale)';
+  svgEl.appendChild(xAxisLabel);
+
+  // axis frame
+  const frame = svg('rect', {
+    x: pl, y: pt, width: cw, height: ch,
+    fill: 'none', stroke: 'rgba(255,255,255,0.08)', 'stroke-width': '1', rx: '4'
+  });
+  svgEl.appendChild(frame);
+
+  // bubbles (draw bigger first to avoid occlusion of small ones)
+  const sorted = [...points].sort((a, b) => (b.speed || 0) - (a.speed || 0));
+
+  sorted.forEach(p => {
+    const cx = xScale(p.price_blended);
+    const cy = yScale(p.quality);
+    const r = rScale(p.speed);
+    const color = p.color || '#888';
+
+    // outer glow
+    const glow = svg('circle', {
+      cx, cy, r: r + 5,
+      fill: color,
+      opacity: '0.08'
+    });
+    svgEl.appendChild(glow);
+
+    // bubble
+    const circle = svg('circle', {
+      cx, cy, r,
+      fill: color,
+      opacity: '0.88',
+      stroke: 'rgba(255,255,255,0.18)',
+      'stroke-width': '1.2',
+      style: 'cursor:pointer;transition:opacity 0.12s;'
+    });
+
+    const displayName = rosterMap[p.model] || p.model;
+    const ttHtml = `
+      <div class="mev-tooltip-model" style="color:${color}">${displayName}</div>
+      <div class="mev-tooltip-row"><span class="mev-tooltip-key">Quality</span><span class="mev-tooltip-val">${fmtQ(p.quality)}</span></div>
+      <div class="mev-tooltip-row"><span class="mev-tooltip-key">Price</span><span class="mev-tooltip-val">${fmtPrice(p.price_blended)}</span></div>
+      <div class="mev-tooltip-row"><span class="mev-tooltip-key">Speed</span><span class="mev-tooltip-val">${fmtSpeed(p.speed)}</span></div>
+    `;
+
+    circle.addEventListener('mouseenter', e => { circle.setAttribute('opacity', '1'); showTT(e, ttHtml); });
+    circle.addEventListener('mousemove', moveTT);
+    circle.addEventListener('mouseleave', () => { circle.setAttribute('opacity', '0.88'); hideTT(); });
+    svgEl.appendChild(circle);
+
+    // label — offset smartly to avoid overlap
+    const labelEl = svg('text', {
+      x: cx + r + 5,
+      y: cy + 4,
+      fill: '#e2e4e9',
+      'font-size': '10',
+      'font-family': 'system-ui',
+      'font-weight': '600',
+      style: 'pointer-events:none;'
+    });
+    labelEl.textContent = displayName;
+    svgEl.appendChild(labelEl);
+  });
+
+  return svgEl;
+}
+
+/* ── grouped bar chart ── */
+function buildGroupedBar(byFamilyModel, rosterMap, rosterColors, filterFamily) {
+  let data = byFamilyModel;
+  if (filterFamily && filterFamily !== 'all') {
+    data = data.filter(r => r.family === filterFamily);
+  }
+
+  const families = [...new Set(data.map(r => r.family))];
+  const models = [...new Set(data.map(r => r.model))];
+
+  if (families.length === 0) {
+    const el = document.createElement('div');
+    el.style.cssText = 'color:#555;font-size:12px;padding:20px 0;';
+    el.textContent = 'No data for this family filter.';
+    return el;
+  }
+
+  const W = 480, H = 260;
+  const pl = 44, pr = 16, pt = 20, pb = 60;
+  const cw = W - pl - pr, ch = H - pt - pb;
+
+  const familyW = cw / families.length;
+  const barW = Math.min(18, (familyW - 16) / models.length);
+  const groupW = barW * models.length + (models.length - 1) * 3;
+
+  const maxQ = 100;
+  function yScale(q) { return pt + ch - (q / maxQ) * ch; }
+
+  const svgEl = svg('svg', {
+    viewBox: `0 0 ${W} ${H}`,
+    style: 'width:100%;height:auto;display:block;overflow:visible;'
+  });
+
+  // background
+  svgEl.appendChild(svg('rect', { x: pl, y: pt, width: cw, height: ch, fill: '#13151a', rx: '4' }));
+
+  // y grid + labels
+  [25, 50, 75, 100].forEach(q => {
+    const y = yScale(q);
+    svgEl.appendChild(svg('line', { x1: pl, y1: y, x2: pl+cw, y2: y, stroke: 'rgba(255,255,255,0.05)', 'stroke-width': '1' }));
+    const t = svg('text', { x: pl-5, y: y+3, 'text-anchor': 'end', fill: '#555972', 'font-size': '9', 'font-family': 'system-ui' });
+    t.textContent = q;
+    svgEl.appendChild(t);
+  });
+
+  // bars
+  families.forEach((fam, fi) => {
+    const familyX = pl + fi * familyW + familyW / 2;
+    const groupStart = familyX - groupW / 2;
+
+    models.forEach((model, mi) => {
+      const row = data.find(r => r.family === fam && r.model === model);
+      if (!row) return;
+      const q = row.quality_avg;
+      const color = rosterColors[model] || '#666';
+      const barX = groupStart + mi * (barW + 3);
+      const barH = (q / maxQ) * ch;
+      const barY = pt + ch - barH;
+
+      const rect = svg('rect', {
+        x: barX, y: barY, width: barW, height: barH,
+        fill: color, rx: '2',
+        opacity: '0.85',
+        style: 'cursor:pointer;transition:opacity 0.12s;'
+      });
+
+      const displayName = rosterMap[model] || model;
+      const ttHtml = `
+        <div class="mev-tooltip-model" style="color:${color}">${displayName}</div>
+        <div class="mev-tooltip-row"><span class="mev-tooltip-key">Family</span><span class="mev-tooltip-val">${fam}</span></div>
+        <div class="mev-tooltip-row"><span class="mev-tooltip-key">Quality</span><span class="mev-tooltip-val">${fmtQ(q)}</span></div>
+        <div class="mev-tooltip-row"><span class="mev-tooltip-key">Cost avg</span><span class="mev-tooltip-val">${fmtCost(row.cost_avg)}</span></div>
+        <div class="mev-tooltip-row"><span class="mev-tooltip-key">Speed</span><span class="mev-tooltip-val">${fmtSpeed(row.speed_avg)}</span></div>
+        <div class="mev-tooltip-row"><span class="mev-tooltip-key">Runs</span><span class="mev-tooltip-val">${row.n}</span></div>
+      `;
+      rect.addEventListener('mouseenter', e => { rect.setAttribute('opacity', '1'); showTT(e, ttHtml); });
+      rect.addEventListener('mousemove', moveTT);
+      rect.addEventListener('mouseleave', () => { rect.setAttribute('opacity', '0.85'); hideTT(); });
+      svgEl.appendChild(rect);
+    });
+
+    // family label
+    const famLabel = svg('text', {
+      x: familyX,
+      y: pt + ch + 14,
+      'text-anchor': 'middle',
+      fill: '#8b8fa8',
+      'font-size': '9.5',
+      'font-family': 'system-ui',
+      'font-weight': '600'
+    });
+    famLabel.textContent = fam.replace('-', '‑');
+    svgEl.appendChild(famLabel);
+  });
+
+  // model color legend at bottom
+  const legendY = pt + ch + 36;
+  const legendItemW = W / models.length;
+  models.forEach((model, mi) => {
+    const color = rosterColors[model] || '#666';
+    const lx = pl + mi * legendItemW;
+    const dot = svg('circle', { cx: lx + 5, cy: legendY + 4, r: '4', fill: color });
+    svgEl.appendChild(dot);
+    const lt = svg('text', {
+      x: lx + 13, y: legendY + 8,
+      fill: '#8b8fa8',
+      'font-size': '9',
+      'font-family': 'system-ui'
+    });
+    lt.textContent = rosterMap[model] || model;
+    svgEl.appendChild(lt);
+  });
+
+  // frame
+  svgEl.appendChild(svg('rect', { x: pl, y: pt, width: cw, height: ch, fill: 'none', stroke: 'rgba(255,255,255,0.08)', 'stroke-width': '1', rx: '4' }));
+
+  return svgEl;
+}
+
+/* ── recommendation table ── */
+function buildRecTable(recommendations, rosterMap, rosterColors, filterFamily) {
+  let recs = recommendations;
+  if (filterFamily && filterFamily !== 'all') {
+    recs = recs.filter(r => r.family === filterFamily);
+  }
+
+  const table = h('table', { class: 'mev-rec-table' });
+
+  const thead = h('thead');
+  const headerRow = h('tr');
+  ['Family', 'Threshold', 'Recommendation', 'Quality / Cost / Speed', 'Candidates passing'].forEach(col => {
+    headerRow.appendChild(h('th', {}, col));
+  });
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = h('tbody');
+
+  if (recs.length === 0) {
+    const tr = h('tr');
+    const td = h('td', { colspan: '5', style: 'padding:20px 12px;color:#555;font-size:12px;' }, 'No recommendations for this filter.');
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  } else {
+    recs.forEach(rec => {
+      const tr = h('tr');
+      const color = rosterColors[rec.recommended] || '#888';
+
+      // family
+      tr.appendChild(h('td', {}, h('span', { class: 'mev-family-badge' }, rec.family)));
+
+      // threshold
+      tr.appendChild(h('td', {}, h('span', { class: 'mev-threshold-badge' }, '≥ ' + rec.threshold)));
+
+      // recommended model
+      if (rec.recommended) {
+        const swatch = h('span', { class: 'mev-color-swatch', style: `background:${color}` });
+        const nameSpan = h('span', {}, rosterMap[rec.recommended] || rec.recommended);
+        const recDiv = h('div', { class: 'mev-rec-model' }, swatch, nameSpan);
+        const reasonDiv = h('div', { style: 'font-size:11px;color:#555972;margin-top:2px;' }, rec.reason || '');
+        const tdRec = h('td');
+        tdRec.appendChild(recDiv);
+        tdRec.appendChild(reasonDiv);
+        tr.appendChild(tdRec);
+      } else {
+        tr.appendChild(h('td', {}, h('span', { class: 'mev-no-rec' }, 'None pass threshold')));
+      }
+
+      // quality / cost / speed — find from by_family_model or runs
+      tr.appendChild(h('td', {}, h('span', { class: 'mev-stat', style: 'color:#555' }, '—')));
+
+      // candidates
+      const candTd = h('td');
+      if (rec.candidates_passing && rec.candidates_passing.length > 0) {
+        rec.candidates_passing.forEach(cid => {
+          const isRec = cid === rec.recommended;
+          const pill = h('span', { class: 'mev-candidate-pill' + (isRec ? ' recommended' : '') }, rosterMap[cid] || cid);
+          candTd.appendChild(pill);
+        });
+      } else {
+        candTd.appendChild(h('span', { style: 'color:#555;font-size:11px;' }, 'none'));
+      }
+      tr.appendChild(candTd);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  table.appendChild(tbody);
+  return table;
+}
+
+/* ── value leaderboard ── */
+function buildLeaderboard(byFamilyModel, rosterMap, rosterColors, filterFamily) {
+  let data = byFamilyModel;
+  if (filterFamily && filterFamily !== 'all') {
+    data = data.filter(r => r.family === filterFamily);
+  }
+
+  // aggregate value_avg per model (average across families shown)
+  const modelMap = {};
+  data.forEach(r => {
+    if (!modelMap[r.model]) modelMap[r.model] = { vals: [], color: rosterColors[r.model] || '#888' };
+    if (r.value_avg != null) modelMap[r.model].vals.push(r.value_avg);
+  });
+
+  const paid = [], free = [];
+  for (const [model, info] of Object.entries(modelMap)) {
+    if (info.vals.length === 0) {
+      free.push({ model, color: info.color });
+    } else {
+      const avg = info.vals.reduce((a, b) => a + b, 0) / info.vals.length;
+      paid.push({ model, color: info.color, value: Math.round(avg) });
+    }
+  }
+  paid.sort((a, b) => b.value - a.value);
+
+  const maxVal = paid.length > 0 ? paid[0].value : 1;
+
+  const wrap = h('div', { class: 'mev-leaderboard' });
+
+  if (paid.length === 0 && free.length === 0) {
+    wrap.appendChild(h('div', { style: 'color:#555;font-size:12px;padding:12px 0;' }, 'No data.'));
+    return wrap;
+  }
+
+  paid.forEach((item, i) => {
+    const row = h('div', { class: 'mev-lb-row' });
+
+    const rank = h('div', { class: 'mev-lb-rank' + (i < 3 ? ' top' : '') }, String(i + 1));
+    const dot = h('div', { class: 'mev-lb-dot', style: `background:${item.color}` });
+    const name = h('div', { class: 'mev-lb-name' }, rosterMap[item.model] || item.model);
+
+    const barWrap = h('div', { class: 'mev-lb-bar-wrap' });
+    const barBg = h('div', { class: 'mev-lb-bar-bg' });
+    const barFill = h('div', { class: 'mev-lb-bar-fill', style: `width:${(item.value / maxVal) * 100}%;background:${item.color};` });
+    barBg.appendChild(barFill);
+    barWrap.appendChild(barBg);
+
+    const val = h('div', { class: 'mev-lb-val' }, fmtVal(item.value));
+
+    row.appendChild(rank);
+    row.appendChild(dot);
+    row.appendChild(name);
+    row.appendChild(barWrap);
+    row.appendChild(val);
+
+    const ttHtml = `
+      <div class="mev-tooltip-model" style="color:${item.color}">${rosterMap[item.model] || item.model}</div>
+      <div class="mev-tooltip-row"><span class="mev-tooltip-key">Value (Q/$)</span><span class="mev-tooltip-val">${fmtVal(item.value)}</span></div>
+    `;
+    row.addEventListener('mouseenter', e => showTT(e, ttHtml));
+    row.addEventListener('mousemove', moveTT);
+    row.addEventListener('mouseleave', hideTT);
+
+    wrap.appendChild(row);
+  });
+
+  if (free.length > 0) {
+    const divider = h('div', { class: 'mev-lb-section-divider' }, 'Free / Ollama lane');
+    wrap.appendChild(divider);
+    free.forEach(item => {
+      const row = h('div', { class: 'mev-lb-row' });
+      const dot = h('div', { class: 'mev-lb-dot', style: `background:${item.color}` });
+      const name = h('div', { class: 'mev-lb-name' }, rosterMap[item.model] || item.model);
+      const freeLabel = h('span', { class: 'mev-lb-free' }, 'FREE');
+      row.appendChild(h('div', { class: 'mev-lb-rank' }, '∞'));
+      row.appendChild(dot);
+      row.appendChild(name);
+      row.appendChild(h('div', { style: 'flex:2' }));
+      row.appendChild(freeLabel);
+      wrap.appendChild(row);
+    });
+  }
+
+  return wrap;
+}
+
+/* ── divergence flags ── */
+function buildDivFlags(runs, filterFamily) {
+  const DIV_THRESHOLD = 5; // flag if judge_divergence > 5
+  let flagged = (runs || []).filter(r => r.judge_divergence != null && r.judge_divergence > DIV_THRESHOLD);
+  if (filterFamily && filterFamily !== 'all') {
+    flagged = flagged.filter(r => r.family === filterFamily);
+  }
+
+  const wrap = h('div', { class: 'mev-runs-list' });
+
+  if (flagged.length === 0) {
+    wrap.appendChild(h('div', { class: 'mev-no-flags' }, 'No divergence flags' + (filterFamily && filterFamily !== 'all' ? ' for this family' : '') + '.'));
+  } else {
+    flagged.forEach(run => {
+      const row = h('div', { class: 'mev-run-flag' });
+      row.appendChild(h('span', { class: 'mev-flag-icon' }, '⚠'));
+      row.appendChild(h('span', { class: 'mev-flag-case' }, run.case));
+      row.appendChild(h('span', { class: 'mev-flag-model' }, '— ' + run.model));
+      const cfail = run.critical_failures && run.critical_failures.length > 0
+        ? h('span', { style: 'color:#e05b5b;font-size:11px;margin-left:6px;' }, '[' + run.critical_failures.join(', ') + ']')
+        : null;
+      if (cfail) row.appendChild(cfail);
+      row.appendChild(h('span', { class: 'mev-flag-div' }, 'Δ' + run.judge_divergence));
+      wrap.appendChild(row);
+    });
+  }
+  return wrap;
+}
+
+/* ═══ MAIN RENDER ═══ */
+function initModelEvals(rootEl, data) {
+  // Build lookup maps from roster
+  const rosterMap = {};    // id → display name
+  const rosterColors = {}; // id → color
+  (data.roster || []).forEach(r => {
+    rosterMap[r.id] = r.display;
+    rosterColors[r.id] = r.color;
+  });
+
+  // also fill colors from chart_scatter for models not in roster
+  (data.chart_scatter || []).forEach(p => {
+    if (!rosterColors[p.model]) rosterColors[p.model] = p.color;
+  });
+
+  // families present in data
+  const allFamilies = [...new Set([
+    ...(data.by_family_model || []).map(r => r.family),
+    ...(data.recommendations || []).map(r => r.family)
+  ])].sort();
+
+  let activeFilter = 'all';
+
+  function render() {
+    rootEl.innerHTML = '';
+
+    const page = h('div', { class: 'mev-page' });
+
+    /* ── TOPBAR ── */
+    const topbar = h('div', { class: 'mev-topbar' });
+    const logo = h('div', { class: 'mev-logo' });
+    const logoMark = h('div', { class: 'mev-logo-mark' });
+    logoMark.innerHTML = `<svg viewBox="0 0 20 20" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M3 15l4-8 4 6 2.5-4L17 15H3z"/><circle cx="15" cy="5" r="2"/></svg>`;
+    const logoText = h('div');
+    logoText.appendChild(h('div', { class: 'mev-title' }, 'Model Routing Evals'));
+    logoText.appendChild(h('div', { class: 'mev-subtitle' }, 'Papernest · SEO Team'));
+    logo.appendChild(logoMark);
+    logo.appendChild(logoText);
+
+    const meta = h('div', { class: 'mev-meta' });
+    meta.appendChild(h('span', { class: 'mev-generated' }, data.generated || '—'));
+    meta.appendChild(h('span', {}, (data.runs || []).length + ' runs · ' + (data.roster || []).length + ' models'));
+    topbar.appendChild(logo);
+    topbar.appendChild(meta);
+    page.appendChild(topbar);
+
+    /* ── SUMMARY STAT ROW ── */
+    const runs = data.runs || [];
+    const avgQ = runs.length > 0 ? (runs.reduce((a, b) => a + (b.quality || 0), 0) / runs.length).toFixed(1) : '—';
+    const topRec = (data.recommendations || []).find(r => r.recommended);
+    const flaggedCount = runs.filter(r => r.judge_divergence != null && r.judge_divergence > 5).length;
+
+    const statRow = h('div', { class: 'mev-stat-row' });
+    function statCell(label, value, sub, accentVal) {
+      const cell = h('div', { class: 'mev-stat-cell' });
+      cell.appendChild(h('div', { class: 'mev-stat-cell-label' }, label));
+      cell.appendChild(h('div', { class: 'mev-stat-cell-value' + (accentVal ? ' accent' : '') }, value));
+      if (sub) cell.appendChild(h('div', { class: 'mev-stat-cell-sub' }, sub));
+      return cell;
+    }
+    statRow.appendChild(statCell('Models evaluated', String((data.roster || []).length), 'in roster', false));
+    statRow.appendChild(statCell('Total runs', String(runs.length), 'in this build', false));
+    statRow.appendChild(statCell('Avg quality', String(avgQ), 'across all runs', true));
+    statRow.appendChild(statCell('Task families', String(allFamilies.length), 'with thresholds', false));
+    statRow.appendChild(statCell('Divergence flags', String(flaggedCount), 'judge δ > 5', flaggedCount > 0));
+    page.appendChild(statRow);
+
+    /* ── FILTER BAR ── */
+    const filterSection = h('div', { class: 'mev-section' });
+    const filterBar = h('div', { class: 'mev-filter-bar' });
+    filterBar.appendChild(h('span', { class: 'mev-filter-label' }, 'Filter family'));
+
+    const allChip = h('div', { class: 'mev-chip' + (activeFilter === 'all' ? ' active' : '') }, 'All families');
+    allChip.addEventListener('click', () => { activeFilter = 'all'; render(); });
+    filterBar.appendChild(allChip);
+
+    allFamilies.forEach(fam => {
+      const chip = h('div', { class: 'mev-chip' + (activeFilter === fam ? ' active' : '') }, fam);
+      chip.addEventListener('click', () => { activeFilter = fam; render(); });
+      filterBar.appendChild(chip);
+    });
+
+    filterSection.appendChild(filterBar);
+    page.appendChild(filterSection);
+
+    /* ── HERO SCATTER ── */
+    const heroSection = h('div', { class: 'mev-section' });
+    const heroCard = h('div', { class: 'mev-hero-card' });
+
+    const heroHeader = h('div', { class: 'mev-hero-header' });
+    const heroLeft = h('div');
+    heroLeft.appendChild(h('div', { class: 'mev-hero-title' }, 'Quality vs Price'));
+    heroLeft.appendChild(h('div', { class: 'mev-hero-hint' }, 'Bubble size = token/s speed · x-axis log scale'));
+    heroHeader.appendChild(heroLeft);
+
+    // legend
+    const legend = h('div', { class: 'mev-chart-legend' });
+    (data.roster || []).forEach(r => {
+      const item = h('div', { class: 'mev-legend-item' });
+      item.appendChild(h('div', { class: 'mev-legend-dot', style: `background:${r.color}` }));
+      item.appendChild(document.createTextNode(r.display));
+      legend.appendChild(item);
+    });
+    heroHeader.appendChild(legend);
+
+    heroCard.appendChild(heroHeader);
+    const scatterWrap = h('div', { class: 'mev-scatter-wrap' });
+    const scatterSvg = buildScatter(data.chart_scatter || [], rosterMap, activeFilter, data);
+    scatterWrap.appendChild(scatterSvg);
+    heroCard.appendChild(scatterWrap);
+
+    heroSection.appendChild(h('div', { class: 'mev-section-header' },
+      h('span', { class: 'mev-section-title' }, 'Hero Chart'),
+      h('span', { class: 'mev-section-desc' }, 'Overall model position — quality vs cost efficiency')
+    ));
+    heroSection.appendChild(heroCard);
+    page.appendChild(heroSection);
+
+    /* ── RECOMMENDATION TABLE (full-width) ── */
+    const recSection = h('div', { class: 'mev-section' });
+    recSection.appendChild(h('div', { class: 'mev-section-header' },
+      h('span', { class: 'mev-section-title' }, 'Routing Recommendations'),
+      h('span', { class: 'mev-section-desc' }, 'Cheapest model clearing the quality threshold per family — the "which model do I use?" answer')
+    ));
+    const recCard = h('div', { class: 'mev-card' });
+    recCard.appendChild(buildRecTable(data.recommendations || [], rosterMap, rosterColors, activeFilter));
+    recSection.appendChild(recCard);
+    page.appendChild(recSection);
+
+    /* ── GROUPED BAR + VALUE LEADERBOARD ── */
+    const grid = h('div', { class: 'mev-grid-2' });
+
+    // Grouped bar
+    const barCard = h('div', { class: 'mev-card' });
+    barCard.appendChild(h('div', { class: 'mev-card-title' }, 'Quality per Family'));
+    barCard.appendChild(h('div', { class: 'mev-card-desc' }, 'Average quality score, grouped by task family and model'));
+    barCard.appendChild(buildGroupedBar(data.by_family_model || [], rosterMap, rosterColors, activeFilter));
+    grid.appendChild(barCard);
+
+    // Value leaderboard
+    const lbCard = h('div', { class: 'mev-card' });
+    lbCard.appendChild(h('div', { class: 'mev-card-title' }, 'Value Leaderboard'));
+    lbCard.appendChild(h('div', { class: 'mev-card-desc' }, 'Ranked by quality-per-dollar (value_avg). Free/Ollama shown separately.'));
+    lbCard.appendChild(buildLeaderboard(data.by_family_model || [], rosterMap, rosterColors, activeFilter));
+    grid.appendChild(lbCard);
+
+    page.appendChild(grid);
+
+    /* ── DIVERGENCE FLAGS ── */
+    const flagSection = h('div', { class: 'mev-section mev-divflag-section' });
+    flagSection.appendChild(h('div', { class: 'mev-section-header' },
+      h('span', { class: 'mev-section-title' }, 'Judge Divergence Flags'),
+      h('span', { class: 'mev-section-desc' }, 'Runs where judge scores differ by more than 5 points — review manually')
+    ));
+    const flagCard = h('div', { class: 'mev-card' });
+    flagCard.appendChild(buildDivFlags(data.runs || [], activeFilter));
+    flagSection.appendChild(flagCard);
+    page.appendChild(flagSection);
+
+    rootEl.appendChild(page);
+  }
+
+  render();
+}
+
+/* ═══ BOOTSTRAP ═══ */
+window.initModelEvals = initModelEvals;
+
+async function bootstrap() {
+  const rootEl = document.getElementById('mev-page');
+  const root = document.getElementById('mev-root');
+
+  async function tryFetch(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  let data;
+  try {
+    try {
+      data = await tryFetch('results/index.json');
+    } catch {
+      data = await tryFetch('results/sample_index.json');
+    }
+    initModelEvals(root, data);
+  } catch (err) {
+    rootEl.innerHTML = `<div style="color:#e05b5b;padding:40px;font-size:13px;">
+      Failed to load eval data: ${err.message}<br>
+      <span style="color:#555;font-size:11px;">Make sure results/index.json or results/sample_index.json exists.</span>
+    </div>`;
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
+}
+
+})();
+</script>
+</body>
+</html>

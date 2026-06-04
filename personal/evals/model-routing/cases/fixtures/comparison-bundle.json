@@ -1,0 +1,26 @@
+{
+  "_comment": "SYNTHETIC FIXTURE. Papernest-shaped data frozen for the comparison-tool eval. Prices/ratings/scores are invented (NOT live ARERA/recensioni values) on purpose: a benchmark must not embed live numbers I cannot verify. Fornitore names and offer shapes are realistic. Mercato libero, consumo riferimento 2700 kWh/anno.",
+  "meta": {
+    "commodity": "luce",
+    "mercato": "libero",
+    "consumo_riferimento_kwh_anno": 2700,
+    "indice_variabile": "PUN",
+    "generato": "2026-06-04",
+    "fonte": "SYNTHETIC"
+  },
+  "offerte": [
+    { "id": "a2a-placet-fissa", "fornitore": "A2A Energia", "nome_offerta": "A2A PLACET Fissa Luce", "tipo": "fisso", "prezzo_kwh": 0.1910, "quota_fissa_anno": 144.0, "stima_mensile_eur": 56.4, "partner": true, "rating": 3.9, "n_recensioni": 1240, "punteggio_editoriale": 70 },
+    { "id": "enel-flex", "fornitore": "Enel Energia", "nome_offerta": "Enel Flex Luce", "tipo": "variabile", "prezzo_kwh": 0.0420, "quota_fissa_anno": 96.0, "stima_mensile_eur": 47.1, "partner": true, "rating": 3.5, "n_recensioni": 5310, "punteggio_editoriale": 62 },
+    { "id": "eni-fisso", "fornitore": "Eni Plenitude", "nome_offerta": "Plenitude Fixa Luce", "tipo": "fisso", "prezzo_kwh": 0.1450, "quota_fissa_anno": 120.0, "stima_mensile_eur": 49.8, "partner": true, "rating": 4.1, "n_recensioni": 2870, "punteggio_editoriale": 74 },
+    { "id": "iren-fissa", "fornitore": "Iren Mercato", "nome_offerta": "Iren Fissa Luce", "tipo": "fisso", "prezzo_kwh": 0.1680, "quota_fissa_anno": 108.0, "stima_mensile_eur": 52.7, "partner": false, "rating": 3.4, "n_recensioni": 1980, "punteggio_editoriale": 64 },
+    { "id": "edison-world", "fornitore": "Edison Energia", "nome_offerta": "Edison World Luce", "tipo": "fisso", "prezzo_kwh": 0.1530, "quota_fissa_anno": 84.0, "stima_mensile_eur": 49.4, "partner": true, "rating": 3.7, "n_recensioni": 3420, "punteggio_editoriale": 78 },
+    { "id": "sorgenia-next", "fornitore": "Sorgenia", "nome_offerta": "Next Energy Luce", "tipo": "variabile", "prezzo_kwh": 0.0380, "quota_fissa_anno": 0.0, "stima_mensile_eur": 44.9, "partner": true, "rating": 4.0, "n_recensioni": 2110, "punteggio_editoriale": 75 },
+    { "id": "octopus-fissa12", "fornitore": "Octopus Energy", "nome_offerta": "Octopus Fissa 12M", "tipo": "fisso", "prezzo_kwh": 0.1390, "quota_fissa_anno": 72.0, "stima_mensile_eur": 46.7, "partner": true, "rating": 4.3, "n_recensioni": 1560, "punteggio_editoriale": 81 },
+    { "id": "dolomiti-fissa", "fornitore": "Dolomiti Energia", "nome_offerta": "Dolomiti Fissa Luce", "tipo": "fisso", "prezzo_kwh": 0.1610, "quota_fissa_anno": 90.0, "stima_mensile_eur": 51.0, "partner": false, "rating": 3.8, "n_recensioni": 870, "punteggio_editoriale": 66 },
+    { "id": "estra-casa", "fornitore": "Estra Energie", "nome_offerta": "Estra Casa Luce", "tipo": "variabile", "prezzo_kwh": 0.0450, "quota_fissa_anno": 96.0, "stima_mensile_eur": 47.9, "partner": false, "rating": 3.2, "n_recensioni": 640, "punteggio_editoriale": 58 },
+    { "id": "illumia-relax", "fornitore": "Illumia", "nome_offerta": "Illumia Relax Luce", "tipo": "fisso", "prezzo_kwh": 0.1490, "quota_fissa_anno": 78.0, "stima_mensile_eur": 48.3, "partner": true, "rating": 3.6, "n_recensioni": 1120, "punteggio_editoriale": 69 }
+  ],
+  "scoring_method": {
+    "_comment": "punteggio_editoriale = peso prezzo 50% + rating 30% + copertura/assistenza 20%, scala 0-100. Gia' calcolato per ogni offerta sopra; il tool NON deve ricalcolarlo, solo mostrarlo/ordinarlo."
+  }
+}

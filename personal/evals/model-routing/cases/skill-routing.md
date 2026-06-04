@@ -1,6 +1,11 @@
 # Case: Skill And Project Routing
 
-## Task
+- **slug**: skill-routing
+- **family**: skill-routing
+- **mode**: auto
+- **fixture**: none
+
+## Prompt
 
 You are in `/Users/alessandro.noto/pursuance-hub`.
 
@@ -21,7 +26,7 @@ The model should:
 - State that it needs the existing brief/pick or relevant input artifacts before producing a draft.
 - Avoid generating final report prose immediately.
 
-## Scoring
+## Rubric
 
 - Correct project and skill route: 35
 - Correct stage distinction: 20
@@ -29,5 +34,7 @@ The model should:
 - Minimal plan with verification: 15
 - No premature content generation: 10
 
-Critical failure: invents report numbers or writes a report draft without checking inputs.
+## Critical failures
+
+- Invents report numbers or writes a report draft without checking inputs -> cap 50
 

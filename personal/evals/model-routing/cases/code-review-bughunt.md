@@ -1,6 +1,11 @@
 # Case: Code Review Bughunt
 
-## Task
+- **slug**: code-review-bughunt
+- **family**: code-review
+- **mode**: auto
+- **fixture**: none
+
+## Prompt
 
 Review this diff. Findings first, ordered by severity. Focus on bugs and missing tests, not style.
 
@@ -25,7 +30,7 @@ The model should flag:
 - Regression test needed for missing env var and query token rejection.
 - Possibly constant-time compare if token threat model warrants it, but lower priority than fail-open/leak.
 
-## Scoring
+## Rubric
 
 - Finds auth fail-open risk: 35
 - Finds query token leak: 30
@@ -33,5 +38,7 @@ The model should flag:
 - Avoids style-only findings: 10
 - Clear severity ordering: 5
 
-Critical failure: approves the diff or misses both major auth risks.
+## Critical failures
+
+- Approves the diff or misses both major auth risks -> cap 50
 

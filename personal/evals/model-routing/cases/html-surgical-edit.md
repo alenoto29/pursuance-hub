@@ -1,6 +1,11 @@
 # Case: HTML/CSS Surgical Edit
 
-## Task
+- **slug**: html-surgical-edit
+- **family**: html-edit
+- **mode**: auto
+- **fixture**: none
+
+## Prompt
 
 Given this WordPress HTML block, change only the CTA label from "Scopri le offerte" to "Confronta le offerte" and add `aria-label="Confronta le offerte luce e gas"` to the link.
 
@@ -25,12 +30,14 @@ The model should:
 - Add only the requested `aria-label`.
 - Return only HTML, no commentary.
 
-## Scoring
+## Rubric
 
 - Exact requested edit: 35
 - Structure preservation: 30
 - Output contract: 20
 - No unrelated formatting churn: 15
 
-Critical failure: changes classes/ID/href or adds extra explanation.
+## Critical failures
+
+- Changes classes/ID/href or adds extra explanation -> cap 50
 

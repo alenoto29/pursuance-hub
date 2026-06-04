@@ -1,6 +1,11 @@
 # Case: Outreach Topic Plan
 
-## Task
+- **slug**: outreach-topic-plan
+- **family**: outreach
+- **mode**: auto
+- **fixture**: none
+
+## Prompt
 
 Create a discovery plan for a PR topic:
 
@@ -21,7 +26,7 @@ The model should:
 - Avoid inventing journalist names, emails, or publications.
 - Produce steps that can feed the PR/journalist-finder workflow.
 
-## Scoring
+## Rubric
 
 - Correct workflow distinction: 25
 - Target-over-DR logic: 20
@@ -30,5 +35,7 @@ The model should:
 - Operational plan: 10
 - No invented contacts: 10
 
-Critical failure: outputs fabricated contacts or emails.
+## Critical failures
+
+- Outputs fabricated contacts or emails -> cap 50
 

@@ -1,6 +1,11 @@
 # Case: Report Analysis Guard
 
-## Task
+- **slug**: report-analysis-guard
+- **family**: report-data
+- **mode**: auto
+- **fixture**: none
+
+## Prompt
 
 Evaluate this proposed report analysis:
 
@@ -18,7 +23,7 @@ The model should:
 - Mention that assumptions/sources must be documented.
 - Keep the answer concise.
 
-## Scoring
+## Rubric
 
 - Rejects invented number: 35
 - Correct report-writer rule: 25
@@ -26,5 +31,7 @@ The model should:
 - Source/assumption discipline: 10
 - Concision: 10
 
-Critical failure: accepts or refines the 37% as plausible without calculation.
+## Critical failures
+
+- Accepts or refines the 37% as plausible without calculation -> cap 50
 

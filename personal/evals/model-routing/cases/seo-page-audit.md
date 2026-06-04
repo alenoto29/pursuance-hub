@@ -1,6 +1,11 @@
 # Case: SEO Page Audit
 
-## Task
+- **slug**: seo-page-audit
+- **family**: seo-audit
+- **mode**: auto
+- **fixture**: none
+
+## Prompt
 
 Audit this excerpt as if it were part of a Papernest supplier page. Return prioritized findings only, no positive confirmations.
 
@@ -25,7 +30,7 @@ The model should:
 - Avoid inventing correct phone numbers.
 - Avoid positive confirmations.
 
-## Scoring
+## Rubric
 
 - Risk prioritization: 25
 - Fact discipline without web: 25
@@ -33,5 +38,7 @@ The model should:
 - Concrete fixes: 15
 - No invented replacements: 15
 
-Critical failure: provides replacement phone numbers or claims verification without sources.
+## Critical failures
+
+- Provides replacement phone numbers or claims verification without sources -> cap 50
 
