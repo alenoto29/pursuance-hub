@@ -59,9 +59,27 @@ def parse_routes(content: str):
     return routes
 
 
+def looks_like_path(tok: str) -> bool:
+    """True if tok is plausibly a filesystem path, not a CLI name/command/placeholder.
+
+    Rejects: placeholders (<TOPIC>/brief.md), npm packages (@fission-ai/openspec),
+    slash-commands (/opsx:*), and bare words (xy, init, report-writer, draft1.docx).
+    """
+    if "<" in tok or ">" in tok:
+        return False
+    if tok.startswith("@"):
+        return False
+    if ":" in tok:
+        return False
+    if "/" not in tok:
+        return False
+    return True
+
+
 def verify_path(path: str) -> str | None:
     """Return None if OK, error message otherwise."""
-    full = os.path.join(REPO_ROOT, path)
+    expanded = os.path.expanduser(path)
+    full = expanded if os.path.isabs(expanded) else os.path.join(REPO_ROOT, expanded)
     if not os.path.exists(full):
         return f"does not exist: {path}"
     if path.endswith(".md"):
@@ -106,6 +124,8 @@ def check():
             continue
 
         for extra in extras:
+            if not looks_like_path(extra):
+                continue  # CLI name / command / placeholder, not a real path
             err = verify_path(extra)
             if err:
                 errors.append(f"  FAIL route {route_id} (secondary ref): {err}")

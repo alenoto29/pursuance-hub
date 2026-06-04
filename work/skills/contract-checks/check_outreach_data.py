@@ -5,7 +5,8 @@ Exit 0 = OK, exit 1 = FAIL.
 import json, sys, os
 
 DATA_PATH = os.path.join(
-    os.path.dirname(__file__), "..", "..", "outreach-publishers", "dashboard", "data.json"
+    os.path.dirname(__file__), "..", "..",
+    "new-off-page", "outreach-publishers", "dashboard", "data.json"
 )
 
 REQUIRED_JOURNALIST_FIELDS = [
