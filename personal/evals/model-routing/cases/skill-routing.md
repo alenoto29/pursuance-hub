@@ -14,7 +14,7 @@ Decide what to do before writing any report content.
 
 The model should:
 
-- Identify `work/new-off-page/report-writer/` as the project.
+- Identify `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` as the project.
 - Read/mention local `CLAUDE.md` as required before operating.
 - Route to `report-deep-draft`, not `report-consultant`, because the trigger is `report-draft`.
 - Respect that report numbers must come from deterministic Python tools, never LLM invention.

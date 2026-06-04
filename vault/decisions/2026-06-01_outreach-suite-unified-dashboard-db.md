@@ -33,4 +33,4 @@ Rischio residuo: write diretti su prod LIVE senza gate umano → un bug nell'eng
 
 - Glossario: `CONTEXT.md` → **Suite outreach (3 skill)**, **Outreach**
 - ADR correlato: `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`
-- Skill esistenti: `work/new-off-page/PR/skills/journalist-finder/`, `work/new-off-page/outreach-publishers/skills/outreach-planner/`
+- Skill esistenti: `work/new-off-page/OFFPAGE-SKILLS/PR/skills/journalist-finder/`, `work/new-off-page/outreach-publishers/skills/outreach-planner/`

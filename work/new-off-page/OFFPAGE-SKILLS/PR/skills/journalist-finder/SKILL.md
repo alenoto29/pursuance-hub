@@ -8,7 +8,7 @@ model_rationale: "Il giudizio editoriale (angle, espansione topic, pesi, seed) e
 # journalist-finder
 
 Scopre giornalisti IT in target per il Topic di un report e popola la CSV locked.
-Engine standalone del progetto PR (`work/new-off-page/PR/`). Costo zero: discovery via
+Engine standalone del progetto PR (`work/new-off-page/OFFPAGE-SKILLS/PR/`). Costo zero: discovery via
 `WebSearch`/`WebFetch` nativi, nessuna API a pagamento.
 
 ## Intent

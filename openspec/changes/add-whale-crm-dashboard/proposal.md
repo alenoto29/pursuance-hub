@@ -63,14 +63,14 @@ Vincoli emersi dal grilling (2026-05-29):
 
 - Affected specs: `offpage-dashboard` (nuova capability).
 - Affected code planned:
-  - nuovo workspace dashboard sotto `work/new-off-page/` o `work/new-off-page/WHALE/`
+  - nuovo workspace dashboard sotto `work/new-off-page/` o `work/new-off-page/OFFPAGE-SKILLS/WHALE/`
     dopo decisione tecnica;
-  - eventuali parser/importer CSV in `work/new-off-page/WHALE/tools/`;
+  - eventuali parser/importer CSV in `work/new-off-page/OFFPAGE-SKILLS/WHALE/tools/`;
   - eventuale data store locale SQLite per WHALE;
   - UI dashboard nuova o estensione controllata della dashboard esistente.
 - Read-only references:
   - `work/new-off-page/outreach-publishers/` per pattern dashboard/API e dati storici;
-  - `work/new-off-page/PR/` per separazione di progetto e naming;
+  - `work/new-off-page/OFFPAGE-SKILLS/PR/` per separazione di progetto e naming;
   - Twenty docs/repo come benchmark CRM.
 - NON affected in questa proposal:
   - deploy live `papernest-outreach.fly.dev`;
@@ -80,7 +80,7 @@ Vincoli emersi dal grilling (2026-05-29):
 
 ## Open Questions
 
-- Quali CSV WHALE saranno la fonte iniziale canonica? La cartella `work/new-off-page/WHALE/`
+- Quali CSV WHALE saranno la fonte iniziale canonica? La cartella `work/new-off-page/OFFPAGE-SKILLS/WHALE/`
   oggi e' vuota, quindi la fase 1 deve includere raccolta campioni reali.
 - I placement/backlink saranno inseriti manualmente o importati da Ahrefs/GSC in una fase
   successiva?

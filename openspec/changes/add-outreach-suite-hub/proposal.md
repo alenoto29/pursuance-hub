@@ -23,7 +23,7 @@ L'outreach di Papernest oggi è frammentato in engine scollegati: `outreach-plan
 
 ## Impact
 
-- **Codice**: `work/new-off-page/outreach-engine/skills/` (skill 1 nuova); `work/new-off-page/outreach-publishers/backend/` (upsert + dedup + migrazione schema: colonne `auto_added`/`data_added`); `work/new-off-page/outreach-publishers/dashboard/` (nuovo tab); `work/new-off-page/PR/skills/journalist-finder/` (step extra: push a dashboard oltre CSV).
+- **Codice**: `work/new-off-page/outreach-engine/skills/` (skill 1 nuova); `work/new-off-page/outreach-publishers/backend/` (upsert + dedup + migrazione schema: colonne `auto_added`/`data_added`); `work/new-off-page/outreach-publishers/dashboard/` (nuovo tab); `work/new-off-page/OFFPAGE-SKILLS/PR/skills/journalist-finder/` (step extra: push a dashboard oltre CSV).
 - **Dati / infra**: scritture dirette sul DB SQLite LIVE su Fly.io. Migrazione schema additiva (nuove colonne nullable). Dedup garantisce idempotenza.
 - **Routing/docs**: `personal/skills/ROUTING.md` (3 voci), `CONTEXT.md` (già aggiornato), ADR `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md` (già scritto).
 - **Test**: i 18 test di journalist-finder restano (skill in-place); nuovi test per dedup/idempotenza dell'upsert.

@@ -19,7 +19,7 @@ for pickup, not for academic completeness.
 - QualEnergia, Staffetta Quotidiana, RiEnergia — specialist, respect method
 - Milano Finanza, Money.it — finance angle
 
-> The discovery engine (`work/new-off-page/PR/`) finds the *specific journalists*.
+> The discovery engine (`work/new-off-page/OFFPAGE-SKILLS/PR/`) finds the *specific journalists*.
 > This file shapes the *content* so they say yes.
 
 ---

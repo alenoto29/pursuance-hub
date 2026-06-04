@@ -1,6 +1,6 @@
 ## 1. Scaffolding progetto
 
-- [x] 1.1 Creare `work/new-off-page/report-writer/` con `CLAUDE.md` (entry point: contesto + pipeline 3 stage + link al brief advisor + iron rule "numeri da tool, mai LLM")
+- [x] 1.1 Creare `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` con `CLAUDE.md` (entry point: contesto + pipeline 3 stage + link al brief advisor + iron rule "numeri da tool, mai LLM")
 - [x] 1.2 Creare struttura dir: `skills/`, `tools/`, `references/`, `<TOPIC>/` (working dir per-topic con `.tmp/`, `feedback/`, `charts/`)
 - [x] 1.3 Aggiungere `report-writer` alla tabella progetti in CLAUDE.md root + 3 skill in `personal/skills/ROUTING.md` (trigger keyword → skill + path + model tier)
 - [x] 1.4 Dichiarare deps: `python-docx`, `matplotlib` (requirements.txt locale o nota in CLAUDE.md)

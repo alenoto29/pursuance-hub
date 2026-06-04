@@ -2,7 +2,7 @@
 
 ## Why
 
-Il progetto PR (`work/new-off-page/PR/`) deve, dato il Topic di un report (es. Nucleare),
+Il progetto PR (`work/new-off-page/OFFPAGE-SKILLS/PR/`) deve, dato il Topic di un report (es. Nucleare),
 trovare giornalisti IT in target e popolare la CSV locked per topic. Oggi il lavoro è
 manuale: la collega cerca a mano testate, autori, email (tentativo precedente nel toolkit
 del collega = basico e non accurato). Esiste `outreach-publishers` ma opera su un DB di
@@ -16,7 +16,7 @@ Vincoli forti (grilling 2026-05-29, vedi `vault/decisions/2026-05-29_pr-outreach
 
 ## What Changes
 
-- **Nuovo engine standalone** in `work/new-off-page/PR/` (NON tocca outreach-publishers
+- **Nuovo engine standalone** in `work/new-off-page/OFFPAGE-SKILLS/PR/` (NON tocca outreach-publishers
   né la dashboard, eccetto snapshot read-only `dr_lookup.json`).
 - **Discovery agentica gratis**: `WebSearch`/`WebFetch` nativi Claude Code, dentro agent
   Sonnet guidato da SKILL.md rigida.
@@ -33,7 +33,7 @@ Vincoli forti (grilling 2026-05-29, vedi `vault/decisions/2026-05-29_pr-outreach
 ## Impact
 
 - Affected specs: `pr-outreach-engine` (nuova capability).
-- Affected code: nuovo `work/new-off-page/PR/` (skill `journalist-finder/` + `tools/` +
+- Affected code: nuovo `work/new-off-page/OFFPAGE-SKILLS/PR/` (skill `journalist-finder/` + `tools/` +
   `data/dr_lookup.json` + per-topic `<TOPIC>/`).
 - NON affected: `work/outreach-publishers/` (dashboard/backend LIVE), `work/outreach-engine/`.
 - Read-only dependency: `work/new-off-page/outreach-publishers/dashboard/data.json` letto

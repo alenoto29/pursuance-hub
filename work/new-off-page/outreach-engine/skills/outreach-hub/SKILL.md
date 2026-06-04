@@ -16,7 +16,7 @@ Punto unico dell'outreach off-page Papernest. Due ruoli: (1) **documenta** princ
 |---|---|---|---|
 | 1 | **outreach-hub** (questa) | principi + daily-enrich DB | `espandi il database di PR` |
 | 2 | **outreach-planner** (`work/new-off-page/outreach-publishers/skills/`) | batch + pitch da DB noto | "giornalisti / planner" |
-| 3 | **journalist-finder** (`work/new-off-page/PR/skills/`) | discovery topic-driven, nuovi giornalisti | `espandi il database con giornalisti che parlano di <topic>` |
+| 3 | **journalist-finder** (`work/new-off-page/OFFPAGE-SKILLS/PR/skills/`) | discovery topic-driven, nuovi giornalisti | `espandi il database con giornalisti che parlano di <topic>` |
 
 Output unificato: skill 1 e 3 confluiscono nel **DB dashboard LIVE** (`outreach-publishers`,
 SQLite Fly.io) via `POST /api/journalists/enrich` (dedup email O nome+cognome → skip,

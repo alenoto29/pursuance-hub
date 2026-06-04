@@ -12,7 +12,7 @@ built."* Questo change lo costruisce, come pipeline a 3 draft con gate umano tra
 
 ## What Changes
 
-- **Nuovo progetto standalone** `work/new-off-page/report-writer/` (consuma il brief di
+- **Nuovo progetto standalone** `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` (consuma il brief di
   papers-references read-only; NON tocca l'advisor). Tre skill peer + `tools/` condivisi.
 - **Tre skill, una per stage** (decisione grilling 2026-06-01: "una skill per punto, ognuna
   sa perfettamente cosa fare"):
@@ -51,10 +51,10 @@ built."* Questo change lo costruisce, come pipeline a 3 draft con gate umano tra
 ## Impact
 
 - Affected specs: `report-deep-draft`, `report-visual-draft`, `report-final-draft` (3 nuove).
-- Affected code: nuovo `work/new-off-page/report-writer/` (3 skill + `tools/` condivisi:
+- Affected code: nuovo `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` (3 skill + `tools/` condivisi:
   feed fetch, compute deterministico, docx writer, chart gen; + `references/` brand style +
   `<TOPIC>/` working dir + `<TOPIC>/feedback/`).
-- Read-only dependency: `work/new-off-page/papers-references/<TOPIC>/brief.md` (Output
+- Read-only dependency: `work/new-off-page/OFFPAGE-SKILLS/PR/papers-references/<TOPIC>/brief.md` (Output
   Contract dello stage 2) + `references/energy_data_sources.md` e `methods_toolkit.md` di
   papers-references (feed + metodi). Nessun accoppiamento runtime con l'advisor.
 - Reuse: `italian-proofreader` (`work/team-kit/skills/italian-proofreader/`) come gate

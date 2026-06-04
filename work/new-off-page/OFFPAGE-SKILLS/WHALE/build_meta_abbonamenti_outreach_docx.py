@@ -1,25 +1,17 @@
 """
-Genera DOCX articolo: Meta abbonamenti AI + angolo energia
-WHALE Offpage SEO — Blocco 1 (Steps 1+2+3)
+Genera DOCX outreach Step 4 — Meta abbonamenti AI
+WHALE Offpage SEO
 """
 from docx import Document
-from docx.shared import Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Pt
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
-import re
 
-OUTPUT_PATH = "/Users/alessandro.noto/pursuance-hub/work/new-off-page/WHALE/meta-abbonamenti-ai.docx"
+OUTPUT_PATH = "/Users/alessandro.noto/pursuance-hub/work/new-off-page/OFFPAGE-SKILLS/WHALE/meta-abbonamenti-ai.docx"
 
-# ── Article content ──────────────────────────────────────────────────────────
+H1 = "Instagram, Facebook e WhatsApp a pagamento: la svolta di Meta tra AI e consumi energetici"
 
-H1_OPTIONS = [
-    "Instagram, Facebook e WhatsApp a pagamento: la svolta di Meta tra AI e consumi energetici",
-    "Abbonamenti Meta e intelligenza artificiale: l'impatto dei data center sulla domanda di energia",
-]
-H1 = H1_OPTIONS[0]
-
-INTRO = (
+INTRO_TEXT = (
     "Meta ha ufficializzato gli abbonamenti premium per Instagram, Facebook e WhatsApp, "
     "affiancando ai piani social due nuovi pacchetti dedicati all'intelligenza artificiale. "
     "Mentre miliardi di utenti si interrogano sui nuovi costi digitali, cresce l'attenzione "
@@ -27,8 +19,15 @@ INTRO = (
     "energia globale."
 )
 
-# Each section: title + list of paragraphs
-# Each paragraph: list of segments = (text, bold, url|None)
+CUSTOM_PARAGRAPH = (
+    "Ti inviamo un articolo che analizza il lancio degli abbonamenti premium di Meta — "
+    "Instagram Plus, Facebook Plus, WhatsApp Plus e i nuovi piani Meta One con intelligenza "
+    "artificiale — mettendoli in relazione con il crescente impatto energetico dei data center AI. "
+    "Il pezzo include prezzi, funzionalità e un approfondimento su come la corsa all'AI stia "
+    "ridisegnando la domanda di energia elettrica a livello globale, con ricadute concrete "
+    "anche per i consumatori italiani."
+)
+
 SECTIONS = [
     {
         "h2": "I nuovi piani Meta Plus: prezzi e funzionalità per i tre social",
@@ -146,17 +145,18 @@ SECTIONS = [
     },
 ]
 
-# ── DOCX builder ─────────────────────────────────────────────────────────────
 
 def add_hyperlink(paragraph, text, url, bold=False):
-    """Add clickable hyperlink to paragraph."""
     part = paragraph.part
-    r_id = part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+    r_id = part.relate_to(
+        url,
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        is_external=True,
+    )
     hyperlink = OxmlElement("w:hyperlink")
     hyperlink.set(qn("r:id"), r_id)
     run = OxmlElement("w:r")
     rPr = OxmlElement("w:rPr")
-    # underline + blue color
     u = OxmlElement("w:u")
     u.set(qn("w:val"), "single")
     color = OxmlElement("w:color")
@@ -175,7 +175,7 @@ def add_hyperlink(paragraph, text, url, bold=False):
     paragraph._p.append(hyperlink)
 
 
-def add_run_with_format(paragraph, text, bold=False, url=None):
+def add_run(paragraph, text, bold=False, url=None):
     if not text:
         return
     if url:
@@ -185,38 +185,81 @@ def add_run_with_format(paragraph, text, bold=False, url=None):
         run.bold = bold
 
 
+def plain(doc, text, bold=False, italic=False):
+    p = doc.add_paragraph()
+    r = p.add_run(text)
+    r.bold = bold
+    r.italic = italic
+    return p
+
+
 def build_docx():
     doc = Document()
+    doc.styles["Normal"].font.name = "Calibri"
+    doc.styles["Normal"].font.size = Pt(11)
 
-    # Style: normal paragraphs
-    style = doc.styles["Normal"]
-    style.font.name = "Calibri"
-    style.font.size = Pt(11)
-
-    # H1 options header
-    h_opt = doc.add_paragraph()
-    h_opt.add_run("Proposte H1:").bold = True
-    for i, opt in enumerate(H1_OPTIONS, 1):
-        p = doc.add_paragraph(style="List Number")
-        p.add_run(opt)
-
-    doc.add_paragraph()  # spacer
-
-    # H1
-    h1 = doc.add_heading(H1, level=1)
-
-    # Intro
-    intro_p = doc.add_paragraph(INTRO)
+    # ── DELIMITATORE INIZIO ───────────────────────────────────────────────────
+    plain(doc, "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< INIZIO DEL TESTO", bold=True)
     doc.add_paragraph()
 
-    # Sections
+    plain(doc, "Per cancellarsi, {{unsubscribe_url}}")
+    doc.add_paragraph()
+
+    plain(doc, "Buongiorno, {{Pix}}")
+    doc.add_paragraph()
+
+    plain(doc,
+        "Sono Teresa Monaco, redattrice di Papernest, e editor della sezione del blog che si "
+        "occupa delle informazioni e dei temi legati all'energia, alle nuove tendenze e alla "
+        "sostenibilità.")
+    doc.add_paragraph()
+
+    plain(doc, CUSTOM_PARAGRAPH)
+    doc.add_paragraph()
+
+    plain(doc,
+        "Ti inviamo questo articolo pensando che potrebbe essere interessante per te e per i "
+        "tuoi lettori. Puoi pubblicarlo così com'è o modificarlo a tuo piacimento in base alle "
+        "tue necessità editoriali. Se hai bisogno di immagini aggiuntive, non esitare a "
+        "contattarci.")
+    doc.add_paragraph()
+
+    plain(doc,
+        "Chiediamo solo che venga specificata la nostra fonte con la seguente annotazione per "
+        "motivi di diritti d'autore.")
+    doc.add_paragraph()
+
+    plain(doc, "Fonte: papernest.it", bold=True)
+    doc.add_paragraph()
+
+    # ── ARTICOLO ─────────────────────────────────────────────────────────────
+    doc.add_heading(H1, level=1)
+
+    doc.add_paragraph(INTRO_TEXT)
+    doc.add_paragraph()
+
     for section in SECTIONS:
         doc.add_heading(section["h2"], level=2)
         for para_segments in section["paragraphs"]:
             p = doc.add_paragraph()
             for text, bold, url in para_segments:
-                add_run_with_format(p, text, bold=bold, url=url)
+                add_run(p, text, bold=bold, url=url)
         doc.add_paragraph()
+
+    # ── FOOTER ───────────────────────────────────────────────────────────────
+    plain(doc, "Fonte: papernest.it", bold=True)
+    doc.add_paragraph()
+
+    plain(doc,
+        "Se non desideri più ricevere email da Papernest, {{unsubscribe_url}} o rispondi a "
+        "questa email. Ti rimuoveremo direttamente dalla nostra lista di contatti.")
+    doc.add_paragraph()
+
+    plain(doc, "Grazie in anticipo per la tua risposta.")
+    doc.add_paragraph()
+
+    # ── DELIMITATORE FINE ─────────────────────────────────────────────────────
+    plain(doc, "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< FINE DEL TESTO", bold=True)
 
     doc.save(OUTPUT_PATH)
     print(f"Saved: {OUTPUT_PATH}")

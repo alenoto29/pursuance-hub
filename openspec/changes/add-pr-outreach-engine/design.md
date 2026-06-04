@@ -15,7 +15,7 @@ engine gratis = i tool nativi `WebSearch`/`WebFetch`.
 ## Directory layout
 
 ```
-work/new-off-page/PR/
+work/new-off-page/OFFPAGE-SKILLS/PR/
   CLAUDE.MD                      # entry point progetto (oggi vuoto → popolare)
   data/
     dr_lookup.json              # snapshot read-only domain→DR (da dashboard data.json)

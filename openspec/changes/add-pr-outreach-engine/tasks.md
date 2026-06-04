@@ -1,7 +1,7 @@
 # Tasks — PR outreach engine
 
 ## 1. Setup standalone + DR snapshot
-- [x] 1.1 Creare layout `work/new-off-page/PR/{data,skills/journalist-finder/{tools,references}}`
+- [x] 1.1 Creare layout `work/new-off-page/OFFPAGE-SKILLS/PR/{data,skills/journalist-finder/{tools,references}}`
 - [x] 1.2 `tools/00_build_dr_lookup.py`: legge `../outreach-publishers/dashboard/data.json`, estrae IT `domain→dr` → `data/dr_lookup.json` (105 domini IT)
 - [x] 1.3 Eseguire 00 → tutti i domini della CSV NUCLEARE presenti tranne renewablematter.eu (non nel DB IT)
 - [x] 1.4 `PR/CLAUDE.MD` popolato: entry point, pipeline, regole, link ADR + CONTEXT

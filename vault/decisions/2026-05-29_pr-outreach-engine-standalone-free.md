@@ -8,11 +8,11 @@ status: accepted
 
 ## Contesto
 
-Serviva un engine topic-driven per il progetto PR (`work/new-off-page/PR/`): dato il Topic di un report (es. Nucleare), trovare giornalisti IT in target e popolare la CSV locked per topic. Esisteva già `outreach-publishers` (DB 2817 giornalisti, dashboard Fly.io, enrich tools, topic_graph). Vincolo forte di Alessandro: costo **zero** (no API a pagamento Hunter/Lusha/RocketReach), email **reale**, processo il più **deterministico** possibile (Opus pianifica, Sonnet esegue per risparmiare token).
+Serviva un engine topic-driven per il progetto PR (`work/new-off-page/OFFPAGE-SKILLS/PR/`): dato il Topic di un report (es. Nucleare), trovare giornalisti IT in target e popolare la CSV locked per topic. Esisteva già `outreach-publishers` (DB 2817 giornalisti, dashboard Fly.io, enrich tools, topic_graph). Vincolo forte di Alessandro: costo **zero** (no API a pagamento Hunter/Lusha/RocketReach), email **reale**, processo il più **deterministico** possibile (Opus pianifica, Sonnet esegue per risparmiare token).
 
 ## Decisione
 
-Engine **fully standalone** in `work/new-off-page/PR/`, NON accoppiato a outreach-publishers (eccetto snapshot read-only `dr_lookup.json` domain→DR estratto una volta da `dashboard/data.json`). Tre scelte architetturali:
+Engine **fully standalone** in `work/new-off-page/OFFPAGE-SKILLS/PR/`, NON accoppiato a outreach-publishers (eccetto snapshot read-only `dr_lookup.json` domain→DR estratto una volta da `dashboard/data.json`). Tre scelte architetturali:
 
 1. **Email gratis a 3 tier di confidence** (no verifica 100%): tier A = email pubblicata/scraped (`confirmed=true`), tier B = pattern dedotto, tier C = redazione (`confirmed=false`). Flag `confirmed` in colonna CSV R.
 2. **Discovery agentica** via `WebSearch`/`WebFetch` nativi Claude Code (gratis), dentro agent Sonnet con SKILL.md rigida + QA gate Python. NON Python-puro (richiederebbe search API a pagamento).

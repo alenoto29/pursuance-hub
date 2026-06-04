@@ -50,7 +50,7 @@ Stock `python3`. `.tmp/` is a checkpoint, not committed; re-run step 1 if missin
 ## References
 
 - Worked example: `examples/war-energy_brief.md`
-- Sibling engines: `work/new-off-page/PR/`, `work/new-off-page/outreach-publishers/`
+- Sibling engines: `work/new-off-page/OFFPAGE-SKILLS/PR/`, `work/new-off-page/outreach-publishers/`
 - Current report style baseline: papernest.it/report/ (energy vertical, data-driven)
 ```
 
@@ -59,4 +59,4 @@ Stock `python3`. `.tmp/` is a checkpoint, not committed; re-run step 1 if missin
 - Scaffold + tool + references done (2026-05-30).
 - Wrapped come skill `report-consultant` (SKILL.md, 2026-06-01).
 - 2 brief reali: `examples/war-energy_brief.md`, `rapporto-annuale-2026-poverta-energetica/brief.md`.
-- Stage-3 report writer: ora = progetto **`work/new-off-page/report-writer/`** (stage 3-5, 3 skill + tools deterministici; infra built + unit-tested, pilot end-to-end pending). OpenSpec `openspec/changes/add-report-writer-pipeline/`.
+- Stage-3 report writer: ora = progetto **`work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`** (stage 3-5, 3 skill + tools deterministici; infra built + unit-tested, pilot end-to-end pending). OpenSpec `openspec/changes/add-report-writer-pipeline/`.

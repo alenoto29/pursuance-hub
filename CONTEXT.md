@@ -103,7 +103,7 @@ _Avoid_: link building (ambiguo), backlinking.
 **Outreach**:
 Atto pratico di pitchare a giornalisti/publisher. Tre skill peer coprono i tipi di outreach (vedi **Suite outreach**), NON confondere:
 - **outreach-planner** (`work/new-off-page/outreach-publishers/`, dashboard Fly.io): opera sul DB esistente (2817 giornalisti già raccolti) → seleziona batch + email pitch. Parte da contatti noti.
-- **journalist-finder / PR engine** (`work/new-off-page/PR/`, standalone): parte da un Topic → SCOPRE giornalisti nuovi via web (discovery agentica) → trova email → popola CSV per topic.
+- **journalist-finder / PR engine** (`work/new-off-page/OFFPAGE-SKILLS/PR/`, standalone): parte da un Topic → SCOPRE giornalisti nuovi via web (discovery agentica) → trova email → popola CSV per topic.
 - **outreach principles + daily-enrich** (skill 1, hub): documenta come si fa outreach + ri-lancia la discovery sui topic già fatti per arricchire il DB dashboard. Trigger frase `espandi il database di PR`.
 _Avoid_: PR (è il progetto/engine specifico, non sinonimo di outreach), contatto (troppo generico).
 
@@ -112,11 +112,11 @@ Tassonomia decisa 2026-06-01: tre skill peer registrate in `personal/skills/ROUT
 _Avoid_: chiamarle "main + sub-skill" (sono peer); confondere la suite con la skill Whale.
 
 **PR (progetto)**:
-Progetto `work/new-off-page/PR/`. Pipeline outreach topic-driven: dato il Topic di un report (es. Nucleare), scopre giornalisti IT in target, ne trova l'email, popola la CSV locked in `<TOPIC>/INPUT/`. Distinto da outreach-planner (vedi **Outreach**). Output organizzato per cartella-topic (`NUCLEARE/`, ...).
+Progetto `work/new-off-page/OFFPAGE-SKILLS/PR/`. Pipeline outreach topic-driven: dato il Topic di un report (es. Nucleare), scopre giornalisti IT in target, ne trova l'email, popola la CSV locked in `<TOPIC>/INPUT/`. Distinto da outreach-planner (vedi **Outreach**). Output organizzato per cartella-topic (`NUCLEARE/`, ...).
 _Avoid_: PR come sinonimo generico di Off-page o Outreach.
 
 **WHALE (progetto)**:
-Progetto `work/new-off-page/WHALE/` per monitorare il workflow Whale/off-page come CRM: campagne, report prodotti, destinatari, invii, placement/backlink, metriche e storico import. Distinto dalla skill Whale, che genera il DOCX.
+Progetto `work/new-off-page/OFFPAGE-SKILLS/WHALE/` per monitorare il workflow Whale/off-page come CRM: campagne, report prodotti, destinatari, invii, placement/backlink, metriche e storico import. Distinto dalla skill Whale, che genera il DOCX.
 _Avoid_: usare WHALE project e Whale skill come se fossero lo stesso oggetto.
 
 **Giornalista in target / Target score**:
@@ -144,7 +144,7 @@ Output della skill `report-consultant` (`papers-references/<TOPIC>/brief.md`): 2
 _Avoid_: report (è il deliverable finale), analisi (è una riga del brief), paper digest (è il checkpoint harvest).
 
 **report-writer (progetto)**:
-Progetto `work/new-off-page/report-writer/`. Stage 3-5 della pipeline report off-page: consuma il **Brief consultant** + la scelta di Alessandro (1 angolo + 3-4 analisi) → produce il **Report** in 3 draft `.docx` (deep-draft con numeri calcolati → visual-draft con grafici + proofreader → final pulito). I numeri sono calcolati da **Tool** Python deterministici, MAI da ragionamento LLM (coerente con l'iron rule "mai inventare numeri"). Distinto da `report-consultant`/papers-references (advisor che suggerisce le analisi, non scrive il report).
+Progetto `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`. Stage 3-5 della pipeline report off-page: consuma il **Brief consultant** + la scelta di Alessandro (1 angolo + 3-4 analisi) → produce il **Report** in 3 draft `.docx` (deep-draft con numeri calcolati → visual-draft con grafici + proofreader → final pulito). I numeri sono calcolati da **Tool** Python deterministici, MAI da ragionamento LLM (coerente con l'iron rule "mai inventare numeri"). Distinto da `report-consultant`/papers-references (advisor che suggerisce le analisi, non scrive il report).
 _Avoid_: report-consultant (è l'advisor, stage 2), confondere con la skill/progetto whale.
 
 **Modello AC (deliverable xlsx)**:

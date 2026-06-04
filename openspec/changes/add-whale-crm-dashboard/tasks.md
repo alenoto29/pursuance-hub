@@ -2,7 +2,7 @@
 
 ## 0. Grilling + stack spike
 - [ ] 0.1 Confirm terminology: `WHALE project/dashboard module` vs existing `Whale` skill
-- [ ] 0.2 Collect 2-3 real WHALE CSV/report samples into `work/new-off-page/WHALE/data/raw/sample/`
+- [ ] 0.2 Collect 2-3 real WHALE CSV/report samples into `work/new-off-page/OFFPAGE-SKILLS/WHALE/data/raw/sample/`
 - [ ] 0.3 Create a field inventory from samples: campaigns, reports, publishers, contacts, sends, placements, metrics
 - [ ] 0.4 Run a Twenty spike with one custom object pair (`Campaign`, `Report`) and one imported sample row
 - [ ] 0.5 Decide stack: Twenty app vs local Flask/SQLite/custom dashboard
