@@ -91,14 +91,94 @@ Mappa 1:1 con la "structure that pickups like" + il modello di `docx_writer.buil
   riutilizzabili citando papernest"), (b) **portavoce nominato: Teresa Monaco** (come il
   pezzo whale). L'editor deve avere un contatto pronto = massimo pickup.
 
-## 9. Applicazione per draft
+## 9. Applicazione per stage (pipeline redesign 2026-06-05)
 
-- **Draft 1 (deep-draft)**: sezioni 1-4 + 6-8 + numeri veri. NO grafici. + appendice.
-- **Draft 2 (visual-draft)**: + sezione 5 (grafici branded) + gate italian-proofreader. + appendice.
-- **Draft 3 (final)**: incorpora feedback, RIMUOVI appendice, gate proofreader finale, deliverable pulito.
+- **writer**: produce corpo testo (sezioni 1-4 + 6 + "Perché" + metodologia stub). Placeholder {chiave} risolti da numbers.json.
+- **grapher**: produce PNG per sezione 5 (signature chart + secondari). Dati da numbers.json.
+- **compose-and-review passo 1**: assembla tutto, aggiunge §8 chiusura, gate riconciliazione.
+- **compose-and-review passo 2 (finalize)**: applica feedback, gate italian-proofreader, report-final.docx pulito (no scaffolding).
 
-## Open items (validare)
+## 10. House style reale — pattern estratti dai report pubblicati
 
-1. Grounding live: leggere 1-2 report reali su `papernest.it/report/` ed estrarre lo house
-   style effettivo e confrontarlo con queste guidelines (WebFetch fallito per session limit
-   2026-06-01 — TODO al prossimo run).
+> Grounding su 4 report reali (`papernest.it/report/`, fetch 2026-06-05):
+> "Riscaldamento: quanto pesa un grado in più" · "Quando la guerra muove i prezzi" ·
+> "Superbonus +400%" · "Earth Day 2026: Spagna 3× meno cara dell'Italia"
+
+### H1 — formula titolo
+
+Quattro pattern ricorrenti (uno per report, non misto):
+
+| Pattern | Esempio |
+|---|---|
+| `[concetto]: [domanda con numero implicito]` | "Riscaldamento: quanto pesa in bolletta un solo grado in più?" |
+| `[numero headline] [contesto]: [domanda]` | "+400% di Domande: il Superbonus ha cambiato l'Italia?" |
+| `[evento/data]: [claim comparativo con numero]` | "Earth Day 2026: perché la Spagna paga l'elettricità fino a 3 volte meno dell'Italia" |
+| `[metafora narrativa]: [sottotitolo numerico]` | "Quando la guerra muove i prezzi: sette eventi, cinque anni e un mercato energetico sotto pressione" |
+
+**Regola**: il numero o il claim principale appare SEMPRE nel titolo (non nel corpo). Il lettore editor deve capire subito cosa gli stai dando.
+
+### Standfirst
+
+Presente in ~50% dei report. Quando c'è: **una frase sola, con il numero specifico dentro**.
+
+> "Lo shock geopolitico non è solo un titolo di giornale: è un impulso che sposta le medie di PUN e PSV di **oltre il 20%**."
+
+Se assente: il lede assorbe la funzione. Non obbligatorio, ma fortifica il pickup.
+
+### Lede (primo paragrafo)
+
+Due stili alternativi osservati:
+
+**A — Scene-setting + twist:**
+"Durante l'inverno, alzare il termostato anche di un solo grado può sembrare una scelta marginale. *In realtà*, quando questa impostazione viene mantenuta per settimane o mesi, l'effetto sui consumi energetici e sulla bolletta diventa tutt'altro che trascurabile."
+
+**B — Claim diretto up-front:**
+"L'aggravarsi delle tensioni militari internazionali non è mai un evento isolato: è un terremoto che viaggia lungo i mercati energetici globali fino ad arrivare alla nostra rete nazionale."
+
+Regola: frasi brevi, niente gergo, niente numeri esatti nel lede (quelli vengono nei bullets). Il lede crea la tensione, i bullets la sciolgono.
+
+### Struttura H2 — schema ricorrente
+
+```
+H2[1]: "I dati chiave da sapere"          ← bullets quotabili (5-7 numeri)
+H2[2..N]: [analisi specifica / scenario]  ← una per analisi, titolo = messaggio
+H2[N+1]: "Perché [fenomeno]?" / "Conclusioni"   ← sintesi del pattern
+H2[last-1]: "Come è stato realizzato questo studio di Papernest?"  ← metodologia
+H2[last]: "Chi è Papernest"               ← company bio
+```
+
+Variante breve (report più snelli): H2[1] thematico diretto, no bullets separati, metodologia inline.
+
+### Sezione "I dati chiave da sapere" — formato bullets
+
+Ogni bullet = `[metrica o claim] can [numero specifico] [unità/contesto]`. Auto-esplicativi, zero subordinate:
+
+```
+- Ogni grado in meno può ridurre i consumi mediamente tra il 6% e il 10%
+- In una casa vecchia, un solo grado in più può superare i 100 euro di costo extra in un inverno
+- A parità di temperatura, una casa poco isolata può costare fino a 2 o 3 volte più di una casa efficiente
+```
+
+**5-7 bullets massimo.** Ognuno deve essere quotabile standalone da un giornalista nel suo articolo.
+
+### Chiusura — elementi fissi
+
+1. **Download PDF** ("Scarica il PDF del report") — obbligatorio
+2. **Link coverage esistente** (se il report è già uscito da qualche parte) — opzionale
+3. **Autore con titolo** (es. Chief Marketing Officer) o **portavoce Teresa Monaco** (per outreach) — obbligatorio
+4. **"Chi è Papernest"** box aziendale breve — obbligatorio
+5. **Licenza riuso** ("dati riutilizzabili citando papernest") — obbligatorio (può stare nel box Teresa Monaco)
+
+### Grafici — cosa fanno i report reali
+
+- Report senza bullets usano grafici come sostituto della sezione numeri chiave
+- Ogni grafico = un messaggio nel titolo (non "Figura 1" o "Andamento prezzi")
+- Screenshot/immagini in body, non solo nel PDF
+- Fonte in footer del grafico visibile sulla pagina
+
+### Cosa NON fanno i report reali (errori da evitare)
+
+- Non usano emoji nel corpo (Superbonus era un'eccezione, stile più vecchio)
+- Non hanno tabelle grezze in corpo testo (i dati grezzi stanno nel PDF/docx)
+- Non ripetono lo stesso numero in H1 + lede + bullets (distribuiscono i numeri nelle sezioni)
+- La metodologia è sempre nell'ultima H2, mai inline nel corpo principale

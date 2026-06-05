@@ -1,66 +1,47 @@
-# Add report-writer pipeline (stage 3-5: brief → report .docx)
+# report-writer — redesign pipeline (6 skill, 2 gate, SSOT placeholder)
+
+**Supersede**: design precedente a 3 skill (deep-draft/visual-draft/final-draft), deciso in sessione grilling 2026-06-01. Questo redesign è frutto di un secondo grilling 2026-06-05 (ADR: `vault/decisions/2026-06-05_report-writer-pipeline-redesign.md`).
 
 ## Why
 
-La pipeline report off-page papernest oggi si ferma allo **stage 2**: `report-consultant`
-(`papers-references/`) produce un **Brief consultant** (2 angoli + 10 analisi feasible) ma
-per principio NON calcola numeri — suggerisce le analisi, non i risultati. Manca tutto lo
-stage che trasforma il brief + la scelta di Alessandro (1 angolo + 3-4 analisi) nel
-**Report** vero e proprio (`.docx` data-driven da pitchare ai giornalisti top-tier IT).
-Il CLAUDE.md di papers-references lo dichiara esplicito: *"Stage-3 report writer: NON ancora
-built."* Questo change lo costruisce, come pipeline a 3 draft con gate umano tra ognuno.
+La pipeline report off-page esiste ma è sottile: papers-references produce il Brief consultant, poi 3 skill si spartiscono la scrittura. Tre problemi emersi dalla prima implementazione reale (condizionatori-spagna, champions, guerra-prezzi):
+
+1. **Nessun front-loading della strategia**: l'analisi partiva dal brief, non da un framing editoriale. Le domande "quale angolo" e "quali dati per il report" non avevano un posto.
+2. **Numeri statici nel docx**: i numeri erano scritti nel docx, non in un modello parametrico vivo. Cambiare un'assunzione = riscrivere tutto. Il benchmark `condizionatori-spagna` (con xlsx formula-driven) dimostra che il pattern giusto è un modello computazionale separato.
+3. **Rischio divergenza testo/grafici**: writer e grapher lavorano in parallelo da brief diversi — niente garantiva che il testo dicesse 312 kWh e il grafico mostrasse lo stesso.
 
 ## What Changes
 
-- **Nuovo progetto standalone** `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` (consuma il brief di
-  papers-references read-only; NON tocca l'advisor). Tre skill peer + `tools/` condivisi.
-- **Tre skill, una per stage** (decisione grilling 2026-06-01: "una skill per punto, ognuna
-  sa perfettamente cosa fare"):
-  - `report-deep-draft` (stage 3): brief + pick → **calcola i numeri** delle analisi scelte →
-    draft 1 `.docx` con proposta dell'intero report + appendice domande/commenti.
-  - `report-visual-draft` (stage 4): draft 1 + feedback → **grafici matplotlib branded**
-    embeddati + **gate `italian-proofreader`** → draft 2 `.docx` + appendice domande/commenti.
-  - `report-final-draft` (stage 5): draft 2 + feedback → draft 3 finale, pulito (NO appendice),
-    gate proofreader finale → deliverable.
-- **Numeri calcolati da Python deterministico, MAI da ragionamento LLM** (vincolo derivato
-  dall'iron rule del repo "mai inventare numeri"): tool di fetch dei feed open + compute.
-  Analisi non calcolabili (es. metodo `hard` non implementato) → **flag esplicito "da
-  calcolare"**, mai un numero finto. Opus scrive la narrativa ATTORNO ai numeri veri.
-- **Gate human-in-the-loop file-based**: draft 1-2 finiscono con appendice "Domande per
-  continuare" + "Commenti finali"; Alessandro risponde in chat come prompt → Claude
-  trascrive in `<TOPIC>/feedback/draftN.md` (contratto ri-eseguibile + traccia). La skill
-  successiva legge quel file come input. Il draft finale è pulito (appendice rimossa).
-- **Grafici**: tool `tools/` matplotlib con palette/font papernest → PNG embeddati nel docx;
-  sidecar CSV/JSON opzionale per riuso Flourish quando il report andrà a web.
+- **Hub report-writer esteso** con 6 skill che coprono la pipeline intera (topic+angle → `report-final.docx`). papers-references resta sibling.
+- **Nuove skill**: `grill-off` (param stage), `analyzer` (authoring xlsx parametrico), `writer`, `grapher`, `compose-and-review`.
+- **Nuovo tool deterministico** `validate_briefs.py`: pre-flight che verifica ogni `{placeholder}` nei brief risolve in `numbers.json`.
+- **SSOT + placeholder**: `numbers.json` = unica fonte numeri. Brief usano `{chiave}`, mai valori letterali. writer e grapher risolvono da `numbers.json` a runtime.
+- **2 gate umani**: sull'analisi (xlsx digest) + sul report (draft).
+- **Loop guard** max 3 su analyzer ↔ grill-off `issue`.
+- **Migrazione condizionatori-spagna** al nuovo contract durante build di `analyzer`.
 
 ## Capabilities
 
-### New Capabilities
-- `report-deep-draft`: stage 3 — consuma brief + pick (1 angolo + 3-4 analisi), calcola in
-  modo deterministico i numeri delle analisi feasible, produce il draft 1 `.docx` (proposta
-  intero report + numeri veri + appendice domande/commenti) e il contratto feedback.
-- `report-visual-draft`: stage 4 — consuma draft 1 + feedback, aggiunge grafici matplotlib
-  branded embeddati, passa il gate `italian-proofreader`, produce il draft 2 `.docx` +
-  appendice domande/commenti aggiornata.
-- `report-final-draft`: stage 5 — consuma draft 2 + feedback, produce il draft 3 finale
-  pulito (no appendice), gate proofreader finale, deliverable pronto.
+### New
+- `grill-off` (param `stage: intent|structure|issue`): interview strutturata → brief specifici per stage.
+- `analyzer`: authoring per-topic di `compute.py` ⟷ xlsx parametrico, verifica al centesimo.
+- `writer`: brief_write.md + {placeholder} → testo h1+h2 stile papernest.
+- `grapher`: brief_graph.md + {placeholder} → portfolio chart branded.
+- `compose-and-review`: 2 passi (assemble+riconcilia → gate umano → finalize).
+- `validate_briefs.py`: tool deterministico pre-flight.
 
-### Modified Capabilities
-<!-- Nessuna: report-consultant (stage 2) resta invariato; report-writer lo legge read-only. -->
+### Modified
+- `report-writer/CLAUDE.md`: esteso a pipeline intera 1→6.
+- `papers-references`: input cambia da topic a `intent.md` (framing pre-analisi).
+- `references/report_guidelines.md`: arricchito con pattern reali dai 12 report pubblicati.
+
+### Removed / Superseded
+- `report-deep-draft`, `report-visual-draft`, `report-final-draft`: supersedute dalle nuove skill.
+  Le spec esistono ancora in `specs/` per riferimento storico (marcate `superseded`).
 
 ## Impact
 
-- Affected specs: `report-deep-draft`, `report-visual-draft`, `report-final-draft` (3 nuove).
-- Affected code: nuovo `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` (3 skill + `tools/` condivisi:
-  feed fetch, compute deterministico, docx writer, chart gen; + `references/` brand style +
-  `<TOPIC>/` working dir + `<TOPIC>/feedback/`).
-- Read-only dependency: `work/new-off-page/OFFPAGE-SKILLS/PR/papers-references/<TOPIC>/brief.md` (Output
-  Contract dello stage 2) + `references/energy_data_sources.md` e `methods_toolkit.md` di
-  papers-references (feed + metodi). Nessun accoppiamento runtime con l'advisor.
-- Reuse: `italian-proofreader` (`work/team-kit/skills/italian-proofreader/`) come gate
-  linguistico negli stage 4-5.
-- Nuove dipendenze Python: `python-docx` (docx), `matplotlib` (chart). Feed fetch via stdlib
-  (urllib) come `fetch_papers.py` dell'advisor, dove possibile.
-- NON affected: `report-consultant`/papers-references, `PR/`, `outreach-publishers/`, whale.
-- Glossario: CONTEXT.md già aggiornato (grilling 2026-06-01) con `Report (off-page)`,
-  `Brief consultant`, `report-writer (progetto)` + pipeline relation.
+- Affected: tutto `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`.
+- Read-only deps: `papers-references/<TOPIC>/brief.md` (via `intent.md` ora), snapshot ARERA, team-kit/italian-proofreader.
+- CONTEXT.md: aggiornare **dopo** che la pipeline è built (`Report (off-page)`, `report-writer (progetto)`, `Brief consultant`, nuovi termini brief).
+- OpenSpec change `add-condizionatori-spagna-model`: `condizionatori-spagna/` diventa reference implementation di `analyzer` — nessuna modifica al codice, solo riposizionamento.

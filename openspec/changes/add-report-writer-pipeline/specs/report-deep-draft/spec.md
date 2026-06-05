@@ -1,3 +1,4 @@
+**SUPERSEDED** — vedi spec nuove nel redesign 2026-06-05 (ADR: vault/decisions/2026-06-05_report-writer-pipeline-redesign.md)
 # Spec — report-deep-draft (stage 3)
 
 ## ADDED Requirements
