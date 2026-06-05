@@ -23,3 +23,14 @@ def test_parse_skips_rows_without_pun():
     xml = b"""<NewDataSet><Prezzi><Data>20240101</Data><Ora>1</Ora>
               <NORD>80,00</NORD></Prezzi></NewDataSet>"""
     assert parse_mgp_xml(xml) == []
+
+
+def test_parse_skips_rows_missing_data_or_ora():
+    xml = b"""<NewDataSet>
+      <Prezzi><Ora>1</Ora><PUN>80,00</PUN></Prezzi>
+      <Prezzi><Data>20240101</Data><PUN>80,00</PUN></Prezzi>
+      <Prezzi><Data>20240101</Data><Ora>1</Ora><PUN>80,00</PUN></Prezzi>
+    </NewDataSet>"""
+    rows = parse_mgp_xml(xml)
+    assert len(rows) == 1
+    assert rows[0]["date"] == "2024-01-01"

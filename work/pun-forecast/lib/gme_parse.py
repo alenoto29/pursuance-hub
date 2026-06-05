@@ -26,6 +26,8 @@ def parse_mgp_xml(xml_bytes):
         pun_text = next((fields[t] for t in PUN_TAGS if fields.get(t)), None)
         if pun_text is None:
             continue
+        if not fields.get("Data") or not fields.get("Ora"):
+            continue
         d = fields["Data"].strip()
         rows.append({
             "date": f"{d[0:4]}-{d[4:6]}-{d[6:8]}",
