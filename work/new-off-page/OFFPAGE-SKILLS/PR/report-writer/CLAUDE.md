@@ -52,22 +52,24 @@ narrativa ATTORNO ai numeri da tool. Analisi non calcolabile → `[DA CALCOLARE:
      OUTPUT: <TOPIC>/report_text.md + writer_log.json
 
 6b  grapher  [parallelo con 6a]
-     INPUT: brief_graph.md + numbers.json
-     OUTPUT: <TOPIC>/charts/*.png + charts/*.json (sidecar)
+     INPUT: brief_graph.md + numbers.json (risolve {placeholder})
+     OUTPUT: <TOPIC>/build_charts.py + charts/*.png + grapher_log.json
+     ⤷ Script per-topic deterministico (come build_xlsx.py): legge report_keys, renderizza
+       PNG branded via matplotlib + references/brand.py. grapher_log.json = gemello di writer_log.json.
 
 7  compose-and-review  [passo 1: assemble]
-     INPUT: report_text.md + charts/ + brief_layout.md + numbers.json
-     OUTPUT: <TOPIC>/report_draft.docx
-     ⤷ Gate riconciliazione: ogni numero nel testo + ogni valore nei chart sidecar
-       deve risalire a una chiave di report_keys. Orfano = STOP con lista.
+     INPUT: report_text.md + charts/*.png + brief_layout.md + writer_log.json + grapher_log.json + numbers.json
+     OUTPUT: <TOPIC>/report_draft.docx + reconciliation_log.json
+     ⤷ Gate riconciliazione: ogni chiave in writer_log.json (testo) + grapher_log.json (chart)
+       deve risalire a una chiave di report_keys. Orfano = STOP esplicito con chiave + contesto.
 
      ⤷ GATE 2: umano rivede report_draft.docx
-       → verdetto trascritto VERBATIM in <TOPIC>/feedback/draft_final.md
+       → verdetto trascritto VERBATIM in <TOPIC>/feedback/compose_feedback.md
 
 7  compose-and-review  [passo 2: finalize — dopo gate 2]
-     INPUT: report_draft.docx + feedback/draft_final.md
+     INPUT: report_draft.docx + feedback/compose_feedback.md
      OUTPUT: <TOPIC>/report-final.docx
-     ⤷ Applica feedback → rimuove scaffolding → italian-proofreader → has_appendix == False
+     ⤷ Applica feedback → rimuove scaffolding/appendice → italian-proofreader → deliverable pulito
 ```
 
 ## Naming artefatti (canonical — non modificare)
@@ -82,10 +84,10 @@ narrativa ATTORNO ai numeri da tool. Analisi non calcolabile → `[DA CALCOLARE:
 | `brief_graph.md` | grill-off `structure` | grapher |
 | `brief_layout.md` | grill-off `structure` | compose-and-review |
 | `fix_analysis_brief.md` | grill-off `issue` | analyzer (patch) |
-| `report_text.md` | writer | compose-and-review |
-| `charts/*.png` + `*.json` | grapher | compose-and-review |
-| `report_draft.docx` | compose-and-review passo 1 | gate 2 giudice |
-| `feedback/draft_final.md` | gate 2 (verbatim) | compose-and-review passo 2 |
+| `report_text.md` + `writer_log.json` | writer | compose-and-review |
+| `build_charts.py` + `charts/*.png` + `grapher_log.json` | grapher | compose-and-review |
+| `report_draft.docx` + `reconciliation_log.json` | compose-and-review passo 1 | gate 2 giudice |
+| `feedback/compose_feedback.md` | gate 2 (verbatim) | compose-and-review passo 2 |
 | `report-final.docx` | compose-and-review passo 2 | outreach |
 
 **Una sola `brief.md` nel sistema** = il Brief consultant di papers-references.
@@ -108,7 +110,7 @@ report-writer/
     00_validate_brief.py            # valida Brief consultant format (pipeline vecchia)
     compute.py                      # metodi feasible MVP (stdlib statistics)
     docx_writer.py                  # build .docx + has_appendix()
-    charts.py                       # PNG matplotlib branded
+    charts.py                       # helper matplotlib (grapher autora un build_charts.py per-topic)
     feeds/                          # adapter per-feed open
   references/
     brand.py                        # palette/font papernest
@@ -121,11 +123,13 @@ report-writer/
     numbers.json                    # SSOT numeri (include report_keys)
     topic_analysis.xlsx             # modello parametrico vivo
     analysis_summary.md             # digest gate 1
-    report_text.md                  # testo da writer
-    charts/                         # PNG + sidecar JSON da grapher
-    report_draft.docx               # passo 1 compose
+    report_text.md + writer_log.json    # testo + tracciabilità da writer
+    build_charts.py                 # script chart per-topic (autorato da grapher)
+    charts/                         # PNG branded da grapher
+    grapher_log.json                # tracciabilità chart (gemello di writer_log.json)
+    report_draft.docx + reconciliation_log.json   # passo 1 compose
     report-final.docx               # deliverable finale
-    feedback/draft_final.md         # gate 2 verbatim
+    feedback/compose_feedback.md    # gate 2 verbatim
     .tmp/                           # feed raw + checkpoint (non committato)
 ```
 
@@ -138,10 +142,14 @@ report-writer/
 
 ## Stato
 
-- Pipeline 3-skill (deep/visual/final-draft): built, usata per condizionatori-spagna + altri topic.
-- **Redesign 6-skill** (2026-06-05): in build. ADR: `vault/decisions/2026-06-05_report-writer-pipeline-redesign.md`.
+- **Redesign 6-skill** (2026-06-05): ADR `vault/decisions/2026-06-05_report-writer-pipeline-redesign.md`.
   OpenSpec: `openspec/changes/add-report-writer-pipeline/`.
-  Completati: grill-off + analyzer + validate_briefs.py + build_analysis_summary.py + references.
-  In build: writer, grapher, compose-and-review.
-  Pending: pilot end-to-end.
-- condizionatori-spagna: reference implementation di analyzer (report_keys backfillati 2026-06-05).
+  Skill complete: grill-off, analyzer, writer, grapher, compose-and-review + validate_briefs.py + build_analysis_summary.py + references.
+  Pipeline 3-skill precedente (deep/visual/final-draft) superseded.
+- **Pilot condizionatori-spagna** (2026-06-05): completato fino a grapher.
+  - analyzer: numbers.json con report_keys (43 chiavi, headline_number=174.4), xlsx + verify exit 0.
+  - grill-off structure: brief_write/graph/layout.md con {placeholder}, validate_briefs.py exit 0.
+  - writer: report_text.md + writer_log.json (0 placeholder non risolti).
+  - grapher: build_charts.py → charts/chart_01_grouped_bar.png + chart_02_paradox_ranking.png + grapher_log.json.
+  - Pending: compose-and-review (richiede gate umano su report_draft.docx).
+- condizionatori-spagna = reference implementation/benchmark per ogni nuovo topic.
