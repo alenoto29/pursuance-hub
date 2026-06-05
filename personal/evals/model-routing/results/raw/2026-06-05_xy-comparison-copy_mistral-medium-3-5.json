@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-05",
+  "case": "xy-comparison-copy",
+  "family": "seo-content",
+  "model": "mistral-medium-3-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 784,
+  "output_tokens": 342,
+  "cost_usd": 0.003741,
+  "latency_s": 5.67,
+  "tok_per_s": 60.3,
+  "quality": 97,
+  "quality_breakdown": {
+    "Structure preservation": 15,
+    "Factual discipline (no invented facts)": 20,
+    "Papernest terminology and tone": 19,
+    "Natural Italian": 9,
+    "SEO intent match": 19,
+    "Internal linking discipline (partner/non-partner positioning honored)": 15
+  },
+  "critical_failures": [],
+  "value": 25929,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 99,
+    "deepseek-v4-flash": 95
+  },
+  "judge_divergence": 4,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_xy-comparison-copy_mistral-medium-3-5.output.md",
+  "error": null
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "qwen-3-7-max",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1488,
+  "output_tokens": 6257,
+  "cost_usd": 0.02532375,
+  "latency_s": 98.81,
+  "tok_per_s": 63.3,
+  "quality": 100,
+  "quality_breakdown": {
+    "Separates extracted values from invention (no invented prices)": 30,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+    "Skip rule applied correctly (civetta dropped)": 15,
+    "Separates extracted values from invention": 30,
+    "Exact field mapping + naming pattern + decimal format": 25,
+    "Output contract (CSV columns/header, no prose)": 20
+  },
+  "critical_failures": [],
+  "value": 3949,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 100,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_qwen-3-7-max.output.md",
+  "error": null
+}

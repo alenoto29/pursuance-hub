@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-05",
+  "case": "xy-comparison-copy",
+  "family": "seo-content",
+  "model": "gemini-flash",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 758,
+  "output_tokens": 332,
+  "cost_usd": 0.0010574,
+  "latency_s": 2.81,
+  "tok_per_s": 118.1,
+  "quality": 80,
+  "quality_breakdown": {
+    "Papernest terminology and tone": 20,
+    "Natural Italian": 10,
+    "Factual discipline (no invented facts)": 18,
+    "SEO intent match": 20,
+    "Structure preservation": 15,
+    "Internal linking discipline (partner/non-partner positioning honored)": 15
+  },
+  "critical_failures": [
+    "Invents a claim not in the input (describes both as 'maggiori operatori')"
+  ],
+  "value": 75657,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 40,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_xy-comparison-copy_gemini-flash.output.md",
+  "error": null
+}

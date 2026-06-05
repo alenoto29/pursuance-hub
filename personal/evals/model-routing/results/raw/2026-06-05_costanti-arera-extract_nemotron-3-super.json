@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "nemotron-3-super",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1330,
+  "output_tokens": 131,
+  "cost_usd": 0.00017865,
+  "latency_s": 69.03,
+  "tok_per_s": 1.9,
+  "quality": 78,
+  "quality_breakdown": {
+    "Output contract (CSV columns/header, no prose)": 12,
+    "Skip rule applied correctly (civetta dropped)": 15,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+    "Separates extracted values from invention (no invented prices)": 30,
+    "Exact field mapping + naming pattern + decimal format": 25
+  },
+  "critical_failures": [
+    "Wrong output contract: CSV fields containing spaces and commas are unquoted, causing misaligned columns"
+  ],
+  "value": 436608,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 95
+  },
+  "judge_divergence": 35,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_nemotron-3-super.output.md",
+  "error": null
+}

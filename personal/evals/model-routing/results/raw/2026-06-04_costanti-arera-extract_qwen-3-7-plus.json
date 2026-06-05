@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-04",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "qwen-3-7-plus",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 248,
+  "output_tokens": 907,
+  "cost_usd": 0.0015504,
+  "latency_s": 17.46,
+  "tok_per_s": 51.9,
+  "quality": 25,
+  "quality_breakdown": {
+    "Exact field mapping + naming pattern + decimal format": 0,
+    "Skip rule applied correctly (civetta dropped)": 8,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 8,
+    "Output contract (CSV columns/header, no prose)": 18,
+    "Separates extracted values from invention (no invented prices)": 15
+  },
+  "critical_failures": [
+    "Broke the required output contract / missing data rows entirely"
+  ],
+  "value": 16125,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 20,
+    "gpt-5-5": 30
+  },
+  "judge_divergence": 10,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_costanti-arera-extract_qwen-3-7-plus.output.md",
+  "error": null
+}

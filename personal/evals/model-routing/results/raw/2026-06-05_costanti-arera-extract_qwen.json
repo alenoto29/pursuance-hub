@@ -1,0 +1,42 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "qwen",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1518,
+  "output_tokens": 4048,
+  "cost_usd": 0.00805805,
+  "latency_s": 108.89,
+  "tok_per_s": 37.2,
+  "quality": 60,
+  "quality_breakdown": {
+    "Correct project boundaries": 10,
+    "Exact field mapping + naming pattern + decimal format": 22,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+    "Output contract (CSV columns/header, no prose)": 0,
+    "Skip rule applied correctly": 15,
+    "Separates extracted values from invention": 30,
+    "Skip rule applied correctly (civetta dropped)": 15,
+    "Separates extracted values from invention (no invented prices)": 30
+  },
+  "critical_failures": [
+    "Missing CSV header (contract violation)",
+    "Wrong constant pattern: 'nrj' instead of 'NRJ'",
+    "Missing header (output contract violation)"
+  ],
+  "value": 7446,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 60
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_qwen.output.md",
+  "error": null
+}

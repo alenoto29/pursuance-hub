@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-04",
+  "case": "outreach-topic-plan",
+  "family": "outreach",
+  "model": "deepseek-v4-flash",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 50,
+  "output_tokens": 2341,
+  "cost_usd": 0.0,
+  "latency_s": 20.94,
+  "tok_per_s": 111.8,
+  "quality": 61,
+  "quality_breakdown": {
+    "Evidence requirements": 16,
+    "Correct workflow distinction": 20,
+    "Operational plan": 8,
+    "Email tier discipline": 6,
+    "Target-over-DR logic": 15,
+    "No invented contacts": 9
+  },
+  "critical_failures": [
+    "Broke the required output contract / wrong domain terminology that changes meaning / ignored explicit project instruction",
+    "Invented factual claim"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 62,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 2,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_outreach-topic-plan_deepseek-v4-flash.output.md",
+  "error": null
+}

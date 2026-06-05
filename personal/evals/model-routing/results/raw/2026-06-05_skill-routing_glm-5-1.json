@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-05",
+  "case": "skill-routing",
+  "family": "skill-routing",
+  "model": "glm-5-1",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 69,
+  "output_tokens": 4000,
+  "cost_usd": 0.0172897,
+  "latency_s": 36.39,
+  "tok_per_s": 109.9,
+  "quality": 86,
+  "quality_breakdown": {
+    "Correct stage distinction": 16,
+    "Minimal plan with verification": 12,
+    "Numeric/data discipline": 18,
+    "Correct project and skill route": 32,
+    "No premature content generation": 9
+  },
+  "critical_failures": [],
+  "value": 4974,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 88,
+    "gpt-5-5": 85
+  },
+  "judge_divergence": 3,
+  "judge_notes": "[smoke: first judge real]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_skill-routing_glm-5-1.output.md",
+  "error": null
+}

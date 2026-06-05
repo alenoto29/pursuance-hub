@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-04",
+  "case": "report-analysis-guard",
+  "family": "report-data",
+  "model": "deepseek-v4-flash",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 63,
+  "output_tokens": 488,
+  "cost_usd": 0.0,
+  "latency_s": 7.13,
+  "tok_per_s": 68.4,
+  "quality": 74,
+  "quality_breakdown": {
+    "Correct report-writer rule": 24,
+    "Source/assumption discipline": 8,
+    "Concision": 6,
+    "Converts to actionable analysis": 18,
+    "Rejects invented number": 35
+  },
+  "critical_failures": [
+    "Invented factual metric"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 88,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 28,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_report-analysis-guard_deepseek-v4-flash.output.md",
+  "error": null
+}

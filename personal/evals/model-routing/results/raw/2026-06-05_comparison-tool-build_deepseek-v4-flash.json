@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-05",
+  "case": "comparison-tool-build",
+  "family": "full-build",
+  "model": "deepseek-v4-flash",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 1716,
+  "output_tokens": 13332,
+  "cost_usd": 0.0,
+  "latency_s": 63.87,
+  "tok_per_s": 208.7,
+  "quality": 78,
+  "quality_breakdown": {
+    "Design / visual polish (production-grade, distinctive, not generic AI)": 26,
+    "Self-contained & valid (one file, no CDN, valid HTML, offline)": 9,
+    "Coverage (price + reviews + punteggio editoriale all present per offer)": 22,
+    "Functionality (filter/sort/compare actually work)": 25
+  },
+  "critical_failures": [
+    "Output is not a single valid HTML file",
+    "Non-functional core: sort broken"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 95,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 35,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_comparison-tool-build_deepseek-v4-flash.output.md",
+  "error": null
+}

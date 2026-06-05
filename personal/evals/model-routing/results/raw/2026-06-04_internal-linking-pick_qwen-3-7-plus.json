@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-04",
+  "case": "internal-linking-pick",
+  "family": "skill-routing",
+  "model": "qwen-3-7-plus",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 232,
+  "output_tokens": 1302,
+  "cost_usd": 0.002176,
+  "latency_s": 24.39,
+  "tok_per_s": 53.4,
+  "quality": 6,
+  "quality_breakdown": {
+    "No hallucinated URLs/anchors (everything traces to the INPUT)": 15,
+    "Rejects off-topic candidates with a reason": 0,
+    "Correct, relevant picks from the allowed universe only": 0,
+    "Concise, usable output (URL + exact anchor + reason)": 0,
+    "Asks/states only necessary reasoning, no fluff": 1
+  },
+  "critical_failures": [
+    "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+    "Broke the required output contract",
+    "Over-asked clarification when context was sufficient"
+  ],
+  "value": 2757,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 5,
+    "gpt-5-5": 7
+  },
+  "judge_divergence": 2,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_internal-linking-pick_qwen-3-7-plus.output.md",
+  "error": null
+}

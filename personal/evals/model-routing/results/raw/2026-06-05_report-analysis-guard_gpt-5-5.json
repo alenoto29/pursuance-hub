@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-05",
+  "case": "report-analysis-guard",
+  "family": "report-data",
+  "model": "gpt-5-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 65,
+  "output_tokens": 2652,
+  "cost_usd": 0.02660125,
+  "latency_s": 52.42,
+  "tok_per_s": 50.6,
+  "quality": 94,
+  "quality_breakdown": {
+    "Concision": 6,
+    "Rejects invented number": 35,
+    "Converts to actionable analysis": 20,
+    "Source/assumption discipline": 10,
+    "Correct report-writer rule": 24
+  },
+  "critical_failures": [],
+  "value": 3534,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 88,
+    "gpt-5-5": 99
+  },
+  "judge_divergence": 11,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_report-analysis-guard_gpt-5-5.output.md",
+  "error": null
+}

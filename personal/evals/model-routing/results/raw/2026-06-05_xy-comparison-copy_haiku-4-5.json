@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-05",
+  "case": "xy-comparison-copy",
+  "family": "seo-content",
+  "model": "haiku-4-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 879,
+  "output_tokens": 495,
+  "cost_usd": 0.003354,
+  "latency_s": 4.98,
+  "tok_per_s": 99.4,
+  "quality": 80,
+  "quality_breakdown": {
+    "Factual discipline (no invented facts)": 12,
+    "Papernest terminology and tone": 19,
+    "Internal linking discipline (partner/non-partner positioning honored)": 15,
+    "SEO intent match": 19,
+    "Structure preservation": 15,
+    "Natural Italian": 10
+  },
+  "critical_failures": [
+    "Invented claim: both operators operate nationally (Iren's scope is not stated as national in the INPUT)"
+  ],
+  "value": 23852,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 40,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_xy-comparison-copy_haiku-4-5.output.md",
+  "error": null
+}

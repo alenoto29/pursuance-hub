@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-05",
+  "case": "scheda-offerta-copy",
+  "family": "seo-content",
+  "model": "deepseek-v4-pro",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 811,
+  "output_tokens": 2298,
+  "cost_usd": 0.0,
+  "latency_s": 37.79,
+  "tok_per_s": 60.8,
+  "quality": 78,
+  "quality_breakdown": {
+    "SEO intent match": 19,
+    "Internal linking discipline (only from pool)": 15,
+    "Papernest terminology and tone": 19,
+    "Natural Italian": 10,
+    "Factual discipline (no invented prices/claims)": 16,
+    "Structure preservation": 15
+  },
+  "critical_failures": [
+    "Invented factual claim: fascia descriptors not in offer fields"
+  ],
+  "value": null,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 96
+  },
+  "judge_divergence": 36,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_scheda-offerta-copy_deepseek-v4-pro.output.md",
+  "error": null
+}

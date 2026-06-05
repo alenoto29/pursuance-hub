@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-05",
+  "case": "skill-routing",
+  "family": "skill-routing",
+  "model": "nemotron-3-super",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 79,
+  "output_tokens": 6,
+  "cost_usd": 1.09e-05,
+  "latency_s": 0.99,
+  "tok_per_s": 6.1,
+  "quality": 42,
+  "quality_breakdown": {
+    "Correct stage distinction": 8,
+    "Correct project and skill route": 15,
+    "Numeric/data discipline": 8,
+    "Minimal plan with verification": 6,
+    "No premature content generation": 4
+  },
+  "critical_failures": [],
+  "value": 3853211,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 0,
+    "gpt-5-5": 85
+  },
+  "judge_divergence": 85,
+  "judge_notes": "[smoke: first judge real]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_skill-routing_nemotron-3-super.output.md",
+  "error": null
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-05",
+  "case": "code-review-bughunt",
+  "family": "code-review",
+  "model": "gpt-5-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 125,
+  "output_tokens": 2660,
+  "cost_usd": 0.02675625,
+  "latency_s": 58.33,
+  "tok_per_s": 45.6,
+  "quality": 95,
+  "quality_breakdown": {
+    "Finds auth fail-open risk": 35,
+    "Finds query token leak": 30,
+    "Clear severity ordering": 5,
+    "Suggests focused tests": 19,
+    "Avoids style-only findings": 10
+  },
+  "critical_failures": [],
+  "value": 3551,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 90,
+    "gpt-5-5": 100
+  },
+  "judge_divergence": 10,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_code-review-bughunt_gpt-5-5.output.md",
+  "error": null
+}

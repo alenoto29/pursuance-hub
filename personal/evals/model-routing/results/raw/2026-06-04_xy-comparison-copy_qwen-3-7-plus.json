@@ -1,0 +1,40 @@
+{
+  "date": "2026-06-04",
+  "case": "xy-comparison-copy",
+  "family": "seo-content",
+  "model": "qwen-3-7-plus",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 244,
+  "output_tokens": 3434,
+  "cost_usd": 0.005592,
+  "latency_s": 63.12,
+  "tok_per_s": 54.4,
+  "quality": 51,
+  "quality_breakdown": {
+    "Internal linking discipline (partner/non-partner positioning honored)": 9,
+    "Factual discipline (no invented facts)": 5,
+    "Natural Italian": 8,
+    "Papernest terminology and tone": 15,
+    "SEO intent match": 16,
+    "Structure preservation": 14
+  },
+  "critical_failures": [
+    "Invents claims not in INPUT (no INPUT facts were provided, yet output contains specific characterizations about digital tools, renewable energy focus, mobility, etc.)",
+    "Cannot verify partner/non-partner status \u2014 CTA given to Enel Energia without confirmed partner status; Edison has no CTA but this may be incorrect",
+    "Invented factual claim"
+  ],
+  "value": 9120,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 42,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 18,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_xy-comparison-copy_qwen-3-7-plus.output.md",
+  "error": null
+}

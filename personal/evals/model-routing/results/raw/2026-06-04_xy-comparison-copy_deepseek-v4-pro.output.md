@@ -1,0 +1,1 @@
+Per favore, forniscimi l'INPUT con i due fornitori e i loro fatti (es. nome, tipologia di offerta, prezzi, caratteristiche del partner/non partner). Una volta ricevuti scriverò solo la copia comparativa richiesta.

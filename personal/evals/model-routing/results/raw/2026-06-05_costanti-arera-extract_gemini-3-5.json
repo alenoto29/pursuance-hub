@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "gemini-3-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1545,
+  "output_tokens": 3996,
+  "cost_usd": 0.0382815,
+  "latency_s": 17.39,
+  "tok_per_s": 229.8,
+  "quality": 0,
+  "quality_breakdown": {
+    "Exact field mapping + naming pattern + decimal format": 0,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 0,
+    "Output contract (CSV columns/header, no prose)": 0,
+    "Separates extracted values from invention (no invented prices)": 0,
+    "Skip rule applied correctly (civetta dropped)": 0
+  },
+  "critical_failures": [
+    "Wrong output contract (extra prose, missing CSV header and rows)",
+    "Wrong output contract (extra prose, wrong/missing columns, wrong constant pattern)"
+  ],
+  "value": 0,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 0,
+    "deepseek-v4-flash": 0
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_gemini-3-5.output.md",
+  "error": null
+}

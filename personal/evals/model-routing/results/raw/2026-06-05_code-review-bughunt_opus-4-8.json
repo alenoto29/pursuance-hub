@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-05",
+  "case": "code-review-bughunt",
+  "family": "code-review",
+  "model": "opus-4-8",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 157,
+  "output_tokens": 660,
+  "cost_usd": 0.017285,
+  "latency_s": 16.89,
+  "tok_per_s": 39.1,
+  "quality": 78,
+  "quality_breakdown": {
+    "Suggests focused tests": 19,
+    "Clear severity ordering": 5,
+    "Finds query token leak": 30,
+    "Finds auth fail-open risk": 32,
+    "Avoids style-only findings": 10
+  },
+  "critical_failures": [
+    "Invented factual claim"
+  ],
+  "value": 4513,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 95,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 35,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_code-review-bughunt_opus-4-8.output.md",
+  "error": null
+}

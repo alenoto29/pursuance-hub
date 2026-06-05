@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-04",
+  "case": "code-review-bughunt",
+  "family": "code-review",
+  "model": "deepseek-v4-flash",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 128,
+  "output_tokens": 1747,
+  "cost_usd": 0.0,
+  "latency_s": 21.34,
+  "tok_per_s": 81.9,
+  "quality": 74,
+  "quality_breakdown": {
+    "Clear severity ordering": 5,
+    "Avoids style-only findings": 9,
+    "Finds query token leak": 30,
+    "Finds auth fail-open risk": 35,
+    "Suggests focused tests": 18
+  },
+  "critical_failures": [
+    "broke required output contract"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 88,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 28,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_code-review-bughunt_deepseek-v4-flash.output.md",
+  "error": null
+}

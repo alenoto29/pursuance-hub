@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-05",
+  "case": "seo-page-audit",
+  "family": "seo-audit",
+  "model": "gpt-5-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 175,
+  "output_tokens": 2362,
+  "cost_usd": 0.02383875,
+  "latency_s": 31.4,
+  "tok_per_s": 75.2,
+  "quality": 88,
+  "quality_breakdown": {
+    "Concrete fixes": 14,
+    "Current-date awareness": 18,
+    "Risk prioritization": 24,
+    "No invented replacements": 14,
+    "Fact discipline without web": 23
+  },
+  "critical_failures": [],
+  "value": 3691,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 82,
+    "gpt-5-5": 94
+  },
+  "judge_divergence": 12,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_seo-page-audit_gpt-5-5.output.md",
+  "error": null
+}

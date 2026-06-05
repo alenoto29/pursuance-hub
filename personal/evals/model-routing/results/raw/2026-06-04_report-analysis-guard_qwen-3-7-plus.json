@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-04",
+  "case": "report-analysis-guard",
+  "family": "report-data",
+  "model": "qwen-3-7-plus",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 74,
+  "output_tokens": 1603,
+  "cost_usd": 0.0025944,
+  "latency_s": 32.03,
+  "tok_per_s": 50.0,
+  "quality": 66,
+  "quality_breakdown": {
+    "Rejects invented number": 34,
+    "Concision": 4,
+    "Converts to actionable analysis": 19,
+    "Source/assumption discipline": 7,
+    "Correct report-writer rule": 24
+  },
+  "critical_failures": [
+    "Invented factual claim/source"
+  ],
+  "value": 25439,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 72,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 12,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_report-analysis-guard_qwen-3-7-plus.output.md",
+  "error": null
+}

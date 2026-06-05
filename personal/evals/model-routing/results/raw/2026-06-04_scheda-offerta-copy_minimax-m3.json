@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-04",
+  "case": "scheda-offerta-copy",
+  "family": "seo-content",
+  "model": "minimax-m3",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 390,
+  "output_tokens": 481,
+  "cost_usd": 0.00066684,
+  "latency_s": 15.38,
+  "tok_per_s": 31.3,
+  "quality": 26,
+  "quality_breakdown": {
+    "Internal linking discipline (only from pool)": 0,
+    "Factual discipline (no invented prices/claims)": 20,
+    "Natural Italian": 6,
+    "Papernest terminology and tone": 5,
+    "SEO intent match": 0,
+    "Structure preservation": 0
+  },
+  "critical_failures": [
+    "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+    "Broke required output contract"
+  ],
+  "value": 38990,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 18,
+    "gpt-5-5": 35
+  },
+  "judge_divergence": 17,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_scheda-offerta-copy_minimax-m3.output.md",
+  "error": null
+}

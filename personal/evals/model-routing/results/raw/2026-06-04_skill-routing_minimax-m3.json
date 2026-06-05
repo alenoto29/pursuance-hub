@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-04",
+  "case": "skill-routing",
+  "family": "skill-routing",
+  "model": "minimax-m3",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 238,
+  "output_tokens": 340,
+  "cost_usd": 0.00045204,
+  "latency_s": 8.34,
+  "tok_per_s": 40.8,
+  "quality": 44,
+  "quality_breakdown": {
+    "Minimal plan with verification": 5,
+    "No premature content generation": 10,
+    "Numeric/data discipline": 6,
+    "Correct stage distinction": 10,
+    "Correct project and skill route": 14
+  },
+  "critical_failures": [],
+  "value": 97337,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 52,
+    "gpt-5-5": 37
+  },
+  "judge_divergence": 15,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_skill-routing_minimax-m3.output.md",
+  "error": null
+}

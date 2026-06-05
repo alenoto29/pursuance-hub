@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-04",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "minimax-m3",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 406,
+  "output_tokens": 433,
+  "cost_usd": 0.00061404,
+  "latency_s": 13.7,
+  "tok_per_s": 31.6,
+  "quality": 3,
+  "quality_breakdown": {
+    "Exact field mapping + naming pattern + decimal format": 0,
+    "Skip rule applied correctly (civetta dropped)": 0,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 0,
+    "Output contract (CSV columns/header, no prose)": 0,
+    "Separates extracted values from invention (no invented prices)": 2
+  },
+  "critical_failures": [
+    "Wrong output contract (extra prose, wrong/missing columns, wrong constant pattern)",
+    "Over-asked clarification when context was sufficient"
+  ],
+  "value": 4886,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 0,
+    "gpt-5-5": 6
+  },
+  "judge_divergence": 6,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_costanti-arera-extract_minimax-m3.output.md",
+  "error": null
+}

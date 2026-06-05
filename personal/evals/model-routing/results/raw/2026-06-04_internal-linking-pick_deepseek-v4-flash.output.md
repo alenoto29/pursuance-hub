@@ -1,0 +1,1 @@
+I need the actual INPUT containing the page context and the list of candidate links (URLs + suggested anchors) to proceed with the selection. Please provide that data so I can apply the rules and return the correct picks.

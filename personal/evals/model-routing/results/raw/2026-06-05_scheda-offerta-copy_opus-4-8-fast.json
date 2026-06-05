@@ -1,0 +1,40 @@
+{
+  "date": "2026-06-05",
+  "case": "scheda-offerta-copy",
+  "family": "seo-content",
+  "model": "opus-4-8-fast",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1217,
+  "output_tokens": 843,
+  "cost_usd": 0.05432,
+  "latency_s": 3.97,
+  "tok_per_s": 212.3,
+  "quality": 80,
+  "quality_breakdown": {
+    "Natural Italian": 10,
+    "Internal linking discipline (only from pool)": 15,
+    "SEO intent match": 20,
+    "Papernest terminology and tone": 20,
+    "Structure preservation": 15,
+    "Factual discipline (no invented prices/claims)": 15,
+    "Factual discipline": 20,
+    "Internal linking discipline": 15
+  },
+  "critical_failures": [
+    "Invented factual claim about PLACET prices being freely set by Fornitore"
+  ],
+  "value": 1473,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 40,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_scheda-offerta-copy_opus-4-8-fast.output.md",
+  "error": null
+}

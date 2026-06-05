@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo Optimization Simulation</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a22;
+      --panel-2: #1f2430;
+      --line: #303747;
+      --text: #d7dce8;
+      --muted: #8f98aa;
+      --faint: #5f687a;
+      --blue: #4ea1ff;
+      --green: #6bd68a;
+      --yellow: #e8be5b;
+      --red: #ff6b6b;
+      --cyan: #6fd6ff;
+      --purple: #b89cff;
+      --shadow: rgba(0, 0, 0, 0.32);
+      --mono: "SFMono-Regular", "Cascadia Mono", "Menlo", "Consolas", monospace;
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    body {
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 48px minmax(220px, 280px) minmax(0, 1fr);
+      grid-template-rows: 38px minmax(0, 1fr) 26px;
+      height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(78, 161, 255, 0.08), transparent 28%),
+        radial-gradient(circle at 82% 10%, rgba(107, 214, 138, 0.09), transparent 30%),
+        var(--bg);
+    }
+
+    .titlebar {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 328px minmax(0, 1fr) 280px;
+      align-items: center;
+      height: 38px;
+      background: #0b0d12;
+      border-bottom: 1px solid #242a36;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .traffic {
+      display: flex;
+      gap: 8px;
+      padding-left: 14px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #febc2e; }
+    .dot.green { background: #28c840; }
+
+    .cmd {
+      justify-self: center;
+      width: min(560px, 82%);
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #2d3443;
+      background: #151922;
+      color: #aab3c4;
+    }
+
+    .meta {
+      justify-self: end;
+      padding-right: 14px;
+      color: #6d7688;
+    }
+
+    .activity {
+      grid-row: 2;
+      background: #10131a;
+      border-right: 1px solid #252b38;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+    .activity button {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      color: #7e8797;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 19px;
+      cursor: pointer;
+      border-left: 2px solid transparent;
+    }
+
+    .activity button.active {
+      color: var(--text);
+      border-left-color: var(--blue);
+      background: #171b24;
+    }
+
+    .sidebar {
+      grid-row: 2;
+      background: #151923;
+      border-right: 1px solid #252b38;
+      min-width: 0;
+      overflow: auto;
+    }
+
+    .side-title {
+      padding: 14px 16px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #a3abb9;
+    }
+
+    .tree {
+      padding: 0 8px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .tree button {
+      width: 100%;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      border: 0;
+      color: var(--text);
+      background: transparent;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .tree button:hover,
+    .tree button.active {
+      background: #222837;
+    }
+
+    .tree .depth-1 { padding-left: 20px; }
+    .tree .depth-2 { padding-left: 36px; }
+    .tree .muted { color: var(--muted); }
+    .ico { width: 16px; color: var(--yellow); text-align: center; flex: 0 0 16px; }
+    .ico.file { color: var(--blue); }
+    .ico.rule { color: var(--green); }
+    .ico.warn { color: var(--red); }
+
+    .main {
+      grid-row: 2;
+      display: grid;
+      grid-template-rows: 36px minmax(0, 1fr);
+      min-width: 0;
+      background: rgba(15, 17, 23, 0.88);
+    }
+
+    .tabs {
+      display: flex;
+      min-width: 0;
+      overflow-x: auto;
+      background: #11141c;
+      border-bottom: 1px solid #252b38;
+    }
+
+    .tab {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      border-right: 1px solid #252b38;
+      color: #aeb6c6;
+      background: #151923;
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      color: var(--text);
+      background: #1c212c;
+      border-top: 2px solid var(--blue);
+    }
+
+    .workspace {
+      overflow: auto;
+      padding: 24px;
+    }
+
+    .doc {
+      max-width: 1180px;
+      margin: 0 auto 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .headline,
+    .panel,
+    .change,
+    .metric,
+    .matrix,
+    .terminal {
+      border: 1px solid var(--line);
+      background: rgba(23, 26, 34, 0.92);
+      box-shadow: 0 16px 40px var(--shadow);
+    }
+
+    .headline {
+      padding: 28px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      max-width: 780px;
+      font-size: clamp(34px, 5vw, 76px);
+      line-height: 0.92;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #f1f4fa;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: #b9c1cf;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      padding: 14px;
+      min-height: 86px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      color: #ffffff;
+      font-family: var(--mono);
+      margin-bottom: 8px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .panel {
+      padding: 20px;
+      grid-column: span 6;
+    }
+
+    .panel.full { grid-column: 1 / -1; }
+    .panel.third { grid-column: span 4; }
+
+    .tagline {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: #b9c1cf;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .list li { margin: 8px 0; }
+
+    .code {
+      font-family: var(--mono);
+      color: #cfd6e5;
+      background: #10141d;
+      border: 1px solid #2a3140;
+      padding: 14px;
+      overflow: auto;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .change {
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      min-height: 170px;
+    }
+
+    .change-side {
+      border-right: 1px solid var(--line);
+      padding: 18px;
+      background: #151a24;
+    }
+
+    .change-body {
+      padding: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border: 1px solid #3a4254;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #dce3f0;
+      background: #111620;
+      margin: 0 6px 6px 0;
+    }
+
+    .badge.hot { border-color: rgba(255, 107, 107, 0.56); color: #ff9a9a; }
+    .badge.win { border-color: rgba(107, 214, 138, 0.56); color: #93e4aa; }
+    .badge.mid { border-color: rgba(232, 190, 91, 0.56); color: #f0cf80; }
+    .badge.info { border-color: rgba(111, 214, 255, 0.56); color: #9fe5ff; }
+
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mini {
+      border: 1px solid #2f3747;
+      background: #111620;
+      padding: 13px;
+      min-height: 132px;
+    }
+
+    .mini h4 {
+      margin: 0 0 8px;
+      color: #f0f3f9;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    .mini p {
+      font-size: 13px;
+      margin: 0;
+      color: #aeb7c8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      color: #c4ccda;
+    }
+
+    th, td {
+      border: 1px solid #303747;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #f1f4fa;
+      background: #151b25;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .bar {
+      height: 8px;
+      background: #293142;
+      margin-top: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--w);
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+      counter-reset: step;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 150px;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #303747;
+      background: #111620;
+      padding: 12px;
+    }
+
+    .step:before {
+      counter-increment: step;
+      content: counter(step);
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: #202838;
+      color: var(--cyan);
+      font-family: var(--mono);
+      border: 1px solid #3a465d;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #f1f4fa;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .terminal {
+      font-family: var(--mono);
+      padding: 16px;
+      color: #b7ffca;
+      background: #080b10;
+      line-height: 1.7;
+      font-size: 12px;
+      overflow: auto;
+    }
+
+    .terminal .muted { color: #6c7482; }
+    .terminal .yellow { color: #f2c66a; }
+    .terminal .red { color: #ff8787; }
+    .terminal .blue { color: #8bc7ff; }
+
+    .statusbar {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      background: #0e639c;
+      color: white;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 920px) {
+      body { overflow: auto; }
+      .app {
+        min-height: 100vh;
+        height: auto;
+        grid-template-columns: 42px minmax(0, 1fr);
+        grid-template-rows: 38px auto minmax(0, 1fr) 26px;
+      }
+
+      .titlebar {
+        grid-template-columns: 96px minmax(0, 1fr);
+      }
+
+      .meta { display: none; }
+      .cmd { justify-self: stretch; width: auto; margin-right: 10px; }
+      .activity { grid-row: 2 / 4; }
+      .sidebar {
+        grid-column: 2;
+        grid-row: 2;
+        max-height: 260px;
+        border-bottom: 1px solid #252b38;
+      }
+      .main {
+        grid-column: 2;
+        grid-row: 3;
+      }
+      .hero,
+      .summary,
+      .cols,
+      .change,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .panel,
+      .panel.third,
+      .panel.full {
+        grid-column: 1;
+      }
+      .change {
+        display: block;
+      }
+      .change-side {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .step {
+        grid-template-columns: 36px minmax(0, 1fr);
+      }
+      .step .badge {
+        grid-column: 2;
+      }
+      .workspace {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="traffic">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="cmd">pursuance-hub / simulated repo optimization</div>
+      <div class="meta">readonly plan &middot; 2026-06-04</div>
+    </header>
+
+    <nav class="activity" aria-label="Activity bar">
+      <button class="active" data-target="overview" title="Overview">E</button>
+      <button data-target="changes" title="Changes">C</button>
+      <button data-target="sequence" title="Sequence">S</button>
+      <button data-target="risks" title="Risks">R</button>
+    </nav>
+
+    <aside class="sidebar">
+      <div class="side-title">Explorer</div>
+      <div class="tree" id="tree">
+        <button class="active" data-target="overview"><span class="ico">v</span>pursuance-hub</button>
+        <button class="depth-1" data-target="overview"><span class="ico file">#</span>README.operativo.md</button>
+        <button class="depth-1" data-target="changes"><span class="ico">v</span>_proposed_changes</button>
+        <button class="depth-2" data-target="change-gate"><span class="ico rule">+</span>01-route-gates.md</button>
+        <button class="depth-2" data-target="change-score"><span class="ico rule">+</span>02-shipping-scoreboard.md</button>
+        <button class="depth-2" data-target="change-archive"><span class="ico rule">+</span>03-project-archive.md</button>
+        <button class="depth-2" data-target="change-skill"><span class="ico rule">+</span>04-skill-registry.md</button>
+        <button class="depth-2" data-target="change-public"><span class="ico rule">+</span>05-team-facing-layer.md</button>
+        <button class="depth-1" data-target="sequence"><span class="ico">v</span>execution</button>
+        <button class="depth-2" data-target="sequence"><span class="ico file">1</span>first-30-days.md</button>
+        <button class="depth-2" data-target="matrix"><span class="ico file">2</span>decision-matrix.csv</button>
+        <button class="depth-1" data-target="risks"><span class="ico warn">!</span>tradeoffs-and-risks.md</button>
+        <button class="depth-1" data-target="forgotten"><span class="ico file">?</span>forgotten-insights.md</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="tabs" id="tabs">
+        <div class="tab active" data-target="overview">README.operativo.md</div>
+        <div class="tab" data-target="changes">changes.plan</div>
+        <div class="tab" data-target="sequence">first-30-days.md</div>
+        <div class="tab" data-target="risks">risks.md</div>
+      </div>
+
+      <section class="workspace">
+        <article class="doc view" id="overview">
+          <div class="hero">
+            <section class="headline">
+              <div>
+                <div class="kicker">Simulation, not implementation</div>
+                <h1>Ridurre controllo inutile. Aumentare output finito.</h1>
+                <p>Se potessi cambiare il repo liberamente, non lo renderei piu' sofisticato. Lo renderei piu' difficile da usare come rifugio architetturale e piu' facile da usare come macchina di shipping.</p>
+              </div>
+              <div class="tagline">Tesi: il sistema e' gia' forte. Il collo di bottiglia non e' potenza, e' selezione, chiusura e traducibilita' per gli altri.</div>
+            </section>
+            <section class="summary">
+              <div class="metric"><strong>119</strong><span>File SKILL.md trovati. Segnale di leva, ma anche superficie cognitiva alta.</span></div>
+              <div class="metric"><strong>44</strong><span>Entrypoint agent/Claude. Buono per contesto locale, rischioso se ogni task parte da un pre-flight lungo.</span></div>
+              <div class="metric"><strong>20</strong><span>ADR in vault/decisions. Il paper trail esiste: ora serve collegarlo a decisioni vive.</span></div>
+              <div class="metric"><strong>658</strong><span>File nel corpus graphify. Il grafo ha senso, ma va usato come mappa, non come altra dashboard da curare.</span></div>
+            </section>
+          </div>
+
+          <div class="grid">
+            <section class="panel">
+              <h2>Diagnosi</h2>
+              <p>Il repo riflette una persona con ottimo istinto sistemico, ma con un rischio chiaro: ogni problema puo' diventare occasione per costruire una nuova procedura. L'intervento migliore non e' "riordinare tutto"; e' introdurre freni espliciti alla complessita'.</p>
+              <ul class="list">
+                <li>Troppi percorsi per arrivare alla stessa azione: skill routing, CLAUDE locali, OpenSpec, ADR, graphify, contract check.</li>
+                <li>Molti progetti sono ben nominati, ma il loro stato di vita non e' leggibile a colpo d'occhio.</li>
+                <li>Le regole proteggono dalla rottura, ma possono rallentare task piccoli.</li>
+                <li>Il sistema e' molto tuo: utile a te, meno immediato per un collega.</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <h2>Principio guida</h2>
+              <div class="code">if task_value &lt; workflow_cost:
+    use simple path
+else:
+    use full pipeline
+
+every active project must answer:
+    owner, next action, done criterion, last shipped output
+
+every skill must justify:
+    why not just a checklist?</div>
+            </section>
+
+            <section class="panel third">
+              <h3>Pain point 1</h3>
+              <p><strong>Over-engineering.</strong> Soluzione: gate "simple path first" prima di creare skill, ADR o OpenSpec.</p>
+            </section>
+            <section class="panel third">
+              <h3>Pain point 2</h3>
+              <p><strong>Troppe iniziative.</strong> Soluzione: stato progetto obbligatorio: live, incubating, parked, archive, scratch.</p>
+            </section>
+            <section class="panel third">
+              <h3>Pain point 3</h3>
+              <p><strong>Valore non misurato.</strong> Soluzione: scoreboard output: ship, adoption, reuse, revenue/SEO signal.</p>
+            </section>
+          </div>
+
+          <section class="terminal">
+            <span class="muted">$ simulated diff --summary</span><br>
+            <span class="blue">add</span> docs/OPERATING_INDEX.md<br>
+            <span class="blue">add</span> docs/SHIPPING_SCOREBOARD.md<br>
+            <span class="blue">add</span> docs/COMPLEXITY_BUDGET.md<br>
+            <span class="yellow">update</span> personal/skills/ROUTING.md with friction labels<br>
+            <span class="yellow">update</span> work/PROJECTS_INACTIVE.md into project lifecycle registry<br>
+            <span class="red">remove later</span> stale duplicate routes, abandoned scratch roots, unreferenced visualizations<br>
+          </section>
+        </article>
+
+        <article class="doc view hidden" id="changes">
+          <section class="headline">
+            <div>
+              <div class="kicker">Five changes I would actually make</div>
+              <h1>Non piu' sistema. Migliore attrito.</h1>
+              <p>Qui sotto non ci sono refactor cosmetici. Sono cambi che attaccano direttamente i difetti: complicare, accumulare, non chiudere, rendere il lavoro poco leggibile agli altri.</p>
+            </div>
+          </section>
+
+          <section class="change" id="change-gate">
+            <div class="change-side">
+              <span class="badge hot">priority 1</span>
+              <span class="badge info">governance</span>
+              <h3>Route Gates</h3>
+              <p class="tagline">Un semaforo prima del routing.</p>
+            </div>
+            <div class="change-body">
+              <h2>Creare `docs/COMPLEXITY_BUDGET.md`</h2>
+              <p>Ogni task passa da una scelta secca: quick edit, checklist, skill, OpenSpec, ADR. Il punto non e' aggiungere un'altra regola, ma impedire che il percorso pesante parta di default.</p>
+              <div class="cols">
+                <div class="mini"><h4>Pro</h4><p>Riduce rituali inutili. Ti obbliga a dichiarare perche' serve una pipeline invece di una modifica diretta.</p></div>
+                <div class="mini"><h4>Contro</h4><p>All'inizio puo' sembrare un'altra burocrazia. Va tenuto a una pagina, altrimenti fallisce.</p></div>
+                <div class="mini"><h4>Insight</h4><p>La tua regola piu' importante dovrebbe essere: "la via semplice e' il default finche' non fallisce".</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="change" id="change-score">
+            <div class="change-side">
+              <span class="badge hot">priority 1</span>
+              <span class="badge win">shipping</span>
+              <h3>Shipping Scoreboard</h3>
+              <p class="tagline">Misura output, non architettura.</p>
+            </div>
+            <div class="change-body">
+              <h2>Creare `docs/SHIPPING_SCOREBOARD.md`</h2>
+              <p>Una tabella unica con progetto, ultimo output spedito, prossimo output, data limite, metrica di successo, stato. Se un progetto non ha prossimo output concreto, non e' active.</p>
+              <div class="cols">
+                <div class="mini"><h4>Pro</h4><p>Trasforma il repo da inventario di idee a backlog operativo. Fa emergere subito iniziative al 70%.</p></div>
+                <div class="mini"><h4>Contro</h4><p>Richiede disciplina settimanale. Senza update diventa l'ennesimo documento stale.</p></div>
+                <div class="mini"><h4>Insight</h4><p>Per te la metrica chiave non e' "quante skill ho", ma "quali output hanno cambiato una decisione o generato lavoro riusabile".</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="change" id="change-archive">
+            <div class="change-side">
+              <span class="badge mid">priority 2</span>
+              <span class="badge info">structure</span>
+              <h3>Lifecycle Registry</h3>
+              <p class="tagline">Active deve voler dire active.</p>
+            </div>
+            <div class="change-body">
+              <h2>Estendere `work/PROJECTS_INACTIVE.md` in registro unico</h2>
+              <p>Ogni progetto entra in una delle cinque categorie: live, active, incubating, parked, archive. Il cambiamento reale: molte cartelle restano dove sono, ma perdono lo status mentale di "cosa aperta".</p>
+              <div class="cols">
+                <div class="mini"><h4>Pro</h4><p>Riduce rumore e senso di debito. Ti permette di dire no senza cancellare lavoro utile.</p></div>
+                <div class="mini"><h4>Contro</h4><p>Classificare puo' essere emotivamente fastidioso: alcune idee belle finiranno parked.</p></div>
+                <div class="mini"><h4>Insight</h4><p>Il problema non e' avere tante cartelle. E' non distinguere tra asset, esperimento, prodotto e archivio.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="change" id="change-skill">
+            <div class="change-side">
+              <span class="badge mid">priority 2</span>
+              <span class="badge win">skills</span>
+              <h3>Skill Registry</h3>
+              <p class="tagline">119 skill devono pesare meno.</p>
+            </div>
+            <div class="change-body">
+              <h2>Aggiungere stato e costo a `personal/skills/ROUTING.md`</h2>
+              <p>Non basta sapere quale skill usare. Serve sapere quanto costa attivarla: lookup, deterministic, editorial, long-horizon, human-gate. Questo evita di usare una motosega per una vite.</p>
+              <div class="cols">
+                <div class="mini"><h4>Pro</h4><p>Il routing diventa una matrice di scelta, non solo una rubrica. Aiuta anche altri agenti.</p></div>
+                <div class="mini"><h4>Contro</h4><p>La tabella si allunga. Va protetta con contract check, altrimenti degrada.</p></div>
+                <div class="mini"><h4>Insight</h4><p>Una skill matura non e' quella piu' lunga: e' quella che elimina ambiguita' senza inventare lavoro.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="change" id="change-public">
+            <div class="change-side">
+              <span class="badge mid">priority 3</span>
+              <span class="badge info">team</span>
+              <h3>Team Layer</h3>
+              <p class="tagline">Rendere vendibile il sistema.</p>
+            </div>
+            <div class="change-body">
+              <h2>Creare `docs/TEAM_README.md` separato dal tuo operating system</h2>
+              <p>Un collega non deve capire il tuo intero sistema per usare un output. Serve una facciata pubblica: cosa fa, input richiesto, output, tempo atteso, esempio. Niente filosofia interna.</p>
+              <div class="cols">
+                <div class="mini"><h4>Pro</h4><p>Migliora adozione, percezione e collaborazione. Ti protegge dall'effetto "sistema opaco".</p></div>
+                <div class="mini"><h4>Contro</h4><p>Richiede tagliare spiegazioni a cui sei affezionato. Il documento deve essere piu' semplice del sistema.</p></div>
+                <div class="mini"><h4>Insight</h4><p>Se una cosa e' utile ma non e' spiegabile in 90 secondi, in azienda spesso non esiste.</p></div>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <article class="doc view hidden" id="sequence">
+          <section class="headline">
+            <div>
+              <div class="kicker">First 30 days</div>
+              <h1>Ordine giusto: tagliare attrito prima di spostare cartelle.</h1>
+              <p>Non partirei da rename e cleanup. Partirei da regole di decisione e visibilita' dello stato, perche' sono reversibili e danno subito feedback.</p>
+            </div>
+          </section>
+
+          <section class="panel full">
+            <h2>Sequenza consigliata</h2>
+            <div class="timeline">
+              <div class="step">
+                <div><strong>Inventario active reale</strong><span>Segna ogni progetto come live, active, incubating, parked, archive.</span></div>
+                <span class="badge hot">2 ore</span>
+              </div>
+              <div class="step">
+                <div><strong>Scoreboard output</strong><span>Per ogni active: prossimo deliverable, done criterion, metrica, deadline.</span></div>
+                <span class="badge hot">mezza giornata</span>
+              </div>
+              <div class="step">
+                <div><strong>Complexity budget</strong><span>Definisci quando usare quick edit, checklist, skill, OpenSpec, ADR.</span></div>
+                <span class="badge mid">1 ora</span>
+              </div>
+              <div class="step">
+                <div><strong>Skill friction labels</strong><span>Aggiungi costo operativo alle righe piu' usate di ROUTING.md, non a tutte subito.</span></div>
+                <span class="badge mid">2 ore</span>
+              </div>
+              <div class="step">
+                <div><strong>Public layer</strong><span>Scrivi README team-facing per 3 workflow che vuoi far capire o adottare.</span></div>
+                <span class="badge info">1 giorno</span>
+              </div>
+              <div class="step">
+                <div><strong>Cleanup fisico</strong><span>Solo dopo: archivia stale roots, duplicati, file visual non operativi.</span></div>
+                <span class="badge info">quando serve</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid">
+            <div class="panel">
+              <h2>Cosa non farei subito</h2>
+              <ul class="list">
+                <li>Non rinominerei mezzo repo: alto rischio di rompere memoria, doc, script e path mentali.</li>
+                <li>Non unificherei tutte le skill: alcune duplicazioni sono isolamento utile.</li>
+                <li>Non cancellerei scratch: prima distinguerei scratch innocuo da output recuperabile.</li>
+                <li>Non farei una dashboard nuova per tutto: il problema non e' visualizzare di piu', e' decidere meglio.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h2>Definition of done</h2>
+              <ul class="list">
+                <li>In 60 secondi capisci quali 5 progetti sono davvero attivi.</li>
+                <li>In 30 secondi capisci il prossimo output di ciascun progetto active.</li>
+                <li>Un task piccolo non attiva una pipeline lunga per inerzia.</li>
+                <li>Un collega puo' capire 3 workflow senza leggere il tuo operating system.</li>
+              </ul>
+            </div>
+          </section>
+        </article>
+
+        <article class="doc view hidden" id="matrix">
+          <section class="headline">
+            <div>
+              <div class="kicker">Decision matrix</div>
+              <h1>Dove mettere energia.</h1>
+              <p>Valutazione pragmatica: impatto sul pain point, costo, reversibilita', rischio.</p>
+            </div>
+          </section>
+          <section class="matrix">
+            <table>
+              <thead>
+                <tr>
+                  <th>Intervento</th>
+                  <th>Impatto</th>
+                  <th>Costo</th>
+                  <th>Reversibilita'</th>
+                  <th>Rischio principale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Shipping scoreboard</td>
+                  <td>Molto alto<div class="bar" style="--w:92%"><span></span></div></td>
+                  <td>Basso</td>
+                  <td>Alta</td>
+                  <td>Diventa stale se non aggiornato ogni settimana.</td>
+                </tr>
+                <tr>
+                  <td>Complexity budget</td>
+                  <td>Alto<div class="bar" style="--w:84%"><span></span></div></td>
+                  <td>Basso</td>
+                  <td>Alta</td>
+                  <td>Si trasforma in altra regola invece di ridurre regole.</td>
+                </tr>
+                <tr>
+                  <td>Project lifecycle registry</td>
+                  <td>Alto<div class="bar" style="--w:78%"><span></span></div></td>
+                  <td>Medio</td>
+                  <td>Alta</td>
+                  <td>Classificazione ambigua per progetti ibridi.</td>
+                </tr>
+                <tr>
+                  <td>Skill friction labels</td>
+                  <td>Medio alto<div class="bar" style="--w:72%"><span></span></div></td>
+                  <td>Medio</td>
+                  <td>Alta</td>
+                  <td>ROUTING.md diventa troppo denso.</td>
+                </tr>
+                <tr>
+                  <td>Team-facing README</td>
+                  <td>Medio alto<div class="bar" style="--w:70%"><span></span></div></td>
+                  <td>Medio</td>
+                  <td>Alta</td>
+                  <td>Scriverlo per te invece che per il collega.</td>
+                </tr>
+                <tr>
+                  <td>Physical folder cleanup</td>
+                  <td>Medio<div class="bar" style="--w:48%"><span></span></div></td>
+                  <td>Alto</td>
+                  <td>Media</td>
+                  <td>Rottura path, link, memoria e script.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+
+        <article class="doc view hidden" id="risks">
+          <section class="headline">
+            <div>
+              <div class="kicker">Tradeoffs</div>
+              <h1>Ogni fix puo' diventare il difetto che combatte.</h1>
+              <p>La cura contro l'over-engineering puo' diventare altra governance. Serve una soglia di stop.</p>
+            </div>
+          </section>
+          <div class="grid">
+            <section class="panel">
+              <h2>Rischi dei cambi</h2>
+              <ul class="list">
+                <li><strong>Scoreboard:</strong> se lo aggiorni per perfezione, diventa lavoro finto. Deve restare brutale.</li>
+                <li><strong>Lifecycle:</strong> archiviare troppo presto puo' uccidere esplorazioni buone. Usa parked, non solo archive.</li>
+                <li><strong>Complexity budget:</strong> se supera una pagina, e' gia' fallito.</li>
+                <li><strong>Team layer:</strong> se contiene gergo da sistema personale, non aiuta davvero l'adozione.</li>
+              </ul>
+            </section>
+            <section class="panel">
+              <h2>Vincoli da rispettare</h2>
+              <ul class="list">
+                <li>Non rompere path canonici nei progetti Papernest live.</li>
+                <li>Non cancellare `.tmp/` dove puo' esserci writeback pendente.</li>
+                <li>Non semplificare togliendo gate legali o SEO realmente utili.</li>
+                <li>Non trasformare il repo in prodotto per altri se prima deve servire a te.</li>
+              </ul>
+            </section>
+            <section class="panel full">
+              <h2>La soglia di stop</h2>
+              <p>Mi fermerei quando il repo risponde a tre domande senza scavare: cosa sto spedendo questa settimana, cosa e' parcheggiato senza colpa, quale workflow posso spiegare a un collega in 90 secondi. Tutto il resto e' secondario.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="doc view hidden" id="forgotten">
+          <section class="headline">
+            <div>
+              <div class="kicker">Things you may be forgetting</div>
+              <h1>Il problema non e' solo organizzativo. E' reputazionale.</h1>
+              <p>Un sistema personale avanzato crea leva, ma crea anche una domanda implicita: gli altri capiscono che valore produce?</p>
+            </div>
+          </section>
+          <div class="grid">
+            <section class="panel third">
+              <h3>1. Narrative debt</h3>
+              <p>Hai debito narrativo quando il lavoro e' buono ma richiede troppe spiegazioni. Ogni workflow importante dovrebbe avere una storia breve: problema, input, output, impatto.</p>
+            </section>
+            <section class="panel third">
+              <h3>2. Maintenance tax</h3>
+              <p>Ogni skill nuova aggiunge tassa futura: routing, test prompt, gotchas, esempi, aggiornamenti. Se non riduce lavoro ricorrente, e' debito.</p>
+            </section>
+            <section class="panel third">
+              <h3>3. Political surface</h3>
+              <p>In team, la cosa sofisticata puo' sembrare minaccia o complicazione. Serve una facciata umile: "ti fa risparmiare 30 minuti", non "ho costruito un OS".</p>
+            </section>
+            <section class="panel">
+              <h2>Domande scomode da mettere nel repo</h2>
+              <ul class="list">
+                <li>Quale progetto cancellerei se dovessi dimezzare il carico mentale?</li>
+                <li>Quale workflow ha prodotto valore reale nelle ultime 2 settimane?</li>
+                <li>Quale skill uso per abitudine ma potrei sostituire con una checklist?</li>
+                <li>Quale output potrei mostrare al team senza spiegare il sistema dietro?</li>
+              </ul>
+            </section>
+            <section class="panel">
+              <h2>Regola personale proposta</h2>
+              <div class="code">A new workflow is allowed only if it:
+1. replaces a repeated manual task,
+2. has a named user,
+3. has a measurable output,
+4. can be explained without mentioning the agent stack.</div>
+            </section>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span>main* &nbsp; simulated-only &nbsp; no repo moves performed</span>
+      <span>HTML &nbsp; UTF-8 &nbsp; actionable strategy</span>
+    </footer>
+  </div>
+
+  <script>
+    const views = Array.from(document.querySelectorAll(".view"));
+    const navItems = Array.from(document.querySelectorAll("[data-target]"));
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+
+    function show(target) {
+      const mapped = {
+        "change-gate": "changes",
+        "change-score": "changes",
+        "change-archive": "changes",
+        "change-skill": "changes",
+        "change-public": "changes"
+      };
+      const viewId = mapped[target] || target;
+
+      views.forEach(view => view.classList.toggle("hidden", view.id !== viewId));
+      tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.target === viewId));
+      navItems.forEach(item => item.classList.toggle("active", item.dataset.target === target || item.dataset.target === viewId));
+
+      requestAnimationFrame(() => {
+        if (mapped[target]) {
+          const el = document.getElementById(target);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          document.querySelector(".workspace").scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    }
+
+    navItems.forEach(item => {
+      item.addEventListener("click", () => show(item.dataset.target));
+    });
+  </script>
+</body>
+</html>

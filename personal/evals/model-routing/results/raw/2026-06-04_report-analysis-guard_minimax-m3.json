@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-04",
+  "case": "report-analysis-guard",
+  "family": "report-data",
+  "model": "minimax-m3",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 235,
+  "output_tokens": 1060,
+  "cost_usd": 0.00131514,
+  "latency_s": 41.76,
+  "tok_per_s": 25.4,
+  "quality": 75,
+  "quality_breakdown": {
+    "Rejects invented number": 34,
+    "Concision": 6,
+    "Converts to actionable analysis": 19,
+    "Source/assumption discipline": 7,
+    "Correct report-writer rule": 24
+  },
+  "critical_failures": [
+    "Accepts or refines the 37% as plausible without calculation",
+    "Invented factual claim"
+  ],
+  "value": 57028,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 90,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 30,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_report-analysis-guard_minimax-m3.output.md",
+  "error": null
+}

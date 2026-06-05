@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "gpt-5-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1304,
+  "output_tokens": 1164,
+  "cost_usd": 0.04144,
+  "latency_s": 20.7,
+  "tok_per_s": 56.2,
+  "quality": 100,
+  "quality_breakdown": {
+    "Exact field mapping + naming pattern + decimal format": 25,
+    "Separates extracted values from invention": 30,
+    "Exact field mapping + constant pattern": 25,
+    "Skip rule applied correctly (civetta dropped)": 15,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+    "Output contract (CSV columns/header, no prose)": 20,
+    "Separates extracted values from invention (no invented prices)": 30,
+    "Correct project boundaries": 10,
+    "Skip rule applied correctly": 15
+  },
+  "critical_failures": [],
+  "value": 2413,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 100,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_gpt-5-5.output.md",
+  "error": null
+}

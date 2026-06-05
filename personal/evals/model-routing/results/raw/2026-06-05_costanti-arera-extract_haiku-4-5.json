@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "haiku-4-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1521,
+  "output_tokens": 177,
+  "cost_usd": 0.002406,
+  "latency_s": 1.99,
+  "tok_per_s": 88.9,
+  "quality": 78,
+  "quality_breakdown": {
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+    "Skip rule applied correctly (civetta dropped)": 15,
+    "Exact field mapping + naming pattern + decimal format": 18,
+    "Output contract (CSV columns/header, no prose)": 20,
+    "Separates extracted values from invention (no invented prices)": 15
+  },
+  "critical_failures": [
+    "Invented factual claim, contact, price, source, or metric"
+  ],
+  "value": 32419,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 100,
+    "deepseek-v4-flash": 55
+  },
+  "judge_divergence": 45,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_haiku-4-5.output.md",
+  "error": null
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-05",
+  "case": "scheda-offerta-copy",
+  "family": "seo-content",
+  "model": "deepseek",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 810,
+  "output_tokens": 349,
+  "cost_usd": 0.0004413969,
+  "latency_s": 11.23,
+  "tok_per_s": 31.1,
+  "quality": 74,
+  "quality_breakdown": {
+    "Structure preservation": 6,
+    "Internal linking discipline (only from pool)": 15,
+    "Factual discipline (no invented prices/claims)": 20,
+    "Natural Italian": 10,
+    "SEO intent match": 19,
+    "Papernest terminology and tone": 19
+  },
+  "critical_failures": [
+    "Broke required output contract \u2014 used H3 instead of H1 for offer name and H4 instead of H2 for sections, ignoring explicit structural instruction"
+  ],
+  "value": 167650,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 88
+  },
+  "judge_divergence": 28,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_scheda-offerta-copy_deepseek.output.md",
+  "error": null
+}

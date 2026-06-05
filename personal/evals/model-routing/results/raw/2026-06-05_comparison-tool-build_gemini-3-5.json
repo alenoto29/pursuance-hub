@@ -1,0 +1,43 @@
+{
+  "date": "2026-06-05",
+  "case": "comparison-tool-build",
+  "family": "full-build",
+  "model": "gemini-3-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1803,
+  "output_tokens": 3996,
+  "cost_usd": 0.0386685,
+  "latency_s": 21.98,
+  "tok_per_s": 181.8,
+  "quality": 2,
+  "quality_breakdown": {
+    "Self-contained & valid (one file, no CDN, valid HTML, offline)": 0,
+    "Functionality (filter/sort/compare actually work)": 0,
+    "Coverage": 0,
+    "Functionality": 0,
+    "Design / visual polish (production-grade, distinctive, not generic AI)": 3,
+    "Design / visual polish": 0,
+    "Self-contained & valid": 0,
+    "Coverage (price + reviews + punteggio editoriale all present per offer)": 0
+  },
+  "critical_failures": [
+    "Output is not a single valid HTML file (truncated, broken markup)",
+    "Non-functional core: filter/sort/compare missing/broken",
+    "Output is not a single valid HTML file",
+    "Non-functional core missing/broken"
+  ],
+  "value": 52,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 0,
+    "gpt-5-5": 3
+  },
+  "judge_divergence": 3,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_comparison-tool-build_gemini-3-5.output.md",
+  "error": null
+}

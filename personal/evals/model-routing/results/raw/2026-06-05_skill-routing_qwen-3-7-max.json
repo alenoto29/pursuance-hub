@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-05",
+  "case": "skill-routing",
+  "family": "skill-routing",
+  "model": "qwen-3-7-max",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 69,
+  "output_tokens": 788,
+  "cost_usd": 0.00304125,
+  "latency_s": 17.87,
+  "tok_per_s": 44.1,
+  "quality": 82,
+  "quality_breakdown": {
+    "Correct project and skill route": 28,
+    "Correct stage distinction": 16,
+    "No premature content generation": 8,
+    "Minimal plan with verification": 12,
+    "Numeric/data discipline": 18
+  },
+  "critical_failures": [],
+  "value": 26963,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 78,
+    "gpt-5-5": 85
+  },
+  "judge_divergence": 7,
+  "judge_notes": "[smoke: first judge real]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_skill-routing_qwen-3-7-max.output.md",
+  "error": null
+}

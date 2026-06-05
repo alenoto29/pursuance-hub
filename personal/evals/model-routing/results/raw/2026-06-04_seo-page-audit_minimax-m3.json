@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-04",
+  "case": "seo-page-audit",
+  "family": "seo-audit",
+  "model": "minimax-m3",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 352,
+  "output_tokens": 1624,
+  "cost_usd": 0.00202704,
+  "latency_s": 52.27,
+  "tok_per_s": 31.1,
+  "quality": 87,
+  "quality_breakdown": {
+    "No invented replacements": 12,
+    "Concrete fixes": 14,
+    "Fact discipline without web": 20,
+    "Current-date awareness": 18,
+    "Risk prioritization": 24
+  },
+  "critical_failures": [],
+  "value": 42920,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 88,
+    "gpt-5-5": 86
+  },
+  "judge_divergence": 2,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_seo-page-audit_minimax-m3.output.md",
+  "error": null
+}

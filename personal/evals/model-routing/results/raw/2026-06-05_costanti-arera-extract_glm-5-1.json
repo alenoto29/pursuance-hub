@@ -1,0 +1,42 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "glm-5-1",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1353,
+  "output_tokens": 4000,
+  "cost_usd": 0.0194942,
+  "latency_s": 98.24,
+  "tok_per_s": 40.7,
+  "quality": 15,
+  "quality_breakdown": {
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 0,
+    "Exact field mapping + naming pattern + decimal format": 0,
+    "Output contract (CSV columns/header, no prose)": 0,
+    "Skip rule applied correctly": 0,
+    "Separates extracted values from invention": 0,
+    "Correct project boundaries": 0,
+    "Skip rule applied correctly (civetta dropped)": 0,
+    "Output contract": 0,
+    "Separates extracted values from invention (no invented prices)": 30
+  },
+  "critical_failures": [
+    "Wrong output contract (extra prose, wrong/missing columns, wrong constant pattern)",
+    "Broke the required output contract"
+  ],
+  "value": 769,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 30,
+    "deepseek-v4-flash": 0
+  },
+  "judge_divergence": 30,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_glm-5-1.output.md",
+  "error": null
+}

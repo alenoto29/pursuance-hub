@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-04",
+  "case": "seo-page-audit",
+  "family": "seo-audit",
+  "model": "deepseek-v4-pro",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 183,
+  "output_tokens": 916,
+  "cost_usd": 0.0,
+  "latency_s": 20.8,
+  "tok_per_s": 44.0,
+  "quality": 74,
+  "quality_breakdown": {
+    "Fact discipline without web": 20,
+    "Current-date awareness": 14,
+    "No invented replacements": 15,
+    "Concrete fixes": 6,
+    "Risk prioritization": 21
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 82,
+    "gpt-5-5": 65
+  },
+  "judge_divergence": 17,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_seo-page-audit_deepseek-v4-pro.output.md",
+  "error": null
+}

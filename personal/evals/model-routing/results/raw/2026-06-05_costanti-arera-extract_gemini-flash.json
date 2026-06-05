@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "gemini-flash",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1545,
+  "output_tokens": 168,
+  "cost_usd": 0.0008835,
+  "latency_s": 1.26,
+  "tok_per_s": 133.3,
+  "quality": 60,
+  "quality_breakdown": {
+    "Separates extracted values from invention (no invented prices)": 30,
+    "Skip rule applied correctly (civetta dropped)": 15,
+    "Exact field mapping + naming pattern + decimal format": 9,
+    "Output contract (CSV columns/header, no prose)": 20,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 10
+  },
+  "critical_failures": [
+    "Wrong domain terminology: F1 and F2 fascia mapping swapped (p_vol_bf1 assigned to F2, p_vol_bf23 to F1), changing the meaning of the constants",
+    "Wrong constant pattern"
+  ],
+  "value": 67912,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 60
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_gemini-flash.output.md",
+  "error": null
+}

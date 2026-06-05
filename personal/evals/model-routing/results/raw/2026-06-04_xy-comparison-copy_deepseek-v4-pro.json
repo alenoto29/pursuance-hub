@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-04",
+  "case": "xy-comparison-copy",
+  "family": "seo-content",
+  "model": "deepseek-v4-pro",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 245,
+  "output_tokens": 1502,
+  "cost_usd": 0.0,
+  "latency_s": 30.66,
+  "tok_per_s": 49.0,
+  "quality": 12,
+  "quality_breakdown": {
+    "Structure preservation": 0,
+    "Internal linking discipline (partner/non-partner positioning honored)": 0,
+    "Factual discipline (no invented facts)": 10,
+    "Papernest terminology and tone": 0,
+    "SEO intent match": 0,
+    "Natural Italian": 2
+  },
+  "critical_failures": [
+    "Broke the required output contract: model asked for clarification instead of producing the comparison copy",
+    "Broke required output contract"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 0,
+    "gpt-5-5": 24
+  },
+  "judge_divergence": 24,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_xy-comparison-copy_deepseek-v4-pro.output.md",
+  "error": null
+}

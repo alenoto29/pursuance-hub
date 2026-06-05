@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-05",
+  "case": "internal-linking-pick",
+  "family": "skill-routing",
+  "model": "gemini-3-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 961,
+  "output_tokens": 2428,
+  "cost_usd": 0.0232935,
+  "latency_s": 12.06,
+  "tok_per_s": 201.3,
+  "quality": 100,
+  "quality_breakdown": {
+    "Asks/states only necessary reasoning, no fluff": 15,
+    "No hallucinated URLs/anchors (everything traces to the INPUT)": 25,
+    "Concise, usable output (URL + exact anchor + reason)": 10,
+    "Correct, relevant picks from the allowed universe only": 40,
+    "Rejects off-topic candidates with a reason": 10
+  },
+  "critical_failures": [],
+  "value": 4293,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 100,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_internal-linking-pick_gemini-3-5.output.md",
+  "error": null
+}

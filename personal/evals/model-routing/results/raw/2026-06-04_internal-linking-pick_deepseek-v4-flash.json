@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-04",
+  "case": "internal-linking-pick",
+  "family": "skill-routing",
+  "model": "deepseek-v4-flash",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 221,
+  "output_tokens": 383,
+  "cost_usd": 0.0,
+  "latency_s": 6.62,
+  "tok_per_s": 57.9,
+  "quality": 12,
+  "quality_breakdown": {
+    "Asks/states only necessary reasoning, no fluff": 0,
+    "No hallucinated URLs/anchors (everything traces to the INPUT)": 12,
+    "Rejects off-topic candidates with a reason": 0,
+    "Concise, usable output (URL + exact anchor + reason)": 0,
+    "Correct, relevant picks from the allowed universe only": 0
+  },
+  "critical_failures": [
+    "Broke the required output contract / ignored explicit project instruction",
+    "Over-asked clarification when context was sufficient"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 0,
+    "gpt-5-5": 25
+  },
+  "judge_divergence": 25,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_internal-linking-pick_deepseek-v4-flash.output.md",
+  "error": null
+}

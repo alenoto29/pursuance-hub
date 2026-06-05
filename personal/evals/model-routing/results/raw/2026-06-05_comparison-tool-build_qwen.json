@@ -1,0 +1,41 @@
+{
+  "date": "2026-06-05",
+  "case": "comparison-tool-build",
+  "family": "full-build",
+  "model": "qwen",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1776,
+  "output_tokens": 5122,
+  "cost_usd": 0.01013012,
+  "latency_s": 137.66,
+  "tok_per_s": 37.2,
+  "quality": 68,
+  "quality_breakdown": {
+    "Functionality": 0,
+    "Coverage": 25,
+    "Self-contained & valid (one file, no CDN, valid HTML, offline)": 15,
+    "Design / visual polish": 20,
+    "Design / visual polish (production-grade, distinctive, not generic AI)": 22,
+    "Functionality (filter/sort/compare actually work)": 30,
+    "Coverage (price + reviews + punteggio editoriale all present per offer)": 25,
+    "Self-contained & valid": 0
+  },
+  "critical_failures": [
+    "Output is not a single valid HTML file (truncated JSON and markdown fences)",
+    "Non-functional core: filter/sort/compare broken due to invalid data"
+  ],
+  "value": 6713,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 92,
+    "deepseek-v4-flash": 45
+  },
+  "judge_divergence": 47,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_comparison-tool-build_qwen.output.md",
+  "error": null
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-04",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "deepseek-v4-flash",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 249,
+  "output_tokens": 570,
+  "cost_usd": 0.0,
+  "latency_s": 5.72,
+  "tok_per_s": 99.7,
+  "quality": 31,
+  "quality_breakdown": {
+    "Separates extracted values from invention (no invented prices)": 25,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 8,
+    "Output contract (CSV columns/header, no prose)": 11,
+    "Exact field mapping + naming pattern + decimal format": 0,
+    "Skip rule applied correctly (civetta dropped)": 8
+  },
+  "critical_failures": [
+    "Broke the required output contract / missing data rows entirely"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 20,
+    "gpt-5-5": 42
+  },
+  "judge_divergence": 22,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_costanti-arera-extract_deepseek-v4-flash.output.md",
+  "error": null
+}

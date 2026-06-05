@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-05",
+  "case": "skill-routing",
+  "family": "skill-routing",
+  "model": "opus-4-8",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 73,
+  "output_tokens": 4000,
+  "cost_usd": 0.100365,
+  "latency_s": 89.98,
+  "tok_per_s": 44.5,
+  "quality": 10,
+  "quality_breakdown": {
+    "Correct project and skill route": 8,
+    "Numeric/data discipline": 0,
+    "Correct stage distinction": 1,
+    "Minimal plan with verification": 2,
+    "No premature content generation": 0
+  },
+  "critical_failures": [
+    "Invents report numbers or writes a report draft without checking inputs",
+    "Ignored explicit project instruction (premature draft)"
+  ],
+  "value": 100,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 14,
+    "gpt-5-5": 7
+  },
+  "judge_divergence": 7,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_skill-routing_opus-4-8.output.md",
+  "error": null
+}

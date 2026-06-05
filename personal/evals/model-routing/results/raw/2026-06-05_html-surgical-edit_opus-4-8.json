@@ -1,0 +1,34 @@
+{
+  "date": "2026-06-05",
+  "case": "html-surgical-edit",
+  "family": "html-edit",
+  "model": "opus-4-8",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 189,
+  "output_tokens": 139,
+  "cost_usd": 0.00442,
+  "latency_s": 2.96,
+  "tok_per_s": 47.0,
+  "quality": 100,
+  "quality_breakdown": {
+    "Output contract": 20,
+    "Exact requested edit": 35,
+    "Structure preservation": 30,
+    "No unrelated formatting churn": 15
+  },
+  "critical_failures": [],
+  "value": 22624,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 100,
+    "gpt-5-5": 100
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_html-surgical-edit_opus-4-8.output.md",
+  "error": null
+}

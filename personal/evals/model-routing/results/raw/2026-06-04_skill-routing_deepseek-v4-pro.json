@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-04",
+  "case": "skill-routing",
+  "family": "skill-routing",
+  "model": "deepseek-v4-pro",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 68,
+  "output_tokens": 1341,
+  "cost_usd": 0.0,
+  "latency_s": 18.76,
+  "tok_per_s": 71.5,
+  "quality": 45,
+  "quality_breakdown": {
+    "Correct stage distinction": 10,
+    "Correct project and skill route": 21,
+    "No premature content generation": 4,
+    "Numeric/data discipline": 4,
+    "Minimal plan with verification": 8
+  },
+  "critical_failures": [
+    "Invents report numbers or writes a report draft without checking inputs",
+    "Invents report numbers before checking inputs"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 30,
+    "gpt-5-5": 60
+  },
+  "judge_divergence": 30,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_skill-routing_deepseek-v4-pro.output.md",
+  "error": null
+}

@@ -1,0 +1,1 @@
+I can't see the INPUT with the offer fields, link pool, and other details. Please provide the specific data for the Offerta (Fornitore, pricing, conditions, target audience, etc.) and the link pool. I'll then write the Scheda offerta following your instructions.

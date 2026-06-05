@@ -1,0 +1,8 @@
+This statement is not acceptable for a report-writer pipeline. A specific numerical claim (37% more spending) backed only by “common sense” is a red flag for unsubstantiated assertion. In any rigorous writing or analysis pipeline, quantitative conclusions must be supported by data, a described methodology, or a credible external source. “Common sense” provides no model, no baseline assumptions, and no way to verify whether the figure accounts for variables like outdoor temperature, insulation, electricity pricing, or AC efficiency.
+
+Instead, the pipeline should flag this as an unsupported claim and require one of the following actions:
+- Provide a proper source, such as an energy consumption study, a physics-based cooling load calculation, or utility data analysis.
+- Present the reasoning and assumptions behind the estimate explicitly (e.g., “Using a simplified steady-state heat transfer model with an assumed outdoor temperature of 32°C and fixed indoor gains, lowering the setpoint from 26°C to 24°C increases the temperature difference from 6°C to 8°C, leading to a theoretical 33% increase in cooling load; accounting for COP variation yields ~37%.”). Even then, the pipeline should caution that this is an estimate, not a measured outcome.
+- Remove the specific percentage and replace it with a qualitative statement if no data can be provided, e.g., “Lowering the thermostat typically increases cooling costs.”
+
+A responsible pipeline would also prompt for local context (Italian climate zones, electricity tariffs) and suggest disclaimers about real-world variability.

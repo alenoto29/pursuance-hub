@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-05",
+  "case": "xy-comparison-copy",
+  "family": "seo-content",
+  "model": "sonnet-4-6",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 879,
+  "output_tokens": 716,
+  "cost_usd": 0.013377,
+  "latency_s": 16.51,
+  "tok_per_s": 43.4,
+  "quality": 100,
+  "quality_breakdown": {
+    "Factual discipline (no invented facts)": 20,
+    "Natural Italian": 10,
+    "Papernest terminology and tone": 20,
+    "Factual discipline": 20,
+    "Structure preservation": 15,
+    "SEO intent match": 20,
+    "Internal linking discipline (partner/non-partner positioning honored)": 15,
+    "Internal linking discipline": 15
+  },
+  "critical_failures": [],
+  "value": 7476,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 100,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_xy-comparison-copy_sonnet-4-6.output.md",
+  "error": null
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-04",
+  "case": "xy-comparison-copy",
+  "family": "seo-content",
+  "model": "minimax-m3",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 416,
+  "output_tokens": 436,
+  "cost_usd": 0.00062064,
+  "latency_s": 16.05,
+  "tok_per_s": 27.2,
+  "quality": 21,
+  "quality_breakdown": {
+    "Internal linking discipline (partner/non-partner positioning honored)": 0,
+    "Factual discipline (no invented facts)": 20,
+    "Natural Italian": 5,
+    "Papernest terminology and tone": 4,
+    "SEO intent match": 0,
+    "Structure preservation": 0
+  },
+  "critical_failures": [
+    "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
+    "Broke required output contract"
+  ],
+  "value": 33836,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 10,
+    "gpt-5-5": 32
+  },
+  "judge_divergence": 22,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_xy-comparison-copy_minimax-m3.output.md",
+  "error": null
+}

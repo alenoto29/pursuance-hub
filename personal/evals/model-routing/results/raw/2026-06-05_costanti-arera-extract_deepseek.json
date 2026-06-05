@@ -1,0 +1,37 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "deepseek",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1370,
+  "output_tokens": 138,
+  "cost_usd": 0.0003846878,
+  "latency_s": 4.34,
+  "tok_per_s": 31.8,
+  "quality": 80,
+  "quality_breakdown": {
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+    "Separates extracted values from invention (no invented prices)": 30,
+    "Exact field mapping + naming pattern + decimal format": 18,
+    "Output contract (CSV columns/header, no prose)": 20,
+    "Skip rule applied correctly (civetta dropped)": 15
+  },
+  "critical_failures": [
+    "Wrong constant pattern (NRJ should be uppercase, Prezzo should be uppercase)"
+  ],
+  "value": 207961,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 60,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 40,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_deepseek.output.md",
+  "error": null
+}

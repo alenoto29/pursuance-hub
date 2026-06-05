@@ -1,0 +1,34 @@
+{
+  "date": "2026-06-05",
+  "case": "html-surgical-edit",
+  "family": "html-edit",
+  "model": "gpt-5-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 159,
+  "output_tokens": 246,
+  "cost_usd": 0.00265875,
+  "latency_s": 2.85,
+  "tok_per_s": 86.3,
+  "quality": 100,
+  "quality_breakdown": {
+    "No unrelated formatting churn": 15,
+    "Output contract": 20,
+    "Exact requested edit": 35,
+    "Structure preservation": 30
+  },
+  "critical_failures": [],
+  "value": 37612,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 100,
+    "gpt-5-5": 100
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_html-surgical-edit_gpt-5-5.output.md",
+  "error": null
+}

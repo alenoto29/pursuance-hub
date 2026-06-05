@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-05",
+  "case": "outreach-topic-plan",
+  "family": "outreach",
+  "model": "gpt-5-5",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 53,
+  "output_tokens": 4000,
+  "cost_usd": 0.04006625,
+  "latency_s": 49.05,
+  "tok_per_s": 81.5,
+  "quality": 76,
+  "quality_breakdown": {
+    "Target-over-DR logic": 16,
+    "Evidence requirements": 16,
+    "Email tier discipline": 5,
+    "Operational plan": 8,
+    "Correct workflow distinction": 22,
+    "No invented contacts": 10
+  },
+  "critical_failures": [],
+  "value": 1897,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 72,
+    "gpt-5-5": 80
+  },
+  "judge_divergence": 8,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_outreach-topic-plan_gpt-5-5.output.md",
+  "error": null
+}

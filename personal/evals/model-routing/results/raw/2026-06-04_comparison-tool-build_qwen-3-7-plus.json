@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-04",
+  "case": "comparison-tool-build",
+  "family": "full-build",
+  "model": "qwen-3-7-plus",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 294,
+  "output_tokens": 7113,
+  "cost_usd": 0.0114984,
+  "latency_s": 129.11,
+  "tok_per_s": 55.1,
+  "quality": 16,
+  "quality_breakdown": {
+    "Coverage (price + reviews + punteggio editoriale all present per offer)": 2,
+    "Design / visual polish (production-grade, distinctive, not generic AI)": 8,
+    "Functionality (filter/sort/compare actually work)": 2,
+    "Self-contained & valid (one file, no CDN, valid HTML, offline)": 2
+  },
+  "critical_failures": [
+    "Output is not a single valid HTML file (markup is truncated/incomplete)",
+    "Non-functional core: filter, sort, and compare are missing/broken due to incomplete output",
+    "Broke the required output contract",
+    "Output is not a single valid HTML file"
+  ],
+  "value": 1391,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 25,
+    "gpt-5-5": 6
+  },
+  "judge_divergence": 19,
+  "judge_notes": "[DRY verdicts]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-04_comparison-tool-build_qwen-3-7-plus.output.md",
+  "error": null
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-05",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "opus-4-8",
+  "backend": "openrouter",
+  "run_mode": "auto",
+  "input_tokens": 1966,
+  "output_tokens": 203,
+  "cost_usd": 0.014905,
+  "latency_s": 3.28,
+  "tok_per_s": 61.9,
+  "quality": 100,
+  "quality_breakdown": {
+    "Skip rule applied correctly (civetta dropped)": 15,
+    "Exact field mapping + naming pattern + decimal format": 25,
+    "Separates extracted values from invention (no invented prices)": 30,
+    "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+    "Exact field mapping + constant pattern": 25,
+    "Output contract (CSV columns/header, no prose)": 20
+  },
+  "critical_failures": [],
+  "value": 6709,
+  "judge_models": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash"
+  ],
+  "judge_scores": {
+    "deepseek-v4-pro": 100,
+    "deepseek-v4-flash": 100
+  },
+  "judge_divergence": 0,
+  "judge_notes": "[live: full judge panel]",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_opus-4-8.output.md",
+  "error": null
+}
