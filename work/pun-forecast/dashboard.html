@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>PUN — Previsione 30 giorni</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1a1a1a; }
+    h1 { font-size: 1.3rem; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 4px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    #err { color: #b00; }
+  </style>
+</head>
+<body>
+  <h1>PUN — Previsione 30 giorni (media giornaliera, €/MWh)</h1>
+  <p id="err"></p>
+  <canvas id="chart" height="120"></canvas>
+  <h2>Backtest metrics</h2>
+  <table id="metrics"><thead><tr><th>Model</th><th>RMSE</th><th>MAE</th><th>MAPE %</th></tr></thead><tbody></tbody></table>
+
+  <script>
+  async function main() {
+    let data;
+    try {
+      data = await (await fetch('dashboard.json')).json();
+    } catch (e) {
+      document.getElementById('err').textContent =
+        'Impossibile caricare dashboard.json — servi la cartella: python3 -m http.server';
+      return;
+    }
+    const histTail = data.history.slice(-90);
+    const labels = histTail.map(r => r.date).concat(data.forecast_a.map(r => r.date));
+    const pad = histTail.map(() => null);
+
+    const ds = [
+      { label: 'Storico', data: histTail.map(r => r.pun).concat(data.forecast_a.map(() => null)),
+        borderColor: '#444', pointRadius: 0, tension: .2 },
+      { label: 'Forecast A', data: pad.concat(data.forecast_a.map(r => r.pred)),
+        borderColor: '#1f6feb', pointRadius: 0, tension: .2 },
+      { label: 'Banda lo', data: pad.concat(data.forecast_a.map(r => r.lo)),
+        borderColor: 'rgba(31,111,235,.2)', backgroundColor: 'rgba(31,111,235,.12)',
+        fill: '+1', pointRadius: 0 },
+      { label: 'Banda hi', data: pad.concat(data.forecast_a.map(r => r.hi)),
+        borderColor: 'rgba(31,111,235,.2)', pointRadius: 0, fill: false },
+      { label: 'Forecast B', data: pad.concat(data.forecast_b.map(r => r.pred)),
+        borderColor: '#e36209', borderDash: [5,4], pointRadius: 0, tension: .2 },
+    ];
+
+    new Chart(document.getElementById('chart'), {
+      type: 'line',
+      data: { labels, datasets: ds },
+      options: { responsive: true, interaction: { mode: 'index', intersect: false },
+        scales: { y: { title: { display: true, text: '€/MWh' } } } }
+    });
+
+    const tb = document.querySelector('#metrics tbody');
+    for (const m of ['a', 'b']) {
+      const v = data.metrics[m];
+      const tr = document.createElement('tr');
+      const f = x => x == null ? '—' : x.toFixed(2);
+      tr.innerHTML = `<td>${m.toUpperCase()}</td><td>${f(v.rmse)}</td><td>${f(v.mae)}</td><td>${f(v.mape)}</td>`;
+      tb.appendChild(tr);
+    }
+  }
+  main();
+  </script>
+</body>
+</html>
