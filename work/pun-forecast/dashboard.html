@@ -5,12 +5,25 @@
   <title>PUN — Previsione 30 giorni</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1a1a1a; }
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1a1a1a;
+           line-height: 1.5; max-width: 860px; }
     h1 { font-size: 1.3rem; }
     table { border-collapse: collapse; margin-top: 1rem; }
     th, td { border: 1px solid #ccc; padding: 4px 10px; text-align: right; }
     th:first-child, td:first-child { text-align: left; }
     #err { color: #b00; }
+    .explain { margin-top: 2.5rem; border-top: 2px solid #eee; padding-top: 1rem; }
+    .explain h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+    .explain h3 { font-size: 1rem; margin-top: 1.4rem; color: #1f6feb; }
+    .explain table { width: 100%; }
+    .explain td, .explain th { text-align: left; }
+    .databox { background: #f5f8ff; border: 1px solid #d6e2ff; border-radius: 8px;
+               padding: 12px 16px; margin: 12px 0; }
+    .databox b { color: #1f6feb; }
+    .databox ul { margin: 6px 0; padding-left: 1.2rem; }
+    .note { background: #fff8e6; border: 1px solid #f0dca0; border-radius: 8px;
+            padding: 10px 14px; margin: 12px 0; font-size: .92rem; }
+    code { background: #eef; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
   </style>
 </head>
 <body>
@@ -19,6 +32,83 @@
   <canvas id="chart" height="120"></canvas>
   <h2>Backtest metrics</h2>
   <table id="metrics"><thead><tr><th>Model</th><th>RMSE</th><th>MAE</th><th>MAPE %</th></tr></thead><tbody></tbody></table>
+
+  <section class="explain">
+    <h2>Come funziona questa previsione (spiegazione semplice)</h2>
+    <p>Questa pagina prova a indovinare il prezzo dell'energia elettrica nei prossimi 30 giorni.
+       Sotto trovi, passo per passo, <b>cosa</b> stiamo prevedendo, <b>con quali dati</b> e <b>come</b> —
+       spiegato per chi parte da zero.</p>
+
+    <h3>1. Cosa stiamo prevedendo</h3>
+    <p>Il <b>PUN</b> (Prezzo Unico Nazionale) è il prezzo all'ingrosso dell'energia elettrica in Italia,
+       misurato in <b>€/MWh</b> (euro per megawattora). Cambia ogni ora; noi ne calcoliamo la
+       <b>media di ogni giorno</b> e proviamo a prevedere quella media per i prossimi <b>30 giorni</b>.</p>
+
+    <h3>2. I dati di partenza</h3>
+    <p>I prezzi veri vengono dal <b>GME</b> (Gestore Mercati Energetici), mercato MGP. Il GME pubblica file
+       XML con un prezzo <b>ora per ora</b>. Primo passo: prendiamo le 24 ore di un giorno e ne facciamo la
+       <b>media</b> → un solo numero al giorno. Questa è la "storia" che vedi come linea nera nel grafico.</p>
+    <div class="databox" id="db-history">Carico i dati…</div>
+
+    <h3>3. Le "feature": gli indizi che diamo al modello</h3>
+    <p>Un modello non sa nulla del calendario o del passato: glielo dobbiamo dire noi. Per ogni giorno
+       costruiamo questi indizi:</p>
+    <table>
+      <thead><tr><th>Indizio</th><th>Cosa dice</th></tr></thead>
+      <tbody>
+        <tr><td><code>dow</code>, <code>is_weekend</code></td><td>Giorno della settimana / è weekend? (prezzi più bassi nel weekend)</td></tr>
+        <tr><td><code>month</code>, <code>doy</code></td><td>Mese e giorno dell'anno (stagionalità: inverno vs estate)</td></tr>
+        <tr><td><code>year</code></td><td>L'anno (cattura la tendenza di lungo periodo)</td></tr>
+        <tr><td><code>lag_30</code></td><td>Il prezzo di <b>30 giorni fa</b></td></tr>
+        <tr><td><code>lag_365</code></td><td>Il prezzo di <b>un anno fa</b> (stesso periodo, stagione simile)</td></tr>
+        <tr><td><code>roll_30</code></td><td>La media dei 30 giorni che finiscono un mese prima (livello recente)</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Il trucco del "30 giorni":</b> usiamo solo indizi vecchi di <b>almeno 30 giorni</b>
+       (<code>lag_30</code>, <code>lag_365</code>). Perché? Per prevedere fra 30 giorni quei valori
+       <b>esistono già</b> nello storico: non dobbiamo prima indovinare i giorni intermedi. Così evitiamo la
+       "catena di errori" in cui ogni previsione sbagliata peggiora la successiva.</div>
+
+    <h3>4. I due modelli (li confrontiamo)</h3>
+    <p>Usiamo due metodi diversi sugli stessi dati e li mettiamo a confronto:</p>
+    <ul>
+      <li><b>Modello A — SARIMAX</b> (linea blu + banda azzurra): pensato per le serie storiche.
+        Scompone il prezzo in <i>tendenza</i> + <i>stagionalità</i> (ciclo settimanale e annuale) e produce anche
+        una <b>banda di incertezza</b> (l'area azzurra): "il prezzo dovrebbe stare qui dentro all'80%".
+        È il modello principale. <i>(Se è installato Prophet lo usa al posto di SARIMAX — stesso risultato.)</i></li>
+      <li><b>Modello B — Gradient Boosting</b> (linea arancione tratteggiata): tanti piccoli alberi decisionali
+        che imparano la relazione <i>indizi → prezzo</i>. È il "benchmark" di confronto.</li>
+    </ul>
+
+    <h3>5. Quanto è affidabile? Il backtest</h3>
+    <p>Prima di fidarci, testiamo i modelli sul <b>passato già noto</b> (<i>walk-forward</i>):
+       nascondiamo gli ultimi giorni, chiediamo al modello di prevederli, poi confrontiamo con quello che
+       è davvero successo. Tre numeri misurano l'errore:</p>
+    <table>
+      <thead><tr><th>Metrica</th><th>Significato (semplice)</th></tr></thead>
+      <tbody>
+        <tr><td><b>MAE</b></td><td>Errore medio in €/MWh. "In media sbaglio di tot euro"</td></tr>
+        <tr><td><b>RMSE</b></td><td>Come il MAE ma punisce di più gli errori grossi</td></tr>
+        <tr><td><b>MAPE</b></td><td>Errore medio in <b>percentuale</b>. Più basso = meglio</td></tr>
+      </tbody>
+    </table>
+    <div class="databox" id="db-metrics">Carico le metriche…</div>
+
+    <h3>6. Come leggere il grafico</h3>
+    <ul>
+      <li><b>Linea nera</b> = storico reale dei prezzi.</li>
+      <li><b>Linea blu</b> = previsione Modello A; <b>area azzurra</b> = banda di incertezza.</li>
+      <li><b>Linea arancione tratteggiata</b> = previsione Modello B.</li>
+      <li>Dove le due linee di previsione concordano, c'è più fiducia; dove la banda è larga, c'è più incertezza.</li>
+    </ul>
+    <div class="databox" id="db-forecast">Carico la previsione…</div>
+
+    <h3>Limiti onesti</h3>
+    <p>Il prezzo dell'energia è guidato da <b>shock</b> (prezzo del gas, domanda, rinnovabili, import) difficili
+       da prevedere a 30 giorni. Quindi il valore di questa pagina <b>non</b> è il numero esatto, ma la
+       <b>tendenza</b> ("dove stanno andando i prezzi") e la <b>banda di incertezza</b>.</p>
+    <div class="note" id="db-synthetic" style="display:none"></div>
+  </section>
 
   <script>
   async function main() {
@@ -63,7 +153,48 @@
       tr.innerHTML = `<td>${m.toUpperCase()}</td><td>${f(v.rmse)}</td><td>${f(v.mae)}</td><td>${f(v.mape)}</td>`;
       tb.appendChild(tr);
     }
+
+    fillStats(data);
   }
+
+  // Riempie i box "dati reali" con i numeri usati per questa analisi.
+  function fillStats(data) {
+    const eur = x => x == null ? '—' : x.toFixed(1) + ' €/MWh';
+    const f2 = x => x == null ? '—' : x.toFixed(2);
+    const h = data.history, fa = data.forecast_a, fb = data.forecast_b;
+    const lastPun = h[h.length - 1].pun;
+    document.getElementById('db-history').innerHTML =
+      `<b>Dati usati (storico):</b><ul>` +
+      `<li>Giorni di storia: <b>${h.length}</b></li>` +
+      `<li>Periodo: <b>${h[0].date}</b> → <b>${h[h.length - 1].date}</b></li>` +
+      `<li>Ultimo prezzo noto: <b>${eur(lastPun)}</b></li></ul>`;
+
+    const preds = fa.map(r => r.pred);
+    const lo = Math.min(...fa.map(r => r.lo)), hi = Math.max(...fa.map(r => r.hi));
+    const bandAvg = fa.reduce((s, r) => s + (r.hi - r.lo), 0) / fa.length;
+    const deltaA = preds[preds.length - 1] - lastPun;
+    document.getElementById('db-forecast').innerHTML =
+      `<b>Previsione prodotta:</b><ul>` +
+      `<li>Giorni previsti: <b>${fa.length}</b> (${fa[0].date} → ${fa[fa.length - 1].date})</li>` +
+      `<li>Modello A — prezzo a fine periodo: <b>${eur(preds[preds.length - 1])}</b> ` +
+      `(${deltaA >= 0 ? '+' : ''}${deltaA.toFixed(1)} vs oggi)</li>` +
+      `<li>Banda di incertezza: da <b>${eur(lo)}</b> a <b>${eur(hi)}</b>, ampiezza media <b>±${(bandAvg / 2).toFixed(1)}</b></li>` +
+      `<li>Modello B — prezzo a fine periodo: <b>${eur(fb[fb.length - 1].pred)}</b></li></ul>`;
+
+    const best = data.metrics.a.mape <= data.metrics.b.mape ? 'A' : 'B';
+    document.getElementById('db-metrics').innerHTML =
+      `<b>Errore misurato sul passato (backtest):</b><ul>` +
+      `<li>Modello A: in media sbaglia <b>${f2(data.metrics.a.mae)} €/MWh</b> (MAPE <b>${f2(data.metrics.a.mape)}%</b>)</li>` +
+      `<li>Modello B: in media sbaglia <b>${f2(data.metrics.b.mae)} €/MWh</b> (MAPE <b>${f2(data.metrics.b.mape)}%</b>)</li>` +
+      `<li>Più preciso in questo test: <b>Modello ${best}</b></li></ul>`;
+
+    const note = document.getElementById('db-synthetic');
+    note.style.display = 'block';
+    note.innerHTML = `<b>Da dove arrivano questi numeri:</b> se la pagina mostra dati di esempio ` +
+      `(sintetici) servono solo a capire il funzionamento. I numeri reali compaiono dopo aver messo ` +
+      `gli zip XML del GME in <code>data/raw/zips/</code> e lanciato <code>python3 run_all.py</code>.`;
+  }
+
   main();
   </script>
 </body>
