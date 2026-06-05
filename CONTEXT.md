@@ -136,20 +136,36 @@ Skill specifica `whale-offpage-seo` che genera articolo DOCX con introduzione fi
 _Avoid_: usare "whale" come sinonimo di off-page generico o confonderla con **WHALE (progetto)**.
 
 **Report (off-page)**:
-Deliverable data-driven dell'off-page papernest (stile `papernest.it/report/`): documento che parte da un Topic energia, presenta numeri proprietari (open data × metodo paper-grade) e viene pitchato ai giornalisti top-tier IT. Prodotto dal progetto `report-writer` in 3 draft `.docx`. Distinto dal **Brief consultant** (input advisor, non il deliverable) e dall'**Articolo whale** (pezzo outreach breve ~500 parole, skill `whale-offpage-seo`).
-_Avoid_: brief (è l'input advisor), articolo (è il whale), paper (non è accademico).
+Deliverable data-driven dell'off-page papernest (stile `papernest.it/report/`): documento che parte da un Topic energia, presenta numeri proprietari (open data × metodo paper-grade) e viene pitchato ai giornalisti top-tier IT. Prodotto dal progetto `report-writer` attraverso una pipeline a 6 skill (grill-off → analyzer → writer → grapher → compose-and-review) + tool deterministico `validate_briefs.py`, con 2 gate umani. ADR: `vault/decisions/2026-06-05_report-writer-pipeline-redesign.md`. Distinto dal **Brief consultant** (input advisor, non il deliverable) e dall'**Articolo whale** (pezzo outreach breve ~500 parole, skill `whale-offpage-seo`).
+_Avoid_: brief (è l'input advisor), articolo (è il whale), paper (non è accademico), "3 draft" (pipeline pre-ADR 2026-06-05).
 
 **Brief consultant**:
-Output della skill `report-consultant` (`papers-references/<TOPIC>/brief.md`): 2 angoli distinti + 10 analisi feasible (feed open × metodo paper-grade), scored per pickup. NON contiene numeri calcolati — suggerisce le analisi, non i risultati. Input al progetto `report-writer`; Alessandro picka 1 angolo + 3-4 analisi.
-_Avoid_: report (è il deliverable finale), analisi (è una riga del brief), paper digest (è il checkpoint harvest).
+Output della skill `report-consultant` (`papers-references/<TOPIC>/brief.md`): 2 angoli distinti + 10 analisi feasible (feed open × metodo paper-grade), scored per pickup. NON contiene numeri calcolati — suggerisce le analisi, non i risultati. Input obbligatorio = **`intent.md`** (topic + angle + framing prodotto da `grill-off intent`, non solo il topic grezzo). Alessandro picka 1 angolo + 3-4 analisi che poi entrano nell'analyzer.
+_Avoid_: report (è il deliverable finale), analisi (è una riga del brief), paper digest (è il checkpoint harvest), confondere `brief.md` del consultant con `brief_write/graph/layout.md` (artefatti distinti prodotti da `grill-off structure`).
 
 **report-writer (progetto)**:
-Progetto `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`. Stage 3-5 della pipeline report off-page: consuma il **Brief consultant** + la scelta di Alessandro (1 angolo + 3-4 analisi) → produce il **Report** in 3 draft `.docx` (deep-draft con numeri calcolati → visual-draft con grafici + proofreader → final pulito). I numeri sono calcolati da **Tool** Python deterministici, MAI da ragionamento LLM (coerente con l'iron rule "mai inventare numeri"). Distinto da `report-consultant`/papers-references (advisor che suggerisce le analisi, non scrive il report).
-_Avoid_: report-consultant (è l'advisor, stage 2), confondere con la skill/progetto whale.
+Progetto `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`. HUB dell'intera pipeline report off-page (ADR `vault/decisions/2026-06-05_report-writer-pipeline-redesign.md`): 6 skill + tool deterministico + 2 gate umani. Flusso: `grill-off intent` → `papers-references` (advisor, sibling) → `grill-off structure` → `validate_briefs.py` → `writer` → `grapher` → `compose-and-review`. I numeri vengono esclusivamente da **tool Python deterministici** (`compute.py`, `build_xlsx.py`), MAI da ragionamento LLM. SSOT numeri = `report_keys` in `numbers.json`; i brief usano `{placeholder}` risolti a runtime. Skill: `skills/grill-off/`, `skills/analyzer/`, `skills/writer/`, `skills/grapher/`, `skills/compose-and-review/`.
+_Avoid_: report-consultant (è l'advisor sibling, non parte delle 6 skill), "3 draft" (pipeline pre-ADR 2026-06-05), confondere con la skill/progetto whale.
 
 **Modello AC (deliverable xlsx)**:
 Output deterministico standalone dei tool di `report-writer`: motore termofisico (involucro + apporti ÷ SEER → €/stagione) → `.xlsx` multi-tab GSheet-importable, N combo × analisi, SENZA il layer Report `.docx`. Prima istanza: `report-writer/condizionatori-spagna/` (mercato ES, 6 combo = 3 case × A+++/G; analisi gradi/rating/modo/paradosso). Tutto sourced reale (Eurostat `nrg_pc_204`, SEER EU 626/2011 + unità reali, CTE) — zero invenzione.
 _Avoid_: Report (è il docx pitchato), `modello_analisi.md` (è la doc-metodologia, non il deliverable), "modello termofisico" (è il motore interno, non il deliverable).
+
+**intent.md**:
+Artefatto prodotto da `grill-off intent` (`<TOPIC>/intent.md`): cattura topic, angolo preferito, pubblico target e hook editoriale. È l'input obbligatorio a `papers-references` (Brief consultant) — sostituisce il semplice topic grezzo come input al ciclo di analisi. Contiene: Topic, Angle grezzo, Pubblico target, Hook editoriale, Fonti preferite, Note aggiuntive.
+_Avoid_: intent != brief.md (quello è l'output del consultant), intent != brief_write.md (quello è post-analisi, stage:structure).
+
+**brief_write.md / brief_graph.md / brief_layout.md**:
+Tre artefatti prodotti da `grill-off structure` dopo approvazione dell'analisi (gate 1 OK). Contengono `{placeholder}` risolti da `report_keys` in `numbers.json` — mai numeri letterali calcolati. `brief_write.md` specifica struttura testuale (H1, standfirst, bullets, H2s, Perché); `brief_graph.md` specifica i chart (tipo, assi, messaggi); `brief_layout.md` specifica l'ordine delle sezioni nel docx finale. Input rispettivamente a `writer`, `grapher`, `compose-and-review`. Validati da `validate_briefs.py` (gate hard: exit 1 su placeholder orfano).
+_Avoid_: confondere con `brief.md` del Brief consultant (quello è l'output advisor stage 2, non usa placeholder).
+
+**fix_analysis_brief.md**:
+Artefatto prodotto da `grill-off issue` quando il gate 1 emette NOT-OK. Specifica il delta patch per `analyzer` (parametri da cambiare, analisi da aggiungere, metodi da correggere) — non ricostruisce l'analisi da zero ma patcha il modello esistente. Header obbligatorio: iterazione N/3. Loop guard: alla 3ª iterazione senza OK → STOP (max 3 iter totali).
+_Avoid_: confondere con `brief_write.md` (quello è post-OK, stage:structure), usare fix_analysis_brief come sinonimo di "rifare l'analisi".
+
+**report_keys**:
+Dizionario PIATTO in `<TOPIC>/numbers.json` contenente tutti i valori numerici citabili nel report. SSOT per writer, grapher e compose-and-review. Naming convention: `{entity}_{qualifier}_{metric}` (es. `villa_appp_season_eur`, `savings_appp_vs_g_pct`). Chiave obbligatoria: `headline_number`. Tutti i valori provengono da tool Python deterministici (mai da LLM). `validate_briefs.py` verifica che ogni `{placeholder}` nei brief risolva a una chiave presente in report_keys.
+_Avoid_: nesting (è un dict piatto), valori LLM, usare report_keys come sinonimo di "tutti i dati in numbers.json" (la struttura computazionale — constants, combos, ecc. — è separata).
 
 **Internal linking database**:
 File `work/internal-linking-database.md` (787 pagine, agg. 2026-05-26) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato. Output di `entity/scripts/08_regen_linking_db.py`.
@@ -272,7 +288,7 @@ _Avoid_: entity dashboard (è il Grafo-sito, dominio diverso), confondere con se
 - Le **Costanti** alimentano sia **Scheda offerta** sia **Pagina verticale** (componente prezzo)
 - Una **Skill** produce un **Output Contract** consumato da skill downstream
 - **Off-page** ⊃ **Report** e **Articolo whale** (due deliverable distinti; whale = pezzo breve, report = documento data-driven)
-- Pipeline report off-page: **Idea** (umana) → **Brief consultant** (`report-consultant`, stage 2) → **Report** (`report-writer`, 3 draft, stage 3-5) → outreach (`PR` / `outreach-*`)
+- Pipeline report off-page: **Idea** (umana) → `grill-off intent` → `intent.md` → **Brief consultant** (`papers-references`, sibling) → `grill-off structure` → `brief_write/graph/layout.md` → **writer** → **grapher** → **compose-and-review** → outreach (`PR` / `outreach-*`). HUB = `report-writer` (6 skill, ADR 2026-06-05)
 - Il **Grafo-sito** ha due viste: **Grafo-sito CMS** (export WP) + **Grafo-sito crawl** (SF); entrambe disgiunte dal **KG-codice**
 - Il **Grafo-sito CMS** contiene 1 **Cluster map** (N Cluster) + 1 **KG entità**
 - L'**Internal linking database** è prescrittivo (anchor consigliati); il **Grafo-sito CMS/crawl** sono descrittivi. Drift tra prescrittivo e descrittivo = candidato fix di internal linking
