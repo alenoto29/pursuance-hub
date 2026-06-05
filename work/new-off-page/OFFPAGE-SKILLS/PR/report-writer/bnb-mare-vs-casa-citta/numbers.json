@@ -1,0 +1,326 @@
+{
+  "topic": "bnb-mare-vs-casa-citta",
+  "model": "bottom-up energy bill model: seaside BnB vs urban home, Angle A analyses 1-5",
+  "sources": {
+    "istat_cef": {
+      "name": "ISTAT, Consumi energetici delle famiglie 2020-2021",
+      "url": "https://www.istat.it/comunicato-stampa/consumi-energetici-famiglie-anni-2020-2021/",
+      "used_for": "household energy-spend sanity check and domestic-consumption survey scope",
+      "retrieved": "2026-06-05",
+      "notes": "ISTAT reports 1,411 EUR average annual household energy spend in 2020; 83.8% from electricity and methane."
+    },
+    "arera_electricity_q1_2026": {
+      "name": "ARERA, Maggior Tutela electricity Q1 2026",
+      "url": "https://www.arera.it/fileadmin/allegati/com_stampa/25/Aggiornamento_clienti_vulnerabili_Maggior_Tutela_elett_I_trim_2026.pdf",
+      "used_for": "all-inclusive domestic electricity price proxy",
+      "retrieved": "2026-06-05",
+      "notes": "ARERA reports 27.97 euro cents/kWh, taxes included, for the typical vulnerable electricity customer."
+    },
+    "arera_gas_jan_2026": {
+      "name": "ARERA, gas tutela vulnerabilita gennaio 2026",
+      "url": "https://www.arera.it/fileadmin/allegati/com_stampa/26/Nota_CMEM_vulnerabili_gas_Gennaio_2026.pdf",
+      "used_for": "domestic gas all-in reference price proxy",
+      "retrieved": "2026-06-05",
+      "notes": "ARERA reports 113.02 euro cents/Smc for the new typical gas customer in January 2026."
+    },
+    "eurostat_cdd": {
+      "name": "Eurostat nrg_chdd cooling/heating degree days",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/nrg_chdd_esms.htm",
+      "used_for": "cooling demand normalization",
+      "retrieved": "2026-06-05",
+      "notes": "Eurostat defines CDD as the weather-based index for air-conditioning requirements."
+    },
+    "eupublicdata_cdd_2024": {
+      "name": "Eurostat nrg_chdd_a snapshot via EU Public Data",
+      "url": "https://eupublicdata.eu/data/indicators/cooling-degree-days/2024/",
+      "used_for": "Italy CDD anchor",
+      "retrieved": "2026-06-05",
+      "notes": "Italy 2024 cooling degree days anchor used as national baseline; coastal profiles are scenario multipliers."
+    },
+    "istat_tourism_2024": {
+      "name": "ISTAT, I flussi turistici 2024",
+      "url": "https://www.istat.it/comunicato-stampa/i-flussi-turistici-anno-2024/",
+      "used_for": "tourism/short-rental seasonality context",
+      "retrieved": "2026-06-05",
+      "notes": "ISTAT reports 466.2 million presences in 2024 and first data release on private short-rental accommodations."
+    }
+  },
+  "constants": {
+    "electricity_price_eur_kwh": 0.2797,
+    "gas_price_eur_smc": 1.1302,
+    "electricity_fixed_eur_year": 144.0,
+    "italy_cdd_2024": 365.2,
+    "u_avg_w_m2k": 1.35,
+    "ach": 0.8,
+    "height_m": 2.7,
+    "rho_c_air_wh_m3k": 0.34,
+    "seer_base": 3.2,
+    "cooling_behavior_factor": 1.35,
+    "turnover_avg_stay_nights": 3.8,
+    "night_gross_margin_eur": 100.0
+  },
+  "bnb_profiles": [
+    {
+      "id": "conservative",
+      "name": "BnB mare prudente",
+      "m2": 65,
+      "guests": 2.6,
+      "occupied_nights": 80,
+      "cdd": 330,
+      "standby_kwh_year": 650,
+      "guest_ops_kwh_night": 7.0,
+      "hot_water_kwh_guest_night": 1.4,
+      "cooking_kwh_night": 0.8,
+      "turnover_kwh": 7.0,
+      "envelope_area_factor": 2.0,
+      "summer_share_non_cooling": 0.62,
+      "volume_m3": 175.5,
+      "envelope_area_m2": 130.0,
+      "k_cond_w_k": 175.5,
+      "k_inf_w_k": 47.74,
+      "k_tot_w_k": 223.24,
+      "thermal_kwh": 1768.03,
+      "electric_kwh": 745.89,
+      "turnovers": 21.05,
+      "standby_kwh": 650,
+      "guest_ops_kwh": 560.0,
+      "hot_water_kwh": 291.2,
+      "cooking_kwh": 64.0,
+      "turnover_kwh_total": 147.37,
+      "non_cooling_kwh": 1712.57,
+      "cooling_kwh": 745.89,
+      "total_kwh": 2458.5,
+      "total_bill_eur": 831.64,
+      "summer_kwh": 1807.7,
+      "summer_bill_eur": 505.61,
+      "summer_share_pct": 60.8,
+      "cooling_bill_eur": 208.63,
+      "cooling_share_pct": 25.1,
+      "fixed_share_pct": 17.3,
+      "eur_per_occupied_night": 10.4,
+      "break_even_nights_at_100eur": 8.32
+    },
+    {
+      "id": "base",
+      "name": "BnB mare base",
+      "m2": 75,
+      "guests": 3.2,
+      "occupied_nights": 115,
+      "cdd": 430,
+      "standby_kwh_year": 850,
+      "guest_ops_kwh_night": 10.5,
+      "hot_water_kwh_guest_night": 1.9,
+      "cooking_kwh_night": 1.1,
+      "turnover_kwh": 9.0,
+      "envelope_area_factor": 2.2,
+      "summer_share_non_cooling": 0.72,
+      "volume_m3": 202.5,
+      "envelope_area_m2": 165.0,
+      "k_cond_w_k": 222.75,
+      "k_inf_w_k": 55.08,
+      "k_tot_w_k": 277.83,
+      "thermal_kwh": 2867.21,
+      "electric_kwh": 1209.6,
+      "turnovers": 30.26,
+      "standby_kwh": 850,
+      "guest_ops_kwh": 1207.5,
+      "hot_water_kwh": 699.2,
+      "cooking_kwh": 126.5,
+      "turnover_kwh_total": 272.37,
+      "non_cooling_kwh": 3155.57,
+      "cooling_kwh": 1209.6,
+      "total_kwh": 4365.2,
+      "total_bill_eur": 1364.95,
+      "summer_kwh": 3481.6,
+      "summer_bill_eur": 973.8,
+      "summer_share_pct": 71.3,
+      "cooling_bill_eur": 338.33,
+      "cooling_share_pct": 24.8,
+      "fixed_share_pct": 10.5,
+      "eur_per_occupied_night": 11.87,
+      "break_even_nights_at_100eur": 13.65
+    },
+    {
+      "id": "high_use",
+      "name": "BnB mare alta occupazione",
+      "m2": 85,
+      "guests": 4.0,
+      "occupied_nights": 145,
+      "cdd": 540,
+      "standby_kwh_year": 950,
+      "guest_ops_kwh_night": 12.5,
+      "hot_water_kwh_guest_night": 2.2,
+      "cooking_kwh_night": 1.25,
+      "turnover_kwh": 10.5,
+      "envelope_area_factor": 2.35,
+      "summer_share_non_cooling": 0.78,
+      "volume_m3": 229.5,
+      "envelope_area_m2": 199.75,
+      "k_cond_w_k": 269.66,
+      "k_inf_w_k": 62.42,
+      "k_tot_w_k": 332.09,
+      "thermal_kwh": 4303.84,
+      "electric_kwh": 1815.68,
+      "turnovers": 38.16,
+      "standby_kwh": 950,
+      "guest_ops_kwh": 1812.5,
+      "hot_water_kwh": 1276.0,
+      "cooking_kwh": 181.25,
+      "turnover_kwh_total": 400.66,
+      "non_cooling_kwh": 4620.41,
+      "cooling_kwh": 1815.68,
+      "total_kwh": 6436.1,
+      "total_bill_eur": 1944.18,
+      "summer_kwh": 5419.6,
+      "summer_bill_eur": 1515.86,
+      "summer_share_pct": 78.0,
+      "cooling_bill_eur": 507.85,
+      "cooling_share_pct": 26.1,
+      "fixed_share_pct": 7.4,
+      "eur_per_occupied_night": 13.41,
+      "break_even_nights_at_100eur": 19.44
+    }
+  ],
+  "city_profiles": [
+    {
+      "id": "low_gas",
+      "name": "Casa citta appartamento efficiente",
+      "electricity_kwh": 2000,
+      "gas_smc": 350,
+      "electricity_bill_eur": 559.4,
+      "gas_bill_eur": 395.57,
+      "total_bill_eur": 954.97
+    },
+    {
+      "id": "base",
+      "name": "Casa citta base",
+      "electricity_kwh": 2200,
+      "gas_smc": 450,
+      "electricity_bill_eur": 615.34,
+      "gas_bill_eur": 508.59,
+      "total_bill_eur": 1123.93
+    },
+    {
+      "id": "high_gas",
+      "name": "Casa citta gas alta",
+      "electricity_kwh": 2700,
+      "gas_smc": 600,
+      "electricity_bill_eur": 755.19,
+      "gas_bill_eur": 678.12,
+      "total_bill_eur": 1433.31
+    }
+  ],
+  "scenario_matrix": [
+    {
+      "bnb_id": "conservative",
+      "city_id": "low_gas",
+      "delta_eur": -123.33,
+      "delta_pct": -12.9
+    },
+    {
+      "bnb_id": "conservative",
+      "city_id": "base",
+      "delta_eur": -292.29,
+      "delta_pct": -26.0
+    },
+    {
+      "bnb_id": "conservative",
+      "city_id": "high_gas",
+      "delta_eur": -601.67,
+      "delta_pct": -42.0
+    },
+    {
+      "bnb_id": "base",
+      "city_id": "low_gas",
+      "delta_eur": 409.98,
+      "delta_pct": 42.9
+    },
+    {
+      "bnb_id": "base",
+      "city_id": "base",
+      "delta_eur": 241.02,
+      "delta_pct": 21.4
+    },
+    {
+      "bnb_id": "base",
+      "city_id": "high_gas",
+      "delta_eur": -68.36,
+      "delta_pct": -4.8
+    },
+    {
+      "bnb_id": "high_use",
+      "city_id": "low_gas",
+      "delta_eur": 989.21,
+      "delta_pct": 103.6
+    },
+    {
+      "bnb_id": "high_use",
+      "city_id": "base",
+      "delta_eur": 820.25,
+      "delta_pct": 73.0
+    },
+    {
+      "bnb_id": "high_use",
+      "city_id": "high_gas",
+      "delta_eur": 510.87,
+      "delta_pct": 35.6
+    }
+  ],
+  "analyses": {
+    "a1_delta_total_bill": {
+      "computed": true,
+      "value_eur": 241.02
+    },
+    "a2_summer_weight": {
+      "computed": true,
+      "value_eur": 973.8,
+      "share_pct": 71.3
+    },
+    "a3_cooling_extra": {
+      "computed": true,
+      "value_eur": 338.33,
+      "kwh": 1209.6
+    },
+    "a4_fixed_costs": {
+      "computed": true,
+      "value_eur": 144.0,
+      "share_pct": 10.5
+    },
+    "a5_occupancy_break_even": {
+      "computed": true,
+      "eur_per_night": 11.87,
+      "break_even_nights": 13.65
+    }
+  },
+  "method_notes": [
+    "BnB profile is a transparent scenario, not a measured Airbnb listing dataset.",
+    "Cooling uses CDD x envelope physics: k_tot * CDD * 24 / 1000 / SEER x behavior factor.",
+    "Sensitivity matrix is mandatory because the strong claim depends on occupancy, cooling climate and city gas profile."
+  ],
+  "report_keys": {
+    "headline_number": 241.02,
+    "bnb_base_total_bill_eur_year": 1364.95,
+    "city_base_total_bill_eur_year": 1123.93,
+    "bnb_vs_city_base_delta_eur_year": 241.02,
+    "bnb_vs_city_base_delta_pct": 21.4,
+    "bnb_base_total_kwh_year": 4365.2,
+    "city_base_electricity_kwh_year": 2200,
+    "city_base_gas_smc_year": 450,
+    "bnb_base_summer_bill_eur": 973.8,
+    "bnb_base_summer_kwh": 3481.6,
+    "bnb_base_summer_share_pct": 71.3,
+    "bnb_base_cooling_bill_eur": 338.33,
+    "bnb_base_cooling_kwh": 1209.6,
+    "bnb_base_cooling_share_pct": 24.8,
+    "bnb_base_fixed_eur_year": 144.0,
+    "bnb_base_fixed_share_pct": 10.5,
+    "bnb_base_eur_per_occupied_night": 11.87,
+    "bnb_base_break_even_nights_at_100eur": 13.65,
+    "bnb_base_occupied_nights": 115,
+    "bnb_conservative_delta_vs_city_base_eur": -292.29,
+    "bnb_high_use_delta_vs_city_base_eur": 820.25,
+    "electricity_price_eur_kwh": 0.2797,
+    "gas_price_eur_smc": 1.1302,
+    "italy_cdd_2024": 365.2
+  }
+}
