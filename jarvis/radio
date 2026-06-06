@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# radio — apre solo la radio (URL `radio` in startup.json) nel browser configurato.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CFG="$DIR/startup.json"
+[ -f "$CFG" ] || { echo "manca startup.json"; exit 1; }
+
+URL="$(python3 -c "import json; print(json.load(open('$CFG')).get('radio',''))")"
+[ -n "$URL" ] || { echo "nessuna radio in startup.json"; exit 1; }
+BROWSER="$(python3 -c "import json; print(json.load(open('$CFG')).get('browser','Google Chrome'))")"
+
+echo "→ radio in $BROWSER"
+open -a "$BROWSER" "$URL"

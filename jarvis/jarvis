@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Avvia la giornata: rigenera dati dashboard, apre dashboard + tab Chrome + terminale.
+# Config in startup.json. Invocabile a mano o via comando vocale Jarvis.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CFG="$DIR/startup.json"
+DASH="$DIR/dashboard/dashboard.html"
+
+[ -f "$CFG" ] || { echo "manca startup.json"; exit 1; }
+cfg() { python3 -c "import json; v=json.load(open('$CFG'))$1; print(v)"; }
+
+# 1) rigenera dati dashboard (fail = warning, non blocca apertura)
+echo "→ rigenero dati dashboard…"
+python3 "$DIR/dashboard/build_dashboard_data.py" || echo "  (build dati fallito, apro comunque)"
+
+# 2) dashboard
+if [ "$(cfg "['open_dashboard']")" = "True" ] && [ -f "$DASH" ]; then
+  echo "→ apro dashboard"; open "$DASH"
+fi
+
+# 3) tab Chrome + radio (tutte in una finestra)
+BROWSER="$(cfg "['browser']")"
+TABS="$(python3 -c "
+import json; c=json.load(open('$CFG'))
+urls=list(c.get('tabs',[]))
+if c.get('radio'): urls.append(c['radio'])
+print(' '.join(urls))")"
+if [ -n "$TABS" ]; then
+  echo "→ apro tab in $BROWSER"
+  # shellcheck disable=SC2086
+  open -a "$BROWSER" $TABS
+fi
+
+# 4) terminale nella cartella indicata
+TERM_PATH="$(python3 -c "import json; t=json.load(open('$CFG')).get('terminal') or {}; print(t.get('path',''))")"
+if [ -n "$TERM_PATH" ]; then
+  TERM_APP="$(python3 -c "import json; print((json.load(open('$CFG')).get('terminal') or {}).get('app','Terminal'))")"
+  echo "→ apro $TERM_APP in $TERM_PATH"
+  open -a "$TERM_APP" "$TERM_PATH" || echo "  (terminale non aperto)"
+fi
+
+# 5) app extra
+python3 -c "import json; [print(a) for a in json.load(open('$CFG')).get('apps',[])]" | while IFS= read -r app; do
+  [ -n "$app" ] || continue
+  echo "→ apro app: $app"; open -a "$app" || echo "  (app non trovata: $app)"
+done
+
+echo "✓ giornata avviata"

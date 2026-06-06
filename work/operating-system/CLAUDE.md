@@ -149,13 +149,22 @@ Owner: io
 
 ## Dashboard
 
-Estensione di `personal/dashboard/dashboard.html` con:
-- Cluster status live (pull da questo file via parser MD → JSON)
-- Metric attuali vs target (ingest da GSC/Ahrefs API)
-- Last night-run summary (link a output del giorno)
-- Pending decisions (decision file con check-back date < oggi+7)
+Vive in **`jarvis/`** (root hub, non più qui dentro — spostata 2026-06-07). View locale, non source of truth (source = questo file + vault). Legge cluster/metric da QUESTO file + night-runs da `night-runs/`.
 
-Non duplicare contenuto. Dashboard = view, non source of truth. Source = questo file + vault.
+```
+jarvis/
+  jarvis                       ← script avvio giornata (dashboard + tab + radio + terminale)
+  radio                        ← script: apre solo la radio
+  startup.json                 ← config: browser, tabs, radio, terminal, apps
+  dashboard/
+    build_dashboard_data.py    ← aggregatore → dashboard-data.{json,js} (gitignored, rigenerati)
+    dashboard.html             ← UI navigabile (carica .js via <script>, no server/CORS)
+    todo.md                    ← todo locale editabile (checkbox - [ ] / - [x])
+```
+
+Navigabile, 4 view: **Overview** (SEO 28g + cluster + metric + todo + git) · **SEO** (trend media giornaliera 7d/28d/3mo/16mo + drill-down per periodo×dimensione queries/pages/devices con filtro, top 50) · **Progetti** (WIP scan `work/*/CLAUDE.md` − inattivi, ordinati per git touch) · **Sistema** (git, night-run, decisioni check-back < oggi+7, warnings). Fonte SEO = `work/seo-dashboard/data/gsc/`. Trend = clic/giorno normalizzato (finestre GSC di durata diversa, non time-series — no date dim nell'export).
+
+**Avvio**: `jarvis/jarvis` rigenera i dati e apre dashboard + tab Chrome + radio + terminale (+ app). `jarvis/radio` apre solo la radio. Config in `jarvis/startup.json`.
 
 ---
 
