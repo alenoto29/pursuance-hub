@@ -1,33 +1,56 @@
 {
   "kpi": {
     "device": 3,
-    "clic": 4802,
-    "impressioni": 967891,
-    "ctr_%": 0.5,
-    "pos_media": 8.4
+    "clic": 4280,
+    "impressioni": 871602,
+    "ctr_%": 0.49,
+    "pos_media": 8.5
   },
   "chart": {
     "title": "Top Device per clic",
     "rows": [
       {
         "label": "Mobile",
-        "value": 3117
+        "value": 2912
       },
       {
         "label": "Desktop",
-        "value": 1634
+        "value": 1321
       },
       {
         "label": "Tablet",
-        "value": 51
+        "value": 47
       }
     ]
   },
+  "delta": {
+    "clic": {
+      "prev": 4157,
+      "pct": 3.0,
+      "good": true
+    },
+    "impressioni": {
+      "prev": 822819,
+      "pct": 5.9,
+      "good": true
+    },
+    "ctr_%": {
+      "prev": 0.51,
+      "pct": -3.9,
+      "good": false
+    },
+    "pos_media": {
+      "prev": 8.6,
+      "pct": -1.2,
+      "good": true
+    }
+  },
   "table": {
-    "title": "Device (3)",
+    "title": "Device (3) — confronto periodo precedente",
     "columns": [
       "Device",
       "Clic",
+      "Δ Clic",
       "Impressioni",
       "CTR",
       "Pos"
@@ -35,22 +58,34 @@
     "rows": [
       [
         "Mobile",
-        3117,
-        589306,
+        2912,
+        {
+          "t": "▲ 9%",
+          "cls": "good"
+        },
+        542264,
         "0.5%",
         "8.1"
       ],
       [
         "Desktop",
-        1634,
-        372436,
+        1321,
+        {
+          "t": "▼ 7%",
+          "cls": "bad"
+        },
+        323658,
         "0.4%",
-        "9.5"
+        "9.9"
       ],
       [
         "Tablet",
-        51,
-        6149,
+        47,
+        {
+          "t": "▼ 8%",
+          "cls": "bad"
+        },
+        5680,
         "0.8%",
         "7.6"
       ]

@@ -1,8 +1,8 @@
 {
   "kpi": {
     "device": 3,
-    "clic": 15503,
-    "impressioni": 3242543,
+    "clic": 15358,
+    "impressioni": 3179874,
     "ctr_%": 0.48,
     "pos_media": 8.8
   },
@@ -11,23 +11,46 @@
     "rows": [
       {
         "label": "Mobile",
-        "value": 9960
+        "value": 10022
       },
       {
         "label": "Desktop",
-        "value": 5363
+        "value": 5164
       },
       {
         "label": "Tablet",
-        "value": 180
+        "value": 172
       }
     ]
   },
+  "delta": {
+    "clic": {
+      "prev": 14653,
+      "pct": 4.8,
+      "good": true
+    },
+    "impressioni": {
+      "prev": 3278138,
+      "pct": -3.0,
+      "good": false
+    },
+    "ctr_%": {
+      "prev": 0.45,
+      "pct": 6.7,
+      "good": true
+    },
+    "pos_media": {
+      "prev": 7.9,
+      "pct": 11.4,
+      "good": false
+    }
+  },
   "table": {
-    "title": "Device (3)",
+    "title": "Device (3) — confronto periodo precedente",
     "columns": [
       "Device",
       "Clic",
+      "Δ Clic",
       "Impressioni",
       "CTR",
       "Pos"
@@ -35,22 +58,34 @@
     "rows": [
       [
         "Mobile",
-        9960,
-        1873948,
+        10022,
+        {
+          "t": "▲ 9%",
+          "cls": "good"
+        },
+        1867484,
         "0.5%",
         "8.4"
       ],
       [
         "Desktop",
-        5363,
-        1349230,
+        5164,
+        {
+          "t": "▼ 2%",
+          "cls": "bad"
+        },
+        1292983,
         "0.4%",
         "10.5"
       ],
       [
         "Tablet",
-        180,
-        19365,
+        172,
+        {
+          "t": "▼ 19%",
+          "cls": "bad"
+        },
+        19407,
         "0.9%",
         "7.5"
       ]

@@ -43,13 +43,20 @@ Niente CSV nel browser, niente parsing client: tutto pre-digerito in JSON.
 - KPI/grafici pre-calcolati negli script ingest, non a runtime.
 - Stato GSC (periodo + dimensione) codificato nell'URL (`#gsc?p=28d&d=pages`) → link condivisibili.
 
-## Comparazione periodo-su-periodo (TODO)
+## Comparazione periodo-su-periodo (Δ%)
 
-Per i Δ% stile plausible (verde/rosso) serve un export GSC **con confronto attivo**:
-GSC → Rendimento → tab **Confronto** → "Confronta con periodo precedente" (o anno precedente) →
-Esporta. Le CSV avranno colonne appaiate (`Last 28 days Clicks` + `Previous 28 days Clicks` …).
-`ingest_gsc.py` andrà esteso per rilevarle e calcolare il delta. **Non** fabbricare Δ tra 7d/28d/3mo
-(periodi di lunghezza diversa, non comparabili).
+KPI e tabella mostrano Δ% verde/rosso vs periodo precedente (stile plausible), **se** l'export GSC
+ha il confronto attivo. Per aggiornarli:
+
+1. GSC → Rendimento → tab **Confronto** → "Confronta con periodo precedente"
+2. Imposta il range (7 giorni / 28 giorni / 3 mesi) → **Esporta › CSV** (ZIP)
+3. Metti gli ZIP in `work/entity/export/` → `python3 ingest/ingest_gsc.py`
+
+`ingest_gsc.py` rileva da solo le colonne appaiate (`Last … Clicks` + `Previous … Clicks` …,
+`col_index()`): se ci sono → emette `block.delta` (KPI) + colonna `Δ Clic`; se no → tabella base.
+Per Position vale lower-is-better (calo posizione = verde). **16 mesi non è confrontabile**
+(servirebbero 32 mesi, GSC ne tiene 16) → resta senza Δ. **Non** fabbricare Δ tra periodi di
+lunghezza diversa.
 
 > ⚠️ I grafi pyvis "leggeri" in `entity/viz/` (`entity_graph_v3_1.html` 126 nodi, `fornitori_graph.html`
 > 381 nodi) sono **subset vecchi**, non versioni alleggerite del contenuto attuale (v3 = 775 nodi,

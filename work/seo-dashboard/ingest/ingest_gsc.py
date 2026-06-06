@@ -45,48 +45,108 @@ def read_csv(zf, name):
     return list(csv.reader(io.StringIO(raw)))
 
 
+def col_index(header):
+    """Mappa (quando, metrica) -> indice colonna, robusto all'ordine.
+    Gestisce sia il formato base (Clicks/Impressions/CTR/Position) sia il
+    confronto GSC (Last X … + Previous X …)."""
+    idx = {}
+    for i, h in enumerate(header):
+        if i == 0:
+            continue
+        hl = h.lower()
+        kind = ("clk" if "click" in hl else "imp" if "impression" in hl
+                else "ctr" if "ctr" in hl else "pos" if "position" in hl else None)
+        when = "prev" if "previous" in hl else "cur"
+        if kind:
+            idx[(when, kind)] = i
+    return idx
+
+
+def pct(cur, prev, lower_better=False):
+    """Delta percentuale + flag 'good' (per Position lower=better)."""
+    good = (cur <= prev) if lower_better else (cur >= prev)
+    if not prev:
+        return {"prev": prev, "pct": None, "good": good}
+    return {"prev": prev, "pct": round((cur - prev) / prev * 100, 1), "good": good}
+
+
+def delta_cell(cur, prev):
+    """Cella tabella Δ Clic: oggetto {t, cls} colorato in dashboard."""
+    if not prev:
+        return {"t": "nuovo", "cls": "good"} if cur else {"t": "—", "cls": ""}
+    p = round((cur - prev) / prev * 100)
+    if p > 0:
+        return {"t": f"▲ {p}%", "cls": "good"}
+    if p < 0:
+        return {"t": f"▼ {abs(p)}%", "cls": "bad"}
+    return {"t": "—", "cls": ""}
+
+
 def build_dim(rows, dim_label):
-    """rows = [[key, clicks, impr, ctr, pos], ...] con header in [0]."""
+    """rows con header in [0]. Riconosce il confronto GSC dal header e, se
+    presente, emette block['delta'] (KPI) + colonna 'Δ Clic' nella tabella."""
     if not rows or len(rows) < 2:
         return None
-    data = rows[1:]
+    idx = col_index(rows[0])
+    has_prev = any(w == "prev" for (w, _) in idx)
+
+    def get(r, when, kind):
+        i = idx.get((when, kind))
+        return num(r[i]) if i is not None and i < len(r) else 0.0
+
     items = []
-    for r in data:
-        if len(r) < 5:
+    for r in rows[1:]:
+        if len(r) < 2:
             continue
-        items.append({
-            "k": r[0],
-            "clk": int(num(r[1])),
-            "imp": int(num(r[2])),
-            "ctr": num(r[3]),
-            "pos": num(r[4]),
-        })
+        it = {"k": r[0], "clk": int(get(r, "cur", "clk")), "imp": int(get(r, "cur", "imp")),
+              "ctr": get(r, "cur", "ctr"), "pos": get(r, "cur", "pos")}
+        if has_prev:
+            it.update(clk_p=int(get(r, "prev", "clk")), imp_p=int(get(r, "prev", "imp")),
+                      ctr_p=get(r, "prev", "ctr"), pos_p=get(r, "prev", "pos"))
+        items.append(it)
     if not items:
         return None
+
+    items.sort(key=lambda x: -x["clk"])
     tot_clk = sum(x["clk"] for x in items)
     tot_imp = sum(x["imp"] for x in items)
     avg_pos = round(sum(x["pos"] for x in items) / len(items), 1)
     ctr = round(tot_clk / tot_imp * 100, 2) if tot_imp else 0
-    top = sorted(items, key=lambda x: -x["clk"])[:15]
-    return {
-        "kpi": {
-            f"{dim_label.lower()}": len(items),
-            "clic": tot_clk,
-            "impressioni": tot_imp,
-            "ctr_%": ctr,
-            "pos_media": avg_pos,
-        },
+
+    block = {
+        "kpi": {f"{dim_label.lower()}": len(items), "clic": tot_clk,
+                "impressioni": tot_imp, "ctr_%": ctr, "pos_media": avg_pos},
         "chart": {
             "title": f"Top {dim_label} per clic",
-            "rows": [{"label": x["k"][:50], "value": x["clk"]} for x in top],
+            "rows": [{"label": x["k"][:50], "value": x["clk"]} for x in items[:15]],
         },
-        "table": {
+    }
+
+    if has_prev:
+        tot_clk_p = sum(x["clk_p"] for x in items)
+        tot_imp_p = sum(x["imp_p"] for x in items)
+        avg_pos_p = round(sum(x["pos_p"] for x in items) / len(items), 1)
+        ctr_p = round(tot_clk_p / tot_imp_p * 100, 2) if tot_imp_p else 0
+        block["delta"] = {
+            "clic": pct(tot_clk, tot_clk_p),
+            "impressioni": pct(tot_imp, tot_imp_p),
+            "ctr_%": pct(ctr, ctr_p),
+            "pos_media": pct(avg_pos, avg_pos_p, lower_better=True),
+        }
+        block["table"] = {
+            "title": f"{dim_label} ({len(items)}) — confronto periodo precedente",
+            "columns": [dim_label, "Clic", "Δ Clic", "Impressioni", "CTR", "Pos"],
+            "rows": [[x["k"], x["clk"], delta_cell(x["clk"], x["clk_p"]),
+                      x["imp"], f'{x["ctr"]:.1f}%', f'{x["pos"]:.1f}'] for x in items],
+        }
+    else:
+        block["table"] = {
             "title": f"{dim_label} ({len(items)})",
             "columns": [dim_label, "Clic", "Impressioni", "CTR", "Pos"],
             "rows": [[x["k"], x["clk"], x["imp"], f'{x["ctr"]:.1f}%', f'{x["pos"]:.1f}']
-                     for x in sorted(items, key=lambda x: -x["clk"])],
-        },
-    }
+                     for x in items],
+        }
+    return block
 
 
 def period_of(zf):

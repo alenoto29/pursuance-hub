@@ -74,9 +74,17 @@ function barChart(rows, max) {
     </div>`).join('');
 }
 
-function kpi(n, label, cls = '') {
-  return `<div class="kpi ${cls}"><div class="n">${fmt(n)}</div><div class="l">${esc(label)}</div></div>`;
+function kpi(n, label, cls = '', delta = null) {
+  let d = '';
+  if (delta) {
+    const dcls = delta.good ? 'good' : 'bad';
+    d = delta.pct == null
+      ? `<div class="kpi-delta ${dcls}">nuovo</div>`
+      : `<div class="kpi-delta ${dcls}">${delta.pct > 0 ? '▲' : delta.pct < 0 ? '▼' : '•'} ${Math.abs(delta.pct)}%</div>`;
+  }
+  return `<div class="kpi ${cls}"><div class="n">${fmt(n)}</div><div class="l">${esc(label)}</div>${d}</div>`;
 }
+const cellText = (c) => (c && typeof c === 'object') ? String(c.t ?? '') : String(c ?? '');
 
 /* ---------- virtual table (real windowing) ---------- */
 const ROW_H = 38;
@@ -116,9 +124,12 @@ function virtualTable(host, table) {
     for (let i = start; i < end; i++) {
       const r = rows[i];
       html += `<div class="vtrow" style="grid-template-columns:${tpl};top:${i * ROW_H}px;height:${ROW_H}px">${
-        r.map((cell, ci) => ci === 0
-          ? `<div class="vt-title" title="${esc(cell)}">${esc(cell)}</div>`
-          : `<div class="vt-num">${esc(cell)}</div>`).join('')}</div>`;
+        r.map((cell, ci) => {
+          if (ci === 0) return `<div class="vt-title" title="${esc(cell)}">${esc(cell)}</div>`;
+          if (cell && typeof cell === 'object')
+            return `<div class="vt-num ${esc(cell.cls || '')}">${esc(cell.t)}</div>`;
+          return `<div class="vt-num">${esc(cell)}</div>`;
+        }).join('')}</div>`;
     }
     rowsEl.innerHTML = html;
     pill.textContent = rows.length === allRows.length
@@ -131,7 +142,7 @@ function virtualTable(host, table) {
     const inp = $('.vt-search', host);
     inp.oninput = debounce(() => {
       const q = inp.value.trim().toLowerCase();
-      rows = q ? allRows.filter(r => r.some(c => String(c).toLowerCase().includes(q))) : allRows;
+      rows = q ? allRows.filter(r => r.some(c => cellText(c).toLowerCase().includes(q))) : allRows;
       body.scrollTop = 0; paint();
     }, 150);
   }
@@ -145,7 +156,7 @@ function renderBlock(host, data) {
     const row = document.createElement('div');
     row.className = 'kpi-row';
     row.innerHTML = Object.entries(data.kpi)
-      .map(([k, v]) => kpi(v, k.replace(/_/g, ' '))).join('');
+      .map(([k, v]) => kpi(v, k.replace(/_/g, ' '), '', data.delta ? data.delta[k] : null)).join('');
     host.appendChild(row);
   }
   const charts = data.charts || (data.chart ? [data.chart] : []);
