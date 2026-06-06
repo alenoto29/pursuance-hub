@@ -168,7 +168,9 @@ jarvis/
 
 Navigabile, 4 view: **Overview** (SEO 28g + cluster + metric + todo + git) · **SEO** (trend media giornaliera 7d/28d/3mo/16mo + drill-down per periodo×dimensione queries/pages/devices con filtro, top 50) · **Progetti** (WIP scan `work/*/CLAUDE.md` − inattivi, ordinati per git touch) · **Sistema** (git, night-run, decisioni check-back < oggi+7, warnings). Fonte SEO = `work/seo-dashboard/data/gsc/`. Trend = clic/giorno normalizzato (finestre GSC di durata diversa, non time-series — no date dim nell'export).
 
-**Avvio**: `jarvis/jarvis` rigenera i dati e apre dashboard + tab Chrome + radio + terminale (+ app). `jarvis/radio` apre solo la radio. Config in `jarvis/startup.json`.
+**Avvio**: `jarvis/jarvis` rigenera i dati e apre dashboard + tab Chrome + radio + terminale (+ app). `jarvis/radio` apre solo la radio. `jarvis/coffee` la rassegna. Config in `jarvis/startup.json`.
+
+**Slash command** `/jarvis` `/radio` `/coffee` in chat Claude Code: registrati via symlink da `personal/skills/{jarvis,radio,coffee}` a `~/.claude/skills/` (machine-specific, `.claude/` è gitignored). Su un nuovo laptop eseguire 1 volta `jarvis/install-commands.sh` e riavviare la sessione. Gli script in `jarvis/` sincronizzano via git; solo i symlink vanno rifatti per macchina.
 
 ---
 
