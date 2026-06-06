@@ -128,12 +128,39 @@ def main(src):
         return 1
 
     ordered_keys = sorted(periods, key=lambda k: order[k])
+
+    # Split lazy (pattern plausible: carico on-demand, non tutto upfront).
+    # Indice leggero in gsc.json; un file per blocco periodo_dim in data/gsc/.
+    # La dashboard fetcha solo il blocco selezionato (~150KB) invece dell'intero
+    # dataset (~1.4MB, 4 periodi x 3 dim x 1000 righe).
+    gsc_dir = OUT.parent / "gsc"
+    gsc_dir.mkdir(exist_ok=True)
+    for stale in gsc_dir.glob("*.json"):   # pulizia blocchi vecchi
+        stale.unlink()
+
+    index_periods = {}
+    nblocks = 0
+    for key in ordered_keys:
+        p = periods[key]
+        dims = []
+        for dim in ("queries", "pages", "devices"):
+            block = p[dim]
+            if not block:
+                continue
+            (gsc_dir / f"{key}_{dim}.json").write_text(
+                json.dumps(block, ensure_ascii=False, indent=2), encoding="utf-8")
+            dims.append(dim)
+            nblocks += 1
+        index_periods[key] = {"label": p["label"], "dims": dims}
+
     OUT.write_text(json.dumps({
         "meta": {"source": src.name, "periods": ordered_keys},
         "period_order": ordered_keys,
-        "periods": periods,
+        "split": True,
+        "periods": index_periods,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[ok] {len(periods)} periodi -> {OUT.relative_to(ROOT)}")
+    print(f"[ok] {len(periods)} periodi, {nblocks} blocchi -> "
+          f"{OUT.relative_to(ROOT)} + {gsc_dir.relative_to(ROOT)}/")
     return 0
 
 

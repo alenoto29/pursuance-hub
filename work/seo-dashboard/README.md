@@ -13,6 +13,7 @@ I dati **non** sono inline nell'HTML → caricamento lazy per tab → niente len
 ```
 
 Serve un server (non `file://`) perché i tab Knowledge Graph e Transcript sono iframe verso altri file del repo.
+`serve.sh` lancia `serve.py`, un server con **compressione gzip** (pattern plausible: i file viaggiano al 7-13% del peso raw — es. grafo pyvis 1.4MB → ~110KB sul filo). `python -m http.server` non comprime.
 
 ## Tab
 
@@ -35,9 +36,25 @@ Niente CSV nel browser, niente parsing client: tutto pre-digerito in JSON.
 
 ## Performance
 
+- **Compressione gzip** sul server (`serve.py`) → 7-13% del peso raw su tutto (JSON + iframe pyvis). Vittoria singola più grande.
 - Fetch lazy per tab (solo quando lo apri), cache dopo il primo load.
-- Tabella internal linking **virtualizzata**: rende solo le righe visibili → 787 (o 50k) righe scorrono lisce.
+- **GSC split lazy**: `ingest_gsc.py` scrive un indice leggero (`data/gsc.json`, ~0.7KB) + un file per blocco periodo×dimensione (`data/gsc/<periodo>_<dim>.json`). La dashboard fetcha solo il blocco selezionato (~15KB gzip) invece dell'intero dataset (1.4MB). Pattern plausible: carico on-demand, non tutto upfront.
+- Tabelle dati (GSC, Screaming Frog) **virtualizzate**: il DOM rende solo le righe nel viewport (window scroll) → 1000+ righe scorrono lisce, nessun troncamento. Search live filtra l'intero dataset (non solo le righe visibili).
 - KPI/grafici pre-calcolati negli script ingest, non a runtime.
+- Stato GSC (periodo + dimensione) codificato nell'URL (`#gsc?p=28d&d=pages`) → link condivisibili.
+
+## Comparazione periodo-su-periodo (TODO)
+
+Per i Δ% stile plausible (verde/rosso) serve un export GSC **con confronto attivo**:
+GSC → Rendimento → tab **Confronto** → "Confronta con periodo precedente" (o anno precedente) →
+Esporta. Le CSV avranno colonne appaiate (`Last 28 days Clicks` + `Previous 28 days Clicks` …).
+`ingest_gsc.py` andrà esteso per rilevarle e calcolare il delta. **Non** fabbricare Δ tra 7d/28d/3mo
+(periodi di lunghezza diversa, non comparabili).
+
+> ⚠️ I grafi pyvis "leggeri" in `entity/viz/` (`entity_graph_v3_1.html` 126 nodi, `fornitori_graph.html`
+> 381 nodi) sono **subset vecchi**, non versioni alleggerite del contenuto attuale (v3 = 775 nodi,
+> fornitori_graph_v2 = 952 nodi). Non puntarci il manifest: è regressione dati. Alleggerimento vero
+> del grafo = rigenerare pyvis con `cdn_resources='remote'` (lib vis.js su CDN, -600KB/file).
 
 ## Andare live (un domani)
 
