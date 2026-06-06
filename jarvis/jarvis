@@ -46,4 +46,11 @@ python3 -c "import json; [print(a) for a in json.load(open('$CFG')).get('apps',[
   echo "→ apro app: $app"; open -a "$app" || echo "  (app non trovata: $app)"
 done
 
+# 6) rassegna mattutina (morning-coffee) in background → si apre da sola quando pronta.
+#    Cached 1x/giorno: se gia' fatta oggi, la apre subito.
+if [ -x "$DIR/coffee" ]; then
+  echo "→ rassegna in background (si aprira' da sola)"
+  nohup "$DIR/coffee" >/dev/null 2>&1 &
+fi
+
 echo "✓ giornata avviata"

@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# coffee — rassegna mattutina HTML via skill morning-coffee (headless), 1x/giorno cached.
+# Se la rassegna di oggi esiste -> la apre subito. Altrimenti la genera e la apre a fine.
+#
+#   ./coffee            # cached: genera solo se manca quella di oggi
+#   ./coffee --force    # rigenera comunque
+#
+# Sicurezza: l'agente headless gira con tool whitelist (NO Bash, NO bypass).
+# Il context git lo pre-calcola questo script (locale, fidato) e lo passa nel prompt.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HUB="$(cd "$DIR/.." && pwd)"
+OUT_DIR="$DIR/rassegna"
+TODAY="$(date +%F)"
+OUT="$OUT_DIR/$TODAY.html"
+LOG="$OUT_DIR/.last-run.log"
+mkdir -p "$OUT_DIR"
+
+# cache: gia' fatta oggi
+if [ -f "$OUT" ] && [ "${1:-}" != "--force" ]; then
+  echo "→ rassegna $TODAY gia' presente, apro"
+  open "$OUT"
+  exit 0
+fi
+
+command -v claude >/dev/null || { echo "claude CLI non trovato"; exit 1; }
+
+echo "→ genero rassegna $TODAY (morning-coffee headless, qualche minuto)…"
+
+# --- context locale pre-calcolato (cosi' l'agente non usa Bash) ---
+GIT_LOG="$(git -C "$HUB" log --oneline -30 2>/dev/null || true)"
+RECENT="$(git -C "$HUB" log --since='3 days ago' --name-only --pretty=format: 2>/dev/null | sort -u | grep -v '^$' | head -40 || true)"
+NIGHT="$(ls -1d "$HUB"/work/operating-system/night-runs/*/ 2>/dev/null | sort | tail -1 || true)"
+
+PROMPT="Invoca la skill morning-coffee in MODALITA' HTML HEADLESS (sezione 'Modalità HTML headless' in personal/skills/morning-coffee/SKILL.md).
+
+Genera la rassegna mattutina completa, tutte le sezioni nell'ordine: Report lavoro, Architettura, SEO, Rassegna stampa energia IT, AI & Filosofia, AI & Neuroscienze, Scoperte AI, Recap. Lancia le sub-skill come subagent paralleli (Task).
+Single-shot: niente pausa 'continuo?', niente delivery in 2 parti.
+
+NON usare Bash. Il context git e' gia' qui sotto, usalo per la sezione Report lavoro:
+--- GIT LOG (ultimi 30) ---
+$GIT_LOG
+--- FILE MODIFICATI (ultimi 3 giorni) ---
+$RECENT
+--- ULTIMO NIGHT-RUN ---
+${NIGHT:-nessuno}
+(se esiste, leggi con Read il suo output.md per spunti)
+
+Scrivi UN file HTML self-contained (CSS inline, tema dark coerente con la dashboard) esattamente in questo path assoluto, con il Write tool: $OUT
+Ogni fonte con data (ultimi 7-14 giorni). Non inventare numeri/prezzi."
+
+cd "$HUB"
+# Tool whitelist: niente Bash, niente bypass. Solo lettura/ricerca/scrittura.
+claude -p "$PROMPT" \
+  --model sonnet \
+  --permission-mode acceptEdits \
+  --allowedTools WebSearch WebFetch Read Glob Grep Write Task TodoWrite \
+  --disallowedTools Bash \
+  > "$LOG" 2>&1 || { echo "generazione fallita, vedi $LOG"; exit 1; }
+
+if [ -f "$OUT" ]; then
+  echo "✓ rassegna pronta → apro"
+  open "$OUT"
+else
+  echo "rassegna non scritta nel path atteso. Log: $LOG"
+  exit 1
+fi

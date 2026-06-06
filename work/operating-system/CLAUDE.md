@@ -153,14 +153,18 @@ Vive in **`jarvis/`** (root hub, non più qui dentro — spostata 2026-06-07). V
 
 ```
 jarvis/
-  jarvis                       ← script avvio giornata (dashboard + tab + radio + terminale)
+  jarvis                       ← script avvio giornata (dashboard + tab + radio + terminale + rassegna bg)
   radio                        ← script: apre solo la radio
+  coffee                       ← rassegna mattutina HTML via skill morning-coffee (headless, 1×/g cached)
   startup.json                 ← config: browser, tabs, radio, terminal, apps
+  rassegna/                    ← <data>.html generati (gitignored, freschi ogni giorno)
   dashboard/
     build_dashboard_data.py    ← aggregatore → dashboard-data.{json,js} (gitignored, rigenerati)
     dashboard.html             ← UI navigabile (carica .js via <script>, no server/CORS)
     todo.md                    ← todo locale editabile (checkbox - [ ] / - [x])
 ```
+
+**Rassegna mattutina** (`jarvis/coffee`): `jarvis` la lancia in background → si apre da sola quando pronta. Invoca la skill `morning-coffee` headless (`claude -p`, modello sonnet) con **tool whitelist (no Bash, no bypass)** per sicurezza unattended; il context git è pre-iniettato dallo script. Cached 1×/giorno (se `rassegna/<oggi>.html` esiste → apre quella). Forza rigenerazione: `./jarvis/coffee --force`. Contenuto = 7 sezioni morning-coffee + sezione `energy-press` (rassegna stampa energia IT).
 
 Navigabile, 4 view: **Overview** (SEO 28g + cluster + metric + todo + git) · **SEO** (trend media giornaliera 7d/28d/3mo/16mo + drill-down per periodo×dimensione queries/pages/devices con filtro, top 50) · **Progetti** (WIP scan `work/*/CLAUDE.md` − inattivi, ordinati per git touch) · **Sistema** (git, night-run, decisioni check-back < oggi+7, warnings). Fonte SEO = `work/seo-dashboard/data/gsc/`. Trend = clic/giorno normalizzato (finestre GSC di durata diversa, non time-series — no date dim nell'export).
 

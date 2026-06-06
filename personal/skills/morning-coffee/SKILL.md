@@ -60,8 +60,9 @@ Eseguire le 5 sub-skill in parallelo:
 | 4. AI & Filosofia | `ai-philosophy` | `morning-coffee/ai-philosophy/SKILL.md` |
 | 5. AI & Neuroscienze | `ai-neuroscience` | `morning-coffee/ai-neuroscience/SKILL.md` |
 | 6. Scoperte AI | `ai-breakthroughs` | `morning-coffee/ai-breakthroughs/SKILL.md` |
+| 8. Rassegna stampa energia IT | `energy-press` | `morning-coffee/energy-press/SKILL.md` |
 
-Ogni sub-skill produce ~350 parole con fonti verificate. L'orchestratore (questa skill) assembla gli output.
+Ogni sub-skill produce ~350 parole con fonti verificate. L'orchestratore (questa skill) assembla gli output. Lanciare tutte le sub-skill come subagent paralleli (Task tool) per velocità.
 
 ### 3. Composizione Sezioni Locali
 
@@ -86,6 +87,44 @@ Output diretto in Claude Code (no Telegram). Spezzare in 2 parti per leggibilit�
 → Dopo Parte 1, chiedere: "Continuo con la Parte 2?"
 
 **Parte 2**: Sezione 4 (AI & Filosofia) + Sezione 5 (AI & Neuroscienze) + Sezione 6 (Scoperte AI) + Sezione 7 (Recap)
+
+## Modalità HTML headless (automazione `jarvis`)
+
+Attivata quando la skill è invocata da `jarvis/coffee` (headless `claude -p`). Override del comportamento interattivo:
+
+- **Single-shot**: NIENTE pausa "continuo?", NIENTE delivery in 2 parti. Genera tutto in un colpo.
+- **Tutte le sezioni in un HTML**: ordine = Report lavoro → Architettura → SEO → **Rassegna stampa energia IT** (`energy-press`) → AI & Filosofia → AI & Neuroscienze → Scoperte AI → Recap giornata.
+- **Sub-skill come subagent paralleli**: lanciare arch-digest, seo-digest, energy-press, ai-philosophy, ai-neuroscience, ai-breakthroughs in parallelo (Task tool) e assemblare.
+- **Context fresco**: il git log + file recenti + path ultimo night-run sono **già iniettati nel prompt** da `jarvis/coffee` (l'agente NON usa Bash). Leggere l'`output.md` del night-run con Read se serve. Memory files via Read.
+- **NO Bash**: in questa modalità l'agente gira con tool whitelist (WebSearch, WebFetch, Read, Glob, Grep, Write, Task). Niente Bash per sicurezza unattended.
+- **Output = 1 file HTML self-contained** scritto nel path passato nel prompt (es. `jarvis/rassegna/<data>.html`). CSS inline, nessuna risorsa esterna, apribile via `file://`.
+- **Tema**: dark, coerente con `jarvis/dashboard/dashboard.html` (vedi palette sotto). Ogni sezione = card con titolo emoji, fonti come link con data.
+
+### Struttura HTML richiesta
+```html
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rassegna · <data></title>
+<style>
+ :root{--bg:#0b0e14;--panel:#141925;--line:#26304a;--txt:#e6ecf5;--dim:#8a96ad;--accent:#4da3ff}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:820px;margin:0 auto;padding:32px 24px}
+ h1{font-size:24px}h1 b{color:var(--accent)} .meta{color:var(--dim);font-size:13px;margin-bottom:24px}
+ .sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:18px}
+ .sec h2{font-size:16px;margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+ .sec a{color:var(--accent);text-decoration:none} .sec li{margin-bottom:8px}
+ .src{color:var(--dim);font-size:13px}
+</style></head><body>
+<h1>☕ <b>Rassegna</b> mattutina</h1>
+<div class="meta"><data estesa> · generata da morning-coffee</div>
+<!-- una .sec per sezione, nell'ordine indicato sopra -->
+</body></html>
+```
+
+### Regole HTML mode
+- Stesse QA Gates sotto (fonti datate, no numeri inventati, ultimi 7-14 giorni).
+- Se una sub-skill non trova nulla di rilevante: 1 riga onesta nella sua card, non filler.
+- Scrivere il file con Write tool nel path esatto richiesto. Confermare in 1 riga il path scritto.
 
 ## Output
 

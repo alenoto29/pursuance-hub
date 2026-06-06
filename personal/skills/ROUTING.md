@@ -10,7 +10,7 @@ Tabella di routing: keyword/intent → skill da usare.
 | 2 | "Crea una skill" / "nuova skill per X" | **skill-builder** | `personal/skills/skill-builder/SKILL.md` | opus-xhigh |
 | 3 | Problema da scomporre / debugging | **problem-solver** | `personal/skills/problem-solver/SKILL.md` | opus-xhigh |
 | 4 | **Qualsiasi output HTML/CSS per papernest.it** | **ppn-design-system** | `personal/skills/ppn-design-system/SKILL.md` — gate obbligatorio, leggere `work/design-system/CLAUDE.md` prima di scrivere codice | opus-xhigh |
-| 5 | Messaggio Telegram / "coffee" / "report" | **morning-coffee** | `personal/skills/morning-coffee/SKILL.md` — 5 digest: ai-breakthroughs, ai-philosophy, ai-neuroscience, arch-digest, seo-digest | sonnet |
+| 5 | Messaggio Telegram / "coffee" / "report" / rassegna | **morning-coffee** | `personal/skills/morning-coffee/SKILL.md` — 6 digest: ai-breakthroughs, ai-philosophy, ai-neuroscience, arch-digest, seo-digest, energy-press. Modalità HTML headless via `jarvis/coffee` (rassegna mattutina auto-aperta da `jarvis`) | sonnet |
 | 6 | "Stato progetti" / "log" / "segretario" | **secretary** | `personal/skills/secretary/SKILL.md` | sonnet |
 | 7 | "whale" / "offpage" / "articolo papernest" | **whale-offpage-seo** | `work/off-page/skills/off-page-skill/SKILL.md` | opus-xhigh |
 | 8 | Task in `study/python/` | **exercise-reviewer** | `study/python/skills/exercise-reviewer/SKILL.md` — MAI scrivere codice per Alessandro | opus-xhigh |
