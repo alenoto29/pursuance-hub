@@ -32,8 +32,9 @@ if [ -n "$TABS" ]; then
   open -a "$BROWSER" $TABS
 fi
 
-# 4) terminale nella cartella indicata
+# 4) terminale nella cartella indicata (vuoto/inesistente → repo root, portabile cross-laptop)
 TERM_PATH="$(python3 -c "import json; t=json.load(open('$CFG')).get('terminal') or {}; print(t.get('path',''))")"
+[ -d "$TERM_PATH" ] || TERM_PATH="$(cd "$DIR/.." && pwd)"
 if [ -n "$TERM_PATH" ]; then
   TERM_APP="$(python3 -c "import json; print((json.load(open('$CFG')).get('terminal') or {}).get('app','Terminal'))")"
   echo "→ apro $TERM_APP in $TERM_PATH"
