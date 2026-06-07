@@ -50,7 +50,7 @@ done
 #    Cached 1x/giorno: se gia' fatta oggi, la apre subito.
 if [ -x "$DIR/coffee" ]; then
   echo "→ rassegna in background (si aprira' da sola)"
-  nohup "$DIR/coffee" >/dev/null 2>&1 &
+  nohup "$DIR/coffee" >/dev/null 2>&1 & disown
 fi
 
 echo "✓ giornata avviata"
