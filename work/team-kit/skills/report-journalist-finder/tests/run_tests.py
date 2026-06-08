@@ -64,5 +64,36 @@ check("personal beats generic", best == "ffubini@rcs.it")
 check("only generic -> returns generic", crawl.pick_best_email(["redazione@money.it"], "money.it") == "redazione@money.it")
 check("empty -> None", crawl.pick_best_email([], "x.it") is None)
 
+# --- 02_write_csv ---
+print("02_write_csv")
+wr = load("wr", TOOLS / "02_write_csv.py")
+
+rows = [
+    {"author_name": "Mario Rossi", "publisher": "corriere.it", "email": "m.rossi@rcs.it",
+     "email_source_url": "https://corriere.it/autori/mario-rossi", "article_url": "https://corriere.it/a1"},
+    {"author_name": "Mario Rossi", "publisher": "corriere.it", "email": "m.rossi@rcs.it",
+     "email_source_url": "https://corriere.it/autori/mario-rossi", "article_url": "https://corriere.it/a2"},
+    {"author_name": "Lucia Bianchi", "publisher": "money.it", "email": "not_found",
+     "email_source_url": "", "article_url": "https://money.it/b1"},
+]
+deduped = wr.dedup_journalists(rows)
+check("dedup by name+publisher", len(deduped) == 2)
+
+ok, errors = wr.qa_gates(deduped, market="IT")
+check("valid rows pass QA", ok is True and errors == [])
+
+bad = [{"author_name": "X", "publisher": "y.it", "email": "x@y.it",
+        "email_source_url": "", "article_url": "https://y.it/a"}]
+ok2, err2 = wr.qa_gates(bad, market="IT")
+check("email without source_url fails QA", ok2 is False)
+
+ok3, err3 = wr.qa_gates(deduped, market="DE")
+check("invalid market fails QA", ok3 is False)
+
+no_proof = [{"author_name": "X", "publisher": "y.it", "email": "not_found",
+             "email_source_url": "", "article_url": ""}]
+ok4, err4 = wr.qa_gates(no_proof, market="IT")
+check("missing articolo_prova fails QA", ok4 is False)
+
 print(f"\n{PASS} pass, {FAIL} fail")
 sys.exit(1 if FAIL else 0)
