@@ -1,0 +1,834 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.enel.it/it-it#org",
+      "name": "Enel Energia S.p.A.",
+      "url": "https://www.enel.it/it-it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Roma"
+      },
+      "legalName": "Enel Energia S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.papernest.it/wp-content/uploads/sites/8/2022/01/enel-logo.png"
+      },
+      "foundingDate": "2007",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800900860",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800900860",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/",
+      "name": "Offerte Enel Energia a prezzo fisso di giugno 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Analizza le offerte Enel Energia a prezzo fisso di giugno 2026: luce e gas, durata del blocco, quota annua, stime e condizioni ARERA.",
+      "datePublished": "2026-06-08",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/#article",
+      "headline": "Offerte Enel Energia a prezzo fisso di giugno 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/#webpage"
+      },
+      "about": {
+        "@id": "https://www.enel.it/it-it#org"
+      },
+      "datePublished": "2026-06-08",
+      "dateModified": "2026-06-08",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Digital Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.108 €/kWh. CCV 144.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115755.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115755",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.1080",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1080",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Fix Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.174 €/kWh. CCV 144.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115727.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115727",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.1740",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1740",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-20.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto 20%"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Fix Web Luce",
+            "description": "Prezzo fisso bloccato 36 mesi a 0.1495 €/kWh. CCV 144.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115730.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115730",
+            "validFrom": "2026-06-08",
+            "validThrough": "2029-06-08",
+            "price": "0.1495",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1495",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-7.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Sconto 7%"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Flash Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.1565 €/kWh. CCV 144.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115746.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115746",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.1565",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1565",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Seconda Casa Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.174 €/kWh. CCV 144.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115740.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115740",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.1740",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1740",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-72.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Move Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.179 €/kWh. CCV 156.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115734.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115734",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.1790",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1790",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-30.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: Bonus Dual"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Fix Wow Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.1565 €/kWh. CCV 144.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115747.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115747",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.1565",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1565",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Night Free",
+            "description": "Prezzo fisso bloccato 36 mesi a 0.348 €/kWh. CCV 180.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115382.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115382",
+            "validFrom": "2026-06-08",
+            "validThrough": "2029-06-08",
+            "price": "0.3480",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.3480",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Casa Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.174 €/kWh. CCV 144.00 €/anno. Codice ARERA 000142ESFML01XXResECAn0000115760.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-luce"
+            },
+            "sku": "000142ESFML01XXResECAn0000115760",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.1740",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1740",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-10.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: SCONTO ENEL CASA LUCE: sconto del 10% sul Prezzo Luce"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Move Gas",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.7 €/Smc. CCV 156.00 €/anno. Codice ARERA 000142GSFML01XXResECAn0000115737.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-gas"
+            },
+            "sku": "000142GSFML01XXResECAn0000115737",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.7000",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.7000",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-30.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: BONUS DUAL"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Fix Wow Gas",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.49 €/Smc. CCV 144.00 €/anno. Codice ARERA 000142GSFML01XXResECAn0000115738.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-gas"
+            },
+            "sku": "000142GSFML01XXResECAn0000115738",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.4900",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.4900",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel  Flash Gas",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.49 €/Smc. CCV 144.00 €/anno. Codice ARERA 000142GSFML01XXResECAn0000115741.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-gas"
+            },
+            "sku": "000142GSFML01XXResECAn0000115741",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.4900",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.4900",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Fix Gas",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.7 €/Smc. CCV 144.00 €/anno. Codice ARERA 000142GSFML01XXResECAn0000115726.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-gas"
+            },
+            "sku": "000142GSFML01XXResECAn0000115726",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.7000",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.7000",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-30.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: al cliente sara attribuito lo sconto di 30% se cliente ha gia la fornitura LUCE"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Offer",
+            "name": "Enel Fixweb Gas",
+            "description": "Prezzo fisso bloccato 36 mesi a 0.7 €/Smc. CCV 144.00 €/anno. Codice ARERA 000142GSFML01XXResECAn0000115729.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.enel.it/it-it#org"
+            },
+            "url": "https://www.enel.it/it-it/offerte-luce-gas",
+            "itemOffered": {
+              "@id": "https://www.enel.it/it-it#service-gas"
+            },
+            "sku": "000142GSFML01XXResECAn0000115729",
+            "validFrom": "2026-06-08",
+            "validThrough": "2029-06-08",
+            "price": "0.7000",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.7000",
+              "priceCurrency": "EUR",
+              "unitCode": "MTQ",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "MTQ"
+              }
+            },
+            "addOn": [
+              {
+                "@type": "PriceSpecification",
+                "price": "-30.00",
+                "priceCurrency": "EUR",
+                "description": "Sconto: SCONTO"
+              }
+            ]
+          }
+        }
+      ],
+      "numberOfItems": 14,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/#aggoffer",
+      "offerCount": "14",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.enel.it/it-it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-06-08",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.enel.it/it-it#service-luce"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.enel.it/it-it#service-prezzo-fisso",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.enel.it/it-it#org"
+      },
+      "name": "Fornitura energia Enel Energia",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Analizza le offerte Enel Energia a prezzo fisso di giugno 2026: luce e gas, durata del blocco, quota annua, stime e condizioni ARERA.",
+      "category": "Energia elettrica e gas",
+      "brand": {
+        "@id": "https://www.enel.it/it-it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cosa blocca davvero un'offerta Enel Energia a prezzo fisso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il blocco riguarda il corrispettivo della materia energia o gas per il periodo indicato nelle condizioni economiche. Trasporto, gestione del contatore, oneri, imposte e IVA possono cambiare perché dipendono dalla regolazione e dalla fiscalità."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto dura il prezzo fisso nelle offerte Enel Energia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La durata non è uguale per tutte le offerte. Nelle card sono riportati i mesi comunicati ad ARERA e la data di validità commerciale; prima della firma va verificato anche cosa succede alla scadenza del periodo bloccato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quando ha senso scegliere un prezzo bloccato?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "È una scelta coerente quando la priorità è ridurre l'esposizione alle oscillazioni di PUN e PSV. Non garantisce però la bolletta più bassa: una quota fissa elevata o un calo degli indici può rendere più conveniente un'altra struttura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si passa a Enel Energia senza interrompere la fornitura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il cambio di venditore è una pratica amministrativa: il contatore e il distributore locale non cambiano. Dopo la firma, Enel Energia gestisce lo switch e la fornitura continua senza interventi tecnici in casa, salvo casi particolari segnalati dal distributore."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali documenti servono per attivare un'offerta Enel Energia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Servono documento d'identità, codice fiscale, indirizzo della fornitura e codice POD o PDR. L'IBAN è necessario quando l'offerta prevede la domiciliazione. Per voltura o subentro possono essere richiesti anche lettura del contatore e dati del precedente intestatario."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si contatta il servizio clienti Enel Energia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per le utenze domestiche il riferimento telefonico è 800 900 860. In alternativa puoi usare app Enel Energia; prima di contattare l'assistenza conviene avere a portata di mano il numero cliente e il codice della fornitura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali servizi affiancano le offerte Enel Energia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oltre alla vendita di energia, Enel Energia mette a disposizione una rete di Spazi Enel e canali digitali. I servizi inclusi cambiano da un'offerta all'altra: vanno controllati nella scheda sintetica insieme a durata, quota fissa e modalità di pagamento."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Enel Energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Offerte Enel Energia a prezzo fisso di giugno 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/prezzo-fisso/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "prezzo-fisso",
+    "fornitore": "enel",
+    "entities_used": [],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

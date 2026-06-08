@@ -31,7 +31,9 @@ echo "=== Build $F (luce+gas) snap=$SNAP italy=$ITALY_MY ==="
 
 echo "P1 extract offers"
 python3 "$SCRIPT_DIR/extract_offers.py" \
-    --source "$ROOT/work/arera/price_history_by_fornitore.html" \
+    --xml-luce "$ROOT/work/arera/$SNAP/PO_Offerte_E_MLIBERO_${SNAP_NO_DASH}.xml" \
+    --xml-gas "$ROOT/work/arera/$SNAP/PO_Offerte_G_MLIBERO_${SNAP_NO_DASH}.xml" \
+    --master "$FV_DIR/_data/fornitori-master.json" \
     --fornitore "$F" \
     --snap-date "$SNAP" \
     --out "$FORN_DIR/input/offerte_extracted.json"

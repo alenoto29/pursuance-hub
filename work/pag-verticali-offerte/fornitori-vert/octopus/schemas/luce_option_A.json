@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://octopusenergy.it#org",
+      "name": "Octopus Energy Italia S.r.l.",
+      "url": "https://octopusenergy.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ascoli Piceno"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/luce/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/luce/",
+      "name": "Migliori offerte luce Octopus Energy",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/luce/#article",
+      "headline": "Migliori offerte luce Octopus Energy",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/luce/#webpage"
+      },
+      "about": {
+        "@id": "https://octopusenergy.it#org"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/luce/#itemlist",
+      "itemListElement": []
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/luce/#aggoffer",
+      "offerCount": "PLACEHOLDER",
+      "lowPrice": "PLACEHOLDER",
+      "highPrice": "PLACEHOLDER",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://octopusenergy.it#org"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://octopusenergy.it#service-luce",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://octopusenergy.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/luce/#faq",
+      "mainEntity": []
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/luce/#breadcrumb",
+      "itemListElement": []
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "luce",
+    "fornitore": "octopus",
+    "entities_used": [],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

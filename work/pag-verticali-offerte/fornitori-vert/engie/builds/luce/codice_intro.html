@@ -1,0 +1,169 @@
+<style>
+:root{--pvf-primary:#5a52ff;--pvf-primary-700:#3e38b2;--pvf-primary-50:#f6f5ff;--pvf-primary-100:#f1f0ff;--pvf-navy:#212430;--pvf-text:#383c4c;--pvf-muted:#63697f;--pvf-subtle:#81859a;--pvf-border:#e7e5e4;--pvf-bg-soft:#fafaf9;--pvf-success:#00bc7d;--pvf-warning:#fd9a00;--pvf-teal:#00c5af;--pvf-shadow:0 2px 12px 1px rgba(127,131,152,0.20)}
+.pvf-wrap{font-family:inherit !important;line-height:1.55;color:var(--pvf-text)}
+.pvf-h2{font-family:inherit !important;font-size:26px !important;font-weight:700 !important;line-height:1.25 !important;color:var(--pvf-navy) !important;margin:48px 0 16px !important;letter-spacing:-0.01em}
+.pvf-h3{font-family:inherit !important;font-size:19px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:20px 0 8px !important}
+.pvf-h4{font-family:inherit !important;font-size:16px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--pvf-navy) !important;margin:12px 0 6px !important}
+.pvf-wrap p{margin:8px 0}
+@media(min-width:768px){.pvf-h2{font-size:32px !important;margin-top:64px !important}}
+.pvf-arera-pill{display:inline-block;background:#f0f3ff;color:var(--pvf-primary);padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;margin:8px 0}
+.pvf-toppick-list{margin:14px 0;padding-left:22px}
+.pvf-toppick-list li{margin:8px 0;font-size:15px;line-height:1.55}
+details.pvf-stima-acc{margin:14px 0;background:var(--pvf-bg-soft);border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden}
+details.pvf-stima-acc summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;color:var(--pvf-primary);list-style:none;user-select:none}
+details.pvf-stima-acc summary::-webkit-details-marker{display:none}
+details.pvf-stima-acc summary::marker{display:none}
+details.pvf-stima-acc summary:after{content:" ▾";font-size:12px}
+details.pvf-stima-acc[open] summary:after{content:" ▴"}
+.pvf-stima-body{padding:0 16px 14px;font-size:13px;color:var(--pvf-text)}
+.pvf-stima-body ul{padding-left:22px;margin:6px 0}
+.pvf-stima-body li{margin:5px 0;line-height:1.5}
+.pvf-dash{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.pvf-chip{background:#fff;border:1px solid var(--pvf-border);padding:6px 14px;border-radius:9999px;font-size:13px;cursor:pointer;color:var(--pvf-text);user-select:none;transition:all .15s}
+.pvf-chip:hover{border-color:var(--pvf-primary)}
+.pvf-chip.pvf-chip-active{background:var(--pvf-primary);color:#fff;border-color:var(--pvf-primary)}
+.pvf-list{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+details.pvf-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;box-shadow:var(--pvf-shadow);transition:box-shadow .2s}
+details.pvf-card[open]{border-color:var(--pvf-primary-100)}
+details.pvf-card summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;background:var(--pvf-bg-soft)}
+details.pvf-card[open] summary{border-bottom:1px solid var(--pvf-border)}
+details.pvf-card summary::-webkit-details-marker{display:none}
+details.pvf-card summary::marker{display:none}
+.pvf-sum-badges{display:flex;gap:4px;flex-wrap:wrap;flex-direction:column}
+.pvf-sum-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pvf-sum-name h3{font-size:16px;margin:0;font-weight:800;color:var(--pvf-navy);line-height:1.25;word-wrap:break-word}
+.pvf-sum-name .sub{font-size:12px;color:var(--pvf-muted)}
+.pvf-sum-price{text-align:right;white-space:nowrap}
+.pvf-sum-price .p{font-size:20px;font-weight:800;color:var(--pvf-primary);line-height:1}
+.pvf-sum-price .p small{font-size:11px;font-weight:400;color:var(--pvf-muted)}
+.pvf-sum-arrow{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--pvf-border);color:var(--pvf-primary);display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s;flex-shrink:0}
+details.pvf-card[open] .pvf-sum-arrow{transform:rotate(180deg)}
+.pvf-badge-tipo{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;display:inline-block}
+.pvf-badge-tipo.var{background:#fef9c3;color:#713f12}
+.pvf-badge-dur{background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;display:inline-block}
+.pvf-body{padding:14px 18px}
+.pvf-body .disclaimer{font-size:11px;color:var(--pvf-subtle);margin:0 0 10px;font-style:italic}
+.pvf-body .specs{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.pvf-body .specs tr{border-bottom:1px solid var(--pvf-border)}
+.pvf-body .specs th{text-align:left;padding:8px 4px;font-weight:600;color:var(--pvf-muted);width:40%}
+.pvf-body .specs td{padding:8px 4px;color:var(--pvf-text);font-weight:500}
+.pvf-sconto{margin:12px 0;background:#ecfeff;border:1px solid #a5f3fc;border-radius:6px;padding:10px 14px}
+.pvf-sconto h4{font-size:13px;color:#0e7490;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.pvf-sconto .pvf-sconto-narr{font-size:12px;color:#0e7490;margin:0 0 8px;line-height:1.5;font-style:italic}
+.pvf-sconto ul{margin:0;padding-left:18px;font-size:13px}
+.pvf-sconto li{margin:3px 0;color:var(--pvf-text)}
+.pvf-sconto-amt{font-weight:800;color:#0e7490}
+.pvf-body .conditions{font-size:12px;color:var(--pvf-text);margin:12px 0;line-height:1.55;background:var(--pvf-bg-soft);padding:12px;border-radius:6px;border-left:3px solid var(--pvf-primary)}
+.pvf-body .conditions strong{color:var(--pvf-navy)}
+.pvf-body .ext-link{display:inline-block;font-size:12px;font-weight:600;margin:6px 0;text-decoration:none}
+.pvf-body .ext-link:hover{text-decoration:underline}
+.pvf-body .cta-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pvf-body .btn-primary{flex:1 1 auto;background:var(--pvf-primary);color:#fff;border:0;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center;min-width:140px}
+.pvf-body .btn-primary:hover{background:var(--pvf-primary-700);color:#fff}
+.pvf-body .btn-call{flex:0 0 auto;background:var(--pvf-teal);color:#fff;border:0;padding:12px 18px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap}
+.pvf-body .btn-call:hover{background:var(--pvf-primary);color:#fff}
+.pvf-body .non-partner{font-size:11px;color:var(--pvf-muted);font-style:italic;margin:10px 0 0;text-align:center;line-height:1.4}
+.pvf-fv p{margin:10px 0}
+.pvf-painlist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pvf-painlist > div{background:var(--pvf-bg-soft);border:1px solid var(--pvf-border);border-radius:8px;padding:14px 16px}
+.pvf-painlist h3{font-size:15px;margin:0 0 8px}
+.pvf-painlist h3.fisso-h{color:var(--pvf-primary)}
+.pvf-painlist h3.var-h{color:var(--pvf-warning)}
+.pvf-painlist ul{margin:6px 0 0;padding-left:18px}
+.pvf-painlist li{font-size:13px;margin:5px 0;line-height:1.5}
+.pvf-procon{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
+.pvf-procon th{background:var(--pvf-primary);color:#fff;padding:12px 14px;text-align:left;font-weight:700;font-size:13px}
+.pvf-procon td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);color:var(--pvf-text);vertical-align:top}
+.pvf-procon tr:last-child td{border-bottom:0}
+.pvf-procon .aspetto{font-weight:600;color:var(--pvf-navy);background:var(--pvf-bg-soft);width:24%}
+.pvf-procon .pro:before{content:"\2713 ";color:var(--pvf-success);font-weight:700}
+.pvf-procon .contro:before{content:"\2717 ";color:#ff2056;font-weight:700}
+.pvf-procon .neutral:before{content:"\2013 ";color:var(--pvf-subtle);font-weight:700}
+.pvf-tl{position:relative;padding:8px 0;margin:16px 0}
+.pvf-tl:before{content:"";position:absolute;left:30px;top:0;bottom:0;width:3px;background:var(--pvf-primary-100)}
+.pvf-tl-step{position:relative;padding:0 0 28px 80px;min-height:80px}
+.pvf-tl-step .num{position:absolute;left:14px;top:0;background:var(--pvf-primary);color:#fff;width:34px;height:34px;border-radius:50%;line-height:34px;text-align:center;font-weight:700;z-index:1;font-size:14px}
+.pvf-tl-step h4{margin:6px 0 4px}
+.pvf-tl-step p{margin:4px 0}
+.pvf-tl-step .meta{font-size:11px;color:var(--pvf-subtle);font-style:italic}
+.pvf-tl-step ul{margin:4px 0;padding-left:20px}
+.pvf-tl-step ul li{margin:3px 0}
+.pvf-vsa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.pvf-vsa-card{background:#fff;border:1px solid var(--pvf-border);border-radius:8px;padding:16px}
+.pvf-vsa-card h3{color:var(--pvf-primary);margin-top:0;margin-bottom:6px}
+.pvf-vsa-card p{font-size:13px;margin:8px 0;line-height:1.5}
+.pvf-vsa-card ul{font-size:13px;margin:6px 0;padding-left:18px}
+.pvf-vsa-card ul li{margin:3px 0}
+.pvf-vsa-card .meta-foot{font-size:12px;color:var(--pvf-subtle);text-transform:uppercase;letter-spacing:.5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--pvf-border)}
+.pvf-vsa-card .meta-foot strong{color:var(--pvf-navy)}
+.pvf-nv-table{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--pvf-border);border-radius:8px;overflow:hidden;font-size:13px}
+.pvf-nv-table th{background:var(--pvf-primary);color:#fff;padding:12px 14px;text-align:left;font-weight:700}
+.pvf-nv-table td{padding:12px 14px;border-bottom:1px solid var(--pvf-border);vertical-align:top}
+.pvf-nv-table tr:last-child td{border-bottom:0}
+.pvf-nv-table td.servizio{font-weight:600;color:var(--pvf-navy);width:28%;background:var(--pvf-bg-soft)}
+.pvf-nv-table td.numero{font-weight:600;color:var(--pvf-navy);width:22%}
+.pvf-nv-table td.orari{font-size:12px;color:var(--pvf-muted);width:24%}
+.pvf-nv-table td.note{font-size:12px;color:var(--pvf-text);line-height:1.5}
+.pvf-carousel{position:relative;background:var(--pvf-bg-soft);padding:20px;border-radius:12px;margin:16px 0;overflow:hidden}
+.pvf-carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.pvf-carousel-card{flex:0 0 320px;background:#fff;border:1px solid var(--pvf-border);border-radius:10px;padding:18px;scroll-snap-align:start;display:flex;flex-direction:column}
+.pvf-carousel-meta{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pvf-carousel-src{padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;text-transform:uppercase}
+.pvf-carousel-src.reddit{background:#ff4500}
+.pvf-carousel-src.yt{background:#ff0000}
+.pvf-carousel-src.x{background:#000}
+.pvf-carousel-src.fb{background:#1877f2}
+.pvf-carousel-author{font-size:11px;color:var(--pvf-muted);font-weight:600}
+.pvf-carousel-card blockquote{font-size:13px;color:var(--pvf-text);font-style:italic;line-height:1.5;margin:8px 0;flex:1}
+.pvf-carousel-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;margin-top:8px}
+.pvf-carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:#fff;border:1px solid var(--pvf-border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:var(--pvf-shadow);color:var(--pvf-navy)}
+.pvf-carousel-nav.prev{left:6px}
+.pvf-carousel-nav.next{right:6px}
+@media(max-width:720px){
+.pvf-vsa,.pvf-painlist{grid-template-columns:1fr}
+details.pvf-card summary{grid-template-columns:auto 1fr auto;gap:10px;padding:12px 14px}
+details.pvf-card summary .pvf-sum-arrow{display:none}
+.pvf-sum-badges{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+.pvf-sum-name h3{font-size:14px}
+.pvf-sum-price{text-align:right}
+.pvf-sum-price .p{font-size:17px}
+.pvf-body .cta-row{flex-direction:column}
+.pvf-body .btn-primary,.pvf-body .btn-call{width:100%;flex:0 0 auto}
+.pvf-nv-table,.pvf-nv-table tbody,.pvf-nv-table tr,.pvf-nv-table td{display:block;width:100%}
+.pvf-nv-table thead{display:none}
+.pvf-nv-table tr{margin-bottom:10px;border:1px solid var(--pvf-border);border-radius:6px;overflow:hidden}
+.pvf-nv-table td{border-bottom:1px solid var(--pvf-border);padding:10px 12px}
+.pvf-nv-table td.servizio{background:var(--pvf-primary);color:#fff;width:100%;font-size:14px}
+.pvf-nv-table td.numero{font-size:16px;font-weight:700;color:var(--pvf-primary);width:100%}
+.pvf-nv-table td.orari,.pvf-nv-table td.note{width:100%;font-size:13px;color:var(--pvf-text)}
+.pvf-nv-table td:last-child{border-bottom:0}
+}
+</style>
+
+<div class="pvf-wrap">
+<p>Pagina dedicata alle offerte luce di <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/" rel="noopener">ENGIE</a>: a giugno 2026 qui sotto ogni tariffa attiva sul mercato libero, con prezzo €/kWh, durata, codice ARERA e link al portale ufficiale. Iniziamo dai top pick del mese (uno fisso e uno variabile), scendiamo nella dashboard completa di tutte le altre offerte, separiamo i due regimi di prezzo con esempi reali, illustriamo la timeline di cambio fornitore in 6 tappe, distinguiamo voltura, subentro e allaccio, raccogliamo i numeri verde e i commenti della community. Vuoi ENGIE a confronto con la concorrenza? Apri il <a href="https://www.papernest.it/luce-gas/risultati-preventivo/">comparatore</a> papernest.</p>
+<ul class="pvf-toppick-list">
+<li><strong>Top fisso</strong> — Energia Puntofisso - 12 Mesi a circa <strong>61,02 €/mese</strong> (prezzo bloccato 12 mesi)</li>
+<li><strong>Top variabile</strong> — Energia Vedochiaro a circa <strong>55,22 €/mese</strong> (indicizzato PUN, durata 24 mesi)</li>
+</ul>
+<details class="pvf-stima-acc">
+<summary>Come calcoliamo le stime in bolletta</summary>
+<div class="pvf-stima-body">
+<p>Le stime mensili partono da un <strong>consumo medio italiano</strong>: 2.700 kWh/anno per la luce (225 kWh/mese, potenza 3 kW) e 1.400 Smc/anno per il gas (~117 Smc/mese), in regime <em>domestico residente</em>.</p>
+<p>Includiamo tutte le voci che compongono la bolletta secondo le formule ARERA:</p>
+<ul>
+<li><strong>Materia energia</strong>: prezzo €/kWh o €/Smc dell'offerta × consumo + quota fissa annua del fornitore (CCV/12). Per la luce applichiamo il fattore di perdita di rete (1,102). Per offerte variabili, usiamo il PUN o il PSV medio + lo spread del fornitore.</li>
+<li><strong>Trasporto e gestione contatore</strong>: TIT t1 (fissa) + TIT t2 (potenza × kW) + TIT t3 (variabile × kWh) per la luce; quota fissa + quota variabile per il gas.</li>
+<li><strong>Oneri di sistema</strong>: ASOS + ARIM × consumo per la luce; GS+RS+UG1+RE+UG2 × Smc per il gas.</li>
+<li><strong>Imposte</strong>: accise sul consumo oltre la soglia esente residente (luce) o a scaglioni (gas).</li>
+<li><strong>Sconti</strong>: bonus una-tantum del fornitore distribuiti sull'anno (se presenti).</li>
+<li><strong>IVA</strong>: 10% sul totale per la luce; 22% sulle quote fisse + 10/22% sul consumo per il gas (in base alla soglia 480 Smc/anno).</li>
+</ul>
+<p>I prezzi €/kWh ed €/Smc nelle card vengono dal portale ARERA aggiornato al $IT_today_date$. Il valore in bolletta che paghi può variare in base a fascia oraria, residenza, sconti specifici e variazioni del PUN/PSV nei mesi futuri.</p>
+</div>
+</details>
+<p><span class="pvf-arera-pill">Dati ARERA aggiornati al $IT_today_date$</span></p>
+</div>
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF; --first-cta-text-color: #FFFFFF; --cta-custom-text-color: #FFFFFF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" first-cta-custom-color-text="#FFFFFF" first-cta-text-color="#FFFFFF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+$IT_NRJ0_no_foto_menu_mobile$

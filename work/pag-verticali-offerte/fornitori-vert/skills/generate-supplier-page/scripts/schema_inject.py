@@ -52,7 +52,7 @@ def _f(v):
 def _build_offer_node(o, axis, master, build_date):
     """Full Offer node with description, price, validity, sconto, itemOffered."""
     is_commodity = axis in ("luce", "gas")
-    price_axis = axis if is_commodity else "luce"
+    price_axis = axis if is_commodity else o.get("commodity", "luce")
     f1 = _f(o.get("F1"))
     ccv = _f(o.get("CCV"))
     durata = o.get("durata_mesi")
@@ -196,27 +196,32 @@ def populate_schema(schema, metadata, offerte_filtered, master, italy_my, axis):
                 f1 = _f(o.get("F1"))
                 if f1 is not None:
                     prices.append(f1)
-            if prices:
+            if prices and is_commodity:
                 node["lowPrice"] = f"{min(prices):.4f}"
                 node["highPrice"] = f"{max(prices):.4f}"
+            elif not is_commodity:
+                node.pop("lowPrice", None)
+                node.pop("highPrice", None)
             node["offerCount"] = str(len(offerte_filtered))
             node["availability"] = "https://schema.org/InStock"
             node["validFrom"] = build_date
             node["areaServed"] = {"@type": "Country", "name": "Italia"}
             node["itemOffered"] = {"@id": f"{master['sito_web']}#service-{axis if is_commodity else 'luce'}"}
-            unit_axis = axis if is_commodity else "luce"
-            node["priceSpecification"] = {
-                "@type": "UnitPriceSpecification",
-                "priceCurrency": "EUR",
-                "unitCode": PRICE_UNIT_CODE.get(unit_axis, "KWH"),
-                "minPrice": f"{min(prices):.4f}" if prices else "0",
-                "maxPrice": f"{max(prices):.4f}" if prices else "0",
-            }
+            if is_commodity:
+                node["priceSpecification"] = {
+                    "@type": "UnitPriceSpecification",
+                    "priceCurrency": "EUR",
+                    "unitCode": PRICE_UNIT_CODE.get(axis, "KWH"),
+                    "minPrice": f"{min(prices):.4f}" if prices else "0",
+                    "maxPrice": f"{max(prices):.4f}" if prices else "0",
+                }
+            else:
+                node.pop("priceSpecification", None)
         elif ntype == "Service":
             node["name"] = f"Fornitura {axis if is_commodity else 'energia'} {master['nome_brand']}"
             node["areaServed"] = {"@type": "Country", "name": "Italia"}
             node.setdefault("description", metadata["meta_description"])
-            node["category"] = "Energia elettrica" if (axis == "luce" or axis == "prezzo-fisso" or axis == "prezzo-variabile") else "Gas naturale"
+            node["category"] = "Energia elettrica" if axis == "luce" else ("Gas naturale" if axis == "gas" else "Energia elettrica e gas")
             node["brand"] = {"@id": f"{master['sito_web']}#org"}
         elif ntype == "FAQPage":
             faq_items = []
@@ -271,6 +276,7 @@ def main():
     offerte_filtered = [
         o for o in offerte_data.get("offerte", [])
         if "PLACET" not in (o.get("categoria") or "").upper()
+        and (not o.get("tipo_cliente") or o.get("tipo_cliente") == "domestico")
         and (o.get("F1") or "—") not in ("—", "", None)
         and (
             (args.axis in ("luce", "gas") and (o.get("commodity") or "").lower() == args.axis)
@@ -286,6 +292,7 @@ def main():
 
     metadata["schema_jsonld"] = populated
     metadata["schema_variant_picked"] = args.schema_variant
+    metadata["schema_jsonld_path"] = "schema_full.json"
     metadata_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False))
 
     print(f"Schema variant {args.schema_variant} injected into {testo_path}")

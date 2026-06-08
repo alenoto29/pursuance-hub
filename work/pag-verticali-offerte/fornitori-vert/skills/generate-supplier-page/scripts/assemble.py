@@ -115,6 +115,8 @@ def filter_offerte(offerte_data, axis):
     rows = offerte_data.get("offerte", [])
     # Mercato libero only: drop PLACET (regulated tier, incomplete data, off-topic)
     rows = [o for o in rows if "PLACET" not in (o.get("categoria") or "").upper()]
+    # Consumer pages: exclude business and condominium offers when source exposes customer type.
+    rows = [o for o in rows if not o.get("tipo_cliente") or o.get("tipo_cliente") == "domestico"]
     rows = [o for o in rows if (o.get("F1") or "—") not in ("—", "", None)]
     if axis in ("luce", "gas"):
         return [o for o in rows if (o.get("commodity") or "").lower() == axis]
@@ -230,8 +232,10 @@ def pick_top(offerte, axis):
     Tariffa-axis (prezzo-fisso/prezzo-variabile): top 2 cheapest from filtered pool
     (both same tipo); fed into the same `top_fisso`/`top_var` slots so the
     downstream renderer is uniform."""
-    price_axis = axis if axis in ("luce", "gas") else "luce"
-    scored = [(o, _stima_mensile_eur(o, price_axis)) for o in offerte]
+    scored = [
+        (o, _stima_mensile_eur(o, axis if axis in ("luce", "gas") else o.get("commodity", "luce")))
+        for o in offerte
+    ]
     if axis in ("luce", "gas"):
         fissi = sorted([(o, p) for o, p in scored if (o.get("tipo") or "").lower() == "fisso" and p is not None], key=lambda x: x[1])
         vari = sorted([(o, p) for o, p in scored if (o.get("tipo") or "").lower() in {"variabile", "variabile_indicizzato"} and p is not None], key=lambda x: x[1])
@@ -260,23 +264,26 @@ def render_offer_card(o, axis, master, idx, is_open=False):
     durata = o.get("durata_mesi") or "—"
     durata_label = f"{durata}m" if str(durata).isdigit() else str(durata)
     nome = (o.get("nome") or "").title()
-    sub_text = "Tariffa fissa" if tipo_label == "Fisso" else f"Indicizzata {INDEX_LABEL_MAP[axis if axis in INDEX_LABEL_MAP else 'luce']}"
-    price = _stima_mensile_eur(o, axis if axis in ("luce", "gas") else "luce")
+    price_axis = axis if axis in ("luce", "gas") else o.get("commodity", "luce")
+    unit_label = PRICE_UNIT_MAP.get(price_axis, "€/kWh")
+    index_label = INDEX_LABEL_MAP.get(price_axis, "PUN")
+    sub_text = "Tariffa fissa" if tipo_label == "Fisso" else f"Indicizzata {index_label}"
+    price = _stima_mensile_eur(o, price_axis)
     price_str = f"{price:.2f}".replace(".", ",") if price else "—"
     f1 = o.get("F1") or "—"
     ccv = o.get("CCV") or "—"
     cod = o.get("cod_offerta") or "—"
     specs_rows = (
-        f"<tr><th>Prezzo {PRICE_UNIT_MAP.get(axis, '€/kWh')}</th><td>{f1} {PRICE_UNIT_MAP.get(axis, '€/kWh')} ({tipo_label.lower()} {durata_label})</td></tr>"
+        f"<tr><th>Prezzo {unit_label}</th><td>{f1} {unit_label} ({tipo_label.lower()} {durata_label})</td></tr>"
         f"<tr><th>CCV (quota fissa)</th><td>{ccv} €/anno</td></tr>"
         f"<tr><th>Durata blocco</th><td>{durata_label}</td></tr>"
         f"<tr><th>Codice offerta ARERA</th><td style=\"font-size:11px;color:var(--pvf-subtle)\">{cod}</td></tr>"
         f"<tr><th>Mercato</th><td>Libero · Domestico</td></tr>"
     )
     cond = (
-        f"prezzo {PRICE_UNIT_MAP.get(axis, '€/kWh')} bloccato {durata_label}, no indicizzazione."
+        f"corrispettivo della materia prima in {unit_label} bloccato per {durata_label}."
         if tipo_label == "Fisso"
-        else f"prezzo legato a {INDEX_LABEL_MAP.get(axis, 'PUN')} mensile + spread fisso. Indicizzazione automatica."
+        else f"corrispettivo legato al {index_label} mensile più lo spread previsto dall'offerta."
     )
     domain = master["sito_web"].replace("https://", "").replace("http://", "").replace("www.", "")
     hub_offerte_url = master["url_papernest_brand_hub"].rstrip("/") + "/offerte/"
@@ -297,7 +304,7 @@ def render_offer_card(o, axis, master, idx, is_open=False):
         "OFFERTA_NOME": nome,
         "OFFERTA_SUB": sub_text,
         "OFFERTA_PRICE": price_str,
-        "CONSUMO_RIF": CONSUMO_RIF.get(axis, "consumo medio"),
+        "CONSUMO_RIF": CONSUMO_RIF.get(price_axis, "consumo medio"),
         "SPECS_ROWS": specs_rows,
         "SCONTO_BLOCK": sconto_block,
         "CONDIZIONI_TXT": cond,
@@ -467,7 +474,7 @@ def build_dashboard(master, offerte_remaining, axis, picker, italy_my):
         "TOTAL_OFFERTE_REMAINING": str(total_rem),
         "N_FISSO_REMAINING": str(n_fisso_rem),
         "N_VAR_REMAINING": str(n_var_rem),
-        "PRICE_UNIT_LABEL": PRICE_UNIT_MAP.get(axis, "€/kWh"),
+        "PRICE_UNIT_LABEL": PRICE_UNIT_MAP.get(axis, "€/kWh o €/Smc"),
         "CONSUMO_RIF_FULL": CONSUMO_RIF_FULL.get(axis, "consumo medio annuale"),
         "OFFER_CARDS_LOOP": "\n".join(cards),
         "H2_DASHBOARD": h2,
@@ -485,7 +492,7 @@ def build_fv(master, offerte_filtered, top, axis, picker):
     return substitute(load("04_fisso_variabile.html"), {
         "FORNITORE_BRAND": master["nome_brand"],
         "AXIS_LABEL": AXIS_LABEL_MAP[axis],
-        "PRICE_UNIT_LABEL": PRICE_UNIT_MAP.get(axis, "€/kWh"),
+        "PRICE_UNIT_LABEL": PRICE_UNIT_MAP.get(axis, "€/kWh o €/Smc"),
         "INDEX_LABEL": INDEX_LABEL_MAP.get(axis, "PUN"),
         "INDEX_SLUG": INDEX_SLUG_MAP.get(axis, "pun"),
         "N_FISSO": str(n_fisso),
@@ -501,8 +508,8 @@ def _slug_hub(master):
 
 
 def build_timeline(master, axis, picker):
-    distrib = "E-Distribuzione" if axis == "luce" else "Italgas"
-    app_name = "MyA2A" if master["slug"] == "a2a" else f"My{master['nome_brand']}"
+    distrib = "E-Distribuzione" if axis == "luce" else ("Italgas" if axis == "gas" else "distributore locale")
+    app_name = master.get("app_name") or ("MyA2A" if master["slug"] == "a2a" else f"My{master['nome_brand']}")
     domain = master["sito_web"].replace("https://", "").replace("http://", "").replace("www.", "")
     h2 = picker.pick("h2_timeline", placeholders={
         "BRAND": master["nome_brand"],
@@ -519,7 +526,7 @@ def build_timeline(master, axis, picker):
         "N_FISSO": "—",
         "N_VAR": "—",
         "FORNITORE_DOMAIN": domain,
-        "POD_LABEL": POD_LABEL_MAP.get(axis, "POD"),
+        "POD_LABEL": POD_LABEL_MAP.get(axis, "POD o PDR"),
         "POD_LEN": POD_LEN_MAP.get(axis, "14"),
         "NUMERO_VERDE_NUOVI": master.get("numero_verde_nuovi", "—"),
         "APP_NAME": app_name,
@@ -550,7 +557,7 @@ def build_vsa(master, axis, picker):
 
 
 def build_nv(master, axis, picker):
-    distrib = "E-Distribuzione" if axis == "luce" else "Italgas"
+    distrib = "E-Distribuzione" if axis == "luce" else ("Italgas" if axis == "gas" else "distributore locale")
     h2 = picker.pick("h2_numero_verde", placeholders={
         "BRAND": master["nome_brand"],
     })
@@ -653,7 +660,7 @@ def main():
     metadata = {
         "fornitore": args.fornitore,
         "axis": args.axis,
-        "url": f"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{args.fornitore}/offerte/{args.axis}/",
+        "url": f"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{master.get('page_slug', args.fornitore)}/offerte/{args.axis}/",
         "h1": seo["h1"].replace("{ITALY_MESE_ANNO}", italy_my),
         "title": seo["title"].replace("{ITALY_MESE_ANNO}", italy_my),
         "meta_description": seo["meta_description"],

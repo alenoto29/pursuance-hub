@@ -1,0 +1,550 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.engie.it#org",
+      "name": "ENGIE Italia S.p.A.",
+      "url": "https://www.engie.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milano"
+      },
+      "legalName": "ENGIE Italia S.p.A.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo.png"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800422422",
+          "contactType": "customer service",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39800422422",
+          "contactType": "sales",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+39803500",
+          "contactType": "technical support",
+          "availableLanguage": "Italian",
+          "areaServed": "IT"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/",
+      "name": "Offerte luce ENGIE di giugno 2026",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      },
+      "description": "Confronta le offerte luce ENGIE di giugno 2026: prezzo fisso o PUN, quota annua, durata, stima mensile e condizioni ARERA.",
+      "datePublished": "2026-06-08",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/#article",
+      "headline": "Offerte luce ENGIE di giugno 2026",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/#webpage"
+      },
+      "about": {
+        "@id": "https://www.engie.it#org"
+      },
+      "datePublished": "2026-06-08",
+      "dateModified": "2026-06-08",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "papernest"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Papernest Italia",
+        "url": "https://www.papernest.it"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/#itemlist",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Offer",
+            "name": "Energia Vedochiaro Smile",
+            "description": "Tariffa indicizzata PUN con spread 0.015 €/kWh. CCV 138.00 €/anno. Codice ARERA 001714ESVFL02XXSMILS000020000000.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.engie.it#org"
+            },
+            "url": "https://www.engie.it/casa/offerte-luce-gas/",
+            "itemOffered": {
+              "@id": "https://www.engie.it#service-luce"
+            },
+            "sku": "001714ESVFL02XXSMILS000020000000",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.0150",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0150",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Offer",
+            "name": "Energia Vedochiaro",
+            "description": "Tariffa indicizzata PUN con spread 0.008 €/kWh. CCV 59.00 €/anno. Codice ARERA 001714ESVFL05XXVECH0000500000000.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.engie.it#org"
+            },
+            "url": "https://www.engie.it/casa/offerte-luce-gas/",
+            "itemOffered": {
+              "@id": "https://www.engie.it#service-luce"
+            },
+            "sku": "001714ESVFL05XXVECH0000500000000",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.0080",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0080",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Offer",
+            "name": "Taaanta Energia",
+            "description": "Tariffa indicizzata PUN con spread 0.0 €/kWh. CCV 96.00 €/anno. Codice ARERA 001714ESVML04XXTANT0000400000000.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.engie.it#org"
+            },
+            "url": "https://www.engie.it/casa/offerte-luce-gas/",
+            "itemOffered": {
+              "@id": "https://www.engie.it#service-luce"
+            },
+            "sku": "001714ESVML04XXTANT0000400000000",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.0000",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0000",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Offer",
+            "name": "Energia Vedochiaro",
+            "description": "Tariffa indicizzata PUN con spread 0.008 €/kWh. CCV 59.00 €/anno. Codice ARERA 001714ESVML05XXVECH0000500000000.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.engie.it#org"
+            },
+            "url": "https://www.engie.it/casa/offerte-luce-gas/",
+            "itemOffered": {
+              "@id": "https://www.engie.it#service-luce"
+            },
+            "sku": "001714ESVML05XXVECH0000500000000",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.0080",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0080",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Offer",
+            "name": "Energia Puntofisso - 12 Mesi",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.12459 €/kWh. CCV 72.00 €/anno. Codice ARERA 001714ESFFL11XXPUFD0001100000000.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.engie.it#org"
+            },
+            "url": "https://www.engie.it/casa/offerte-luce-gas/",
+            "itemOffered": {
+              "@id": "https://www.engie.it#service-luce"
+            },
+            "sku": "001714ESFFL11XXPUFD0001100000000",
+            "validFrom": "2026-06-08",
+            "validThrough": "2027-06-08",
+            "price": "0.1246",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1246",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Offer",
+            "name": "Resti E Risparmi Luce",
+            "description": "Prezzo fisso bloccato 24 mesi a 0.12445 €/kWh. CCV 149.00 €/anno. Codice ARERA 001714ESFFL03XXRRIS0000300000000.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.engie.it#org"
+            },
+            "url": "https://www.engie.it/casa/offerte-luce-gas/",
+            "itemOffered": {
+              "@id": "https://www.engie.it#service-luce"
+            },
+            "sku": "001714ESFFL03XXRRIS0000300000000",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.1245",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1245",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Offer",
+            "name": "Benvenuto In Engie",
+            "description": "Tariffa indicizzata PUN con spread 0.0253 €/kWh. CCV 78.00 €/anno. Codice ARERA 001714ESVFL02XXBENV0000200000000.",
+            "category": "Tariffa variabile indicizzata PUN",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.engie.it#org"
+            },
+            "url": "https://www.engie.it/casa/offerte-luce-gas/",
+            "itemOffered": {
+              "@id": "https://www.engie.it#service-luce"
+            },
+            "sku": "001714ESVFL02XXBENV0000200000000",
+            "validFrom": "2026-06-08",
+            "validThrough": "2028-06-08",
+            "price": "0.0253",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.0253",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Offer",
+            "name": "Energia Puntofisso - 12 Mesi",
+            "description": "Prezzo fisso bloccato 12 mesi a 0.1229 €/kWh. CCV 72.00 €/anno. Codice ARERA 001714ESFML11XXPUMD0001100000000.",
+            "category": "Tariffa fissa",
+            "priceCurrency": "EUR",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Italia"
+            },
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@id": "https://www.engie.it#org"
+            },
+            "url": "https://www.engie.it/casa/offerte-luce-gas/",
+            "itemOffered": {
+              "@id": "https://www.engie.it#service-luce"
+            },
+            "sku": "001714ESFML11XXPUMD0001100000000",
+            "validFrom": "2026-06-08",
+            "validThrough": "2027-06-08",
+            "price": "0.1229",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "0.1229",
+              "priceCurrency": "EUR",
+              "unitCode": "KWH",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KWH"
+              }
+            }
+          }
+        }
+      ],
+      "numberOfItems": 8,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/#aggoffer",
+      "offerCount": "8",
+      "lowPrice": "0.0000",
+      "highPrice": "0.1246",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://www.engie.it#org"
+      },
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-06-08",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "itemOffered": {
+        "@id": "https://www.engie.it#service-luce"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "EUR",
+        "unitCode": "KWH",
+        "minPrice": "0.0000",
+        "maxPrice": "0.1246"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.engie.it#service-luce",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://www.engie.it#org"
+      },
+      "name": "Fornitura luce ENGIE",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "description": "Confronta le offerte luce ENGIE di giugno 2026: prezzo fisso o PUN, quota annua, durata, stima mensile e condizioni ARERA.",
+      "category": "Energia elettrica",
+      "brand": {
+        "@id": "https://www.engie.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Come leggere il prezzo delle offerte luce ENGIE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nelle offerte fisse il dato centrale è il corrispettivo in €/kWh; nelle variabili è lo spread da sommare al PUN Index GME. La quota fissa annua pesa soprattutto sui consumi bassi e va confrontata insieme al prezzo dell'energia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le offerte luce ENGIE sono fisse o variabili?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nel catalogo ARERA di giugno 2026 sono presenti formule sia fisse sia indicizzate. La pagina separa le due tipologie e riporta durata, quota fissa e codice offerta, così il confronto non si ferma al solo prezzo per kWh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PUN e spread sono la stessa cosa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Il PUN Index GME è il riferimento mensile del mercato elettrico; lo spread è il margine previsto dal contratto e si somma all'indice. Trasporto, oneri, imposte e IVA completano poi la bolletta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si passa a ENGIE senza interrompere la fornitura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il cambio di venditore è una pratica amministrativa: il contatore e il distributore locale non cambiano. Dopo la firma, ENGIE gestisce lo switch e la fornitura continua senza interventi tecnici in casa, salvo casi particolari segnalati dal distributore."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali documenti servono per attivare un'offerta ENGIE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Servono documento d'identità, codice fiscale, indirizzo della fornitura e codice POD. L'IBAN è necessario quando l'offerta prevede la domiciliazione. Per voltura o subentro possono essere richiesti anche lettura del contatore e dati del precedente intestatario."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si contatta il servizio clienti ENGIE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per le utenze domestiche il riferimento telefonico è 800 422 422. In alternativa puoi usare app ENGIE Italia; prima di contattare l'assistenza conviene avere a portata di mano il numero cliente e il codice della fornitura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali servizi affiancano le offerte ENGIE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oltre alla vendita di energia, ENGIE mette a disposizione monitoraggio dei consumi incluso nelle offerte domestiche. I servizi inclusi cambiano da un'offerta all'altra: vanno controllati nella scheda sintetica insieme a durata, quota fissa e modalità di pagamento."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.papernest.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luce e gas",
+          "item": "https://www.papernest.it/luce-gas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fornitori energia",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ENGIE",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Offerte luce ENGIE di giugno 2026",
+          "item": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/luce/"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "luce",
+    "fornitore": "engie",
+    "entities_used": [],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}

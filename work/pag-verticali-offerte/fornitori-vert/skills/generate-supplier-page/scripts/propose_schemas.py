@@ -22,7 +22,7 @@ PAPERNEST_BASE = "https://www.papernest.it"
 
 
 def _page_url(master, axis):
-    slug = master["slug"]
+    slug = master.get("page_slug", master["slug"])
     return f"{PAPERNEST_BASE}/luce-gas/fornitori-energia-elettrica/{slug}/offerte/{axis}/"
 
 

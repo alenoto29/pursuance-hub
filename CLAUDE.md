@@ -7,6 +7,13 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
+## 0. Limits
+
+**Never hit the 5hr limit.**
+
+Once you hit the 97% of 5hrs limit, STOP and give me a prompt to paste in another chat with Claude to continue working.
+The next chat has access to the whole repo. Be precise, exhaustive, and make sure we are NOT losing any information during this process.
+
 ## 1. Think Before Coding
 
 **Don't assume. Don't hide confusion. Surface tradeoffs.**
@@ -181,8 +188,9 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | new-transcript | `work/new-transcript/` | CLAUDE.md + spec/plan `docs/superpowers/{specs,plans}/2026-05-27-new-transcript-call-analysis*`. Pipeline pain-point su 1936 transcript CSV (293 convert / 1643 no_convert) → dashboard HTML. Step `00_load_split` → `05_dashboard`, DeepSeek V4 Flash overnight via bash loop. Smoke: `python3 scripts/run_smoke.py`. Gotcha: `client_e > 0.75` = converti (non binario) |
 | fix-revamp-acq | `work/fix-revamp-acq/` | CLAUDE.md + skill obbligatoria `skills/fix-revamp-page-updater/SKILL.md`. Fix pagine fornitori energia (HTML locali) post-audit. Subdir `a2a/` (ex `a2a-seo-audit/`, migrato 2026-05-28) + `edison/`. Path con spazi anomali (es. `edison/ bolletta/`) → quotare sempre |
 | cmo-onboarding | `work/cmo-onboarding/` | CLAUDE.md (materiali onboarding Claude Cowork/Code spec-driven) |
+| pun-forecast | `work/pun-forecast/` | — (pipeline PUN previsionale: `run_all.py` orchestra `00_fetch_pun.py` → `01_build_features.py` → `02_train_forecast.py` → `03_export.py` → `dashboard.html`. GBM v2, backtest 90d, config in `config.yaml`, test suite in `tests/`, nessun CLAUDE.md locale) |
 | 29 | `personal/29/` | CLAUDE.md |
-| study/* | `study/` | PIANO.md per corso |
+| study/* | `study/` | — (`python/` ha skill `exercise-reviewer`; `lipari-complex26/` = pre-corso ML interattivo Lipari Complex26 2026-06-28, HTML gated con quiz + progress localStorage; nessun PIANO.md attivo) |
 
 Progetti inattivi → [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md)
 
@@ -257,6 +265,15 @@ cd work/new-off-page/outreach-publishers/backend
 pip install -r requirements.txt
 python3 app.py                                              # dev server
 python3 -m pytest tests/                                    # test suite (se presente)
+```
+
+**pun-forecast** — pipeline + test suite:
+
+```bash
+cd work/pun-forecast
+python3 run_all.py                                          # pipeline end-to-end (genera dashboard.json)
+python3 -m pytest tests/                                    # test suite completa
+python3 -m http.server                                      # serve dashboard.html
 ```
 
 Test per-progetto → CLAUDE.md locale. Niente CI: i test girano in locale a discrezione di chi modifica.

@@ -111,6 +111,10 @@ _Avoid_: PR (è il progetto/engine specifico, non sinonimo di outreach), contatt
 Tassonomia decisa 2026-06-01: tre skill peer registrate in `personal/skills/ROUTING.md` (righe 13, 13a, 13b) coprono tutto l'outreach. (1) **outreach-hub** principi + daily-enrich (`work/new-off-page/outreach-engine/skills/`), (2) **outreach-planner** = batch+pitch da DB noto, (3) **journalist-finder** = discovery topic-driven. **Output unificato**: sia (1) che (3) confluiscono nel DB dashboard LIVE (Fly.io SQLite) via `POST /api/journalists/enrich` con dedup pre-insert (match email O nome+cognome) + **skip** se presente, marcatura `enrichment_source='journalist-finder'` (zero migrazione: riusa `created_at`); la CSV per-topic resta artefatto intermedio. Tab dashboard "Auto-aggiunti". Whale è separata (genera DOCX, non fa contatti). ADR: `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md`.
 _Avoid_: chiamarle "main + sub-skill" (sono peer); confondere la suite con la skill Whale.
 
+**report-journalist-finder**:
+Skill standalone (`work/team-kit/skills/report-journalist-finder/`) per il team off-page, **cross-market** (IT/ES/FR). Input = un Report + topic + angolo → genera query, scopre giornalisti in-target via WebSearch, ne scrapa l'email **solo se reale** (tier A dal DOM, mai pattern). Output = CSV (no push dashboard). **NON fa parte della Suite outreach**: input diverso (report, non topic grezzo), output solo CSV, target cross-market, solo email reali. ADR: `vault/decisions/2026-06-08_report-journalist-finder-real-emails-only.md`.
+_Avoid_: confonderla con **journalist-finder** (skill della Suite, solo IT, topic-driven, include tier B, push dashboard) — sono strumenti distinti.
+
 **PR (progetto)**:
 Progetto `work/new-off-page/OFFPAGE-SKILLS/PR/`. Pipeline outreach topic-driven: dato il Topic di un report (es. Nucleare), scopre giornalisti IT in target, ne trova l'email, popola la CSV locked in `<TOPIC>/INPUT/`. Distinto da outreach-planner (vedi **Outreach**). Output organizzato per cartella-topic (`NUCLEARE/`, ...).
 _Avoid_: PR come sinonimo generico di Off-page o Outreach.

@@ -3,9 +3,9 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.enel.it#org",
+      "@id": "https://www.enel.it/it-it#org",
       "name": "Enel Energia S.p.A.",
-      "url": "https://www.enel.it",
+      "url": "https://www.enel.it/it-it",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Roma"
@@ -21,7 +21,7 @@
       "@type": "WebPage",
       "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/luce/#webpage",
       "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/luce/",
-      "name": "Migliori offerte luce Enel",
+      "name": "Migliori offerte luce Enel Energia",
       "isPartOf": {
         "@id": "https://www.papernest.it#website"
       }
@@ -29,12 +29,12 @@
     {
       "@type": "Article",
       "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/luce/#article",
-      "headline": "Migliori offerte luce Enel",
+      "headline": "Migliori offerte luce Enel Energia",
       "mainEntityOfPage": {
         "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/luce/#webpage"
       },
       "about": {
-        "@id": "https://www.enel.it#org"
+        "@id": "https://www.enel.it/it-it#org"
       }
     },
     {
@@ -50,15 +50,15 @@
       "highPrice": "PLACEHOLDER",
       "priceCurrency": "EUR",
       "seller": {
-        "@id": "https://www.enel.it#org"
+        "@id": "https://www.enel.it/it-it#org"
       }
     },
     {
       "@type": "Service",
-      "@id": "https://www.enel.it#service-luce",
+      "@id": "https://www.enel.it/it-it#service-luce",
       "serviceType": "Fornitura energia",
       "provider": {
-        "@id": "https://www.enel.it#org"
+        "@id": "https://www.enel.it/it-it#org"
       }
     },
     {
@@ -76,13 +76,7 @@
     "variant": "A",
     "axis": "luce",
     "fornitore": "enel",
-    "entities_used": [
-      "Enel Energia",
-      "PUN GME",
-      "ARERA",
-      "PLACET",
-      "Mercato Tutelato"
-    ],
+    "entities_used": [],
     "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
   }
 }

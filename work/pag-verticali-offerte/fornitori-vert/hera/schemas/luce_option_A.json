@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://heracomm.gruppohera.it#org",
+      "name": "Hera Comm S.p.A.",
+      "url": "https://heracomm.gruppohera.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Imola"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.papernest.it#website",
+      "url": "https://www.papernest.it",
+      "name": "Papernest Italia"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/luce/#webpage",
+      "url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/luce/",
+      "name": "Migliori offerte luce Hera Comm",
+      "isPartOf": {
+        "@id": "https://www.papernest.it#website"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/luce/#article",
+      "headline": "Migliori offerte luce Hera Comm",
+      "mainEntityOfPage": {
+        "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/luce/#webpage"
+      },
+      "about": {
+        "@id": "https://heracomm.gruppohera.it#org"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/luce/#itemlist",
+      "itemListElement": []
+    },
+    {
+      "@type": "AggregateOffer",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/luce/#aggoffer",
+      "offerCount": "PLACEHOLDER",
+      "lowPrice": "PLACEHOLDER",
+      "highPrice": "PLACEHOLDER",
+      "priceCurrency": "EUR",
+      "seller": {
+        "@id": "https://heracomm.gruppohera.it#org"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://heracomm.gruppohera.it#service-luce",
+      "serviceType": "Fornitura energia",
+      "provider": {
+        "@id": "https://heracomm.gruppohera.it#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/luce/#faq",
+      "mainEntity": []
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/luce/#breadcrumb",
+      "itemListElement": []
+    }
+  ],
+  "_meta": {
+    "variant": "A",
+    "axis": "luce",
+    "fornitore": "hera",
+    "entities_used": [],
+    "description": "Entity-rich — full coverage Organization + AggregateOffer + Service for E-A-T signal"
+  }
+}
