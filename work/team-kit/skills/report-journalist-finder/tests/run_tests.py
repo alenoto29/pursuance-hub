@@ -19,6 +19,7 @@ def load(name, path):
 
 
 extract = load("extract", TOOLS / "00_extract_authors.py")
+crawl = load("crawl", TOOLS / "01_crawl_emails.py")
 
 PASS, FAIL = 0, 0
 
@@ -43,6 +44,25 @@ check("author_page_url absolutized", res["author_page_url"] == "https://www.corr
 res2 = extract.extract_author_from_html("<html><head></head><body>no author</body></html>", "https://x.it/a")
 check("no author -> None name", res2["author_name"] is None)
 check("no author_page -> None", res2["author_page_url"] is None)
+
+# --- 01_crawl_emails ---
+print("01_crawl_emails")
+
+html_ok = (FIX / "author_page_with_email.html").read_text()
+emails = crawl.extract_emails(html_ok)
+check("finds personal email", "ffubini@rcs.it" in emails)
+check("finds generic email", "redazione@corriere.it" in emails)
+
+html_none = (FIX / "author_page_no_email.html").read_text()
+check("no email -> empty list", crawl.extract_emails(html_none) == [])
+
+check("is_real rejects fake", crawl.is_real_email("not-an-email") is False)
+check("is_real accepts valid", crawl.is_real_email("ffubini@rcs.it") is True)
+
+best = crawl.pick_best_email(["redazione@corriere.it", "ffubini@rcs.it"], "corriere.it")
+check("personal beats generic", best == "ffubini@rcs.it")
+check("only generic -> returns generic", crawl.pick_best_email(["redazione@money.it"], "money.it") == "redazione@money.it")
+check("empty -> None", crawl.pick_best_email([], "x.it") is None)
 
 print(f"\n{PASS} pass, {FAIL} fail")
 sys.exit(1 if FAIL else 0)
