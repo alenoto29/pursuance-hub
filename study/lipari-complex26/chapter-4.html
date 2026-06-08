@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch4 · Agents — Lipari Complex26</title>
+<link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="home" href="index.html">🏝️ Home</a>
+  <span class="crumb">Chapter 4 · Agents</span>
+  <span class="pct">Chapter progress: 0%</span>
+</div></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Chapter 4 · Day 8</div>
+    <h1>Agents: Tool Use &amp; Multi-Agent Systems</h1>
+    <p class="sub">An agent is an LLM that doesn't just <em>talk</em> — it <strong>acts</strong>: plans, uses tools, observes results, and loops until a goal is done. This is the frontier Antonio Gullì's course is built around, and the thing the final seminars warn about.</p>
+    <div class="daychip">Goal: explain the agent loop, memory, tool use (incl. MCP), multi-agent design, failure modes, and when NOT to use an agent.</div>
+  </div>
+
+  <div class="box lecture"><span class="label">Maps to lecture</span>
+    Antonio Gullì (Google, CTO Office) — "The Agency Frontier: Building Software That Thinks, Acts, and Evolves": design patterns from prompt chaining and tool use to multi-agent collaboration and self-correction, using frameworks like LangGraph, CrewAI and Google's Agent Developer Kit (ADK). He wrote the book <em>Agentic Design Patterns</em>.</div>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 1. From chatbot to agent: the leap</h2>
+    <div class="body">
+      <p class="lead">A chatbot answers in one shot. An <em class="term">agent</em> is given a <strong>goal</strong> and figures out the steps itself — including taking actions in the world.</p>
+      <p>"Summarise this text" → a chatbot does it in one reply. "Book me the cheapest flight to Lipari next Tuesday" → an agent must search flights (tool), compare prices (reason), check a calendar (tool), and decide. Multiple steps, real actions, a loop.</p>
+      <div class="box analogy"><span class="label">Analogy</span>
+        Chatbot = a knowledgeable person answering a question. Agent = an intern you give a goal to: they look things up, use software, check their work, and come back when it's done. The LLM is the intern's brain; tools are their hands; memory is their notebook.</div>
+      <div class="box key"><span class="label">The four ingredients of an agent</span>
+        <b>(1) An LLM</b> as the reasoning brain · <b>(2) Tools</b> to act · <b>(3) Memory</b> to track progress and recall facts · <b>(4) A loop / orchestration</b> that ties it together until the goal is met. Every framework is just a way to wire these four.</div>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 2. The agent loop: Reason → Act → Observe</h2>
+    <div class="body">
+      <p class="lead">The heartbeat of every agent. The pattern that started it is called <em class="term">ReAct</em> (Reason + Act).</p>
+      <ol>
+        <li><strong>Reason</strong> — the LLM thinks: "To do this, I first need to search the web."</li>
+        <li><strong>Act</strong> — it calls a <em class="term">tool</em> (web search, calculator, database, API…).</li>
+        <li><strong>Observe</strong> — it reads the tool's result.</li>
+        <li><strong>Loop</strong> — with that new info it reasons again, acts again… until the goal is met, then answers.</li>
+      </ol>
+      <div class="diagram">
+        <svg viewBox="0 0 420 150" role="img" aria-label="agent loop">
+          <g font-size="12.5" fill="#e6edf3" text-anchor="middle">
+            <rect x="150" y="10" width="120" height="34" rx="8" fill="#222b36" stroke="#2d3742"/><text x="210" y="32">Reason (LLM)</text>
+            <rect x="300" y="58" width="110" height="34" rx="8" fill="#222b36" stroke="#2d3742"/><text x="355" y="80">Act (tool)</text>
+            <rect x="150" y="106" width="120" height="34" rx="8" fill="#222b36" stroke="#2d3742"/><text x="210" y="128">Observe</text>
+            <rect x="10" y="58" width="110" height="34" rx="8" fill="#1a2a1a" stroke="#3fb950"/><text x="65" y="80">Goal met → done</text>
+          </g>
+          <g stroke="#4ea1ff" stroke-width="1.6" fill="none" marker-end="url(#a)">
+            <path d="M270 27 H300 V58"/><path d="M355 92 V120 H270"/><path d="M150 123 H120"/><path d="M120 70 Q130 27 150 27"/>
+          </g>
+          <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4ea1ff"/></marker></defs>
+        </svg>
+        <div class="cap">Think, do, look at the result, repeat — until the goal is achieved.</div>
+      </div>
+      <h3>Tool use &amp; function calling</h3>
+      <p>An LLM can't browse or do exact math on its own. <em class="term">Tools</em> (a.k.a. <em class="term">function calling</em>) fix that: you describe available functions (e.g. <code>search_web(query)</code>), and the model outputs a request to call one with arguments. Your code runs it and feeds the result back. This is how an LLM reaches outside its frozen brain to act — the same plumbing the auditing seminar (Ch5) scrutinises.</p>
+      <h3>MCP — the "USB-C for tools" (modern, worth knowing)</h3>
+      <p><em class="term">MCP</em> (Model Context Protocol) is a recent open standard for connecting models to tools and data sources in a uniform way — so any agent can plug into any MCP-compatible tool without custom glue. Think of it as a universal adapter for tool use. You'll increasingly hear it; Claude Code itself uses MCP.</p>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 3. Memory: how an agent remembers</h2>
+    <div class="body">
+      <p class="lead">Recall Ch1: an LLM has no memory between calls beyond its context window. Agents bolt memory on, in two layers.</p>
+      <ul>
+        <li><strong>Short-term memory</strong> — the running conversation/scratchpad kept <em>inside the context window</em> for the current task (what it's tried, latest observations). Limited by the window size; long tasks must summarise older steps to avoid overflowing.</li>
+        <li><strong>Long-term memory</strong> — facts stored <em>outside</em> the model and retrieved when needed: typically a <strong>vector database</strong> (Ch3!). The agent embeds and saves notes, then later retrieves the relevant ones — RAG, used as memory.</li>
+      </ul>
+      <div class="box key"><span class="label">Everything connects</span>
+        An agent's long-term memory is literally Ch0–3: embed a memory → store in a vector DB → retrieve by similarity later. The "contextual agency" Cotè &amp; Pybus critique in Ch5 is exactly this assembled memory + retrieved context + tools.</div>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 4. Core design patterns (Gullì's vocabulary)</h2>
+    <div class="body">
+      <p class="lead">Gullì teaches agents as <strong>reusable patterns</strong>. Recognise these names.</p>
+      <ul>
+        <li><strong>Prompt chaining</strong> — break a big task into a sequence of LLM steps, each feeding the next (outline → draft → polish). The simplest pattern.</li>
+        <li><strong>Routing</strong> — a step that decides which path/tool/sub-agent handles the request (a classifier up front).</li>
+        <li><strong>Tool use</strong> — give the agent functions to call (search, code, APIs), as above.</li>
+        <li><strong>Reflection / self-correction</strong> — the agent reviews its own output and fixes mistakes before finishing ("critique then revise"). Big quality boost.</li>
+        <li><strong>Planning</strong> — two styles: <em>ReAct</em> (decide the next step one at a time, reactively) vs <em>Plan-and-Execute</em> (draft the whole multi-step plan first, then carry it out). Plan-first is better for long, complex tasks; ReAct is more flexible when the path is unclear.</li>
+        <li><strong>Multi-agent collaboration</strong> — several specialised agents work together (a "researcher", a "writer", a "critic"), often coordinated by a manager/orchestrator agent. The headline of his course.</li>
+      </ul>
+      <div class="box analogy"><span class="label">Multi-agent analogy</span>
+        One brilliant generalist vs a small team with a manager, a researcher, a writer, and an editor. For complex jobs, dividing roles and letting agents check each other often beats a single agent doing everything — at the cost of more coordination and more LLM calls (more money, more failure points).</div>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 5. Frameworks, and why agents are hard</h2>
+    <div class="body">
+      <p>You won't build the loop from scratch — frameworks handle loop, memory, and tool wiring. Recognise Gullì's:</p>
+      <ul>
+        <li><strong>LangGraph</strong> — model an agent as a graph of steps with branches and loops (good for control and reliability).</li>
+        <li><strong>CrewAI</strong> — define a "crew" of role-based agents that collaborate.</li>
+        <li><strong>Google ADK</strong> (Agent Developer Kit) — Google's own framework; expect Gullì to use it.</li>
+      </ul>
+      <pre><code># A tool the LLM can choose to call (conceptual)
+def search_flights(origin, destination, date): ...
+
+agent = Agent(llm=model, tools=[search_flights, check_calendar], memory=vector_db)
+agent.run("Book the cheapest flight to Lipari next Tuesday")
+# → reasons, calls search_flights(...), observes prices, checks calendar, decides, replies
+</code></pre>
+      <div class="box warn"><span class="label">Agent failure modes (recognise these)</span>
+        <b>Infinite loops</b> (keeps calling tools without converging) · <b>error cascades</b> (one wrong early step derails everything after) · <b>hallucinated tool calls</b> (invents a function or bad arguments) · <b>cost/latency blow-ups</b> (dozens of LLM calls per task) · <b>getting stuck</b> when no tool fits. More autonomy = more ways to fail. This is why guardrails, step limits, and human checkpoints matter.</div>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 6. When NOT to use an agent · evaluation · human-in-the-loop</h2>
+    <div class="body">
+      <p class="lead">A mature take Gullì stresses: agents are powerful but not the default. Reach for the simplest thing that works.</p>
+      <ul>
+        <li><strong>Simple Q&amp;A over docs?</strong> Plain <b>RAG</b> (Ch2), not an agent.</li>
+        <li><strong>Fixed known steps?</strong> A hard-coded <b>workflow</b> (deterministic chaining) — more reliable and cheaper than letting an LLM decide each step.</li>
+        <li><strong>Open-ended goal, unknown path, needs tools?</strong> <b>Now</b> an agent earns its complexity.</li>
+      </ul>
+      <p><strong>Evaluating agents</strong> is hard because success is multi-step: you check not just the final answer but whether it chose the right tools, in a sensible order, at acceptable cost. <strong>Traces</strong> (a full log of every reason→act→observe step) are essential — and they're exactly what Ch5's auditing is about.</p>
+      <p><strong>Human-in-the-loop</strong>: for risky actions (spending money, sending emails, deleting data) a well-built agent pauses for human approval. Keep that idea — it's the bridge to the control questions in Ch5.</p>
+      <div class="box warn"><span class="label">Why "the frontier" is risky (sets up Ch5)</span>
+        Agents act <b>autonomously</b> and <b>multi-step</b>, take <b>real actions</b>, and behave in long, branching, hard-to-inspect ways. Gullì stresses <em class="term">verifiable autonomy</em> and safety — exactly the gap Cotè &amp; Pybus probe in the final seminars.</div>
+    </div>
+  </section>
+
+  <section class="lesson collapsed">
+    <h2><span class="tw">▾</span> 📚 Landmark papers (skim, don't grind)</h2>
+    <div class="body">
+      <ul class="papers">
+        <li>
+          <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">Yao et al. (2022) — "ReAct: Synergizing Reasoning and Acting in Language Models"</a>
+          <span class="tag">the agent-loop paper</span>
+          <div class="why">Introduced the reason→act→observe loop underlying essentially every agent. The mental model for the whole chapter.</div>
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">Schick et al. (2023) — "Toolformer: Language Models Can Teach Themselves to Use Tools"</a>
+          <span class="tag">tool use</span>
+          <div class="why">Landmark work on LLMs learning to call external tools/APIs — the foundation of function calling that lets agents act.</div>
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">Shinn et al. (2023) — "Reflexion: Language Agents with Verbal Reinforcement Learning"</a>
+          <span class="tag">self-correction</span>
+          <div class="why">A clean example of reflection/self-correction: agents that critique and improve their own attempts. Maps to Gullì's "self-correction" theme.</div>
+        </li>
+        <li>
+          <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic (2024) — "Building Effective Agents"</a>
+          <span class="tag">practical patterns</span>
+          <div class="why">A widely-cited practical guide: workflow vs agent, when to use which, and the core patterns (routing, chaining, reflection). The best "should I even use an agent?" reference.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div data-readmark></div>
+
+  <div class="game">
+    <div class="ghead"><span class="emoji">🎮</span><h2>The Game — prove you've got it</h2></div>
+    <p>Pass the quiz (<strong>70%</strong>) to unlock Chapter 5.</p>
+    <h3>Part A — Quiz</h3>
+    <div data-quiz></div>
+    <h3>Part B — Feynman challenge (teach it back)</h3>
+    <p>Write first, reveal second.</p>
+    <div class="box analogy"><span class="label">💬 Lingua</span> Rispondi pure <strong>in italiano</strong>. Risposta-modello in inglese; per correzione vera incolla a Claude.</div>
+    <div data-feynman></div>
+  </div>
+
+  <div class="chapnav" data-chapnav></div>
+</div>
+
+<script src="assets/course.js"></script>
+<script>
+const QUIZ = [
+  {
+    q: "What's the key difference between a chatbot and an agent?",
+    options: ["An agent is just a faster chatbot", "An agent is given a goal and takes multi-step actions (using tools) to achieve it, not just one reply", "An agent only works offline", "There is no difference"],
+    answer: 1,
+    explain: "A chatbot answers in one shot. An agent is given a goal and autonomously plans, uses tools, observes results, and loops until the goal is done — it acts, not just talks."
+  },
+  {
+    q: "What are the four ingredients of an agent?",
+    options: ["GPU, RAM, disk, network", "An LLM (brain), tools (act), memory (track/recall), and a loop/orchestration", "Four LLMs voting", "Prompt, temperature, top-p, seed"],
+    answer: 1,
+    explain: "Every agent = an LLM to reason + tools to act + memory to track progress and recall facts + a loop that orchestrates them until the goal is met. Frameworks just wire these four."
+  },
+  {
+    q: "What is the core 'agent loop' (ReAct)?",
+    options: ["Read, Allocate, Cache, Terminate", "Reason → Act (use a tool) → Observe the result → repeat until done", "Render, Animate, Compile, Test", "Retrieve, Answer, Cite"],
+    answer: 1,
+    explain: "ReAct = Reason (think what to do) → Act (call a tool) → Observe (read the result) → loop, refining each time until the goal is met, then answer."
+  },
+  {
+    q: "How does an agent's LONG-term memory typically work?",
+    options: ["It retrains the LLM after each task", "It stores facts in a vector database and retrieves the relevant ones by similarity later (RAG as memory)", "It writes to the LLM's weights", "It keeps everything in the context window forever"],
+    answer: 1,
+    explain: "Short-term memory lives in the context window; long-term memory lives OUTSIDE the model — usually a vector DB (Ch3). The agent embeds notes, stores them, and retrieves relevant ones later. That's Ch0–3 reused."
+  },
+  {
+    q: "What is MCP (Model Context Protocol)?",
+    options: ["A new LLM", "An open standard for connecting models to tools/data uniformly — a universal adapter for tool use", "A compression method", "A vector index"],
+    answer: 1,
+    explain: "MCP is a recent open standard so any agent can plug into any compatible tool/data source without custom glue — 'USB-C for tools'. Claude Code uses it."
+  },
+  {
+    q: "ReAct vs Plan-and-Execute — what's the difference?",
+    options: ["They're identical", "ReAct decides the next step reactively, one at a time; Plan-and-Execute drafts the whole multi-step plan first, then carries it out", "Plan-and-Execute uses no LLM", "ReAct can't use tools"],
+    answer: 1,
+    explain: "ReAct chooses each next action as it goes (flexible when the path is unclear). Plan-and-Execute makes the full plan up front then executes it (better for long, complex tasks)."
+  },
+  {
+    q: "Which is a real agent failure mode to watch for?",
+    options: ["The model getting smaller", "Infinite tool-calling loops, error cascades from a bad early step, hallucinated tool calls, and cost blow-ups", "Too few dimensions", "Quantization error"],
+    answer: 1,
+    explain: "More autonomy = more failure modes: loops that never converge, one wrong early step cascading, invented/incorrect tool calls, and dozens of costly LLM calls. Hence step limits, guardrails, and human checkpoints."
+  },
+  {
+    q: "When should you NOT build an agent?",
+    options: ["Always build an agent", "When a simpler RAG (Q&A over docs) or a fixed deterministic workflow would do the job more reliably and cheaply", "When you have tools available", "When the task is open-ended"],
+    answer: 1,
+    explain: "Reach for the simplest thing that works: plain RAG for doc Q&A, a hard-coded workflow for known fixed steps. Agents earn their complexity only for open-ended goals with an unknown path that need tools."
+  }
+];
+const FEYNMAN = [
+  {
+    prompt: "Explain what an AI 'agent' is, its four ingredients, and how the reason→act→observe loop works — using booking a flight as the example.",
+    hint: "Goal not single answer; LLM brain + tools (hands) + memory (notebook) + loop; ReAct.",
+    model: "<p>An <b>agent</b> is an LLM given a <b>goal</b> instead of a single question, that can take <b>actions</b> to reach it. It has four ingredients: the <b>LLM</b> (brain), <b>tools</b> (hands — web search, APIs), <b>memory</b> (notebook — what it's tried, plus long-term facts in a vector DB), and a <b>loop</b> that orchestrates them.</p><p>It runs the <b>ReAct</b> loop: <b>Reason</b> ('to book a flight I should search options') → <b>Act</b> (call the flight-search tool) → <b>Observe</b> (read the prices) → reason again with that info, maybe check the calendar, compare, act once more — looping until the goal is met, then giving the final answer. So 'book the cheapest flight to Lipari next Tuesday' becomes several real steps, not one guessed reply.</p>"
+  },
+  {
+    prompt: "Your colleague wants to 'build an agent' for a FAQ over the company handbook. Talk them out of it (or into it), and explain why Gullì stresses safety and human-in-the-loop.",
+    hint: "Simplest thing that works: RAG for Q&A, workflow for fixed steps, agent only for open-ended; autonomy risks → traces, approval.",
+    model: "<p>For a FAQ over a fixed handbook, an agent is overkill — that's a <b>knowledge lookup</b>, so plain <b>RAG</b> (retrieve relevant chunks, answer from them) is simpler, cheaper, and more reliable. If the steps are known and fixed, a hard-coded <b>workflow</b> beats letting an LLM improvise each step. Agents earn their complexity only when the goal is <b>open-ended</b>, the path is unknown, and it needs <b>tools</b>.</p><p>Safety matters because agents act <b>autonomously over many steps</b>: an early mistake cascades, they can take <b>real actions</b> (send emails, spend money), and their long branching behaviour is <b>hard to inspect</b>. So you keep a <b>human in the loop</b> for risky actions (pause for approval) and log full <b>traces</b> of every step. That need to trust and verify what an agent did — <em>verifiable autonomy</em> — is exactly what the Cotè &amp; Pybus auditing seminars (Ch5) dig into.</p>"
+  }
+];
+Course.initChapter(4);
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch5 · Auditing Agentic AI — Lipari Complex26</title>
+<link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="home" href="index.html">🏝️ Home</a>
+  <span class="crumb">Chapter 5 · Auditing Agentic AI</span>
+  <span class="pct">Chapter progress: 0%</span>
+</div></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Chapter 5 · Day 9</div>
+    <h1>Auditing Agentic AI: Risk &amp; Governance</h1>
+    <p class="sub">The engineers (Ch1–4) built systems that <em>act</em>. This chapter is the other side of the table: when an AI agent takes actions on your behalf, <strong>who can see what it did, and can you stop it?</strong> The critical lens of the Cotè &amp; Pybus seminars.</p>
+    <div class="daychip">Goal: explain "contextual agency", the 5 control questions, the audit artifacts (cards, traces), and the regulatory backdrop (EU AI Act).</div>
+  </div>
+
+  <div class="box lecture"><span class="label">Maps to lecture</span>
+    Mark Cotè (King's College London) &amp; Jennifer Pybus (York University) — special seminar "Making Agency Risk Visible: Auditing Agentic AI". They study the <em>socio-technical</em> risks of LLMs acting as "tool-using intermediaries", and ask participants to propose trace-based, user-facing indicators of real control. They're humanities / science-and-technology-studies (STS) scholars — they critique the very plumbing you learned in Ch1–4.</div>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 1. Why agents need a different kind of scrutiny</h2>
+    <div class="body">
+      <p class="lead">A chatbot gives advice; you act on it. An <em>agent</em> acts <strong>directly</strong> — it sends the email, moves the money, changes the record. That delegation of action is where new risk lives.</p>
+      <p>Traditional worries were about <strong>data</strong>: privacy (who sees my info?) and security (can it be stolen?). Cotè &amp; Pybus argue agents shift the worry to <strong>action</strong>: what is being done on my behalf, by a chain of components I can't see, and can I intervene?</p>
+      <div class="box analogy"><span class="label">Analogy</span>
+        Hiring a contractor who renovates your house while you're away. The old question was "will they read my mail?" (privacy). The new one is "what decisions are they making in my home right now, and can I call and stop the demolition?" (agency). Auditing agents is installing a window and a stop button.</div>
+      <h3>What makes this "socio-technical", not just technical</h3>
+      <p>The risk isn't only in the code — it's in the <em>relationship</em> between the system, the people it acts on, and the institutions deploying it. The same agent is safe or harmful depending on who has power over it, who bears the consequences, and what recourse the affected person has. That's why social scientists, not just engineers, are in the room.</p>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 2. "Contextual agency" — their key concept</h2>
+    <div class="body">
+      <p class="lead">Cotè &amp; Pybus introduce <em class="term">contextual agency</em>: "the assembled informational basis for action at a given moment."</p>
+      <p>Unpacked: at the instant an agent decides to act, its choice is shaped by a bundle of context it pulled together — its <strong>memory</strong> of the conversation, documents fetched via <strong>RAG</strong> (Ch2) from a <strong>vector DB</strong> (Ch3), the <strong>tools</strong> available, and its <strong>permissions</strong>. That whole assembled bundle is the "agency". If you can't see what went into it, you can't judge or contest the action.</p>
+      <div class="box key"><span class="label">The payoff of the whole week</span>
+        Their critical concept is built from your technical chapters. "The assembled informational basis" = embeddings + retrieved chunks + memory + tool registry + auth. The social scientists and the engineers describe the <b>same machine</b> from opposite ends. That connection is the point of the school.</div>
+      <p>It also reframes <strong>responsibility</strong>: if an action emerges from an assembled context no single person designed in full, <em>who is accountable</em> when it goes wrong — the user, the deployer, the model provider, the tool author? "Contextual agency" makes that diffusion of responsibility visible.</p>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 3. Infrastructural disclosure: making the invisible visible</h2>
+    <div class="body">
+      <p class="lead">Their method is <em class="term">infrastructural disclosure</em> — surfacing the normally-hidden engineering of an agent so it can be audited.</p>
+      <p>The components they want disclosed are exactly the agent stack from Ch1–4:</p>
+      <ul>
+        <li><strong>Orchestration runtime</strong> — the loop driving the agent (Ch4).</li>
+        <li><strong>Memory systems</strong> — what it remembers across steps (Ch4).</li>
+        <li><strong>Retrieval stack</strong> — embeddings, vector DBs, RAG (Ch0, 2, 3).</li>
+        <li><strong>Tool registry</strong> — which actions it can take (Ch4).</li>
+        <li><strong>Authorization</strong> — what it's permitted to do, and on whose authority.</li>
+      </ul>
+      <p>On top sit <em class="term">observability</em> and <em class="term">auditability</em> layers: <strong>traces</strong> (a step-by-step log of what the agent reasoned and did) so a human can reconstruct and challenge any decision after the fact.</p>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 4. The 5 control questions (the seminar's deliverable)</h2>
+    <div class="body">
+      <p class="lead">The seminar asks you to propose "user-facing indicators of practical control." It boils down to five verbs — a checklist for any agent.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 440 70" role="img" aria-label="five controls">
+          <g font-size="13" fill="#06121f" text-anchor="middle" font-weight="700">
+            <rect x="6" y="20" width="78" height="34" rx="8" fill="#4ea1ff"/><text x="45" y="42">Interrupt</text>
+            <rect x="92" y="20" width="70" height="34" rx="8" fill="#4ea1ff"/><text x="127" y="42">Inspect</text>
+            <rect x="170" y="20" width="74" height="34" rx="8" fill="#4ea1ff"/><text x="207" y="42">Contest</text>
+            <rect x="252" y="20" width="74" height="34" rx="8" fill="#4ea1ff"/><text x="289" y="42">Reverse</text>
+            <rect x="334" y="20" width="60" height="34" rx="8" fill="#3fb950"/><text x="364" y="42">Exit</text>
+          </g>
+        </svg>
+      </div>
+      <ul>
+        <li><strong>Interrupt</strong> — can the user stop the agent mid-action? (a real "stop" button)</li>
+        <li><strong>Inspect</strong> — can they see what it's doing and why? (traces, visible reasoning)</li>
+        <li><strong>Contest</strong> — can they challenge or correct a decision?</li>
+        <li><strong>Reverse</strong> — can a wrong action be undone?</li>
+        <li><strong>Exit</strong> — can the user fully opt out / withdraw the agent's authority?</li>
+      </ul>
+      <div class="box warn"><span class="label">How to shine in the seminar</span>
+        Don't just name the five — tie each to a concrete technical hook from earlier chapters: <em>Inspect</em> needs trace logging of the reason→act→observe loop (Ch4); <em>Reverse</em> needs actions designed as undoable transactions; <em>Contest</em> needs the retrieved context (Ch2/3) to be shown so a user can say "that source is wrong"; <em>Interrupt</em> hooks the orchestration runtime; <em>Exit</em> means revoking authorization. Engineering + governance, joined up — that's the whole-week synthesis they're testing.</div>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 5. The auditor's toolkit: cards, traces, observability</h2>
+    <div class="body">
+      <p class="lead">Auditing isn't just philosophy — there are concrete artifacts the field has standardised. Know the names.</p>
+      <ul>
+        <li><strong>Model cards</strong> — a short "nutrition label" for a model: what it's for, how it was evaluated, known limits and biases. (Mitchell et al., 2019.)</li>
+        <li><strong>Datasheets for datasets</strong> — the same idea for training data: where it came from, how it was collected, what's in it. (Gebru et al.)</li>
+        <li><strong>System cards</strong> — extend the idea to a whole deployed <em>system</em> (incl. agent behaviour and safeguards).</li>
+        <li><strong>Traces &amp; observability tooling</strong> — production tools (e.g. LangSmith, OpenTelemetry-style tracing) record every prompt, tool call, and result so behaviour can be replayed and audited. This is "infrastructural disclosure" made real.</li>
+      </ul>
+      <div class="box analogy"><span class="label">Analogy</span>
+        A model card is the ingredients-and-allergens label; a datasheet is the supply-chain record; traces are the black-box flight recorder. Auditing = being able to read all three after something happens.</div>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2><span class="tw">▾</span> 6. Governance &amp; the regulatory backdrop</h2>
+    <div class="body">
+      <p class="lead">This isn't only academic — it's becoming law, especially in Europe (relevant to you).</p>
+      <ul>
+        <li><strong>EU AI Act</strong> — the world's first comprehensive AI law. It's <em>risk-based</em>: bans some uses, heavily regulates "high-risk" systems (transparency, human oversight, logging/traceability, documentation), and sets transparency duties for general-purpose AI. The control + disclosure ideas in this chapter map directly onto its requirements.</li>
+        <li><strong>NIST AI Risk Management Framework</strong> (US) — a voluntary but influential framework: Govern, Map, Measure, Manage.</li>
+        <li><strong>Internal algorithmic auditing</strong> — practical end-to-end audit processes done <em>before</em> deployment, not just after harm (Raji et al.).</li>
+      </ul>
+      <div class="box key"><span class="label">The power question (the heart of their critique)</span>
+        Cotè &amp; Pybus push past checklists to ask: control <em>by whom, for whom</em>? A "stop button" the average user never sees isn't real control. They highlight the <b>asymmetry of power</b> between those who build/deploy agents and those acted upon — and argue auditing must serve the latter, not just reassure the former. That's the difference between governance-as-theatre and accountability that bites.</div>
+    </div>
+  </section>
+
+  <section class="lesson collapsed">
+    <h2><span class="tw">▾</span> 📚 Landmark sources (skim, don't grind)</h2>
+    <div class="body">
+      <p>A governance/critical-studies topic, so the key sources are about accountability and agentic risk rather than algorithms.</p>
+      <ul class="papers">
+        <li>
+          <a href="https://arxiv.org/abs/2302.10329" target="_blank" rel="noopener">Chan et al. (2023) — "Harms from Increasingly Agentic Algorithmic Systems" (ACM FAccT)</a>
+          <span class="tag">agentic risk</span>
+          <div class="why">A clear academic map of why <em>agentic</em> systems create distinctive harms beyond ordinary models. The closest paper to Cotè &amp; Pybus's framing — read this one properly.</div>
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener">Mitchell et al. (2019) — "Model Cards for Model Reporting"</a>
+          <span class="tag">audit artifact</span>
+          <div class="why">Introduced the model card — the standard "nutrition label" for AI. Foundational to how transparency/disclosure is done in practice.</div>
+        </li>
+        <li>
+          <a href="https://dl.acm.org/doi/10.1145/3351095.3372873" target="_blank" rel="noopener">Raji et al. (2020) — "Closing the AI Accountability Gap: Internal Algorithmic Auditing"</a>
+          <span class="tag">auditing method</span>
+          <div class="why">A foundational, practical framework for auditing AI end-to-end before deployment. Grounds the word "auditing" in the seminar title.</div>
+        </li>
+        <li>
+          <a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener">EU AI Act — overview &amp; text (official explainer)</a>
+          <span class="tag">regulation</span>
+          <div class="why">The risk-based law shaping all of this in Europe. Skim the risk tiers and the "high-risk" obligations (oversight, logging, transparency) — they mirror this chapter.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div data-readmark></div>
+
+  <div class="game">
+    <div class="ghead"><span class="emoji">🎮</span><h2>The Game — prove you've got it</h2></div>
+    <p>Pass the quiz (<strong>70%</strong>) to complete the course. This is the synthesis of everything.</p>
+    <h3>Part A — Quiz</h3>
+    <div data-quiz></div>
+    <h3>Part B — Feynman challenge (teach it back)</h3>
+    <p>Write first, reveal second. Take your time — this ties the whole week together.</p>
+    <div class="box analogy"><span class="label">💬 Lingua</span> Rispondi pure <strong>in italiano</strong>. Risposta-modello in inglese; per correzione vera incolla a Claude.</div>
+    <div data-feynman></div>
+  </div>
+
+  <div class="chapnav" data-chapnav></div>
+</div>
+
+<script src="assets/course.js"></script>
+<script>
+const QUIZ = [
+  {
+    q: "Why do Cotè & Pybus argue agentic AI needs a new kind of scrutiny vs older AI?",
+    options: ["Because agents are slower", "Because agents take direct actions on your behalf — the risk shifts from data (privacy) to action (what's being done, can you intervene)", "Because agents use less data", "Because agents can't be audited at all"],
+    answer: 1,
+    explain: "Older concerns centred on data (privacy, security). Agents act directly — send emails, move money — so the new concern is about delegated action: what's done on your behalf by hidden components, and can you intervene?"
+  },
+  {
+    q: "What is 'contextual agency' as they define it?",
+    options: ["The legal department of an AI company", "The assembled informational basis for action at a given moment (memory + retrieved docs + tools + permissions)", "A type of vector database", "The speed of the agent"],
+    answer: 1,
+    explain: "Contextual agency = the whole bundle of context an agent assembled to decide: its memory, RAG-retrieved documents, available tools, and permissions. If you can't see that bundle, you can't judge the action."
+  },
+  {
+    q: "Notably, what is 'contextual agency' built out of?",
+    options: ["Entirely new concepts unrelated to the course", "The exact technical pieces from earlier chapters: embeddings, RAG, vector DBs, tools, memory, auth", "Only legal documents", "Hardware specifications"],
+    answer: 1,
+    explain: "Their critical concept is assembled from the engineering you studied: embeddings + retrieved chunks + memory + tool registry + authorization. Social scientists and engineers describe the same machine from opposite ends."
+  },
+  {
+    q: "What is 'infrastructural disclosure'?",
+    options: ["Publishing the company's finances", "Surfacing the normally-hidden engineering of an agent (orchestration, memory, retrieval, tools, auth) so it can be audited", "Deleting the agent's logs", "Encrypting all data"],
+    answer: 1,
+    explain: "Infrastructural disclosure makes the invisible stack visible — orchestration, memory, retrieval, tools, authorization — plus observability/auditability traces, so humans can reconstruct and challenge decisions."
+  },
+  {
+    q: "Which set captures the seminar's 5 'practical control' questions?",
+    options: ["Train, Test, Deploy, Monitor, Retire", "Interrupt, Inspect, Contest, Reverse, Exit", "Read, Write, Update, Delete, Backup", "Plan, Reason, Act, Observe, Loop"],
+    answer: 1,
+    explain: "Can the user Interrupt (stop it), Inspect (see what/why), Contest (challenge), Reverse (undo), and Exit (withdraw authority)? These are the user-facing indicators of real control."
+  },
+  {
+    q: "What is a 'model card'?",
+    options: ["A credit card for buying GPUs", "A short standardised 'nutrition label' for a model: its purpose, evaluation, known limits and biases", "A trading card of AI researchers", "The model's source code"],
+    answer: 1,
+    explain: "A model card documents what a model is for, how it was evaluated, and its known limits/biases — a transparency artifact. Datasheets do the same for datasets; system cards for whole systems; traces log runtime behaviour."
+  },
+  {
+    q: "What kind of law is the EU AI Act?",
+    options: ["A ban on all AI", "A risk-based law: it bans some uses and imposes transparency, human oversight and logging duties on 'high-risk' systems", "A tax on computers", "A voluntary US guideline"],
+    answer: 1,
+    explain: "The EU AI Act is risk-based: prohibited uses, heavy obligations for high-risk systems (oversight, traceability/logging, transparency, documentation), and transparency duties for general-purpose AI. Its requirements mirror this chapter's control + disclosure ideas."
+  },
+  {
+    q: "What is the deeper 'power' critique Cotè & Pybus add beyond a control checklist?",
+    options: ["That AI should be faster", "That control must be asked 'by whom, for whom' — a stop button users never see isn't real control; auditing must serve those acted upon, not just reassure deployers", "That all agents should be banned", "That model cards are illegal"],
+    answer: 1,
+    explain: "They push past checklists to the asymmetry of power between those who build/deploy agents and those acted upon. Real accountability serves the affected person; otherwise governance is just theatre."
+  }
+];
+const FEYNMAN = [
+  {
+    prompt: "Explain 'contextual agency' and why Cotè & Pybus's critical concept is really the engineering from Ch1–4 seen from the other side.",
+    hint: "Assembled informational basis = memory + RAG chunks + vector DB + tools + permissions.",
+    model: "<p><b>Contextual agency</b> is 'the assembled informational basis for action at a given moment' — everything an agent pulled together to decide to act: its <b>memory</b> of the conversation, documents fetched via <b>RAG</b> from a <b>vector database</b>, the <b>tools</b> it can use, and its <b>permissions</b>. That whole bundle is its 'agency' in that instant.</p><p>The striking part: this critical, humanities concept is built entirely from the technical pieces of the course — embeddings (Ch0), RAG (Ch2), vector DBs (Ch3), tools and memory (Ch4), plus authorization. The engineers built the machine; the social scientists describe the same machine from the outside and ask: if we can't see what went into that bundle, how can anyone judge, contest, or be held accountable for what the agent did?</p>"
+  },
+  {
+    prompt: "An agent sent an email it shouldn't have. Using the 5 control questions, describe what a well-audited agent should let the user do, tie each to something technical from the course, AND add the 'power' critique.",
+    hint: "Interrupt/Inspect/Contest/Reverse/Exit → stop button, traces, shown RAG context, undoable actions, revoke auth; plus 'control for whom'.",
+    model: "<p>A well-audited agent should support five controls: <b>Interrupt</b> — a real stop button hooking the orchestration loop (Ch4). <b>Inspect</b> — see what it did and why, via <b>traces</b> logging each reason→act→observe step. <b>Contest</b> — challenge the decision, which requires showing the <b>retrieved context</b> (RAG chunks, Ch2/3) so the user can say 'that source was wrong'. <b>Reverse</b> — undo the action, meaning actions are designed as undoable transactions (recall/delete the email). <b>Exit</b> — withdraw the agent's authority by revoking its <b>permissions/authorization</b>.</p><p>But Cotè &amp; Pybus add the deeper point: control must be asked <b>'by whom, for whom'</b>. A stop button buried where the affected person never sees it isn't real control. Because power is asymmetric between those who deploy agents and those acted upon, genuine auditing has to serve the latter — otherwise it's governance theatre. Joining the engineering hooks to that accountability question is exactly the synthesis the seminar tests.</p>"
+  }
+];
+Course.initChapter(5);
+</script>
+</body>
+</html>

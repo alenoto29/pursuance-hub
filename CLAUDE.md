@@ -84,6 +84,7 @@ study/          → formazione (Python, architettura) — entry point PIANO.md p
 vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ = ADR)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi § Knowledge graph
 pursuance/      → scratch output LLM esterni (kimi, deepseek). Non operativi.
+jarvis/         → launcher mattutino (script `jarvis`/`radio`/`coffee` + `startup.json` + `dashboard/`) — vedi § Jarvis launcher
 ```
 
 Note root-level: `skills-overview.html` = visualization generata (non operativo); `page-checker/` = tool Python check pagine; `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
@@ -295,7 +296,17 @@ Naming: `YYYY-MM-DD_nome-descrittivo.md`. Header: data, tipo, contesto, perché 
 
 - `contesto_iniziale.md` nella root contiene il profilo dettagliato di Alessandro (competenze, gap, dinamiche di team). Versione canonica, nessuna copia altrove.
 - `personal/come-funziona-il-mio-sistema.md` — spiegazione non-tecnica di come funziona il sistema skill-driven (utile per onboarding o condivisione esterna).
-- Memoria persistente auto-gestita da Claude: `~/.claude/projects/-<cwd-slashified>/memory/` (index in `MEMORY.md`, sempre caricato a inizio sessione). Path legacy da Desktop: `-Users-alessandro-noto-Desktop-pursuance-hub/memory/` (ancora presente, contiene storia precedente al trasferimento del repo in home).
+- Memoria persistente auto-gestita da Claude: `~/.claude/projects/-<cwd-slashified>/memory/` (index in `MEMORY.md`, sempre caricato a inizio sessione). Path corrente: `-Users-alenoto29-pursuance-hub/memory/`. Path legacy da Desktop: `-Users-alessandro-noto-Desktop-pursuance-hub/memory/` (ancora presente, contiene storia precedente al trasferimento del repo in home).
+
+## Jarvis launcher (jarvis/)
+
+Launcher mattutino. Script risolvono i path da `BASH_SOURCE` (CWD-independent). Config condivisa in `jarvis/startup.json` (committata, propagata tra i 2 laptop — `terminal.path` vuoto apposta per fallback alla root; non hardcodare path assoluti).
+
+- `jarvis/jarvis` → dashboard + tab Chrome + radio + terminale + rassegna mattutina (background, `disown`)
+- `jarvis/radio` → solo radio (URL da `startup.json`)
+- `jarvis/coffee` → rassegna HTML headless (skill morning-coffee, cached 1×/giorno)
+
+Slash command `/jarvis /radio /coffee` = skill in `personal/skills/{jarvis,radio,coffee}/` (routes 20-22 in ROUTING.md). Sono **machine-specific**: vivono in `~/.claude/skills/` (fuori repo), vanno registrati 1 volta per laptop con `bash jarvis/install-commands.sh` poi riavvio sessione. Setup completo → `jarvis/SETUP.md`.
 
 ## Knowledge graph (graphify-out/)
 
