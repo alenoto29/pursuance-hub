@@ -22,7 +22,10 @@ Produce il testo del report (h1+h2+content) da `brief_write.md`. Ogni `{placehol
 - **{placeholder} → leggi da `numbers.json["report_keys"]`, MAI ricalcolare.** Se `{villa_appp_season_eur}` = 49.24, scrivi "49,24 €" — non fare il conto tu. La regola è assoluta: se non c'è la chiave in report_keys, `validate_briefs.py` avrebbe già bloccato.
 - **Prerequisito: validate_briefs.py exit 0 su brief_write.md.** Se non è stato eseguito → eseguilo tu prima di scrivere una riga.
 - **Il lede NON contiene numeri precisi** — crea la tensione narrativa, i numeri arrivano nella sezione bullets. Vedi `references/report_guidelines.md` §10 per i due pattern lede (scene-setting vs claim diretto).
-- **H1 = headline number nel titolo.** Non "Analisi condizionatori Spagna" — "La villa G consuma {a5_ratio_max_vs_min}× di più del monolocale A+++". Il titolo deve essere quotabile standalone.
+- **H1 = headline number nel titolo + argomento esplicito (bolletta/energia).** Non "Analisi condizionatori Spagna" — "La villa G consuma {a5_ratio_max_vs_min}× di più del monolocale A+++". L'editor che scorre i titoli deve capire subito di cosa si tratta.
+- **H2 data-driven, non metodologici.** "Da -292 € a +820 €: non è il mare, è come si usa la casa" > "Il vero insight: il claim dipende dall'intensità d'uso". Numero o range nel titolo dove possibile.
+- **Numeri con "può arrivare fino a".** Per scenario-based claim: "può arrivare a 338 €", "può pesare fino a 820 €" — non "pesa 338 €" netto. Suona meno modellistico, più credibile per un editor.
+- **Human hook obbligatorio per sezione.** Almeno un gancio facile da raccontare per report: quante notti coprono la bolletta, cosa significa per un host trattare l'appartamento come un mini-business, quanto pesa agosto da solo. Visibile in standfirst o prima frase di sezione, non sepolto nel corpo.
 - **Sezione "I dati chiave da sapere" è obbligatoria.** Bullets 5-7 max, ognuno citabile standalone. Vedi `references/report_guidelines.md` §10.
 - **800-1200 parole** corpo principale. Non contare sezione metodologia e chiusura.
 

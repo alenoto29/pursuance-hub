@@ -19,6 +19,13 @@ il modello docx contro questa struttura. Distinto da `papers-references/referenc
 - Nessuna tabella grezza senza spiegazione (ogni tabella/numero accompagnato da prosa in chiaro).
 - Nessun gergo eccessivamente tecnico.
 - Nessun "data dumping" (non scaricare dati; seleziona e racconta il significato).
+- Numeri troppo assoluti senza range → usa "può arrivare fino a", "può pesare", "può oscillare": suona meno modellistico e più reale.
+- H2 metodologici nel corpo ("il delta dipende dall'intensità d'uso") → titoli data-driven o con numero ("Da -292 € a +820 €: non è il mare, è come si usa la casa").
+- H1 senza "bolletta/energia" esplicito → l'editor che scorre titoli deve capire subito l'argomento.
+
+**Human hook obbligatorio:**
+- Ogni report deve avere almeno un gancio facile da raccontare: quante notti servono per coprire l'energia, quanto pesa un mese di agosto, cosa significa per un host trattare la casa come un mini-business stagionale.
+- Il gancio va messo in evidenza (standfirst o primo paragrafo di sezione), non sepolto nel corpo.
 
 ## 1. Struttura del documento (sezioni del modello docx)
 

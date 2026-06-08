@@ -35,9 +35,9 @@ def parse_report_text(path: Path) -> dict:
         sections.append(current)
 
     chart_map = {
-        "Il delta annuo: quando il BnB supera la casa in città": [HERE / "charts/chart_01_delta_annuo.png"],
-        "Il raffrescamento è il moltiplicatore": [HERE / "charts/chart_03_bnb_decomposition.png"],
-        "Il vero insight: il claim dipende dall'intensità d'uso": [HERE / "charts/chart_02_sensitivity_delta.png"],
+        "241 € in più: quando la bolletta del BnB supera quella di casa": [HERE / "charts/chart_01_delta_annuo.png"],
+        "Il raffrescamento può pesare fino a 338 €: più ospiti, più caldo, più conto": [HERE / "charts/chart_03_bnb_decomposition.png"],
+        "Da -292 € a +820 €: non è il mare, è come si usa la casa": [HERE / "charts/chart_02_sensitivity_delta.png"],
     }
     for section in sections:
         if section["heading"] in chart_map:
