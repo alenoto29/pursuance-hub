@@ -2,16 +2,16 @@
 
 ## 1. Branch & setup
 
-- [ ] 1.1 Create branch `feature/pun-v2` from `main`; verify v1 suite green first (`python3 -m pytest tests/` in `work/pun-forecast/`, 16 tests)
-- [ ] 1.2 Add `lightgbm` + `holidays` to `requirements.txt`, install in project `.venv`; if LightGBM install fails, record fallback activation (design D1/D5) before proceeding
-- [ ] 1.3 Add scoped gitignore negation for `data/forecasts/` (keep `data/raw/` ignored); verify with `git status` after touching a dummy file (spec forecast-archive)
+- [x] 1.1 Create branch `feature/pun-v2` from `main`; verify v1 suite green first (`python3 -m pytest tests/` in `work/pun-forecast/`, 16 tests)
+- [x] 1.2 Add `lightgbm` + `holidays` to `requirements.txt`, install in project `.venv`; if LightGBM install fails, record fallback activation (design D1/D5) before proceeding
+- [x] 1.3 Add scoped gitignore negation for `data/forecasts/` (keep `data/raw/` ignored); verify with `git status` after touching a dummy file (spec forecast-archive)
 
 ## 2. GME fetch layer (00_fetch_pun extended + shared downloader)
 
-- [ ] 2.1 Implement shared GME downloader in `lib/` (endpoint + params + ModuleId/TabId per market, hardcoded + 401 → page re-scrape fallback + explicit error) — spec pun-data-ingestion
-- [ ] 2.2 Extend `00_fetch_pun.py`: yearly-range zips → `data/raw/zips/`, incremental cache, zip member filter (`MGPPrezzi.xml` only, skip `MGPPrezzi15.xml`)
-- [ ] 2.3 Implement canonical UTC series builder (positional `Ora`, local-midnight recipe) producing hourly series + derived daily mean; keep raw layer verbatim
-- [ ] 2.4 Tests: DST 2024-03-31 = 23 rows / 2024-10-27 = 25 rows, full-2024 continuity (8784, gaps=0, dups=0), zip filter ignores Prezzi15, 401-fallback unit test (mocked), daily = mean of 24 hourly
+- [x] 2.1 Implement shared GME downloader in `lib/` (endpoint + params + ModuleId/TabId per market, hardcoded + 401 → page re-scrape fallback + explicit error) — spec pun-data-ingestion
+- [x] 2.2 Extend `00_fetch_pun.py`: yearly-range zips → `data/raw/zips/`, incremental cache, zip member filter (`MGPPrezzi.xml` only, skip `MGPPrezzi15.xml`)
+- [x] 2.3 Implement canonical UTC series builder (positional `Ora`, local-midnight recipe) producing hourly series + derived daily mean; keep raw layer verbatim
+- [x] 2.4 Tests: DST 2024-03-31 = 23 rows / 2024-10-27 = 25 rows, full-2024 continuity (8784, gaps=0, dups=0), zip filter ignores Prezzi15, 401-fallback unit test (mocked), daily = mean of 24 hourly
 
 ## 3. Exogenous fetch layer (01_fetch_exog new)
 

@@ -2,9 +2,12 @@ horizon_days: 30
 history_min_days: 400
 backtest_holdout_days: 90
 backtest_windows: 3
+fetch:
+  start_year: 2022
 paths:
   raw_zips: data/raw/zips
   pun_daily: data/raw/pun_daily.csv
+  pun_hourly: data/raw/pun_hourly.csv
   features: .tmp/features.csv
   forecast: .tmp/forecast.json
   dashboard_json: dashboard.json

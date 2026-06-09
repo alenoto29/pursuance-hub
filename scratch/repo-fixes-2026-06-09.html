@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fix Applicati — pursuance-hub — 2026-06-09</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121826; --panel2:#0f1420; --border:#1f2937;
+    --text:#e5e9f0; --muted:#8b95a7; --accent:#5eead4; --ok:#34d399;
+    --crit:#f87171; --high:#fb923c; --med:#fbbf24; --low:#60a5fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,"SF Pro Text",Segoe UI,Roboto,sans-serif;padding:40px 20px}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:30px;letter-spacing:-.5px}
+  h1 span{color:var(--ok)}
+  .sub{color:var(--muted);margin-top:6px;margin-bottom:26px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 30px}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .stat b{display:block;font-size:22px;color:var(--ok)}
+  .stat small{color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--ok);border-radius:14px;padding:20px 24px;margin-bottom:16px}
+  .card h3{font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.15);color:var(--ok)}
+  .pill.partial{background:rgba(251,191,36,.15);color:var(--med)}
+  .pill.skip{background:rgba(139,149,167,.15);color:var(--muted)}
+  code{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font:12.5px/1.5 "SF Mono",Menlo,monospace;color:#9ecbff;word-break:break-all}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:700px){.ba{grid-template-columns:1fr}}
+  .ba div{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .ba .b{border-left:3px solid var(--crit)} .ba .a{border-left:3px solid var(--ok)}
+  .ba span{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+  .ba .b span{color:var(--crit)} .ba .a span{color:var(--ok)}
+  .verify{margin-top:10px;font-size:13px;color:var(--accent)}
+  .why{color:#c6cedd;font-size:14px;margin-top:8px}
+  h2.section{font-size:14px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:34px 0 14px;border-bottom:1px solid var(--border);padding-bottom:8px}
+  footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+  ul{margin:8px 0 0 20px;font-size:13.5px;color:#c6cedd}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>✅ Fix Applicati — <span>pursuance-hub</span></h1>
+<div class="sub">Remediation audit 2026-06-09 · tutte le Soluzioni A (highest success rate) · commit <code>4e964ca</code> pushato su <code>main</code></div>
+
+<div class="stats">
+  <div class="stat"><b>12/12</b><small>issue lavorate</small></div>
+  <div class="stat"><b>222</b><small>file duplicati untracked (~95 MB)</small></div>
+  <div class="stat"><b>16/16</b><small>test pun-forecast PASS (prima 13/16)</small></div>
+  <div class="stat"><b>0</b><small>WARN nei contract check (prima 2 permanenti)</small></div>
+</div>
+
+<h2 class="section">Critico</h2>
+
+<div class="card">
+  <h3>1. Repo bloat — dedupe alla fonte <span class="pill partial">Fatto (parziale by design)</span></h3>
+  <div class="why">Untracked i subtree di <code>team-kit/</code> che erano copie verificate identiche dei canonici + artefatti generati pesanti. Creato <code>work/team-kit/build_team_kit.py</code> che li rigenera on-demand (testato: 180 file copiati OK). I file unici di team-kit (CLAUDE.md, contesto_team.md, reviews/, skill adattate col SKILL.md divergente) restano tracciati — il diff ha mostrato che grill-me/prompt-optimizer/skill-builder NON erano copie pure.</div>
+  <div class="ba">
+    <div class="b"><span>Prima</span>458 file team-kit tracciati (76 MB, di cui 59,5 MB solo <code>skills/arera-comparator/input/</code>) + <code>dashboard.html</code> 23 MB + 107 file scratch</div>
+    <div class="a"><span>Dopo</span>untracked: <code>team-kit/page-checker/</code>, <code>team-kit/design-system/</code>, <code>team-kit/skills/arera-comparator/</code>, <code>team-kit/skills/ui-ux-pro-max/</code>, <code>new-transcript/output/dashboard.html</code> — tutti rigenerabili, tutti in .gitignore</div>
+  </div>
+  <div class="verify">Verifica: <code>build_team_kit.py</code> eseguito con successo · git status pulito post-commit. Nota: la storia git resta pesante (134 MB pack) — pulirla richiederebbe filter-repo (Soluzione B, scartata per rischio multi-laptop). Residuo noto: XML dup in <code>work/audit/</code> e <code>spec_offerte_ready/references/</code> = input attivi di pipeline, non toccati.</div>
+</div>
+
+<h2 class="section">Alto</h2>
+
+<div class="card">
+  <h3>2. Path assoluti hardcoded in 12 script <span class="pill">Fatto</span></h3>
+  <div class="why">4 costanti reali fixate + 10 docstring stale aggiornate. Il resto dei match era solo documentazione.</div>
+  <div class="ba">
+    <div class="b"><span>Prima</span><code>DOWNLOADS_DIR = "/Users/alenoto29/Downloads"</code> · <code>ARERA_CSV = "/Users/alenoto29/Desktop/…"</code> · <code>output_path = "/Users/alenoto29/pursuance-hub/work/…xlsx"</code></div>
+    <div class="a"><span>Dopo</span><code>Path.home() / "Downloads"</code> · <code>Path.home() / "Desktop" / …</code> · <code>Path(__file__).resolve().parent / …</code> — portabili su qualsiasi macchina/username</div>
+  </div>
+  <div class="verify">Verifica: <code>py_compile</code> OK su tutti · <code>grep alenoto29</code> sui .py = zero match residui (esclusi Path.home commenti).</div>
+</div>
+
+<div class="card">
+  <h3>3. Symlink rotti ppn-design-system + .antigravitycli <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span>2 symlink assoluti → <code>/Users/alessandro.noto/Desktop/…</code> (macchina morta): il gate HTML/CSS leggeva il vuoto. + 2 symlink rotti verso <code>~/.gemini</code> tracciati in git</div>
+    <div class="a"><span>Dopo</span>symlink <b>relativi</b> → <code>../../../../work/landing-risparmio/design-system/…</code> (sopravvivono a qualsiasi home) · <code>.antigravitycli/</code> rimossa da git + disco + .gitignore</div>
+  </div>
+  <div class="verify">Verifica: <code>head DESIGN_SYSTEM_SPEC.md</code> attraverso il symlink legge il contenuto reale ("Design System Spec — Papernest CAT").</div>
+</div>
+
+<div class="card">
+  <h3>4. pun-forecast: dipendenza fantasma prophet <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span>3/16 test FAIL (<code>ModuleNotFoundError: prophet</code>, <code>statsmodels</code>) · prophet assente da requirements.txt</div>
+    <div class="a"><span>Dopo</span><code>prophet>=1.1</code> dichiarato · <code>.venv</code> di progetto creato con tutte le deps · <b>16/16 PASS</b> in 60s</div>
+  </div>
+  <div class="verify">Verifica: <code>.venv/bin/python -m pytest tests/ -q</code> → 16 passed. Su altre macchine: <code>python3 -m venv .venv && .venv/bin/pip install -r requirements.txt</code>.</div>
+</div>
+
+<h2 class="section">Medio</h2>
+
+<div class="card">
+  <h3>5. .gitignore: protezione path-independent <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span><code>work/outreach-publishers/backend/db.sqlite.pre-*-backup</code> — proteggeva solo il husk, il canonical era scoperto</div>
+    <div class="a"><span>Dopo</span><code>**/db.sqlite*backup*</code> · <code>**/enrich_exa_log.json</code> — sopravvivono a qualsiasi spostamento di progetto</div>
+  </div>
+  <div class="verify">Verifica: <code>git check-ignore</code> sul path canonical ora matcha.</div>
+</div>
+
+<div class="card">
+  <h3>6. Husk demoliti <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span><code>work/outreach-publishers/</code> (9,4 MB scrape DeepSeek ostaggio in .tmp/dse) + <code>work/outreach-engine/</code> (vuoto) + blocco ⚠️ nel CLAUDE.md per disambiguare</div>
+    <div class="a"><span>Dopo</span><code>.tmp/dse/</code> spostata nel canonical <code>work/new-off-page/outreach-publishers/.tmp/dse/</code> (verificato: gli script dse risolvono i path da <code>__file__</code> → la ritrovano lì) · entrambi i husk cancellati · CLAUDE.md aggiornato · path CSV stale fixato in outreach-engine/CLAUDE.md</div>
+  </div>
+  <div class="verify">Verifica: dati dse integri nel canonical (errors.log, profiles/, run logs presenti) · <code>ls</code> husk = No such file or directory.</div>
+</div>
+
+<div class="card">
+  <h3>7. Directory con spazi → nomi canonici <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span><code>work/arera/febbraio␣/</code> (trailing space!) e <code>gennaio/</code> con 5 XML · <code>edison/␣bolletta/</code> (leading space)</div>
+    <div class="a"><span>Dopo</span><code>git mv</code> → <code>2026-01-07</code>, <code>2026-01-27</code>, <code>2026-02-03</code>, <code>2026-02-16</code> (data presa dal nome XML, dir multi-data splittate) · <code>edison/bolletta/</code> · gotcha "spazi anomali" rimossa dai CLAUDE.md</div>
+  </div>
+  <div class="verify">Verifica: zero riferimenti ai path vecchi in .py/.md (grep) · <code>ls work/arera</code> ora tutto YYYY-MM-DD. Restano per scelta: <code>work/x or Y/</code> e <code>Script pyton/</code> (nomi storici con troppi riferimenti, solo spazi interni = quotabili).</div>
+</div>
+
+<div class="card">
+  <h3>8. Scratch untracked <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span>107 file throwaway tracciati in <code>page-checker/scratch/</code> contro convenzione dichiarata</div>
+    <div class="a"><span>Dopo</span><code>git rm --cached</code> (file restano su disco) + <code>**/page-checker/scratch/</code> in .gitignore — copre anche la copia team-kit</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>9. Copie skill duplicate <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span>page-checker, design-system, arera-comparator, ui-ux-pro-max duplicati in team-kit (già drifted) · NB2 nel CLAUDE.md su prompt-optimizer "verificare quale copia"</div>
+    <div class="a"><span>Dopo</span>copie verificate identiche → untracked + rigenerate da <code>build_team_kit.py</code> · prompt-optimizer: scoperto che su questo laptop la copia globale <b>non esiste</b> (il vecchio audit leggeva un errore silenziato) → repo = canonico, NB2 riscritto con istruzione symlink per l'altro laptop</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>10. WARN permanenti contract check <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span>ogni run: "98 duplicate H2/H3" + "71 journalists without email" — rumore fisso</div>
+    <div class="a"><span>Dopo</span>triage: i 98 "duplicati" erano <b>tutti etichette di sezione del template registry</b> ('FAQ' 17×, 'Content angle' 19×…), zero heading reali → whitelist <code>META_LABELS</code> con commento. No-email: baseline 71 contatti storici noti, WARN solo se il numero cresce</div>
+  </div>
+  <div class="verify">Verifica: <code>run_all.py</code> → ALL CHECKS PASSED, zero WARN. Da oggi un WARN = segnale vero.</div>
+</div>
+
+<h2 class="section">Basso</h2>
+
+<div class="card">
+  <h3>11. Bad escape in assemble.py <span class="pill">Fatto</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span><code>"1\.200 Smc"</code> come replacement di <code>re.sub</code> — non solo SyntaxWarning: <b>re.error "bad escape" a runtime</b> per ogni pagina gas</div>
+    <div class="a"><span>Dopo</span><code>"1.200 Smc"</code> (il replacement è testo letterale, niente escape)</div>
+  </div>
+  <div class="verify">Verifica: <code>python3 -W error::SyntaxWarning -m py_compile</code> → pulito. Il bug era peggio del previsto: la riga avrebbe crashato la pipeline gas-fisso/gas-variabile al primo run.</div>
+</div>
+
+<div class="card">
+  <h3>12. Dir orfane <span class="pill partial">Fatto (con scoperta)</span></h3>
+  <div class="ba">
+    <div class="b"><span>Prima</span><code>work/seo-dashboard/work/operating-system/dashboard/</code> annidata vuota (bug CWD) · context/ e workflows/ "vuote"</div>
+    <div class="a"><span>Dopo</span>catena annidata rimossa · <code>context/</code> e <code>workflows/</code> contengono <code>.gitkeep</code> deliberati → <b>lasciate</b> (placeholder intenzionali, non spazzatura)</div>
+  </div>
+  <div class="verify">Colpevole del path annidato non trovato negli script attuali (grep su jarvis + operating-system = zero) — probabile run storica una tantum. Se ricompare, il bug è vivo.</div>
+</div>
+
+<h2 class="section">Bonus fuori lista</h2>
+<div class="card">
+  <h3>Aggiustamenti collaterali <span class="pill">Fatto</span></h3>
+  <ul>
+    <li><code>outreach-engine/CLAUDE.md</code>: path CSV input sorgente puntava al husk demolito → ora canonical (con emoji bandiera reale del filename)</li>
+    <li><code>team-kit/CLAUDE.md</code>: nota sui subtree generati + come rigenerarli</li>
+    <li>Root <code>CLAUDE.md</code>: blocco husk riscritto come nota storica, riga fix-revamp-acq senza gotcha spazi</li>
+    <li>Docstring "Eseguire da: /Users/…/Desktop/scheda offerta/" → "work/scheda-offerta/ (root repo)" in 10 tool</li>
+  </ul>
+</div>
+
+<footer>
+  Commit <code>4e964ca</code> · 254 file toccati (222 D + 23 M + 7 R + 2 A) · pre-commit contract checks PASS · pushato su origin/main.<br>
+  ⚠️ Sull'altro laptop al prossimo pull: i file untracked spariranno dal working tree git ma <code>build_team_kit.py</code> li rigenera; per pun-forecast ricreare la <code>.venv</code> (2 comandi nel card #4).
+</footer>
+
+</div>
+</body>
+</html>
