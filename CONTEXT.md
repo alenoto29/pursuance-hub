@@ -285,6 +285,36 @@ _Avoid_: best model (ambiguo: best per cosa?), default tier.
 Pannello HTML single-file self-contained (`personal/evals/model-routing/model-evals.html`) che legge `results/index.json` e mostra chart stile artificialanalysis (scatter Quality-vs-Price, bar per famiglia, tabella reco per task). Embed-ready: progettato per essere incluso come tab nel futuro **SEO-team dashboard** senza riscrittura.
 _Avoid_: entity dashboard (è il Grafo-sito, dominio diverso), confondere con seo-dashboard esistente.
 
+## Lingua — PUN forecast (pun-forecast)
+
+**PUN**:
+Prezzo Unico Nazionale — prezzo orario all'ingrosso dell'elettricità italiana, esito dell'asta MGP (GME). Pubblicato ~12:42 del giorno prima per le 24 ore del giorno dopo. Prezzo wholesale, non quello in bolletta.
+_Avoid_: prezzo energia (generico), prezzo bolletta (retail ≠ wholesale).
+
+**Origine (forecast)**:
+Data in cui una previsione viene emessa. Definisce l'**information set**: l'insieme dei dati noti a quel momento, gli unici ammessi come feature (PUN ≤ origine, gas ≤ origine, previsioni meteo/load emesse entro l'origine). Ogni feature dichiara il suo lag minimo rispetto all'origine.
+_Avoid_: data previsione (ambiguo col giorno target), run date.
+
+**Orizzonte**:
+Distanza tra Origine e giorno target. Prodotto pun-forecast = orizzonte 1-7 giorni, daily con banda (report del lunedì + futura landing). Trend 30gg = secondo output, solo direzione + banda larga. Day-ahead orario = benchmark interno del motore, NON il prodotto (alle 12:42 il prezzo di domani è già pubblico).
+_Avoid_: day-ahead come sinonimo del prodotto, forecast window.
+
+**Banda (p10–p90)** / **Coverage**:
+Banda = intervallo tra quantile 10 e 90 della previsione. Coverage = % di valori veri caduti dentro la banda, misurata sul walk-forward dopo calibrazione. È il numero pubblicabile ("le nostre previsioni cadono nella banda l'X% delle volte").
+_Avoid_: confidence interval (generico), banda senza coverage misurata.
+
+**Seasonal-naive**:
+Baseline "stesso valore di 7 giorni prima, stessa ora". Una delle 3 baseline fisse (con persistence e rolling-mean 7gg) calcolate sulle stesse origini del modello. Gate di pubblicazione: il modello deve batterla, lo dice il backtest.
+_Avoid_: naive (senza qualificatore), benchmark (ambiguo col day-ahead).
+
+**Walk-forward**:
+Unico backtest ammesso per serie temporali: ci si mette a un'origine passata, si allena solo su dati ≤ origine, si prevede in avanti, si confronta, si avanza. Mai random split (leakage temporale).
+_Avoid_: cross-validation (implica split random), holdout (è un caso degenere).
+
+**Track record**:
+Archivio append-only delle previsioni emesse (`data/forecasts/`, una per origine, mai sovrascritte) + confronto a posteriori col PUN vero. È il contenuto della futura landing "previsione vs realtà".
+_Avoid_: log (generico), storico previsioni rigenerabile (non lo è: il passato non si ri-prevede onestamente).
+
 ## Relazioni
 
 - Un **Fornitore** ha 0..N **Offerte**
@@ -331,3 +361,4 @@ _Avoid_: entity dashboard (è il Grafo-sito, dominio diverso), confondere con se
 - "modello" in model-evals — risolto: lì **modello** = LLM del **Model roster** (Opus, Sonnet, DeepSeek...), distinto dai 3 sensi di report-writer. Disambiguare con "modello LLM" se il contesto è ambiguo.
 - "dashboard" usata per entity E evals E seo-team — risolto: **Grafo-sito dashboard** (entity, dominio papernest.it), **Model-evals dashboard** (routing LLM, standalone), **SEO-team dashboard** (hub futuro che le aggrega come tab). Mai "dashboard" senza qualificatore.
 - "score/punteggio" in evals — risolto: niente composite unico; sempre uno tra **Quality**, **Cost**, **Speed**, **Value** (qualificare quale).
+- "day-ahead" in pun-forecast — risolto: il prodotto è la **previsione settimanale 1-7gg**; il day-ahead orario è solo benchmark interno del motore. Mai presentare il day-ahead come deliverable.
