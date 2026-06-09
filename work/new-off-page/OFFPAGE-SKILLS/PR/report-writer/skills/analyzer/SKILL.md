@@ -1,6 +1,6 @@
 ---
 name: analyzer
-description: "Authoring per-topic del modello computazionale per la pipeline report off-page. Dato il Brief consultant + pick (angolo + analisi scelte), autora compute.py + build_xlsx.py (modello parametrico vivo) + numbers.json + build_xlsx_verify.py (mirror al centesimo) + analysis_summary.md (digest gate 1). Trigger: 'analyzer topic:<TOPIC>', 'analyzer fix:<fix_analysis_brief.md>' per patch. NON è un runner generico: ogni topic richiede un modello di dominio a mano. Benchmark profondità obbligatorio: condizionatori-spagna (9 fogli, 6 param, formule live)."
+description: "Authoring per-topic del modello computazionale per la pipeline report off-page. Due passi: scan (autora il modello parametrico + insights.md = 10 insight shallow dai dati per il pick umano) e deepen (dopo pick + grill-me focus.md, approfondisce SOLO gli insight scelti alla profondità benchmark). Autora compute.py + build_xlsx.py (modello parametrico vivo, OGNI calcolo con colonna 'Spiegazione' in linguaggio semplice senza formule) + numbers.json + build_xlsx_verify.py (mirror al centesimo) + analysis_summary.md (digest gate 1). Trigger: 'analyzer scan topic:<TOPIC>', 'analyzer deepen topic:<TOPIC>', 'analyzer fix:<fix_analysis_brief.md>' per patch. NON è un runner generico: ogni topic richiede un modello di dominio a mano. Benchmark profondità obbligatorio: condizionatori-spagna (9 fogli, 6 param, formule live)."
 model_tier: opus-xhigh
 model_rationale: "Authoring di un modello computazionale per-topic. Richiede giudizio su quale motore fisico/economico regge l'analisi, quali parametri editabili esporre, come strutturare le formule del foglio. Non delegabile a modelli più piccoli — errore qui produce numeri sbagliati in tutto il report."
 ---
@@ -27,6 +27,9 @@ Autora il modello computazionale deterministico per un topic specifico: da Brief
 - **report_keys = dizionario piatto, naming `{entity}_{qualifier}_{metric}`.** Vedi `references/numbers_contract.md`. `headline_number` obbligatorio. Naming bug → validate_briefs.py rifiuterà i brief.
 - **Modalità fix = patch, non rebuild.** `fix_analysis_brief.md` specifica delta (parametri, metodi, analisi). Patcha `build_xlsx.py` + rigenera `numbers.json` + ri-run verify. Non ricostruire da zero salvo che il fix lo richieda esplicitamente.
 - **Feed assente ≠ numero stimato.** Se un feed non è implementato → `[DA CALCOLARE: motivo]` in `analysis_summary.md`, mai un valore plausibile a mente.
+- **Scan produce ESATTAMENTE 10 insight.** `insights.md` = 10 insight shallow estratti dai dati, numerati, ognuno 1-2 righe (cosa dice il dato + perché interessa). È input del GATE 0: Alessandro sceglie quali entrano nel report. Non meno, non più di 10.
+- **Deepen = solo gli insight scelti.** Dopo pick + `focus.md` (grill-me), approfondisci SOLO gli insight scelti — un foglio dedicato per insight, profondità condizionatori-spagna (scenari/combinazioni multipli, sensitivity, formule vive). Non approfondire i 10. Lo scan resta shallow.
+- **Colonna "Spiegazione" obbligatoria su ogni calcolo.** Accanto a ogni colonna/cella calcolata, una spiegazione in linguaggio semplice, ZERO formule, leggibile da chi non sa nulla del modello. Vale per scan e deepen. Una cella calcolata senza spiegazione accanto = task non done.
 
 ## Runtime Rules
 
@@ -50,6 +53,7 @@ Autora il modello computazionale deterministico per un topic specifico: da Brief
 - `papers-references/<TOPIC>/brief.md` (Brief consultant, read-only)
 - `<TOPIC>/intent.md` (se prodotto da grill-off intent)
 - Pick: angolo + ids analisi (da prompt o Recommended combo del brief)
+- `<TOPIC>/focus.md` (solo modalità deepen — focus per insight scelto, output di grill-me)
 - `fix_analysis_brief.md` (solo modalità fix)
 - References:
   - `papers-references/references/energy_data_sources.md` (quale feed per ogni analisi)
@@ -60,6 +64,11 @@ Autora il modello computazionale deterministico per un topic specifico: da Brief
 ## Workflow
 
 ```
+MODALITÀ STANDARD si esegue in 2 passi (gate 0 + grill-me in mezzo):
+  SCAN   → costruisce modello parametrico + insights.md (10 insight) → STOP per pick umano
+  DEEPEN → dopo pick + focus.md (grill-me), approfondisce SOLO insight scelti → verify → gate 1
+La colonna "Spiegazione" (linguaggio semplice, no formule) va su ogni calcolo in entrambi i passi.
+
 MODALITÀ STANDARD:
 1  Leggi brief.md + intent.md → estrai pick (angolo + analisi ids)
 2  Per ogni analisi del pick:
@@ -98,6 +107,7 @@ MODALITÀ FIX (fix_analysis_brief.md presente):
 
 ## Output
 
+- `<TOPIC>/insights.md` — 10 insight shallow (solo modalità scan, input gate 0)
 - `<TOPIC>/compute_run.py` — motore numerico stdlib
 - `<TOPIC>/build_xlsx.py` — builder xlsx parametrico
 - `<TOPIC>/topic_analysis.xlsx` — modello vivo (output di build_xlsx.py)

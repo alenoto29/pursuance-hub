@@ -3,7 +3,13 @@
 **Tipo**: Skill (authoring per-topic)
 **Path**: `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/analyzer/SKILL.md`
 **Model tier**: opus-xhigh
-**Trigger**: `/analyzer topic:<TOPIC> [fix:<fix_analysis_brief.md>]`
+**Trigger**: `/analyzer scan topic:<TOPIC>` · `/analyzer deepen topic:<TOPIC>` · `/analyzer fix:<fix_analysis_brief.md>`
+
+## Due passi (augment 2026-06-09)
+
+- **scan**: costruisce il modello parametrico + `<TOPIC>/insights.md` (ESATTAMENTE 10 insight shallow dai dati, numerati, 1-2 righe ciascuno) → STOP. **Gate 0**: l'umano sceglie quali insight entrano nel report.
+- **deepen**: dato il pick + `<TOPIC>/focus.md` (output grill-me, focus per insight scelto), approfondisce SOLO gli insight scelti — un foglio dedicato per insight, alla profondità del benchmark. Non approfondisce i 10.
+- **Colonna "Spiegazione"** accanto a ogni calcolo (scan e deepen): linguaggio semplice, ZERO formule, leggibile da chi non conosce il modello. Cella calcolata senza spiegazione = task non done.
 
 ## Responsabilità
 
@@ -22,6 +28,8 @@ Dato il Brief consultant (1 angolo + 3-4 analisi scelte dall'umano), autora un m
 4. `analysis_summary.md` (digest deterministico)
 
 Nessun artefatto mancante = task non done.
+
+**scan** aggiunge `<TOPIC>/insights.md` (10 insight). **deepen** consuma `<TOPIC>/focus.md` (input grill-me) e produce gli artefatti deep sopra.
 
 ## Benchmark profondità
 

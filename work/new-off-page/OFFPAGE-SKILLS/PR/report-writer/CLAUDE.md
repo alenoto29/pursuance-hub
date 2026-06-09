@@ -10,7 +10,7 @@ Sibling `papers-references/` (advisor) resta separato — letto read-only. Vedi 
 "calcola" = un LLM che inventa = viola "mai inventare numeri" del repo. Opus scrive solo
 narrativa ATTORNO ai numeri da tool. Analisi non calcolabile → `[DA CALCOLARE: motivo]`.
 
-## Pipeline completa (6 skill + 2 gate umani)
+## Pipeline completa (7 skill + grill-me + 3 gate umani)
 
 ```
 1  grill-off stage:intent
@@ -22,10 +22,28 @@ narrativa ATTORNO ai numeri da tool. Analisi non calcolabile → `[DA CALCOLARE:
      OUTPUT: papers-references/<TOPIC>/brief.md  (Brief consultant: 2 angoli + 10 analisi)
      ⤷ Alessandro picka: 1 angolo + 3-4 analisi
 
-3  analyzer
-     INPUT: brief.md + pick
+3a  analyzer [scan]
+     INPUT: brief.md + pick (angolo)
      OUTPUT: build_xlsx.py + topic_analysis.xlsx + numbers.json (con report_keys) +
+             <TOPIC>/insights.md (ESATTAMENTE 10 insight dai dati, shallow)
+     ⤷ Ogni calcolo nello xlsx ha una colonna "Spiegazione": linguaggio semplice, ZERO
+       formule, così chi legge capisce tutto da solo. Obbligatorio su ogni foglio.
+     ⤷ GATE 0 (pick insight): Alessandro sceglie quali dei 10 insight entrano nel report.
+
+3b  grill-me  [skill GLOBALE ~/.claude/skills/grill-me/SKILL.md — NON grill-off]
+     INPUT: insights.md + insight scelti da Alessandro
+     OUTPUT: <TOPIC>/focus.md (focus dichiarato per ogni insight scelto)
+     ⤷ Per OGNI insight scelto: 5 domande obbligatorie minime, una alla volta, con risposta
+       consigliata. Se < 96% comprensione dell'intento → continuare finché raggiunto.
+     ⤷ Unico step grill-me del sistema. Tutti gli altri grill = grill-off (grill-with-docs).
+
+3c  analyzer [deepen — SOLO insight scelti]
+     INPUT: focus.md + insight scelti + numbers.json (scan)
+     OUTPUT: topic_analysis.xlsx approfondito + numbers.json (report_keys) +
              build_xlsx_verify.py (exit 0) + analysis_summary.md
+     ⤷ Approfondisce SOLO gli insight scelti: un foglio dedicato per insight, alla profondità
+       di condizionatori-spagna (scenari/combinazioni multipli, formule vive). Colonna
+       "Spiegazione" per ogni calcolo, come in scan. Non approfondire i 10 → solo i scelti.
      ⤷ GATE 1: giudice off-page rivede analysis_summary.md + foglio Dashboard xlsx
        → verdetto via prompt → trascritto VERBATIM in testa al brief di uscita
        → OK → step 4 | NOT-OK → grill-off stage:issue → fix → analyzer patch (loop max 3)
@@ -35,7 +53,7 @@ narrativa ATTORNO ai numeri da tool. Analisi non calcolabile → `[DA CALCOLARE:
      (cosa non ha convinto in ogni iterazione). Non generare un 4° fix brief.
 
 4  grill-off stage:structure
-     INPUT: analysis_summary.md + numbers.json[report_keys] + verdetto gate 1
+     INPUT: analysis_summary.md + numbers.json[report_keys] + focus.md + verdetto gate 1
      OUTPUT: brief_write.md + brief_graph.md + brief_layout.md
      ⤷ Tutti i valori computati = {placeholder} da report_keys. MAI numeri letterali calcolati.
      ⤷ validate_briefs.py exit 0 obbligatorio prima di procedere
@@ -78,6 +96,8 @@ narrativa ATTORNO ai numeri da tool. Analisi non calcolabile → `[DA CALCOLARE:
 |---|---|---|
 | `intent.md` | grill-off `intent` | papers-references |
 | `brief.md` | papers-references | analyzer (via pick) |
+| `insights.md` | analyzer `scan` | gate 0 (pick insight) |
+| `focus.md` | grill-me (globale) | analyzer `deepen` + grill-off `structure` |
 | `topic_analysis.xlsx` + `numbers.json` | analyzer | writer / grapher / compose |
 | `analysis_summary.md` | build_analysis_summary.py | gate 1 giudice |
 | `brief_write.md` | grill-off `structure` | writer |
@@ -118,6 +138,8 @@ report-writer/
     numbers_contract.md             # naming convention report_keys + schema {placeholder}
   <TOPIC>/
     intent.md                       # framing pre-analisi
+    insights.md                     # 10 insight shallow da analyzer scan (gate 0 pick)
+    focus.md                        # focus per insight scelto (output grill-me)
     brief_write.md brief_graph.md brief_layout.md   # brief con {placeholder}
     fix_analysis_brief.md           # patch delta per analyzer (se loop issue)
     numbers.json                    # SSOT numeri (include report_keys)
@@ -137,6 +159,8 @@ report-writer/
 
 - `papers-references/` (sibling): advisor read-only. Input ora = `intent.md`.
 - `work/arera/<date>/` + `work/costanti/`: snapshot ARERA su disco — riusa prima di ri-scaricare.
+- `~/.claude/skills/grill-me/SKILL.md` (GLOBALE): step 3b focus insight scelti. Verbatim Matt
+  Pocock + regola report (5 domande/insight, fino a ≥96% intento). NON è grill-off.
 - `work/team-kit/skills/italian-proofreader/`: gate linguistico finale.
 - Python deps: `python-docx`, `matplotlib`, `openpyxl`, `formulas` (solo build_xlsx_verify, in `.venv_verify/`).
 

@@ -12,8 +12,9 @@ La pipeline report off-page esiste ma è sottile: papers-references produce il B
 
 ## What Changes
 
-- **Hub report-writer esteso** con 6 skill che coprono la pipeline intera (topic+angle → `report-final.docx`). papers-references resta sibling.
+- **Hub report-writer esteso** con 6 skill + `grill-me` (globale) che coprono la pipeline intera (topic+angle → `report-final.docx`). papers-references resta sibling.
 - **Nuove skill**: `grill-off` (param stage), `analyzer` (authoring xlsx parametrico), `writer`, `grapher`, `compose-and-review`.
+- **Augment 2026-06-09** (sessione "cambio pipeline report"): `analyzer` diventa due passi — `scan` (modello + `insights.md` = 10 insight) e `deepen` (approfondisce SOLO gli insight scelti). Nuovo **gate 0** (pick insight umano) + nuovo step **grill-me** (skill globale verbatim Matt Pocock + regola report: 5 domande/insight scelto, fino a ≥96% intento) → `focus.md`. Ogni calcolo nello xlsx ha una colonna "Spiegazione" in linguaggio semplice (no formule).
 - **Nuovo tool deterministico** `validate_briefs.py`: pre-flight che verifica ogni `{placeholder}` nei brief risolve in `numbers.json`.
 - **SSOT + placeholder**: `numbers.json` = unica fonte numeri. Brief usano `{chiave}`, mai valori letterali. writer e grapher risolvono da `numbers.json` a runtime.
 - **2 gate umani**: sull'analisi (xlsx digest) + sul report (draft).
@@ -24,7 +25,8 @@ La pipeline report off-page esiste ma è sottile: papers-references produce il B
 
 ### New
 - `grill-off` (param `stage: intent|structure|issue`): interview strutturata → brief specifici per stage.
-- `analyzer`: authoring per-topic di `compute.py` ⟷ xlsx parametrico, verifica al centesimo.
+- `grill-me` (skill GLOBALE `~/.claude/skills/grill-me/SKILL.md`): verbatim Matt Pocock + regola report (5 domande/insight scelto, fino a ≥96% intento). Step 3b → `focus.md`. NON è grill-off.
+- `analyzer`: authoring per-topic di `compute.py` ⟷ xlsx parametrico, verifica al centesimo. Due passi: `scan` (10 insight in `insights.md`) e `deepen` (solo insight scelti, profondità benchmark). Colonna "Spiegazione" su ogni calcolo.
 - `writer`: brief_write.md + {placeholder} → testo h1+h2 stile papernest.
 - `grapher`: brief_graph.md + {placeholder} → portfolio chart branded.
 - `compose-and-review`: 2 passi (assemble+riconcilia → gate umano → finalize).

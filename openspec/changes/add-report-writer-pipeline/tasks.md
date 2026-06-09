@@ -105,6 +105,18 @@ Ordine obbligatorio: il contract (task 1) blocca tutto il resto. Ogni task ha un
 
 ---
 
+## 9. Augment scan/deepen + gate 0 + grill-me (2026-06-09)
+
+> Sessione "cambio pipeline report". Inserisce pick insight umano + grill-me focus tra analyzer e grill-off structure.
+
+- [x] 9.1 Creare skill GLOBALE `~/.claude/skills/grill-me/SKILL.md`: verbatim Matt Pocock + descrizione modificata + "Report insights focus mode" (5 domande/insight scelto, fino a ≥96% intento). Spec: `specs/grill-me/spec.md`.
+- [x] 9.2 `analyzer` due passi: `scan` produce `insights.md` (10 insight) → gate 0 pick → `deepen` approfondisce SOLO scelti consumando `focus.md`. SKILL.md: description + 3 Gotchas (10 insight / deepen-only-picked / colonna Spiegazione) + input `focus.md` + output `insights.md` + nota workflow.
+- [x] 9.3 Colonna "Spiegazione" (linguaggio semplice, no formule) su ogni calcolo xlsx, scan e deepen.
+- [x] 9.4 `report-writer/CLAUDE.md` hub: pipeline 3a/gate0/3b grill-me/3c + naming table (`insights.md`, `focus.md`) + dir structure + Dipendenze grill-me. Header "7 skill + grill-me + 3 gate umani".
+- [ ] 9.5 Verify sul prossimo topic reale: scan dà 10 insight, gate 0 pick, grill-me ≥5 Q/insight, deepen solo scelti, ogni calcolo con Spiegazione. (condizionatori-spagna = benchmark profondità, non rerun.)
+
+---
+
 ## 8. Cleanup + glossario
 
 - [ ] 8.1 Aggiornare `CONTEXT.md`: `Report (off-page)` (no più "3 draft"), `report-writer (progetto)` (6 skill), `Brief consultant` (input = intent.md), nuovi termini brief (intent.md, brief_write/graph/layout.md, fix_analysis_brief.md). **Solo dopo che la pipeline è built e il pilota passa.**
