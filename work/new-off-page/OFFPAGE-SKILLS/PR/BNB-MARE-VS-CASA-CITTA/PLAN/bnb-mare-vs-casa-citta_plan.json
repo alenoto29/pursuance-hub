@@ -1,0 +1,82 @@
+{
+  "topic": "BnB mare vs casa città",
+  "run_date": "2026-06-08",
+  "writing_angle": "confronto consumi + spesa energetica totale (luce+gas) tra appartamento turistico al mare (estate, alta occupazione, raffrescamento) e casa normale in città (uso famiglia, profilo più stabile). Taglio wallet + turismo + affitti brevi: a chi gestisce un BnB quanto davvero costa l'energia rispetto a un'utenza domestica 'tipo'. Outlet generalisti/business italiani.",
+
+  "topic_core": [
+    "affitti brevi", "casa vacanze", "appartamento turistico", "BnB", "B&B", "locazione breve", "locazioni brevi", "affitto breve", "host", "ospitalità extra-alberghiera", "extra-alberghiero",
+    "bolletta", "bollette", "spesa energetica", "consumi energetici", "costo energia", "raffrescamento", "condizionatore", "aria condizionata", "estate", "stagione estiva", "estate 2026"
+  ],
+  "topic_expansion": [
+    "turismo", "vacanza", "vacanze", "estate al mare", "turismo domestico", "movimento turistico",
+    "real estate", "mercato immobiliare", "affitto", "canone", "redditività host", "margini host",
+    "famiglia", "utenza domestica", "consumi famiglie", "costo della vita", "caro vita",
+    "climatizzazione", "pompa di calore", "efficienza energetica", "classe energetica", "EP", "IPE", "APE",
+    "ARERA", "tariffe", "mercato libero", "PUN", "PSV"
+  ],
+
+  "target_profile": "Outlet generalisti/business + lifestyle/consumi + real estate + travel/turismo. NON cercare: verticali energia puri (gia coperti da pilot precedenti), NON cronisti sport/politics/mondo. Profilo ideale = firma generalista che tratta il tema in chiave tasche+danni del turista/host, oppure beat casa/immobiliare/risparmio che incrocia il tema affitti brevi.",
+
+  "seed_publishers": [
+    "corriere.it", "ilsole24ore.com", "repubblica.it", "lastampa.it", "ilfattoquotidiano.it",
+    "ilgiornale.it", "ilpost.it", "wired.it", "huffingtonpost.it", "open.online", "today.it",
+    "ilfoglio.it", "formiche.net", "startmag.it", "affaritaliani.it", "ansa.it",
+    "ilsole24ore.com", "argomenti.ilsole24ore.com", "style.corriere.it", "iodonna.it",
+    "panorama.it", "vanityfair.it", "grazia.it", "donnamoderna.com", "cosmopolitan.com",
+    "fanpage.it", "skytg24.it", "adnkronos.com", "agi.it", "dire.it", "askanews.it",
+    "idealista.it", "immobiliare.it", "casaeclima.com", "lifegate.it", "greenme.it",
+    "altroconsumo.it", "sostariffe.it", "facile.it", "segugio.it", "supermoney.eu", "money.it",
+    "tgcom24.mediaset.it", "rainews.it", "ansa.it", "viaggi.corriere.it", "viaggi.repubblica.it",
+    "traveller.espresso.repubblica.it", "nationalgeographic.it", "conde.it", "elledecor.it",
+    "doveviaggi.it", "touringclub.it"
+  ],
+
+  "scoring_weights": {
+    "on_topic_articles": 35,
+    "headline_match": 25,
+    "recency": 20,
+    "author_page": 10,
+    "topic_focus": 10
+  },
+
+  "thresholds": {
+    "dr_floor": 50,
+    "dr_ceiling": 92,
+    "target_floor": 40,
+    "cap_total": 25,
+    "per_publisher": 1
+  },
+
+  "email_pattern_hints": {
+    "corriere.it": "finitial+surname",
+    "rcs.it": "finitial+surname",
+    "repubblica.it": "finitial+surname",
+    "lastampa.it": "first.last",
+    "ilfattoquotidiano.it": "first.last",
+    "ilgiornale.it": "finitial.surname",
+    "ilsole24ore.com": "first.last",
+    "ilpost.it": "first.last",
+    "wired.it": "first.last",
+    "huffpost.it": "first.last",
+    "huffingtonpost.it": "first.last",
+    "open.online": "first.last",
+    "today.it": "first.last",
+    "money.it": "first.last",
+    "formiche.net": "first.last",
+    "panorama.it": "first.last",
+    "fanpage.it": "first.last",
+    "altroconsumo.it": "first.last",
+    "idealista.it": "first.last",
+    "lifegate.it": "first.last",
+    "casaeclima.com": "first.last"
+  },
+
+  "publisher_email_domain": {
+    "corriere.it": "rcs.it",
+    "huffingtonpost.it": "huffpost.it"
+  },
+
+  "exclude_dashboard": ".tmp/exclude_dashboard.json",
+
+  "_notes": "Topic wallet+real estate+travel. dr_ceiling=92 per escludere colossi globali (washingtonpost, nytimes) se mai pescati. dr_floor=50: NO verticali energia puri (gia coperti). Real estate (idealista, immobiliare.it) e travel (doveviaggi, touring, nationalgeographic.it) pesano sul topic_focus anche a DR medio. per_publisher=1 per massimizzare testate coperte. escludi da CSV gia in dashboard (301 IT). Target ideale: firme Corriere/Sole24Ore/Repubblica-Lifestyle su 'quanto costa gestire casa al mare', oppure beat consumi/risparmio che hanno trattato affitti brevi."
+}

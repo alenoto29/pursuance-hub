@@ -1,0 +1,385 @@
+{
+  "topic": "ventilatore-vs-ac",
+  "model": "Bottom-up costo raffrescamento estate IT: 5 apparecchi × €/ora → €/stagione, sweep ore/giorno, 4 scenari prezzo, ranking €/m², break-even, payback, indice €/°C (percepito vs reale + comfort-equivalente), efficacia. Angle A 'La soglia nascosta'.",
+  "angle": "A — La soglia nascosta",
+  "analyses_pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "inputs": {
+    "p_el_eur_kwh": 0.15,
+    "season_days": 92,
+    "prof_light_h": 4,
+    "prof_heavy_h": 8,
+    "fan_table_w": 45,
+    "fan_stand_w": 60,
+    "fan_ceil_w": 25,
+    "ac_inv_w": 850,
+    "ac_onoff_w": 1200,
+    "fan_perceived_dc": 3.0,
+    "fan_real_dc": 0.0,
+    "ac_real_dc": 6.0,
+    "ac_price_eur": 900,
+    "ac_life_years": 12,
+    "fan_coverage_m2": 4,
+    "ac_coverage_m2": 25,
+    "ac_time_min": 20,
+    "fan_time_min": 0
+  },
+  "scen_prices": {
+    "p_low": 0.1,
+    "p_now": 0.15,
+    "p_high": 0.25,
+    "p_crisis": 0.4
+  },
+  "scen_labels": {
+    "p_low": "Prezzo basso (0,10)",
+    "p_now": "Attuale (0,15)",
+    "p_high": "Caro-energia (0,25)",
+    "p_crisis": "Crisi 2022 (0,40)"
+  },
+  "sweep_hours": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "entities": [
+    {
+      "key": "fan_table",
+      "label": "Ventilatore da tavolo",
+      "w_key": "fan_table_w"
+    },
+    {
+      "key": "fan_stand",
+      "label": "Ventilatore a piantana",
+      "w_key": "fan_stand_w"
+    },
+    {
+      "key": "fan_ceil",
+      "label": "Ventilatore a soffitto (DC)",
+      "w_key": "fan_ceil_w"
+    },
+    {
+      "key": "ac_inv",
+      "label": "AC split inverter",
+      "w_key": "ac_inv_w"
+    },
+    {
+      "key": "ac_onoff",
+      "label": "AC vecchio on/off",
+      "w_key": "ac_onoff_w"
+    }
+  ],
+  "a1_hourly": {
+    "fan_table_eur_h": 0.0068,
+    "fan_stand_eur_h": 0.009,
+    "fan_ceil_eur_h": 0.0038,
+    "ac_inv_eur_h": 0.1275,
+    "ac_onoff_eur_h": 0.18
+  },
+  "a2_season": {
+    "fan_table_light_season_eur": 2.5,
+    "fan_table_heavy_season_eur": 5.0,
+    "fan_stand_light_season_eur": 3.31,
+    "fan_stand_heavy_season_eur": 6.62,
+    "fan_ceil_light_season_eur": 1.4,
+    "fan_ceil_heavy_season_eur": 2.8,
+    "ac_inv_light_season_eur": 46.92,
+    "ac_inv_heavy_season_eur": 93.84,
+    "ac_onoff_light_season_eur": 66.24,
+    "ac_onoff_heavy_season_eur": 132.48
+  },
+  "sweep": {
+    "fan_table": {
+      "2": 1.25,
+      "4": 2.5,
+      "6": 3.75,
+      "8": 5.0,
+      "10": 6.26,
+      "12": 7.51
+    },
+    "fan_stand": {
+      "2": 1.66,
+      "4": 3.31,
+      "6": 4.97,
+      "8": 6.62,
+      "10": 8.28,
+      "12": 9.94
+    },
+    "fan_ceil": {
+      "2": 0.7,
+      "4": 1.4,
+      "6": 2.1,
+      "8": 2.8,
+      "10": 3.5,
+      "12": 4.2
+    },
+    "ac_inv": {
+      "2": 23.46,
+      "4": 46.92,
+      "6": 70.38,
+      "8": 93.84,
+      "10": 117.3,
+      "12": 140.76
+    },
+    "ac_onoff": {
+      "2": 33.12,
+      "4": 66.24,
+      "6": 99.36,
+      "8": 132.48,
+      "10": 165.6,
+      "12": 198.72
+    }
+  },
+  "scenarios": {
+    "fan_table": {
+      "p_low": 3.31,
+      "p_now": 5.0,
+      "p_high": 8.32,
+      "p_crisis": 13.25
+    },
+    "fan_stand": {
+      "p_low": 4.42,
+      "p_now": 6.62,
+      "p_high": 11.04,
+      "p_crisis": 17.66
+    },
+    "fan_ceil": {
+      "p_low": 1.84,
+      "p_now": 2.8,
+      "p_high": 4.64,
+      "p_crisis": 7.36
+    },
+    "ac_inv": {
+      "p_low": 62.56,
+      "p_now": 93.84,
+      "p_high": 156.4,
+      "p_crisis": 250.24
+    },
+    "ac_onoff": {
+      "p_low": 88.32,
+      "p_now": 132.48,
+      "p_high": 220.8,
+      "p_crisis": 353.28
+    }
+  },
+  "ranking": [
+    {
+      "key": "ac_onoff",
+      "label": "AC vecchio on/off",
+      "season8_eur": 132.48,
+      "eur_per_m2": 5.3
+    },
+    {
+      "key": "ac_inv",
+      "label": "AC split inverter",
+      "season8_eur": 93.84,
+      "eur_per_m2": 3.75
+    },
+    {
+      "key": "fan_stand",
+      "label": "Ventilatore a piantana",
+      "season8_eur": 6.62,
+      "eur_per_m2": 1.66
+    },
+    {
+      "key": "fan_table",
+      "label": "Ventilatore da tavolo",
+      "season8_eur": 5.0,
+      "eur_per_m2": 1.25
+    },
+    {
+      "key": "fan_ceil",
+      "label": "Ventilatore a soffitto (DC)",
+      "season8_eur": 2.8,
+      "eur_per_m2": 0.7
+    }
+  ],
+  "a3_breakeven": {
+    "savings_fan_vs_acinv_heavy_eur": 87.22,
+    "savings_fan_vs_acinv_heavy_pct": 92.9,
+    "acinv_vs_fanstand_hour_ratio": 14.2,
+    "breakeven_acinv_100eur_hours": 8.5
+  },
+  "a4_payback": {
+    "acinv_vs_onoff_annual_saving_eur": 38.64,
+    "payback_inverter_vs_onoff_years": 23.3,
+    "ac_allin_season_eur": 168.84,
+    "ac_allin_vs_fan_ratio": 25.5
+  },
+  "a5_degree_index": {
+    "fan_stand_eur_per_degree": 0.003,
+    "ac_inv_eur_per_degree": 0.0213,
+    "acinv_vs_fan_degree_ratio": 7.1,
+    "ac_inv_eur_h_for_3dc_equiv": 0.0638,
+    "fan_vs_acequiv_3dc_ratio": 7.1,
+    "fan_real_cooling_dc": 0.0,
+    "fan_perceived_cooling_dc": 3.0,
+    "ac_real_cooling_dc": 6.0
+  },
+  "a6_efficacy": {
+    "fan_stand_eur_per_m2": 1.66,
+    "ac_inv_eur_per_m2": 3.75,
+    "fan_coverage_m2": 4,
+    "ac_coverage_m2": 25,
+    "ac_time_to_cool_min": 20,
+    "fan_time_to_cool_min": 0
+  },
+  "report_keys": {
+    "headline_number": 87.22,
+    "p_el_eur_kwh": 0.15,
+    "season_days": 92,
+    "fan_table_eur_h": 0.0068,
+    "fan_stand_eur_h": 0.009,
+    "fan_ceil_eur_h": 0.0038,
+    "ac_inv_eur_h": 0.1275,
+    "ac_onoff_eur_h": 0.18,
+    "fan_table_light_season_eur": 2.5,
+    "fan_table_heavy_season_eur": 5.0,
+    "fan_stand_light_season_eur": 3.31,
+    "fan_stand_heavy_season_eur": 6.62,
+    "fan_ceil_light_season_eur": 1.4,
+    "fan_ceil_heavy_season_eur": 2.8,
+    "ac_inv_light_season_eur": 46.92,
+    "ac_inv_heavy_season_eur": 93.84,
+    "ac_onoff_light_season_eur": 66.24,
+    "ac_onoff_heavy_season_eur": 132.48,
+    "savings_fan_vs_acinv_heavy_eur": 87.22,
+    "savings_fan_vs_acinv_heavy_pct": 92.9,
+    "acinv_vs_fanstand_hour_ratio": 14.2,
+    "breakeven_acinv_100eur_hours": 8.5,
+    "acinv_vs_onoff_annual_saving_eur": 38.64,
+    "payback_inverter_vs_onoff_years": 23.3,
+    "ac_allin_season_eur": 168.84,
+    "ac_allin_vs_fan_ratio": 25.5,
+    "fan_stand_eur_per_degree": 0.003,
+    "ac_inv_eur_per_degree": 0.0213,
+    "acinv_vs_fan_degree_ratio": 7.1,
+    "ac_inv_eur_h_for_3dc_equiv": 0.0638,
+    "fan_vs_acequiv_3dc_ratio": 7.1,
+    "fan_real_cooling_dc": 0.0,
+    "fan_perceived_cooling_dc": 3.0,
+    "ac_real_cooling_dc": 6.0,
+    "fan_stand_eur_per_m2": 1.66,
+    "ac_inv_eur_per_m2": 3.75,
+    "fan_coverage_m2": 4,
+    "ac_coverage_m2": 25,
+    "ac_time_to_cool_min": 20,
+    "fan_time_to_cool_min": 0,
+    "fan_vs_acinv_hour_cheaper_pct": 92.9,
+    "fan_real_dc_pct_of_ac": 0.0,
+    "fan_perceived_pct_of_ac_real": 50.0,
+    "fan_coverage_pct_of_ac": 16.0,
+    "fan_vs_acequiv_cheaper_pct": 85.9,
+    "fan_stand_season_2h_eur": 1.66,
+    "fan_stand_season_4h_eur": 3.31,
+    "fan_stand_season_6h_eur": 4.97,
+    "fan_stand_season_8h_eur": 6.62,
+    "fan_stand_season_10h_eur": 8.28,
+    "fan_stand_season_12h_eur": 9.94,
+    "ac_inv_season_2h_eur": 23.46,
+    "ac_inv_season_4h_eur": 46.92,
+    "ac_inv_season_6h_eur": 70.38,
+    "ac_inv_season_8h_eur": 93.84,
+    "ac_inv_season_10h_eur": 117.3,
+    "ac_inv_season_12h_eur": 140.76,
+    "ac_onoff_season_2h_eur": 33.12,
+    "ac_onoff_season_4h_eur": 66.24,
+    "ac_onoff_season_6h_eur": 99.36,
+    "ac_onoff_season_8h_eur": 132.48,
+    "ac_onoff_season_10h_eur": 165.6,
+    "ac_onoff_season_12h_eur": 198.72,
+    "ac_inv_season_plow_eur": 62.56,
+    "ac_inv_season_pcrisis_eur": 250.24,
+    "fan_stand_season_pcrisis_eur": 17.66,
+    "acinv_crisis_vs_now_extra_eur": 156.4
+  },
+  "dashboard_order": [
+    "headline_number",
+    "fan_table_eur_h",
+    "fan_stand_eur_h",
+    "fan_ceil_eur_h",
+    "ac_inv_eur_h",
+    "ac_onoff_eur_h",
+    "fan_stand_light_season_eur",
+    "fan_stand_heavy_season_eur",
+    "ac_inv_light_season_eur",
+    "ac_inv_heavy_season_eur",
+    "ac_onoff_heavy_season_eur",
+    "savings_fan_vs_acinv_heavy_eur",
+    "savings_fan_vs_acinv_heavy_pct",
+    "acinv_vs_fanstand_hour_ratio",
+    "breakeven_acinv_100eur_hours",
+    "acinv_vs_onoff_annual_saving_eur",
+    "payback_inverter_vs_onoff_years",
+    "ac_allin_season_eur",
+    "ac_allin_vs_fan_ratio",
+    "fan_stand_eur_per_degree",
+    "ac_inv_eur_per_degree",
+    "acinv_vs_fan_degree_ratio",
+    "ac_inv_eur_h_for_3dc_equiv",
+    "fan_vs_acequiv_3dc_ratio",
+    "fan_stand_eur_per_m2",
+    "ac_inv_eur_per_m2",
+    "ac_inv_season_plow_eur",
+    "ac_inv_season_pcrisis_eur",
+    "fan_stand_season_pcrisis_eur",
+    "acinv_crisis_vs_now_extra_eur",
+    "ac_inv_season_12h_eur",
+    "fan_stand_season_12h_eur",
+    "fan_vs_acinv_hour_cheaper_pct",
+    "fan_real_dc_pct_of_ac",
+    "fan_perceived_pct_of_ac_real",
+    "fan_coverage_pct_of_ac",
+    "fan_vs_acequiv_cheaper_pct"
+  ],
+  "sources": [
+    {
+      "input": "p_el_eur_kwh",
+      "value": 0.15,
+      "source": "Prezzo energia retail all-in famiglia tipo IT (componente energia ~0,15 €/kWh). Parametro editabile; 4 scenari sensitivity 0,10–0,40."
+    },
+    {
+      "input": "fan_*_w / ac_*_w",
+      "value": "45/60/25/850/1200 W",
+      "source": "Schede tecniche tipiche; ventilatore soffitto DC 2-30 W da Miller et al. 2021 (Energy and Buildings)."
+    },
+    {
+      "input": "fan_perceived_dc",
+      "value": 3.0,
+      "source": "Miller et al. 2021: effetto percepito ventilatore 2-4 °C (wind-chill)."
+    },
+    {
+      "input": "fan_real_dc",
+      "value": 0.0,
+      "source": "Fisica: il ventilatore muove l'aria, non la raffredda — 0 °C reali sul termometro."
+    },
+    {
+      "input": "ac_real_dc",
+      "value": 6.0,
+      "source": "Abbattimento reale tipico setpoint vs esterno estivo."
+    },
+    {
+      "input": "ac_price_eur / ac_life_years",
+      "value": "900 € / 12 anni",
+      "source": "Range pubblico acquisto+installazione split medio 600-1200 €; vita utile tipica."
+    },
+    {
+      "input": "coverage / time",
+      "value": "fan 4 m² · AC 25 m² · 20 min",
+      "source": "Copertura zona-persona ventilatore vs area split 9000 BTU; tempo a setpoint stanza tipo."
+    },
+    {
+      "input": "season_days",
+      "value": 92,
+      "source": "Giugno+luglio+agosto = 92 giorni."
+    }
+  ]
+}

@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>:root {
+  --dt-primary: #5a52ff;
+  --dt-primary-dark: #3e38b2;
+  --dt-primary-soft: #f6f5ff;
+  --dt-teal: #02c5ae;
+  --dt-teal-dark: #016559;
+  --dt-teal-soft: #f2fcfb;
+  --dt-navy: #212430;
+  --dt-text: #383c4c;
+  --dt-muted: #63697f;
+  --dt-subtle: #81859a;
+  --dt-border: #e7e5e4;
+  --dt-surface: #ffffff;
+  --dt-page: #fafaf9;
+  --dt-error: #c70036;
+  --dt-error-soft: #fff1f2;
+  --dt-shadow-card: 0 2px 12px 1px rgba(127, 131, 152, 0.20);
+  --dt-shadow-focus: 0 0 0 2px rgba(90, 82, 255, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--dt-navy);
+  background: transparent;
+  font-family: Avenir, "Avenir Next", Inter, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.dt-page {
+  width: 100%;
+  display: grid;
+  place-items: start center;
+  padding: 8px;
+}
+
+.dt-shell {
+  width: min(100%, 720px);
+  padding: 4px;
+  border: 1px solid var(--dt-border);
+  border-radius: 12px;
+  background: var(--dt-primary-soft);
+  box-shadow: var(--dt-shadow-card);
+}
+
+.dt-panel {
+  position: relative;
+  padding: 32px;
+  border-radius: 8px;
+  background: var(--dt-surface);
+}
+
+.dt-header {
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+
+.dt-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--dt-primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.dt-kicker svg,
+.dt-note svg,
+.dt-search-icon,
+.dt-clear svg,
+.dt-service-icon svg,
+.dt-action svg,
+.dt-result-location svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dt-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 40px;
+}
+
+.dt-header p {
+  margin: 0;
+  color: var(--dt-muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.dt-search {
+  position: relative;
+  z-index: 2;
+}
+
+.dt-search label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 20px;
+}
+
+.dt-input-wrap {
+  position: relative;
+}
+
+.dt-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: var(--dt-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.dt-search input {
+  width: 100%;
+  height: 56px;
+  padding: 0 56px 0 48px;
+  color: var(--dt-navy);
+  border: 1px solid var(--dt-border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--dt-surface);
+  font-size: 16px;
+  line-height: 24px;
+  transition: border-color 200ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.dt-search input::placeholder {
+  color: var(--dt-subtle);
+}
+
+.dt-search input:hover {
+  border-color: var(--dt-subtle);
+}
+
+.dt-search input:focus {
+  border-color: var(--dt-primary);
+  box-shadow: var(--dt-shadow-focus);
+}
+
+.dt-clear {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--dt-muted);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dt-clear:hover,
+.dt-clear:focus-visible {
+  color: var(--dt-navy);
+  background: var(--dt-primary-soft);
+  outline: none;
+}
+
+.dt-loader {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--dt-border);
+  border-top-color: var(--dt-primary);
+  border-radius: 9999px;
+  animation: dt-spin 800ms linear infinite;
+}
+
+.dt-search.dt-ready .dt-loader {
+  display: none;
+}
+
+.dt-helper {
+  margin: 8px 0 0;
+  color: var(--dt-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dt-suggestions {
+  position: absolute;
+  top: 84px;
+  right: 0;
+  left: 0;
+  max-height: 320px;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--dt-border);
+  border-radius: 8px;
+  background: var(--dt-surface);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.10), 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.dt-suggestion {
+  width: 100%;
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 8px 12px;
+  color: var(--dt-navy);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dt-suggestion:hover,
+.dt-active .dt-suggestion {
+  background: var(--dt-primary-soft);
+}
+
+.dt-suggestion strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 20px;
+}
+
+.dt-suggestion span {
+  color: var(--dt-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dt-suggestion .dt-cap {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  color: var(--dt-primary-dark);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.dt-results {
+  margin-top: 32px;
+  animation: dt-enter 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.dt-result-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dt-result-heading p {
+  margin: 0 0 4px;
+  color: var(--dt-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.dt-result-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dt-result-location svg {
+  color: var(--dt-primary);
+}
+
+.dt-result-location h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 28px;
+}
+
+.dt-change {
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--dt-primary-dark);
+  border: 0;
+  border-radius: 6px;
+  background: var(--dt-primary-soft);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dt-change:hover,
+.dt-change:focus-visible {
+  color: var(--dt-surface);
+  background: var(--dt-primary-dark);
+  outline: none;
+}
+
+.dt-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dt-service {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--dt-border);
+  border-radius: 8px;
+  background: var(--dt-surface);
+}
+
+.dt-service.dt-electricity {
+  border-top: 4px solid var(--dt-primary);
+}
+
+.dt-service.dt-gas {
+  border-top: 4px solid var(--dt-teal);
+}
+
+.dt-service-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dt-service-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+}
+
+.dt-electricity .dt-service-icon {
+  color: var(--dt-primary-dark);
+  background: var(--dt-primary-soft);
+}
+
+.dt-gas .dt-service-icon {
+  color: var(--dt-teal-dark);
+  background: var(--dt-teal-soft);
+}
+
+.dt-service-head p,
+.dt-operator-label,
+.dt-gas-type {
+  margin: 0;
+  color: var(--dt-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dt-service-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 22px;
+}
+
+.dt-operator + .dt-operator {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--dt-border);
+}
+
+.dt-operator h4 {
+  margin: 4px 0 12px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 22px;
+}
+
+.dt-gas-type {
+  margin: -8px 0 12px;
+}
+
+.dt-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.dt-action {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--dt-primary);
+  border-radius: 6px;
+  color: var(--dt-surface);
+  background: var(--dt-primary);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.dt-action:hover,
+.dt-action:focus-visible {
+  background: var(--dt-primary-dark);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.dt-action:active {
+  transform: scale(0.98);
+}
+
+.dt-action.dt-secondary {
+  color: var(--dt-primary-dark);
+  background: var(--dt-surface);
+}
+
+.dt-action.dt-secondary:hover,
+.dt-action.dt-secondary:focus-visible {
+  color: var(--dt-surface);
+  background: var(--dt-primary-dark);
+}
+
+.dt-unavailable {
+  min-height: 120px;
+  display: grid;
+  align-content: center;
+  padding: 16px;
+  border-radius: 6px;
+  color: var(--dt-muted);
+  background: var(--dt-page);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.dt-unavailable strong {
+  color: var(--dt-navy);
+}
+
+.dt-emergency {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--dt-error);
+  border-radius: 4px;
+  color: var(--dt-text);
+  background: var(--dt-error-soft);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dt-note {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px;
+  color: var(--dt-text);
+  border-radius: 8px;
+  background: var(--dt-primary-soft);
+}
+
+.dt-note svg {
+  color: var(--dt-primary-dark);
+}
+
+.dt-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dt-error-state {
+  margin-top: 24px;
+  padding: 16px;
+  color: var(--dt-error);
+  border-left: 4px solid var(--dt-error);
+  border-radius: 4px;
+  background: var(--dt-error-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.dt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes dt-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dt-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .dt-page {
+    padding: 16px 8px;
+  }
+
+  .dt-panel {
+    padding: 24px 16px;
+  }
+
+  .dt-header h1 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .dt-services {
+    grid-template-columns: 1fr;
+  }
+
+  .dt-result-heading {
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="dt-page dt-widget-root">
+    <section class="dt-shell" aria-labelledby="dt-title">
+      <div class="dt-panel">
+        <header class="dt-header">
+          <div class="dt-kicker">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Servizio gratuito
+          </div>
+          <h1 id="dt-title">Trova il tuo distributore</h1>
+          <p>Inserisci il Comune o il CAP per trovare i contatti di pronto intervento luce e gas della tua zona.</p>
+        </header>
+
+        <div class="dt-search" role="search">
+          <label for="dt-location">Comune o CAP</label>
+          <div class="dt-input-wrap">
+            <svg class="dt-search-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              id="dt-location"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="dt-suggestions"
+              aria-expanded="false"
+              aria-describedby="dt-helper"
+              placeholder="Es. Milano oppure 20121"
+            >
+            <button class="dt-clear" type="button" aria-label="Cancella ricerca" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="dt-loader" aria-hidden="true"></div>
+          </div>
+          <p id="dt-helper" class="dt-helper">Se più Comuni condividono lo stesso CAP, potrai scegliere quello corretto.</p>
+          <p id="dt-status" class="dt-sr-only" aria-live="polite"></p>
+          <ul id="dt-suggestions" class="dt-suggestions" role="listbox" hidden></ul>
+        </div>
+
+        <div id="dt-results" class="dt-results" aria-live="polite" hidden></div>
+
+        <aside class="dt-note">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <p><strong>Distributore e fornitore non sono la stessa cosa.</strong> Il distributore gestisce la rete e interviene in caso di guasti; il fornitore vende l’offerta luce o gas.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+<script>(() => {
+  'use strict';
+
+  const root = document.querySelector('.dt-widget-root');
+  const search = root.querySelector('.dt-search');
+  const input = root.querySelector('#dt-location');
+  const clearButton = root.querySelector('.dt-clear');
+  const suggestions = root.querySelector('#dt-suggestions');
+  const results = root.querySelector('#dt-results');
+  const status = root.querySelector('#dt-status');
+  let matches = [];
+  let activeIndex = -1;
+  let requestId = 0;
+  let debounceId = 0;
+
+  const icons = {
+    location: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    electricity: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13 2-9 12h8l-1 8 9-12h-8l1-8Z"/></svg>',
+    gas: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-1.5-5.5-4.5-8.5 0 2-1 3.5-2.5 4.5.5-4-1.5-7-4-9 0 4-3 6-3 11 0 5 3 9 7 9Z"/><path d="M9.5 18.5c0-2 1-3.5 2.5-5 0 2 2.5 2.5 2.5 5a2.5 2.5 0 0 1-5 0Z"/></svg>',
+    phone: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg>',
+    external: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
+  };
+
+  const escapeHtml = (value) => String(value)
+    .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+  const formatPhone = (phone) => phone.startsWith('800') && phone.length === 9
+    ? `${phone.slice(0, 3)} ${phone.slice(3, 6)} ${phone.slice(6)}`
+    : phone.startsWith('803') && phone.length === 6
+      ? `${phone.slice(0, 3)} ${phone.slice(3)}` : phone;
+  const capSummary = (caps) => !caps.length ? 'CAP non disponibile'
+    : caps.length === 1 ? `CAP ${caps[0]}`
+      : caps.length <= 3 ? `CAP ${caps.join(', ')}` : `${caps[0]} + altri ${caps.length - 1} CAP`;
+
+  const notifyHeight = () => window.parent.postMessage({ type: 'dt-resize', height: document.documentElement.scrollHeight }, '*');
+  const closeSuggestions = () => {
+    suggestions.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    activeIndex = -1;
+  };
+  const setLoading = (loading) => search.classList.toggle('dt-ready', !loading);
+
+  const setActive = (index) => {
+    const options = suggestions.querySelectorAll('[role=option]');
+    if (!options.length) return;
+    activeIndex = (index + options.length) % options.length;
+    options.forEach((option, optionIndex) => {
+      option.classList.toggle('dt-active', optionIndex === activeIndex);
+      option.setAttribute('aria-selected', optionIndex === activeIndex ? 'true' : 'false');
+    });
+    const active = options[activeIndex];
+    input.setAttribute('aria-activedescendant', active.id);
+    active.scrollIntoView({ block: 'nearest' });
+  };
+
+  const renderSuggestions = (items) => {
+    matches = items;
+    activeIndex = -1;
+    if (!matches.length) {
+      suggestions.innerHTML = '<li class="dt-unavailable">Nessuna località trovata. Controlla il nome o il CAP.</li>';
+      status.textContent = 'Nessuna località trovata';
+    } else {
+      suggestions.innerHTML = matches.map((place, index) => `
+        <li role="option" id="dt-option-${index}" aria-selected="false">
+          <button class="dt-suggestion" type="button" tabindex="-1" data-index="${index}">
+            <strong>${escapeHtml(place.municipality)} (${escapeHtml(place.province)})</strong>
+            <span>${escapeHtml(place.region)}</span>
+            <span class="dt-cap">${escapeHtml(capSummary(place.caps))}</span>
+          </button>
+        </li>`).join('');
+      status.textContent = `${matches.length} località disponibili`;
+    }
+    suggestions.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    notifyHeight();
+  };
+
+  const requestSuggestions = () => {
+    const query = input.value.trim();
+    if (query.length < 2) {
+      setLoading(false);
+      closeSuggestions();
+      return;
+    }
+    const currentRequest = ++requestId;
+    setLoading(true);
+    google.script.run
+      .withSuccessHandler((items) => {
+        if (currentRequest !== requestId) return;
+        setLoading(false);
+        renderSuggestions(items);
+      })
+      .withFailureHandler(() => {
+        if (currentRequest !== requestId) return;
+        setLoading(false);
+        suggestions.innerHTML = '<li class="dt-unavailable"><strong>Ricerca non disponibile.</strong><br>Riprova tra qualche secondo.</li>';
+        suggestions.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        status.textContent = 'Errore durante la ricerca';
+      })
+      .searchLocations(query);
+  };
+
+  const operatorMarkup = (operator) => {
+    const phones = operator.phones.length
+      ? operator.phones.map((phone) => `<a class="dt-action" href="tel:${escapeHtml(phone)}">${icons.phone}<span>Chiama ${escapeHtml(formatPhone(phone))}</span></a>`).join('')
+      : '<div class="dt-unavailable"><strong>Numero non disponibile</strong><br>Consulta il sito ufficiale.</div>';
+    const website = operator.website
+      ? `<a class="dt-action dt-secondary" href="${escapeHtml(operator.website)}" target="_blank" rel="noopener noreferrer">${icons.external}<span>Visita il sito ufficiale</span></a>` : '';
+    return `<div class="dt-operator"><p class="dt-operator-label">Distributore locale</p><h4>${escapeHtml(operator.name)}</h4>${operator.gasType ? `<p class="dt-gas-type">${escapeHtml(operator.gasType)}</p>` : ''}<div class="dt-actions">${phones}${website}</div></div>`;
+  };
+
+  const serviceMarkup = (type, label, operators) => `<section class="dt-service dt-${type}"><div class="dt-service-head"><span class="dt-service-icon">${icons[type]}</span><div><p>Servizio</p><h3>${label}</h3></div></div>${operators.length ? operators.map(operatorMarkup).join('') : '<div class="dt-unavailable"><strong>Nessun dato disponibile</strong><br>Non risulta un distributore attivo.</div>'}</section>`;
+
+  const selectPlace = (place) => {
+    input.value = `${place.municipality} (${place.province})`;
+    clearButton.hidden = false;
+    closeSuggestions();
+    results.innerHTML = `<div class="dt-result-heading"><div><p>Distributori trovati per</p><div class="dt-result-location">${icons.location}<h2>${escapeHtml(place.municipality)} (${escapeHtml(place.province)})</h2></div></div><button class="dt-change" type="button">Cambia</button></div><div class="dt-services">${serviceMarkup('electricity', 'Energia elettrica', place.electricity)}${serviceMarkup('gas', 'Gas', place.gas)}</div><p class="dt-emergency"><strong>Attenzione:</strong> chiama il pronto intervento solo per guasti alla rete, contatori danneggiati, cavi pericolosi o sospette fughe di gas. Per bollette e contratti contatta il tuo fornitore.</p>`;
+    results.hidden = false;
+    results.querySelector('.dt-change').addEventListener('click', reset);
+    status.textContent = `Risultati caricati per ${place.municipality}`;
+    window.setTimeout(notifyHeight, 50);
+  };
+
+  const reset = () => {
+    requestId += 1;
+    input.value = '';
+    clearButton.hidden = true;
+    results.hidden = true;
+    closeSuggestions();
+    input.focus();
+    window.setTimeout(notifyHeight, 50);
+  };
+
+  input.addEventListener('input', () => {
+    clearButton.hidden = !input.value;
+    results.hidden = true;
+    window.clearTimeout(debounceId);
+    debounceId = window.setTimeout(requestSuggestions, 350);
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown') { event.preventDefault(); setActive(activeIndex + 1); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); setActive(activeIndex - 1); }
+    else if (event.key === 'Enter' && activeIndex >= 0) { event.preventDefault(); selectPlace(matches[activeIndex]); }
+    else if (event.key === 'Escape') closeSuggestions();
+  });
+  suggestions.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-index]');
+    if (button) selectPlace(matches[Number(button.dataset.index)]);
+  });
+  clearButton.addEventListener('click', reset);
+  document.addEventListener('click', (event) => { if (!search.contains(event.target)) closeSuggestions(); });
+
+  setLoading(false);
+  input.disabled = false;
+  status.textContent = 'Ricerca pronta';
+  window.addEventListener('load', notifyHeight);
+  new ResizeObserver(notifyHeight).observe(document.body);
+})();
+</script>
+</body>
+</html>

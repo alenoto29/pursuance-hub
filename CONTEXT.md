@@ -10,6 +10,10 @@ Fonte autorevole quando termini divergono tra CLAUDE.md di progetti diversi.
 Operatore energetico che vende contratti luce e/o gas al cliente finale (Enel, Eni Plenitude, Iren, Edison, A2A, Sorgenia, Octopus, ...).
 _Avoid_: operatore (ambiguo con "operatore di rete"), supplier, provider, compagnia.
 
+**Distributore**:
+Operatore di rete locale responsabile della distribuzione e del pronto intervento luce o gas in uno specifico Comune.
+_Avoid_: Fornitore (vende il contratto), gestore (ambiguo), compagnia.
+
 **Offerta**:
 Singolo contratto commercializzato da un Fornitore, identificato da codice ARERA univoco. Caratterizzato da pricing fisso o variabile, durata, condizioni.
 _Avoid_: tariffa (è una componente dell'offerta), piano, contratto (è ciò che firma il cliente).
@@ -316,6 +320,7 @@ _Avoid_: entity dashboard (è il Grafo-sito, dominio diverso), confondere con se
 
 - "pagina" usata per Scheda offerta, Pagina verticale, Pagina x-or-y — risolto: tre concetti distinti, mai abbreviare in "pagina" senza qualificatore.
 - "fornitore" e "operatore" usati intercambiabilmente — risolto: **Fornitore** è canonical. "Operatore" riservato a "operatore di rete" (distribuzione).
+- "fornitore" e "distributore" usati come sinonimi — risolto: il **Fornitore** vende il contratto; il **Distributore** gestisce la rete locale e il pronto intervento.
 - "podio" e "cluster" confusi in passato — risolto: **Podio** = top 3 curati, **Cluster** = 6 card tematiche. Mai sinonimi.
 - "off-page" usato come sinonimo di "whale" — risolto: **Whale** ⊂ **Off-page**, non equivalenti.
 - "costanti" e "prezzi" — risolto: **Costanti** è output CSV WP, "prezzi" è il dato dentro snapshot ARERA.

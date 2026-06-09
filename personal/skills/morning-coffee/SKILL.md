@@ -61,6 +61,7 @@ Eseguire le 5 sub-skill in parallelo:
 | 5. AI & Neuroscienze | `ai-neuroscience` | `morning-coffee/ai-neuroscience/SKILL.md` |
 | 6. Scoperte AI | `ai-breakthroughs` | `morning-coffee/ai-breakthroughs/SKILL.md` |
 | 8. Rassegna stampa energia IT | `energy-press` | `morning-coffee/energy-press/SKILL.md` |
+| 9. Whale Press (energia IT 48h) | `whale-press` | `morning-coffee/whale-press/SKILL.md` |
 
 Ogni sub-skill produce ~350 parole con fonti verificate. L'orchestratore (questa skill) assembla gli output. Lanciare tutte le sub-skill come subagent paralleli (Task tool) per velocità.
 
@@ -93,8 +94,8 @@ Output diretto in Claude Code (no Telegram). Spezzare in 2 parti per leggibilit�
 Attivata quando la skill è invocata da `jarvis/coffee` (headless `claude -p`). Override del comportamento interattivo:
 
 - **Single-shot**: NIENTE pausa "continuo?", NIENTE delivery in 2 parti. Genera tutto in un colpo.
-- **Tutte le sezioni in un HTML**: ordine = Report lavoro → Architettura → SEO → **Rassegna stampa energia IT** (`energy-press`) → AI & Filosofia → AI & Neuroscienze → Scoperte AI → Recap giornata.
-- **Sub-skill come subagent paralleli**: lanciare arch-digest, seo-digest, energy-press, ai-philosophy, ai-neuroscience, ai-breakthroughs in parallelo (Task tool) e assemblare.
+- **Tutte le sezioni in un HTML**: ordine = Report lavoro → Architettura → SEO → **Rassegna stampa energia IT** (`energy-press`) → **Whale Press** (`whale-press`) → AI & Filosofia → AI & Neuroscienze → Scoperte AI → Recap giornata.
+- **Sub-skill come subagent paralleli**: lanciare arch-digest, seo-digest, energy-press, whale-press, ai-philosophy, ai-neuroscience, ai-breakthroughs in parallelo (Task tool) e assemblare.
 - **Context fresco**: il git log + file recenti + path ultimo night-run sono **già iniettati nel prompt** da `jarvis/coffee` (l'agente NON usa Bash). Leggere l'`output.md` del night-run con Read se serve. Memory files via Read.
 - **NO Bash**: in questa modalità l'agente gira con tool whitelist (WebSearch, WebFetch, Read, Glob, Grep, Write, Task). Niente Bash per sicurezza unattended.
 - **Output = 1 file HTML self-contained** scritto nel path passato nel prompt (es. `jarvis/rassegna/<data>.html`). CSS inline, nessuna risorsa esterna, apribile via `file://`.

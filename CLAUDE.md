@@ -94,7 +94,7 @@ pursuance/      → scratch output LLM esterni (kimi, deepseek). Non operativi.
 jarvis/         → launcher mattutino (script `jarvis`/`radio`/`coffee` + `startup.json` + `dashboard/`) — vedi § Jarvis launcher
 ```
 
-Note root-level: `skills-overview.html` = visualization generata (non operativo); `page-checker/` = tool Python check pagine; `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
+Note root-level: `skills-overview.html` = visualization generata (non operativo); `page-checker/` = audit tool pagine papernest.it (readability + heading + internal-link). Script in `Script pyton/`: `compute_gulpease.py` (indice Gulpease, target 55-70), `preprocess_link_pool.py` (genera `references/link_pool.json` da CSV — eseguire prima di audit link), `score_headings.py`, `extract_article_audit.py` (estrae struttura articolo via BeautifulSoup). `references/` = regole audit (internal-linking, spam-detection, pattern italiani). `scratch/` = output audit (HTML/MD/JSON throwaway, non committare); `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
 
 `AGENTS.md` (root) = symlink a CLAUDE.md per tool agent non-Claude (Codex/Copilot/Gemini). Sync automatico, niente azione richiesta.
 
@@ -160,7 +160,8 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 ⚠️ **Husk stale**: `work/outreach-publishers/` (top-level, fuori `new-off-page/`) NON è il progetto — è residuo pre-spostamento. Contiene SOLO `.tmp/dse/` (output scrape DeepSeek enrichment, NON committato ma da NON cancellare se writeback pendente) + `.pyc` orfani (source vive nel canonical). Riferimenti stale a questo path in ADR `2026-03-15_outreach-publishers-stack-*`, `.gitignore`, `skills-overview.html`. Canonical = `work/new-off-page/outreach-publishers/`.
 | outreach-engine | `work/new-off-page/outreach-engine/` | CLAUDE.md |
 | PR | `work/new-off-page/OFFPAGE-SKILLS/PR/` | CLAUDE.MD (engine outreach topic-driven: scopre giornalisti IT nuovi per topic report → CSV locked. Opus pianifica 1×/topic, Sonnet discovery via `skills/journalist-finder/`, Python scoring/QA. Pilot per topic: NUCLEARE, CHAMPIONS, CONDIZIONATORI; `FRA/` è diverso — articolo-report PDF "simulazione bollette" generato in-house via `build_report_pdf.py` (deliverable diretto per redazioni IT, NON journalist-discovery). Email tier A/B/C col R, MAI inventare. ADR `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`) |
-| WHALE | `work/new-off-page/OFFPAGE-SKILLS/WHALE/` | — (dashboard off-page IT: xlsx DB publishers + `tools/build_whale_dashboard_data.py`) |
+| WHALE | `work/new-off-page/OFFPAGE-SKILLS/WHALE/` | — (dashboard off-page IT: xlsx DB publishers + `tools/build_whale_dashboard_data.py`. `build_*.py` = generatori DOCX one-off per articoli specifici, richiedono `python-docx`. `build_ddl_nucleare_docx.py` = generatore DOCX articolo DDL Nucleare approvato Camera) |
+| BNB-MARE-VS-CASA-CITTA | `work/new-off-page/OFFPAGE-SKILLS/PR/BNB-MARE-VS-CASA-CITTA/` | — (topic PR: Airbnb mare vs casa città. `INPUT/` = CSV giornalisti; `PLAN/` = piano discovery JSON. Stesso workflow PR engine degli altri topic — vedi riga PR sopra) |
 | papers-references | `work/new-off-page/OFFPAGE-SKILLS/PR/papers-references/` | CLAUDE.md (report consultant engine: topic energia → harvest paper free-API → brief 2 angoli + 10 analisi feasible per top-tier IT. **Trigger**: `report-brief <topic> [\| angle: <x>]` → leggere CLAUDE.md locale ed eseguire workflow. NON inventare numeri, solo suggerire analisi) |
 | report-writer | `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` | CLAUDE.md (stage 3-5 pipeline report off-page: consuma Brief consultant + pick → Report `.docx` in 3 draft con gate umano. **Trigger**: `report-draft <topic> [\| angle: <x> \| analyses: <ids>]`. 3 skill: `report-deep-draft` (numeri da tool deterministici, MAI LLM) → `report-visual-draft` (grafici matplotlib + italian-proofreader) → `report-final-draft` (deliverable pulito). OpenSpec `openspec/changes/add-report-writer-pipeline/`) |
 | arera | `work/arera/` | CLAUDE.md |
@@ -181,6 +182,7 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | team-kit | `work/team-kit/` | CLAUDE.md |
 | high-energy-funnel | `work/high-energy-funnel/` | SPEC.md + README.md |
 | octopus-energy-offerte | `work/octopus-energy-offerte/` | CLAUDE.md (one-off pagina offerte fornitore, prezzi hardcoded — ADR `vault/decisions/2026-05-21_octopus-offerte-one-off-hardcoded-prices.md`. NON skill, NON dentro `fornitori-vert/`) |
+| distributori-tool | `work/distributori-tool/` | README.md (widget statico: cerca distributore luce/gas per Comune/CAP, dati da ARERA xlsx. `build_data.py` rigenera `data/distributors.json`; `build_gutenberg.py` genera blocco WP self-contained; `build_apps_script.py` genera variante Google Sheets-embedded (`apps-script/Code.gs` + HTML `Index`, legge 2 Sheet live luce/gas — setup `APPS_SCRIPT_SETUP.md`). Dev: `python3 -m http.server 8765`. No chiamate esterne a runtime nel widget statico) |
 | landing-risparmio | `work/landing-risparmio/` | CLAUDE.md (landing "Check-up Bollette": quiz + tool visivi + confronto fornitori) |
 | lead-gen | `work/lead-gen/` | CLAUDE.md + SPEC.md + SETUP_GUIDE.md (B2B lead generation engine) |
 | sentiment_insta | `work/sentiment_insta/` | CLAUDE.md + SPEC.md (health insurance sentiment analysis agent) |
@@ -321,7 +323,7 @@ Launcher mattutino. Script risolvono i path da `BASH_SOURCE` (CWD-independent). 
 
 - `jarvis/jarvis` → dashboard + tab Chrome + radio + terminale + rassegna mattutina (background, `disown`)
 - `jarvis/radio` → solo radio (URL da `startup.json`)
-- `jarvis/coffee` → rassegna HTML headless (skill morning-coffee, cached 1×/giorno)
+- `jarvis/coffee` → rassegna HTML headless (skill morning-coffee, cached 1×/giorno). Sub-skill `whale-press` (in `personal/skills/morning-coffee/whale-press/`) filtra articoli energia IT ultimi 48h per opportunità outreach whale — distinta da `energy-press` (quella è competitive intelligence)
 
 Slash command `/jarvis /radio /coffee` = skill in `personal/skills/{jarvis,radio,coffee}/` (routes 20-22 in ROUTING.md). Sono **machine-specific**: vivono in `~/.claude/skills/` (fuori repo), vanno registrati 1 volta per laptop con `bash jarvis/install-commands.sh` poi riavvio sessione. Setup completo → `jarvis/SETUP.md`.
 

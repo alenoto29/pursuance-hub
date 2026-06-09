@@ -17,6 +17,8 @@ Rassegna stampa giornaliera del mercato energia italiano. Sub-skill di morning-c
 ## Gotchas
 Da popolare dopo 3-5 usi reali.
 
+- **Non è whale-press**: questa skill è competitive intelligence (ARERA, prezzi, fornitori). Per articoli stampa filtrati per outreach whale → `morning-coffee/whale-press/SKILL.md`
+
 - **Comunicati spacciati per news**: PR aziendali fornitori non sono notizie → segnalare la fonte, distinguere fatto da marketing
 - **Macro senza impatto**: prezzo gas TTF a livello europeo non cambia il lavoro SEO → tradurre sempre in "cosa significa per papernest/cluster"
 - **Date vecchie**: news di settimane fa in cima a Google → solo ultimi 1-3 giorni (max 7 se topic caldo)
