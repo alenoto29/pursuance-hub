@@ -161,6 +161,8 @@ report-writer/
 - `work/arera/<date>/` + `work/costanti/`: snapshot ARERA su disco — riusa prima di ri-scaricare.
 - `~/.claude/skills/grill-me/SKILL.md` (GLOBALE): step 3b focus insight scelti. Verbatim Matt
   Pocock + regola report (5 domande/insight, fino a ≥96% intento). NON è grill-off.
+  Source-of-truth versionata in repo: `personal/skills/grill-me/SKILL.md` — install 1×/laptop:
+  `cp personal/skills/grill-me/SKILL.md ~/.claude/skills/grill-me/SKILL.md`.
 - `work/team-kit/skills/italian-proofreader/`: gate linguistico finale.
 - Python deps: `python-docx`, `matplotlib`, `openpyxl`, `formulas` (solo build_xlsx_verify, in `.venv_verify/`).
 
