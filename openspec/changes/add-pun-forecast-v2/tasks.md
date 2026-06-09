@@ -15,10 +15,10 @@
 
 ## 3. Exogenous fetch layer (01_fetch_exog new)
 
-- [ ] 3.1 Implement `lib/fetch_gas.py`: MGP-GAS via shared downloader (ModuleId 12091 / TabId 1869, `Mercato=MGPGAS&Settore=SintesiScambio`), dedicated parser (dot decimals, `.get()` + skip tradeless, `MGP-*` products, `PrezzoMedio` by `DataSessione`) → `data/raw/gas_daily.csv`
-- [ ] 3.2 Implement `lib/fetch_meteo.py`: Previous Runs API (`<var>_previous_day1..7`, 3 cities, 3 variables, `timezone=UTC`) for training history + Forecast API `forecast_days=16` for production; JSON cache per city/year in `data/raw/meteo/`, incremental
-- [ ] 3.3 Implement `01_fetch_exog.py` orchestrator with per-source warn-skip (one source down → NaN downstream, run completes)
-- [ ] 3.4 Tests: gas parser on spike-like fixture (prices present/absent, dot decimals, multi-delivery session), gas lag rule (latest session ≤ t−2, warn on staler), meteo gap range → NaN (2023-12-30→2024-01-24, wind/radiation pre-2024-01-25), warn-skip orchestration, no ENTSO-E request anywhere
+- [x] 3.1 Implement `lib/fetch_gas.py`: MGP-GAS via shared downloader (ModuleId 12091 / TabId 1869, `Mercato=MGPGAS&Settore=SintesiScambio`), dedicated parser (dot decimals, `.get()` + skip tradeless, `MGP-*` products, `PrezzoMedio` by `DataSessione`) → `data/raw/gas_daily.csv`
+- [x] 3.2 Implement `lib/fetch_meteo.py`: Previous Runs API (`<var>_previous_day1..7`, 3 cities, 3 variables, `timezone=UTC`) for training history + Forecast API `forecast_days=16` for production; JSON cache per city/year in `data/raw/meteo/`, incremental
+- [x] 3.3 Implement `01_fetch_exog.py` orchestrator with per-source warn-skip (one source down → NaN downstream, run completes)
+- [x] 3.4 Tests: gas parser on spike-like fixture (prices present/absent, dot decimals, multi-delivery session), gas lag rule (latest session ≤ t−2, warn on staler), meteo gap range → NaN (2023-12-30→2024-01-24, wind/radiation pre-2024-01-25), warn-skip orchestration, no ENTSO-E request anywhere
 
 ## 4. Feature engineering (02_build_features)
 
