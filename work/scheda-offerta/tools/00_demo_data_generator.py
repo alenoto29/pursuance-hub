@@ -6,7 +6,7 @@ per testare i Tools 04-09 senza i file GSC/Ahrefs reali.
 
 NOTA: Questo tool è per testing/demo. Sostituire con Tool 03 (dati reali) per la consegna finale.
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/00_demo_data_generator.py
 """
 

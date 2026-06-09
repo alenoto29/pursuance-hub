@@ -1,1 +1,1 @@
-/Users/alessandro.noto/Desktop/pursuance-hub/work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md
+../../../../work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md

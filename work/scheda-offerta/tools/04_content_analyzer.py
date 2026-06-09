@@ -7,7 +7,7 @@ Analizza keyword master + competitor + dati ARERA per produrre:
 - FAQ block da keyword informational
 - Entity coverage map
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/04_content_analyzer.py
 """
 

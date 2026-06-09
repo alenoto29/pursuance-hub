@@ -24,9 +24,18 @@ def check():
     # Extract H2s to check for duplicates
     h2s = re.findall(r"#{2,3}\s+(.+)", content)
     h2_lower = [h.strip().lower() for h in h2s]
+    # Etichette di sezione del template registry (si ripetono per OGNI entry pagina):
+    # non sono heading di pagina, escluderle evita 98 falsi positivi permanenti (triage 2026-06-09).
+    META_LABELS = {
+        "content angle", "faq", "link interni usati", "h3 usati", "h2 usati",
+        "competitor in tabella (sez.6)", "step attivazione (sez.8)",
+        "profile card titles (sez.7)", "bold opening sentences", "yoast",
+    }
     seen = {}
     dupes = []
     for h in h2_lower:
+        if h in META_LABELS:
+            continue
         if h in seen:
             dupes.append(h)
         seen[h] = seen.get(h, 0) + 1

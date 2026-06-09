@@ -51,7 +51,7 @@ COMMODITY_REWRITES = {
         (r"270 kWh", "80 Smc"),
         (r"2\.700 kWh", "960 Smc"),
         (r"2700 kWh", "960 Smc"),
-        (r"3\.000 kWh", "1\.200 Smc"),
+        (r"3\.000 kWh", "1.200 Smc"),
         (r"\bluce\b", "gas"),
         (r"\bLuce\b", "Gas"),
         (r"\bLUCE\b", "GAS"),

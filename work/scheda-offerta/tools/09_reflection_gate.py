@@ -5,7 +5,7 @@ Esegue il self-audit obbligatorio su tutti i 6 deliverable.
 Assegna un confidence score 0-100 per sezione.
 Blocca la consegna se la media ponderata è < 90.
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/09_reflection_gate.py
 Exit code 0 = GATE PASSED | Exit code 1 = GATE FAILED
 """

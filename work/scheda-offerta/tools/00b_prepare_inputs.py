@@ -9,7 +9,7 @@ Gestisce:
 - Merge dei 3 Ahrefs matching-terms con deduplicazione (max Volume)
 - Estrazione colonne competitor dal content gap CSV
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/00b_prepare_inputs.py
 """
 
@@ -19,8 +19,9 @@ import io
 import os
 import sys
 from datetime import datetime
+from pathlib import Path
 
-DOWNLOADS_DIR = "/Users/alenoto29/Downloads"
+DOWNLOADS_DIR = str(Path.home() / "Downloads")
 INPUT_DIR = "input"
 
 

@@ -10,7 +10,7 @@ Supporta:
 
 Schema @graph: WebPage, Product (Luce), Product (Gas), FAQPage, BreadcrumbList, Organization×2
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/05_jsonld_generator.py
 """
 

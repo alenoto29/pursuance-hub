@@ -5,7 +5,7 @@ Genera il report tecnico SEO in XLSX con 2 sheet:
   1. Technical_SEO    — title, meta, canonical, hreflang, robots, schema types, word count ecc.
   2. Forecast_30_60_90 — impressions/clicks/posizione attesi a 30/60/90 giorni
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/08_operational_report.py
 """
 

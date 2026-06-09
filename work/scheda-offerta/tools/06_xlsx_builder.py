@@ -9,7 +9,7 @@ Costruisce il file XLSX principale con 4 sheet:
 
 Pattern: segue write_excel() da offerte_pipeline.py (xlsxwriter v3.2.9)
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/06_xlsx_builder.py
 """
 

@@ -9,7 +9,7 @@ Input obbligatori:
   input/ahrefs_keywords.csv  — colonne: Keyword, Volume, KD, CPC, Current position
   input/ahrefs_content_gap.csv — colonne: Keyword, Volume, KD, + colonne competitor
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/03_keyword_merger.py
 """
 

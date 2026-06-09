@@ -9,7 +9,7 @@ Scrape la scheda offerta Plenitude Fixa Time su segugio.it ed estrae:
 - internal/external link anchors
 
 Librerie: urllib.request + lxml (già installati, no bs4 needed)
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/02_competitor_scraper.py
 """
 

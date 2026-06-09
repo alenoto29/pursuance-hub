@@ -7,7 +7,7 @@ Genera due file Markdown:
 
 v1.1 — Aggiunta sezione gas (Fixa Time Gas 0,54 €/Smc) e documentazione variant selector UI.
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/07_content_brief_generator.py
 """
 

@@ -6,7 +6,7 @@ Estrae le offerte Plenitude Fixa Time dal CSV ARERA (febbraio 2026) e dall'XML A
 
 Priorità dati: XML (più recente) > CSV (fallback).
 
-Eseguire da: /Users/alenoto29/Desktop/scheda offerta/
+Eseguire da: work/scheda-offerta/ (root repo)
 Comando: python3 tools/01_arera_extractor.py
 """
 
@@ -16,10 +16,11 @@ import os
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from pathlib import Path
 
-# Data sources
-ARERA_CSV = "/Users/alenoto29/Desktop/offerte_luce_mercato_libero_pulito_20260203.csv"
-ARERA_XML = "/Users/alenoto29/Downloads/PO_Offerte_E_MLIBERO_20260303.xml"
+# Data sources (input esterni al repo: home-relative, portabile tra macchine)
+ARERA_CSV = str(Path.home() / "Desktop" / "offerte_luce_mercato_libero_pulito_20260203.csv")
+ARERA_XML = str(Path.home() / "Downloads" / "PO_Offerte_E_MLIBERO_20260303.xml")
 OUTPUT_PATH = ".tmp/arera_fixa_time.json"
 
 # ENI Plenitude PIVA (codice fiscale operatore)

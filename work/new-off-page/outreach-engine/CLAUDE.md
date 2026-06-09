@@ -18,7 +18,7 @@ Parti scaffoldate (vuote): `data/decision_trees/`, `data/message_templates/`, `r
 - **Nodi**: topic, publisher, lead (giornalista)
 - **Relazioni**: `covers_topic` (lead→topic), `works_at` (lead→publisher), `published_at` (publisher→topic), `correlated` (topic↔topic co-occorrenza)
 
-**Input sorgente**: `work/outreach-publishers/input/DB Journalists - IT General DB.csv`
+**Input sorgente**: `work/new-off-page/outreach-publishers/input/DB Journalists - 🇮🇹 General DB.csv`
 
 ## Scope
 

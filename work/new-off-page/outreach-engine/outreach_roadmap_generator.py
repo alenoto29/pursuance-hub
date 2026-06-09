@@ -11,6 +11,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from datetime import date
+from pathlib import Path
 
 wb = openpyxl.Workbook()
 
@@ -583,7 +584,7 @@ ws5.freeze_panes = "A4"
 # ════════════════════════════════════════════════════════════════════
 # SALVA
 # ════════════════════════════════════════════════════════════════════
-output_path = "/Users/alenoto29/pursuance-hub/work/outreach_roadmap_2026-03-30.xlsx"
+output_path = str(Path(__file__).resolve().parent / "outreach_roadmap_2026-03-30.xlsx")
 wb.save(output_path)
 print(f"✅ Roadmap salvata: {output_path}")
 print(f"   Sheet: OVERVIEW | ROADMAP | ARCHITETTURA | DECISIONI APERTE | TIMELINE")

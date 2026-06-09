@@ -57,8 +57,13 @@ def check():
             no_email += 1
 
     print(f"OK — {len(journalists)} journalists across {dict(markets)}")
-    if no_email:
-        print(f"  WARN — {no_email} journalists without email")
+    # Baseline triage 2026-06-09: 71 contatti storici senza email noti e accettati
+    # (irrecuperabili via enrichment). WARN solo se il numero CRESCE oltre la baseline.
+    NO_EMAIL_BASELINE = 71
+    if no_email > NO_EMAIL_BASELINE:
+        print(f"  WARN — {no_email} journalists without email ({no_email - NO_EMAIL_BASELINE} nuovi oltre baseline {NO_EMAIL_BASELINE})")
+    elif no_email:
+        print(f"  ok — {no_email} senza email (entro baseline {NO_EMAIL_BASELINE}, noti)")
     return True
 
 

@@ -34,11 +34,27 @@ work/nrj0_*.csv
 # SF crawl raw exports (CSV ~63MB + SQLite ~144MB, derivati committati in data/sf/)
 work/entity/export/sf/
 
-# outreach-publishers pipeline artifacts
-work/outreach-publishers/tools/enrich_exa_log.json
-work/outreach-publishers/backend/db.sqlite.pre-*-backup
+# outreach-publishers pipeline artifacts (path-independent: sopravvivono a spostamenti progetto)
+**/enrich_exa_log.json
+**/db.sqlite*backup*
 *.bak*
 work/entity/data/cache_html/
+
+# tool esterni / config per-macchina
+.antigravitycli/
+
+# page-checker scratch (output audit throwaway, convenzione: non committare)
+**/page-checker/scratch/
+
+# team-kit: subtree COPIE dei canonici, rigenerate da work/team-kit/build_team_kit.py — non tracciate
+# (file unici team-kit — CLAUDE.md, contesto_team.md, reviews/, skill adattate — restano tracciati)
+work/team-kit/page-checker/
+work/team-kit/design-system/
+work/team-kit/skills/arera-comparator/
+work/team-kit/skills/ui-ux-pro-max/
+
+# artefatti generati pesanti (rigenerabili dalle pipeline)
+work/new-transcript/output/dashboard.html
 
 # OpenSpec CLI source clone (own .git repo, not part of this hub — installed globally via npm)
 personal/OpenSpec/

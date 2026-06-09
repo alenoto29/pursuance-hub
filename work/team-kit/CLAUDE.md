@@ -11,6 +11,9 @@ Profilo team + processo standard end-to-end → `contesto_team.md`. Architettura
 
 ## Struttura
 
+> **Subtree generati**: `page-checker/`, `design-system/`, `skills/arera-comparator/`, `skills/ui-ux-pro-max/` sono copie dei canonici nel repo, NON tracciate in git. Rigenerarle con `python3 work/team-kit/build_team_kit.py` prima di condividere il kit.
+
+
 ```
 team-kit/
 ├── CLAUDE.md                  ← questo file
