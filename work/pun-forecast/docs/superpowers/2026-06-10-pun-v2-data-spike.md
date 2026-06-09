@@ -30,6 +30,12 @@ TabId: 1706
 - Storia: 2022-01-01 verificato OK (PUN 2022-01-01 h1 = 170.28 €/MWh, plausibile per il periodo). Backfill 2022→oggi = ~5 chiamate annuali.
 - Nessuna accettazione termini lato API (la nota "manual in-browser acceptance" della v1 era la UI, non l'endpoint). I termini d'uso GME valgono comunque: uso interno analisi ok, ripubblicazione dati grezzi no.
 
+### Freschezza — verificata fino a OGGI
+
+Range 2026-06-01→11 richiesto alle 01:06 del 2026-06-10: arriva fino a `20260610MGPPrezzi.xml` incluso (il giorno corrente, pubblicato ieri ~12:42 dall'asta; l'11 esce oggi). PUN 2026-06-10 h1 = 149.49 €/MWh. Nessun ritardo: il day-ahead è disponibile appena pubblicato.
+
+**Gotcha nuovo (2026)**: gli zip recenti contengono ANCHE `YYYYMMDDMGPPrezzi15.xml` (prezzi a 15 minuti, MTU europeo). Elemento XML = `Prezzi15` ≠ `Prezzi` → `parse_mgp_xml` v1 li ignora (0 righe, verificato). Il file orario `MGPPrezzi.xml` continua a esistere con 24 righe. Per la v2: filtrare i membri zip per nome (`MGPPrezzi.xml`, non `MGPPrezzi15.xml`) per non parsare 4× byte inutili; i 15-min restano fuori scope.
+
 ### Formato XML — identico alla v1, `lib/gme_parse.py` funziona as-is
 
 `NewDataSet/Prezzi` con campi `Data` (YYYYMMDD), `Ora` (1-25), `PUN`, zone (`NORD`, `CSUD`, ...). Decimali **virgola italiana** (gestita da `_to_float` v1).
@@ -67,6 +73,7 @@ Mercato=MGPGAS & Settore=SintesiScambio
 - **Gotcha 1**: prodotti senza scambi hanno tag prezzo **vuoti o assenti** → `.get()` + skip (gen 2025: 55 righe MGP-* con prezzo, 38 senza).
 - **Gotcha 2**: una sessione può quotare più delivery (venerdì quota sab/dom/lun: D+1..D+3). Information set: per origine t usare l'ultimo `PrezzoMedio` con `DataSessione ≤ t` — il prodotto day-ahead è naturalmente noto a t.
 - Volume gennaio 2025: 31 sessioni continue (quota anche festivi/weekend).
+- **Freschezza/lag (misurato 2026-06-10 ore 01:06)**: ultima sessione disponibile = `20260608` (D-2). La sessione di ieri (06-09) non era ancora pubblicata a quell'ora. Lag effettivo 1-2 giorni → la feature gas dichiara **lag minimo 2 giorni** rispetto all'origine (information set conservativo), o si verifica a runtime quale sessione è disponibile.
 
 ---
 
