@@ -59,8 +59,8 @@
 
 ## 9. v1 test migration (explicit, one-by-one)
 
-- [ ] 9.1 Inventory the 16 v1 tests; classify each: port as-is / adapt (reason) / retire (reason) — record the table in this file or a `MIGRATION.md` next to tests
-- [ ] 9.2 Port/adapt: `test_gme_parse` (parser unchanged, extend for hourly path), `test_ingest`, `test_features` (rewrite for v2 matrix), `test_backtest` (rewrite walk-forward), `test_export` (rewrite schema), `test_model_a` (trend-only scope), `test_run_forecast`, `test_smoke` (end-to-end on fixture)
+- [x] 9.1 Inventory the 16 v1 tests; classify each: port as-is / adapt (reason) / retire (reason) — record the table in this file or a `MIGRATION.md` next to tests
+- [x] 9.2 Port/adapt: `test_gme_parse` (parser unchanged, extend for hourly path), `test_ingest`, `test_features` (rewrite for v2 matrix), `test_backtest` (rewrite walk-forward), `test_export` (rewrite schema), `test_model_a` (trend-only scope), `test_run_forecast`, `test_smoke` (end-to-end on fixture)
 - [ ] 9.3 Retire `test_model_b.py` with `model_b.py` removal (merge-prep commit)
 - [ ] 9.4 Full suite green on branch (migrated + new v2 tests)
 
