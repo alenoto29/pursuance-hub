@@ -7,6 +7,7 @@ paths:
   pun_hourly: data/raw/pun_hourly.csv
   gas_daily: data/raw/gas_daily.csv
   meteo_dir: data/raw/meteo
+  entsoe_dir: data/raw/entsoe
   matrix: .tmp/matrix.csv
   forecasts_dir: data/forecasts
   dashboard_json: dashboard.json
@@ -16,5 +17,5 @@ v2:
   target_coverage: 0.8           # band coverage target 75-85% post-calibration
   gate_thresholds: {1: 0.15, 2: 0.15, 3: 0.10, 4: 0.10, 5: 0.05, 6: 0.05, 7: 0.05}
   lightgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 63, min_child_samples: 40}
-# entsoe:                        # tier 2 placeholder — token pending, NO fetch code in v2
-#   security_token: null
+  entsoe_features: false         # MAE-gated (add-pun-entsoe-exog): flip only if walk-forward comparison wins
+# ENTSO-E token: docs/superpowers/entsoe.env (gitignored), read by lib/fetch_entsoe.py

@@ -1,13 +1,15 @@
-"""Fetch tier-1 exogenous data: MGP-GAS price + Open-Meteo forecasts.
+"""Fetch exogenous data: MGP-GAS price + Open-Meteo forecasts + ENTSO-E (tier 2).
 
 Per-source warn-skip: one source down means NaN features downstream and a
 warning, never a pipeline abort. Holidays need no fetch (offline `holidays`
-lib, computed at feature-build time). No ENTSO-E in v2 (tier 2, placeholder).
+lib, computed at feature-build time). ENTSO-E (add-pun-entsoe-exog) is fetched
+when its token exists; missing token = warn-skip.
 
 Outputs:
   data/raw/gas_daily.csv              (session, delivery, price)
   data/raw/meteo/prev_<city>_<year>.json   training meteo cache (per-lead)
   data/raw/meteo/forecast_latest.json      production 16d forecast + fetched_utc
+  data/raw/entsoe/<kind>_<year>.json       IT load/generation forecast cache
 """
 import yaml
 from pathlib import Path
@@ -15,6 +17,7 @@ from pathlib import Path
 from lib.gme_fetch import fetch_history
 from lib.fetch_gas import gas_daily_from_zips
 from lib.fetch_meteo import CITIES, fetch_previous_runs_year, fetch_production_forecast
+from lib.fetch_entsoe import KINDS as ENTSOE_KINDS, fetch_year_cached, load_token
 
 HERE = Path(__file__).parent
 
@@ -60,6 +63,22 @@ def main():
     except Exception as e:
         failures.append(f"meteo forecast: {e}")
         print(f"WARN: production forecast fetch failed ({e}) — live origin will lack meteo")
+
+    # --- ENTSO-E (tier 2: load/generation forecasts IT) ---
+    entsoe_dir = HERE / cfg["paths"].get("entsoe_dir", "data/raw/entsoe")
+    token = load_token(HERE / "docs/superpowers/entsoe.env")
+    if token is None:
+        failures.append("entsoe: token missing")
+        print("WARN: ENTSO-E token missing — entsoe features will be NaN")
+    else:
+        for kind in ENTSOE_KINDS:
+            for year in range(start_year, dt.date.today().year + 1):
+                try:
+                    fetch_year_cached(kind, year, entsoe_dir, token)
+                except Exception as e:
+                    failures.append(f"entsoe {kind} {year}: {e}")
+                    print(f"WARN: ENTSO-E fetch failed for {kind} {year} ({e}) — NaN downstream")
+        print(f"OK: ENTSO-E cache in {entsoe_dir}")
 
     if failures:
         print(f"DONE with {len(failures)} warnings (degraded sources, run continues).")

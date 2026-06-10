@@ -109,15 +109,22 @@ def test_orchestrator_warn_skip(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(fe, "fetch_history", boom)
     monkeypatch.setattr(fe, "fetch_previous_runs_year", boom)
     monkeypatch.setattr(fe, "fetch_production_forecast", boom)
+    monkeypatch.setattr(fe, "fetch_year_cached", boom)
     monkeypatch.setattr(fe, "gas_daily_from_zips",
                         lambda *_: pd.DataFrame(columns=["session", "delivery", "price"]))
-    fe.main()  # must not raise
+    fe.main()  # must not raise, even with every source (ENTSO-E included) down
     out = capsys.readouterr().out
     assert "WARN" in out and "DONE with" in out
 
 
-def test_no_entsoe_anywhere():
+# Supersedes test_no_entsoe_anywhere (v2 guard): since add-pun-entsoe-exog the
+# integration is allowed, but API access stays isolated in lib/fetch_entsoe.py.
+def test_entsoe_api_isolated_in_fetch_module():
     root = Path(__file__).parent.parent
     sources = list(root.glob("*.py")) + list((root / "lib").glob("*.py"))
     for src in sources:
-        assert "entsoe" not in src.read_text().lower(), f"ENTSO-E reference in {src}"
+        if src.name == "fetch_entsoe.py":
+            continue
+        text = src.read_text()
+        assert "web-api.tp.entsoe.eu" not in text, f"ENTSO-E URL outside fetch module: {src}"
+        assert "securityToken" not in text, f"ENTSO-E token handling outside fetch module: {src}"

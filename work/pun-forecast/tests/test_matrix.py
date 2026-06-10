@@ -118,3 +118,54 @@ def test_origin_matrix_shape_and_no_y():
     assert len(om) == 7 * 24  # no DST in window
     # all PUN lags resolvable from history <= origin
     assert om["pun_lag_1d"].notna().all()
+
+
+# --- ENTSO-E features (add-pun-entsoe-exog): availability honest by construction ---
+
+def make_entsoe_da(canon):
+    idx = pd.DatetimeIndex(canon["ts_utc"])
+    return pd.DataFrame({"entsoe_load_da": np.arange(len(idx), dtype=float) + 1000.0,
+                         "entsoe_gen_da": np.arange(len(idx), dtype=float) + 2000.0},
+                        index=idx)
+
+
+def make_entsoe_wa(start="2024-01-01", days=80):
+    idx = pd.date_range(start, periods=days, freq="D")
+    return pd.DataFrame({"entsoe_load_wa_min": np.arange(days, dtype=float) + 100.0,
+                         "entsoe_load_wa_max": np.arange(days, dtype=float) + 500.0},
+                        index=idx)
+
+
+def test_entsoe_day_ahead_only_at_horizon_1():
+    canon = make_canon(days=30)
+    m = build_training_matrix(canon, entsoe_da=make_entsoe_da(canon))
+    h1 = m[m["horizon"] == 1]
+    rest = m[m["horizon"] > 1]
+    assert h1["entsoe_load_da"].notna().all()
+    assert h1["entsoe_gen_da"].notna().all()
+    assert rest["entsoe_load_da"].isna().all()  # no day-ahead doc beyond D+1
+    assert rest["entsoe_gen_da"].isna().all()
+
+
+def test_entsoe_week_ahead_respects_friday_publication():
+    canon = make_canon(days=60)
+    m = build_training_matrix(canon, entsoe_wa=make_entsoe_wa())
+    m["origin_d"] = m["origin_date"].dt.date
+    # target Wed 2024-01-17 (ISO week Jan 15-21) published Fri 2024-01-12:
+    target = dt.date(2024, 1, 17)
+    m["target_d"] = (m["origin_date"] + pd.to_timedelta(m["horizon"], unit="D")).dt.date
+    rows = m[m["target_d"] == target]
+    before = rows[rows["origin_d"] < dt.date(2024, 1, 12)]
+    after = rows[rows["origin_d"] >= dt.date(2024, 1, 12)]
+    assert len(before) and len(after)
+    assert before["entsoe_load_wa_min"].isna().all()   # origin pre-publication
+    assert after["entsoe_load_wa_min"].notna().all()
+    assert after["entsoe_load_wa_max"].notna().all()
+
+
+def test_entsoe_absent_means_nan_columns_present():
+    canon = make_canon(days=10)
+    m = build_training_matrix(canon)
+    from lib.matrix import ENTSOE_COLS
+    for c in ENTSOE_COLS:
+        assert c in m.columns and m[c].isna().all()

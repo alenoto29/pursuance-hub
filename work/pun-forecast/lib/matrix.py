@@ -31,6 +31,15 @@ PUN_COLS = ([f"pun_lag_{k}d" for k in PUN_LAGS]
             + [f"pun_dmean_lag{k}" for k in DMEAN_LAGS] + ["pun_droll7"])
 FEATURE_COLS = CALENDAR_COLS + PUN_COLS + ["gas_da"] + METEO_COLS
 
+# ENTSO-E (tier 2, add-pun-entsoe-exog): kept OUT of FEATURE_COLS — they enter
+# training only via the config flag v2.entsoe_features after the MAE comparison.
+# da_* = day-ahead forecast, published at origin for origin+1 ONLY (h>=2 NaN);
+# wa_* = week-ahead daily min/max, available from the Friday of the target's
+# previous ISO week (lib/fetch_entsoe.wa_available_from).
+ENTSOE_DA_COLS = ["entsoe_load_da", "entsoe_gen_da"]
+ENTSOE_WA_COLS = ["entsoe_load_wa_min", "entsoe_load_wa_max"]
+ENTSOE_COLS = ENTSOE_DA_COLS + ENTSOE_WA_COLS
+
 FEATURE_MIN_LAG_DAYS = {
     **{c: 0 for c in CALENDAR_COLS},          # deterministic
     **{f"pun_lag_{k}d": k for k in PUN_LAGS},
@@ -38,6 +47,7 @@ FEATURE_MIN_LAG_DAYS = {
     "pun_droll7": 1,
     "gas_da": GAS_MIN_LAG_DAYS,
     **{c: 0 for c in METEO_COLS},             # forecast emitted at origin, lead = horizon
+    **{c: 0 for c in ENTSOE_COLS},            # availability enforced per-row (h==1 / Friday rule)
 }
 
 
@@ -55,7 +65,32 @@ def _gas_series(gas_df):
     return s.groupby(level=0).last().reindex(full).ffill()
 
 
-def _frame_for_horizon(ts_index, h, s, daily, droll7, gas_s, hol, meteo_getter):
+def _entsoe_features(f, ts_index, h, entsoe_da, entsoe_wa):
+    """ENTSO-E columns with availability enforced per row (honest by
+    construction): day-ahead only at h==1, week-ahead only when the origin
+    is on/after the Friday-of-previous-ISO-week publication of the target."""
+    from lib.fetch_entsoe import wa_available_from
+    for col in ENTSOE_DA_COLS:
+        if entsoe_da is not None and h == 1 and col in entsoe_da.columns:
+            f[col] = entsoe_da[col].reindex(ts_index).to_numpy()
+        else:
+            f[col] = np.nan
+    target_days = f["origin_date"] + pd.Timedelta(days=h)
+    if entsoe_wa is not None and not entsoe_wa.empty:
+        avail = (f["origin_date"] >= wa_available_from(target_days).to_numpy()).to_numpy()
+        for col in ENTSOE_WA_COLS:
+            if col in entsoe_wa.columns:
+                vals = entsoe_wa[col].reindex(pd.DatetimeIndex(target_days)).to_numpy()
+                f[col] = np.where(avail, vals, np.nan)
+            else:
+                f[col] = np.nan
+    else:
+        for col in ENTSOE_WA_COLS:
+            f[col] = np.nan
+
+
+def _frame_for_horizon(ts_index, h, s, daily, droll7, gas_s, hol, meteo_getter,
+                       entsoe_da=None, entsoe_wa=None):
     """Features for all target hours in ts_index at horizon h. No y column."""
     loc = ts_index.tz_convert(ROME)
     f = pd.DataFrame({"ts_utc": ts_index})
@@ -83,6 +118,7 @@ def _frame_for_horizon(ts_index, h, s, daily, droll7, gas_s, hol, meteo_getter):
     meteo = meteo_getter(ts_index, h)
     for col in METEO_COLS:
         f[col] = meteo[col].to_numpy() if (meteo is not None and col in meteo) else np.nan
+    _entsoe_features(f, ts_index, h, entsoe_da, entsoe_wa)
     return f
 
 
@@ -114,7 +150,8 @@ def _production_meteo_getter(meteo_forecast):
     return getter
 
 
-def build_training_matrix(canon, gas_df=None, meteo_train=None, horizons=HORIZONS):
+def build_training_matrix(canon, gas_df=None, meteo_train=None, horizons=HORIZONS,
+                          entsoe_da=None, entsoe_wa=None):
     """canon[ts_utc, pun] (+ exog) -> matrix with origin_date, ts_utc, y, FEATURE_COLS.
 
     Rows with NaN features are retained (LightGBM handles them); rows without
@@ -126,13 +163,15 @@ def build_training_matrix(canon, gas_df=None, meteo_train=None, horizons=HORIZON
     getter = _training_meteo_getter(meteo_train)
     frames = []
     for h in horizons:
-        f = _frame_for_horizon(s.index, h, s, daily, droll7, gas_s, hol, getter)
+        f = _frame_for_horizon(s.index, h, s, daily, droll7, gas_s, hol, getter,
+                               entsoe_da=entsoe_da, entsoe_wa=entsoe_wa)
         f["y"] = s.to_numpy()
         frames.append(f)
     return pd.concat(frames, ignore_index=True)
 
 
-def build_origin_matrix(canon, gas_df, meteo_forecast, origin_date, horizons=HORIZONS):
+def build_origin_matrix(canon, gas_df, meteo_forecast, origin_date, horizons=HORIZONS,
+                        entsoe_da=None, entsoe_wa=None):
     """Feature matrix for a live origin: targets = all local hours of
     origin+1 .. origin+7 (DST-aware row counts). No y column."""
     s, daily, droll7 = _pun_context(canon)
@@ -146,5 +185,6 @@ def build_origin_matrix(canon, gas_df, meteo_forecast, origin_date, horizons=HOR
         d2 = d + dt.timedelta(days=1)
         end = dt.datetime(d2.year, d2.month, d2.day, tzinfo=ROME).astimezone(dt.timezone.utc)
         ts = pd.date_range(start, end - pd.Timedelta(hours=1), freq="h", tz="UTC")
-        frames.append(_frame_for_horizon(ts, h, s, daily, droll7, gas_s, hol, getter))
+        frames.append(_frame_for_horizon(ts, h, s, daily, droll7, gas_s, hol, getter,
+                                         entsoe_da=entsoe_da, entsoe_wa=entsoe_wa))
     return pd.concat(frames, ignore_index=True)

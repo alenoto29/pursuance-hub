@@ -43,9 +43,12 @@ def train_slice(matrix, origin, train_window="expanding"):
 
 
 def run_walk_forward(matrix, origins=None, train_window="expanding",
-                     params=None, force_fallback=False):
+                     params=None, force_fallback=False, feature_cols=None):
     """Returns (hourly_preds, daily_preds) DataFrames with origin, horizon,
-    triplets and realized y. Retrains the quantile model at every origin."""
+    triplets and realized y. Retrains the quantile model at every origin.
+    feature_cols defaults to FEATURE_COLS (product set); the ENTSO-E
+    comparison run passes FEATURE_COLS + ENTSOE_COLS explicitly."""
+    feature_cols = list(feature_cols) if feature_cols is not None else list(FEATURE_COLS)
     matrix = matrix.copy()
     matrix["target_date"] = _target_date_col(matrix)
     if origins is None:
@@ -57,8 +60,8 @@ def run_walk_forward(matrix, origins=None, train_window="expanding",
         if train.empty or test.empty:
             continue
         model = QuantileModel(params=params, force_fallback=force_fallback)
-        model.fit(train[FEATURE_COLS], train["y"])
-        preds = model.predict(test[FEATURE_COLS])
+        model.fit(train[feature_cols], train["y"])
+        preds = model.predict(test[feature_cols])
         out = test[["ts_utc", "horizon", "y"]].reset_index(drop=True)
         out[["p10", "p50", "p90"]] = preds.reset_index(drop=True)
         out["origin"] = origin

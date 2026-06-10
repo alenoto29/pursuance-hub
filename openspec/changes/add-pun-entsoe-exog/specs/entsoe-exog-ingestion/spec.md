@@ -1,0 +1,61 @@
+# Spec: entsoe-exog-ingestion
+
+## ADDED Requirements
+
+### Requirement: ENTSO-E fetch isolated and token-safe
+All ENTSO-E API code SHALL live in `lib/fetch_entsoe.py`. The security token SHALL be read at runtime from `docs/superpowers/entsoe.env` (key `Entsoen_APIKEY`) and SHALL never be committed, logged, or echoed in output.
+
+#### Scenario: Token missing
+- **WHEN** `entsoe.env` is absent or the key is empty
+- **THEN** the fetch is skipped with a warning and the pipeline continues (no crash, no token value in any message)
+
+#### Scenario: Code isolation
+- **WHEN** the test suite greps the codebase for ENTSO-E references
+- **THEN** they appear only in `lib/fetch_entsoe.py`, its tests, and the `01_fetch_exog.py` orchestrator import
+
+### Requirement: Incremental cached backfill with throttle
+`lib/fetch_entsoe.py` SHALL cache fetched data under `data/raw/entsoe/` incrementally (only missing ranges fetched), with request throttling and a single retry on 429/5xx, covering 2022→today.
+
+#### Scenario: Re-run with full cache
+- **WHEN** the fetch runs and all ranges are already cached
+- **THEN** zero HTTP requests are made
+
+#### Scenario: API returns no-data acknowledgement
+- **WHEN** ENTSO-E returns an Acknowledgement_MarketDocument for a range
+- **THEN** the range is recorded as empty (NaN downstream), not treated as an error
+
+### Requirement: Warn-skip orchestration
+`01_fetch_exog.py` SHALL treat ENTSO-E as an optional source: any fetch failure SHALL produce a warning and NaN features downstream, never an aborted pipeline.
+
+#### Scenario: ENTSO-E down
+- **WHEN** the ENTSO-E API is unreachable during `01_fetch_exog.py`
+- **THEN** the script completes successfully with a warning and gas/meteo outputs intact
+
+### Requirement: Honest declared lag for ENTSO-E features
+ENTSO-E features in `lib/matrix.py` SHALL declare a minimum lag in `FEATURE_MIN_LAG_DAYS` derived from empirically verified publication timing (spike evidence), and matrix rows SHALL only use forecast values available at their origin.
+
+#### Scenario: Target beyond available lead time
+- **WHEN** a matrix row's horizon exceeds the lead time covered by day-ahead publications available at the origin
+- **THEN** the ENTSO-E feature for that row is NaN
+
+#### Scenario: Leakage test
+- **WHEN** the leakage test shifts the origin date back one day
+- **THEN** no ENTSO-E feature value for the original origin appears in the shifted row set
+
+### Requirement: MAE-gated adoption
+ENTSO-E features SHALL enter `FEATURE_COLS` (the product) only if the full walk-forward comparison (identical origins, identical config) shows per-horizon daily MAE improvement with no horizon falling below its gate threshold. Gate thresholds SHALL NOT be lowered.
+
+#### Scenario: Neutral or worse MAE
+- **WHEN** the with-ENTSO-E walk-forward MAE is neutral or worse vs the saved baseline
+- **THEN** the features stay out of the product, the fetch code remains as dormant tier-2, and the outcome is reported honestly
+
+#### Scenario: Improvement
+- **WHEN** the with-ENTSO-E walk-forward improves MAE and all horizons still pass the gate
+- **THEN** the features are enabled, and a new live forecast is archived only for a new origin date (committed origins immutable)
+
+### Requirement: Guard test superseded deliberately
+The v2 test `test_no_entsoe_anywhere` SHALL be replaced — in the same commit as the integration — by tests asserting isolation, warn-skip, and leakage safety; the commit message SHALL state the supersession.
+
+#### Scenario: Integration commit
+- **WHEN** the integration commit lands
+- **THEN** `test_no_entsoe_anywhere` is gone, replacement tests pass, and the commit message references the deliberate replacement
