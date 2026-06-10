@@ -7,10 +7,14 @@ NaN: 2023-12-30 -> 2024-01-24 (all vars), wind/radiation before 2024-01-25.
 """
 import datetime as dt
 import json
+import time
 from pathlib import Path
 
 import pandas as pd
 import requests
+
+THROTTLE_S = 3        # pause between heavy yearly calls (free-tier weighting)
+RETRY_429_WAIT_S = 65  # one retry after the per-minute window resets
 
 PREVIOUS_RUNS_URL = "https://previous-runs-api.open-meteo.com/v1/forecast"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
@@ -50,11 +54,14 @@ def fetch_previous_runs_year(city, year, meteo_dir, today=None, fetch=requests.g
         if path.exists():
             return path
         end = end_d.strftime("%Y-%m-%d")
-    r = fetch(PREVIOUS_RUNS_URL, params={
-        "latitude": lat, "longitude": lon,
-        "start_date": f"{year}-01-01", "end_date": end,
-        "hourly": ",".join(_prev_run_columns()), "timezone": "UTC",
-    }, timeout=120)
+    params = {"latitude": lat, "longitude": lon,
+              "start_date": f"{year}-01-01", "end_date": end,
+              "hourly": ",".join(_prev_run_columns()), "timezone": "UTC"}
+    time.sleep(THROTTLE_S)
+    r = fetch(PREVIOUS_RUNS_URL, params=params, timeout=120)
+    if r.status_code == 429:  # yearly 21-var calls weigh >1 in the rate limit
+        time.sleep(RETRY_429_WAIT_S)
+        r = fetch(PREVIOUS_RUNS_URL, params=params, timeout=120)
     r.raise_for_status()
     if year >= today.year:
         for old in meteo_dir.glob(f"prev_{city}_{year}.upto-*.json"):

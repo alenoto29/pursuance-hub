@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUN v2 — report sessione build 2026-06-10</title>
+<style>
+  :root { --bg:#0f1419; --card:#1a2129; --text:#e6e8ea; --muted:#8b949e;
+          --accent:#4fc3f7; --good:#4caf7d; --warn:#e0a84c; --bad:#e05d5d; }
+  body { margin:0; font:15px/1.6 -apple-system,system-ui,sans-serif;
+         background:var(--bg); color:var(--text); padding:32px; max-width:980px; margin:auto; }
+  h1 { font-size:24px; margin-bottom:4px; }
+  h2 { font-size:17px; color:var(--accent); margin:28px 0 10px; border-bottom:1px solid #2a323c; padding-bottom:6px; }
+  .sub { color:var(--muted); margin-bottom:24px; }
+  .card { background:var(--card); border-radius:10px; padding:16px 20px; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0; }
+  th, td { padding:6px 10px; text-align:left; border-bottom:1px solid #2a323c; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code { background:#11161c; padding:1px 6px; border-radius:4px; font-size:12.5px; color:#9ecbff; }
+  .ok { color:var(--good); font-weight:600; } .warn { color:var(--warn); font-weight:600; } .ko { color:var(--bad); font-weight:600; }
+  .pill { display:inline-block; background:rgba(79,195,247,.12); color:var(--accent);
+          border-radius:12px; padding:2px 10px; font-size:12px; font-weight:600; margin-right:6px; }
+  ul { margin:6px 0; padding-left:22px; } li { margin:3px 0; }
+  .big { font-size:30px; font-weight:700; color:var(--accent); }
+  .kpi { display:flex; gap:14px; flex-wrap:wrap; }
+  .kpi .card { flex:1; min-width:160px; text-align:center; margin:0; }
+  .kpi .lbl { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<h1>PUN forecast v2 — report sessione</h1>
+<div class="sub">2026-06-10 · branch <code>feature/pun-v2</code> · OpenSpec <code>add-pun-forecast-v2</code> · design lockato (ADR 2026-06-10), spike verificato, <b>proposal + implementazione core in un giorno</b></div>
+
+<div class="kpi">
+  <div class="card"><div class="big">33/41</div><div class="lbl">task OpenSpec completati</div></div>
+  <div class="card"><div class="big">58</div><div class="lbl">test verdi (16 v1 + 42 v2 nuovi)</div></div>
+  <div class="card"><div class="big">38.927</div><div class="lbl">ore PUN reali 2022→oggi, 0 gap / 0 dup</div></div>
+  <div class="card"><div class="big">6</div><div class="lbl">commit sul branch</div></div>
+</div>
+
+<h2>1 · Cosa esiste adesso (tutto nuovo, v1 intatta su main)</h2>
+<div class="card">
+<table>
+<tr><th>Pezzo</th><th>File</th><th>Cosa fa</th></tr>
+<tr><td><span class="pill">fetch</span>GME downloader condiviso</td><td><code>lib/gme_fetch.py</code></td><td>MGP elettrico + MGP-GAS, stesso endpoint parametrizzato. Header DNN hardcoded + <b>re-scrape automatico su 401</b>. Cache zip annuali incrementale (anno corrente = partial auto-sostituito).</td></tr>
+<tr><td><span class="pill">fetch</span>Serie canonica UTC</td><td><code>lib/canonical.py</code></td><td>Ricetta spike: <code>Ora</code> posizionale → UTC da mezzanotte locale. Filtra <code>MGPPrezzi15.xml</code>. Daily = media del giorno locale, derivata dall'orario.</td></tr>
+<tr><td><span class="pill">exog</span>Parser gas dedicato</td><td><code>lib/fetch_gas.py</code></td><td>Decimali col punto, skip prodotti senza scambi, pick day-ahead su sessioni multi-delivery, regola lag ≥2g con warn su staler.</td></tr>
+<tr><td><span class="pill">exog</span>Open-Meteo 2 API</td><td><code>lib/fetch_meteo.py</code></td><td>Previous Runs (<code>*_previous_day1..7</code> = lead onesto per training) + Forecast 16g (produzione). Cache JSON per città/anno. Throttle + retry su 429.</td></tr>
+<tr><td><span class="pill">exog</span>Orchestratore warn-skip</td><td><code>01_fetch_exog.py</code></td><td>Una fonte giù = feature NaN + warning, mai abort. Testato con tutte le fonti giù.</td></tr>
+<tr><td><span class="pill">features</span>Matrice direct-horizon</td><td><code>lib/matrix.py</code> + <code>02_build_features.py</code></td><td>Riga = (origine, ora target, orizzonte 1-7). <b>Information set strutturale</b>: lag PUN 1/2/7g dall'origine, gas ≤ origine−2, meteo = forecast emesso all'origine (lead=orizzonte), calendario+festivi deterministici. Lag minimi dichiarati in <code>FEATURE_MIN_LAG_DAYS</code>.</td></tr>
+<tr><td><span class="pill">modello</span>LightGBM quantile ×3</td><td><code>lib/model_q.py</code></td><td>p10/p50/p90, modello unico con feature <code>hour</code>+<code>horizon</code>, NaN nativi. Anti-crossing su ogni output. Fallback sklearn GBR marcato <code>DEGRADED</code> (imputazione mediana per ora×mese + indicator).</td></tr>
+<tr><td><span class="pill">modello</span>Calibrazione conforme</td><td><code>lib/model_q.py</code></td><td>CQR per-orizzonte su errori out-of-sample delle origini walk-forward; coverage onesta via crossfit 2-fold per origine; flag fuori target 75-85%.</td></tr>
+<tr><td><span class="pill">backtest</span>Walk-forward + gate</td><td><code>lib/backtest_v2.py</code></td><td>~52 origini settimanali, retrain a ogni origine, train solo target ≤ origine (testato). 3 baseline su origini identiche. Gate vs seasonal-naive daily (soglie config), <b>verdetto non bloccante</b>. Day-ahead orario = solo diagnostica.</td></tr>
+<tr><td><span class="pill">archivio</span>Writer schema v1</td><td><code>lib/archive.py</code></td><td><code>data/forecasts/&lt;origine&gt;.json</code> committati (eccezione gitignore verificata). 7 triplette daily, information_set, git sha + config hash, anchor. Idempotente pre-commit, mai tocca altre origini, <b>niente actuals dentro</b>.</td></tr>
+<tr><td><span class="pill">pipeline</span>Train + emissione</td><td><code>03_train_forecast.py</code></td><td>walk-forward → gate → calibrazione → fit finale → previsione origine live → archivio. Prophet solo trend 30g (no gate, no archivio).</td></tr>
+<tr><td><span class="pill">export</span>Dashboard prodotto</td><td><code>04_export.py</code> + <code>dashboard.html</code></td><td>dashboard.json: settimana prevista (triplette + % vs media settimana + ancora), track record ricostruito dall'archivio, tabelle gate/coverage, trend. HTML standalone, SVG inline, <b>zero CDN</b>.</td></tr>
+</table>
+</div>
+
+<h2>2 · Verifica su dati reali (stasera)</h2>
+<div class="card">
+<ul>
+<li class="ok">PUN GME 2022→2026-06-10: 38.927 ore, continuità UTC perfetta (gaps=0, dups=0) su 4.5 anni inclusi 9 cambi DST</li>
+<li class="ok">Gas MGP-GAS 2022→2026-06-09: serie sessioni completa, ultima sessione = ieri (lag 1g)</li>
+<li class="ok">Open-Meteo forecast 16g produzione: scaricato</li>
+<li class="warn">Open-Meteo Previous Runs (storico training): 429 Too Many Requests su tutte le 15 call annuali — le call annuali da 21 variabili pesano molto più di 1 nel rate limit free. Aggiunto throttle 3s + retry 65s, rilanciato in background. <b>Se ancora 429: primo task di domani</b> (la pipeline intanto gira con meteo NaN — LightGBM li gestisce, by design D5)</li>
+<li class="warn" id="bt-status">Walk-forward su dati reali (52 origini × retrain): lanciato in background a fine sessione — esito gate/coverage nel terminale o da rilanciare domani (<code>python3 03_train_forecast.py && python3 04_export.py</code>)</li>
+</ul>
+</div>
+
+<h2>3 · Commit sul branch (in ordine)</h2>
+<div class="card">
+<table>
+<tr><th>Commit</th><th>Contenuto</th></tr>
+<tr><td><code>043dde3</code></td><td>OpenSpec proposal (7 spec, design con D5 NaN-nativo / D6 schema archivio / D7 struttura 01_fetch_exog, 10 gruppi task) — su main, pre-branch</td></tr>
+<tr><td><code>2a9006a</code></td><td>GME fetch layer: downloader condiviso, cache incrementale, serie canonica UTC, test DST</td></tr>
+<tr><td><code>a2e8b32</code></td><td>Exogenous layer: parser gas, Open-Meteo previous-runs + 16d, orchestratore warn-skip</td></tr>
+<tr><td><code>f4c77a8</code></td><td>Feature matrix direct-horizon: lag dichiarati, test leakage/DST/festivi</td></tr>
+<tr><td><code>f68b5bd</code></td><td>Quantile model + walk-forward: anti-crossing, CQR conforme, 3 baseline, gate</td></tr>
+<tr><td><code>8eee41d</code></td><td>Archive + export + dashboard settimanale + config v2</td></tr>
+</table>
+<p class="sub">Più commit finale di sessione con backfill fixes + questo report. Nota deps: <code>lightgbm</code> su macOS richiede <code>brew install libomp</code> (fatto, annotato in requirements.txt).</p>
+</div>
+
+<h2>4 · Task rimanenti (8 di 41)</h2>
+<div class="card">
+<table>
+<tr><th>Task</th><th>Cosa</th><th>Nota</th></tr>
+<tr><td>10.1 (coda)</td><td>Backfill meteo previous-runs</td><td>429: rilanciare <code>python3 01_fetch_exog.py</code> (cache incrementale riparte da dove era) poi <b>rigenerare matrice</b> (<code>02_build_features.py</code>)</td></tr>
+<tr><td>10.2</td><td>Backtest completo expanding + confronto rolling-3y</td><td>2 run di <code>03_train_forecast.py</code> (flag <code>v2.train_window</code>); verificare gate + coverage 75-85; sanity-check scelta D5</td></tr>
+<tr><td>10.3</td><td>Prima previsione reale committata</td><td><code>data/forecasts/&lt;origine&gt;.json</code> — già emessa automaticamente da 03 se il run di stasera è andato; committarla</td></tr>
+<tr><td>8.1</td><td>Renumber finale + <code>run_all.py</code> v2</td><td>UN commit: elimina <code>01_build_features.py</code>/<code>02_train_forecast.py</code>/<code>03_export.py</code> v1, aggiorna run_all → 00/01/02/03/04 v2</td></tr>
+<tr><td>9.1-9.4</td><td>Migrazione esplicita 16 test v1</td><td>Tabella port/adapt/retire in <code>tests/MIGRATION.md</code>; i 16 girano ancora verdi oggi, la classificazione formale resta da scrivere</td></tr>
+<tr><td>10.4</td><td>Merge-prep + merge</td><td>delete <code>model_b.py</code>+<code>test_model_b.py</code>, merge su main, rollback = revert singolo</td></tr>
+<tr><td>8.3</td><td>Doc post-merge</td><td>Riga CLAUDE.md root + entry point progetto</td></tr>
+</table>
+</div>
+
+<h2>5 · Decisioni prese in sessione (dentro i binari lockati)</h2>
+<div class="card">
+<ul>
+<li><b>D5 risolta</b>: NaN meteo nativo, training dal 2022 (rolling-3y resta run di confronto, flip = 1 riga config)</li>
+<li><b>D6 risolta</b>: schema archivio v1 — daily-only, niente actuals, information_set auditabile, git sha + config hash</li>
+<li><b>D7 risolta</b>: orchestratore unico + lib per source; festivi senza fetch (lib offline)</li>
+<li>Lag PUN partono da origine−1 (spec): il daily dell'origine stessa è noto (asta D−1) ma tenuto fuori per ora — possibile tuning futuro <code>lag_0d</code></li>
+<li>Baseline persistence = valore del giorno-origine (noto dall'asta) — onesto e più forte di origine−1</li>
+<li>Calibrazione/coverage misurate sulle triplette <b>daily</b> (il prodotto), orario resta raw — coverage riportata via crossfit 2-fold per origine</li>
+</ul>
+</div>
+
+<div class="sub" style="margin-top:28px">Generato a fine sessione build · prompt di continuazione per domattina consegnato in chat e in <code>docs/superpowers/2026-06-11-pun-v2-continuation-prompt.md</code></div>
+</body>
+</html>
