@@ -66,7 +66,7 @@
 
 ## 10. Validation & cutover
 
-- [ ] 10.1 Backfill: fetch 2022→today (PUN + gas + meteo training history), build canonical series, verify continuity on every year
-- [ ] 10.2 Run full walk-forward backtest (expanding + rolling-3y comparison); record gate verdict and coverage in `dashboard.json`; sanity-check D5 choice (expanding vs rolling) against the comparison run
-- [ ] 10.3 Emit first real forecast at a live origin; commit first `data/forecasts/<origin>.json`
+- [x] 10.1 Backfill: fetch 2022→today (PUN + gas + meteo training history), build canonical series, verify continuity on every year
+- [x] 10.2 Run full walk-forward backtest (expanding + rolling-3y comparison); record gate verdict and coverage in `dashboard.json`; sanity-check D5 choice (expanding vs rolling) against the comparison run
+- [x] 10.3 Emit first real forecast at a live origin; commit first `data/forecasts/<origin>.json`
 - [ ] 10.4 Merge-prep commit: delete `model_b.py` + `test_model_b.py`; merge `feature/pun-v2` → `main`; v1 retired same commit; verify rollback = single merge revert
