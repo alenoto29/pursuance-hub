@@ -1,10 +1,11 @@
-"""Run the full PUN forecast pipeline: 00 -> 01 -> 02 -> 03."""
+"""Run the full PUN v2 pipeline: fetch -> exog -> matrix -> train/forecast -> export."""
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-STEPS = ["00_fetch_pun.py", "01_build_features.py", "02_train_forecast.py", "03_export.py"]
+STEPS = ["00_fetch_pun.py", "01_fetch_exog.py", "02_build_features.py",
+         "03_train_forecast.py", "04_export.py"]
 
 
 def main():
