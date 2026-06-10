@@ -66,6 +66,11 @@ def main():
         "trend_30d": forecast.get("trend_30d", []),
         "history": pun_daily.tail(120).to_dict(orient="records"),
     }
+
+    # optional: ENTSO-E with/without comparison (add-pun-entsoe-exog task 4.3)
+    cmp_path = tmp / "backtest_entsoe_comparison.json"
+    if cmp_path.exists():
+        dashboard["entsoe_comparison"] = json.loads(cmp_path.read_text()).get("verdict")
     out = HERE / cfg["paths"]["dashboard_json"]
     out.write_text(json.dumps(no_nan(dashboard), indent=1, default=str, allow_nan=False))
     print(f"OK: dashboard.json — weekly origin {forecast['origin']}, "

@@ -23,8 +23,8 @@
 
 ## 4. Backfill + honest comparison
 
-- [ ] 4.1 Copy `.tmp/backtest_v2.json` → `.tmp/backtest_v2_pre_entsoe.json` BEFORE touching the matrix
-- [ ] 4.2 Backfill 2022→today, rebuild `.tmp/matrix.csv`
-- [ ] 4.3 Walk-forward 52 origins rolling_3y with ENTSO-E features; compare per-horizon MAE vs baseline
-- [ ] 4.4 Verdict: adopt (improvement, all gates still pass) or shelve (`v2.entsoe_features: false`, fetch dormant). Report honestly either way
-- [ ] 4.5 If adopted AND origin date is new: live forecast + new archive file. Origin 2026-06-10 immutable — never rewrite
+- [x] 4.1 Copy `.tmp/backtest_v2.json` → `.tmp/backtest_v2_pre_entsoe.json` BEFORE touching the matrix
+- [x] 4.2 Backfill 2022→today, rebuild `.tmp/matrix.csv`
+- [x] 4.3 Walk-forward 52 origins rolling_3y with ENTSO-E features; compare per-horizon MAE vs baseline (without-run reproduces baseline exactly; .tmp/backtest_entsoe_comparison.json)
+- [x] 4.4 Verdict: **ADOPTED** — mean MAE delta -1.32%, D+1 -9.34%, D+4 -2.69% (thinnest gate margin 11.6%→14.0%), gate PASS all horizons; D+2/D+5/D+6 slightly worse (+0.5..+1.9%, noise). `v2.entsoe_features: true`
+- [x] 4.5 No new archive: adoption day = committed origin 2026-06-10 (immutable). ENTSO-E enters the product from the next origin run; dashboard shows the comparison card meanwhile

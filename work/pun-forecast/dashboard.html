@@ -87,6 +87,17 @@
     <table id="cov_table"></table>
     <p class="muted" id="diag"></p>
   </div>
+  <div class="card full" id="entsoe_card" style="display:none">
+    <h2 id="entsoe_title"></h2>
+    <div class="legend">
+      <span><i class="swatch" style="background:#8b949e"></i>senza dati di rete</span>
+      <span><i class="swatch" style="background:var(--accent)"></i>con dati di rete (ENTSO-E)</span>
+    </div>
+    <div id="entsoe_chart"></div>
+    <p class="muted">Stesso test onesto su 52 settimane, due volte: con e senza le previsioni di
+    domanda e produzione elettrica pubblicate dai gestori di rete europei (ENTSO-E). Il guadagno
+    più grande è sul giorno di domani, dove quelle previsioni esistono davvero in anticipo.</p>
+  </div>
   <div class="card full"><h2>Track record — previsto vs reale</h2>
     <div id="track_summary" class="muted"></div>
     <table id="track_table"></table>
@@ -155,7 +166,7 @@ function coverageChart(el, rows, w=520, h=190) {
   let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%">`;
   svg += `<rect x="${pad.l}" y="${Y(0.85)}" width="${w-pad.l-pad.r}" height="${Y(0.75)-Y(0.85)}"
           fill="rgba(76,175,125,.13)"/>`
-      + `<text x="${w-pad.r-4}" y="${Y(0.85)-4}" text-anchor="end" style="fill:var(--good)">obiettivo 75–85%</text>`;
+      + `<text x="${pad.l+6}" y="${Y(0.85)+11}" style="fill:var(--good)">obiettivo 75–85%</text>`;
   [0.6,0.7,0.75,0.8,0.85,0.9,1.0].forEach(v=>{
     svg += `<line x1="${pad.l}" x2="${w-pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a323c"/>`
         + `<text x="4" y="${Y(v)+3}">${Math.round(v*100)}%</text>`; });
@@ -213,6 +224,18 @@ fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   const da = bt.diagnostics && bt.diagnostics.hourly_day_ahead;
   document.getElementById("diag").textContent = da ?
     `Diagnostica motore (NON gate): day-ahead orario MAE ${fmt(da.mae,2)} €/MWh su ${da.n} ore.` : "";
+
+  // confronto con/senza ENTSO-E (presente solo se il comparison run esiste)
+  const ec = d.entsoe_comparison;
+  if (ec && ec.per_horizon) {
+    document.getElementById("entsoe_card").style.display = "";
+    document.getElementById("entsoe_title").textContent = ec.adopt
+      ? `I dati di rete elettrica migliorano la previsione (errore medio ${fmt(ec.mean_delta_pct,1)}%): adottati`
+      : `I dati di rete elettrica non migliorano la previsione: esclusi (il fetch resta dormiente)`;
+    const rows = Object.entries(ec.per_horizon).map(([h,r])=>({
+      h, model: r.mae_with, naive: r.mae_without, persistence: null}));
+    maeBarChart(document.getElementById("entsoe_chart"), rows, 1100, 200);
+  }
 
   // track record
   const t = d.track_record;
