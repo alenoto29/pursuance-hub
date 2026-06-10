@@ -22,10 +22,10 @@
 
 ## 4. Feature engineering (02_build_features)
 
-- [ ] 4.1 Implement training matrix builder: row = (origin, target hour, horizon 1-7), `hour` local + `horizon` features, all features vs information set of origin (design D2)
-- [ ] 4.2 Implement declared-lag enforcement (PUN ≥1d, gas ≥2d, meteo = lead-h forecast, calendar deterministic) — structural, not by convention; short PUN lags 1/2/7d hourly-aligned
-- [ ] 4.3 Calendar features in Europe/Rome from UTC series, holidays via `holidays` lib offline; NaN rows retained, target-less rows dropped
-- [ ] 4.4 Tests: leakage fixture (origin shift changes/NaNs every lag feature), lag-7 at horizon-7 reads origin−7 not target−7, DST boundary rows neither duplicated nor lost, holiday flag deterministic
+- [x] 4.1 Implement training matrix builder: row = (origin, target hour, horizon 1-7), `hour` local + `horizon` features, all features vs information set of origin (design D2)
+- [x] 4.2 Implement declared-lag enforcement (PUN ≥1d, gas ≥2d, meteo = lead-h forecast, calendar deterministic) — structural, not by convention; short PUN lags 1/2/7d hourly-aligned
+- [x] 4.3 Calendar features in Europe/Rome from UTC series, holidays via `holidays` lib offline; NaN rows retained, target-less rows dropped
+- [x] 4.4 Tests: leakage fixture (origin shift changes/NaNs every lag feature), lag-7 at horizon-7 reads origin−7 not target−7, DST boundary rows neither duplicated nor lost, holiday flag deterministic
 
 ## 5. Quantile model + calibration (03_train_forecast)
 

@@ -1,0 +1,150 @@
+"""Feature matrix, direct horizon strategy (design add-pun-forecast-v2 D2).
+
+One row per (origin, target hour, horizon 1-7). Every feature is computed
+against the information set of the origin BY CONSTRUCTION, with declared
+minimum lags in FEATURE_MIN_LAG_DAYS:
+  - PUN lags: target_ts - (h+k)*24h  ==  ~same hour of origin-k  (k = 1,2,7)
+  - daily-mean lags / rolling: daily means of days <= origin-1
+  - gas: latest MGP-GAS session <= origin-2 (forward-filled series)
+  - meteo: forecast EMITTED on the origin day (previous_day{h} columns for
+    training, current 16d forecast for production) — never observations
+  - calendar: deterministic on the target (lag 0)
+"""
+import datetime as dt
+from zoneinfo import ZoneInfo
+
+import holidays as holidays_lib
+import numpy as np
+import pandas as pd
+
+ROME = ZoneInfo("Europe/Rome")
+HORIZONS = tuple(range(1, 8))
+METEO_VARS = ["temperature_2m", "wind_speed_10m", "shortwave_radiation"]
+CITIES = ["milano", "roma", "napoli"]
+PUN_LAGS = (1, 2, 7)
+DMEAN_LAGS = (1, 2, 7)
+GAS_MIN_LAG_DAYS = 2
+
+CALENDAR_COLS = ["horizon", "hour", "dow", "month", "doy", "is_weekend", "is_holiday"]
+METEO_COLS = [f"{v}_fc_{c}" for v in METEO_VARS for c in CITIES]
+PUN_COLS = ([f"pun_lag_{k}d" for k in PUN_LAGS]
+            + [f"pun_dmean_lag{k}" for k in DMEAN_LAGS] + ["pun_droll7"])
+FEATURE_COLS = CALENDAR_COLS + PUN_COLS + ["gas_da"] + METEO_COLS
+
+FEATURE_MIN_LAG_DAYS = {
+    **{c: 0 for c in CALENDAR_COLS},          # deterministic
+    **{f"pun_lag_{k}d": k for k in PUN_LAGS},
+    **{f"pun_dmean_lag{k}": k for k in DMEAN_LAGS},
+    "pun_droll7": 1,
+    "gas_da": GAS_MIN_LAG_DAYS,
+    **{c: 0 for c in METEO_COLS},             # forecast emitted at origin, lead = horizon
+}
+
+
+def _holidays_for(years):
+    return holidays_lib.country_holidays("IT", years=sorted(set(years)))
+
+
+def _gas_series(gas_df):
+    """Forward-filled daily series: value at date D = latest session <= D."""
+    if gas_df is None or gas_df.empty:
+        return None
+    s = pd.Series(gas_df["price"].to_numpy(),
+                  index=pd.to_datetime(gas_df["session"])).sort_index()
+    full = pd.date_range(s.index.min(), s.index.max() + pd.Timedelta(days=30), freq="D")
+    return s.groupby(level=0).last().reindex(full).ffill()
+
+
+def _frame_for_horizon(ts_index, h, s, daily, droll7, gas_s, hol, meteo_getter):
+    """Features for all target hours in ts_index at horizon h. No y column."""
+    loc = ts_index.tz_convert(ROME)
+    f = pd.DataFrame({"ts_utc": ts_index})
+    f["horizon"] = h
+    f["hour"] = loc.hour
+    f["dow"] = loc.dayofweek
+    f["month"] = loc.month
+    f["doy"] = loc.dayofyear
+    f["is_weekend"] = (loc.dayofweek >= 5).astype(int)
+    dates = [t.date() for t in loc]
+    f["is_holiday"] = [int(d in hol) for d in dates]
+    f["origin_date"] = pd.to_datetime(dates) - pd.Timedelta(days=h)
+
+    for k in PUN_LAGS:
+        f[f"pun_lag_{k}d"] = s.reindex(ts_index - pd.Timedelta(hours=24 * (h + k))).to_numpy()
+    for k in DMEAN_LAGS:
+        f[f"pun_dmean_lag{k}"] = daily.reindex(f["origin_date"] - pd.Timedelta(days=k)).to_numpy()
+    f["pun_droll7"] = droll7.reindex(f["origin_date"] - pd.Timedelta(days=1)).to_numpy()
+
+    if gas_s is not None:
+        f["gas_da"] = gas_s.reindex(f["origin_date"] - pd.Timedelta(days=GAS_MIN_LAG_DAYS)).to_numpy()
+    else:
+        f["gas_da"] = np.nan
+
+    meteo = meteo_getter(ts_index, h)
+    for col in METEO_COLS:
+        f[col] = meteo[col].to_numpy() if (meteo is not None and col in meteo) else np.nan
+    return f
+
+
+def _pun_context(canon):
+    s = canon.sort_values("ts_utc").set_index("ts_utc")["pun"]
+    loc_dates = [t.date() for t in s.index.tz_convert(ROME)]
+    daily = s.groupby(pd.to_datetime(loc_dates)).mean()
+    droll7 = daily.rolling(7, min_periods=7).mean()
+    return s, daily, droll7
+
+
+def _training_meteo_getter(meteo_train):
+    def getter(ts_index, h):
+        if meteo_train is None or meteo_train.empty:
+            return None
+        rename = {f"{v}_prev_day{h}_{c}": f"{v}_fc_{c}" for v in METEO_VARS for c in CITIES}
+        avail = [c for c in rename if c in meteo_train.columns]
+        return meteo_train.reindex(ts_index)[avail].rename(columns=rename)
+    return getter
+
+
+def _production_meteo_getter(meteo_forecast):
+    def getter(ts_index, h):
+        if meteo_forecast is None or meteo_forecast.empty:
+            return None
+        rename = {f"{v}_{c}": f"{v}_fc_{c}" for v in METEO_VARS for c in CITIES}
+        avail = [c for c in rename if c in meteo_forecast.columns]
+        return meteo_forecast.reindex(ts_index)[avail].rename(columns=rename)
+    return getter
+
+
+def build_training_matrix(canon, gas_df=None, meteo_train=None, horizons=HORIZONS):
+    """canon[ts_utc, pun] (+ exog) -> matrix with origin_date, ts_utc, y, FEATURE_COLS.
+
+    Rows with NaN features are retained (LightGBM handles them); rows without
+    a target y do not exist by construction (targets come from canon itself).
+    """
+    s, daily, droll7 = _pun_context(canon)
+    gas_s = _gas_series(gas_df)
+    hol = _holidays_for([d.year for d in daily.index] + [daily.index[-1].year + 1])
+    getter = _training_meteo_getter(meteo_train)
+    frames = []
+    for h in horizons:
+        f = _frame_for_horizon(s.index, h, s, daily, droll7, gas_s, hol, getter)
+        f["y"] = s.to_numpy()
+        frames.append(f)
+    return pd.concat(frames, ignore_index=True)
+
+
+def build_origin_matrix(canon, gas_df, meteo_forecast, origin_date, horizons=HORIZONS):
+    """Feature matrix for a live origin: targets = all local hours of
+    origin+1 .. origin+7 (DST-aware row counts). No y column."""
+    s, daily, droll7 = _pun_context(canon)
+    gas_s = _gas_series(gas_df)
+    hol = _holidays_for([origin_date.year, origin_date.year + 1])
+    getter = _production_meteo_getter(meteo_forecast)
+    frames = []
+    for h in horizons:
+        d = origin_date + dt.timedelta(days=h)
+        start = dt.datetime(d.year, d.month, d.day, tzinfo=ROME).astimezone(dt.timezone.utc)
+        d2 = d + dt.timedelta(days=1)
+        end = dt.datetime(d2.year, d2.month, d2.day, tzinfo=ROME).astimezone(dt.timezone.utc)
+        ts = pd.date_range(start, end - pd.Timedelta(hours=1), freq="h", tz="UTC")
+        frames.append(_frame_for_horizon(ts, h, s, daily, droll7, gas_s, hol, getter))
+    return pd.concat(frames, ignore_index=True)
