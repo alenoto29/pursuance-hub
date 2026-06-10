@@ -24,6 +24,11 @@
   .badge.fail { background:rgba(224,93,93,.15); color:var(--bad); }
   svg text { fill:var(--muted); font-size:10px; }
   .muted { color:var(--muted); }
+  .explain p { margin:0 0 10px; max-width:920px; }
+  .explain b { color:var(--text); }
+  .legend { font-size:12px; color:var(--muted); margin:4px 0 8px; }
+  .legend span { display:inline-block; margin-right:14px; }
+  .swatch { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
   @media (max-width:900px){ .grid{grid-template-columns:1fr;} }
 </style>
 </head>
@@ -31,15 +36,54 @@
 <h1>PUN — previsione settimanale D+1..D+7</h1>
 <div class="sub" id="sub">caricamento…</div>
 <div class="grid">
+  <div class="card full" id="spiegone">
+    <h2>Come funziona, spiegato semplice</h2>
+    <div class="explain">
+      <p><b>Cos'è il PUN?</b> È il prezzo dell'elettricità all'ingrosso in Italia: quanto costa
+      un "pacchetto" di energia (un megawattora) per chi la compra in grande quantità. Cambia ogni
+      giorno, come il prezzo della frutta al mercato: se tutti accendono i condizionatori o il gas
+      costa caro, sale; in un weekend mite, scende.</p>
+      <p><b>Cosa prevede questa pagina?</b> Il prezzo medio di ciascuno dei <b>prossimi 7 giorni</b>.
+      Per ogni giorno non diamo un numero solo ma <b>tre</b>: uno <b>ottimista</b> (p10), uno
+      <b>centrale</b> (p50, la previsione vera e propria) e uno <b>pessimista</b> (p90). È come dire
+      "domani tra 24 e 28 gradi, probabilmente 26": la forchetta dice quanto siamo sicuri.
+      Più si va lontano nei giorni, più la forchetta si allarga — esattamente come le previsioni meteo.</p>
+      <p><b>Come sappiamo che funziona?</b> L'abbiamo messo alla prova nel modo più onesto possibile:
+      siamo "tornati indietro nel tempo" in 52 settimane diverse dell'ultimo anno, e in ognuna abbiamo
+      fatto la previsione usando <b>solo</b> le informazioni disponibili quel giorno — mai dati dal
+      futuro. Poi abbiamo confrontato con due rivali semplicissimi: <i>«domani il prezzo sarà come
+      oggi»</i> e <i>«sarà come lo stesso giorno della settimana scorsa»</i>. Se un modello complicato
+      non batte nemmeno questi, non serve a niente.</p>
+      <p><b>Cosa significa il "gate"?</b> È il semaforo di pubblicazione: la previsione si pubblica
+      solo se batte il rivale "come 7 giorni fa" su <b>tutti e 7</b> i giorni, con un margine minimo.
+      Niente trucchi: se un giorno il modello non supera l'asticella, il semaforo è rosso e lo dichiariamo.</p>
+      <p><b>E la "coverage"?</b> Misura quante volte il prezzo vero è caduto davvero dentro la
+      forchetta ottimista–pessimista. L'obiettivo è il 75–85%: se fosse il 100% la forchetta sarebbe
+      inutilmente larga ("domani tra 0 e 1000 €"), se fosse il 50% sarebbe troppo stretta e
+      inaffidabile. Quando un giorno è fuori obiettivo (succede), lo vedi segnato in rosso qui sotto:
+      preferiamo un numero vero a uno bello.</p>
+    </div>
+  </div>
   <div class="card full"><h2>Settimana prevista (banda p10–p90, livello ancorato all'ultima settimana nota)</h2>
     <div id="weekly_chart"></div>
     <table id="weekly_table"></table>
+  </div>
+  <div class="card full"><h2>Il modello sbaglia meno delle alternative ingenue, su tutti e 7 i giorni</h2>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--accent)"></i>modello</span>
+      <span><i class="swatch" style="background:#8b949e"></i>«come 7 giorni fa» (il rivale del gate)</span>
+      <span><i class="swatch" style="background:#5a6470"></i>«domani come oggi»</span>
+    </div>
+    <div id="mae_chart"></div>
+    <p class="muted">Errore medio in €/MWh (più basso = meglio), misurato su 52 settimane di prove
+    oneste: a ogni prova il modello vedeva solo i dati disponibili quel giorno.</p>
   </div>
   <div class="card"><h2>Backtest — gate vs seasonal-naive (daily)</h2>
     <div id="gate_badge"></div>
     <table id="gate_table"></table>
   </div>
-  <div class="card"><h2>Coverage banda calibrata (target 75–85%)</h2>
+  <div class="card"><h2>Quante volte il prezzo vero cade nella forchetta (obiettivo 75–85%)</h2>
+    <div id="cov_chart"></div>
     <table id="cov_table"></table>
     <p class="muted" id="diag"></p>
   </div>
@@ -76,7 +120,55 @@ function lineChart(el, series, w=1100, h=240) {
   el.innerHTML = svg;
 }
 
-fetch("dashboard.json").then(r => r.json()).then(d => {
+function maeBarChart(el, horizons, w=1100, h=230) {
+  // horizons: [{h, model, naive, persistence}] — grouped bars, inline SVG
+  const pad = {l:46, r:12, t:14, b:26};
+  const vals = horizons.flatMap(r => [r.model, r.naive, r.persistence]).filter(v => v != null);
+  const ymax = Math.max(...vals) * 1.12 || 1;
+  const Y = v => pad.t + (h - pad.t - pad.b) * (1 - v / ymax);
+  const groupW = (w - pad.l - pad.r) / horizons.length, barW = groupW / 4.2;
+  const colors = {model:"var(--accent)", naive:"#8b949e", persistence:"#5a6470"};
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+  for (let g=0; g<5; g++){ const v = g*ymax/4;
+    svg += `<line x1="${pad.l}" x2="${w-pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a323c"/>`
+        + `<text x="4" y="${Y(v)+3}">${v.toFixed(0)}</text>`; }
+  horizons.forEach((r,i)=>{
+    const x0 = pad.l + i*groupW + groupW/2;
+    [["model",r.model],["naive",r.naive],["persistence",r.persistence]].forEach(([k,v],j)=>{
+      if (v == null) return;
+      const x = x0 + (j-1.5)*barW + barW*0.1;
+      svg += `<rect x="${x}" y="${Y(v)}" width="${barW*0.85}" height="${Y(0)-Y(v)}" fill="${colors[k]}" rx="2"/>`;
+      if (k === "model")
+        svg += `<text x="${x+barW*0.42}" y="${Y(v)-4}" text-anchor="middle" style="fill:var(--accent)">${v.toFixed(1)}</text>`;
+    });
+    svg += `<text x="${x0}" y="${h-8}" text-anchor="middle">D+${r.h}</text>`;
+  });
+  el.innerHTML = svg + `</svg>`;
+}
+
+function coverageChart(el, rows, w=520, h=190) {
+  // rows: [{horizon, coverage, in_target}] — dots vs the 75-85% target band
+  const pad = {l:46, r:12, t:12, b:26};
+  const ymin = 0.55, ymax = 1.0;
+  const Y = v => pad.t + (h - pad.t - pad.b) * (1 - (v - ymin) / (ymax - ymin));
+  const X = i => pad.l + (i + .5) * (w - pad.l - pad.r) / rows.length;
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+  svg += `<rect x="${pad.l}" y="${Y(0.85)}" width="${w-pad.l-pad.r}" height="${Y(0.75)-Y(0.85)}"
+          fill="rgba(76,175,125,.13)"/>`
+      + `<text x="${w-pad.r-4}" y="${Y(0.85)-4}" text-anchor="end" style="fill:var(--good)">obiettivo 75–85%</text>`;
+  [0.6,0.7,0.75,0.8,0.85,0.9,1.0].forEach(v=>{
+    svg += `<line x1="${pad.l}" x2="${w-pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a323c"/>`
+        + `<text x="4" y="${Y(v)+3}">${Math.round(v*100)}%</text>`; });
+  rows.forEach((r,i)=>{
+    const c = r.in_target ? "var(--good)" : "var(--bad)";
+    svg += `<circle cx="${X(i)}" cy="${Y(r.coverage)}" r="5" fill="${c}"/>`
+        + `<text x="${X(i)}" y="${Y(r.coverage)-9}" text-anchor="middle" style="fill:${c}">${Math.round(r.coverage*100)}%</text>`
+        + `<text x="${X(i)}" y="${h-8}" text-anchor="middle">D+${r.horizon}</text>`;
+  });
+  el.innerHTML = svg + `</svg>`;
+}
+
+fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   const wk = d.weekly, bt = d.backtest;
   document.getElementById("sub").textContent =
     `origine ${wk.origin} · modello ${wk.model.name} (${wk.model.code_version}) · ` +
@@ -104,7 +196,16 @@ fetch("dashboard.json").then(r => r.json()).then(d => {
       `<td>${fmt(r.mae_seasonal_naive,2)}</td><td>${r.improvement==null?"—":fmt(r.improvement*100)+"%"}</td>`+
       `<td>${fmt(r.threshold*100,0)}%</td><td class="${r.pass?"pass":"fail"}">${r.pass?"PASS":"FAIL"}</td></tr>`).join("");
 
+  // MAE modello vs baselines per orizzonte
+  const baseN = bt.baselines_daily || {};
+  const maeRows = Object.entries(g.per_horizon).map(([h,r])=>({
+    h, model: r.mae_model, naive: r.mae_seasonal_naive,
+    persistence: ((baseN.persistence||{})[h]||{}).mae }));
+  maeBarChart(document.getElementById("mae_chart"), maeRows);
+
   // coverage banda calibrata
+  if (bt.coverage_calibrated && bt.coverage_calibrated.length)
+    coverageChart(document.getElementById("cov_chart"), bt.coverage_calibrated);
   document.getElementById("cov_table").innerHTML =
     "<tr><th>orizzonte</th><th>coverage</th><th>n</th><th>in target</th></tr>" +
     (bt.coverage_calibrated||[]).map(r=>`<tr><td>D+${r.horizon}</td><td>${fmt(r.coverage*100)}%</td>`+

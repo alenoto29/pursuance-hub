@@ -19,6 +19,18 @@ from lib.archive import read_archive, build_track_record
 HERE = Path(__file__).parent
 
 
+def no_nan(obj):
+    """NaN/Inf -> None recursively: browsers reject NaN literals in JSON
+    (older .tmp metric files may still carry them)."""
+    if isinstance(obj, dict):
+        return {k: no_nan(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [no_nan(v) for v in obj]
+    if isinstance(obj, float) and (obj != obj or obj in (float("inf"), float("-inf"))):
+        return None
+    return obj
+
+
 def weekly_view(forecast_payload):
     weekly = forecast_payload["weekly"]
     days = weekly["daily"]
@@ -55,7 +67,7 @@ def main():
         "history": pun_daily.tail(120).to_dict(orient="records"),
     }
     out = HERE / cfg["paths"]["dashboard_json"]
-    out.write_text(json.dumps(dashboard, indent=1, default=str))
+    out.write_text(json.dumps(no_nan(dashboard), indent=1, default=str, allow_nan=False))
     print(f"OK: dashboard.json — weekly origin {forecast['origin']}, "
           f"{track['n_forecasts']} archived forecasts, gate "
           f"{'PASS' if backtest['gate']['pass'] else 'FAIL'} -> {out}")

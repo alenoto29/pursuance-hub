@@ -107,9 +107,11 @@ def _metrics(y, pred):
     y, err = y[mask], err[mask]
     if len(err) == 0:
         return {"mae": None, "rmse": None, "mape": None, "n": 0}
+    # zero-price hours would make mape NaN (invalid JSON downstream): nanmean
+    mape = np.nanmean(np.abs(err / np.where(y == 0, np.nan, y))) * 100
     return {"mae": float(np.mean(np.abs(err))),
             "rmse": float(np.sqrt(np.mean(err ** 2))),
-            "mape": float(np.mean(np.abs(err / np.where(y == 0, np.nan, y))) * 100),
+            "mape": float(mape) if np.isfinite(mape) else None,
             "n": int(len(err))}
 
 
