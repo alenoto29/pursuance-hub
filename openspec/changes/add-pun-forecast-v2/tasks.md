@@ -29,19 +29,19 @@
 
 ## 5. Quantile model + calibration (03_train_forecast)
 
-- [ ] 5.1 Implement LightGBM quantile ×3 (alpha .1/.5/.9) single-model training with native NaN; sklearn GBR fallback path with median-by-(hour,month) imputation + missing indicators, `model.name` marks degraded mode
-- [ ] 5.2 Implement anti-crossing sort applied to every output path (forecast, backtest, archive)
-- [ ] 5.3 Implement per-horizon conformal calibration on origin-grouped out-of-sample errors; coverage measurement per horizon with 75–85% flagging
+- [x] 5.1 Implement LightGBM quantile ×3 (alpha .1/.5/.9) single-model training with native NaN; sklearn GBR fallback path with median-by-(hour,month) imputation + missing indicators, `model.name` marks degraded mode
+- [x] 5.2 Implement anti-crossing sort applied to every output path (forecast, backtest, archive)
+- [x] 5.3 Implement per-horizon conformal calibration on origin-grouped out-of-sample errors; coverage measurement per horizon with 75–85% flagging
 - [ ] 5.4 Keep `model_a.py` (Prophet) wired only to the 30-day daily trend output; no gate/archive participation
-- [ ] 5.5 Tests: 3 artifacts exactly, NaN training succeeds, crossed quantiles sorted, calibration per-horizon offsets differ, daily product = 7 triplets aggregated from hourly, fallback marks name
+- [x] 5.5 Tests: 3 artifacts exactly, NaN training succeeds, crossed quantiles sorted, calibration per-horizon offsets differ, daily product = 7 triplets aggregated from hourly, fallback marks name
 
 ## 6. Walk-forward backtest + gate
 
-- [ ] 6.1 Implement weekly-origin walk-forward (~52 origins, retrain per origin, train only ≤ origin), expanding default + `train_window: rolling_3y` config flag with side-by-side reporting
-- [ ] 6.2 Implement the 3 baselines (persistence, seasonal-naive-7d, rolling-mean-7d) on identical (origin, horizon) sets
-- [ ] 6.3 Implement metrics MAE/RMSE/MAPE per horizon 1-7, daily and hourly separately; hourly day-ahead under diagnostics section
-- [ ] 6.4 Implement gate evaluation (beat seasonal-naive daily on ALL horizons, ≥15% D+1-2, ≥5-10% D+5-7, thresholds in config) → verdict in backtest output, non-blocking
-- [ ] 6.5 Tests: origin isolation (no training rows > origin), baseline alignment (same origin set), gate fail-on-one-horizon → overall FAIL + pipeline completes, window flag changes training span
+- [x] 6.1 Implement weekly-origin walk-forward (~52 origins, retrain per origin, train only ≤ origin), expanding default + `train_window: rolling_3y` config flag with side-by-side reporting
+- [x] 6.2 Implement the 3 baselines (persistence, seasonal-naive-7d, rolling-mean-7d) on identical (origin, horizon) sets
+- [x] 6.3 Implement metrics MAE/RMSE/MAPE per horizon 1-7, daily and hourly separately; hourly day-ahead under diagnostics section
+- [x] 6.4 Implement gate evaluation (beat seasonal-naive daily on ALL horizons, ≥15% D+1-2, ≥5-10% D+5-7, thresholds in config) → verdict in backtest output, non-blocking
+- [x] 6.5 Tests: origin isolation (no training rows > origin), baseline alignment (same origin set), gate fail-on-one-horizon → overall FAIL + pipeline completes, window flag changes training span
 
 ## 7. Archive + export (04_export)
 
