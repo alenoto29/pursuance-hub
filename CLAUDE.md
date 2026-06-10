@@ -94,7 +94,7 @@ pursuance/      → scratch output LLM esterni (kimi, deepseek). Non operativi.
 jarvis/         → launcher mattutino (script `jarvis`/`radio`/`coffee` + `startup.json` + `dashboard/`) — vedi § Jarvis launcher
 ```
 
-Note root-level: `skills-overview.html` = visualization generata (non operativo); `page-checker/` = audit tool pagine papernest.it (readability + heading + internal-link), autocontenuto dal 2026-06: script in `page-checker/Script pyton/` (`compute_gulpease.py` indice Gulpease target 55-70, `preprocess_link_pool.py` genera `references/link_pool.json` da CSV — eseguire prima di audit link, `score_headings.py`), regole audit in `page-checker/references/` (internal-linking, spam-detection, pattern italiani), output audit in `page-checker/scratch/` (HTML/MD throwaway). Copia portabile in `work/team-kit/page-checker/`. Root `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway. Non modificare senza richiesta esplicita.
+Note root-level: `skills-overview.html` = visualization generata (non operativo); `page-checker/` = audit tool pagine papernest.it (readability + heading + internal-link), autocontenuto dal 2026-06: script in `page-checker/Script pyton/` (`compute_gulpease.py` indice Gulpease target 55-70, `preprocess_link_pool.py` genera `references/link_pool.json` da CSV — eseguire prima di audit link, `score_headings.py`), regole audit in `page-checker/references/` (internal-linking, spam-detection, pattern italiani), output audit in `page-checker/scratch/` (HTML/MD/JSON throwaway, non committare; qui vive `extract_article_audit.py`). Subdir: `split-audit/` = audit a 2 stadi (pillar text-only su Ollama → `claims.json` → fact-check Opus/Sonnet, vedi README locale); `benchmark/` = prompt set benchmark open model (Kimi/GLM/MiniMax, README + REPORT_CONTRACT.md); `input/`, `URL-da-check/`, `Altro/` = input/draft. Copia portabile in `work/team-kit/page-checker/`. Root `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` (root) = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
 
 `AGENTS.md` (root) = symlink a CLAUDE.md per tool agent non-Claude (Codex/Copilot/Gemini). Sync automatico, niente azione richiesta.
 
@@ -166,7 +166,7 @@ Nota: i husk top-level `work/outreach-publishers/` e `work/outreach-engine/` son
 | report-writer | `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` | CLAUDE.md (stage 3-5 pipeline report off-page: consuma Brief consultant + pick → Report `.docx` in 3 draft con gate umano. **Trigger**: `report-draft <topic> [\| angle: <x> \| analyses: <ids>]`. 3 skill: `report-deep-draft` (numeri da tool deterministici, MAI LLM) → `report-visual-draft` (grafici matplotlib + italian-proofreader) → `report-final-draft` (deliverable pulito). OpenSpec `openspec/changes/add-report-writer-pipeline/`) |
 | arera | `work/arera/` | CLAUDE.md |
 | costanti | `work/costanti/` | CLAUDE.md |
-| x-or-y | `work/x or Y/` (path con spazio — quotare: `cd "work/x or Y/"`) | SPEC.md + CURRENT_STATE.md + DEPLOY_CHECKLIST.md |
+| x-or-y | `work/x or Y/` (path con spazio — quotare: `cd "work/x or Y/"`) | CLAUDE.md + README.md (SPEC/CURRENT_STATE/DEPLOY_CHECKLIST rimossi) |
 | seo-dashboard | `work/seo-dashboard/` | README.md (dashboard SEO team HTML locale: `index.html` + `ingest/` + `data/` + `serve.sh`, mix Grafana/Strapi) |
 | seo-audit | `work/skills/seo-audit/` | CLAUDE.md |
 | audit | `work/audit/` | CLAUDE.md |
@@ -190,9 +190,9 @@ Nota: i husk top-level `work/outreach-publishers/` e `work/outreach-engine/` son
 | new-transcript | `work/new-transcript/` | CLAUDE.md + spec/plan `docs/superpowers/{specs,plans}/2026-05-27-new-transcript-call-analysis*`. Pipeline pain-point su 1936 transcript CSV (293 convert / 1643 no_convert) → dashboard HTML. Step `00_load_split` → `05_dashboard`, DeepSeek V4 Flash overnight via bash loop. Smoke: `python3 scripts/run_smoke.py`. Gotcha: `client_e > 0.75` = converti (non binario) |
 | fix-revamp-acq | `work/fix-revamp-acq/` | CLAUDE.md + skill obbligatoria `skills/fix-revamp-page-updater/SKILL.md`. Fix pagine fornitori energia (HTML locali) post-audit. Subdir `a2a/` (ex `a2a-seo-audit/`, migrato 2026-05-28) + `edison/` |
 | cmo-onboarding | `work/cmo-onboarding/` | CLAUDE.md (materiali onboarding Claude Cowork/Code spec-driven) |
-| pun-forecast | `work/pun-forecast/` | — (pipeline PUN previsionale: `run_all.py` orchestra `00_fetch_pun.py` → `01_build_features.py` → `02_train_forecast.py` → `03_export.py` → `dashboard.html`. GBM v2, backtest 90d, config in `config.yaml`, test suite in `tests/`, nessun CLAUDE.md locale) |
+| pun-forecast | `work/pun-forecast/` | — (pipeline PUN v2, prodotto settimanale: `run_all.py` orchestra `00_fetch_pun` → `01_fetch_exog` → `02_build_features` → `03_train_forecast` → `04_export` → `dashboard.html`. 7 triplette daily p10/p50/p90, LightGBM quantile + CQR, walk-forward 52 origini `rolling_3y`, gate vs seasonal-naive, archivio committato `data/forecasts/<origine>.json` (immutabile post-commit). Deps `.venv` + `brew install libomp`. ADR `vault/decisions/2026-06-10_pun-v2-weekly-product-honest-backtest.md`, spec `openspec/changes/add-pun-forecast-v2/`, test in `tests/` (49), nessun CLAUDE.md locale) |
 | 29 | `personal/29/` | CLAUDE.md |
-| study/* | `study/` | — (`python/` ha skill `exercise-reviewer`; `lipari-complex26/` = pre-corso ML interattivo Lipari Complex26 2026-06-28, HTML gated con quiz + progress localStorage; nessun PIANO.md attivo) |
+| study/* | `study/` | — (`python/` ha skill `exercise-reviewer`; `architettura/PIANO.md` = corso 4 settimane architettura spec-driven, materiali giornalieri in `materiali/giorno-01..10` + `indice-corso.html`; `lipari-complex26/` = pre-corso ML interattivo Lipari Complex26 2026-06-28, HTML gated con quiz + progress localStorage) |
 
 Progetti inattivi → [`work/PROJECTS_INACTIVE.md`](work/PROJECTS_INACTIVE.md)
 

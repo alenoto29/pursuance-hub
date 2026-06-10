@@ -55,7 +55,7 @@
 
 - [x] 8.1 Renumber scripts to final layout (00_fetch_pun / 01_fetch_exog / 02_build_features / 03_train_forecast / 04_export) in ONE commit at end of branch; update `run_all.py`
 - [x] 8.2 Reshape `config.yaml`: horizons 1-7, gate thresholds, train_window flag, calibration target, cities/variables, paths (incl. `data/forecasts/`), ENTSO-E commented placeholder
-- [ ] 8.3 Update `work/pun-forecast` docs pointer + root CLAUDE.md project-table row for the v2 pipeline shape (after merge)
+- [x] 8.3 Update `work/pun-forecast` docs pointer + root CLAUDE.md project-table row for the v2 pipeline shape (after merge)
 
 ## 9. v1 test migration (explicit, one-by-one)
 
