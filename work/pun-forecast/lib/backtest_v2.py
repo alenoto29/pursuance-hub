@@ -30,6 +30,18 @@ def _target_date_col(matrix):
     return matrix["ts_utc"].dt.tz_convert("Europe/Rome").dt.normalize().dt.tz_localize(None)
 
 
+def train_slice(matrix, origin, train_window="expanding"):
+    """Training rows legal at `origin`: realized targets with local date <=
+    origin, optionally restricted to the last ROLLING_DAYS. Shared by the
+    walk-forward and the live fit in 03_train_forecast (same evidence base)."""
+    target_date = (matrix["target_date"] if "target_date" in matrix
+                   else _target_date_col(matrix))
+    train = matrix[target_date <= origin]
+    if train_window == "rolling_3y":
+        train = train[target_date.loc[train.index] > origin - pd.Timedelta(days=ROLLING_DAYS)]
+    return train.dropna(subset=["y"])
+
+
 def run_walk_forward(matrix, origins=None, train_window="expanding",
                      params=None, force_fallback=False):
     """Returns (hourly_preds, daily_preds) DataFrames with origin, horizon,
@@ -40,10 +52,7 @@ def run_walk_forward(matrix, origins=None, train_window="expanding",
         origins = weekly_origins(matrix)
     hourly_parts = []
     for origin in origins:
-        train = matrix[matrix["target_date"] <= origin]
-        if train_window == "rolling_3y":
-            train = train[train["target_date"] > origin - pd.Timedelta(days=ROLLING_DAYS)]
-        train = train.dropna(subset=["y"])
+        train = train_slice(matrix, origin, train_window)
         test = matrix[matrix["origin_date"] == origin].dropna(subset=["y"])
         if train.empty or test.empty:
             continue

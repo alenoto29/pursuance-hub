@@ -55,6 +55,22 @@ def test_window_flag_changes_training_span(monkeypatch):
     assert n_roll < n_exp
 
 
+def test_train_slice_honors_window_for_live_fit(monkeypatch):
+    """03_train_forecast's final fit must use the same windowing as the
+    walk-forward, else the product model contradicts the backtest evidence."""
+    canon = make_canon(days=90)
+    matrix = build_training_matrix(canon)
+    origin = matrix["origin_date"].max()
+
+    monkeypatch.setattr(bt, "ROLLING_DAYS", 30)
+    full = bt.train_slice(matrix, origin, "expanding")
+    rolled = bt.train_slice(matrix, origin, "rolling_3y")
+    assert len(rolled) < len(full)
+    cutoff = origin - pd.Timedelta(days=30)
+    assert (bt._target_date_col(rolled) > cutoff).all()
+    assert full["y"].notna().all() and rolled["y"].notna().all()
+
+
 def test_baseline_alignment_identical_origin_horizon_sets():
     canon = make_canon(days=80)
     daily = (pd.DataFrame({

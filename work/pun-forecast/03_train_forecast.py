@@ -22,7 +22,7 @@ from lib.matrix import FEATURE_COLS, build_training_matrix, build_origin_matrix
 from lib.model_q import (QuantileModel, daily_triplets, apply_offsets,
                          crossfit_calibrated_coverage)
 from lib.backtest_v2 import (run_walk_forward, weekly_origins, baselines_daily,
-                             evaluate)
+                             evaluate, train_slice)
 from lib.fetch_gas import gas_value_for_origin
 from lib.fetch_meteo import load_production_forecast
 from lib.archive import write_forecast, code_version, config_hash
@@ -83,12 +83,12 @@ def main():
     print(f"gate: {'PASS' if results['gate']['pass'] else 'FAIL'} | "
           f"coverage: {[round(r['coverage'], 2) for r in results['coverage_calibrated']]}")
 
-    # 4. final fit on all realized data + live origin forecast
-    train = matrix.dropna(subset=["y"])
+    # 4. final fit (same train window as the walk-forward) + live origin forecast
+    origin = dt.date.fromisoformat(str(pun_daily["date"].iloc[-1]))
+    train = train_slice(matrix, pd.Timestamp(origin), train_window)
     model = QuantileModel(params=params)
     model.fit(train[FEATURE_COLS], train["y"])
 
-    origin = dt.date.fromisoformat(str(pun_daily["date"].iloc[-1]))
     meteo_fc, meteo_fetched = None, None
     try:
         meteo_fc, meteo_fetched = load_production_forecast(meteo_dir)

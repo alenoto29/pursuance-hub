@@ -53,20 +53,20 @@
 
 ## 8. Pipeline assembly & config
 
-- [ ] 8.1 Renumber scripts to final layout (00_fetch_pun / 01_fetch_exog / 02_build_features / 03_train_forecast / 04_export) in ONE commit at end of branch; update `run_all.py`
+- [x] 8.1 Renumber scripts to final layout (00_fetch_pun / 01_fetch_exog / 02_build_features / 03_train_forecast / 04_export) in ONE commit at end of branch; update `run_all.py`
 - [x] 8.2 Reshape `config.yaml`: horizons 1-7, gate thresholds, train_window flag, calibration target, cities/variables, paths (incl. `data/forecasts/`), ENTSO-E commented placeholder
 - [ ] 8.3 Update `work/pun-forecast` docs pointer + root CLAUDE.md project-table row for the v2 pipeline shape (after merge)
 
 ## 9. v1 test migration (explicit, one-by-one)
 
-- [ ] 9.1 Inventory the 16 v1 tests; classify each: port as-is / adapt (reason) / retire (reason) — record the table in this file or a `MIGRATION.md` next to tests
-- [ ] 9.2 Port/adapt: `test_gme_parse` (parser unchanged, extend for hourly path), `test_ingest`, `test_features` (rewrite for v2 matrix), `test_backtest` (rewrite walk-forward), `test_export` (rewrite schema), `test_model_a` (trend-only scope), `test_run_forecast`, `test_smoke` (end-to-end on fixture)
-- [ ] 9.3 Retire `test_model_b.py` with `model_b.py` removal (merge-prep commit)
-- [ ] 9.4 Full suite green on branch (migrated + new v2 tests)
+- [x] 9.1 Inventory the 16 v1 tests; classify each: port as-is / adapt (reason) / retire (reason) — record the table in this file or a `MIGRATION.md` next to tests
+- [x] 9.2 Port/adapt: `test_gme_parse` (parser unchanged, extend for hourly path), `test_ingest`, `test_features` (rewrite for v2 matrix), `test_backtest` (rewrite walk-forward), `test_export` (rewrite schema), `test_model_a` (trend-only scope), `test_run_forecast`, `test_smoke` (end-to-end on fixture)
+- [x] 9.3 Retire `test_model_b.py` with `model_b.py` removal (merge-prep commit)
+- [x] 9.4 Full suite green on branch (migrated + new v2 tests)
 
 ## 10. Validation & cutover
 
-- [ ] 10.1 Backfill: fetch 2022→today (PUN + gas + meteo training history), build canonical series, verify continuity on every year
-- [ ] 10.2 Run full walk-forward backtest (expanding + rolling-3y comparison); record gate verdict and coverage in `dashboard.json`; sanity-check D5 choice (expanding vs rolling) against the comparison run
-- [ ] 10.3 Emit first real forecast at a live origin; commit first `data/forecasts/<origin>.json`
-- [ ] 10.4 Merge-prep commit: delete `model_b.py` + `test_model_b.py`; merge `feature/pun-v2` → `main`; v1 retired same commit; verify rollback = single merge revert
+- [x] 10.1 Backfill: fetch 2022→today (PUN + gas + meteo training history), build canonical series, verify continuity on every year
+- [x] 10.2 Run full walk-forward backtest (expanding + rolling-3y comparison); record gate verdict and coverage in `dashboard.json`; sanity-check D5 choice (expanding vs rolling) against the comparison run
+- [x] 10.3 Emit first real forecast at a live origin; commit first `data/forecasts/<origin>.json`
+- [x] 10.4 Merge-prep commit: delete `model_b.py` + `test_model_b.py`; merge `feature/pun-v2` → `main`; v1 retired same commit; verify rollback = single merge revert
