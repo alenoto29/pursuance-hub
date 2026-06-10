@@ -13,8 +13,17 @@ paths:
   features: .tmp/features.csv
   matrix: .tmp/matrix.csv
   forecast: .tmp/forecast.json
+  forecasts_dir: data/forecasts
   dashboard_json: dashboard.json
 model_b:
   n_estimators: 200
   max_depth: 5
   learning_rate: 0.1
+v2:
+  train_window: expanding        # expanding | rolling_3y (comparison run)
+  backtest_origins: 52
+  target_coverage: 0.8           # band coverage target 75-85% post-calibration
+  gate_thresholds: {1: 0.15, 2: 0.15, 3: 0.10, 4: 0.10, 5: 0.05, 6: 0.05, 7: 0.05}
+  lightgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 63, min_child_samples: 40}
+# entsoe:                        # tier 2 placeholder — token pending, NO fetch code in v2
+#   security_token: null

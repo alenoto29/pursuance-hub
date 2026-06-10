@@ -32,7 +32,7 @@
 - [x] 5.1 Implement LightGBM quantile ×3 (alpha .1/.5/.9) single-model training with native NaN; sklearn GBR fallback path with median-by-(hour,month) imputation + missing indicators, `model.name` marks degraded mode
 - [x] 5.2 Implement anti-crossing sort applied to every output path (forecast, backtest, archive)
 - [x] 5.3 Implement per-horizon conformal calibration on origin-grouped out-of-sample errors; coverage measurement per horizon with 75–85% flagging
-- [ ] 5.4 Keep `model_a.py` (Prophet) wired only to the 30-day daily trend output; no gate/archive participation
+- [x] 5.4 Keep `model_a.py` (Prophet) wired only to the 30-day daily trend output; no gate/archive participation
 - [x] 5.5 Tests: 3 artifacts exactly, NaN training succeeds, crossed quantiles sorted, calibration per-horizon offsets differ, daily product = 7 triplets aggregated from hourly, fallback marks name
 
 ## 6. Walk-forward backtest + gate
@@ -45,16 +45,16 @@
 
 ## 7. Archive + export (04_export)
 
-- [ ] 7.1 Implement archive writer: `data/forecasts/<origin>.json` schema_version 1 (design D6 fields incl. `code_version` git sha + `config_hash`), idempotent pre-commit overwrite, never touch other origins
-- [ ] 7.2 Implement track-record builder in export: join all committed archive files (every schema_version) with canonical series, rolling band coverage, duplicate-origin warn + last-committed-wins
-- [ ] 7.3 Implement `dashboard.json`: weekly product view (triplets + relative % vs week mean + anchor), trend section, metric tables + gate verdict, track record
-- [ ] 7.4 Rewrite `dashboard.html` for the weekly product (4 sections, standalone render from `dashboard.json` only)
-- [ ] 7.5 Tests: archive schema validation (7 entries, horizons 1-7, p10≤p50≤p90, no actuals), gitignore exception works, mixed-schema-version read, track record gains actuals without touching archive files
+- [x] 7.1 Implement archive writer: `data/forecasts/<origin>.json` schema_version 1 (design D6 fields incl. `code_version` git sha + `config_hash`), idempotent pre-commit overwrite, never touch other origins
+- [x] 7.2 Implement track-record builder in export: join all committed archive files (every schema_version) with canonical series, rolling band coverage, duplicate-origin warn + last-committed-wins
+- [x] 7.3 Implement `dashboard.json`: weekly product view (triplets + relative % vs week mean + anchor), trend section, metric tables + gate verdict, track record
+- [x] 7.4 Rewrite `dashboard.html` for the weekly product (4 sections, standalone render from `dashboard.json` only)
+- [x] 7.5 Tests: archive schema validation (7 entries, horizons 1-7, p10≤p50≤p90, no actuals), gitignore exception works, mixed-schema-version read, track record gains actuals without touching archive files
 
 ## 8. Pipeline assembly & config
 
 - [ ] 8.1 Renumber scripts to final layout (00_fetch_pun / 01_fetch_exog / 02_build_features / 03_train_forecast / 04_export) in ONE commit at end of branch; update `run_all.py`
-- [ ] 8.2 Reshape `config.yaml`: horizons 1-7, gate thresholds, train_window flag, calibration target, cities/variables, paths (incl. `data/forecasts/`), ENTSO-E commented placeholder
+- [x] 8.2 Reshape `config.yaml`: horizons 1-7, gate thresholds, train_window flag, calibration target, cities/variables, paths (incl. `data/forecasts/`), ENTSO-E commented placeholder
 - [ ] 8.3 Update `work/pun-forecast` docs pointer + root CLAUDE.md project-table row for the v2 pipeline shape (after merge)
 
 ## 9. v1 test migration (explicit, one-by-one)
