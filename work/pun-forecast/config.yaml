@@ -1,7 +1,4 @@
-horizon_days: 30
-history_min_days: 400
-backtest_holdout_days: 90
-backtest_windows: 3
+horizon_days: 30                 # Prophet 30d trend (secondary output)
 fetch:
   start_year: 2022
 paths:
@@ -10,17 +7,11 @@ paths:
   pun_hourly: data/raw/pun_hourly.csv
   gas_daily: data/raw/gas_daily.csv
   meteo_dir: data/raw/meteo
-  features: .tmp/features.csv
   matrix: .tmp/matrix.csv
-  forecast: .tmp/forecast.json
   forecasts_dir: data/forecasts
   dashboard_json: dashboard.json
-model_b:
-  n_estimators: 200
-  max_depth: 5
-  learning_rate: 0.1
 v2:
-  train_window: expanding        # expanding | rolling_3y (comparison run)
+  train_window: rolling_3y       # expanding | rolling_3y (comparison run)
   backtest_origins: 52
   target_coverage: 0.8           # band coverage target 75-85% post-calibration
   gate_thresholds: {1: 0.15, 2: 0.15, 3: 0.10, 4: 0.10, 5: 0.05, 6: 0.05, 7: 0.05}
