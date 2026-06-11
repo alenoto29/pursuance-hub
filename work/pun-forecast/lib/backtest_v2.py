@@ -42,8 +42,20 @@ def train_slice(matrix, origin, train_window="expanding"):
     return train.dropna(subset=["y"])
 
 
+def recency_weights(target_date, origin, half_life_days):
+    """Exponential decay sample weights: w = 0.5 ** (age_days / half_life),
+    age = origin - target_date (clipped at 0). Shared by the walk-forward
+    and the live fit in 03_train_forecast (same evidence rule as train_slice).
+    None half-life -> None (uniform weights, pre-change behavior)."""
+    if half_life_days is None:
+        return None
+    age = (pd.Timestamp(origin) - pd.to_datetime(target_date)).dt.days.clip(lower=0)
+    return np.power(0.5, age.to_numpy() / float(half_life_days))
+
+
 def run_walk_forward(matrix, origins=None, train_window="expanding",
-                     params=None, force_fallback=False, feature_cols=None):
+                     params=None, force_fallback=False, feature_cols=None,
+                     recency_half_life_days=None):
     """Returns (hourly_preds, daily_preds) DataFrames with origin, horizon,
     triplets and realized y. Retrains the quantile model at every origin.
     feature_cols defaults to FEATURE_COLS (product set); the ENTSO-E
@@ -60,7 +72,8 @@ def run_walk_forward(matrix, origins=None, train_window="expanding",
         if train.empty or test.empty:
             continue
         model = QuantileModel(params=params, force_fallback=force_fallback)
-        model.fit(train[feature_cols], train["y"])
+        weights = recency_weights(train["target_date"], origin, recency_half_life_days)
+        model.fit(train[feature_cols], train["y"], sample_weight=weights)
         preds = model.predict(test[feature_cols])
         out = test[["ts_utc", "horizon", "y"]].reset_index(drop=True)
         out[["p10", "p50", "p90"]] = preds.reset_index(drop=True)
@@ -99,6 +112,66 @@ def baselines_daily(pun_daily, origins, horizons=range(1, 8)):
                 "rolling_mean_7d": float(roll7.mean()) if len(roll7) else np.nan,
             })
     return pd.DataFrame(rows)
+
+
+BLEND_GRID = tuple(round(a / 10, 1) for a in range(11))
+
+
+def blend_alphas(daily_preds, base_df, grid=BLEND_GRID):
+    """Per-horizon α minimizing daily MAE of
+    α·p50 + (1−α)·seasonal_naive_7d. Ties prefer the larger α (the model).
+    Returns {horizon: alpha}. Rows without naive value are skipped."""
+    md = daily_preds.merge(base_df[["origin", "date", "horizon", "seasonal_naive_7d"]],
+                           on=["origin", "date", "horizon"], how="inner")
+    md = md.dropna(subset=["y", "p50", "seasonal_naive_7d"])
+    alphas = {}
+    for h, grp in md.groupby("horizon"):
+        best = max(grid)
+        best_mae = None
+        for a in sorted(grid, reverse=True):  # ties keep the larger α
+            mae = float(np.mean(np.abs(
+                a * grp["p50"] + (1 - a) * grp["seasonal_naive_7d"] - grp["y"])))
+            if best_mae is None or mae < best_mae:
+                best, best_mae = a, mae
+        alphas[int(h)] = float(best)
+    return alphas
+
+
+def apply_blend(daily_preds, base_df, alphas):
+    """Blend p50 per horizon, re-sort triplets (anti-crossing). Rows with no
+    naive value keep the pure-model p50 (α falls back to 1)."""
+    from lib.model_q import anti_cross
+    out = daily_preds.merge(
+        base_df[["origin", "date", "horizon", "seasonal_naive_7d"]],
+        on=["origin", "date", "horizon"], how="left")
+    a = out["horizon"].map(lambda h: alphas.get(int(h), 1.0))
+    naive = out["seasonal_naive_7d"]
+    blended = a * out["p50"] + (1 - a) * naive
+    out["p50"] = blended.where(naive.notna(), out["p50"])
+    out = out.drop(columns=["seasonal_naive_7d"])
+    out[["p10", "p50", "p90"]] = anti_cross(out[["p10", "p50", "p90"]].to_numpy())
+    return out
+
+
+def crossfit_blend(daily_preds, base_df, grid=BLEND_GRID):
+    """Honest blended walk-forward daily: 2 folds by origin (same split as
+    crossfit_calibrated_coverage) — α fit on one fold, applied to the other.
+    Returns (blended_daily, alphas_all) where alphas_all is fit on every
+    origin (the production values)."""
+    origins = sorted(daily_preds["origin"].unique())
+    fold_a = set(origins[::2])
+    parts = []
+    for fold in (fold_a, set(origins) - fold_a):
+        fit_df = daily_preds[~daily_preds["origin"].isin(fold)]
+        eval_df = daily_preds[daily_preds["origin"].isin(fold)]
+        if fit_df.empty or eval_df.empty:
+            continue
+        fit_base = base_df[~base_df["origin"].isin(fold)]
+        parts.append(apply_blend(eval_df, base_df, blend_alphas(fit_df, fit_base, grid)))
+    blended = (pd.concat(parts, ignore_index=True)
+               .sort_values(["origin", "date", "horizon"]).reset_index(drop=True)
+               if parts else daily_preds)
+    return blended, blend_alphas(daily_preds, base_df, grid)
 
 
 def _metrics(y, pred):

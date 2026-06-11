@@ -32,6 +32,17 @@ def test_lgbm_three_artifacts_nan_training_and_name():
     assert (pred["p10"] <= pred["p50"]).all() and (pred["p50"] <= pred["p90"]).all()
 
 
+@pytest.mark.skipif(not HAS_LGBM, reason="lightgbm unavailable")
+def test_sample_weight_changes_fit_none_keeps_it():
+    X, y = make_xy()
+    base = QuantileModel(params=FAST).fit(X, y).predict(X)
+    unweighted = QuantileModel(params=FAST).fit(X, y, sample_weight=None).predict(X)
+    pd.testing.assert_frame_equal(base, unweighted)  # None == pre-change behavior
+    w = np.where(np.arange(len(y)) < len(y) // 4, 1.0, 1e-3)
+    weighted = QuantileModel(params=FAST).fit(X, y, sample_weight=w).predict(X)
+    assert not weighted["p50"].equals(base["p50"])
+
+
 def test_fallback_marks_degraded_name_and_imputes():
     X, y = make_xy()
     m = QuantileModel(params=FAST, force_fallback=True).fit(X, y)

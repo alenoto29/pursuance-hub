@@ -42,6 +42,11 @@ ENTSOE_COLS = ENTSOE_DA_COLS + ENTSOE_WA_COLS
 # A69 wind & solar day-ahead (add-pun-entsoe-renewables): separate gate, separate
 # flag v2.entsoe_res_features — same honest availability rule as da_* (h==1 only).
 ENTSOE_RES_COLS = ["entsoe_solar_da", "entsoe_wind_da"]
+# Extended calendar events (add-pun-holiday-features): deterministic on the
+# target date (lag 0), always built, training use behind v2.holiday_ext_features.
+HOLIDAY_EXT_COLS = ["is_bridge", "days_to_holiday", "days_from_holiday",
+                    "is_august_weeks"]
+HOLIDAY_DIST_CLIP = 3
 
 FEATURE_MIN_LAG_DAYS = {
     **{c: 0 for c in CALENDAR_COLS},          # deterministic
@@ -52,11 +57,52 @@ FEATURE_MIN_LAG_DAYS = {
     **{c: 0 for c in METEO_COLS},             # forecast emitted at origin, lead = horizon
     **{c: 0 for c in ENTSOE_COLS},            # availability enforced per-row (h==1 / Friday rule)
     **{c: 0 for c in ENTSOE_RES_COLS},        # day-ahead only: h==1, NaN otherwise
+    **{c: 0 for c in HOLIDAY_EXT_COLS},       # deterministic
 }
 
 
 def _holidays_for(years):
     return holidays_lib.country_holidays("IT", years=sorted(set(years)))
+
+
+def _holiday_ext(dates, hol):
+    """Extended calendar-event features for a sequence of datetime.date.
+
+    Daily lookup table over the span ±1 step margin, then mapped per date:
+      is_bridge          weekday, not holiday, between holiday and weekend/holiday
+      days_to_holiday    days until next holiday, clipped at HOLIDAY_DIST_CLIP
+      days_from_holiday  days since previous holiday, clipped likewise
+      is_august_weeks    ISO weeks 32-34 (industrial shutdown)
+    """
+    idx = pd.date_range(min(dates) - pd.Timedelta(days=HOLIDAY_DIST_CLIP + 2),
+                        max(dates) + pd.Timedelta(days=HOLIDAY_DIST_CLIP + 2), freq="D")
+    is_hol = pd.Series([d.date() in hol for d in idx], index=idx)
+    is_off = is_hol | (idx.dayofweek >= 5)  # holiday or weekend
+
+    prev_h = pd.Series(pd.NaT, index=idx)
+    prev_h[is_hol] = idx[is_hol]
+    prev_h = prev_h.ffill()
+    next_h = pd.Series(pd.NaT, index=idx)
+    next_h[is_hol] = idx[is_hol]
+    next_h = next_h.bfill()
+    days_from = (idx - prev_h).dt.days.fillna(HOLIDAY_DIST_CLIP).clip(upper=HOLIDAY_DIST_CLIP)
+    days_to = (next_h - idx).dt.days.fillna(HOLIDAY_DIST_CLIP).clip(upper=HOLIDAY_DIST_CLIP)
+
+    weekday = idx.dayofweek < 5
+    nb_off_before = is_off.shift(1, fill_value=False).to_numpy()
+    nb_off_after = is_off.shift(-1, fill_value=False).to_numpy()
+    nb_hol_before = is_hol.shift(1, fill_value=False).to_numpy()
+    nb_hol_after = is_hol.shift(-1, fill_value=False).to_numpy()
+    bridge = (weekday & ~is_hol.to_numpy()
+              & ((nb_hol_before & nb_off_after) | (nb_hol_after & nb_off_before)))
+
+    table = pd.DataFrame({
+        "is_bridge": bridge.astype(int),
+        "days_to_holiday": days_to.to_numpy(),
+        "days_from_holiday": days_from.to_numpy(),
+        "is_august_weeks": idx.isocalendar().week.isin((32, 33, 34)).astype(int).to_numpy(),
+    }, index=idx)
+    return table.reindex(pd.DatetimeIndex(pd.to_datetime(list(dates))))
 
 
 def _gas_series(gas_df):
@@ -108,6 +154,9 @@ def _frame_for_horizon(ts_index, h, s, daily, droll7, gas_s, hol, meteo_getter,
     dates = [t.date() for t in loc]
     f["is_holiday"] = [int(d in hol) for d in dates]
     f["origin_date"] = pd.to_datetime(dates) - pd.Timedelta(days=h)
+    ext = _holiday_ext(dates, hol)
+    for col in HOLIDAY_EXT_COLS:
+        f[col] = ext[col].to_numpy()
 
     for k in PUN_LAGS:
         f[f"pun_lag_{k}d"] = s.reindex(ts_index - pd.Timedelta(hours=24 * (h + k))).to_numpy()

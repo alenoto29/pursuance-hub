@@ -81,6 +81,31 @@ def test_holiday_flag_deterministic():
     assert (jan3["is_holiday"] == 0).all()
 
 
+def test_holiday_ext_features_known_dates():
+    """2026-06-02 (Tue) = Festa della Repubblica -> Mon 2026-06-01 is a ponte."""
+    canon = make_canon(start="2026-05-25", days=14)
+    m = build_training_matrix(canon)
+    dates = m["ts_utc"].dt.tz_convert("Europe/Rome").dt.date
+    bridge = m[dates == dt.date(2026, 6, 1)]
+    holiday = m[dates == dt.date(2026, 6, 2)]
+    far = m[dates == dt.date(2026, 5, 27)]  # Wed, >3d from any holiday
+    assert (bridge["is_bridge"] == 1).all()
+    assert (bridge["days_to_holiday"] == 1).all()
+    assert (holiday["is_bridge"] == 0).all()
+    assert (holiday["days_to_holiday"] == 0).all()
+    assert (holiday["days_from_holiday"] == 0).all()
+    assert (far["days_to_holiday"] == 3).all()      # clipped
+    assert (far["days_from_holiday"] == 3).all()    # clipped
+    assert (m["is_august_weeks"] == 0).all()        # no August in range
+
+
+def test_holiday_ext_august_weeks():
+    canon = make_canon(start="2024-08-05", days=10)
+    m = build_training_matrix(canon)
+    iso_week = m["ts_utc"].dt.tz_convert("Europe/Rome").dt.isocalendar().week
+    assert (m.loc[iso_week.isin([32, 33, 34]).to_numpy(), "is_august_weeks"] == 1).all()
+
+
 def test_gas_respects_min_lag_2d():
     canon = make_canon(start="2024-02-01", days=30)
     gas = pd.DataFrame({"session": ["2024-02-10", "2024-02-11", "2024-02-12"],

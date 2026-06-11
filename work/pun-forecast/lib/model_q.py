@@ -31,12 +31,12 @@ class QuantileModel:
         self.models = {}
         self._impute = None
 
-    def fit(self, X, y):
+    def fit(self, X, y, sample_weight=None):
         if self.use_lgbm:
             for q in QUANTILES:
                 m = lgb.LGBMRegressor(objective="quantile", alpha=q,
                                       verbose=-1, **self.params)
-                m.fit(X, y)
+                m.fit(X, y, sample_weight=sample_weight)
                 self.models[q] = m
         else:
             from sklearn.ensemble import GradientBoostingRegressor
@@ -45,7 +45,7 @@ class QuantileModel:
                   "learning_rate": self.params["learning_rate"], "max_depth": 5}
             for q in QUANTILES:
                 m = GradientBoostingRegressor(loss="quantile", alpha=q, **sk)
-                m.fit(Xi, y)
+                m.fit(Xi, y, sample_weight=sample_weight)
                 self.models[q] = m
         return self
 

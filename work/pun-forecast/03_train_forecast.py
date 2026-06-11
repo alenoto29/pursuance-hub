@@ -19,11 +19,15 @@ import pandas as pd
 import yaml
 
 from lib.matrix import (FEATURE_COLS, ENTSOE_COLS, ENTSOE_RES_COLS,
-                        build_training_matrix, build_origin_matrix)
+                        HOLIDAY_EXT_COLS, build_training_matrix,
+                        build_origin_matrix)
+import numpy as np
+
 from lib.model_q import (QuantileModel, daily_triplets, apply_offsets,
-                         crossfit_calibrated_coverage)
+                         crossfit_calibrated_coverage, anti_cross)
 from lib.backtest_v2 import (run_walk_forward, weekly_origins, baselines_daily,
-                             evaluate, train_slice)
+                             evaluate, train_slice, recency_weights,
+                             _target_date_col, crossfit_blend)
 from lib.fetch_gas import gas_value_for_origin
 from lib.fetch_meteo import load_production_forecast
 from lib.archive import write_forecast, code_version, config_hash
@@ -52,9 +56,14 @@ def main():
     params = v2.get("lightgbm")
     use_entsoe = bool(v2.get("entsoe_features", False))
     use_entsoe_res = bool(v2.get("entsoe_res_features", False))
+    half_life = v2.get("recency_half_life_days")  # null = uniform weights
+    use_holiday_ext = bool(v2.get("holiday_ext_features", False))
+    use_blend = bool(v2.get("blend_with_naive", False))
     feature_cols = FEATURE_COLS + ENTSOE_COLS if use_entsoe else FEATURE_COLS
     if use_entsoe_res:
         feature_cols = feature_cols + ENTSOE_RES_COLS
+    if use_holiday_ext:
+        feature_cols = feature_cols + HOLIDAY_EXT_COLS
 
     canon, pun_daily, gas, meteo_dir = load_inputs(cfg)
     matrix_path = HERE / cfg["paths"]["matrix"]
@@ -63,7 +72,8 @@ def main():
         sys.exit(1)
     matrix = pd.read_csv(matrix_path, parse_dates=["ts_utc", "origin_date"])
     enabled_extra = (ENTSOE_COLS if use_entsoe else []) \
-        + (ENTSOE_RES_COLS if use_entsoe_res else [])
+        + (ENTSOE_RES_COLS if use_entsoe_res else []) \
+        + (HOLIDAY_EXT_COLS if use_holiday_ext else [])
     missing = [c for c in enabled_extra if c not in matrix.columns]
     for c in missing:
         matrix[c] = float("nan")
@@ -78,7 +88,8 @@ def main():
     print(f"walk-forward: {len(origins)} origins, window={train_window} ...")
     hourly, daily_preds = run_walk_forward(matrix, origins=origins,
                                            train_window=train_window, params=params,
-                                           feature_cols=feature_cols)
+                                           feature_cols=feature_cols,
+                                           recency_half_life_days=half_life)
     if daily_preds.empty:
         print("ERROR: walk-forward produced no predictions (not enough history?)")
         sys.exit(1)
@@ -86,10 +97,15 @@ def main():
     daily_preds.to_csv(tmp / "wf_daily.csv", index=False)
 
     base = baselines_daily(pun_daily, sorted(daily_preds["origin"].unique()))
-    results = evaluate(daily_preds, hourly, base, gate_thresholds=gate_thr)
+    blend_a = None
+    daily_eval = daily_preds
+    if use_blend:
+        # honest crossfit blend for gate/coverage; alphas on all origins for live
+        daily_eval, blend_a = crossfit_blend(daily_preds, base)
+    results = evaluate(daily_eval, hourly, base, gate_thresholds=gate_thr)
 
     # 3. conformal calibration: honest crossfit coverage + production offsets
-    cov_df, offsets = crossfit_calibrated_coverage(daily_preds, target_cov)
+    cov_df, offsets = crossfit_calibrated_coverage(daily_eval, target_cov)
     results["coverage_calibrated"] = cov_df.to_dict(orient="records")
     results["conformal_offsets"] = {str(k): v for k, v in offsets.items()}
     results["train_window"] = train_window
@@ -101,7 +117,8 @@ def main():
     origin = dt.date.fromisoformat(str(pun_daily["date"].iloc[-1]))
     train = train_slice(matrix, pd.Timestamp(origin), train_window)
     model = QuantileModel(params=params)
-    model.fit(train[feature_cols], train["y"])
+    weights = recency_weights(_target_date_col(train), pd.Timestamp(origin), half_life)
+    model.fit(train[feature_cols], train["y"], sample_weight=weights)
 
     meteo_fc, meteo_fetched = None, None
     try:
@@ -130,7 +147,19 @@ def main():
     preds = model.predict(om[feature_cols])
     live = om[["ts_utc", "horizon"]].copy()
     live[["p10", "p50", "p90"]] = preds
-    live_daily = apply_offsets(daily_triplets(live), offsets)
+    live_daily = daily_triplets(live)
+    if use_blend:
+        s = pd.Series(pun_daily["pun"].to_numpy(),
+                      index=pd.to_datetime(pun_daily["date"]))
+        nv = s.reindex(pd.to_datetime(live_daily["date"]) - pd.Timedelta(days=7)).to_numpy()
+        a = live_daily["horizon"].map(lambda h: blend_a.get(int(h), 1.0)).to_numpy()
+        if np.isnan(nv).any():
+            print("WARN: seasonal-naive missing for some target days — pure-model fallback")
+        live_daily["p50"] = np.where(np.isnan(nv), live_daily["p50"],
+                                     a * live_daily["p50"] + (1 - a) * nv)
+        live_daily[["p10", "p50", "p90"]] = anti_cross(
+            live_daily[["p10", "p50", "p90"]].to_numpy())
+    live_daily = apply_offsets(live_daily, offsets)
     live_daily = live_daily.sort_values("horizon").drop_duplicates("horizon")
 
     # anchor: last fully known week
@@ -150,7 +179,11 @@ def main():
                   "config_hash": config_hash(HERE / "config.yaml"),
                   "train_window": train_window, "train_rows": int(len(train)),
                   "entsoe_features": use_entsoe,
-                  "entsoe_res_features": use_entsoe_res}
+                  "entsoe_res_features": use_entsoe_res,
+                  "recency_half_life_days": half_life,
+                  "holiday_ext_features": use_holiday_ext,
+                  "blend_with_naive": use_blend,
+                  "blend_alphas": blend_a}
     calibration = {"method": "conformal-per-horizon",
                    "origins_used": int(daily_preds["origin"].nunique()),
                    "target_coverage": target_cov}
