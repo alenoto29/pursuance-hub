@@ -169,3 +169,31 @@ def test_entsoe_absent_means_nan_columns_present():
     from lib.matrix import ENTSOE_COLS
     for c in ENTSOE_COLS:
         assert c in m.columns and m[c].isna().all()
+
+
+# --- A69 wind/solar (add-pun-entsoe-renewables): same h==1 rule, separate cols ---
+
+def make_entsoe_res(canon):
+    idx = pd.DatetimeIndex(canon["ts_utc"])
+    return pd.DataFrame({"entsoe_solar_da": np.arange(len(idx), dtype=float) + 3000.0,
+                         "entsoe_wind_da": np.arange(len(idx), dtype=float) + 4000.0},
+                        index=idx)
+
+
+def test_entsoe_res_day_ahead_only_at_horizon_1():
+    canon = make_canon(days=30)
+    m = build_training_matrix(canon, entsoe_res=make_entsoe_res(canon))
+    h1 = m[m["horizon"] == 1]
+    rest = m[m["horizon"] > 1]
+    assert h1["entsoe_solar_da"].notna().all()
+    assert h1["entsoe_wind_da"].notna().all()
+    assert rest["entsoe_solar_da"].isna().all()
+    assert rest["entsoe_wind_da"].isna().all()
+
+
+def test_entsoe_res_absent_means_nan_columns_present():
+    canon = make_canon(days=10)
+    m = build_training_matrix(canon)
+    from lib.matrix import ENTSOE_RES_COLS
+    for c in ENTSOE_RES_COLS:
+        assert c in m.columns and m[c].isna().all()

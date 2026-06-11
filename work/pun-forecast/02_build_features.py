@@ -16,7 +16,7 @@ import pandas as pd
 
 from lib.matrix import build_training_matrix
 from lib.fetch_meteo import load_training_meteo
-from lib.fetch_entsoe import load_da_hourly, load_wa_daily
+from lib.fetch_entsoe import load_da_hourly, load_wa_daily, load_res_hourly
 
 HERE = Path(__file__).parent
 
@@ -41,16 +41,21 @@ def main():
         print("WARN: no meteo cache — meteo features will be NaN")
 
     entsoe_dir = HERE / cfg["paths"].get("entsoe_dir", "data/raw/entsoe")
-    entsoe_da = entsoe_wa = None
+    entsoe_da = entsoe_wa = entsoe_res = None
     if entsoe_dir.exists():
         entsoe_da, entsoe_wa = load_da_hourly(entsoe_dir), load_wa_daily(entsoe_dir)
+        entsoe_res = load_res_hourly(entsoe_dir)
         entsoe_da = entsoe_da if not entsoe_da.empty else None
         entsoe_wa = entsoe_wa if not entsoe_wa.empty else None
+        entsoe_res = entsoe_res if not entsoe_res.empty else None
     if entsoe_da is None and entsoe_wa is None:
         print("WARN: no ENTSO-E cache — entsoe_* columns will be NaN")
+    if entsoe_res is None:
+        print("WARN: no A69 cache — entsoe_solar_da/entsoe_wind_da will be NaN")
 
     matrix = build_training_matrix(canon, gas_df=gas, meteo_train=meteo,
-                                   entsoe_da=entsoe_da, entsoe_wa=entsoe_wa)
+                                   entsoe_da=entsoe_da, entsoe_wa=entsoe_wa,
+                                   entsoe_res=entsoe_res)
     out = HERE / cfg["paths"]["matrix"]
     out.parent.mkdir(parents=True, exist_ok=True)
     matrix.to_csv(out, index=False)

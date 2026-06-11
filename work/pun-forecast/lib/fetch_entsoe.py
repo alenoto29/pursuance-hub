@@ -9,6 +9,13 @@ Facts verified in the 2026-06-10 spike (scratch/spike_entsoe.py):
     A60/A61), published Friday for the next ISO week.
   - No-data ranges return Acknowledgement_MarketDocument — empty, not error.
 
+Facts verified in the 2026-06-11 spike (scratch/spike_entsoe_a69.py):
+  - A69+A01 (day-ahead wind & solar forecast) for IT: psrTypes B16 (solar)
+    and B19 (wind onshore) only — no offshore (B18) TimeSeries for IT.
+    History reaches 2022 (PT60M), PT15M in 2026. Day-ahead only (ack beyond).
+  - Publication timing: afternoon of D-1 (like A71; A65 is morning) — same
+    operational window as the adopted load/gen features (evening weekly run).
+
 All ENTSO-E API code lives here. Token from docs/superpowers/entsoe.env
 (key Entsoen_APIKEY, gitignored) — never committed, logged or printed.
 """
@@ -37,7 +44,13 @@ KINDS = {
                "domain_param": "in_Domain", "ahead_days": 2},
     "wa_load": {"documentType": "A65", "processType": "A31",
                 "domain_param": "outBiddingZone_Domain", "ahead_days": 8},
+    "da_wind_solar": {"documentType": "A69", "processType": "A01",
+                      "domain_param": "in_Domain", "ahead_days": 2},
 }
+
+# psrType -> renewables feature column (B18 offshore absent for IT but kept
+# in the wind sum for safety should it ever appear)
+PSR_COL = {"B16": "entsoe_solar_da", "B18": "entsoe_wind_da", "B19": "entsoe_wind_da"}
 
 RESOLUTION_HOURS = {"PT15M": 0.25, "PT30M": 0.5, "PT60M": 1.0}
 
@@ -61,7 +74,8 @@ def _localname(tag):
 def parse_gl_xml(xml_bytes):
     """GL_MarketDocument -> row dicts; Acknowledgement -> [] (no data, no error).
 
-    Hourly/sub-hourly rows: {"ts_utc": iso, "value": MW, "business_type": bt}.
+    Hourly/sub-hourly rows: {"ts_utc": iso, "value": MW, "business_type": bt,
+                             "psr_type": psr-or-None (A69 splits by TimeSeries)}.
     P1D rows (week-ahead):  {"date": local YYYY-MM-DD, "value": MW,
                              "business_type": "A60"(min)|"A61"(max)}.
     Positions are explicit (curveType A03 may omit points).
@@ -73,11 +87,13 @@ def parse_gl_xml(xml_bytes):
     for ts_el in root.iter():
         if _localname(ts_el.tag) != "TimeSeries":
             continue
-        bt = None
+        bt = psr = None
         for el in ts_el.iter():
-            if _localname(el.tag) == "businessType":
+            ln = _localname(el.tag)
+            if ln == "businessType" and bt is None:
                 bt = el.text
-                break
+            elif ln == "psrType" and psr is None:
+                psr = el.text
         for period in ts_el.iter():
             if _localname(period.tag) != "Period":
                 continue
@@ -114,7 +130,8 @@ def parse_gl_xml(xml_bytes):
                 elif resolution in RESOLUTION_HOURS:
                     ts = start_utc + pd.Timedelta(hours=RESOLUTION_HOURS[resolution] * (pos - 1))
                     rows.append({"ts_utc": ts.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                                 "value": qty, "business_type": bt})
+                                 "value": qty, "business_type": bt,
+                                 "psr_type": psr})
     return rows
 
 
@@ -196,6 +213,40 @@ def load_da_hourly(cache_dir):
     if not parts:
         return pd.DataFrame()
     out = pd.DataFrame(parts).sort_index()
+    out.index.name = "ts_utc"
+    return out
+
+
+def load_res_hourly(cache_dir):
+    """Cached A69 rows -> DataFrame indexed hourly ts_utc with
+    [entsoe_solar_da, entsoe_wind_da]. Wind = onshore+offshore summed per
+    timestamp, then hourly mean (PT15M aggregated). Old cache files without
+    psr_type yield nothing here (r.get -> None, unmapped)."""
+    rows = [r for r in _cached_rows(cache_dir, "da_wind_solar")
+            if "ts_utc" in r and r.get("psr_type") in PSR_COL]
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame({"ts": pd.to_datetime([r["ts_utc"] for r in rows], utc=True),
+                       "psr": [r["psr_type"] for r in rows],
+                       "col": [PSR_COL[r["psr_type"]] for r in rows],
+                       "value": [r["value"] for r in rows]})
+    # per psr: dedupe overlapping cache rows (mean per exact ts), aggregate to
+    # hourly mean (resolutions differ per psr); only then sum psr types sharing
+    # a column (wind on+off) on the common hourly grid (min_count keeps NaN
+    # when no psr reported the hour)
+    out = {}
+    for col, g in df.groupby("col"):
+        hourly = []
+        for _, gg in g.groupby("psr"):
+            s = gg.groupby("ts")["value"].mean()
+            hourly.append(s.groupby(s.index.floor("h")).mean())
+        out[col] = pd.concat(hourly, axis=1).sum(axis=1, min_count=1)
+    out = pd.DataFrame(out).sort_index()
+    # ENTSO-E omits nighttime solar points: missing solar in an hour where the
+    # document exists (wind reported) means zero production, not missing data
+    if {"entsoe_solar_da", "entsoe_wind_da"} <= set(out.columns):
+        night = out["entsoe_solar_da"].isna() & out["entsoe_wind_da"].notna()
+        out.loc[night, "entsoe_solar_da"] = 0.0
     out.index.name = "ts_utc"
     return out
 

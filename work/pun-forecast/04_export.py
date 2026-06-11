@@ -71,6 +71,10 @@ def main():
     cmp_path = tmp / "backtest_entsoe_comparison.json"
     if cmp_path.exists():
         dashboard["entsoe_comparison"] = json.loads(cmp_path.read_text()).get("verdict")
+    # optional: A69 wind/solar comparison (add-pun-entsoe-renewables task 5.1)
+    a69_path = tmp / "backtest_a69_comparison.json"
+    if a69_path.exists():
+        dashboard["entsoe_a69_comparison"] = json.loads(a69_path.read_text()).get("verdict")
     out = HERE / cfg["paths"]["dashboard_json"]
     out.write_text(json.dumps(no_nan(dashboard), indent=1, default=str, allow_nan=False))
     print(f"OK: dashboard.json — weekly origin {forecast['origin']}, "

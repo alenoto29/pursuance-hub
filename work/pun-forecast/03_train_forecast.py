@@ -18,8 +18,8 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from lib.matrix import (FEATURE_COLS, ENTSOE_COLS, build_training_matrix,
-                        build_origin_matrix)
+from lib.matrix import (FEATURE_COLS, ENTSOE_COLS, ENTSOE_RES_COLS,
+                        build_training_matrix, build_origin_matrix)
 from lib.model_q import (QuantileModel, daily_triplets, apply_offsets,
                          crossfit_calibrated_coverage)
 from lib.backtest_v2 import (run_walk_forward, weekly_origins, baselines_daily,
@@ -51,7 +51,10 @@ def main():
     gate_thr = v2.get("gate_thresholds")
     params = v2.get("lightgbm")
     use_entsoe = bool(v2.get("entsoe_features", False))
+    use_entsoe_res = bool(v2.get("entsoe_res_features", False))
     feature_cols = FEATURE_COLS + ENTSOE_COLS if use_entsoe else FEATURE_COLS
+    if use_entsoe_res:
+        feature_cols = feature_cols + ENTSOE_RES_COLS
 
     canon, pun_daily, gas, meteo_dir = load_inputs(cfg)
     matrix_path = HERE / cfg["paths"]["matrix"]
@@ -59,12 +62,13 @@ def main():
         print("ERROR: matrix missing — run 02_build_features.py first")
         sys.exit(1)
     matrix = pd.read_csv(matrix_path, parse_dates=["ts_utc", "origin_date"])
-    if use_entsoe:
-        missing = [c for c in ENTSOE_COLS if c not in matrix.columns]
-        for c in missing:
-            matrix[c] = float("nan")
-        if missing:
-            print(f"WARN: matrix lacks {missing} — rebuilt features needed; NaN for now")
+    enabled_extra = (ENTSOE_COLS if use_entsoe else []) \
+        + (ENTSOE_RES_COLS if use_entsoe_res else [])
+    missing = [c for c in enabled_extra if c not in matrix.columns]
+    for c in missing:
+        matrix[c] = float("nan")
+    if missing:
+        print(f"WARN: matrix lacks {missing} — rebuilt features needed; NaN for now")
 
     tmp = HERE / ".tmp"
     tmp.mkdir(exist_ok=True)
@@ -104,18 +108,25 @@ def main():
         meteo_fc, meteo_fetched = load_production_forecast(meteo_dir)
     except FileNotFoundError:
         print("WARN: no production meteo forecast — live forecast degrades to NaN meteo")
-    entsoe_da = entsoe_wa = None
-    if use_entsoe:
-        from lib.fetch_entsoe import load_da_hourly, load_wa_daily
+    entsoe_da = entsoe_wa = entsoe_res = None
+    if use_entsoe or use_entsoe_res:
+        from lib.fetch_entsoe import load_da_hourly, load_wa_daily, load_res_hourly
         entsoe_dir = HERE / cfg["paths"].get("entsoe_dir", "data/raw/entsoe")
         if entsoe_dir.exists():
-            entsoe_da, entsoe_wa = load_da_hourly(entsoe_dir), load_wa_daily(entsoe_dir)
-            entsoe_da = entsoe_da if not entsoe_da.empty else None
-            entsoe_wa = entsoe_wa if not entsoe_wa.empty else None
-        if entsoe_da is None and entsoe_wa is None:
+            if use_entsoe:
+                entsoe_da, entsoe_wa = load_da_hourly(entsoe_dir), load_wa_daily(entsoe_dir)
+                entsoe_da = entsoe_da if not entsoe_da.empty else None
+                entsoe_wa = entsoe_wa if not entsoe_wa.empty else None
+            if use_entsoe_res:
+                entsoe_res = load_res_hourly(entsoe_dir)
+                entsoe_res = entsoe_res if not entsoe_res.empty else None
+        if use_entsoe and entsoe_da is None and entsoe_wa is None:
             print("WARN: entsoe_features on but no ENTSO-E cache — live entsoe NaN")
+        if use_entsoe_res and entsoe_res is None:
+            print("WARN: entsoe_res_features on but no A69 cache — live res NaN")
     om = build_origin_matrix(canon, gas, meteo_fc, origin,
-                             entsoe_da=entsoe_da, entsoe_wa=entsoe_wa)
+                             entsoe_da=entsoe_da, entsoe_wa=entsoe_wa,
+                             entsoe_res=entsoe_res)
     preds = model.predict(om[feature_cols])
     live = om[["ts_utc", "horizon"]].copy()
     live[["p10", "p50", "p90"]] = preds
@@ -138,7 +149,8 @@ def main():
                   "code_version": code_version(HERE),
                   "config_hash": config_hash(HERE / "config.yaml"),
                   "train_window": train_window, "train_rows": int(len(train)),
-                  "entsoe_features": use_entsoe}
+                  "entsoe_features": use_entsoe,
+                  "entsoe_res_features": use_entsoe_res}
     calibration = {"method": "conformal-per-horizon",
                    "origins_used": int(daily_preds["origin"].nunique()),
                    "target_coverage": target_cov}

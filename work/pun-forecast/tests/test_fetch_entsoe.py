@@ -160,3 +160,83 @@ def test_wa_available_from_friday_of_previous_iso_week():
     out = wa_available_from(pd.to_datetime(["2026-06-17", "2026-06-14", "2026-06-15"]))
     assert list(out) == [pd.Timestamp("2026-06-12"), pd.Timestamp("2026-06-05"),
                          pd.Timestamp("2026-06-12")]
+
+
+# --- A69 wind & solar (add-pun-entsoe-renewables) ---
+
+A69_XML = f"""<?xml version="1.0" encoding="utf-8"?>
+<GL_MarketDocument {NS}>
+  <TimeSeries>
+    <businessType>A93</businessType>
+    <MktPSRType><psrType>B16</psrType></MktPSRType>
+    <Period>
+      <timeInterval><start>2026-06-01T00:00Z</start><end>2026-06-01T01:00Z</end></timeInterval>
+      <resolution>PT15M</resolution>
+      <Point><position>1</position><quantity>100.0</quantity></Point>
+      <Point><position>2</position><quantity>200.0</quantity></Point>
+      <Point><position>3</position><quantity>300.0</quantity></Point>
+      <Point><position>4</position><quantity>400.0</quantity></Point>
+    </Period>
+  </TimeSeries>
+  <TimeSeries>
+    <businessType>A93</businessType>
+    <MktPSRType><psrType>B19</psrType></MktPSRType>
+    <Period>
+      <timeInterval><start>2026-06-01T00:00Z</start><end>2026-06-01T01:00Z</end></timeInterval>
+      <resolution>PT15M</resolution>
+      <Point><position>1</position><quantity>10.0</quantity></Point>
+      <Point><position>2</position><quantity>20.0</quantity></Point>
+      <Point><position>3</position><quantity>30.0</quantity></Point>
+      <Point><position>4</position><quantity>40.0</quantity></Point>
+    </Period>
+  </TimeSeries>
+  <TimeSeries>
+    <businessType>A93</businessType>
+    <MktPSRType><psrType>B18</psrType></MktPSRType>
+    <Period>
+      <timeInterval><start>2026-06-01T00:00Z</start><end>2026-06-01T01:00Z</end></timeInterval>
+      <resolution>PT60M</resolution>
+      <Point><position>1</position><quantity>5.0</quantity></Point>
+    </Period>
+  </TimeSeries>
+</GL_MarketDocument>""".encode()
+
+
+def test_parse_a69_captures_psr_type():
+    rows = parse_gl_xml(A69_XML)
+    psr = {r["psr_type"] for r in rows}
+    assert psr == {"B16", "B18", "B19"}
+    # existing kinds keep parsing with psr_type=None
+    assert all(r["psr_type"] is None for r in parse_gl_xml(HOURLY_XML))
+
+
+def test_load_res_hourly_maps_solar_and_sums_wind(tmp_path):
+    from lib.fetch_entsoe import load_res_hourly
+    _write_cache(tmp_path, "da_wind_solar", 2026, parse_gl_xml(A69_XML))
+    df = load_res_hourly(tmp_path)
+    assert len(df) == 1
+    assert df["entsoe_solar_da"].iloc[0] == 250.0    # PT15M hourly mean
+    assert df["entsoe_wind_da"].iloc[0] == 30.0      # B19 mean 25 + B18 5
+
+
+def test_load_res_hourly_ignores_legacy_rows_without_psr(tmp_path):
+    from lib.fetch_entsoe import load_res_hourly
+    rows = [{"ts_utc": "2026-06-01T00:00:00Z", "value": 1.0, "business_type": "A04"}]
+    _write_cache(tmp_path, "da_wind_solar", 2026, rows)
+    assert load_res_hourly(tmp_path).empty
+
+
+def test_load_res_hourly_night_solar_zero_not_nan(tmp_path):
+    from lib.fetch_entsoe import load_res_hourly
+    rows = [  # wind reported at 22:00, solar omitted (night) -> solar = 0
+        {"ts_utc": "2026-06-01T22:00:00Z", "value": 500.0,
+         "business_type": "A93", "psr_type": "B19"},
+        {"ts_utc": "2026-06-01T12:00:00Z", "value": 9000.0,
+         "business_type": "A93", "psr_type": "B16"},
+        {"ts_utc": "2026-06-01T12:00:00Z", "value": 400.0,
+         "business_type": "A93", "psr_type": "B19"}]
+    _write_cache(tmp_path, "da_wind_solar", 2026, rows)
+    df = load_res_hourly(tmp_path)
+    night = df.loc[pd.Timestamp("2026-06-01T22:00:00Z")]
+    assert night["entsoe_solar_da"] == 0.0
+    assert night["entsoe_wind_da"] == 500.0
