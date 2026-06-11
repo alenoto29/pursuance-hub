@@ -12,6 +12,24 @@ I dati **non** sono inline nell'HTML → caricamento lazy per tab → niente len
 ./serve.sh            # -> http://localhost:8080/work/seo-dashboard/
 ```
 
+## Distribuzione al team (senza repo né server)
+
+```bash
+python3 build_bundle.py                 # entrambe le build in dist/ (gitignored)
+python3 build_bundle.py --single-file   # solo il file unico
+```
+
+| Build | Cosa | Limiti |
+|-------|------|--------|
+| `dist/seo-dashboard.zip` (~1.4MB) | unzip → doppio click `index.html` | iframe (KG/Transcript/IL graph) caricano lib da CDN: serve rete |
+| `dist/seo-dashboard.html` (~2MB) | file unico, via Slack | tab iframe sostituiti da avviso |
+
+Su `file://` il `fetch()` è bloccato → `build_bundle.py` converte i JSON in `.js`
+(`window.__DATA`) e `getJSON()` fa fallback automatico. Un solo codebase, due modi.
+Verificato su Chrome; su Safari testare il primo invio.
+
+Funziona tutto il resto: Content, GSC, page profile, ⌘K, alert, temi.
+
 Serve un server (non `file://`) perché i tab Knowledge Graph e Transcript sono iframe verso altri file del repo.
 `serve.sh` lancia `serve.py`, un server con **compressione gzip** (pattern plausible: i file viaggiano al 7-13% del peso raw — es. grafo pyvis 1.4MB → ~110KB sul filo). `python -m http.server` non comprime.
 
@@ -19,12 +37,22 @@ Serve un server (non `file://`) perché i tab Knowledge Graph e Transcript sono 
 
 | Tab | Fonte | Come aggiornare |
 |-----|-------|-----------------|
-| Overview | aggregati | automatico |
+| Overview | `data/overview.json` (alert + KPI cross-dataset) | `python3 ingest/build_index.py` |
+| Content | export WP `work/nrj0export-*.csv` | `python3 ingest/ingest_content.py ../nrj0export-09-06.csv` |
 | Internal Linking | `internal-linking-database.md` | `python3 ingest/ingest_internal_linking.py` |
 | Screaming Frog | export CSV | `python3 ingest/ingest_sf.py <export.csv>` |
 | GSC | export CSV | `python3 ingest/ingest_gsc.py <export.csv>` |
 | Knowledge Graph | `graphify-out/graph.html` | rigenera con /graphify |
 | Transcript | `new-transcript/output/dashboard.html` | pipeline transcript |
+
+Dopo ogni ingest rilanciare **`python3 ingest/build_index.py`**: rigenera il join per-URL
+(`data/pages-index.json`, usato da page profile e cmd+K) e gli alert (`data/overview.json`).
+Stampa il match-rate content↔GSC/linking, exit 1 sotto il 50% (bug di normalizzazione URL —
+contratto in `ingest/lib_urls.py`).
+
+Nota export WP: il CSV ha quoting rotto (pagine spezzate su più righe) — `ingest_content.py`
+ricuce i record (record = riga che termina con permalink papernest). Draft (`?post_type=…`)
+esclusi. Gli shortcode papernest sono custom tag HTML (`<ppn-intro>`, `<ppn-cta-*>`…), non `[ppn-*]`.
 
 ## Aggiornare i dati (workflow tipo)
 

@@ -4,27 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEO Team Dashboard — papernest.it</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+/* tema prima del paint (no flash): localStorage > prefers-color-scheme */
+document.documentElement.dataset.theme =
+  localStorage.getItem('theme') ||
+  (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+</script>
 </head>
 <body>
   <div id="topbar">
     <div id="brand">SEO Dashboard <span class="dot">●</span> papernest</div>
     <nav id="tabs"></nav>
     <div id="updated"></div>
+    <span class="kbd-hint">⌘K cerca</span>
+    <button id="theme-toggle" title="Tema chiaro/scuro">◐</button>
   </div>
 
   <main id="main">
     <!-- Overview -->
     <section class="view" data-view="overview">
       <h1 class="view-title">Overview</h1>
-      <p class="view-sub">Stato sintetico di tutte le fonti. Click su un tab per il dettaglio.</p>
+      <p class="view-sub">Stato sintetico di tutte le fonti. KPI cliccabili, ⌘K per cercare una pagina.</p>
       <div class="kpi-row" id="ov-kpis"></div>
+      <div class="card">
+        <div class="sec-label">Alert automatici</div>
+        <div id="ov-alerts"></div>
+      </div>
       <div class="card">
         <div class="sec-label">Internal Linking — pagine per categoria</div>
         <div class="bars" id="ov-cat-bars"></div>
       </div>
+    </section>
+
+    <!-- Content -->
+    <section class="view" data-view="content">
+      <h1 class="view-title">Content</h1>
+      <p class="view-sub">Inventario contenuti dall'export WP — parole, heading, link, componenti ppn, leggibilità.</p>
+      <div id="content-body"></div>
+    </section>
+
+    <!-- Page profile (route #page?u=...) -->
+    <section class="view" data-view="page">
+      <div id="page-profile"></div>
     </section>
 
     <!-- Internal Linking -->
@@ -62,6 +84,14 @@
       <div class="frame-wrap" id="tr-frame"></div>
     </section>
   </main>
+
+  <!-- cmd+K palette -->
+  <div id="palette" hidden>
+    <div id="palette-box">
+      <input id="palette-input" type="text" placeholder="Cerca pagina o tab…  (esc per chiudere)" autocomplete="off">
+      <div id="palette-results"></div>
+    </div>
+  </div>
 
   <script src="assets/app.js"></script>
 </body>

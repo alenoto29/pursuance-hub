@@ -8,7 +8,7 @@ A shared `ingest/lib_urls.py` SHALL expose `normalize(url)` applying: lowercase,
 - **THEN** both produce `/offerte-luce`
 
 ### Requirement: Per-URL join index
-Ingest SHALL produce `data/pages-index.json` mapping each normalized URL to its title and per-dataset presence with key metrics (content: word count; GSC: clicks/impressions for the default period; SF: status code, crawl depth, inlinks; internal-linking: inlink/outlink counts). The join SHALL be computed at ingest time; runtime JS SHALL only perform lookups.
+Ingest SHALL produce `data/pages-index.json` mapping each normalized URL to its title and per-dataset presence with key metrics (content: words/Gulpease/CTA/headings/internal links; GSC: clicks/impressions/CTR/position for the join period, summing URL variants that normalize to the same key; internal-linking: category + anchor count; SF: anchor-gap membership — the SF dataset has no per-URL crawl metrics, its source is the linking DB). The join SHALL be computed at ingest time; runtime JS SHALL only perform lookups.
 
 #### Scenario: Page present in all datasets
 - **WHEN** a URL exists in content, GSC, SF and internal-linking data

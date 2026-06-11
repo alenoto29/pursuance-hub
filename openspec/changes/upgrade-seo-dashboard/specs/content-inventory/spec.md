@@ -1,15 +1,17 @@
 ## ADDED Requirements
 
 ### Requirement: Content ingest from WP export
-`ingest/ingest_content.py` SHALL parse the WordPress export CSV (`Title, wysiwyg-intro, Content, Permalink`) and write `data/content.json` with one record per page containing: normalized URL, title, word count, heading count by level, internal link count, external link count, list of `ppn-*` shortcodes used, and Gulpease readability score. Page bodies SHALL NOT be written to output (metrics only).
+`ingest/ingest_content.py` SHALL parse the WordPress export CSV (`Title, wysiwyg-intro, Content, Permalink`) and write `data/content.json` with one record per page containing: normalized URL, title, word count, heading count by level, internal link count, external link count, list of `ppn-*` component tags used, and Gulpease readability score. Page bodies SHALL NOT be written to output (metrics only).
+
+The export CSV has broken quoting (pages split across multiple csv rows): the ingest SHALL stitch logical records (a record ends at a row whose last field is a papernest permalink) and SHALL exclude drafts (permalinks containing `?`, e.g. `?post_type=nrj-0&p=ID`).
 
 #### Scenario: Full export ingested
-- **WHEN** `python3 ingest/ingest_content.py work/nrj0export-09-06.csv` runs against the 4770-row export
-- **THEN** `data/content.json` contains 4770 records with all metric fields populated and the script prints a summary (pages, parse failures)
+- **WHEN** `python3 ingest/ingest_content.py ../nrj0export-09-06.csv` runs against the export (4770 raw rows → 818 logical records)
+- **THEN** `data/content.json` contains the published pages (769 with current export, 49 drafts excluded) with all metric fields populated and the script prints a summary (pages, parse failures, stitched, drafts)
 
-#### Scenario: Shortcodes excluded from word count
-- **WHEN** a page body contains `[ppn-deal ...]` or other shortcode markup
-- **THEN** shortcode tags are stripped before word counting and the shortcode name appears in the page's shortcode list
+#### Scenario: ppn components excluded from word count
+- **WHEN** a page body contains papernest components — custom HTML tags like `<ppn-intro>` or `<ppn-cta-block-double …>` (NOT `[ppn-*]` bracket shortcodes)
+- **THEN** their markup is stripped before word counting and the tag name appears in the page's `ppn_tags` list
 
 #### Scenario: Malformed row
 - **WHEN** a row has empty Content or unparseable HTML
