@@ -193,6 +193,11 @@ check("pattern_jf_surname",
       emails.compose_from_pattern("surname", "Mario", "Rossi", "x.it") == "rossi@x.it")
 check("pattern_jf_finitial_dot",
       emails.compose_from_pattern("finitial.surname", "Mario", "Rossi", "x.it") == "m.rossi@x.it")
+check("hunter_429_non_cacheabile", emails.is_transient_api_error({"_error": 429}))
+check("hunter_5xx_non_cacheabile", emails.is_transient_api_error({"_error": 503}))
+check("hunter_4xx_stabile_cacheabile", not emails.is_transient_api_error({"_error": 404}))
+check("hunter_429_esaurisce_budget", emails.api_error_exhausts_budget({"_error": 429}))
+check("hunter_503_non_segnala_quota", not emails.api_error_exhausts_budget({"_error": 503}))
 
 ds = {"emails": [{"value": "m.rossi@x.it", "first_name": "Mario", "last_name": "Rossi"}]}
 check("domain_search_match", emails.match_person_in_domain_search(ds, "mario", "ROSSI")["value"] == "m.rossi@x.it")

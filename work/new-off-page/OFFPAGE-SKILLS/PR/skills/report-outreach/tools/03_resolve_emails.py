@@ -68,8 +68,13 @@ class HunterClient:
             self.searches_used += 1
         else:
             self.verifications_used += 1
-        self.cache[ck] = data
-        self.cache_path.write_text(json.dumps(self.cache, ensure_ascii=False, indent=1), encoding="utf-8")
+        if api_error_exhausts_budget(data):
+            raise BudgetExhausted(kind)
+        # Errori transitori/quota non sono risultati: metterli in cache renderebbe
+        # permanente un 429/5xx e impedirebbe retry successivi anche a quota resettata.
+        if not is_transient_api_error(data):
+            self.cache[ck] = data
+            self.cache_path.write_text(json.dumps(self.cache, ensure_ascii=False, indent=1), encoding="utf-8")
         time.sleep(1.1)  # rate-limit Hunter free
         return data
 
@@ -88,6 +93,14 @@ class BudgetExhausted(Exception):
 
 
 # ---------- funzioni pure (testabili senza rete) ----------
+
+def is_transient_api_error(data: dict) -> bool:
+    code = data.get("_error") if isinstance(data, dict) else None
+    return code == 429 or (isinstance(code, int) and code >= 500)
+
+
+def api_error_exhausts_budget(data: dict) -> bool:
+    return isinstance(data, dict) and data.get("_error") == 429
 
 def ascii_lower(s: str) -> str:
     s = unicodedata.normalize("NFKD", (s or "").lower())

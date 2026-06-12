@@ -39,6 +39,10 @@ con le 12 decisioni D1-D12 lockate in grill-me 2026-06-12).
 - **Hunter solo sui selezionati, MAI sul pool** (D5): piano Free 50 searches/mese.
   Domain-search-first (1 chiamata serve tutti i candidati dello stesso dominio).
   Budget gate 20/run. Cache `.tmp/hunter_cache.json`: re-run gratis.
+- **HTTP 429/5xx Hunter MAI in cache** (pilota CONCERTI 2026-06-12): sono errori
+  transitori o di quota, non esiti di verifica. Se cacheati, un retry successivo
+  resta bloccato anche dopo il reset. Il QA deve continuare a respingere pattern
+  senza verifier status; rimuovere l'errore dalla cache e ritentare solo con quota.
 - **No system date negli script** (ereditata 01_scoring): `run_date` dal plan,
   `--sent-date` esplicita in 08. Determinismo = stesso input, stesso output.
 - **Il loop muore se non marchi sent** (D9): dopo l'invio reale, `08_mark_sent.py`
@@ -103,6 +107,8 @@ con le 12 decisioni D1-D12 lockate in grill-me 2026-06-12).
 11. "DR alto, pertinenza bassa" → score basso comunque (DR non pesa).
 12. "Tier C in CSV" → max 3, tutti confirmed=false.
 13. "Run senza mark_sent del precedente" → warning unrecorded_sends presente.
+14. "Hunter risponde 429/5xx" → errore non cacheato; 429 produce exit 3 e lista
+    parziale, email pattern senza verifier non supera il QA.
 
 ## Input
 - `report.docx` (output report-writer) + topic + angle (dal trigger)
