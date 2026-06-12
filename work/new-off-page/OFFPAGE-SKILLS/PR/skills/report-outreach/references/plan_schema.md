@@ -26,7 +26,8 @@ Estende `journalist-finder/references/topic_plan_schema.md` con i campi report-s
   "seed_publishers": ["corriere.it", "ilsole24ore.com", "qualenergia.it"],
 
   "scoring_weights": {},
-  "email_pattern_hints": { "ilsole24ore.com": "{first}.{last}" }
+  "email_pattern_hints": { "ilsole24ore.com": "{first}.{last}" },
+  "publisher_email_domain": { "corriere.it": "rcs.it" }
 }
 ```
 
@@ -39,6 +40,9 @@ Estende `journalist-finder/references/topic_plan_schema.md` con i campi report-s
   MAI inventati: ogni hook deve esistere nel report.docx.
 - **scoring_weights**: override dei blocchi `config/weights.json` (`topic_correlation`,
   `authority`, `recency`, `history`). Vuoto = default v1.
+- **publisher_email_domain**: mapping dominio sito → dominio email reale (es. Corriere
+  usa `@rcs.it`). `03_resolve_emails.py` risolve domain-search/pattern/finder sul
+  dominio email mappato, non sul dominio del sito.
 
 ## Regole
 

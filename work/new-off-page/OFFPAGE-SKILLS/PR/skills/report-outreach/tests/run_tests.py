@@ -119,6 +119,12 @@ check("dedup_1_riga", len(merged) == 1)
 check("dedup_vince_dashboard", merged[0]["source"] == "dashboard")
 check("dedup_eredita_articoli", len(merged[0]["articles"]) == 1)
 
+# dedup: stessa persona, email DIVERSE -> match su nome+dominio (bug pilota NUCLEARE 2026-06-12)
+dup_a = cand(source="dashboard", email="v.deceglia@testata.it", journalist_id=7)
+dup_b = cand(source="dashboard", email="vitodeceglia@gmail.com", journalist_id=12)
+merged, log = scoring.dedup_candidates([dup_a, dup_b])
+check("dedup_email_diverse_stesso_nome", len(merged) == 1, f"{len(merged)} righe")
+
 # tie-break: score uguale -> DR desc, poi cognome
 rows = [dict(cand(last_name="Bianchi", dr=40), score=80, score_breakdown={}),
         dict(cand(last_name="Verdi", dr=70), score=80, score_breakdown={}),
@@ -178,6 +184,16 @@ check("pattern_compose", emails.compose_from_pattern("{first}.{last}", "María",
 check("pattern_iniziale", emails.compose_from_pattern("{f}{last}", "Mario", "Rossi", "x.it") == "mrossi@x.it")
 check("pattern_ignoto_none", emails.compose_from_pattern("{boh}", "M", "R", "x.it") is None)
 
+# vocabolario hint journalist-finder (bug pilota NUCLEARE 2026-06-12: composta letterale)
+check("pattern_jf_finitial_surname",
+      emails.compose_from_pattern("finitial+surname", "Federico", "Fubini", "rcs.it") == "ffubini@rcs.it")
+check("pattern_jf_first_last",
+      emails.compose_from_pattern("first.last", "Mario", "Rossi", "x.it") == "mario.rossi@x.it")
+check("pattern_jf_surname",
+      emails.compose_from_pattern("surname", "Mario", "Rossi", "x.it") == "rossi@x.it")
+check("pattern_jf_finitial_dot",
+      emails.compose_from_pattern("finitial.surname", "Mario", "Rossi", "x.it") == "m.rossi@x.it")
+
 ds = {"emails": [{"value": "m.rossi@x.it", "first_name": "Mario", "last_name": "Rossi"}]}
 check("domain_search_match", emails.match_person_in_domain_search(ds, "mario", "ROSSI")["value"] == "m.rossi@x.it")
 check("domain_search_no_match", emails.match_person_in_domain_search(ds, "Luca", "Verdi") is None)
@@ -222,6 +238,19 @@ check("why_picked_dr_tiebreaker", "DR 70" in w1)
 
 row_resp = dict(row, score_breakdown=dict(row["score_breakdown"], history_kind="responder"))
 check("why_picked_responder", "già risposto" in csv_mod.build_why_picked(row_resp, W))
+
+# QA: forma email invalida (pattern non risolto) -> FAIL
+qa_mod = _load("qa_gate", "06_qa_gate.py")
+bad_row = {"name": "X Y", "domain": "x.it", "email": "finitial+surname@x.it",
+           "email_tier": "B-pattern", "confirmed": "false", "source": "discovery",
+           "why_picked": "x"}
+fails = qa_mod.check_csv([bad_row], [], [], CFG, date(2026, 6, 12))
+check("qa_email_pattern_non_risolto",
+      any("forma email invalida" in f for f in fails), str(fails))
+ok_row = dict(bad_row, email="lastella.first@x.it")  # substring 'last'/'first' legittime
+fails_ok = qa_mod.check_csv([ok_row], [], [], CFG, date(2026, 6, 12))
+check("qa_email_substring_legittima",
+      not any("forma email invalida" in f for f in fails_ok), str(fails_ok))
 
 # ---------- esito ----------
 

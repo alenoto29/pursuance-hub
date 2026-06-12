@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 SKILL = HERE.parents[1]
-PR_ROOT = SKILL.parents[2]
+PR_ROOT = SKILL.parents[1]  # .../OFFPAGE-SKILLS/PR (skills/report-outreach -> skills -> PR)
 DR_LOOKUP_PATH = PR_ROOT / "data" / "dr_lookup.json"
 DEFAULT_API_BASE = "https://papernest-outreach.fly.dev"
 

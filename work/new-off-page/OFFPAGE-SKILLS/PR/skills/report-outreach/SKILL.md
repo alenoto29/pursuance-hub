@@ -45,6 +45,25 @@ con le 12 decisioni D1-D12 lockate in grill-me 2026-06-12).
   obbligatorio. Il run successivo controlla e warna (`unrecorded_sends`).
 - **Sonnet produce solo plan e candidates.json**: scoring/selezione/email/CSV/QA
   sono SEMPRE i tool Python. Mai stimare score o comporre email a mano.
+- **topic_expansion deve includere i termini COARSE del vocabolario tag DB**
+  (pilota NUCLEARE 2026-06-12): i tag dashboard sono grossolani (Energia, Ambiente,
+  Clima, Sostenibilità), i termini specifici del plan ("energia nucleare",
+  "transizione energetica") non li matchano come substring → shortlist 4 invece
+  di 40. Nel plan aggiungere sempre i coarse pertinenti al topic.
+- **Dedup persona su nome+dominio OLTRE che su email** (pilota NUCLEARE): il DB può
+  avere la stessa persona 2 volte con email diverse (es. redazione + gmail). Match
+  email-first da solo non basta — `dedup_candidates` ora usa entrambe le chiavi.
+- **Hint pattern del plan > pattern Hunter, e vocabolario journalist-finder
+  supportato** (pilota NUCLEARE): Hunter dava `first.last` per rcs.it ma la verità
+  editoriale è `finitial+surname` (ffubini@rcs.it). `03` dà precedenza agli hint
+  del plan e traduce il vocabolario jf (`finitial+surname`, `surname`, ...);
+  `publisher_email_domain` mappa sito → dominio email reale (corriere.it → rcs.it).
+  QA gate blocca email con token pattern non sostituiti.
+- **Smoke overlap vs CSV storici: confrontare PER SORGENTE** (pilota NUCLEARE):
+  se i contatti del CSV vecchio non sono mai stati pushati nel DB, gli slot
+  dashboard non possono sovrapporsi per costruzione — overlap totale 27% ma
+  discovery-only 45%. Prima di gridare "rotto", verificare che i vecchi nomi
+  siano davvero nel DB.
 
 ## Runtime Rules
 1. Leggere il plan PRIMA di tutto; se manca → produrlo (FASE 1) e fermarsi al gate 1.

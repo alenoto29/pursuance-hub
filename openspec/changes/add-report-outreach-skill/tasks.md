@@ -12,7 +12,7 @@
 ## 2. Plan + discovery (evidenze simmetriche)
 
 - [x] 2.1 Template plan + prompt Sonnet: legge `report.docx` + topic + angle → `plan.json` (topic_core espanso, `headline_hooks`, pesi override, run_date) — riusare `topic_plan_schema.md`
-- [ ] 2.2 **Gate umano 1**: review plan (topic_core/hooks) prima di discovery
+- [x] 2.2 **Gate umano 1**: review plan (topic_core/hooks) prima di discovery — eseguito su pilota NUCLEARE 2026-06-12, plan approvato
 - [x] 2.3 Adattare journalist-finder: evidenze articoli ANCHE per la shortlist dashboard (stesso formato candidates.json), discovery nuovi target 25-30 → `.tmp/candidates.json` unificato
 
 ## 3. Scoring unificato (TDD: test prima)
@@ -42,9 +42,9 @@
 
 ## 7. Eval + tuning (D11)
 
-- [ ] 7.1 Run pilota su NUCLEARE → smoke check vs CSV NUCLEARE esistente (overlap < 40% = rotto, investigare)
+- [x] 7.1 Run pilota su NUCLEARE → smoke check vs CSV NUCLEARE esistente: overlap totale 27% MA spiegato (vecchio CSV mai pushato al DB → slot dashboard non sovrapponibili per costruzione; discovery-only 5/11 = 45%). 3 bug trovati e fixati: dedup email-first, PR_ROOT off-by-one, pattern hints jf non tradotti + publisher_email_domain ignorato
 - [ ] 7.2 Review riga-per-riga Alessandro (keep / drop+perché / manca-X) → `tests/eval/golden_nucleare.json`; i "perché" → Gotchas
 - [x] 7.3 `tests/eval/run_eval.py`: overlap@25 + posizione media dei keep, report per weights_version
 - [ ] 7.4 Run su report reale nuovo (output report-writer), budget Hunter limitato; `08_mark_sent` dopo invio vero
 - [ ] 7.5 Tuning pesi SOLO se eval migliora; weights.json v2 committato con motivazione
-- [ ] 7.6 Aggiornare Gotchas SKILL.md con fallimenti del pilota (feedback loop)
+- [x] 7.6 Aggiornare Gotchas SKILL.md con fallimenti del pilota (feedback loop) — 4 Gotchas aggiunte 2026-06-12 (tag coarse, dedup nome+dominio, hint pattern, smoke per sorgente)

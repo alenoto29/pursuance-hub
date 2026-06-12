@@ -95,15 +95,25 @@ def ascii_lower(s: str) -> str:
 
 
 def compose_from_pattern(pattern: str, first: str, last: str, domain: str):
-    """Pattern Hunter tipo '{first}.{last}' / '{f}{last}' -> email. None se pattern ignoto."""
+    """Pattern Hunter tipo '{first}.{last}' / '{f}{last}' -> email. None se pattern ignoto.
+
+    Supporta anche il vocabolario hint dei plan journalist-finder
+    ('first.last', 'finitial+surname', 'finitial.surname', 'surname'):
+    tradotto in token Hunter prima della compose ('+' = concatenazione)."""
     if not pattern:
         return None
     f, l = ascii_lower(first).replace(".", ""), ascii_lower(last).replace(".", "")
     if not f or not l:
         return None
+    if "{" not in pattern:
+        pattern = (pattern.replace("finitial", "\x01").replace("linitial", "\x02")
+                   .replace("first", "\x03").replace("surname", "\x04")
+                   .replace("last", "\x04").replace("+", "")
+                   .replace("\x01", "{f}").replace("\x02", "{l}")
+                   .replace("\x03", "{first}").replace("\x04", "{last}"))
     local = (pattern.replace("{first}", f).replace("{last}", l)
              .replace("{f}", f[0]).replace("{l}", l[0]))
-    if "{" in local or not local:
+    if "{" in local or not local or not all(ch.isalnum() or ch in "._-" for ch in local):
         return None
     return f"{local}@{domain}"
 
@@ -156,7 +166,7 @@ def cascade_replace(selected: list, alternates: dict, is_resolved) -> list:
 
 # ---------- risoluzione di un candidato (usa client) ----------
 
-def resolve_one(c: dict, client: HunterClient, hints: dict, cfg: dict) -> dict:
+def resolve_one(c: dict, client: HunterClient, hints: dict, cfg: dict, domain_map: dict = None) -> dict:
     c = dict(c)
     if c.get("email") and c.get("source") == "dashboard":
         return c  # email già nel DB, zero costo
@@ -168,6 +178,9 @@ def resolve_one(c: dict, client: HunterClient, hints: dict, cfg: dict) -> dict:
     if not domain:
         c["no_email"] = True
         return c
+    # publisher_email_domain dal plan: alcune testate usano un dominio email diverso
+    # dal sito (es. corriere.it -> rcs.it). Risolvere sul dominio email reale.
+    domain = (domain_map or {}).get(domain, domain)
 
     ds = client.domain_search(domain)
     hit = match_person_in_domain_search(ds, first, last)
@@ -177,7 +190,8 @@ def resolve_one(c: dict, client: HunterClient, hints: dict, cfg: dict) -> dict:
         verification = (hit.get("verification") or {}).get("status")
         confidence = hit.get("confidence")
     else:
-        pattern = ds.get("pattern") or hints.get(domain)
+        # hint del plan (conoscenza editoriale verificata) vince sul pattern generico Hunter
+        pattern = hints.get(domain) or ds.get("pattern")
         email = compose_from_pattern(pattern, first, last, domain)
         if email:
             method, confidence = "pattern", None
@@ -212,6 +226,7 @@ def main() -> None:
     cfg = load_config()
     plan = load_plan(args.run_dir)
     hints = plan.get("email_pattern_hints", {})
+    domain_map = {k.lower(): v.lower() for k, v in (plan.get("publisher_email_domain") or {}).items()}
     tmp = Path(args.run_dir) / ".tmp"
     sel = json.loads((tmp / "selected.json").read_text(encoding="utf-8"))
 
@@ -227,7 +242,7 @@ def main() -> None:
         k = id(c)
         if k not in resolved_map:
             try:
-                resolved_map[k] = resolve_one(c, client, hints, cfg)
+                resolved_map[k] = resolve_one(c, client, hints, cfg, domain_map)
             except BudgetExhausted:
                 resolved_map[k] = dict(c, no_email=True, budget_exhausted=True)
         return resolved_map[k]

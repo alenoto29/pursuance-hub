@@ -14,6 +14,7 @@ WARN (exit 0, loggato): quota deviation, unrecorded_sends dal fetch.
 import argparse
 import csv
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -40,6 +41,18 @@ def check_csv(rows: list, resolved_rows: list, shortlist: list, cfg: dict, run_d
     n_c = sum(1 for r in rows if (r.get("email_tier") or "").startswith("C"))
     if n_c > cfg["tiers"]["tier_c_cap"]:
         fails.append(f"tier C = {n_c} > cap {cfg['tiers']['tier_c_cap']}")
+
+    # forma email: local-part valida e nessun token pattern non sostituito
+    bad_tokens = ("finitial", "surname", "{", "}")
+    for r in rows:
+        em = (r.get("email") or "").lower()
+        if not em:
+            continue
+        local = em.split("@")[0]
+        if "@" not in em or not all(ch.isalnum() or ch in "._%+-" for ch in local) \
+           or any(t in local for t in bad_tokens) \
+           or re.fullmatch(r"first[._-]?last", local):
+            fails.append(f"{em}: forma email invalida (pattern non risolto?)")
 
     for r in rows:
         tier = r.get("email_tier") or ""

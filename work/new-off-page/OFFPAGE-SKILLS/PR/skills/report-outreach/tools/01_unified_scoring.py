@@ -18,7 +18,7 @@ import argparse
 import json
 from pathlib import Path
 
-from lib_common import dedup_key, load_config, load_plan, parse_date, update_run_log
+from lib_common import load_config, load_plan, normalize_name, parse_date, update_run_log
 
 
 # ---------- blocchi score (funzioni pure) ----------
@@ -135,21 +135,32 @@ def score_candidate(c: dict, cfg: dict, weights: dict, run_date) -> dict:
 
 
 def dedup_candidates(candidates: list) -> tuple:
-    """Stessa persona in entrambe le sorgenti -> vince la versione dashboard (ha la storia)."""
-    by_key, merged = {}, []
+    """Stessa persona in entrambe le sorgenti -> vince la versione dashboard (ha la storia).
+
+    Match su ENTRAMBE le chiavi (email O nome+dominio): la stessa persona puo avere
+    email diverse tra le sorgenti, o due righe DB con email diverse."""
+    people, key_to_idx, merged = [], {}, []
     for c in candidates:
-        k = dedup_key(c)
-        if k in by_key:
-            prev = by_key[k]
+        keys = [("name", normalize_name(c.get("first_name"), c.get("last_name")),
+                 (c.get("domain") or "").lower())]
+        email = (c.get("email") or "").strip().lower()
+        if email and "@" in email:
+            keys.append(("email", email))
+        idx = next((key_to_idx[k] for k in keys if k in key_to_idx), None)
+        if idx is not None:
+            prev = people[idx]
             if prev["source"] != "dashboard" and c["source"] == "dashboard":
                 # la dashboard sostituisce ma eredita le evidenze articoli del discovery
                 if not c.get("articles") and prev.get("articles"):
                     c = dict(c); c["articles"] = prev["articles"]
-                by_key[k] = c
-            merged.append({"key": list(map(str, k)), "kept": by_key[k]["source"]})
+                people[idx] = c
+            merged.append({"key": list(map(str, keys[0])), "kept": people[idx]["source"]})
         else:
-            by_key[k] = c
-    return list(by_key.values()), merged
+            idx = len(people)
+            people.append(c)
+        for k in keys:
+            key_to_idx.setdefault(k, idx)
+    return people, merged
 
 
 def sort_key(c: dict):
