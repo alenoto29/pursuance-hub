@@ -1,0 +1,786 @@
+{
+  "coverage": {
+    "eligible_no_convert": 881,
+    "eligible_convert": 200,
+    "done_no_convert": 863,
+    "done_convert": 199,
+    "coverage_no_convert_pct": 98.0,
+    "gate_95_passed": true
+  },
+  "counts": {
+    "caller_expectation": {
+      "no_convert": {
+        "contact_supplier_direct": 485,
+        "support_existing_contract": 177,
+        "new_contract": 150,
+        "info_only": 29,
+        "other": 22
+      },
+      "convert": {
+        "new_contract": 82,
+        "contact_supplier_direct": 69,
+        "support_existing_contract": 37,
+        "other": 9,
+        "info_only": 2
+      }
+    },
+    "breakdown_stage": {
+      "no_convert": {
+        "closing": 266,
+        "abrupt_end": 243,
+        "data_collection": 155,
+        "need_discovery": 74,
+        "objection": 70,
+        "identification": 32,
+        "offer_pitch": 12,
+        "greeting": 11
+      },
+      "convert": {
+        "closing": 173,
+        "data_collection": 19,
+        "abrupt_end": 7
+      }
+    },
+    "conversion_blocker": {
+      "no_convert": {
+        "wrong_intent": 506,
+        "operator_handling": 115,
+        "other": 103,
+        "technical_call_quality": 58,
+        "already_has_contract": 54,
+        "price": 12,
+        "language_comprehension": 8,
+        "trust": 7
+      },
+      "convert": {
+        "none": 162,
+        "wrong_intent": 17,
+        "other": 11,
+        "operator_handling": 4,
+        "technical_call_quality": 4,
+        "already_has_contract": 1
+      }
+    },
+    "salvageable": {
+      "no_convert": {
+        "no": 556,
+        "maybe": 251,
+        "yes": 56
+      },
+      "convert": {
+        "yes": 191,
+        "maybe": 4,
+        "no": 4
+      }
+    },
+    "confidence": {
+      "no_convert": {
+        "high": 405,
+        "medium": 400,
+        "low": 58
+      },
+      "convert": {
+        "medium": 128,
+        "low": 36,
+        "high": 35
+      }
+    }
+  },
+  "rates_comparison": {
+    "caller_expectation": {
+      "contact_supplier_direct": {
+        "no_convert_pct": 56.2,
+        "convert_pct": 34.7
+      },
+      "info_only": {
+        "no_convert_pct": 3.4,
+        "convert_pct": 1.0
+      },
+      "new_contract": {
+        "no_convert_pct": 17.4,
+        "convert_pct": 41.2
+      },
+      "other": {
+        "no_convert_pct": 2.5,
+        "convert_pct": 4.5
+      },
+      "support_existing_contract": {
+        "no_convert_pct": 20.5,
+        "convert_pct": 18.6
+      }
+    },
+    "breakdown_stage": {
+      "abrupt_end": {
+        "no_convert_pct": 28.2,
+        "convert_pct": 3.5
+      },
+      "closing": {
+        "no_convert_pct": 30.8,
+        "convert_pct": 86.9
+      },
+      "data_collection": {
+        "no_convert_pct": 18.0,
+        "convert_pct": 9.5
+      },
+      "greeting": {
+        "no_convert_pct": 1.3,
+        "convert_pct": 0.0
+      },
+      "identification": {
+        "no_convert_pct": 3.7,
+        "convert_pct": 0.0
+      },
+      "need_discovery": {
+        "no_convert_pct": 8.6,
+        "convert_pct": 0.0
+      },
+      "objection": {
+        "no_convert_pct": 8.1,
+        "convert_pct": 0.0
+      },
+      "offer_pitch": {
+        "no_convert_pct": 1.4,
+        "convert_pct": 0.0
+      }
+    },
+    "conversion_blocker": {
+      "already_has_contract": {
+        "no_convert_pct": 6.3,
+        "convert_pct": 0.5
+      },
+      "language_comprehension": {
+        "no_convert_pct": 0.9,
+        "convert_pct": 0.0
+      },
+      "none": {
+        "no_convert_pct": 0.0,
+        "convert_pct": 81.4
+      },
+      "operator_handling": {
+        "no_convert_pct": 13.3,
+        "convert_pct": 2.0
+      },
+      "other": {
+        "no_convert_pct": 11.9,
+        "convert_pct": 5.5
+      },
+      "price": {
+        "no_convert_pct": 1.4,
+        "convert_pct": 0.0
+      },
+      "technical_call_quality": {
+        "no_convert_pct": 6.7,
+        "convert_pct": 2.0
+      },
+      "trust": {
+        "no_convert_pct": 0.8,
+        "convert_pct": 0.0
+      },
+      "wrong_intent": {
+        "no_convert_pct": 58.6,
+        "convert_pct": 8.5
+      }
+    }
+  },
+  "thought_calling_supplier": {
+    "no_convert": {
+      "true": 733,
+      "total": 863,
+      "pct": 84.9
+    },
+    "convert": {
+      "true": 139,
+      "total": 199,
+      "pct": 69.8
+    }
+  },
+  "sankey": {
+    "links": [
+      {
+        "from": "stage:abrupt_end",
+        "to": "blk:wrong_intent",
+        "flow": 167
+      },
+      {
+        "from": "exp:contact_supplier_direct",
+        "to": "stage:abrupt_end",
+        "flow": 145
+      },
+      {
+        "from": "exp:contact_supplier_direct",
+        "to": "stage:closing",
+        "flow": 127
+      },
+      {
+        "from": "stage:closing",
+        "to": "blk:wrong_intent",
+        "flow": 120
+      },
+      {
+        "from": "exp:contact_supplier_direct",
+        "to": "stage:data_collection",
+        "flow": 84
+      },
+      {
+        "from": "stage:data_collection",
+        "to": "blk:wrong_intent",
+        "flow": 82
+      },
+      {
+        "from": "exp:support_existing_contract",
+        "to": "stage:closing",
+        "flow": 72
+      },
+      {
+        "from": "exp:new_contract",
+        "to": "stage:closing",
+        "flow": 61
+      },
+      {
+        "from": "stage:need_discovery",
+        "to": "blk:wrong_intent",
+        "flow": 57
+      },
+      {
+        "from": "stage:closing",
+        "to": "blk:operator_handling",
+        "flow": 53
+      },
+      {
+        "from": "exp:contact_supplier_direct",
+        "to": "stage:objection",
+        "flow": 50
+      },
+      {
+        "from": "exp:contact_supplier_direct",
+        "to": "stage:need_discovery",
+        "flow": 48
+      },
+      {
+        "from": "stage:closing",
+        "to": "blk:other",
+        "flow": 45
+      },
+      {
+        "from": "stage:objection",
+        "to": "blk:wrong_intent",
+        "flow": 44
+      },
+      {
+        "from": "exp:support_existing_contract",
+        "to": "stage:abrupt_end",
+        "flow": 43
+      },
+      {
+        "from": "stage:data_collection",
+        "to": "blk:other",
+        "flow": 40
+      },
+      {
+        "from": "exp:new_contract",
+        "to": "stage:data_collection",
+        "flow": 37
+      },
+      {
+        "from": "stage:abrupt_end",
+        "to": "blk:operator_handling",
+        "flow": 30
+      },
+      {
+        "from": "exp:new_contract",
+        "to": "stage:abrupt_end",
+        "flow": 29
+      },
+      {
+        "from": "exp:support_existing_contract",
+        "to": "stage:data_collection",
+        "flow": 28
+      },
+      {
+        "from": "stage:closing",
+        "to": "blk:technical_call_quality",
+        "flow": 27
+      },
+      {
+        "from": "stage:identification",
+        "to": "blk:wrong_intent",
+        "flow": 24
+      },
+      {
+        "from": "stage:abrupt_end",
+        "to": "blk:technical_call_quality",
+        "flow": 22
+      },
+      {
+        "from": "stage:data_collection",
+        "to": "blk:operator_handling",
+        "flow": 21
+      },
+      {
+        "from": "exp:contact_supplier_direct",
+        "to": "stage:identification",
+        "flow": 18
+      },
+      {
+        "from": "stage:closing",
+        "to": "blk:already_has_contract",
+        "flow": 18
+      },
+      {
+        "from": "exp:info_only",
+        "to": "stage:abrupt_end",
+        "flow": 13
+      },
+      {
+        "from": "exp:other",
+        "to": "stage:abrupt_end",
+        "flow": 13
+      },
+      {
+        "from": "stage:abrupt_end",
+        "to": "blk:already_has_contract",
+        "flow": 13
+      },
+      {
+        "from": "exp:support_existing_contract",
+        "to": "stage:need_discovery",
+        "flow": 12
+      },
+      {
+        "from": "exp:new_contract",
+        "to": "stage:objection",
+        "flow": 10
+      },
+      {
+        "from": "exp:support_existing_contract",
+        "to": "stage:objection",
+        "flow": 9
+      },
+      {
+        "from": "exp:support_existing_contract",
+        "to": "stage:identification",
+        "flow": 9
+      },
+      {
+        "from": "stage:objection",
+        "to": "blk:price",
+        "flow": 9
+      },
+      {
+        "from": "stage:abrupt_end",
+        "to": "blk:other",
+        "flow": 9
+      },
+      {
+        "from": "stage:need_discovery",
+        "to": "blk:already_has_contract",
+        "flow": 9
+      },
+      {
+        "from": "exp:contact_supplier_direct",
+        "to": "stage:offer_pitch",
+        "flow": 8
+      },
+      {
+        "from": "exp:new_contract",
+        "to": "stage:need_discovery",
+        "flow": 8
+      },
+      {
+        "from": "stage:offer_pitch",
+        "to": "blk:wrong_intent",
+        "flow": 7
+      },
+      {
+        "from": "stage:objection",
+        "to": "blk:already_has_contract",
+        "flow": 6
+      },
+      {
+        "from": "stage:data_collection",
+        "to": "blk:language_comprehension",
+        "flow": 5
+      },
+      {
+        "from": "exp:info_only",
+        "to": "stage:data_collection",
+        "flow": 5
+      },
+      {
+        "from": "exp:contact_supplier_direct",
+        "to": "stage:greeting",
+        "flow": 5
+      },
+      {
+        "from": "stage:greeting",
+        "to": "blk:wrong_intent",
+        "flow": 5
+      },
+      {
+        "from": "stage:data_collection",
+        "to": "blk:technical_call_quality",
+        "flow": 5
+      },
+      {
+        "from": "exp:support_existing_contract",
+        "to": "stage:offer_pitch",
+        "flow": 4
+      },
+      {
+        "from": "exp:info_only",
+        "to": "stage:closing",
+        "flow": 4
+      },
+      {
+        "from": "stage:objection",
+        "to": "blk:trust",
+        "flow": 4
+      },
+      {
+        "from": "stage:objection",
+        "to": "blk:operator_handling",
+        "flow": 4
+      },
+      {
+        "from": "exp:info_only",
+        "to": "stage:need_discovery",
+        "flow": 4
+      },
+      {
+        "from": "stage:need_discovery",
+        "to": "blk:operator_handling",
+        "flow": 3
+      },
+      {
+        "from": "stage:offer_pitch",
+        "to": "blk:already_has_contract",
+        "flow": 3
+      },
+      {
+        "from": "stage:need_discovery",
+        "to": "blk:other",
+        "flow": 3
+      },
+      {
+        "from": "stage:objection",
+        "to": "blk:other",
+        "flow": 3
+      },
+      {
+        "from": "stage:greeting",
+        "to": "blk:technical_call_quality",
+        "flow": 3
+      },
+      {
+        "from": "stage:identification",
+        "to": "blk:already_has_contract",
+        "flow": 3
+      },
+      {
+        "from": "exp:new_contract",
+        "to": "stage:greeting",
+        "flow": 3
+      },
+      {
+        "from": "stage:identification",
+        "to": "blk:other",
+        "flow": 3
+      },
+      {
+        "from": "exp:other",
+        "to": "stage:identification",
+        "flow": 2
+      },
+      {
+        "from": "stage:data_collection",
+        "to": "blk:trust",
+        "flow": 2
+      },
+      {
+        "from": "exp:other",
+        "to": "stage:greeting",
+        "flow": 2
+      },
+      {
+        "from": "exp:other",
+        "to": "stage:need_discovery",
+        "flow": 2
+      },
+      {
+        "from": "stage:identification",
+        "to": "blk:operator_handling",
+        "flow": 2
+      },
+      {
+        "from": "exp:new_contract",
+        "to": "stage:identification",
+        "flow": 2
+      },
+      {
+        "from": "stage:greeting",
+        "to": "blk:already_has_contract",
+        "flow": 2
+      },
+      {
+        "from": "stage:closing",
+        "to": "blk:language_comprehension",
+        "flow": 2
+      },
+      {
+        "from": "exp:other",
+        "to": "stage:closing",
+        "flow": 2
+      },
+      {
+        "from": "exp:info_only",
+        "to": "stage:identification",
+        "flow": 1
+      },
+      {
+        "from": "stage:offer_pitch",
+        "to": "blk:operator_handling",
+        "flow": 1
+      },
+      {
+        "from": "stage:abrupt_end",
+        "to": "blk:price",
+        "flow": 1
+      },
+      {
+        "from": "exp:info_only",
+        "to": "stage:objection",
+        "flow": 1
+      },
+      {
+        "from": "stage:need_discovery",
+        "to": "blk:technical_call_quality",
+        "flow": 1
+      },
+      {
+        "from": "stage:greeting",
+        "to": "blk:operator_handling",
+        "flow": 1
+      },
+      {
+        "from": "stage:closing",
+        "to": "blk:price",
+        "flow": 1
+      },
+      {
+        "from": "stage:abrupt_end",
+        "to": "blk:trust",
+        "flow": 1
+      },
+      {
+        "from": "stage:offer_pitch",
+        "to": "blk:price",
+        "flow": 1
+      },
+      {
+        "from": "exp:info_only",
+        "to": "stage:greeting",
+        "flow": 1
+      },
+      {
+        "from": "exp:other",
+        "to": "stage:data_collection",
+        "flow": 1
+      },
+      {
+        "from": "stage:need_discovery",
+        "to": "blk:language_comprehension",
+        "flow": 1
+      }
+    ]
+  },
+  "blocker_by_fornitore": {
+    "semplice-gas-e-luce": {
+      "wrong_intent": 129,
+      "operator_handling": 60,
+      "other": 43,
+      "technical_call_quality": 37,
+      "already_has_contract": 30,
+      "language_comprehension": 6
+    },
+    "enel": {
+      "language_comprehension": 1,
+      "technical_call_quality": 6,
+      "wrong_intent": 41,
+      "other": 15,
+      "operator_handling": 13,
+      "trust": 3,
+      "price": 5,
+      "already_has_contract": 2
+    },
+    "a2a": {
+      "wrong_intent": 54,
+      "other": 12,
+      "already_has_contract": 6,
+      "price": 1,
+      "technical_call_quality": 4,
+      "operator_handling": 5
+    },
+    "e-distribuzione": {
+      "wrong_intent": 52,
+      "operator_handling": 9,
+      "technical_call_quality": 1,
+      "other": 7
+    },
+    "nen": {
+      "wrong_intent": 22,
+      "other": 8,
+      "operator_handling": 14,
+      "technical_call_quality": 3
+    },
+    "italgas": {
+      "wrong_intent": 31,
+      "operator_handling": 2,
+      "trust": 1,
+      "technical_call_quality": 3,
+      "other": 1
+    },
+    "eni-plenitude": {
+      "wrong_intent": 24,
+      "trust": 1,
+      "already_has_contract": 5,
+      "technical_call_quality": 2,
+      "operator_handling": 1,
+      "other": 4,
+      "language_comprehension": 1
+    },
+    "poste-energia": {
+      "wrong_intent": 30,
+      "operator_handling": 2,
+      "already_has_contract": 2,
+      "trust": 1
+    },
+    "facile-energy": {
+      "wrong_intent": 24,
+      "other": 2,
+      "already_has_contract": 1,
+      "price": 2,
+      "operator_handling": 2
+    },
+    "octopus-energy": {
+      "wrong_intent": 12,
+      "already_has_contract": 5,
+      "operator_handling": 3,
+      "trust": 1,
+      "other": 4
+    }
+  },
+  "evidence_samples": {
+    "language_comprehension": [
+      {
+        "row_id": "0028edd45b92-1",
+        "quote": "il cliente ignora la richiesta del codice fiscale e ripete ossessivamente «Savona, Torino, Firenze, Milano, Roma» come risposta a ogni domanda dell'operatore, rendendo impossibile procedere con l'identificazione e la raccolta dati."
+      },
+      {
+        "row_id": "47ba50fd5bcd-6",
+        "quote": "era meglio con quella con voce per la voce, non con questa con firma con cazzi mazzi, quella"
+      },
+      {
+        "row_id": "47ba50fd5bcd",
+        "quote": "come non come non c'è buco cristiano sì sì sì sì questa è al mio uomo questa che / Buccarestiano, giusto? Micaella 754 chiocciolagmail.com"
+      }
+    ],
+    "technical_call_quality": [
+      {
+        "row_id": "0028edd45b92-2",
+        "quote": "Cliente: Filippo Palermo 27, Arcaudel 501O. / Cliente: Sì? / Operatore: Sì? — scambi di 'Sì?' ripetuti e indirizzo completamente incomprensibile che l'operatore non riesce mai a decifrare."
+      },
+      {
+        "row_id": "09f649866d00-6",
+        "quote": "non esiste connessione la internet, gino mio, non esiste la connessione la internet"
+      },
+      {
+        "row_id": "09f649866d00-8",
+        "quote": "Non esiste connessione la internet, non ce l'ho la inferno, non ce l'ho mai mai mai"
+      }
+    ],
+    "wrong_intent": [
+      {
+        "row_id": "0028edd45b92-3",
+        "quote": "Operatore: Senti, vuole sapere quali fornitori sto io adesso? — il cliente vuole solo verificare la situazione attuale, non avviare nessuna pratica commerciale."
+      },
+      {
+        "row_id": "0028edd45b92",
+        "quote": "Senti, vuole sapere quali fornitori sto io adesso?"
+      },
+      {
+        "row_id": "00865012dc30",
+        "quote": "io non ho mai avuto fatto un contratto con A2A adesso mi ritrovo 30 euro adebitati con boh non so come avete conto corrente"
+      }
+    ],
+    "operator_handling": [
+      {
+        "row_id": "0469ea234068-2",
+        "quote": "Sì, ma mi devo attendere che cosa? Scusi ma quanto impiega un preventivo ad arrivare tramite mail"
+      },
+      {
+        "row_id": "0469ea234068-4",
+        "quote": "Scusi ma quanto impiega un preventivo ad arrivare tramite mail"
+      },
+      {
+        "row_id": "09f649866d00-1",
+        "quote": "Operatore: Allora provi di fare la procedura da sola. Operatore: Io chiudo la telefonata, forse ti impedisce la telefonata, ok?"
+      }
+    ],
+    "already_has_contract": [
+      {
+        "row_id": "0572be3413e0",
+        "quote": "No, no, no, no, lasciamo così, dai, lasciamo per adesso."
+      },
+      {
+        "row_id": "15b29ae8942b-1",
+        "quote": "riceverà la chiamata di benvenuto da parte di Iren"
+      },
+      {
+        "row_id": "2635c03725e3",
+        "quote": "No, no, no, senti perché l'ho fatto mo, quindi non c'è, non c'è bisogno"
+      }
+    ],
+    "other": [
+      {
+        "row_id": "09d76662444a",
+        "quote": "Adesso devo recuperare i pod che c'è laggiù in ufficio, dovrei richiamare più tardi perché devo recuperarli."
+      },
+      {
+        "row_id": "09f649866d00-2",
+        "quote": "Non esiste connessione la internet, gino mio, non esiste la connessione la internet, non lo so che offre, descrive il link, stai vediamo qua."
+      },
+      {
+        "row_id": "1bb029b9b00d-3",
+        "quote": "No no, perché sta scritto ti ringraziamo per averci scelto, quindi è quello che io ho risposto, ancora non mi è arrivato, non è arrivato."
+      }
+    ],
+    "price": [
+      {
+        "row_id": "2e25e8d3a230",
+        "quote": "rimango là, rimango"
+      },
+      {
+        "row_id": "4b036ae748bc",
+        "quote": "Sono troppo alto per questo… è arrivato sempre pazzesco, senza accendere i termosifoni… guarda, è mille."
+      },
+      {
+        "row_id": "51b525ad8722-1",
+        "quote": "Operatore: quando il prezzo che deve pagare 29 centesimi? Cliente: Iren me... Facile non mi conviene, cioè mi sa posso avere, posso pagare 22"
+      }
+    ],
+    "trust": [
+      {
+        "row_id": "33a8ca052ff8",
+        "quote": "tutti dicono ti faccio risparmiare e poi alla fine non è vero niente"
+      },
+      {
+        "row_id": "3b15fbb4b9ac",
+        "quote": "No, io non lo faccio perché non mi fido, perché se già mi hanno fatto un contratto secondo lei, ascolto, io ho telefonato a questo 02 per avere chiarimenti su un futuro contratto che io dovrei avere, ma se non mi risulta che un contratto astratto, io non vorrei che mi arriva qualche bolletta, io sfo"
+      },
+      {
+        "row_id": "4d30d8009a2c",
+        "quote": "Ma voi siete Italgas o un'altra società? Cosa siete? Voi siete Italgas oppure no?"
+      }
+    ]
+  }
+}

@@ -24,6 +24,17 @@ Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 tran
 12. `python3 scripts/05_dashboard.py`
 13. Apri `output/dashboard.html`
 
+## Analisi numero-verde papernest (step 02c, opzionale)
+
+Domanda: perche i transcript da pagine papernest.it `/numero-verde/` non convertono.
+Target: 881 no_convert (gate coverage >=95%) + 200 convert control group. Esecuzione M3 via `INSTRUCTIONS_FOR_MINIMAX_M3_NV.md`.
+
+1. `python3 scripts/02c_extract_nv_minimax.py --sample-only 50 --workers 2` → QA manuale 5 JSON
+2. `python3 scripts/02c_extract_nv_minimax.py --workers 6` (resumable; ri-eseguire se fail > 0)
+3. `python3 scripts/06_nv_aggregate.py` → `data/06_nv_pivot.json` (exit 1 se gate 95% FAIL)
+4. `python3 scripts/07_nv_dashboard.py` → `output/nv_dashboard.html` (Sankey aspettativa→stage→blocker)
+5. Claude legge il pivot e scrive `output/nv_report.md`
+
 ## Smoke test
 `python3 scripts/run_smoke.py` — end-to-end su 30 sample, <5 min.
 
@@ -34,6 +45,7 @@ Pipeline analisi pain point da transcript centralino Papernest. Input: 1936 tran
 - Call brief 02b usa solo transcript gia puliti in `data/01_cleaned/`; se 65 cleaned mancano, li salta e resta sul target >=95%.
 - ANTHROPIC_API_KEY richiesta in env per step 02/03.
 - bash loop DeepSeek V4 Flash overnight: laptop attaccato a corrente, no sleep, lasciar girare.
+- M3 `think=False` + `format=schema` a volte restituisce output vuoto, deterministico (temperature 0 → retry identici inutili). Fix in 02c: terzo tentativo con `think=True` + `num_predict=2500`.
 
 ## Test
 `pytest tests/` — unit test puri, no LLM live.
