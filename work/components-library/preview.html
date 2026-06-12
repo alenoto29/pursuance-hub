@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Components preview — verifica visiva</title>
+<style>
+body { font-family: -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+.card { border: 1px solid #ddd; border-radius: 10px; padding: 1.2rem; margin-bottom: 1.6rem; }
+.card h2 { margin-top: 0; font-size: 1.1rem; }
+.card h2 small { color: #666; font-weight: normal; }
+.render { border: 1px dashed #aaa; padding: 1rem; margin: .6rem 0; background: #fff; }
+.note { color: #8a6d00; background: #fff8e0; padding: .5rem .8rem; border-radius: 6px; }
+pre { background: #f6f6f6; padding: .8rem; overflow-x: auto; font-size: .78rem; border-radius: 6px; }
+.badge { font-size: .7rem; padding: .15rem .5rem; border-radius: 99px; vertical-align: middle; }
+.badge.ok { background: #d8f5d8; color: #1a6b1a; }
+.badge.miss { background: #fde2e2; color: #a11; }
+summary { cursor: pointer; color: #555; }
+</style></head><body>
+<h1>Components preview — 14 estratti</h1>
+<p>Raw = renderizzato qui sotto (screenshotta direttamente). ppn = screenshotta dalla donor page live.<br>
+Salva ogni foto come <code>components/&lt;id&gt;/photo.png</code>.</p>
+
+<section class="card">
+  <h2>accordion-1 <small>Accordion FAQ (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">donor page</a>.</p>
+  <details><summary>code (406 chars)</summary><pre>&lt;ppn-accordion title=&quot;A&quot; as=&quot;h3&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Altre partite: voci non ricorrenti, come deposito cauzionale o costi per solleciti;&lt;/li&gt;
+    &lt;li&gt;ARIM: oneri per attività di misura e incentivi alla produzione decentralizzata;&lt;/li&gt;
+    &lt;li&gt;Asos: quota per il sostegno alle energie rinnovabili;&lt;/li&gt;
+    &lt;li&gt;Autoletture: letture comunicate direttamente dal cliente al fornitore.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/ppn-accordion&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>box-1 <small>Callout box (purple left border)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/trasloco/" target="_blank">https://www.papernest.it/luce-gas/trasloco/</a></p>
+  <div class="render"><div style="background-color: #f7f8f9; border-left: 5px solid #6054FC; padding: 20px; border-radius: 8px; margin: 25px 0;">
+    <strong style="color: #6054FC; text-transform: uppercase; letter-spacing: 1px;">Il consiglio di papernest:</strong> 
+    <p style="margin-top: 10px; margin-bottom: 0;">Il momento del trasloco è l'occasione perfetta per valutare un cambio di fornitore. Se la casa nuova ha il contatore staccato (subentro), puoi attivare la luce e il gas scegliendo liberamente la tariffa più conveniente del momento, senza essere vincolato al fornitore del precedente inquilino.</p>
+</div></div>
+  <details><summary>code (600 chars)</summary><pre>&lt;div style=&quot;background-color: #f7f8f9; border-left: 5px solid #6054FC; padding: 20px; border-radius: 8px; margin: 25px 0;&quot;&gt;
+    &lt;strong style=&quot;color: #6054FC; text-transform: uppercase; letter-spacing: 1px;&quot;&gt;Il consiglio di papernest:&lt;/strong&gt; 
+    &lt;p style=&quot;margin-top: 10px; margin-bottom: 0;&quot;&gt;Il momento del trasloco è l&#x27;occasione perfetta per valutare un cambio di fornitore. Se la casa nuova ha il contatore staccato (subentro), puoi attivare la luce e il gas scegliendo liberamente la tariffa più conveniente del momento, senza essere vincolato al fornitore del precedente inquilino.&lt;/p&gt;
+&lt;/div&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>button-nav-1 <small>Jump-link button nav</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <div class="render"><div style="max-width: 100%; overflow-x: auto;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; overflow-x: auto;">
+    <a href="https://www.papernest.it/luce-gas/bolletta/chiusura/">
+      <button style="height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'">Bolletta di Chiusura</button>
+    </a>
+    <a href="https://www.papernest.it/luce-gas/bolletta/conservare/">
+      <button style="height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'">Conservazione Bollette</button>
+    </a>
+     <a href="https://www.papernest.it/luce-gas/bolletta/intestatario-contratto-affitto/">
+      <button style="height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'">Bollette in Affitto</button>
+    </a>
+     <a href="https://www.papernest.it/luce-gas/bolletta/rateizzare/">
+      <button style="height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'">Rateizzazione</button>
+    </a>
+     <a href="https://www.papernest.it/luce-gas/bolletta/seconda-casa/">
+      <button style="height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;" onmouseover="this.style.backgroundColor='#DFF7FF'" onmouseout="this.style.backgroundColor='white'">Bolletta Seconda Casa</button>
+    </a>
+  </div>
+</div></div>
+  <details><summary>code (2439 chars)</summary><pre>&lt;div style=&quot;max-width: 100%; overflow-x: auto;&quot;&gt;
+  &lt;div style=&quot;display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; overflow-x: auto;&quot;&gt;
+    &lt;a href=&quot;https://www.papernest.it/luce-gas/bolletta/chiusura/&quot;&gt;
+      &lt;button style=&quot;height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;&quot; onmouseover=&quot;this.style.backgroundColor=&#x27;#DFF7FF&#x27;&quot; onmouseout=&quot;this.style.backgroundColor=&#x27;white&#x27;&quot;&gt;Bolletta di Chiusura&lt;/button&gt;
+    &lt;/a&gt;
+    &lt;a href=&quot;https://www.papernest.it/luce-gas/bolletta/conservare/&quot;&gt;
+      &lt;button style=&quot;height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;&quot; onmouseover=&quot;this.style.backgroundColor=&#x27;#DFF7FF&#x27;&quot; onmouseout=&quot;this.style.backgroundColor=&#x27;white&#x27;&quot;&gt;Conservazione Bollette&lt;/button&gt;
+    &lt;/a&gt;
+     &lt;a href=&quot;https://www.papernest.it/luce-gas/bolletta/intestatario-contratto-affitto/&quot;&gt;
+      &lt;button style=&quot;height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;&quot; onmouseover=&quot;this.style.backgroundColor=&#x27;#DFF7FF&#x27;&quot; onmouseout=&quot;this.style.backgroundColor=&#x27;white&#x27;&quot;&gt;Bollette in Affitto&lt;/button&gt;
+    &lt;/a&gt;
+     &lt;a href=&quot;https://www.papernest.it/luce-gas/bolletta/rateizzare/&quot;&gt;
+      &lt;button style=&quot;height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;&quot; onmouseover=&quot;this.style.backgroundColor=&#x27;#DFF7FF&#x27;&quot; onmouseout=&quot;this.style.backgroundColor=&#x27;white&#x27;&quot;&gt;Rateizzazione&lt;/button&gt;
+    &lt;/a&gt;
+     &lt;a href=&quot;https://www.papernest.it/luce-gas/bolletta/seconda-casa/&quot;&gt;
+      &lt;button style=&quot;height: 40px; padding: 5px 10px; border-radius: 5px; border: 1px solid #6c75f4; background-color: white; color: #6c75f4; transition: background-color 0.3s ease; font-size: 16px; margin-right: 15px; margin-bottom: 10px;&quot; onmouseover=&quot;this.style.backgroundColor=&#x27;#DFF7FF&#x27;&quot; onmouseout=&quot;this.style.backgroundColor=&#x27;white&#x27;&quot;&gt;Bolletta Seconda Casa&lt;/button&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>callout-1 <small>Callout (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">donor page</a>.</p>
+  <details><summary>code (528 chars)</summary><pre>&lt;ppn-callout type=&quot;info&quot;&gt;
+    Oltre alla funzione contabile, la bolletta è uno strumento pratico per confrontare la tua spesa con indicatori ricercati dagli utenti, come &lt;strong&gt;bolletta media luce 1 persona al mese&lt;/strong&gt;, &lt;strong&gt;consumo medio kWh al mese 1 persona&lt;/strong&gt; o &lt;strong&gt;consumo medio gas 2 persone al mese&lt;/strong&gt;. Leggerla con attenzione aiuta a individuare sprechi, capire il costo reale dell’energia e scegliere in modo più consapevole se restare con l’offerta attuale o cambiare fornitore.
+&lt;/ppn-callout&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>carousel-1 <small>Carousel (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/astea-energia/" target="_blank">https://www.papernest.it/luce-gas/fornitori-energia-elettrica/astea-energia/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/astea-energia/" target="_blank">donor page</a>.</p>
+  <details><summary>code (709 chars)</summary><pre>&lt;ppn-carousel cards=&quot;[{&amp;quot;rating&amp;quot;:5,&amp;quot;date&amp;quot;:&amp;quot;08/10/2024&amp;quot;,&amp;quot;text&amp;quot;:&amp;quot;Società di eccellenza e capacità. Ottima esperienza, staff disponibile e preparato che ti aiuta a scegliere il contratto più conveniente&amp;quot;,&amp;quot;author&amp;quot;:&amp;quot;Luca&amp;quot;},{&amp;quot;rating&amp;quot;:5,&amp;quot;date&amp;quot;:&amp;quot;22/12/2024&amp;quot;,&amp;quot;text&amp;quot;:&amp;quot;Azienda seria, bollette precise e comprensibili&amp;quot;,&amp;quot;author&amp;quot;:&amp;quot;Isabella&amp;quot;},{&amp;quot;rating&amp;quot;:5,&amp;quot;date&amp;quot;:&amp;quot;05/01/2025&amp;quot;,&amp;quot;text&amp;quot;:&amp;quot;Con loro da diversi anni molto chiari, hanno un po&#x27; aumentato il prezzo, ma sempre conveniente&amp;quot;,&amp;quot;author&amp;quot;:&amp;quot;Marco&amp;quot;}]&quot; &gt;&lt;/ppn-carousel&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>cta-1 <small>CTA inline (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">donor page</a>.</p>
+  <details><summary>code (311 chars)</summary><pre>&lt;ppn-cta
+    call-href=&quot;https://www.papernest.it/luce-gas/compara/offerte-luce-piu-convenienti-mercato-libero/&quot;
+    call-text=&quot;Scopri ora la classifica&quot;
+    cta-color=&quot;primary&quot;
+    cta-radius=&quot;round&quot;
+    cta-width=&quot;full&quot;
+    cta-width-mobile=&quot;full&quot;
+    data-layer-target=&quot;ppn-cta-fullwidth-single&quot;
+  &gt;&lt;/ppn-cta&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>cta-fullwidth-1 <small>CTA full-width (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">donor page</a>.</p>
+  <details><summary>code (729 chars)</summary><pre>&lt;ppn-cta-fullwidth
+  class=&quot;thumb-spaced&quot;
+  title=&quot;Confronta le offerte luce del mercato libero. Guarda che prezzi: la tua nuova bolletta ti aspetta!&quot;
+  thumb=&quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/12/2025/05/property-1variant2.svg&quot;
+  info-text=&quot;info&quot;
+  hover-text=&quot;Papernest è partner diretto di Wekiwi, Iren, Engie e Agsm Aim Energia e indiretto di altri fornitori&quot;
+&gt;
+  &lt;ppn-cta
+    call-href=&quot;https://www.papernest.it/luce-gas/compara/offerte-luce-piu-convenienti-mercato-libero/&quot;
+    call-text=&quot;Scopri ora la classifica&quot;
+    cta-color=&quot;primary&quot;
+    cta-radius=&quot;round&quot;
+    cta-width=&quot;full&quot;
+    cta-width-mobile=&quot;full&quot;
+    data-layer-target=&quot;ppn-cta-fullwidth-single&quot;
+  &gt;&lt;/ppn-cta&gt;
+&lt;/ppn-cta-fullwidth&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>deal-1 <small>Deal card (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">donor page</a>.</p>
+  <details><summary>code (302 chars)</summary><pre>&lt;ppn-deal rate=&quot;0&quot; price=&quot;&quot; img-src=&quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/servizio-elettrico-nazionale-2.png&quot; title-main=&quot;&quot; subtitle=&quot;&quot; cta-left-color=&quot;secondary-reverse&quot; cta-left-text=&quot;SEN&quot; cta-right-color=&quot;secondary-reverse&quot; cta-right-text=&quot;right cta&quot;&gt;&lt;/ppn-deal&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>deals-list-1 <small>Deals list (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">donor page</a>.</p>
+  <details><summary>code (2102 chars)</summary><pre>&lt;ppn-deals-list title-component=&quot;&quot; as=&quot;&quot;&gt;
+        &lt;ppn-deal rate=&quot;0&quot; price=&quot;&quot; img-src=&quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/servizio-elettrico-nazionale-2.png&quot; title-main=&quot;&quot; subtitle=&quot;&quot; cta-left-color=&quot;secondary-reverse&quot; cta-left-text=&quot;SEN&quot; cta-right-color=&quot;secondary-reverse&quot; cta-right-text=&quot;right cta&quot;&gt;&lt;/ppn-deal&gt;
+
+ &lt;ppn-deal rate=&quot;0&quot; price=&quot;&quot; img-src=&quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/03/img-src-30.jpg&quot; title-main=&quot;&quot; subtitle=&quot;&quot; cta-left-color=&quot;secondary-reverse&quot; cta-left-text=&quot;Enel&quot; cta-right-color=&quot;secondary-reverse&quot; cta-right-text=&quot;right cta&quot;&gt;&lt;/ppn-deal&gt;
+
+&lt;ppn-deal rate=&quot;0&quot; price=&quot;&quot; img-src=&quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/logo-iren.png&quot; title-main=&quot;&quot; subtitle=&quot;&quot; cta-left-color=&quot;secondary-reverse&quot; cta-left-text=&quot;Iren&quot; cta-left-href=&quot;https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/&quot; cta-left-href-app=&quot;https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/bolletta/&quot; cta-right-color=&quot;secondary-reverse&quot; cta-right-text=&quot;right cta&quot;&gt;&lt;/ppn-deal&gt;
+
+&lt;ppn-deal rate=&quot;0&quot; price=&quot;&quot; img-src=&quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/logo-engie.png&quot; title-main=&quot;&quot; subtitle=&quot;&quot; cta-left-color=&quot;secondary-reverse&quot; cta-left-text=&quot;Engie&quot; cta-left-href=&quot;&quot; cta-left-href-app=&quot;&quot; cta-right-color=&quot;secondary-reverse&quot; cta-right-text=&quot;right cta&quot;&gt;&lt;/ppn-deal&gt;
+
+&lt;ppn-deal rate=&quot;0&quot; price=&quot;&quot; img-src=&quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/wekiwi.png&quot; title-main=&quot;&quot; subtitle=&quot;&quot; cta-left-color=&quot;secondary-reverse&quot; cta-left-text=&quot;Wekiwi&quot; cta-left-href=&quot;&quot; cta-left-href-app=&quot;&quot; cta-right-color=&quot;secondary-reverse&quot; cta-right-text=&quot;right cta&quot;&gt;&lt;/ppn-deal&gt;
+
+&lt;ppn-deal rate=&quot;0&quot; price=&quot;&quot; img-src=&quot;https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/03/logo-acea.png&quot; title-main=&quot;&quot; subtitle=&quot;&quot; cta-left-color=&quot;secondary-reverse&quot; cta-left-text=&quot;Acea&quot; cta-left-href=&quot;&quot; cta-left-href-app=&quot;&quot; cta-right-color=&quot;secondary-reverse&quot; cta-right-text=&quot;right cta&quot;&gt;&lt;/ppn-deal&gt;
+
+    &lt;/ppn-deals-list&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>details-accordion-1 <small>Native accordion (details/summary)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/compara/a2a-o-dolomiti/" target="_blank">https://www.papernest.it/luce-gas/compara/a2a-o-dolomiti/</a></p>
+  <div class="render"><details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;A2A mi ha venduto il numero di telefono a marketing selvaggio. Incredibile ho disdetto a2a e pochi giorni dopo ricevo 3 chiamate al giorno da spam. Maledetto a me quando gli ho dato il numero. Come so che sono loro? Semplicemente ero sereno da anni perché evitavo appositamente di dare il numero a qualunque azienda. Però visto che pensavo che una grande azienda seria non lo facesse gli avevo dato il mio numero. E il bello è che hanno la faccia tosta di dire che non sono stati loro.&rdquo;</p></details></div>
+  <details><summary>code (611 chars)</summary><pre>&lt;details class=&quot;ppn-review-expand&quot;&gt;&lt;summary&gt;Leggi tutto&lt;/summary&gt;&lt;p class=&quot;ppn-review-text--full&quot;&gt;&amp;ldquo;A2A mi ha venduto il numero di telefono a marketing selvaggio. Incredibile ho disdetto a2a e pochi giorni dopo ricevo 3 chiamate al giorno da spam. Maledetto a me quando gli ho dato il numero. Come so che sono loro? Semplicemente ero sereno da anni perché evitavo appositamente di dare il numero a qualunque azienda. Però visto che pensavo che una grande azienda seria non lo facesse gli avevo dato il mio numero. E il bello è che hanno la faccia tosta di dire che non sono stati loro.&amp;rdquo;&lt;/p&gt;&lt;/details&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>flex-cards-1 <small>News cards row (3 flex cards)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <div class="render"><div id="news-container" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+    <div id="news-item-1" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="padding: 16px;">
+            <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px;">Utenze in Condominio</h4>
+            <p style="font-size: 14px; color: #555; margin-bottom: 12px;">Tutte le informazioni su ripartizione spese, riscaldamento centralizzato e gestione della bolletta luce e gas in condominio.</p>
+            <a href="https://www.papernest.it/luce-gas/condominio/" style="color: #6054FC; font-size: 17px; text-decoration: none;"><strong>Leggi l'articolo</strong></a>
+        </div>
+    </div>
+
+    <div id="news-item-2" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="padding: 16px;">
+            <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px;">Elettrodomestici e Consumi</h4>
+            <p style="font-size: 14px; color: #555; margin-bottom: 12px;">Consigli pratici su classi energetiche e uso degli elettrodomestici per ridurre consumi, kWh e costo in bolletta.</p>
+            <a href="https://www.papernest.it/blog/i-7-elettrodomestici-che-consumano-piu-elettricita-durante-le-festivita/" style="color: #6054FC; font-size: 17px; text-decoration: none; margin: 0;"><strong>Leggi l'articolo</strong></a>
+        </div>
+    </div>
+
+    <div id="news-item-3" style="width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="padding: 16px;">
+            <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 8px;">Guida alla Climatizzazione</h4>
+            <p style="font-size: 14px; color: #555; margin-bottom: 12px;">Scopri come ottimizzare il condizionatore, scegliere il modello giusto e risparmiare sulla bolletta luce e gas mantenendo la casa fresca.</p>
+            <a href="https://www.papernest.it/luce-gas/climatizzazione/" style="color: #6054FC; font-size: 17px; text-decoration: none; margin: 0;"><strong>Leggi l'articolo</strong></a>
+        </div>
+    </div>
+</div></div>
+  <details><summary>code (2439 chars)</summary><pre>&lt;div id=&quot;news-container&quot; style=&quot;display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;&quot;&gt;
+    &lt;div id=&quot;news-item-1&quot; style=&quot;width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between;&quot;&gt;
+        &lt;div style=&quot;padding: 16px;&quot;&gt;
+            &lt;h4 style=&quot;font-size: 16px; font-weight: bold; margin-bottom: 8px;&quot;&gt;Utenze in Condominio&lt;/h4&gt;
+            &lt;p style=&quot;font-size: 14px; color: #555; margin-bottom: 12px;&quot;&gt;Tutte le informazioni su ripartizione spese, riscaldamento centralizzato e gestione della bolletta luce e gas in condominio.&lt;/p&gt;
+            &lt;a href=&quot;https://www.papernest.it/luce-gas/condominio/&quot; style=&quot;color: #6054FC; font-size: 17px; text-decoration: none;&quot;&gt;&lt;strong&gt;Leggi l&#x27;articolo&lt;/strong&gt;&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;news-item-2&quot; style=&quot;width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between;&quot;&gt;
+        &lt;div style=&quot;padding: 16px;&quot;&gt;
+            &lt;h4 style=&quot;font-size: 16px; font-weight: bold; margin-bottom: 8px;&quot;&gt;Elettrodomestici e Consumi&lt;/h4&gt;
+            &lt;p style=&quot;font-size: 14px; color: #555; margin-bottom: 12px;&quot;&gt;Consigli pratici su classi energetiche e uso degli elettrodomestici per ridurre consumi, kWh e costo in bolletta.&lt;/p&gt;
+            &lt;a href=&quot;https://www.papernest.it/blog/i-7-elettrodomestici-che-consumano-piu-elettricita-durante-le-festivita/&quot; style=&quot;color: #6054FC; font-size: 17px; text-decoration: none; margin: 0;&quot;&gt;&lt;strong&gt;Leggi l&#x27;articolo&lt;/strong&gt;&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;news-item-3&quot; style=&quot;width: 30%; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between;&quot;&gt;
+        &lt;div style=&quot;padding: 16px;&quot;&gt;
+            &lt;h4 style=&quot;font-size: 16px; font-weight: bold; margin-bottom: 8px;&quot;&gt;Guida alla Climatizzazione&lt;/h4&gt;
+            &lt;p style=&quot;font-size: 14px; color: #555; margin-bottom: 12px;&quot;&gt;Scopri come ottimizzare il condizionatore, scegliere il modello giusto e risparmiare sulla bolletta luce e gas mantenendo la casa fresca.&lt;/p&gt;
+            &lt;a href=&quot;https://www.papernest.it/luce-gas/climatizzazione/&quot; style=&quot;color: #6054FC; font-size: 17px; text-decoration: none; margin: 0;&quot;&gt;&lt;strong&gt;Leggi l&#x27;articolo&lt;/strong&gt;&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>help-1 <small>Help box (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">donor page</a>.</p>
+  <details><summary>code (266 chars)</summary><pre>&lt;ppn-help info-text=&quot;Per questo motivo, confrontare consumi e condizioni economiche è il modo più semplice per capire se la bolletta è in linea con la media o se stai pagando troppo.&quot; color-background=&quot;main&quot; color-text=&quot;font-c-global&quot; disable-padding=&quot;&quot;&gt;
+&lt;/ppn-help&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>highlight-1 <small>Highlight (ppn)</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">https://www.papernest.it/luce-gas/bolletta/</a></p>
+  <p class="note">ppn — renders only on live page. Screenshot from <a href="https://www.papernest.it/luce-gas/bolletta/" target="_blank">donor page</a>.</p>
+  <details><summary>code (394 chars)</summary><pre>&lt;ppn-highlight&gt;
+&lt;p&gt;Una bolletta può risultare elevata non solo per un maggiore utilizzo, ma anche per &lt;strong&gt;quote fisse&lt;/strong&gt;, costi di trasporto, imposte o per una tariffa non più conveniente. Se noti un aumento improvviso senza un reale cambio nelle abitudini, confrontare l’offerta attuale con altre tariffe può aiutarti a capire se stai pagando più del necessario.&lt;/p&gt;
+&lt;/ppn-highlight&gt;</pre></details>
+</section>
+<section class="card">
+  <h2>table-1 <small>Styled comparison table</small> <span class="badge miss">photo missing</span></h2>
+  <p><a href="https://www.papernest.it/luce-gas/bolletta/conservare/" target="_blank">https://www.papernest.it/luce-gas/bolletta/conservare/</a></p>
+  <div class="render"><table style="width: 100%; border-collapse: collapse;">
+  <tbody>
+  <tr>
+  <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;">Tipo di bolletta</th>
+  <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;">Tempo di conservazione</th>
+  <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;">Note utili</th>
+  </tr>
+  <tr>
+  <td style="padding: 10px; border: 1px solid #ddd;">&#128161; <strong>Luce e gas (utenze domestiche e microimprese)</strong></td>
+  <td style="padding: 10px; border: 1px solid #ddd;">2 anni</td>
+  <td style="padding: 10px; border: 1px solid #ddd;">Prescrizione ridotta dalla Legge di Bilancio 2018</td>
+  </tr>
+  <tr>
+  <td style="padding: 10px; border: 1px solid #ddd;">&#128167; <strong>Acqua</strong></td>
+  <td style="padding: 10px; border: 1px solid #ddd;">5 anni</td>
+  <td style="padding: 10px; border: 1px solid #ddd;">Prescrizione ordinaria prevista dal Codice Civile</td>
+  </tr>
+  <tr>
+  <td style="padding: 10px; border: 1px solid #ddd;">&#128222; <strong>Telefonia (fissa e mobile)</strong></td>
+  <td style="padding: 10px; border: 1px solid #ddd;">5 anni</td>
+  <td style="padding: 10px; border: 1px solid #ddd;">Prescrizione ordinaria per servizi di telefonia</td>
+  </tr>
+  <tr>
+  <td style="padding: 10px; border: 1px solid #ddd;">&#128196; <strong>Contratti scritti non soggetti a prescrizione breve</strong></td>
+  <td style="padding: 10px; border: 1px solid #ddd;">10 anni</td>
+  <td style="padding: 10px; border: 1px solid #ddd;">Casi rari, es. obbligazioni documentate</td>
+  </tr>
+  <tr>
+  <td style="padding: 10px; border: 1px solid #ddd;">&#128172; <strong>Reclami verso operatori telefonici</strong></td>
+  <td style="padding: 10px; border: 1px solid #ddd;">2 anni</td>
+  <td style="padding: 10px; border: 1px solid #ddd;">Termine utile per avviare contestazioni verso l'operatore</td>
+  </tr>
+  </tbody>
+  </table></div>
+  <details><summary>code (2038 chars)</summary><pre>&lt;table style=&quot;width: 100%; border-collapse: collapse;&quot;&gt;
+  &lt;tbody&gt;
+  &lt;tr&gt;
+  &lt;th style=&quot;text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;&quot;&gt;Tipo di bolletta&lt;/th&gt;
+  &lt;th style=&quot;text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;&quot;&gt;Tempo di conservazione&lt;/th&gt;
+  &lt;th style=&quot;text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;&quot;&gt;Note utili&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;&amp;#128161; &lt;strong&gt;Luce e gas (utenze domestiche e microimprese)&lt;/strong&gt;&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;2 anni&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;Prescrizione ridotta dalla Legge di Bilancio 2018&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;&amp;#128167; &lt;strong&gt;Acqua&lt;/strong&gt;&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;5 anni&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;Prescrizione ordinaria prevista dal Codice Civile&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;&amp;#128222; &lt;strong&gt;Telefonia (fissa e mobile)&lt;/strong&gt;&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;5 anni&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;Prescrizione ordinaria per servizi di telefonia&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;&amp;#128196; &lt;strong&gt;Contratti scritti non soggetti a prescrizione breve&lt;/strong&gt;&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;10 anni&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;Casi rari, es. obbligazioni documentate&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;&amp;#128172; &lt;strong&gt;Reclami verso operatori telefonici&lt;/strong&gt;&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;2 anni&lt;/td&gt;
+  &lt;td style=&quot;padding: 10px; border: 1px solid #ddd;&quot;&gt;Termine utile per avviare contestazioni verso l&#x27;operatore&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;/table&gt;</pre></details>
+</section>
+</body></html>
