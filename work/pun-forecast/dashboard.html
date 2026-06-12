@@ -109,9 +109,9 @@
 <script>
 const fmt = (x, d=1) => x == null ? "—" : Number(x).toFixed(d);
 
-function lineChart(el, series, w=1100, h=240) {
+function lineChart(el, series, w=1100, h=240, showValues=false) {
   // series: [{p10, p50, p90, actual?, label}] — inline SVG, zero network deps
-  const pad = {l:46, r:12, t:10, b:24};
+  const pad = {l:46, r:12, t:18, b:24};
   const ys = series.flatMap(s => [s.p10, s.p90, s.actual].filter(v => v != null));
   const ymin = Math.min(...ys) * 0.97, ymax = Math.max(...ys) * 1.03 || 1;
   const X = i => pad.l + i * (w - pad.l - pad.r) / Math.max(1, series.length - 1);
@@ -127,6 +127,15 @@ function lineChart(el, series, w=1100, h=240) {
   svg += `<path d="${path("p50")}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
   series.forEach((s,i)=>{ if (i % Math.ceil(series.length/14) === 0)
     svg += `<text x="${X(i)}" y="${h-6}" text-anchor="middle">${s.label}</text>`; });
+  if (showValues) series.forEach((s,i)=>{
+    // marker + valore p50 punto per punto, alternato sopra/sotto per leggibilità
+    const fc = s.isForecast;
+    svg += `<circle cx="${X(i)}" cy="${Y(s.p50)}" r="${fc?3:2}"
+            fill="${fc?"var(--accent)":"#5a6470"}"/>`;
+    const dy = (i % 2 === 0) ? -7 : 13;
+    svg += `<text x="${X(i)}" y="${Y(s.p50)+dy}" text-anchor="middle"
+            style="${fc?"fill:var(--accent);font-weight:600":""}">${Number(s.p50).toFixed(1)}</text>`;
+  });
   svg += `</svg>`;
   el.innerHTML = svg;
 }
@@ -187,8 +196,8 @@ fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
 
   // weekly chart: trailing known history + forecast band
   const hist = d.history.slice(-21).map(r=>({p10:r.pun, p50:r.pun, p90:r.pun, label:String(r.date).slice(5)}));
-  const fc = wk.days.map(x=>({p10:x.p10, p50:x.p50, p90:x.p90, label:x.date.slice(5)}));
-  lineChart(document.getElementById("weekly_chart"), hist.concat(fc));
+  const fc = wk.days.map(x=>({p10:x.p10, p50:x.p50, p90:x.p90, label:x.date.slice(5), isForecast:true}));
+  lineChart(document.getElementById("weekly_chart"), hist.concat(fc), 1100, 260, true);
 
   document.getElementById("weekly_table").innerHTML =
     "<tr><th>giorno</th><th>orizzonte</th><th>p10</th><th>p50</th><th>p90</th><th>vs media settimana</th></tr>" +

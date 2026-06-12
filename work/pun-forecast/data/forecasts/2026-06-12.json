@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "origin": "2026-06-12",
+ "created_utc": "2026-06-12T08:04:04Z",
+ "model": {
+  "name": "lightgbm-quantile",
+  "lightgbm_version": "4.6.0",
+  "code_version": "c2bf55a",
+  "config_hash": "19930b0d93fd",
+  "train_window": "rolling_3y",
+  "train_rows": 183960,
+  "entsoe_features": true,
+  "entsoe_res_features": true,
+  "recency_half_life_days": 365,
+  "holiday_ext_features": true,
+  "blend_with_naive": false,
+  "blend_alphas": null
+ },
+ "information_set": {
+  "pun_max_date": "2026-06-12",
+  "gas_last_session": "2026-06-10",
+  "meteo_forecast_fetched_utc": "2026-06-12T07:36:24Z"
+ },
+ "calibration": {
+  "method": "conformal-per-horizon",
+  "origins_used": 52,
+  "target_coverage": 0.8
+ },
+ "daily": [
+  {
+   "date": "2026-06-13",
+   "horizon": 1,
+   "p10": 103.922,
+   "p50": 112.4,
+   "p90": 136.854
+  },
+  {
+   "date": "2026-06-14",
+   "horizon": 2,
+   "p10": 94.508,
+   "p50": 113.039,
+   "p90": 135.194
+  },
+  {
+   "date": "2026-06-15",
+   "horizon": 3,
+   "p10": 118.352,
+   "p50": 138.571,
+   "p90": 151.299
+  },
+  {
+   "date": "2026-06-16",
+   "horizon": 4,
+   "p10": 119.885,
+   "p50": 133.183,
+   "p90": 151.92
+  },
+  {
+   "date": "2026-06-17",
+   "horizon": 5,
+   "p10": 118.877,
+   "p50": 131.116,
+   "p90": 152.34
+  },
+  {
+   "date": "2026-06-18",
+   "horizon": 6,
+   "p10": 113.195,
+   "p50": 122.803,
+   "p90": 149.246
+  },
+  {
+   "date": "2026-06-19",
+   "horizon": 7,
+   "p10": 114.466,
+   "p50": 122.212,
+   "p90": 145.346
+  }
+ ],
+ "anchor": {
+  "last_known_week_mean": 129.899,
+  "last_known_week": "2026-06-06/2026-06-12"
+ }
+}

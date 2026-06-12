@@ -28,6 +28,6 @@ GOTCHA SESSIONE (non perderle):
 - Calibrazione/coverage su triplette DAILY (prodotto); orario solo diagnostica.
 - Archivio: 7 triplette, niente actuals, idempotente pre-commit, immutabile post-commit.
 - baselines: persistence = valore giorno-origine (noto, onesto).
-- v2 config in `config.yaml` sezione `v2:`; ENTSO-E solo commento placeholder (token pendente, NESSUN codice fetch — test lo verifica).
+- v2 config in `config.yaml` sezione `v2:`; ENTSO-E solo commento placeholder, NESSUN codice fetch in v2 (test `test_no_entsoe_anywhere` lo verifica). AGGIORNAMENTO 2026-06-10 sera: token ENTSO-E RICEVUTO (salvato in `work/pun-forecast/entsoe.env`, gitignored). Integrazione = spike separato POST-merge v2 (design.md § future): validare fetch load/generation-forecast IT prima di estendere `01_fetch_exog`. NON toccare in questa sessione.
 
 VINCOLI: budget zero, `.venv` del progetto, v1 resta verde su main fino al merge, commit prefisso add|update|fix|docs, push a fine sessione. Esecuzione su Opus/Sonnet. Regola §0 CLAUDE.md: vicino al limite 5h → stop + prompt continuazione esaustivo.
