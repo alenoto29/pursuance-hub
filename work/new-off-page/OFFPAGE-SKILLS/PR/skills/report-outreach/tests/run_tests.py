@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""run_tests.py — test deterministici report-outreach. Zero rete, zero LLM.
+
+Uso: python3 tests/run_tests.py
+"""
+import importlib.util
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+TESTS = Path(__file__).resolve().parent
+SKILL = TESTS.parent
+sys.path.insert(0, str(SKILL / "tools"))
+
+
+def _load(name, fname):
+    spec = importlib.util.spec_from_file_location(name, SKILL / "tools" / fname)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+scoring = _load("scoring", "01_unified_scoring.py")
+select_mod = _load("select_mix", "02_select_mix.py")
+emails = _load("resolve_emails", "03_resolve_emails.py")
+dr_mod = _load("resolve_dr", "04_resolve_dr.py")
+csv_mod = _load("write_csv", "05_write_csv.py")
+
+CFG = json.loads((SKILL / "config" / "weights.json").read_text(encoding="utf-8"))
+W = CFG["weights"]
+RUN_DATE = date(2026, 6, 15)
+
+PASS, FAIL = 0, []
+
+
+def check(name, cond, detail=""):
+    global PASS
+    if cond:
+        PASS += 1
+    else:
+        FAIL.append(f"{name} {detail}")
+
+
+def cand(**kw):
+    base = {"source": "discovery", "first_name": "Mario", "last_name": "Rossi",
+            "domain": "esempio.it", "articles": [], "email": "", "journalist_id": None}
+    base.update(kw)
+    return base
+
+
+def art(days_ago=30, on_topic=True, in_headline=False):
+    from datetime import timedelta
+    return {"url": "https://x", "date": (RUN_DATE - timedelta(days=days_ago)).isoformat(),
+            "title": "t", "on_topic": on_topic, "in_headline": in_headline}
+
+
+# ---------- scoring ----------
+
+# cooldown: escluso hard
+c = cand(source="dashboard", last_contacted="2026-06-05", contact_count=1)
+check("cooldown_excluded", scoring.cooldown_excluded(c, CFG, RUN_DATE))
+c = cand(source="dashboard", last_contacted="2026-04-01", contact_count=1)
+check("cooldown_ok_fuori_finestra", not scoring.cooldown_excluded(c, CFG, RUN_DATE))
+check("cooldown_mai_su_discovery", not scoring.cooldown_excluded(
+    cand(last_contacted="2026-06-14"), CFG, RUN_DATE))
+
+# history: responder al massimo (rel 12 + fatigue)
+s, meta = scoring.score_history(
+    cand(source="dashboard", response_status="replied", contact_count=2,
+         last_contacted="2026-01-01"), CFG, W["history"], RUN_DATE)
+check("history_responder_max", s == 20, f"got {s}")
+check("history_responder_rel12", meta["relationship"] == 12)
+
+# history: >=3 contatti senza risposta -> relationship 0
+s, meta = scoring.score_history(
+    cand(source="dashboard", response_status=None, contact_count=3,
+         last_contacted="2026-01-01"), CFG, W["history"], RUN_DATE)
+check("history_unresponsive_rel0", meta["relationship"] == 0, f"got {meta}")
+
+# history: discovery neutro 10
+s, meta = scoring.score_history(cand(), CFG, W["history"], RUN_DATE)
+check("history_discovery_neutro", s == 10, f"got {s}")
+
+# history: dashboard mai contattato == neutro discovery (scala comparabile)
+s2, _ = scoring.score_history(
+    cand(source="dashboard", contact_count=0), CFG, W["history"], RUN_DATE)
+check("history_mai_contattato_eq_neutro", s2 == s, f"{s2} != {s}")
+
+# topic correlation: 5 on-topic + 3 headline = max
+c = cand(articles=[art(in_headline=True)] * 3 + [art()] * 2)
+s, meta = scoring.score_topic_correlation(c, CFG, W["topic_correlation"])
+check("topic_max", s == W["topic_correlation"], f"got {s}")
+check("topic_zero_senza_articoli", scoring.score_topic_correlation(cand(), CFG, 45)[0] == 0)
+
+# recency: <=90gg pieno, <=365 metà
+check("recency_full", scoring.score_recency(cand(articles=[art(30)]), CFG, 15, RUN_DATE)[0] == 15)
+check("recency_half", scoring.score_recency(cand(articles=[art(200)]), CFG, 15, RUN_DATE)[0] == 7.5)
+check("recency_zero", scoring.score_recency(cand(articles=[art(400)]), CFG, 15, RUN_DATE)[0] == 0)
+
+# authority: DR non c'entra
+c1 = scoring.score_authority(cand(author_page="x", job_title="caporedattore",
+                                  articles_count_6m=12, dr=90), CFG, 20)
+c2 = scoring.score_authority(cand(author_page="x", job_title="caporedattore",
+                                  articles_count_6m=12, dr=5), CFG, 20)
+check("authority_ignora_dr", c1[0] == c2[0] == 20, f"{c1[0]} vs {c2[0]}")
+
+# determinismo: stesso input -> stesso output
+a = scoring.score_candidate(cand(source="dashboard", contact_count=0,
+                                 articles=[art(10, in_headline=True)]), CFG, W, RUN_DATE)
+b = scoring.score_candidate(cand(source="dashboard", contact_count=0,
+                                 articles=[art(10, in_headline=True)]), CFG, W, RUN_DATE)
+check("determinismo_scoring", json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True))
+
+# dedup: vince dashboard, eredita articoli discovery
+dup_disc = cand(email="mario.rossi@esempio.it", articles=[art(5)])
+dup_dash = cand(source="dashboard", email="mario.rossi@esempio.it", journalist_id=7)
+merged, log = scoring.dedup_candidates([dup_disc, dup_dash])
+check("dedup_1_riga", len(merged) == 1)
+check("dedup_vince_dashboard", merged[0]["source"] == "dashboard")
+check("dedup_eredita_articoli", len(merged[0]["articles"]) == 1)
+
+# tie-break: score uguale -> DR desc, poi cognome
+rows = [dict(cand(last_name="Bianchi", dr=40), score=80, score_breakdown={}),
+        dict(cand(last_name="Verdi", dr=70), score=80, score_breakdown={}),
+        dict(cand(last_name="Asti", dr=None), score=80, score_breakdown={})]
+ordered = sorted(rows, key=scoring.sort_key)
+check("tiebreak_dr_poi_cognome",
+      [r["last_name"] for r in ordered] == ["Verdi", "Bianchi", "Asti"], str([r["last_name"] for r in ordered]))
+
+# ---------- selection ----------
+
+def srow(i, source, score):
+    return dict(cand(first_name=f"N{i}", last_name=f"C{i:02d}", source=source), score=score)
+
+# quota: 20 dashboard forti + discovery tutti a -4 dal marginale -> swap fino a max share
+pool = [srow(i, "dashboard", 90 - i) for i in range(20)] + \
+       [srow(100 + i, "discovery", 67) for i in range(20)]
+pool.sort(key=lambda c: -c["score"])
+res = select_mod.select(pool, CFG["selection"])
+counts = res["log"]["counts"]
+check("quota_swap_riequilibra", counts["dashboard"] <= 15, str(counts))
+check("quota_swaps_loggati", len(res["log"]["swaps"]) > 0)
+
+# gap che cresce oltre soglia -> swap parziali, poi lo score vince
+pool_g = [srow(i, "dashboard", 90 - i) for i in range(20)] + \
+         [srow(100 + i, "discovery", 63 - i) for i in range(20)]
+pool_g.sort(key=lambda c: -c["score"])
+res_g = select_mod.select(pool_g, CFG["selection"])
+check("gap_ferma_swap", res_g["log"]["counts"]["dashboard"] > 15, str(res_g["log"]["counts"]))
+
+# score vince: gap enorme -> niente swap, deviazione loggata
+pool2 = [srow(i, "dashboard", 90 - i) for i in range(25)] + \
+        [srow(100 + i, "discovery", 20 - i) for i in range(10)]
+pool2.sort(key=lambda c: -c["score"])
+res2 = select_mod.select(pool2, CFG["selection"])
+check("score_batte_quota", res2["log"]["counts"]["dashboard"] > 15, str(res2["log"]["counts"]))
+check("deviazione_loggata", res2["log"]["quota_deviation"] is True)
+
+# thin pool
+res3 = select_mod.select([srow(i, "discovery", 50) for i in range(10)], CFG["selection"])
+check("thin_pool_warning", res3["log"]["thin_pool"] is True)
+
+# alternates ordinati e separati per sorgente
+check("alternates_per_sorgente",
+      all(c["source"] == "dashboard" for c in res["alternates"]["dashboard"]) and
+      all(c["source"] == "discovery" for c in res["alternates"]["discovery"]))
+
+# ---------- email: tier mapping + pattern + cascata ----------
+
+check("tier_scraped_A", emails.map_tier("scraped", None, None, CFG) == ("A-confirmed", True, True))
+check("tier_finder_valid_forte", emails.map_tier("hunter-finder", "valid", 95, CFG) == ("A-hunter", True, True))
+check("tier_finder_debole_B", emails.map_tier("hunter-finder", "accept_all", 60, CFG) == ("B-hunter", False, True))
+check("tier_pattern_sempre_B", emails.map_tier("pattern", "valid", None, CFG) == ("B-pattern", False, True))
+check("tier_invalid_fuori", emails.map_tier("pattern", "invalid", None, CFG)[2] is False)
+
+check("pattern_compose", emails.compose_from_pattern("{first}.{last}", "María", "Rossi Bianchi", "x.it")
+      == "maria.rossibianchi@x.it")
+check("pattern_iniziale", emails.compose_from_pattern("{f}{last}", "Mario", "Rossi", "x.it") == "mrossi@x.it")
+check("pattern_ignoto_none", emails.compose_from_pattern("{boh}", "M", "R", "x.it") is None)
+
+ds = {"emails": [{"value": "m.rossi@x.it", "first_name": "Mario", "last_name": "Rossi"}]}
+check("domain_search_match", emails.match_person_in_domain_search(ds, "mario", "ROSSI")["value"] == "m.rossi@x.it")
+check("domain_search_no_match", emails.match_person_in_domain_search(ds, "Luca", "Verdi") is None)
+
+# cascata: no_email rimpiazzato dal prossimo della stessa sorgente, in ordine
+sel = [srow(1, "discovery", 80), srow(2, "dashboard", 75)]
+alts = {"discovery": [srow(3, "discovery", 70), srow(4, "discovery", 65)], "dashboard": []}
+resolved_ok = {"N2", "N3", "N4"}
+out = emails.cascade_replace(sel, alts, lambda c: c["first_name"] in resolved_ok)
+check("cascata_rimpiazza", out[0]["first_name"] == "N3", out[0]["first_name"])
+check("cascata_marca_replaced", "replaced" in out[0])
+check("cascata_lascia_risolti", out[1]["first_name"] == "N2" and "replaced" not in out[1])
+
+# cascata: alternates finiti -> resta il no_email (gestito a valle)
+out2 = emails.cascade_replace([srow(9, "dashboard", 50)], {"dashboard": [], "discovery": []},
+                              lambda c: False)
+check("cascata_pool_vuoto", out2[0]["first_name"] == "N9")
+
+# ---------- DR chain (fetcher mockato) ----------
+
+lookup = {"noto.it": 55}
+dr, from_api = dr_mod.resolve_dr("noto.it", lookup, lambda d: 99)
+check("dr_lookup_first", (dr, from_api) == (55, False))
+dr, from_api = dr_mod.resolve_dr("nuovo.it", lookup, lambda d: 42)
+check("dr_api_fallback", (dr, from_api) == (42, True))
+check("dr_writeback_lookup", lookup["nuovo.it"] == 42)
+dr, from_api = dr_mod.resolve_dr("kaputt.it", lookup, lambda d: None)
+check("dr_miss_vuoto", dr is None)
+
+# ---------- why_picked determinismo ----------
+
+row = dict(cand(author_page="x", job_title="redattore", dr=70),
+           score=77, score_breakdown={"topic_correlation": 40.0, "authority": 12.0,
+                                      "recency": 15.0, "history": 10.0, "n_on_topic": 4,
+                                      "n_headline": 2, "last_on_topic": "2026-06-01",
+                                      "history_kind": "neutral_discovery"})
+w1 = csv_mod.build_why_picked(row, W)
+w2 = csv_mod.build_why_picked(dict(row), W)
+check("why_picked_deterministico", w1 == w2)
+check("why_picked_cita_breakdown", "4 articoli on-topic" in w1 and "40.0/45" in w1, w1)
+check("why_picked_dr_tiebreaker", "DR 70" in w1)
+
+row_resp = dict(row, score_breakdown=dict(row["score_breakdown"], history_kind="responder"))
+check("why_picked_responder", "già risposto" in csv_mod.build_why_picked(row_resp, W))
+
+# ---------- esito ----------
+
+total = PASS + len(FAIL)
+print(f"\n{PASS}/{total} PASS")
+if FAIL:
+    for f in FAIL:
+        print(f"  FAIL {f}")
+    sys.exit(1)
