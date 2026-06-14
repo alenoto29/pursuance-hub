@@ -1,4 +1,4 @@
-# Handoff — Detection deterministica AI + grammatica per papernest-italian-final-check
+ # Handoff — Detection deterministica AI + grammatica per papernest-italian-final-check
 
 **Data**: 2026-06-11
 **Autori**: Alessandro + Claude (sessione di pianificazione)
