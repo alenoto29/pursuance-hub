@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'arte di rompersi — un piccolo libro</title>
+<style>
+  :root{
+    --paper:#f4efe6; --paper-2:#efe8db; --ink:#2b2622; --ink-soft:#5c544c;
+    --accent:#9a6b3f; --accent-2:#7c5a8c; --rule:#d8cfbe; --maxw:680px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:19px/1.72 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    padding:0 0 120px;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* cover */
+  .cover{min-height:92vh; display:flex; flex-direction:column; justify-content:center; text-align:center; padding:60px 0;}
+  .cover .kicker{letter-spacing:.32em; text-transform:uppercase; font-size:13px; color:var(--accent); margin-bottom:26px;}
+  .cover h1{font-size:52px; line-height:1.08; margin:0 0 18px; font-weight:normal;}
+  .cover h1 em{color:var(--accent); font-style:italic;}
+  .cover .sub{font-size:20px; color:var(--ink-soft); font-style:italic; margin:0 auto; max-width:30ch;}
+  .cover .voices{margin-top:48px; font-size:15px; color:var(--ink-soft); line-height:2;}
+  .cover .voices b{color:var(--ink); font-weight:600;}
+  .cover .scroll{margin-top:54px; font-size:13px; color:var(--accent); letter-spacing:.2em; text-transform:uppercase;}
+
+  hr.rule{border:none; border-top:1px solid var(--rule); margin:0;}
+
+  /* toc */
+  .toc{padding:64px 0 20px;}
+  .toc h2{font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  .toc ol{list-style:none; padding:0; margin:18px 0 0; counter-reset:c;}
+  .toc li{counter-increment:c; padding:9px 0; border-bottom:1px solid var(--rule); display:flex; gap:14px; align-items:baseline;}
+  .toc li.fly{counter-increment:none;}
+  .toc li::before{content:counter(c,decimal-leading-zero); color:var(--accent); font-size:14px; width:2ch;}
+  .toc li.fly::before{content:"·"; width:2ch;}
+  .toc a{color:var(--ink); flex:1;}
+  .toc a .t{font-style:italic; color:var(--ink-soft); font-size:16px;}
+
+  /* chapters */
+  .chap{padding:72px 0 10px;}
+  .chap .num{letter-spacing:.28em; text-transform:uppercase; font-size:12px; color:var(--accent);}
+  .chap h2{font-size:34px; line-height:1.14; font-weight:normal; margin:12px 0 6px;}
+  .chap h2 .it{font-style:italic;}
+  .chap .deck{font-style:italic; color:var(--ink-soft); font-size:18px; margin:0 0 30px;}
+  .chap p{margin:18px 0;}
+  .chap p.first::first-letter{
+    float:left; font-size:62px; line-height:.82; padding:6px 12px 0 0; color:var(--accent); font-weight:600;
+  }
+  .chap strong{font-weight:600;}
+
+  blockquote.q{
+    margin:30px 0; padding:6px 0 6px 24px; border-left:3px solid var(--accent);
+    font-style:italic; color:var(--ink); font-size:20px; line-height:1.55;
+  }
+  blockquote.q cite{display:block; margin-top:10px; font-style:normal; font-size:14px; color:var(--ink-soft); letter-spacing:.02em;}
+  blockquote.q cite::before{content:"— ";}
+
+  .chap .turn{ text-align:center; color:var(--accent); margin:40px 0; letter-spacing:.5em; }
+
+  footer.src{padding:70px 0 0;}
+  footer.src h2{font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  footer.src ul{list-style:none; padding:0; margin:18px 0 0;}
+  footer.src li{padding:8px 0; border-bottom:1px solid var(--rule); font-size:15px; color:var(--ink-soft);}
+  footer.src li b{color:var(--ink); font-weight:600;}
+  footer.src .colofon{margin-top:30px; font-size:14px; color:var(--ink-soft); font-style:italic;}
+
+  @media (max-width:520px){
+    body{font-size:18px;}
+    .cover h1{font-size:40px;}
+    .chap h2{font-size:28px;}
+  }
+  @media print{
+    body{background:#fff; color:#000; font-size:12pt;}
+    .cover{min-height:auto; page-break-after:always;}
+    .chap{page-break-before:always; padding-top:0;}
+    .cover .scroll, .toc{display:none;}
+    a{color:#000; text-decoration:none;}
+    blockquote.q{border-color:#888;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- COVER -->
+  <header class="cover">
+    <div class="kicker">Un piccolo libro</div>
+    <h1>L'arte di <em>rompersi</em></h1>
+    <p class="sub">Sul coraggio di diventare medio, rompersi, e tornare a casa da sé stessi.</p>
+    <div class="voices">
+      Cinque voci che dicono la stessa cosa:<br>
+      <b>Anthony Bourdain</b> · <b>Steve Jobs</b> · <b>Miyamoto Musashi</b><br>
+      uno sconosciuto alle 3 di notte · cinque lettere su Substack
+    </div>
+    <div class="scroll">↓ scorri per leggere</div>
+  </header>
+
+  <hr class="rule">
+
+  <!-- TOC -->
+  <nav class="toc">
+    <h2>Indice</h2>
+    <ol>
+      <li class="fly"><a href="#prologo">Prologo <span class="t">— la media non era il nemico</span></a></li>
+      <li><a href="#c1">La zona di comfort <span class="t">— Bourdain</span></a></li>
+      <li><a href="#c2">Non puoi unire i punti guardando avanti <span class="t">— Jobs</span></a></li>
+      <li><a href="#c3">L'arte di rompersi <span class="t">— il kintsugi e Fujino</span></a></li>
+      <li><a href="#c4">La forza è pace <span class="t">— Musashi</span></a></li>
+      <li><a href="#c5">Le persone sono stagioni <span class="t">— lasciar andare</span></a></li>
+      <li><a href="#c6">Abbi una personalità <span class="t">— l'unica cosa che non si può copiare</span></a></li>
+      <li><a href="#c7">La vita ti fa una domanda <span class="t">— il senso, e la crepa</span></a></li>
+      <li class="fly"><a href="#epilogo">Epilogo <span class="t">— resta affamato, resta folle</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- PROLOGO -->
+  <article class="chap" id="prologo">
+    <div class="num">Prologo</div>
+    <h2>La media non era il <span class="it">nemico</span></h2>
+    <p class="deck">Tutta la vita ci hanno insegnato a temere una cosa che nessuno ci ha mai definito.</p>
+    <p class="first">Per tutta la vita ci hanno detto che dovevamo essere eccezionali. Che la media era qualcosa da cui scappare. Che se non avessimo fatto qualcosa di straordinario, avremmo fallito. Ma nessuno si è mai fermato a definire cosa volesse dire, davvero, <strong>media</strong>. Un lavoro stabile, una persona accanto, una casa, due figli. E se è questa, la media — perché ci hanno insegnato a temerla?</p>
+    <p>La verità è che nessuna di quelle cose è mai stata il problema. La media non ha mai riguardato la vita che vivi. Ha sempre riguardato qualcosa di più profondo: la tua mentalità. Puoi svegliarti ogni mattina, andare al lavoro, tornare a casa, costruire una famiglia, vivere in silenzio — e vivere comunque una vita profondamente piena. Il problema non è mai la stabilità. Il problema è non sfidarti mai dentro di essa. Perché a un certo punto, senza accorgertene, il comfort sostituisce il coraggio.</p>
+    <p>Questo libro non l'ho scritto. L'ho <em>raccolto</em>. Sono cinque voci che, partendo da posti lontanissimi — una cucina di New York, un palco a Stanford, un duello nel Giappone feudale, un canale YouTube alle tre di notte, cinque lettere intime su internet — finiscono per dire la stessa identica cosa. Che per diventare te stesso, prima devi rompere la versione di te a cui ti stai aggrappando. E che la crepa, quando arriva, non è un difetto. È il punto da cui entra la luce.</p>
+    <p>Le ho messe in fila per te. Leggile lentamente.</p>
+  </article>
+
+  <!-- CH1 -->
+  <article class="chap" id="c1">
+    <div class="num">Capitolo uno · Anthony Bourdain</div>
+    <h2>La zona di <span class="it">comfort</span></h2>
+    <p class="deck">«Se non rischi il pasto pessimo, non avrai mai quello magico.»</p>
+    <p class="first">Prima di diventare uno scrittore famoso e un personaggio televisivo, Anthony Bourdain ha passato vent'anni nelle cucine. A 42 anni aveva un buon lavoro, stabilità, abbastanza soldi per vivere comodo. Aveva già scritto due libri, andati entrambi male. Aveva ogni ragione del mondo per smettere di sognare e accontentarsi. Dall'esterno, ce l'aveva fatta. «Perché allora non fermarsi lì?»</p>
+    <p>Perché Bourdain aveva capito una cosa: che vivacchiare nella vita non finisce in un fallimento clamoroso. Finisce in qualcosa di molto più pericoloso — una vita in cui sei <strong>soddisfatto ma non realizzato</strong>. E sapeva che, se fosse rimasto lì abbastanza a lungo, non avrebbe solo perso il sogno: avrebbe perso il coraggio di riprovarci.</p>
+    <p>Ma prima di muoversi, dovette affrontare l'unica cosa che impedisce a chiunque di farlo: l'ego. L'ego ti segue ovunque. Plasma le tue decisioni travestendosi da scuse — «sto solo essendo realista», «non avevo tempo», «è saltato fuori qualcosa», «magari più avanti». Quelle frasi sembrano più sicure che dire «ci ho provato e non ero abbastanza bravo». E così la maggior parte delle persone protegge l'immagine che ha di sé nel presente, anche quando le costa il futuro.</p>
+    <blockquote class="q">
+      It stops you from ever finding out who you could have been.
+      <cite>Anthony Bourdain</cite>
+    </blockquote>
+    <p>Bourdain riprese in mano la penna. Scrisse un saggio, lo mandò al <em>New Yorker</em> — un posto a cui non scrivi se non sei certo di appartenervi. Lui non era certo. Ma tenne il suo lavoro da chef mentre lo faceva. Il rischio era piccolo. Non lasciò tutto, non si trasferì dall'altra parte del mondo. Quelli non sono salti drammatici: sono quelle che lui chiamava <strong>piccole morti dell'ego</strong>. Ed è esattamente così che si costruisce una vita straordinaria.</p>
+    <p>Uscire dalla zona di comfort non significa far saltare in aria la tua vita. Significa prendere una strada diversa per andare al lavoro. Provare un bar nuovo. Condividere il tuo lavoro prima che sia perfetto. Parlare con uno sconosciuto. Perché è l'ego a creare la zona di comfort — e la zona di comfort è il posto in cui i sogni vanno a morire.</p>
+    <blockquote class="q">
+      Go somewhere you've never been.
+      <cite>Anthony Bourdain</cite>
+    </blockquote>
+    <p>Una sua frase su tutte: «I am eager to believe that I'm completely wrong about everything.» Se sei disposto ad avere torto, sei disposto a metterti in imbarazzo. A provare. Ad abbracciare il disagio. Non temere il pasto pessimo: è l'unico modo per arrivare a quello magico.</p>
+    <div class="turn">✦</div>
+  </article>
+
+  <!-- CH2 -->
+  <article class="chap" id="c2">
+    <div class="num">Capitolo due · Steve Jobs</div>
+    <h2>Non puoi unire i punti <span class="it">guardando avanti</span></h2>
+    <p class="deck">«Devi avere fiducia che i punti, in qualche modo, si uniranno nel tuo futuro.»</p>
+    <p class="first">Nel 2005, sul palco di Stanford, Steve Jobs raccontò tre storie. La prima riguarda i punti che si uniscono. Aveva mollato il college dopo sei mesi, e da quel momento aveva potuto smettere di seguire i corsi obbligatori che non gli interessavano per intrufolarsi in quelli che lo affascinavano. Uno era un corso di calligrafia: serif, sans serif, lo spazio tra le lettere. Nulla di tutto ciò aveva la minima applicazione pratica nella sua vita. Dieci anni dopo, progettando il primo Macintosh, tutto tornò.</p>
+    <blockquote class="q">
+      You can't connect the dots looking forward; you can only connect them looking backwards. So you have to trust that the dots will somehow connect in your future.
+      <cite>Steve Jobs</cite>
+    </blockquote>
+    <p>La seconda storia è su amore e perdita. A 30 anni venne licenziato dall'azienda che aveva fondato. Pubblicamente. Quello che era stato il centro della sua intera vita adulta era sparito. Eppure, col tempo, capì che essere licenziato dalla Apple fu la cosa migliore che gli potesse capitare: <strong>la pesantezza del successo lasciò il posto alla leggerezza di essere di nuovo un principiante</strong>, meno sicuro di tutto. Quella leggerezza lo liberò, e seguirono cinque degli anni più creativi della sua vita.</p>
+    <p>La terza storia è sulla morte. A 17 anni aveva letto una frase: se vivi ogni giorno come se fosse l'ultimo, un giorno avrai ragione. Da allora, ogni mattina, si guardava allo specchio e si chiedeva: se oggi fosse l'ultimo giorno della mia vita, vorrei fare quello che sto per fare oggi? Quando la risposta era «no» per troppi giorni di fila, sapeva di dover cambiare qualcosa.</p>
+    <blockquote class="q">
+      Remembering that I'll be dead soon is the most important tool I've ever encountered to help me make the big choices in life. Because almost everything — all external expectations, all pride, all fear of embarrassment or failure — these things just fall away in the face of death, leaving only what is truly important.
+      <cite>Steve Jobs</cite>
+    </blockquote>
+    <p>Ricordare che morirai è il modo migliore per evitare la trappola di pensare di avere qualcosa da perdere. Sei già nudo. Non c'è motivo di non seguire il tuo cuore. Il tuo tempo è limitato: non sprecarlo vivendo la vita di qualcun altro.</p>
+    <blockquote class="q">
+      Stay hungry. Stay foolish.
+      <cite>Steve Jobs — citando il Whole Earth Catalog</cite>
+    </blockquote>
+    <div class="turn">✦</div>
+  </article>
+
+  <!-- CH3 -->
+  <article class="chap" id="c3">
+    <div class="num">Capitolo tre · Look Back &amp; il kintsugi</div>
+    <h2>L'arte di <span class="it">rompersi</span></h2>
+    <p class="deck">«Non sei stato fatto per essere perfetto. Sei stato fatto per sentire.»</p>
+    <p class="first">In Giappone lo chiamano <strong>kintsugi</strong>: l'arte di riparare ciò che è rotto con l'oro. Non per nascondere il danno, ma per farlo risplendere. E nello Zen parlano di <strong>mu</strong>, il vuoto, lo spazio in cui l'illusione cade e da cui qualcosa di vero comincia a prendere forma. C'è un silenzio che segue ogni frattura. Una pausa tra chi eri e chi potresti diventare. In quel silenzio qualcosa si muove.</p>
+    <p>Pensa a Fujino, la ragazza di <em>Look Back</em>. Per tutta la vita le hanno detto che aveva un dono. Poi incontra qualcuno più bravo di lei, e per la prima volta il suo talento sembra ordinario. Disegna giorno e notte, per anni, sacrifica gli amici, la famiglia — e non basta. Allora smette. Negli occhi le resta un vuoto. Finché un foglio, anni dopo, la richiama. E sotto la pioggia, per la prima volta dopo tanto tempo, ricomincia a disegnare. Alla fine non è la stessa ragazza dell'inizio: è qualcuno rinato attraverso l'atto di rompersi.</p>
+    <p>Non è solo una storia di manga. È <em>Vinland Saga</em>, è <em>Real</em>, è <em>Whiplash</em>, è <em>Breaking Bad</em>. È la stessa verità raccontata mille volte: spogliarsi della vecchia versione di sé per emergere più forti, più saggi, più interi. La trasformazione non è quasi mai facile. La crescita arriva quasi sempre attraverso la lotta.</p>
+    <p>Una sconosciuta, in una lettera su internet, lo ha detto meglio di chiunque:</p>
+    <blockquote class="q">
+      To heal, you must hurt; to love fully, you must break open; to find peace, you must first meet chaos.
+      <cite>Letters from Rosie</cite>
+    </blockquote>
+    <blockquote class="q">
+      You weren't made to be flawless. You were made to feel.
+      <cite>Letters from Rosie</cite>
+    </blockquote>
+    <p>E ogni scelta che un tempo hai chiamato «sbagliata» era solo il modo della vita di reindirizzarti. Per amare chi sei, non devi odiare le esperienze che ti hanno formato. Rompersi non è la fine. È una soglia — uno spazio in cui il vecchio muore e il nuovo comincia a emergere.</p>
+    <blockquote class="q">
+      The cracks were never a flaw.
+      <cite>"The Art of Breaking Yourself"</cite>
+    </blockquote>
+    <div class="turn">✦</div>
+  </article>
+
+  <!-- CH4 -->
+  <article class="chap" id="c4">
+    <div class="num">Capitolo quattro · Miyamoto Musashi</div>
+    <h2>La forza è <span class="it">pace</span></h2>
+    <p class="deck">«Vivere è più difficile che uccidere. Perdonare è più difficile che vincere.»</p>
+    <p class="first">Shinmen Takezo era un ragazzo che amava combattere. Era il suo unico scopo: essere forte. Il villaggio lo chiamava bestia, demone. Aveva abbattuto il primo avversario a 13 anni. Ma quando il monaco Takuan stava per giustiziarlo, gli chiese di morire dichiarando di aver vissuto una vita piena — e lui non riuscì a dirlo. La sua era stata una vita di violenza e solitudine. Non era una bestia, non era forte: era solo accecato. In primavera, a 21 anni, rinacque come il leggendario spadaccino <strong>Miyamoto Musashi</strong>.</p>
+    <p>La sua intera storia ruota attorno al raffinarsi — fisicamente, mentalmente, spiritualmente. È ossessionato dal diventare invincibile, solo per scoprire che non è qualcosa che si <em>raggiunge</em>, ma qualcosa che si <em>comprende</em>. Da giovane crede che la forza significhi violenza e vittoria. Ma più vince, più si sente lontano dal suo obiettivo, e più lontano dall'umanità stessa.</p>
+    <blockquote class="q">
+      Being strong isn't about how many lives you can take, but whether you can carry the weight of those you've killed.
+      <cite>Vagabond — Takehiko Inoue</cite>
+    </blockquote>
+    <p>Solo più tardi Musashi capisce che la vera forza sta nella moderazione e nell'umiltà. Non nel conquistare gli altri, ma nel conquistare sé stessi: il proprio ego, le proprie paure, i propri desideri. All'improvviso, il concetto di forza diventa spirituale.</p>
+    <blockquote class="q">
+      To live is harder than to kill. To forgive is harder than to win. And to accept one's weakness is the strongest act of all.
+      <cite>Vagabond — Takehiko Inoue</cite>
+    </blockquote>
+    <p>La forza non è uno stato dell'essere. È un processo senza fine — una ricerca di armonia con sé stessi e con il mondo.</p>
+    <blockquote class="q">
+      To be strong is to be at peace with yourself.
+      <cite>Vagabond — Takehiko Inoue</cite>
+    </blockquote>
+    <div class="turn">✦</div>
+  </article>
+
+  <!-- CH5 -->
+  <article class="chap" id="c5">
+    <div class="num">Capitolo cinque · Lasciar andare</div>
+    <h2>Le persone sono <span class="it">stagioni</span></h2>
+    <p class="deck">«Non possiedi nessuno. Né il loro tempo, né la loro presenza, né il loro amore.»</p>
+    <p class="first">C'è una forma di forza di cui Musashi parla poco e che però è la stessa: la capacità di lasciar andare. Non come freddezza — come accettazione. Vedere le relazioni attraverso la lente del distacco ti libera dal peso della permanenza. Le persone sono esperienze stagionali, non arredi fissi. E riconoscerlo ti permette di amare pienamente, senza ansia.</p>
+    <blockquote class="q">
+      Some people are seasons. And seasons are not failures just because they end.
+      <cite>the diary of an adult teenager</cite>
+    </blockquote>
+    <blockquote class="q">
+      You don't own anyone. Not their time. Not their presence. Not their love.
+      <cite>the diary of an adult teenager</cite>
+    </blockquote>
+    <p>Tieni le persone con delicatezza. Le ami onestamente. Ma capisci che ognuno è sul proprio cammino. Il contrario di tutto questo ha un nome: <strong>ossessione</strong>. La limerenza — quella fantasia romantica fatta di «forse gli piaccio, forse no» — si nutre esattamente dell'incertezza. Il dolore scrive magnificamente, è vero. Ma a un certo punto bisogna chiedersi se valga la pena essere quelli che sanguinano per scriverlo.</p>
+    <blockquote class="q">
+      Pain writes beautifully, but at some point, we have to ask whether it's worth being the one bleeding for it.
+      <cite>Kelsey Clarke</cite>
+    </blockquote>
+    <blockquote class="q">
+      You have more control over your mind than you think you do.
+      <cite>Kelsey Clarke</cite>
+    </blockquote>
+    <p>È la stessa lezione di Dostoevskij che torna in una lettera intima e sincera: si può essere feriti senza spezzarsi, e scegliere ancora la tenerezza — di nuovo, e di nuovo — è una forma silenziosa ma radicale di resistenza. Non chiudere la porta al sentire. Ma non confondere l'aggrapparti con l'amare.</p>
+    <div class="turn">✦</div>
+  </article>
+
+  <!-- CH6 -->
+  <article class="chap" id="c6">
+    <div class="num">Capitolo sei · Identità</div>
+    <h2>Abbi una <span class="it">personalità</span></h2>
+    <p class="deck">«Internet può copiare tutto, tranne l'unica cosa di cui ha davvero bisogno da te: la tua identità.»</p>
+    <p class="first">C'è un modo subdolo di perdersi che non assomiglia a una crisi: assomiglia a un feed. Da qualche parte intorno al 2021, scrive Saakshi, abbiamo smesso di essere persone e abbiamo iniziato a essere bacheche Pinterest con le gambe. Abbiamo barattato la personalità con l'estetica, l'identità con un <em>template</em>. Seguiamo i trend, curiamo l'apparenza, e nel farlo smarriamo le stranezze autentiche e la vera conoscenza di noi stessi.</p>
+    <blockquote class="q">
+      Somewhere around 2021, we stopped being people and started being pinterest boards with legs.
+      <cite>Saakshi Shenoy</cite>
+    </blockquote>
+    <blockquote class="q">
+      Aesthetics are supposed to decorate your identity, not replace it.
+      <cite>Saakshi Shenoy</cite>
+    </blockquote>
+    <p>È lo stesso ego del primo capitolo, solo con un filtro sopra. La zona di comfort di Bourdain oggi ha l'aspetto di una griglia di Instagram coerente. Ma l'estetica dovrebbe <strong>decorare</strong> la tua identità, non sostituirla. Esplora i tuoi interessi veri, le tue opinioni vere, le tue esperienze vere — anche quando sono poco convenzionali. Perché la vera identità è l'unica cosa che l'algoritmo non può copiare.</p>
+    <blockquote class="q">
+      The internet can copy everything except the one thing it actually needs from you: your identity.
+      <cite>Saakshi Shenoy</cite>
+    </blockquote>
+    <div class="turn">✦</div>
+  </article>
+
+  <!-- CH7 -->
+  <article class="chap" id="c7">
+    <div class="num">Capitolo sette · Il senso</div>
+    <h2>La vita ti fa una <span class="it">domanda</span></h2>
+    <p class="deck">«Non siamo noi a chiedere alla vita quale sia il senso. È la vita a chiederlo a noi.»</p>
+    <p class="first">C'è un video che comincia in modo diverso da tutti gli altri. Si rivolge a chi sta attraversando il momento più buio — un lutto, una rottura, una malattia, o un dolore arrivato di soppiatto. E dice, prima di tutto, una cosa semplice: questi pensieri sono molto più comuni di quanto credi, e non devi attraversarli da solo. La ricerca sul tema mostra che uno dei principali fattori di rischio è il basso supporto sociale, unito a un'avversione a confidarsi. Soffrire in isolamento è la cosa più dura. Quindi: parla con qualcuno. È sorprendente cosa può succedere quando ti apri.</p>
+    <p>La psicologia ha individuato i bisogni di base di una vita degna di essere vissuta: <strong>autonomia</strong> (sentirsi autori delle proprie azioni), <strong>relazione</strong> (connettersi e appartenere), <strong>competenza</strong> (sentirsi capaci nel proprio ambiente). E su quest'ultima c'è una verità che vale per ogni capitolo di questo libro: provare qualsiasi cosa significa essere vulnerabili, il che significa poter fallire.</p>
+    <blockquote class="q">
+      Most talented people are just really good at failing. Confidence doesn't come from doing everything perfect the first time. It comes from falling down and finding out that you can get back up.
+      <cite>dal saggio sul vivere</cite>
+    </blockquote>
+    <p>Ma resta la domanda più difficile: perché continuare? Viktor Frankl, psicologo e sopravvissuto all'Olocausto, la ribalta:</p>
+    <blockquote class="q">
+      We do not ask life what the meaning of life is. Life asks us: "What is the meaning of your life?" And life demands our answer.
+      <cite>Viktor Frankl</cite>
+    </blockquote>
+    <p>La vita lo chiede in ogni momento. E nessuno può rispondere al posto tuo — vivere <em>è</em> l'atto di cercare quella risposta. La sofferenza, allora, non è qualcosa da desiderare, ma un'antica maestra da affrontare con quieta forza quando inevitabilmente bussa. Perché siamo tutti danneggiati — dai nostri geni, dal nostro passato — ed è lo stesso danno che può guidarci verso il senso, la completezza, la saggezza. Leonard Cohen lo ha messo in quattro parole che valgono come sigillo di tutto:</p>
+    <blockquote class="q">
+      There is a crack in everything. That's how the light gets in.
+      <cite>Leonard Cohen</cite>
+    </blockquote>
+    <div class="turn">✦</div>
+  </article>
+
+  <!-- EPILOGO -->
+  <article class="chap" id="epilogo">
+    <div class="num">Epilogo</div>
+    <h2>Resta affamato, <span class="it">resta folle</span></h2>
+    <p class="deck">Una piccola morte dell'ego, questa settimana.</p>
+    <p class="first">Mettile in fila, queste voci, e dicono una cosa sola. Bourdain: esci dalla zona di comfort, ma con piccoli passi. Jobs: ricorda che morirai, e i punti si uniranno guardando indietro. Il kintsugi: la crepa non è un difetto. Musashi: la vera forza è la pace con te stesso. Le lettere: lascia andare le stagioni, abbi una personalità vera. Frankl: la vita ti fa una domanda, e la risposta sei tu.</p>
+    <p>Non ti chiedono di far saltare in aria la tua vita. Quasi nessuno di loro lo ha fatto. Bourdain tenne il suo lavoro mentre spediva quel saggio. Jobs ricominciò da principiante. Ti chiedono solo una cosa, piccola, possibile <em>oggi</em>: una morte dell'ego alla settimana. Impara qualcosa in cui sei pessimo. Parla con uno sconosciuto. Manda il lavoro prima che sia perfetto. Vai in un posto in cui non sei mai stato — fosse anche solo una strada nuova per tornare a casa.</p>
+    <p>Perché la media non è mai stata il nemico. Il nemico era lasciare che la media ti <strong>controllasse</strong>. E tu hai più controllo sulla tua mente di quanto credi.</p>
+    <blockquote class="q">
+      There's a crack in everything. That's how the light gets in.
+    </blockquote>
+  </article>
+
+  <!-- SOURCES -->
+  <footer class="src">
+    <h2>Le voci</h2>
+    <ul>
+      <li><b>Anthony Bourdain</b> — sul timore della vita media, l'ego e le piccole morti dell'ego (video, trascrizione 1)</li>
+      <li><b>Steve Jobs</b> — Stanford Commencement Address, 2005 (video, trascrizione 2)</li>
+      <li><b>Vagabond / Miyamoto Musashi</b> — di Takehiko Inoue, sull'autopadronanza (video, trascrizione 3)</li>
+      <li><b>Sul vivere</b> — saggio su dolore, senso e Viktor Frankl / DFW / Leonard Cohen (video, trascrizione 4)</li>
+      <li><b>"The Art of Breaking Yourself"</b> — Look Back, Vinland Saga, Real, Attack on Titan (video, trascrizione 5)</li>
+      <li><b>"Dostoevsky Was Right"</b> — <a href="https://yearlyblues.substack.com/p/dostoevsky-was-right" target="_blank" rel="noopener">yearlyblues</a></li>
+      <li><b>"How to Stop Obsessing Over Someone"</b> — <a href="https://notactuallyyourtherapist.substack.com/p/how-to-stop-obsessing-over-someone" target="_blank" rel="noopener">Kelsey Clarke</a></li>
+      <li><b>"For God's Sake, Please Have a Personal Identity"</b> — <a href="https://saakshiiiii.substack.com/p/for-gods-sake-please-have-a-personal" target="_blank" rel="noopener">Saakshi Shenoy</a></li>
+      <li><b>"In Order to Love Who You Are…"</b> — <a href="https://lynwritess.substack.com/p/in-order-to-love-who-you-are-you" target="_blank" rel="noopener">Letters from Rosie</a></li>
+      <li><b>"The Peace of Letting People Come and Go"</b> — <a href="https://thediaryofanadultteenager.substack.com/p/the-peace-of-letting-people-come" target="_blank" rel="noopener">the diary of an adult teenager</a></li>
+    </ul>
+    <p class="colofon">Raccolto da cinque video e cinque lettere della board "JUNE SPRINT". Le citazioni in inglese sono verbatim dalle fonti; la prosa italiana le tiene insieme. Giugno 2026.</p>
+  </footer>
+
+</div>
+</body>
+</html>
