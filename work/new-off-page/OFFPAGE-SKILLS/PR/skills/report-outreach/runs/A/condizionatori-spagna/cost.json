@@ -1,0 +1,71 @@
+{
+  "scenario": "A",
+  "report": "condizionatori-spagna",
+  "models": {
+    "first": "opus",
+    "fetch": "haiku",
+    "complete": "sonnet"
+  },
+  "stages": {
+    "plan": {
+      "agent_id": "ac247e899e22f3544",
+      "model": "opus",
+      "model_id": "claude-opus-4-8",
+      "tokens": {
+        "input": 23120,
+        "output": 2757,
+        "cache_write_5m": 83568,
+        "cache_write_1h": 0,
+        "cache_read": 289460,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 12
+      },
+      "cost_usd": 0.851555,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/7ed23960-50f7-4ba5-ab38-e3a40a55265b/subagents/agent-ac247e899e22f3544.jsonl"
+    },
+    "fetch": {
+      "agent_id": "aa916ef1f57881990",
+      "model": "haiku",
+      "model_id": "claude-haiku-4-5",
+      "tokens": {
+        "input": 1018,
+        "output": 11909,
+        "cache_write_5m": 177518,
+        "cache_write_1h": 0,
+        "cache_read": 1845483,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 40
+      },
+      "cost_usd": 0.467009,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-aa916ef1f57881990.jsonl"
+    },
+    "complete": {
+      "agent_id": "a443e1eb77149e435",
+      "model": "sonnet",
+      "model_id": "claude-sonnet-4-6",
+      "tokens": {
+        "input": 17,
+        "output": 25765,
+        "cache_write_5m": 124015,
+        "cache_write_1h": 0,
+        "cache_read": 484840,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 13
+      },
+      "cost_usd": 0.997034,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-a443e1eb77149e435.jsonl"
+    }
+  },
+  "total_cost_usd": 2.315598,
+  "csv_rows": 25,
+  "source_mix": {
+    "dashboard": 15,
+    "discovery": 10
+  },
+  "qa": "PASS",
+  "dr_unknown": 17,
+  "gate_excluded": 0
+}

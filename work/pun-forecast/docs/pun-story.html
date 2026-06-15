@@ -225,6 +225,18 @@ svg text{font-family:var(--mono)}
 .lagrow .lag{font-family:var(--mono);font-size:.8rem;color:var(--amber)}
 .lagrow .why{font-size:.85rem;color:var(--ink-dim);font-style:italic}
 
+/* ---------- live track record ---------- */
+.track-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.2rem}
+.track-table{margin-top:1.5rem;border:1px solid var(--line);border-radius:10px;overflow:auto}
+.track-table table{width:100%;border-collapse:collapse;min-width:760px;background:var(--bg2)}
+.track-table th,.track-table td{padding:.72rem .85rem;border-bottom:1px solid var(--line);
+  text-align:right;font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+.track-table th{background:var(--panel);color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase}
+.track-table th:first-child,.track-table td:first-child,.track-table th:nth-child(2),.track-table td:nth-child(2){text-align:left}
+.track-table tr:last-child td{border-bottom:none}
+.track-table .ok{color:var(--cyan)}.track-table .miss{color:var(--red)}
+
 /* ---------- verdict / closing ---------- */
 .verdict{margin-top:3rem;border:1px solid var(--cyan-dim);border-radius:12px;
   background:linear-gradient(160deg,rgba(94,234,212,.07),transparent 55%);
@@ -261,10 +273,10 @@ footer a{color:var(--ink-dim)}
     <h1>Sette giorni di <em>futuro</em>,<br>un megawattora alla volta</h1>
     <p class="hero-sub">Storia onesta di come abbiamo costruito una pipeline che prevede il PUN — il prezzo dell'energia elettrica italiana — con intervalli calibrati, un gate che non perdona e un archivio che non si riscrive.</p>
     <div class="hero-meta">
-      <div><b>272.657</b>righe orarie</div>
+      <div><b>39.047</b>ore PUN canoniche</div>
       <div><b>52</b>origini walk-forward</div>
       <div><b>7</b>orizzonti D+1…D+7</div>
-      <div><b>67</b>test verdi</div>
+      <div><b>76</b>test verdi</div>
     </div>
   </div>
   <div class="scroll-hint">SCORRI ▾</div>
@@ -277,9 +289,9 @@ footer a{color:var(--ink-dim)}
   <p class="lead rv d1">Il <b>PUN</b> è il prezzo unico nazionale dell'elettricità sul mercato del giorno prima. Cambia ogni ora, ogni giorno, mosso da gas, sole, vento, festivi e domanda. La domanda che ci siamo fatti: <b>si può prevedere la settimana successiva meglio di un'ipotesi banale?</b></p>
   <p class="prose rv d2">L'ipotesi banale ha un nome: <code>seasonal-naive-7d</code> — "domani il prezzo sarà uguale a una settimana fa". È sorprendentemente difficile da battere, perché il PUN ha una memoria settimanale fortissima. Tutta la pipeline vive o muore su un solo criterio: <b>batterla su tutti e 7 gli orizzonti</b>, senza eccezioni e senza trucchi.</p>
   <div class="stats rv d2">
-    <div class="stat"><div class="n am">127,2</div><div class="l">€/MWh — PUN medio 11 giu 2026 (ultimo dato noto)</div></div>
+    <div class="stat"><div class="n am">130,0</div><div class="l">€/MWh — PUN medio 15 giu 2026 (ultimo dato noto)</div></div>
     <div class="stat"><div class="n">0 → 204</div><div class="l">€/MWh — escursione oraria negli ultimi 35 giorni</div></div>
-    <div class="stat"><div class="n cy">48,5%</div><div class="l">miglior risultato vs naive (orizzonte D+1)</div></div>
+    <div class="stat"><div class="n cy">55,9%</div><div class="l">miglior risultato vs naive (orizzonte D+1)</div></div>
   </div>
 </section>
 
@@ -299,7 +311,7 @@ footer a{color:var(--ink-dim)}
     </div>
     <div class="hm-scale"><span>≈0</span><div class="bar"></div><span>204 €/MWh</span></div>
   </div>
-  <p class="prose rv">Questa struttura ora-per-ora è il motivo per cui il modello non prevede "un numero al giorno": prevede <b>ogni ora di ogni giorno target</b>, e solo dopo aggrega in triplette giornaliere.</p>
+  <p class="prose rv">Questa fotografia oraria copre l'8 maggio–11 giugno. La serie giornaliera e il confronto forecast/consuntivo più avanti sono invece aggiornati al <b>15 giugno 2026</b>. La struttura ora-per-ora è il motivo per cui il modello non prevede "un numero al giorno": prevede <b>ogni ora di ogni giorno target</b>, e solo dopo aggrega in triplette giornaliere.</p>
 </section>
 
 <!-- ======================= CAP III — TIMELINE ======================= -->
@@ -397,9 +409,9 @@ footer a{color:var(--ink-dim)}
     <div class="chart-title"><span>Miglioramento MAE vs seasonal-naive-7d (con ENTSO-E)</span><span class="legend"><span><i style="background:var(--amber)"></i>miglioramento</span><span><i style="background:var(--red)"></i>soglia gate</span></span></div>
     <div id="gateBars"></div>
   </div>
-  <div class="verdict rv d2">
-    <div class="big">GATE: PASS 7/7</div>
-    <div class="sub">soglie D+1-2 ≥15% · D+3-4 ≥10% · D+5-7 ≥5% — tutte superate</div>
+  <div class="verdict rv d2" style="border-color:var(--red);background:linear-gradient(160deg,rgba(255,107,122,.08),transparent 55%)">
+    <div class="big" style="color:var(--red)">GATE: FAIL 6/7</div>
+    <div class="sub">D+7 migliora del 4,2% contro una soglia del 5% — il run resta pubblicato, ma non promosso</div>
   </div>
 </section>
 
@@ -426,21 +438,41 @@ footer a{color:var(--ink-dim)}
     <svg id="covSvg" viewBox="0 0 760 300" width="100%" style="display:block"></svg>
   </div>
   <div class="cov-note rv">
-    <p><b>D+3 (88,5%) e D+4 (86,5%) sono fuori target — stavolta sopra.</b> Nel run precedente D+3 era 71,2% (banda troppo stretta); con le origini aggiornate e le feature A69 è 88,5% (banda troppo larga). Morale onesta: con n=52 la coverage per orizzonte balla di ±10 punti — è rumore campionario, e resta segnata in rosso finché non ci sono abbastanza dati per distinguere il segnale.</p>
+    <p><b>D+6 è all'86,5%, appena sopra il target.</b> Gli altri sei orizzonti restano nel corridoio 75–85%. Con n=52 la coverage per orizzonte può ancora muoversi sensibilmente: il punto fuori target resta visibile, senza ritoccare la calibrazione a posteriori.</p>
   </div>
 </section>
 
 <!-- ======================= CAP IX — IL PRODOTTO ======================= -->
 <section>
   <p class="chapter rv">Capitolo IX — Il prodotto</p>
-  <h2 class="rv">La previsione <em>live</em>: origine 2026-06-11</h2>
-  <p class="lead rv d1">Questo è l'output reale della pipeline, non un esempio: 45 giorni di storia (ambra) e le 7 triplette previste (ciano), con la banda p10–p90.</p>
+  <h2 class="rv">La previsione <em>live</em>: origine 2026-06-15</h2>
+  <p class="lead rv d1">Questo è l'output reale del run del 15 giugno: storia osservata fino al 15 (ambra) e le 7 triplette previste per il 16–22 giugno (ciano), con la banda p10–p90.</p>
   <div class="chart-shell rv d2" id="fanChart">
     <div class="chart-title"><span>PUN giornaliero €/MWh — storia + forecast D+1…D+7</span><span class="legend"><span><i style="background:var(--amber)"></i>storico</span><span><i style="background:var(--cyan)"></i>p50</span><span><i style="background:var(--cyan);opacity:.25;height:9px"></i>banda p10–p90</span></span></div>
     <svg id="fanSvg" viewBox="0 0 920 380" width="100%" style="display:block"></svg>
   </div>
-  <p class="prose rv">La settimana prevista ha media p50 di <b>130,4 €/MWh</b>, contro 133,2 dell'ultima settimana nota: il modello conferma il raffreddamento iniziato l'11 (PUN reale 127,2, primo punto di track record: dentro banda), con il minimo a <b>domenica 14</b> (p50 113,6, weekend + solare) e la risalita da lunedì. La banda si allarga con l'orizzonte: è la CQR che ammette, onestamente, di sapere meno sul giorno 7 che sul giorno 1.</p>
-  <p class="prose rv">Ogni venerdì la previsione viene scritta in <code>data/forecasts/&lt;origine&gt;.json</code> e <b>committata</b>: append-only, immutabile. Quando i giorni reali arrivano, il track record si costruisce da solo — e non c'è modo di riscrivere il passato per sembrare più bravi.</p>
+  <p class="prose rv">La settimana prevista ha media p50 di <b>124,0 €/MWh</b>, contro 121,3 dell'ultima settimana nota. Il profilo sale fino a <b>131,7 €/MWh mercoledì 17</b>, scende nel weekend fino a 110,2 domenica 21 e risale a 132,6 lunedì 22. La banda si allarga con l'orizzonte: è la CQR che ammette, onestamente, di sapere meno sul giorno 7 che sul giorno 1.</p>
+  <p class="prose rv">A ogni run la previsione viene scritta in <code>data/forecasts/&lt;origine&gt;.json</code> e <b>committata</b>: append-only, immutabile. Quando i giorni reali arrivano, il track record si costruisce da solo — e non c'è modo di riscrivere il passato per sembrare più bravi.</p>
+</section>
+
+<!-- ======================= CAP X — TRACK RECORD ======================= -->
+<section>
+  <p class="chapter rv">Capitolo X — Forecast contro realtà</p>
+  <h2 class="rv">Le previsioni archiviate, davanti al <em>prezzo effettivo</em></h2>
+  <p class="lead rv d1">Ogni riga confronta una previsione realmente salvata prima del giorno target con il PUN poi osservato. Le stesse date compaiono più volte quando erano state previste da origini e orizzonti diversi: è intenzionale, perché misura quanto cambia l'errore avvicinandosi al giorno.</p>
+  <div class="track-summary rv d2">
+    <div class="stat"><div class="n">12</div><div class="l">confronti maturati</div></div>
+    <div class="stat"><div class="n am">17,3</div><div class="l">€/MWh — MAE live p50</div></div>
+    <div class="stat"><div class="n am">+17,3</div><div class="l">€/MWh — bias medio, sovrastima</div></div>
+    <div class="stat"><div class="n cy">41,7%</div><div class="l">valori reali dentro p10–p90</div></div>
+  </div>
+  <div class="track-table rv d2">
+    <table>
+      <thead><tr><th>Origine</th><th>Giorno target</th><th>Hz</th><th>p10</th><th>p50</th><th>p90</th><th>Effettivo</th><th>Errore</th><th>Banda</th></tr></thead>
+      <tbody id="trackRows"></tbody>
+    </table>
+  </div>
+  <p class="prose rv">Il campione live è ancora piccolo e attraversa tre giornate molto più basse delle attese, 12–14 giugno. Il risultato finora è netto: <b>tutte le 12 mediane hanno sovrastimato</b> e la coverage live è molto sotto l'80% calibrato nel backtest. Non basta per rifare il modello, ma è un segnale operativo da monitorare nei prossimi archivi.</p>
 </section>
 
 <!-- ======================= CLOSING ======================= -->
@@ -448,26 +480,41 @@ footer a{color:var(--ink-dim)}
   <p class="chapter rv" style="justify-content:center">Epilogo</p>
   <h2 class="rv">Spettacolare dove può,<br><em>onesto</em> dove deve</h2>
   <p class="prose rv d1" style="max-width:640px">Una pipeline di forecast non si giudica dal grafico più bello, ma dalle regole che si impone: lag dichiarati, backtest walk-forward, un gate che può dire no, una coverage fuori target lasciata in rosso, un archivio che non si tocca. Tutto il resto — il modello, le feature, perfino ENTSO-E — è negoziabile davanti ai numeri.</p>
-  <p class="prose rv d2" style="max-width:640px;font-style:italic">Prossimo appuntamento: venerdì, nuova origine, nuova riga nell'archivio.</p>
+  <p class="prose rv d2" style="max-width:640px;font-style:italic">Prossimo run: nuova origine, nuovi consuntivi e un altro controllo del gate.</p>
 </section>
 
 <footer>
-  pun-forecast v2 · LightGBM 4.6.0 · code 21b3cc2 · config e9a40ed73d34 · origine 2026-06-11 · 30 feature (ENTSO-E load/gen + wind/solar adottate)<br>
+  pun-forecast v2 · LightGBM 4.6.0 · code cdcc0e7 · config 19930b0d93fd · origine 2026-06-15 · recency half-life 365g · ENTSO-E + holiday features<br>
   dati: GME · MGP-GAS · Open-Meteo · ENTSO-E — pagina single-file, zero dipendenze esterne
 </footer>
 
 <script>
-/* ============ DATA (iniettati dalla pipeline, origine 2026-06-10) ============ */
+/* ============ DATA (dashboard.json + archivio, aggiornati al 2026-06-15) ============ */
 const HISTORY = /*history 45g da dashboard.json*/[{"date": "2026-04-28", "pun": 128.6}, {"date": "2026-04-29", "pun": 115.8}, {"date": "2026-04-30", "pun": 105.8}, {"date": "2026-05-01", "pun": 82.6}, {"date": "2026-05-02", "pun": 100.4}, {"date": "2026-05-03", "pun": 103.9}, {"date": "2026-05-04", "pun": 136.3}, {"date": "2026-05-05", "pun": 144.9}, {"date": "2026-05-06", "pun": 146.5}, {"date": "2026-05-07", "pun": 136.4}, {"date": "2026-05-08", "pun": 130.0}, {"date": "2026-05-09", "pun": 110.5}, {"date": "2026-05-10", "pun": 115.7}, {"date": "2026-05-11", "pun": 114.8}, {"date": "2026-05-12", "pun": 103.2}, {"date": "2026-05-13", "pun": 126.6}, {"date": "2026-05-14", "pun": 121.7}, {"date": "2026-05-15", "pun": 136.4}, {"date": "2026-05-16", "pun": 110.0}, {"date": "2026-05-17", "pun": 100.8}, {"date": "2026-05-18", "pun": 139.2}, {"date": "2026-05-19", "pun": 133.0}, {"date": "2026-05-20", "pun": 123.0}, {"date": "2026-05-21", "pun": 115.4}, {"date": "2026-05-22", "pun": 111.2}, {"date": "2026-05-23", "pun": 100.0}, {"date": "2026-05-24", "pun": 92.3}, {"date": "2026-05-25", "pun": 116.4}, {"date": "2026-05-26", "pun": 126.0}, {"date": "2026-05-27", "pun": 134.5}, {"date": "2026-05-28", "pun": 131.3}, {"date": "2026-05-29", "pun": 134.3}, {"date": "2026-05-30", "pun": 112.9}, {"date": "2026-05-31", "pun": 109.6}, {"date": "2026-06-01", "pun": 120.7}, {"date": "2026-06-02", "pun": 136.5}, {"date": "2026-06-03", "pun": 132.4}, {"date": "2026-06-04", "pun": 137.0}, {"date": "2026-06-05", "pun": 136.8}, {"date": "2026-06-06", "pun": 133.4}, {"date": "2026-06-07", "pun": 100.0}, {"date": "2026-06-08", "pun": 142.9}, {"date": "2026-06-09", "pun": 145.7}, {"date": "2026-06-10", "pun": 146.7}, {"date": "2026-06-11", "pun": 127.2}];
-const WEEKLY = /*weekly origin 2026-06-11*/[{"date": "2026-06-12", "p10": 120.503, "p50": 130.441, "p90": 148.74}, {"date": "2026-06-13", "p10": 101.873, "p50": 121.766, "p90": 150.27}, {"date": "2026-06-14", "p10": 91.695, "p50": 113.603, "p90": 144.471}, {"date": "2026-06-15", "p10": 115.785, "p50": 137.318, "p90": 156.411}, {"date": "2026-06-16", "p10": 114.455, "p50": 138.12, "p90": 161.123}, {"date": "2026-06-17", "p10": 116.27, "p50": 136.918, "p90": 159.669}, {"date": "2026-06-18", "p10": 116.618, "p50": 134.639, "p90": 159.587}];
+HISTORY.push({"date":"2026-06-12","pun":113.4},{"date":"2026-06-13","pun":95.1},{"date":"2026-06-14","pun":91.2},{"date":"2026-06-15","pun":130.0});
+const WEEKLY = /*weekly origin 2026-06-15*/[{"date":"2026-06-16","p10":118.799,"p50":129.015,"p90":144.269},{"date":"2026-06-17","p10":121.427,"p50":131.659,"p90":147.415},{"date":"2026-06-18","p10":118.925,"p50":127.105,"p90":143.975},{"date":"2026-06-19","p10":115.242,"p50":124.847,"p90":141.941},{"date":"2026-06-20","p10":97.83,"p50":112.24,"p90":140.645},{"date":"2026-06-21","p10":96.025,"p50":110.179,"p90":139.233},{"date":"2026-06-22","p10":117.541,"p50":132.638,"p90":154.503}];
+const TRACK_RECORD = [
+  {"origin":"2026-06-10","date":"2026-06-11","horizon":1,"p10":124.492,"p50":135.715,"p90":145.917,"actual":127.233,"in_band":true,"abs_err_p50":8.482},
+  {"origin":"2026-06-10","date":"2026-06-12","horizon":2,"p10":119.908,"p50":131.259,"p90":146.95,"actual":113.431,"in_band":false,"abs_err_p50":17.828},
+  {"origin":"2026-06-10","date":"2026-06-13","horizon":3,"p10":107.264,"p50":122.834,"p90":145.724,"actual":95.063,"in_band":false,"abs_err_p50":27.771},
+  {"origin":"2026-06-10","date":"2026-06-14","horizon":4,"p10":90.443,"p50":116.449,"p90":144.119,"actual":91.152,"in_band":true,"abs_err_p50":25.297},
+  {"origin":"2026-06-10","date":"2026-06-15","horizon":5,"p10":124.157,"p50":137.198,"p90":155.807,"actual":130.017,"in_band":true,"abs_err_p50":7.181},
+  {"origin":"2026-06-11","date":"2026-06-12","horizon":1,"p10":120.503,"p50":130.441,"p90":148.74,"actual":113.431,"in_band":false,"abs_err_p50":17.01},
+  {"origin":"2026-06-11","date":"2026-06-13","horizon":2,"p10":101.873,"p50":121.766,"p90":150.27,"actual":95.063,"in_band":false,"abs_err_p50":26.703},
+  {"origin":"2026-06-11","date":"2026-06-14","horizon":3,"p10":91.695,"p50":113.603,"p90":144.471,"actual":91.152,"in_band":false,"abs_err_p50":22.451},
+  {"origin":"2026-06-11","date":"2026-06-15","horizon":4,"p10":115.785,"p50":137.318,"p90":156.411,"actual":130.017,"in_band":true,"abs_err_p50":7.301},
+  {"origin":"2026-06-12","date":"2026-06-13","horizon":1,"p10":103.922,"p50":112.4,"p90":136.854,"actual":95.063,"in_band":false,"abs_err_p50":17.337},
+  {"origin":"2026-06-12","date":"2026-06-14","horizon":2,"p10":94.508,"p50":113.039,"p90":135.194,"actual":91.152,"in_band":false,"abs_err_p50":21.887},
+  {"origin":"2026-06-12","date":"2026-06-15","horizon":3,"p10":118.352,"p50":138.571,"p90":151.299,"actual":130.017,"in_band":true,"abs_err_p50":8.554}
+];
 const HEATMAP = /*35g x 24h pun_hourly (ora locale IT)*/{"days": ["2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-16", "2026-05-17", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-23", "2026-05-24", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30", "2026-05-31", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11"], "matrix": [[134.4, 122.5, 120.7, 121.8, 123.9, 131.6, 145.0, 152.8, 153.3, 147.8, 145.0, 134.6, 84.6, 88.8, 98.5, 105.4, 107.2, 119.2, 135.2, 153.3, 160.0, 150.9, 145.1, 139.3], [150.0, 145.0, 140.5, 131.9, 126.8, 130.1, 130.1, 121.8, 110.3, 115.7, 98.9, 35.7, 33.4, 27.2, 31.5, 35.6, 97.8, 130.1, 140.9, 155.5, 154.9, 142.1, 139.4, 127.3], [140.0, 134.3, 130.1, 122.9, 130.1, 126.3, 114.9, 109.2, 108.3, 106.6, 109.4, 115.6, 110.7, 85.4, 62.7, 72.5, 81.7, 100.0, 121.3, 137.5, 141.0, 147.4, 140.0, 128.4], [129.2, 120.3, 117.2, 117.2, 115.1, 121.6, 140.0, 150.0, 145.9, 111.3, 90.1, 81.9, 76.7, 76.4, 78.4, 79.0, 83.7, 93.0, 132.6, 144.6, 154.2, 141.0, 129.4, 126.6], [134.8, 125.1, 121.9, 116.3, 117.7, 117.8, 128.0, 130.1, 112.0, 82.6, 81.5, 63.1, 33.1, 30.4, 38.2, 57.1, 63.6, 80.1, 119.6, 144.7, 163.2, 146.0, 138.9, 131.3], [130.4, 126.8, 126.8, 124.0, 126.6, 132.9, 146.8, 156.8, 169.5, 140.0, 130.1, 112.1, 69.4, 67.8, 67.4, 79.9, 114.2, 127.1, 141.1, 153.8, 176.0, 150.0, 139.1, 130.0], [141.0, 135.0, 130.1, 130.1, 130.1, 134.5, 144.2, 135.0, 130.0, 120.1, 93.0, 96.0, 75.4, 74.8, 80.8, 92.8, 94.8, 95.1, 133.9, 143.6, 160.3, 161.8, 153.1, 136.3], [135.0, 130.4, 130.1, 130.1, 133.0, 135.6, 143.2, 146.0, 145.0, 152.5, 129.0, 125.1, 99.8, 99.9, 99.8, 122.9, 143.7, 154.6, 151.0, 155.6, 165.1, 156.0, 148.7, 140.6], [151.3, 142.4, 130.1, 126.2, 124.4, 126.2, 129.6, 151.2, 151.9, 135.9, 114.2, 94.4, 69.4, 44.8, 42.4, 11.0, 17.0, 35.7, 126.8, 137.8, 147.2, 143.0, 145.2, 142.4], [131.1, 121.5, 120.8, 117.9, 122.8, 149.3, 155.0, 154.7, 135.1, 81.9, 15.9, 12.5, 12.8, 12.0, 11.0, 12.5, 12.0, 99.9, 139.3, 166.1, 168.7, 159.5, 154.8, 151.1], [139.1, 129.4, 129.9, 130.1, 130.5, 140.6, 157.2, 160.7, 146.3, 129.6, 118.1, 91.0, 95.0, 102.7, 121.0, 119.6, 132.7, 139.8, 155.0, 182.3, 193.0, 182.0, 163.3, 152.9], [151.8, 135.6, 135.7, 132.9, 133.8, 140.0, 153.5, 160.0, 142.1, 132.9, 113.1, 88.5, 79.7, 80.3, 93.8, 96.1, 112.2, 138.5, 146.5, 170.5, 182.0, 174.5, 154.3, 144.3], [154.0, 135.7, 132.5, 134.1, 132.5, 136.7, 155.1, 160.4, 145.6, 132.5, 101.7, 63.2, 38.3, 34.5, 41.4, 58.5, 81.8, 123.5, 151.0, 170.0, 181.5, 173.9, 164.6, 149.9], [138.0, 132.3, 131.2, 134.0, 134.0, 136.6, 153.2, 150.0, 122.3, 106.9, 93.2, 72.4, 10.1, 13.1, 37.6, 58.2, 87.0, 89.3, 139.9, 162.5, 180.2, 171.4, 162.4, 153.1], [150.0, 140.9, 136.2, 133.4, 137.5, 140.0, 141.0, 141.4, 140.4, 113.9, 87.8, 21.9, 8.7, 8.8, 16.3, 26.7, 76.3, 86.0, 135.9, 163.5, 182.8, 173.8, 160.2, 146.2], [158.3, 141.3, 134.6, 133.8, 140.0, 134.0, 130.1, 127.5, 116.0, 71.2, 20.7, 8.0, 7.7, 7.7, 7.8, 7.8, 7.5, 94.3, 152.9, 170.0, 170.0, 157.1, 151.8, 150.3], [136.3, 123.3, 126.2, 145.2, 140.0, 130.1, 130.1, 122.2, 95.7, 12.6, 0.0, 0.0, 0.0, 0.0, 0.6, 6.9, 3.3, 105.5, 150.0, 165.1, 174.2, 159.8, 152.7, 135.0], [144.5, 135.5, 135.5, 136.2, 138.8, 141.4, 150.0, 144.9, 137.6, 127.7, 35.0, 35.2, 28.9, 37.9, 53.9, 50.7, 85.2, 115.4, 137.8, 163.0, 178.6, 168.0, 162.2, 150.0], [150.6, 142.0, 141.8, 126.7, 122.4, 127.6, 140.3, 144.7, 132.6, 128.3, 103.6, 57.5, 45.8, 47.1, 48.6, 77.1, 112.8, 135.2, 155.5, 182.4, 204.3, 181.9, 161.7, 153.7], [147.3, 139.9, 130.1, 128.2, 126.2, 128.6, 144.2, 148.1, 138.4, 130.0, 128.9, 105.4, 67.5, 69.9, 94.4, 116.5, 132.4, 149.5, 162.3, 176.7, 183.6, 172.0, 159.5, 148.9], [143.9, 132.5, 131.5, 132.6, 132.6, 135.3, 147.9, 138.6, 132.3, 128.7, 99.2, 77.4, 32.8, 60.0, 103.1, 139.9, 142.2, 134.4, 141.2, 177.5, 194.3, 180.7, 171.0, 141.5], [158.1, 141.8, 130.1, 127.3, 126.7, 127.3, 140.3, 153.3, 154.3, 158.7, 136.9, 127.2, 63.4, 53.2, 57.5, 92.5, 119.8, 131.1, 150.7, 179.2, 195.0, 186.0, 164.9, 148.9], [157.0, 145.9, 140.0, 135.3, 129.8, 129.5, 130.2, 129.5, 108.4, 119.2, 57.0, 37.4, 25.6, 36.6, 29.5, 34.8, 62.5, 130.0, 143.5, 172.9, 174.4, 176.0, 157.5, 147.5], [150.0, 146.3, 145.7, 138.9, 139.1, 132.8, 121.3, 124.3, 130.1, 119.2, 50.0, 37.6, 37.6, 37.2, 34.9, 16.0, 50.0, 100.0, 132.3, 152.9, 162.5, 161.4, 158.5, 150.7], [135.0, 134.6, 130.1, 123.0, 124.7, 130.1, 142.0, 142.9, 126.2, 119.6, 96.5, 85.2, 53.4, 51.0, 64.7, 62.2, 99.9, 130.0, 135.1, 158.0, 167.8, 165.0, 165.0, 154.6], [148.9, 138.5, 134.0, 130.3, 130.1, 132.9, 142.0, 141.9, 141.2, 140.0, 152.3, 147.8, 115.3, 105.3, 100.4, 91.9, 130.1, 135.8, 158.6, 159.8, 160.5, 155.6, 148.0, 135.2], [128.2, 120.5, 124.2, 122.5, 116.5, 122.7, 148.8, 163.7, 172.2, 155.9, 157.0, 130.5, 76.1, 63.2, 76.3, 112.0, 121.7, 131.0, 136.1, 158.5, 171.5, 165.0, 154.8, 148.0], [149.4, 143.1, 138.7, 135.4, 128.0, 129.9, 147.9, 157.4, 138.3, 124.3, 98.7, 110.4, 90.1, 99.7, 128.1, 133.8, 128.5, 130.6, 159.3, 167.1, 174.3, 164.3, 160.5, 149.4], [142.8, 135.3, 130.1, 130.1, 128.9, 130.1, 142.2, 156.2, 157.1, 155.5, 147.5, 134.0, 100.8, 85.5, 66.7, 103.7, 130.1, 129.6, 154.2, 165.7, 170.0, 171.7, 160.2, 154.2], [150.6, 141.7, 136.8, 135.7, 141.6, 137.3, 144.2, 143.5, 141.3, 139.0, 139.4, 133.7, 128.6, 111.5, 70.5, 58.8, 106.6, 133.1, 145.2, 163.2, 160.0, 151.2, 145.9, 142.1], [139.1, 136.4, 123.0, 129.8, 130.1, 146.2, 142.1, 125.2, 119.5, 54.4, 14.7, 15.6, 10.1, 9.1, 3.2, 11.0, 40.8, 123.9, 147.7, 171.1, 167.0, 162.4, 144.1, 132.8], [138.6, 130.1, 131.0, 148.3, 150.0, 153.0, 175.0, 171.5, 160.0, 148.0, 134.2, 135.0, 91.1, 75.8, 81.5, 108.5, 128.1, 139.2, 157.2, 180.3, 188.4, 180.6, 173.9, 150.0], [157.8, 151.2, 147.7, 131.9, 131.9, 133.4, 146.7, 154.7, 151.6, 140.0, 130.1, 130.1, 121.7, 118.7, 123.4, 131.5, 145.8, 149.3, 154.4, 174.2, 178.1, 175.4, 163.9, 154.5], [149.5, 140.9, 142.9, 137.6, 134.2, 131.3, 149.0, 158.3, 158.9, 158.6, 145.4, 136.7, 130.1, 130.0, 134.4, 127.0, 141.9, 142.7, 152.6, 166.9, 177.8, 173.1, 155.2, 144.6], [132.3, 131.4, 130.1, 130.1, 130.9, 132.8, 157.0, 158.9, 156.1, 135.1, 125.8, 112.8, 74.0, 61.5, 63.0, 78.4, 108.5, 118.2, 136.8, 163.0, 169.4, 163.2, 148.8, 135.4]]};
 const MAE = [ // [hz, senza, con, delta%]
   [1,6.112,5.541,-9.34],[2,6.245,6.361,1.84],[3,8.285,8.203,-0.99],
   [4,9.242,8.994,-2.69],[5,11.079,11.139,0.54],[6,10.356,10.549,1.87],[7,10.784,10.732,-0.49]];
-const GATE = [ // [hz, improvement%, threshold%] — run origine 2026-06-11 (30 feat)
-  [1,48.5,15],[2,30.3,15],[3,11.7,10],[4,10.2,10],[5,20.9,5],[6,19.1,5],[7,8.8,5]];
-const COVERAGE = [ // [hz, coverage%, inTarget] — run origine 2026-06-11
-  [1,84.6,true],[2,78.8,true],[3,88.5,false],[4,86.5,false],[5,80.8,true],[6,82.7,true],[7,80.8,true]];
+const GATE = [ // [hz, improvement%, threshold%] — run origine 2026-06-15
+  [1,55.9,15],[2,38.9,15],[3,30.2,10],[4,30.2,10],[5,27.1,5],[6,9.3,5],[7,4.2,5]];
+const COVERAGE = [ // [hz, coverage%, inTarget] — run origine 2026-06-15
+  [1,82.7,true],[2,82.7,true],[3,76.9,true],[4,84.6,true],[5,76.9,true],[6,86.5,false],[7,82.7,true]];
 
 /* ============ progress bar ============ */
 const prog = document.getElementById('progress');
@@ -572,8 +619,9 @@ document.querySelectorAll('.rv,.pipe,.chart-shell,.hm-stage').forEach(el=>io.obs
 /* ============ gate bars ============ */
 (function(){
   const host=document.getElementById('gateBars');
-  const mx=55;
+  const mx=60;
   GATE.forEach(([hz,imp,th])=>{
+    const pass=imp>=th;
     const row=document.createElement('div');row.className='gaterow';
     row.innerHTML=
       `<div class="hz">D+${hz}</div>
@@ -581,8 +629,23 @@ document.querySelectorAll('.rv,.pipe,.chart-shell,.hm-stage').forEach(el=>io.obs
          <div class="gfill" style="--w:${imp/mx*100}%"></div>
          <div class="gthresh" style="--t:${th/mx*100}%"></div>
        </div>
-       <div class="gres"><b>${imp.toFixed(1)}%</b> · soglia ${th}% ✓</div>`;
+       <div class="gres" style="color:${pass?'var(--cyan)':'var(--red)'}"><b>${imp.toFixed(1)}%</b> · soglia ${th}% ${pass?'✓':'✕'}</div>`;
     host.appendChild(row);
+  });
+})();
+
+/* ============ live track record table ============ */
+(function(){
+  const host=document.getElementById('trackRows');
+  const fmt=v=>Number(v).toFixed(1).replace('.',',');
+  TRACK_RECORD.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r.origin.slice(8)}/${r.origin.slice(5,7)}</td>
+      <td>${r.date.slice(8)}/${r.date.slice(5,7)}</td>
+      <td>D+${r.horizon}</td><td>${fmt(r.p10)}</td><td>${fmt(r.p50)}</td><td>${fmt(r.p90)}</td>
+      <td>${fmt(r.actual)}</td><td>+${fmt(r.abs_err_p50)}</td>
+      <td class="${r.in_band?'ok':'miss'}">${r.in_band?'dentro':'fuori'}</td>`;
+    host.appendChild(tr);
   });
 })();
 
@@ -638,7 +701,7 @@ document.querySelectorAll('.rv,.pipe,.chart-shell,.hm-stage').forEach(el=>io.obs
   // separatore oggi
   const xs=x(hist.length-1);
   s+=`<line x1="${xs}" x2="${xs}" y1="${T}" y2="${H-B}" stroke="#46586b" stroke-dasharray="3 4"/>`;
-  s+=`<text x="${xs}" y="${T-6}" fill="#7e93a8" font-size="11" text-anchor="middle">oggi · origine 11/06</text>`;
+  s+=`<text x="${xs}" y="${T-6}" fill="#7e93a8" font-size="11" text-anchor="middle">ultimo dato · origine 15/06</text>`;
   // banda forecast (ancorata all'ultimo punto storico)
   const lastH={x:xs,y:y(hist[hist.length-1].pun)};
   let band=`M ${lastH.x} ${lastH.y} `;

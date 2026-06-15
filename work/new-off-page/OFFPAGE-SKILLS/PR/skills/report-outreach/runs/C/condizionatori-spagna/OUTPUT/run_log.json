@@ -1,0 +1,85 @@
+{
+  "fetch_dashboard": {
+    "total_in_db": 289,
+    "shortlist_size": 40,
+    "thin_shortlist": false,
+    "unrecorded_sends": []
+  },
+  "scoring": {
+    "weights_version": "v1",
+    "pool": 57,
+    "dedup_merges": [],
+    "excluded_cooldown": [],
+    "excluded_blacklist": []
+  },
+  "dr_gate": {
+    "report_type": "TOP",
+    "gate": {
+      "top_min": 50,
+      "mid_max": 80
+    },
+    "mock": true,
+    "api_hits": [],
+    "excluded_dr_gate": [
+      {
+        "name": "Roberto Gattinoni",
+        "domain": "quotidianoenergia.it",
+        "dr": 47,
+        "reason": "dr fuori range TOP"
+      }
+    ],
+    "dr_unknown": []
+  },
+  "selection": {
+    "counts": {
+      "dashboard": 10,
+      "discovery": 15
+    },
+    "swaps": [
+      {
+        "out": "Sergio Ferraris (discovery, 22)",
+        "in": "Elettra Bernacchini (dashboard, 16)",
+        "gap": 6
+      }
+    ],
+    "journal_cap_skips": [
+      "Jaime D'Alessandro (discovery, 24)",
+      "Fausta Chiesa (dashboard, 16)",
+      "Sara Deganello (dashboard, 16)",
+      "Davide Madeddu (dashboard, 16)",
+      "Alexis Paparo (dashboard, 16)",
+      "Beda Romano (dashboard, 16)",
+      "Alessia Tripodi (dashboard, 16)",
+      "Marco Bresolin (dashboard, 16)",
+      "Maurizio Carucci (dashboard, 16)"
+    ],
+    "quota_deviation": false,
+    "thin_pool": false
+  },
+  "emails": {
+    "mock": true,
+    "hunter_searches_used": 0,
+    "hunter_verifications_used": 0,
+    "search_budget": 0,
+    "replacements": [],
+    "unresolved": [],
+    "budget_exhausted": false
+  },
+  "dr": {
+    "mock": true,
+    "api_hits": [],
+    "misses": []
+  },
+  "csv": {
+    "path": "/Users/alessandro.noto/pursuance-hub/work/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/runs/C/condizionatori-spagna/OUTPUT/outreach_condizionatori-spagna.csv",
+    "rows": 25,
+    "weights_version": "v1",
+    "topic": "Costo del climatizzatore in Spagna per classe energetica",
+    "angle": "classe G vs A+++: 174,4 vs 49,24 euro a estate (PVPC 2026), risparmio 71,8%, payback 2 anni, paradosso appartamento piccolo inefficiente vs villa efficiente"
+  },
+  "qa": {
+    "fails": [],
+    "warns": [],
+    "result": "PASS"
+  }
+}

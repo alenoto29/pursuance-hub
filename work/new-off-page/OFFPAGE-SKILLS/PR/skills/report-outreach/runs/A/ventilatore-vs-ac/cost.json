@@ -1,0 +1,71 @@
+{
+  "scenario": "A",
+  "report": "ventilatore-vs-ac",
+  "models": {
+    "first": "opus",
+    "fetch": "haiku",
+    "complete": "sonnet"
+  },
+  "stages": {
+    "plan": {
+      "agent_id": "a204547f7f95a54bb",
+      "model": "opus",
+      "model_id": "claude-opus-4-8",
+      "tokens": {
+        "input": 20174,
+        "output": 3146,
+        "cache_write_5m": 83682,
+        "cache_write_1h": 0,
+        "cache_read": 378024,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 14
+      },
+      "cost_usd": 0.891544,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/7ed23960-50f7-4ba5-ab38-e3a40a55265b/subagents/agent-a204547f7f95a54bb.jsonl"
+    },
+    "fetch": {
+      "agent_id": "a749004992bc15d6b",
+      "model": "haiku",
+      "model_id": "claude-haiku-4-5",
+      "tokens": {
+        "input": 22906,
+        "output": 14810,
+        "cache_write_5m": 217210,
+        "cache_write_1h": 0,
+        "cache_read": 2503913,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 51
+      },
+      "cost_usd": 0.61886,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-a749004992bc15d6b.jsonl"
+    },
+    "complete": {
+      "agent_id": "a9dd42283b94255a6",
+      "model": "sonnet",
+      "model_id": "claude-sonnet-4-6",
+      "tokens": {
+        "input": 14,
+        "output": 17803,
+        "cache_write_5m": 90702,
+        "cache_write_1h": 0,
+        "cache_read": 282427,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 10
+      },
+      "cost_usd": 0.691948,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-a9dd42283b94255a6.jsonl"
+    }
+  },
+  "total_cost_usd": 2.202352,
+  "csv_rows": 25,
+  "source_mix": {
+    "dashboard": 22,
+    "discovery": 3
+  },
+  "qa": "PASS",
+  "dr_unknown": 0,
+  "gate_excluded": 14
+}

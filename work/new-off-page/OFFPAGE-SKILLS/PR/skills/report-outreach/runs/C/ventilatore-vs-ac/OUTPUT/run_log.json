@@ -1,0 +1,175 @@
+{
+  "fetch_dashboard": {
+    "total_in_db": 289,
+    "shortlist_size": 40,
+    "thin_shortlist": false,
+    "unrecorded_sends": []
+  },
+  "scoring": {
+    "weights_version": "v1",
+    "pool": 61,
+    "dedup_merges": [],
+    "excluded_cooldown": [],
+    "excluded_blacklist": []
+  },
+  "dr_gate": {
+    "report_type": "MID",
+    "gate": {
+      "top_min": 50,
+      "mid_max": 80
+    },
+    "mock": true,
+    "api_hits": [],
+    "excluded_dr_gate": [
+      {
+        "name": "Vito De Ceglia",
+        "domain": "repubblica.it",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Elisabetta Ambrosi",
+        "domain": "ilfattoquotidiano.it",
+        "dr": 83,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Davide Madeddu",
+        "domain": "ilsole24ore.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Marco Bresolin",
+        "domain": "lastampa.it",
+        "dr": 85,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Fausta Chiesa",
+        "domain": "corriere.it",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Marta Giacobini",
+        "domain": "ilsole24ore.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Stefano Montefiori",
+        "domain": "corriere.it",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Luca Riboldi",
+        "domain": "repubblica.it",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Vanessa Russo",
+        "domain": "it.euronews.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Angela Migliorisi",
+        "domain": "ilsole24ore.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Sara Deganello",
+        "domain": "ilsole24ore.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Alessio Dell'Anna",
+        "domain": "it.euronews.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Alexis Paparo",
+        "domain": "ilsole24ore.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Beda Romano",
+        "domain": "ilsole24ore.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Alessia Tripodi",
+        "domain": "ilsole24ore.com",
+        "dr": 90,
+        "reason": "dr fuori range MID"
+      },
+      {
+        "name": "Giuliano Balestreri",
+        "domain": "lastampa.it",
+        "dr": 85,
+        "reason": "dr fuori range MID"
+      }
+    ],
+    "dr_unknown": [
+      {
+        "name": "Federico Lombardi",
+        "domain": "greenme.it"
+      },
+      {
+        "name": "Gianluigi Benedetti",
+        "domain": "finanza.virgilio.it"
+      }
+    ]
+  },
+  "selection": {
+    "counts": {
+      "dashboard": 9,
+      "discovery": 16
+    },
+    "swaps": [],
+    "journal_cap_skips": [
+      "David Carretta (dashboard, 24)",
+      "Maurizio Carucci (dashboard, 16)",
+      "Daniele Capezzone (dashboard, 16)",
+      "Alberto Cascione (dashboard, 16)"
+    ],
+    "quota_deviation": true,
+    "thin_pool": false
+  },
+  "emails": {
+    "mock": true,
+    "hunter_searches_used": 0,
+    "hunter_verifications_used": 0,
+    "search_budget": 0,
+    "replacements": [],
+    "unresolved": [],
+    "budget_exhausted": false
+  },
+  "dr": {
+    "mock": true,
+    "api_hits": [],
+    "misses": []
+  },
+  "csv": {
+    "path": "/Users/alessandro.noto/pursuance-hub/work/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/runs/C/ventilatore-vs-ac/OUTPUT/outreach_ventilatore-vs-ac.csv",
+    "rows": 25,
+    "weights_version": "v1",
+    "topic": "Ventilatore vs aria condizionata: costo e resa reale",
+    "angle": "il ventilatore costa il 92,9% in meno dell'AC ma non raffredda davvero (0 gradi reali, copre il 16% dell'area): confronto tra costo in bolletta ed effetto reale percepito"
+  },
+  "qa": {
+    "fails": [],
+    "warns": [
+      "quota 50/50 sbilanciata (vedi selection.counts)"
+    ],
+    "result": "PASS"
+  }
+}

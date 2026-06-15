@@ -1,0 +1,54 @@
+{
+  "reports_root": "../../../../report-writer",
+  "reports": [
+    {
+      "slug": "consumo-condizionatori",
+      "docx": "consumo-condizionatori/report-final.docx",
+      "report_type": "TOP",
+      "topic": "Costo del condizionatore in bolletta estiva",
+      "angle": "quanto pesa il raffrescamento sulla bolletta estiva per tipo di casa (villetta vecchia non isolata fino a 433 e 66% vs monolocale efficiente 10%) e le leve di risparmio: classe A+++, gradi impostati, fasce orarie"
+    },
+    {
+      "slug": "ventilatore-vs-ac",
+      "docx": "ventilatore-vs-ac/report-final.docx",
+      "report_type": "MID",
+      "topic": "Ventilatore vs aria condizionata: costo e resa reale",
+      "angle": "il ventilatore costa il 92,9% in meno dell'AC ma non raffredda davvero (0 gradi reali, copre il 16% dell'area): confronto tra costo in bolletta ed effetto reale percepito"
+    },
+    {
+      "slug": "finale-champions-league",
+      "docx": "finale-champions-league/report_angolo_a.docx",
+      "report_type": "TOP",
+      "topic": "Costo energetico di guardare la finale di Champions League in TV",
+      "angle": "il conto in bolletta per tipo di telespettatore (3 profili TV per dimensione/classe + soundbar), modello appliance bottom-up potenza x ore x tariffa"
+    },
+    {
+      "slug": "guerra-prezzi-cinque-anni",
+      "docx": "guerra-prezzi-cinque-anni/draft1.docx",
+      "report_type": "TOP",
+      "topic": "Costo cumulato della crisi energetica 2021-2024 per la famiglia tipo",
+      "angle": "la guerra-tax: +1.231 euro per famiglia e 32,38 miliardi cumulati, picco 2022 (+677 euro), il mercato non e tornato ai livelli 2019"
+    },
+    {
+      "slug": "condizionatori-spagna",
+      "docx": "condizionatori-spagna/report_draft.docx",
+      "report_type": "TOP",
+      "topic": "Costo del climatizzatore in Spagna per classe energetica",
+      "angle": "classe G vs A+++: 174,4 vs 49,24 euro a estate (PVPC 2026), risparmio 71,8%, payback 2 anni, paradosso appartamento piccolo inefficiente vs villa efficiente"
+    },
+    {
+      "slug": "bnb-mare-vs-casa-citta",
+      "docx": "bnb-mare-vs-casa-citta/report-final.docx",
+      "report_type": "MID",
+      "topic": "Bolletta energetica di un BnB al mare vs una casa in citta",
+      "angle": "il BnB al mare puo costare fino a +241 euro l'anno (+21,4%), estate concentra il 71,3% della spesa, ma il claim non e automatico (scenari prudente vs alta occupazione)"
+    }
+  ],
+  "scenarios": {
+    "A": {"first": "opus", "fetch": "haiku", "complete": "sonnet"},
+    "B": {"first": "sonnet", "fetch": "haiku", "complete": "sonnet"},
+    "C": {"first": "sonnet", "fetch": "haiku", "complete": "haiku"},
+    "D": {"first": "sonnet", "fetch": "sonnet", "complete": "sonnet"}
+  },
+  "run_order": ["A", "B", "C", "D"]
+}

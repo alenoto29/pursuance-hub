@@ -1,0 +1,127 @@
+{
+  "fetch_dashboard": {
+    "total_in_db": 289,
+    "shortlist_size": 40,
+    "thin_shortlist": false,
+    "unrecorded_sends": [
+      {
+        "run": "finale-champions-league",
+        "email": "a.donati@repubblica.it"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "elisabetta.ambrosi@gmail.com"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "davidcarretta@yahoo.com"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "alessio.dellanna@euronews.com"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "giuliano.balestreri@lastampa.it"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "nicoletta.ionta@euractiv.com"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "e.campisi@avvenire.it"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "m.carucci@avvenire.it"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "marco.corsi@inwind.it"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "elettra.bernacchini@huffpost.it"
+      },
+      {
+        "run": "finale-champions-league",
+        "email": "a.buzzelli@iltempo.it"
+      }
+    ]
+  },
+  "scoring": {
+    "weights_version": "v1",
+    "pool": 57,
+    "dedup_merges": [],
+    "excluded_cooldown": [],
+    "excluded_blacklist": []
+  },
+  "dr_gate": {
+    "report_type": "TOP",
+    "gate": {
+      "top_min": 50,
+      "mid_max": 80
+    },
+    "mock": true,
+    "api_hits": [],
+    "excluded_dr_gate": [
+      {
+        "name": "Marco Pasquini",
+        "domain": "quotidianoenergia.it",
+        "dr": 47,
+        "reason": "dr fuori range TOP"
+      },
+      {
+        "name": "Giuseppe Montesano",
+        "domain": "rivistaenergia.it",
+        "dr": 34,
+        "reason": "dr fuori range TOP"
+      }
+    ],
+    "dr_unknown": []
+  },
+  "selection": {
+    "counts": {
+      "dashboard": 11,
+      "discovery": 14
+    },
+    "swaps": [],
+    "journal_cap_skips": [
+      "Stefano Giantin (discovery, 25)",
+      "Alexis Paparo (dashboard, 20)",
+      "Beda Romano (dashboard, 16)",
+      "Alessia Tripodi (dashboard, 16)"
+    ],
+    "quota_deviation": false,
+    "thin_pool": false
+  },
+  "emails": {
+    "mock": true,
+    "hunter_searches_used": 0,
+    "hunter_verifications_used": 0,
+    "search_budget": 0,
+    "replacements": [],
+    "unresolved": [],
+    "budget_exhausted": false
+  },
+  "dr": {
+    "mock": true,
+    "api_hits": [],
+    "misses": []
+  },
+  "csv": {
+    "path": "/Users/alessandro.noto/pursuance-hub/work/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/runs/A/guerra-prezzi-cinque-anni/OUTPUT/outreach_guerra-prezzi-cinque-anni.csv",
+    "rows": 25,
+    "weights_version": "v1",
+    "topic": "Costo cumulato della crisi energetica 2021-2024 per la famiglia tipo",
+    "angle": "la guerra-tax: +1.231 euro per famiglia e 32,38 miliardi cumulati, picco 2022 (+677 euro), il mercato non e tornato ai livelli 2019"
+  },
+  "qa": {
+    "fails": [],
+    "warns": [
+      "unrecorded_sends dal run precedente"
+    ],
+    "result": "PASS"
+  }
+}

@@ -1,0 +1,414 @@
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;"> <style> .ppn-body-content h2 { font-size: 26px; line-height: 1.25; color: #1f2440; margin: 40px 0 14px; font-weight: 700; letter-spacing: -0.02em; } .ppn-body-content h3 { font-size: 20px; line-height: 1.3; color: #2a2f50; margin: 26px 0 12px; font-weight: 700; }
+.ppn-body-content p { font-size: 16px; line-height: 1.7; margin: 0 0 14px; }
+.ppn-table-wrap { overflow-x: auto; border-radius: 14px; -webkit-overflow-scrolling: touch; margin-bottom: 26px; }
+.ppn-pros-cons-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #dfe3ff; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08); min-width: 760px; }
+.ppn-pros-cons-table thead th { background: linear-gradient(90deg, #5a52ff 0%, #6e66ff 100%); color: #fff; text-align: left; font-size: 15px; font-weight: 700; padding: 14px 16px; vertical-align: top; }
+.ppn-pros-cons-table td { border-top: 1px solid #edf0ff; padding: 16px; vertical-align: top; font-size: 15px; line-height: 1.55; background: #fff; }
+.ppn-pros-cons-table td:first-child { background: #f6f5ff; border-right: 1px solid #e7e5ff; width: 190px; }
+.ppn-pros-cons-table td:nth-child(2) { background: #f4f9ff; }
+.ppn-pros-cons-table td:nth-child(3) { background: #fff6f7; }
+.ppn-pros-cons-table .ppn-supplier { display: inline-block; font-weight: 700; color: #1f2440; background: #ffffff; border: 1px solid #d9ddff; border-radius: 999px; padding: 6px 10px; white-space: nowrap; }
+.ppn-list-clean { list-style: none; margin: 0; padding: 0; }
+.ppn-list-clean li { margin: 0 0 7px; line-height: 1.45; font-size: 14px; }
+.ppn-deals-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 12px; align-items: stretch; }
+.ppn-deals-row ppn-deals-list { display: block; border: 1px solid #ececff; border-radius: 12px; box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06); padding: 12px; min-width: 0; background: #fff; }
+.ppn-deals-row ppn-deals-list:first-child { background: #f3f1ff; border-color: #dfd9ff; }
+.ppn-deals-row ppn-deals-list:last-child { background: #edfbf8; border-color: #ccefe9; }
+.ppn-offer-notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.ppn-offer-note { border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.55; border: 1px solid transparent; }
+.ppn-offer-note h4 { margin: 0 0 8px; font-size: 15px; color: #1f2440; }
+.ppn-offer-note--enel { background: #f3f1ff; border-color: #dfd9ff; }
+.ppn-offer-note--eni { background: #edfbf8; border-color: #ccefe9; }
+.review-card { margin-top: 18px; margin-bottom: 34px; border: 1px solid #dfe3ff; border-radius: 14px; background: #fff; box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08); overflow: hidden; }
+.expert-header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(90deg, #f3f2ff 0%, #eefbf8 100%); border-bottom: 1px solid #e8ecff; }
+.expert-header .icon { width: 28px; height: 28px; border-radius: 50%; flex: 0 0 28px; }
+.expert-title-container { display: flex; flex-direction: column; }
+.expert-title { font-size: 18px; font-weight: 700; color: #1f2440; line-height: 1.25; }
+.expert-subtitle { font-size: 13px; color: #5a52ff; font-weight: 700; margin-top: 2px; }
+.review-content { padding: 16px; font-size: 15px; line-height: 1.6; color: #2f3557; }
+.expert-grid { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.expert-item { border-radius: 10px; border: 1px solid #e5e9ff; padding: 10px 11px; background: #fff; }
+.expert-item--enel { background: #f5f3ff; border-color: #e0dbff; }
+.expert-item--eni { background: #eefbf8; border-color: #d6f3ed; }
+.expert-item strong { display: block; margin-bottom: 4px; color: #1f2440; }
+.author-box { display: flex; align-items: center; gap: 12px; border-top: 1px solid #ecefff; background: #fbfcff; padding: 12px 16px; }
+.author-box img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 48px; }
+.author-info .name a { color: #1f2440; font-weight: 700; text-decoration: none; }
+.author-info .title { font-size: 13px; color: #5b6282; }
+.author-info .date-update { font-size: 12px; color: #6b7397; }
+@media (max-width: 768px) { .ppn-body-content h2 { font-size: 23px; } .ppn-body-content h3 { font-size: 19px; } .ppn-deals-row, .ppn-offer-notes-grid, .expert-grid { grid-template-columns: 1fr; } .ppn-table-wrap { overflow-x: visible; } .ppn-pros-cons-table { min-width: 0; } .expert-title { font-size: 16px; } .review-card { margin-bottom: 28px; } }
+.ppn-reviews-carousel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; margin-bottom: 24px; justify-items: center; }
+.ppn-review-carousel { display: flex; align-items: center; gap: 12px; }
+.ppn-review-arrow { width: 32px; height: 32px; min-width: 32px; border: none; border-radius: 8px; background: #5a52ff; color: #fff; cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s ease; padding: 0; line-height: 1; }
+.ppn-review-arrow:hover { background: #3e38b2; }
+.ppn-review-box { flex: 1; min-width: 0; max-width: 320px; min-height: 280px; background: #fff; border: 1px solid #e7eaff; border-radius: 12px; box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06); padding: 16px; position: relative; display: flex; flex-direction: column; }
+.ppn-review-box__title { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 700; color: #1f2440; margin: 0 0 14px; line-height: 1.3; }
+.ppn-review-box__track { position: relative; flex: 1; }
+.ppn-review-slide { display: none; }
+.ppn-review-slide--active { display: block; }
+.ppn-review-source { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 4px 10px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; line-height: 1; }
+.ppn-review-source--x { background: #0f1419; color: #fff; }
+.ppn-review-source--youtube { background: #ff0000; color: #fff; }
+.ppn-review-source--reddit { background: #ff4500; color: #fff; }
+.ppn-review-source--facebook { background: #1877F2; color: #fff; }
+.ppn-review-source svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.ppn-review-text { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #2f3557; margin: 0 0 4px; }
+.ppn-review-expand { border: none; padding: 0; margin: 0 0 4px; }
+.ppn-review-expand summary { font-family: 'Inter', sans-serif; font-size: 13px; color: #5a52ff; cursor: pointer; list-style: none; font-weight: 700; display: inline-block; }
+.ppn-review-expand summary::-webkit-details-marker { display: none; }
+.ppn-review-expand[open] summary { display: none; }
+.ppn-review-expand .ppn-review-text--full { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #2f3557; margin: 0; }
+.ppn-review-author { font-family: 'Inter', sans-serif; font-size: 13px; color: #63697f; font-weight: 700; margin-top: 10px; }
+.ppn-review-link { font-family: 'Inter', sans-serif; font-size: 12px; color: #5a52ff; text-decoration: none; font-weight: 600; margin-top: 6px; display: inline-block; }
+.ppn-review-link:hover { text-decoration: underline; }
+.ppn-review-counter { font-family: 'Inter', sans-serif; font-size: 11px; color: #81859a; text-align: center; margin-top: 10px; }
+@media (max-width: 768px) { .ppn-reviews-carousel-grid { grid-template-columns: 1fr; gap: 16px; } .ppn-review-box { padding: 14px; max-width: 100%; min-height: 260px; } .ppn-review-box__title { font-size: 16px; } .ppn-review-arrow { width: 28px; height: 28px; min-width: 28px; font-size: 12px; } }
+</style> <style>
+.ppn-body-content {
+  --xy-a: #5148e8;
+  --xy-b: #009f91;
+  --xy-ink: #20243a;
+  --xy-text: #3d4358;
+  --xy-muted: #666f89;
+  --xy-line: #e5e7f2;
+  --xy-surface: #ffffff;
+  --xy-soft: #f7f8fc;
+  max-width: 1040px !important;
+  color: var(--xy-text) !important;
+  font-variant-numeric: tabular-nums;
+}
+.ppn-body-content h2,
+.ppn-body-content h3 {
+  color: var(--xy-ink);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.ppn-body-content h2 {
+  padding-top: 4px;
+  border-top: 1px solid var(--xy-line);
+}
+.ppn-body-content p {
+  max-width: none;
+  text-wrap: pretty;
+}
+.ppn-body-content a {
+  color: var(--xy-a);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ppn-body-content a:focus-visible,
+.ppn-review-arrow:focus-visible,
+.ppn-review-expand summary:focus-visible {
+  outline: 3px solid rgba(81, 72, 232, .28);
+  outline-offset: 3px;
+}
+.ppn-table-wrap {
+  border-radius: 8px;
+  border: 1px solid var(--xy-line);
+  box-shadow: 0 14px 34px rgba(32, 36, 58, .08);
+}
+.ppn-pros-cons-table {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ppn-pros-cons-table thead th {
+  background: #282d46;
+  font-weight: 800;
+}
+.ppn-pros-cons-table td {
+  padding: 18px;
+}
+.ppn-pros-cons-table .ppn-supplier {
+  border-radius: 6px;
+  border-color: var(--xy-line);
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset;
+}
+.ppn-list-clean li {
+  position: relative;
+  margin-bottom: 9px;
+}
+.ppn-deals-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ppn-deals-row ppn-deals-list {
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(32, 36, 58, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ppn-deals-row ppn-deals-list:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(32, 36, 58, .12);
+}
+.ppn-deals-row ppn-deal { display: block; min-width: 0; }
+.ppn-offer-note {
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.ppn-offer-note h4 {
+  font-size: 16px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.ppn-reviews-carousel-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  justify-items: stretch;
+}
+.ppn-review-carousel {
+  width: 100%;
+  gap: 10px;
+}
+.ppn-review-box {
+  max-width: none;
+  min-height: 300px;
+  border-radius: 8px;
+  border-color: var(--xy-line);
+  box-shadow: 0 14px 34px rgba(32, 36, 58, .08);
+}
+.ppn-review-box__title {
+  color: var(--xy-ink);
+  text-wrap: balance;
+}
+.ppn-review-arrow {
+  background: var(--xy-ink);
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(32, 36, 58, .16);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.ppn-review-arrow:hover {
+  background: var(--xy-a);
+  transform: translateY(-1px);
+}
+.ppn-review-arrow:active {
+  transform: translateY(0) scale(.98);
+}
+.ppn-review-source {
+  border-radius: 5px;
+}
+.ppn-review-text,
+.ppn-review-expand .ppn-review-text--full {
+  color: var(--xy-text);
+  text-wrap: pretty;
+}
+.ppn-review-link {
+  color: var(--xy-a);
+  margin-top: auto;
+}
+.review-card {
+  border-radius: 8px;
+  border-color: var(--xy-line);
+  box-shadow: 0 16px 40px rgba(32, 36, 58, .10);
+}
+.expert-header {
+  background: #f4f5fb;
+}
+.expert-title {
+  color: var(--xy-ink);
+  text-wrap: balance;
+}
+.expert-item {
+  border-radius: 8px;
+}
+.author-box {
+  background: var(--xy-soft);
+}
+@media (max-width: 768px) {
+  .ppn-body-content { padding: 0 2px; }
+  .ppn-body-content h2 { font-size: 22px; margin-top: 34px; }
+  .ppn-body-content h3 { font-size: 18px; }
+  .ppn-table-wrap {
+    margin-left: 0;
+    margin-right: 0;
+    overflow-x: visible;
+    border: 0;
+    box-shadow: none;
+  }
+  .ppn-pros-cons-table {
+    display: block;
+    min-width: 0 !important;
+    width: 100%;
+    background: transparent;
+  }
+  .ppn-pros-cons-table thead {
+    display: none;
+  }
+  .ppn-pros-cons-table tbody,
+  .ppn-pros-cons-table tr,
+  .ppn-pros-cons-table td {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+  .ppn-pros-cons-table tr {
+    margin-bottom: 14px;
+    border: 1px solid var(--xy-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(32, 36, 58, .08);
+  }
+  .ppn-pros-cons-table td {
+    border-top: 1px solid #edf0ff;
+    border-right: 0 !important;
+    padding: 14px;
+  }
+  .ppn-pros-cons-table td:first-child {
+    border-top: 0;
+    background: #f4f5fb;
+  }
+  .ppn-pros-cons-table td:nth-child(2)::before,
+  .ppn-pros-cons-table td:nth-child(3)::before {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--xy-muted);
+  }
+  .ppn-pros-cons-table td:nth-child(2)::before { content: "Pro"; }
+  .ppn-pros-cons-table td:nth-child(3)::before { content: "Contro"; }
+  .ppn-deals-row,
+  .ppn-offer-notes-grid,
+  .ppn-reviews-carousel-grid,
+  .expert-grid { grid-template-columns: 1fr; }
+  .ppn-review-carousel { max-width: 100%; }
+  .ppn-review-box { min-height: 270px; }
+}
+</style> <h2>Hera o Octopus: il verdetto</h2>
+
+<p>A $italy_mese_anno$, <strong>Octopus Energy parte pi&ugrave; leggero nelle stime editoriali</strong> su un profilo domestico standard. Hera Comm punta su multiutility territoriale con formula ibrida luce e gas. Octopus Energy risponde con prezzi web essenziali, assistenza digitale e aggiornamento tariffa via canali online. La scelta non dipende solo dalla stima mensile: valuta durata del prezzo, canali di assistenza e modo in cui vuoi gestire bollette e pratiche.</p>
+
+<p>Per approfondire il contesto puoi leggere le guide su <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/"><strong>mercato libero dell&rsquo;energia</strong></a>, <a href="https://www.papernest.it/luce-gas/guida/calcolo-costo-luce/"><strong>quanto paghi ogni kWh</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/"><strong>prezzo del gas in €/Smc</strong></a>.</p>
+
+<div class="ppn-table-wrap"> <table class="ppn-pros-cons-table"> <thead> <tr> <th>Fornitore</th> <th>&#10003; Pro</th> <th>&#10007; Contro</th> </tr> </thead> <tbody> <tr> <td><span class="ppn-supplier">Hera Comm</span></td> <td> <ul class="ppn-list-clean"><li>&#9989; <strong>Gas competitivo entro soglia</strong>, con durata 24 mesi.</li> <li>&#9989; <strong>Multiutility territoriale</strong> per energia, acqua, ambiente e altri servizi locali.</li> <li>&#9989; Formula ibrida con quota a prezzo fisso e quota indicizzata oltre soglia.</li></ul> </td> <td> <ul class="ppn-list-clean"><li>&#9888;&#65039; <strong>Canone alto</strong> rispetto alle offerte digitali pure.</li> <li>&#9888;&#65039; La formula a soglie richiede pi&ugrave; attenzione nel confronto.</li> <li>&#9888;&#65039; Presidio pi&ugrave; forte in Emilia-Romagna e aree limitrofe.</li></ul> </td> </tr> <tr> <td><span class="ppn-supplier">Octopus Energy</span></td> <td> <ul class="ppn-list-clean"><li>&#9989; <strong>Stime leggere</strong> su luce e gas, con canoni contenuti.</li> <li>&#9989; <strong>Gestione digitale</strong>: attivazione, bollette e supporto passano da canali online.</li> <li>&#9989; Alcuni utenti citano assistenza rapida e possibilit&agrave; di aggiornare la tariffa.</li></ul> </td> <td> <ul class="ppn-list-clean"><li>&#9888;&#65039; <strong>Nessun punto fisico</strong>: assistenza solo digitale o telefonica.</li> <li>&#9888;&#65039; Presenza italiana pi&ugrave; recente rispetto ai grandi operatori nazionali.</li> <li>&#9888;&#65039; Catalogo offerte pi&ugrave; ridotto negli export ARERA.</li></ul> </td> </tr> </tbody> </table> </div>
+</div>
+$IT_NRJ_CTA_fullwidth_general_nrj0$
+
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;">
+<h2>Le offerte luce e gas a confronto</h2>
+
+<p>Le card confrontano Hera Hybrid Special Luce e Octopus Fissa 12M Luce per la luce, poi Hera Hybrid Special Gas e Octopus Fissa 12M Gas per il gas. Le stime sono editoriali, calcolate su 1.200 kWh e 800 Smc. Servono per leggere gli ordini di grandezza e non sostituiscono un preventivo personalizzato.</p>
+
+<p>Per supporto operativo trovi le guide su <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/"><strong>tempi per il cambio fornitore luce</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura luce e gas</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro</strong></a>.</p>
+
+<h3>Luce: Hera Hybrid Special Luce vs Octopus Fissa 12M Luce</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="45,00&#8364;" img-src="" title-main="Hera Hybrid Special Luce" subtitle="Stima mensile &middot; 0,1349 &#8364;/kWh entro soglia &middot; Canone 144 &#8364;/anno &middot; Durata 24 mesi &middot; Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="28,00&#8364;" img-src="" title-main="Octopus Fissa 12M Luce" subtitle="Stima mensile &middot; 0,1298 &#8364;/kWh fisso 12 mesi &middot; Canone 72 &#8364;/anno &middot; Energia 100% green &middot; Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Quando scegliere Hera Comm per la luce</strong></h4> <ul class="ppn-list-clean"><li><strong>Prezzo entro soglia competitivo</strong> sulla quota coperta da prezzo fisso.</li> <li>Durata 24 mesi, pi&ugrave; lunga dei classici 12 mesi.</li> <li>&#9888;&#65039; Oltre soglia entra una componente variabile collegata al mercato.</li></ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Quando conviene Octopus Energy per la luce</strong></h4> <ul class="ppn-list-clean"><li><strong>Prezzo luce a 0,1298 &#8364;/kWh</strong> con canone 72 &#8364;/anno.</li> <li>Energia elettrica 100% green e attivazione online.</li> <li>&#9888;&#65039; Blocco di 12 mesi: controlla le condizioni di rinnovo.</li></ul> </div> </div>
+
+<h3>Gas: Hera Hybrid Special Gas vs Octopus Fissa 12M Gas</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="57,00&#8364;" img-src="" title-main="Hera Hybrid Special Gas" subtitle="Stima mensile &middot; 0,499 &#8364;/Smc entro soglia &middot; Canone 144 &#8364;/anno &middot; Durata 24 mesi &middot; Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="62,00&#8364;" img-src="" title-main="Octopus Fissa 12M Gas" subtitle="Stima mensile &middot; 0,55 &#8364;/Smc fisso 12 mesi &middot; Canone 84 &#8364;/anno &middot; Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Hera Comm per il gas: pro e contro</strong></h4> <ul class="ppn-list-clean"><li><strong>Gas a 0,499 &#8364;/Smc entro soglia</strong>, interessante su consumi medi.</li> <li>Durata 24 mesi e canali Hera per chi &egrave; gi&agrave; nel perimetro del gruppo.</li> <li>&#9888;&#65039; Oltre soglia il prezzo segue una formula variabile.</li></ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Octopus Energy gas: dove conviene</strong></h4> <ul class="ppn-list-clean"><li><strong>Gas a 0,55 &#8364;/Smc</strong> con prezzo bloccato 12 mesi.</li> <li>Canone 84 &#8364;/anno e gestione digitale del contratto.</li> <li>&#9888;&#65039; Controlla il rinnovo economico alla scadenza.</li></ul> </div> </div>
+
+<h3>Recensioni e opinioni reali dei clienti</h3>
+
+<div class="ppn-reviews-carousel-grid">
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-a">
+      <h3 class="ppn-review-box__title">Recensioni Hera Comm</h3>
+      <div class="ppn-review-box__track">
+<div class="ppn-review-slide ppn-review-slide--active">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;Ho ricevuto una bolletta gas di Hera che non ve lo dico, il doppio dello scorso anno... sono senza parole!!!&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Buonasera, ho ricevuto una bolletta gas di hera che non ve lo dico, il doppio dello scorso anno... sono senza parole!!! Ora vi chiedo se gentilmente potreste suggerirmi un gestore più economico. Abito in un appartamento di circa 60mq, siamo in 2. Mi serve una buona tariffa solo gas, cucina e riscaldamento.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Betty Betty</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/groups/1251764144987830/posts/3008412369322990/" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Fornitore luce LADRO. HERA COMM gruppo HERA. ATTENTI A QUESTA SOCIETÀ.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Prezzo Luce da LADRI da HERA COMM gruppo HERA. ATTENTI A QUESTA SOCIETÀ.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Canale YouTube (titolo video)</div>
+  <a class="ppn-review-link" href="https://youtube.com/shorts/2tAojFua9y0" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Sono con Hera da 3 anni, luce e gas. Abito a Bologna e mi ci trovo onestamente bene.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Sono con Hera da 3 anni, luce e gas. Abito a Bologna e mi ci trovo onestamente bene. Non è il fornitore più economico in assoluto, ma la comodità di avere luce, gas e acqua con un unico operatore per me vale parecchio — un solo sportello, un’unica app, e quando ho avuto un problema con il contatore gas l’hanno risolto in 4 giorni perché la rete qui la gestiscono direttamente loro. Con altri fornitori avrei dovuto aspettare che si coordinassero con il distributore. L’app My Hera è migliorata molto nell’ultimo anno, autolettura e pagamenti li faccio tutti da lì. Unico neo: i prezzi dopo il primo anno salgono, quindi ogni anno vado in sportello a rinnovare e contrattare. Ma almeno lo sportello c’è, e non devi stare 40 minuti al telefono.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Ordinary_Extreme_427</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/bollette/comments/1s9ldoz/hera/" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">3</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-b">
+      <h3 class="ppn-review-box__title">Recensioni Octopus Energy</h3>
+      <div class="ppn-review-box__track">
+<div class="ppn-review-slide ppn-review-slide--active">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Ho Octopus da più di un anno e mi trovato benissimo. Il servizio clienti è impeccabile e sono molto 'umani'. Poi mi sembra che hanno prezzi decisamente inferiori rispetto agli altri gestori.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Ho Octopus da più di un anno e mi trovato benissimo. Il servizio clienti è impeccabile e sono molto 'umani'. Poi mi sembra che hanno prezzi decisamente inferiori rispetto agli altri gestori. Inoltre, ogni volta che mettono una nuova offerta fissa con prezzo inferiore alla mia offerta attuale, mando un messaggino su whatsapp dicendo che voglio cambiare ed attivare la nuova offerta ed in genere in una manciata di minuti mi confermano l'attivazione.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Durton24</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Ho octopus da dicembre 2025, in termini di prezzi il risparmio non è esagerato rispetto a ciò che avevo prima ma è comunque ottimo. La loro applicazione è ottima e puoi tracciare in maniera chiara il consumo.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Ciao, io ho octopus da dicembre 2025, in termini di prezzi, il risparmio non è esagerato rispetto a ciò che avevo prima, ma è comunque ottimo. La loro applicazione è ottima e puoi tracciare in maniera chiara il consumo e le fatture. Inoltre il servizio clienti è sempre disponibile e cortese, ma la cosa che più apprezzo è che si può fare tutto online, senza chiamare ed essere chiamati.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; cicababba</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Sono con loro gas+luce da circa un anno. Mi trovo molto bene: assistenza rapida e chiara, comunicazioni sintetiche ed essenziali, ottima offerta con possibilità di aggiornarla alla tariffa del momento.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Sono con loro gas+luce da circa un anno. Mi trovo molto bene: assistenza rapida e chiara, comunicazioni sintetiche ed essenziali, ottima offerta con possibilità di aggiornarla alla tariffa del momento. Mai avuto un problema. Personalmente lo consiglio ad amici e conoscenti.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; ElGatoCitrico</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Consiglio a tutti i clienti Octopus di guardarsi le tariffe che fanno in agosto ai nuovi, sono le più basse dell'anno e basta un singolo messaggio di WhatsApp all'assistenza clienti per farsele applicare al contratto esistente.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Consiglio a tutti i clienti Octopus di guardarsi le tariffe che fanno in agosto ai nuovi, sono le più basse dell'anno e basta un singolo messaggio di WhatsApp all'assistenza clienti per farsele applicare al contratto esistente&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Unbundle3606</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Oltre ad essermi trovato molto bene segnalo che: in caso esca un'offerta nuova migliorativa rispetto a quella che si era sottoscritta, basta chiamare/scrivere all'assistenza per farsela attivare.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Oltre ad essermi trovato molto bene segnalo che: in caso esca un'offerta nuova migliorativa rispetto a quella che si era sottoscritta, basta chiamare/scrivere all'assistenza per farsela attivare ed avere condizioni più favorevoli!&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Trixpr</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1swx" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">5</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+</div>
+
+<script>
+setTimeout(function(){try{
+  document.querySelectorAll('.ppn-review-carousel').forEach(function(wrap){
+    var box = wrap.querySelector('.ppn-review-box');
+    if(!box) return;
+    var slides = box.querySelectorAll('.ppn-review-slide');
+    var counter = box.querySelector('.ppn-review-current');
+    var total = box.querySelector('.ppn-review-total');
+    var idx = 0;
+    if(!slides.length) return;
+    if(total) total.textContent = slides.length;
+    if(counter) counter.textContent = '1';
+    wrap.querySelectorAll('.ppn-review-arrow').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        slides[idx].classList.remove('ppn-review-slide--active');
+        if(btn.getAttribute('data-dir')==='next'){
+          idx = (idx+1) % slides.length;
+        } else {
+          idx = (idx-1+slides.length) % slides.length;
+        }
+        slides[idx].classList.add('ppn-review-slide--active');
+        if(counter) counter.textContent = (idx+1).toString();
+      });
+    });
+  });
+}catch(e){}},300);
+</script>
+
+<div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">Hera Comm o Octopus Energy: il verdetto del nostro esperto</div> <div class="expert-subtitle">L&#39;opinione di Daniele Pjetri, esperto in energia</div> </div> </div> <div class="review-content"><p>Per un profilo domestico standard, <strong>Octopus Energy &egrave; la scelta pi&ugrave; leggera sulla stima complessiva</strong>. Hera Comm resta da valutare se per te contano di pi&ugrave; gas competitivo entro soglia e presenza territoriale. Il mio consiglio: scegli Octopus se vuoi dare priorit&agrave; alla spesa stimata. Scegli Hera se il suo modello di servizio e la durata dell'offerta sono pi&ugrave; adatti alle tue abitudini.</p> <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>Perch&eacute; scegliere Hera</strong> <span><strong>Hera Comm</strong> &egrave; pi&ugrave; interessante se cerchi gas competitivo entro soglia e presenza territoriale.</span></div> <div class="expert-item expert-item--eni"><strong>Perch&eacute; scegliere Octopus</strong> <span><strong>Octopus Energy</strong> &egrave; pi&ugrave; interessante se cerchi gestione digitale snella e prezzi competitivi sul breve periodo.</span></div> <div class="expert-item expert-item--enel"><strong>Attenzione al contratto</strong> <span>Controlla durata, quota fissa e rinnovo: struttura a soglie meno immediata per Hera, mentre catalogo e presidio fisico pi&ugrave; ridotti rispetto ai fornitori storici per Octopus.</span></div> <div class="expert-item expert-item--eni"><strong>Prima della firma</strong> <span>Usa sempre il preventivo personalizzato e confronta la scheda economica con il tuo consumo reale.</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div> <p style="font-size: 12px; color: #666; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili sul mercato puoi consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p>
+</div>
+
+$IT_NRJ_CTA_fullwidth_general_nrj0$

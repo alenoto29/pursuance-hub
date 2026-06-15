@@ -1,0 +1,71 @@
+{
+  "scenario": "A",
+  "report": "consumo-condizionatori",
+  "models": {
+    "first": "opus",
+    "fetch": "haiku",
+    "complete": "sonnet"
+  },
+  "stages": {
+    "plan": {
+      "agent_id": "a2b8068815fe8b549",
+      "model": "opus",
+      "model_id": "claude-opus-4-8",
+      "tokens": {
+        "input": 17230,
+        "output": 3277,
+        "cache_write_5m": 82547,
+        "cache_write_1h": 0,
+        "cache_read": 501997,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 17
+      },
+      "cost_usd": 0.934992,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/7ed23960-50f7-4ba5-ab38-e3a40a55265b/subagents/agent-a2b8068815fe8b549.jsonl"
+    },
+    "fetch": {
+      "agent_id": "a542cf01329f66bfa",
+      "model": "haiku",
+      "model_id": "claude-haiku-4-5",
+      "tokens": {
+        "input": 25840,
+        "output": 11578,
+        "cache_write_5m": 353238,
+        "cache_write_1h": 0,
+        "cache_read": 4780563,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 82
+      },
+      "cost_usd": 1.003334,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-a542cf01329f66bfa.jsonl"
+    },
+    "complete": {
+      "agent_id": "a10a055a639981097",
+      "model": "sonnet",
+      "model_id": "claude-sonnet-4-6",
+      "tokens": {
+        "input": 15,
+        "output": 26947,
+        "cache_write_5m": 148472,
+        "cache_write_1h": 0,
+        "cache_read": 340710,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 11
+      },
+      "cost_usd": 1.063233,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-a10a055a639981097.jsonl"
+    }
+  },
+  "total_cost_usd": 3.001559,
+  "csv_rows": 18,
+  "source_mix": {
+    "dashboard": 10,
+    "discovery": 15
+  },
+  "qa": "FAIL",
+  "dr_unknown": 0,
+  "gate_excluded": 0
+}

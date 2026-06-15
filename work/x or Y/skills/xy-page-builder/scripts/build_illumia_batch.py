@@ -19,6 +19,7 @@ def load_builder():
     src = re.sub(r"^write_page\((PAGE[A-Z0-9_]*)\)$", r"pass  # was write_page(\1)", src, flags=re.MULTILINE)
     src = re.sub(r"^(\s+)write_page\((PAGE[A-Z0-9_]*)\)$", r"\1pass  # was write_page(\2)", src, flags=re.MULTILINE)
     bp = importlib.util.module_from_spec(importlib.util.spec_from_loader("build_page", loader=None))
+    bp.__dict__["__file__"] = str(BUILD_PAGE)
     exec(compile(src, str(BUILD_PAGE), "exec"), bp.__dict__)
     bp.BASE = str(ROOT)
     return bp
@@ -447,9 +448,9 @@ def page_config(a_key: str, b_key: str, folder: str) -> dict:
         "reviews_a": bp.REVIEWS[a["review"]],
         "reviews_b": bp.REVIEWS[b["review"]],
         "expert_p": f"Per un profilo domestico standard, <strong>{lighter['name']} &egrave; la scelta pi&ugrave; leggera sulla stima complessiva</strong>. {other['name']} resta da valutare se per te contano di pi&ugrave; {other['strength']}. Il mio consiglio: scegli {lighter['short']} se vuoi dare priorit&agrave; alla spesa stimata. Scegli {other['short']} se il suo modello di servizio e la durata dell'offerta sono pi&ugrave; adatti alle tue abitudini.",
-        "expert_box1_title": f"Perch&egrave; scegliere {a['short']}",
+        "expert_box1_title": f"Perch&eacute; scegliere {a['short']}",
         "expert_box1_text": f"<strong>{a['name']}</strong> &egrave; pi&ugrave; interessante se cerchi {a['strength']}.",
-        "expert_box2_title": f"Perch&egrave; scegliere {b['short']}",
+        "expert_box2_title": f"Perch&eacute; scegliere {b['short']}",
         "expert_box2_text": f"<strong>{b['name']}</strong> &egrave; pi&ugrave; interessante se cerchi {b['strength']}.",
         "expert_box3_title": "Attenzione al contratto",
         "expert_box3_text": f"Controlla durata, quota fissa e rinnovo: {a['weakness']} per {a['short']}, mentre {b['weakness']} per {b['short']}.",

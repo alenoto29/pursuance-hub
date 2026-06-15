@@ -1,0 +1,78 @@
+{
+  "fetch_dashboard": {
+    "total_in_db": 289,
+    "shortlist_size": 40,
+    "thin_shortlist": false,
+    "unrecorded_sends": []
+  },
+  "scoring": {
+    "weights_version": "v1",
+    "pool": 40,
+    "dedup_merges": [],
+    "excluded_cooldown": [],
+    "excluded_blacklist": []
+  },
+  "dr_gate": {
+    "report_type": "TOP",
+    "gate": {
+      "top_min": 50,
+      "mid_max": 80
+    },
+    "mock": true,
+    "api_hits": [],
+    "excluded_dr_gate": [],
+    "dr_unknown": [
+      {
+        "name": "Redazione Sport Business Management",
+        "domain": "sportbusinessmanagement.it"
+      },
+      {
+        "name": "Redazione ACEA Energia",
+        "domain": "aceaenergia.it"
+      }
+    ]
+  },
+  "selection": {
+    "counts": {
+      "dashboard": 23,
+      "discovery": 2
+    },
+    "swaps": [],
+    "journal_cap_skips": [
+      "Federico Formica (dashboard, 24)",
+      "Andrea Greco (dashboard, 24)",
+      "Sara Deganello (dashboard, 16)",
+      "Davide Madeddu (dashboard, 16)"
+    ],
+    "quota_deviation": true,
+    "thin_pool": false
+  },
+  "emails": {
+    "mock": true,
+    "hunter_searches_used": 0,
+    "hunter_verifications_used": 0,
+    "search_budget": 0,
+    "replacements": [],
+    "unresolved": [],
+    "budget_exhausted": false
+  },
+  "dr": {
+    "mock": true,
+    "api_hits": [],
+    "misses": []
+  },
+  "csv": {
+    "path": "/Users/alessandro.noto/pursuance-hub/work/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/runs/C/finale-champions-league/OUTPUT/outreach_finale-champions-league.csv",
+    "rows": 25,
+    "weights_version": "v1",
+    "topic": "Costo energetico di guardare la finale di Champions League in TV",
+    "angle": "il conto in bolletta per tipo di telespettatore (3 profili TV per dimensione/classe + soundbar), modello appliance bottom-up potenza x ore x tariffa"
+  },
+  "qa": {
+    "fails": [],
+    "warns": [
+      "quota 50/50 sbilanciata (vedi selection.counts)"
+    ],
+    "result": "PASS"
+  }
+}

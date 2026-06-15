@@ -1,0 +1,81 @@
+{
+  "report_name": "bnb-mare-vs-casa-citta",
+  "report_type": "MID",
+  "topic": "Bolletta energetica di un BnB al mare vs una casa in citta",
+  "angle": "il BnB al mare puo costare fino a +241 euro l'anno (+21,4%), estate concentra il 71,3% della spesa, ma il claim non e automatico (scenari prudente vs alta occupazione)",
+  "market": "IT",
+  "run_date": "2026-06-15",
+  "topic_core": [
+    "affitti brevi",
+    "BnB / case vacanza al mare",
+    "bolletta energetica",
+    "costi di gestione host",
+    "raffrescamento e climatizzazione estiva",
+    "stagionalita dei consumi energetici",
+    "confronto BnB mare vs casa in citta",
+    "break-even notti occupate"
+  ],
+  "topic_expansion": [
+    "Energia",
+    "Consumi",
+    "Economia",
+    "Casa",
+    "Clima",
+    "Ambiente",
+    "Sostenibilità",
+    "turismo e affitti brevi",
+    "Airbnb / locazioni turistiche",
+    "prezzi ARERA luce e gas",
+    "cooling degree days",
+    "seconde case",
+    "mercato immobiliare e affitti",
+    "risparmio energetico domestico"
+  ],
+  "headline_hooks": [
+    "Nel profilo base il BnB al mare costa 241,02 € in più all'anno rispetto alla casa in città, cioè il 21,4% in più",
+    "La bolletta del BnB base può arrivare a 1.364,95 €, contro 1.123,93 € per la casa in città",
+    "La stagione estiva concentra 973,80 € di spesa, pari al 71,3% della bolletta annua del BnB",
+    "Il solo raffrescamento pesa 338,33 €, cioè il 24,8% della bolletta annua",
+    "Per l'host l'energia vale 11,87 € per notte occupata e servono 13,65 notti a 100 € di margine lordo per coprire la sola energia annua",
+    "Il claim non è automatico: nello scenario prudente il BnB costa 292,29 € in meno, nell'alta occupazione 820,25 € in più",
+    "La quota fissa elettrica vale 144,00 € l'anno, il 10,5% della bolletta del BnB base: la casa vuota non è gratis"
+  ],
+  "seed_publishers": [
+    "corriere.it",
+    "ilsole24ore.com",
+    "repubblica.it",
+    "ilfattoquotidiano.it",
+    "qualenergia.it",
+    "idealista.it",
+    "immobiliare.it",
+    "ttgitalia.com",
+    "lastampa.it",
+    "money.it"
+  ],
+  "scoring_weights": {
+    "topic_relevance": 0.45,
+    "beat_match": 0.25,
+    "outlet_authority": 0.20,
+    "recency_of_coverage": 0.10
+  },
+  "email_pattern_hints": {
+    "common_formats": [
+      "{first}.{last}@{domain}",
+      "{first_initial}{last}@{domain}",
+      "{first}@{domain}"
+    ],
+    "note": "Tier A solo se scraped/confermata; B/C inferite mai inventate"
+  },
+  "publisher_email_domain": {
+    "corriere.it": "rcs.it",
+    "ilsole24ore.com": "ilsole24ore.com",
+    "repubblica.it": "repubblica.it",
+    "ilfattoquotidiano.it": "ilfattoquotidiano.it",
+    "qualenergia.it": "qualenergia.it",
+    "idealista.it": "idealista.it",
+    "immobiliare.it": "immobiliare.it",
+    "ttgitalia.com": "ttgitalia.com",
+    "lastampa.it": "lastampa.it",
+    "money.it": "money.it"
+  }
+}

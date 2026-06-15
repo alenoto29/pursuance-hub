@@ -1,0 +1,71 @@
+{
+  "scenario": "C",
+  "report": "consumo-condizionatori",
+  "models": {
+    "first": "sonnet",
+    "fetch": "haiku",
+    "complete": "haiku"
+  },
+  "stages": {
+    "plan": {
+      "agent_id": "a9902a711ce3adeaf",
+      "model": "sonnet",
+      "model_id": "claude-sonnet-4-6",
+      "tokens": {
+        "input": 13,
+        "output": 1544,
+        "cache_write_5m": 67522,
+        "cache_write_1h": 0,
+        "cache_read": 197811,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 9
+      },
+      "cost_usd": 0.33575,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-a9902a711ce3adeaf.jsonl"
+    },
+    "fetch": {
+      "agent_id": "a43bae71f2df2f38d",
+      "model": "haiku",
+      "model_id": "claude-haiku-4-5",
+      "tokens": {
+        "input": 12724,
+        "output": 5425,
+        "cache_write_5m": 264574,
+        "cache_write_1h": 0,
+        "cache_read": 2119988,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 46
+      },
+      "cost_usd": 0.582565,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-a43bae71f2df2f38d.jsonl"
+    },
+    "complete": {
+      "agent_id": "aaea72781f0fb5d26",
+      "model": "haiku",
+      "model_id": "claude-haiku-4-5",
+      "tokens": {
+        "input": 84,
+        "output": 18727,
+        "cache_write_5m": 125077,
+        "cache_write_1h": 0,
+        "cache_read": 270527,
+        "web_search": 0,
+        "web_fetch": 0,
+        "messages": 10
+      },
+      "cost_usd": 0.277118,
+      "transcript": "/Users/alessandro.noto/.claude/projects/-Users-alessandro-noto-pursuance-hub/e4eb8e04-5704-4d0f-9fcd-cf87f9be34e6/subagents/agent-aaea72781f0fb5d26.jsonl"
+    }
+  },
+  "total_cost_usd": 1.195433,
+  "csv_rows": 25,
+  "source_mix": {
+    "dashboard": 16,
+    "discovery": 9
+  },
+  "qa": "PASS",
+  "dr_unknown": 0,
+  "gate_excluded": 0
+}
