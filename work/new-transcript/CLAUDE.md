@@ -34,6 +34,7 @@ Target: 881 no_convert (gate coverage >=95%) + 200 convert control group. Esecuz
 3. `python3 scripts/06_nv_aggregate.py` → `data/06_nv_pivot.json` (exit 1 se gate 95% FAIL)
 4. `python3 scripts/07_nv_dashboard.py` → `output/nv_dashboard.html` (Sankey aspettativa→stage→blocker)
 5. Claude legge il pivot e scrive `output/nv_report.md`
+6. `python3 scripts/08_nv_reader.py` → `output/nv_reader.html` (lettore reader-first master-detail: una collega legge ogni chiamata NV per capire cosa voleva la persona e perché non ha convertito. Filtri esito/blocco/motivo/fornitore/recuperabilità + ricerca, sommario+citazioni+transcript per chiamata, label in italiano. Deterministico, no LLM, distinto da `07_nv_dashboard.py` che resta charts/Sankey)
 
 ## Smoke test
 `python3 scripts/run_smoke.py` — end-to-end su 30 sample, <5 min.
