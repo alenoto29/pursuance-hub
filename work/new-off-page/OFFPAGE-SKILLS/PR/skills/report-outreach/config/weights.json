@@ -43,12 +43,18 @@
   },
   "cooldown_default_days": 30,
   "cooldown_responder_days": 30,
+  "blacklist_domains": ["money.it", "quotidiano.net", "trend-online.com", "ilfogliettone.it"],
+  "dr_gate": {
+    "top_min": 50,
+    "mid_max": 80
+  },
   "selection": {
     "target_size": 25,
     "min_rows": 20,
     "max_rows": 30,
     "quota_dashboard": 0.5,
     "max_source_share": 0.6,
+    "max_per_journal": 2,
     "swap_gap_threshold": 10,
     "thin_pool_factor": 1.5
   },

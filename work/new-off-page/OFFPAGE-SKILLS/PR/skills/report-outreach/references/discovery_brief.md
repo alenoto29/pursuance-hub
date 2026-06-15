@@ -42,3 +42,6 @@ Le entry discovery nascono da zero (`journalist_id: null`, campi storia null).
    Scoring e tutto il resto = tool Python deterministici lanciati dopo.
 5. Stesse evidenze per tutti: un candidato dashboard senza articoli on-topic trovati
    resta nel file con `articles: []` (prenderà score topic 0 — corretto, non un bug).
+6. **Giornali blacklistati** (`config.blacklist_domains`: money.it, quotidiano.net,
+   trend-online.com, ilfogliettone.it): NON inserirli in candidates.json. Vengono
+   comunque scartati da `01` (backstop in QA), ma non sprecare slot discovery su di loro.

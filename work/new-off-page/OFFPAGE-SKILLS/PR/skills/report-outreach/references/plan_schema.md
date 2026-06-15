@@ -11,6 +11,7 @@ Estende `journalist-finder/references/topic_plan_schema.md` con i campi report-s
 ```json
 {
   "report_name": "Simulazione bollette 2026",
+  "report_type": "TOP",
   "topic": "caro bollette",
   "angle": "le famiglie italiane pagano X in più rispetto a...",
   "market": "IT",
@@ -34,6 +35,9 @@ Estende `journalist-finder/references/topic_plan_schema.md` con i campi report-s
 ## Campi nuovi rispetto al topic plan
 
 - **report_name**: nome del report (slug del CSV finale + nome campagna mark_sent).
+- **report_type**: `TOP` | `MID` (obbligatorio, dal trigger). Governa il gate DR in `01b`:
+  TOP tiene `DR >= 50`, MID tiene `DR <= 80`; DR 50–80 passa in entrambi; DR sconosciuto
+  esente. Mancante o diverso da TOP/MID = errore hard (come `run_date`).
 - **angle**: angolo del report (dal trigger).
 - **headline_hooks**: numeri/claim notiziabili estratti DAL REPORT da Sonnet. Servono
   alla discovery per cercare giornalisti che hanno coperto storie simili e al pitch.
@@ -49,3 +53,4 @@ Estende `journalist-finder/references/topic_plan_schema.md` con i campi report-s
 1. Il piano NON contiene email né giornalisti: solo strategia (regola topic_plan).
 2. `run_date` obbligatoria: gli script NON leggono la data di sistema (determinismo).
 3. Hook senza fonte nel report = piano respinto al gate 1.
+4. `report_type` (TOP | MID) obbligatorio: dal trigger, congelato al gate 1.

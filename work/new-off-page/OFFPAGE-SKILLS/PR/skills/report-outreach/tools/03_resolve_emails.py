@@ -25,7 +25,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from lib_common import SKILL, load_config, load_env_key, load_plan, normalize_name, update_run_log
+from lib_common import (SKILL, load_config, load_env_key, load_plan, normalize_domain,
+                        normalize_name, update_run_log)
 
 HUNTER_BASE = "https://api.hunter.io/v2"
 
@@ -158,21 +159,40 @@ def map_tier(method: str, verifier_status: str, hunter_confidence, cfg: dict):
     return None, False, False
 
 
-def cascade_replace(selected: list, alternates: dict, is_resolved) -> list:
-    """no_email -> rimpiazzo col prossimo alternate della stessa sorgente (deterministico)."""
+def cascade_replace(selected: list, alternates: dict, is_resolved,
+                    max_journal: int = None, domain_of=None) -> list:
+    """no_email -> rimpiazzo col prossimo alternate della stessa sorgente (deterministico).
+
+    Cap per giornale: un alternate non entra se il suo dominio ha già max_journal
+    righe tenute (la quota di 02 vale anche dopo i rimpiazzi a cascata)."""
     pool = {k: list(v) for k, v in alternates.items()}
+    kept = {}
+
+    def ok(c):
+        if not is_resolved(c):
+            return False
+        if max_journal is None or domain_of is None:
+            return True
+        return kept.get(domain_of(c), 0) < max_journal
+
     out = []
     for c in selected:
         cur, replaced_from = c, None
-        while not is_resolved(cur):
+        while not ok(cur):
             nxt = pool.get(cur["source"]) and pool[cur["source"]].pop(0) or None
             if nxt is None:
                 break
             replaced_from = replaced_from or cur
             cur = nxt
-        if replaced_from is not None and is_resolved(cur):
+        if not ok(cur):
+            # nessun rimpiazzo valido (esauriti o tutti sopra il cap): torna
+            # all'originale, che verrà scartato a valle come no_email
+            cur, replaced_from = c, None
+        elif replaced_from is not None:
             cur = dict(cur)
             cur["replaced"] = f"{replaced_from.get('first_name')} {replaced_from.get('last_name')} (no_email)"
+        if ok(cur) and domain_of is not None:
+            kept[domain_of(cur)] = kept.get(domain_of(cur), 0) + 1
         out.append(cur)
     return out
 
@@ -262,7 +282,9 @@ def main() -> None:
 
     try:
         final = cascade_replace(sel["selected"], sel["alternates"],
-                                lambda c: not resolve_cached(c).get("no_email"))
+                                lambda c: not resolve_cached(c).get("no_email"),
+                                max_journal=cfg["selection"].get("max_per_journal"),
+                                domain_of=lambda c: normalize_domain(c.get("domain")))
     except BudgetExhausted:
         budget_hit = True
         final = sel["selected"]

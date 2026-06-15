@@ -65,6 +65,43 @@ def dedup_key(c: dict):
     return ("name", normalize_name(c.get("first_name"), c.get("last_name")), (c.get("domain") or "").lower())
 
 
+def normalize_domain(d: str) -> str:
+    """Dominio canonico per match (blacklist, cap per giornale): lowercase, no 'www.'."""
+    d = (d or "").strip().lower()
+    return d[4:] if d.startswith("www.") else d
+
+
+# ---------- DR (Ahrefs free, condiviso da 01b e 04) ----------
+
+AHREFS_FREE = "https://api.ahrefs.com/v3/public/domain-rating-free"
+
+
+def fetch_dr_free(domain: str):
+    """Endpoint pubblico Ahrefs GRATUITO (no API key). None su qualsiasi errore. MAI inventare."""
+    url = f"{AHREFS_FREE}?{urllib.parse.urlencode({'target': domain, 'output': 'json'})}"
+    try:
+        with urllib.request.urlopen(url, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        dr = data.get("domain_rating", {}).get("domain_rating")
+        return round(dr) if dr is not None else None
+    except Exception:
+        return None
+
+
+def resolve_dr(domain: str, lookup: dict, fetcher) -> tuple:
+    """-> (dr|None, from_api: bool). Funzione pura se fetcher è iniettato."""
+    domain = (domain or "").lower().strip()
+    if not domain:
+        return None, False
+    if domain in lookup:
+        return lookup[domain], False
+    dr = fetcher(domain)
+    if dr is not None:
+        lookup[domain] = dr
+        return dr, True
+    return None, False
+
+
 # ---------- run log ----------
 
 def update_run_log(run_dir: str, section: str, payload) -> dict:

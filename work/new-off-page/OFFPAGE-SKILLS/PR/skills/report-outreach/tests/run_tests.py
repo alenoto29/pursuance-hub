@@ -136,7 +136,8 @@ check("tiebreak_dr_poi_cognome",
 # ---------- selection ----------
 
 def srow(i, source, score):
-    return dict(cand(first_name=f"N{i}", last_name=f"C{i:02d}", source=source), score=score)
+    return dict(cand(first_name=f"N{i}", last_name=f"C{i:02d}", source=source,
+                     domain=f"s{i}.it"), score=score)
 
 # quota: 20 dashboard forti + discovery tutti a -4 dal marginale -> swap fino a max share
 pool = [srow(i, "dashboard", 90 - i) for i in range(20)] + \
@@ -256,6 +257,76 @@ ok_row = dict(bad_row, email="lastella.first@x.it")  # substring 'last'/'first' 
 fails_ok = qa_mod.check_csv([ok_row], [], [], CFG, date(2026, 6, 12))
 check("qa_email_substring_legittima",
       not any("forma email invalida" in f for f in fails_ok), str(fails_ok))
+
+# ---------- normalize_domain + blacklist (01) ----------
+
+check("normalize_domain_www", select_mod.normalize_domain("WWW.Money.IT") == "money.it")
+check("is_blacklisted_true", scoring.is_blacklisted(cand(domain="quotidiano.net"), CFG))
+check("is_blacklisted_www", scoring.is_blacklisted(cand(domain="www.money.it"), CFG))
+check("is_blacklisted_false", not scoring.is_blacklisted(cand(domain="corriere.it"), CFG))
+
+# ---------- DR gate (01b) ----------
+
+drg = _load("dr_gate", "01b_dr_gate.py")
+check("gate_none_keep", drg.passes_dr_gate(None, "TOP", CFG) and drg.passes_dr_gate(None, "MID", CFG))
+check("gate_top_50_in", drg.passes_dr_gate(50, "TOP", CFG))
+check("gate_top_49_out", not drg.passes_dr_gate(49, "TOP", CFG))
+check("gate_top_81_in", drg.passes_dr_gate(81, "TOP", CFG))
+check("gate_mid_80_in", drg.passes_dr_gate(80, "MID", CFG))
+check("gate_mid_81_out", not drg.passes_dr_gate(81, "MID", CFG))
+check("gate_mid_40_in", drg.passes_dr_gate(40, "MID", CFG))
+check("gate_overlap_both",
+      drg.passes_dr_gate(65, "TOP", CFG) and drg.passes_dr_gate(65, "MID", CFG))
+
+# ---------- max per journal (02) ----------
+
+pool_j = [dict(cand(first_name=f"D{i}", last_name=f"C{i:02d}", source="dashboard", domain="dup.it"),
+               score=95 - i) for i in range(3)] + \
+         [dict(cand(first_name=f"X{i}", last_name=f"C{50 + i:02d}", source="discovery", domain=f"d{i}.it"),
+               score=80 - i) for i in range(22)]
+pool_j.sort(key=lambda c: -c["score"])
+res_j = select_mod.select(pool_j, CFG["selection"])
+dup_count = sum(1 for c in res_j["selected"] if c["domain"] == "dup.it")
+check("journal_cap_max2", dup_count <= 2, f"got {dup_count}")
+check("journal_cap_skip_loggato", len(res_j["log"]["journal_cap_skips"]) >= 1)
+
+# ---------- cascata rispetta il cap per giornale (03) ----------
+
+selA = [dict(cand(first_name="A", domain="full.it", source="discovery")),
+        dict(cand(first_name="B", domain="full.it", source="discovery")),
+        dict(cand(first_name="C", domain="other.it", source="discovery"))]
+altsA = {"discovery": [dict(cand(first_name="ALT", domain="full.it", source="discovery"))],
+         "dashboard": []}
+resolved_setA = {"A", "B", "ALT"}  # C non risolto, unico alt è full.it (già al cap)
+outA = emails.cascade_replace(selA, altsA, lambda c: c["first_name"] in resolved_setA,
+                              max_journal=2, domain_of=lambda c: c["domain"])
+check("cascata_cap_blocca_terzo", outA[2]["first_name"] == "C", outA[2]["first_name"])
+check("cascata_cap_full_resta_2",
+      sum(1 for c in outA if c["domain"] == "full.it") == 2,
+      str([c["first_name"] for c in outA]))
+
+# ---------- QA backstop: blacklist / cap / dr gate (06) ----------
+
+bl_row = {"name": "X Y", "domain": "money.it", "email": "x@money.it", "email_tier": "B-pattern",
+          "confirmed": "false", "source": "discovery", "why_picked": "x", "dr": "60"}
+check("qa_blacklist_fail",
+      any("blacklist" in f for f in qa_mod.check_csv([bl_row], [], [], CFG, date(2026, 6, 12))))
+
+jr = [{"name": f"P{i}", "domain": "same.it", "email": f"p{i}@same.it", "email_tier": "B-pattern",
+       "confirmed": "false", "source": "discovery", "why_picked": "x", "dr": "60"} for i in range(3)]
+check("qa_journal_cap_fail",
+      any("stesso giornale" in f for f in qa_mod.check_csv(jr, [], [], CFG, date(2026, 6, 12))))
+
+top_row = {"name": "X Y", "domain": "low.it", "email": "x@low.it", "email_tier": "B-pattern",
+           "confirmed": "false", "source": "discovery", "why_picked": "x", "dr": "40"}
+check("qa_dr_gate_top_fail",
+      any("gate TOP" in f for f in qa_mod.check_csv([top_row], [], [], CFG, date(2026, 6, 12), "TOP")))
+check("qa_dr_gate_mid_fail",
+      any("gate MID" in f for f in qa_mod.check_csv([dict(top_row, dr="90")], [], [], CFG, date(2026, 6, 12), "MID")))
+check("qa_dr_gate_unknown_esente",
+      not any("gate" in f for f in qa_mod.check_csv([dict(top_row, dr="")], [], [], CFG, date(2026, 6, 12), "TOP")))
+check("qa_dr_gate_range_ok",
+      not any("gate" in f for f in qa_mod.check_csv([dict(top_row, dr="65")], [], [], CFG, date(2026, 6, 12), "TOP")))
 
 # ---------- esito ----------
 

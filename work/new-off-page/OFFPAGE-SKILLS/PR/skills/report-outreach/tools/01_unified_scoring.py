@@ -18,7 +18,7 @@ import argparse
 import json
 from pathlib import Path
 
-from lib_common import load_config, load_plan, normalize_name, parse_date, update_run_log
+from lib_common import load_config, load_plan, normalize_domain, normalize_name, parse_date, update_run_log
 
 
 # ---------- blocchi score (funzioni pure) ----------
@@ -109,6 +109,12 @@ def score_history(c: dict, cfg: dict, w: float, run_date) -> tuple:
                           "contact_count": count}
 
 
+def is_blacklisted(c: dict, cfg: dict) -> bool:
+    """Giornali blacklistati (config) -> fuori dal pool, mai scorati. Match su dominio canonico."""
+    bl = {normalize_domain(d) for d in cfg.get("blacklist_domains", [])}
+    return normalize_domain(c.get("domain")) in bl
+
+
 def cooldown_excluded(c: dict, cfg: dict, run_date) -> bool:
     if c.get("source") != "dashboard":
         return False
@@ -187,8 +193,10 @@ def main() -> None:
         candidates = candidates.get("candidates", [])
 
     deduped, merges = dedup_candidates(candidates)
-    excluded = [c for c in deduped if cooldown_excluded(c, cfg, run_date)]
-    pool = [c for c in deduped if not cooldown_excluded(c, cfg, run_date)]
+    blacklisted = [c for c in deduped if is_blacklisted(c, cfg)]
+    rest = [c for c in deduped if not is_blacklisted(c, cfg)]
+    excluded = [c for c in rest if cooldown_excluded(c, cfg, run_date)]
+    pool = [c for c in rest if not cooldown_excluded(c, cfg, run_date)]
     scored = sorted((score_candidate(c, cfg, weights, run_date) for c in pool), key=sort_key)
 
     out = {"weights_version": cfg["weights_version"], "weights": weights,
@@ -204,8 +212,14 @@ def main() -> None:
              "last_contacted": c.get("last_contacted"), "reason": "cooldown"}
             for c in excluded
         ],
+        "excluded_blacklist": [
+            {"name": f"{c.get('first_name')} {c.get('last_name')}", "domain": c.get("domain"),
+             "reason": "blacklist"}
+            for c in blacklisted
+        ],
     })
-    print(f"OK scored={len(scored)} cooldown_excluded={len(excluded)} dedup={len(merges)}")
+    print(f"OK scored={len(scored)} cooldown_excluded={len(excluded)} "
+          f"blacklist_excluded={len(blacklisted)} dedup={len(merges)}")
 
 
 if __name__ == "__main__":

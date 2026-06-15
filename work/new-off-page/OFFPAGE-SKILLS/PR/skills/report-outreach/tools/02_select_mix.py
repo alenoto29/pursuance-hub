@@ -14,13 +14,25 @@ import json
 import math
 from pathlib import Path
 
-from lib_common import load_config, update_run_log
+from lib_common import load_config, normalize_domain, update_run_log
 
 
 def select(scored: list, sel_cfg: dict) -> dict:
-    n = min(sel_cfg["target_size"], len(scored))
-    selected = list(scored[:n])
-    rest = list(scored[n:])
+    target = min(sel_cfg["target_size"], len(scored))
+    max_journal = sel_cfg.get("max_per_journal")
+
+    # fill iniziale: top per score rispettando il cap per giornale (max N dallo stesso dominio)
+    selected, rest, dcount, cap_skips = [], [], {}, []
+    for c in scored:
+        dom = normalize_domain(c.get("domain"))
+        if len(selected) < target and (max_journal is None or dcount.get(dom, 0) < max_journal):
+            selected.append(c)
+            dcount[dom] = dcount.get(dom, 0) + 1
+        else:
+            if len(selected) < target and max_journal is not None and dcount.get(dom, 0) >= max_journal:
+                cap_skips.append(_label(c))
+            rest.append(c)
+    n = len(selected)
     swaps = []
 
     max_count = math.ceil(sel_cfg["max_source_share"] * n)
@@ -34,14 +46,27 @@ def select(scored: list, sel_cfg: dict) -> dict:
         src = over[0]
         other = "discovery" if src == "dashboard" else "dashboard"
         marginal = next((c for c in reversed(selected) if c["source"] == src), None)
-        candidate = next((c for c in rest if c["source"] == other), None)
-        if marginal is None or candidate is None:
+        if marginal is None:
+            break
+        m_dom = normalize_domain(marginal.get("domain"))
+        # candidato dell'altra sorgente che NON sfora il cap dopo lo swap (lo swap
+        # libera il dominio del marginal)
+        candidate = next(
+            (c for c in rest if c["source"] == other and (
+                max_journal is None
+                or dcount.get(normalize_domain(c.get("domain")), 0)
+                - (1 if normalize_domain(c.get("domain")) == m_dom else 0) < max_journal)),
+            None)
+        if candidate is None:
             break
         gap = marginal["score"] - candidate["score"]
         if gap > sel_cfg["swap_gap_threshold"]:
             break  # lo score vince, quota sbilanciata (loggata sotto)
         selected[next(i for i, c in enumerate(selected) if c is marginal)] = candidate
         rest = [c for c in rest if c is not candidate] + [marginal]
+        dcount[m_dom] = dcount.get(m_dom, 0) - 1
+        c_dom = normalize_domain(candidate.get("domain"))
+        dcount[c_dom] = dcount.get(c_dom, 0) + 1
         swaps.append({"out": _label(marginal), "in": _label(candidate), "gap": round(gap, 1)})
 
     # riordina dopo gli swap (stesso ordine deterministico dello scored)
@@ -59,7 +84,7 @@ def select(scored: list, sel_cfg: dict) -> dict:
     thin_pool = len(scored) < sel_cfg["thin_pool_factor"] * sel_cfg["target_size"]
     deviation = abs(counts.get("dashboard", 0) - counts.get("discovery", 0)) > max(1, round(0.2 * n))
     return {"selected": selected, "alternates": alternates,
-            "log": {"counts": counts, "swaps": swaps,
+            "log": {"counts": counts, "swaps": swaps, "journal_cap_skips": cap_skips,
                     "quota_deviation": deviation, "thin_pool": thin_pool}}
 
 

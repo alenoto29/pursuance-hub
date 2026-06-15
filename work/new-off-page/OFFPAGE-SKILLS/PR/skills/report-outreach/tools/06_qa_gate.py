@@ -16,18 +16,56 @@ import csv
 import json
 import re
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from lib_common import load_config, load_plan, normalize_name, parse_date, read_run_log, update_run_log
+from lib_common import (load_config, load_plan, normalize_domain, normalize_name, parse_date,
+                        read_run_log, update_run_log)
 
 
-def check_csv(rows: list, resolved_rows: list, shortlist: list, cfg: dict, run_date) -> list:
+def _csv_dr(v):
+    s = str(v).strip()
+    if s in ("", "None"):
+        return None
+    try:
+        return int(s)
+    except ValueError:
+        return None
+
+
+def check_csv(rows: list, resolved_rows: list, shortlist: list, cfg: dict, run_date,
+              report_type: str = None) -> list:
     fails = []
     sel = cfg["selection"]
 
     if not (sel["min_rows"] <= len(rows) <= sel["max_rows"]):
         fails.append(f"row count {len(rows)} fuori [{sel['min_rows']},{sel['max_rows']}]")
+
+    # blacklist: nessun giornale blacklistato puo arrivare al CSV (backstop su 01)
+    bl = {normalize_domain(d) for d in cfg.get("blacklist_domains", [])}
+    for r in rows:
+        if normalize_domain(r.get("domain")) in bl:
+            fails.append(f"{r.get('domain')}: giornale in blacklist")
+
+    # cap per giornale: max N righe dallo stesso dominio (backstop su 02/03)
+    max_journal = sel.get("max_per_journal")
+    if max_journal is not None:
+        for dom, k in Counter(normalize_domain(r.get("domain")) for r in rows if r.get("domain")).items():
+            if k > max_journal:
+                fails.append(f"{dom}: {k} righe dallo stesso giornale > cap {max_journal}")
+
+    # gate DR per tipo report (backstop su 01b): DR noto fuori range -> FAIL. DR vuoto esente.
+    if report_type in ("TOP", "MID"):
+        g = cfg["dr_gate"]
+        for r in rows:
+            dr = _csv_dr(r.get("dr"))
+            if dr is None:
+                continue
+            if report_type == "TOP" and dr < g["top_min"]:
+                fails.append(f"{r.get('domain')}: DR {dr} < {g['top_min']} (gate TOP)")
+            if report_type == "MID" and dr > g["mid_max"]:
+                fails.append(f"{r.get('domain')}: DR {dr} > {g['mid_max']} (gate MID)")
 
     emails = [r["email"].lower() for r in rows if r.get("email")]
     if len(emails) != len(set(emails)):
@@ -105,7 +143,8 @@ def main() -> None:
     sl_path = run / ".tmp" / "dashboard_shortlist.json"
     shortlist = json.loads(sl_path.read_text(encoding="utf-8"))["shortlist"] if sl_path.exists() else []
 
-    fails = check_csv(rows, resolved, shortlist, cfg, run_date)
+    report_type = (plan.get("report_type") or "").strip().upper() or None
+    fails = check_csv(rows, resolved, shortlist, cfg, run_date, report_type)
     log = read_run_log(args.run_dir)
     warns = []
     if log.get("selection", {}).get("quota_deviation"):

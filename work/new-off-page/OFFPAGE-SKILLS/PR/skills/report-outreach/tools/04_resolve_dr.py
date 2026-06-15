@@ -12,38 +12,9 @@ Input : .tmp/resolved.json  ->  Output: .tmp/resolved.json (aggiornato in place)
 import argparse
 import json
 import time
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
-from lib_common import DR_LOOKUP_PATH, load_config, update_run_log
-
-AHREFS_FREE = "https://api.ahrefs.com/v3/public/domain-rating-free"
-
-
-def fetch_dr_free(domain: str):
-    url = f"{AHREFS_FREE}?{urllib.parse.urlencode({'target': domain, 'output': 'json'})}"
-    try:
-        with urllib.request.urlopen(url, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        dr = data.get("domain_rating", {}).get("domain_rating")
-        return round(dr) if dr is not None else None
-    except Exception:
-        return None
-
-
-def resolve_dr(domain: str, lookup: dict, fetcher) -> tuple:
-    """-> (dr|None, from_api: bool). Funzione pura se fetcher è iniettato."""
-    domain = (domain or "").lower().strip()
-    if not domain:
-        return None, False
-    if domain in lookup:
-        return lookup[domain], False
-    dr = fetcher(domain)
-    if dr is not None:
-        lookup[domain] = dr
-        return dr, True
-    return None, False
+from lib_common import DR_LOOKUP_PATH, fetch_dr_free, load_config, resolve_dr, update_run_log
 
 
 def main() -> None:
