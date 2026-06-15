@@ -98,8 +98,16 @@
     domanda e produzione elettrica pubblicate dai gestori di rete europei (ENTSO-E). Il guadagno
     più grande è sul giorno di domani, dove quelle previsioni esistono davvero in anticipo.</p>
   </div>
-  <div class="card full"><h2>Track record — previsto vs reale</h2>
+  <div class="card full"><h2>Track record — previsto vs reale (da quando prevediamo)</h2>
     <div id="track_summary" class="muted"></div>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--accent)"></i>previsto (p50, orizzonte più vicino)</span>
+      <span><i class="swatch" style="background:var(--good)"></i>reale uscito</span>
+    </div>
+    <div id="track_chart"></div>
+    <p class="muted">Per ogni giorno già realizzato confrontiamo il <b>prezzo vero</b> con la
+    <b>previsione p50</b> fatta dall'origine più vicina (orizzonte più corto disponibile). La tabella
+    sotto elenca <b>tutte</b> le previsioni verificate, a ogni orizzonte.</p>
     <table id="track_table"></table>
   </div>
   <div class="card full"><h2>Trend 30 giorni (Prophet — solo direzione, banda larga)</h2>
@@ -188,6 +196,28 @@ function coverageChart(el, rows, w=520, h=190) {
   el.innerHTML = svg + `</svg>`;
 }
 
+function twoLineChart(el, points, w=1100, h=240) {
+  // points: [{label, predicted, actual}] ordinati per data — due linee + valori
+  const pad = {l:46, r:12, t:18, b:24};
+  const ys = points.flatMap(p => [p.predicted, p.actual].filter(v => v != null));
+  const ymin = Math.min(...ys) * 0.96, ymax = Math.max(...ys) * 1.04 || 1;
+  const X = i => pad.l + i * (w - pad.l - pad.r) / Math.max(1, points.length - 1);
+  const Y = v => pad.t + (h - pad.t - pad.b) * (1 - (v - ymin) / (ymax - ymin));
+  const line = (k,col) => `<path d="${points.map((p,i)=>`${i?"L":"M"}${X(i)},${Y(p[k])}`).join("")}"
+    fill="none" stroke="${col}" stroke-width="2"/>`;
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+  for (let g=0; g<5; g++){ const v = ymin + g*(ymax-ymin)/4;
+    svg += `<line x1="${pad.l}" x2="${w-pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a323c"/>`
+        + `<text x="4" y="${Y(v)+3}">${v.toFixed(0)}</text>`; }
+  svg += line("actual","var(--good)") + line("predicted","var(--accent)");
+  points.forEach((p,i)=>{
+    svg += `<circle cx="${X(i)}" cy="${Y(p.actual)}" r="3" fill="var(--good)"/>`
+        + `<circle cx="${X(i)}" cy="${Y(p.predicted)}" r="3" fill="var(--accent)"/>`
+        + `<text x="${X(i)}" y="${h-6}" text-anchor="middle">${p.label}</text>`;
+  });
+  el.innerHTML = svg + `</svg>`;
+}
+
 fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   const wk = d.weekly, bt = d.backtest;
   document.getElementById("sub").textContent =
@@ -251,7 +281,13 @@ fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   document.getElementById("track_summary").textContent =
     `${t.n_forecasts} previsioni archiviate · ${t.n_scored} giorni verificati · coverage banda ` +
     (t.coverage_overall==null ? "—" : fmt(t.coverage_overall*100)+"%");
-  const scored = t.rows.filter(r=>r.actual!=null).slice(-28);
+  const scored = t.rows.filter(r=>r.actual!=null);
+  // grafico 2 linee: una previsione per data (orizzonte più corto disponibile)
+  const byDate = {};
+  scored.forEach(r=>{ if (!byDate[r.date] || r.horizon < byDate[r.date].horizon) byDate[r.date] = r; });
+  const tpts = Object.keys(byDate).sort().map(dt=>({
+    label: dt.slice(5), predicted: byDate[dt].p50, actual: byDate[dt].actual }));
+  if (tpts.length) twoLineChart(document.getElementById("track_chart"), tpts);
   document.getElementById("track_table").innerHTML = scored.length ?
     "<tr><th>origine</th><th>giorno</th><th>p50 previsto</th><th>reale</th><th>err ass.</th><th>in banda</th></tr>" +
     scored.map(r=>`<tr><td>${r.origin}</td><td>${r.date} (D+${r.horizon})</td><td>${fmt(r.p50)}</td>`+
