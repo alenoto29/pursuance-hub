@@ -9,7 +9,11 @@
 - [x] 1.3 Prompt discovery riscritto URLs-only: WebSearch per shortlist dashboard (articoli recenti per contatto) + discovery aperta (topic_core + seed_publishers) → `.tmp/urls.json` (solo url + meta minimo, nessun body)
 - [x] 1.4 Orchestrazione: spawn subagent discovery con tool allowlist **`[WebSearch, Write]`** (no WebFetch) — guard strutturale D5
 - [x] 1.5 Judge subagent (step `complete`): legge `raw_candidates.json` → on_topic/in_headline/authority/dedup/email-hints → `.tmp/candidates.json` (schema invariato discovery_brief). Default Sonnet
-- [ ] 1.6 Smoke 1 report end-to-end (es. finale-champions-league): provare guard + harvester + cache + schema candidates.json valido per `01`
+- [x] 1.6 Smoke 1 report end-to-end (es. finale-champions-league): provare guard + harvester + cache + schema candidates.json valido per `01`
+      → PASS 2026-06-16: discovery 70 tool calls tutti WebSearch/Write (0 WebFetch, guard D5 tenuta);
+      00c_harvest 89 fetched / 19 dropped legittimi (2 Cloudflare, 17 no-byline) / 29 candidates,
+      HTML mai in contesto; complete 29 candidates; 01→06 exit 0, QA PASS 25 righe.
+      Fix smoke: plan subagent metteva un dominio blacklist in seed_publishers → plan.md ora lo vieta.
 
 ## 2. Eval 12 run (step 2)
 

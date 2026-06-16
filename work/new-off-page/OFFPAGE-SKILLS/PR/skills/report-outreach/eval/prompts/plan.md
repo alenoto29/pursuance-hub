@@ -21,6 +21,8 @@ NO web search, NO journalists, NO emails in the plan — only strategy.
    (at least the pertinent ones of: Energia, Ambiente, Clima, Sostenibilità, Economia, Politica,
    Consumi, Casa) — otherwise the DB shortlist pre-filter under-matches.
 4. `seed_publishers`: 5-10 Italian outlets plausibly covering this topic (domains).
+   NEVER include a blacklisted domain ({{BLACKLIST}}) — they are excluded downstream, so a
+   seed slot spent on one is wasted.
 5. Write to: {{PLAN_OUT}}   (i.e. <run-dir>/PLAN/{{SLUG}}_plan.json)
 
 ## Schema (exact keys)
