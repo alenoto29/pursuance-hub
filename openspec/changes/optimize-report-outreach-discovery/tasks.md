@@ -1,0 +1,44 @@
+# Tasks: optimize-report-outreach-discovery
+
+> Lockato grill-me 2026-06-16. Vincolo: gratis assoluto, Claude Code locale, no backend, provato prima dell'handover team. Segue il piano a 5 step di Alessandro.
+
+## 1. Build harvester + discovery URLs-only + guard (step 1)
+
+- [x] 1.1 `requirements.txt` skill: `crawl4ai` + `playwright`; documentare `playwright install` in SKILL.md (setup one-time per laptop, per handover team)
+- [x] 1.2 `tools/00c_harvest.py`: input `.tmp/urls.json` → crawl4ai (modo HTTP per statiche, browser fallback) → estrazione byline/data/titolo/url (schema CSS dove disponibile, BM25 trim) → `.tmp/raw_candidates.json` compatto; cache disco; URL non parsabile → drop + log, MAI inventare
+- [x] 1.3 Prompt discovery riscritto URLs-only: WebSearch per shortlist dashboard (articoli recenti per contatto) + discovery aperta (topic_core + seed_publishers) → `.tmp/urls.json` (solo url + meta minimo, nessun body)
+- [x] 1.4 Orchestrazione: spawn subagent discovery con tool allowlist **`[WebSearch, Write]`** (no WebFetch) — guard strutturale D5
+- [x] 1.5 Judge subagent (step `complete`): legge `raw_candidates.json` → on_topic/in_headline/authority/dedup/email-hints → `.tmp/candidates.json` (schema invariato discovery_brief). Default Sonnet
+- [ ] 1.6 Smoke 1 report end-to-end (es. finale-champions-league): provare guard + harvester + cache + schema candidates.json valido per `01`
+
+## 2. Eval 12 run (step 2)
+
+- [ ] 2.1 Adattare `eval/orchestrate.py`: nuovo path (WebSearch URLs-only → 00c_harvest → judge) al posto del vecchio fetch in-context; cost capture per stage invariato
+- [ ] 2.2 Run 6 report × {judge=Sonnet, judge=Haiku} = 12 run; `03 --mock` + `04 --mock` (isolare la discovery, niente quota Hunter/Ahrefs)
+- [ ] 2.3 Golden = output scenario A esistente; calcolare overlap@25 per ogni run (riusare `tests/eval/run_eval.py`)
+- [ ] 2.4 `eval/dashboard.html`: aggiungere colonne overlap@25, costo/stage, judge model; scatter cost×quality
+
+## 3. Finetuning = review qualitativa umana (step 3)
+
+- [ ] 3.1 Alessandro legge TUTTI i 12 output + why_picked → critiche concrete per pick
+- [ ] 3.2 Tradurre ogni critica in un cambio: blacklist add / seed RSS add / tweak query WebSearch / tighten prompt judge / fix why_picked / schema CSS publisher / crawl4ai BM25 threshold
+- [ ] 3.3 Aggiornare Gotchas SKILL.md per ogni fallimento ricorrente (pattern repo `fallimento → Gotcha → fix → commit`)
+
+## 4. Re-eval (step 4)
+
+- [ ] 4.1 Re-run i report affetti dai cambi
+- [ ] 4.2 Verificare quality bar per ogni report: QA PASS + overlap@25 ≥ 0,8 + rating ≥ A−0,5 + costo ≤ $0,50/report
+- [ ] 4.3 Lock judge model (Haiku se tiene la bar, altrimenti Sonnet); committare `weights`/prompt/config finali
+- [ ] 4.4 Gate umano: Alessandro conferma "soddisfatto" su tutti i 12 (metriche + giudizio)
+
+## 5. Deploy (step 5)
+
+- [ ] 5.1 Riscrivere FASE 3 in SKILL.md Workflow: discovery URLs-only → 00c_harvest → judge; aggiornare ordine tool e diagramma
+- [ ] 5.2 Gotcha nuova SKILL.md: "WebFetch vietato in discovery — l'harvester (00c) è l'unico path di fetch; il subagent discovery ha allowlist [WebSearch, Write]"
+- [ ] 5.3 Documentare setup deps (crawl4ai + playwright install) per il team off-page
+- [ ] 5.4 Aggiornare `tests/run_tests.py` se cambia il contratto urls.json/raw_candidates.json (i test 01→08 restano)
+- [ ] 5.5 Rimuovere/archiviare il vecchio path fetch in-context (resta in git history per rollback)
+- [ ] 5.6 `openspec archive optimize-report-outreach-discovery` dopo deploy + handover confermato
+
+## Out of scope (phase 2)
+- [ ] (phase 2) Article-evidence corpus cache (#5) — solo se il volume lo giustifica

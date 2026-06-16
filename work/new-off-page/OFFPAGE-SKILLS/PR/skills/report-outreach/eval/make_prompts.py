@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
-"""make_prompts.py — fill prompts/{plan,fetch,complete}.md for one run, write to
+"""make_prompts.py — fill prompts/{plan,discovery,complete}.md for one run, write to
 runs/<scenario>/<slug>/.prompts/{stage}.txt and create the run dir skeleton.
 
 Usage: python3 make_prompts.py --scenario A --slug finale-champions-league [--run-date 2026-06-15]
 Subagents are then launched with a tiny pointer prompt: "Execute the task in <path>".
+
+Per-run sequence (orchestratore, D3/D5):
+  1. plan      subagent (model=S.first)                      -> PLAN/<slug>_plan.json
+  2. copy frozen 00 fixture                                  -> .tmp/dashboard_shortlist.json
+  3. discovery subagent  tools=[WebSearch, Write] ONLY       -> .tmp/urls.json   (NO WebFetch)
+  4. python3 tools/00c_harvest.py --run-dir <dir>            -> .tmp/raw_candidates.json (out-of-context)
+  5. complete  subagent (model=S.complete)                   -> .tmp/candidates.json
+  6. python 01 -> 01b -> 02 -> 03 --mock -> 04 --mock -> 05 -> 06
+Lo step 3 va spawnato con allowlist [WebSearch, Write]: il blowup in-context diventa
+impossibile per costruzione (guard strutturale). Il fetch vive solo nello step 4 (Python).
 """
 import argparse
 import json
@@ -48,7 +58,7 @@ def main() -> None:
         "{{PLAN_OUT}}": str(run_dir / "PLAN" / f"{args.slug}_plan.json"),
         "{{BLACKLIST}}": BLACKLIST,
     }
-    for stage in ("plan", "fetch", "complete"):
+    for stage in ("plan", "discovery", "complete"):
         txt = (EVAL / "prompts" / f"{stage}.md").read_text()
         for k, v in repl.items():
             txt = txt.replace(k, v)
