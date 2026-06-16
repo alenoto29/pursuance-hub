@@ -1,0 +1,29 @@
+{
+ "id": "steps-list-2",
+ "name": "Styled numbered steps list (pn-step)",
+ "display_name": "Lista passaggi stilizzata con numeri",
+ "cluster": "Steps",
+ "type": "raw",
+ "donor_slug": "luce-gas__fornitori-energia-elettrica__enel__allaccio",
+ "donor_url": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/allaccio/",
+ "locator": {
+  "tag": "ol",
+  "nth": 1
+ },
+ "classes_used": [
+  "pn-step-item",
+  "pn-step-list",
+  "pn-step-num",
+  "pn-step-text",
+  "pn-title"
+ ],
+ "carried_styles": [
+  ".pn-testo-container .pn-step-item {\n  display: flex !important;\n  align-items: center !important;\n  justify-content: flex-start !important;\n  gap: 20px !important;\n  margin-bottom: 16px !important;\n  padding: 20px !important;\n  background: #F8F9FF !important;\n  border: 1px solid #DDE2F7 !important;\n  border-radius: 12px !important;\n  min-height: 80px !important;\n }",
+  ".pn-testo-container .pn-step-list {\n  list-style: none !important;\n }",
+  ".pn-testo-container .pn-step-num {\n  flex-shrink: 0 !important;\n  width: 40px !important;\n  height: 40px !important;\n  background: #5162E5 !important;\n  color: #FFFFFF !important;\n  border-radius: 50% !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  font-weight: 800 !important;\n  font-size: 18px !important;\n  line-height: 0 !important;\n }",
+  ".pn-testo-container .pn-step-text {\n  flex: 1 !important;\n  font-size: 15px !important;\n  line-height: 1.5 !important;\n  color: #444 !important;\n }",
+  ".pn-testo-container .pn-step-text strong.pn-title {\n  color: #2B2B2B !important;\n  font-weight: 700 !important; /* Peso simile all'H2 */\n  display: block !important;\n  margin-bottom: 4px !important;\n  font-size: 17px !important;\n  text-transform: none !important; /* Rimosso maiuscolo */\n }"
+ ],
+ "unresolved_classes": [],
+ "fingerprint": "7620fd72ffe32bc1"
+}
