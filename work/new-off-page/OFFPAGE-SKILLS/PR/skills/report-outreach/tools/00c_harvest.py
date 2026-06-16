@@ -17,6 +17,7 @@ crawl4ai/playwright opzionali a import-time: le funzioni di estrazione sono pure
 """
 import argparse
 import asyncio
+import hashlib
 import json
 import re
 import sys
@@ -25,6 +26,14 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib_common import normalize_domain, normalize_name, run_paths  # noqa: E402
+
+# Cache disco dei CAMPI ESTRATTI (non l'HTML): piccola, condivisa tra report
+# (cross-report), zero token modello. Re-run di un URL già visto = nessun download.
+CACHE_DIR = Path(__file__).resolve().parents[1] / ".crawl_cache"
+
+
+def _cache_path(url: str) -> Path:
+    return CACHE_DIR / (hashlib.sha1(url.encode("utf-8")).hexdigest() + ".json")
 
 
 # ---------- estrazione pura (no rete, testabile) ----------
@@ -181,20 +190,43 @@ def build_candidates(url_records, extracted, shortlist):
 
 # ---------- fetch (rete, crawl4ai) ----------
 
-async def _fetch_all(urls, use_cache: bool):
-    """url -> html via crawl4ai (cache disco, zero token modello). {} per i falliti."""
+async def _fetch_all(urls):
+    """url -> html via crawl4ai. {} per i falliti (drop loggato a valle)."""
     from crawl4ai import AsyncWebCrawler, CacheMode
     out = {}
-    cache_mode = CacheMode.ENABLED if use_cache else CacheMode.BYPASS
     async with AsyncWebCrawler(verbose=False) as crawler:
         for url in urls:
             try:
-                res = await crawler.arun(url=url, cache_mode=cache_mode)
+                res = await crawler.arun(url=url, cache_mode=CacheMode.BYPASS)
                 if res and res.success and (res.html or res.cleaned_html):
                     out[url] = res.html or res.cleaned_html
             except Exception:
-                pass  # drop silenzioso: loggato a valle come parse failed
+                pass
     return out
+
+
+def harvest_extracted(urls, use_cache: bool):
+    """url -> campi estratti, servendo dalla cache disco quando disponibile.
+
+    Re-run di URL già in cache = zero download, zero token modello (D6).
+    -> (extracted: {url: fields}, n_cache_hits, n_fetched)
+    """
+    if use_cache:
+        cached = {u: json.loads(_cache_path(u).read_text(encoding="utf-8"))
+                  for u in urls if _cache_path(u).exists()}
+    else:
+        cached = {}
+    to_fetch = [u for u in urls if u not in cached]
+
+    html_by_url = asyncio.run(_fetch_all(to_fetch)) if to_fetch else {}
+    fresh = {u: extract_fields(h, u) for u, h in html_by_url.items()}
+    if use_cache and fresh:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        for u, fields in fresh.items():
+            _cache_path(u).write_text(json.dumps(fields, ensure_ascii=False), encoding="utf-8")
+
+    extracted = {**cached, **fresh}
+    return extracted, len(cached), len(fresh)
 
 
 def main():
@@ -214,8 +246,7 @@ def main():
         shortlist = shortlist.get("candidates") or shortlist.get("shortlist") or []
 
     urls = [r.get("url", "") for r in url_records if r.get("url")]
-    html_by_url = asyncio.run(_fetch_all(urls, use_cache=not args.no_cache))
-    extracted = {u: extract_fields(h, u) for u, h in html_by_url.items()}
+    extracted, n_cache, n_fetch = harvest_extracted(urls, use_cache=not args.no_cache)
 
     candidates, dropped = build_candidates(url_records, extracted, shortlist)
 
@@ -223,14 +254,14 @@ def main():
     (p["tmp"] / "raw_candidates.json").write_text(
         json.dumps({"candidates": candidates}, ensure_ascii=False, indent=2), encoding="utf-8")
     (p["tmp"] / "harvest_log.json").write_text(json.dumps({
-        "urls_in": len(urls), "fetched_ok": len(html_by_url),
+        "urls_in": len(urls), "cache_hits": n_cache, "fetched": n_fetch,
         "candidates": len(candidates), "dropped": dropped,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     n_db = sum(1 for c in candidates if c["source"] == "dashboard")
     n_dc = len(candidates) - n_db
     arts = sum(len(c["articles"]) for c in candidates)
-    print(f"HARVEST OK urls={len(urls)} fetched={len(html_by_url)} "
+    print(f"HARVEST OK urls={len(urls)} cache_hits={n_cache} fetched={n_fetch} "
           f"dashboard={n_db} discovery={n_dc} articles={arts} dropped={len(dropped)}")
 
 

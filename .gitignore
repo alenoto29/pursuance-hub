@@ -8,6 +8,7 @@ __pycache__/
 *.pyc
 .venv/
 .venv_*/
+.venv-*/
 venv/
 .claude/
 .mcp.json
@@ -70,3 +71,6 @@ jarvis/rassegna/
 work/nrj0export-*.csv
 work/components-library/pages/*
 !work/components-library/pages/_donors/
+
+# report-outreach harvester: extracted-fields disk cache (rigenerabile, no token)
+.crawl_cache/
