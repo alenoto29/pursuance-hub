@@ -17,10 +17,16 @@
 
 ## 2. Eval 12 run (step 2)
 
-- [ ] 2.1 Adattare `eval/orchestrate.py`: nuovo path (WebSearch URLs-only → 00c_harvest → judge) al posto del vecchio fetch in-context; cost capture per stage invariato
+- [x] 2.1 Adattare `eval/orchestrate.py`: nuovo path (WebSearch URLs-only → 00c_harvest → judge) al posto del vecchio fetch in-context; cost capture per stage invariato
+      → orchestrate.py non esisteva (run manuali). Adattato l'harness reale: run_spec.json scenari
+      S/H (judge unica variabile, D10) + golden_scenario; make_prompts.py rende `discovery` (1.x);
+      record_cost.py stage plan/discovery/harvest($0)/complete + overlap@25 + cost_ceiling_ok;
+      PLAN.md riscritto col nuovo flow. Validato offline (build_dashboard + overlap A-vs-A=1.0).
 - [ ] 2.2 Run 6 report × {judge=Sonnet, judge=Haiku} = 12 run; `03 --mock` + `04 --mock` (isolare la discovery, niente quota Hunter/Ahrefs)
-- [ ] 2.3 Golden = output scenario A esistente; calcolare overlap@25 per ogni run (riusare `tests/eval/run_eval.py`)
-- [ ] 2.4 `eval/dashboard.html`: aggiungere colonne overlap@25, costo/stage, judge model; scatter cost×quality
+- [x] 2.3 Golden = output scenario A esistente; calcolare overlap@25 per ogni run (riusare `tests/eval/run_eval.py`)
+      → overlap@25 per-persona (nome+dominio) automatizzato in record_cost.py:overlap_at_25, golden = runs/A/<slug>. Verificato A-vs-A = 1.0 (18/18, 25/25).
+- [x] 2.4 `eval/dashboard.html`: aggiungere colonne overlap@25, costo/stage, judge model; scatter cost×quality
+      → build_dashboard.py: colonna overlap@25 (verde ≥0,8), judge model, total$ flag su ceiling, avg overlap per scenario; tollerante stage vecchio `fetch`/nuovo `discovery`.
 
 ## 3. Finetuning = review qualitativa umana (step 3)
 

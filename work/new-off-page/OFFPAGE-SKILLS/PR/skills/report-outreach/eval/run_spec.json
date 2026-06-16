@@ -45,10 +45,10 @@
     }
   ],
   "scenarios": {
-    "A": {"first": "opus", "fetch": "haiku", "complete": "sonnet"},
-    "B": {"first": "sonnet", "fetch": "haiku", "complete": "sonnet"},
-    "C": {"first": "sonnet", "fetch": "haiku", "complete": "haiku"},
-    "D": {"first": "sonnet", "fetch": "sonnet", "complete": "sonnet"}
+    "S": {"first": "sonnet", "discovery": "sonnet", "complete": "sonnet"},
+    "H": {"first": "sonnet", "discovery": "sonnet", "complete": "haiku"}
   },
-  "run_order": ["A", "B", "C", "D"]
+  "run_order": ["S", "H"],
+  "golden_scenario": "A",
+  "_note": "Discovery ottimizzata (optimize-report-outreach-discovery, D7/D10): il fetch e' uscito dal contesto (00c_harvest.py, costo modello ~0). L'unica variabile e' il judge `complete`: S=Sonnet (floor), H=Haiku (5x piu' economico). plan+discovery fissi a Sonnet per isolare il judge. Golden = output scenario A del benchmark precendente (runs/A/<slug>), overlap@25 per-persona. Scenari A/B/C/D del vecchio benchmark restano in runs/ come riferimento storico/golden."
 }

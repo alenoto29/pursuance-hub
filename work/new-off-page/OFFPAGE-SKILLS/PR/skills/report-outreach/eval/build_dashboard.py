@@ -110,11 +110,14 @@ function agg(){
     const rated=rs.filter(r=>r.rating!=null);
     const avgC=rs.length?rs.reduce((a,r)=>a+r.total_cost_usd,0)/rs.length:null;
     const avgR=rated.length?rated.reduce((a,r)=>a+r.rating,0)/rated.length:null;
+    const ovs=rs.map(r=>r.overlap_at_25&&r.overlap_at_25.overlap).filter(v=>v!=null);
+    const avgOv=ovs.length?ovs.reduce((a,v)=>a+v,0)/ovs.length:null;
     const m=D.scenarios[s];
     cards.push(`<div class="card"><div class="l">scenario ${s} · ${rs.length}/${D.n_reports} runs</div>
       <div class="s">${avgR!=null?avgR.toFixed(1)+'<span class="l">/10</span>':'<span class="norate">unrated</span>'}</div>
       <div class="l">avg cost ${fmt(avgC)} /run${avgR!=null?' · $/pt '+(avgC/avgR).toFixed(3):''}</div>
-      <div class="roles">plan:${m.first} · fetch:${m.fetch} · complete:${m.complete}</div></div>`);
+      <div class="roles">plan:${m.first} · disc:${m.discovery||m.fetch} · judge:${m.complete}</div>
+      ${avgOv!=null?`<div class="l">avg overlap@25 ${(avgOv*100).toFixed(0)}%</div>`:''}</div>`);
   }
   box.innerHTML='<div class="cards">'+cards.join('')+'</div>';
 }
@@ -137,20 +140,26 @@ const RUNMAP={};D.runs.forEach(r=>RUNMAP[runKey(r)]=r);
 function tbl(){
   const rows=D.runs.slice().sort((a,b)=>(a.scenario+a.report).localeCompare(b.scenario+b.report)).map(r=>{
     const st=r.stages,mix=r.source_mix||{};
+    const disc=st.discovery||st.fetch||{};        // tollerante: vecchio `fetch` o nuovo `discovery`
     const qa=`<span class="pill ${r.qa==='PASS'?'pass':'fail'}">${r.qa||'?'}</span>`;
     const n=(r.csv&&r.csv.rows)?r.csv.rows.length:0;
+    const ov=r.overlap_at_25&&r.overlap_at_25.overlap;
+    const ovCls=ov==null?'norate':(ov>=0.8?'pos':'neg');
+    const ceil=r.total_cost_usd!=null&&r.total_cost_usd<=0.50;
+    const totCls=r.cost_ceiling_ok===false||(!ceil&&r.total_cost_usd!=null)?'neg':'';
     return `<tr class="run" onclick="openCsv('${r.scenario}','${r.report}')"><td><b>${r.scenario}</b></td><td>${r.report}</td>
-      <td class="mdl">${r.models.first}/${r.models.fetch}/${r.models.complete}</td>
-      <td class="num">${fmt(st.plan.cost_usd)}</td><td class="num">${fmt(st.fetch.cost_usd)}</td><td class="num">${fmt(st.complete.cost_usd)}</td>
-      <td class="num"><b>${fmt(r.total_cost_usd)}</b></td>
+      <td class="mdl">${r.models.complete}</td>
+      <td class="num">${fmt(st.plan&&st.plan.cost_usd)}</td><td class="num">${fmt(disc.cost_usd)}</td><td class="num">${fmt(st.complete&&st.complete.cost_usd)}</td>
+      <td class="num ${totCls}"><b>${fmt(r.total_cost_usd)}</b></td>
+      <td class="num ${ovCls}">${ov!=null?(ov*100).toFixed(0)+'%':'—'}</td>
       <td class="num">${r.csv_rows??'—'}</td><td class="num">${(mix.dashboard??'?')+'/'+(mix.discovery??'?')}</td>
       <td>${qa}</td>
       <td class="num ${r.rating!=null?'rate':'norate'}">${r.rating!=null?r.rating:'—'}</td>
       <td><span class="view">view CSV${n?' ('+n+')':''}</span></td></tr>`;
   }).join('');
   document.getElementById('tbl').innerHTML=`<table><thead><tr>
-    <th>Sc</th><th>Report</th><th>plan/fetch/complete</th><th>plan$</th><th>fetch$</th><th>compl$</th><th>total$</th>
-    <th>rows</th><th>dash/disc</th><th>QA</th><th>rating</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+    <th>Sc</th><th>Report</th><th>judge</th><th>plan$</th><th>disc$</th><th>judge$</th><th>total$</th>
+    <th>ovl@25</th><th>rows</th><th>dash/disc</th><th>QA</th><th>rating</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function openCsv(sc,rep){
@@ -162,7 +171,7 @@ function openCsv(sc,rep){
     :`<tr><td colspan="${c.header.length||1}" style="color:var(--mut)">no CSV rows (run failed QA or produced none)</td></tr>`;
   document.getElementById('modal').innerHTML=`<span class="x" onclick="closeCsv()">✕</span>
     <h3>${sc} · ${rep} <span class="pill ${r.qa==='PASS'?'pass':'fail'}">${r.qa||'?'}</span></h3>
-    <p class="mf">${esc(c.file||'(no file)')} · ${c.rows.length} journalists · ${r.models.first}/${r.models.fetch}/${r.models.complete} · ${fmt(r.total_cost_usd)}</p>
+    <p class="mf">${esc(c.file||'(no file)')} · ${c.rows.length} journalists · judge:${r.models.complete} · ${fmt(r.total_cost_usd)}${r.overlap_at_25&&r.overlap_at_25.overlap!=null?' · overlap@25 '+(r.overlap_at_25.overlap*100).toFixed(0)+'%':''}</p>
     <table><thead>${head}</thead><tbody>${body}</tbody></table>`;
   document.getElementById('ov').classList.add('on');
 }
