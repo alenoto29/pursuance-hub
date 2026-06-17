@@ -49,7 +49,7 @@ a {
 }
 
 .dt-shell {
-  width: min(100%, 720px);
+  width: min(100%, 680px);
   padding: 4px;
   border: 1px solid var(--dt-border);
   border-radius: 12px;
@@ -59,29 +59,16 @@ a {
 
 .dt-panel {
   position: relative;
-  padding: 32px;
+  padding: 22px;
   border-radius: 8px;
   background: var(--dt-surface);
 }
 
 .dt-header {
   max-width: 600px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
-.dt-kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: var(--dt-primary-dark);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 16px;
-  text-transform: uppercase;
-}
-
-.dt-kicker svg,
 .dt-note svg,
 .dt-search-icon,
 .dt-clear svg,
@@ -99,10 +86,10 @@ a {
 }
 
 .dt-header h1 {
-  margin: 0 0 8px;
-  font-size: 32px;
+  margin: 0;
+  font-size: 26px;
   font-weight: 800;
-  line-height: 40px;
+  line-height: 32px;
 }
 
 .dt-header p {
@@ -140,8 +127,8 @@ a {
 
 .dt-search input {
   width: 100%;
-  height: 56px;
-  padding: 0 56px 0 48px;
+  height: 48px;
+  padding: 0 48px 0 44px;
   color: var(--dt-navy);
   border: 1px solid var(--dt-border);
   border-radius: 8px;
@@ -167,10 +154,10 @@ a {
 
 .dt-clear {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 44px;
-  height: 44px;
+  top: 4px;
+  right: 4px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -190,10 +177,10 @@ a {
 
 .dt-loader {
   position: absolute;
-  top: 18px;
-  right: 20px;
-  width: 20px;
-  height: 20px;
+  top: 15px;
+  right: 18px;
+  width: 18px;
+  height: 18px;
   border: 2px solid var(--dt-border);
   border-top-color: var(--dt-primary);
   border-radius: 9999px;
@@ -205,7 +192,7 @@ a {
 }
 
 .dt-helper {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: var(--dt-muted);
   font-size: 12px;
   line-height: 16px;
@@ -213,7 +200,7 @@ a {
 
 .dt-suggestions {
   position: absolute;
-  top: 84px;
+  top: 76px;
   right: 0;
   left: 0;
   max-height: 320px;

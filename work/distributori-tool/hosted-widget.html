@@ -55,7 +55,7 @@
 }
 
 .dt-shell {
-  width: min(100%, 720px);
+  width: min(100%, 680px);
   padding: 4px;
   border: 1px solid var(--dt-border);
   border-radius: 12px;
@@ -65,29 +65,16 @@
 
 .dt-panel {
   position: relative;
-  padding: 32px;
+  padding: 22px;
   border-radius: 8px;
   background: var(--dt-surface);
 }
 
 .dt-header {
   max-width: 600px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
-.dt-kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: var(--dt-primary-dark);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 16px;
-  text-transform: uppercase;
-}
-
-.dt-kicker svg,
 .dt-note svg,
 .dt-search-icon,
 .dt-clear svg,
@@ -105,10 +92,10 @@
 }
 
 .dt-header h1 {
-  margin: 0 0 8px;
-  font-size: 32px;
+  margin: 0;
+  font-size: 26px;
   font-weight: 800;
-  line-height: 40px;
+  line-height: 32px;
 }
 
 .dt-header p {
@@ -146,8 +133,8 @@
 
 .dt-search input {
   width: 100%;
-  height: 56px;
-  padding: 0 56px 0 48px;
+  height: 48px;
+  padding: 0 48px 0 44px;
   color: var(--dt-navy);
   border: 1px solid var(--dt-border);
   border-radius: 8px;
@@ -173,10 +160,10 @@
 
 .dt-clear {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 44px;
-  height: 44px;
+  top: 4px;
+  right: 4px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -196,10 +183,10 @@
 
 .dt-loader {
   position: absolute;
-  top: 18px;
-  right: 20px;
-  width: 20px;
-  height: 20px;
+  top: 15px;
+  right: 18px;
+  width: 18px;
+  height: 18px;
   border: 2px solid var(--dt-border);
   border-top-color: var(--dt-primary);
   border-radius: 9999px;
@@ -211,7 +198,7 @@
 }
 
 .dt-helper {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: var(--dt-muted);
   font-size: 12px;
   line-height: 16px;
@@ -219,7 +206,7 @@
 
 .dt-suggestions {
   position: absolute;
-  top: 84px;
+  top: 76px;
   right: 0;
   left: 0;
   max-height: 320px;
@@ -587,12 +574,7 @@
     <section class="dt-shell" aria-labelledby="dt-title">
       <div class="dt-panel">
         <header class="dt-header">
-          <div class="dt-kicker">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            Servizio gratuito
-          </div>
           <h1 id="dt-title">Trova il tuo distributore</h1>
-          <p>Inserisci il Comune o il CAP per trovare i contatti di pronto intervento luce e gas della tua zona.</p>
         </header>
 
         <div class="dt-search" role="search">
@@ -601,13 +583,12 @@
             <svg class="dt-search-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input
               id="dt-location"
-              type="search"
-              inputmode="search"
+              type="text"
+              inputmode="text"
               autocomplete="off"
               aria-autocomplete="list"
               aria-controls="dt-suggestions"
               aria-expanded="false"
-              aria-describedby="dt-helper"
               placeholder="Es. Milano oppure 20121"
             >
             <button class="dt-clear" type="button" aria-label="Cancella ricerca" hidden>
@@ -615,7 +596,6 @@
             </button>
             <div class="dt-loader" aria-hidden="true"></div>
           </div>
-          <p id="dt-helper" class="dt-helper">Se più Comuni condividono lo stesso CAP, potrai scegliere quello corretto.</p>
           <p id="dt-status" class="dt-sr-only" aria-live="polite"></p>
           <ul id="dt-suggestions" class="dt-suggestions" role="listbox" hidden></ul>
         </div>

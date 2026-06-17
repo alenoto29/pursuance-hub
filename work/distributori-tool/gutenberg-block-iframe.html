@@ -1,6 +1,6 @@
 <!-- Incolla tutto in WordPress se il blocco normale non esegue gli script -->
 <div class="dt-widget-iframe-wrap" style="width:100%;max-width:760px;margin:0 auto;">
-<iframe title="Trova il tuo distributore luce e gas" loading="lazy" style="width:100%;height:680px;border:0;display:block;overflow:hidden;" srcdoc="&lt;!doctype html&gt;
+<iframe title="Trova il tuo distributore luce e gas" loading="lazy" style="width:100%;height:560px;border:0;display:block;overflow:hidden;" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;it&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -57,7 +57,7 @@
 }
 
 .dt-shell {
-  width: min(100%, 720px);
+  width: min(100%, 680px);
   padding: 4px;
   border: 1px solid var(--dt-border);
   border-radius: 12px;
@@ -67,29 +67,16 @@
 
 .dt-panel {
   position: relative;
-  padding: 32px;
+  padding: 22px;
   border-radius: 8px;
   background: var(--dt-surface);
 }
 
 .dt-header {
   max-width: 600px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
-.dt-kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: var(--dt-primary-dark);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 16px;
-  text-transform: uppercase;
-}
-
-.dt-kicker svg,
 .dt-note svg,
 .dt-search-icon,
 .dt-clear svg,
@@ -107,10 +94,10 @@
 }
 
 .dt-header h1 {
-  margin: 0 0 8px;
-  font-size: 32px;
+  margin: 0;
+  font-size: 26px;
   font-weight: 800;
-  line-height: 40px;
+  line-height: 32px;
 }
 
 .dt-header p {
@@ -148,8 +135,8 @@
 
 .dt-search input {
   width: 100%;
-  height: 56px;
-  padding: 0 56px 0 48px;
+  height: 48px;
+  padding: 0 48px 0 44px;
   color: var(--dt-navy);
   border: 1px solid var(--dt-border);
   border-radius: 8px;
@@ -175,10 +162,10 @@
 
 .dt-clear {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 44px;
-  height: 44px;
+  top: 4px;
+  right: 4px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -198,10 +185,10 @@
 
 .dt-loader {
   position: absolute;
-  top: 18px;
-  right: 20px;
-  width: 20px;
-  height: 20px;
+  top: 15px;
+  right: 18px;
+  width: 18px;
+  height: 18px;
   border: 2px solid var(--dt-border);
   border-top-color: var(--dt-primary);
   border-radius: 9999px;
@@ -213,7 +200,7 @@
 }
 
 .dt-helper {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: var(--dt-muted);
   font-size: 12px;
   line-height: 16px;
@@ -221,7 +208,7 @@
 
 .dt-suggestions {
   position: absolute;
-  top: 84px;
+  top: 76px;
   right: 0;
   left: 0;
   max-height: 320px;
@@ -589,12 +576,7 @@
     &lt;section class=&quot;dt-shell&quot; aria-labelledby=&quot;dt-title&quot;&gt;
       &lt;div class=&quot;dt-panel&quot;&gt;
         &lt;header class=&quot;dt-header&quot;&gt;
-          &lt;div class=&quot;dt-kicker&quot;&gt;
-            &lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;10&quot; r=&quot;3&quot;/&gt;&lt;/svg&gt;
-            Servizio gratuito
-          &lt;/div&gt;
           &lt;h1 id=&quot;dt-title&quot;&gt;Trova il tuo distributore&lt;/h1&gt;
-          &lt;p&gt;Inserisci il Comune o il CAP per trovare i contatti di pronto intervento luce e gas della tua zona.&lt;/p&gt;
         &lt;/header&gt;
 
         &lt;div class=&quot;dt-search&quot; role=&quot;search&quot;&gt;
@@ -603,13 +585,12 @@
             &lt;svg class=&quot;dt-search-icon&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;8&quot;/&gt;&lt;path d=&quot;m21 21-4.3-4.3&quot;/&gt;&lt;/svg&gt;
             &lt;input
               id=&quot;dt-location&quot;
-              type=&quot;search&quot;
-              inputmode=&quot;search&quot;
+              type=&quot;text&quot;
+              inputmode=&quot;text&quot;
               autocomplete=&quot;off&quot;
               aria-autocomplete=&quot;list&quot;
               aria-controls=&quot;dt-suggestions&quot;
               aria-expanded=&quot;false&quot;
-              aria-describedby=&quot;dt-helper&quot;
               placeholder=&quot;Es. Milano oppure 20121&quot;
             &gt;
             &lt;button class=&quot;dt-clear&quot; type=&quot;button&quot; aria-label=&quot;Cancella ricerca&quot; hidden&gt;
@@ -617,7 +598,6 @@
             &lt;/button&gt;
             &lt;div class=&quot;dt-loader&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
           &lt;/div&gt;
-          &lt;p id=&quot;dt-helper&quot; class=&quot;dt-helper&quot;&gt;Se più Comuni condividono lo stesso CAP, potrai scegliere quello corretto.&lt;/p&gt;
           &lt;p id=&quot;dt-status&quot; class=&quot;dt-sr-only&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
           &lt;ul id=&quot;dt-suggestions&quot; class=&quot;dt-suggestions&quot; role=&quot;listbox&quot; hidden&gt;&lt;/ul&gt;
         &lt;/div&gt;

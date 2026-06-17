@@ -140,7 +140,7 @@ def main() -> None:
         "<!-- Incolla tutto in WordPress se il blocco normale non esegue gli script -->\n"
         '<div class="dt-widget-iframe-wrap" style="width:100%;max-width:760px;margin:0 auto;">\n'
         '<iframe title="Trova il tuo distributore luce e gas" loading="lazy" '
-        'style="width:100%;height:680px;border:0;display:block;overflow:hidden;" '
+        'style="width:100%;height:560px;border:0;display:block;overflow:hidden;" '
         f'srcdoc="{escape(iframe_doc, quote=True)}"></iframe>\n'
         "</div>\n"
     )
@@ -160,7 +160,7 @@ def main() -> None:
         '<iframe title="Trova il tuo distributore luce e gas" '
         f'src="{args.hosted_url}" '
         'loading="lazy" '
-        'style="width:100%;height:680px;border:0;display:block;overflow:hidden;" '
+        'style="width:100%;height:560px;border:0;display:block;overflow:hidden;" '
         'referrerpolicy="no-referrer-when-downgrade"></iframe>\n'
         "</div>\n"
     )
@@ -178,7 +178,7 @@ def main() -> None:
         '<iframe title="Trova il tuo distributore luce e gas" '
         f'src="{data_url}" '
         'loading="lazy" '
-        'style="width:100%;height:680px;border:0;display:block;overflow:hidden;" '
+        'style="width:100%;height:560px;border:0;display:block;overflow:hidden;" '
         'referrerpolicy="no-referrer"></iframe>\n'
         "</div>\n"
     )
